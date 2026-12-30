@@ -181,7 +181,8 @@
         7,
         8,
         9,
-        10
+        10,
+        190
       ]
     },
     {
@@ -2647,7 +2648,8 @@
         118,
         119,
         183,
-        184
+        184,
+        191
       ]
     },
     {
@@ -3476,7 +3478,8 @@
         142,
         143,
         144,
-        182
+        182,
+        192
       ]
     },
     {
@@ -3612,7 +3615,9 @@
         146,
         147,
         148,
-        188
+        188,
+        193,
+        194
       ]
     },
     {
@@ -5042,6 +5047,36 @@
       "title": "Modeste Mussorgsky: Pictures at an Exhibition",
       "publisher": "Winston-Salem Symphony",
       "url": "https://www.wssymphony.org/program-notes/modeste-mussorgsky-pictures-at-an-exhibition/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shofar",
+      "publisher": "Jewish Encyclopedia",
+      "url": "https://www.jewishencyclopedia.com/articles/13602-shofar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Leopold Mozart, Concerto in D (1755) for alto trombone",
+      "publisher": "Hickey's Music Center",
+      "url": "https://www.hickeys.com/music/brass/trombone/alto_trombone/alto_wpiano/products/sku115281-mozart-leopold-lindberg-concerto.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "List of compositions by Alan Hovhaness",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_compositions_by_Alan_Hovhaness",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Euphonium",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Euphonium",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Eufonio",
+      "publisher": "Wikipedia (Italian)",
+      "url": "https://it.wikipedia.org/wiki/Eufonio",
       "read": "2026-12-30"
     }
   ]

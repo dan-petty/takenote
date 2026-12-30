@@ -536,7 +536,8 @@
         19,
         20,
         21,
-        22
+        22,
+        159
       ]
     },
     {
@@ -676,7 +677,8 @@
         26,
         27,
         28,
-        29
+        29,
+        160
       ]
     },
     {
@@ -2412,7 +2414,8 @@
         101,
         102,
         103,
-        156
+        156,
+        161
       ]
     },
     {
@@ -4183,6 +4186,24 @@
       "title": "Flatt and Scruggs sessions",
       "publisher": "Bluegrass Discography, ibiblio",
       "url": "https://www.ibiblio.org/hillwilliam/BGdiscography/sessions/FlattScruggsSessions.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitare baroque",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Guitare_baroque",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Antonio de Torres Jurado",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Antonio_de_Torres_Jurado",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mozart Variations, Op. 9, composed by Fernando Sor",
+      "publisher": "University of Strathclyde",
+      "url": "https://strathprints.strath.ac.uk/28522/",
       "read": "2026-12-30"
     }
   ]

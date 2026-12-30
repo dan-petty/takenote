@@ -607,7 +607,8 @@
         17,
         40,
         65,
-        66
+        66,
+        69
       ]
     },
     {
@@ -1739,6 +1740,12 @@
       "title": "Stimmung",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Stimmung",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mahler, Kindertotenlieder V",
+      "publisher": "Classical Net",
+      "url": "http://www.classical.net/music/comp.lst/works/mahler/kindertotenlieder/ktl5.php",
       "read": "2026-12-30"
     }
   ]
