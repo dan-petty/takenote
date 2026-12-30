@@ -174,29 +174,6 @@ function measures(written, voices, at, abc, when) {
   return { bars: [...bars].sort((a, b) => a[0] - b[0]).map(([w, n]) => ({ at: at(w), n: n + shift })), uneven };
 }
 
-// ---- the clock ----
-/**
- * Plays events: { id, note, start, dur, force }, times in seconds. The clock of the sound card says what time it is, so that the notes stay exact when the page is slow.
- * A note is handed to the player only shortly before its time, never more than a second ahead: so the music stops at once and does not fill the memory.
- * from: where to begin. speed: 2 is twice as fast. on(event), off(event): the visitor hears the note begin and end now. end(): the last note is over. hears(event): false for a note that is silent and still seen.
- * Returns { stop(), time(), going }. The recordings load first; until then time() stands at the start.
- */
-export function perform(events, sound, { from = 0, speed = 1, on, off, end, hears = () => true, ahead = .5, step = 40, patience = 6000 } = {}) {
-  const ctx = sound.wake(), list = events.filter(e => e.start + (e.dur || 0) > from + .02).sort((a, b) => a.start - b.start), last = Math.max(from, ...list.map(e => e.start + (e.dur || 0))), playing = new Set(), voices = new Set();
-  let t0 = null, sent = 0, begun = 0, timer = null, over = false; const heard = () => ctx.currentTime - (ctx.outputLatency || 0), raw = clock => (t0 === null ? from : from + (clock - t0) * speed), at = clock => Math.max(from, raw(clock)); // wireless headphones are late: the drawing waits for them
-  const beat = () => {
-    if (over) return; const now = raw(ctx.currentTime), seen = at(heard());
-    for (; sent < list.length && list[sent].start < now + Math.min(.95, ahead) * speed; sent++) { const e = list[sent], begins = Math.max(from, e.start), late = Math.max(0, Math.max(now, begins) - e.start), left = (e.dur ?? 0) - late; if (!hears(e) || (late > .05 && left < .08)) continue; const v = sound.play(e.id, e.note, { at: Math.max(0, begins - now) / speed, dur: e.dur == null ? null : left / speed, force: e.force }); voices.add(v); if (v && 'ended' in v) for (const o of voices) if (o.ended) voices.delete(o); }
-    for (const e of playing) if (e.start + (e.dur || 0) <= seen) { playing.delete(e); off?.(e); }
-    for (; begun < list.length && list[begun].start <= seen; begun++) { const e = list[begun]; if (e.start + (e.dur || 0) > seen || !e.dur) { playing.add(e); on?.(e); } }
-    if (seen >= last) { halt(); end?.(); }
-  };
-  const halt = () => { over = true; clearInterval(timer); for (const e of playing) off?.(e); playing.clear(); };
-  const all = Promise.allSettled([...new Set(list.map(e => e.id))].map(id => sound.ready?.(id))), wait = new Promise(r => { all.wait = setTimeout(r, patience); }); // a recording that does not come must not hold up the others
-  Promise.race([all, wait]).then(() => { clearTimeout(all.wait); if (over) return; t0 = ctx.currentTime + .08; timer = setInterval(beat, step); beat(); });
-  return { stop() { if (over) return; halt(); for (const v of voices) v?.stop?.(); sound.silence?.(); /* a note that was handed over with its length has no end before its time: only this ends a long one at once */ }, time: () => at(heard()), get going() { return !over; }, get waiting() { return !over && t0 === null; } };
-}
-
 // ---- the text in an address ----
 // `pako:` and then the packed text. It sits behind the # of the address, and a browser does not send that part to the server.
 const MARK = 'pako:'; export const LETTERS = 60000; /* more is no excerpt */

@@ -6,7 +6,8 @@ import { pretty } from '../core/music.js';
 import { eraOfPiece } from '../core/ages.js';
 import { M } from '../core/materials.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
-import { CLEFS, drumName, lengthName, LETTERS, pack, packed, parse, perform, reading, spell, unpack, wayName } from '../core/score.js';
+import { CLEFS, drumName, lengthName, LETTERS, pack, packed, parse, reading, spell, unpack, wayName } from '../core/score.js';
+import { perform } from '../sound/perform.js';
 
 // SIDE: the time of a piece is about this long, on a wide screen and on a phone. DEEP: all tracks together are about this deep, so few voices get large ones. MORE: what a full orchestra gets on top of that, because its picture is wide and has room above and below. STEP: half the space between two staff lines, one step of the scale, in a full orchestra. GAP: between two tracks, closed and open; many tracks stand closer. SEMI: how much taller a body is for each half step.
 const SIDE = [25, 18], DEEP = [22, 18], MORE = 5, STEP = .115, GAP = [.12, 1], SEMI = .072, TOP = .07, ISO = Math.acos(1 / Math.sqrt(3)), START = .75, WAIT = 450, LONG = 8000;
@@ -159,7 +160,7 @@ export default {
 
       function tick(dt) {
         let busy = false; const near = (v, to, rate) => (Math.abs(to - v) < .004 ? to : v + (to - v) * (1 - Math.exp(-dt * rate)));
-        if (st.show) { st.at = clamp(st.show.time(), 0, length); light(); follow(dt); busy = true; if (st.wait !== st.show.waiting) { st.wait = st.show.waiting; sounding(); } }
+        if (st.show) { st.at = clamp(st.show.time(), 0, length); light(); /* a line, and lines are drawn over each picture */ follow(dt); if (st.wait !== st.show.waiting) { st.wait = st.show.waiting; sounding(); } }
         for (const g of groups) { if (g.hop > .01) { g.hop = still ? 0 : g.hop * Math.exp(-dt * 7); g.holder.position.y = eng.flat ? 0 : .16 * g.hop; busy = true; } const to = hears(g) ? 0 : 1; if (g.mute !== to) { g.mute = still ? to : near(g.mute, to, 9); for (const i of g.voices) body(tracks[i]); busy = true; } }
         const to = s.reads ? 1 : 0; if (st.r !== to) { st.r = still ? to : near(st.r, to, 4.5); for (const t of tracks) if (t.wr) { body(t); marks(t); } busy = true; if (st.r === to) { place(); refresh(); } }
         if (busy) eng.touch();

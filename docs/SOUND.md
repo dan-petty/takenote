@@ -59,3 +59,20 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 - The parameters are real measures where possible: string length, place of the pluck, bore, tube length.
 - No random clicks, no note louder than a recording (about -20 LUFS), nothing that sounds on after `end`.
 - A filter that rings on after a short pulse needs `awake()` at its input: a browser may stop a filter whose input is silent, and only a live context shows it. Test such a sound with `app.sound.play`, not only in an `OfflineAudioContext`.
+
+## A piece of music
+
+`perform(events, sound, { from, speed, on, off, end, hears })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force }`. The scores and the stage use it. The clock of the sound card gives the time.
+
+A phone cannot play forty voices at once. Firefox needs about nine times as much work for a voice that plays at another pitch than its recording, and each calculated note stops the page while it is made. So the player mixes the piece ahead of time:
+
+| File | What it does |
+| --- | --- |
+| `src/sound/tape.js` | Mixes notes into one line of samples: pitch, loop, tone, fade. Plain arithmetic, tested in Node |
+| `src/sound/mixer.js` | The worker. It has the recordings and calculates the calculated notes |
+| `src/sound/ahead.js` | Sends the notes to the worker, and plays its pieces of half a second one after the other. Up to 6 seconds are ready ahead |
+
+- `heard()` in `player.js` and `parts()` in `acoustic.js` say how a note sounds. The live way and the tape both use them, so both sound the same.
+- What needs nodes of the browser (synthesizers) and drones that go on from note to note stay live: the player gets them one by one.
+- Fill an `AudioBuffer` before you give it to a source. Firefox takes the samples at that moment, and what comes later is silent.
+- Without a worker the page mixes by itself. When the first seconds take more than 9 seconds, all notes are played one by one.
