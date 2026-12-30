@@ -37,7 +37,7 @@ export default {
       const a = mod.default(kit), m = mod.meta, x = lib.get(id), play = a.play, voices = new Map(); let now = null, since = 0;
       const shown = a.parts.filter(p => p.call !== false), says = p => { const n = notes.parts[p.name]; return [el('p', {}, p.note), n && el('p', {}, `${n.why} `, cite(notes.refs[n.ref])), n?.fact && el('ul', { className: 'quirks' }, el('li', {}, `${n.fact.text} `, cite(notes.refs[n.fact.ref])))].filter(Boolean); };
       const rows = rowsOf({ eng, calls, panel, changed: n => { if (sel.value === id && panel.contains(rows.rows[0])) setArg([id, n != null && slug(shown.find(p => p.n === n).name)].filter(Boolean).join('-')); } }, shown.map(p => ({ n: p.n, name: p.name, body: says(p), nodes: () => a.parts.filter(q => q.n === p.n).map(q => q.node) })));
-      const one = shown.findIndex(p => slug(p.name) === want); want = ''; if (one > -1) rows.rows[one].open = true;
+      const one = shown.findIndex(p => slug(p.name) === want); if (one > -1) rows.rows[one].open = true; else if (want) setArg(id); /* the page says that it has no such part */ want = '';
       const line = el('p', { className: 'now', role: 'status' }, play ? play.pads ? 'Play: press a field below, or its letter.' : 'Play a note: press a key below, or the letters A to K.' : ''), source = el('p', { className: 'when' }), swings = play && new Swings(kit, a), root = kit.group(a, swings?.node); root.userData.era = modelOf(id)?.era;
       const hard = play?.say && !play.pads && Array.from({ length: play.high - play.low + 1 }, (_, i) => play.say(play.low + i)).some(t => /partial/.test(t)); // a word that one page of Sound explains
       if (play) sound.about(id).then(s => source.replaceChildren(...origin(s)), () => {});

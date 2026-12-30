@@ -258,7 +258,7 @@ export function violins(k, p) {
   const fretZ = i => nutZ + stop(S, i) * (stopZ - nutZ) / S, frets = p.frets ? group(line(p.frets - 1, t => { const i = Math.round(t * (p.frets - 1)) + 1; return [-1, 1].map(d => { const z = fretZ(i) + d * mm(.75), w = boardW(z), g = mm(.65), y = boardY(z) + crown(w) - thickB, deep = deepN * neckAt(.3 * (z - from) / (-heel - rest - from)); return tube([...line(8, q => { const x = (1 - 2 * q) * w; return [x, onBoard(x, z) + g, z]; }), [-w - g, y, z], ...line(8, q => [-(w * .965 + g) * Math.cos(Math.PI * q), y - (deep + g) * Math.sin(Math.PI * q) ** .8, z]).slice(1, -1), [w + g, y, z], [w - g, onBoard(w, z) + g, z]], g, M.gut, 44, 5); }); }).flat()) : null;
 
   // The bow crosses the strings halfway between the fingerboard and the bridge. The bow hand is on the side of the high string for a violin on the shoulder, and on the side of the low string for a cello between the knees.
-  const bowZ = mix(stopZ, boardEnd, .5), level = i => { const t = (bowZ - nutZ) / (stopZ - nutZ); return [mix(nut(i)[0], foot(i)[0], t), mix(nut(i)[1], foot(i)[1], t) + gauge(i)]; }, hand = floor ? 1 : -1, bowNode = group(turn(bowOf(k, mm(p.bow), p.bowSize ?? 1, viol), 0, floor ? 0 : Math.PI, 0)), middle = (n - 1) >> 1, hairUp = mm(.1), bowAt = [0, Math.max(level(middle)[1], level(middle + 1)[1]) + hairUp, bowZ];
+  const bowZ = mix(stopZ, boardEnd, .5), level = i => { const t = (bowZ - nutZ) / (stopZ - nutZ); return [mix(nut(i)[0], foot(i)[0], t), mix(nut(i)[1], foot(i)[1], t) + gauge(i)]; }, bowNode = group(turn(bowOf(k, mm(p.bow), p.bowSize ?? 1, viol), 0, floor ? 0 : Math.PI, 0)), middle = (n - 1) >> 1, hairUp = mm(.1), bowAt = [0, Math.max(level(middle)[1], level(middle + 1)[1]) + hairUp, bowZ];
   /** The angle at which the bow touches this string alone. */
   const chord = (i, j) => { const a = level(i), b = level(j); return Math.atan2(b[1] - a[1], b[0] - a[0]); }, lean = i => (i === 0 ? 1.6 * chord(0, 1) - .6 * chord(0, 2) : i === n - 1 ? 1.6 * chord(n - 2, n - 1) - .6 * chord(n - 3, n - 1) : chord(i - 1, i + 1));
 
@@ -289,7 +289,7 @@ export function violins(k, p) {
     /** Moves the parts for a note. t: seconds since the note began. null puts all at rest. */
     act(note, t = 0) {
       if (note == null) { finger.visible = false; bowNode.position.set(0, 0, 0); bowNode.rotation.set(0, 0, 0); return; }
-      const { i, by, from } = pick(note), a = lean(i), q = level(i), swing = -hand * Math.sin(t * p.stroke) * mm(p.bow) * .3; finger.visible = by > 0;
+      const { i, by, from } = pick(note), a = lean(i), q = level(i), swing = (.16 + .27 * Math.abs(Math.sin(t * p.stroke))) * mm(p.bow) /* only to the right: the text of the page is at the left */; finger.visible = by > 0;
       // On a viol the finger presses just behind the fret, and the fret ends the string.
       if (by > 0) { const v = on(i, tied(by) ? from - .3 * (from - stop(1, by - 1)) : from); finger.position.set(v[0], v[1] + mm(2.2) * big ** .5, v[2]); }
       bowNode.rotation.z = a; bowNode.position.set(q[0] + swing * Math.cos(a), q[1] + hairUp - bowAt[1] + swing * Math.sin(a), 0);

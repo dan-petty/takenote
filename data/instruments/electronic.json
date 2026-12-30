@@ -1444,7 +1444,8 @@
         56,
         57,
         58,
-        59
+        59,
+        169
       ]
     },
     {
@@ -1544,7 +1545,8 @@
       "look": "A flat plastic box, 486 mm wide, 300 mm deep and 105 mm high, that rises to the back. It is off white with an olive gray strip along each side. The Roland name is orange, and TR-909 stands in dark blue letters. The upper half has columns of small dark gray knobs, one column for each drum, under short orange title bars. A small display with red numbers sits at the left, near a larger tempo knob. Along the front edge runs one row of 16 square keys in light gray with small red lights. Two bigger cream keys at the left start and stop the beat.",
       "refs": [
         60,
-        61
+        61,
+        170
       ]
     },
     {
@@ -2093,7 +2095,8 @@
         80,
         81,
         82,
-        83
+        83,
+        171
       ]
     },
     {
@@ -2773,7 +2776,9 @@
         106,
         107,
         108,
-        109
+        109,
+        172,
+        173
       ]
     },
     {
@@ -2885,7 +2890,8 @@
         111,
         112,
         113,
-        114
+        114,
+        98
       ]
     },
     {
@@ -4709,6 +4715,36 @@
       "title": "Tracker",
       "publisher": "Polyend",
       "url": "https://polyend.com/tracker/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland TR-808 clap synthesis",
+      "publisher": "Baratatronix",
+      "url": "https://www.baratatronix.com/blog/cascadia-808-clap-synthesis",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland TR-909 Owner's Manual",
+      "publisher": "Roland, scan at the Internet Archive",
+      "url": "https://archive.org/details/synthmanual-roland-tr-909-owners-manual",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The College Dropout",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_College_Dropout",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Boomerang III, a review",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/reviews/boomerang-iii",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "(No Pussyfooting)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/(No_Pussyfooting)",
       "read": "2026-12-30"
     }
   ]

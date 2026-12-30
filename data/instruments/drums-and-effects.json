@@ -4054,7 +4054,8 @@
         162,
         163,
         164,
-        185
+        185,
+        237
       ]
     },
     {
@@ -6229,6 +6230,12 @@
       "title": "Gene Krupa",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Gene_Krupa",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Friction drum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Friction_drum",
       "read": "2026-12-30"
     }
   ]

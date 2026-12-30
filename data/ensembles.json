@@ -98,7 +98,7 @@
    "what": "The first fully developed opera, written for the carnival at the court of Mantua. The score of 1609 lists about 41 instruments, each chosen for its color.",
    "podium": false,
    "led": "The leader is not known. No detailed report of the first night exists. In Germany a music master of that time tapped the beat with a staff or a roll of paper.",
-   "ledRef": 48,
+   "ledRef": 0,
    "quirks": [
     {
      "text": "After the Toccata they never all played at once. Strings, harpsichords and recorders stand for the green fields of the living. Cornetts, trombones and a buzzing regal stand for the underworld.",
@@ -315,7 +315,8 @@
     3,
     4,
     5,
-    49
+    49,
+    89
    ]
   },
   {
@@ -328,7 +329,7 @@
    "what": "In August 1730 Bach told the town council what good church music needs: at least 18 players, 20 with flutes, and 12 or better 16 singers for each choir. This is his wish list.",
    "podium": false,
    "led": "Bach directs the music himself. At least once, in 1727, he led from the harpsichord.",
-   "ledRef": 50,
+   "ledRef": 88,
    "quirks": [
     {
      "text": "The town gave him eight players: four town pipers, three fiddlers and an assistant. Bach wrote that he would rather not comment on their skill.",
@@ -434,7 +435,8 @@
     7,
     48,
     50,
-    83
+    83,
+    88
    ]
   },
   {
@@ -2893,7 +2895,8 @@
    ],
    "seating": "For \"Sonic Lanterns\" some players sit around the edge of the audience while others walk through it.",
    "refs": [
-    42
+    42,
+    90
    ]
   }
  ],
@@ -3424,6 +3427,24 @@
    "title": "50 years ago, teenagers partied in the Bronx — and gave rise to hip-hop",
    "publisher": "NPR",
    "url": "https://www.npr.org/2023/07/11/1186407223/50-years-ago-teenagers-partied-in-the-bronx-and-gave-rise-to-hip-hop",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Laß, Fürstin, laß noch einen Strahl, BWV 198",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/La%C3%9F,_F%C3%BCrstin,_la%C3%9F_noch_einen_Strahl,_BWV_198",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Antichambre du Grand Couvert",
+   "publisher": "Wikipedia (French)",
+   "url": "https://fr.wikipedia.org/wiki/Antichambre_du_Grand_Couvert",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "What are the Sideband Chronicles?",
+   "publisher": "Sideband, copy at the Internet Archive",
+   "url": "https://web.archive.org/web/2020/https://www.sidebandchronicles.com/about",
    "read": "2026-12-30"
   }
  ]

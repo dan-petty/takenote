@@ -52,7 +52,7 @@
     },
     "Left hand keys": {
       "why": "The first plate has a small lobe. When the finger moves down on it, the plate stays closed but a small hole in it opens. This works like an octave key for C sharp, D and E flat.",
-      "ref": 5
+      "ref": 7
     },
     "Left little finger keys": {
       "why": "The holes for low B and B flat lie far down the tube, where no finger can go. Long rods bring them to the little finger. G sharp has its touch piece here too.",
@@ -140,6 +140,12 @@
       "title": "Oboe, basic fingering chart, first octave",
       "publisher": "The Woodwind Fingering Guide",
       "url": "https://www.wfg.woodwind.org/oboe/ob_bas_1.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Do you know how to use the half-hole on the oboe?",
+      "publisher": "Oboealli",
+      "url": "https://www.oboealli.com/post/do-you-know-how-to-use-the-half-hole-on-the-oboe",
       "read": "2026-12-30"
     }
   ]

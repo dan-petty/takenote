@@ -116,7 +116,7 @@ export default k => {
     part('Coils', 'Twelve coils that stand still. Current runs through them in turn and pulls the magnet around.', coils, [0, 230, 0]),
     part('Spindle', 'The axle. The platter sits on it without a belt or a wheel between.', spindle, [0, 140, 0]),
     part('Drive board', 'Compares the speed of the platter with a quartz crystal and corrects it.', board, [0, 140, 0]),
-    part('Transformer', 'Brings the voltage of the wall socket down for the motor and the lamps.', transformer, [-200, 170, 50]),
+    part('Transformer', 'Brings the voltage of the wall socket down for the motor and the lamps.', transformer, [-240, 170, 90]),
     part('Cabinet', 'A stiff shell of cast aluminum that carries motor and arm.', cabinet, [0, 95, 0]),
     part('Rubber base', 'A heavy block on four soft feet. It keeps steps and loud basses away from the needle.', base, [0, 0, 0]),
     part('Tonearm', 'A tube bent like an S. It turns in the finest bearings and lets the groove lead it.', tonearm, [185, 385, -85]),

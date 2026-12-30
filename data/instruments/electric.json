@@ -1833,7 +1833,8 @@
         71,
         72,
         73,
-        74
+        74,
+        126
       ]
     },
     {
@@ -3337,6 +3338,12 @@
       "title": "Valve amplifier",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Valve_amplifier",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Non-linear behaviour in sound production of the Rhodes piano, by M. Muenster and F. Pfeifle",
+      "publisher": "ISMA 2014, copy at the Internet Archive",
+      "url": "https://web.archive.org/web/2016/http://www.conforg.fr/isma2014/cdrom/data/articles/000062.pdf",
       "read": "2026-12-30"
     }
   ]

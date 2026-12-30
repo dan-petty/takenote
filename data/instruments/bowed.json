@@ -818,7 +818,8 @@
         31,
         32,
         33,
-        34
+        34,
+        126
       ]
     },
     {
@@ -1128,7 +1129,8 @@
         44,
         45,
         46,
-        47
+        47,
+        127
       ]
     },
     {
@@ -1405,7 +1407,8 @@
         53,
         54,
         55,
-        56
+        56,
+        128
       ]
     },
     {
@@ -2393,7 +2396,8 @@
         86,
         87,
         88,
-        89
+        89,
+        129
       ]
     },
     {
@@ -2534,7 +2538,8 @@
         92,
         93,
         94,
-        125
+        125,
+        130
       ]
     },
     {
@@ -3733,6 +3738,36 @@
       "title": "The Inner Mounting Flame",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/The_Inner_Mounting_Flame",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Te Deum (Berlioz)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Te_Deum_(Berlioz)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola da gamba",
+      "publisher": "Wikipedia (Italian)",
+      "url": "https://it.wikipedia.org/wiki/Viola_da_gamba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sympathetic string",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sympathetic_string",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nyckelharpa",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Nyckelharpa",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YSV104 Silent Violin",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/products/musical_instruments/strings/silent_series/ysv104/index.html",
       "read": "2026-12-30"
     }
   ]
