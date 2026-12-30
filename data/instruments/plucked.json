@@ -1,0 +1,4189 @@
+{
+  "group": "plucked",
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "lute",
+      "name": "Lute",
+      "also": {
+        "de": "Laute",
+        "fr": "luth",
+        "it": "liuto",
+        "other": [
+          "Renaissance lute",
+          "Baroque lute"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.321",
+      "from": 1140,
+      "about": true,
+      "to": 1800,
+      "back": 1900,
+      "what": "A light, round-backed instrument with gut strings in pairs. It was the leading solo instrument of the 1500s, and songs were sung to it all over Europe.",
+      "how": "A fingertip plucks a pair of gut strings. The bridge is glued to a thin spruce top, and the strings make the top move. The top is only 1.5 to 2 mm thick and the whole body is very light, so it answers to a soft touch. The bowl of thin ribs holds the air that adds warmth to the low notes.",
+      "range": {
+        "low": "G2",
+        "high": "G5",
+        "note": "A six-course lute in G. Later lutes add open bass strings, down to C2 with ten courses. Lutes came in many sizes.",
+        "ref": 0
+      },
+      "written": null,
+      "tuning": [
+        "G2",
+        "C3",
+        "F3",
+        "A3",
+        "D4",
+        "G4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 82,
+          "unit": "cm",
+          "ref": 1
+        },
+        {
+          "name": "Body length",
+          "value": 46,
+          "unit": "cm",
+          "ref": 1
+        },
+        {
+          "name": "Body width",
+          "value": 30,
+          "unit": "cm",
+          "ref": 1
+        },
+        {
+          "name": "Body depth",
+          "value": 17,
+          "unit": "cm",
+          "ref": 1
+        },
+        {
+          "name": "Neck length from nut to body",
+          "value": 28,
+          "unit": "cm",
+          "ref": 1
+        },
+        {
+          "name": "String length",
+          "value": 69,
+          "unit": "cm",
+          "ref": 1
+        }
+      ],
+      "materials": [
+        "spruce or pine",
+        "maple",
+        "yew",
+        "ebony",
+        "ivory",
+        "gut"
+      ],
+      "quirks": [
+        {
+          "text": "A writer joked around 1720 that a lute player who lives to 80 has surely spent 60 of those years tuning.",
+          "ref": 0
+        },
+        {
+          "text": "The sound hole is never an open hole. The maker cuts a lace pattern, called the rose, straight into the wood of the top.",
+          "ref": 0
+        },
+        {
+          "text": "The Bologna workshop of Laux Maler may have made up to 4,000 lutes before 1552. King Charles I of England later paid 100 pounds for one of them.",
+          "ref": 2
+        },
+        {
+          "text": "Inside one Maler lute, the seams are held by strips of old parchment that still carry Gothic handwriting nobody can read.",
+          "ref": 2
+        }
+      ],
+      "hear": [
+        {
+          "work": "Fantasia for Baroque Lute",
+          "by": "Akira Ifukube",
+          "year": 1980,
+          "what": "The composer of the Godzilla theme wrote this solo in old lute tablature, not in modern notes.",
+          "ref": 0
+        },
+        {
+          "work": "Fantasia from Sonata 36 in D minor",
+          "by": "Silvius Leopold Weiss, played by Robert Barto",
+          "year": 1997,
+          "what": "A solo for the big Baroque lute. The low open strings ring under a free, slow melody.",
+          "ref": 3
+        }
+      ],
+      "links": {
+        "earlier": [
+          "oud"
+        ],
+        "relatives": [
+          "theorbo",
+          "vihuela",
+          "mandolin",
+          "cittern"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "solo"
+      ],
+      "look": "Seen from the front, a teardrop: a flat, pale top that runs into a short, wide neck. Seen from the side, half a pear. The back is a deep bowl of thin bent ribs, 9 to more than 40, with fine dark or light lines between them. In the middle of the top is a round carved lace rose, not an open hole. A low, dark bridge bar sits near the lower end, at about one sixth of the top length, and the strings end there. Pairs of strings run over a flat dark fingerboard that is level with the top. Loops of gut tied around the neck are the frets. At the nut the pegbox bends back almost at a right angle, with a row of thin side pegs on both sides, about 21 pegs for 11 courses. Body 46 cm long, 30 cm wide, 17 cm deep. Neck 28 cm.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "theorbo",
+      "name": "Theorbo",
+      "also": {
+        "de": "Theorbe",
+        "fr": "théorbe",
+        "it": "tiorba",
+        "other": [
+          "chitarrone"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.321",
+      "from": 1580,
+      "about": true,
+      "to": 1750,
+      "back": null,
+      "what": "A giant bass lute with a second pegbox at the end of a very long neck. It was made to stand under a solo voice in the first operas.",
+      "how": "Low notes need long strings, and lute strings were nearly always made of gut. So the theorbo sends its bass strings past the fingerboard to a second pegbox, and the player only plucks them open. The fingered strings are also so long that the top two would break at lute pitch. They are tuned an octave lower, and the third string is the highest.",
+      "range": {
+        "low": "G1",
+        "high": "G4",
+        "note": "A theorbo in A with 14 strings. The highest note is on the third string, at the eighth fret.",
+        "ref": 6
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 195,
+          "unit": "cm",
+          "ref": 7
+        },
+        {
+          "name": "Length of the fingered strings",
+          "value": 93.3,
+          "unit": "cm",
+          "ref": 7
+        },
+        {
+          "name": "Length of the long bass strings",
+          "value": 170.7,
+          "unit": "cm",
+          "ref": 7
+        },
+        {
+          "name": "Body length (1614, total length 190 cm)",
+          "value": 65,
+          "unit": "cm",
+          "ref": 8
+        },
+        {
+          "name": "Body width (1614)",
+          "value": 39,
+          "unit": "cm",
+          "ref": 8
+        }
+      ],
+      "materials": [
+        "pine or spruce",
+        "yew",
+        "rosewood",
+        "ebony",
+        "ivory",
+        "gut"
+      ],
+      "quirks": [
+        {
+          "text": "Its name may be a joke. Athanasius Kircher wrote that tiorba was Naples slang for the board on which perfume makers ground their herbs.",
+          "ref": 6
+        },
+        {
+          "text": "A theorbo of 1614 seems to have been built for the court of Cosimo II of Tuscany, the patron of Galileo. The father and the younger brother of Galileo were both professional lute players.",
+          "ref": 8
+        },
+        {
+          "text": "At up to 2 meters it is hard to travel with. A modern lute maker sells a folding theorbo whose long neck comes off and lies beside the short one in the case.",
+          "ref": 9
+        }
+      ],
+      "hear": [
+        {
+          "work": "Solo pieces for chitarrone, first book",
+          "by": "Kapsberger",
+          "year": 1604,
+          "what": "The first of his four books with solos for this instrument. The notes ring into each other like on a harp.",
+          "ref": 7
+        },
+        {
+          "work": "L'Orfeo",
+          "by": "Claudio Monteverdi",
+          "year": 1607,
+          "what": "The score asks for two of them. They carry the solo singers with soft, deep chords.",
+          "ref": 6
+        }
+      ],
+      "links": {
+        "earlier": [
+          "lute"
+        ],
+        "relatives": []
+      },
+      "scene": [
+        "early",
+        "opera",
+        "chamber",
+        "church"
+      ],
+      "look": "A large lute body with a neck that goes on and on: about 195 cm in all, taller than most players. The body is a teardrop 65 cm long and 39 cm wide with a pale pine top and a bowl of up to 41 narrow ribs in striped yew. The top has a triple rose: three small carved lace circles that touch. The dark fingerboard has thin ivory lines and tied gut frets. Where a lute would end, a first open pegbox holds 6 to 12 pegs for the fingered strings. From there a slim, straight extension runs on for almost the length of the neck and body together, set slightly to the bass side. At its tip is a small second pegbox with 8 pegs. Eight long single bass strings run free beside the neck to that tip. The back of the neck often shows ebony and ivory patterns.",
+      "refs": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "vihuela",
+      "name": "Vihuela",
+      "also": {
+        "it": "viola da mano",
+        "other": [
+          "vihuela de mano",
+          "viola de ma"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.322",
+      "from": 1450,
+      "about": true,
+      "to": 1600,
+      "back": 1936,
+      "what": "The Spanish answer to the lute: tuned the same, but with the waist and flat body of a guitar. Spain printed seven books of music for it between 1536 and 1576.",
+      "how": "Fingertips pluck six pairs of gut strings. The bridge is glued to a thin top, which moves the air in a shallow box with a waist. Tied gut frets set the notes. The tuning is the one of the lute, so a player can use the same music on both.",
+      "range": {
+        "low": "G2",
+        "high": "F5",
+        "note": "From the lowest open string to the tenth fret. The pitch is a common choice, not a fixed one.",
+        "ref": 11
+      },
+      "written": null,
+      "tuning": [
+        "G2",
+        "C3",
+        "F3",
+        "A3",
+        "D4",
+        "G4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length (Guadalupe vihuela)",
+          "value": 1123,
+          "unit": "mm",
+          "ref": 12
+        },
+        {
+          "name": "String length, first bridge position",
+          "value": 798,
+          "unit": "mm",
+          "ref": 12
+        },
+        {
+          "name": "String length, second bridge position",
+          "value": 757,
+          "unit": "mm",
+          "ref": 12
+        },
+        {
+          "name": "String length (Quito vihuela)",
+          "value": 72.7,
+          "unit": "cm",
+          "ref": 13
+        }
+      ],
+      "materials": [
+        "pine or spruce",
+        "cypress",
+        "rosewood",
+        "boxwood",
+        "gut"
+      ],
+      "quirks": [
+        {
+          "text": "Only three old vihuelas are known for certain. One of them lies in a church in Quito, Ecuador, among the relics of a saint who is said to have owned it.",
+          "ref": 13
+        },
+        {
+          "text": "The back of the oldest one is a puzzle of 186 small triangles in light and dark wood. It may have been the exam piece of a maker who wanted to join the guild.",
+          "ref": 12
+        },
+        {
+          "text": "Its music was written as numbers on lines that stand for the strings. Guitar tab on the web today works the same way.",
+          "ref": 11
+        }
+      ],
+      "hear": [
+        {
+          "work": "El Maestro",
+          "by": "Luis de Milán",
+          "year": 1536,
+          "what": "The first printed book of vihuela music. Some of the fantasias move between quick runs and slow chords.",
+          "ref": 157
+        },
+        {
+          "work": "Diferencias de Guárdame las vacas",
+          "by": "Luys de Narváez",
+          "year": 1538,
+          "what": "Variations on a cowherd song, from his six books of the Delphin. Hopkinson Smith recorded them on a vihuela in 1989.",
+          "ref": 14
+        }
+      ],
+      "links": {
+        "earlier": [
+          "lute"
+        ],
+        "relatives": [
+          "baroque-guitar",
+          "viola-da-gamba"
+        ]
+      },
+      "scene": [
+        "early",
+        "solo",
+        "chamber"
+      ],
+      "look": "Like a slim, long guitar with a soft waist. The Guadalupe vihuela in Paris is 112 cm long, very large for its kind. The upper half of the body is only a little narrower than the lower half, and the sides are shallow. The top is pale pine with five round lace roses and small inlaid mosaics. The back is flat and covered with 186 light and dark triangles that spread from two flower shapes. The sides are pieces that lock like a jigsaw. The bridge is a low wooden bar with small windows for the strings. A long neck with about ten tied gut frets ends in a flat pegbox that leans back a little, with 12 pegs put in from behind. Another surviving vihuela has a back of seven hollowed ribs and a simple look.",
+      "refs": [
+        4,
+        11,
+        12,
+        13,
+        14,
+        15,
+        157
+      ]
+    },
+    {
+      "id": "baroque-guitar",
+      "name": "Baroque guitar",
+      "also": {
+        "fr": "guitare baroque",
+        "it": "chitarra spagnola",
+        "other": [
+          "five-course guitar"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.322",
+      "from": 1600,
+      "about": true,
+      "to": 1750,
+      "back": null,
+      "what": "A slim guitar with five pairs of gut strings, but the highest pair is often just one string. In the 1600s it was the fashion of the courts, and the kings of France and England both learned to play it.",
+      "how": "The hand strums whole chords or plucks single notes. The strings are thin gut, most of them in pairs, fixed to a low bridge glued on a light top, which moves the air. On many of these guitars the lowest pairs are strung high instead of low. The instrument has almost no bass, and a strummed chord sounds close and bright. Tied loops of gut are the frets.",
+      "range": {
+        "low": "A2",
+        "high": "G5",
+        "note": "With low strings on the fourth and fifth pairs, and 15 frets on the V and A guitar. Without them the lowest note is G3.",
+        "ref": 16
+      },
+      "written": null,
+      "tuning": [
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length (France, about 1700)",
+          "value": 90,
+          "unit": "cm",
+          "ref": 17
+        },
+        {
+          "name": "Body length",
+          "value": 43,
+          "unit": "cm",
+          "ref": 17
+        },
+        {
+          "name": "Body width, lower half",
+          "value": 24.5,
+          "unit": "cm",
+          "ref": 17
+        },
+        {
+          "name": "Body width, waist",
+          "value": 18,
+          "unit": "cm",
+          "ref": 17
+        },
+        {
+          "name": "Body depth",
+          "value": 9,
+          "unit": "cm",
+          "ref": 17
+        },
+        {
+          "name": "String length",
+          "value": 64,
+          "unit": "cm",
+          "ref": 17
+        },
+        {
+          "name": "String length (Stradivari, 1679)",
+          "value": 74,
+          "unit": "cm",
+          "ref": 18
+        }
+      ],
+      "materials": [
+        "spruce or pine",
+        "rosewood",
+        "ebony",
+        "ivory",
+        "tortoiseshell",
+        "gut",
+        "parchment"
+      ],
+      "quirks": [
+        {
+          "text": "Antonio Stradivari made guitars too, and one of them still plays. He built it in 1679, and the wood of its top was already about 60 years old then.",
+          "ref": 18
+        },
+        {
+          "text": "In 1948 the great guitarist Andrés Segovia wrote in that Stradivari guitar with his own hand: two centuries later.",
+          "ref": 18
+        },
+        {
+          "text": "Long before chord charts, players read chords as single letters. The system was called alfabeto, and one letter meant one hand shape.",
+          "ref": 20
+        },
+        {
+          "text": "The Spanish player Gaspar Sanz cut the printing plates of his own book in 1674. He had to draw all the music as a mirror image.",
+          "ref": 20
+        }
+      ],
+      "hear": [
+        {
+          "work": "La Coquina Francesa",
+          "by": "Gaspar Sanz, played by Hopkinson Smith",
+          "year": 1996,
+          "what": "A short piece from the Spanish guitar book of Sanz. Listen for plucked lines and quick strums.",
+          "ref": 19
+        },
+        {
+          "work": "Folias",
+          "by": "Francesco Corbetta, played by Jakob Lindberg",
+          "year": 1997,
+          "what": "Variations on an old, famous tune by a guitarist who played at the courts of Paris and London.",
+          "ref": 19
+        },
+        {
+          "work": "Allemande from the Suite in D minor",
+          "by": "Robert de Visée, played by Nigel North",
+          "year": 1984,
+          "what": "A calm court dance from France, plucked like lute music.",
+          "ref": 19
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "vihuela",
+          "lute",
+          "classical-guitar"
+        ]
+      },
+      "scene": [
+        "early",
+        "opera",
+        "chamber",
+        "solo"
+      ],
+      "look": "A narrow, elegant guitar, about 90 cm long in total. The body is 43 cm long, 24.5 cm wide at the lower half, 19.5 cm at the upper half and 18 cm at the waist, so the waist is very shallow. It is about 9 cm deep. The back can be flat or gently vaulted, made of narrow hollowed ribs of dark rosewood with white ivory lines between them. The top is pale, with black and white lines along the edge. The sound hole is not open: it holds a deep rose of cut parchment in layers, like a tiny upside-down wedding cake. The bridge is a low, dark bar near the bottom, with a curled ornament like a mustache at each end. The neck is flat, with tied gut frets, and small extra frets of wood sit on the top. The head is a long, flat, slightly wider board with ten pegs put in from the back.",
+      "refs": [
+        4,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "classical-guitar",
+      "name": "Classical guitar",
+      "also": {
+        "de": "Gitarre",
+        "fr": "guitare",
+        "it": "chitarra",
+        "other": [
+          "guitarra",
+          "Spanish guitar",
+          "nylon-string guitar"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.322",
+      "from": 1850,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The six-string guitar with soft nylon strings, played with the bare fingers. The Spanish maker Antonio de Torres gave it the shape that builders still copy.",
+      "how": "A fingertip or nail plucks the string. The bridge passes the motion to a spruce or cedar top about 2.5 mm thick, and the top moves the air. Thin wooden bars spread like a fan under the top. They make it strong, so that it can be thin and light. The air in the box swings through the sound hole and supports the lowest notes.",
+      "range": {
+        "low": "E2",
+        "high": "B5",
+        "note": "With 19 frets. A guitar with a 20th fret reaches C6.",
+        "ref": 23
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length (Hauser, 1937)",
+          "value": 96.5,
+          "unit": "cm",
+          "ref": 24
+        },
+        {
+          "name": "Body width (Hauser, 1937)",
+          "value": 36.5,
+          "unit": "cm",
+          "ref": 24
+        },
+        {
+          "name": "Body depth (Hauser, 1937)",
+          "value": 10.2,
+          "unit": "cm",
+          "ref": 24
+        },
+        {
+          "name": "String length (Torres, 1862)",
+          "value": 650,
+          "unit": "mm",
+          "ref": 25
+        }
+      ],
+      "materials": [
+        "spruce or cedar",
+        "rosewood",
+        "mahogany",
+        "ebony",
+        "bone",
+        "nylon strings"
+      ],
+      "quirks": [
+        {
+          "text": "To show that the top makes the sound, Torres made a guitar in 1862 with a body of papier-mâché below a wooden top. It is in the music museum of Barcelona.",
+          "ref": 26
+        },
+        {
+          "text": "The film Forbidden Games had no money left for music in 1952. Young Narciso Yepes played the whole score on one guitar, and it made him world famous.",
+          "ref": 27
+        },
+        {
+          "text": "Sing a low note near the sound hole and the guitar sings back. Somewhere between F#2 and A2 the air in the box starts to ring.",
+          "ref": 28
+        },
+        {
+          "text": "Nylon strings came to the guitar because of parachutes. After the Second World War a lot of parachute nylon was left over, and the maker Albert Augustine had DuPont make strings of nylon. They took the place of gut.",
+          "ref": 26
+        }
+      ],
+      "hear": [
+        {
+          "work": "Concierto de Aranjuez",
+          "by": "Joaquín Rodrigo",
+          "year": 1939,
+          "what": "A guitar in front of a full orchestra. The composer said that the whole tune of the slow part came to him at once, one morning.",
+          "ref": 29
+        },
+        {
+          "work": "Forbidden Games, film score",
+          "by": "Narciso Yepes",
+          "year": 1952,
+          "what": "One guitar plays the whole film score. The main theme is a Spanish piece that many beginners learn.",
+          "ref": 27
+        }
+      ],
+      "links": {
+        "earlier": [
+          "baroque-guitar",
+          "romantic-guitar"
+        ],
+        "relatives": [
+          "steel-string-guitar",
+          "electric-guitar"
+        ]
+      },
+      "scene": [
+        "solo",
+        "chamber",
+        "folk",
+        "orchestra"
+      ],
+      "look": "A smooth figure eight, 96.5 cm long in total. The lower half of the body is 36.5 cm wide, the upper half is narrower, and the waist is soft and round. The body is about 10 cm deep, with a flat back. The top is honey-colored spruce or red-brown cedar, with a round sound hole and a wide ring of tiny colored wood mosaic around it. There is no pickguard. The back and sides are dark rosewood. The bridge is a low, wide rosewood bar, and the strings are tied around it in small loops. The neck is wide and flat with a black fingerboard, metal frets and no dots. It joins the body at the 12th fret. The head has two long slots, and the strings wind on white rollers inside them, with three tuner buttons on each side. The three high strings are clear nylon, and the three low ones are wrapped in silver-colored wire.",
+      "refs": [
+        4,
+        5,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "id": "cittern",
+      "name": "Cittern",
+      "also": {
+        "de": "Cister",
+        "fr": "cistre",
+        "it": "cetra"
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.322",
+      "from": 1550,
+      "about": true,
+      "to": 1750,
+      "back": null,
+      "what": "A small, flat, wire-strung instrument played with a pick. It was the easy, cheerful sound of the barber shop and the tavern in the years of Shakespeare.",
+      "how": "A quill or pick strikes thin pairs of brass and steel strings. They are bright and ring for a long time. The bridge is loose and stands on the top, held only by the strings. Fixed metal frets keep the sound clear. The strings do not go up in order, and the lowest note is in the middle, so simple chords are easy to grip.",
+      "range": {
+        "low": "G3",
+        "high": "Bb5",
+        "note": "Italian tuning with four pairs of strings, and the 18 frets of the Urbino cittern.",
+        "ref": 30
+      },
+      "written": null,
+      "tuning": [
+        "B3",
+        "G3",
+        "D4",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length (Urbino cittern, 1582)",
+          "value": 95,
+          "unit": "cm",
+          "ref": 31
+        },
+        {
+          "name": "Body length",
+          "value": 45,
+          "unit": "cm",
+          "ref": 31
+        },
+        {
+          "name": "Body width",
+          "value": 30,
+          "unit": "cm",
+          "ref": 31
+        },
+        {
+          "name": "Body depth at the neck",
+          "value": 6.4,
+          "unit": "cm",
+          "ref": 31
+        },
+        {
+          "name": "Body depth at the base",
+          "value": 2.4,
+          "unit": "cm",
+          "ref": 31
+        },
+        {
+          "name": "String length, about",
+          "value": 62,
+          "unit": "cm",
+          "ref": 31
+        }
+      ],
+      "materials": [
+        "pine",
+        "sycamore",
+        "ebony",
+        "brass",
+        "steel"
+      ],
+      "quirks": [
+        {
+          "text": "Samuel Pepys called its sound barber's music, and Michael Praetorius looked down on it as an instrument for cobblers and tailors.",
+          "ref": 32
+        },
+        {
+          "text": "The Urbino cittern of 1582 has a small shield on its back, and the carving on the shield is a cittern.",
+          "ref": 31
+        },
+        {
+          "text": "The head of an old cittern has a hook carved into the back, so that it can hang on a wall until somebody wants to play.",
+          "ref": 31
+        }
+      ],
+      "hear": [
+        {
+          "work": "Grimstock",
+          "by": "The King's Noyse, cittern Paul O'Dette",
+          "year": 1994,
+          "what": "A 17th-century dance tune with a violin band. The cittern gives the bright, ticking chords.",
+          "ref": 33
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "lute",
+          "mandolin"
+        ]
+      },
+      "scene": [
+        "early",
+        "folk",
+        "chamber"
+      ],
+      "look": "A flat pear or teardrop with a long neck, about 95 cm in all. Body 45 cm long and 30 cm wide. From the side it is a wedge: 6.4 cm deep at the neck and only 2.4 cm at the bottom. The top is pale pine with one round carved rose and a thin dark double line along the edge. The back is slightly curved, in brown sycamore, sometimes in dark and light stripes. Where the sides meet the neck, they end in two small carved scrolls that stick out like shoulders. The neck is set to one side: half of it is cut away behind the bass strings. It has 18 thin brass frets. The head curves back a little, with pegs put in from the front, and ends in a small carved scroll, animal or human face. Thin wire strings in pairs cross a small loose bridge and hook on a wooden comb at the bottom edge.",
+      "refs": [
+        4,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": "mandolin",
+      "name": "Mandolin",
+      "also": {
+        "de": "Mandoline",
+        "fr": "mandoline",
+        "it": "mandolino"
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.321",
+      "from": 1760,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A small instrument with four pairs of metal strings, tuned like a violin and played with a pick. It went from Naples to the concert halls of Europe, and then to bluegrass.",
+      "how": "A pick strikes two strings at once. The small body gives a short, bright note, so players repeat the stroke very fast to hold a long tone. This is called tremolo. The two strings of a pair are never in perfect tune with each other, and that adds a shimmer. The bridge is loose and presses on the top.",
+      "range": {
+        "low": "G3",
+        "high": "F#6",
+        "note": "A Naples mandolin of the 1760s with 14 frets. Modern ones have more frets and go higher.",
+        "ref": 35
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "G3",
+        "D4",
+        "A4",
+        "E5"
+      ],
+      "sizes": [
+        {
+          "name": "Total length (Naples, 1760s)",
+          "value": 59,
+          "unit": "cm",
+          "ref": 35
+        },
+        {
+          "name": "Body length",
+          "value": 26.5,
+          "unit": "cm",
+          "ref": 35
+        },
+        {
+          "name": "Body width",
+          "value": 17.5,
+          "unit": "cm",
+          "ref": 35
+        },
+        {
+          "name": "Body length (Naples, 1772)",
+          "value": 28,
+          "unit": "cm",
+          "ref": 36
+        },
+        {
+          "name": "String length (1772)",
+          "value": 32.5,
+          "unit": "cm",
+          "ref": 36
+        }
+      ],
+      "materials": [
+        "pine or spruce",
+        "sycamore or maple",
+        "tortoiseshell",
+        "mother-of-pearl",
+        "steel and brass strings"
+      ],
+      "quirks": [
+        {
+          "text": "Gibson once built a mandolin as tall as a person. The Style J mandobass of 1913 is 163 cm long.",
+          "ref": 37
+        },
+        {
+          "text": "The most wanted mandolins carry the signature of an engineer. Lloyd Loar signed about 250 Gibson F-5 mandolins from 1922 to 1924, and 237 of them are accounted for today.",
+          "ref": 38
+        },
+        {
+          "text": "Bill Monroe, the father of bluegrass, found his famous 1923 Gibson mandolin in a barber shop in Florida. He paid 150 dollars.",
+          "ref": 38
+        }
+      ],
+      "hear": [
+        {
+          "work": "Don Giovanni: Deh vieni alla finestra",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1787,
+          "what": "Don Giovanni sings under a window at night, and a mandolin dances around his voice.",
+          "ref": 39
+        },
+        {
+          "work": "Sonatina, WoO 43a",
+          "by": "Ludwig van Beethoven",
+          "year": 1796,
+          "what": "One of four small pieces that Beethoven wrote for the mandolin. He liked to play the instrument himself.",
+          "ref": 39
+        }
+      ],
+      "links": {
+        "earlier": [
+          "lute"
+        ],
+        "relatives": [
+          "violin",
+          "cittern",
+          "balalaika"
+        ]
+      },
+      "scene": [
+        "folk",
+        "chamber",
+        "opera",
+        "solo"
+      ],
+      "look": "The Naples form is a half pear, 59 cm long in total. The body is only about 27 cm long and 17.5 cm wide, with a deep, round back of 21 to 23 narrow ribs in maple with thin dark or white lines between them. The top is pale pine. It is not flat: near the bridge it bends back at a clear angle. The sound hole is round or oval, with a ring of pearl and tortoiseshell. A dark plate of tortoiseshell sits between the hole and the bridge. The bridge is a thin, loose bar. Eight wire strings in four pairs run over it and hook on pins at the bottom edge. The neck is short, with metal or ivory frets, and the flat head has eight tuners. The American form, the Gibson F-5 of 1922, has an arched top and back like a violin, with f-holes, a carved scroll at the upper left and two points on the right side.",
+      "refs": [
+        4,
+        5,
+        35,
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    {
+      "id": "harp",
+      "name": "Harp",
+      "also": {
+        "de": "Harfe",
+        "fr": "harpe",
+        "it": "arpa",
+        "other": [
+          "pedal harp",
+          "concert harp"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "322.222",
+      "from": 1720,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The tall, often golden shape at the edge of the orchestra. It has 47 strings, and seven pedals that change the notes of the strings while the player goes on.",
+      "how": "The fingers pluck strings that pull straight up from a thin wooden soundboard. Each of seven pedals works on one note name, in all octaves at once. A rod inside the column turns small disks with two pins at the top of the strings. One step of the pedal shortens its strings, and the note rises by a half step. A second step does it again.",
+      "range": {
+        "low": "Cb1",
+        "high": "G#7",
+        "note": "The lowest C and the highest G have no pedal. Players tune them by hand to fit the piece.",
+        "ref": 42
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height, about",
+          "value": 180,
+          "unit": "cm",
+          "ref": 5
+        },
+        {
+          "name": "Depth",
+          "value": 99,
+          "unit": "cm",
+          "ref": 155
+        },
+        {
+          "name": "Width of the soundboard at the bass end",
+          "value": 55,
+          "unit": "cm",
+          "ref": 5
+        },
+        {
+          "name": "Weight, about",
+          "value": 36,
+          "unit": "kg",
+          "ref": 5
+        },
+        {
+          "name": "Height (Erard, 1895)",
+          "value": 176.3,
+          "unit": "cm",
+          "ref": 40
+        },
+        {
+          "name": "Longest string (Erard, 1895)",
+          "value": 155.7,
+          "unit": "cm",
+          "ref": 40
+        },
+        {
+          "name": "Shortest string (Erard, 1895)",
+          "value": 6.5,
+          "unit": "cm",
+          "ref": 40
+        }
+      ],
+      "materials": [
+        "maple",
+        "spruce or pine",
+        "brass",
+        "steel",
+        "gut and nylon strings"
+      ],
+      "quirks": [
+        {
+          "text": "The strings pull with a force of almost one ton, on an instrument that weighs about 36 kg.",
+          "ref": 5
+        },
+        {
+          "text": "Harpists do not play with their little fingers. They are too short to reach the strings.",
+          "ref": 41
+        },
+        {
+          "text": "A harp has no piano keys to show the way, so every C string is red and every F string is black.",
+          "ref": 41
+        },
+        {
+          "text": "The neck hides a machine with more than 1,400 parts, and all of them follow seven pedals.",
+          "ref": 42
+        }
+      ],
+      "hear": [
+        {
+          "work": "Danse macabre",
+          "by": "Camille Saint-Saëns",
+          "year": 1874,
+          "what": "The harp is the clock at the start. Over soft strings it plays the same note twelve times, for midnight.",
+          "ref": 43
+        },
+        {
+          "work": "She's Leaving Home",
+          "by": "The Beatles",
+          "year": 1967,
+          "what": "A pop song where a harp leads. It is on the album Sgt. Pepper's Lonely Hearts Club Band.",
+          "ref": 42
+        }
+      ],
+      "links": {
+        "earlier": [
+          "triple-harp",
+          "gothic-harp"
+        ],
+        "relatives": []
+      },
+      "scene": [
+        "orchestra",
+        "opera",
+        "chamber",
+        "solo",
+        "folk"
+      ],
+      "look": "A tall triangle, about 180 cm high and 99 cm deep. On the side away from the player stands a straight, round column, often carved and gilded, with a crown on top and a wider foot. The neck runs from the top of the column in a long S curve to the player. Brass plates cover both sides of the neck. Under them sits a row of small brass disks with two pins each, two disks for each string. The third side is the soundbox. It leans on the shoulder of the player, is narrow at the top and 55 cm wide at the bottom, and is rounded at the back. Its front is a pale spruce board with a strip down the middle where 47 strings end. The strings go from about 150 cm to 7 cm. Red strings are C, black ones are F, and most others are white. The foot has seven brass pedals: three on the left and four on the right.",
+      "refs": [
+        4,
+        5,
+        40,
+        41,
+        42,
+        43,
+        44,
+        155
+      ]
+    },
+    {
+      "id": "gothic-harp",
+      "name": "Gothic harp",
+      "also": {
+        "de": "gotische Harfe",
+        "other": [
+          "bray harp"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "322.211",
+      "from": 1400,
+      "about": true,
+      "to": 1700,
+      "back": null,
+      "what": "The slim, tall-headed harp in the hands of painted angels. Small wooden pins make its gut strings buzz on purpose.",
+      "how": "A plucked gut string shakes a narrow soundbox made of hard maple, which alone gives a small sound. So each string has a bray pin, a small wooden hook that just touches it near the soundbox. The string rattles against the hook, and the buzz carries much farther. If the player turns the hook away, the harp sounds clear and soft.",
+      "range": {
+        "low": "F2",
+        "high": "C6",
+        "note": "A modern harp after paintings by Hans Memling, with 26 strings. Others go from G2 to D6.",
+        "ref": 45
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Height (Wartburg harp)",
+          "value": 104,
+          "unit": "cm",
+          "ref": 46
+        },
+        {
+          "name": "Height (Nuremberg harp, age in doubt)",
+          "value": 102,
+          "unit": "cm",
+          "ref": 47
+        },
+        {
+          "name": "Height (Memling model)",
+          "value": 137,
+          "unit": "cm",
+          "ref": 45
+        },
+        {
+          "name": "Weight (Memling model)",
+          "value": 1.9,
+          "unit": "kg",
+          "ref": 45
+        }
+      ],
+      "materials": [
+        "maple",
+        "gut",
+        "wooden pins"
+      ],
+      "quirks": [
+        {
+          "text": "The buzz was the point. The bray pins make every string sound a bit like a sitar, but many players of modern copies turn the pins away to get a sweet tone.",
+          "ref": 46
+        },
+        {
+          "text": "Hieronymus Bosch painted the bray pins of a harp in close detail around 1505, in the part of The Garden of Earthly Delights that shows Hell.",
+          "ref": 48
+        },
+        {
+          "text": "The Wartburg harp is said to have belonged to the poet, singer and knight Oswald von Wolkenstein, who died in 1445.",
+          "ref": 46
+        },
+        {
+          "text": "A tall one after paintings by Memling stands 137 cm high and weighs just 1.9 kg.",
+          "ref": 45
+        }
+      ],
+      "hear": [
+        {
+          "work": "O snode werlt",
+          "by": "Oswald von Wolkenstein, played by Sequentia",
+          "year": 1993,
+          "what": "Benjamin Bagby plays the harp under a song by the man who may have owned the Wartburg harp.",
+          "ref": 48
+        },
+        {
+          "work": "Giove",
+          "by": "Ferrara Ensemble, harp Debra Gomez",
+          "year": 1989,
+          "what": "A dance from 15th-century Italy. Listen for the nasal buzz at the start of each note.",
+          "ref": 48
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "harp",
+          "triple-harp"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "solo"
+      ],
+      "look": "A tall, narrow triangle of one warm brown wood, about 104 cm high, light enough to hold on the lap. The soundbox is a slim, long wedge that leans toward the player, with small round holes in its front. The pillar on the far side is thin and curves out only a little. The neck on top dips in a soft S curve and then sweeps up to a sharp point, like a horn, where it meets the pillar. A second small point faces the player. About 26 thin gut strings run straight down in one row, close together. Each one enters the soundbox at a small bent peg, the bray pin. Metal or wood tuning pins stand in a line along the neck. The Wartburg harp has fine geometric inlay on its maple frame.",
+      "refs": [
+        4,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "id": "triple-harp",
+      "name": "Triple harp",
+      "also": {
+        "de": "Tripelharfe",
+        "it": "arpa doppia",
+        "other": [
+          "arpa a tre registri",
+          "Welsh triple harp"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "322.212.3",
+      "from": 1580,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A large harp with three rows of strings and no pedals. The middle row holds the sharps and flats, like the black keys of a piano. It became the national harp of Wales.",
+      "how": "The two outer rows play the same scale, one row for each hand. To play a sharp or a flat, a finger reaches between two outer strings and plucks the middle row. The two outer rows can also play one note twice in turn, so a note can repeat fast while the first one still rings.",
+      "range": {
+        "low": "G1",
+        "high": "D6",
+        "note": "The widest range that music for the Italian harp asks for. The Welsh harp has about five octaves.",
+        "ref": 49
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height of the pillar (Evans, 1736)",
+          "value": 190,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Largest width of the body (Evans, 1736)",
+          "value": 51,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Depth (Evans, 1736)",
+          "value": 65,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Height (Barberini harp, Rome)",
+          "value": 193,
+          "unit": "cm",
+          "ref": 49
+        },
+        {
+          "name": "Length of the soundbox (Barberini harp)",
+          "value": 134,
+          "unit": "cm",
+          "ref": 49
+        }
+      ],
+      "materials": [
+        "sycamore",
+        "maple",
+        "pine or spruce",
+        "gut",
+        "brass wire"
+      ],
+      "quirks": [
+        {
+          "text": "The Barberini harp in Rome has a column of gold carving. Its three men and two boys in lion skins may be portraits: the nephews and grandnephews of Pope Urban VIII.",
+          "ref": 52
+        },
+        {
+          "text": "The harp left its home in Italy, crossed to London in 1629 for King Charles I, and ended as a national symbol of Wales.",
+          "ref": 49
+        },
+        {
+          "text": "A London harp of 1736 has 88 strings, as many as a modern piano has keys: 34 on the right, 29 in the middle and 25 on the left.",
+          "ref": 51
+        }
+      ],
+      "hear": [
+        {
+          "work": "L'Orfeo: Possente spirto",
+          "by": "Claudio Monteverdi",
+          "year": 1607,
+          "what": "Orpheus begs to enter the underworld. The harp answers him with a long written-out solo of runs and echoes.",
+          "ref": 49
+        },
+        {
+          "work": "Harp Concerto in B flat",
+          "by": "George Frideric Handel, played by Andrew Lawrence-King",
+          "year": 1988,
+          "what": "A recording on a Baroque harp. The first movement sparkles over soft strings.",
+          "ref": 50
+        }
+      ],
+      "links": {
+        "earlier": [
+          "gothic-harp"
+        ],
+        "relatives": [
+          "harp"
+        ]
+      },
+      "scene": [
+        "early",
+        "opera",
+        "folk",
+        "solo"
+      ],
+      "look": "A very tall, thin harp, about 190 cm high, taller than the player. The straight pillar is slim, and the neck swoops from low beside the player up to a high head at the top of the pillar. The soundbox is long and rounded at the back, built from nine to eleven narrow ribs like a half barrel, with a pale pine front. Six small round holes sit in the front. Three rows of strings stand close together, so the side view is a dense curtain: 34 strings in the right row, 29 in the middle, 25 in the left. The tuning pins stand in rows on one side of the neck. There are no pedals and no metal mechanism. On the London harp of 1736, the pillar is black with gold Chinese scenes, the front has gold shells and flowers, and the neck has a carved mask and a human head. The Barberini harp has a thick gold column of carved figures.",
+      "refs": [
+        4,
+        44,
+        49,
+        50,
+        51,
+        52
+      ]
+    },
+    {
+      "id": "kithara",
+      "name": "Kithara",
+      "also": {
+        "de": "Kithara",
+        "fr": "cithare",
+        "other": [
+          "cithara"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.22",
+      "from": -600,
+      "about": true,
+      "to": 200,
+      "back": 1978,
+      "what": "The big concert lyre of ancient Greece, the instrument of the god Apollo and of the star singers at public contests. The word guitar comes from its name.",
+      "how": "A pick in the right hand sweeps over the strings, usually seven. The fingers of the left hand touch the strings that should not sound and mute them. The strings are all about the same length, so thickness and pull set the pitch. A bridge carries the motion to a deep, hollow wooden box.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Height, average from vase paintings",
+          "value": 67,
+          "unit": "cm",
+          "ref": 53
+        },
+        {
+          "name": "Largest width, average from vase paintings",
+          "value": 42,
+          "unit": "cm",
+          "ref": 53
+        }
+      ],
+      "materials": [
+        "wood",
+        "gut",
+        "bronze",
+        "ox hide"
+      ],
+      "quirks": [
+        {
+          "text": "By the time of the emperor Nero, Roman kitharas were so heavy that the player hung them from a strap over the shoulder to stand up with one.",
+          "ref": 54
+        },
+        {
+          "text": "No large Roman kithara survives. To build a new one with 14 strings, a modern maker copied giant marble statues of Apollo in Rome, Tripoli and Gortyna.",
+          "ref": 54
+        },
+        {
+          "text": "Aristotle said that this instrument was not for schools. It was there for pleasure only, so boys learned music on the simple lyre.",
+          "ref": 55
+        }
+      ],
+      "hear": [
+        {
+          "work": "Second Delphic Hymn",
+          "by": "Limenios",
+          "year": -128,
+          "what": "A hymn to Apollo, cut into the marble of a treasury at Delphi. The Ensemble Kerylos plays it with a Roman kithara.",
+          "ref": 54
+        },
+        {
+          "work": "Instrumental solo for kithara",
+          "by": "Benoit Tesse, Ensemble Kerylos",
+          "year": 2014,
+          "what": "A short ancient tune, known from medieval manuscripts, on a kithara alone.",
+          "ref": 54
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "harp"
+        ]
+      },
+      "scene": [
+        "solo"
+      ],
+      "look": "A large, upright lyre, about 67 cm high and 42 cm wide at its widest, held upright against the left side of the body. The soundbox is a deep, flat-bottomed box of wood in the lower third. Its straight sides spread as they rise. Two thick, curved arms grow out of the top corners. Two straight upright posts stand above them, about as tall as the box. Between arms and posts there is a delicate pattern of curls and spirals. A round crossbar runs between the posts, with a bronze knob or disk at each end. Seven strings run straight down from the crossbar, side by side, over a wide bridge on the front of the box to a holder at the bottom. On the crossbar each string is wound around a small roll of ox hide or wood. A sling around the left wrist holds the weight. The pick is large and stiff, in the right hand.",
+      "refs": [
+        4,
+        10,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "psaltery",
+      "name": "Psaltery",
+      "also": {
+        "it": "salterio",
+        "other": [
+          "sawtry"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "314.122",
+      "from": 1100,
+      "about": true,
+      "to": 1500,
+      "back": null,
+      "what": "A flat box with open metal strings, held to the chest or on the lap and plucked. Put a keyboard on it, and you have the first idea of a harpsichord.",
+      "how": "A quill or a finger plucks a wire string. There are no frets and no neck, so each string gives just one note, and often two or more strings share it. The strings run over a thin wooden box with a sound hole, and nothing stops them. All notes blend into a silver cloud.",
+      "range": {
+        "low": "G3",
+        "high": "A5",
+        "note": "A modern copy with 16 notes and two strings for each. Old ones had many sizes.",
+        "ref": 57
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Largest width (modern copy)",
+          "value": 495,
+          "unit": "mm",
+          "ref": 57
+        },
+        {
+          "name": "Height (modern copy)",
+          "value": 337,
+          "unit": "mm",
+          "ref": 57
+        },
+        {
+          "name": "Depth (modern copy)",
+          "value": 70,
+          "unit": "mm",
+          "ref": 57
+        },
+        {
+          "name": "Weight (modern copy)",
+          "value": 2.1,
+          "unit": "kg",
+          "ref": 57
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "brass or bronze strings",
+        "metal pins"
+      ],
+      "quirks": [
+        {
+          "text": "Two medieval writers tell players to use silver strings. Even gold is on the list of choices.",
+          "ref": 58
+        },
+        {
+          "text": "One common shape is called the pig's head, because its two sides curve in to a blunt snout.",
+          "ref": 58
+        },
+        {
+          "text": "In the tales of Chaucer, a student named Nicholas sings Angelus ad virginem and plays along on his psaltery.",
+          "ref": 58
+        }
+      ],
+      "hear": [
+        {
+          "work": "Quant voi la flor nouvele",
+          "by": "Paul Hillier, voice, and Andrew Lawrence-King, harp and psaltery",
+          "year": 1997,
+          "what": "A medieval song with one voice and open plucked strings.",
+          "ref": 58
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "harpsichord",
+          "hammered-dulcimer",
+          "zither"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "solo"
+      ],
+      "look": "A flat, shallow wooden box in the shape of a pig face seen from the front: a long straight edge on top, about 50 cm wide, two sides that curve inward, and a short blunt edge at the bottom. Height about 34 cm, depth 7 cm. The front is a plain, pale spruce board with one or two round roses of carved lace. About 16 pairs of thin metal strings run straight across from side to side. The longest ones are near the wide edge, and they get shorter toward the snout. A thin wooden bridge lies along each curved side. Rows of small metal pins stand along both sides, plain ones on one side and tuning pins on the other. The player holds the box flat against the chest, wide edge up, or on the lap, with a feather quill in each hand. Other psalteries are simple trapezoids, or have the outline of a tiny grand piano.",
+      "refs": [
+        4,
+        57,
+        58,
+        59
+      ]
+    },
+    {
+      "id": "zither",
+      "name": "Zither",
+      "also": {
+        "de": "Zither",
+        "other": [
+          "concert zither",
+          "Konzertzither"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "314.122",
+      "from": 1800,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A flat box of strings that lies on a table: half guitar, half harp. It is the sound of the Alps, of Vienna and of the film The Third Man.",
+      "how": "The left hand presses five strings on a fretted board, and the right thumb plucks the tune there. At the same time the other fingers of the right hand pluck about 30 open strings for chords and bass. The flat wooden box under the strings makes them louder, and the table joins in. All strings ring on until a hand stops them.",
+      "range": {
+        "low": "F1",
+        "high": "D7",
+        "note": "An Alpine zither with 42 strings. Most concert zithers have fewer bass strings. The top is fret 29 of the A4 string.",
+        "ref": 60
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length (concert zither, about 1890)",
+          "value": 72,
+          "unit": "cm",
+          "ref": 61
+        },
+        {
+          "name": "Width (about 1890)",
+          "value": 36.2,
+          "unit": "cm",
+          "ref": 61
+        },
+        {
+          "name": "Height (about 1890)",
+          "value": 3.5,
+          "unit": "cm",
+          "ref": 61
+        },
+        {
+          "name": "Length (Munich, 1867)",
+          "value": 50.5,
+          "unit": "cm",
+          "ref": 62
+        },
+        {
+          "name": "Width (Munich, 1867)",
+          "value": 32.5,
+          "unit": "cm",
+          "ref": 62
+        }
+      ],
+      "materials": [
+        "pine or spruce",
+        "rosewood",
+        "brass",
+        "steel strings",
+        "mother-of-pearl"
+      ],
+      "quirks": [
+        {
+          "text": "The best place to play the Third Man music was a kitchen table. Anton Karas composed it on the oak table of the director, Carol Reed, and the wood gave the best sound.",
+          "ref": 63
+        },
+        {
+          "text": "In the opening scene of The Third Man you see the strings of a zither move, but they do not move with the music that you hear.",
+          "ref": 63
+        },
+        {
+          "text": "Its open strings do not go up like a scale. They follow the circle of fifths, so notes that sound good together lie close together.",
+          "ref": 63
+        },
+        {
+          "text": "The gravestone of Anton Karas in Vienna has the shape of a zither. The first notes of his famous tune are on it in gold.",
+          "ref": 63
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Third Man, film score",
+          "by": "Anton Karas",
+          "year": 1949,
+          "what": "A whole film with only one instrument in the score. The Harry Lime theme bounces over plucked bass notes.",
+          "ref": 63
+        }
+      ],
+      "links": {
+        "earlier": [
+          "psaltery"
+        ],
+        "relatives": [
+          "hammered-dulcimer",
+          "cimbalom",
+          "classical-guitar"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "orchestra",
+        "studio"
+      ],
+      "look": "A flat, shallow box that lies on a table on three small ball feet. It is about 50 to 72 cm long, 32 to 36 cm wide and 3.5 cm thick. The long side next to the player is straight. The far side bulges out in one round curve, so the outline is like half a pear. The wood is glossy black or dark rosewood, often with brass and pearl inlay. Along the straight side runs a narrow fingerboard with 29 metal frets and five strings close together. Five geared tuners sit at its end. Beside it, about 27 to 33 open strings run in one flat plane across the box, with a round or oval sound hole under them. Their tuning pins stand in slanted rows at one end. The bass strings are thick and wrapped in fine wire. Some strings are colored red as a guide for the eye.",
+      "refs": [
+        4,
+        60,
+        61,
+        62,
+        63,
+        64
+      ]
+    },
+    {
+      "id": "balalaika",
+      "name": "Balalaika",
+      "also": {
+        "other": [
+          "balabaika"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.321",
+      "from": 1688,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The Russian folk instrument with a triangle for a body and three strings. In the 1880s it grew into a full family, from a tiny piccolo to a bass that stands on the floor.",
+      "how": "The first finger strums all three strings down and up, very fast. The notes die away quickly, so players keep the finger moving to hold a tone. The top is a flat triangle of spruce, and the back is made of a few flat sections of maple or beech.",
+      "range": {
+        "low": "E4",
+        "high": "A6",
+        "note": "The prima balalaika with 24 frets. The contrabass starts at E1.",
+        "ref": 65
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "E4",
+        "E4",
+        "A4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 70,
+          "unit": "cm",
+          "ref": 66
+        },
+        {
+          "name": "Body width",
+          "value": 41.5,
+          "unit": "cm",
+          "ref": 66
+        },
+        {
+          "name": "Body depth",
+          "value": 13,
+          "unit": "cm",
+          "ref": 66
+        },
+        {
+          "name": "String length of a prima, about",
+          "value": 435,
+          "unit": "mm",
+          "ref": 67
+        },
+        {
+          "name": "Total length of a contrabass, up to",
+          "value": 170,
+          "unit": "cm",
+          "ref": 65
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "beech",
+        "steel or nylon strings"
+      ],
+      "quirks": [
+        {
+          "text": "The first paper that names it is a police report. In 1688 guards at the Moscow Kremlin stopped two men who were drunk and played the balalaika.",
+          "ref": 68
+        },
+        {
+          "text": "Two of its three strings are tuned to the very same note.",
+          "ref": 68
+        },
+        {
+          "text": "The contrabass is so large that it rests on the floor on a pin in one corner, and its player plucks it with a piece of leather.",
+          "ref": 68
+        },
+        {
+          "text": "The Norwegian band Katzenjammer painted cat faces on its two contrabass balalaikas and named them. They are called Borge and Akero.",
+          "ref": 68
+        }
+      ],
+      "hear": [
+        {
+          "work": "Doctor Zhivago, film score",
+          "by": "Maurice Jarre",
+          "year": 1965,
+          "what": "Balalaikas have a large part in the music of this film, and one of them has a part in the story too.",
+          "ref": 68
+        },
+        {
+          "work": "Fat Man",
+          "by": "Jethro Tull",
+          "year": 1969,
+          "what": "Ian Anderson plays the balalaika on this song from the album Stand Up.",
+          "ref": 68
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "mandolin",
+          "lute"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo"
+      ],
+      "look": "A flat triangle with a long thin neck out of its top corner. The prima is about 70 cm long, and the body is about 41 cm wide at the base and 13 cm deep. The front is pale spruce with a dark plate that protects it from the strumming finger, and one small sound hole high up, often a star or a round hole. The back is not flat: five to seven long, flat wooden sections meet at angles, like a faceted boat. The neck is narrow, with metal frets, and ends in a small spade-shaped head with three tuners. Three thin strings run over a small loose bridge near the base and are fixed at the bottom edge. The contrabass has the same shape at up to 170 cm, with a metal or wooden pin at one corner.",
+      "refs": [
+        4,
+        65,
+        66,
+        67,
+        68,
+        93
+      ]
+    },
+    {
+      "id": "banjo",
+      "name": "Banjo",
+      "also": {
+        "de": "Banjo",
+        "fr": "banjo",
+        "it": "banjo",
+        "other": [
+          "five-string banjo",
+          "banza"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.312",
+      "from": 1678,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A drum with a neck. Enslaved Africans in the Caribbean and North America made the first ones from gourds and skin. The five-string banjo now drives bluegrass and old-time music.",
+      "how": "The bridge stands on a tight skin, like the skin of a drum. A skin is very light and moves easily, so it takes the energy out of the string at once. That makes a loud, sharp note that dies away fast. Players fill the gaps with quick rolling patterns. The short fifth string starts at the fifth fret and rings as a high drone.",
+      "range": {
+        "low": "D3",
+        "high": "C6",
+        "note": "Open G tuning and a neck with 22 frets. Some players tune the lowest string down to C3.",
+        "ref": 69
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "G4",
+        "D3",
+        "G3",
+        "B3",
+        "D4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length (Boucher, about 1845)",
+          "value": 87.6,
+          "unit": "cm",
+          "ref": 70
+        },
+        {
+          "name": "Diameter of the skin (Boucher)",
+          "value": 27.9,
+          "unit": "cm",
+          "ref": 70
+        },
+        {
+          "name": "Depth (Boucher)",
+          "value": 8.3,
+          "unit": "cm",
+          "ref": 70
+        },
+        {
+          "name": "Total length (unknown maker, about 1840)",
+          "value": 104,
+          "unit": "cm",
+          "ref": 71
+        },
+        {
+          "name": "String length (modern, 26.25 inches)",
+          "value": 667,
+          "unit": "mm",
+          "ref": 69
+        }
+      ],
+      "materials": [
+        "maple",
+        "mahogany",
+        "calfskin or plastic skin",
+        "brass",
+        "steel strings"
+      ],
+      "quirks": [
+        {
+          "text": "Its first known mention is in a law. In 1678 the council of Martinique put limits on the gatherings of enslaved people who danced to a drum and a banza.",
+          "ref": 69
+        },
+        {
+          "text": "Many players tap tiny spikes made for model railroads into the neck. They hook the short string under a spike to raise its note.",
+          "ref": 69
+        },
+        {
+          "text": "In the 1880s the banjo was such a craze in Britain that the magazine Punch made up a Latin verb for it: banjo, banjas, banjat.",
+          "ref": 71
+        }
+      ],
+      "hear": [
+        {
+          "work": "Foggy Mountain Breakdown",
+          "by": "Lester Flatt and Earl Scruggs",
+          "year": 1949,
+          "what": "Three fingers and a storm of notes. The film Bonnie and Clyde made this banjo tune a hit almost twenty years later, in 1968.",
+          "ref": 92
+        },
+        {
+          "work": "Randy Lynn Rag",
+          "by": "Earl Scruggs",
+          "year": 1955,
+          "what": "A fast banjo solo that Scruggs wrote in honor of his son Randy Lynn, who was born in 1953.",
+          "ref": 158
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "ukulele",
+          "lute",
+          "steel-string-guitar"
+        ]
+      },
+      "scene": [
+        "folk",
+        "jazz",
+        "band",
+        "solo"
+      ],
+      "look": "A round drum on a long thin neck, about 88 to 104 cm long in total. The drum is a ring of wood about 28 cm wide and 8 cm deep, with a white skin stretched over the front. A metal hoop presses the skin down, and a ring of metal hooks and nuts around the rim pulls the hoop tight. Many modern banjos have a wooden bowl on the back, wider than the rim. The bridge is a small, thin piece of wood that stands free on the skin. Strings run from a tailpiece at the edge, over the bridge, to the neck. The neck is slim, with metal frets, or none on early ones. The key detail is the fifth tuning peg: it sticks out of the side of the neck, at the fifth fret, for the short string. The other four pegs are on the small flat head. The earliest banjos had half a gourd in place of the wooden ring.",
+      "refs": [
+        4,
+        5,
+        69,
+        70,
+        71,
+        72,
+        73,
+        92,
+        158
+      ]
+    },
+    {
+      "id": "ukulele",
+      "name": "Ukulele",
+      "also": {
+        "de": "Ukulele",
+        "fr": "ukulélé",
+        "it": "ukulele",
+        "other": [
+          "uke"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.322",
+      "from": 1879,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The small four-string guitar of Hawaii. It grew out of little guitars that workers from Madeira brought to Honolulu in 1879.",
+      "how": "The fingers strum or pluck four soft strings. The bridge is glued to a thin top, and the little box makes the sound bright and short. On most ukuleles the string nearest the face of the player is not the lowest one. It sounds higher than its neighbor, and this gives chords their light, close sound.",
+      "range": {
+        "low": "C4",
+        "high": "C#6",
+        "note": "A soprano with 16 frets, from the open C string to the last fret of the A string.",
+        "ref": 74
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "G4",
+        "C4",
+        "E4",
+        "A4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length (Hawaii, about 1880)",
+          "value": 52.1,
+          "unit": "cm",
+          "ref": 75
+        },
+        {
+          "name": "Body width (Hawaii, about 1880)",
+          "value": 14,
+          "unit": "cm",
+          "ref": 75
+        },
+        {
+          "name": "Body depth (Hawaii, about 1880)",
+          "value": 4.5,
+          "unit": "cm",
+          "ref": 75
+        },
+        {
+          "name": "String length (Kamaka soprano, 13 9/16 inches)",
+          "value": 344,
+          "unit": "mm",
+          "ref": 74
+        }
+      ],
+      "materials": [
+        "koa wood",
+        "mahogany",
+        "rosewood",
+        "nylon or gut strings"
+      ],
+      "quirks": [
+        {
+          "text": "In Hawaiian, the word means something like jumping flea. It may describe the fast fingers of the player.",
+          "ref": 76
+        },
+        {
+          "text": "Sam Kamaka made an oval ukulele, and his friends said that it looked like a pineapple. An artist painted one as the fruit, and in 1928 Kamaka got a patent for the shape.",
+          "ref": 77
+        },
+        {
+          "text": "A son of Sam Kamaka carried a ukulele on his back through the Korean War. It still has burn marks from hot bullet cases.",
+          "ref": 77
+        },
+        {
+          "text": "George Formby, the British comic with the ukulele banjo, used fishing line for strings.",
+          "ref": 78
+        }
+      ],
+      "hear": [
+        {
+          "work": "Over the Rainbow and What a Wonderful World",
+          "by": "Israel Kamakawiwoʻole",
+          "year": 1993,
+          "what": "Two old songs in one, with a gentle ukulele strum in a reggae rhythm. It helped to make the instrument popular again.",
+          "ref": 76
+        },
+        {
+          "work": "Tiptoe Through the Tulips",
+          "by": "Tiny Tim",
+          "year": 1968,
+          "what": "The hit record of a singer who became famous with his ukulele.",
+          "ref": 76
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "classical-guitar",
+          "steel-string-guitar",
+          "banjo"
+        ]
+      },
+      "scene": [
+        "folk",
+        "jazz",
+        "rock",
+        "solo"
+      ],
+      "look": "A toy-sized guitar, about 52 cm long. The body is a small figure eight, 14 cm wide and only 4.5 cm deep on an early one, a little larger today, with a soft waist and a flat back. The wood is golden or red-brown Hawaiian koa with wavy stripes that shine, and the top is the same wood as the back. A round sound hole sits in the middle. The bridge is a small dark bar with four slots for the knots of the strings. The neck is short and slim. It joins the body at the 12th fret, and the fingerboard has about 16 metal frets and a few pearl dots. The head is small and flat, with four tuning pegs that stick straight out of the back. The four strings are thick, soft and clear or black. The pineapple form has no waist: its body is one plain oval.",
+      "refs": [
+        4,
+        5,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ]
+    },
+    {
+      "id": "steel-string-guitar",
+      "name": "Steel-string guitar",
+      "also": {
+        "other": [
+          "folk guitar",
+          "acoustic guitar",
+          "dreadnought"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.322",
+      "from": 1890,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The acoustic guitar of folk, country and songwriters. Steel strings and a strong X-shaped frame under the top make it louder and brighter than a classical guitar.",
+      "how": "The string shakes the bridge, and the bridge shakes the thin spruce top. The top moves enough air for us to hear. Steel strings pull much harder than nylon ones, so the top needs heavy wooden bars inside, laid out for strength. The air in the box also swings in and out of the sound hole and lifts the low notes.",
+      "range": {
+        "low": "E2",
+        "high": "C6",
+        "note": "Low E string to the 20th fret of the high E string.",
+        "ref": 80
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length (Martin, 1961)",
+          "value": 97.2,
+          "unit": "cm",
+          "ref": 81
+        },
+        {
+          "name": "Body length (D-28 dreadnought)",
+          "value": 508,
+          "unit": "mm",
+          "ref": 82
+        },
+        {
+          "name": "Largest body width (D-28)",
+          "value": 396.9,
+          "unit": "mm",
+          "ref": 82
+        },
+        {
+          "name": "Body depth (D-28)",
+          "value": 123.8,
+          "unit": "mm",
+          "ref": 82
+        },
+        {
+          "name": "String length (OM and D-28, 25.4 inches)",
+          "value": 645,
+          "unit": "mm",
+          "ref": 82
+        }
+      ],
+      "materials": [
+        "spruce",
+        "rosewood",
+        "mahogany",
+        "ebony",
+        "steel and bronze strings"
+      ],
+      "quirks": [
+        {
+          "text": "Its most popular shape has the name of a warship. The big, deep dreadnought guitar came out when the dreadnought was the most feared ship at sea.",
+          "ref": 83
+        },
+        {
+          "text": "The body does not amplify the sound. All the energy comes from the finger of the player. The body only makes it easier for that energy to become sound.",
+          "ref": 28
+        },
+        {
+          "text": "Hold a card over the sound hole while a low A string rings, and the bass fades. You have stopped the air in the box from swinging.",
+          "ref": 28
+        }
+      ],
+      "hear": [
+        {
+          "work": "Blackbird",
+          "by": "The Beatles",
+          "year": 1968,
+          "what": "Paul McCartney recorded it alone, with an acoustic guitar. The bass line and the tune move along together, an idea that he took from Bach.",
+          "ref": 84
+        }
+      ],
+      "links": {
+        "earlier": [
+          "classical-guitar",
+          "romantic-guitar"
+        ],
+        "relatives": [
+          "resonator-guitar",
+          "electric-guitar"
+        ]
+      },
+      "scene": [
+        "folk",
+        "rock",
+        "studio",
+        "solo"
+      ],
+      "look": "The dreadnought is the common shape. Body 51 cm long, 40 cm wide at the lower half and 12 cm deep, with broad square shoulders and a very shallow waist. The total length is about one meter. The top is pale spruce with a round sound hole, thin rings around it, and a dark teardrop pickguard below the hole. The back and sides are dark brown rosewood or red-brown mahogany, with a white line along the edges. The bridge is a dark wing-shaped bar with six small white pins that hold the string ends. The neck joins the body at the 14th fret. It is slim, with a dark fingerboard, about 20 metal frets and small pearl dots. The head is a flat rectangle, a little wider at the top, with three metal tuners on each side. The two high strings are bare steel, and the other four are wrapped in bronze.",
+      "refs": [
+        4,
+        5,
+        28,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ]
+    },
+    {
+      "id": "resonator-guitar",
+      "name": "Resonator guitar",
+      "also": {
+        "other": [
+          "National",
+          "Dobro",
+          "resophonic guitar"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.322",
+      "from": 1927,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A guitar with thin metal cones inside, like loudspeakers without electricity. It was invented to be heard over horns and drums, and it became a voice of the blues and of bluegrass.",
+      "how": "The strings press on a bridge that stands on one or three cones of thin spun aluminum. The cones are very light and move easily, like the cone of a loudspeaker, so the sound comes out louder than from a wooden top. In the first models the cones face the back, and the sound flows out through openings in the front. The Dobro turned its single cone around to face the listener.",
+      "range": {
+        "low": "E2",
+        "high": "E5",
+        "note": "Standard guitar tuning up to the 12th fret, where the neck of a 12-fret Style 1 meets the body. Many players use open tunings and a slide.",
+        "ref": 87
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "String length (National Style 1 Tricone)",
+          "value": 655,
+          "unit": "mm",
+          "ref": 88
+        },
+        {
+          "name": "Diameter of a single National cone (9.5 inches)",
+          "value": 241,
+          "unit": "mm",
+          "ref": 89
+        },
+        {
+          "name": "Diameter of a Dobro cone (10.5 inches)",
+          "value": 267,
+          "unit": "mm",
+          "ref": 89
+        }
+      ],
+      "materials": [
+        "nickel-plated brass",
+        "steel",
+        "spun aluminum",
+        "mahogany",
+        "ebony"
+      ],
+      "quirks": [
+        {
+          "text": "Dobro joins the words Dopyera and brothers. It is also the Slovak word for good. That was no accident, because the family came from Slovakia.",
+          "ref": 89
+        },
+        {
+          "text": "The first try put a phonograph horn under a guitar on a stand and pointed it at the audience. It sounded bad, so the maker tried cones of paper, glass and tin before he chose aluminum.",
+          "ref": 90
+        },
+        {
+          "text": "The money for the factory came from a party. A Hawaiian trio played the prototype for a rich cousin by marriage of one inventor, and he wrote a check for 12,500 dollars that night.",
+          "ref": 90
+        }
+      ],
+      "hear": [
+        {
+          "work": "Death Letter",
+          "by": "Son House",
+          "year": 1965,
+          "what": "Delta blues with a hard, ringing copper slide on a metal National guitar. The song grew out of his own My Black Mama of 1930.",
+          "ref": 94
+        }
+      ],
+      "links": {
+        "earlier": [
+          "steel-string-guitar"
+        ],
+        "relatives": [
+          "lap-steel",
+          "electric-guitar"
+        ]
+      },
+      "scene": [
+        "folk",
+        "rock",
+        "solo"
+      ],
+      "look": "A guitar that looks like a chrome kitchen appliance from 1930. The Style 1 Tricone has the outline of a normal guitar, but the whole body is a hollow shell of brass with a bright nickel shine. Most of the lower front is a raised, polished cover plate with patterns of small holes. Three cones sit under it in a triangle, joined by a T-shaped metal bridge bar. On each side of the neck, the upper body has an open metal grille. Single-cone models have one round, hubcap-like plate about 27 cm across and two f-shaped slots or round screens above it. A small metal handrest arches over the bridge. The neck is mahogany with an ebony fingerboard, and the slotted head carries a shield badge. Dobro models have a wooden body with the same round metal plate.",
+      "refs": [
+        4,
+        5,
+        87,
+        88,
+        89,
+        90,
+        91,
+        94
+      ]
+    },
+    {
+      "id": "romantic-guitar",
+      "name": "Romantic guitar",
+      "also": {
+        "fr": "guitare romantique",
+        "other": [
+          "early romantic guitar",
+          "19th-century guitar"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.322",
+      "from": 1779,
+      "about": false,
+      "to": 1860,
+      "back": null,
+      "what": "The small, light guitar of the early 1800s. It was the first guitar with six single strings, and players such as Fernando Sor made it a concert instrument.",
+      "how": "A fingertip plucks a gut string, and the bridge passes the shaking on to a thin spruce top. The strings are shorter than today and are pulled less hard. The body is small and light, so notes start fast and clear. The strings lie low over the metal frets, which makes quick runs easy.",
+      "range": {
+        "low": "E2",
+        "high": "Bb5",
+        "note": "Low E string to the 18th fret of the high E string.",
+        "ref": 96
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 920,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Body length",
+          "value": 440,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Width of the upper body",
+          "value": 227,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Width of the waist",
+          "value": 164,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Largest body width",
+          "value": 297,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Body depth, up to",
+          "value": 80,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "String length",
+          "value": 632,
+          "unit": "mm",
+          "ref": 96
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "rosewood",
+        "ebony",
+        "ivory",
+        "gut"
+      ],
+      "quirks": [
+        {
+          "text": "A guitar in a Paris museum has two autographs: Paganini and Berlioz. A violin maker lent it to the star violinist Paganini in 1838 and later gave it to the composer Berlioz, who gave it to the museum in 1866.",
+          "ref": 96
+        },
+        {
+          "text": "Fernando Sor got tired of players who only wanted easy music. He named six pieces My Annoyances and dedicated them to \"whoever wants them\". Six easy ones went to \"the person with the least patience\".",
+          "ref": 100
+        },
+        {
+          "text": "Sor and Dionisio Aguado shared a home in Paris for a while. Sor wrote a duet called The Two Friends, and one part says \"Sor\" and the other says \"Aguado\".",
+          "ref": 102
+        },
+        {
+          "text": "German violin makers tried three times to stop cabinet makers from building guitars. The cabinet makers won. But C. F. Martin, from one of their families, had enough of such rules. In 1833 he moved to New York and started the Martin guitar company.",
+          "ref": 103
+        }
+      ],
+      "hear": [
+        {
+          "work": "Introduction and Variations on a Theme by Mozart, Op. 9",
+          "by": "Fernando Sor",
+          "year": 1821,
+          "what": "A tune from The Magic Flute with five variations that ask for great skill. Sor played it himself in concert.",
+          "ref": 101
+        }
+      ],
+      "links": {
+        "earlier": [
+          "baroque-guitar"
+        ],
+        "relatives": []
+      },
+      "scene": [
+        "solo",
+        "chamber"
+      ],
+      "look": "Clearly smaller than a modern guitar: 92 cm long, with a slim body of 44 cm. The figure eight is strongly curved, with a narrow waist of only 16 cm between an upper part of 23 cm and a lower part of 30 cm. The body is 8 cm deep. The top is pale spruce, with thin ebony and ivory lines along the edge and around the round, open sound hole. The back and sides are dark rosewood. The neck is black ebony and meets the body at the 12th fret. The black bridge is low and thin, often with curled ends like a mustache, and small pegs hold the strings in it. The head is slim, with six ebony pegs from the back. Later ones have metal tuning machines.",
+      "refs": [
+        4,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        156
+      ]
+    },
+    {
+      "id": "archlute",
+      "name": "Archlute",
+      "also": {
+        "de": "Erzlaute",
+        "fr": "archiluth",
+        "it": "arciliuto",
+        "other": [
+          "archilaúd",
+          "liuto attiorbato"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.321",
+      "from": 1594,
+      "about": true,
+      "to": 1800,
+      "back": null,
+      "what": "A lute with a second pegbox for long bass strings. It keeps the high strings of the lute, so one player can have the tune and a deep bass.",
+      "how": "The six pairs of strings over the fingerboard are tuned like a lute. Eight long strings run past it to a second pegbox. The thumb plucks them open, one string for each bass note. The body is smaller than the one of a theorbo and the strings are shorter. So the top string can stand at full lute pitch without breaking.",
+      "range": {
+        "low": "F1",
+        "high": "Eb5",
+        "note": "An archlute in G with 14 courses. The highest note is at the eighth fret of the top string.",
+        "ref": 107
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length (Harz, 1665)",
+          "value": 167,
+          "unit": "cm",
+          "ref": 104
+        },
+        {
+          "name": "Length of the fingered strings (after Harz)",
+          "value": 67,
+          "unit": "cm",
+          "ref": 9
+        },
+        {
+          "name": "Length of the long bass strings (after Harz)",
+          "value": 144,
+          "unit": "cm",
+          "ref": 9
+        },
+        {
+          "name": "Body length (about 1650)",
+          "value": 59,
+          "unit": "cm",
+          "ref": 108
+        },
+        {
+          "name": "Body width (about 1650)",
+          "value": 39.5,
+          "unit": "cm",
+          "ref": 108
+        }
+      ],
+      "materials": [
+        "spruce or pine",
+        "yew",
+        "ebony",
+        "ivory",
+        "gut"
+      ],
+      "quirks": [
+        {
+          "text": "We may owe the tuning fork to the archlute. The trumpeter John Shore played it in the royal chapel in London. An early history of music says that he invented the fork to tune his lute.",
+          "ref": 104
+        },
+        {
+          "text": "Alessandro Piccinini said that he invented it in Padua in 1594. He did not want it to be called a \"theorboed lute\", because that sounds like a copy of the theorbo.",
+          "ref": 104
+        },
+        {
+          "text": "One archlute in London began in 1619 as a giant theorbo from Rome. Later somebody chopped its head and neck shorter. Around 1800 it even got iron levers that raise the bass strings by a half step.",
+          "ref": 109
+        }
+      ],
+      "hear": [
+        {
+          "work": "La Resurrezione",
+          "by": "George Frideric Handel",
+          "year": 1708,
+          "what": "Handel wrote a solo part for the archlute in this oratorio. The top strings at lute pitch made that possible.",
+          "ref": 104
+        },
+        {
+          "work": "12 lute sonatas",
+          "by": "Giovanni Zamboni",
+          "year": 1718,
+          "what": "Late solo music, made for this instrument and printed in Lucca. The basses ring on under quick upper lines.",
+          "ref": 105
+        }
+      ],
+      "links": {
+        "earlier": [
+          "lute"
+        ],
+        "relatives": [
+          "theorbo"
+        ]
+      },
+      "scene": [
+        "early",
+        "opera",
+        "chamber",
+        "church",
+        "solo"
+      ],
+      "look": "It looks like a theorbo that shrank: about 167 cm long, with a teardrop body 59 cm long and 39 cm wide. The bowl has many thin ribs of striped yew with dark lines between them. The top is pale, with a triple rose of three small carved circles that touch. The dark neck is short, with eight tied gut frets and six pairs of strings close together. The first pegbox at its end is open. From there a slim black extension goes on, set to the bass side, but it is only about as long as the body. Its small second pegbox holds eight pegs. Eight long single bass strings run free beside the neck. A theorbo has a longer neck, and its fingered strings are often single.",
+      "refs": [
+        4,
+        9,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "id": "celtic-harp",
+      "name": "Celtic harp",
+      "also": {
+        "de": "keltische Harfe",
+        "fr": "harpe celtique",
+        "it": "arpa celtica",
+        "other": [
+          "cláirseach",
+          "clàrsach",
+          "Irish harp",
+          "lever harp"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "322.221",
+      "from": 790,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The small harp of Ireland, Scotland and Brittany, and the national symbol of Ireland. It has no pedals. The modern one has a small lever for each string.",
+      "how": "The strings run from the neck straight down into the soundboard, and each one pulls the board up and down when it is plucked. The hollow body behind it makes the sound fuller. The old harps had metal strings, plucked with long fingernails, so they rang on like bells. Modern ones have gut or nylon. A lever at the top of a string shortens it a little and raises it by a half step.",
+      "range": {
+        "low": "C2",
+        "high": "A6",
+        "note": "A lever harp with 34 strings.",
+        "ref": 110
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height (34 strings)",
+          "value": 133,
+          "unit": "cm",
+          "ref": 110
+        },
+        {
+          "name": "Weight",
+          "value": 12,
+          "unit": "kg",
+          "ref": 110
+        },
+        {
+          "name": "Height (Irish harp, about 1800)",
+          "value": 136,
+          "unit": "cm",
+          "ref": 111
+        },
+        {
+          "name": "Depth (Irish harp, about 1800)",
+          "value": 77,
+          "unit": "cm",
+          "ref": 111
+        },
+        {
+          "name": "Width (Irish harp, about 1800)",
+          "value": 30,
+          "unit": "cm",
+          "ref": 111
+        },
+        {
+          "name": "Longest string (Irish harp, about 1800)",
+          "value": 110,
+          "unit": "cm",
+          "ref": 111
+        },
+        {
+          "name": "Shortest string (Irish harp, about 1800)",
+          "value": 7,
+          "unit": "cm",
+          "ref": 111
+        }
+      ],
+      "materials": [
+        "maple",
+        "beech",
+        "willow",
+        "spruce",
+        "brass pins",
+        "gut, nylon or wire strings"
+      ],
+      "quirks": [
+        {
+          "text": "The harp of the Irish state looks to the left. The harp on a Guinness looks to the right, and it was there first. When the state registered its harps in 1984, it left out the right side, so as not to get in the way of the beer.",
+          "ref": 118
+        },
+        {
+          "text": "Visitors in Dublin wonder why the real harp is so much wider than the one on the coins. The coins copy a bad repair of the 1830s. Experts took the harp apart in 1961 and built it up again in its old, wide shape.",
+          "ref": 117
+        },
+        {
+          "text": "The harper Turlough O'Carolan lost his sight to smallpox at 18. At 21 he got a horse and a guide, and for almost fifty years he rode through Ireland and made tunes for the people who took him in.",
+          "ref": 119
+        },
+        {
+          "text": "In the old days people said that you must begin by the age of seven to become a good harper.",
+          "ref": 113
+        }
+      ],
+      "hear": [
+        {
+          "work": "Renaissance of the Celtic Harp",
+          "by": "Alan Stivell",
+          "year": 1971,
+          "what": "The album that brought this harp to listeners all over the world. His father rebuilt the lost harp of Brittany, and he began to play it at nine.",
+          "ref": 120
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "harp",
+          "gothic-harp",
+          "triple-harp"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "early"
+      ],
+      "look": "About as high as the chest of a standing person: 133 to 136 cm high, 77 cm deep and 30 cm wide. The front pillar is not straight. It bends outward in one strong curve, like a drawn bow. The neck is a short S curve that rises to the pillar. The soundbox is a plain wooden wedge that leans on the shoulder of the player, narrow at the top and wide at the floor, with a pale spruce front. There is no crown, no gold and no pedal. About 34 strings, with red ones for C and dark ones for F. A row of small metal levers sits on the side of the neck, one at the top of each string. The wood is warm brown, and the harp stands on short feet.",
+      "refs": [
+        4,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ]
+    },
+    {
+      "id": "oud",
+      "name": "Oud",
+      "also": {
+        "de": "Oud",
+        "fr": "oud",
+        "it": "oud",
+        "other": [
+          "ʿūd",
+          "ud",
+          "ut"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.321",
+      "from": 600,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The pear-shaped lute of the Arab world and Turkey, and the parent of the European lute. It has no frets, so the player can slide to notes between the notes.",
+      "how": "A long, thin pick strikes pairs of strings, and the bridge on the top passes the shaking to the thin wood. The bowl behind it is large and light, which gives a dark, warm tone. The neck is smooth. A finger can stop the string anywhere, not only at a fret. Notes fade fast, so players often repeat them in a quick tremolo.",
+      "range": {
+        "low": "C2",
+        "high": "C5",
+        "note": "The common Arabic tuning, C2 to C4, and up to the octave of the top string.",
+        "ref": 123
+      },
+      "written": null,
+      "tuning": [
+        "C2",
+        "F2",
+        "A2",
+        "D3",
+        "G3",
+        "C4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length, about",
+          "value": 840,
+          "unit": "mm",
+          "ref": 121
+        },
+        {
+          "name": "Body width, about",
+          "value": 370,
+          "unit": "mm",
+          "ref": 121
+        },
+        {
+          "name": "Body depth, about",
+          "value": 190,
+          "unit": "mm",
+          "ref": 121
+        },
+        {
+          "name": "String length, about",
+          "value": 615,
+          "unit": "mm",
+          "ref": 123
+        },
+        {
+          "name": "String length of a Turkish oud",
+          "value": 58.5,
+          "unit": "cm",
+          "ref": 122
+        }
+      ],
+      "materials": [
+        "strips of two woods",
+        "mother of pearl",
+        "nylon",
+        "silk wound with metal"
+      ],
+      "quirks": [
+        {
+          "text": "The same note is not the same in Cairo and Damascus. The third note of one scale is 14 cents higher in Syria, and an expert hears from it where a player learned. A fret would have to pick a side.",
+          "ref": 123
+        },
+        {
+          "text": "The star player Ziryab is said to have plucked it with the quill of an eagle. The story goes that he dyed its four strings to match the four humors of old medicine, and added a fifth one for the soul.",
+          "ref": 124
+        },
+        {
+          "text": "A philosopher described how to build one more than 1,100 years ago, and his ruler was a hand. The strings should be thirty fingers long, the body fifteen fingers wide and seven and a half deep.",
+          "ref": 122
+        }
+      ],
+      "hear": [
+        {
+          "work": "Escalay: The Water Wheel",
+          "by": "Hamza El Din",
+          "year": 1971,
+          "what": "A slow pattern turns and turns like the wheel in the title. It was one of the first world music records that came out all over the West.",
+          "ref": 125
+        },
+        {
+          "work": "Thimar",
+          "by": "Anouar Brahem",
+          "year": 1998,
+          "what": "A quiet jazz trio of oud, reeds and double bass. You hear every slide of the fingers.",
+          "ref": 126
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "lute"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "chamber",
+        "jazz"
+      ],
+      "look": "A deep half pear with a very short neck. It is about 84 cm long, 37 cm wide and 19 cm deep. The back is a bowl of narrow ribs, light and dark wood in turns, with thin pale lines between them. The top is plain pale wood with three sound holes: one large round one and two small ones below it to the left and right. All three are filled with carved lace and ringed with mother of pearl. The bridge is a low bar glued to the top. The neck is short, dark and smooth, without any fret. The pegbox is thin and bends sharply back, with twelve pegs from the sides. Eleven strings: five pairs and one single bass string.",
+      "refs": [
+        4,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126
+      ]
+    },
+    {
+      "id": "sitar",
+      "name": "Sitar",
+      "also": {
+        "de": "Sitar",
+        "fr": "sitar",
+        "it": "sitar"
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.321",
+      "from": 1739,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The best-known instrument of North Indian classical music. A long, hollow neck stands on a dried gourd, and a second set of strings rings along by itself.",
+      "how": "A wire pick on one finger plucks the main string. The bridge is wide and almost flat, so the string grazes it as it moves. This makes the famous buzz. Eleven to thirteen thin strings lie below the frets. Nobody has to touch them. They ring when their own note sounds above them. The curved frets leave room to pull a string sideways, so one plucked note can climb and fall like a voice.",
+      "range": {
+        "low": "C2",
+        "high": "C6",
+        "note": "About four octaves. Many sitars are tuned a half step higher.",
+        "ref": 128
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 124.5,
+          "unit": "cm",
+          "ref": 127
+        },
+        {
+          "name": "Width of the gourd",
+          "value": 34.3,
+          "unit": "cm",
+          "ref": 127
+        },
+        {
+          "name": "Depth",
+          "value": 31,
+          "unit": "cm",
+          "ref": 127
+        },
+        {
+          "name": "String length, about",
+          "value": 88,
+          "unit": "cm",
+          "ref": 129
+        },
+        {
+          "name": "Neck width, up to",
+          "value": 95,
+          "unit": "mm",
+          "ref": 130
+        },
+        {
+          "name": "Weight, up to",
+          "value": 5,
+          "unit": "kg",
+          "ref": 130
+        }
+      ],
+      "materials": [
+        "toon wood or teak",
+        "dried gourd",
+        "bone or antler",
+        "brass or steel frets",
+        "steel and bronze strings"
+      ],
+      "quirks": [
+        {
+          "text": "In New York in 1971 the crowd clapped after Ravi Shankar had only tuned up. He was amused, and he said that he hoped they would enjoy the playing even more.",
+          "ref": 132
+        },
+        {
+          "text": "George Harrison broke a string while the Beatles made Norwegian Wood. Ringo Starr phoned a family in London that ran an Indian music club. They came with a new string and stayed to watch.",
+          "ref": 133
+        },
+        {
+          "text": "Its name is Persian for \"three strings\". A sitar of today has 18 to 21.",
+          "ref": 131
+        },
+        {
+          "text": "Its highest notes have no frets. The player holds the string at the last fret and pulls it sideways, until the note is up to a fifth higher.",
+          "ref": 128
+        }
+      ],
+      "hear": [
+        {
+          "work": "Norwegian Wood",
+          "by": "The Beatles",
+          "year": 1965,
+          "what": "The sitar doubles the tune. This was its first time on a Western rock record. Harrison had bought a cheap one in a shop in London.",
+          "ref": 134
+        },
+        {
+          "work": "Within You Without You",
+          "by": "The Beatles",
+          "year": 1967,
+          "what": "No other Beatle plays on it. Harrison sings with Indian players. In the middle the sitar has a talk with a Western string group.",
+          "ref": 135
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "lute",
+          "oud"
+        ]
+      },
+      "scene": [
+        "solo",
+        "folk",
+        "rock"
+      ],
+      "look": "A round gourd, 34 cm wide, carries a neck that is far longer and broader than on any guitar. The total length is about 125 cm. The front of the gourd is closed by a gently domed wooden top with fine carving and white bone lines at the edge. The bridge is a small table of bone, wide and flat. The neck is a hollow channel, up to 95 mm wide. About 20 metal rods arch over it as frets, tied on with thread. Six or seven strings run above the frets and a dozen thinner ones run below them. Two large round pegs stick out in front near the top and others at the side. A row of small pegs sits along one edge of the neck. Many sitars carry a second, smaller gourd behind the top end. Reddish brown and shiny.",
+      "refs": [
+        4,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ]
+    },
+    {
+      "id": "twelve-string-guitar",
+      "name": "Twelve-string guitar",
+      "also": {
+        "de": "zwölfsaitige Gitarre",
+        "fr": "guitare à douze cordes",
+        "other": [
+          "12-string"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.322",
+      "from": 1890,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A steel-string guitar with every string doubled. The four low pairs have a thin string an octave higher, so one chord sounds like a whole shining band.",
+      "how": "The two strings of a pair lie so close that one finger holds both and the pick hits both. No two strings swing in exactly the same way. They drift in and out of step, and the sound shimmers. The octave strings add brightness that a normal guitar does not have. Twelve steel strings pull very hard, so the neck and the top need extra strength.",
+      "range": {
+        "low": "E2",
+        "high": "C6",
+        "note": "Low E pair to the 20th fret of the high E pair. The thin G string is tuned even higher and reaches Eb6.",
+        "ref": 137
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 1072,
+          "unit": "mm",
+          "ref": 136
+        },
+        {
+          "name": "Body length",
+          "value": 505,
+          "unit": "mm",
+          "ref": 136
+        },
+        {
+          "name": "Largest body width",
+          "value": 412,
+          "unit": "mm",
+          "ref": 136
+        },
+        {
+          "name": "Body depth, up to",
+          "value": 118,
+          "unit": "mm",
+          "ref": 136
+        },
+        {
+          "name": "String length",
+          "value": 634,
+          "unit": "mm",
+          "ref": 136
+        },
+        {
+          "name": "Neck width at the nut",
+          "value": 46,
+          "unit": "mm",
+          "ref": 136
+        }
+      ],
+      "materials": [
+        "spruce",
+        "mahogany",
+        "walnut",
+        "rosewood",
+        "steel strings"
+      ],
+      "quirks": [
+        {
+          "text": "Lead Belly made the 12-string famous. Before that he sat in a prison in Texas. He wrote a song that asked the governor for his freedom, and in 1925 he was pardoned.",
+          "ref": 141
+        },
+        {
+          "text": "A Hard Day's Night opens with a 12-string chord so odd that mathematicians took it apart. In 2004 one of them found an important piano in it. In 2012 another one used the same math and gave more weight to a second guitar.",
+          "ref": 142
+        },
+        {
+          "text": "Old ones were known for necks that bent under the pull of twelve strings. So players tuned them lower than a normal guitar to keep them in one piece.",
+          "ref": 138
+        },
+        {
+          "text": "Leo Kottke made his best-known album, for 6 and 12 strings, in three and a half hours. The songs are in the order in which he played them. He said that he just sat down and played everything he knew.",
+          "ref": 145
+        }
+      ],
+      "hear": [
+        {
+          "work": "Mr. Tambourine Man",
+          "by": "The Byrds",
+          "year": 1965,
+          "what": "The ringing pattern at the start is an electric 12-string. It gave folk rock its sound.",
+          "ref": 143
+        },
+        {
+          "work": "Wish You Were Here",
+          "by": "Pink Floyd",
+          "year": 1975,
+          "what": "The 12-string at the start is made thin on purpose, as if it came from a car radio. Then a second guitar joins in, full and close.",
+          "ref": 144
+        }
+      ],
+      "links": {
+        "earlier": [
+          "steel-string-guitar"
+        ],
+        "relatives": [
+          "baroque-guitar",
+          "electric-guitar"
+        ]
+      },
+      "scene": [
+        "folk",
+        "rock",
+        "studio",
+        "solo"
+      ],
+      "look": "A big flat-top guitar with a wide neck and a head that is far too long. The body is 50 cm long and 41 cm wide with square shoulders and a shallow waist. The total length is about 107 cm. The top is pale spruce, with a round sound hole, thin rings and a dark teardrop pickguard. The back and sides are brown mahogany or walnut. The head is a long, flat board with six metal tuners on each side, twelve in all. This long comb of buttons is the best way to know it. Twelve strings lie in six narrow pairs. In each of the four low pairs one string is thick and one is very thin. The bridge has twelve pins.",
+      "refs": [
+        4,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ]
+    },
+    {
+      "id": "archtop-guitar",
+      "name": "Archtop guitar",
+      "also": {
+        "de": "Jazzgitarre",
+        "other": [
+          "jazzbox",
+          "Schlaggitarre"
+        ]
+      },
+      "section": "strings",
+      "group": "plucked",
+      "hs": "321.322",
+      "from": 1898,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A guitar that is built like a violin, with a carved, arched top and two f-holes. In the big bands it took over from the banjo and kept the beat.",
+      "how": "The strings run over a loose bridge to a metal tailpiece at the end of the body. So they do not pull at the top. They press down on it, as on a violin. The arched top is stiff and moves fast. That gives a strong, short note with a bark, which cuts through the horns of a band. Since the 1930s many have a pickup and an amplifier.",
+      "range": {
+        "low": "E2",
+        "high": "C6",
+        "note": "Low E string to the 20th fret of the high E string.",
+        "ref": 149
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 106.7,
+          "unit": "cm",
+          "ref": 146
+        },
+        {
+          "name": "Largest body width",
+          "value": 41.8,
+          "unit": "cm",
+          "ref": 146
+        },
+        {
+          "name": "Depth",
+          "value": 14.3,
+          "unit": "cm",
+          "ref": 146
+        },
+        {
+          "name": "String length (Gibson L-5, 24.75 inches)",
+          "value": 629,
+          "unit": "mm",
+          "ref": 147
+        }
+      ],
+      "materials": [
+        "carved spruce",
+        "maple",
+        "ebony",
+        "celluloid",
+        "mother of pearl",
+        "steel strings"
+      ],
+      "quirks": [
+        {
+          "text": "Wes Montgomery worked long days and practiced late at night. So he played softly with his thumb and not with a pick, to let his children and the neighbors sleep. That warm thumb became his famous sound.",
+          "ref": 151
+        },
+        {
+          "text": "Benny Goodman called a tune that he thought young Charlie Christian did not know. Christian soloed through it twenty times in a row. He went from $2.50 a night to $150 a week.",
+          "ref": 150
+        },
+        {
+          "text": "In the film Horse Feathers of 1932, Groucho Marx really plays the guitar in his hands. It is his own Gibson L-5, and he played it well.",
+          "ref": 149
+        },
+        {
+          "text": "In the 1990s a collector asked the best makers for one archtop each, with two rules: 18 inches wide and in exactly the same blue. The blue guitars went on show at the Smithsonian.",
+          "ref": 153
+        }
+      ],
+      "hear": [
+        {
+          "work": "Solo Flight",
+          "by": "Benny Goodman and Charlie Christian",
+          "year": 1941,
+          "what": "The guitar is the soloist in front of a full big band, with a small amplifier.",
+          "ref": 154
+        },
+        {
+          "work": "Honeysuckle Rose, live at Carnegie Hall",
+          "by": "Benny Goodman with Freddie Green",
+          "year": 1938,
+          "what": "Green kept the beat for Count Basie for almost 50 years and hardly ever took a solo. Here is one.",
+          "ref": 152
+        }
+      ],
+      "links": {
+        "earlier": [
+          "steel-string-guitar"
+        ],
+        "relatives": [
+          "electric-guitar",
+          "violin",
+          "mandolin"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "band",
+        "studio",
+        "folk"
+      ],
+      "look": "Violin and guitar in one. The body is a wide figure eight, 42 cm across, and the total length is 107 cm. The top bulges outward like the top of a cello and has no round hole. Two long f-holes sit left and right of the bridge. The color is often a sunburst: honey in the middle and dark brown at the edge, with cream lines around it. The bridge is a loose, thin wooden foot that is held only by the strings. Behind it the strings go on to a brass tailpiece at the lower end. A dark pickguard floats above the top beside the strings. The neck is slim, with pearl blocks in the ebony board. The head is large and fancy, with three tuners on each side.",
+      "refs": [
+        4,
+        140,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "Lute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lute, about 1630",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58889/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lute by Laux Maler, about 1540",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O122435/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lute (Baroque)",
+      "publisher": "Early Music Instrument Database, Case Western Reserve University",
+      "url": "https://caslabs.case.edu/medren/master-instrument-list/lute-baroque/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Revision of the Hornbostel-Sachs Classification of Musical Instruments",
+      "publisher": "MIMO Consortium",
+      "url": "https://mimo-international.com/documents/hornbostel%20sachs.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical instrument ranges and names, lesson 29",
+      "publisher": "Dolmetsch Online",
+      "url": "https://www.dolmetsch.com/musictheory29.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Theorbo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Theorbo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chitarrone, Theorbo and Archlute, part 1, by Robert Spencer",
+      "publisher": "David Van Edwards, first printed in Early Music, 1976",
+      "url": "https://www.vanedwards.co.uk/spencer/html/spencer.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chitarrone by Matteo Buechenberg, 1614",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58902/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Theorbos, archlutes and liuti attiorbati",
+      "publisher": "David Van Edwards, lute maker",
+      "url": "https://www.vanedwards.co.uk/three.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Theorbe",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Theorbe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vihuela",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vihuela",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vihuela marked Guadalupe, Musee Jacquemart-Andre, Paris",
+      "publisher": "John Griffiths, vihuela database",
+      "url": "https://vihuelagriffiths.com/vihuela/instruments/27856/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The vihuela and viola da mano: siblings of the lute",
+      "publisher": "Early Music Muse",
+      "url": "https://earlymusicmuse.com/vihuela-and-viola-da-mano/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lute (Renaissance)",
+      "publisher": "Early Music Instrument Database, Case Western Reserve University",
+      "url": "https://caslabs.case.edu/medren/renaissance-instruments/lute-renaissance/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vihuelas, catalogue page 12",
+      "publisher": "Stephen Barber and Sandi Harris, lute makers",
+      "url": "https://www.lutesandguitars.co.uk/htm/cat12.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Stringing of the 5-Course Guitar, by Monica Hall",
+      "publisher": "Monica Hall, guitar scholar",
+      "url": "https://monicahall.co.uk/wp-content/uploads/2012/03/stringing2012.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitar, 1690 to 1710",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O372414/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Sabionari Stradivarius guitar: references",
+      "publisher": "sabionari.com",
+      "url": "https://sabionari.com/references.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitar (Baroque)",
+      "publisher": "Early Music Instrument Database, Case Western Reserve University",
+      "url": "https://caslabs.case.edu/medren/master-instrument-list/guitar-baroque/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The baroque guitar made simple: introduction, by Monica Hall",
+      "publisher": "Monica Hall, guitar scholar",
+      "url": "https://monicahall.co.uk/wp-content/uploads/2012/03/1-introduction.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitar by Jean-Baptiste Voboam, 1697",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503930",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baroque guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Baroque_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Range of the classical guitar",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/classical_guitar/play/play003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitar by Hermann Hauser, 1937",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503282",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Antonio de Torres 1862, guitar 1",
+      "publisher": "flamenco-guitar.net",
+      "url": "https://www.flamenco-guitar.net/museum/antonio-de-torres/antonio-de-torres-1862-guitar-1/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classical guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Classical_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The classic piece Forbidden Games was a low-budget composition?",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/classical_guitar/trivia/trivia004.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How a guitar works",
+      "publisher": "University of New South Wales, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/music/guitar/guitarintro.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Concierto de Aranjuez",
+      "publisher": "Joaquin Rodrigo, official site",
+      "url": "https://www.joaquin-rodrigo.com/index.php/en/concierto-de-aranjuez",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cister",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Cister",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Urbino cittern, 1582",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58649/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cittern, about 1700",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58888/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Broken Consort (Renaissance)",
+      "publisher": "Early Music Instrument Database, Case Western Reserve University",
+      "url": "https://caslabs.case.edu/medren/renaissance-instruments/broken-consort-renaissance/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cittern",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cittern",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Neapolitan mandolin by Vincenzo Vinaccia, 1760s",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58947/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Neapolitan mandolin by Antonio Vinaccia, 1772",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O372400/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Style J mandobass by Gibson, 1913",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/506868",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "100 years of the Gibson F-5 mandolin, by Paul Alcantara",
+      "publisher": "Pre-war Gibson L-5",
+      "url": "https://prewargibsonl-5.com/2022/06/26/100-years-of-the-gibson-f-5-mandolin/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mandolin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mandolin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pedal harp by Erard, 1895",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503163",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harp",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/harp/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pedal harp",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pedal_harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Danse macabre (Saint-Saëns)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Danse_macabre_(Saint-Sa%C3%ABns)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harfe",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Harfe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mediaeval harps",
+      "publisher": "Historical Harps, harp maker",
+      "url": "https://www.historical-harps.de/en/harps/mediaeval-harps",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Wartburg harp",
+      "publisher": "Early Gaelic Harp Info, Simon Chadwick",
+      "url": "https://www.earlygaelicharp.info/harps/wartburg.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Nuremberg harp",
+      "publisher": "Early Gaelic Harp Info, Simon Chadwick",
+      "url": "http://www.earlygaelicharp.info/harps/nuremberg.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harp (Medieval)",
+      "publisher": "Early Music Instrument Database, Case Western Reserve University",
+      "url": "https://caslabs.case.edu/medren/medieval-instruments/harp-medieval/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Use of Harp in Early Seventeenth-Century Italy, by Yi-Yun Loei",
+      "publisher": "Indiana University, doctoral paper, 2017",
+      "url": "https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/7a371ba6-459f-48dc-95e0-bce8b18dbbeb/content",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harp (Baroque)",
+      "publisher": "Early Music Instrument Database, Case Western Reserve University",
+      "url": "https://caslabs.case.edu/medren/master-instrument-list/harp-baroque/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Triple harp by David Evans, 1736",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58906/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Report on the convening in Roma, 14 to 16 December 2016",
+      "publisher": "Harfenlabor",
+      "url": "https://harfenlabor.com/research/report-on-the-convening-in-roma-14-16-december-2016/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ancient Greek Music and Kithara Reconstruction, by Tanner Lake",
+      "publisher": "University of Vermont, student research abstract, 2010",
+      "url": "https://www.uvm.edu/~uvmsrc/archive/2010/abstracts/tlake12010.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ensemble Kerylos: music of Greek and Roman antiquity",
+      "publisher": "Ensemble Kerylos, directed by Annie Belis",
+      "url": "https://www.kerylos.fr/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kithara",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kithara",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Apollo's kithara",
+      "publisher": "Kotsanas Museum of Ancient Greek Technology",
+      "url": "https://kotsanas.com/exhibits/music/apollos-guitar-kithara/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Medieval psaltery, pig-snout form, 16 strings",
+      "publisher": "Baltic Psalteries, maker",
+      "url": "https://balticpsalteries.com/product/medieval-psaltery-pig-snout/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Psaltery",
+      "publisher": "Early Music Instrument Database, Case Western Reserve University",
+      "url": "https://caslabs.case.edu/medren/medieval-instruments/psaltery/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Psaltery",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Psaltery",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Zither",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Zither",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Concert zither by Hartmann Bros. and Reinhard, about 1890",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503552",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Zither by Franz Lehner, 1867",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O129845/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Zithers of Anton Karas, by Guenter Wittenstein",
+      "publisher": "Zither US",
+      "url": "https://www.zither.us/zithers.anton.karas",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Zither tuning explained",
+      "publisher": "Zithers.org",
+      "url": "https://zithers.org/zither-tuning/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Balalaika: history, variations and use",
+      "publisher": "Wood and Fire Studio",
+      "url": "https://woodandfirestudio.com/en/balalaika/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Balalaika, late 19th century",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503740",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Stringed Instrument Database: B",
+      "publisher": "Stringed Instrument Database",
+      "url": "https://stringedinstrumentdatabase.aornis.com/b.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Balalaika",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Balalaika",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Banjo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Banjo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Banjo by William Esperance Boucher, about 1845",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/628865",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Banjo, about 1840",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O92609/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Earl Scruggs",
+      "publisher": "Bluegrass Music Hall of Fame and Museum",
+      "url": "https://www.bluegrasshall.org/inductees/earl-scruggs/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Learn banjo",
+      "publisher": "Deering Banjo Company",
+      "url": "https://www.deeringbanjos.com/pages/learn-banjo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Standard (soprano) ukulele HF-1",
+      "publisher": "Kamaka Hawaii",
+      "url": "https://kamakahawaii.com/ukuleles/soprano-hf-1/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ukulele, Hawaii, about 1880",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/501343",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ukulele",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ukulele",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Our legacy",
+      "publisher": "Kamaka Hawaii",
+      "url": "https://kamakahawaii.com/our-story/our-legacy/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ukulele banjo of George Formby, about 1930",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O64965/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ukulele history",
+      "publisher": "Vintage Ukulele Music",
+      "url": "https://www.vintageukemusic.com/ukuleles/history.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Six strings, each with a higher pitch",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/acoustic_guitar/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitar by C. F. Martin and Co., 1961",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/892618",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A guide to Martin acoustic guitar body sizes",
+      "publisher": "Guitar World",
+      "url": "https://www.guitarworld.com/features/martin-acoustic-body-sizes",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel-string acoustic guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Steel-string_acoustic_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Blackbird",
+      "publisher": "The Beatles Bible",
+      "url": "https://www.beatlesbible.com/songs/blackbird/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Martin D-28 Dreadnought",
+      "publisher": "The Twelfth Fret",
+      "url": "https://archive.12fret.com/instruments/martin-d-28-dreadnought/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Understanding guitar body sizes",
+      "publisher": "C. F. Martin and Co.",
+      "url": "https://www.martinguitar.com/blog-categories/tips-tutorials/blog-040320-understanding-guitar-body-sizes.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Resonator guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Resonator_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "National Style 1 Tricone",
+      "publisher": "The Fellowship of Acoustics",
+      "url": "https://www.tfoa.eu/en-int/products/national-style-1-tricone-25730",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Resonator Guitars 101, by Richie Owens",
+      "publisher": "Premier Guitar",
+      "url": "https://www.premierguitar.com/gear/resonator-guitars-101",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "National and Dobro history",
+      "publisher": "Chasing Guitars",
+      "url": "https://chasingguitars.com/nationaldobro-history/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Style 1 Tricone",
+      "publisher": "National Reso-Phonic Guitars",
+      "url": "https://www.nationalguitars.com/style-1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Foggy Mountain Breakdown",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Foggy_Mountain_Breakdown",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Doctor Zhivago (film)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Doctor_Zhivago_(film)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Death Letter",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Death_Letter",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitar by Jean Nicolas Grobert, about 1830",
+      "publisher": "Musée de la musique, Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/collectionsdumusee/doc/MUSEE/0161650/guitare?_lg=fr-FR",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitar of Paganini and Berlioz, about 1830",
+      "publisher": "Bibliothèque nationale de France",
+      "url": "https://essentiels.bnf.fr/fr/image/9b3b26f1-bf8c-41aa-b26a-2f6e68808915-guitare",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Romantic guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Romantic_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitare romantique",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Guitare_romantique",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Components of the early romantic guitar",
+      "publisher": "Early Romantic Guitar",
+      "url": "http://earlyromanticguitar.com/erg/components.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fernando Sor",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fernando_Sor",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Introduction and Variations on a Theme by Mozart",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Introduction_and_Variations_on_a_Theme_by_Mozart",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dionisio Aguado y García",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dionisio_Aguado_y_Garc%C3%ADa",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "C. F. Martin & Company",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/C._F._Martin_%26_Company",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chitarrone, theorbo and archlute, part 3",
+      "publisher": "Robert Spencer, Early Music 1976, at David Van Edwards",
+      "url": "https://www.vanedwards.co.uk/spencer/html/spencer3.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Archlute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Archlute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Archiluth",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Archiluth",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Liuto attiorbato",
+      "publisher": "Hopkins Lutes, lute maker",
+      "url": "https://hopkinslutes.com/prodotto/liuto-attiorbato/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Archlute, about 1650",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O180756/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Archlute, Matteo Buechenberg, 1619",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O180811/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Telenn lever harp",
+      "publisher": "Camac Harps",
+      "url": "https://www.camac-harps.com/en/harps-en/lever/telenn/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Irish harp, about 1800",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58943/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Portable harp, John Egan, about 1820",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58932/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Celtic harp",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Celtic_harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Keltische Harfe",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Keltische_Harfe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harpe celtique",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Harpe_celtique",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Arpa celtica",
+      "publisher": "Wikipedia (Italian)",
+      "url": "https://it.wikipedia.org/wiki/Arpa_celtica",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trinity College harp",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trinity_College_harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Coat of arms of the Republic of Ireland",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_the_Republic_of_Ireland",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Turlough O'Carolan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Turlough_O%27Carolan",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alan Stivell",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alan_Stivell",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oud played by Davey Graham",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1805258/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oud",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oud",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Play the oud",
+      "publisher": "Tonalics",
+      "url": "https://tonalics.com/play/oud",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ziryab",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ziryab",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hamza El Din",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hamza_El_Din",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Thimar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Thimar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sitar, Murari Adhikari, 1997",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503529",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sitar orchestration",
+      "publisher": "Tim White",
+      "url": "https://www.musicnode.com/sitar.orchestration.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sitar",
+      "publisher": "The Online Encyclopedia of Tunings",
+      "url": "http://tunings.pbworks.com/w/page/22530640/Sitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sitar",
+      "publisher": "KalaSudha",
+      "url": "https://kalasudha.com/instrument/sitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ravi Shankar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ravi_Shankar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Asian Music Circle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Asian_Music_Circle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Norwegian Wood (This Bird Has Flown)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Norwegian_Wood_(This_Bird_Has_Flown)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Within You Without You",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Within_You_Without_You",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha FG820-12 acoustic guitar",
+      "publisher": "KAOS Music Centre",
+      "url": "https://www.kaosmusiccentre.com/yamaha-fg820-12-acoustic-guitar.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Taylor 150e",
+      "publisher": "Eddie's Guitars",
+      "url": "https://eddiesguitars.com/product/acoustic/acoustic-guitar-categories/acoustic-electric-guitars/taylor-150e-2101277391/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Twelve-string guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Twelve-string_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitare à douze cordes",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Guitare_%C3%A0_douze_cordes",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gitarre",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Gitarre",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lead Belly",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lead_Belly",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A Hard Day's Night (song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/A_Hard_Day%27s_Night_(song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mr. Tambourine Man",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mr._Tambourine_Man",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wish You Were Here (Pink Floyd song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wish_You_Were_Here_(Pink_Floyd_song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "6- and 12-String Guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/6-_and_12-String_Guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Archtop guitar, John D'Angelico, 1932",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/506815",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The history of the Gibson L-5",
+      "publisher": "Guitar Player",
+      "url": "https://www.guitarplayer.com/gear/gibson-l5",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Archtop guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Archtop_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gibson L-5",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gibson_L-5",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Charlie Christian",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Charlie_Christian",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wes Montgomery",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wes_Montgomery",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Freddie Green",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Freddie_Green",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History",
+      "publisher": "The Blue Guitars",
+      "url": "https://theblueguitars.com/history/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Solo Flight (composition)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Solo_Flight_(composition)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Style 85 CG concert grand harp",
+      "publisher": "Lyon & Healy",
+      "url": "https://www.lyonhealy.com/harps/style-85-cg/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mes Ennuis, Op. 43, by Fernando Sor",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Mes_Ennuis,_Op.43_(Sor,_Fernando)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "El Maestro on Tactus: Luys Milán's renaissance instructions for well-measured Tempo",
+      "publisher": "Andrew Lawrence-King",
+      "url": "https://andrewlawrenceking.com/2019/07/20/el-maestro-on-tactus/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flatt and Scruggs sessions",
+      "publisher": "Bluegrass Discography, ibiblio",
+      "url": "https://www.ibiblio.org/hillwilliam/BGdiscography/sessions/FlattScruggsSessions.php",
+      "read": "2026-12-30"
+    }
+  ]
+}

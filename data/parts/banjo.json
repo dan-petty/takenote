@@ -1,0 +1,196 @@
+{
+  "id": "banjo",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Head": {
+      "why": "The bridge stands on this thin skin. Strings alone sound faint, because they move only a little air. They shake the wide head, and the head moves much more air.",
+      "ref": 11,
+      "fact": {
+        "text": "Old heads were made of calf skin. It went slack on wet days and often broke on dry ones. Plastic heads came in 1952.",
+        "ref": 1
+      }
+    },
+    "Tension hoop": {
+      "why": "It lies on the edge of the head like the hoop of a drum. When it goes down, the head gets tight. A tighter head sounds louder and sharper.",
+      "ref": 2
+    },
+    "Hooks": {
+      "why": "Each hook holds the hoop at the top and has a nut under the flange. To make the head tight, the player gives each nut a small part of a turn, again and again around the ring.",
+      "ref": 10,
+      "fact": {
+        "text": "Weak hooks can fail. If someone turns the nut too far, a soft hook opens until it is straight, and it drops off the hoop.",
+        "ref": 3
+      }
+    },
+    "Tone ring": {
+      "why": "The head is stretched over this ring. The heavy metal gives a clear, ringing tone, with a good balance of low and high notes.",
+      "ref": 4,
+      "fact": {
+        "text": "Some rings have a raised part inside. Then a smaller part of the head can swing, and the banjo has a brighter, shorter tone.",
+        "ref": 4
+      }
+    },
+    "Shell": {
+      "why": "The tone ring sits on top of it, and the head is stretched over that ring. The wood is about 19 mm thick.",
+      "ref": 4
+    },
+    "Flange": {
+      "why": "The hooks are bolted through it, and the resonator is screwed to it. It is very strong, because players of bluegrass want a very tight head.",
+      "ref": 2
+    },
+    "Rods": {
+      "why": "The upper rod pushes and the lower rod pulls. This bends the shell a tiny bit and tilts the neck. So the player can set how high the strings lie above the frets.",
+      "ref": 5,
+      "fact": {
+        "text": "Older banjos with an open back have a stick of wood through the drum in place of the rods.",
+        "ref": 2
+      }
+    },
+    "Resonator": {
+      "why": "It reflects the sound to the front. A banjo with a resonator is louder and sharper, and its notes last longer.",
+      "ref": 6,
+      "fact": {
+        "text": "A banjo with a resonator weighs almost three times as much as a good guitar.",
+        "ref": 6
+      }
+    },
+    "Neck": {
+      "why": "It carries four strings along its full length. The fifth one needs room only from the fifth fret on, so the first part can be slim.",
+      "ref": 0
+    },
+    "Fingerboard": {
+      "why": "The player presses the strings against it. It is usually ebony, rosewood or pear wood with a dye.",
+      "ref": 12,
+      "fact": {
+        "text": "The marks are more than decoration. They help the player to find the frets.",
+        "ref": 13
+      }
+    },
+    "Frets": {
+      "why": "They stop the string at an exact length, so each fret is one half step. Early banjos had none, like a violin. Frets became usual in the late 1800s.",
+      "ref": 0
+    },
+    "Nut": {
+      "why": "It spaces the strings. The short string rests on a small nut of its own behind the fifth fret.",
+      "ref": 7,
+      "fact": {
+        "text": "Some makers leave the small nut away. A little nail then holds the short string down on the fret.",
+        "ref": 7
+      }
+    },
+    "Pegs": {
+      "why": "One turn of the button moves the string only a quarter of a turn. This makes exact tuning easy. The pegs look like the old ones, which had no wheels and held by friction alone.",
+      "ref": 8
+    },
+    "Fifth peg": {
+      "why": "The short string begins in the middle of the neck, so its peg must be there too. It gives quick high notes between the notes of the tune.",
+      "ref": 0
+    },
+    "Bridge": {
+      "why": "It carries the shake of the strings into the head. No glue holds it. The strings press it down, and friction keeps its feet in place.",
+      "ref": 12
+    },
+    "Tailpiece": {
+      "why": "It can be set higher or lower. When it presses the strings down harder on the bridge, the tone is louder and sharper, but the low notes lose strength.",
+      "ref": 9
+    },
+    "Armrest": {
+      "why": "It keeps the arm of the player off the head and off the hoop. That is more comfortable, and it protects both from wear.",
+      "ref": 12
+    },
+    "Strings": {
+      "why": "The four long strings are 667 mm long. The fifth one is three quarters as long, so it can be tuned higher than all others. The usual tuning gives a G chord when all strings are open.",
+      "ref": 0,
+      "fact": {
+        "text": "The strings do not go from low to high. The short one lies next to the lowest one, but it has the highest note.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Banjo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Banjo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Banjo heads",
+      "publisher": "Frank Ford, Frets.com",
+      "url": "http://www.frets.com/FretsPages/Musician/Banjo/BanjoHeads/banjoheads.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "5-string banjo anatomy, page 3",
+      "publisher": "Frank Ford, Frets.com",
+      "url": "http://www.frets.com/FretsPages/Musician/Banjo/5stAnatomy/5stanatomy3.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "5-string banjo anatomy, page 5",
+      "publisher": "Frank Ford, Frets.com",
+      "url": "http://www.frets.com/FretsPages/Musician/Banjo/5stAnatomy/5stanatomy5.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "5-string banjo anatomy, page 4",
+      "publisher": "Frank Ford, Frets.com",
+      "url": "http://www.frets.com/FretsPages/Musician/Banjo/5stAnatomy/5stanatomy4.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Banjo coordinating rods, page 2",
+      "publisher": "Frank Ford, Frets.com",
+      "url": "http://www.frets.com/FretsPages/Musician/Banjo/CoordRods/coordrod2.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "5-string banjo anatomy, page 1",
+      "publisher": "Frank Ford, Frets.com",
+      "url": "http://www.frets.com/FretsPages/Musician/Banjo/5stAnatomy/5stanatomy1.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fifth string nuts",
+      "publisher": "Frank Ford, Frets.com",
+      "url": "http://www.frets.com/FretsPages/Musician/Banjo/5thNut/5thnut.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Banjo pegs",
+      "publisher": "Frank Ford, Frets.com",
+      "url": "http://www.frets.com/FretsPages/Musician/Banjo/BanjoPegs/pegs01.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "5-string banjo anatomy, page 6",
+      "publisher": "Frank Ford, Frets.com",
+      "url": "http://www.frets.com/FretsPages/Musician/Banjo/5stAnatomy/5stanatomy6.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Installing a banjo head",
+      "publisher": "Frank Ford, Frets.com",
+      "url": "http://www.frets.com/FretsPages/Musician/Banjo/InstallHead/installhead.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bridge (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bridge_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Banjo glossary",
+      "publisher": "Fred Robbins, frobbi.org",
+      "url": "https://frobbi.org/misc/banjoglossarysample.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fingerboard",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fingerboard",
+      "read": "2026-12-30"
+    }
+  ]
+}

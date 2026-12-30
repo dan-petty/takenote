@@ -1,0 +1,176 @@
+{
+  "id": "rotary-valve",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Casing": {
+      "why": "The rotor must seal against its wall, also when the player blows as loud as possible. If the gap is too wide, air leaks past the rotor and the horn answers poorly.",
+      "ref": 0,
+      "fact": {
+        "text": "One horn maker aims at a gap of only 0.05 mm, measured across the diameter. At 0.1 mm he calls the whole horn ruined.",
+        "ref": 1
+      }
+    },
+    "Rotor": {
+      "why": "At rest one passage lets the air go straight on, and the loop is shut off. After a quarter turn the two passages lead the air into the loop and out of it again.",
+      "ref": 2,
+      "fact": {
+        "text": "This kind of valve is often credited to Joseph Riedl, who patented it in 1832. At least three others had made valves that turn before him.",
+        "ref": 2
+      }
+    },
+    "Bearing plate": {
+      "why": "The rotor should turn on its two pins only and float free of the wall. A bearing that has worn out lets the rotor touch the casing, and the valve gets slow.",
+      "ref": 0,
+      "fact": {
+        "text": "The maker puts small marks on the bearing. When the rotor stops exactly at a mark, its passages meet the tubes. If it does not, the horn plays worse.",
+        "ref": 3
+      }
+    },
+    "Cap": {
+      "why": "It covers the bearing. The player takes it off to put a small drop of oil on the pin of the rotor.",
+      "ref": 4,
+      "fact": {
+        "text": "A rotary valve wants three oils: a light one for the rotor, a heavier one for its pins, and a third for the levers.",
+        "ref": 5
+      }
+    },
+    "Loop": {
+      "why": "A longer tube sounds lower. For a half step down, the tube must grow by about 6 percent. On a horn in B-flat this is about 16 cm.",
+      "ref": 6,
+      "fact": {
+        "text": "From the eighth partial up, the natural notes lie so close together that one can play a scale without any valve. In this model one short loop fills the gaps between them.",
+        "ref": 6
+      }
+    },
+    "Bumpers": {
+      "why": "They end the turn at the place where the passages meet the tubes. If a bumper is too thick, the rotor stops too early. If it is too thin, the rotor goes too far.",
+      "ref": 7,
+      "fact": {
+        "text": "Players cut them to size with a sharp knife. One horn professor cut good ones from an old rubber ring of his pool filter.",
+        "ref": 3
+      }
+    },
+    "Stop arm": {
+      "why": "It is fixed to the rotor and turns with it when the lever moves. The bumpers set how far it can go, so that the valve opens and closes at the right place.",
+      "ref": 12
+    },
+    "String": {
+      "why": "It pulls at the edge of the hub at a right angle all the time, so the lever feels the same from the first moment to the last.",
+      "ref": 8,
+      "fact": {
+        "text": "The other way to join lever and rotor is a rod with ball joints. The string is cheaper, it cannot rattle, and one can replace it almost anywhere in the world.",
+        "ref": 8
+      }
+    },
+    "Stop screw": {
+      "why": "It presses the stop arm onto the tapered pin of the rotor, so that the two turn as one piece.",
+      "ref": 13,
+      "fact": {
+        "text": "This is also the way to get the rotor out: take off the cap and this screw, set a blunt nail in the hole, and tap it with a light hammer.",
+        "ref": 0
+      }
+    },
+    "Lever": {
+      "why": "It makes the short pull at the hub out of the push of a finger. With a string, the player can also set the height at which the lever rests.",
+      "ref": 9,
+      "fact": {
+        "text": "The way of the finger is short, because the rotor turns by only about 90 degrees. The piston of a tuba has to travel a good deal farther.",
+        "ref": 10
+      }
+    },
+    "Lever support": {
+      "why": "The lever needs a firm axis. The finger always pushes in the same direction, so the joint wears on one side, and a heavy oil protects it.",
+      "ref": 5
+    },
+    "Spring": {
+      "why": "The finger only pushes. The spring brings the lever and the rotor back to rest when the finger lets go.",
+      "ref": 11
+    }
+  },
+  "refs": [
+    {
+      "title": "Reparaturanleitung für Hornisten",
+      "publisher": "Engelbert Schmid Horns",
+      "url": "https://www.engelbert-schmid-horns.com/de/wissen/reparaturanleitung-fuer-hornisten",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Reparaturanleitung für Reparateure",
+      "publisher": "Engelbert Schmid Horns",
+      "url": "https://www.engelbert-schmid-horns.com/de/wissen/reparaturanleitung-fuer-reparateure",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brass instrument valve",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brass_instrument_valve",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "PSA: Your Horn will Play Better if the Valves are Correctly Aligned",
+      "publisher": "Horn Matters, John Ericson",
+      "url": "https://www.hornmatters.com/2023/01/psa-your-horn-will-play-better/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and Maintenance of a Horn: Weekly care and maintenance",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/maintenance/maintenance002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and Maintenance of a Horn: Basic care and maintenance",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/maintenance/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brass instrument (lip reed) acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/brassacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "On tight valve strings, thin oil, and alignment",
+      "publisher": "Horn Matters, John Ericson",
+      "url": "https://www.hornmatters.com/2019/07/on-tight-valve-strings-thin-oil-and-alignment/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mechanik",
+      "publisher": "Engelbert Schmid Horns",
+      "url": "https://www.engelbert-schmid-horns.com/de/wissen/mechanik",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choosing a Horn: Choose the type of lever action",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/selection/selection003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Structure of the Tuba: The Tuba Can Have Various Styles",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/mechanism/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Structure of the Horn: The structure of the horn",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/mechanism/mechanism003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Helpful Horn Hints: How to String a French Horn Valve",
+      "publisher": "Band Directors Talk Shop",
+      "url": "https://banddirectorstalkshop.com/how-to-string-a-french-horn-valve/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Valve Stem Replacement",
+      "publisher": "Robb Stewart Brass Instruments",
+      "url": "https://www.robbstewart.com/valve-problems-1",
+      "read": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "id": "voice",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Head": {
+      "why": "Cut through the middle, it shows the whole way of the voice at once. The outlines follow a plate in Gray's Anatomy of 1918. The throat is upright, the mouth lies flat, and the tongue stands in the bend.",
+      "ref": 11,
+      "fact": {
+        "text": "A trombone can play many of the notes that a man can sing. The trombone has a few meters of tube for it, the voice only about 20 centimeters. In the voice the folds set the note, not the tube.",
+        "ref": 0
+      }
+    },
+    "Nose cavity": {
+      "why": "It joins in when the soft palate comes down. Then the air goes out through the nose, and you hear an m, an n or the end of the word \"sing\".",
+      "ref": 4,
+      "fact": {
+        "text": "Try it: hold the \"ng\" of \"sing\", then an \"ah\", and pinch your nose during both. You will hear which one needs the nose.",
+        "ref": 0
+      }
+    },
+    "Hard palate": {
+      "why": "A thin plate of bone that keeps the mouth and the nose apart. The tongue works against it: for an \"ee\", as in \"see\", it comes close to this roof.",
+      "ref": 5,
+      "fact": {
+        "text": "It has small ridges just behind the teeth. They hold the food while you bite.",
+        "ref": 5
+      }
+    },
+    "Soft palate": {
+      "why": "It has muscle and no bone in it, so it can move. Up, it shuts the way to the nose, and the sound goes through the mouth. Down, it lets the air flow through the nose too.",
+      "ref": 4,
+      "fact": {
+        "text": "When you sneeze, it guards the nose and sends a part of the spray out through the mouth.",
+        "ref": 4
+      }
+    },
+    "Lips": {
+      "why": "Their opening is one of the two things that make the vowel. Go slowly from the vowel of \"who'd\" to the vowel of \"hard\", and you feel how it grows.",
+      "ref": 0,
+      "fact": {
+        "text": "The skin of the lips has only three to five layers of cells. The skin of the face has up to 16. That helps the blood to shine through, most of all in people with light skin.",
+        "ref": 14
+      }
+    },
+    "Teeth": {
+      "why": "Air that hisses past their edge makes an f or an s. The folds are not needed for these sounds.",
+      "ref": 0,
+      "fact": {
+        "text": "An f and a v are made at the same place. The only difference is that the folds swing for the v. Lay a finger on your throat and you can feel it.",
+        "ref": 0
+      }
+    },
+    "Tongue": {
+      "why": "It narrows the tube at one place, in front, in the middle or behind. This moves the tones that the tube favors, and the ear hears another vowel.",
+      "ref": 0,
+      "fact": {
+        "text": "For a tenor's \"ah\" the two lowest of these tones are near 650 and 1,080 Hz. For an \"ee\" they are near 290 and 1,870 Hz, on almost every note he sings.",
+        "ref": 10
+      }
+    },
+    "Lower jaw": {
+      "why": "It opens the mouth. A low jaw gives an \"ah\", a high jaw an \"ee\" or an \"oo\". The tongue and the lower teeth ride on it.",
+      "ref": 0,
+      "fact": {
+        "text": "It is the only bone of the skull that you can move, apart from the tiny ones in the ear.",
+        "ref": 15
+      }
+    },
+    "Throat": {
+      "why": "It leads the air from the larynx up to the mouth. The tube from the folds to the lips is about 17 centimeters long in men and 14 in women. A longer tube favors lower tones.",
+      "ref": 9,
+      "fact": {
+        "text": "Air and food share this way. They part only at its lower end: the air goes forward into the windpipe, the food goes back into the gullet.",
+        "ref": 16
+      }
+    },
+    "Spine": {
+      "why": "It holds the head upright and forms a firm back wall behind the throat. The larynx hangs in front of its third to sixth bones.",
+      "ref": 2,
+      "fact": {
+        "text": "Nearly all mammals have seven bones in the neck. The known exceptions are the manatee and the sloths.",
+        "ref": 12
+      }
+    },
+    "Epiglottis": {
+      "why": "It stands open while you breathe and sing. When you swallow, it covers the entrance of the larynx, and the food slides past into the gullet.",
+      "ref": 3,
+      "fact": {
+        "text": "It has the shape of a leaf. Aristotle already knew it.",
+        "ref": 3
+      }
+    },
+    "Larynx": {
+      "why": "It sits on top of the windpipe and carries the folds. It guards the lungs first: the voice is its second task. The large model beside the head shows its parts.",
+      "ref": 2,
+      "fact": {
+        "text": "Nine pieces of cartilage form its frame: three single ones and three pairs.",
+        "ref": 2
+      }
+    },
+    "Windpipe": {
+      "why": "The lungs press air up through it. Without stiff rings it would fall flat when you breathe in.",
+      "ref": 6,
+      "fact": {
+        "text": "It has 16 to 20 rings, each about 4 millimeters high. They are open at the back, so they have the shape of a C.",
+        "ref": 6
+      }
+    },
+    "Shield cartilage": {
+      "why": "The folds are fixed to the inner side of its front. A small muscle tips it forward, and that makes the folds longer and tighter. So the note goes up.",
+      "ref": 7,
+      "fact": {
+        "text": "It grows during the teenage years, more in boys than in girls. Its front edge is the Adam's apple, and the voice gets deeper with it.",
+        "ref": 17
+      }
+    },
+    "Vocal folds": {
+      "why": "The air from below pushes them apart, and they fall shut again, mostly more than 100 times in a second. Each time a puff of air gets through. These puffs are the tone.",
+      "ref": 0,
+      "fact": {
+        "text": "They are about 17.5 to 25 millimeters long in men and 12.5 to 17.5 in women. A newborn has folds of 6 to 8 millimeters and cries at 400 to 600 Hz.",
+        "ref": 1
+      }
+    },
+    "Rocker cartilages": {
+      "why": "The back end of each fold is fixed to one of them. When they turn, the folds open to let you breathe or come together to sound.",
+      "ref": 8,
+      "fact": {
+        "text": "They are small pyramids with three sides, and each one stands on the ring like a ball in a socket.",
+        "ref": 8
+      }
+    },
+    "Ring cartilage": {
+      "why": "It is the firm base for the other pieces. The shield tips on it, and the two rockers stand on its high back.",
+      "ref": 13,
+      "fact": {
+        "text": "It has the shape of a signet ring: low in front and high at the back. It is the only full ring around the airway.",
+        "ref": 13
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Voice Acoustics: an introduction to the science of speech and singing",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/voice.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vocal cords",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vocal_cords",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Larynx",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Larynx",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Epiglottis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Epiglottis",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Soft palate",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Soft_palate",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hard palate",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hard_palate",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trachea",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trachea",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cricothyroid muscle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cricothyroid_muscle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Arytenoid cartilage",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arytenoid_cartilage",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vocal tract",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vocal_tract",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Formant values (appendix D)",
+      "publisher": "The Canonical Csound Reference Manual",
+      "url": "https://csound.com/docs/manual/MiscFormants.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Section of nose, mouth, throat and larynx, plate 994 of Gray's Anatomy (1918)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Gray994.png",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cervical vertebrae",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cervical_vertebrae",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cricoid cartilage",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cricoid_cartilage",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lip",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lip",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mandible",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mandible",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pharynx",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pharynx",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Adam's apple",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Adam%27s_apple",
+      "read": "2026-12-30"
+    }
+  ]
+}

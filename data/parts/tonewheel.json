@@ -1,0 +1,150 @@
+{
+  "id": "tonewheel",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Frame": {
+      "why": "Each cell of the generator is a steel box with four wheels. Without the walls the coils would also hear the wheels next door.",
+      "ref": 0,
+      "fact": {
+        "text": "They still hear a little. This leakage was a defect for the maker, but players came to love it, and digital copies now imitate it.",
+        "ref": 5
+      }
+    },
+    "Motor": {
+      "why": "It locks to the waves of the power line. So the speed cannot drift, and the organ never needs a tuner.",
+      "ref": 0,
+      "fact": {
+        "text": "It cannot start by itself. A second motor has to bring it up to speed first, and the player holds a switch for some seconds.",
+        "ref": 1
+      }
+    },
+    "Drive shaft": {
+      "why": "The motor pushes in small jerks, one for each half wave of the power line. The springs take them up, or each tone would tremble.",
+      "ref": 1
+    },
+    "Driving gear": {
+      "why": "The twelve notes of the octave are twelve pairs of gears. This gear and its partner decide the name of the note, and the teeth of the wheel decide the octave.",
+      "ref": 2,
+      "fact": {
+        "text": "Gears can only come near to the usual tuning, because they need whole teeth. Only the A is exact. The rest is off by less than a listener can notice.",
+        "ref": 2
+      }
+    },
+    "Driven gear": {
+      "why": "It drives the wheels only through springs, and it can also turn alone on the shaft. If one shaft gets stuck, the other 47 go on.",
+      "ref": 6
+    },
+    "Springs": {
+      "why": "Gears are never perfectly round. Without the springs their small errors would go straight into the tone.",
+      "ref": 4
+    },
+    "Tonewheel": {
+      "why": "The edge is cut in soft waves and not like a gear, so the current is close to a pure sine wave. Pure tones are easy to mix.",
+      "ref": 1,
+      "fact": {
+        "text": "The top wheels should have 256 teeth. The machine could not cut so many into a two inch wheel, so they got 192 and a faster gear.",
+        "ref": 4
+      }
+    },
+    "Second wheel": {
+      "why": "Two wheels share one shaft: 2 with 32 teeth, 4 with 64, 8 with 128, and 16 with 192. So 48 shafts are enough for the whole organ.",
+      "ref": 0,
+      "fact": {
+        "text": "Five shafts carry a wheel without any teeth. It makes no tone and only keeps the shaft in balance.",
+        "ref": 0
+      }
+    },
+    "Wheel shaft": {
+      "why": "The wheels must run for hours without a sound of their own. Each bearing drinks its oil through a cotton thread from a trough.",
+      "ref": 1,
+      "fact": {
+        "text": "With the wrong oil the organ can start slowly, and in time the threads can clog with gum.",
+        "ref": 1
+      }
+    },
+    "Coil": {
+      "why": "The magnet alone gives no current. Only a change does, and the coil turns each change into a small voltage.",
+      "ref": 1,
+      "fact": {
+        "text": "Low notes have large coils and high notes have small ones. Large ones would waste too much of a fast tone in their iron.",
+        "ref": 1
+      }
+    },
+    "Magnet": {
+      "why": "It fills the space at its tip with magnetism. Each tooth that comes near draws more of it through the coil.",
+      "ref": 3,
+      "fact": {
+        "text": "The tip and the edge of the wheel wear a coat of lacquer. Rust would change the shape of the teeth, and so the tone.",
+        "ref": 1
+      }
+    },
+    "Clamp": {
+      "why": "The gap is part of the sound: even a small change of it alters the shape of the wave.",
+      "ref": 1,
+      "fact": {
+        "text": "The factory set each gap with a meter and then locked the screw. The manual tells the repairer to leave it alone.",
+        "ref": 1
+      }
+    },
+    "Second pickup": {
+      "why": "Each wheel has its own magnet and coil, because all wheels turn all the time. The keys only choose which coils one hears.",
+      "ref": 5
+    },
+    "Terminal": {
+      "why": "The tones wait here at all times. A key closes nine switches and lets nine of them through.",
+      "ref": 5
+    },
+    "Current": {
+      "why": "The number of waves in a second is the number of teeth that pass. An amplifier makes them strong enough for a loudspeaker.",
+      "ref": 3,
+      "fact": {
+        "text": "The idea is older than the organ of 1935. Around 1896 Thaddeus Cahill developed such wheels for his telharmonium.",
+        "ref": 3
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Hammond Organ Technical Information: Detailed theory of operation",
+      "publisher": "Keyboard Exchange International, B3World",
+      "url": "https://b3world.com/hammond-technical-information.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A-100 Service Manual",
+      "publisher": "Hammond Organ Company, at theatreorgans.com",
+      "url": "http://theatreorgans.com/hammond/faq/a-100/a-100.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Technical aspects of the Hammond Organ",
+      "publisher": "Electric Druid",
+      "url": "https://electricdruid.net/technical-aspects-of-the-hammond-organ/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tonewheel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tonewheel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tone Wheel",
+      "publisher": "HammondWiki",
+      "url": "https://www.dairiki.org/HammondWiki/ToneWheel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hammond organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hammond_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tone Wheels",
+      "publisher": "Benton Electronics",
+      "url": "https://bentonelectronics.com/tone-wheels/",
+      "read": "2026-12-30"
+    }
+  ]
+}

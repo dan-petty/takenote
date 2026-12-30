@@ -1,0 +1,194 @@
+{
+  "id": "fortepiano",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Case": {
+      "why": "The strings are thin, like those of a harpsichord. So the case can be much lighter than that of a piano of today, and it needs no frame of metal.",
+      "ref": 0,
+      "fact": {
+        "text": "A new copy of a Viennese piano of 1790 is 221 cm long and weighs only about 90 kg.",
+        "ref": 1
+      }
+    },
+    "Legs": {
+      "why": "The case is only 29 cm high. Four square legs of 59 cm bring the keys up to the hands. These sizes come from a piano that Ferdinand Hofmann made in Vienna about 1790.",
+      "ref": 2
+    },
+    "Knee levers": {
+      "why": "A knee can work while both hands play. The left lever lifts all dampers, and the strings ring on. The piano that Mozart owned had such a lever at the left.",
+      "ref": 3,
+      "fact": {
+        "text": "Mozart praised the knee lever on a piano by Johann Andreas Stein. He wrote that he hardly touched it and it worked at once.",
+        "ref": 3
+      }
+    },
+    "Wooden frame": {
+      "why": "The thin strings pull with only about 1,500 kg in all. Beams of wood can hold that, so there is no iron frame.",
+      "ref": 4,
+      "fact": {
+        "text": "Stein left his wood out in all weathers until it cracked. Then he drove wedges into the cracks. Mozart wrote about how long these pianos lasted.",
+        "ref": 0
+      }
+    },
+    "Soundboard": {
+      "why": "It gives the sound of the thin strings to the air. The tone is softer than that of a modern piano, and it fades sooner.",
+      "ref": 0,
+      "fact": {
+        "text": "The soundboard of a piano of 1720 measured 3.5 mm. Those of today are 6.5 to 9.5 mm thick.",
+        "ref": 5
+      }
+    },
+    "Bridge": {
+      "why": "All strings run side by side and share this one bridge. Its curve gives each note its length, long in the bass and short at the top.",
+      "ref": 6,
+      "fact": {
+        "text": "On a Viennese piano of about 1815 the strings of the lowest F swing over 1.73 meters. Those of the F six octaves higher swing over 5.5 cm.",
+        "ref": 6
+      }
+    },
+    "Hitch rail": {
+      "why": "The far ends of the strings hang on the pins of this rail. It runs along the bent side of the case, close behind the bridge at the top and far behind it in the bass.",
+      "ref": 6
+    },
+    "Pin block": {
+      "why": "It lies across the piano above the keys and holds the tuning pins. At the thin dark rail on it the free part of each string begins. The hammers come up just behind it.",
+      "ref": 7
+    },
+    "Tuning pins": {
+      "why": "There are 122 of them here, two for each note. They stand in rows close behind the nameboard, where the tuner can reach them from the front.",
+      "ref": 7,
+      "fact": {
+        "text": "The famous maker Anton Walter gave the highest notes of some of his pianos a third string.",
+        "ref": 8
+      }
+    },
+    "Strings": {
+      "why": "Viennese makers mostly used two strings for each note. English makers of that time already used three. Thin strings sound clear and light.",
+      "ref": 0,
+      "fact": {
+        "text": "The sound changes over the keyboard. It buzzes a little in the bass, is round in the middle and tinkles at the top.",
+        "ref": 0
+      }
+    },
+    "Keys": {
+      "why": "A key goes down only about half as far as on a piano of today, so fast notes are easy. Its far end carries the hammer and lifts the damper.",
+      "ref": 0,
+      "fact": {
+        "text": "On many keyboards of Mozart's time the long keys were dark and the short ones light. Nobody knows quite why the colors changed places later. One idea is that people liked a brighter keyboard.",
+        "ref": 9
+      }
+    },
+    "Hammers": {
+      "why": "Each hammer sits in a fork on its own key and rides up with it. When the key lifts the fork, the tail of the hammer is held back, so its head jumps to the string.",
+      "ref": 10,
+      "fact": {
+        "text": "This action needs only about a quarter of the force that a modern piano asks from a finger.",
+        "ref": 0
+      }
+    },
+    "Escapement": {
+      "why": "The nose of the block holds the tail of the hammer down. Just before the blow the tail slips out in front of it. The hammer flies on alone and can fall back at once.",
+      "ref": 10,
+      "fact": {
+        "text": "Johann Andreas Stein of Augsburg added this sprung block to an older, simple action. Makers in Vienna used it almost to the end of the 19th century.",
+        "ref": 10
+      }
+    },
+    "Dampers": {
+      "why": "Each one stands on its key and lies on the strings from above. The key lifts it, and when the key comes back, it falls and stops the sound.",
+      "ref": 0,
+      "fact": {
+        "text": "They could also stay up all together. Almost all pianos of the last thirty years of the 18th century had a knee lever for this.",
+        "ref": 3
+      }
+    },
+    "Moderator": {
+      "why": "When this thin cloth slides between the hammers and the strings, the tone gets soft and veiled. In this model the right knee lever moves it. Other pianos have a knob in the nameboard for it.",
+      "ref": 4,
+      "fact": {
+        "text": "Some upright pianos still have a relative of it: a middle pedal that lowers felt between the hammers and the strings, so that one can practice quietly.",
+        "ref": 3
+      }
+    },
+    "Nameboard": {
+      "why": "It closes the space above the keys, so one does not see the hammers. Ferdinand Hofmann of Vienna put an oval plate with his name on it. This model has no name.",
+      "ref": 2
+    },
+    "Lid": {
+      "why": "It has two parts. The front part folds back over the large one. Then the whole lid goes up and turns on hinges at the left side of the case.",
+      "ref": 2
+    },
+    "Lid prop": {
+      "why": "A plain stick holds the lid open. It stands on the right side of the case, close to the corner where the bent side begins.",
+      "ref": 2
+    }
+  },
+  "refs": [
+    {
+      "title": "Fortepiano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fortepiano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fortepiano after Walter 1790",
+      "publisher": "Paul McNulty, piano maker",
+      "url": "https://www.fortepiano.eu/anton-walter-fortepiano/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Grand piano by Ferdinand Hofmann, Vienna, about 1790: record and photo",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503677",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano pedals",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piano_pedals",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Early piano I: Introducing the fortepiano",
+      "publisher": "C. Beebe, CBH Technical Library",
+      "url": "https://www.hpschd.nu/tech/epf/fp.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano design factors: Soundboards",
+      "publisher": "H. A. Conklin, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/soundboards.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Grand piano by Joseph Böhm, Vienna, about 1815 to 1820: record and photos",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/503202",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Grand piano, probably by Johann Schmidt, Salzburg, about 1790 to 1795: record and photos",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/505526",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fortepiano after Anton Walter",
+      "publisher": "J. C. Neupert, keyboard maker",
+      "url": "https://www.jc-neupert.de/en/component/virtuemart/new-instruments/fortepianos/fortepiano-a-walter-detail",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The white keys and black keys were reversed on pianos in Mozart's day",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/trivia/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Action (piano)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Action_(piano)",
+      "read": "2026-12-30"
+    }
+  ]
+}

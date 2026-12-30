@@ -1,0 +1,703 @@
+{
+ "pieces": [
+  {
+   "id": "come-again",
+   "name": "Come Again",
+   "composer": "John Dowland",
+   "year": 1597,
+   "bars": "The end of the song, \"to see, to hear, to touch, to kiss, to die\"",
+   "ids": [
+    "soprano",
+    "alto",
+    "tenor",
+    "bass"
+   ],
+   "listen": "The soprano climbs one step with each wish, \"to see, to hear, to touch, to kiss\", and the lower voices answer. On \"to die\" she holds the highest note, and then the line falls back to rest.",
+   "left": "The book also has a part for a lute. It is not here.",
+   "source": "Mutopia, after the First Booke of Songes, 1597",
+   "url": "https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/DowlandJ/ALS17/ComeAgain",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "John Dowland, Wikipedia",
+     "https://en.wikipedia.org/wiki/John_Dowland"
+    ]
+   ]
+  },
+  {
+   "id": "mantua-1607",
+   "name": "L'Orfeo, Toccata",
+   "composer": "Claudio Monteverdi",
+   "year": 1607,
+   "bars": "The whole piece, once",
+   "ids": [
+    "natural-trumpet",
+    "sackbut",
+    "violin",
+    "cornett",
+    "viola",
+    "viola-da-gamba",
+    "cello",
+    "violone",
+    "theorbo",
+    "harpsichord",
+    "regal"
+   ],
+   "listen": "A fanfare opens one of the first operas. The trumpets have no valves, so the lowest ones can only hold a note or two, and nearly all the running notes belong to the highest one.",
+   "left": "The print asks for all the instruments and does not say who plays what. Here the others join in bar 9.",
+   "source": "Typed from the print of 1615 and compared with the print of 1609",
+   "url": "https://archive.org/details/imslp-favola-in-musica-sv-318-monteverdi-claudio",
+   "license": "Public domain",
+   "also": [
+    [
+     "L'Orfeo, Wikipedia",
+     "https://en.wikipedia.org/wiki/L%27Orfeo"
+    ]
+   ]
+  },
+  {
+   "id": "cello-suite",
+   "name": "Cello Suite No. 1, Prelude",
+   "composer": "Johann Sebastian Bach",
+   "year": 1720,
+   "about": true,
+   "bars": "Bars 1 to 4",
+   "ids": [
+    "cello"
+   ],
+   "listen": "One cello plays a tune, a middle voice and a bass, because the notes of each chord come one after the other. In all four bars the lowest note is the same open string, G, and it rings on under the others.",
+   "left": "The tempo is a choice of this page. Bach wrote none.",
+   "source": "Typed from the Bach edition, volume 27, checked with a second edition",
+   "url": "https://archive.org/details/bach-gesellschaft-ausgabe",
+   "license": "Public domain",
+   "also": [
+    [
+     "Cello Suites (Bach), Wikipedia",
+     "https://en.wikipedia.org/wiki/Cello_Suites_(Bach)"
+    ]
+   ]
+  },
+  {
+   "id": "brandenburg-4",
+   "name": "Brandenburg Concerto No. 4",
+   "composer": "Johann Sebastian Bach",
+   "year": 1721,
+   "bars": "First movement, bars 1 to 25",
+   "ids": [
+    "violin",
+    "alto-recorder",
+    "viola",
+    "cello",
+    "violone",
+    "harpsichord"
+   ],
+   "listen": "Two recorders carry the tune side by side, and the strings only tap the first beat of a bar. From bar 13 on, the solo violin takes over with quick notes.",
+   "left": "The harpsichord plays only its bass line here. A player adds the chords freely.",
+   "source": "OpenScore Orchestra",
+   "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Bach%2C_Johann_Sebastian/Brandenburg_Concerto_No.4%2C_BWV.1049/1",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Brandenburg Concertos, Wikipedia",
+     "https://en.wikipedia.org/wiki/Brandenburg_Concertos"
+    ]
+   ]
+  },
+  {
+   "id": "leipzig-1730",
+   "name": "Sinfonia of the cantata BWV 29",
+   "composer": "Johann Sebastian Bach",
+   "year": 1731,
+   "bars": "Bars 1 to 28, and the first chord of bar 29",
+   "ids": [
+    "natural-trumpet",
+    "timpani",
+    "baroque-oboe",
+    "violin",
+    "viola",
+    "pipe-organ",
+    "cello",
+    "violone",
+    "bassoon"
+   ],
+   "listen": "The right hand of the organ runs and runs, nearly without a rest. Bach took this line from a prelude that he had written for a violin alone. The trumpets and drums only strike the chords.",
+   "source": "Typed from the edition of the Bach-Gesellschaft, 1855, and compared with a second encoding",
+   "url": "https://archive.org/details/bach-gesellschaft-ausgabe",
+   "license": "Public domain",
+   "also": [
+    [
+     "Wir danken dir, Gott, wir danken dir, BWV 29, Wikipedia",
+     "https://en.wikipedia.org/wiki/Wir_danken_dir,_Gott,_wir_danken_dir,_BWV_29"
+    ]
+   ]
+  },
+  {
+   "id": "quoniam",
+   "name": "Mass in B minor, Quoniam",
+   "composer": "Johann Sebastian Bach",
+   "year": 1733,
+   "bars": "Bars 1 to 13",
+   "ids": [
+    "natural-horn",
+    "bassoon",
+    "cello"
+   ],
+   "listen": "A hunting horn without valves leaps up a whole octave and shines above two bassoons and a cello. In the whole mass the horn plays only in this movement.",
+   "left": "The solo singer enters later and is not here.",
+   "source": "OpenScore Orchestra",
+   "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Bach%2C_Johann_Sebastian/B_Minor_Mass%2C_BWV.232/09a",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Mass in B minor structure, Wikipedia",
+     "https://en.wikipedia.org/wiki/Mass_in_B_minor_structure"
+    ]
+   ]
+  },
+  {
+   "id": "london-1749",
+   "name": "Music for the Royal Fireworks, La Réjouissance",
+   "composer": "George Frideric Handel",
+   "year": 1749,
+   "bars": "The whole piece, once",
+   "ids": [
+    "natural-trumpet",
+    "natural-horn",
+    "timpani",
+    "baroque-oboe",
+    "bassoon",
+    "contrabassoon"
+   ],
+   "listen": "Music for the open air: no strings, but trumpets, horns, drums and many oboes. The horns read the same notes as the lower trumpets and sound an octave deeper.",
+   "left": "The print asks for the piece three times: by the trumpets, by the horns and oboes, and by all together. This is the third time.",
+   "source": "Typed from the edition of the German Handel Society, 1886. The first trumpet and the bass are compared with a second encoding",
+   "url": "https://www.digitale-sammlungen.de/en/view/bsb00016884?page=134",
+   "license": "Public domain",
+   "also": [
+    [
+     "Music for the Royal Fireworks, Wikipedia",
+     "https://en.wikipedia.org/wiki/Music_for_the_Royal_Fireworks"
+    ]
+   ]
+  },
+  {
+   "id": "mannheim-1758",
+   "name": "Symphony in D major, the crescendo",
+   "composer": "Johann Stamitz",
+   "year": 1759,
+   "bars": "First movement, bars 1 to 24",
+   "ids": [
+    "natural-horn",
+    "baroque-oboe",
+    "clarinet",
+    "bassoon",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "From bar 13 the music grows from soft to loud, a little more in each bar. The orchestra of Mannheim was famous for this. The violins have up to 16 notes in a bar.",
+   "left": "The two flutes of the orchestra have no part here.",
+   "source": "Typed from Denkmäler der Tonkunst in Bayern, 1902. The horns are compared with the first print of 1761",
+   "url": "https://www.digitale-sammlungen.de/en/view/bsb00064300?page=74",
+   "license": "Public domain",
+   "also": [
+    [
+     "Mannheim school, Wikipedia",
+     "https://en.wikipedia.org/wiki/Mannheim_school"
+    ]
+   ]
+  },
+  {
+   "id": "vienna-1781",
+   "name": "String Quartet Op. 33 No. 2, the joke at the end",
+   "composer": "Joseph Haydn",
+   "year": 1781,
+   "bars": "Last movement, from the upbeat at the end of bar 140 to bar 172",
+   "ids": [
+    "violin",
+    "viola",
+    "cello"
+   ],
+   "listen": "Is it over? The tune comes in pieces, with a silent bar after each one. Then come three silent bars, and people begin to clap. And then the first piece of the tune starts once more, very softly, and that is the end.",
+   "source": "Typed from the parts printed in Paris, 1783, and compared with an edition of 1896",
+   "url": "https://archive.org/details/sixquatuorspourd00hayd_0",
+   "license": "Public domain",
+   "also": [
+    [
+     "String Quartets, Op. 33, Wikipedia",
+     "https://en.wikipedia.org/wiki/String_Quartets,_Op._33_(Haydn)"
+    ]
+   ]
+  },
+  {
+   "id": "emperor-quartet",
+   "name": "Emperor Quartet",
+   "composer": "Joseph Haydn",
+   "year": 1797,
+   "bars": "Second movement, the first 8 bars",
+   "ids": [
+    "violin",
+    "viola",
+    "cello"
+   ],
+   "listen": "The first violin sings a hymn, and the other three walk below it in calm steps. Four variations follow, and in each one another player has the tune.",
+   "source": "OpenScore String Quartets",
+   "url": "https://github.com/OpenScore/StringQuartets",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Gott erhalte Franz den Kaiser, Wikipedia",
+     "https://en.wikipedia.org/wiki/Gott_erhalte_Franz_den_Kaiser"
+    ]
+   ]
+  },
+  {
+   "id": "beethoven-5",
+   "name": "Fifth Symphony",
+   "composer": "Ludwig van Beethoven",
+   "year": 1808,
+   "bars": "First movement, bars 1 to 21",
+   "ids": [
+    "flute",
+    "oboe",
+    "clarinet",
+    "bassoon",
+    "natural-horn",
+    "natural-trumpet",
+    "timpani",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "Four notes, short short short long, and nearly the whole piece grows out of them. Only the strings and the clarinets play them at first; then they wander from group to group, until everybody stops and one long note of the violins is left.",
+   "source": "OpenScore Orchestra",
+   "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.5%2C_Op.67/1",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Symphony No. 5, Wikipedia",
+     "https://en.wikipedia.org/wiki/Symphony_No._5_(Beethoven)"
+    ]
+   ]
+  },
+  {
+   "id": "three-birds",
+   "name": "Pastoral Symphony, three birds",
+   "composer": "Ludwig van Beethoven",
+   "year": 1808,
+   "bars": "Second movement, bars 129 to 132",
+   "ids": [
+    "flute",
+    "oboe",
+    "clarinet"
+   ],
+   "listen": "The flute is a nightingale, the oboe a quail and the two clarinets a cuckoo: Beethoven wrote the names into the score. Look for the quail: one note, three times, again and again.",
+   "source": "OpenScore Orchestra",
+   "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.6%2C_Op.68/2",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Symphony No. 6, Wikipedia",
+     "https://en.wikipedia.org/wiki/Symphony_No._6_(Beethoven)"
+    ]
+   ]
+  },
+  {
+   "id": "ode-to-joy",
+   "name": "Ninth Symphony, Ode to Joy",
+   "composer": "Ludwig van Beethoven",
+   "year": 1824,
+   "bars": "Fourth movement, bars 92 to 99",
+   "ids": [
+    "cello",
+    "double-bass"
+   ],
+   "listen": "One of the most famous tunes of all first comes as a whisper, from the lowest strings alone. Look how flat it lies: no note is more than one step away from the one before.",
+   "source": "Typed and checked with two editions: Breitkopf & Härtel and OpenScore Orchestra",
+   "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.9%2C_Op.125/4",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Symphony No. 9, Wikipedia",
+     "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+    ]
+   ]
+  },
+  {
+   "id": "vienna-1824",
+   "name": "Ninth Symphony, the choir",
+   "composer": "Ludwig van Beethoven",
+   "year": 1824,
+   "bars": "Last movement, bars 541 to 558",
+   "ids": [
+    "flute",
+    "oboe",
+    "bassoon",
+    "natural-horn",
+    "natural-trumpet",
+    "timpani",
+    "choir",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "After two hushed bars the whole choir sings the tune that everybody knows. The strings below never stand still: six quick notes in each bar, to the end.",
+   "left": "Clarinets, trombones, the piccolo, the drums of the Turkish music and the four soloists rest in these bars.",
+   "source": "OpenScore Orchestra, compared with a second encoding and with a print of 1862",
+   "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.9%2C_Op.125/4",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Symphony No. 9, Wikipedia",
+     "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+    ]
+   ]
+  },
+  {
+   "id": "hurdy-gurdy-man",
+   "name": "Winterreise, The Hurdy-Gurdy Man",
+   "composer": "Franz Schubert",
+   "year": 1827,
+   "bars": "Bars 1 to 14",
+   "ids": [
+    "tenor",
+    "fortepiano"
+   ],
+   "listen": "At the bottom of the left hand two notes sound again and again and never change, like the drone strings of a hurdy-gurdy. Above them a poor tune turns in circles, and the singer speaks more than he sings.",
+   "source": "OpenScore Lieder",
+   "url": "https://github.com/OpenScore/Lieder",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Winterreise, Wikipedia",
+     "https://en.wikipedia.org/wiki/Winterreise"
+    ]
+   ]
+  },
+  {
+   "id": "witches-sabbath",
+   "name": "Symphonie fantastique, Dies irae",
+   "composer": "Hector Berlioz",
+   "year": 1830,
+   "bars": "Fifth movement, bars 127 to 147",
+   "ids": [
+    "bassoon",
+    "ophicleide"
+   ],
+   "listen": "Four bassoons and two ophicleides, huge brass horns with keys, play an old chant about the day of judgment. Nearly all notes have the same length, slow and heavy like steps.",
+   "left": "The church bells are not here.",
+   "source": "Typed from Wikipedia and compared with the medieval chant",
+   "url": "https://en.wikipedia.org/wiki/Symphonie_fantastique",
+   "license": "Public domain",
+   "also": [
+    [
+     "Dies irae, Wikipedia",
+     "https://en.wikipedia.org/wiki/Dies_irae"
+    ]
+   ]
+  },
+  {
+   "id": "paris-1830",
+   "name": "Symphonie fantastique, March to the Scaffold",
+   "composer": "Hector Berlioz",
+   "year": 1830,
+   "bars": "The end, bars 160 to 178",
+   "ids": [
+    "flute",
+    "oboe",
+    "clarinet",
+    "natural-horn",
+    "cornet",
+    "natural-trumpet",
+    "bassoon",
+    "trombone",
+    "ophicleide",
+    "timpani",
+    "snare-drum",
+    "cymbals",
+    "bass-drum",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "Everybody marches, and then a clarinet is alone: the condemned man thinks of his love once more. One hard chord cuts him off. It is the blade. After it the drums roll for eight bars, and the brass cheers like a crowd.",
+   "source": "Typed from the first full score, Brandus, Paris, and compared with the piano score by Liszt",
+   "url": "https://www.digitale-sammlungen.de/en/view/bsb11462728?page=91",
+   "license": "Public domain",
+   "also": [
+    [
+     "Symphonie fantastique, Wikipedia",
+     "https://en.wikipedia.org/wiki/Symphonie_fantastique"
+    ]
+   ]
+  },
+  {
+   "id": "bayreuth-1876",
+   "name": "Das Rheingold, the gods enter Valhalla",
+   "composer": "Richard Wagner",
+   "year": 1854,
+   "bars": "The last 15 bars of the opera, and one more in which the last chord rings",
+   "ids": [
+    "piccolo",
+    "flute",
+    "oboe",
+    "cor-anglais",
+    "clarinet",
+    "bass-clarinet",
+    "bassoon",
+    "french-horn",
+    "trumpet",
+    "bass-trumpet",
+    "trombone",
+    "bass-trombone",
+    "contrabass-trombone",
+    "wagner-tuba",
+    "tuba",
+    "timpani",
+    "harp",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "Nearly every player of a huge orchestra is busy. The strings play nine notes on each beat and the winds three, so the chord shimmers. Under it the low brass strides in long notes.",
+   "left": "Wagner wrote six different parts for six harps. Only the first one is here.",
+   "source": "Typed from a handwritten score of about 1869 and compared with the concert version of about 1879",
+   "url": "https://www.digitale-sammlungen.de/en/view/bsb00069313?page=466",
+   "license": "Public domain",
+   "also": [
+    [
+     "Das Rheingold, Wikipedia",
+     "https://en.wikipedia.org/wiki/Das_Rheingold"
+    ]
+   ]
+  },
+  {
+   "id": "alphorn",
+   "name": "First Symphony, the alphorn",
+   "composer": "Johannes Brahms",
+   "year": 1876,
+   "bars": "Fourth movement, bars 30 to 38",
+   "ids": [
+    "french-horn",
+    "trombone",
+    "bass-trombone",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "A horn calls as if across a valley, and the trombones lay a soft carpet under it. The two horns take turns: when the first one breathes, the second one holds the last note.",
+   "left": "The trembling violins, the woodwinds and the soft drum roll are not here.",
+   "source": "OpenScore Orchestra",
+   "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Brahms%2C_Johannes/Symphony_No.1%2C_Op.68/4",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Symphony No. 1, Wikipedia",
+     "https://en.wikipedia.org/wiki/Symphony_No._1_(Brahms)"
+    ]
+   ]
+  },
+  {
+   "id": "faun",
+   "name": "Prelude to the Afternoon of a Faun",
+   "composer": "Claude Debussy",
+   "year": 1894,
+   "bars": "Bars 1 to 4",
+   "ids": [
+    "flute"
+   ],
+   "listen": "A flute alone slides down and up again in tiny steps, without a beat that you could count. Nobody knows yet in which key the piece will be.",
+   "left": "In bar 4 other instruments enter. They are not here.",
+   "source": "Typed from the Jobert score, 1922, and checked with a second source",
+   "url": "https://archive.org/details/prludelaprsmidid00debu",
+   "license": "Public domain",
+   "also": [
+    [
+     "Prélude à l’après-midi d’un faune, Wikipedia",
+     "https://en.wikipedia.org/wiki/Pr%C3%A9lude_%C3%A0_l%27apr%C3%A8s-midi_d%27un_faune"
+    ]
+   ]
+  },
+  {
+   "id": "maple-leaf-rag",
+   "name": "Maple Leaf Rag",
+   "composer": "Scott Joplin",
+   "year": 1899,
+   "bars": "Upbeat and bars 1 to 16",
+   "ids": [
+    "grand-piano"
+   ],
+   "listen": "The left hand marches, low note, chord, low note, chord. The right hand puts its accents between the steps: that is ragtime.",
+   "source": "Mutopia, after the first edition of 1899",
+   "url": "https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/JoplinS/maple",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Maple Leaf Rag, Wikipedia",
+     "https://en.wikipedia.org/wiki/Maple_Leaf_Rag"
+    ]
+   ]
+  },
+  {
+   "id": "munich-1910",
+   "name": "Eighth Symphony, the beginning",
+   "composer": "Gustav Mahler",
+   "year": 1906,
+   "bars": "Bars 1 to 20 and one chord",
+   "ids": [
+    "flute",
+    "oboe",
+    "e-flat-clarinet",
+    "clarinet",
+    "bass-clarinet",
+    "bassoon",
+    "contrabassoon",
+    "trumpet",
+    "trombone",
+    "timpani",
+    "pipe-organ",
+    "choir",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "The organ holds one chord, and the choirs call out: \"Veni, creator spiritus\", come, creator spirit. Trombones and trumpets answer, and for two bars nobody else moves.",
+   "left": "One voice stands here for both large choirs. The horns, the children and the soloists come later.",
+   "source": "Typed from the first printed parts and compared with the first score, both of 1911",
+   "url": "https://archive.org/details/imslp-no8-mahler-gustav",
+   "license": "Public domain",
+   "also": [
+    [
+     "Symphony No. 8, Wikipedia",
+     "https://en.wikipedia.org/wiki/Symphony_No._8_(Mahler)"
+    ]
+   ]
+  },
+  {
+   "id": "bolero",
+   "name": "Boléro, the snare drum",
+   "composer": "Maurice Ravel",
+   "year": 1928,
+   "bars": "The two bars of the drum, twice",
+   "ids": [
+    "snare-drum"
+   ],
+   "listen": "The drummer plays these two bars 169 times without a change, from very soft to very loud. Everything else in the piece is laid on top of it.",
+   "source": "Typed from Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bol%C3%A9ro",
+   "license": "Public domain in the European Union, and in the United States since 2025",
+   "also": []
+  },
+  {
+   "composer": "Written for this page",
+   "year": 2026,
+   "own": true,
+   "source": "Written for this page",
+   "url": "",
+   "license": "MIT",
+   "id": "twelve-bar-blues",
+   "name": "Twelve-bar blues",
+   "bars": "12 bars",
+   "ids": [
+    "harmonica",
+    "electric-guitar",
+    "electric-bass",
+    "drum-kit"
+   ],
+   "listen": "The harmonica asks, repeats the question and then gives the answer, and it leaves room after each line. The bass shows the plan: four bars at home, two higher, two at home, then the highest step and back.",
+   "also": [
+    [
+     "Twelve-bar blues, Wikipedia",
+     "https://en.wikipedia.org/wiki/Twelve-bar_blues"
+    ]
+   ]
+  },
+  {
+   "composer": "Written for this page",
+   "year": 2026,
+   "own": true,
+   "source": "Written for this page",
+   "url": "",
+   "license": "MIT",
+   "id": "boogie-woogie",
+   "name": "Boogie-woogie",
+   "bars": "12 bars",
+   "ids": [
+    "upright-piano"
+   ],
+   "listen": "The left hand walks up and down without a pause, eight notes in each bar. It has the same twelve bars as the blues, only much faster.",
+   "also": [
+    [
+     "Boogie-woogie, Wikipedia",
+     "https://en.wikipedia.org/wiki/Boogie-woogie"
+    ]
+   ]
+  },
+  {
+   "composer": "Written for this page",
+   "year": 2026,
+   "own": true,
+   "source": "Written for this page",
+   "url": "",
+   "license": "MIT",
+   "id": "rock-groove",
+   "name": "Rock groove",
+   "bars": "8 bars",
+   "ids": [
+    "electric-guitar",
+    "electric-bass",
+    "drum-kit"
+   ],
+   "listen": "The bass guitar and the bass drum hold the ground, and the snare drum hits on two and four. The guitar plays only two different notes at a time, which stay clear when the sound is dirty.",
+   "also": []
+  },
+  {
+   "composer": "Written for this page",
+   "year": 2026,
+   "own": true,
+   "source": "Written for this page",
+   "url": "",
+   "license": "MIT",
+   "id": "drum-machine",
+   "name": "Drum machine",
+   "bars": "8 bars",
+   "ids": [
+    "tr-808"
+   ],
+   "listen": "The bass drum begins alone, and every two bars another sound joins: hand clap, hi-hats, cowbell. Each sound has its own track here, as on the row of sixteen buttons of the machine.",
+   "also": [
+    [
+     "Roland TR-808, Wikipedia",
+     "https://en.wikipedia.org/wiki/Roland_TR-808"
+    ]
+   ]
+  },
+  {
+   "composer": "Written for this page",
+   "year": 2026,
+   "own": true,
+   "source": "Written for this page",
+   "url": "",
+   "license": "MIT",
+   "id": "acid-bass",
+   "name": "Acid bass line",
+   "bars": "8 bars",
+   "ids": [
+    "tb-303",
+    "tr-909"
+   ],
+   "listen": "A small silver box repeats the same two bars, sixteen quick steps in each, and a few notes jump up or shout. The drums join after two bars: the bass drum on every beat and an open hi-hat between the beats.",
+   "also": [
+    [
+     "Roland TB-303, Wikipedia",
+     "https://en.wikipedia.org/wiki/Roland_TB-303"
+    ]
+   ]
+  }
+ ]
+}

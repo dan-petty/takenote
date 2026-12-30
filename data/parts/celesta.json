@@ -1,0 +1,116 @@
+{
+  "id": "celesta",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Case": {
+      "why": "It holds two levels of plates, one above the keys and one below them. That keeps the cabinet slim, so it fits into a small orchestra pit.",
+      "ref": 2,
+      "fact": {
+        "text": "A celesta of this size weighs 98 kilograms.",
+        "ref": 2
+      }
+    },
+    "Lid": {
+      "why": "The celesta is too soft to be heard when the full orchestra plays. With the lid up, more of the sound gets out.",
+      "ref": 1,
+      "fact": {
+        "text": "The name comes from the French word for heavenly.",
+        "ref": 1
+      }
+    },
+    "Front panel": {
+      "why": "Behind it stand the plates, hammers and boxes of the lower level. The sound passes through the wire.",
+      "ref": 2
+    },
+    "Music desk": {
+      "why": "Folded down, this board lies over the keys. Folded up, it holds the music in front of the player.",
+      "ref": 2,
+      "fact": {
+        "text": "The part is written an octave lower than it sounds, often on two staffs as for a piano.",
+        "ref": 0
+      }
+    },
+    "Keys": {
+      "why": "A pianist can play it at once. The far end of the key goes up when the finger goes down, and that starts the hammer.",
+      "ref": 0,
+      "fact": {
+        "text": "It belongs to the percussion family, but a pianist usually plays it.",
+        "ref": 0
+      }
+    },
+    "Push rods": {
+      "why": "The keys lie low and the hammers lie high. A rod carries the motion up. With the screw at its foot the maker sets its length.",
+      "ref": 0
+    },
+    "Hammers": {
+      "why": "A keyboard glockenspiel has metal hammers and sounds bright and hard. Felt makes the tone of the celesta much warmer.",
+      "ref": 0,
+      "fact": {
+        "text": "In an upright piano the hammers strike from the side, in a grand piano from below. Here they come from above.",
+        "ref": 0
+      }
+    },
+    "Dampers": {
+      "why": "The felt lies on the end of the plate and keeps it quiet. When a hammer falls, a long wire tips the lever of its damper, and the felt lifts. When the key goes up, the felt comes back and ends the note.",
+      "ref": 0
+    },
+    "Steel plates": {
+      "why": "Each note has its own plate. Its length and its thickness must be exact, because they make the tone. It rests on two points that hardly move, so both ends can swing.",
+      "ref": 3,
+      "fact": {
+        "text": "Before the celesta, the Mustel workshop in Paris built a keyboard with tuning forks. It was too quiet for an orchestra.",
+        "ref": 1
+      }
+    },
+    "Resonators": {
+      "why": "Each box is tuned to the main tone of its plate and makes it stronger. The lower the note, the larger the box.",
+      "ref": 0,
+      "fact": {
+        "text": "In the instruments of Mustel, the inventor, several plates shared one box. Here each plate has its own.",
+        "ref": 0
+      }
+    },
+    "Lower level": {
+      "why": "Neighbor notes lie on different levels, one up and one down. So low and high notes are mixed on both, and a scale sounds even.",
+      "ref": 0,
+      "fact": {
+        "text": "Tchaikovsky heard a celesta in Paris in 1891 and ordered one. A year later the Dance of the Sugar Plum Fairy made its sound famous.",
+        "ref": 0
+      }
+    },
+    "Pedal": {
+      "why": "It works like the right pedal of a piano. When all the felts are up, the notes ring on after the fingers leave the keys.",
+      "ref": 0,
+      "fact": {
+        "text": "Old celestas often have it in the middle, where it is awkward for a pianist. Here it is a little to the right.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "All about the celesta",
+      "publisher": "Schiedmayer Celesta GmbH",
+      "url": "https://www.celesta-schiedmayer.de/en/celesta/all-about-the-celesta/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Celesta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Celesta",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "5 1/2 octave celesta, model Compact",
+      "publisher": "Schiedmayer Celesta GmbH",
+      "url": "https://www.celesta-schiedmayer.de/en/celesta/celesta-models/5-5-octave-model-compact/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Structure of the Celesta: Celesta sound bars are lined up in rows-like a metallophone",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/celesta/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    }
+  ]
+}

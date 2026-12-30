@@ -1,0 +1,180 @@
+{
+  "id": "violin",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Top plate": {
+      "why": "A string alone moves very little air. It shakes this wide plate of spruce through the bridge, and the plate makes the sound that you hear. The two f-holes let the air in the body swing in and out.",
+      "ref": 0,
+      "fact": {
+        "text": "From the time of Amati to the time of Guarneri the f-holes of violins grew longer, and that made violins louder. A study found that chance could be enough: each copy of a hole differs by about 2 percent.",
+        "ref": 1
+      }
+    },
+    "Bass bar": {
+      "why": "The bridge rocks, and its foot on this side moves up and down with the low notes. The bar takes that motion along the plate. Without it, only a small area of the top would follow.",
+      "ref": 0,
+      "fact": {
+        "text": "Most old violins have a newer and heavier bar than the one their maker put in. They were rebuilt for heavier strings, with a longer neck that leans back.",
+        "ref": 2
+      }
+    },
+    "Sound post": {
+      "why": "This small rod stands near the foot of the bridge on the side of the high strings. It keeps the top from sinking under the strings, and it joins the top to the back. No glue holds it, only pressure.",
+      "ref": 4,
+      "fact": {
+        "text": "In French and in Italian its name means soul. A move of a quarter of a millimeter can already change the sound of the violin.",
+        "ref": 3
+      }
+    },
+    "Ribs": {
+      "why": "These thin strips of maple join the two plates and close the box. The maker bends them with heat. Blocks in the corners and at the ends keep the shape, and thin linings give the glue a wider edge.",
+      "ref": 4,
+      "fact": {
+        "text": "The air in the box has its own note, like the air in a bottle. It lies near D4. Sing that note close to the f-holes, and you may hear the violin answer.",
+        "ref": 0
+      }
+    },
+    "Back": {
+      "why": "A plate of hard maple closes the box from below. The post brings it the motion of the top. The small tongue at the upper end gives more glue surface to the neck joint, which must hold against the strings.",
+      "ref": 4,
+      "fact": {
+        "text": "The body is held by glue made from animal hides. Heat and moisture open it again, so a repairer can take the violin apart without breaking the wood.",
+        "ref": 4
+      }
+    },
+    "Neck and scroll": {
+      "why": "The neck carries the fingerboard and gives the hand a place to slide. The pegs sit in the hollow box behind the nut. The scroll is an ornament, and also a good grip for the fingers while tuning.",
+      "ref": 4,
+      "fact": {
+        "text": "On many old violins the scroll is older than the neck below it. When longer necks came into use, makers cut off the old scroll and joined it to a new neck.",
+        "ref": 4
+      }
+    },
+    "Fingerboard": {
+      "why": "A finger presses the string onto it, and only the part from there to the bridge swings. Ebony is hard, so the strings wear it slowly. There are no frets: the player must know each place.",
+      "ref": 2,
+      "fact": {
+        "text": "This board used to be much shorter. Around 1700 it was about 20 cm long. Today it is about 27 cm.",
+        "ref": 5
+      }
+    },
+    "Pegs": {
+      "why": "Each peg winds up one string and so sets its pitch. It is a slim cone in a cone shaped hole. A push inward makes it hold by friction. If the hole wears out, the peg slips and the string goes flat.",
+      "ref": 6,
+      "fact": {
+        "text": "The cone is very slim. Over a length of 30 mm its diameter changes by only 1 mm.",
+        "ref": 6
+      }
+    },
+    "Bridge": {
+      "why": "It holds the strings up and carries their motion down into the top. The upper edge is curved, so that the bow can play each string by itself.",
+      "ref": 4,
+      "fact": {
+        "text": "Tuning pulls the bridge a little toward the fingerboard. If nobody sets it straight again, it can bend for good.",
+        "ref": 4
+      }
+    },
+    "Tailpiece": {
+      "why": "The lower ends of the strings hook into it. A loop ties it to the button at the end of the body. It must be strong enough for the pull of all four strings together.",
+      "ref": 7,
+      "fact": {
+        "text": "The short bit of string behind the bridge has a pitch too. On many violins it is one sixth of the playing length. That gives a note two octaves and a fifth above the open string.",
+        "ref": 7
+      }
+    },
+    "End button": {
+      "why": "The loop of the tailpiece goes around this button, so it takes the pull of all the strings. It sits in a tapered hole in the solid block behind the rib.",
+      "ref": 4,
+      "fact": {
+        "text": "The loop used to be gut with a knot, and it was hard to set to the right length. Now it is mostly nylon or wire with a thread at the ends.",
+        "ref": 7
+      }
+    },
+    "Chin rest": {
+      "why": "The jaw presses on it and holds the violin still, so that the left hand is free to move along the neck. Clamps hold it at the edge. It must not touch the tailpiece, or it buzzes.",
+      "ref": 8,
+      "fact": {
+        "text": "The violinist Louis Spohr invented it around 1820. He wanted to protect his tailpiece. It is said that he had broken one with his wild playing.",
+        "ref": 8
+      }
+    },
+    "Strings": {
+      "why": "They start every sound. The low strings carry more mass and the high ones less, so four strings of the same length can give G3, D4, A4 and E5.",
+      "ref": 0,
+      "fact": {
+        "text": "Old strings are called catgut, but they never came from cats. They were made from the gut of sheep.",
+        "ref": 2
+      }
+    },
+    "Bow": {
+      "why": "Rosin makes the horsehair sticky. The hair takes the string along, the string slips back, and this happens once in every swing. Hair without rosin just slides and gives no sound.",
+      "ref": 4,
+      "fact": {
+        "text": "The stick bends toward the hair. When the player presses harder, the stick gets straighter and the hair gets tighter. Older bows bent the other way.",
+        "ref": 9
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Violin acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Power efficiency in the violin",
+      "publisher": "Massachusetts Institute of Technology",
+      "url": "https://news.mit.edu/2015/violin-acoustic-power-0210",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Violin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sound post",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sound_post",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin construction and mechanics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Violin_construction_and_mechanics",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/strings/violin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuning mechanisms for stringed instruments",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tuning_mechanisms_for_stringed_instruments",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tailpiece",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tailpiece",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chinrest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chinrest",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The bowed string",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/Bows.html",
+      "read": "2026-12-30"
+    }
+  ]
+}

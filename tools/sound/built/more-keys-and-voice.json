@@ -1,0 +1,228 @@
+{
+ "bass-baritone": {
+  "48": {
+   "cents": -24,
+   "loop": [
+    0.481723,
+    0.993379
+   ],
+   "match": 0.983,
+   "file": "bass-baritone/48.mp3",
+   "bytes": 8509,
+   "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male10/arpeggios/straight/m10_arpeggios_straight_a.wav#t=5.88,7.35&loop=0.478,0.99&cents=-24"
+  },
+  "52": {
+   "cents": -34,
+   "loop": [
+    0.290385,
+    0.686349
+   ],
+   "match": 0.985,
+   "file": "bass-baritone/52.mp3",
+   "bytes": 5542,
+   "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male10/arpeggios/straight/m10_arpeggios_straight_a.wav#t=4.99,5.8&loop=0.286,0.682&cents=-34"
+  },
+  "55": {
+   "cents": -35,
+   "loop": [
+    0.202472,
+    0.72839
+   ],
+   "match": 0.981,
+   "file": "bass-baritone/55.mp3",
+   "bytes": 5725,
+   "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male10/arpeggios/straight/m10_arpeggios_straight_a.wav#t=4.05,4.87&loop=0.184,0.71&cents=-35"
+  },
+  "60": {
+   "cents": -24,
+   "loop": [
+    0.119093,
+    0.557029
+   ],
+   "match": 0.985,
+   "file": "bass-baritone/60.mp3",
+   "bytes": 4787,
+   "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male10/arpeggios/straight/m10_arpeggios_straight_a.wav#t=3.27,3.93&loop=0.118,0.552&cents=-24"
+  },
+  "65": {
+   "cents": 25,
+   "loop": [
+    0.230091,
+    0.812336
+   ],
+   "match": 0.985,
+   "file": "bass-baritone/65.mp3",
+   "bytes": 7180,
+   "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male10/long_tones/straight/m10_long_straight_a.wav#t=5.6,7.65&loop=0.226,0.808&cents=25"
+  }
+ },
+ "keyboard-glockenspiel": {
+  "79": {
+   "file": "keyboard-glockenspiel/79.mp3",
+   "bytes": 15891,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_G4_01.wav#cents=8",
+   "cents": 8
+  },
+  "84": {
+   "file": "keyboard-glockenspiel/84.mp3",
+   "bytes": 15635,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_C5_01.wav#cents=12",
+   "cents": 12
+  },
+  "91": {
+   "file": "keyboard-glockenspiel/91.mp3",
+   "bytes": 14123,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_G5_01.wav#cents=12",
+   "cents": 12
+  },
+  "96": {
+   "file": "keyboard-glockenspiel/96.mp3",
+   "bytes": 13993,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_C6_01.wav#cents=15",
+   "cents": 15
+  },
+  "104": {
+   "file": "keyboard-glockenspiel/104.mp3",
+   "bytes": 13785,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_G%236_01.wav#cents=16",
+   "cents": 16
+  },
+  "108": {
+   "file": "keyboard-glockenspiel/108.mp3",
+   "bytes": 13240,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_loud_C7_01.wav#cents=24",
+   "cents": 24
+  }
+ },
+ "positive-organ": {
+  "36": {
+   "cents": -3,
+   "loop": [
+    0.910385,
+    2.872948
+   ],
+   "match": 0.998,
+   "file": "positive-organ/36.mp3",
+   "bytes": 12822,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_C1_rr1.wav"
+  },
+  "42": {
+   "cents": -4,
+   "loop": [
+    1.403197,
+    2.886122
+   ],
+   "match": 0.999,
+   "file": "positive-organ/42.mp3",
+   "bytes": 13887,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_F%231_rr1.wav"
+  },
+  "48": {
+   "cents": -1,
+   "loop": [
+    0.906122,
+    3.169433
+   ],
+   "match": 0.999,
+   "file": "positive-organ/48.mp3",
+   "bytes": 14018,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_C2_rr1.wav"
+  },
+  "52": {
+   "cents": -1,
+   "loop": [
+    0.818639,
+    3.38585
+   ],
+   "match": 1.0,
+   "file": "positive-organ/52.mp3",
+   "bytes": 14798,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_E2_rr1.wav"
+  },
+  "56": {
+   "loop": [
+    1.112268,
+    3.198095
+   ],
+   "match": 1.0,
+   "file": "positive-organ/56.mp3",
+   "bytes": 14148,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_G%232_rr1.wav"
+  },
+  "60": {
+   "loop": [
+    1.211474,
+    2.706077
+   ],
+   "match": 1.0,
+   "file": "positive-organ/60.mp3",
+   "bytes": 12614,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_C3_rr1.wav"
+  },
+  "64": {
+   "cents": -1,
+   "loop": [
+    1.418095,
+    2.765442
+   ],
+   "match": 0.999,
+   "file": "positive-organ/64.mp3",
+   "bytes": 17554,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_E3_rr1.wav"
+  },
+  "68": {
+   "cents": -1,
+   "loop": [
+    1.109138,
+    3.404195
+   ],
+   "match": 0.997,
+   "file": "positive-organ/68.mp3",
+   "bytes": 19972,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_G%233_rr1.wav"
+  },
+  "72": {
+   "cents": -1,
+   "loop": [
+    1.207687,
+    2.448503
+   ],
+   "match": 1.0,
+   "file": "positive-organ/72.mp3",
+   "bytes": 15421,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_C4_rr1.wav"
+  },
+  "76": {
+   "cents": -1,
+   "loop": [
+    0.820794,
+    2.856463
+   ],
+   "match": 1.0,
+   "file": "positive-organ/76.mp3",
+   "bytes": 17813,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_E4_rr1.wav"
+  },
+  "82": {
+   "loop": [
+    0.907528,
+    2.466168
+   ],
+   "match": 0.999,
+   "file": "positive-organ/82.mp3",
+   "bytes": 19427,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_A%234_rr1.wav"
+  },
+  "86": {
+   "cents": -1,
+   "loop": [
+    1.315125,
+    2.781633
+   ],
+   "match": 0.967,
+   "file": "positive-organ/86.mp3",
+   "bytes": 26715,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_D5_rr1.wav"
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "oboe",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Reed": {
+      "why": "It turns a steady breath into sound: two blades of cane beat against each other. The width of the reed changes the tone and how fast a note starts, and its length changes the pitch.",
+      "ref": 0,
+      "fact": {
+        "text": "Most professionals make their own reeds. The oboe has no slide and no peg, so a player who has to change the pitch a lot must adjust the reed.",
+        "ref": 1
+      }
+    },
+    "Staple": {
+      "why": "The oboe has no crook to hold a reed. So the cane is tied to a small metal tube, and cork around its lower half fits it into the top of the oboe.",
+      "ref": 0
+    },
+    "Top joint": {
+      "why": "The narrow cone starts here. A cone lets the air swing in all whole parts of its length, so the same fingers can give the octave above.",
+      "ref": 2,
+      "fact": {
+        "text": "A grenadilla tree needs about 200 years until it can be cut for an oboe. One maker drills the blocks and then stores them for several years before the wood gets its final shape.",
+        "ref": 3
+      }
+    },
+    "Lower joint": {
+      "why": "Open holes cut the air column short. The more holes are open, counted from the lower end, the shorter the column and the higher the note.",
+      "ref": 2,
+      "fact": {
+        "text": "The holes and keys of this model were measured on a photo of a modern oboe, seen straight from the front.",
+        "ref": 4
+      }
+    },
+    "Bell": {
+      "why": "It ends the tube. The lowest note needs the whole length, because every hole is closed then. For the other notes the air column ends at an open hole higher up.",
+      "ref": 2,
+      "fact": {
+        "text": "Some student oboes have no key for low B flat. Their bells often have two open holes, and the player can close them with the knees.",
+        "ref": 1
+      }
+    },
+    "Octave keys": {
+      "why": "Each opens a tiny vent for the upper octave. The key for the thumb serves E to G sharp, and the key at the side of the index finger serves A to C. A third one helps with some of the highest notes.",
+      "ref": 5,
+      "fact": {
+        "text": "On most modern oboes the second octave key also shuts the first one, so the thumb may stay where it is.",
+        "ref": 1
+      }
+    },
+    "Trill keys": {
+      "why": "They are for quick changes between two notes. Two touch pieces, one for each hand, open the same small hole for a trill from C to D. A third one does the trill from C to C sharp.",
+      "ref": 5
+    },
+    "Left hand keys": {
+      "why": "The first plate has a small lobe. When the finger moves down on it, the plate stays closed but a small hole in it opens. This works like an octave key for C sharp, D and E flat.",
+      "ref": 5
+    },
+    "Left little finger keys": {
+      "why": "The holes for low B and B flat lie far down the tube, where no finger can go. Long rods bring them to the little finger. G sharp has its touch piece here too.",
+      "ref": 5,
+      "fact": {
+        "text": "E flat has a key for each little finger. The left one serves when E flat comes next to low C or C sharp.",
+        "ref": 6
+      }
+    },
+    "Right hand keys": {
+      "why": "A finger can do more than close its own hole. For B flat and for C the right index finger goes down, and a small cup far up in the left hand opens.",
+      "ref": 6,
+      "fact": {
+        "text": "The makers of the Triébert family in Paris built this key system in the 19th century. They took ideas from the Boehm flute.",
+        "ref": 1
+      }
+    },
+    "Right little finger keys": {
+      "why": "Three keys for one short finger: low C, C sharp and E flat. They move the large cups below the reach of the hand.",
+      "ref": 5,
+      "fact": {
+        "text": "The long curved lever beside the ring finger is called the banana key. It plays low C too, so that the little finger does not have to slide.",
+        "ref": 5
+      }
+    },
+    "Bell key": {
+      "why": "It stands open. The outer key of the left little finger closes it across the joint, and the tube reaches its full length for low B flat.",
+      "ref": 5
+    },
+    "Pads": {
+      "why": "Each cup carries a pad of cork or leather. It must close its hole without a leak.",
+      "ref": 3,
+      "fact": {
+        "text": "Each cork pad is sanded until it fits the fine rim of its own hole.",
+        "ref": 3
+      }
+    },
+    "Rods and posts": {
+      "why": "The keys turn on thin steel rods. The posts are screwed into the wood. They carry the rods and hold the springs that move the keys.",
+      "ref": 3,
+      "fact": {
+        "text": "Many posts have a hole for a spring that is less than half a millimeter wide. One oboe can have up to 76 tiny screws.",
+        "ref": 3
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Double reed",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Double_reed",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oboe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Introduction to woodwind acoustics",
+      "publisher": "University of New South Wales, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/jw/woodwind.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Manufacturing",
+      "publisher": "Howarth of London",
+      "url": "https://www.howarthlondon.com/manufacturing/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Semi-automatic system oboe, photos and list of keys",
+      "publisher": "Howarth of London",
+      "url": "https://www.howarthlondon.com/product/s40c-semi-automatic-system-oboe/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe fingering scheme",
+      "publisher": "The Woodwind Fingering Guide",
+      "url": "https://www.wfg.woodwind.org/oboe/ob_fing.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe, basic fingering chart, first octave",
+      "publisher": "The Woodwind Fingering Guide",
+      "url": "https://www.wfg.woodwind.org/oboe/ob_bas_1.html",
+      "read": "2026-12-30"
+    }
+  ]
+}

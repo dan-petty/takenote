@@ -1,0 +1,160 @@
+{
+  "id": "cello",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Top plate": {
+      "why": "The bridge hands the motion of the strings to this large plate, and the plate swings and makes the sound. The f-holes let the air in the body move in and out.",
+      "ref": 0,
+      "fact": {
+        "text": "The f-holes are also the door to the inside. Repairers work through them. In dry rooms some players hang a small wet sponge in a rubber tube through one of them.",
+        "ref": 0
+      }
+    },
+    "Bass bar": {
+      "why": "Glued under the top below the low strings, it does two jobs. It helps the plate to carry the bridge, and it spreads the motion of the strings along the plate.",
+      "ref": 0,
+      "fact": {
+        "text": "Around 1800 players wanted more sound. The bridge was made higher, so the strings pressed harder. Bar and post had to become stronger to carry that.",
+        "ref": 1
+      }
+    },
+    "Sound post": {
+      "why": "This rod links the top and the back below the high strings. Only the pressure of the strings holds it. It takes a part of the motion to the back.",
+      "ref": 0,
+      "fact": {
+        "text": "Many cellos have a wolf: one note near E or F sharp that growls and beats, because the body swings at almost the same pitch. To move the post a little is one of the cures.",
+        "ref": 0
+      }
+    },
+    "Ribs": {
+      "why": "They make the cello deep, about 12 cm here. The maker heats thin strips of maple and bends them around a form.",
+      "ref": 0,
+      "fact": {
+        "text": "Early cellos were often larger, about 80 cm long. Since Stradivari most bodies measure 75 to 76 cm, with ribs of about 11.5 cm.",
+        "ref": 1
+      }
+    },
+    "Back": {
+      "why": "The back closes the box and swings with the top, though less than the top does. Hide glue holds it, so that a repairer can open the joint again.",
+      "ref": 0,
+      "fact": {
+        "text": "Hide glue is weaker than the wood, and that is an advantage. When dry air makes a plate shrink, the joint opens before the plate cracks.",
+        "ref": 0
+      }
+    },
+    "Neck and scroll": {
+      "why": "The thumb slides along the round back of the neck. Neck, pegbox and scroll are usually carved from one piece of maple. The scroll at the end is an ornament.",
+      "ref": 0,
+      "fact": {
+        "text": "This head has the shape of the one on a cello that Pietro Guarneri made in Venice in 1734. That head is a replacement itself. It was made around 1900.",
+        "ref": 2
+      }
+    },
+    "Fingerboard": {
+      "why": "The fingers press the strings onto it. It reaches far over the body, so that the player can also find the high notes near the bridge.",
+      "ref": 0,
+      "fact": {
+        "text": "In the high part the thumb leaves the neck and comes up onto the strings. It then works as one more finger.",
+        "ref": 0
+      }
+    },
+    "Pegs": {
+      "why": "They set the pitch in large steps. A tapered shaft holds in its hole by friction. For the last bit the player uses the small screws on the tailpiece.",
+      "ref": 0,
+      "fact": {
+        "text": "Cello pegs are cut to a steeper cone than violin pegs. They lose 1 mm in diameter over 25 mm of length. A violin peg needs 30 mm.",
+        "ref": 3
+      }
+    },
+    "Bridge": {
+      "why": "Its long legs lift the strings high above the top and carry their motion down to it. Only the pull of the strings holds it in place. No glue is used.",
+      "ref": 0,
+      "fact": {
+        "text": "The bridge usually stands between the two f-holes, level with the small notches in the middle of the holes.",
+        "ref": 0
+      }
+    },
+    "Tailpiece": {
+      "why": "The strings end in small balls, and the tailpiece holds them in its holes. Four small screws pull a little more or a little less on each string. That is much finer than a turn of the peg.",
+      "ref": 0,
+      "fact": {
+        "text": "Fine tuners do not suit gut strings. Gut stretches so much that such a small pull hardly changes the note.",
+        "ref": 4
+      }
+    },
+    "Endpin": {
+      "why": "It carries the weight and sets the height. A screw holds the rod at the length that suits the player. It slides back into the body when the cello goes into its case.",
+      "ref": 0,
+      "fact": {
+        "text": "Adrien Servais played a very large cello by Stradivari and always used a pin. He was probably the first cellist who did. Others followed only later, and Alfredo Piatti never used one.",
+        "ref": 5
+      }
+    },
+    "Strings": {
+      "why": "Tuned to C2, G2, D3 and A3. They are about 69 cm long, twice as long as the strings of a violin.",
+      "ref": 1,
+      "fact": {
+        "text": "A bowed string looks like a wide blur, but it has only one sharp bend. The bend runs along the string and back once in every swing.",
+        "ref": 6
+      }
+    },
+    "Bow": {
+      "why": "Horsehair with rosin pulls at the string and lets it go, again and again. The cello bow is a little shorter than a violin bow, but about a quarter heavier, so it can move thicker strings.",
+      "ref": 1,
+      "fact": {
+        "text": "The screw at the end makes the hair tight for playing. Players loosen it again when they put the bow away.",
+        "ref": 7
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Cello",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cello",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violoncello",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/strings/cello",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cello by Pietro Guarneri, 1734",
+      "publisher": "Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/doc/MUSEE/0157852",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuning mechanisms for stringed instruments",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tuning_mechanisms_for_stringed_instruments",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin construction and mechanics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Violin_construction_and_mechanics",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "François Servais, the Paganini of the Cello",
+      "publisher": "Klassiek Centraal",
+      "url": "https://klassiek-centraal.be/en/artikel/adrien-francois-servais-de-paganini-van-de-cello",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The bowed string",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/Bows.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bow (music)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bow_(music)",
+      "read": "2026-12-30"
+    }
+  ]
+}

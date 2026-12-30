@@ -1,0 +1,17 @@
+X:1
+T:Boogie-woogie in C
+C:Written for this page
+M:12/8
+L:1/8
+Q:3/8=168
+V:R name="Upright piano, right hand" clef=treble
+V:L name="Upright piano, left hand" clef=bass
+K:C
+V:R
+!f![eg]2[eg] z2[eg] [_eg]2[=eg] c3 | z2[eg] z2[eg] [_eg][=eg]c A2c | [eg]2[eg] z2[eg] [_eg]2[=eg] c3 | [e_b]3 [eb]2[eb] z2[eb] [eg]3 |
+[fa]2[fa] z2[fa] [f_a]2[f=a] c3 | z2[fa] z2[fa] [f_a][f=a]c _e2c | [eg]2[eg] z2[eg] [_eg]2[=eg] c3 | z2[eg] z2[eg] [_eg][=eg]c A2c |
+[fb]2[fb] z2[fb] [gb]2[fb] d3 | [_ea]2[ea] z2[ea] [fa]2[ea] c3 | [eg]2[eg] z2[eg] [_eg]2[=eg] c3 | z2[eg] [_eg]2[=eg] [egc']6 |]
+V:L
+!mf!C,,2E,, G,,2A,, _B,,2A,, G,,2E,, | C,,2E,, G,,2A,, _B,,2A,, G,,2E,, | C,,2E,, G,,2A,, _B,,2A,, G,,2E,, | C,,2E,, G,,2A,, _B,,2A,, G,,2E,, |
+F,,2A,, C,2D, _E,2D, C,2A,, | F,,2A,, C,2D, _E,2D, C,2A,, | C,,2E,, G,,2A,, _B,,2A,, G,,2E,, | C,,2E,, G,,2A,, _B,,2A,, G,,2E,, |
+G,,2B,, D,2E, F,2E, D,2B,, | F,,2A,, C,2D, _E,2D, C,2A,, | C,,2E,, G,,2A,, _B,,2A,, G,,2E,, | C,,2E,, G,,2B,, C,,6 |]

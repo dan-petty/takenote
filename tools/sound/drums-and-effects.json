@@ -1,0 +1,398 @@
+{
+ "sources": {
+  "virtuosity": {
+   "title": "Virtuosity Drums",
+   "publisher": "Versilian Studios and Karoryfer Samples",
+   "url": "https://github.com/sfzinstruments/virtuosity_drums",
+   "license": "CC0 1.0"
+  },
+  "vcsl": {
+   "title": "Versilian Community Sample Library",
+   "publisher": "Versilian Studios, recorded by Sam Gossner and Simon Dalzell",
+   "url": "https://github.com/sgossner/VCSL",
+   "license": "CC0 1.0"
+  },
+  "iowa": {
+   "title": "Musical Instrument Samples",
+   "publisher": "University of Iowa Electronic Music Studios",
+   "url": "https://theremin.music.uiowa.edu/MIS.html",
+   "license": "Free use statement: \"may be downloaded and used for any projects, without restrictions\""
+  },
+  "freepats-world": {
+   "title": "World percussion",
+   "publisher": "FreePats, instruments and playing by Xavimart",
+   "url": "https://github.com/freepats/world-percussion",
+   "license": "CC0 1.0"
+  },
+  "djembe-henning": {
+   "title": "Djembe bass, tone, tonpalo, slap (cut into single strokes)",
+   "publisher": "Michi Henning, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Djembe_bass,_tone,_tonpalo,_slap.ogg",
+   "license": "CC BY-SA 3.0, also for the cut strokes"
+  }
+ },
+ "items": {
+  "snare-drum": {
+   "source": "vcsl",
+   "what": "A modern snare drum: with snares, without snares, on the rim, and a roll",
+   "kind": "hit",
+   "sec": 4.5,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Modern%202/",
+   "notes": {
+    "37": "Snare3M_Xstick_v2_rr1_Mid.wav#t=0,0.6",
+    "38": "Snare3M_HitSN_v5_rr1_Mid.wav",
+    "39": "Snare3M_rollSN_v4_rr1_Mid.wav#t=2.4,6.9",
+    "40": "Snare3M_HitNS_v5_rr1_Mid.wav"
+   }
+  },
+  "field-drum": {
+   "source": "vcsl",
+   "what": "Snare drum with rope tension, tuned low: with snares, without snares, and on the rim",
+   "kind": "hit", "gain": 1.35,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Rope%20Tension/",
+   "notes": {
+    "37": "RopeSnare_sidestick_Main_vl2_rr1.wav",
+    "38": "Low/RopeSnare_low_sn_Main_vl3_rr1.wav",
+    "40": "Low/RopeSnare_low_ns_Main_vl3_rr1.wav"
+   }
+  },
+  "tenor-drum": {
+   "source": "vcsl",
+   "what": "Two tenor drums without snares: the lower one and the higher one",
+   "kind": "hit", "gain": 1.27,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Toms/",
+   "notes": {
+    "45": "tenor_lower/tenor_ff_rr2.wav",
+    "48": "tenor_higher/tenorH_ff_rr2.wav"
+   }
+  },
+  "bass-drum": {
+   "source": "vcsl",
+   "what": "Concert bass drum: a soft stroke and a loud one",
+   "kind": "hit",
+   "sec": 6,
+   "fade": 2,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%202/",
+   "notes": {
+    "35": "bassdrum_hit_mp1.wav",
+    "36": "bassdrum_hit_ff.wav"
+   }
+  },
+  "tambourine": {
+   "source": "vcsl",
+   "what": "One stroke on a tambourine",
+   "kind": "hit",
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tambourine%201/",
+   "notes": {
+    "54": "Tamb1_Hit_v2_rr1_Mid.wav"
+   }
+  },
+  "drum-kit": {
+   "source": "virtuosity",
+   "what": "A jazz kit, played by Austin McMahon with sticks. It has two toms, so the high tom and the middle tom are the same drum",
+   "kind": "hit",
+   "sec": 4,
+   "base": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/",
+   "notes": {
+    "35": "mid/kick/mid_kick_snoff_vl3_rr1.flac",
+    "36": "mid/kick/mid_kick_snon_vl4_rr1.flac",
+    "37": "oh/snare/oh_snare_crossstick_vl12.flac",
+    "38": "oh/snare/oh_snare_center_vl24.flac",
+    "40": "oh/snare/oh_snare_rimshot_vl10.flac",
+    "41": "mid/ltom/mid_ltom_center_vl13.flac",
+    "43": "mid/ltom/mid_ltom_offcenter_vl11.flac",
+    "45": "mid/ltom/mid_ltom_halfopen_vl13.flac",
+    "47": "mid/htom/mid_htom_offcenter_vl13.flac",
+    "48": "mid/htom/mid_htom_center_vl13.flac",
+    "50": "mid/htom/mid_htom_offcenter_vl15.flac",
+    "42": "oh/hh/oh_hh_closed_vl4_rr1.flac",
+    "44": "oh/hh/oh_hh_pedal_vl3_rr2.flac",
+    "46": "oh/hh/oh_hh_open_vl4_rr1.flac",
+    "49": "oh/crash/oh_crash_crash_vl3_rr1.flac",
+    "51": "mid/ride/mid_ride_ride_vl3_rr2.flac",
+    "53": "mid/ride/mid_ride_bell_vl2_rr1.flac",
+    "57": "oh/crash/oh_crash_sizzle_vl3_rr1.flac",
+    "59": "mid/flatride/mid_flatride_ride_vl3_rr3.flac"
+   }
+  },
+  "congas": {
+   "source": "virtuosity",
+   "what": "A conga with an open tone and a muted one, and the lower tumba",
+   "kind": "hit",
+   "base": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/perc/close/",
+   "notes": {
+    "62": "conga/Conga_17_HitHM1_71_127_rr1_Close.wav",
+    "63": "conga/Conga_22_HitN_101_127_rr1_Close.wav",
+    "64": "tumba/Tumba_24_HitN_101_127_rr1_Close.wav"
+   }
+  },
+  "bongos": {
+   "source": "vcsl",
+   "what": "The high bongo and the low one",
+   "kind": "hit", "gain": 1.25,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bongos/",
+   "notes": {
+    "60": "BongoH_Hit1_v3_rr1_Mid.wav",
+    "61": "BongoL_Hit1_v3_rr1_Mid.wav"
+   }
+  },
+  "timbales": {
+   "source": "virtuosity",
+   "what": "The high timbale and the low one",
+   "kind": "hit",
+   "base": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/perc/oh/timbales/",
+   "notes": {
+    "65": "timb13_vl4_rr1.wav",
+    "66": "timb14_vl4_rr1.wav"
+   }
+  },
+  "djembe": {
+   "source": "djembe-henning",
+   "what": "Djembe, recorded by Michi Henning: bass, tone and slap",
+   "kind": "hit",
+   "base": "",
+   "notes": {
+    "62": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Djembe_bass%2C_tone%2C_tonpalo%2C_slap.ogg#t=3.93,4.49",
+    "63": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Djembe_bass%2C_tone%2C_tonpalo%2C_slap.ogg#t=1.5,1.8",
+    "64": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Djembe_bass%2C_tone%2C_tonpalo%2C_slap.ogg#t=0,1.65"
+   }
+  },
+  "cajon": {
+   "source": "vcsl",
+   "what": "Cajon: a low stroke and a bright one",
+   "kind": "hit", "gain": 1.49,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cajon/",
+   "notes": {
+    "36": "Cajon_hit3_f_rr1.wav",
+    "38": "Cajon_hit1_f_rr1.wav"
+   }
+  },
+  "frame-drum": {
+   "source": "vcsl",
+   "what": "A large frame drum: open and muted",
+   "kind": "hit", "gain": 1.08,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/",
+   "notes": {
+    "60": "HDrumL_Hit_v3_rr1_Sum.wav",
+    "62": "HDrumL_HitMuted_v3_rr1_Sum.wav"
+   }
+  },
+  "cymbals": {
+   "source": "vcsl",
+   "what": "Two orchestral cymbals clashed together, and a suspended cymbal: with a stick and a swell with soft mallets",
+   "kind": "hit",
+   "sec": 8,
+   "fade": 2.5,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/",
+   "notes": {
+    "49": "Clash%20Cymbals%202/cymbal_crash2_f1.wav",
+    "57": "Suspended%20Cymbal%202/susCymb2_hit_stick_mf1.wav",
+    "59": "Suspended%20Cymbal%202/susCymb2_cresc_2.5s2.wav"
+   }
+  },
+  "suspended-cymbal": {
+   "source": "vcsl",
+   "what": "Suspended cymbal: with a soft mallet, on the bell in its middle, and a swell with soft mallets",
+   "kind": "hit",
+   "sec": 8,
+   "fade": 2.5,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Suspended%20Cymbal%201/",
+   "notes": {
+    "49": "susCymb1_hit_f1.wav",
+    "53": "susCymb1_hit_bell_mf1.wav",
+    "57": "susCymb1_cresc_2s.wav"
+   }
+  },
+  "hi-hat": {
+   "source": "vcsl",
+   "what": "Hi-hat: closed, shut with the foot and open",
+   "kind": "hit", "gain": 1.1,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/",
+   "notes": {
+    "42": "HiHat_HitC_v3_rr2_Mid.wav",
+    "44": "HiHat_Close_rr2_Mid.wav",
+    "46": "HiHat_HitO_rr1_Mid.wav"
+   }
+  },
+  "triangle": {
+   "source": "iowa",
+   "what": "Triangle of 6 inches, one open stroke",
+   "kind": "hit",
+   "sec": 6,
+   "fade": 1,
+   "base": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Triangles/",
+   "notes": {
+    "81": "6triangle.ff.stereo.aif"
+   }
+  },
+  "tam-tam": {
+   "source": "iowa",
+   "what": "Tam-tam of 40 inches: a loud stroke and a softer one",
+   "kind": "hit", "gain": 0.9,
+   "sec": 18,
+   "fade": 8,
+   "base": "",
+   "notes": {
+    "49": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Tamtams/40tamtam.ff.stereo.aif",
+    "57": "https://theremin.music.uiowa.edu/sound%20files/MIS/Percussion/gongs%20&%20tamtams/40tamtam.mf.aif"
+   }
+  },
+  "gong": {
+   "source": "iowa",
+   "what": "Thai gongs with a boss, each tuned to its own note",
+   "kind": "ring",
+   "sec": 6,
+   "base": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Thai%20Gongs/thaigong.ff.",
+   "notes": {
+    "63": "Eb4.stereo.aif",
+    "66": "Gb4.stereo.aif",
+    "69": "A4.stereo.aif",
+    "72": "C5.stereo.aif"
+   }
+  },
+  "castanets": {
+   "source": "freepats-world",
+   "what": "One click of a pair of castanets",
+   "kind": "hit", "gain": 1.46,
+   "base": "https://raw.githubusercontent.com/freepats/world-percussion/HEAD/samples/Castanets/",
+   "notes": {
+    "60": "01.flac"
+   }
+  },
+  "woodblock": {
+   "source": "iowa",
+   "what": "Two wood blocks: 6.5 inches and 10 inches",
+   "kind": "hit", "gain": 1.76,
+   "base": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Woodblocks/",
+   "notes": {
+    "76": "6.5wb.ff.stereo.aif",
+    "77": "10wb.ff.stereo.aif"
+   }
+  },
+  "temple-blocks": {
+   "source": "iowa",
+   "what": "Granite blocks: a modern set of five temple blocks made of plastic, not of wood",
+   "kind": "hit", "gain": 1.7,
+   "base": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Granite%20Blocks/",
+   "notes": {
+    "60": "graniteblock1.ff.stereo.aif",
+    "61": "graniteblock2.ff.stereo.aif",
+    "62": "graniteblock3.ff.stereo.aif",
+    "63": "graniteblock4.ff.stereo.aif",
+    "64": "graniteblock5.ff.stereo.aif"
+   }
+  },
+  "claves": {
+   "source": "vcsl",
+   "what": "One stroke of the claves",
+   "kind": "hit", "gain": 1.7,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claves/",
+   "notes": {
+    "75": "Claves1_Hit_v3_rr1_Mid.wav"
+   }
+  },
+  "whip": {
+   "source": "vcsl",
+   "what": "Orchestral whip: two boards that slap together",
+   "kind": "hit", "gain": 1.75,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Slapstick/",
+   "notes": {
+    "60": "slapstick_rr1.wav"
+   }
+  },
+  "ratchet": {
+   "source": "vcsl",
+   "what": "A ratchet that turns fast",
+   "kind": "hit",
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Ratchet/",
+   "notes": {
+    "60": "Ratchet1_Fast_rr1_Mid.wav#t=3.6,6.6"
+   }
+  },
+  "cowbell": {
+   "source": "vcsl",
+   "what": "One stroke on a cowbell",
+   "kind": "hit", "gain": 1.11,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cowbells/",
+   "notes": {
+    "56": "Cowbell2_Normal_v3_rr1_Mid.wav"
+   }
+  },
+  "anvil": {
+   "source": "vcsl",
+   "what": "One stroke on an anvil",
+   "kind": "hit",
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Anvil/",
+   "notes": {
+    "60": "Anvil_Hit1_v3_rr1_Mid.wav"
+   }
+  },
+  "sleigh-bells": {
+   "source": "vcsl",
+   "what": "One shake of the sleigh bells",
+   "kind": "hit",
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Sleigh%20Bells/",
+   "notes": {
+    "83": "Sleighbells_Hit_rr1_Mid.wav"
+   }
+  },
+  "maracas": {
+   "source": "freepats-world",
+   "what": "One shake of the maracas",
+   "kind": "hit", "gain": 1.3,
+   "base": "https://raw.githubusercontent.com/freepats/world-percussion/HEAD/samples/Maracas/",
+   "notes": {
+    "70": "01_04.flac"
+   }
+  },
+  "guiro": {
+   "source": "vcsl",
+   "what": "Guiro: a short scrape and a long one",
+   "kind": "hit",
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Guiro/",
+   "notes": {
+    "73": "Guiro_Fast_rr1_Mid.wav",
+    "74": "Guiro_Slow_rr2_Mid.wav"
+   }
+  },
+  "cabasa": {
+   "source": "vcsl",
+   "what": "One rub of a cabasa",
+   "kind": "hit", "gain": 1.15,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cabasa/",
+   "notes": {
+    "69": "Cabasa1_Rub_v2_rr1_Mid.wav"
+   }
+  },
+  "vibraslap": {
+   "source": "vcsl",
+   "what": "One stroke of a vibraslap",
+   "kind": "hit", "gain": 1.1,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraslap/Legacy/",
+   "notes": {
+    "58": "vibraslap_rr1.wav"
+   }
+  },
+  "mark-tree": {
+   "source": "vcsl",
+   "what": "A mark tree, from the high bars to the low ones",
+   "kind": "hit",
+   "sec": 7.5,
+   "fade": 1.5,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Mark%20Trees/Legacy/",
+   "notes": {
+    "84": "windchimes_desc1.wav"
+   }
+  },
+  "flexatone": {
+   "source": "vcsl",
+   "what": "Flexatone: one shake that climbs almost an octave and falls back",
+   "kind": "hit",
+   "sec": 3.8,
+   "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Flexatone/",
+   "notes": {
+    "60": "flexatone1.wav"
+   }
+  }
+ }
+}

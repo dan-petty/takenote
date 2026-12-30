@@ -1,0 +1,3739 @@
+{
+  "group": "bowed",
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "violin",
+      "name": "Violin",
+      "also": {
+        "de": "Violine",
+        "fr": "violon",
+        "it": "violino",
+        "other": [
+          "fiddle"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1530,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The smallest and highest member of the violin family. It leads the orchestra, plays solo, and as the fiddle it carries dance music in many countries.",
+      "how": "Rosin on the bow hair grabs the string, lets it slip and grabs it again, many times a second. The string alone is almost silent. The bridge rocks and passes the vibration to the wooden box, which moves far more air. A small post inside stands near one foot of the bridge, so that side stays almost still and the other side pumps. The two f-holes let the air inside breathe in and out.",
+      "range": {
+        "low": "G3",
+        "high": "A7",
+        "note": "Harmonics reach D8. The top depends on the player.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "G3",
+        "D4",
+        "A4",
+        "E5"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 590,
+          "unit": "mm",
+          "ref": 1
+        },
+        {
+          "name": "Body length",
+          "value": 355,
+          "unit": "mm",
+          "ref": 0
+        },
+        {
+          "name": "Greatest width of the body",
+          "value": 205,
+          "unit": "mm",
+          "ref": 1
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 328,
+          "unit": "mm",
+          "ref": 0
+        },
+        {
+          "name": "Fingerboard length",
+          "value": 270,
+          "unit": "mm",
+          "ref": 0
+        },
+        {
+          "name": "Bridge height",
+          "value": 30,
+          "unit": "mm",
+          "ref": 0
+        },
+        {
+          "name": "Bridge width",
+          "value": 40,
+          "unit": "mm",
+          "ref": 0
+        },
+        {
+          "name": "Bow length",
+          "value": 740,
+          "unit": "mm",
+          "ref": 0
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "ebony",
+        "horsehair",
+        "gut or steel strings"
+      ],
+      "quirks": [
+        {
+          "text": "MIT scientists studied the measurements of hundreds of old violins from Cremona. The f-holes grew longer and louder over the years, and small cutting errors of about 2 percent are enough to explain the change.",
+          "ref": 2
+        },
+        {
+          "text": "A violin is a kit of about 80 separate parts, and the bow carries roughly 150 to 250 horse hairs.",
+          "ref": 0
+        },
+        {
+          "text": "The best-kept Stradivari, from 1716, got its name from a joke. Its owner always talked about it and never showed it, so a violinist said it was like the Messiah: people wait and he never comes.",
+          "ref": 3
+        },
+        {
+          "text": "A Stradivari violin sold in 2011 for 16 million dollars, a record for a musical instrument at auction. The money went to tsunami relief.",
+          "ref": 4
+        }
+      ],
+      "hear": [
+        {
+          "work": "Sonatas and partitas for solo violin",
+          "by": "Johann Sebastian Bach",
+          "year": 1720,
+          "what": "One small instrument, with no help, plays several voices at once.",
+          "ref": 0
+        },
+        {
+          "work": "Violin Concerto in D major",
+          "by": "Pyotr Ilyich Tchaikovsky",
+          "year": 1878,
+          "what": "Long singing lines, then very fast passages at the top of the range.",
+          "ref": 0
+        },
+        {
+          "work": "Violin Concerto in D minor",
+          "by": "Jean Sibelius",
+          "year": 1905,
+          "what": "Listen for the dark low string as well as the high ones.",
+          "ref": 121
+        }
+      ],
+      "links": {
+        "earlier": [
+          "rebec",
+          "vielle",
+          "lira-da-braccio"
+        ],
+        "relatives": [
+          "viola",
+          "cello",
+          "double-bass",
+          "electric-violin"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "solo",
+        "opera",
+        "folk",
+        "jazz"
+      ],
+      "look": "A small hourglass box of red-brown varnished wood, about 36 cm long and 20 cm wide, only a few centimeters deep. Two round bouts, with a deep C-shaped waist between them and four sharp corners. Front and back are gently arched, and a thin dark line runs along the edge. From top to bottom: a carved spiral scroll, a pegbox with four ebony pegs, a slim neck, a black fingerboard that runs over the body, two f-shaped holes, a thin maple bridge 3 cm high between them, a black tailpiece, and a black chin rest at the lower left edge. Four strings. The front is pale straight-grained spruce, the back and sides are striped maple. The bow is a slim dark stick 74 cm long that curves toward a flat ribbon of white hair.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        121
+      ]
+    },
+    {
+      "id": "viola",
+      "name": "Viola",
+      "also": {
+        "de": "Bratsche",
+        "fr": "alto",
+        "it": "viola",
+        "other": [
+          "tenor violin"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1530,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The alto of the violin family, a fifth lower than the violin. It fills the middle of the orchestra with a dark, slightly husky voice.",
+      "how": "It works like a violin: the bow grabs and releases the string, and the bridge drives the box. But the box is too small for its tuning. A viola in true proportion would need a body of about 54 cm, too long for an arm. So the lowest notes get less help from the body, and this gives the viola its covered, veiled tone.",
+      "range": {
+        "low": "C3",
+        "high": "A6",
+        "note": "Harmonics reach E7.",
+        "ref": 7
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "alto",
+          "treble"
+        ]
+      },
+      "tuning": [
+        "C3",
+        "G3",
+        "D4",
+        "A4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 660,
+          "unit": "mm",
+          "ref": 8
+        },
+        {
+          "name": "Body length, average",
+          "value": 410,
+          "unit": "mm",
+          "ref": 9
+        },
+        {
+          "name": "Width of the upper bout, small French viola",
+          "value": 180,
+          "unit": "mm",
+          "ref": 10
+        },
+        {
+          "name": "Width of the waist, small French viola",
+          "value": 125,
+          "unit": "mm",
+          "ref": 10
+        },
+        {
+          "name": "Width of the lower bout, small French viola",
+          "value": 227,
+          "unit": "mm",
+          "ref": 10
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 380,
+          "unit": "mm",
+          "ref": 7
+        },
+        {
+          "name": "Bow length",
+          "value": 740,
+          "unit": "mm",
+          "ref": 7
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "ebony",
+        "horsehair",
+        "gut or steel strings"
+      ],
+      "quirks": [
+        {
+          "text": "No standard size exists. Bodies run from about 38 to 46 cm, so two violas side by side in one orchestra can look like different instruments.",
+          "ref": 9
+        },
+        {
+          "text": "In 1875 Hermann Ritter built a giant viola with a body of 48 cm. Wagner and Strauss liked its big sound, but it was so hard to hold that it hurt the players.",
+          "ref": 7
+        },
+        {
+          "text": "King George V died just before midnight on 20 January 1936. The next day Paul Hindemith sat in a BBC office from 11 to 5, wrote a piece for viola and strings, and played it live on the radio that evening.",
+          "ref": 11
+        },
+        {
+          "text": "Paganini asked Berlioz for a viola piece to show off his Stradivari. He saw too many rests and turned it down. Years later he heard it, knelt and kissed the composer's hand.",
+          "ref": 12
+        }
+      ],
+      "hear": [
+        {
+          "work": "Harold en Italie",
+          "by": "Hector Berlioz",
+          "year": 1834,
+          "what": "The solo viola is the dreamer who walks through the mountains.",
+          "ref": 12
+        },
+        {
+          "work": "Sinfonia concertante in E flat major, K. 364",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1779,
+          "what": "Violin and viola answer each other. Mozart had the viola tuned a half step higher to make it brighter.",
+          "ref": 7
+        },
+        {
+          "work": "Trauermusik",
+          "by": "Paul Hindemith",
+          "year": 1936,
+          "what": "Four short movements of mourning. The last one is a chorale.",
+          "ref": 11
+        }
+      ],
+      "links": {
+        "earlier": [
+          "vielle",
+          "lira-da-braccio"
+        ],
+        "relatives": [
+          "violin",
+          "cello",
+          "viola-d-amore"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "solo",
+        "opera"
+      ],
+      "look": "It looks like a violin that has grown: the same hourglass box, scroll, four pegs, black fingerboard, f-holes, bridge, tailpiece and chin rest, but about 15 percent longer. Total length about 66 cm, body about 41 cm, lower bout about 23 cm or a little more. The body is slightly deeper in proportion and the strings are thicker. Color from golden yellow to dark red-brown. The bow is as long as a violin bow but heavier, and its black frog often has a rounded corner.",
+      "refs": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "cello",
+      "name": "Cello",
+      "also": {
+        "de": "Violoncello",
+        "fr": "violoncelle",
+        "it": "violoncello",
+        "other": [
+          "bass violin"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1538,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The tenor and bass of the violin family, played between the knees. It plays the bass line one minute and sings the melody the next.",
+      "how": "The bow makes the string stick and slip, and the bridge passes the shaking to the large wooden box. The strings are twice as long as those of a violin and also thicker, so they sound an octave and a fifth lower. High up, the player lays the side of the thumb across the strings as a movable nut. The spike sends a little of the vibration into the floor.",
+      "range": {
+        "low": "C2",
+        "high": "A5",
+        "note": "Harmonics reach A7. Soloists also stop notes above A5.",
+        "ref": 15
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "tenor",
+          "treble"
+        ]
+      },
+      "tuning": [
+        "C2",
+        "G2",
+        "D3",
+        "A3"
+      ],
+      "sizes": [
+        {
+          "name": "Total length without the spike",
+          "value": 1240,
+          "unit": "mm",
+          "ref": 16
+        },
+        {
+          "name": "Body length",
+          "value": 755,
+          "unit": "mm",
+          "ref": 15
+        },
+        {
+          "name": "Width of the upper bout",
+          "value": 343,
+          "unit": "mm",
+          "ref": 16
+        },
+        {
+          "name": "Width of the waist",
+          "value": 230,
+          "unit": "mm",
+          "ref": 16
+        },
+        {
+          "name": "Width of the lower bout",
+          "value": 440,
+          "unit": "mm",
+          "ref": 16
+        },
+        {
+          "name": "Height of the ribs",
+          "value": 126,
+          "unit": "mm",
+          "ref": 16
+        },
+        {
+          "name": "Neck length",
+          "value": 280,
+          "unit": "mm",
+          "ref": 15
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 690,
+          "unit": "mm",
+          "ref": 15
+        },
+        {
+          "name": "Bow length",
+          "value": 720,
+          "unit": "mm",
+          "ref": 15
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "ebony",
+        "steel or gut strings",
+        "horsehair"
+      ],
+      "quirks": [
+        {
+          "text": "The name is a joke of grammar. Violoncello means \"small large viola\": the Italian ending -one makes a thing big, and -cello makes it small again.",
+          "ref": 15
+        },
+        {
+          "text": "In June 1915 two French soldiers built a rough cello from what they had for the cellist Maurice Maréchal. He played it for the generals, and Foch, Joffre and Pétain signed the front. Both builders fell that autumn.",
+          "ref": 17
+        },
+        {
+          "text": "In 1812 Napoleon tried the Stradivari cello of Jean-Louis Duport and gripped it with his boots. A dent that is still there is said to be his work.",
+          "ref": 18
+        },
+        {
+          "text": "The oldest known cello, by Andrea Amati, wore the painted arms of the French king Charles IX. It started with only three strings and was later cut down to a smaller size.",
+          "ref": 19
+        }
+      ],
+      "hear": [
+        {
+          "work": "Six suites for solo cello, BWV 1007 to 1012",
+          "by": "Johann Sebastian Bach",
+          "year": 1720,
+          "what": "One line of notes that sounds like a whole harmony.",
+          "ref": 15
+        },
+        {
+          "work": "Cello Concerto in B minor",
+          "by": "Antonín Dvořák",
+          "year": 1895,
+          "what": "The cello sings against a full orchestra.",
+          "ref": 15
+        },
+        {
+          "work": "Cello Concerto No. 1",
+          "by": "Dmitri Shostakovich",
+          "year": 1959,
+          "what": "Four sharp notes at the start come back again and again.",
+          "ref": 122
+        }
+      ],
+      "links": {
+        "earlier": [
+          "violone"
+        ],
+        "relatives": [
+          "violin",
+          "viola",
+          "double-bass",
+          "violoncello-piccolo"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "solo",
+        "opera",
+        "rock"
+      ],
+      "look": "A violin shape at more than twice the size: about 124 cm from scroll to bottom, body 75 cm long, 34 cm wide at the top, 23 cm at the waist and 44 cm at the bottom. The box is deep, with ribs of about 12 cm. From top to bottom: scroll, pegbox with four pegs, neck 28 cm long, long black fingerboard, two f-holes, a high bridge on two legs, black tailpiece, and a thin metal spike that slides out of the bottom and holds the cello off the floor. Orange to red-brown varnish, pale spruce front, striped maple back. The player sits, with the scroll beside the left ear. Bow about 72 cm, a little shorter and thicker than a violin bow.",
+      "refs": [
+        5,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        122
+      ]
+    },
+    {
+      "id": "double-bass",
+      "name": "Double bass",
+      "also": {
+        "de": "Kontrabass",
+        "fr": "contrebasse",
+        "it": "contrabbasso",
+        "other": [
+          "upright bass",
+          "string bass",
+          "bull fiddle",
+          "doghouse"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1520,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The largest string instrument of the orchestra. It holds up the harmony from below, with the bow in the concert hall and mostly with the fingers in jazz.",
+      "how": "Long, thick strings vibrate slowly and give low notes. A big deep box is needed to move that much air. The bow makes the string stick and slip, or a finger plucks it. The strings are tuned in fourths and not in fifths, because the notes lie so far apart that the hand could not reach. An open string can ring for more than ten seconds, so players often stop it with the hand.",
+      "range": {
+        "low": "E1",
+        "high": "G4",
+        "note": "A fifth string or an extension goes down to C1 or B0. Harmonics reach G6.",
+        "ref": 23
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "bass",
+          "tenor",
+          "treble"
+        ]
+      },
+      "tuning": [
+        "E1",
+        "A1",
+        "D2",
+        "G2"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 1900,
+          "unit": "mm",
+          "ref": 23
+        },
+        {
+          "name": "Body length",
+          "value": 1150,
+          "unit": "mm",
+          "ref": 23
+        },
+        {
+          "name": "Width of the upper bout, Vuillaume bass",
+          "value": 508,
+          "unit": "mm",
+          "ref": 24
+        },
+        {
+          "name": "Width of the waist, Vuillaume bass",
+          "value": 333,
+          "unit": "mm",
+          "ref": 24
+        },
+        {
+          "name": "Width of the lower bout, Vuillaume bass",
+          "value": 658,
+          "unit": "mm",
+          "ref": 24
+        },
+        {
+          "name": "Height of the ribs",
+          "value": 230,
+          "unit": "mm",
+          "ref": 23
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 1050,
+          "unit": "mm",
+          "ref": 23
+        },
+        {
+          "name": "Bow length",
+          "value": 690,
+          "unit": "mm",
+          "ref": 23
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "ebony",
+        "brass tuning machines",
+        "steel or gut strings"
+      ],
+      "quirks": [
+        {
+          "text": "The star bassist Domenico Dragonetti owned a bass 2.88 meters tall. People compared its sound to \"a tame lion\". He also collected dolls and snuff boxes, and today the bass is in the V&A in London.",
+          "ref": 25
+        },
+        {
+          "text": "Jazz players call it the doghouse, because its deep box looks like one.",
+          "ref": 23
+        },
+        {
+          "text": "Joseph Haydn wrote a concerto for it around 1763. It is lost, probably in a fire at the library in Eisenstadt.",
+          "ref": 26
+        },
+        {
+          "text": "In the opera Salome, Richard Strauss asks bassists to pinch the string between thumb and finger without pressing it down. The result sounds like a cry.",
+          "ref": 23
+        }
+      ],
+      "hear": [
+        {
+          "work": "Symphony No. 1, third movement",
+          "by": "Gustav Mahler",
+          "year": 1888,
+          "what": "A lone bass opens a funeral march. The tune is Frère Jacques in a minor key.",
+          "ref": 27
+        },
+        {
+          "work": "Trout Quintet, D. 667",
+          "by": "Franz Schubert",
+          "year": 1819,
+          "what": "The bass takes the low line so that the cello is free to sing.",
+          "ref": 123
+        },
+        {
+          "work": "Sonata for double bass and piano",
+          "by": "Paul Hindemith",
+          "year": 1949,
+          "what": "The bass is the soloist and the piano makes room for it. The first movement is light and lively.",
+          "ref": 124
+        }
+      ],
+      "links": {
+        "earlier": [
+          "violone",
+          "viola-da-gamba"
+        ],
+        "relatives": [
+          "octobass",
+          "cello",
+          "electric-bass"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "jazz",
+        "folk",
+        "rock"
+      ],
+      "look": "As tall as a man: 1.8 to 2 m from scroll to floor. Violin-like outline but softer: the shoulders slope steeply into the neck like those of a viol, and the back is often flat, with a bend near the top. Body about 115 cm long, 50 cm wide at the top, 33 cm at the waist, 66 cm at the bottom, and more than 20 cm deep. From top to bottom: scroll, open pegbox with four brass cogwheels and big metal keys at the sides, thick neck, long black fingerboard, two large f-holes, tall bridge, tailpiece, short spike. Brown to orange varnish. Many orchestra basses have a black extension that runs up past the scroll for the low string. The bow is short and thick, 69 cm.",
+      "refs": [
+        5,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        123,
+        124
+      ]
+    },
+    {
+      "id": "octobass",
+      "name": "Octobass",
+      "also": {
+        "de": "Oktobass",
+        "fr": "octobasse"
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1850,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A double bass of twice the size, built in Paris around 1850. The player stands on a step and works the strings with levers and pedals.",
+      "how": "The three strings are too long, too thick and too high up for a hand. Seven levers at the side and seven pedals pull metal rods, and these press metal fingers onto the strings at fixed places on the neck. A heavy bow sets the strings going. The lowest notes lie near the lower edge of hearing. The ear follows the higher partials, and the body feels the rest.",
+      "range": {
+        "low": "C1",
+        "high": "G2",
+        "note": "The Paris tuning. Modern copies differ: one in Phoenix goes down to C0, the one in Montreal to A0.",
+        "ref": 29
+      },
+      "written": null,
+      "tuning": [
+        "C1",
+        "G1",
+        "C2"
+      ],
+      "sizes": [
+        {
+          "name": "Total height",
+          "value": 3480,
+          "unit": "mm",
+          "ref": 30
+        },
+        {
+          "name": "Body length",
+          "value": 2060,
+          "unit": "mm",
+          "ref": 30
+        },
+        {
+          "name": "Width of the upper bout",
+          "value": 870,
+          "unit": "mm",
+          "ref": 30
+        },
+        {
+          "name": "Width of the waist",
+          "value": 610,
+          "unit": "mm",
+          "ref": 30
+        },
+        {
+          "name": "Width of the lower bout",
+          "value": 1110,
+          "unit": "mm",
+          "ref": 30
+        },
+        {
+          "name": "Height of the ribs",
+          "value": 343,
+          "unit": "mm",
+          "ref": 30
+        },
+        {
+          "name": "Weight of the first Montreal copy",
+          "value": 131,
+          "unit": "kg",
+          "ref": 31
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "iron rods",
+        "metal fingers",
+        "gut strings"
+      ],
+      "quirks": [
+        {
+          "text": "Only three were built around 1850, and two of them survive. One was probably lost when a London theater burned.",
+          "ref": 32
+        },
+        {
+          "text": "The copy in Phoenix goes down to 16 vibrations a second, below what most people can hear. It has tuners at foot level, but when the pegs at the top slip, somebody has to climb a tall ladder.",
+          "ref": 33
+        },
+        {
+          "text": "A modern copy in Montreal is made of 237 parts and uses tiny motors to press down the strings. The player still has to stand on a stool.",
+          "ref": 34
+        },
+        {
+          "text": "Berlioz wrote that every orchestra of 150 players or more should have at least three of them. The builder made only three in all.",
+          "ref": 33
+        }
+      ],
+      "hear": [
+        {
+          "work": "Messe solennelle de Sainte-Cécile, Benedictus and Agnus Dei",
+          "by": "Charles Gounod",
+          "year": 1855,
+          "what": "One of the very few scores that ask for an octobass. It usually plays an octave below the double basses.",
+          "ref": 29
+        },
+        {
+          "work": "Te Deum",
+          "by": "Hector Berlioz",
+          "year": 1855,
+          "what": "Berlioz used the octobass when this work was played for the world fair in Paris.",
+          "ref": 32
+        }
+      ],
+      "links": {
+        "earlier": [
+          "double-bass"
+        ],
+        "relatives": [
+          "cello",
+          "violone"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "church"
+      ],
+      "look": "A giant double bass in violin outline, 3.48 m high, so a grown person reaches only to the middle of it. Body 206 cm long, 87 cm wide at the top, 61 cm at the waist, 111 cm at the bottom, ribs 34 cm deep. Matt red-brown varnish, spruce front from four pieces, maple back from two. Three very thick strings, two f-holes, a huge bridge and tailpiece. Seven long metal levers stand out beside the neck at the height of the upper body, and thin iron rods run from them up to metal clamps over the fingerboard. Beside the lower body is a row of seven pedals. The player stands on a small platform behind the instrument, with a short heavy bow.",
+      "refs": [
+        5,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": "viola-da-gamba",
+      "name": "Viola da gamba",
+      "also": {
+        "de": "Gambe",
+        "fr": "basse de viole",
+        "it": "viola da gamba",
+        "other": [
+          "bass viol",
+          "viol",
+          "gamba"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1480,
+      "about": true,
+      "to": 1800,
+      "back": 1920,
+      "what": "The bass viol, a bowed string instrument with frets, held between the legs. It was the favorite of courts and quiet rooms before the cello took over.",
+      "how": "A bow makes gut strings stick and slip, as on a cello. But the body is built thin and light, the back is flat, and six or seven strings share the pull. The tone is softer and rich in fine overtones. Frets of gut are tied around the neck, so a stopped string rings almost like an open one. The hand holds the bow from below, and the fingers press on the hair itself to change the tone.",
+      "range": {
+        "low": "D2",
+        "high": "D4",
+        "note": "Open strings of the bass size. Fingers go higher. A seventh string, common in France, adds A1.",
+        "ref": 35
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "alto"
+        ]
+      },
+      "tuning": [
+        "D2",
+        "G2",
+        "C3",
+        "E3",
+        "A3",
+        "D4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 1205,
+          "unit": "mm",
+          "ref": 36
+        },
+        {
+          "name": "Body length",
+          "value": 680,
+          "unit": "mm",
+          "ref": 36
+        },
+        {
+          "name": "Width of the upper bout",
+          "value": 300,
+          "unit": "mm",
+          "ref": 36
+        },
+        {
+          "name": "Width of the lower bout",
+          "value": 350,
+          "unit": "mm",
+          "ref": 36
+        },
+        {
+          "name": "Depth of the body",
+          "value": 140,
+          "unit": "mm",
+          "ref": 37
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 675,
+          "unit": "mm",
+          "ref": 36
+        }
+      ],
+      "materials": [
+        "spruce or pine",
+        "maple or sycamore",
+        "gut strings",
+        "gut frets",
+        "ebony",
+        "ivory inlay"
+      ],
+      "quirks": [
+        {
+          "text": "Its bow is held from below with the palm up, the other way round from a cello bow.",
+          "ref": 35
+        },
+        {
+          "text": "The first known viol with seven strings, made in Paris in 1683, is built of cedrela, front included. A modern viol maker notes that cigar boxes are still made of that wood.",
+          "ref": 40
+        },
+        {
+          "text": "In 1740 Hubert Le Blanc wrote a whole book to defend the viol against the violin and the cello. Yet he admitted that from far away its sound is like wine vapor thrown in the air: nothing comes back down.",
+          "ref": 39
+        },
+        {
+          "text": "In 1991 a French film about two viol players, Tous les matins du monde, put this forgotten instrument on a bestselling soundtrack.",
+          "ref": 35
+        }
+      ],
+      "hear": [
+        {
+          "work": "Prelude in D minor",
+          "by": "Monsieur de Sainte-Colombe",
+          "year": 1690,
+          "what": "One viol alone, free and full of silences. The year is a rough one.",
+          "ref": 40
+        },
+        {
+          "work": "Sonata for viola da gamba and harpsichord, BWV 1027",
+          "by": "Johann Sebastian Bach",
+          "year": 1720,
+          "what": "The viol and the right hand of the harpsichord talk as equals. The year is a rough one.",
+          "ref": 41
+        },
+        {
+          "work": "Twelve Fantasias for viola da gamba solo",
+          "by": "Georg Philipp Telemann",
+          "year": 1735,
+          "what": "A single line that hides two or three voices.",
+          "ref": 35
+        }
+      ],
+      "links": {
+        "earlier": [
+          "vihuela",
+          "vielle"
+        ],
+        "relatives": [
+          "treble-viol",
+          "violone",
+          "baryton",
+          "cello"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "solo",
+        "church"
+      ],
+      "look": "About the size of a cello, 120 cm long, but slimmer and softer. The shoulders slope down from the neck instead of standing out round. The back is flat and bends inward near the top. The edges do not hang over the sides. Body 68 cm long, 30 cm wide at the top, 35 cm at the bottom, 14 cm deep. The sound holes are two C shapes that face away from each other or toward the edge. From top to bottom: a carved head, often a woman, a long pegbox with six or seven dark pegs, a wide neck with seven loops of gut tied around it as frets, a fingerboard often inlaid with ivory flowers, a high arched bridge, a long tailpiece. No spike: it rests on the calves. Honey to red-brown varnish.",
+      "refs": [
+        5,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "treble-viol",
+      "name": "Treble viol",
+      "also": {
+        "de": "Diskantgambe",
+        "fr": "dessus de viole",
+        "it": "viola da gamba soprano",
+        "other": [
+          "descant viol",
+          "dessus"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1500,
+      "about": true,
+      "to": 1770,
+      "back": 1920,
+      "what": "The small high member of the viol family. It has six strings and frets, and it stands upright on the lap of the player.",
+      "how": "The bow draws the sound from gut strings, and a light, thin box makes it louder. The strings are tuned in fourths with a third in the middle, like a lute, so chords lie well under the hand. Tied gut frets give each note a clear start. The box is deeper than that of a violin but the strings are slacker, so the tone is thin, sweet and a little nasal.",
+      "range": {
+        "low": "D3",
+        "high": "D6",
+        "note": "Notes above D6, an octave over the open top string, were seldom used in old music.",
+        "ref": 44
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "alto"
+        ]
+      },
+      "tuning": [
+        "D3",
+        "G3",
+        "C4",
+        "E4",
+        "A4",
+        "D5"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 610,
+          "unit": "mm",
+          "ref": 45
+        },
+        {
+          "name": "Body length",
+          "value": 335,
+          "unit": "mm",
+          "ref": 45
+        },
+        {
+          "name": "Width of the upper bout",
+          "value": 160,
+          "unit": "mm",
+          "ref": 45
+        },
+        {
+          "name": "Width of the lower bout",
+          "value": 200,
+          "unit": "mm",
+          "ref": 45
+        },
+        {
+          "name": "Depth of the body",
+          "value": 75,
+          "unit": "mm",
+          "ref": 45
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 320,
+          "unit": "mm",
+          "ref": 45
+        },
+        {
+          "name": "Body length, English model of 1620",
+          "value": 362,
+          "unit": "mm",
+          "ref": 46
+        }
+      ],
+      "materials": [
+        "pine or spruce",
+        "sycamore or maple",
+        "gut strings",
+        "gut frets",
+        "ebony",
+        "tortoiseshell"
+      ],
+      "quirks": [
+        {
+          "text": "It is about as big as a viola, but nobody puts it under the chin. It stands on the knees like a tiny cello.",
+          "ref": 35
+        },
+        {
+          "text": "François Gaviniés, who made viols in Bordeaux and Paris, liked to cover the fingerboard with real tortoiseshell. One of his treble viols in London has such a fingerboard, and it may be the original one.",
+          "ref": 45
+        },
+        {
+          "text": "Some rich homes in England owned a chest of viols, with one or more of each size. Two trebles, two tenors and two basses made a full set for six players.",
+          "ref": 35
+        },
+        {
+          "text": "Around 1700 the French made a still smaller viol so that viol players could play violin music. Many women chose it, because a violin on the shoulder was not thought ladylike.",
+          "ref": 47
+        }
+      ],
+      "hear": [
+        {
+          "work": "Fantazias for viols",
+          "by": "Henry Purcell",
+          "year": 1680,
+          "what": "Some of the last music for a group of viols before the modern revival. The trebles lie on top. The year is a rough one.",
+          "ref": 35
+        }
+      ],
+      "links": {
+        "earlier": [
+          "vihuela",
+          "viola-da-gamba"
+        ],
+        "relatives": [
+          "violin",
+          "viola-d-amore",
+          "violone"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber"
+      ],
+      "look": "A small viol, 61 cm long in all, the size of a violin or small viola but deeper. Body about 34 cm long, 16 cm wide at the top, 20 cm at the bottom and 7.5 cm deep. The shoulders slope into the neck, the waist is long, the back is flat and bends in near the top. Two C-shaped sound holes. From top to bottom: a small carved head or scroll, a long pegbox with six pegs, a neck with seven tied gut frets, a dark fingerboard, a light bridge, a tailpiece hooked over a small wooden bar at the lower end. Pale front, golden or light brown body. The player sits and holds it upright on the lap. The bow is held with the palm up.",
+      "refs": [
+        5,
+        35,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "id": "violone",
+      "name": "Violone",
+      "also": {
+        "de": "Violone",
+        "fr": "contrebasse de viole",
+        "it": "violone",
+        "other": [
+          "great bass viol",
+          "contrabass viol"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1520,
+      "about": true,
+      "to": 1820,
+      "back": 1920,
+      "what": "The big bass of the viol family and a forerunner of the double bass. The word means \"large viol\", and it was used for several different instruments.",
+      "how": "Long gut strings vibrate slowly, and a wide, flat-backed box passes the low notes to the air. Before about 1660 low strings were plain gut, thick as rope, and they needed great length to sound good. Then strings wound with metal wire came from Bologna. They were heavy but thin, so a bass could be smaller. Frets keep the low notes clear.",
+      "range": {
+        "low": "D1",
+        "high": "G3",
+        "note": "Open strings, from the lowest of the large D violone to the highest of the smaller G violone. Fingers go higher.",
+        "ref": 35
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "tuning": [
+        "D1",
+        "G1",
+        "C2",
+        "E2",
+        "A2",
+        "D3"
+      ],
+      "sizes": [
+        {
+          "name": "Body length, model after Maggini",
+          "value": 975,
+          "unit": "mm",
+          "ref": 38
+        },
+        {
+          "name": "Vibrating string length, model after Maggini",
+          "value": 980,
+          "unit": "mm",
+          "ref": 38
+        },
+        {
+          "name": "Vibrating string length, smaller G violone",
+          "value": 920,
+          "unit": "mm",
+          "ref": 38
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "gut strings",
+        "gut frets"
+      ],
+      "quirks": [
+        {
+          "text": "One name, many instruments. A violone could have three, four, five or six strings, frets or no frets, and it could be the size of a cello or bigger than a double bass.",
+          "ref": 48
+        },
+        {
+          "text": "Violoncello means \"little violone\". So the cello, the famous one, is named as the small version of this forgotten one.",
+          "ref": 49
+        },
+        {
+          "text": "In Vienna, from about 1760 to 1820, the open strings of the bass held a chord. Above a low F came A, D, F sharp and A, which is D major. Whole solo concertos were written for that tuning.",
+          "ref": 48
+        }
+      ],
+      "hear": [
+        {
+          "work": "Brandenburg Concerto No. 6, BWV 1051",
+          "by": "Johann Sebastian Bach",
+          "year": 1721,
+          "what": "No violins at all. Two violas lead over two gambas, a cello and the violone.",
+          "ref": 50
+        }
+      ],
+      "links": {
+        "earlier": [
+          "viola-da-gamba"
+        ],
+        "relatives": [
+          "double-bass",
+          "cello",
+          "octobass",
+          "treble-viol"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "orchestra",
+        "chamber"
+      ],
+      "look": "A viol as big as a small double bass, too large to hold between the legs, so it stands on the floor or on a low stool. The body is about 98 cm long, the strings about 98 cm from nut to bridge. Sloping shoulders, a deep waist, a flat back that bends in near the top, and two C-shaped holes or f-holes. From top to bottom: a scroll or carved head, a long open pegbox with six wooden pegs, a wide neck with gut frets tied around it, a broad dark fingerboard, a high bridge, a long tailpiece. Often a double dark line runs around the edges. Golden brown to red-brown varnish. The bow is short, curved outward and held with the palm up.",
+      "refs": [
+        5,
+        35,
+        38,
+        39,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "viola-d-amore",
+      "name": "Viola d'amore",
+      "also": {
+        "de": "Viola d'amore",
+        "fr": "viole d'amour",
+        "it": "viola d'amore",
+        "other": [
+          "viol of love"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1649,
+      "about": true,
+      "to": 1800,
+      "back": 1900,
+      "what": "A viola-sized instrument with two layers of strings. Players bow the six or seven upper ones, and thin wire strings under them ring along by themselves.",
+      "how": "The bow plays the gut strings. Below them, through the bridge and under the fingerboard, run thin metal strings that nobody touches. When a bowed note matches the pitch of one of them, that string starts to move too. This is called sympathetic resonance. Such a note gets a silver halo that lingers after the bow has stopped. The body is flat and light, so the sound is sweet and not loud.",
+      "range": {
+        "low": "A2",
+        "high": "A6",
+        "note": "The usual D major tuning with seven strings. Old players changed the tuning for each piece.",
+        "ref": 44
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "alto",
+          "treble"
+        ]
+      },
+      "tuning": [
+        "A2",
+        "D3",
+        "A3",
+        "D4",
+        "F#4",
+        "A4",
+        "D5"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 785,
+          "unit": "mm",
+          "ref": 52
+        },
+        {
+          "name": "Body length",
+          "value": 426,
+          "unit": "mm",
+          "ref": 52
+        },
+        {
+          "name": "Width of the upper bout",
+          "value": 210,
+          "unit": "mm",
+          "ref": 52
+        },
+        {
+          "name": "Width of the lower bout",
+          "value": 260,
+          "unit": "mm",
+          "ref": 52
+        },
+        {
+          "name": "Depth of the body",
+          "value": 52,
+          "unit": "mm",
+          "ref": 52
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 395,
+          "unit": "mm",
+          "ref": 52
+        }
+      ],
+      "materials": [
+        "pine or spruce",
+        "maple or sycamore",
+        "gut strings",
+        "brass or steel wire strings",
+        "ebony",
+        "ivory"
+      ],
+      "quirks": [
+        {
+          "text": "The head at the top is often Cupid with a cloth over his eyes, because love is blind.",
+          "ref": 44
+        },
+        {
+          "text": "Leoš Janáček wrote a string quartet about his love for Kamila Stösslová, and he chose the viola of love as a symbol for it. In rehearsal it did not work, and a normal viola took over.",
+          "ref": 44
+        },
+        {
+          "text": "One of about 1719 in London has a gilded cupid head with wings, sound holes shaped like flames, and the arms of the prince-bishop of Salzburg.",
+          "ref": 52
+        },
+        {
+          "text": "Leopold Mozart, father of Wolfgang, wrote in his violin book that it sounds especially charming in the stillness of the evening.",
+          "ref": 44
+        }
+      ],
+      "hear": [
+        {
+          "work": "St John Passion, BWV 245, numbers 19 and 20",
+          "by": "Johann Sebastian Bach",
+          "year": 1724,
+          "what": "Two of them play beside the solo voice, first the bass and then the tenor.",
+          "ref": 53
+        },
+        {
+          "work": "Les Huguenots, \"Plus blanche que la blanche hermine\"",
+          "by": "Giacomo Meyerbeer",
+          "year": 1836,
+          "what": "A tenor sings of a woman he has seen, with this instrument beside him.",
+          "ref": 54
+        },
+        {
+          "work": "Kleine Sonate, op. 25 no. 2",
+          "by": "Paul Hindemith",
+          "year": 1922,
+          "what": "Old strings, modern music. Hindemith played it himself.",
+          "ref": 44
+        }
+      ],
+      "links": {
+        "earlier": [
+          "treble-viol"
+        ],
+        "relatives": [
+          "viola",
+          "baryton",
+          "nyckelharpa"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "opera",
+        "solo"
+      ],
+      "look": "A little larger than a viola, 78 cm long, flat and wide, and played under the chin. The outline is a wavy cloud with many small curves instead of plain bouts. Body 43 cm long, 21 cm wide at the top, 26 cm at the bottom, only 5 cm deep, with a flat back. The two sound holes look like flames, and a small gilded rose often sits under the end of the fingerboard. From top to bottom: a carved head of blindfolded Cupid, a very long pegbox with up to 14 pegs in two rows, a short neck without frets, a dark fingerboard. Seven gut strings run on top, and seven or eight thin wires pass through holes in the bridge below them. Pale golden brown.",
+      "refs": [
+        5,
+        44,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "baryton",
+      "name": "Baryton",
+      "also": {
+        "de": "Baryton",
+        "fr": "baryton à cordes",
+        "it": "viola di bardone",
+        "other": [
+          "pariton",
+          "viola paradon"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1620,
+      "about": true,
+      "to": 1800,
+      "back": 1934,
+      "what": "A bass viol with a harp hidden in its neck. The right hand bows six or seven strings while the left thumb plucks wire strings from behind.",
+      "how": "The front works like a bass viol, with gut strings, frets and a bow. Behind the neck, which is open at the back, runs a second set of metal strings, as many as 40 on some. They ring along by themselves when a bowed note matches them. The left thumb can also reach in and pluck them, so one player gives both a melody and a small harp accompaniment.",
+      "range": {
+        "low": "D2",
+        "high": "D4",
+        "note": "Open bowed strings only. Fingers go higher. The number and pitch of the wire strings differ on each instrument.",
+        "ref": 57
+      },
+      "written": null,
+      "tuning": [
+        "D2",
+        "G2",
+        "C3",
+        "E3",
+        "A3",
+        "D4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 1330,
+          "unit": "mm",
+          "ref": 58
+        },
+        {
+          "name": "Body length",
+          "value": 700,
+          "unit": "mm",
+          "ref": 58
+        },
+        {
+          "name": "Depth of the body",
+          "value": 140,
+          "unit": "mm",
+          "ref": 58
+        },
+        {
+          "name": "Vibrating string length, copy of a Vienna model",
+          "value": 650,
+          "unit": "mm",
+          "ref": 59
+        }
+      ],
+      "materials": [
+        "pine or spruce",
+        "sycamore or maple",
+        "gut strings",
+        "wire strings",
+        "ivory",
+        "tortoiseshell"
+      ],
+      "quirks": [
+        {
+          "text": "Prince Nikolaus Esterházy loved to play it, and Joseph Haydn worked for him. So Haydn wrote 175 pieces for an instrument that was never very popular anywhere else.",
+          "ref": 57
+        },
+        {
+          "text": "Only about 50 old barytons are known, some of them just from papers. Nobody is even sure where it was invented. England is the best guess.",
+          "ref": 57
+        },
+        {
+          "text": "A London concert in 1744 announced it as \"the Pariton, an instrument never played on in public before\".",
+          "ref": 57
+        },
+        {
+          "text": "One baryton in the V&A, made in Berlin about 1720, is the only surviving instrument by its maker. A tiny Orpheus with his lyre sits on the top. Later it was strung as a cello for a while, perhaps in the 1800s.",
+          "ref": 58
+        }
+      ],
+      "hear": [
+        {
+          "work": "126 trios for baryton, viola and cello",
+          "by": "Joseph Haydn",
+          "year": 1765,
+          "what": "Written between about 1762 and 1775. Listen for plucked notes that seem to come from nowhere.",
+          "ref": 57
+        }
+      ],
+      "links": {
+        "earlier": [
+          "viola-da-gamba"
+        ],
+        "relatives": [
+          "viola-d-amore",
+          "cello"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "solo"
+      ],
+      "look": "As tall as a cello, 133 cm, and richly decorated. Body 70 cm long and 14 cm deep. The museum record says 19 cm wide at the top and 23.5 cm at the bottom, but its photo shows about 34 and 40 cm: use the photo. It has a waist but no lower corners, and the bottom ends in two soft lobes. The sound holes look like commas. The neck is very wide, like a flat box: its left part is the fretted fingerboard, its right part is a pierced panel of ivory scrollwork that hides the wire strings. The back of the neck is open so that the thumb can reach in. On top is a double pegbox full of pegs with a carved figure. Six gut strings go over a bridge, and the wires end on a slanting second bridge on the right. Black and white inlay, honey-colored wood.",
+      "refs": [
+        5,
+        57,
+        58,
+        59
+      ]
+    },
+    {
+      "id": "rebec",
+      "name": "Rebec",
+      "also": {
+        "de": "Rebec",
+        "fr": "rebec",
+        "it": "ribeca",
+        "other": [
+          "rebeck"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.321-71",
+      "from": 1400,
+      "about": true,
+      "to": 1750,
+      "back": null,
+      "what": "A small pear-shaped fiddle with three strings, carved from one block of wood. It played for angels in paintings, for kings, and at last for dancers in taverns.",
+      "how": "The body and neck are scooped out of one solid piece of wood, like half a pear, and closed with a thin, slightly curved top. There is no post inside, so both feet of the bridge shake the top. The small, stiff bowl holds little air and gives almost no low notes. What is left is a thin, nasal, piercing voice that carries well over dancing feet.",
+      "range": {
+        "low": "G3",
+        "high": "A4",
+        "note": "Open strings of an alto rebec, three strings a fifth apart. Fingers go higher. There were at least four sizes.",
+        "ref": 60
+      },
+      "written": null,
+      "tuning": [
+        "G3",
+        "D4",
+        "A4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length, alto",
+          "value": 570,
+          "unit": "mm",
+          "ref": 60
+        },
+        {
+          "name": "Vibrating string length, alto",
+          "value": 335,
+          "unit": "mm",
+          "ref": 60
+        },
+        {
+          "name": "Total length, soprano",
+          "value": 486,
+          "unit": "mm",
+          "ref": 61
+        },
+        {
+          "name": "Total length, tenor",
+          "value": 718,
+          "unit": "mm",
+          "ref": 62
+        }
+      ],
+      "materials": [
+        "hardwood in one block",
+        "spruce",
+        "gut strings",
+        "horsehair"
+      ],
+      "quirks": [
+        {
+          "text": "In 1628 the city of Paris made it a crime to play a violin in a tavern. Only the lowly rebec was allowed there. A French law of 1742 said much the same again.",
+          "ref": 63
+        },
+        {
+          "text": "Shakespeare put it on stage as a person. One of the musicians at Juliet's failed wedding is called Hugh Rebec.",
+          "ref": 63
+        },
+        {
+          "text": "Many painters gave it to angels, and Henry VIII of England kept three rebec players in 1526. Yet not one old piece is known that was written just for the rebec.",
+          "ref": 63
+        }
+      ],
+      "hear": [
+        {
+          "work": "Saltarello, from the London manuscript Add. 29987",
+          "by": "Unknown composer, Italy",
+          "year": 1400,
+          "what": "A jumping dance. Modern players like to take it on the rebec. The year is a rough one.",
+          "ref": 63
+        },
+        {
+          "work": "Kingfisher",
+          "by": "Joanna Newsom",
+          "year": 2010,
+          "what": "A rebec, played by Shira Kammen, in a modern song from the album Have One on Me.",
+          "ref": 64
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "vielle",
+          "violin",
+          "lira-da-braccio"
+        ]
+      },
+      "scene": [
+        "early",
+        "folk"
+      ],
+      "look": "A slim half pear of wood, 57 cm long and only as wide as a hand. The back is round and smooth like a small boat, and body and neck are one piece without a step between them. The flat pale top has two small half-moon holes, a low bridge and a short tailpiece at the round end. The neck narrows toward the top and carries a plain dark fingerboard, most often without frets. The pegbox bends back in a curve like a sickle, and three wooden pegs stick out at its sides. Three gut strings. Honey-colored to brown wood, little decoration, sometimes a carved head. The player holds it on the chest or shoulder. The bow is short and curved outward like an archer's bow.",
+      "refs": [
+        5,
+        60,
+        61,
+        62,
+        63,
+        64
+      ]
+    },
+    {
+      "id": "vielle",
+      "name": "Vielle",
+      "also": {
+        "de": "Fidel",
+        "fr": "vièle",
+        "it": "viella",
+        "other": [
+          "medieval fiddle"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1050,
+      "about": true,
+      "to": 1550,
+      "back": null,
+      "what": "The fiddle of the Middle Ages, with a flat back and three to five strings. It played for songs, long stories and dances from about 1050 to 1550.",
+      "how": "The bridge is low and almost flat, so the bow touches several strings at the same time. The melody runs on one string while the others hum along. A fifth string, the bourdon, often lies beside the fingerboard. The player cannot shorten it. The thumb plucks it or the bow brushes it, so that it answers the tune with one steady note.",
+      "range": {
+        "low": "G2",
+        "high": "A4",
+        "note": "The first of three tunings that Jerome of Moravia wrote down around 1280. Old pitch was not fixed.",
+        "ref": 65
+      },
+      "written": null,
+      "tuning": [
+        "D3",
+        "G2",
+        "G3",
+        "D4",
+        "D4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 605,
+          "unit": "mm",
+          "ref": 66
+        },
+        {
+          "name": "Greatest width",
+          "value": 207,
+          "unit": "mm",
+          "ref": 66
+        },
+        {
+          "name": "Greatest height",
+          "value": 70,
+          "unit": "mm",
+          "ref": 66
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 298,
+          "unit": "mm",
+          "ref": 66
+        }
+      ],
+      "materials": [
+        "maple or fruitwood",
+        "spruce",
+        "gut strings",
+        "horsehair"
+      ],
+      "quirks": [
+        {
+          "text": "Two late English fiddles survived because they sank. They went down with Mary Rose, the warship of Henry VIII, in 1545, and divers found them more than 400 years later.",
+          "ref": 65
+        },
+        {
+          "text": "Around 1280 a friar in Paris, Jerome of Moravia, wrote down how to tune it. This is the oldest surviving text on how a medieval instrument was built and tuned.",
+          "ref": 65
+        },
+        {
+          "text": "One of his tunings leaves holes in the scale: two notes do not exist in the low octave, so the player has to jump up and take them an octave higher.",
+          "ref": 65
+        }
+      ],
+      "hear": [
+        {
+          "work": "La quinte estampie real",
+          "by": "Unknown composer, France",
+          "year": 1300,
+          "what": "A royal dance of about 1300. The tune turns around and the open strings hum under it.",
+          "ref": 65
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "rebec",
+          "lira-da-braccio",
+          "hurdy-gurdy",
+          "viola-da-gamba",
+          "nyckelharpa"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "folk"
+      ],
+      "look": "A flat box with a neck, about 60 cm long, 21 cm wide and 7 cm high with its bridge. Seen from the front the body is an oval, or an oblong with round corners, or it has a gentle waist. There are no sharp corners. The back is flat, the sides are low. Two sound holes shaped like C or D sit beside a low, nearly flat bridge. From top to bottom: a flat round or leaf-shaped peg disc with five pegs that stand up from the front, a short neck, a short fingerboard, the body, a small tailpiece. Four strings run over the fingerboard, and the fifth runs beside it on the left, free in the air. Plain light wood. Held on the shoulder or against the chest. The bow is curved outward.",
+      "refs": [
+        5,
+        65,
+        66,
+        67
+      ]
+    },
+    {
+      "id": "lira-da-braccio",
+      "name": "Lira da braccio",
+      "also": {
+        "de": "Lira da braccio",
+        "fr": "lira da braccio",
+        "it": "lira da braccio",
+        "other": [
+          "lyra de bracio"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1480,
+      "about": true,
+      "to": 1600,
+      "back": null,
+      "what": "The fiddle of Italian poets in the Renaissance. It has seven strings and a flat bridge, so one player could sing verses and bow whole chords.",
+      "how": "Five strings lie over a wide fingerboard. Two more run beside it as drones that never change their note. The bridge is flatter than that of a violin and the bow is long and curved, so the hair touches three or four strings together. The result is not one line but a row of chords around the voice, like a small organ on the arm.",
+      "range": {
+        "low": "D3",
+        "high": "E5",
+        "note": "Open strings. Five are like a violin with an extra string, two are drones an octave apart. Fingers go higher.",
+        "ref": 67
+      },
+      "written": null,
+      "tuning": [
+        "D3",
+        "D4",
+        "G3",
+        "G4",
+        "D4",
+        "A4",
+        "E5"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 810,
+          "unit": "mm",
+          "ref": 68
+        },
+        {
+          "name": "Greatest width",
+          "value": 260,
+          "unit": "mm",
+          "ref": 68
+        },
+        {
+          "name": "Depth",
+          "value": 70,
+          "unit": "mm",
+          "ref": 68
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "ivory",
+        "ebony",
+        "bone",
+        "gut strings"
+      ],
+      "quirks": [
+        {
+          "text": "Perhaps the most richly decorated one that survives, made in Verona in 1511, is also a couple. The front suggests a woman, and the back shows a man's chest and also his face.",
+          "ref": 68
+        },
+        {
+          "text": "In his own time Leonardo da Vinci was thought to be the best player of this instrument, says one historian of music.",
+          "ref": 69
+        },
+        {
+          "text": "It was the voice of court poets around 1500, yet only one written piece for it is known: a dance in a damaged manuscript from the town of Pesaro.",
+          "ref": 69
+        },
+        {
+          "text": "Painters gave it to Apollo and Orpheus again and again, although no ancient Greek ever saw one. It was a new instrument at the time.",
+          "ref": 69
+        }
+      ],
+      "hear": [
+        {
+          "work": "Passemezzo moderno, Pesaro manuscript",
+          "by": "Unknown composer, Italy",
+          "year": 1550,
+          "what": "The only old piece known for it: a chain of bowed chords for dancing. The year is a rough one.",
+          "ref": 69
+        }
+      ],
+      "links": {
+        "earlier": [
+          "vielle"
+        ],
+        "relatives": [
+          "violin",
+          "viola",
+          "rebec",
+          "lute"
+        ]
+      },
+      "scene": [
+        "early",
+        "opera",
+        "solo"
+      ],
+      "look": "Like a large viola with something odd at the top. Total length 81 cm, 26 cm wide, 7 cm deep. The body has a violin outline, sometimes with a small notch at the bottom, an arched front of pale wood and a back of maple. The neck is short, with a broad flat fingerboard. The pegbox is not a scroll but a flat leaf or heart shape, with seven pegs that stand up from the front. Five strings run over the fingerboard to a low, nearly flat bridge. Two drone strings run beside the neck on the left, free in the air. Two sound holes, C or f in shape. Golden varnish, with inlays of ivory and ebony on rich ones. Held on the shoulder or arm. The bow is long and curved outward.",
+      "refs": [
+        5,
+        67,
+        68,
+        69
+      ]
+    },
+    {
+      "id": "hurdy-gurdy",
+      "name": "Hurdy-gurdy",
+      "also": {
+        "de": "Drehleier",
+        "fr": "vielle à roue",
+        "it": "ghironda",
+        "other": [
+          "wheel fiddle",
+          "lira",
+          "tekerő",
+          "zanfona"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-72",
+      "from": 1100,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A fiddle with a crank. A wheel rubs the strings without stopping, small keys pick the notes, and drone strings hum like a bagpipe.",
+      "how": "The right hand turns a wooden wheel coated with rosin. It works like a bow that never ends. The left hand pushes keys, and small wooden pins on them press against the melody strings and shorten them. The keys fall back by their own weight. Other strings hold one deep note. Often one of them stands on a loose little bridge called the dog. A jerk of the crank makes the dog rattle on the wood, and that gives the rhythm.",
+      "range": {
+        "low": "C2",
+        "high": "G6",
+        "note": "A modern instrument: lowest drone C2, highest melody string G4, and 24 keys that reach two octaves above it.",
+        "ref": 74
+      },
+      "written": null,
+      "tuning": [
+        "C2",
+        "G2",
+        "E3",
+        "G3",
+        "C4",
+        "C3",
+        "G3",
+        "G4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length with handle",
+          "value": 560,
+          "unit": "mm",
+          "ref": 71
+        },
+        {
+          "name": "Body length",
+          "value": 310,
+          "unit": "mm",
+          "ref": 71
+        },
+        {
+          "name": "Greatest width of the body",
+          "value": 210,
+          "unit": "mm",
+          "ref": 71
+        },
+        {
+          "name": "Depth of the body",
+          "value": 70,
+          "unit": "mm",
+          "ref": 71
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 280,
+          "unit": "mm",
+          "ref": 71
+        },
+        {
+          "name": "Total length of a small French one for the salon",
+          "value": 550,
+          "unit": "mm",
+          "ref": 72
+        }
+      ],
+      "materials": [
+        "sycamore or maple",
+        "spruce or pine",
+        "wooden wheel",
+        "rosin",
+        "cotton",
+        "gut or metal strings"
+      ],
+      "quirks": [
+        {
+          "text": "Queen Marie-Antoinette liked to play the simple country girl, and the nobles at her court took up the beggar's instrument. One of that kind, now in London, is covered in silver, ivory, tortoiseshell and false jewels.",
+          "ref": 72
+        },
+        {
+          "text": "Its early form was so big that two people had to play it: one turned the crank while the other pulled up the keys.",
+          "ref": 70
+        },
+        {
+          "text": "Donovan's hit Hurdy Gurdy Man of 1968 has no hurdy-gurdy in it at all. It still made so many people curious that a yearly festival grew out of it.",
+          "ref": 70
+        },
+        {
+          "text": "Every string must be wrapped in a little cotton where the wheel touches it. Without the right amount, the instrument rasps.",
+          "ref": 70
+        }
+      ],
+      "hear": [
+        {
+          "work": "Le printems, ou Les saisons amusantes",
+          "by": "Nicolas Chédeville, after Antonio Vivaldi",
+          "year": 1739,
+          "what": "The Four Seasons turned into country music for hurdy-gurdy or small bagpipe, violin and flute.",
+          "ref": 72
+        },
+        {
+          "work": "Der Leiermann, from Winterreise",
+          "by": "Franz Schubert",
+          "year": 1827,
+          "what": "A song about a freezing hurdy-gurdy player. The piano copies the drone. Matthias Loibner recorded it on the real thing in 2010.",
+          "ref": 73
+        }
+      ],
+      "links": {
+        "earlier": [
+          "vielle"
+        ],
+        "relatives": [
+          "bagpipe",
+          "nyckelharpa",
+          "portative-organ"
+        ]
+      },
+      "scene": [
+        "folk",
+        "early",
+        "church",
+        "rock"
+      ],
+      "look": "A deep wooden box, shaped like a small guitar or like half a pear, about 56 cm long with its handle. It lies flat on the lap, tied with a belt. At the lower end sticks out an S-shaped metal crank with a round knob. In the middle of the top a wooden wheel, about as big as a saucer, stands up through a slot, half hidden by a curved cover. Along the center runs a long narrow box with a lid. A row of small keys sticks out on its lower side, often black and white in two rows. At the far end is a pegbox with six or more pegs and often a carved head. Two melody strings run inside the box, and two drones run on each side of it. Two sound holes. Brown wood with striped edges.",
+      "refs": [
+        5,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "id": "arpeggione",
+      "name": "Arpeggione",
+      "also": {
+        "de": "Arpeggione",
+        "fr": "arpeggione",
+        "it": "arpeggione",
+        "other": [
+          "guitar violoncello",
+          "bowed guitar"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1823,
+      "about": true,
+      "to": 1833,
+      "back": 1974,
+      "what": "A guitar that thinks it is a cello: six strings, metal frets and a bow. It lived for about ten years in Vienna and left one masterpiece.",
+      "how": "The strings are tuned like a guitar and the neck has fixed metal frets, but the bridge and fingerboard are strongly curved. So the bow can reach each string alone. The player holds it between the knees and bows like a cellist. The frets help the player to hit each note in tune. Runs in thirds and broken chords come easily, because the guitar tuning puts them under one hand.",
+      "range": {
+        "low": "E2",
+        "high": "E6",
+        "note": "Worked out from the tuning and the 24 frets of the 1824 instrument in Leipzig.",
+        "ref": 76
+      },
+      "written": null,
+      "tuning": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 1150,
+          "unit": "mm",
+          "ref": 76
+        },
+        {
+          "name": "Depth of the body, later French one",
+          "value": 91,
+          "unit": "mm",
+          "ref": 77
+        },
+        {
+          "name": "Vibrating string length, later French one",
+          "value": 635,
+          "unit": "mm",
+          "ref": 77
+        }
+      ],
+      "materials": [
+        "spruce",
+        "flamed maple",
+        "brass frets",
+        "gut strings"
+      ],
+      "quirks": [
+        {
+          "text": "Schubert wrote his famous sonata for it in 1824. When it was printed in 1871, the instrument had been forgotten for decades. Today cellists and violists play the piece.",
+          "ref": 78
+        },
+        {
+          "text": "That sonata is the only important old piece left for it. One man, Vincenz Schuster, probably asked for the sonata, and he also wrote the playing method.",
+          "ref": 78
+        },
+        {
+          "text": "Its outline follows an experiment of 1818 by François Chanot: a string instrument without corners, smooth as a guitar.",
+          "ref": 76
+        }
+      ],
+      "hear": [
+        {
+          "work": "Sonata in A minor for arpeggione and piano, D. 821",
+          "by": "Franz Schubert",
+          "year": 1824,
+          "what": "Look for a recording on the real instrument. Klaus Storck made one in 1974.",
+          "ref": 78
+        }
+      ],
+      "links": {
+        "earlier": [
+          "viola-da-gamba",
+          "romantic-guitar"
+        ],
+        "relatives": [
+          "cello",
+          "baryton",
+          "classical-guitar"
+        ]
+      },
+      "scene": [
+        "chamber",
+        "solo"
+      ],
+      "look": "The size of a cello, 115 cm long, with the outline of a guitar: round shoulders, a soft waist and no corners at all. The front is spruce with yellow varnish and gently arched. The back and sides are striped maple with dark red varnish. Fine light and dark lines run around the edge. Two sound holes like slightly bent C shapes. From top to bottom: an open pegbox that ends in a small flat shield instead of a scroll, six pegs, a neck and a long black fingerboard with a strong curve and 24 brass frets, a high arched bridge, a tailpiece. Six strings. No spike: the player holds it between the knees. The bow is a cello bow.",
+      "refs": [
+        5,
+        76,
+        77,
+        78,
+        79,
+        120
+      ]
+    },
+    {
+      "id": "violoncello-piccolo",
+      "name": "Violoncello piccolo",
+      "also": {
+        "de": "Violoncello piccolo",
+        "fr": "violoncelle piccolo",
+        "it": "violoncello piccolo",
+        "other": [
+          "five-string cello",
+          "violoncello da spalla"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1724,
+      "about": false,
+      "to": 1750,
+      "back": null,
+      "what": "A small cello with a fifth, high string, used by Bach in a few cantatas. Nobody is quite sure whether it stood between the knees or lay on the arm.",
+      "how": "It works like a cello, but a fifth string tuned to E4 lies above the usual four. High melodies then need no climbing up the neck. Five strings press harder on the front than four, and the body is smaller, so the sound is softer than that of a normal cello. It is fine, sweet and a little nasal, somewhere between a cello and a viola.",
+      "range": {
+        "low": "C2",
+        "high": "C5",
+        "note": "The highest note is the highest that Bach wrote for it in his cantatas.",
+        "ref": 80
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "tenor",
+          "alto",
+          "treble"
+        ]
+      },
+      "tuning": [
+        "C2",
+        "G2",
+        "D3",
+        "A3",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Body length, copy after Amati",
+          "value": 708,
+          "unit": "mm",
+          "ref": 81
+        },
+        {
+          "name": "Vibrating string length, copy after Amati",
+          "value": 650,
+          "unit": "mm",
+          "ref": 81
+        },
+        {
+          "name": "Width of the upper bout, copy after Amati",
+          "value": 357,
+          "unit": "mm",
+          "ref": 81
+        },
+        {
+          "name": "Width of the waist, copy after Amati",
+          "value": 235,
+          "unit": "mm",
+          "ref": 81
+        },
+        {
+          "name": "Width of the lower bout, copy after Amati",
+          "value": 429,
+          "unit": "mm",
+          "ref": 81
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "ebony",
+        "gut strings"
+      ],
+      "quirks": [
+        {
+          "text": "The name appears in only a few cantatas by Bach, from 1724 on, most often for one aria. No other music is known for sure to be meant for it.",
+          "ref": 80
+        },
+        {
+          "text": "Some players say it was held like a giant violin, on the shoulder. The violinist Sergey Malov plays the sixth cello suite that way.",
+          "ref": 82
+        },
+        {
+          "text": "Nobody knows exactly which instrument Bach had in mind for his sixth cello suite. A hint, \"with five strings\", is in the copy that his wife Anna Magdalena wrote.",
+          "ref": 82
+        }
+      ],
+      "hear": [
+        {
+          "work": "Cello Suite No. 6 in D major, BWV 1012",
+          "by": "Johann Sebastian Bach",
+          "year": 1720,
+          "what": "Written for five strings. It climbs higher and shines more than the other five suites.",
+          "ref": 82
+        },
+        {
+          "work": "Bleib bei uns, BWV 6, chorale \"Ach bleib bei uns\"",
+          "by": "Johann Sebastian Bach",
+          "year": 1725,
+          "what": "A plain hymn, and around it the small cello runs like a hopeful light.",
+          "ref": 83
+        }
+      ],
+      "links": {
+        "earlier": [
+          "violone",
+          "cello"
+        ],
+        "relatives": [
+          "viola",
+          "viola-da-gamba"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "solo",
+        "chamber"
+      ],
+      "look": "A cello, a little smaller than usual, with five strings in place of four. Body about 71 cm long. Same violin outline as a cello: sharp corners, C-shaped waist, two f-holes, arched front and back. The scroll sits on a longer pegbox with five pegs, three on one side and two on the other. The neck, fingerboard, bridge and tailpiece are a little wider than on a cello to make room for the fifth string. In the old style it has no spike, and the calves hold it. Spruce front, maple back and sides, golden to red-brown varnish, plain gut strings. A much smaller type, flat enough to hang from a strap across the chest, is played on the shoulder like a huge viola.",
+      "refs": [
+        5,
+        15,
+        80,
+        81,
+        82,
+        83
+      ]
+    },
+    {
+      "id": "nyckelharpa",
+      "name": "Nyckelharpa",
+      "also": {
+        "de": "Schlüsselfidel",
+        "fr": "vièle à clavier",
+        "it": "viola a chiavi",
+        "other": [
+          "keyed fiddle"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1350,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The Swedish keyed fiddle. A short bow plays the strings, wooden keys pick the notes, and on the modern model twelve extra strings ring along like a church.",
+      "how": "The left hand pushes wooden keys from below. A small peg on each key touches the string from the side and shortens it, like a finger that never slips. The keys fall back by their own weight. On the modern model, twelve thin strings lie under and between the four bowed ones, one for each half step of the scale. Whatever note is played, one of them wakes up and rings on.",
+      "range": {
+        "low": "C3",
+        "high": "F6",
+        "note": "The low C is a drone. The top is worked out from 20 keys, one for each half step above the A string.",
+        "ref": 84
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "C3",
+        "G3",
+        "C4",
+        "A4"
+      ],
+      "sizes": [
+        {
+          "name": "Total length, the most that a standard case holds",
+          "value": 1000,
+          "unit": "mm",
+          "ref": 85
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 400,
+          "unit": "mm",
+          "ref": 86
+        },
+        {
+          "name": "Vibrating string length, small size",
+          "value": 340,
+          "unit": "mm",
+          "ref": 84
+        },
+        {
+          "name": "Weight, upper limit for a good modern one",
+          "value": 1.9,
+          "unit": "kg",
+          "ref": 87
+        }
+      ],
+      "materials": [
+        "spruce or pine",
+        "birch keys",
+        "maple",
+        "steel or wound strings"
+      ],
+      "quirks": [
+        {
+          "text": "Around 1619 the German organist Michael Praetorius put a picture of it in his book but wrote that such instruments were for the lowest class and hardly music at all.",
+          "ref": 88
+        },
+        {
+          "text": "Church painters long before him had thought better of it. In Siena in Italy and in Tolfta in Sweden they put the keyed fiddle into the hands of angels.",
+          "ref": 88
+        },
+        {
+          "text": "It won the Eurovision Song Contest. Nocturne, the winning song from Norway in 1995, has a nyckelharpa in it.",
+          "ref": 88
+        },
+        {
+          "text": "Players in Uppland kept it alive for centuries, but by the middle of the 20th century it was nearly gone. The player and maker Eric Sahlström brought it back.",
+          "ref": 89
+        }
+      ],
+      "hear": [
+        {
+          "work": "Nocturne",
+          "by": "Secret Garden",
+          "year": 1995,
+          "what": "The Eurovision winner. Listen for the keyed fiddle beside the violin.",
+          "ref": 88
+        },
+        {
+          "work": "Music for the series Loki",
+          "by": "Natalie Holt",
+          "year": 2021,
+          "what": "Listen for the bright, ringing strings in the score.",
+          "ref": 88
+        }
+      ],
+      "links": {
+        "earlier": [
+          "vielle",
+          "hurdy-gurdy"
+        ],
+        "relatives": [
+          "violin",
+          "viola-d-amore"
+        ]
+      },
+      "scene": [
+        "folk",
+        "early",
+        "solo"
+      ],
+      "look": "A long, narrow, boat-shaped fiddle, up to 1 m long, that hangs from a strap across the chest like a guitar. The body is a slim box with soft curves and an arched top. The neck is short and thick and carries a large box with about 37 wooden keys in three rows, one above the other like small stairs. The keys stick out on the lower side, and rows of little upright pegs stand between the strings. From top to bottom: a long peg head with 16 pegs or tuners, the key box, a high bridge, a tailpiece as wide as the strings. Four thick bowed strings on top and twelve thin ones below them. Two sound holes. Pale or brown wood. The bow is short, about half a meter.",
+      "refs": [
+        5,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "id": "electric-violin",
+      "name": "Electric violin",
+      "also": {
+        "de": "E-Violine",
+        "fr": "violon électrique",
+        "it": "violino elettrico",
+        "other": [
+          "silent violin"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "513",
+      "from": 1930,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A violin with a pickup in place of a sound box. It needs a cable and a loudspeaker or earphones, and it can sound like a guitar, a synthesizer or a whole orchestra.",
+      "how": "The bow and strings work as on any violin, but no hollow body makes them louder. A small crystal in or under the bridge, or a magnet under steel strings, turns the shaking into an electric signal. An amplifier and a loudspeaker make it loud. Because nothing has to resonate, the body can have any shape. On the way to the speaker, pedals can add echo, distortion or loops.",
+      "range": {
+        "low": "G3",
+        "high": "A7",
+        "note": "As on the normal violin. Models with five to seven strings go lower.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "G3",
+        "D4",
+        "A4",
+        "E5"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 540,
+          "unit": "mm",
+          "ref": 90
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 330,
+          "unit": "mm",
+          "ref": 90
+        },
+        {
+          "name": "Weight",
+          "value": 720,
+          "unit": "g",
+          "ref": 90
+        },
+        {
+          "name": "Total length, Yamaha YSV104",
+          "value": 583,
+          "unit": "mm",
+          "ref": 91
+        },
+        {
+          "name": "Width, Yamaha YSV104",
+          "value": 206,
+          "unit": "mm",
+          "ref": 91
+        },
+        {
+          "name": "Depth, Yamaha YSV104",
+          "value": 111,
+          "unit": "mm",
+          "ref": 91
+        }
+      ],
+      "materials": [
+        "solid maple",
+        "plastic",
+        "metal",
+        "piezo pickup",
+        "steel strings"
+      ],
+      "quirks": [
+        {
+          "text": "Around 1930 the star violinist Cecilia Hansen filled a big hall in Paris with a \"violin without a body\". Listeners heard an oboe, an English horn or a saxophone in it.",
+          "ref": 92
+        },
+        {
+          "text": "Leo Fender, the man behind the famous guitars, designed a violin in 1958. It was shown backstage at the Grand Ole Opry. Fiddlers liked the sound but not the weight.",
+          "ref": 92
+        },
+        {
+          "text": "Laurie Anderson bowed animal cries. In her film Home of the Brave her electronic violin, built by Max Mathews of Bell Labs, set off sounds from a computer disk.",
+          "ref": 93
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Inner Mounting Flame",
+          "by": "Mahavishnu Orchestra, violin by Jerry Goodman",
+          "year": 1971,
+          "what": "The violin meets an electric guitar in furious, high-energy music.",
+          "ref": 125
+        },
+        {
+          "work": "Home of the Brave",
+          "by": "Laurie Anderson",
+          "year": 1986,
+          "what": "A violin that plays sounds from a computer.",
+          "ref": 93
+        }
+      ],
+      "links": {
+        "earlier": [
+          "violin"
+        ],
+        "relatives": [
+          "electric-guitar"
+        ]
+      },
+      "scene": [
+        "rock",
+        "jazz",
+        "electronic",
+        "folk",
+        "studio"
+      ],
+      "look": "A violin reduced to its bones, 54 cm long. In the middle is a narrow solid bar of maple, only a few centimeters wide, with a glossy finish in amber, black, red or blue. Nothing is hollow and there are no f-holes. The neck, black fingerboard, bridge and four strings sit exactly where they are on a normal violin. There is no scroll: the head is cut off flat, and the tuners sit at the other end, behind the bridge. A thin curved arm on one side copies the edge of a violin body so that the hand finds its place. A black chin rest and a shoulder rest are screwed on. A socket for a cable and one or two small knobs sit near the bottom. Other makers keep a thin open frame in the outline of a violin.",
+      "refs": [
+        0,
+        5,
+        90,
+        91,
+        92,
+        93,
+        94,
+        125
+      ]
+    },
+    {
+      "id": "tenor-viol",
+      "name": "Tenor viol",
+      "also": {
+        "de": "Tenorgambe",
+        "fr": "taille de viole",
+        "it": "viola tenore",
+        "other": [
+          "Altgambe",
+          "viole ténor"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1500,
+      "about": true,
+      "to": 1720,
+      "back": 1900,
+      "what": "The middle voice of a group of viols, between the treble on the lap and the bass at the knees. It fills the harmony from the inside, and an old English set of six viols had two of them.",
+      "how": "A bow held from below makes six gut strings stick and slip. Like a lute, it is tuned in fourths with one third in the middle, and tied gut frets keep each stopped note as clear as an open one. It is tuned a fourth higher than the bass viol. The deep, light box gives a smooth, even tone that melts into the other viols and does not stand out.",
+      "range": {
+        "low": "G2",
+        "high": "F5",
+        "note": "From the lowest open string to the highest note that a guide for composers calls usable.",
+        "ref": 97
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "alto",
+          "treble"
+        ]
+      },
+      "tuning": [
+        "G2",
+        "C3",
+        "F3",
+        "A3",
+        "D4",
+        "G4"
+      ],
+      "sizes": [
+        {
+          "name": "Body length",
+          "value": 538,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Width of the upper bout",
+          "value": 260,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Width of the waist",
+          "value": 184,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Width of the lower bout",
+          "value": 317,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Depth of the body",
+          "value": 113,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 557,
+          "unit": "mm",
+          "ref": 95
+        },
+        {
+          "name": "Total length of a smaller one, 1667",
+          "value": 780,
+          "unit": "mm",
+          "ref": 96
+        }
+      ],
+      "materials": [
+        "pine or spruce",
+        "sycamore or maple",
+        "gut strings",
+        "gut frets",
+        "ebony"
+      ],
+      "quirks": [
+        {
+          "text": "In a fantasia by Purcell the tenor viol holds one single note from the first bar to the last. Some scholars guess that he had a friend who could not play the viol and still wanted to join in.",
+          "ref": 100
+        },
+        {
+          "text": "One by Henry Jaye, made in London in 1667, was later hollowed out at the back, so that it could go on the shoulder like a violin. The lower back is now a bent mahogany panel. The museum paid five pounds for it in 1882.",
+          "ref": 96
+        },
+        {
+          "text": "No group of viols could do without it, yet almost nobody wrote a solo for it. It always helps and never gets the applause.",
+          "ref": 98
+        },
+        {
+          "text": "Nobody agrees on its name. The English say tenor. The French said taille, the middle. Germans of today mostly call the same instrument the alto viol.",
+          "ref": 98
+        }
+      ],
+      "hear": [
+        {
+          "work": "Fantasia upon One Note, Z. 745",
+          "by": "Henry Purcell",
+          "year": 1680,
+          "what": "Five viols. The tenor holds middle C to the end while four others dance around it. The year is a rough one.",
+          "ref": 99
+        },
+        {
+          "work": "Lachrimae, or Seaven Teares",
+          "by": "John Dowland",
+          "year": 1604,
+          "what": "Five viols and a lute weep in seven slow dances. Listen for the lines in the middle, because they carry the sad chords.",
+          "ref": 101
+        }
+      ],
+      "links": {
+        "earlier": [
+          "vihuela",
+          "vielle"
+        ],
+        "relatives": [
+          "treble-viol",
+          "viola-da-gamba",
+          "violone",
+          "viola"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber"
+      ],
+      "look": "A viol between the two others: too large for the lap and much smaller than a cello. The body is 54 cm long, 26 cm wide at the top, 32 cm at the bottom and 11 cm deep, with sloping shoulders and a flat back that bends in near the neck. English ones have a scroll that is cut through, so one looks between its turns, two thin dark lines inlaid along the edge, and sometimes a small carved rose in the front below the fingerboard. Six pegs, seven tied gut frets, two C-shaped sound holes, dark tailpiece, no spike. The player sits and holds it between the lower legs. The bow is held with the palm up.",
+      "refs": [
+        5,
+        35,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ]
+    },
+    {
+      "id": "violino-piccolo",
+      "name": "Violino piccolo",
+      "also": {
+        "de": "Violino piccolo",
+        "fr": "violino piccolo",
+        "it": "violino piccolo",
+        "other": [
+          "Quartgeige",
+          "Terzgeige",
+          "piccolo violin"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1596,
+      "about": true,
+      "to": 1775,
+      "back": null,
+      "what": "A small violin for grown-ups, tuned a third or a fourth higher than the normal one. It made high parts easy before players learned to climb up the neck.",
+      "how": "It works like a violin, but the strings are only about 27 cm long. A shorter string swings faster, so the same finger on the same place gives a higher note. The small box gives a bright, silvery tone, and its line stays clear above horns and oboes.",
+      "range": {
+        "low": "Bb3",
+        "high": "Eb6",
+        "note": "From the lowest string to the highest note that we counted in the first two movements of the first Brandenburg Concerto. Players can go higher.",
+        "ref": 107
+      },
+      "written": {
+        "key": "Eb",
+        "shift": 3,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "Bb3",
+        "F4",
+        "C5",
+        "G5"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 476,
+          "unit": "mm",
+          "ref": 105
+        },
+        {
+          "name": "Body length, modern copy",
+          "value": 268,
+          "unit": "mm",
+          "ref": 106
+        },
+        {
+          "name": "Width of the lower bout, modern copy",
+          "value": 154,
+          "unit": "mm",
+          "ref": 106
+        },
+        {
+          "name": "Vibrating string length, modern copy",
+          "value": 270,
+          "unit": "mm",
+          "ref": 106
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "gut strings"
+      ],
+      "quirks": [
+        {
+          "text": "The famous Amati one looks as if it was put together from three children's violins: a body of quarter size, a neck of half size and a head of three-quarter size. But small violins of this kind were built for adults.",
+          "ref": 104
+        },
+        {
+          "text": "In the first Brandenburg Concerto the soloist reads D major while the orchestra plays F major. Bach wrote down where the fingers go, and the small violin does the rest.",
+          "ref": 103
+        },
+        {
+          "text": "In 1607 Monteverdi asked for small violins in the French way in his opera L'Orfeo. To this day nobody knows for sure which instrument he meant.",
+          "ref": 104
+        },
+        {
+          "text": "Leopold Mozart, father of Wolfgang, wrote in 1756 that one can do without it, because players now reach the high notes on a normal violin. Some years before, it had often played serenades in the open air, together with a flute and a harp.",
+          "ref": 108
+        }
+      ],
+      "hear": [
+        {
+          "work": "Brandenburg Concerto No. 1 in F major, BWV 1046, third movement",
+          "by": "Johann Sebastian Bach",
+          "year": 1721,
+          "what": "A tiny fiddle against two hunting horns, and it wins.",
+          "ref": 109
+        },
+        {
+          "work": "Wachet auf, ruft uns die Stimme, BWV 140, duet \"Wann kommst du, mein Heil?\"",
+          "by": "Johann Sebastian Bach",
+          "year": 1731,
+          "what": "The soul waits in the night for her bridegroom, and the small violin flickers around her like an oil lamp.",
+          "ref": 110
+        }
+      ],
+      "links": {
+        "earlier": [
+          "violin"
+        ],
+        "relatives": [
+          "violoncello-piccolo",
+          "viola"
+        ]
+      },
+      "scene": [
+        "early",
+        "orchestra",
+        "church"
+      ],
+      "look": "A violin that has shrunk unevenly. 48 cm long in all, with a body of only 27 cm and 15 cm wide at the bottom. The neck is long for this body, thick enough for the hand of an adult, and the scroll looks too large. Same outline as a violin: round shoulders, sharp corners, two f-holes. Old Italian style: a short light fingerboard and tailpiece of maple with a dark border, plain gut strings, no chin rest, and a bow whose stick curves away from the hair. Golden brown varnish on maple, pale spruce front. Under the chin of a grown-up it looks like a toy.",
+      "refs": [
+        5,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    },
+    {
+      "id": "hardanger-fiddle",
+      "name": "Hardanger fiddle",
+      "also": {
+        "de": "Hardangerfiedel",
+        "it": "hardingfele",
+        "other": [
+          "hardingfele",
+          "Harding fiddle"
+        ]
+      },
+      "section": "strings",
+      "group": "bowed",
+      "hs": "321.322-71",
+      "from": 1651,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The national instrument of Norway: a richly decorated fiddle with four strings for the bow and four or five more below them that ring along by themselves.",
+      "how": "The bow plays the upper strings, often two at a time, because the bridge is flatter than that of a violin. Thin steel wires run through the bridge and under the fingerboard, and nobody touches them. When a bowed note fits one of them, the wire starts to swing too and goes on ringing. The short strings are thin and tuned high, so the tone is bright, with a silver hum around it.",
+      "range": {
+        "low": "B3",
+        "high": "C#6",
+        "note": "The usual tuning, in about three of four tunes. There are many others, and the pitch differs from fiddler to fiddler. The top is a fifth above the highest open string, because the old tunes stay in the first position.",
+        "ref": 114
+      },
+      "written": {
+        "key": "D",
+        "shift": 2,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "B3",
+        "E4",
+        "B4",
+        "F#5"
+      ],
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 628,
+          "unit": "mm",
+          "ref": 113
+        },
+        {
+          "name": "Body length",
+          "value": 356,
+          "unit": "mm",
+          "ref": 113
+        },
+        {
+          "name": "Largest width",
+          "value": 202,
+          "unit": "mm",
+          "ref": 113
+        },
+        {
+          "name": "Vibrating string length",
+          "value": 291,
+          "unit": "mm",
+          "ref": 113
+        },
+        {
+          "name": "Vibrating string length, typical",
+          "value": 302,
+          "unit": "mm",
+          "ref": 114
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple or alder",
+        "ebony",
+        "mother-of-pearl",
+        "bone",
+        "cow horn",
+        "gut and steel strings"
+      ],
+      "quirks": [
+        {
+          "text": "The dragon on its head is mostly no dragon. A Norwegian music museum says that it is the lion of Norway, and that people keep mixing them up.",
+          "ref": 115
+        },
+        {
+          "text": "Take the wires of this fiddle that nobody plays: A, F sharp, E, D. Hum them in this order, and you have the start of Morning by Edvard Grieg. It is no accident, the tune comes from them.",
+          "ref": 111
+        },
+        {
+          "text": "Legend says that a spirit in the waterfall teaches the fiddle for a leg of smoked mutton. If there is too little meat on the bone, you only learn how to tune it.",
+          "ref": 118
+        },
+        {
+          "text": "In the 1800s many people called it the devil's instrument. Around 1860 the fiddles of the valley of Numedal went into a bonfire. Later its fiddlers had to travel over the mountains to Telemark to learn their own tunes again.",
+          "ref": 117
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Riders of Rohan, from The Lord of the Rings: The Two Towers",
+          "by": "Howard Shore",
+          "year": 2002,
+          "what": "Dermot Crehan plays the noble theme of the horse people on this fiddle. Later, at the battle of Helm's Deep, the same theme turns warlike.",
+          "ref": 119
+        },
+        {
+          "work": "Fanitullen",
+          "by": "Traditional, played by Odd Bakkerud",
+          "year": 1968,
+          "what": "The devil's own tune. A farmer is said to have heard it in his cellar at a wedding, from a fiddler with a horse's hoof. Bakkerud won the national contest with it.",
+          "ref": 117
+        },
+        {
+          "work": "Philtre",
+          "by": "Liza Lim",
+          "year": 1997,
+          "what": "A modern solo for this old fiddle, by a composer from Australia.",
+          "ref": 111
+        }
+      ],
+      "links": {
+        "earlier": [
+          "violin"
+        ],
+        "relatives": [
+          "viola-d-amore",
+          "nyckelharpa"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "studio"
+      ],
+      "look": "A violin that has dressed up for a wedding, 63 cm long, with a body of 36 cm. The pegbox is twice as long as usual, with eight pegs, and ends in a carved lion head with an open mouth, not in a scroll. The black fingerboard and the tailpiece are full of inlaid mother-of-pearl: stars with eight points, diamonds and checks. Black ink flowers and vines grow over the pale front and the sides, with a dark line along the edge. The neck is short, the bridge low and flat. Four thin steel wires run below the four bowed strings, through the bridge and under the fingerboard. Honey to red-brown varnish. The fiddler often sits and stamps the beat with the foot.",
+      "refs": [
+        5,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "Violin",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/strings/violin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin, Antonio Stradivari, 1699",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O93114/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Power efficiency in the violin",
+      "publisher": "MIT News",
+      "url": "https://news.mit.edu/2015/violin-acoustic-power-0210",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Messiah Stradivarius",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Messiah_Stradivarius",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/violin/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Revision of the Hornbostel-Sachs Classification of Musical Instruments by the MIMO Consortium",
+      "publisher": "MIMO, Musical Instrument Museums Online",
+      "url": "https://mimo-international.com/documents/Hornbostel%20Sachs.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Introduction to violin acoustics",
+      "publisher": "UNSW Sydney, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/strings/viola",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto, Rémy Parizot, Nantes, 1779",
+      "publisher": "MIMO, Musical Instrument Museums Online",
+      "url": "https://mimo-international.com/MIMO/doc/IFD/OAI_CIMU_ALOES_0161163",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Viola",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto, Auguste Sébastien Bernardel, Paris, 1834",
+      "publisher": "MIMO, Musical Instrument Museums Online",
+      "url": "https://mimo-international.com/MIMO/doc/IFD/OAI_CIMU_ALOES_0158213/alto",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trauermusik",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trauermusik",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harold en Italie",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harold_en_Italie",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto, Auguste Sébastien Bernardel",
+      "publisher": "Musée de la musique, Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/collectionsdumusee/0158213-alto-de-bernadel-pere.aspx",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/viola/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cello",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/strings/cello",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violoncelle, Pietro Guarneri, Venice, 1734",
+      "publisher": "MIMO, Musical Instrument Museums Online",
+      "url": "https://mimo-international.com/MIMO/doc/IFD/OAI_CIMU_ALOES_0157852/violoncelle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violoncelle, dit le \"Poilu\"",
+      "publisher": "Musée de la musique, Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/collectionsdumusee/0159993-violoncelle-de-campagne-neyen-et-plicque.aspx",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Duport Stradivarius",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Duport_Stradivarius",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Andrea Amati, Cello, Cremona, c. 1570, the 'King'",
+      "publisher": "Tarisio, Cozio Archive",
+      "url": "https://tarisio.com/cozio-archive/property/?ID=40046",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violoncelle, Pietro Guarneri",
+      "publisher": "Musée de la musique, Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/collectionsdumusee/0157852-violoncelle-pietro-guarneri.aspx",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Medical scans reveal secrets of world's oldest cello",
+      "publisher": "The Strad",
+      "url": "https://www.thestrad.com/medical-scans-reveal-secrets-of-worlds-oldest-cello/3754.article",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Adrien-François Servais, the Paganini of the Cello",
+      "publisher": "Klassiek Centraal",
+      "url": "https://klassiek-centraal.be/en/artikel/adrien-francois-servais-de-paganini-van-de-cello",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Double bass",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/strings/double-bass",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrebasse à trois cordes, Jean-Baptiste Vuillaume, Paris, about 1850",
+      "publisher": "MIMO, Musical Instrument Museums Online",
+      "url": "https://mimo-international.com/MIMO/doc/IFD/OAI_CIMU_ALOES_0130205/contrebasse",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Double bass, about 1680",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58642/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Double bass",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Double_bass",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphony No. 1 (Mahler)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._1_(Mahler)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Double bass",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/double-bass/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Octobass",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Octobass",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Octobasse, Jean-Baptiste Vuillaume, Paris, about 1850",
+      "publisher": "MIMO, Musical Instrument Museums Online",
+      "url": "https://mimo-international.com/MIMO/doc/IFD/OAI_CIMU_ALOES_0161700/octobasse",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Montreal Symphony Orchestra welcomes rare octobass",
+      "publisher": "CBC News, copied by Jazz Promo Services",
+      "url": "https://jazzpromoservices.com/jazz-news/montreal-symphony-orchestra-welcomes-rare-octobass-montreal-cbc-news/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Octobasse, Jean-Baptiste Vuillaume",
+      "publisher": "Musée de la musique, Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/0161700-octobasse-jean-baptiste-vuillaume.aspx",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Octobasse: A Musical Mammoth",
+      "publisher": "Images Arizona",
+      "url": "https://imagesarizona.com/the-octobasse-a-musical-mammoth/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Strad Calendar 2026: 2019 Octobass",
+      "publisher": "The Strad",
+      "url": "https://www.thestrad.com/lutherie/the-strad-calendar-2026-2019-octobass/20151.article",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viol",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Viol",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass viol, Joachim Tielke, Hamburg, about 1700",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58911/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass viol, Voigt, 1726",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58919/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viols",
+      "publisher": "Violworks, Henner Harders",
+      "url": "https://www.violworks.com/viols/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viole de gambe",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Viole_de_gambe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basse de viole, Michel Collichon",
+      "publisher": "Musée de la musique, Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/collectionsdumusee/0130214-basse-viole-de-michel-collichon.aspx",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola da gamba sonata no. 1 in G major, BWV 1027",
+      "publisher": "Netherlands Bach Society",
+      "url": "https://www.bachvereniging.nl/en/bwv/bwv-1027/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basse de viole, Michel Collichon, Paris, 1683",
+      "publisher": "MIMO, Musical Instrument Museums Online",
+      "url": "https://mimo-international.com/MIMO/doc/IFD/OAI_CIMU_ALOES_0130214/basse-de-viole",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The structure of the violin",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/structure/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola d'amore",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Viola_d'amore",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Treble viol, François Gaviniés, about 1730",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O177026/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lu-Mi treble viol after Henry Jaye",
+      "publisher": "The Early Music Shop",
+      "url": "https://www.earlymusicshop.com/products/lu-mi-master-treble-viol-after-jaye",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pardessus de viole",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pardessus_de_viole",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Violone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cello",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/cello/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brandenburg concerto no. 6 in B-flat major, BWV 1051",
+      "publisher": "Netherlands Bach Society",
+      "url": "https://www.bachvereniging.nl/en/bwv/bwv-1051/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violone",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Violone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola d'amore, Austria, about 1719",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58927/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "St John Passion, BWV 245",
+      "publisher": "Netherlands Bach Society",
+      "url": "https://www.bachvereniging.nl/en/bwv/bwv-245/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Les Huguenots",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Les_Huguenots",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola d’amore",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Viola_d’amore",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viole d'amour",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Viole_d'amour",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baryton",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Baryton",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baryton, Jacques Sainprae, Berlin, about 1720",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58916/baryton-sainprae-jacques/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baryton after Stadlmann",
+      "publisher": "Violworks, Henner Harders",
+      "url": "https://www.violworks.com/baryton/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto rebec by Early Music Shop",
+      "publisher": "The Early Music Shop",
+      "url": "https://www.earlymusicshop.com/products/alto-rebec-by-early-music-shop",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Soprano rebec by Early Music Shop",
+      "publisher": "The Early Music Shop",
+      "url": "https://www.earlymusicshop.com/products/soprano-rebec-by-early-music-shop",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tenor rebec by Early Music Shop",
+      "publisher": "The Early Music Shop",
+      "url": "https://www.earlymusicshop.com/products/tenor-rebec-by-early-music-shop",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The rebec: a short history from court to street",
+      "publisher": "Early Music Muse, Ian Pittaway",
+      "url": "https://earlymusicmuse.com/rebec/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rebec",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rebec",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lifting the veil on the vielle",
+      "publisher": "Early Music Muse, Ian Pittaway",
+      "url": "https://earlymusicmuse.com/lifting-the-veil-on-the-vielle/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "EMS medieval fiddle",
+      "publisher": "The Early Music Shop",
+      "url": "https://www.earlymusicshop.com/products/ems-fiddle-mediaeval-e-a-d-g",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fidel",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Fidel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lira da braccio, Giovanni d'Andrea, Verona, 1511",
+      "publisher": "Kunsthistorisches Museum Vienna",
+      "url": "https://www.khm.at/en/objectdb/detail/84784/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lira da braccio",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lira_da_braccio",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hurdy-gurdy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hurdy-gurdy",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hurdy-gurdy, France, about 1640",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O129344/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hurdy-gurdy, France, about 1770 to 1785",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58966/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Winterreise",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Winterreise",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Taliesin hurdy-gurdy",
+      "publisher": "Altarwind Music",
+      "url": "https://www.altarwind.com/taliesin.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vielle à roue",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Vielle_à_roue",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Arpeggione, Johann Georg Staufer, Vienna, 1824",
+      "publisher": "MIMO, Musical Instrument Museums Online",
+      "url": "https://mimo-international.com/MIMO/doc/IFD/OAI_ULEI_M0000607",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Arpeggione, Cabasse-Visnaire, 1825 to 1839",
+      "publisher": "MIMO, Musical Instrument Museums Online",
+      "url": "https://mimo-international.com/MIMO/doc/IFD/OAI_SMS_MM_POST_4349",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Arpeggione Sonata",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arpeggione_Sonata",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Arpeggione",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arpeggione",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violoncello piccolo",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Violoncello_piccolo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lu-Mi Baroque 5-string cello after Amati",
+      "publisher": "The Early Music Shop",
+      "url": "https://www.earlymusicshop.com/products/lu-mi-baroque-5-string-cello-after-amati",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cello suite no. 6 in D major, BWV 1012",
+      "publisher": "Netherlands Bach Society",
+      "url": "https://www.bachvereniging.nl/en/bwv/bwv-1012/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bleib bei uns, denn es will Abend werden, BWV 6",
+      "publisher": "Netherlands Bach Society",
+      "url": "https://www.bachvereniging.nl/en/bwv/bwv-6/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Modern Nyckelharpas",
+      "publisher": "Holzman Folk Traditions, Earl Holzman",
+      "url": "http://earlharpas.com/mod_harpas.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nyckelharpa Cases",
+      "publisher": "Holzman Folk Traditions, Earl Holzman",
+      "url": "http://earlharpas.com/cases.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuning a Nyckelharpa",
+      "publisher": "Holzman Folk Traditions, Earl Holzman",
+      "url": "http://earlharpas.com/tuning.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Desired Characteristics of a Nyckelharpa",
+      "publisher": "Holzman Folk Traditions, Earl Holzman",
+      "url": "http://earlharpas.com/desired_charac.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nyckelharpa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nyckelharpa",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the nyckelharpa, by Per-Ulf Allmo",
+      "publisher": "nyckelharpa.eu",
+      "url": "https://www.nyckelharpa.eu/source/PDF/history-of-the-nyckelharpa_per-ulf-allmo-en.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "NS Design electric violin, CR series",
+      "publisher": "NS Design",
+      "url": "https://thinkns.com/instrument/ns-design-electric-violin/ns-design-electric-violin-cr/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YSV104 specifications",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/products/musical_instruments/strings/silent_series/ysv104/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Turning up the volume",
+      "publisher": "Delta Violin, Ben Heaney",
+      "url": "https://deltaviolin.com/turning-up-the-volume/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violon électronique, Max Mathews, Bell Laboratories",
+      "publisher": "Musée de la musique, Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/collectionsdumusee/0130489-violon-electronique-max-mathews-bell-laboratories.aspx",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Electric violin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electric_violin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rose tenor viol, database of historical viols, no. 977",
+      "publisher": "Viola da Gamba Society of America",
+      "url": "https://www.vdgsa.org/database-of-historical-viols-detail/977",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tenor viol, Henry Jaye, London, 1667",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O93094/tenor-viol-jaye-henry",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Writing for viol and voices",
+      "publisher": "Young Composers Award",
+      "url": "https://www.youngcomposersaward.co.uk/writing-for-viol-and-voices",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola da gamba",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Viola_da_gamba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fantazia Upon One Note by Henry Purcell, Reimagined by Elliot Carter",
+      "publisher": "Interlude",
+      "url": "https://interlude.hk/a-fantasy-about-purcell-fantasia-upon-one-note-henry-purcell-and-elliott-carter/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Henry Purcell’s “Fantasia Upon One Note” and its Twentieth Century Aftertones",
+      "publisher": "The Listeners’ Club",
+      "url": "https://thelistenersclub.com/2020/01/29/henry-purcells-fantasia-upon-one-note-and-its-twentieth-century-aftertones/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lachrimae, or Seaven Teares",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lachrimae,_or_Seaven_Teares",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violino piccolo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Violino_piccolo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violino piccolo",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Violino_piccolo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violino piccolo",
+      "publisher": "Wikipedia (Italian)",
+      "url": "https://it.wikipedia.org/wiki/Violino_piccolo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Girolamo Amati, violino piccolo, 1613",
+      "publisher": "Friends of Stradivari, Museo del Violino, Cremona",
+      "url": "https://www.friendsofstradivari.it/girolamo-amati-violino-piccolo-1613/?print=print",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Italian Baroque piccolo violin after an Amati of 1613",
+      "publisher": "Eveldt Vioolbouw",
+      "url": "https://eveldtvioolbouw.nl/en/product/italian-baroque-piccolo-violin-paul-amati-1613-model/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brandenburg Concerto No. 1, BWV 1046, movements 1 and 2, after the Bach-Gesellschaft edition",
+      "publisher": "Mutopia Project",
+      "url": "https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BachJS/BWV1046",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violino Piccolo, in A Dictionary of Music and Musicians",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Violino_Piccolo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brandenburg concerto no. 1 in F major, BWV 1046",
+      "publisher": "Netherlands Bach Society",
+      "url": "https://www.bachvereniging.nl/en/bwv/bwv-1046/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wachet auf, ruft uns die Stimme, BWV 140",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wachet_auf,_ruft_uns_die_Stimme,_BWV_140",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hardanger fiddle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hardanger_fiddle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hardangerfiedel",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Hardangerfiedel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hardingfele, Knut Steintjønndalen, Bø in Telemark, 1886",
+      "publisher": "Ringve Music Museum, DigitaltMuseum",
+      "url": "https://digitaltmuseum.org/011022849684/hardingfele",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "What You Should Know About the Hardanger Fiddle",
+      "publisher": "Hardanger Fiddle Association of America",
+      "url": "https://www.hfaa.org/about-the-hardanger-fiddle/articles-on-the-hardanger-fiddle/what-you-should-know-about-the-hardanger-fiddle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Feler, feler",
+      "publisher": "Ringve Music Museum",
+      "url": "https://ringve.no/feler-feler",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "hardingfele",
+      "publisher": "Store norske leksikon",
+      "url": "https://snl.no/hardingfele",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The fiddle traditions",
+      "publisher": "Steinar Ofsdal",
+      "url": "https://ofsdal.com/resources/22%20-%20The%20fiddle%20traditions%201682011.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fossegrim",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fossegrim",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Lord of the Rings: The Two Towers",
+      "publisher": "Movie Music UK",
+      "url": "https://moviemusicuk.us/2002/12/20/the-lord-of-the-rings-the-two-towers-howard-shore/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chanot Experimental Violin",
+      "publisher": "National Museum of American History",
+      "url": "https://americanhistory.si.edu/collections/object/nmah_605652",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin Concerto (Sibelius)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Violin_Concerto_(Sibelius)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cello Concerto No. 1 (Shostakovich)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cello_Concerto_No._1_(Shostakovich)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Schubert: Arpeggione Sonata, Trout Quintet (review)",
+      "publisher": "MusicWeb International",
+      "url": "https://www.musicweb-international.com/classrev/2012/Jan12/Schubert_Arpeggione_KTC1431p.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sonata for double bass & piano, by Paul Hindemith",
+      "publisher": "AllMusic",
+      "url": "https://www.allmusic.com/composition/sonata-for-double-bass-piano-mc0002471019",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Inner Mounting Flame",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Inner_Mounting_Flame",
+      "read": "2026-12-30"
+    }
+  ]
+}

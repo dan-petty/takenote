@@ -1,0 +1,186 @@
+{
+  "id": "alto-saxophone",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Mouthpiece": {
+      "why": "It takes the place of the missing tip of the cone. It is shorter and fatter than that tip, but holds about the same amount of air. That keeps the two registers in tune.",
+      "ref": 0,
+      "fact": {
+        "text": "Jazz players and classical players often choose different ones. The space inside changes the tone.",
+        "ref": 1
+      }
+    },
+    "Reed": {
+      "why": "It is a valve that the air itself drives. High pressure in the tube opens it, more breath comes in, and the wave stays alive.",
+      "ref": 0,
+      "fact": {
+        "text": "A reed may last only a week or two. No two are quite the same.",
+        "ref": 2
+      }
+    },
+    "Ligature": {
+      "why": "It presses the flat side of the reed on the mouthpiece. Reeds wear out fast, so it must open and close easily.",
+      "ref": 2
+    },
+    "Neck": {
+      "why": "It brings the mouthpiece to the player. The cork at its end lets the mouthpiece slide, and other mouthpieces fit on it too.",
+      "ref": 1,
+      "fact": {
+        "text": "The bends in a saxophone hardly change its sound. They only bring the keys within reach of the hands.",
+        "ref": 0
+      }
+    },
+    "Octave key": {
+      "why": "A small open hole weakens the lowest way of swinging, and the note jumps up an octave. There are two such holes. The third finger of the left hand decides which one opens.",
+      "ref": 0,
+      "fact": {
+        "text": "Early saxophones had two octave keys, one for each hole, and the left thumb had to choose. Around 1900 a single key took over both.",
+        "ref": 3
+      }
+    },
+    "Body": {
+      "why": "It widens all the way down. In a cone the air can swing twice, three times, four times as fast, so this instrument jumps by an octave. A clarinet of equal width all along jumps by a twelfth.",
+      "ref": 0,
+      "fact": {
+        "text": "The rims of the holes grow out of the body itself. A machine pulls a tool through the wall from inside, and the metal rises.",
+        "ref": 4
+      }
+    },
+    "Bow": {
+      "why": "It turns the tube upward toward the bell, so a long tube fits into a short instrument.",
+      "ref": 3,
+      "fact": {
+        "text": "Two bent sheets of brass are welded together. Then water pressure pushes the bow from inside against a steel form.",
+        "ref": 5
+      }
+    },
+    "Bell": {
+      "why": "It helps the sound to leave the tube. This works best for the high overtones, because it is small compared with the long waves of low notes.",
+      "ref": 0,
+      "fact": {
+        "text": "The first saxophones ended at the written B. In 1887 a maker lengthened the bell and added the key for B flat.",
+        "ref": 3
+      }
+    },
+    "Palm keys": {
+      "why": "The highest notes need holes close to the neck. The fingers must stay on their pearls, so the palm of the left hand does this work.",
+      "ref": 3
+    },
+    "Left hand keys": {
+      "why": "An octave needs twelve holes, and a player has fewer fingers. Here one finger closes two holes or more, because the cups are linked.",
+      "ref": 0,
+      "fact": {
+        "text": "The finger touches are of mother of pearl by tradition. Many are plastic today.",
+        "ref": 3
+      }
+    },
+    "Side keys": {
+      "why": "They open holes high on the body that no finger of the right hand could reach. Long rods carry the move.",
+      "ref": 3,
+      "fact": {
+        "text": "One of them gives a written high F sharp. Makers offered it from 1936, but it took decades to become common.",
+        "ref": 3
+      }
+    },
+    "Table keys": {
+      "why": "One little finger has to rule four holes, three of them far below. The plates lie side by side, so that the finger can go from one to the next.",
+      "ref": 3,
+      "fact": {
+        "text": "Makers have rebuilt this table more than once. A design of 1936 led to the modern one.",
+        "ref": 3
+      }
+    },
+    "Right hand keys": {
+      "why": "Each hole that opens makes the tube shorter. For a half step it must become about 6 percent shorter, so these holes lie farther apart than those above.",
+      "ref": 0,
+      "fact": {
+        "text": "Since a model of 1948 the keys of the two hands no longer stand in one line. Decades later nearly all makers built it that way.",
+        "ref": 3
+      }
+    },
+    "Low keys": {
+      "why": "The holes for low C and E flat lie far down, at the bow. The right little finger reaches them through rods and long arms.",
+      "ref": 8
+    },
+    "Bell keys": {
+      "why": "They close the last holes before the end of the tube. Only when all are shut does the air swing through the whole length and give the lowest note.",
+      "ref": 0,
+      "fact": {
+        "text": "Since the 1930s and 1940s these cups sit on the right side of the bell. Baritones had them there first, altos and tenors followed.",
+        "ref": 3
+      }
+    },
+    "Key guards": {
+      "why": "They carry soft stops of felt for the big cups. The felt keeps the keys quiet when they spring open.",
+      "ref": 3
+    },
+    "Pads": {
+      "why": "They shut the holes airtight. A pad is a disc of felt with sheep leather around it.",
+      "ref": 6,
+      "fact": {
+        "text": "The largest pad of an alto is 5 cm wide. About 600 pieces make up the whole instrument.",
+        "ref": 6
+      }
+    },
+    "Thumb hook": {
+      "why": "The right thumb steadies the saxophone here. The ring is for the strap that carries the weight. The left thumb rests on the disc.",
+      "ref": 7
+    }
+  },
+  "refs": [
+    {
+      "title": "Saxophone acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/saxacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Jazz saxophones and classical saxophones",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/mechanism/mechanism004.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "What is the reed?",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saxophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saxophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Making the body",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/manufacturing/manufacturing005.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Making the bow",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/manufacturing/manufacturing003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The structure of the saxophone: learn the names of the parts",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/mechanism/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The basic position",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/play/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Some Thoughts on Saxophone Keywork",
+      "publisher": "Sax Gourmet",
+      "url": "https://www.saxgourmet.com/some-thoughts-on-saxophone-keywork/",
+      "read": "2026-12-30"
+    }
+  ]
+}

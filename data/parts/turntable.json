@@ -1,0 +1,188 @@
+{
+  "id": "turntable",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Record": {
+      "why": "Tiny waves in the walls of the groove are the sound. A record at home turns alone, but a DJ lays a hand on it and decides when and how fast the needle meets these waves.",
+      "ref": 4,
+      "fact": {
+        "text": "The outer turn of the groove is 92 cm long and the innermost only 35 cm. So the needle runs more than twice as fast at the edge as near the label.",
+        "ref": 4
+      }
+    },
+    "Slipmat": {
+      "why": "The rubber mat of the maker holds the record firmly. A hand would have to stop the platter and the motor with it. On felt the record slides, and the platter turns on below.",
+      "ref": 3,
+      "fact": {
+        "text": "Grandmaster Flash cut his mats from felt and made them stiff with the spray starch of his mother, who was a seamstress.",
+        "ref": 3
+      }
+    },
+    "Platter": {
+      "why": "Its weight keeps the speed even, as a heavy wheel does. When the hand lets go, the record has a platter below it that already runs at full speed.",
+      "ref": 0,
+      "fact": {
+        "text": "There are four rows of dots for four speeds. In the flashing red light one row seems to stand still: the third one says that the speed is right.",
+        "ref": 1
+      }
+    },
+    "Magnet ring": {
+      "why": "Many other players have a small motor at the side and a belt. Here the magnet is part of the platter, so nothing can stretch or slip between motor and record.",
+      "ref": 2,
+      "fact": {
+        "text": "Lift the platter off, and you hold half of the motor in your hand. The maker warns to keep iron filings away from it.",
+        "ref": 1
+      }
+    },
+    "Coils": {
+      "why": "The coils pull and push the magnet ring around, one group after the other. There are no brushes that rub and wear out, so the motor is quiet.",
+      "ref": 0,
+      "fact": {
+        "text": "The platter reaches its full speed in 0.7 seconds. That is a quarter of a turn.",
+        "ref": 0
+      }
+    },
+    "Spindle": {
+      "why": "It carries the platter and keeps the record in the middle. A hole that is off center would make each long tone sway.",
+      "ref": 0,
+      "fact": {
+        "text": "It needs little care. The maker asks for two or three drops of oil after each 2,000 hours of playing.",
+        "ref": 0
+      }
+    },
+    "Drive board": {
+      "why": "A quartz crystal swings very evenly. Chips compare the platter with it, and give the coils more or less current. So the speed stays the same when a hand or the needle holds the record back.",
+      "ref": 0,
+      "fact": {
+        "text": "The motor also brakes. A setting on this board decides how far the platter turns after the stop, between a third and three quarters of a turn.",
+        "ref": 0
+      }
+    },
+    "Transformer": {
+      "why": "The motor needs a low voltage. A transformer hums and shakes a little, so it stands on rubber in the corner that is far from the arm.",
+      "ref": 0,
+      "fact": {
+        "text": "The whole player takes only 12 watts.",
+        "ref": 0
+      }
+    },
+    "Cabinet": {
+      "why": "The needle feels each shake of the ground. A stiff and heavy case shakes less, and it keeps the distance between platter and arm exactly the same.",
+      "ref": 0,
+      "fact": {
+        "text": "The first model came in 1972. Hip hop DJs in New York found that its motor keeps the right speed even while a hand moves the record back and forth.",
+        "ref": 2
+      }
+    },
+    "Rubber base": {
+      "why": "Loud loudspeakers shake the table. If the shaking reached the needle, the sound would feed itself and howl. The heavy rubber of the base and the four soft feet swallow it.",
+      "ref": 0,
+      "fact": {
+        "text": "The player weighs 12.5 kg. The feet turn on a thread, so it can stand level on a crooked table.",
+        "ref": 1
+      }
+    },
+    "Tonearm": {
+      "why": "It must carry the needle and yet give way to the lightest pull of the groove. The bend turns the headshell inward, so the needle stands almost in line with the groove from the edge to the label.",
+      "ref": 0,
+      "fact": {
+        "text": "It is 230 mm from the bearing to the needle, 15 mm more than to the spindle. The error of the angle stays below 3 degrees.",
+        "ref": 0
+      }
+    },
+    "Counterweight": {
+      "why": "Without it the whole arm would press on the record. The player first turns it until the arm floats, and then a little further, so that a tiny force remains.",
+      "ref": 1,
+      "fact": {
+        "text": "The ring on it shows the force in grams. The scale of this arm goes to 2.5 grams, about the weight of a small coin.",
+        "ref": 0
+      }
+    },
+    "Arm base": {
+      "why": "The groove pulls the arm toward the middle of the record. The small knob at the right pulls back with a spring. The ring below lifts the arm for a tall cartridge.",
+      "ref": 1,
+      "fact": {
+        "text": "The bearings are so fine that a force of 7 thousandths of a gram moves the arm.",
+        "ref": 0
+      }
+    },
+    "Headshell": {
+      "why": "A nut holds it, so a player changes the whole head in a few seconds. The curved lever at its side is for the finger that sets the needle down.",
+      "ref": 0,
+      "fact": {
+        "text": "It weighs 7.5 grams. The holes save weight, because a light arm follows a record that is not flat.",
+        "ref": 0
+      }
+    },
+    "Cartridge": {
+      "why": "The needle sits on a thin tube with a small magnet at its end. When the magnet shakes between coils, a current flows in them. That is the sound.",
+      "ref": 5,
+      "fact": {
+        "text": "It gives only a few thousandths of a volt. An amplifier must make it much larger before a loudspeaker can use it.",
+        "ref": 5
+      }
+    },
+    "Needle in large": {
+      "why": "The groove is a valley with two walls, one for each side of the stereo sound. The needle touches both and goes where they push it. It cannot hear a place, only how fast the walls move by.",
+      "ref": 4,
+      "fact": {
+        "text": "The groove is 56 thousandths of a millimeter wide. Up to about 200 turns lie side by side on one inch.",
+        "ref": 4
+      }
+    },
+    "Pitch slider": {
+      "why": "Two records rarely have the same speed. The DJ makes one a little faster until both run together, and then blends one song into the other.",
+      "ref": 2,
+      "fact": {
+        "text": "The first model had a round knob for this. The slider came in 1979, and that version was built until 2010.",
+        "ref": 2
+      }
+    },
+    "Buttons": {
+      "why": "Start and stop is one large key, so a hand finds it in the dark. The round tower is the main switch, and its red lamp shines on the dots of the platter.",
+      "ref": 0,
+      "fact": {
+        "text": "The small lamp at the front pops up at a push and lights the needle, because it is often dark where records are played.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Technics SL-1200MK2 Service Manual",
+      "publisher": "Matsushita Electric, scan at Xiled Radio",
+      "url": "https://www.xiledradio.com/manuals/Technics_SL-1200MK2_Service-Manual.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Technics SL-1200MK2 Operating Instructions",
+      "publisher": "Matsushita Electric, scan at the Internet Archive",
+      "url": "https://archive.org/details/manual_SL1200MK2_TECHNICS_OM",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Technics SL-1200",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Technics_SL-1200",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Slipmat",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Slipmat",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gramophone styli and groove dimensions",
+      "publisher": "Stereo Lab, Pspatial Audio",
+      "url": "http://pspatialaudio.com/stylus_grooves.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Magnetic cartridge",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Magnetic_cartridge",
+      "read": "2026-12-30"
+    }
+  ]
+}

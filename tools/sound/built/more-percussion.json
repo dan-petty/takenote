@@ -1,0 +1,129 @@
+{
+ "jews-harp": {
+  "75": {
+   "cents": 39,
+   "file": "jews-harp/75.mp3",
+   "bytes": 4944,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=5.82,6.41&cents=39"
+  },
+  "77": {
+   "cents": 43,
+   "file": "jews-harp/77.mp3",
+   "bytes": 3254,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=1.53,1.89&cents=43"
+  },
+  "81": {
+   "cents": -10,
+   "file": "jews-harp/81.mp3",
+   "bytes": 4736,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=7.47,8.04&cents=-10"
+  },
+  "82": {
+   "cents": 42,
+   "file": "jews-harp/82.mp3",
+   "bytes": 4996,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=13.6,14.2&cents=42"
+  },
+  "84": {
+   "cents": -19,
+   "file": "jews-harp/84.mp3",
+   "bytes": 4996,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=12.4,13&cents=-19"
+  },
+  "85": {
+   "cents": 7,
+   "file": "jews-harp/85.mp3",
+   "bytes": 5336,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=9.35,9.95&cents=7"
+  },
+  "86": {
+   "cents": 28,
+   "file": "jews-harp/86.mp3",
+   "bytes": 5181,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=8.77,9.34&cents=28"
+  }
+ },
+ "siren": {
+  "60": {
+   "file": "siren/60.mp3",
+   "bytes": 64591,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Miscellania%20Raw/Misc%201/siren4.wav"
+  },
+  "62": {
+   "file": "siren/62.mp3",
+   "bytes": 65144,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Miscellania%20Raw/Misc%201/siren5.wav"
+  },
+  "64": {
+   "file": "siren/64.mp3",
+   "bytes": 27069,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Miscellania%20Raw/Misc%201/siren1.wav"
+  }
+ },
+ "tom-toms": {
+  "41": {
+   "file": "tom-toms/41.mp3",
+   "bytes": 22135,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Tom%202/Stick/TomL_RollS_v2_rr1_Mid.wav"
+  },
+  "43": {
+   "file": "tom-toms/43.mp3",
+   "bytes": 11053,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Tom%202/Mallet/TomL_HitM_v3_rr1_Mid.wav"
+  },
+  "45": {
+   "file": "tom-toms/45.mp3",
+   "bytes": 13290,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Tom%202/Stick/TomL_HitS_v3_rr1_Mid.wav"
+  },
+  "48": {
+   "file": "tom-toms/48.mp3",
+   "bytes": 12717,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Tom%201/Mallet/TomH_HitM_v3_rr1_Mid.wav"
+  },
+  "50": {
+   "file": "tom-toms/50.mp3",
+   "bytes": 11314,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Tom%201/Stick/TomH_HitS_v3_rr1_Mid.wav"
+  }
+ },
+ "turkish-crescent": {
+  "81": {
+   "file": "turkish-crescent/81.mp3",
+   "bytes": 28372,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Sleigh%20Bells/sleighbell2_shake1.wav"
+  },
+  "82": {
+   "file": "turkish-crescent/82.mp3",
+   "bytes": 11607,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Sleigh%20Bells/sleighbell2_hit_loud.wav"
+  },
+  "83": {
+   "file": "turkish-crescent/83.mp3",
+   "bytes": 27240,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Sleigh%20Bells/sleighbell1_shake1.wav"
+  }
+ },
+ "typewriter": {
+  "60": {
+   "file": "typewriter/60.mp3",
+   "bytes": 2527,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/WWS_Typewriter.ogg#t=17.86,18.07"
+  },
+  "62": {
+   "file": "typewriter/62.mp3",
+   "bytes": 31487,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/WWS_Typewriter.ogg#t=11.05,14.45"
+  },
+  "64": {
+   "file": "typewriter/64.mp3",
+   "bytes": 6457,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/WWS_Typewriter.ogg#t=18.36,19.2"
+  },
+  "65": {
+   "file": "typewriter/65.mp3",
+   "bytes": 13851,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/WWS_Typewriter.ogg#t=20.4,22"
+  }
+ }
+}

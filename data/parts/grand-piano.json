@@ -1,0 +1,262 @@
+{
+  "id": "grand-piano",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Case": {
+      "why": "The edge is thick, heavy hardwood such as maple. It holds the soundboard firmly all around, so the swinging stays in the board and does not run off into the case.",
+      "ref": 0,
+      "fact": {
+        "text": "The curved edge of this type is made of 17 thin layers of maple. They are glued and bent around a mold together, in one step.",
+        "ref": 1
+      }
+    },
+    "Legs": {
+      "why": "They carry a lot. The maker gives 483 kg for a concert grand of this length, so each of the three legs holds about as much as two grown people.",
+      "ref": 1,
+      "fact": {
+        "text": "Some of the swinging goes through the wheels into the floor and the walls. They then give off sound too, and the neighbors can hear it.",
+        "ref": 2
+      }
+    },
+    "Pedals": {
+      "why": "The right pedal lifts all dampers, so every string can ring. The middle one holds up only the dampers that are up already. The left one moves all hammers to the side, and in the treble they then hit two strings of three.",
+      "ref": 3,
+      "fact": {
+        "text": "The middle pedal came last. A company from Marseille first showed it in Paris in 1844. Many makers in Europe took it up much later.",
+        "ref": 3
+      }
+    },
+    "Ribs": {
+      "why": "Spruce is stiff along its grain and weak across it. The ribs are glued on across the grain, so the swinging spreads evenly over the whole board.",
+      "ref": 4
+    },
+    "Soundboard": {
+      "why": "It turns the swinging of the strings into sound. It works like a large skin of a drum that is held all around its edge.",
+      "ref": 5,
+      "fact": {
+        "text": "Wood also makes the tone milder. It passes the low overtones on and swallows many of the high ones. A plate of metal would let all of them through.",
+        "ref": 6
+      }
+    },
+    "Bridges": {
+      "why": "They carry the swinging of the strings into the soundboard. The bass strings cross over the others, so they have a bridge of their own, which stands higher. The crossing leaves room for longer bass strings.",
+      "ref": 7,
+      "fact": {
+        "text": "Jean-Henri Pape crossed the strings of a piano already in the 1820s. Henry Steinway Jr. got a patent for it on grand pianos in 1859.",
+        "ref": 7
+      }
+    },
+    "Pin block": {
+      "why": "It is made of layers of hard maple with the grain in different directions. So it grips each tuning pin from all sides and keeps the string in tune.",
+      "ref": 1
+    },
+    "Iron frame": {
+      "why": "Wood alone could not hold so much pull for long. The iron keeps its shape, and the piano stays in tune.",
+      "ref": 8,
+      "fact": {
+        "text": "All strings of a concert grand pull with about 210,000 newtons, as much as a weight of 21 tons. In a piano of 1720 it was about 7,500 newtons.",
+        "ref": 8
+      }
+    },
+    "Tuning pins": {
+      "why": "The end of each string is wound around a steel pin. The tuner turns the pin a little with a tool, and the pitch goes up or down.",
+      "ref": 9,
+      "fact": {
+        "text": "This part has hardly changed since 1720. It is still a small metal rod in a hole in a slab of wood.",
+        "ref": 10
+      }
+    },
+    "Steel strings": {
+      "why": "Most notes have three strings each. They never swing in quite the same way, and this makes the tone richer. The model shows one string for each note, so that you can see through.",
+      "ref": 11,
+      "fact": {
+        "text": "A piano has about 230 strings. They come in about 20 thicknesses and are put on by hand, one at a time.",
+        "ref": 12
+      }
+    },
+    "Bass strings": {
+      "why": "A low note needs a heavy string, but a thick steel wire is too stiff to sound well. So copper wire is wound around a thinner core. It adds weight and leaves the string flexible.",
+      "ref": 13,
+      "fact": {
+        "text": "The longest string of this type of concert grand swings over 201 cm.",
+        "ref": 1
+      }
+    },
+    "Keys": {
+      "why": "Each key is a long stick of spruce that rocks on a pin near its middle. You see only the front part. The longest one measures 62 cm.",
+      "ref": 1,
+      "fact": {
+        "text": "An early piano by Bartolomeo Cristofori had only 54 keys. The 88 keys of today became the rule by the 1890s.",
+        "ref": 14
+      }
+    },
+    "Wippens": {
+      "why": "The brass knob on the key turns the wippen up. A jack on it pushes the hammer and slips away just before the blow. Then a sprung lever holds the hammer up, so that the note can come again fast.",
+      "ref": 15,
+      "fact": {
+        "text": "The key has to come up by only about a third before the note can sound again. An upright piano does not have this.",
+        "ref": 15
+      }
+    },
+    "Hammers": {
+      "why": "Felt is pressed tightly around a core of wood. Toward the bass the hammers get larger and heavier. This keeps a balance between good tone, loudness and keys that are easy to play.",
+      "ref": 16,
+      "fact": {
+        "text": "For a test, a maker built hammers of leather, foam, cardboard, erasers and clay. Leather came closest to the sound of felt.",
+        "ref": 17
+      }
+    },
+    "Dampers": {
+      "why": "They rest on the strings by their own weight. A key lifts its damper, and when you let the key go, the felt falls back and the tone stops.",
+      "ref": 18
+    },
+    "Fallboard": {
+      "why": "This board turns on hinges. When nobody plays, it folds down over the keys.",
+      "ref": 19,
+      "fact": {
+        "text": "Ivory turns yellow in the dark. So the owner of a piano with ivory keys should leave this board open in a light room.",
+        "ref": 19
+      }
+    },
+    "Lid": {
+      "why": "The open lid stands at a slant and sends the middle and high sounds to the right of the player, where the listeners sit. When it is closed, the piano sounds duller.",
+      "ref": 20
+    },
+    "Lid prop": {
+      "why": "This long stick holds the lid at about 38 degrees. The high notes go out best along the slant of the lid and a little below it.",
+      "ref": 20,
+      "fact": {
+        "text": "A second, short stick opens the lid by only about 10 degrees. The piano then sounds a little duller.",
+        "ref": 20
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Piano design factors: The piano case",
+      "publisher": "H. A. Conklin, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/thepianocase.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Concert grand piano, model D",
+      "publisher": "Steinway & Sons",
+      "url": "https://www.steinway.com/pianos/steinway/grand/model-d",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choosing a piano: Tips for soundproofing",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/selection/selection003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano pedals",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piano_pedals",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How a piano is made: Making the body",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/manufacturing/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The strings and the soundboard",
+      "publisher": "K. Wogram, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/wogram/index.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The piano soundboard is a board that also stops vibrations",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/trivia/trivia006.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano design factors: The cast-iron plate",
+      "publisher": "H. A. Conklin, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/thecastiron.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and maintenance of a piano: Tuning once a year",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/maintenance/maintenance002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano design factors: The tuning pins",
+      "publisher": "H. A. Conklin, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/thetuningpins.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Design of the strings enriches the sound",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/mechanism/mechanism004.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How a piano is made: Stringing and mounting the keyboard and action",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/manufacturing/manufacturing003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano design factors: Strings",
+      "publisher": "H. A. Conklin, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/strings.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Why can't there be more than 88 keys on a piano?",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/trivia/trivia007.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "From touch to string vibration: Timing in the action",
+      "publisher": "A. Askenfelt and E. Jansson, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/askenflt/timing.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano design factors: The hammers",
+      "publisher": "H. A. Conklin, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/thehammers.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Experiment 1: Changing the material of the hammers",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/mechanism/mechanism005.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Action (piano)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Action_(piano)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fallboard",
+      "publisher": "Savvy Pianist, piano glossary",
+      "url": "https://savvypianist.com/glossary/fallboard/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Recording real pianos",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/recording-real-pianos",
+      "read": "2026-12-30"
+    }
+  ]
+}

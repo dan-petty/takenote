@@ -1,0 +1,106 @@
+{
+  "id": "serpent",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Mouthpiece": {
+      "why": "The lips swing in this cup. It is about as large as that of a trombone, but rounder inside, with a sharper edge where the throat begins.",
+      "ref": 0,
+      "fact": {
+        "text": "Old ones are of ivory, horn or hard wood. In a trombone the same part is of metal.",
+        "ref": 0
+      }
+    },
+    "Crook": {
+      "why": "The body stands upright between the knees of the player, and its thin end is far from the mouth. This bent brass pipe closes the gap and carries the mouthpiece.",
+      "ref": 0,
+      "fact": {
+        "text": "On one old church serpent in Oxford a collar slides along the crook. It tunes the instrument.",
+        "ref": 1
+      }
+    },
+    "Brass socket": {
+      "why": "The crook goes in and out here for years. The metal keeps the end of the thin wood from wear and from cracks.",
+      "ref": 1
+    },
+    "Leather cover": {
+      "why": "Two glued seams run along all bends, and the wood is thin. The leather goes on tight, holds the wood together and keeps the air in.",
+      "ref": 2,
+      "fact": {
+        "text": "English makers also wrapped the wood in strips of cloth, like a mummy, and soaked them in varnish or paint.",
+        "ref": 2
+      }
+    },
+    "Finger holes": {
+      "why": "On a tube of this length the right places for the holes are out of reach. So they sit where the hands are. The lower ones are too small to end the air column, but they weaken the wrong tones and help the lips.",
+      "ref": 0,
+      "fact": {
+        "text": "The chart that this model uses warns the reader: it is very unreliable. The best fingering changes with the instrument, the player, the volume and even the weather.",
+        "ref": 3
+      }
+    },
+    "Front half": {
+      "why": "A drill cannot follow a snake. French makers split a large block, carved half of the bore into each piece and glued the block together again. Only then did they cut the snake out of it.",
+      "ref": 2,
+      "fact": {
+        "text": "The finished wall is only about 7 mm thick. One slip of the knife from outside, and the maker was through to the bore.",
+        "ref": 2
+      }
+    },
+    "Air column": {
+      "why": "Its natural tones sound full and strong: C, G and the notes that belong to them. For all other notes the lips must lead, because the tube gives little help.",
+      "ref": 4,
+      "fact": {
+        "text": "On its weakest notes the serpent hardly resonates. It works almost like a megaphone for the lips.",
+        "ref": 4
+      }
+    },
+    "Back half": {
+      "why": "It mirrors the front half and closes the bore. All bends lie in one plane, so the two halves meet on one flat face.",
+      "ref": 2,
+      "fact": {
+        "text": "English makers built the tube from many short wooden pieces instead, held by staples. Rust in the staples now makes many of them leak.",
+        "ref": 2
+      }
+    },
+    "Bell ring": {
+      "why": "The wood ends here with a wide and open rim, where every knock lands. A band of metal protects it. Several serpents in Oxford have one of brass, and one has a ring of leather there.",
+      "ref": 1,
+      "fact": {
+        "text": "The bore grows from about 26 mm at the crook to 100 mm here, on the church serpent in Oxford that gave this model its length.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Serpent (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Serpent_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bate Collection: Serpents, Bass Horns and Ophicleides",
+      "publisher": "Bate Collection, University of Oxford",
+      "url": "https://www.bate.ox.ac.uk/sites/g/files/vzsiac3151/files/bate/documents/media/serpents_0.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How a Serpent is Made",
+      "publisher": "The Serpent Website, Paul Schmidt",
+      "url": "https://www.serpentwebsite.com/made.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Serpent & Ophicleide Fingering Charts",
+      "publisher": "The Serpent Website, Paul Schmidt",
+      "url": "https://www.serpentwebsite.com/finger.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Playing Characteristics of the Serpent",
+      "publisher": "The Serpent Website, Paul Schmidt",
+      "url": "https://www.serpentwebsite.com/play.htm",
+      "read": "2026-12-30"
+    }
+  ]
+}

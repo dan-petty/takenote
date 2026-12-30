@@ -1,0 +1,128 @@
+{
+  "id": "clavichord",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Case": {
+      "why": "Everything lies side by side in one flat box. The keys fill the left and the middle, the soundboard lies at the right, and the strings run across both.",
+      "ref": 2,
+      "fact": {
+        "text": "Mozart took a clavichord on his tours. His father called it a pretty little instrument for practice on the road.",
+        "ref": 1
+      }
+    },
+    "Lid": {
+      "why": "It covers the whole box when nobody plays. It turns on hinges at the back, and a cord holds it open.",
+      "ref": 3,
+      "fact": {
+        "text": "Two meters away a clavichord is only about 50 decibels loud. So it is an instrument for one player and a quiet room.",
+        "ref": 0
+      }
+    },
+    "Nameboard": {
+      "why": "It stands across the keys and hides the levers behind it. Later makers often wrote their names here.",
+      "ref": 2
+    },
+    "Balance rail": {
+      "why": "Each lever rocks on its own pin, like a seesaw. When the front goes down, the far end with the blade goes up.",
+      "ref": 2,
+      "fact": {
+        "text": "Large clavichords of the Hass family in Hamburg have a slanted rail too. Its right end is farther from the player than its left end.",
+        "ref": 3
+      }
+    },
+    "Keys": {
+      "why": "There is no other mechanism. The finger moves the lever, and the lever touches the string. So the player feels the string through the key.",
+      "ref": 1,
+      "fact": {
+        "text": "Many organists had a clavichord at home, some even with pedals. There they could practice without somebody to pump the air.",
+        "ref": 1
+      }
+    },
+    "Tangents": {
+      "why": "The blade does two jobs at once. Its hit starts the sound, and it marks the end of the piece that swings, like a finger on a guitar string.",
+      "ref": 1,
+      "fact": {
+        "text": "When the finger presses harder, the string gets a little tighter and the pitch rises. A rocking finger makes a vibrato. The German name for it is Bebung.",
+        "ref": 0
+      }
+    },
+    "Hitch-pin rail": {
+      "why": "Each string begins at a stiff pin in this rail. The piece between the pin and the blade must stay silent. Only the piece between the blade and the bridge sounds.",
+      "ref": 0
+    },
+    "Listing cloth": {
+      "why": "Without it the short piece to the left of the blade would sound too. When the key goes up, the cloth also stops the rest of the string at once.",
+      "ref": 2
+    },
+    "Strings": {
+      "why": "Two strings for each note are louder than one. Where two keys share a pair, the box can be smaller and needs fewer strings.",
+      "ref": 0,
+      "fact": {
+        "text": "C and C sharp share a pair, because music of that time almost never needs both at once.",
+        "ref": 1
+      }
+    },
+    "Belly rail": {
+      "why": "The air in the box swings through this hole, as it does through the holes of a cello. That helps the low notes.",
+      "ref": 0,
+      "fact": {
+        "text": "Makers call the opening a mousehole.",
+        "ref": 0
+      }
+    },
+    "Pin block": {
+      "why": "The pins go through the thin soundboard into this thick plank. It also carries the right edge of the board.",
+      "ref": 2,
+      "fact": {
+        "text": "The Hass family in Hamburg used beech for it. One piece ran along the right end of the box, and a second one stood at a slant toward the back.",
+        "ref": 3
+      }
+    },
+    "Soundboard": {
+      "why": "A string alone makes hardly any sound. The board takes over its shaking and passes it on to the air.",
+      "ref": 0,
+      "fact": {
+        "text": "Here it covers less than a third of the box. Many larger clavichords have a larger board and a stronger bass.",
+        "ref": 0
+      }
+    },
+    "Bridge": {
+      "why": "The sounding piece of each string ends here. The bridge passes the shaking on to the soundboard.",
+      "ref": 1
+    },
+    "Tuning pins": {
+      "why": "Both strings of a pair must have the same pitch. So each one has its own pin.",
+      "ref": 0,
+      "fact": {
+        "text": "The two strings of a pair never match perfectly. That shapes the sound: it starts rather loud, and then a softer rest lasts much longer.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Acoustics of the Harpsichord and Clavichord, by N. H. Fletcher and C. Beebe",
+      "publisher": "University of New South Wales",
+      "url": "https://phys.unsw.edu.au/music/people/publications/Acoustics%20of%20the%20Harpsichord%20and%20Clavichord.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clavichord",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clavichord",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Clavichord, by Bernard Brauchli: introduction",
+      "publisher": "Cambridge University Press",
+      "url": "https://assets.cambridge.org/97805216/19899/excerpt/9780521619899_excerpt.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Clavichords of Hieronymus and Johann Hass, by Lance E. Whitehead",
+      "publisher": "University of Edinburgh",
+      "url": "https://era.ed.ac.uk/bitstream/1842/6534/1/Whitehead1994.pdf",
+      "read": "2026-12-30"
+    }
+  ]
+}

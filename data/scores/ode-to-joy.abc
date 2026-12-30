@@ -1,0 +1,16 @@
+X:1
+T:Symphony No. 9 in D minor, Op. 125: IV, bars 92-99 (Ode to Joy)
+C:Ludwig van Beethoven
+%%setbarnb 92
+M:4/4
+L:1/4
+Q:"Allegro assai" 1/2=80
+V:Vc name="Cellos" clef=bass
+V:Cb name="Double basses" clef=bass
+K:D
+V:Vc
+!p!(F,2 G,A,) | (A,G,F,E,) | (D,2 E,F,) | (F,>E,) E,2 |
+(F,2 G,A,) | (A,G,F,E,) | (D,2 E,F,) | (E,>D,) D,2 |]
+V:Cb
+!p!(F,,2 G,,A,,) | (A,,G,,F,,E,,) | (D,,2 E,,F,,) | (F,,>E,,) E,,2 |
+(F,,2 G,,A,,) | (A,,G,,F,,E,,) | (D,,2 E,,F,,) | (E,,>D,,) D,,2 |]

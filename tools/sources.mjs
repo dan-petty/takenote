@@ -1,0 +1,45 @@
+// Writes SOURCES.md from the sources inside the data files: node tools/sources.mjs. The data files are the only place to edit a source.   (a test fails when the file is old)
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { GROUPS } from '../src/core/library.js'; import { ensembles, json, lib, licensePage, models, names, pieces, read, root, sounds, there } from './data.mjs';
+const cell = s => String(s ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim(), link = (t, u) => (/^https?:/.test(u || '') ? `[${cell(t).replace(/[[\]]/g, '\\$&')}](${u.replaceAll('(', '%28').replaceAll(')', '%29')})` : cell(t)), title = id => lib.get(id)?.name || models.find(m => m.id === id)?.name;
+/** The sources of the scores. OpenScore gives the license CC0 to all its scores. In Mutopia each piece has its own license, so only the pieces stand here whose file says CC0. */
+const SCORES = { 'MarkGotham/Hauptstimme': 'OpenScore Orchestra', 'OpenScore/Lieder': 'OpenScore Lieder Corpus', 'OpenScore/StringQuartets': 'OpenScore String Quartets', 'MutopiaProject/MutopiaProject/master/ftp/JoplinS/maple': 'Mutopia', 'MutopiaProject/MutopiaProject/master/ftp/DowlandJ/ALS17/ComeAgain': 'Mutopia' };
+/** A sound without an instrument of its own, such as the violins of the orchestra, has the words of its id. */
+const words = id => title(id) || `${id[0].toUpperCase()}${id.slice(1)}`.replaceAll('-', ' '), named = (ids, all) => (all ? ids.map(words) : ids.some(title) ? ids.map(title).filter(Boolean) : ids).map(cell).join(', '), license = t => link(t, licensePage(t));
+/** The rows of the sounds: the recordings with their files, or the calculated sounds with what their model comes from. */
+function rows(recorded) {
+  const by = new Map(); for (const [id, s] of Object.entries(sounds.items)) if (!!s.files === recorded) by.set(s.source, [...(by.get(s.source) || []), id]);
+  return [...by].map(([key, ids]) => { const s = sounds.sources[key]; if (recorded && !(s?.license && s.url)) throw new Error(`data/sounds.json: the recording ${key} (${ids[0]}) has no source with a license`); return s && `| ${named(ids, recorded)} | ${link(s.title, s.url)}${s.also ? ` (${link('second file', s.also)})` : ''}, ${cell(s.publisher)} | ${license(s.license)} |`; }).filter(Boolean);
+}
+export function text() {
+  const recipes = there('tools/scores/recipes.json') ? JSON.parse(read('tools/scores/recipes.json')) : {}, scores = pieces.map(q => {
+    if (!q.by) return `| ${cell(q.name)} | Written for this project | [MIT](LICENSE) |`; const { url, print, by, license: free } = recipes[q.id] || {}, u = url || print; if (!u) return null; // tools/data.test.mjs names each piece without a source
+    if (!url) return `| ${cell(q.name)}, ${cell(q.by)} | Typed for this project from ${link('this source', print)} | ${free === 'CC0 1.0' ? license(free) : cell(free)} |`;
+    const at = Object.keys(SCORES).find(k => u.includes(`/${k}/`)); if (!at) throw new Error(`tools/scores/recipes.json: ${q.id} comes from a source without a known license`);
+    return `| ${cell(q.name)}, ${cell(q.by)} | ${by === 'hand' ? 'Typed for this project and compared with ' : ''}${link(SCORES[at], `https://github.com/${at.replace('/master/', '/tree/master/')}`)} | ${license('CC0 1.0')} |`; }).filter(Boolean);
+  const refs = l => new Set(l.flatMap(d => (d.refs || []).map(r => r.url))).size, facts = GROUPS.map(g => json(`instruments/${g}`, {})), parts = names('data/parts').map(f => json(`parts/${f.slice(0, -5)}`, {})), heard = rows(true), made = rows(false), part = (title, words, head, l) => (l.length ? `## ${title}\n\n${words}\n\n| ${head.join(' | ')} |\n| ${head.map(() => '---').join(' | ')} |\n${l.join('\n')}\n\n` : '');
+  return `# Sources
+
+\`node tools/sources.mjs\` writes this file from the sources in \`data/\`. Do not edit it by hand.
+
+The code, the texts and the drawings have the [MIT license](LICENSE). That license does not apply to the recordings: each one keeps its own license.
+
+${part('Recordings', 'These recordings were changed for this project: cut into single notes, set to the same loudness, and saved as MP3. Some have a loop, so that a note can go on. A changed recording keeps the license of its source.', ['Instruments', 'Source', 'License'], heard)}${part('Calculated sounds', 'The page calculates these sounds. They are not recordings. The models follow these sources.', ['Instruments', 'Source of the model', 'License of the source'], made)}${part('Scores', 'The composers died more than 70 years ago. The notes come from these sources and are written as text. The licenses here are those of the notes. Where a link shows a picture of an old print, the picture belongs to the library and is not used.', ['Piece', 'Source', 'License'], scores)}## Facts
+
+The texts were written for this project. Each fact has a link to its source, on the page and in the file. No sentence and no picture of a source is copied.
+
+- Instruments: ${lib.size} instruments with ${refs(facts)} sources, in \`data/instruments/\`.
+- Parts of the models: ${parts.length} models with ${refs(parts)} sources, in \`data/parts/\`.
+- Ensembles: ${ensembles.items.length} ensembles with ${refs([ensembles])} sources, in \`data/ensembles.json\`.
+- The pages Sound, Range and Score name their sources on the page.
+
+The 3D models were made for this project from measures. No photo and no model of another project is copied.
+
+## Fonts and libraries
+
+The page loads [three.js](https://github.com/mrdoob/three.js) and [abcjs](https://github.com/paulrosen/abcjs) from jsDelivr. Both have the MIT license. The fonts come from [Google Fonts](https://fonts.google.com/) and have the [SIL Open Font License](https://openfontlicense.org/).
+
+The letters inside the drawings are the Hershey letters, from the package [hershey](https://www.npmjs.com/package/hershey) with the MIT license. The Hershey Fonts were originally created by Dr. A. V. Hershey while working at the U. S. National Bureau of Standards. The format of the font data was originally created by James Hurt, Cognition, Inc.
+`;
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) { const t = text(); fs.writeFileSync(path.join(root, 'SOURCES.md'), t); console.log(`SOURCES.md: ${t.split('\n').filter(l => l.startsWith('| ')).length} rows`); }

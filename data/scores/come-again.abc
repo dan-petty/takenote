@@ -1,0 +1,27 @@
+X:1
+T:Come Again, Sweet Love Doth Now Invite: "to see, to hear, to touch, to kiss, to die"
+C:John Dowland
+M:4/4
+L:1/4
+Q:1/2=62
+V:S name="Soprano" clef=treble
+V:A name="Alto" clef=treble
+V:T name="Tenor" clef=bass
+V:B name="Bass voice" clef=bass
+K:G
+V:S
+!p!zD G2 | zE A2 | !mp!zF B2 | zG c2 |
+!mf!zA d2- | d4- | d4 | zdcB | A2 zB |
+AG G2- | G(F/E/) F2 | G4 |]
+V:A
+!p!D4 | E2 zE | !mp!F2 zF | G2 zG |
+!mf!A2 zA | B4- | B2 A2 | G>F EG | F3 G |
+E2 B,C | D3 C | B,4 |]
+V:T
+!p!G,4 | G,2 zC | !mp!A,2 zD | B,2 zE |
+!mf!D2 zC | B,G,G,A, | B,2 C2 | D2 zG, | D3 D |
+CB,B,(A,/G,/) | A,3 A, | G,4 |]
+V:B
+!p!B,,4 | C,3 C, | !mp!D,3 D, | E,3 E, |
+!mf!F,3 F, | G,2 G,,2 | G,,2 A,,2 | B,,2 C,2 | D,2 B,,2 |
+C,D, E,2 | D,3 D, | G,,4 |]

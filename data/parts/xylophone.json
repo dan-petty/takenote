@@ -1,0 +1,166 @@
+{
+  "id": "xylophone",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Front bars": {
+      "why": "Each bar has one note. Long bars sound low, and short bars sound high. The width does not change the pitch, so all bars can be equally wide.",
+      "ref": 0,
+      "fact": {
+        "text": "A string of half the length sounds one octave higher. A bar of half the length jumps up two octaves. So the high bars need not be tiny.",
+        "ref": 0
+      }
+    },
+    "Back bars": {
+      "why": "The second row makes the scale complete, like the black keys of a piano. It lies a little higher than the front row.",
+      "ref": 0,
+      "fact": {
+        "text": "Older European xylophones had four rows of bars. In 1886 a textbook showed the two rows of the piano. In the same year Saint-Saëns still wrote for the kind with four rows.",
+        "ref": 0
+      }
+    },
+    "Lowest bar": {
+      "why": "A plain bar has a second tone that is 2.76 times as high as the first, and the two do not fit. The maker cuts wood from below until the second tone is about three times as high. The cut also lowers the main note.",
+      "ref": 1,
+      "fact": {
+        "text": "Look below the low bars and you can tell the two apart. Those of a marimba are hollowed out deeply, and those of a xylophone are wavy. On most xylophones the second tone of a bar lies an octave and a fifth above its note.",
+        "ref": 2
+      }
+    },
+    "Cords": {
+      "why": "The holes for the cord are drilled where they do not disturb the main note. At these two places the bar hardly moves when it swings.",
+      "ref": 3,
+      "fact": {
+        "text": "A spring at the low end keeps the cord tight. When a player presses the cord with a finger, it should give a little.",
+        "ref": 8
+      }
+    },
+    "Posts": {
+      "why": "They hold the cord up and stand between the bars. So each bar hangs apart from its neighbors and can swing freely.",
+      "ref": 0,
+      "fact": {
+        "text": "Posts can bend when the instrument travels a lot. A bent post disturbs the swing of its bar, so players should check them before they play.",
+        "ref": 8
+      }
+    },
+    "Rails": {
+      "why": "The frame is a trapezoid: wide where the long bars lie, and narrow at the high end. Its rails carry the posts along this slant.",
+      "ref": 0,
+      "fact": {
+        "text": "In Europe the bars of old xylophones lay loose on braids of straw. In the Alps people call this instrument a straw fiddle.",
+        "ref": 10
+      }
+    },
+    "End blocks": {
+      "why": "They close the frame at both ends. For three and a half octaves it is about 120 to 145 cm long.",
+      "ref": 0
+    },
+    "Front tubes": {
+      "why": "Without a tube a struck bar gives only a soft pop. The air in the tube swings along and makes the note full. The lower the note, the longer the tube.",
+      "ref": 6,
+      "fact": {
+        "text": "A tube with one closed end also helps a tone that is three times as high. The second tone of a xylophone bar is exactly that one, so the tube makes both louder.",
+        "ref": 9
+      }
+    },
+    "Back tubes": {
+      "why": "A tube answers to the note that fits its length. So each bar has a tube of its own, right below it.",
+      "ref": 6
+    },
+    "Stoppers": {
+      "why": "A tube that is open at both ends would have to be twice as long for the same note. So the makers close it at the bottom, and the instrument stays small.",
+      "ref": 6,
+      "fact": {
+        "text": "The bottom seems to matter more than the wall of the tube. A maker tested tubes of many materials, and the sound changed a lot with how strong the bottom was and how well it was fixed.",
+        "ref": 7
+      }
+    },
+    "Stand": {
+      "why": "People play it standing up. The legs slide, so that this size can stand between 80 and 95 cm high.",
+      "ref": 5,
+      "fact": {
+        "text": "With its stand this size weighs 35 kg.",
+        "ref": 5
+      }
+    },
+    "Wheels": {
+      "why": "The frame rests on a metal stand, and the wheels make it easy to move.",
+      "ref": 0
+    },
+    "Mallets": {
+      "why": "Harder heads give a brighter and sharper sound, and softer ones a rounder sound. The heads are small, 2 to 2.8 cm wide.",
+      "ref": 0,
+      "fact": {
+        "text": "Michael Josef Gusikov, a famous player, had 28 rough wooden bars on straw and sticks in the shape of spoons. He played in garden concerts and variety shows.",
+        "ref": 4
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Xylophone, Vienna Academy",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/xylophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3.3 Marimbas and xylophones",
+      "publisher": "Euphonics (Jim Woodhouse, Cambridge)",
+      "url": "https://euphonics.org/3-3-marimbas-and-xylophones/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "What is the difference between the marimba and the xylophone?",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/structure/structure003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choosing the material for, and cutting, the tone plates",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/manufacturing/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Xylophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Xylophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YX-500R, specifications",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/percussion/products/xylophones/yx-500r-f/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Inside and outside the resonator pipes",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Try changing the material of the resonator pipes",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/mechanism/mechanism006.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and maintenance of the tone plate suspension cords",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/maintenance/maintenance003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vibrating bars: xylophone and marimba",
+      "publisher": "HyperPhysics, Georgia State University",
+      "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Music/xylo.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Strohfiedel",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Strohfiedel",
+      "read": "2026-12-30"
+    }
+  ]
+}

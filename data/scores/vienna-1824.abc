@@ -1,0 +1,111 @@
+X:1
+T:Symphony No. 9 in D minor, Op. 125: IV, bars 541-558 (Ode to Joy, the choir)
+C:Ludwig van Beethoven
+% Notes: OpenScore Orchestra, https://github.com/MarkGotham/Hauptstimme, CC0 1.0. Its file counts one bar more: 542-559.
+% Checked note by note with a second encoding (MuseData, after Breitkopf & Haertel) and with a print of Breitkopf & Haertel, Leipzig 1862: https://archive.org/details/gb-lam_13147-2001
+% Corrected after the print: the bassoons rest in bars 541-542, the altos sing C natural in bar 553, octaves of viola, cello and bass in bars 544, 552 and 553.
+%%setbarnb 541
+M:6/8
+L:1/8
+Q:"Allegro assai vivace. Alla marcia" 3/8=84
+V:F1 name="Flute 1" clef=treble
+V:F2 name="Flute 2" clef=treble
+V:O1 name="Oboe 1" clef=treble
+V:O2 name="Oboe 2" clef=treble
+V:B1 name="Bassoon 1" clef=bass
+V:B2 name="Bassoon 2" clef=bass
+V:H1 name="Natural horn 1 in D" clef=treble
+V:H2 name="Natural horn 2 in D" clef=treble
+V:T1 name="Natural trumpet 1 in D" clef=treble
+V:T2 name="Natural trumpet 2 in D" clef=treble
+V:Ti name="Timpani" clef=bass
+V:S name="Choir (soprano)" clef=treble
+V:A name="Choir (alto)" clef=treble
+V:T name="Choir (tenor)" clef=treble
+V:B name="Choir (bass)" clef=bass
+V:V1 name="Violin I" clef=treble
+V:V2 name="Violin II" clef=treble
+V:Va name="Viola" clef=alto
+V:Vc name="Cello" clef=bass
+V:Cb name="Double bass" clef=bass
+K:D
+V:F1
+z6 | z6 | !ff!f'2z f'2z | g'2z a'2z | a'2z g'2z | f'2z e'2z |
+d'2z d'2z | e'2z f'2z | f'2z zze' | e'2z z2z | f'2z f'2z | g'2z a'2z |
+a'2z g'2z | f'2z e'2z | d'2z d'2z | e'2z f'2z | e'2z zzd' | d'2z z2z |]
+V:F2
+z6 | z6 | !ff!d'2z d'2z | e'2z f'2z | f'2z e'2z | a2z g2z |
+f2z f2z | a2z d'2z | d'2z zzc' | c'2z z2z | a2z d'2z | d'2z d'2z |
+d'2z d'2z | d'2z d'2z | f2z f2z | c'2z d'2z | c'2z zza | a2z z2z |]
+V:O1
+!pp!(f6 | g3 a3) | !ff!f2z f2z | g2z a2z | a2z g2z | f2z e2z |
+d2z d2z | e2z f2z | f2z zze | e2z z2z | f2z a2z | b2z =c'2z |
+=c'2z b2z | a2z g2z | f2z f2z | g2z a2z | g2z zzf | f2z z2z |]
+V:O2
+!pp!(d6 | e3 f3) | !ff!d2z d2z | e2z f2z | f2z e2z | A2z G2z |
+F2z F2z | A2z d2z | d2z zzc | c2z z2z | A2z f2z | g2z a2z |
+a2z g2z | f2z e2z | d2z d2z | e2z f2z | e2z zzd | d2z z2z |]
+V:B1
+z6 | z6 | !ff!F,2z F,2z | G,2z A,2z | A,2z G,2z | F2z E2z |
+D2z F,2z | E,2z F,2z | F,2z zzE, | E,2z z2z | F,2z A,2z | B,2z =C2z |
+=C2z B,2z | A,2z G,2z | F,2z F,2z | G,2z A,2z | G,2z zzF, | F,2z z2z |]
+V:B2
+z6 | z6 | !ff!D,2z D,2z | E,2z F,2z | F,2z E,2z | A,2z G,2z |
+F,2z D,2z | C,2z D,2z | D,2z zzC, | C,2z z2z | D,,2z F,2z | G,2z A,2z |
+A,2z G,2z | F,2z E,2z | D,2z D,2z | E,2z F,2z | E,2z zzD, | D,2z z2z |]
+V:H1
+!pp!(F6 | G3 A3) | !ff!F2z F2z | G2z A2z | A2z G2z | F2z E2z |
+D2z D2z | E2z F2z | F2z zzE | A2G F2E | F2z F2z | G2z A2z |
+A2z G2z | F2z E2z | D2z D2z | E2z F2z | E2z zzD | D2D D2F |]
+V:H2
+!pp!(D6 | E3 F3) | !ff!D2z D2z | E2z F2z | F2z E2z | D2z A,2z |
+F,2z F,2z | A,2z D2z | D2z zzA, | A,2E D2A, | D,2z D2z | D2z D2z |
+D2z D2z | D2z D2z | F,2z F,2z | A,2z D2z | A,2z zzF, | F,2F, F,2D, |]
+V:T1
+z6 | z6 | !ff!d2z d2d | d2z d2d | A2z A2A | A2z A2A |
+d2z A2A | A2z A2A | A2z e2e | a2g f2e | d2z d2d | d2z d2d |
+d2z d2d | d2z d2d | A2z A2A | A2z A2A | A2z A2A | d2d d2f |]
+V:T2
+z6 | z6 | !ff!D2z D2D | D2z D2D | A,2z A,2A, | A,2z A,2A, |
+D2z A,2A, | A,2z A,2A, | A,2z A2A | A2e d2A | F2z D2D | D2z D2D |
+D2z D2D | D2z D2D | A,2z A,2A, | A,2z A,2A, | A,2z A,2A, | D2F F2D |]
+V:Ti
+z6 | z6 | !ff!D,2z D,2D, | D,2z D,2D, | A,,2z A,,2A,, | A,,2z A,,2A,, |
+D,2z A,,2A,, | A,,2z A,,2A,, | A,,2z A,,2A,, | A,,2A,, A,,2A,, | D,2z D,2D, | D,2z D,2D, |
+D,2z D,2D, | D,2z D,2D, | A,,2z A,,2A,, | A,,2z A,,2A,, | A,,2z A,,2A,, | D,2D, D,2D, |]
+V:S
+z6 | z6 | !f!f3 f3 | g3 a3 | a3 g3 | f3 e3 |
+d3 d3 | e3 f3 | !sfz!f3- f2e | e2z z2z | f3 f3 | g3 a3 |
+!sfz!a3 g3 | f3 e3 | d3 d3 | e3 f3 | !sfz!e3- e2d | d2z z2z |]
+V:A
+z6 | z6 | !f!A3 A3 | A3 A3 | A3 A3 | A3 (A2G) |
+F3 A3 | A3 A3 | !sfz!A3- A2A | A2z z2z | A3 A3 | B3 =c3 |
+!sfz!=c3 B3 | A3 G3 | F3 F3 | G3 F3 | !sfz!G3- G2F | F2z z2z |]
+V:T
+z6 | z6 | !f!D3 D3 | E3 F3 | F3 E3 | D3 (D2E) |
+F3 F3 | A,3 D3 | !sfz!D3- D2C | C2z z2z | D3 D3 | D3 D3 |
+!sfz!D3 D3 | D3 D3 | D3 D3 | C3 D3 | !sfz!C3- C2D | D2z z2z |]
+V:B
+z6 | z6 | !f!D3 D3 | D3 D3 | A,3 A,3 | A,3 (B,2C) |
+D3 A,3 | A,3 A,3 | !sfz!A,3- A,2A, | A,2z z2z | D3 D3 | D3 D3 |
+!sfz!G,3 G,3 | G,3 G,3 | A,3 A,3 | A,3 A,3 | !sfz!A,3- A,2A, | D,2z z2z |]
+V:V1
+!pp!A,6- | A,3- (A,B,C) | !ff!.D.d'.c' .b.a.g | .f.e.d .c.B.A | .A,.A.B .c.d.e | .f.g.a .b.a.c' |
+.d'.a.g .f.e.d | .c.d.B .A.B.^G | .A,.A.B .c.d.e | .f.g.a .b.a.c' | .d'.b.a .g.f.e | .d.e.d .=c.B.A |
+.G,.A.B .=c.d.e | .f.g.a .b.G.G | .A,.g.f .e.d.c | .B.A.d .A.F.D | .B,.A,.^G, .A,.A.A | .D.A.^G .A.f.d |]
+V:V2
+!pp!A,6- | A,3- (A,B,C) | !ff!.D.d'.c' .b.a.g | .f.e.d .c.B.A | .A,.A.B .c.d.e | .f.g.a .b.a.c' |
+.d'.a.g .f.e.d | .c.d.B .A.B.^G | .A,.A.B .c.d.e | .f.g.a .b.a.c' | .d'.b.a .g.f.e | .d.e.d .=c.B.A |
+.G,.A.B .=c.d.e | .f.g.a .b.G.G | .A,.g.f .e.d.c | .B.A.d .A.F.D | .B,.A,.^G, .A,.A.A | .D.A.^G .A.f.d |]
+V:Va
+!pp!A,6- | A,3- (A,B,C) | !ff!.D,.d.c .B.A.G | .F.E.D .C.B,.A, | .A,.A.B, .C.D.E | .F.G.A .B.A.c |
+.d.A.G .F.E.D | .C.D.B, .A,.B,.^G, | .A,.A,.B, .C.D.E | .F.G.A, .B,.A,.C | .D.B,.A, .G,.F,.E, | .D,.E.D .=C.B,.A, |
+.G,.A.B .=c.d.e | .F.G.A .B.G,.G, | .A,.G.F .e.d.c | .B.A.d .A.F.D | .B,.A,.^G, .A,.A.A | .D.A.^G .A.F.D |]
+V:Vc
+!pp!A,,6- | A,,3- (A,,B,,C,) | !ff!.D,.D.C .B,.A,.G, | .F,.E,.D, .C,.B,,.A, | .A,,.A,.B, .C.D.E | .F.G,.A, .B,.A,.C |
+.D.A,.G, .F,.E,.D, | .C,.D,.B,, .A,,.B,,.^G,, | .A,,.A,.B, .C.D.E | .F.G.A, .B,.A,.C | .D.B,.A, .G,.F,.E, | .D,.E,.D, .=C,.B,,.A,, |
+.G,,.A,.B, .=C.D.E | .F.G.A, .B,.G,,.G,, | .A,,.G.F .E.D.C | .B,.A,.D .A,.F,.D, | .B,,.A,,.^G,, .A,,.A,.A, | .D,.A,.^G, .A,.F,.D, |]
+V:Cb
+!pp!A,,,6- | A,,,3- (A,,,B,,,C,,) | !ff!.D,,.D,.C, .B,,.A,,.G,, | .F,,.E,,.D,, .C,,.B,,,.A,, | .A,,,.A,,.B,, .C,.D,.E, | .F,.G,,.A,, .B,,.A,,.C, |
+.D,.A,,.G,, .F,,.E,,.D,, | .C,,.D,,.B,,, .A,,,.B,,,.^G,,, | .A,,,.A,,.B,, .C,.D,.E, | .F,.G,.A,, .B,,.A,,.C, | .D,.B,,.A,, .G,,.F,,.E,, | .D,,.E,,.D,, .=C,,.B,,,.A,,, |
+.G,,,.A,,.B,, .=C,.D,.E, | .F,.G,.A,, .B,,.G,,,.G,,, | .A,,,.G,.F, .E,.D,.C, | .B,,.A,,.D, .A,,.F,,.D,, | .B,,,.A,,,.^G,,, .A,,,.A,,.A,, | .D,,.A,,.^G,, .A,,.F,,.D,, |]

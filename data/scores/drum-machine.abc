@@ -1,0 +1,23 @@
+X:1
+T:Drum machine: one sound after the other
+C:Written for this page
+M:4/4
+L:1/16
+Q:1/4=96
+V:C name="TR-808, cowbell" clef=perc
+V:H name="TR-808, hi-hats" clef=perc
+V:P name="TR-808, hand clap" clef=perc
+V:K name="TR-808, bass drum" clef=perc
+K:C
+V:C
+z16 | z16 | z16 | z16 |
+z16 | z16 | !mf!z6^f2 z2^f^f z^fz2 | z6^f2 z2^f^f z^fz2 |]
+V:H
+z16 | z16 | z16 | z16 |
+!mf!g2gg g2gg g2gg g2^g2 | g2gg g2gg g2gg g2^g2 | g2gg g2gg g2gg g2^g2 | g2gg g2gg gggg ^g4 |]
+V:P
+z16 | z16 | !f!z4B4 z4B4 | z4B4 z4B3B |
+z4B4 z4B4 | z4B4 z4B3B | z4B4 z4B4 | z4B4 z4B4 |]
+V:K
+!ff!F4 z2F2 z2F2 z4 | F4 z2F2 z2F2 zFz2 | F4 z2F2 z2F2 z4 | F4 z2F2 z2F2 zFz2 |
+F4 z2F2 z2F2 z4 | F4 z2F2 z2F2 zFz2 | F4 z2F2 z2F2 z4 | F4 z2F2 z2F2 F4 |]

@@ -1,0 +1,134 @@
+{
+  "id": "cor-anglais",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Reed": {
+      "why": "The cane is wider and longer than that of an oboe reed. This is one reason for the mellow tone. The reed has no cork, because it goes straight onto the crook.",
+      "ref": 0,
+      "fact": {
+        "text": "It often has a turn of wire about 5 mm above the thread. The wire holds the two blades together and keeps the pitch steady. American oboe reeds do without it.",
+        "ref": 0
+      }
+    },
+    "Crook": {
+      "why": "It joins the reed to the body. A longer crook makes the whole instrument sound lower, so many players own two or more of them.",
+      "ref": 1,
+      "fact": {
+        "text": "A crook like this is called a bocal too. Makers use several metals for it: brass, nickel silver, silver and even gold.",
+        "ref": 2
+      }
+    },
+    "Top joint": {
+      "why": "The cone starts here. It widens over a longer way than in the oboe, and this is one reason for the mellow tone.",
+      "ref": 0,
+      "fact": {
+        "text": "The instrument is not from England and it is not a horn. The name may come from an old German word that meant both angelic and English.",
+        "ref": 0
+      }
+    },
+    "Lower joint": {
+      "why": "The instrument is about one and a half times as long as an oboe, so its holes lie farther apart. On this model some plates under the fingers move cups that sit farther away.",
+      "ref": 0,
+      "fact": {
+        "text": "The holes and keys of this model were measured on photos of a modern English horn from the front and from the back.",
+        "ref": 3
+      }
+    },
+    "Bell": {
+      "why": "It has the shape of a pear, with a narrow mouth. This bell gives a more covered tone than the open bell of the oboe.",
+      "ref": 0,
+      "fact": {
+        "text": "Around 1720 a family of makers in Breslau put a bell like this on a curved hunting oboe. That was the start of the English horn.",
+        "ref": 0
+      }
+    },
+    "Octave keys": {
+      "why": "Each opens a very small hole near a place where the pressure of the higher swing stays even. The low note loses its hold there, and the octave above it sounds.",
+      "ref": 4
+    },
+    "Trill keys": {
+      "why": "They are for quick changes between two notes. Two touch pieces, one for each hand, open the same small hole for a trill from C to D. The names are those of the written notes.",
+      "ref": 5
+    },
+    "Left hand keys": {
+      "why": "They do the same as on the oboe, so an oboist can play this instrument too. The music is written a fifth higher than it sounds, and the fingers stay the same.",
+      "ref": 0,
+      "fact": {
+        "text": "The lobe for the half hole is covered here. The finger stays on the line between the two parts of the plate and slides down to open it.",
+        "ref": 1
+      }
+    },
+    "Left little finger keys": {
+      "why": "The last hole lies far beyond the reach of the hand. A long rod brings it to the little finger, together with G sharp and a second E flat.",
+      "ref": 5,
+      "fact": {
+        "text": "Most English horns stop at written B, one half step above the lowest note of most oboes. Mahler and Schoenberg still wrote the missing B flat for it.",
+        "ref": 0
+      }
+    },
+    "Right hand keys": {
+      "why": "Two fingers press plates, and the ring finger closes an open hole through a ring. A small key beside it plays F.",
+      "ref": 5,
+      "fact": {
+        "text": "The fingers have to spread, and the instrument is heavy. So one teacher does not recommend it for players with small hands or short arms.",
+        "ref": 1
+      }
+    },
+    "Right little finger keys": {
+      "why": "Three keys for one short finger: written C, C sharp and E flat. They move the large cups below the reach of the hand.",
+      "ref": 5
+    },
+    "Pads": {
+      "why": "Each cup carries a pad of cork or leather. It must close its hole without a leak.",
+      "ref": 6
+    },
+    "Rods and posts": {
+      "why": "The keys turn on thin steel rods. The posts are screwed into the wood. They carry the rods and hold the springs that move the keys.",
+      "ref": 6
+    }
+  },
+  "refs": [
+    {
+      "title": "Cor anglais",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cor_anglais",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Differences with the larger instruments",
+      "publisher": "Sarah Hamilton, State University of New York at Fredonia",
+      "url": "https://sites.google.com/fredonia.edu/fredoniaoboe/the-oboe-family-including-historical-and-world-instruments/current-oboe-family-members/differences-with-the-larger-instruments-including-tuning-bocals-and-hand",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bocal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bocal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Semi-automatic system cor anglais, photos",
+      "publisher": "Howarth of London",
+      "url": "https://www.howarthlondon.com/product/xl-semi-automatic-system-cor-anglais/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Introduction to woodwind acoustics",
+      "publisher": "University of New South Wales, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/jw/woodwind.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe fingering scheme",
+      "publisher": "The Woodwind Fingering Guide",
+      "url": "https://www.wfg.woodwind.org/oboe/ob_fing.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Manufacturing",
+      "publisher": "Howarth of London",
+      "url": "https://www.howarthlondon.com/manufacturing/",
+      "read": "2026-12-30"
+    }
+  ]
+}

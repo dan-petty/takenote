@@ -1,0 +1,134 @@
+{
+  "id": "tubular-bells",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Front row": {
+      "why": "The front row has the white keys of a piano in their order, so a pianist finds the notes at once. The longer the tube, the lower its note.",
+      "ref": 0,
+      "fact": {
+        "text": "You hear a note that is not there. The fourth, fifth and sixth ways to bend stand close to the steps 2 to 3 to 4, and the ear adds the missing 1, an octave below the lowest of the three.",
+        "ref": 1
+      }
+    },
+    "Back row": {
+      "why": "The black keys hang about 20 cm higher than the white ones. The player can hit their tops without touching the front row.",
+      "ref": 0,
+      "fact": {
+        "text": "Players and makers do not agree in which octave the notes sound. Some makers write C5 for the lowest tube, most scores write C4, and some listeners hear a C3.",
+        "ref": 1
+      }
+    },
+    "Caps": {
+      "why": "The cap is the place for the hammer. The plug in the end of the tube also lowers its first few tones. It is said to make the sound last longer and to calm the highest tones.",
+      "ref": 2,
+      "fact": {
+        "text": "The best place is the edge at the very top. A blow lower down changes the balance of the tones in the tube, and the ear is no longer sure of the note.",
+        "ref": 5
+      }
+    },
+    "Cables": {
+      "why": "The tubes hang from thin wire near the top. The wire touches a tube at two small points only, so the tube can bend and ring.",
+      "ref": 2,
+      "fact": {
+        "text": "The cable is a part that wears out. The manual asks the owner to replace it in time, because a cable that breaks can damage the tubes.",
+        "ref": 4
+      }
+    },
+    "Rack": {
+      "why": "It carries all eighteen tubes. The cable of each tube goes around one pin and over two forks, so each tube always hangs at its own place.",
+      "ref": 4
+    },
+    "Fixed boards": {
+      "why": "The tubes hang through rings of felt in these boards. When the board between them slides, the tubes are caught in the felt and stop.",
+      "ref": 6
+    },
+    "Damper board": {
+      "why": "One board stops all tubes at once. Tubes ring for a long time, and without a damper the notes of a melody would run together.",
+      "ref": 0,
+      "fact": {
+        "text": "It works like the right pedal of a piano: foot down, and everything rings. To stop only one note, the player takes the tube in the hand.",
+        "ref": 0
+      }
+    },
+    "Pull rod": {
+      "why": "It joins the pedal at the floor with the damper at the height of the player's waist. A screw sets its length for each floor and each foot.",
+      "ref": 4
+    },
+    "Pedal": {
+      "why": "It works the damper with the foot, because the player needs both hands for the hammers. A rod leads from the pedal up to the damper.",
+      "ref": 0,
+      "fact": {
+        "text": "A small button on the damper can lock it open. Then the tubes ring without a foot on the pedal, and the next step on the pedal frees the lock.",
+        "ref": 4
+      }
+    },
+    "Posts": {
+      "why": "The longest tube measures about one and a half meters. So the stand is about 180 cm high, and the player reaches up to the tops.",
+      "ref": 0
+    },
+    "Brace": {
+      "why": "The frame is tall and narrow. This bar goes from the foot on one side up to the damper on the other side and makes a triangle of it.",
+      "ref": 4
+    },
+    "Base": {
+      "why": "A set with its frame weighs about 84 to 100 kg. So it stands on wheels.",
+      "ref": 0,
+      "fact": {
+        "text": "A church bell with a low C would weigh about 20 tons. Nobody can carry that into an orchestra, and so the tubes took its place.",
+        "ref": 0
+      }
+    },
+    "Hammer": {
+      "why": "The head must be hard enough to wake the high tones that make the note. But the manual warns that a hammer that is too hard dents the tubes.",
+      "ref": 4,
+      "fact": {
+        "text": "A maker of percussion instruments advises a hammer with two faces: a hard one for a bright sound and a soft one for a round sound. His first rule is to hit the cap, always.",
+        "ref": 3
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Tubular bells",
+      "publisher": "Vienna Symphonic Library, Vienna Academy",
+      "url": "https://www.vsl.co.at/academy/percussion/tubular-bells",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tubular bells",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tubular_bells",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tubular Bells",
+      "publisher": "HyperPhysics, Georgia State University",
+      "url": "https://hyperphysics.gsu.edu/hbase/Music/tbell.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Neil Grover \"Chimes In\"",
+      "publisher": "Grover Pro Percussion",
+      "url": "https://groverpro.com/neil-grover-chimes-in",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Manual for Philharmonic, Symphonic and Standard Chimes",
+      "publisher": "Adams Musical Instruments",
+      "url": "https://percustudio.com/site/public/pdfs/BKIID15_1.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tubular Bells",
+      "publisher": "World Instruments",
+      "url": "https://worldinstruments.org/instruments/tubular-bells/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "chimes",
+      "publisher": "Grinnell College Musical Instrument Collection",
+      "url": "https://omeka-s.grinnell.edu/s/MusicalInstruments/item/1212",
+      "read": "2026-12-30"
+    }
+  ]
+}

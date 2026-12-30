@@ -1,0 +1,110 @@
+X:1
+T:Wir danken dir, Gott, BWV 29: Sinfonia
+C:Johann Sebastian Bach
+% Notes: typed from the edition of the Bach-Gesellschaft, volume 5.1, Leipzig 1855, pages 275 to 277 (public domain): https://archive.org/details/bach-gesellschaft-ausgabe
+% Compared note by note with a second encoding of the parts, and the right hand of the organ with the Preludio of the Partita for violin, BWV 1006, which is the same music a tone higher.
+% Bars 17 to 19 of the organ differ from that Preludio: they agree with bars 67 to 69 of the Sinfonia itself, the same passage a fifth lower.
+% Bars 1 to 28 and the first chord of bar 29, which is held here. The oboes double the violins, as the print says, but without the low a of bar 11, which the instrument does not have. The print has one line for the basses: cello, violone (an octave lower) and bassoon play it here.
+%%setbarnb 1
+M:3/4
+L:1/16
+Q:1/4=132
+V:T1 name="Natural trumpet 1 in D" clef=treble
+V:T2 name="Natural trumpet 2 in D" clef=treble
+V:T3 name="Natural trumpet 3 in D" clef=treble
+V:Ti name="Timpani" clef=bass
+V:O1 name="Baroque oboe 1" clef=treble
+V:O2 name="Baroque oboe 2" clef=treble
+V:V1 name="Violin I" clef=treble
+V:V2 name="Violin II" clef=treble
+V:Va name="Viola" clef=alto
+V:Or name="Pipe organ (right hand)" clef=treble
+V:Ol name="Pipe organ (left hand)" clef=bass
+V:Vc name="Cello" clef=bass
+V:Vo name="Violone" clef=bass
+V:Bn name="Bassoon" clef=bass
+K:D
+V:T1
+!f!d2z6d2z2 | f2z6f2z2 | a2z2z8 | z2dd d2A2F2A2 | D2z2z8 | z2DD F2D2F2A2 |
+d2z2A2z6 | f2z2d2z6 | a2z2f2z6 | z12 | f2z2d2z6 | z12 |
+z12 | z12 | z12 | z12 | z4d2z2A2z2 | z4f2z2d2z2 |
+a2z2z8 | z12 | z12 | z12 | z12 | z12 |
+z12 | z12 | z12 | z12 | !fermata!a4 |]
+V:T2
+!f!A2z6A2z2 | d2z6d2z2 | f2z2z8 | z2dd d2A2F2A2 | D2z2z8 | z2DD F2D2F2A2 |
+A2z2F2z6 | d2z2A2z6 | f2z2d2z6 | z12 | d2z2A2z6 | z12 |
+z12 | z12 | z12 | z12 | z4A2z2F2z2 | z4d2z2A2z2 |
+f2z2z8 | z12 | z12 | z12 | z12 | z12 |
+z12 | z12 | z12 | z12 | !fermata!f4 |]
+V:T3
+!f!F2z6F2z2 | A2z6A2z2 | d2z2z8 | z2dd d2A2F2A2 | D2z2z8 | z2DD F2D2F2A2 |
+F2z2D2z6 | A2z2F2z6 | d2z2A2z6 | z12 | A2z2F2z6 | z12 |
+z12 | z12 | z12 | z12 | z4F2z2D2z2 | z4A2z2F2z2 |
+d2z2z8 | z12 | z12 | z12 | z12 | z12 |
+z12 | z12 | z12 | z12 | !fermata!d4 |]
+V:Ti
+!f!D,2z6D,2z2 | !f!D,2z6D,2z2 | D,2z2z8 | z6D,D, D,2D,2 | D,2z2z8 | z6D,D, D,2D,2 |
+D,2z2z8 | D,2z2z8 | D,2z2z8 | z12 | D,2z2z8 | z12 |
+z12 | z12 | z12 | z12 | D,2z2z8 | D,2z2z8 |
+D,2z2z8 | z12 | z12 | z12 | z12 | z12 |
+z12 | z12 | z12 | z12 | !fermata!D,4 |]
+V:O1
+!f!a2z2f2z6 | z2dc d2A2F2A2 | D2z2z8 | z4zdcB AGFE | D2z2z8 | z4zdcB AGFE |
+D2z6c2z2 | d2z6e2z2 | f2F2a2b2a2g2 | f2z2z8 | z4A2B2A2G2 | F2z2z8 |
+z12 | z2d2c2d2e2c2 | d2z2z8 | z12 | !mf!d2z2z8 | f2z2z8 |
+a2z2z8 | g2z2z8 | g2z2z8 | f2z2z8 | f2z2z8 | e2z2z8 |
+e2z2z8 | d2z2z8 | d2z2z8 | c2z2z8 | !f!!fermata!d4 |]
+V:O2
+!f!f2z2d2z6 | z2dc d2A2F2A2 | D2z2z8 | z4zdcB AGFE | D2z2z8 | z4zdcB AGFE |
+D2z6G2z2 | F2z6G2z2 | A2z2z8 | z12 | z4A2B2A2G2 | F2z2z8 |
+z12 | z12 | z2F2E2F2G2E2 | F2z2z8 | !mf!A2z2z8 | d2z2z8 |
+f2z2z8 | d2z2z8 | d2z2z8 | d2z2z8 | B2z2z8 | c2z2z8 |
+A2z2z8 | A2z2z8 | G2z2z8 | G2z2z8 | !f!!fermata!F4 |]
+V:V1
+!f!a2z2f2z6 | z2dc d2A2F2A2 | D2z2z8 | z4zdcB AGFE | D2z2z8 | z4zdcB AGFE |
+D2z6c2z2 | d2z6e2z2 | f2F2a2b2a2g2 | f2z2z8 | z2A,2A2B2A2G2 | F2z2z8 |
+z12 | z2d2c2d2e2c2 | d2z2z8 | z12 | !mf!d2z2z8 | f2z2z8 |
+a2z2z8 | g2z2z8 | g2z2z8 | f2z2z8 | f2z2z8 | e2z2z8 |
+e2z2z8 | d2z2z8 | d2z2z8 | c2z2z8 | !f!!fermata!d4 |]
+V:V2
+!f!f2z2d2z6 | z2dc d2A2F2A2 | D2z2z8 | z4zdcB AGFE | D2z2z8 | z4zdcB AGFE |
+D2z6G2z2 | F2z6G2z2 | A2z2z8 | z12 | z2A,2A2B2A2G2 | F2z2z8 |
+z12 | z12 | z2F2E2F2G2E2 | F2z2z8 | !mf!A2z2z8 | d2z2z8 |
+f2z2z8 | d2z2z8 | d2z2z8 | d2z2z8 | B2z2z8 | c2z2z8 |
+A2z2z8 | A2z2z8 | G2z2z8 | G2z2z8 | !f!!fermata!F4 |]
+V:Va
+!f!d2z2A2z6 | z2DC D2A,2F,2A,2 | D,2z2z8 | z4zdcB AGFE | D2z2z8 | z4zDCB, A,G,F,E, |
+D,2z6E2z2 | A,2z6A,2z2 | D2z2z8 | z12 | z2A,2A2B2A2G2 | F2z2z8 |
+z12 | z12 | z12 | z2D2C2D2E2C2 | !mf!D2z2z8 | A2z2z8 |
+A2z2z8 | B2z2z8 | A2z2z8 | A2z2z8 | G2z2z8 | G2z2z8 |
+F2z2z8 | F2z2z8 | E2z2z8 | E2z2z8 | !f!!fermata!A,4 |]
+V:Or
+!f!z2d'c' d'2a2f2a2 | dedc d2A2F2A2 | DAEA FAGA FAEA | DdcB AdcB AGFE | DAEA FAGA FAEA | DdcB AdcB AGFE |
+DEFG ABcd efge | fade fgab c'd'bc' | d'aga faga faea | dd'c'b adbd adgd | faea faga faea | dd'c'b adbd adgd |
+fddd cddd edcd | ddfd edfd gded | fddd cddd edcd | ddfd edfd gded | fdcd Adcd fdcd | afef dfef afef |
+d'aga faea da=ca | Bgdg Bgdg Bgdg | Agdg Agdg Agdg | Afdf Afdf Afdf | Gfdf Gfdf Gfdf | Gece Gece Gece |
+FeAe FeAe FeAe | FdAd FdAd FdAd | EdGd EdGd EdGd | EcGc EcGc EcGc | !fermata!D4 |]
+V:Ol
+!f!D2z2D,2z6 | z2D,C, D,2A,,2F,,2A,,2 | D,,2z2z8 | z4zDCB, A,G,F,E, | D,2z2z8 | z4zD,C,B,, A,,G,,F,,E,, |
+D,,2z2z8 | D,,2z2z8 | D,,2z2z8 | z2D,E, F,2G,2F,2E,2 | D,2z2z8 | z2D,,E,, F,,2G,,2F,,2E,,2 |
+D,,4z8 | z12 | D,,4z8 | z12 | !mf!z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) |
+z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) |
+z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | !f!!fermata!D,,4 |]
+V:Vc
+!f!D2z2D,2z6 | z2D,C, D,2A,,2F,,2A,,2 | D,,2z2z8 | z4zDCB, A,G,F,E, | D,2z2z8 | z4zD,C,B,, A,,G,,F,,E,, |
+D,,2z2z8 | D,,2z2z8 | D,,2z2z8 | z2D,E, F,2G,2F,2E,2 | D,2z2z8 | z2D,,E,, F,,2G,,2F,,2E,,2 |
+D,,4z8 | z12 | D,,4z8 | z12 | !mf!z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) |
+z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) |
+z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | !f!!fermata!D,,4 |]
+V:Vo
+!f!D,2z2D,,2z6 | z2D,,C,, D,,2A,,,2F,,,2A,,,2 | D,,,2z2z8 | z4zD,C,B,, A,,G,,F,,E,, | D,,2z2z8 | z4zD,,C,,B,,, A,,,G,,,F,,,E,,, |
+D,,,2z2z8 | D,,,2z2z8 | D,,,2z2z8 | z2D,,E,, F,,2G,,2F,,2E,,2 | D,,2z2z8 | z2D,,,E,,, F,,,2G,,,2F,,,2E,,,2 |
+D,,,4z8 | z12 | D,,,4z8 | z12 | !mf!z2(D,,2D,,2D,,2D,,2D,,2) | z2(D,,2D,,2D,,2D,,2D,,2) |
+z2(D,,2D,,2D,,2D,,2D,,2) | z2(D,,2D,,2D,,2D,,2D,,2) | z2(D,,2D,,2D,,2D,,2D,,2) | z2(D,,2D,,2D,,2D,,2D,,2) | z2(D,,2D,,2D,,2D,,2D,,2) | z2(D,,2D,,2D,,2D,,2D,,2) |
+z2(D,,2D,,2D,,2D,,2D,,2) | z2(D,,2D,,2D,,2D,,2D,,2) | z2(D,,2D,,2D,,2D,,2D,,2) | z2(D,,2D,,2D,,2D,,2D,,2) | !f!!fermata!D,,,4 |]
+V:Bn
+!f!D2z2D,2z6 | z2D,C, D,2A,,2F,,2A,,2 | D,,2z2z8 | z4zDCB, A,G,F,E, | D,2z2z8 | z4zD,C,B,, A,,G,,F,,E,, |
+D,,2z2z8 | D,,2z2z8 | D,,2z2z8 | z2D,E, F,2G,2F,2E,2 | D,2z2z8 | z2D,,E,, F,,2G,,2F,,2E,,2 |
+D,,4z8 | z12 | D,,4z8 | z12 | !mf!z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) |
+z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) |
+z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | z2(D,2D,2D,2D,2D,2) | !f!!fermata!D,,4 |]

@@ -1,0 +1,116 @@
+{
+  "id": "recorder",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Beak": {
+      "why": "Your lips close around it, so all the breath goes into the thin slot. The slot makes a flat stream of air and aims it at the sharp edge.",
+      "ref": 0,
+      "fact": {
+        "text": "All old recorders have a curved windway. The recorders that the Dolmetsch family made in the 20th century have a wide straight one.",
+        "ref": 0
+      }
+    },
+    "Block": {
+      "why": "It leaves only the narrow windway open for the breath. It sits in warm wet air, so makers often take red cedar, which takes up water, swells little and does not rot.",
+      "ref": 0,
+      "fact": {
+        "text": "In the 1970s the maker Moeck tried a wooden block with a piece of chalk-like ceramics in it. It took up the water, but food and drink on the breath wore it away.",
+        "ref": 5
+      }
+    },
+    "Head joint": {
+      "why": "The breath crosses the window, and the air in the tube answers. It pushes the breath to the other side of the edge again and again, in time with the note.",
+      "ref": 0,
+      "fact": {
+        "text": "The museum recorder that this model follows is 47 cm long. Only 42 cm of it sound: the part from the window to the open end.",
+        "ref": 1
+      }
+    },
+    "Labium": {
+      "why": "The breath hits this edge and goes above it and below it in turn. That shakes the air in the tube. The slope and the sharpness of the edge decide much of the sound.",
+      "ref": 0
+    },
+    "Head ring": {
+      "why": "Makers put rings of ivory or horn around the sockets and the ends of wooden flutes to make them stronger. They are an ornament too.",
+      "ref": 4
+    },
+    "Middle joint": {
+      "why": "Each hole that you open makes the air column shorter, and the note goes up. The tube inside gets narrower toward the foot, which gives a clear sound and more high notes.",
+      "ref": 2,
+      "fact": {
+        "text": "Somebody cut this joint about 14 mm shorter on the old recorder that this model follows, probably to raise its pitch by a half step.",
+        "ref": 1
+      }
+    },
+    "Tenon thread": {
+      "why": "Waxed thread is wound around the tenons, so that they fit tightly into their sockets. Wooden flutes of that time have the same.",
+      "ref": 4
+    },
+    "Thumb hole": {
+      "why": "The thumb opens this hole by a crack. Then the air can no longer swing in its slowest way, and the note jumps to the higher register.",
+      "ref": 0,
+      "fact": {
+        "text": "Around 1800, some old recorders got an ivory plug that made this hole smaller. After that it served only to reach the high notes.",
+        "ref": 0
+      }
+    },
+    "Foot ring": {
+      "why": "It makes the lower socket stronger, like the ring at the head.",
+      "ref": 4
+    },
+    "Foot joint": {
+      "why": "The little finger is short. You turn this joint until its hole lies under the finger.",
+      "ref": 3,
+      "fact": {
+        "text": "The small double holes for the last two fingers are rare on old recorders. Arnold Dolmetsch made them the rule in the 20th century.",
+        "ref": 0
+      }
+    },
+    "Bell ring": {
+      "why": "It makes the open end stronger. When all holes are closed, the lowest note leaves the tube here.",
+      "ref": 4,
+      "fact": {
+        "text": "A player can close this end with the knee to get extra notes. One concerto by Telemann may ask for it.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Recorder (musical instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Recorder_(musical_instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Treble recorder by Johann Schuchart, about 1730",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58952/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Recorder (Baroque)",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "https://caslabs.case.edu/medren/baroque-instruments/recorder-baroque/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The structure of the recorder: learning the names of its parts",
+      "publisher": "Yamaha, Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/recorder/mechanism/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baroque flutes",
+      "publisher": "Oldflutes.com, Rick Wilson",
+      "url": "http://www.oldflutes.com/baroq.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Innovations in recorder design",
+      "publisher": "Recorder Home Page",
+      "url": "https://www.recorderhomepage.net/instruments/innovations-in-recorder-design/",
+      "read": "2026-12-30"
+    }
+  ]
+}

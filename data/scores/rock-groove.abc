@@ -1,0 +1,19 @@
+X:1
+T:Rock groove in E
+C:Written for this page
+M:4/4
+L:1/8
+Q:1/4=116
+V:G name="Electric guitar" clef=bass
+V:B name="Electric bass" clef=bass
+V:D name="Drum kit" clef=perc
+K:Em
+V:G
+!mf![E,,B,,E,]2z[E,,B,,E,] z[E,,B,,E,][G,,D,G,]2 | [A,,E,A,]3[G,,D,G,] [E,,B,,E,]4 | [E,,B,,E,]2z[E,,B,,E,] z[E,,B,,E,][G,,D,G,]2 | [A,,E,A,]2[G,,D,G,]2 [D,A,D]4 |
+[E,,B,,E,]2z[E,,B,,E,] z[E,,B,,E,][G,,D,G,]2 | [A,,E,A,]3[G,,D,G,] [E,,B,,E,]4 | !f![C,G,C]4 [D,A,D]4 | [E,,B,,E,]8 |]
+V:B
+!f!E,,,E,,,E,,,E,,, E,,,E,,,G,,,G,,, | A,,,A,,,A,,,G,,, E,,,E,,,E,,,2 | E,,,E,,,E,,,E,,, E,,,E,,,G,,,G,,, | A,,,A,,,G,,,G,,, D,,D,,D,,2 |
+E,,,E,,,E,,,E,,, E,,,E,,,G,,,G,,, | A,,,A,,,A,,,G,,, E,,,E,,,E,,,2 | C,,C,,C,,C,, D,,D,,D,,D,, | E,,,8 |]
+V:D
+!f![Fa]g[cg][Fg] [Fg]g[cg]g | [Fg]g[cg][Fg] [Fg]g[cg]g | [Fg]g[cg][Fg] [Fg]g[cg]g | [Fg]g[cg]g e/e/d/d/ A/A/c |
+[Fa]g[cg][Fg] [Fg]g[cg]g | [Fg]g[cg][Fg] [Fg]g[cg]g | [Fa]g[cg]g [Fa]g[cg]c/c/ | [Fa]8 |]

@@ -1,0 +1,140 @@
+{
+  "id": "cymbals",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Left plate": {
+      "why": "The two plates have a slightly different tone, so a crash is a mix of two sounds. Each plate is a little hollow and has a dome. The rim shakes the most, and the middle hardly moves.",
+      "ref": 0,
+      "fact": {
+        "text": "A pair can also sound without a crash. When one edge slides over the other, the metal sizzles.",
+        "ref": 3
+      }
+    },
+    "Right plate": {
+      "why": "The stronger hand drops it on the other plate. The lower edges touch first and the upper edges a moment later. That way no air is locked between the plates.",
+      "ref": 1,
+      "fact": {
+        "text": "When a pair does lock air in, the sound turns dull and flat.",
+        "ref": 0
+      }
+    },
+    "Straps": {
+      "why": "The strap goes through the middle, where the plate moves least, so the hand does not stop the sound. In the orchestra the player holds only the strap, not the metal.",
+      "ref": 0,
+      "fact": {
+        "text": "In marching bands the hand goes through the strap, and the palm lies on the bell. So the player can turn and flip the plates in the air.",
+        "ref": 1
+      }
+    },
+    "Knots": {
+      "why": "The strap ends in four tails. They are tied together inside the bell, and so the plate cannot slip off.",
+      "ref": 1,
+      "fact": {
+        "text": "The clash cymbals of China need no strap. Their bells are square, and the hand can hold them well.",
+        "ref": 1
+      }
+    },
+    "Cradle": {
+      "why": "It holds the pair when the player does not play it. The arms fold in, so the stand is quick to take down and small to carry.",
+      "ref": 5,
+      "fact": {
+        "text": "One plate of an orchestra pair weighs about 1.5 to 2.5 kg.",
+        "ref": 0
+      }
+    },
+    "Bell": {
+      "why": "The hole in the middle takes a strap or the post of a stand. The dome around it has a higher tone than the rest of the cymbal, so a stroke here gives a ping.",
+      "ref": 3,
+      "fact": {
+        "text": "The word cymbal goes back to a Greek word for a cup or a bowl.",
+        "ref": 3
+      }
+    },
+    "Bow": {
+      "why": "Hammers make the metal harder in some places than in others. Then a lathe cuts it thinner and leaves fine grooves. Both steps shape the tone.",
+      "ref": 4,
+      "fact": {
+        "text": "In the old way of making a cymbal, the lathe can take away two thirds of its weight, or even more.",
+        "ref": 4
+      }
+    },
+    "Edge": {
+      "why": "The metal gets thinner toward the edge, and thin metal answers faster and with a fuller sound. That is why the stick goes here for a crash, and the mallets for a roll.",
+      "ref": 3,
+      "fact": {
+        "text": "Some players draw the bow of a double bass across the edge. That gives a very high, strange tone, and film music likes it.",
+        "ref": 2
+      }
+    },
+    "Hanging strap": {
+      "why": "A cymbal on a strap can shake as freely as possible, so it gives its full sound. The hanging cymbal has its name from this way to hold it.",
+      "ref": 3,
+      "fact": {
+        "text": "The first hanging cymbals of the orchestra were one plate of a normal pair, hung up by its own strap.",
+        "ref": 2
+      }
+    },
+    "Stand": {
+      "why": "The hook does the work of the hand that once held the strap. The cymbal hangs with its bell up, and the whole edge is free, so one mallet can play on each side.",
+      "ref": 2,
+      "fact": {
+        "text": "Most hanging cymbals of today do not hang any more. They have a larger hole and sit on top of a stand.",
+        "ref": 2
+      }
+    },
+    "Soft mallets": {
+      "why": "In the orchestra this cymbal most often plays a roll that grows. The two soft mallets strike the outer edge in quick turns, one on each side.",
+      "ref": 2,
+      "fact": {
+        "text": "A timpani player can lay a cymbal upside down on the drum, play a roll on it and move the pedal. Then the tone slides up and down.",
+        "ref": 2
+      }
+    },
+    "Stick": {
+      "why": "A stick makes each stroke easy to hear, above all on a heavy cymbal. A thin cymbal answers it faster.",
+      "ref": 3,
+      "fact": {
+        "text": "Russian composers have signs for the two kinds of cymbals. A plus over the note means the hanging one, and a small circle means the pair.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Cymbals",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/cymbals",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clash cymbals",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clash_cymbals",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Suspended cymbal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Suspended_cymbal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cymbal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cymbal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cymbal making",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cymbal_making",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Orchestral cymbal cradle stand",
+      "publisher": "Taylor Music",
+      "url": "https://www.1800usaband.com/products/view/8335",
+      "read": "2026-12-30"
+    }
+  ]
+}

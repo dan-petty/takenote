@@ -1,0 +1,11 @@
+X:1
+T:Prélude à l'après-midi d'un faune, bars 1-4
+C:Claude Debussy
+M:9/8
+L:1/16
+Q:"Très modéré" 3/8=40
+V:Fl name="Flute" clef=treble
+K:C#m
+V:Fl
+!p!(c6- c2-cB(3^A=AG =G3AB^B) | (c6- c2-cB(3^A=AG =G3AB^B) |
+(c2d2g2 e4G2 B6-) | (B2B2c2 ^A4)z2 z4z2 |]

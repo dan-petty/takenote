@@ -1,0 +1,156 @@
+{
+  "id": "dx7",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Bottom case": {
+      "why": "Everything stands on this tray: the board at the left, the power supply at the right, the keys in front. Loosen a few screws and the panel swings up on its hinges. The whole instrument weighs 14.2 kg, so one person can carry it to a concert.",
+      "ref": 0,
+      "fact": {
+        "text": "The case is brown because the maker also sold a brown home computer, and the two were meant to match.",
+        "ref": 5
+      }
+    },
+    "Side panels": {
+      "why": "They close the two ends and hold the tray and the panel in line. Their upper edge falls toward the player, so the hands reach the buttons over the keys.",
+      "ref": 0
+    },
+    "Main board": {
+      "why": "A synthesizer with knobs needs a circuit of its own for each voice. Here 16 voices share one board, because it only calculates. Numbers do not drift, so the board never goes out of tune.",
+      "ref": 1,
+      "fact": {
+        "text": "The first machine of the same kind, three years older, needed 50 chips for its sound. This one needs two.",
+        "ref": 2
+      }
+    },
+    "Operator chip": {
+      "why": "An operator is a sine wave from a table of numbers. The chip can add the output of one operator to the place where the next one reads the table. The second wave then bends, and new bright tones appear.",
+      "ref": 1,
+      "fact": {
+        "text": "It works through all 96 operators more than 49,000 times in a second. That is six operators for each of 16 notes.",
+        "ref": 3
+      }
+    },
+    "Envelope chip": {
+      "why": "A bell starts bright and gets dull while it fades. This happens when the operators that shake die away faster than the ones you hear. The chip sends a new loudness for each operator all the time.",
+      "ref": 1,
+      "fact": {
+        "text": "The chips store loudness as a logarithm. So they only have to add where they would have to multiply, and adding is much faster.",
+        "ref": 4
+      }
+    },
+    "Processors": {
+      "why": "The small one watches the 61 keys, the buttons, the wheels and the pedals. It passes each event on to the big one, which loads the sound and gives orders to the two sound chips.",
+      "ref": 0,
+      "fact": {
+        "text": "The main processor runs at about 1 MHz. That is far too slow to calculate the waves by itself, so the maker built two chips of its own.",
+        "ref": 3
+      }
+    },
+    "Converter": {
+      "why": "The sound chip only puts out numbers. This chip turns each number into a voltage, one after the other, and a filter behind it rounds off the steps. From here on the sound is an ordinary electric signal.",
+      "ref": 0
+    },
+    "Battery": {
+      "why": "The 32 sounds of the player are kept in memory chips that forget without power. A small battery on the board feeds them while the instrument is off.",
+      "ref": 0,
+      "fact": {
+        "text": "The manual has a battery check in its menu. The instrument measures the voltage of its own battery.",
+        "ref": 0
+      }
+    },
+    "Power supply": {
+      "why": "The chips need a low and steady voltage, and the wall socket has a high one that swings. The transformer lowers it, and the small board makes it even and steady. The heavy transformer stands at the right end, far from the sockets for the sound at the left end.",
+      "ref": 0
+    },
+    "Key contacts": {
+      "why": "Each key leaves one contact at the top and meets another one at the bottom. A timer measures the time between the two. A short time means a hard touch, and the sound gets louder and brighter.",
+      "ref": 0
+    },
+    "Pressure strip": {
+      "why": "The strip lies under all keys together. If you lean on a key that is already down, the strip feels it and can add vibrato or make the sound brighter. A piano cannot change a note after the start.",
+      "ref": 0
+    },
+    "Keyboard": {
+      "why": "The keys feel how fast you press. A harder touch can make the hidden operators shake more, so the note gets brighter and not only louder, as on a real electric piano.",
+      "ref": 2,
+      "fact": {
+        "text": "You can hold 16 notes at the same time. The older kind of synthesizer, with oscillators and a filter, usually played one.",
+        "ref": 1
+      }
+    },
+    "Wheels": {
+      "why": "Keys give fixed steps. The first wheel slides between them and jumps back to the middle, and the second one stays where you leave it. A small chip turns the place of each wheel into a number.",
+      "ref": 0
+    },
+    "Switch boards": {
+      "why": "The buttons on the panel are only flat fields of color. When you press one, the thin sheet bends and pushes the small switch below it. So the panel is flat, and there are no gaps around the buttons for dust.",
+      "ref": 0
+    },
+    "Display": {
+      "why": "There is no knob for each setting, so the screen shows one setting after the other, with its name and its value. The two red digits show the number of the sound.",
+      "ref": 0,
+      "fact": {
+        "text": "It was the first synthesizer with a liquid crystal display, and the first one that let players give names to their sounds.",
+        "ref": 2
+      }
+    },
+    "Front panel": {
+      "why": "The white dots show the 32 algorithms, the ways to join the six operators. You hear the operators in the lowest row, and the ones above shake them. The one that lights up is number 5, three pairs.",
+      "ref": 0,
+      "fact": {
+        "text": "Few players learned to program it. Most used the sounds that came with it, and in 1986 its electric piano was on 40 percent of the number one hits in the United States.",
+        "ref": 2
+      }
+    },
+    "Sliders": {
+      "why": "One slider serves all settings of the sound. You first press a button to choose the setting. Then the right slider changes its value. The left slider is the volume.",
+      "ref": 0
+    },
+    "Cartridge": {
+      "why": "The memory inside holds 32 sounds. A cartridge brings 64 more in a moment, and players could buy and swap them.",
+      "ref": 0,
+      "fact": {
+        "text": "Two players flew to Japan to make the 128 sounds that came with it. They had less than four days.",
+        "ref": 2
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Yamaha DX7 and DX9 Service Manual",
+      "publisher": "Yamaha, scan at the Internet Archive",
+      "url": "https://archive.org/details/yamaha_dx7_9_service_manual",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Reverse-engineering the Yamaha DX7 synthesizer's sound chip from die photos",
+      "publisher": "Ken Shirriff's blog",
+      "url": "https://www.righto.com/2021/11/reverse-engineering-yamaha-dx7.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha DX7",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yamaha_DX7",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha DX7 Technical Analysis",
+      "publisher": "ajxs.me",
+      "url": "https://ajxs.me/blog/Yamaha_DX7_Technical_Analysis.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Yamaha DX7 synthesizer's clever exponential circuit, reverse-engineered",
+      "publisher": "Ken Shirriff's blog",
+      "url": "https://www.righto.com/2021/11/reverse-engineering-yamaha-dx7_28.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "FM Tone Generators and the Dawn of Home Music Production",
+      "publisher": "Yamaha",
+      "url": "https://uk.yamaha.com/en/products/contents/music_production/synth_40th/history/chapter02/index.html",
+      "read": "2026-12-30"
+    }
+  ]
+}

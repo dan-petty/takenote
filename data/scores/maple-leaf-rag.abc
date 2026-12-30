@@ -1,0 +1,19 @@
+X:1
+T:Maple Leaf Rag, upbeat and bars 1-16
+C:Scott Joplin
+M:2/4
+L:1/16
+Q:"Tempo di marcia" 1/4=92
+V:R name="Grand piano, right hand" clef=treble
+V:L name="Grand piano, left hand" clef=bass
+K:Ab
+V:R
+z2 | !f!zA[Ee]A c[Ee]2G | [Ee]GB[Ee]- [Ee]4 | zA[Ee]A c[Ee]2G | [Ee]GB[Ee]- [Ee]2z[Ee] |
+zA_c[_F_f] z[Ee]z[Ee] | zA_c[_F_f] z[Ee]z2 | !p!z(A,,_C,A,) z(A,_CA) | z(A_ca) z(a_c'a') |
+!mf!!<(![aa']2[aa']2 [aa']2[aa'][aa']- | [aa']!<)!e'f'c' e'[af']2[_fa]- | [_fa]b[_f_c']a b[e=c']2a | [ec']a[eb]2 [ea]2z[Aa]- |
+[Aa]2[Aa]2 [Aa]2[Aa][Aa]- | [Aa]e[Af]c e[Af]2[_FA]- | [_FA]B[_F_c]A B[E=c]2A | [Ec]A[EB]2 [EA]2z2 |]
+V:L
+!mf![E,,E,]2 | [A,,A,]2[E,A,C]2 [E,A,C]2[=A,,=A,]2 | [B,,B,]2[E,G,D]2 [E,G,D]2[E,,E,]2 | [A,,A,]2[E,A,C]2 [E,A,C]2[=A,,=A,]2 | [B,,B,]2[E,G,D]2 [E,G,D]2[E,,E,]2 |
+[_F,,_F,]4 [E,,E,]2[E,,E,]2 | [_F,,_F,]4 [E,,E,]2z2 | !p!A,,,2z2 A,,2z2 | A,2z2 A2z2 |
+!mf![=DFA=B]2[DFAB]2 [DFAB]2[DFAB]2 | [EAc]2[EAc]2 [EAc]2[EAc]2 | [_FA_c]2[FAc]2 [EA=c]2[EAc]2 | [EAc]2[EGd]2 [Ac]2z2 |
+[=D,F,A,=B,]2[D,F,A,B,]2 [D,F,A,B,]2[D,F,A,B,]2 | [E,A,C]2[E,A,C]2 [E,A,C]2[E,A,C]2 | [_F,A,_C]2[F,A,C]2 [E,A,=C]2[E,A,C]2 | [E,A,C]2[E,G,D]2 [A,C]2z2 |]

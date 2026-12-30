@@ -1,0 +1,124 @@
+{
+  "id": "tam-tam",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Center": {
+      "why": "It has no knob, as a gong with a clear note has, so the sound is a mix of very many tones. The player strikes about a hand away from the middle, where the disc is loudest and lowest.",
+      "ref": 0,
+      "fact": {
+        "text": "The tam-tam came into the orchestra in 1791. Gossec used it in his funeral march for Mirabeau.",
+        "ref": 0
+      }
+    },
+    "Bright ring": {
+      "why": "The maker polishes the dark skin away here, and the bronze shines. The wide, flat plate bends in many ways at the same time, and all of them together make a crash and not a note.",
+      "ref": 1,
+      "fact": {
+        "text": "In The Rite of Spring by Stravinsky, the player scrapes the front of the disc with the steel beater of a triangle.",
+        "ref": 1
+      }
+    },
+    "Dark ring": {
+      "why": "It keeps the black copper oxide that forms while the disc is made. The middle and the outside stay dark, and the ring between them is polished. So this kind of gong is also called a bullseye gong.",
+      "ref": 1,
+      "fact": {
+        "text": "In old China such gongs cleared the road for officials. Sometimes the number of strokes told their rank, so two officials knew before they met who had to bow.",
+        "ref": 1
+      }
+    },
+    "Turned rim": {
+      "why": "The disc shakes most in the middle and least at the rim. So the two holes for the cords are here, where they take the least from the sound.",
+      "ref": 0,
+      "fact": {
+        "text": "For the water gong, a player strikes a small tam-tam and dips it into water. The tone slides down by about a fifth.",
+        "ref": 0
+      }
+    },
+    "Cords": {
+      "why": "They hold the disc only at its quiet rim, so the metal can sound for a long time. One stroke can ring for several minutes.",
+      "ref": 0,
+      "fact": {
+        "text": "A very large tam-tam is hard to stop. After a very loud stroke it can take two players to hold it still.",
+        "ref": 0
+      }
+    },
+    "Hooks": {
+      "why": "The disc hangs upright from a cord through holes near its upper edge, and the hooks carry the cord. So nothing else touches the disc.",
+      "ref": 1
+    },
+    "Frame": {
+      "why": "This is a round stand for discs of 36 to 40 inches, that is 91 to 102 cm. The ring is wider than the disc, so the disc hangs free inside it.",
+      "ref": 4,
+      "fact": {
+        "text": "The giant gong at the start of the old Rank films was a prop of plaster or papier-mâché. The sound came from a much smaller tam-tam that James Blades played.",
+        "ref": 2
+      }
+    },
+    "Legs": {
+      "why": "They carry the ring, the disc and the push of each stroke. A tam-tam can weigh from half a kilogram up to 50 kg, so the feet of a large one stand wide apart.",
+      "ref": 0
+    },
+    "Wheels": {
+      "why": "A large tam-tam is hard to carry. Its stand is made of metal and usually has wheels, so the player can roll it to its place.",
+      "ref": 0
+    },
+    "Beater head": {
+      "why": "A large gong needs a large, soft beater, and a small gong a smaller and harder one. The smallest hanging gongs need only a stick of bamboo.",
+      "ref": 1,
+      "fact": {
+        "text": "In Mikrophonie I by Stockhausen, two players work on one tam-tam with many objects, and two others move microphones over it.",
+        "ref": 3
+      }
+    },
+    "Core": {
+      "why": "Felt and fleece cover it, so the head is firm inside and soft outside. With its cover this head is 12 cm wide. Beaters for smaller gongs have about 9 cm.",
+      "ref": 5
+    },
+    "Handle": {
+      "why": "It is 33 cm long and about 2 cm thick, shorter and thicker than a drumstick, so one hand can guide the large head.",
+      "ref": 5,
+      "fact": {
+        "text": "Players sometimes touch the disc very softly before a loud stroke. Then the metal is already awake, and the big sound comes sooner.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Tam-tam",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/tam-tam",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gong",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gong",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gongman",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gongman",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mikrophonie (Stockhausen)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mikrophonie_(Stockhausen)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gong stand for 36 to 40 inches, round",
+      "publisher": "Thomann",
+      "url": "https://www.thomannmusic.com/paiste_gong_stand_36_40_round.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "M7 gong beater, with its sizes",
+      "publisher": "Thomann",
+      "url": "https://www.thomannmusic.com/paiste_m7_gong_beater.htm",
+      "read": "2026-12-30"
+    }
+  ]
+}

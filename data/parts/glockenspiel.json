@@ -1,0 +1,114 @@
+{
+  "id": "glockenspiel",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Front bars": {
+      "why": "All bars are equally wide and equally thick. Only the length changes, and a short bar sounds higher.",
+      "ref": 0,
+      "fact": {
+        "text": "The name means bell play. The first ones really were sets of small bells. Steel bars began to replace them at the end of the 17th century.",
+        "ref": 0
+      }
+    },
+    "Back bars": {
+      "why": "The bars lie in two rows, as the keys of a piano do. The back row makes the scale complete.",
+      "ref": 0,
+      "fact": {
+        "text": "These bars have no arch below. The second tone of a plain bar is 2.76 times as high as the first, so the two do not fit. The bars of a marimba are cut to make them fit.",
+        "ref": 4
+      }
+    },
+    "Screws": {
+      "why": "Each bar has a round hole near one end, and a pin or a screw goes through it. The hole lies where the bar hardly moves, so the note can ring.",
+      "ref": 0
+    },
+    "Guide pins": {
+      "why": "The other end has no hole and just lies on felt. The bars must not touch each other, or they could not swing freely.",
+      "ref": 0
+    },
+    "Felt strips": {
+      "why": "The bars touch them only at the two places that hardly move. So the steel lies softly and still rings.",
+      "ref": 0,
+      "fact": {
+        "text": "Glockenspiels on a stand usually hang their bars on a cord and have a pedal with a damper. This kind has none, so the player stops a note with the hand.",
+        "ref": 0
+      }
+    },
+    "Rails": {
+      "why": "They run below the two still places of the bars. These come closer together toward the high notes, because the bars get shorter.",
+      "ref": 0
+    },
+    "Case": {
+      "why": "The flat box is the sound box too, so this instrument needs no tubes.",
+      "ref": 0,
+      "fact": {
+        "text": "From 1918 to 1932 the maker Deagan sold bells with a resonator, under the name Parsifal. The best models of two large makers still follow that design.",
+        "ref": 1
+      }
+    },
+    "Lid": {
+      "why": "The case is made of wood and covered with vinyl. The lid closes it, so that the player can carry it safely.",
+      "ref": 3,
+      "fact": {
+        "text": "In marching bands there is another way to carry the bars. They hang in a frame in the shape of a lyre, and the player holds it upright.",
+        "ref": 1
+      }
+    },
+    "Hinges": {
+      "why": "Hinges of steel join the lid to the case. They must be sturdy, because the case is heavy.",
+      "ref": 3
+    },
+    "Latches": {
+      "why": "They hold the lid while somebody carries the case. There are 32 bars of steel inside.",
+      "ref": 3
+    },
+    "Handle": {
+      "why": "The player carries the instrument like a suitcase. This kind of case has two handles, one on the case and one on the lid.",
+      "ref": 3,
+      "fact": {
+        "text": "This size weighs 15.7 kg together with its case.",
+        "ref": 2
+      }
+    },
+    "Mallets": {
+      "why": "Only a hard head wakes up the metal well. Metal heads sound more brilliant than plastic ones, and very soft rubber hardly makes the bar speak.",
+      "ref": 1,
+      "fact": {
+        "text": "The heads are tiny. A head of brass is only 14 to 18 mm wide, about as big as a hazelnut.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Glockenspiel, Vienna Academy",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/glockenspiel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glockenspiel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glockenspiel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YG-1210, specifications",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/percussion/products/glockenspiel/yg-1210/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musser Orchestra Bells M645",
+      "publisher": "Drummers World",
+      "url": "https://drummersworld.com/store/products/musser-orchestra-bells-m645/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3.3 Marimbas and xylophones",
+      "publisher": "Euphonics (Jim Woodhouse, Cambridge)",
+      "url": "https://euphonics.org/3-3-marimbas-and-xylophones/",
+      "read": "2026-12-30"
+    }
+  ]
+}

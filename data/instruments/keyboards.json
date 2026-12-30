@@ -1,0 +1,3745 @@
+{
+  "group": "keyboards",
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "pipe-organ",
+      "name": "Pipe organ",
+      "also": {
+        "de": "Orgel",
+        "fr": "orgue",
+        "it": "organo",
+        "other": [
+          "church organ"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": -250,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The king of instruments. Wind blows through hundreds or thousands of pipes, and one player with two hands and two feet can fill a cathedral. The idea is more than 2,000 years old.",
+      "how": "A blower or bellows fills a box with air under light pressure. A key opens a valve under a pipe, and the pipe sounds as long as you hold the key. Most pipes work like a recorder: air hits a sharp edge and the column of air in the pipe vibrates. Reed pipes have a metal tongue that buzzes, like a clarinet. Each pipe gives only one note. The player pulls knobs, the stops, to choose which rows of pipes join in.",
+      "range": {
+        "low": "C0",
+        "high": "C9",
+        "note": "The keys go from C2 to C7. Stops with long pipes usually sound up to two octaves lower, and stops with short pipes two octaves higher. Small organs have less.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height of the organ in Haarlem",
+          "value": 30,
+          "unit": "m",
+          "ref": 1
+        },
+        {
+          "name": "Longest pipes in Haarlem",
+          "value": 11,
+          "unit": "m",
+          "ref": 1
+        },
+        {
+          "name": "Pipe for the lowest key at normal pitch",
+          "value": 2.4,
+          "unit": "m",
+          "ref": 0
+        },
+        {
+          "name": "Height of a small house organ",
+          "value": 129.5,
+          "unit": "cm",
+          "ref": 2
+        },
+        {
+          "name": "Width of a small house organ",
+          "value": 112.5,
+          "unit": "cm",
+          "ref": 2
+        }
+      ],
+      "materials": [
+        "tin",
+        "lead",
+        "oak",
+        "pine",
+        "leather",
+        "ivory",
+        "ebony"
+      ],
+      "quirks": [
+        {
+          "text": "The organ in the Boardwalk Hall in Atlantic City has 33,112 pipes by the official count, 7 keyboards and 1,235 stop tabs.",
+          "ref": 3
+        },
+        {
+          "text": "The longest pipe of that organ is 64 feet long and weighs 3,350 pounds. It has a bend like an L, to fit into its room. The smallest pipe is thinner than a pencil.",
+          "ref": 4
+        },
+        {
+          "text": "The keys of the organ of 1361 in Halberstadt were more than 6 cm wide. Players hit them with the fist, and ten men worked 20 bellows.",
+          "ref": 0
+        },
+        {
+          "text": "By the 17th century the organ was the most complex thing people had ever built. It kept this title until the telephone exchange.",
+          "ref": 0
+        }
+      ],
+      "hear": [
+        {
+          "work": "Symphony No. 3, the Organ Symphony",
+          "by": "Camille Saint-Saëns",
+          "year": 1886,
+          "what": "Wait for the last movement. The full organ comes in with one giant chord.",
+          "ref": 5
+        },
+        {
+          "work": "Six organ sonatas, op. 65",
+          "by": "Felix Mendelssohn",
+          "year": 1845,
+          "what": "The organ alone. Listen for the change of color when the player moves to another keyboard.",
+          "ref": 0
+        }
+      ],
+      "links": {
+        "earlier": [
+          "panpipes"
+        ],
+        "relatives": [
+          "portative-organ",
+          "regal",
+          "harmonium",
+          "hammond-organ"
+        ]
+      },
+      "scene": [
+        "church",
+        "orchestra",
+        "solo",
+        "early"
+      ],
+      "look": "A wall of pipes in a wooden case, like the front of a tall building. The great organ in Haarlem is nearly 30 m high. In the middle stands a tall tower of shiny silver-gray pipes, arranged by length in a curve or a V. Lower towers follow on both sides, and the outer ones hold the longest pipes, up to 11 m. Flat fields of small pipes fill the space between them. Each round pipe has a cone-shaped foot and a mouth with a flat lip a little above it. The case is dark wood with gilded carving, columns and statues. Below in the center is the console: two to five short keyboards like steps, rows of round knobs at both sides, a wooden bench and a row of long wooden pedals at the floor. A second small case often hangs behind the player on the rail of the gallery.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "portative-organ",
+      "name": "Portative organ",
+      "also": {
+        "it": "organetto",
+        "other": [
+          "portative",
+          "portativ"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": "421.222.11",
+      "from": 1150,
+      "about": true,
+      "to": 1600,
+      "back": 1958,
+      "what": "A tiny pipe organ that you carry on a strap or hold on your knee. One hand plays the keys and the other works the bellows. You see it in the arms of angels in many old paintings.",
+      "how": "A small bellows at the back pushes air into a flat box, the windchest. Each key or button opens the way to one pipe, and the pipe speaks like a recorder. There is no air tank. So the sound stops when the bellows stops, and the player shapes each phrase with the left hand, as a singer does with the breath.",
+      "range": {
+        "low": "B3",
+        "high": "C6",
+        "note": "A modern copy with 26 pipes after a painting by Memling. Two octaves are usual.",
+        "ref": 7
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 83,
+          "unit": "cm",
+          "ref": 7
+        },
+        {
+          "name": "Width",
+          "value": 38,
+          "unit": "cm",
+          "ref": 7
+        },
+        {
+          "name": "Depth",
+          "value": 24,
+          "unit": "cm",
+          "ref": 7
+        },
+        {
+          "name": "Weight",
+          "value": 9.6,
+          "unit": "kg",
+          "ref": 7
+        }
+      ],
+      "materials": [
+        "cypress",
+        "cherry",
+        "pearwood",
+        "tin",
+        "lead",
+        "copper",
+        "leather"
+      ],
+      "quirks": [
+        {
+          "text": "A builder in Italy makes portatives from old paintings. One of his models follows a picture by Hans Memling, and another a picture by Jan van Eyck.",
+          "ref": 7
+        },
+        {
+          "text": "A small organ from the ruins of Pompeii, found in 1876, is already the same idea. Its longest pipe is only 25 cm.",
+          "ref": 8
+        },
+        {
+          "text": "Early ones had push buttons in place of keys. A spring made of horn pushed each button back.",
+          "ref": 8
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Power of the True Love Knot",
+          "by": "Shirley Collins",
+          "year": 1967,
+          "what": "English folk songs. Her sister Dolly plays a small flute organ, a copy of a portative of the 17th century.",
+          "ref": 9
+        }
+      ],
+      "links": {
+        "earlier": [
+          "panpipes",
+          "pipe-organ"
+        ],
+        "relatives": [
+          "regal",
+          "recorder"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "folk"
+      ],
+      "look": "About as high as a guitar and as wide as a laptop: 83 cm high, 38 cm wide, 24 cm deep. At the bottom is a flat wooden box of cypress or cherry. From it rise one or two rows of thin round metal pipes, about 26 in all, tall at one end and short at the other, so that the top forms a slope. Each pipe has a small mouth with a flat lip near its foot. A post at each end holds a slanted wooden bar that crosses the pipes and keeps them straight. The keys are short round wooden buttons or small levers in one or two rows on the narrow front of the box. A wedge-shaped leather bellows with folds sits on the back and opens like a book. The metal is dull silver or copper, the wood is light brown. A strap goes over the shoulder.",
+      "refs": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "regal",
+      "name": "Regal",
+      "also": {
+        "fr": "régale",
+        "it": "regale",
+        "other": [
+          "ninfale",
+          "Bible regal"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": "412.122",
+      "from": 1511,
+      "about": true,
+      "to": 1750,
+      "back": null,
+      "what": "A small table organ with buzzing metal reeds in place of real pipes. It is loud, nasal and rude, and opera composers of the 1600s used it for the world of the dead.",
+      "how": "Bellows push air past thin brass tongues. Each tongue beats against a small metal tube many times a second and makes a buzz, a little like the reed of a clarinet. A wire presses on the tongue and sets how much of it can move, and that sets the pitch. In a big organ a long pipe makes such a buzz round. Here the tube is only a few centimeters long, so the sound stays raw.",
+      "range": {
+        "low": "C2",
+        "high": "C6",
+        "note": "A German regal of 1629. The lowest key looks like an E but sounds C.",
+        "ref": 13
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length",
+          "value": 116.5,
+          "unit": "cm",
+          "ref": 13
+        },
+        {
+          "name": "Height of a folding Bible regal",
+          "value": 43.3,
+          "unit": "cm",
+          "ref": 14
+        },
+        {
+          "name": "Width, after an old picture",
+          "value": 91,
+          "unit": "cm",
+          "ref": 15
+        }
+      ],
+      "materials": [
+        "wood",
+        "brass",
+        "copper",
+        "leather"
+      ],
+      "quirks": [
+        {
+          "text": "The Bible regal folds up until it looks like a big church Bible. Then you can carry it under your arm to the next church or party.",
+          "ref": 14
+        },
+        {
+          "text": "The English court still had an official tuner of the regals when George III was king. One of them, Bernard Gates, died in 1773.",
+          "ref": 15
+        },
+        {
+          "text": "Henry VIII owned a crowd of them. The list made after his death has 13 pairs of single regals and 5 pairs of double ones, and a pair meant one instrument.",
+          "ref": 16
+        },
+        {
+          "text": "The writer Praetorius noted that organ reeds go flat in summer and sharp in winter, while the other pipes do the opposite.",
+          "ref": 16
+        }
+      ],
+      "hear": [
+        {
+          "work": "L'Orfeo, the scenes in the underworld",
+          "by": "Claudio Monteverdi",
+          "year": 1607,
+          "what": "The regal and the trombones play for the gods of the dead. Listen for a growl like a big angry bee under the bass voices.",
+          "ref": 17
+        }
+      ],
+      "links": {
+        "earlier": [
+          "portative-organ",
+          "pipe-organ"
+        ],
+        "relatives": [
+          "harmonium",
+          "portative-organ"
+        ]
+      },
+      "scene": [
+        "early",
+        "opera",
+        "church"
+      ],
+      "look": "A low, flat wooden box that lies on a table. In front is a short keyboard with about 45 keys. Directly behind the keys stands a low row of tiny brass or copper tubes, only a few centimeters high, often hidden by a carved strip. Behind the box lie two large flat bellows side by side, like two thick books, each a wooden board with leather folds and a lead weight or a handle on top. Together the box and the bellows are about 116 cm long and 90 cm wide, but only as high as a hand when the bellows are down. The wood is dark oak, the leather is cream or red. One person plays, and a second person stands behind and lifts the bellows in turn.",
+      "refs": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "clavichord",
+      "name": "Clavichord",
+      "also": {
+        "de": "Clavichord",
+        "fr": "clavicorde",
+        "it": "clavicordo",
+        "other": [
+          "manicordo",
+          "monacordo"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": 1404,
+      "about": true,
+      "to": 1850,
+      "back": 1897,
+      "what": "A small, very quiet keyboard for the home. For more than 400 years people practiced, composed and learned on it, and C. P. E. Bach liked it best of all keyboards.",
+      "how": "At the far end of each key stands a small brass blade, the tangent. It strikes a pair of strings and stays there as long as you hold the key. So the tangent starts the sound and also marks the end of the vibrating string, like a finger on a guitar neck. Press harder and the note gets louder. Rock the key and the pitch wavers. Strips of cloth stop the string when the key goes up.",
+      "range": {
+        "low": "F1",
+        "high": "A6",
+        "note": "A large German clavichord of 1751 with 65 keys. Small early ones had about four octaves.",
+        "ref": 18
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 179,
+          "unit": "cm",
+          "ref": 18
+        },
+        {
+          "name": "Depth, front to back",
+          "value": 58.1,
+          "unit": "cm",
+          "ref": 18
+        },
+        {
+          "name": "Height of the case without legs",
+          "value": 18.6,
+          "unit": "cm",
+          "ref": 18
+        },
+        {
+          "name": "Height with stand, lid closed",
+          "value": 77.4,
+          "unit": "cm",
+          "ref": 18
+        },
+        {
+          "name": "Weight",
+          "value": 59,
+          "unit": "kg",
+          "ref": 18
+        }
+      ],
+      "materials": [
+        "pine",
+        "spruce",
+        "brass",
+        "rosewood",
+        "pearwood",
+        "ivory"
+      ],
+      "quirks": [
+        {
+          "text": "It is the only keyboard with strings where you can make a vibrato after the note has started. You rock the key, and the string goes a little tighter. The Germans call it Bebung.",
+          "ref": 19
+        },
+        {
+          "text": "On older clavichords one pair of strings served two or three keys. Neighbor notes such as C and C sharp shared a string, so you could not play them together.",
+          "ref": 19
+        },
+        {
+          "text": "Mozart took one on his tours. His father bought it from the maker Stein in Augsburg and called it a pretty little keyboard for practice on the road.",
+          "ref": 19
+        },
+        {
+          "text": "Barthold Fritz is said to have built more than 500 clavichords. Some went as far as Archangel in northern Russia. He also built musical clocks and mechanical looms.",
+          "ref": 18
+        }
+      ],
+      "hear": [
+        {
+          "work": "For No One",
+          "by": "The Beatles",
+          "year": 1966,
+          "what": "Paul McCartney plays the clavichord. It is the dry, plucky keyboard under the voice.",
+          "ref": 19
+        },
+        {
+          "work": "Book of Ways",
+          "by": "Keith Jarrett",
+          "year": 1986,
+          "what": "A whole album of improvised clavichord. Listen for the quick vibrato that no other old keyboard has.",
+          "ref": 19
+        }
+      ],
+      "links": {
+        "earlier": [
+          "psaltery"
+        ],
+        "relatives": [
+          "virginal",
+          "harpsichord",
+          "clavinet"
+        ]
+      },
+      "scene": [
+        "early",
+        "solo"
+      ],
+      "look": "A long, shallow, flat box, about three times as long as it is deep and only as high as a hand. It lies on a stand with four or more slim legs. The keyboard sits in the long front side, left of the middle, and it is part of the box, not a shelf that sticks out. Behind the keys thin brass strings run left to right, a little at a slant, in close pairs. A strip of cloth is woven through them at the left end. At the right lies the spruce soundboard with a round rose, a low curved wooden bridge and rows of tuning pins at the right edge. The lid has hinges at the back and folds up. The case is plain pine or painted, for example dark green or red. The inside of the lid can carry a painted landscape. Often the long keys are dark wood and the short keys are light.",
+      "refs": [
+        6,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "virginal",
+      "name": "Virginal",
+      "also": {
+        "it": "virginale",
+        "other": [
+          "virginals"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": 1460,
+      "about": true,
+      "to": 1700,
+      "back": null,
+      "what": "The small, box-shaped sister of the harpsichord, with one string for each key. It was the home keyboard of the time of Elizabeth I, and people put it on a table to play.",
+      "how": "Each key lifts a thin slip of wood, the jack. A small quill in the jack plucks the string as it goes up. On the way down the quill swings aside and a piece of cloth stops the string. The strings run from left to right, almost parallel to the keyboard. In the Flemish type called muselar the quill plucks nearer to the middle of the string, so the tone is round and dark like a flute.",
+      "range": {
+        "low": "C2",
+        "high": "F6",
+        "note": "Venice, 1593. The lowest key looks like an E but sounds C. Many others stop at C6.",
+        "ref": 21
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 145.7,
+          "unit": "cm",
+          "ref": 21
+        },
+        {
+          "name": "Height of the case",
+          "value": 18.1,
+          "unit": "cm",
+          "ref": 21
+        },
+        {
+          "name": "Width of the keyboard",
+          "value": 70.7,
+          "unit": "cm",
+          "ref": 21
+        },
+        {
+          "name": "Length of a rectangular northern one",
+          "value": 152.3,
+          "unit": "cm",
+          "ref": 22
+        },
+        {
+          "name": "Depth of a rectangular northern one",
+          "value": 43,
+          "unit": "cm",
+          "ref": 22
+        }
+      ],
+      "materials": [
+        "cypress",
+        "poplar",
+        "spruce",
+        "pearwood",
+        "bone",
+        "bird quill",
+        "brass"
+      ],
+      "quirks": [
+        {
+          "text": "A writer of 1739 said that muselars grunt in the bass like young pigs. Their left-hand jacks stand in the middle of the soundboard, so every click gets louder.",
+          "ref": 23
+        },
+        {
+          "text": "Annibale Rossi made a virginal in Milan in 1577 that carries 1,928 stones and pearls today, 857 of them turquoises. Many were probably added in the 19th century.",
+          "ref": 24
+        },
+        {
+          "text": "The Ruckers family sold a model called Mother and Child. A small virginal sat in the big one like a drawer. You could pull it out, put it on top and play both from one keyboard.",
+          "ref": 23
+        },
+        {
+          "text": "Flemish painters turned the soundboards into gardens, with birds, flowers and moths. Some even added cooked prawns.",
+          "ref": 23
+        }
+      ],
+      "hear": [
+        {
+          "work": "My Ladye Nevells Booke",
+          "by": "William Byrd",
+          "year": 1591,
+          "what": "A handwritten book with 42 of his pieces: dances, songs and even a battle with trumpets and drums.",
+          "ref": 25
+        },
+        {
+          "work": "Fitzwilliam Virginal Book",
+          "by": "Byrd, Bull, Farnaby and others",
+          "year": 1625,
+          "what": "The biggest collection of the time, 297 pieces, copied between about 1610 and 1625.",
+          "ref": 152
+        }
+      ],
+      "links": {
+        "earlier": [
+          "psaltery"
+        ],
+        "relatives": [
+          "harpsichord",
+          "clavichord"
+        ]
+      },
+      "scene": [
+        "early",
+        "solo"
+      ],
+      "look": "The Flemish type is a flat rectangular box, about 150 to 170 cm long, 45 to 50 cm deep and 20 to 25 cm high, on an open wooden stand. The keyboard has about 45 keys and sits in an opening in the long front side, left or right of the middle. The outside is painted to look like marble. The inside of the lid and the front carry printed paper with black patterns and a Latin motto in big capital letters. The soundboard is pale with small painted flowers, blue borders and a gilded rose. Strings run left to right. A straight wooden rail, the jackrail, crosses them at a slant from front left to back right over a row of thin wooden jacks. The Italian type is a thin six-sided box of plain cypress, with a keyboard that sticks out of the long side.",
+      "refs": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        152
+      ]
+    },
+    {
+      "id": "harpsichord",
+      "name": "Harpsichord",
+      "also": {
+        "de": "Cembalo",
+        "fr": "clavecin",
+        "it": "clavicembalo",
+        "other": [
+          "cembalo"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": 1397,
+      "about": true,
+      "to": 1800,
+      "back": 1900,
+      "what": "The big plucked keyboard of the Baroque. It played solos, and it held almost every orchestra and opera together with its chords.",
+      "how": "A key lifts a thin slip of wood, the jack. A small pick in it, made of quill or plastic, plucks the string. When the key goes up, the pick swings past the string and a piece of felt stops the sound. A harder touch does not make the note louder. To change the volume or the color, the player pulls stops that add more sets of strings, some an octave higher, or moves to the second keyboard.",
+      "range": {
+        "low": "F1",
+        "high": "F6",
+        "note": "Five octaves, as on the French instrument of 1769 that many makers copy. Early ones are smaller.",
+        "ref": 29
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 238,
+          "unit": "cm",
+          "ref": 29
+        },
+        {
+          "name": "Width",
+          "value": 98,
+          "unit": "cm",
+          "ref": 29
+        },
+        {
+          "name": "Height of the case without stand",
+          "value": 29,
+          "unit": "cm",
+          "ref": 29
+        },
+        {
+          "name": "Height with stand, English model",
+          "value": 93.5,
+          "unit": "cm",
+          "ref": 30
+        },
+        {
+          "name": "Weight",
+          "value": 75,
+          "unit": "kg",
+          "ref": 29
+        }
+      ],
+      "materials": [
+        "lime wood",
+        "spruce",
+        "beech",
+        "ebony",
+        "bone",
+        "brass",
+        "steel",
+        "bird quill"
+      ],
+      "quirks": [
+        {
+          "text": "Makers fought back against the piano. A London harpsichord by Shudi and Broadwood has a second cover inside, with oak slats that open and close like a window blind, to swell the sound.",
+          "ref": 30
+        },
+        {
+          "text": "When the piano had won, nobody wanted the old harpsichords. The Conservatory in Paris burned some of them as firewood.",
+          "ref": 31
+        },
+        {
+          "text": "Pascal Taskin made a harpsichord in 1786 that is only 1.8 m long, with very narrow keys. It was probably for a child or for an adult with tiny hands.",
+          "ref": 32
+        },
+        {
+          "text": "An Antwerp harpsichord in London was long said to be Handel's own. It is one of several with that claim, and experts now doubt it.",
+          "ref": 33
+        }
+      ],
+      "hear": [
+        {
+          "work": "Brandenburg Concerto No. 5, first movement",
+          "by": "Johann Sebastian Bach",
+          "year": 1721,
+          "what": "Near the end the other players stop, and the harpsichord runs on alone in a long wild solo.",
+          "ref": 34
+        },
+        {
+          "work": "Goldberg Variations",
+          "by": "Johann Sebastian Bach",
+          "year": 1741,
+          "what": "One calm song and thirty changes of it.",
+          "ref": 35
+        },
+        {
+          "work": "Concert champêtre",
+          "by": "Francis Poulenc",
+          "year": 1928,
+          "what": "A witty concerto from the time when the harpsichord came back.",
+          "ref": 36
+        }
+      ],
+      "links": {
+        "earlier": [
+          "psaltery"
+        ],
+        "relatives": [
+          "virginal",
+          "clavichord",
+          "fortepiano"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "early",
+        "opera",
+        "solo"
+      ],
+      "look": "It looks like a slim, light grand piano. Seen from above it is a long narrow wing: straight on the left, with a bent side on the right that sweeps to a thin tail. It is about two and a half times as long as it is wide. The case is only about 30 cm high and rests on a separate stand with turned or curved legs. The French type has two keyboards like two steps, with black long keys and white short keys. The strings are thin and run away from the player, in two or three layers. Behind the keyboards stand the tuning pins, then a gap with rows of thin wooden jacks under a removable bar. The spruce soundboard is painted with flowers and has a gilded metal rose. The case is lacquered in black, green, blue or red with gold bands. The lid opens to the right on a stick and can carry a big painting inside.",
+      "refs": [
+        6,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "id": "fortepiano",
+      "name": "Fortepiano",
+      "also": {},
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": 1700,
+      "about": true,
+      "to": 1840,
+      "back": 1950,
+      "what": "The early piano, from its invention in Florence to the time of Beethoven. It is light, made of wood, and has a clear, quick voice. Haydn and Mozart wrote for this sound.",
+      "how": "A key throws a small hammer with a leather skin against two or three thin strings and falls back at once, so the strings are free to ring. A harder touch gives a louder note. A harpsichord could not do that, so Italians called the new instrument soft and loud, piano e forte. The tone dies away faster than on a modern piano. On many, knee levers under the keyboard lift the dampers or slide a strip of cloth between hammers and strings.",
+      "range": {
+        "low": "F1",
+        "high": "G6",
+        "note": "A Viennese piano of about 1795. The first ones had about four octaves. By the time of late Beethoven there were six and a half.",
+        "ref": 38
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 219,
+          "unit": "cm",
+          "ref": 38
+        },
+        {
+          "name": "Width",
+          "value": 102,
+          "unit": "cm",
+          "ref": 38
+        },
+        {
+          "name": "Height of the case without legs",
+          "value": 27,
+          "unit": "cm",
+          "ref": 39
+        },
+        {
+          "name": "Weight",
+          "value": 98,
+          "unit": "kg",
+          "ref": 38
+        }
+      ],
+      "materials": [
+        "walnut",
+        "spruce",
+        "ebony",
+        "bone",
+        "leather",
+        "iron",
+        "brass"
+      ],
+      "quirks": [
+        {
+          "text": "Mozart's own piano weighs only 85 kg. A modern concert grand weighs more than five times as much.",
+          "ref": 40
+        },
+        {
+          "text": "On a Viennese piano you need only about a quarter of the force of a modern piano to press a key.",
+          "ref": 41
+        },
+        {
+          "text": "J. S. Bach did not like the first pianos he tried, around 1736. In 1747 he played newer ones at the palace of the Prussian king in Potsdam and approved.",
+          "ref": 41
+        },
+        {
+          "text": "The opera star Farinelli was one of the first private owners of a piano. The Queen of Spain left it to him when she died.",
+          "ref": 41
+        }
+      ],
+      "hear": [
+        {
+          "work": "Sonate da cimbalo di piano",
+          "by": "Lodovico Giustini",
+          "year": 1732,
+          "what": "The first music written just for this instrument. It came out more than 30 years after the first piano.",
+          "ref": 41
+        },
+        {
+          "work": "Fantasia in C minor, K. 475",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1785,
+          "what": "Dark and full of sudden changes between loud and soft. Try a recording on a piano like his own.",
+          "ref": 42
+        }
+      ],
+      "links": {
+        "earlier": [
+          "harpsichord",
+          "clavichord"
+        ],
+        "relatives": [
+          "square-piano",
+          "grand-piano"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "orchestra",
+        "solo"
+      ],
+      "look": "Like a harpsichord from the outside: a slim wing, about 220 cm long and 100 cm wide, with a case only 27 cm high on four or five thin square legs that taper. The side is flat walnut or cherry with a satin shine, often in framed panels, with a small brass plate or paper label over the keys. There is one keyboard with 61 to 63 keys. On the Viennese type the long keys are black ebony and the short ones white bone. The strings are thin, two for each note, and run straight away from the player. There is no iron frame, only wood. The hammers are tiny, with brown leather. Under the keyboard are two flat wooden knee levers and no pedals.",
+      "refs": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "square-piano",
+      "name": "Square piano",
+      "also": {},
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": 1760,
+      "about": true,
+      "to": 1900,
+      "back": null,
+      "what": "A piano in the shape of a table. It was cheap and small, and it brought the piano into thousands of homes before the upright took its place.",
+      "how": "Small hammers strike strings that lie almost across the player, from left to right, as in a clavichord. This lets the case be a simple box. The first English ones had a very plain and cheap action. Later ones got a part that lets the hammer go just before it hits, as on every piano today.",
+      "range": {
+        "low": "G1",
+        "high": "F6",
+        "note": "A London square piano of 1767. In the 1820s about six octaves were usual.",
+        "ref": 44
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 126.5,
+          "unit": "cm",
+          "ref": 44
+        },
+        {
+          "name": "Depth, front to back",
+          "value": 47,
+          "unit": "cm",
+          "ref": 44
+        },
+        {
+          "name": "Height of the case without stand",
+          "value": 16.3,
+          "unit": "cm",
+          "ref": 44
+        }
+      ],
+      "materials": [
+        "mahogany",
+        "spruce",
+        "ivory",
+        "ebony",
+        "boxwood",
+        "brass",
+        "iron"
+      ],
+      "quirks": [
+        {
+          "text": "It is not square at all. The case is a long rectangle, more than two and a half times as long as it is deep.",
+          "ref": 44
+        },
+        {
+          "text": "The first public piano solo in England, in 1768, was on a square piano. Johann Christian Bach played it, and he had the instrument from the maker Zumpe.",
+          "ref": 44
+        },
+        {
+          "text": "George Washington, Marie Antoinette and Jane Austen all owned square pianos.",
+          "ref": 45
+        },
+        {
+          "text": "Steinway's last square grands had an iron frame and were more than two and a half times as big as the little box by Zumpe.",
+          "ref": 45
+        }
+      ],
+      "hear": [
+        {
+          "work": "Six sonatas, op. 5",
+          "by": "Johann Christian Bach",
+          "year": 1765,
+          "what": "The title page says for harpsichord or piano. Its composer made the square piano famous in London.",
+          "ref": 46
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clavichord"
+        ],
+        "relatives": [
+          "fortepiano",
+          "upright-piano"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "solo"
+      ],
+      "look": "Closed, it looks like a slim side table: a flat box about 127 cm long, 47 cm deep and 16 cm high on a plain wooden stand with four straight legs. The wood is red-brown mahogany with thin light lines of inlay. The lid opens at the back, and a flap folds up in front. The keyboard sits in the long side, clearly left of the middle, with about 58 keys, white ivory long ones and black short ones. Above the keys is a pale strip with the name of the maker. Inside, thin strings run at a slant from front right to back left. The soundboard is only at the right end, and the tuning pins stand there too. At the far left are two or three small hand levers. Later American ones are huge, about 2 m long, with rounded corners and thick carved legs.",
+      "refs": [
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "id": "grand-piano",
+      "name": "Grand piano",
+      "also": {
+        "de": "Flügel",
+        "fr": "piano à queue",
+        "it": "pianoforte a coda"
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": 1777,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The big horizontal piano of the concert hall. An iron frame holds more than 20 tons of string pull, so one player can stand up to a whole orchestra.",
+      "how": "A key throws a felt hammer up against the strings, two or three for most notes. The hammer flies free for the last few millimeters and touches the string for 4 thousandths of a second in the bass, and for less than one at the top. The strings are too thin to move much air, so a wooden bridge carries the vibration to a large thin plate of spruce, the soundboard. The right pedal lifts all dampers. The left one moves the hammers to the side, so that they hit fewer strings.",
+      "range": {
+        "low": "A0",
+        "high": "C8",
+        "note": "The normal 88 keys. A few models go lower or higher.",
+        "ref": 48
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 274,
+          "unit": "cm",
+          "ref": 43
+        },
+        {
+          "name": "Width",
+          "value": 156,
+          "unit": "cm",
+          "ref": 43
+        },
+        {
+          "name": "Height of the largest Bösendorfer",
+          "value": 102,
+          "unit": "cm",
+          "ref": 49
+        },
+        {
+          "name": "Weight",
+          "value": 483,
+          "unit": "kg",
+          "ref": 43
+        },
+        {
+          "name": "Longest string",
+          "value": 201,
+          "unit": "cm",
+          "ref": 43
+        }
+      ],
+      "materials": [
+        "maple",
+        "spruce",
+        "cast iron",
+        "steel",
+        "copper",
+        "wool felt",
+        "brass"
+      ],
+      "quirks": [
+        {
+          "text": "On a loud note a hammer flies at about 18 km/h. That is about five times as fast as the finger moves the key.",
+          "ref": 50
+        },
+        {
+          "text": "The strings of a concert grand pull with about 47,000 pounds. A piano of 1720 by the inventor Cristofori holds only 1,700.",
+          "ref": 51
+        },
+        {
+          "text": "The largest Bösendorfer has 97 keys and not 88. Busoni asked for the extra bass notes, because he wanted the deep sound of the longest organ pipes.",
+          "ref": 49
+        },
+        {
+          "text": "Extra bass keys can confuse a pianist. So on some pianos they hide under a small lid, or the long ones are black and not white.",
+          "ref": 48
+        }
+      ],
+      "hear": [
+        {
+          "work": "Piano Concerto No. 2 in C minor",
+          "by": "Sergei Rachmaninoff",
+          "year": 1901,
+          "what": "It starts with the piano alone, with slow chords that grow like bells, before the strings come in.",
+          "ref": 52
+        },
+        {
+          "work": "Piano Sonata No. 29, the Hammerklavier",
+          "by": "Ludwig van Beethoven",
+          "year": 1818,
+          "what": "Written for the pianos of 1818. Many call it the hardest of all his piano works.",
+          "ref": 153
+        }
+      ],
+      "links": {
+        "earlier": [
+          "fortepiano",
+          "harpsichord"
+        ],
+        "relatives": [
+          "upright-piano",
+          "player-piano",
+          "square-piano"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "solo",
+        "jazz",
+        "rock",
+        "studio"
+      ],
+      "look": "A big black wing. From above, the left side is straight, 274 cm long, and the right side curves in like an S to a rounded tail. The front is 156 cm wide. The case is a band of glossy black wood about 8 cm thick and 40 cm high, on three stout legs with brass wheels, so that the top is about 100 cm above the floor. The lid is one big curved plate with a folding front part. It opens to the right and rests on a stick at about 40 degrees. Inside lies a gold-colored iron frame with round holes and long bars over a honey-colored soundboard. Steel strings fan out from the front, and copper-wound bass strings cross over them at a slant. A long line of black dampers sits on top. 52 white and 36 black keys. Three brass pedals hang from a wooden lyre under the keyboard.",
+      "refs": [
+        43,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        153
+      ]
+    },
+    {
+      "id": "upright-piano",
+      "name": "Upright piano",
+      "also": {
+        "other": [
+          "vertical piano"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": 1800,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The piano that stands against the wall. The strings go up and down, so a full keyboard fits in a small room. It is the piano of homes, schools, bars and many famous records.",
+      "how": "The strings and the soundboard stand upright behind the keys. The hammers move forward against the strings, not up, so gravity cannot bring them back. Small springs do it. In many uprights the middle pedal lowers a strip of felt between hammers and strings, for quiet practice.",
+      "range": {
+        "low": "A0",
+        "high": "C8",
+        "note": "The normal 88 keys.",
+        "ref": 48
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 132,
+          "unit": "cm",
+          "ref": 57
+        },
+        {
+          "name": "Width",
+          "value": 152.5,
+          "unit": "cm",
+          "ref": 57
+        },
+        {
+          "name": "Depth",
+          "value": 68,
+          "unit": "cm",
+          "ref": 57
+        },
+        {
+          "name": "Weight",
+          "value": 295,
+          "unit": "kg",
+          "ref": 57
+        }
+      ],
+      "materials": [
+        "spruce",
+        "maple",
+        "cast iron",
+        "steel",
+        "copper",
+        "wool felt"
+      ],
+      "quirks": [
+        {
+          "text": "An upright on several Beatles records stands in London's Abbey Road studio. It cost 404 pounds in 1953. A technician hardened the hammers with lacquer, and it is kept a little out of tune on purpose.",
+          "ref": 58
+        },
+        {
+          "text": "Early uprights could be giants. An advertisement of 1816 offered a grand piano that turned out to stand on end. Some of these were as much as nine feet tall.",
+          "ref": 59
+        },
+        {
+          "text": "The giraffe piano has a tall back that curves up to a point, like the neck of the animal. One from Amsterdam, made about 1815, is 210 cm high.",
+          "ref": 60
+        },
+        {
+          "text": "Thomas Jefferson bought one of the first real uprights, made in Philadelphia by John Isaac Hawkins. It cost him 264 dollars.",
+          "ref": 61
+        }
+      ],
+      "hear": [
+        {
+          "work": "Lady Madonna",
+          "by": "The Beatles",
+          "year": 1968,
+          "what": "Paul McCartney plays the rolling piano on the old upright of the Abbey Road studio.",
+          "ref": 62
+        }
+      ],
+      "links": {
+        "earlier": [
+          "fortepiano",
+          "square-piano"
+        ],
+        "relatives": [
+          "grand-piano",
+          "player-piano",
+          "toy-piano"
+        ]
+      },
+      "scene": [
+        "solo",
+        "jazz",
+        "rock",
+        "studio",
+        "folk"
+      ],
+      "look": "A tall, flat cabinet, 110 to 132 cm high, about 150 cm wide and 60 to 68 cm deep. The keyboard sticks out as a shelf at about 70 cm above the floor, with a side arm at each end and two short legs or posts below on some models. A folding lid covers the keys. Above them is a flat front panel with a narrow ledge for music. Below is a plain panel down to the floor. The top is a flat hinged lid. Two or three brass pedals sit in the middle at the bottom. The case is glossy black or brown walnut or mahogany. From behind you see thick wooden posts and the pale soundboard with ribs. With the panels off, an iron frame painted gold shows, with strings that cross at a slant, and a row of felt hammers at chest height.",
+      "refs": [
+        48,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "player-piano",
+      "name": "Player piano",
+      "also": {
+        "other": [
+          "Pianola",
+          "Autopiano"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": 1895,
+      "about": true,
+      "to": 1932,
+      "back": 1960,
+      "what": "A piano that plays from a roll of paper with holes. Before radio and good records, it was the way to have a real piano play at home without lessons.",
+      "how": "You press two pedals in turn, and they pump air out of the instrument, so that there is suction inside. A paper roll moves over a metal bar with one small hole for each note. When a hole in the paper meets a hole in the bar, air rushes in. This tiny breath opens a valve, a small bellows folds up at once, and it pushes the hammer of that note. Levers let you change speed and loudness. So you still make the music, and the roll only finds the notes.",
+      "range": {
+        "low": "A0",
+        "high": "C8",
+        "note": "All 88 notes since the standard of 1908. Early rolls had only 65 notes, about an octave less at each end.",
+        "ref": 63
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 139,
+          "unit": "cm",
+          "ref": 64
+        },
+        {
+          "name": "Width",
+          "value": 157,
+          "unit": "cm",
+          "ref": 64
+        },
+        {
+          "name": "Depth",
+          "value": 76,
+          "unit": "cm",
+          "ref": 64
+        },
+        {
+          "name": "Width of the paper roll",
+          "value": 28.65,
+          "unit": "cm",
+          "ref": 63
+        }
+      ],
+      "materials": [
+        "wood",
+        "cast iron",
+        "steel",
+        "felt",
+        "paper",
+        "ivory"
+      ],
+      "quirks": [
+        {
+          "text": "The first Pianolas were not pianos. They were cabinets that you pushed up to your own piano, and a row of small fingers of wood, metal and felt played the keys.",
+          "ref": 63
+        },
+        {
+          "text": "It was not as easy as it looks. A handbook of 1922 says that it takes about three years to become a good player of the player piano.",
+          "ref": 65
+        },
+        {
+          "text": "Conlon Nancarrow punched the holes by hand. In 1947 he bought a player piano and a punching machine, and he wrote more than fifty studies for it.",
+          "ref": 66
+        },
+        {
+          "text": "Saint-Saëns, Paderewski and Busoni made rolls for the Duo-Art piano, which plays loud and soft by itself. But the machine did not catch how hard they played. A producer added the loudness to the roll while the star was playing.",
+          "ref": 67
+        }
+      ],
+      "hear": [
+        {
+          "work": "Étude pour Pianola",
+          "by": "Igor Stravinsky",
+          "year": 1917,
+          "what": "Written for the machine and not for two hands. Listen for how evenly the machine keeps many lines going at once.",
+          "ref": 68
+        },
+        {
+          "work": "Studies for Player Piano",
+          "by": "Conlon Nancarrow",
+          "year": 1969,
+          "what": "This record made his machine music better known. It was made in his own studio. Look for Study No. 37 too: it has twelve tunes at once, each at its own speed.",
+          "ref": 69
+        }
+      ],
+      "links": {
+        "earlier": [
+          "upright-piano",
+          "grand-piano"
+        ],
+        "relatives": [
+          "upright-piano",
+          "grand-piano"
+        ]
+      },
+      "scene": [
+        "solo",
+        "studio",
+        "jazz"
+      ],
+      "look": "At first it is a normal upright piano, but a little deeper and heavier: about 140 cm high, 157 cm wide and 76 cm deep, in black or dark brown polished wood. In the upper front panel, at eye level, two small doors slide open. Behind them the paper roll, about 29 cm wide, hangs on a spool and runs down over a shiny brass bar with a row of 88 tiny holes to a second spool. The cream-colored paper is full of short and long slots. A narrow rail in front of the keys folds down and shows three or four small levers. At the bottom two doors open, and two broad pedals like small treadles fold out, each as wide as a shoe. The keyboard is a normal one with 88 keys. While it plays, the keys go down by themselves.",
+      "refs": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "id": "harmonium",
+      "name": "Harmonium",
+      "also": {
+        "de": "Harmonium",
+        "fr": "harmonium",
+        "it": "armonium",
+        "other": [
+          "reed organ",
+          "pump organ"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": "412.132",
+      "from": 1840,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A small organ without pipes. Air makes thin metal tongues sing. It stood in thousands of homes, village churches and chapels, and a folding type can go anywhere.",
+      "how": "Two pedals pump air past thin brass tongues. Each tongue swings through a slot in a metal frame without touching it, so its pitch hardly changes when you pump harder. Only the loudness changes. A stop called Expression cuts out the air tank. Then the pressure of your feet shapes every note, like breath. American organs work the other way around and suck the air in through the reeds.",
+      "range": {
+        "low": "C2",
+        "high": "C7",
+        "note": "Five octaves at normal pitch. Extra stops add notes one octave higher and lower.",
+        "ref": 71
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 109,
+          "unit": "cm",
+          "ref": 72
+        },
+        {
+          "name": "Width",
+          "value": 139,
+          "unit": "cm",
+          "ref": 72
+        },
+        {
+          "name": "Depth",
+          "value": 68,
+          "unit": "cm",
+          "ref": 72
+        },
+        {
+          "name": "Width of a folding model",
+          "value": 70,
+          "unit": "cm",
+          "ref": 73
+        }
+      ],
+      "materials": [
+        "oak",
+        "walnut",
+        "brass",
+        "leather",
+        "felt",
+        "ivory"
+      ],
+      "quirks": [
+        {
+          "text": "The inventor Debain protected the name as well as the machine. Other makers had to find other names for the same thing, and reed organ became the usual one.",
+          "ref": 74
+        },
+        {
+          "text": "All India Radio banned the harmonium from 1940 to 1971, because it cannot slide between notes. It is still widely played there.",
+          "ref": 75
+        },
+        {
+          "text": "Rossini wrote on his little mass with harmonium that it needs twelve singers of three sexes: men, women and castrati.",
+          "ref": 76
+        },
+        {
+          "text": "There are harmoniums that fold up for travel. One from 1927, called India, makes a box of only 70 by 40 by 25 cm.",
+          "ref": 73
+        }
+      ],
+      "hear": [
+        {
+          "work": "Petite messe solennelle",
+          "by": "Gioachino Rossini",
+          "year": 1863,
+          "what": "A mass for a small choir with two pianos and a harmonium in place of an orchestra.",
+          "ref": 77
+        },
+        {
+          "work": "Bagatelles, op. 47",
+          "by": "Antonín Dvořák",
+          "year": 1878,
+          "what": "Two violins, a cello and a harmonium. Dvořák played the harmonium himself at the first concert.",
+          "ref": 78
+        }
+      ],
+      "links": {
+        "earlier": [
+          "pipe-organ",
+          "regal"
+        ],
+        "relatives": [
+          "accordion",
+          "harmonica",
+          "melodica"
+        ]
+      },
+      "scene": [
+        "church",
+        "chamber",
+        "folk",
+        "solo"
+      ],
+      "look": "A wooden cabinet, a little smaller than an upright piano: about 109 cm high, 139 cm wide and 68 cm deep. The case is oak, walnut or rosewood with simple panels and turned corner posts. One keyboard with 61 keys sits at the usual height. Directly above the keys is a row of 10 to 20 round pull knobs with white labels. Above them is a sloping music desk, sometimes with a high carved back and a small mirror on American models. There are no visible pipes. At the bottom are two wide sloping foot pedals side by side, covered with carpet, each big enough for a whole shoe. Between the knees hang one or two small wooden levers. The folding type is a plain box 70 cm wide with a keyboard and two pedals on folding legs.",
+      "refs": [
+        12,
+        56,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "id": "celesta",
+      "name": "Celesta",
+      "also": {
+        "de": "Celesta",
+        "fr": "célesta",
+        "it": "celesta",
+        "other": [
+          "celeste"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": "111.222",
+      "from": 1886,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A keyboard that looks like a small upright piano and sounds like tiny soft bells. It has no strings. Felt hammers strike steel plates.",
+      "how": "A key throws a felt hammer onto a steel plate from above. Under each plate sits a hollow wooden box, the resonator, that is tuned to the note. It makes the low part of the tone stronger and keeps the metal from sounding sharp. The felt and the wooden boxes make it softer than a glockenspiel. A pedal lifts the dampers so that the notes ring on.",
+      "range": {
+        "low": "C3",
+        "high": "F8",
+        "note": "The large modern model with five and a half octaves. The classic size with four octaves sounds from C4 to C8.",
+        "ref": 79
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 101,
+          "unit": "cm",
+          "ref": 123
+        },
+        {
+          "name": "Width",
+          "value": 137,
+          "unit": "cm",
+          "ref": 123
+        },
+        {
+          "name": "Depth",
+          "value": 82,
+          "unit": "cm",
+          "ref": 123
+        },
+        {
+          "name": "Weight",
+          "value": 121,
+          "unit": "kg",
+          "ref": 123
+        }
+      ],
+      "materials": [
+        "oak",
+        "steel",
+        "beech",
+        "wool felt"
+      ],
+      "quirks": [
+        {
+          "text": "Tchaikovsky found it in Paris in 1891 and asked his publisher to order one. A year later it became the voice of the Sugar Plum Fairy.",
+          "ref": 151
+        },
+        {
+          "text": "The choreographer Marius Petipa asked for music like drops of water that shoot out of fountains. Tchaikovsky answered with the celesta.",
+          "ref": 82
+        },
+        {
+          "text": "Hedwig's Theme, the famous tune of the Harry Potter films, is written for celesta.",
+          "ref": 81
+        },
+        {
+          "text": "Its forerunner, the typophone, was a piano with tuning forks. It was so quiet that hardly anyone used it.",
+          "ref": 79
+        }
+      ],
+      "hear": [
+        {
+          "work": "Dance of the Sugar Plum Fairy, from The Nutcracker",
+          "by": "Pyotr Ilyich Tchaikovsky",
+          "year": 1892,
+          "what": "The most famous celesta solo of all. Listen for the quick high notes that sparkle like glass.",
+          "ref": 82
+        },
+        {
+          "work": "Music for Strings, Percussion and Celesta",
+          "by": "Béla Bartók",
+          "year": 1936,
+          "what": "The celesta even stands in the title. Wait for its cool, glassy sound among the strings and drums.",
+          "ref": 82
+        },
+        {
+          "work": "Pure Imagination, from Willy Wonka and the Chocolate Factory",
+          "by": "Gene Wilder",
+          "year": 1971,
+          "what": "The celesta opens the song before the voice comes in.",
+          "ref": 82
+        }
+      ],
+      "links": {
+        "earlier": [
+          "glockenspiel"
+        ],
+        "relatives": [
+          "toy-piano",
+          "glockenspiel",
+          "upright-piano"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "opera",
+        "chamber",
+        "jazz",
+        "studio"
+      ],
+      "look": "A low, wide wooden cabinet, a little lower and narrower than an upright piano. The front has flat panels, often of light oak or black wood, sometimes with cloth behind openings. The keyboard has 49 to 66 keys and rests on a shelf that sticks out, with two plain legs or side walls that go to the floor. There is one pedal in the middle at the bottom. A sloping music desk stands on top. Inside, flat steel plates lie in two rows over open wooden boxes, long at the left and tiny at the right, with felt hammers above them. No strings can be seen.",
+      "refs": [
+        6,
+        79,
+        80,
+        81,
+        82,
+        83,
+        123,
+        151
+      ]
+    },
+    {
+      "id": "glass-armonica",
+      "name": "Glass armonica",
+      "also": {
+        "de": "Glasharmonika",
+        "fr": "harmonica de verre",
+        "it": "armonica a bicchieri",
+        "other": [
+          "glass harmonica",
+          "hydrodaktulopsychicharmonica"
+        ]
+      },
+      "section": "percussion",
+      "group": "keyboards",
+      "hs": "133.2",
+      "from": 1761,
+      "about": false,
+      "to": 1830,
+      "back": 1982,
+      "what": "Benjamin Franklin invented it in 1761. Glass bowls turn on a rod and sing when wet fingers touch their rims.",
+      "how": "The bowls sit one inside the other on an iron rod, and a foot treadle or a motor turns them all. A wet finger on a rim sticks and slips many times each second, like a bow on a string. This makes the whole bowl ring. Big bowls give low notes and small bowls high ones. More pressure makes the tone louder, and it can last as long as you like. You can play up to ten notes at once.",
+      "range": {
+        "low": "G3",
+        "high": "G6",
+        "note": "Franklin had three octaves from G to G. He did not say which octave, so G3 is the choice of a modern 3D model. Modern ones can reach F7.",
+        "ref": 84
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the case",
+          "value": 91,
+          "unit": "cm",
+          "ref": 84
+        },
+        {
+          "name": "Diameter of the largest bowl",
+          "value": 23,
+          "unit": "cm",
+          "ref": 84
+        },
+        {
+          "name": "Diameter of the smallest bowl",
+          "value": 7.6,
+          "unit": "cm",
+          "ref": 84
+        },
+        {
+          "name": "Diameter of the flywheel",
+          "value": 46,
+          "unit": "cm",
+          "ref": 84
+        }
+      ],
+      "materials": [
+        "glass",
+        "iron",
+        "mahogany"
+      ],
+      "quirks": [
+        {
+          "text": "People said that it drove players and listeners mad. A German town is said to have banned it, and one book blamed it for fainting fits.",
+          "ref": 85
+        },
+        {
+          "text": "Franklin painted the rims in the colors of the rainbow so that you could find the notes: red for C, orange for D, yellow for E. The half steps were white.",
+          "ref": 86
+        },
+        {
+          "text": "Franklin's own instrument came to a museum in Philadelphia in 1956. At family parties the children had taken great delight in breaking the bowls with spoons.",
+          "ref": 86
+        },
+        {
+          "text": "Doctor Mesmer, the man behind the word mesmerize, played it for his patients. Marie Antoinette took lessons as a child.",
+          "ref": 86
+        }
+      ],
+      "hear": [
+        {
+          "work": "Adagio and Rondo, K. 617",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "Written for glass armonica with flute, oboe, viola and cello.",
+          "ref": 84
+        },
+        {
+          "work": "Aquarium, from The Carnival of the Animals",
+          "by": "Camille Saint-Saëns",
+          "year": 1886,
+          "what": "The shimmer on top of the water. Many orchestras use a celesta or glockenspiel in its place.",
+          "ref": 154
+        },
+        {
+          "work": "Lucia di Lammermoor, mad scene",
+          "by": "Gaetano Donizetti",
+          "year": 1835,
+          "what": "The first version has a glass armonica next to the voice. Two flutes took its place before the premiere.",
+          "ref": 86
+        }
+      ],
+      "links": {
+        "earlier": [
+          "glass-harp"
+        ],
+        "relatives": [
+          "celesta",
+          "musical-saw"
+        ]
+      },
+      "scene": [
+        "chamber",
+        "opera",
+        "solo"
+      ],
+      "look": "A long narrow wooden case on four legs, like a small sewing table or a spinning wheel turned on its side. It is a little higher and wider at the left end, about 28 cm, and tapers to about 13 cm at the right. Inside lies an iron rod with about 37 thin glass bowls, stacked one inside the other, so that you see only a row of rims, from 23 cm at the left to 8 cm at the right. The rims are close together, about 1 to 2 cm apart. They are clear glass, with rims painted in rainbow colors on the old type and gold rims for the half steps on modern ones. A heavy wooden wheel sits at the left end, with a cord down to a wooden foot treadle. The lid folds back. There is often a bowl of water next to it.",
+      "refs": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        154
+      ]
+    },
+    {
+      "id": "toy-piano",
+      "name": "Toy piano",
+      "also": {},
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": "111.222",
+      "from": 1850,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A child-size piano that sounds like a music box. It was made as a toy, but composers have written serious music for it since 1948.",
+      "how": "There are no strings. Each key throws a small hammer against a thin metal rod that is fixed at one end. The rod rings like a tiny bell with a hard, bright tone. Its overtones do not fit the note well, so it often sounds a little out of tune.",
+      "range": {
+        "low": "F3",
+        "high": "F6",
+        "note": "The usual model with 37 keys.",
+        "ref": 150
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height, grand model with 37 keys",
+          "value": 54.6,
+          "unit": "cm",
+          "ref": 90
+        },
+        {
+          "name": "Width",
+          "value": 61,
+          "unit": "cm",
+          "ref": 90
+        },
+        {
+          "name": "Depth",
+          "value": 68.6,
+          "unit": "cm",
+          "ref": 90
+        },
+        {
+          "name": "Height, upright model with 25 keys",
+          "value": 50.2,
+          "unit": "cm",
+          "ref": 90
+        },
+        {
+          "name": "Width, upright model with 25 keys",
+          "value": 43.2,
+          "unit": "cm",
+          "ref": 90
+        }
+      ],
+      "materials": [
+        "hardwood",
+        "hardboard",
+        "plywood",
+        "steel",
+        "plastic"
+      ],
+      "quirks": [
+        {
+          "text": "Early ones had glass bars that broke too easily. Albert Schoenhut changed them to metal. He had come to Philadelphia in 1866 to repair German toy pianos that were damaged on the ship.",
+          "ref": 91
+        },
+        {
+          "text": "In 2001 the U.S. Library of Congress gave music for toy piano its own call number, M175 T69.",
+          "ref": 91
+        },
+        {
+          "text": "On some cheap models the black keys are only painted on, and others have none.",
+          "ref": 91
+        },
+        {
+          "text": "Schroeder in the comic strip Peanuts plays Beethoven sonatas on one. In a strip of February 24, 1963 you can see the real notes.",
+          "ref": 92
+        }
+      ],
+      "hear": [
+        {
+          "work": "Suite for Toy Piano",
+          "by": "John Cage",
+          "year": 1948,
+          "what": "The first serious piece of music that anyone wrote for the toy piano.",
+          "ref": 155
+        },
+        {
+          "work": "Ancient Voices of Children",
+          "by": "George Crumb",
+          "year": 1970,
+          "what": "The toy piano is part of the ghostly group around the singer.",
+          "ref": 93
+        }
+      ],
+      "links": {
+        "earlier": [
+          "upright-piano",
+          "grand-piano"
+        ],
+        "relatives": [
+          "celesta",
+          "glockenspiel"
+        ]
+      },
+      "scene": [
+        "solo",
+        "chamber",
+        "studio",
+        "rock"
+      ],
+      "look": "A real piano shrunk to knee height. The grand model is about as wide as it is high, 55 to 60 cm, with a curved wing body, a lid that can stand open on a stick, three short straight legs and a small bench. The upright model is a box about 50 cm high and 43 cm wide with a flat front panel and a shelf for the keys. It has 18 to 37 keys. They are almost full width but short. Glossy paint in black, white, red or mahogany, with a gold maker name on the front. Inside is a cast metal block with a fan of thin round steel rods, long at the left and short at the right, and a row of small wooden or plastic hammers.",
+      "refs": [
+        83,
+        90,
+        91,
+        92,
+        93,
+        150,
+        155
+      ]
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "also": {
+        "de": "Akkordeon",
+        "fr": "accordéon",
+        "it": "fisarmonica",
+        "other": [
+          "squeezebox"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": "412.132",
+      "from": 1829,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A reed organ that you wear on your chest. The right hand plays the tune, the left hand plays bass and whole chords with single buttons, and the arms make the breath.",
+      "how": "Between the two halves is a folded bellows. When you pull or push it, air flows through the slots of small metal plates. On each slot sits a thin steel tongue that swings freely in and out and chops the air into sound. A key only opens the way to its tongue. The bellows make the loudness, like the bow of a violin. Two or three tongues with slightly different tuning can sound together, and this gives the trembling tone of French cafés.",
+      "range": {
+        "low": "F3",
+        "high": "A6",
+        "note": "The right hand of a model with 41 keys. Switches add voices an octave lower and an octave higher.",
+        "ref": 94
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the piano keyboard",
+          "value": 48.3,
+          "unit": "cm",
+          "ref": 95
+        },
+        {
+          "name": "Weight",
+          "value": 10.6,
+          "unit": "kg",
+          "ref": 95
+        },
+        {
+          "name": "Width of a digital model with 41 keys",
+          "value": 54.3,
+          "unit": "cm",
+          "ref": 96
+        },
+        {
+          "name": "Depth of a digital model with 41 keys",
+          "value": 28,
+          "unit": "cm",
+          "ref": 96
+        }
+      ],
+      "materials": [
+        "wood",
+        "steel",
+        "celluloid",
+        "leather",
+        "cardboard",
+        "cloth"
+      ],
+      "quirks": [
+        {
+          "text": "The name comes from the German word Akkord, a chord. On the model that Demian patented in Vienna in 1829, five keys gave ten full chords.",
+          "ref": 97
+        },
+        {
+          "text": "A big professional accordion has 448 steel tongues inside, one for each note, each voice and each direction of the bellows.",
+          "ref": 98
+        },
+        {
+          "text": "By 1874 the makers in the Russian city of Tula and the villages around it built more than 700,000 accordions a year.",
+          "ref": 99
+        },
+        {
+          "text": "The oldest surviving concert piece for accordion is by a woman, Louise Reisner of Paris. She wrote it in 1836.",
+          "ref": 99
+        }
+      ],
+      "hear": [
+        {
+          "work": "Suite No. 2, third movement, Scherzo burlesque",
+          "by": "Pyotr Ilyich Tchaikovsky",
+          "year": 1883,
+          "what": "Four accordions join the orchestra, but only in this movement.",
+          "ref": 100
+        },
+        {
+          "work": "Wozzeck",
+          "by": "Alban Berg",
+          "year": 1922,
+          "what": "A dark modern opera. Listen for the accordion in the dance music at the tavern.",
+          "ref": 156
+        }
+      ],
+      "links": {
+        "earlier": [
+          "sheng"
+        ],
+        "relatives": [
+          "concertina",
+          "bandoneon",
+          "harmonica",
+          "harmonium",
+          "melodica"
+        ]
+      },
+      "scene": [
+        "folk",
+        "jazz",
+        "rock",
+        "chamber",
+        "solo"
+      ],
+      "look": "Two boxes joined by a bellows, worn on the chest with two leather shoulder straps. The model here is the piano accordion with 41 keys and 120 bass buttons. Seen from the front, the right-hand box is on the left. It carries a piano keyboard that stands upright, 48 cm long, with narrow keys that point outward. Next to the keys is a curved metal or plastic grille with a row of small switches. In the middle is the black bellows with about 17 folds, metal corners and often a strip of color. The left-hand box is on the right, with a broad leather hand strap and 120 small round white buttons in six slanted rows of 20. The body is glossy celluloid in black, red or pearl with chrome trim and the maker name in sparkling letters. Closed, it is about 50 cm high, 45 to 55 cm wide and 25 cm deep.",
+      "refs": [
+        12,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        156
+      ]
+    },
+    {
+      "id": "concertina",
+      "name": "Concertina",
+      "also": {
+        "other": [
+          "squeezebox",
+          "squashbox"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": "412.132",
+      "from": 1829,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A small six-sided squeezebox with buttons at both ends. It works with free reeds, like the accordion, but each button gives one single note and no ready-made chords.",
+      "how": "You push and pull a folded bellows between your hands. A button opens a small hole, and the air passes a thin metal tongue in a frame. The tongue swings through its frame and back many times a second, and this chops the air into sound. Its length and weight set the pitch. In the English type a button gives the same note both ways. In the Anglo type it gives one note on the push and another on the pull.",
+      "range": {
+        "low": "G3",
+        "high": "C7",
+        "note": "The English treble with 48 buttons. There are also baritone and bass ones, and a rare piccolo.",
+        "ref": 102
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Width across the end",
+          "value": 15.1,
+          "unit": "cm",
+          "ref": 103
+        }
+      ],
+      "materials": [
+        "amboyna",
+        "rosewood",
+        "pine",
+        "leather",
+        "ivory",
+        "metal reeds"
+      ],
+      "quirks": [
+        {
+          "text": "You can put a tune in both hands at once. On the English type the notes of a scale jump from the left hand to the right hand and back, one by one.",
+          "ref": 103
+        },
+        {
+          "text": "One went to Greenland with the polar explorer Robert Peary in 1891.",
+          "ref": 104
+        },
+        {
+          "text": "Pirates in films play it, but the great age of piracy was over about a hundred years before anyone made one.",
+          "ref": 104
+        },
+        {
+          "text": "Zulu musicians in South Africa call it the squashbox.",
+          "ref": 104
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Art of William Kimber",
+          "by": "William Kimber",
+          "year": 1974,
+          "what": "Recordings from 1935 to 1948 of old English morris dances on an Anglo concertina, played by a man who knew the folk song collector Cecil Sharp. Try Country Gardens.",
+          "ref": 105
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "bandoneon",
+          "accordion",
+          "harmonica"
+        ]
+      },
+      "scene": [
+        "folk",
+        "chamber",
+        "band"
+      ],
+      "look": "Two flat six-sided wooden ends, each about 15 to 16 cm across, joined by a black leather bellows with five or six folds. Closed, it is about as thick as it is wide and looks like a small hexagonal drum. Open, it stretches to about three times that length. The ends are dark polished rosewood or shiny metal, cut through with fine curly patterns like lace. In each end sit 24 small round buttons in four short rows, about 5 mm wide, white for the natural notes and black for the sharps. The English type has a leather thumb loop and a small metal rest for the little finger on each end. The Anglo type has a leather strap across the back of the hand and fewer, larger rows.",
+      "refs": [
+        12,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ]
+    },
+    {
+      "id": "bandoneon",
+      "name": "Bandoneon",
+      "also": {
+        "es": "bandoneón",
+        "other": [
+          "bandonion"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": "412.132",
+      "from": 1847,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A square German squeezebox that became the soul of the tango. It has a dark, breathing voice, and it is one of the hardest instruments to learn.",
+      "how": "You hold it on your knee and open and close a long bellows. Each button lets air pass two steel tongues that are tuned an octave apart, so every note has a bright shadow. On the classic model most buttons give one note when you open the bellows and another when you close it. So 71 buttons make 142 tones. The player has to learn four different button maps, two for each hand.",
+      "range": {
+        "low": "C2",
+        "high": "B6",
+        "note": "The model with 142 tones. The left hand has C2 to A4 and the right hand A3 to B6. A second reed adds the octave above.",
+        "ref": 122
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, closed",
+          "value": 40,
+          "unit": "cm",
+          "ref": 108
+        },
+        {
+          "name": "Depth",
+          "value": 26.5,
+          "unit": "cm",
+          "ref": 108
+        },
+        {
+          "name": "Height",
+          "value": 23.5,
+          "unit": "cm",
+          "ref": 108
+        },
+        {
+          "name": "Weight",
+          "value": 5.5,
+          "unit": "kg",
+          "ref": 108
+        }
+      ],
+      "materials": [
+        "wood",
+        "steel",
+        "zinc",
+        "aluminum",
+        "leather",
+        "paper",
+        "mother-of-pearl",
+        "nickel silver"
+      ],
+      "quirks": [
+        {
+          "text": "It carries the name of Heinrich Band, a music dealer in Krefeld. But Band did not build the instruments himself. He sold them.",
+          "ref": 109
+        },
+        {
+          "text": "By 1945 an estimated 30,000 to 60,000 bandoneons had gone to South America. Later Argentina put limits on the export of the old ones.",
+          "ref": 110
+        },
+        {
+          "text": "The famous double A brand of Alfred Arnold comes from a small town in Saxony. The state took over the factory in 1948, and the last ones left it in 1964.",
+          "ref": 111
+        }
+      ],
+      "hear": [
+        {
+          "work": "Tango: Zero Hour",
+          "by": "Astor Piazzolla",
+          "year": 1986,
+          "what": "Piazzolla plays the bandoneon with his quintet. Listen for the sharp accents and the long sighs of the bellows.",
+          "ref": 112
+        },
+        {
+          "work": "Libertango",
+          "by": "Astor Piazzolla",
+          "year": 1974,
+          "what": "The title piece of the album that he recorded in Milan. A short restless pattern in the bandoneon drives it.",
+          "ref": 113
+        }
+      ],
+      "links": {
+        "earlier": [
+          "concertina"
+        ],
+        "relatives": [
+          "accordion",
+          "concertina",
+          "harmonica"
+        ]
+      },
+      "scene": [
+        "folk",
+        "chamber",
+        "jazz",
+        "solo"
+      ],
+      "look": "Two wooden boxes, almost square at the ends, joined by a long bellows. Closed, it is 40 cm long, 26.5 cm deep and 23.5 cm high, about like a small suitcase. The boxes are glossy black or dark brown wood, often with thin inlaid lines or flowers of mother-of-pearl. Each end has a metal or wooden plate with fine cut patterns. The buttons do not lie flat. They stand in curved rows like steps at the ends, 38 for the right hand and 33 for the left, small, round and white or black with a pearl dot. A black leather strap crosses the back of each hand. The bellows has three sections of five folds with wooden frames between them and paper with a pattern like marble. Open, it bends into a big arch over the knee of the player.",
+      "refs": [
+        12,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        122
+      ]
+    },
+    {
+      "id": "carillon",
+      "name": "Carillon",
+      "also": {
+        "fr": "carillon",
+        "other": [
+          "beiaard"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": "111.242.222",
+      "from": 1510,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A tower full of tuned bells with a keyboard. One player can fill a whole city with music, and nobody down in the street sees who plays.",
+      "how": "The player sits in a cabin in the tower and presses wooden levers down with closed fists. The heavy bells also have pedals. Each lever pulls a wire that swings an iron clapper against the inside of a bell. The bell itself does not move. A harder stroke makes a louder note. The bells have no dampers, so the low ones ring on under the tune.",
+      "range": {
+        "low": "C4",
+        "high": "C8",
+        "note": "A concert carillon of four octaves at normal pitch. The music is written an octave lower.",
+        "ref": 149
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Diameter of the lowest bell at normal pitch, C4",
+          "value": 160,
+          "unit": "cm",
+          "ref": 149
+        },
+        {
+          "name": "Diameter of the largest bell, New York",
+          "value": 3,
+          "unit": "m",
+          "ref": 116
+        },
+        {
+          "name": "Weight of the largest bell, New York",
+          "value": 18000,
+          "unit": "kg",
+          "ref": 117
+        },
+        {
+          "name": "Weight of the smallest bell, New York",
+          "value": 4.5,
+          "unit": "kg",
+          "ref": 117
+        },
+        {
+          "name": "Diameter of a middle bell",
+          "value": 76,
+          "unit": "cm",
+          "ref": 116
+        },
+        {
+          "name": "Length of a wooden lever",
+          "value": 60,
+          "unit": "cm",
+          "ref": 116
+        }
+      ],
+      "materials": [
+        "bronze",
+        "iron",
+        "oak",
+        "steel wire"
+      ],
+      "quirks": [
+        {
+          "text": "The carillon of Riverside Church in New York weighs more than 100 tons with its 74 bells. The largest bell alone weighs 20 tons, and the smallest only 10 pounds.",
+          "ref": 117
+        },
+        {
+          "text": "A set needs at least 23 bells to count as a carillon. With fewer it is only a chime.",
+          "ref": 116
+        },
+        {
+          "text": "After the French Revolution about 50 of some 110 carillons were lost. Most of them were melted down and became cannons.",
+          "ref": 118
+        },
+        {
+          "text": "The first carillon in tune, in 1644, was the work of three men. The brothers Hemony cast the bells, and Jacob van Eyck, a blind carillon player, told them how to tune them.",
+          "ref": 118
+        }
+      ],
+      "hear": [
+        {
+          "work": "Memorial Chimes",
+          "by": "Edward Elgar",
+          "year": 1923,
+          "what": "A rare piece for carillon by a famous composer. Listen how the low bells ring on under the tune.",
+          "ref": 119
+        }
+      ],
+      "links": {
+        "earlier": [
+          "church-bell"
+        ],
+        "relatives": [
+          "tubular-bells",
+          "handbells",
+          "glockenspiel"
+        ]
+      },
+      "scene": [
+        "church",
+        "solo"
+      ],
+      "look": "Think of two parts. High up hangs a steel or oak frame with rows of bronze bells, brown or green with age, from small cups the size of a hand to a giant 3 m wide. The big bells hang low or in the center, and the small ones hang in long rows above. All hang still, mouth down. An iron clapper with a ball end waits close to the inner wall of each bell, and a thin wire runs from it down through the floor. Below, in a small room, stands the console, a light oak frame like a high loom, about as wide as an upright piano. It has two rows of round wooden levers, 60 cm long, that stick out toward the player like broom handles. The upper row stands for the black keys. Two rows of short pedals are near the floor. A plain bench stands in front.",
+      "refs": [
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        149
+      ]
+    },
+    {
+      "id": "positive-organ",
+      "name": "Positive organ",
+      "also": {
+        "de": "Orgelpositiv",
+        "it": "organo positivo",
+        "other": [
+          "chest organ",
+          "box organ",
+          "continuo organ",
+          "Truhenorgel"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": 395,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A real pipe organ that you can carry through a door. Today most of them are wooden chests with a keyboard on top. In early music such a chest plays the soft chords under the singers.",
+      "how": "A blower, or in old times a helper at the bellows, fills a box with air. A key opens a valve, and air streams into a pipe. The main row has wooden pipes with a stopper at the top. A closed pipe sounds an octave lower than an open one of the same length, so deep notes fit into a low chest. Knobs add rows that sound one or two octaves higher.",
+      "range": {
+        "low": "C2",
+        "high": "F6",
+        "note": "The main row of a modern chest organ with 54 keys. The two higher rows go one and two octaves further up.",
+        "ref": 126
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 110,
+          "unit": "cm",
+          "ref": 127
+        },
+        {
+          "name": "Width",
+          "value": 120,
+          "unit": "cm",
+          "ref": 127
+        },
+        {
+          "name": "Depth",
+          "value": 60,
+          "unit": "cm",
+          "ref": 127
+        }
+      ],
+      "materials": [
+        "oak",
+        "cherry",
+        "pine"
+      ],
+      "quirks": [
+        {
+          "text": "A chest organ comes apart into two boxes, so that it fits into a station wagon. One maker gives the weight: 80 kg for the part with the pipes and 20 kg for the part below.",
+          "ref": 128
+        },
+        {
+          "text": "A small organ of about 1627, probably from Dresden, has pipes of thick paper in layers. The museum thinks that the first ones were made of lead. While one person played, another stood behind it and pumped.",
+          "ref": 2
+        },
+        {
+          "text": "In 1613 St Mark's in Venice paid porters to carry two organs to San Giorgio and back again. Monteverdi needed them to rehearse a mass.",
+          "ref": 129
+        },
+        {
+          "text": "A conductor in the Netherlands recorded Monteverdi and found that a modern chest organ did not blend well with the voices. So a new one was built after the old Italian way, with open pipes of wood only. It played for the first time in January 2020.",
+          "ref": 130
+        }
+      ],
+      "hear": [
+        {
+          "work": "\"Possente spirto\" from L'Orfeo",
+          "by": "Claudio Monteverdi",
+          "year": 1607,
+          "what": "Orpheus sings to the ferryman of the dead. An organ of wood and a big lute play the quiet chords below him. The score asks for two such organs.",
+          "ref": 17
+        },
+        {
+          "work": "Organ Concerto in F major, op. 4 no. 4",
+          "by": "George Frideric Handel",
+          "year": 1735,
+          "what": "Handel played it himself in a break of an oratorio. The part fits a small English organ with one keyboard and no pedals. In the second movement only three of its rows of pipes play, over whispering strings.",
+          "ref": 148
+        }
+      ],
+      "links": {
+        "earlier": [
+          "pipe-organ"
+        ],
+        "relatives": [
+          "portative-organ",
+          "regal"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "chamber",
+        "opera"
+      ],
+      "look": "A plain chest of oak or cherry, about 120 cm wide, 60 cm deep and 110 cm high, so the lid comes to the chest of a man who stands. It has two parts: a low base of about 30 cm, a little wider than the rest, and a box of about 80 cm. The front has frames with panels. In them are carved openings, or doors that stand open and show a row of square wooden pipes, tall at the left and short at the right, each with a mouth near its foot. The keyboard with 54 keys sticks out at the top of the front, in a tray with a round wooden knob at each end. A few small knobs for the stops sit beside it. A folding music desk stands on the lid. Metal handles are on the sides.",
+      "refs": [
+        124,
+        125,
+        126,
+        127,
+        128,
+        2,
+        129,
+        130,
+        17,
+        148
+      ]
+    },
+    {
+      "id": "prepared-piano",
+      "name": "Prepared piano",
+      "also": {
+        "de": "Präpariertes Klavier",
+        "fr": "piano préparé",
+        "it": "pianoforte preparato"
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": null,
+      "from": 1940,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A normal piano with screws, bolts and bits of rubber between its strings. One pianist now sounds like a whole group of drums, gongs and bells.",
+      "how": "Most notes of a piano have three strings. The player pushes an object between two of them, often at a place that the composer measured. A bolt makes the string heavier at this spot. The string can no longer swing in even parts, so its overtones go out of tune with each other, as in a bell or a gong. Rubber swallows the sound and leaves a short, dull thud. The hammers and the keys work as always.",
+      "range": {
+        "low": "A0",
+        "high": "C8",
+        "note": "The range of the keys. A prepared string gives a mix of pitches, and its lowest one can be an octave below the key.",
+        "ref": 48
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of Cage's piano, a Steinway model O",
+          "value": 180,
+          "unit": "cm",
+          "ref": 136
+        },
+        {
+          "name": "String of middle C on this piano",
+          "value": 626,
+          "unit": "mm",
+          "ref": 136
+        },
+        {
+          "name": "Eraser between the strings of a low D",
+          "value": 65,
+          "unit": "mm",
+          "ref": 136
+        }
+      ],
+      "materials": [
+        "steel",
+        "iron",
+        "rubber",
+        "plastic"
+      ],
+      "quirks": [
+        {
+          "text": "John Cage needed a percussion band for a dance, but the stage had no room for one. So he changed the piano. A pie plate bounced around on the strings, nails slipped through, and at last a screw stayed where he put it.",
+          "ref": 137
+        },
+        {
+          "text": "One low note of his Sonatas and Interludes needs a pencil eraser between the strings: American Pencil Company No. 346, 11 grams. The John Cage Trust still keeps his own box of parts, with an envelope for each prepared note.",
+          "ref": 136
+        },
+        {
+          "text": "It takes two to three hours to prepare the piano for this work of about 70 minutes: 45 notes, with screws, bolts, nuts, 15 pieces of rubber and 4 of plastic.",
+          "ref": 138
+        },
+        {
+          "text": "Cage did not calculate where each thing had to go. He played, listened and kept what he liked. He compared it to picking up shells on a walk along the beach.",
+          "ref": 139
+        }
+      ],
+      "hear": [
+        {
+          "work": "Sonatas and Interludes",
+          "by": "John Cage",
+          "year": 1948,
+          "what": "Sixteen sonatas and four interludes. You hear little bells, wooden drums and gongs, and all of it is one piano.",
+          "ref": 139
+        },
+        {
+          "work": "Bacchanale",
+          "by": "John Cage",
+          "year": 1940,
+          "what": "The first one, written for the dancer Syvilla Fort in Seattle. Only 12 notes are prepared.",
+          "ref": 140
+        },
+        {
+          "work": "All Tomorrow's Parties",
+          "by": "The Velvet Underground",
+          "year": 1967,
+          "what": "Rock with a prepared piano: John Cale put a chain of paper clips into it.",
+          "ref": 135
+        }
+      ],
+      "links": {
+        "earlier": [
+          "grand-piano"
+        ],
+        "relatives": [
+          "toy-piano",
+          "upright-piano",
+          "cimbalom"
+        ]
+      },
+      "scene": [
+        "solo",
+        "chamber",
+        "studio",
+        "rock"
+      ],
+      "look": "A black grand piano of 180 cm, shorter than a concert grand, with the lid wide open and the music desk taken away, so that you look straight at the strings. Between the strings stand things that do not belong there: bolts with thick hexagonal heads, screws with slots, small nuts that hang loose around a screw, gray strips of rubber that weave over and under three strings, and one pink eraser among the thick copper strings at the left. They stand in crooked rows from the left to the right, close to the dampers. The iron plate below is gold.",
+      "refs": [
+        132,
+        133,
+        134,
+        135,
+        48,
+        136,
+        137,
+        138,
+        139,
+        140
+      ]
+    },
+    {
+      "id": "keyboard-glockenspiel",
+      "name": "Keyboard glockenspiel",
+      "also": {
+        "de": "Klaviaturglockenspiel",
+        "fr": "jeu de timbre à clavier",
+        "other": [
+          "strumento d'acciaio",
+          "Tastenglockenspiel",
+          "keyed glockenspiel"
+        ]
+      },
+      "section": "keyboards",
+      "group": "keyboards",
+      "hs": "111.222",
+      "from": 1738,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A glockenspiel with the keys of a piano. It is the magic bells of Papageno, the bird catcher in Mozart's opera The Magic Flute.",
+      "how": "Each key throws a small hammer with a hard head of metal against a steel bar. The bar rings with a clear, sharp sound. A celesta has soft hammers of felt and sounds much rounder. When the key comes up, a damper stops the bar. A pedal holds the dampers away, so that the notes ring on. With ten fingers you can play chords that two mallets cannot reach.",
+      "range": {
+        "low": "C5",
+        "high": "G8",
+        "note": "A modern one with three and a half octaves. Old ones often had two or two and a half.",
+        "ref": 145
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 96,
+          "unit": "cm",
+          "ref": 145
+        },
+        {
+          "name": "Width",
+          "value": 85,
+          "unit": "cm",
+          "ref": 145
+        },
+        {
+          "name": "Depth",
+          "value": 59,
+          "unit": "cm",
+          "ref": 145
+        },
+        {
+          "name": "Weight",
+          "value": 62,
+          "unit": "kg",
+          "ref": 145
+        }
+      ],
+      "materials": [
+        "oak",
+        "steel",
+        "bronze"
+      ],
+      "quirks": [
+        {
+          "text": "At a show in October 1791 Mozart slipped behind the stage and played the bells himself. He put in a chord where none belonged. The actor hit his false bells and told them to shut up. The whole house laughed. Mozart thought that many people learned only then that the actor did not play them.",
+          "ref": 146
+        },
+        {
+          "text": "The bells of the first Magic Flute are lost. Mozart's score only says \"instrument of steel\", and today a celesta often takes the part.",
+          "ref": 147
+        },
+        {
+          "text": "Maurice Ravel liked this one better than the version with mallets, because it can play a real fortissimo when the full orchestra is at its loudest.",
+          "ref": 142
+        },
+        {
+          "text": "It also belongs to rock. Danny Federici played one at many concerts of Bruce Springsteen's E Street Band.",
+          "ref": 142
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Magic Flute",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "Papageno plays his bells in \"Das klinget so herrlich\", and the men who came to catch him cannot help it: they dance away.",
+          "ref": 147
+        },
+        {
+          "work": "Saul",
+          "by": "George Frideric Handel",
+          "year": 1739,
+          "what": "The first known part for it. The bells praise young David, and King Saul grows mad with envy.",
+          "ref": 131
+        },
+        {
+          "work": "Oiseaux exotiques",
+          "by": "Olivier Messiaen",
+          "year": 1956,
+          "what": "Birds from far lands, with bright chords that only the version with keys can play.",
+          "ref": 144
+        }
+      ],
+      "links": {
+        "earlier": [
+          "glockenspiel",
+          "carillon"
+        ],
+        "relatives": [
+          "celesta",
+          "toy-piano"
+        ]
+      },
+      "scene": [
+        "opera",
+        "orchestra",
+        "rock"
+      ],
+      "look": "A small upright cabinet of light oak, 96 cm high, 85 cm wide and 59 cm deep, much narrower than a piano. The short keyboard with three and a half octaves sits on a shelf at the front, between two side walls that reach the floor. The lid is taken off, so that the bars lie open on the top: a row of flat shiny steel plates across the whole width, long at the left and short at the right, and a second row for the black keys. In front of them you see the tips of thin hammers with small round heads of bronze. One pedal is at the bottom on the right side.",
+      "refs": [
+        83,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        131
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "Pipe organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pipe_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The organs of St. Bavo, Haarlem",
+      "publisher": "Grote Kerk Haarlem",
+      "url": "https://www.bavo.nl/over-de-bavo-en-de-nieuwe-kerk/grote-of-st-bavokerk/orgels/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Positive organ, attributed to Gottfried Fritzsche",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58901/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Boardwalk Hall Auditorium organ, cover feature",
+      "publisher": "The Diapason",
+      "url": "https://www.thediapason.com/content/boardwalk-hall-auditorium-organ-cover-feature",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Boardwalk Hall organs",
+      "publisher": "Atlantic City Experience",
+      "url": "https://www.atlanticcityexperience.org/the-boardwalk-hall-organs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphony No. 3, Op. 78",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Symphony_No.3,_Op.78_(Saint-Sa%C3%ABns,_Camille)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The names of instruments and voices in foreign languages",
+      "publisher": "Stanford University, CCRMA",
+      "url": "https://ccrma.stanford.edu/~unjung/ins.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Portative organ after Memling",
+      "publisher": "Walter Chinaglia, Organa, organ builder",
+      "url": "https://www.organa.it/instruments/instruments/portative_C2_Memling.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Portative organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Portative_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Power of the True Love Knot",
+      "publisher": "Mainly Norfolk",
+      "url": "https://mainlynorfolk.info/shirley.collins/records/thepowerofthetrueloveknot.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Portative organ, 13th century type",
+      "publisher": "Walter Chinaglia, Organa, organ builder",
+      "url": "https://www.organa.it/instruments/instruments/portative_XIII.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Portative organ after van Eyck",
+      "publisher": "Walter Chinaglia, Organa, organ builder",
+      "url": "https://www.organa.it/instruments/instruments/portative_C2_vEyck.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "List of aerophones by Hornbostel–Sachs number",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_aerophones_by_Hornbostel–Sachs_number",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Plans of instruments",
+      "publisher": "Royal College of Music Museum",
+      "url": "https://www.rcm.ac.uk/museum/collections/plansofinstruments/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bible regal",
+      "publisher": "Musical Instruments Museum, Brussels",
+      "url": "https://www.mim.be/en/collection-piece/bible-regal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Regal",
+      "publisher": "A Dictionary of Music and Musicians, Wikisource",
+      "url": "https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Regal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Regal (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Regal_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "L'Orfeo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/L'Orfeo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clavichord by Barthold Fritz, 1751",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58884/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clavichord",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clavichord",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Hass 1763 clavichord: the instrument",
+      "publisher": "Mozart on the Hass Clavichord",
+      "url": "https://www.mozartclavichord.org.uk/Mozart_on_the_Hass_Clavichord/The_Instrument.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Virginal by Giovanni Celestini, Venice, 1593",
+      "publisher": "Royal College of Music Museum",
+      "url": "http://museumcollections.rcm.ac.uk/collection/Details/collect/1460",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Glass Virginal",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58892/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Virginals",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Virginals",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Rossi Virginal, 1577",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O61533/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "My Ladye Nevells Booke",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/My_Ladye_Nevells_Booke",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fitzwilliam Virginal Book",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Fitzwilliam_Virginal_Book_(Various)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Queen Elizabeth Virginal",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O70511/virginals-celestini-giovanni/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Virginal",
+      "publisher": "A Dictionary of Music and Musicians, Wikisource",
+      "url": "https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Virginal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "French harpsichord after Pascal Taskin",
+      "publisher": "William Horn, harpsichord maker",
+      "url": "https://www.williamhorn.de/en/catalogue/taskin-copia-gb/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harpsichord by Burkat Shudi and John Broadwood",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O55008/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the harpsichord",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_harpsichord",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harpsichord by Pascal Taskin, 1786",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O71079/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harpsichord by Andreas Ruckers the Elder",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58984/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brandenburg Concertos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brandenburg_Concertos",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Goldberg-Variationen, BWV 988",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Goldberg-Variationen,_BWV_988_(Bach,_Johann_Sebastian)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harpsichord",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harpsichord",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harpsichord by Jerome of Bologna, 1521",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58980/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fortepiano after Anton Walter",
+      "publisher": "J. C. Neupert, keyboard maker",
+      "url": "https://www.jc-neupert.de/en/component/virtuemart/new-instruments/fortepianos/fortepiano-a-walter-detail",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Heilmann fortepiano",
+      "publisher": "Muziekinstrumentencollecties, Geelvinck collection",
+      "url": "https://muziekinstrumentencollecties.nl/collectiongeelvinck/heilmann-fortepiano/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mozart's piano returns home to applause",
+      "publisher": "ABC News",
+      "url": "https://abcnews.com/Entertainment/mozarts-piano-returns-home-applause/story?id=17674906",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fortepiano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fortepiano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fantasia in C minor, K. 475",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Fantasia_in_C_minor,_K.475_(Mozart,_Wolfgang_Amadeus)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Model D concert grand",
+      "publisher": "Steinway & Sons",
+      "url": "https://www.steinway.com/pianos/steinway/grand/model-d",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Square piano by Johannes Christopher Zumpe, 1767",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58959/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Square piano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Square_piano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "6 Keyboard Sonatas, Op. 5",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/6_Keyboard_Sonatas,_Op.5_(Bach,_Johann_Christian)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Square piano history",
+      "publisher": "Friends of Square Pianos",
+      "url": "https://www.friendsofsquarepianos.co.uk/square-piano-history/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Concert Grand 290 Imperial",
+      "publisher": "Bösendorfer",
+      "url": "https://www.boesendorfer.com/en/pianos/pianos/Concert-Grand-290-Imperial",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "From touch to string vibrations: motions",
+      "publisher": "KTH Royal Institute of Technology, Five Lectures on the Acoustics of the Piano",
+      "url": "https://www.speech.kth.se/music/5_lectures/askenflt/motions.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano design factors: the cast iron plate",
+      "publisher": "KTH Royal Institute of Technology, Five Lectures on the Acoustics of the Piano",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/thecastiron.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano Concerto No. 2, Op. 18",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Piano_Concerto_No.2,_Op.18_(Rachmaninoff,_Sergei)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano Sonata No. 29, Op. 106",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Piano_Sonata_No.29,_Op.106_(Beethoven,_Ludwig_van)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "From touch to string vibrations: string contact",
+      "publisher": "KTH Royal Institute of Technology, Five Lectures on the Acoustics of the Piano",
+      "url": "https://www.speech.kth.se/music/5_lectures/askenflt/stricont.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Grand piano by William Stodart",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58874/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Names of instruments in several languages",
+      "publisher": "Dolmetsch Online",
+      "url": "https://www.dolmetsch.com/musictheory29.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Upright pianos: K-52",
+      "publisher": "Steinway & Sons",
+      "url": "https://www.steinway.com/pianos/steinway/upright",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steinway Vertegrand",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Steinway_Vertegrand",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Georgian piano",
+      "publisher": "pianohistory.info",
+      "url": "https://pianohistory.info/georgian.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Müller giraffe piano",
+      "publisher": "Muziekinstrumentencollecties, Geelvinck collection",
+      "url": "https://muziekinstrumentencollecties.nl/collectiongeelvinck/muller-giraffe-piano/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "John Isaac Hawkins",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/John_Isaac_Hawkins",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lady Madonna",
+      "publisher": "Apple Corps, thebeatles.com",
+      "url": "https://www.thebeatles.com/lady-madonna",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the pianola: piano players",
+      "publisher": "The Pianola Institute",
+      "url": "https://www.pianola.org/history/history_pianoplayers.cfm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kästner Autopiano",
+      "publisher": "Muziekinstrumentencollecties, Pianola Museum collection",
+      "url": "https://muziekinstrumentencollecties.nl/collectionpianola/kastner-autopiano/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Player piano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Player_piano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Conlon Nancarrow",
+      "publisher": "The Pianola Institute",
+      "url": "https://www.pianola.org/history/history_nancarrow.cfm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The reproducing piano: Duo-Art",
+      "publisher": "The Pianola Institute",
+      "url": "https://www.pianola.org/reproducing/reproducing_duo-art.cfm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Igor Stravinsky",
+      "publisher": "The Pianola Institute",
+      "url": "https://www.pianola.org/history/history_stravinsky.cfm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Conlon Nancarrow",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Conlon_Nancarrow",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the pianola: an overview",
+      "publisher": "The Pianola Institute",
+      "url": "https://www.pianola.org/history/history.cfm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harmonium",
+      "publisher": "A Dictionary of Music and Musicians, Wikisource",
+      "url": "https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Harmonium",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alexandre orgue à double expression",
+      "publisher": "Muziekinstrumentencollecties, Harmonium Museum collection",
+      "url": "https://muziekinstrumentencollecties.nl/collectionharmonium/alexandre-orgue-a-double-expression/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Liebig folding harmonium India",
+      "publisher": "Muziekinstrumentencollecties, Harmonium Museum collection",
+      "url": "https://muziekinstrumentencollecties.nl/collectionharmonium/liebig-folding-harmonium-india/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harmonium",
+      "publisher": "Encyclopædia Britannica 1911, Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Harmonium",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pump organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pump_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Petite messe solennelle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Petite_messe_solennelle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Petite messe solennelle",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Petite_messe_solennelle_(Rossini,_Gioacchino)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bagatelles, Op. 47",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Bagatelles,_Op.47_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Celesta",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/celesta",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Schiedmayer Studio Celesta, C3 to F8",
+      "publisher": "Rythmes et Sons",
+      "url": "https://www.r-sons.com/en/percussion-instruments/keyboards/celestas/schiedmayer-studio-celesta-5-octaves-1-2-c3-f8-id9070",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "All about the celesta",
+      "publisher": "Schiedmayer Celesta GmbH",
+      "url": "https://www.celesta-schiedmayer.de/en/celesta/all-about-the-celesta/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Celesta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Celesta",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "List of idiophones by Hornbostel–Sachs number",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_idiophones_by_Hornbostel–Sachs_number",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The glass armonica: Franklin's instrument in 3D",
+      "publisher": "Marius Comper",
+      "url": "https://mariuscomper.uk/armonica-de-sticla/en/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the glass harmonica",
+      "publisher": "G. Finkenbeiner Inc., instrument maker",
+      "url": "https://www.finkenbeiner.com/harmonicahistory.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glass harmonica",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glass_harmonica",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glass harmonica: key ranges",
+      "publisher": "G. Finkenbeiner Inc., instrument maker",
+      "url": "https://www.finkenbeiner.com/glassharmonica.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Franklin's glass armonica",
+      "publisher": "Independence Hall Association, ushistory.org",
+      "url": "https://www.ushistory.org/franklin/science/armonica.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Benjamin Franklin, scientist and inventor",
+      "publisher": "Library of Congress",
+      "url": "https://www.loc.gov/exhibits/franklin/franklin-scientist.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Miniature Piano Museum: toy pianos",
+      "publisher": "MiniPianos.com",
+      "url": "http://www.minipianos.com/museum7.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Toy piano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Toy_piano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "More than a toy: everything about the toy piano",
+      "publisher": "Interlude",
+      "url": "https://interlude.hk/more-than-a-toy-everything-about-the-toy-piano/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ancient Voices of Children",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ancient_Voices_of_Children",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Accordion",
+      "publisher": "Musikschule Cuxhaven",
+      "url": "https://www.musikschule-cuxhaven.de/en/musicapedia/akkordeon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Weltmeister Saphir piano accordion",
+      "publisher": "Liberty Bellows",
+      "url": "https://www.libertybellows.com/shop/Piano-Accordions/p/NEW-Blue-Weltmeister-Saphir-Piano-Accordion-LMMH-41-120-x106620950.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "FR-8x V-Accordion, specifications",
+      "publisher": "Roland",
+      "url": "https://www.roland.com/global/products/fr-8x/specifications/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Demian's accordion patent of 1829, translated",
+      "publisher": "The Classical Free-Reed, Inc.",
+      "url": "https://www.henrydoktorski.com/free-reed/history/demian.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Accordion questions",
+      "publisher": "Liberty Bellows",
+      "url": "https://www.libertybellows.com/faq.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Accordion",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Accordion",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Suite No. 2, Op. 53",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Suite_No.2,_Op.53_(Tchaikovsky,_Pyotr)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Names of instruments in several languages",
+      "publisher": "Yale University Library",
+      "url": "https://web.library.yale.edu/printpdf/book/export/html/3376",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Concertina FAQ: types of concertina",
+      "publisher": "concertina.info",
+      "url": "https://www.concertina.info/tina.faq/conc-typ.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The legacy of Charles Wheatstone",
+      "publisher": "Horniman Museum",
+      "url": "https://www.horniman.ac.uk/story/the-legacy-of-charles-wheatstone/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Concertina",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Concertina",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "William Kimber",
+      "publisher": "Mainly Norfolk",
+      "url": "https://mainlynorfolk.info/folk/records/williamkimber.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "George Grove's article on the concertina, 1878",
+      "publisher": "International Concertina Association",
+      "url": "https://concertina.org/pica-volume-2-2005/george-groves-article-on-the-concertina-in-the-first-edition-of-a-dictionary-of-music-and-musicians-1878/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The English concertina",
+      "publisher": "East Anglian Traditional Music Trust",
+      "url": "https://www.eatmt.org.uk/the-english-concertina/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bandonion, professional model",
+      "publisher": "Harry Geuns, bandoneon maker",
+      "url": "https://bandoneon-maker.com/harry-geuns-bandonions-professional-model/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The origin of the bandoneon",
+      "publisher": "Bandovalo",
+      "url": "https://bandovalo.com/bandoneon-blog/bandoneon-origin/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bandoneon",
+      "publisher": "Harmonikamuseum Zwota",
+      "url": "https://harmonika-museum.de/en/kategorisierung/bandoneon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History",
+      "publisher": "Bandonion & Concertinafabrik Klingenthal",
+      "url": "https://bandonionfabrik.de/geschichte.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tango: Zero Hour",
+      "publisher": "Nonesuch Records",
+      "url": "https://www.nonesuch.com/albums/tango-zero-hour",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Astor Piazzolla",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Astor_Piazzolla",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "AA bandoneon",
+      "publisher": "aa-bandoneon.de",
+      "url": "https://aa-bandoneon.de/en/beispiel-seite/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bandoneon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bandoneon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About carillons",
+      "publisher": "The Guild of Carillonneurs in North America",
+      "url": "https://www.gcna.org/about-carillons",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The carillon",
+      "publisher": "The Riverside Church in the City of New York",
+      "url": "https://www.trcnyc.org/carillon/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Carillon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Carillon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Memorial Chimes",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Memorial_Chimes_(Elgar,_Edward)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Discover the carillon",
+      "publisher": "World Carillon Federation",
+      "url": "https://carillon.org/en/discover-en/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the carillon",
+      "publisher": "The Guild of Carillonneurs in North America",
+      "url": "https://www.gcna.org/about-carillons/history",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The bandoneon",
+      "publisher": "bandoneonplayer.com",
+      "url": "https://bandoneonplayer.com/bandoneone.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "5 1/2 octave celesta, model Studio",
+      "publisher": "Schiedmayer Celesta GmbH",
+      "url": "https://www.celesta-schiedmayer.de/en/celesta/celesta-models/5-5-octave-model-studio/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Positiv (Musikinstrument)",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Positiv_(Musikinstrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Positive organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Positive_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Klop continuo organs",
+      "publisher": "Carey Beebe Harpsichords",
+      "url": "https://www.hpschd.nu/imp/klop.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Continuo organ, full specification",
+      "publisher": "Harrison & Harrison",
+      "url": "https://www.harrisonorgans.com/wp-content/uploads/2012/03/Continuo-Colour-Full-Spec.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chest organs",
+      "publisher": "Rieger Orgelbau",
+      "url": "https://www.rieger-orgelbau.com/en/instrumente/truhenorgeln",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Duoi organi per Monteverdi",
+      "publisher": "Walter Chinaglia",
+      "url": "https://www.organa.it/monteverdi/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The creation of a Monteverdi organ",
+      "publisher": "Het Orgel",
+      "url": "https://www.hetorgel.nl/en/2020/07/the-creation-of-a-monteverdi-organ/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saul (Handel)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saul_(Handel)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Präpariertes Klavier",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Pr%C3%A4pariertes_Klavier",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano préparé",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Piano_pr%C3%A9par%C3%A9",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pianoforte preparato",
+      "publisher": "Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Pianoforte_preparato",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Prepared piano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Prepared_piano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Prepared Piano Music of John Cage: Towards an Understanding of Sounds and Preparations, Simon Peter Anderson, 2012",
+      "publisher": "University of Huddersfield, copy at Opus Klassiek",
+      "url": "https://www.opusklassiek.nl/componisten/cage_prepared_piano.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How the piano came to be prepared, by John Cage",
+      "publisher": "johncage.org",
+      "url": "https://data-johncage.org/preparedPiano/howThePiano.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sonatas and Interludes",
+      "publisher": "Wise Music Classical",
+      "url": "https://www.wisemusicclassical.com/work/67740/Sonatas-and-Interludes--John-Cage/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sonatas and Interludes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sonatas_and_Interludes",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Works for prepared piano by John Cage",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Works_for_prepared_piano_by_John_Cage",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Klaviaturglockenspiel",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Klaviaturglockenspiel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Keyboard glockenspiel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Keyboard_glockenspiel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Schiedmayer keyboard glockenspiel, 3 1/2 octaves, C5 to G8",
+      "publisher": "Rhythm & Sons",
+      "url": "https://www.r-sons.com/en/percussion-instruments/keyboards/glockenspiels/schiedmayer-pagageno-keyboard-glockenspiel-3-octaves-1-2-c5-g8-id675",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glockenspiel",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/glockenspiel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Keyboard glockenspiel",
+      "publisher": "Schiedmayer Celesta GmbH",
+      "url": "https://www.celesta-schiedmayer.de/en/glockenspiels/keyboard-glockenspiel/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Die Zauberflöte: What's in a Title?",
+      "publisher": "BYU Studies",
+      "url": "https://byustudies.byu.edu/article/die-zauberflte-whats-in-a-title",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Magic Flute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Magic_Flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Organ concertos, Op. 4 (Handel)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Organ_concertos,_Op._4_(Handel)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bell Weights and Sizes",
+      "publisher": "Chime Master Help",
+      "url": "https://help.chimemaster.com/p/Bell_Weights_and_Sizes",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "2013 Toy Piano and Unconventional Instrument",
+      "publisher": "UnCaged Toy Piano",
+      "url": "http://uncagedtoypiano.org/?page_id=278",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Letter 4397, Tchaikovsky to Pyotr Jurgenson, June 1891",
+      "publisher": "Tchaikovsky Research",
+      "url": "https://en.tchaikovsky-research.net/pages/Letter_4397",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Fitzwilliam Virginal Book",
+      "publisher": "HOASM (Here Of A Sunday Morning)",
+      "url": "http://www.hoasm.org/IVM/MSFWVB.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano Sonata No. 29 (Beethoven)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piano_Sonata_No._29_(Beethoven)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Carnival of the Animals",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Carnival_of_the_Animals",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "My Instrument: The Toy Piano",
+      "publisher": "Limelight",
+      "url": "https://limelight-arts.com.au/features/my-instrument-the-toy-piano/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wozzeck",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wozzeck",
+      "read": "2026-12-30"
+    }
+  ]
+}

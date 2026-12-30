@@ -1,0 +1,142 @@
+{
+  "id": "church-bell",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Bell": {
+      "why": "The heavy bronze bends in many ways at once, and each way has its own tone. Founders cut metal from the inside until five of them fit: hum, prime, tierce, quint and nominal.",
+      "ref": 1,
+      "fact": {
+        "text": "Physicists hung up a bell of this size, 70 cm wide and 214 kg heavy, and looked for its tones one by one. They found 134.",
+        "ref": 0
+      }
+    },
+    "Cut piece": {
+      "why": "The wall is thickest where the clapper hits, just above the rim. A wall of the same thickness all the way up would give other tones, and they would not fit together.",
+      "ref": 2,
+      "fact": {
+        "text": "The curve of the wall decides which tones a bell has. Each foundry draws its own curve and keeps it a secret.",
+        "ref": 2
+      }
+    },
+    "Crown": {
+      "why": "The loops carry the whole weight of the bell. They stand on top of the head, and there they hardly change its sound.",
+      "ref": 2,
+      "fact": {
+        "text": "A bell with a crack in the crown can ring well for years. A crack at the rim ruins it at once.",
+        "ref": 3
+      }
+    },
+    "Headstock": {
+      "why": "It joins the bell to its axis. The bell cannot move without it, so a pull on the wheel turns both of them together.",
+      "ref": 3
+    },
+    "Straps": {
+      "why": "Strong iron joins the crown to the beam above it. The nuts on top pull the two together, so that the bell and the headstock are one piece.",
+      "ref": 4
+    },
+    "Gudgeons": {
+      "why": "Two short pins carry the bell, the headstock and the wheel. All of it turns on them, so they must lie in one straight line.",
+      "ref": 3
+    },
+    "Bearings": {
+      "why": "They let the pins turn with little friction. Then one person can swing a bell that is several times as heavy as a person.",
+      "ref": 5,
+      "fact": {
+        "text": "Old bells turn in plain cups of metal. Bells that are hung today mostly run on balls or rollers, as a bicycle wheel does.",
+        "ref": 5
+      }
+    },
+    "Wheel": {
+      "why": "With a simple lever a bell only rocks. A full wheel lets the rope wind up in both directions, so the bell can turn all the way round, and the ringer can choose when it speaks.",
+      "ref": 1,
+      "fact": {
+        "text": "In the Middle Ages a bell had only half a wheel. The full wheel came in the 15th or 16th century and made the English art of change ringing possible.",
+        "ref": 3
+      }
+    },
+    "Rope": {
+      "why": "It leads the pull of the ringer to the rim of the wheel. The ringer stands at least one floor below, and the rope goes through the floors.",
+      "ref": 6,
+      "fact": {
+        "text": "The rope is tied to the spokes and comes out through a hole in the rim, at about 2 o'clock. So one pull winds up only a little rope, and the next one winds up much more.",
+        "ref": 6
+      }
+    },
+    "Stay": {
+      "why": "Ringers rest the bell with its mouth up. The stay leans on the slider then, and the bell waits there until the next pull.",
+      "ref": 6,
+      "fact": {
+        "text": "It is made to break. If somebody pulls too hard, this cheap bar of ash snaps, the bell turns on freely, and nothing costly is hurt.",
+        "ref": 6
+      }
+    },
+    "Slider": {
+      "why": "It stops the stay, but it can move a little to each side. So the bell may go just past its highest point on both sides and rest there.",
+      "ref": 5
+    },
+    "Staple": {
+      "why": "It holds the clapper under the middle of the head and lets it swing only across the headstock. So the ball meets the same height of the wall on both sides.",
+      "ref": 4
+    },
+    "Clapper": {
+      "why": "The ball must hit the thickest place of the wall. It swings faster than the bell, catches up with it and strikes when the bell is on its way up.",
+      "ref": 5,
+      "fact": {
+        "text": "The clapper must be softer than the bell. Iron that is too hard would harm the bronze over the years at the place where it strikes.",
+        "ref": 4
+      }
+    },
+    "Frame": {
+      "why": "A swinging bell pushes hard to the sides. The slanting beams lead this push down into the walls of the tower.",
+      "ref": 1,
+      "fact": {
+        "text": "When a bell swings full circle, it presses down with up to four times its weight and pushes to the side with twice its weight. Builders turn some bells by a quarter, so that they do not all push the same way.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Normal modes of the modern English church bell",
+      "publisher": "R. Perrin, T. Charnley and J. DePont, Journal of Sound and Vibration, 1983",
+      "url": "https://www.hibberts.co.uk/wp-content/uploads/2022/01/perrin_charnley_depont_1982.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Mathematics of Bell Ringing",
+      "publisher": "Sarah Hart, Gresham College",
+      "url": "https://www.gresham.ac.uk/sites/default/files/2021-01-05-1300_HART_Bells_T.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glockenrippe",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Glockenrippe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Church Bells",
+      "publisher": "H. B. Walters, 1908, Project Gutenberg",
+      "url": "https://mirror.csclub.uwaterloo.ca/gutenberg/4/6/2/7/46273/46273-h/46273-h.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kirchenglocke",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Kirchenglocke",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ring of bells",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ring_of_bells",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How Bells Work",
+      "publisher": "Bell Ringing Derbyshire",
+      "url": "https://bellringingderbyshire.org.uk/how-bells-are-rung/",
+      "read": "2026-12-30"
+    }
+  ]
+}

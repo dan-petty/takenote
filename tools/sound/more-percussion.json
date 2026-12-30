@@ -1,0 +1,170 @@
+{
+  "sources": {
+    "vcsl": {
+      "title": "Versilian Community Sample Library",
+      "publisher": "Versilian Studios, recorded by Sam Gossner and Simon Dalzell",
+      "url": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0"
+    },
+    "vsco": {
+      "title": "VSCO 2 Community Edition",
+      "publisher": "Versilian Studios, recorded by Sam Gossner and Simon Dalzell",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0"
+    },
+    "wws-typewriter": {
+      "title": "WWS Typewriter",
+      "publisher": "Konrad Gutkowski for Work With Sounds, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg",
+      "license": "CC BY 4.0"
+    },
+    "jews-harp-schwicky": {
+      "title": "Jew's harp example",
+      "publisher": "Schwicky, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Jew%27s_harp_example.ogg",
+      "license": "Public domain"
+    },
+    "model-cowbell": {
+      "title": "Bells and Cowbells: Chronic Bell Exposure and Its Effect on Cows",
+      "publisher": "PLOS ONE",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0131632",
+      "license": "CC BY 4.0. Only measures were taken from its sound file, the code is our own (MIT)"
+    },
+    "model-hammer": {
+      "title": "Mahler's big bang",
+      "publisher": "RNZ Concert",
+      "url": "https://www.rnz.co.nz/concert/programmes/three-to-seven/audio/2019001037/mahler-s-big-bang",
+      "license": "Facts only, the code is our own (MIT)"
+    },
+    "model-galoubet": {
+      "title": "Galoubet, tambourin",
+      "publisher": "La Miougrano de Fréjus",
+      "url": "https://www.lamiougranodefrejus.fr/galoubet-tambourin",
+      "license": "Facts only, the code is our own (MIT)"
+    }
+  },
+  "items": {
+    "tom-toms": {
+      "source": "vcsl",
+      "what": "Two tom-toms: the high one with a stick and a mallet, the low one with a stick and a mallet, and a roll on the low one",
+      "kind": "hit",
+      "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/",
+      "notes": {
+        "41": "Tom%202/Stick/TomL_RollS_v2_rr1_Mid.wav",
+        "43": "Tom%202/Mallet/TomL_HitM_v3_rr1_Mid.wav",
+        "45": "Tom%202/Stick/TomL_HitS_v3_rr1_Mid.wav",
+        "48": "Tom%201/Mallet/TomH_HitM_v3_rr1_Mid.wav",
+        "50": "Tom%201/Stick/TomH_HitS_v3_rr1_Mid.wav"
+      }
+    },
+    "siren": {
+      "source": "vsco",
+      "what": "A small siren that a player blows like a whistle, with the same kind of wheel as in the siren with a crank: a long rise, a slow wail up and down, and a fast howl",
+      "kind": "hit",
+      "sec": 8,
+      "fade": 0.4,
+      "base": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Miscellania%20Raw/Misc%201/",
+      "notes": {
+        "60": "siren4.wav",
+        "62": "siren5.wav",
+        "64": "siren1.wav"
+      }
+    },
+    "turkish-crescent": {
+      "source": "vcsl",
+      "what": "Sleigh bells, a near relative: a bunch of small round bells that one shakes. A Turkish crescent has more of them, of many sizes. Two shakes and one hard stroke",
+      "kind": "hit",
+      "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Sleigh%20Bells/",
+      "notes": {
+        "81": "sleighbell2_shake1.wav",
+        "82": "sleighbell2_hit_loud.wav",
+        "83": "sleighbell1_shake1.wav"
+      }
+    },
+    "typewriter": {
+      "source": "wws-typewriter",
+      "what": "An Erika 5 from 1940, a German typewriter: one key, fast typing, the bell, and the way back of the carriage",
+      "kind": "hit",
+      "sec": 3.5,
+      "fade": 0.03,
+      "base": "",
+      "notes": {
+        "60": "https://upload.wikimedia.org/wikipedia/commons/2/25/WWS_Typewriter.ogg#t=17.86,18.07",
+        "62": "https://upload.wikimedia.org/wikipedia/commons/2/25/WWS_Typewriter.ogg#t=11.05,14.45",
+        "64": "https://upload.wikimedia.org/wikipedia/commons/2/25/WWS_Typewriter.ogg#t=18.36,19.2",
+        "65": "https://upload.wikimedia.org/wikipedia/commons/2/25/WWS_Typewriter.ogg#t=20.4,22"
+      }
+    },
+    "jews-harp": {
+      "source": "jews-harp-schwicky",
+      "what": "One jew's harp with a deep note near E flat 2. Each piece is one stroke, and the note is the overtone that the mouth brings out",
+      "kind": "ring",
+      "sec": 0.7,
+      "fade": 0.15,
+      "base": "",
+      "checked": "The deep note of the tongue is always there, so the tool finds that one. The strongest overtone of each stroke was measured in the spectrum: numbers 8, 9, 11, 12, 13, 14 and 15 of 79.6 Hz. The mouth moves a little, so some strokes slide to the next number at the end.",
+      "notes": {
+        "75": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=5.82,6.41&cents=39",
+        "77": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=1.53,1.89&cents=43",
+        "81": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=7.47,8.04&cents=-10",
+        "82": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=13.6,14.2&cents=42",
+        "84": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=12.4,13&cents=-19",
+        "85": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=9.35,9.95&cents=7",
+        "86": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jew%27s_harp_example.ogg#t=8.77,9.34&cents=28"
+      }
+    },
+    "almglocken": {
+      "source": "model-cowbell",
+      "recipe": "cowbell",
+      "what": "Calculated: a tuned cowbell without its clapper, struck with a rubber mallet",
+      "basis": "A sum of 16 tones that die away. Their distances were measured on one stroke of a real cow bell, in the sound file of a study with cows. The lowest tone gives the note, so it was made the strongest one here. How long a low bell rings is an estimate from the small one.",
+      "with": {
+        "soft": 2600,
+        "t60": 1.9
+      }
+    },
+    "mahler-hammer": {
+      "source": "model-hammer",
+      "recipe": "hammerBox",
+      "what": "Calculated: a heavy wooden hammer on a plywood box with a pad. All keys give the same blow",
+      "basis": "The lid of a box of 80 cm, as the New Zealand Symphony Orchestra built it, bends like a plate that is held at its edges. The lowest tone of the lid is near 91 Hz, and the air in the hole swings below it. The thickness of 18 mm, the size of the hole and the damping are estimated.",
+      "with": {
+        "side": 0.8,
+        "thick": 0.018,
+        "hole": 0.13
+      }
+    },
+    "pipe-and-tabor": {
+      "source": "model-galoubet",
+      "recipe": "pipeAndTabor",
+      "what": "Calculated: a pipe of 30 cm and a deep drum with a string that buzzes. The drum beats along, but never faster than about twice in a second",
+      "basis": "A jet of air on the edge of a very narrow tube. It plays only the overtones, so the tone is thin and nearly pure. The drum is a skin of 35 cm with a string across it. The tones of a skin come from the formula for a round membrane, the deepest one near 128 Hz is an estimate.",
+      "with": {
+        "shape": [
+          0,
+          -18,
+          -25,
+          -34,
+          -40
+        ],
+        "breath": -34,
+        "hiss": {
+          "db": -40,
+          "q": 0.9
+        },
+        "attack": 0.025,
+        "scoop": 30,
+        "chiff": 4,
+        "wobble": {
+          "rate": 5,
+          "cents": 3,
+          "db": 0.6
+        },
+        "seed": 91,
+        "drum": {
+          "low": 128
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "bagpipe",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Bag": {
+      "why": "It holds a store of air under the arm. The player squeezes it while taking a breath, so the pressure stays the same and the sound never stops.",
+      "ref": 1,
+      "fact": {
+        "text": "Most bags are made of cow or sheep skin, or of modern cloth. Some have even been made of kangaroo skin.",
+        "ref": 1
+      }
+    },
+    "Blowpipe stock": {
+      "why": "A stock is a socket that is fixed in the bag. The pipe sits in it with a tight joint, and one can pull it out again without a hole in the bag.",
+      "ref": 7
+    },
+    "Valve": {
+      "why": "The breath pushes the flap open. The pressure of the bag shuts it again, so the air cannot come back while the player breathes in.",
+      "ref": 1,
+      "fact": {
+        "text": "A few pipers play without a valve. They close the blowpipe with the tongue each time they take a breath.",
+        "ref": 1
+      }
+    },
+    "Blowpipe": {
+      "why": "It brings the breath into the bag. The breath does not make the notes: it keeps the bag full, and the arm presses the air on to the reeds.",
+      "ref": 7
+    },
+    "Mouthpiece": {
+      "why": "Lips and teeth hold it. No reed is near the mouth, so a piper cannot use the tongue to make a note soft, loud or short.",
+      "ref": 0,
+      "fact": {
+        "text": "Because the sound never stops, two equal notes would melt into one. Pipers put very fast extra notes between them.",
+        "ref": 0
+      }
+    },
+    "Chanter stock": {
+      "why": "It holds the chanter in the neck of the bag. It is also a room for the reed, which must stand free in the air of the bag.",
+      "ref": 0
+    },
+    "Chanter reed": {
+      "why": "Two blades of cane beat against each other and make the note of the chanter. The moist breath softens them, and the pressure of the air closes them a little. Both change the pitch.",
+      "ref": 3,
+      "fact": {
+        "text": "The bagpipe still plays when a drone reed breaks. When this small reed breaks, the melody is gone.",
+        "ref": 1
+      }
+    },
+    "Chanter": {
+      "why": "Each open hole ends the column of air earlier, and a shorter column sounds higher. The pads of the fingers close the holes. Beginners often use the tips by mistake.",
+      "ref": 4,
+      "fact": {
+        "text": "Its high G is about a third of a half step lower than a piano would play it. This way it fits the sound of the bass drone.",
+        "ref": 9
+      }
+    },
+    "Drone stocks": {
+      "why": "They are tied into the back of the bag and carry the three drones. The drone reeds hang down inside them, safe from fingers and rain.",
+      "ref": 0,
+      "fact": {
+        "text": "The thread that seals the joints in the stocks is called hemp, but today it is almost always made of linen.",
+        "ref": 1
+      }
+    },
+    "Drone reeds": {
+      "why": "One tongue is fixed at one end and beats on the opening of a tube. With too much pressure it stays shut, and the drone falls silent. A small ring on the tongue sets this limit.",
+      "ref": 6,
+      "fact": {
+        "text": "By tradition they are cut from cane that looks like bamboo. Today, many have a body of plastic or carbon fiber.",
+        "ref": 1
+      }
+    },
+    "Lower joints": {
+      "why": "The thread at the foot makes a tight fit in the stock. The long pin at the top is the tuning slide: the next joint moves up and down on it.",
+      "ref": 1,
+      "fact": {
+        "text": "The hole through these joints is narrow. In a table of about 60 sets of pipes, it is only 7 to 11 mm wide.",
+        "ref": 2
+      }
+    },
+    "Bass middle joint": {
+      "why": "It adds length. The bass sounds one octave below the two tenors, and for this the pipe must be about twice as long. It gives the bass a second tuning slide.",
+      "ref": 1,
+      "fact": {
+        "text": "On an old set in a museum in New York, the bass drone is 94 cm long. Each tenor drone is exactly half as long.",
+        "ref": 5
+      }
+    },
+    "Bass top": {
+      "why": "Pulled out, the pipe gets longer and the drone gets lower. The player moves it until the bass and the chanter agree and the sound stands still.",
+      "ref": 1
+    },
+    "Tenor tops": {
+      "why": "Each one slides on its pin until both tenors sound the same note, one octave below the low A of the chanter. A small error makes the sound beat.",
+      "ref": 0,
+      "fact": {
+        "text": "Popular stories say that old pipes were made of local wood, such as holly. The records show hard tropical wood that came by ship.",
+        "ref": 0
+      }
+    },
+    "Drone cord": {
+      "why": "It ties the three drones together, so that they stay side by side on the shoulder. The tassels are for show.",
+      "ref": 8,
+      "fact": {
+        "text": "On June 6, 1944, Bill Millin marched up and down a beach in Normandy and played his pipes while the soldiers landed under fire.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Great Highland bagpipe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Great_Highland_bagpipe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bagpipe Anatomy",
+      "publisher": "Andrew T. Lenz, Jr.",
+      "url": "https://www.bagpipejourney.com/articles/bagpipes_anatomy.shtml",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bagpipe Bore Measurements",
+      "publisher": "Andrew T. Lenz, Jr.",
+      "url": "https://www.bagpipejourney.com/articles/bore-measurements-bagpipes.shtml",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bagpipe Chanter Reed Basics",
+      "publisher": "Andrew T. Lenz, Jr.",
+      "url": "https://www.bagpipejourney.com/articles/chanterreed.shtml",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bagpipe Finger Positions",
+      "publisher": "Andrew T. Lenz, Jr.",
+      "url": "https://www.bagpipejourney.com/articles/finger_positions.shtml",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Great Highland Bagpipe, 503473",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503473",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Setting Up Your Drone Reeds",
+      "publisher": "Kinnaird Bagpipes",
+      "url": "https://kinnairdbagpipes.com/setting-up-your-drone-reeds/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bagpipes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bagpipes",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glossary of bagpipe terms",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glossary_of_bagpipe_terms",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Pitch and Scale of the Great Highland Bagpipe",
+      "publisher": "Ewan A. Macpherson",
+      "url": "http://publish.uwo.ca/~emacphe3/pipes/acoustics/pipescale.html",
+      "read": "2026-12-30"
+    }
+  ]
+}

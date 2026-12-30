@@ -1,0 +1,160 @@
+"""Makes the sound files of the page from free recordings. It needs only numpy and soundfile, no ffmpeg:
+  uv venv .local/venv && uv pip install --python .local/venv/bin/python numpy soundfile
+usage: python tools/sound/build.py GROUP [instrument or instrument:note ...]   reads tools/sound/GROUP.json, writes assets/sound/<instrument>/<note>.mp3 and tools/sound/built/GROUP.json
+       python tools/sound/build.py --merge                  writes data/sounds.json from all groups
+A manifest: { "sources": { "vsco": { "title", "publisher", "url", "license" } }, "items": { "violin": { "source": "vsco", "what": "Solo violin with vibrato", "kind": "hold", "base": "https://.../", "notes": { "55": "file.wav" } } } }
+notes: the MIDI number that SOUNDS (the A of 440 Hz is 69) and the file. The tool measures each note and stops when the file has another pitch: names of files are often one octave off. A piece of a longer recording: "file.wav#t=12.3,15.8" (seconds). After it can follow "&loop=.41,.98" (this loop in the piece, for a voice with vibrato: the tool only finds the best end within 12 ms) and "&cents=-12" (the mean pitch, measured by hand). A file in a zip on a server that sends pieces: "https://.../archive.zip!/folder/file.wav". A list of notes that are built already, ["bass 60", "tenor 60"], gives these voices together: a choir.
+kind: hold (a loop goes on while the key is down), ring (it dies away by itself), hit (no pitch). More keys: sec, fade (the longest cross-fade at the end of the loop in seconds, normally .25; the tool takes a shorter one when the pitch moves a little and a long one makes a hole in the loudness), least (the shortest loop, normally 1.2 s; for short notes with a steady tone), even (0 to 1: how much of a slow swell the tool takes away, as a hand on the loudness knob would), rise (seconds until a piece is at full loudness, normally .003), fade (seconds at the end; for a gong that rings longer than its file), gain, release, damped (a ring that stops with the key), checked (a reason why the pitch cannot be measured, for bells).
+as: { "voice": { "as": "tenor", "what": "A tenor sings ..." } } gives a model that shows only one part of an instrument the sound of the whole one. Its text must say so.
+"""
+import os
+for k in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS'): os.environ[k] = '1'  # many threads only wait for each other here
+import hashlib, io, json, sys, tempfile, urllib.request, zipfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+import numpy as np, soundfile as sf
+ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent; RATE = 44100
+
+def biquad(x, b, a):
+    y = np.empty(len(x)); z1 = z2 = 0.0; b0, b1, b2 = b; a1, a2 = a
+    for i, v in enumerate(x.tolist()): o = b0 * v + z1; z1 = b1 * v - a1 * o + z2; z2 = b2 * v - a2 * o; y[i] = o
+    return y
+def weigh(x, sr):
+    """The two filters of ITU-R BS.1770, with coefficients for this sample rate."""
+    K = np.tan(np.pi * 1681.974450955533 / sr); Q = .7071752369554196; h = 10 ** (3.999843853973347 / 20); m = h ** .4996667741545416; d = 1 + K / Q + K * K
+    x = biquad(x, [(h + m * K / Q + K * K) / d, 2 * (K * K - h) / d, (h - m * K / Q + K * K) / d], [2 * (K * K - 1) / d, (1 - K / Q + K * K) / d])
+    K = np.tan(np.pi * 38.13547087602444 / sr); Q = .5003270373238773; d = 1 + K / Q + K * K; return biquad(x, [1, -2, 1], [2 * (K * K - 1) / d, (1 - K / Q + K * K) / d])
+def loudness(x, sr):
+    """Integrated loudness in LUFS, with the two gates."""
+    w, h = int(.4 * sr), int(.1 * sr); x = np.pad(x, (0, max(0, w - len(x)))); c = np.r_[0, np.cumsum(weigh(x, sr) ** 2)]; e = np.array([(c[i + w] - c[i]) / w for i in range(0, len(x) - w + 1, h)]); L = lambda v: -.691 + 10 * np.log10(v + 1e-12)
+    g = e[L(e) > -70]; return float(L(g[L(g) > L(g.mean()) - 10].mean())) if len(g) else -70.0
+
+def alike(x, lag):
+    """How much the sound repeats after this many samples: 1 is the same. The lag can lie between two samples."""
+    i = int(lag); f = lag - i; a = x[:-i - 1]; b = x[i:-1] * (1 - f) + x[i + 1:] * f; return float(a @ b / np.sqrt((a @ a) * (b @ b) + 1e-20))
+def pitch(x, sr, note):
+    """The distance from the note in cents, and faults: { cents, sure, fault }."""
+    T = sr / (440 * 2 ** ((note - 69) / 12)); at = int(.25 * sr) if len(x) > .9 * sr else int(.03 * sr); y = x[at:at + int(max(.35 * sr, 12 * T))]; y = y - y.mean()
+    if len(y) < 4 * T: return dict(cents=0, sure=0, fault='too short')
+    cents = np.arange(-160, 161, 4); r = [alike(y, T * 2 ** (-c / 1200)) for c in cents]; k = int(np.argmax(r)); best = cents[k]; n = max(1, min(int(len(y) / T / 3), 12)) # over n turns the measure is finer
+    fine = np.arange(best - 14, best + 15, 1); q = [alike(y, n * T * 2 ** (-c / 1200)) for c in fine]; c = int(fine[int(np.argmax(q))]); sure = max(r); t = T * 2 ** (-c / 1200)
+    up = {m: alike(y, t / m) for m in (2, 3)}; fault = None
+    if sure < .8: fault = f'it does not repeat with this pitch ({sure:.2f}): perhaps it sounds lower'
+    elif abs(c) > 70: fault = f'{c} cents away'
+    elif max(up.values()) > .985 * sure: fault = f'it repeats also {max(up, key=up.get)} times faster: it sounds higher'
+    return dict(cents=c, sure=round(sure, 3), fault=fault)
+
+def loop(x, sr, xf=.25, least=1.2, near=None):
+    """The best loop: its start lies between .8 and 1.4 s and its end as late as possible. The last part fades into the sound before the start."""
+    n, w = int(xf * sr), 2048; best = (-2, 0, 0)
+    for s in ([int(near[0] * sr)] if near else np.linspace(max(.8, xf + .05) * sr, 1.4 * sr, 7).astype(int)):
+        a = x[s:s + w]; lo, hi = (int((near[1] - .012) * sr), int((near[1] + .012) * sr)) if near else (s + int(least * sr), len(x) - w - int(.03 * sr))
+        if hi - lo < (1 if near else w): continue
+        seg = x[lo:hi + w]; c = np.r_[0, np.cumsum(seg ** 2)]; size = 1 << int(np.ceil(np.log2(len(seg) + w))); r = np.fft.irfft(np.fft.rfft(seg, size) * np.conj(np.fft.rfft(a, size)), size)[:len(seg) - w + 1] / np.sqrt((a @ a) * (c[w:] - c[:-w]) + 1e-20); k = int(r.argmax())
+        if r[k] > best[0]: best = (float(r[k]), int(s), lo + k)
+    r, s, e = best
+    if not e: raise ValueError('too short for a loop')
+    y = x[:e + int(.03 * sr)].copy(); h = np.ones(int(.03 * sr)) / int(.03 * sr); L = lambda v: 10 * np.log10(np.convolve(v * v, h, 'valid') + 1e-9)
+    for n in [q for q in (n, n // 2, n // 4, n // 8) if q >= .03 * sr]: # when the pitch moves, the two waves cancel each other in a long fade: take the longest one without a hole in the loudness
+        t = np.linspace(0, 1, n); out, inn = (1 - t, t) if r > .9 else (np.sqrt(1 - t), np.sqrt(t)); y[:e] = x[:e]; y[e - n:e] = x[e - n:e] * out + x[s - n:s] * inn; a, b = x[max(0, e - n - len(h)):e], x[max(0, s - n - len(h)):s]; k = min(len(a), len(b))
+        if (np.minimum(L(a[-k:]), L(b[-k:])) - L(y[e - k:e])).max() < 1.5: break
+    y[e:] = x[s:s + len(y) - e]; return y, [round(s / sr, 6), round(e / sr, 6)], round(r, 3)
+
+def seam(path, at):
+    """The file after the encoder is not exactly the sound before it, and a small step where the loop goes back is a tick. The 30 ms after the loop are the same as those after its start: both points move there to the place where the step is smallest."""
+    x, sr = sf.read(path); s, e = (int(round(t * sr)) for t in at); m = min(int(.022 * sr), len(x) - e - 2); d = np.abs(x[e - 1:e + m] - x[s - 1:s + m]); k = int(np.argmin(d[:-2] + 2 * d[1:-1] + d[2:])); return [round((s + k) / sr, 6), round((e + k) / sr, 6)]
+
+class Pieces(io.RawIOBase):
+    """A file on a server, read in pieces: for one file out of a large zip."""
+    def __init__(self, url): self.url, self.at = url, 0; self.size = int(self.ask(0, 0).headers['Content-Range'].split('/')[1])
+    def ask(self, a, b): return urllib.request.urlopen(urllib.request.Request(self.url, headers={'User-Agent': 'sample-build/1.0', 'Range': f'bytes={a}-{b}'}), timeout=50)
+    def seekable(self): return True
+    def readable(self): return True
+    def tell(self): return self.at
+    def seek(self, to, how=0): self.at = to + (0, self.at, self.size)[how]; return self.at
+    def readinto(self, b):
+        if self.at >= self.size: return 0
+        d = self.ask(self.at, min(self.size, self.at + len(b)) - 1).read(); b[:len(d)] = d; self.at += len(d); return len(d)
+
+def fetch(url):
+    """One file, kept in .local/sound-cache only when KEEP=1."""
+    url = url.split('#')[0]; keep = ROOT / '.local/sound-cache' / (hashlib.sha1(url.encode()).hexdigest() + Path(url).suffix)
+    if keep.exists(): return keep, False
+    req = urllib.request.Request(url, headers={'User-Agent': 'sample-build/1.0'})
+    if '.zip!/' in url: archive, name = url.split('!/'); data = zipfile.ZipFile(io.BufferedReader(Pieces(archive), 1 << 18)).read(name)
+    else:
+        with urllib.request.urlopen(req, timeout=50) as r: data = r.read(90_000_000)
+    if os.environ.get('KEEP'): keep.parent.mkdir(parents=True, exist_ok=True); keep.write_bytes(data); return keep, False
+    f = tempfile.NamedTemporaryFile(suffix=Path(url).suffix, delete=False); f.write(data); f.close(); return Path(f.name), True
+
+def blend(parts, key, sec=8):
+    """Notes that are already built, together: a choir out of single voices. Each goes round in its own loop, a little apart from the others in time and in pitch."""
+    built = {k: v for f in (HERE / 'built').glob('*.json') for k, v in json.loads(f.read_text()).items()}; out = np.zeros(int(sec * RATE))
+    for i, p in enumerate(parts):
+        inst, n = p.split(); v = built[inst][n]; x, _ = sf.read(ROOT / 'assets/sound' / v['file']); s, e = (t * RATE for t in v['loop']); step = 2 ** ((key - int(n) - v.get('cents', 0) / 100 + (i * 5 % 7 - 3) * .02) / 12)
+        at = (np.arange(len(out)) - i * 3 % 5 * .012 * RATE) * step; at = np.where(at < e, at, s + (at - s) % (e - s)); out += np.where(at < 0, 0, np.interp(at, np.arange(len(x)), x))
+    return out
+
+def note(inst, item, key, name):
+    if isinstance(name, list): url, x, sr = '', blend(name, int(key))[:, None], RATE
+    else:
+        url = name if '://' in name else item.get('base', '') + name; f, once = fetch(url)
+        try: x, sr = sf.read(f, always_2d=True)
+        finally:
+            if once: os.unlink(f)
+    x = x.mean(1); kind = item['kind']
+    part = dict(p.split('=') for p in url.partition('#')[2].split('&') if p)
+    if 't' in part: a, b = (int(float(v) * sr) for v in part['t'].split(',')); x = x[a:b]
+    sec = item.get('sec', {'hold': 3.5, 'ring': 5, 'hit': 3}[kind])
+    e = np.convolve(x[:20 * sr] ** 2, np.ones(256) / 256, 'same'); first = max(0, int(np.argmax(e > 1e-3 * e.max())) - int(.05 * sr)); x = x[first:first + int((sec + .3) * sr)]
+    if sr != RATE: n = int(len(x) * RATE / sr); x = np.fft.irfft(np.fft.rfft(x)[:n // 2 + 1] if n <= len(x) else np.pad(np.fft.rfft(x), (0, n // 2 + 1 - len(x) // 2 - 1)), n) * n / len(x); sr = RATE
+    e = np.convolve(x * x, np.ones(256) / 256, 'same'); on = max(0, int(np.argmax(e > 1e-3 * e.max())) - int(.005 * sr)); x = x[on:on + int(sec * sr)].copy(); n = int(item.get('rise', .003) * sr); x[:n] *= np.linspace(0, 1, n); out = {}
+    if kind != 'hit':
+        m = pitch(x, sr, int(key))
+        if m['fault'] and not item.get('checked'): raise ValueError(m['fault'])
+        if not item.get('checked') and m['cents']: out['cents'] = m['cents']
+        if 'cents' in part: out['cents'] = int(part['cents'])
+    if 'even' in item: w = np.hanning(int(.24 * sr)); g = np.sqrt(np.convolve(x * x, w / w.sum(), 'same')) + 1e-5; x *= np.minimum(8, (g / np.median(g)) ** -item['even'])
+    x *= 10 ** (min(item.get('lufs', -20) - loudness(x, sr), -2 - 20 * np.log10(np.abs(x).max() + 1e-9)) / 20)
+    if kind == 'hold': x, out['loop'], out['match'] = loop(x, sr, item.get('fade', .25), item.get('least', 1.2), [float(v) for v in part['loop'].split(',')] if 'loop' in part else None)
+    else: n = min(len(x) // 2, int(item.get('fade', .6 if kind == 'ring' else .15) * sr)); x[-n:] *= np.cos(np.linspace(0, np.pi / 2, n)) ** 2
+    to = ROOT / 'assets/sound' / inst / f'{key}.mp3'; to.parent.mkdir(parents=True, exist_ok=True); sf.write(to, x, sr, format='MP3', subtype='MPEG_LAYER_III', bitrate_mode='VARIABLE', compression_level=.6)
+    if 'loop' in out: out['loop'] = seam(to, out['loop'])
+    return dict(out, file=f'{inst}/{key}.mp3', bytes=to.stat().st_size, url=url)
+
+def build(group, only):
+    man = json.loads((HERE / f'{group}.json').read_text()); to = HERE / 'built' / f'{group}.json'; done = json.loads(to.read_text()) if to.exists() else {}; bad = 0; jobs = {}
+    with ThreadPoolExecutor(4) as pool:
+        for inst, item in man['items'].items():
+            if 'notes' not in item or (only and not any(o.split(':')[0] == inst for o in only)): continue
+            some = [o.split(':')[1] for o in only if o.startswith(inst + ':')]; done[inst] = {k: v for k, v in done.get(inst, {}).items() if some and k in item['notes'] and k not in some}
+            for key, name in ((k, v) for k, v in item['notes'].items() if not some or k in some): jobs[pool.submit(note, inst, item, key, name)] = (inst, key, name)
+        for j in as_completed(jobs):
+            inst, key, name = jobs[j]
+            try: done[inst][key] = r = j.result(); print(f"{inst} {key}: {r['bytes'] // 1000} KB" + (f", {r['cents']:+d} cents" if 'cents' in r else '') + (f", loop {r['match']}" if 'match' in r else '') + ('  WEAK LOOP' if r.get('match', 1) < .95 else ''))
+            except Exception as e: bad += 1; print(f'{inst} {key}: FAULT {name}: {e}')
+    to.parent.mkdir(exist_ok=True); to.write_text(json.dumps({i: dict(sorted(v.items(), key=lambda q: int(q[0]))) for i, v in sorted(done.items())}, indent=1) + '\n'); print(f"{len(jobs) - bad} notes, {bad} faults"); return bad
+
+def merge():
+    sources, items, same = {}, {}, {}
+    for f in sorted(HERE.glob('*.json')):
+        man = json.loads(f.read_text()); sources.update(man.get('sources', {})); b = HERE / 'built' / f.name; built = json.loads(b.read_text()) if b.exists() else {}
+        for inst, item in man['items'].items():
+            if 'as' in item: same[inst] = item; continue
+            keep = {k: item[k] for k in ('source', 'what', 'gain', 'release', 'recipe', 'with', 'why', 'basis') if k in item}
+            if item.get('kind') == 'ring' and not item.get('damped'): keep['rings'] = True
+            if item.get('kind') == 'hit': keep['unpitched'] = True; keep['rings'] = True
+            if 'notes' in item:
+                notes = built.get(inst, {})
+                if not notes: print(f'{inst}: not built'); continue
+                keep['files'] = {k: v['file'] for k, v in notes.items()}
+                for name in ('loop', 'cents'):
+                    if any(name in v for v in notes.values()): keep[f'{name}s' if name == 'loop' else name] = {k: v[name] for k, v in notes.items() if name in v}
+            items[inst] = keep
+    for inst, item in same.items(): items[inst] = {**items[item['as']], 'what': item['what']}  # one key, one valve or one pipe has the sound of its whole instrument
+    out = ROOT / 'data/sounds.json'; out.write_text(json.dumps(dict(sources=sources, items=dict(sorted(items.items()))), ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + '\n'); size = sum(p.stat().st_size for p in (ROOT / 'assets/sound').rglob('*.mp3')); print(f"{len(items)} instruments, {sum('files' in i for i in items.values())} with recordings, {size / 1e6:.1f} MB of sound")
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--merge']: merge()
+    elif len(sys.argv) > 1: sys.exit(1 if build(sys.argv[1], sys.argv[2:]) else 0)
+    else: print(__doc__)

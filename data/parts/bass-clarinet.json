@@ -1,0 +1,160 @@
+{
+  "id": "bass-clarinet",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Mouthpiece": {
+      "why": "It holds the reed over a narrow gap. The gap is so small that the wave turns back there as if the end were closed. So the tube sounds as low as an open one of twice its length.",
+      "ref": 1
+    },
+    "Reed": {
+      "why": "It opens and shuts the gap and lets the breath in at the right moment of each swing. That feeds the wave in the tube.",
+      "ref": 1,
+      "fact": {
+        "text": "Reeds are cut from a tall cane named Arundo donax. Some players use synthetic ones.",
+        "ref": 2
+      }
+    },
+    "Ligature": {
+      "why": "It fastens the thick end of the reed to the mouthpiece. The thin end must stay free.",
+      "ref": 2
+    },
+    "Neck": {
+      "why": "The tube is so long that a straight one would hold the mouthpiece far above the player. The curved neck leads it back to the mouth.",
+      "ref": 0,
+      "fact": {
+        "text": "Makers tried many shapes before this one. Some early bass clarinets were folded like a bassoon. One was carved from wood in wavy, snakelike curves.",
+        "ref": 0
+      }
+    },
+    "Upper joint": {
+      "why": "The bore is about equally wide all along. So the register keys lift the notes by a twelfth (an octave and a fifth), as on every clarinet, although the instrument looks a little like a saxophone.",
+      "ref": 0,
+      "fact": {
+        "text": "Adolphe Sax, known for the saxophone, designed a straight bass clarinet in 1838. It became the model for later ones.",
+        "ref": 0
+      }
+    },
+    "Lower joint": {
+      "why": "It continues the tube down to the written low C. A shorter model ends at the written E flat.",
+      "ref": 0,
+      "fact": {
+        "text": "Several symphonies by Shostakovich go so low that the player needs the long model.",
+        "ref": 0
+      }
+    },
+    "Bell": {
+      "why": "It evens out the sound of the lowest notes. It bends up and forward, away from the floor.",
+      "ref": 2,
+      "fact": {
+        "text": "Sax later used the same upturned bell for his larger saxophones.",
+        "ref": 0
+      }
+    },
+    "Floor peg": {
+      "why": "The thumb can carry a small clarinet, but not this one. The peg puts the weight on the floor. A neck strap does the same job.",
+      "ref": 0,
+      "fact": {
+        "text": "Cellos have such a peg too, and so do most contrabassoons.",
+        "ref": 3
+      }
+    },
+    "Register keys": {
+      "why": "An open vent makes the air swing three times as fast. One vent does not suit all notes, so there are two. The keywork picks the right one.",
+      "ref": 0,
+      "fact": {
+        "text": "On older instruments the thumb had to choose between two keys. Now the right ring finger decides: when it is down, the lower vent opens.",
+        "ref": 0
+      }
+    },
+    "Throat keys": {
+      "why": "They open holes near the top for the notes between the first register and the second.",
+      "ref": 2
+    },
+    "Finger plates": {
+      "why": "Sax gave his bass clarinet large holes at the acoustically right places. A finger cannot cover such a hole. A plate with a pad can.",
+      "ref": 0,
+      "fact": {
+        "text": "The first plate has a tiny hole of its own. The finger rolls off it for some very high notes, while the plate stays shut.",
+        "ref": 0
+      }
+    },
+    "Thumb keys": {
+      "why": "All other fingers are busy when the instrument plays its lowest notes. So the right thumb gets work too.",
+      "ref": 0,
+      "fact": {
+        "text": "The three lowest half steps have extra keys for the right thumb. Some makers repeat them for the little fingers.",
+        "ref": 0
+      }
+    },
+    "Side keys": {
+      "why": "They make fast changes between two notes easy. The right hand plays them, although their holes lie on the upper joint.",
+      "ref": 2
+    },
+    "Left hand keys": {
+      "why": "Three fingers of the left hand press their plates, and the little finger is still free. It opens the next hole below them, for the written C sharp.",
+      "ref": 5
+    },
+    "Left hand levers": {
+      "why": "They double keys of the right little finger. The two fingers can take turns, and no finger has to slide.",
+      "ref": 4
+    },
+    "Low keys": {
+      "why": "The lowest holes are far out of reach. Long rods carry the move of a finger down to them.",
+      "ref": 0,
+      "fact": {
+        "text": "The key for the written E flat was first added so that players could read parts for the rare bass clarinet in A.",
+        "ref": 0
+      }
+    },
+    "Pads": {
+      "why": "On this instrument no finger covers a large hole itself. Every hole needs a pad that shuts it airtight.",
+      "ref": 2
+    },
+    "Thumb rest": {
+      "why": "It gives the right thumb a fixed place, so that the fingers find their keys. The ring above it is for a neck strap.",
+      "ref": 2,
+      "fact": {
+        "text": "Iwan Müller is named as the inventor of the thumb rest. He also made the first good clarinet pads.",
+        "ref": 2
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Bass clarinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/clarinetacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Endpin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Endpin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Boehm system (clarinet)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Boehm_system_(clarinet)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fingering scheme for clarinet",
+      "publisher": "The Woodwind Fingering Guide",
+      "url": "https://www.wfg.woodwind.org/clarinet/cl_fing.html",
+      "read": "2026-12-30"
+    }
+  ]
+}

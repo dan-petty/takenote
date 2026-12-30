@@ -1,0 +1,172 @@
+{
+  "id": "guitar-amplifier",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Cabinet": {
+      "why": "One box holds the electronics and the speaker, so there is a single thing to carry. It is usually made of plywood. Its size, its wood and its joints all change the tone.",
+      "ref": 0,
+      "fact": {
+        "text": "A museum in New York keeps an amplifier of about 1940. It measures 60 by 40 by 23 cm, nearly the same as this one.",
+        "ref": 8
+      }
+    },
+    "Grille": {
+      "why": "It protects the paper of the speaker and still lets the sound pass. Cloth is light enough to move along with the air, so it takes away little.",
+      "ref": 9
+    },
+    "Baffle": {
+      "why": "The speaker needs a firm board to push against. What the board is made of, how thick it is and how it is fixed to the box can all be heard.",
+      "ref": 0
+    },
+    "Cone": {
+      "why": "It moves the air. A music system at home should add nothing of its own, but this cone bends and breaks up into smaller movements on purpose. That gives a guitar its color.",
+      "ref": 1,
+      "fact": {
+        "text": "With 1 watt at 200 hertz, the cone speeds up 18 times as fast as a falling stone. Still it moves only 0.16 mm to each side.",
+        "ref": 1
+      }
+    },
+    "Voice coil": {
+      "why": "The current of the amplifier flows through this wire. The field of the magnet then pushes the coil out or pulls it in, and the coil is glued to the cone.",
+      "ref": 1,
+      "fact": {
+        "text": "Three amperes push with 30 to 60 newtons. 60 newtons can hold up 6 kg, and yet the coil is thin copper wire and the cone is paper.",
+        "ref": 1
+      }
+    },
+    "Speaker frame": {
+      "why": "The gap around the coil must be narrow. That makes the field strong, and it cools the coil. So the frame has to hold magnet, coil and cone exactly in line.",
+      "ref": 1,
+      "fact": {
+        "text": "Nearly all the power that goes into the coil becomes heat. Only a tiny share becomes sound.",
+        "ref": 1
+      }
+    },
+    "Speaker magnet": {
+      "why": "Two steel plates and a core lead its field to the narrow ring where the coil sits. A magnet of ceramic is a wide flat ring, because its field is less dense than that of the older alloys.",
+      "ref": 1,
+      "fact": {
+        "text": "In one speaker of this size, the magnet alone weighs 810 grams, and the field crosses a gap that is 8 mm high.",
+        "ref": 2
+      }
+    },
+    "Chassis": {
+      "why": "One metal tray carries all the electric parts, so they come out of the box together. The knobs usually sit on its front.",
+      "ref": 0
+    },
+    "Control panel": {
+      "why": "Volume, bass, middle and treble are set here. Many amplifiers have a second volume knob, the master. With it a player can have a rough sound that is not very loud.",
+      "ref": 0,
+      "fact": {
+        "text": "Most volume knobs go from zero to ten. In a film of 1984 a guitarist is proud of knobs that go to eleven, and later real bands bought such equipment.",
+        "ref": 0
+      }
+    },
+    "Circuit": {
+      "why": "The simple tone controls are made of resistors and capacitors. They need no power of their own, but they can only take tones away and not add any.",
+      "ref": 0
+    },
+    "Preamp tubes": {
+      "why": "The signal from the pickups is weak, and these tubes amplify it first. Each glass holds two amplifiers. In the most common type a small change at the grid counts about a hundred times.",
+      "ref": 3,
+      "fact": {
+        "text": "This type went on sale on September 15, 1947. It is one of the few small tubes that have been made ever since.",
+        "ref": 3
+      }
+    },
+    "Power tubes": {
+      "why": "They bring the signal to the level that the player wants to hear. When they work hard, they add overtones and press loud and soft notes closer together. Many guitarists want just that.",
+      "ref": 0,
+      "fact": {
+        "text": "A common type came out in April 1936. Versions of it were still made more than 80 years later.",
+        "ref": 7
+      }
+    },
+    "Power transformer": {
+      "why": "It changes the voltage of the wall socket to what the tubes need. It is made of iron sheets and copper wire, and often it is the heaviest part of a tube amplifier.",
+      "ref": 0,
+      "fact": {
+        "text": "The iron is a stack of thin plates. In a solid block, the changing field would drive currents that only make heat.",
+        "ref": 5
+      }
+    },
+    "Output transformer": {
+      "why": "Tubes work with high voltage and little current. A speaker needs the opposite, so this part sits between them and changes one into the other.",
+      "ref": 6
+    },
+    "Reverb springs": {
+      "why": "At one end a small driver shakes the springs. At the other end a pickup listens for what arrives, a little later. That sounds like a large room.",
+      "ref": 4,
+      "fact": {
+        "text": "In about 1941 such units were four feet tall. Smaller ones fit into an amplifier, and players of surf music such as Dick Dale liked them.",
+        "ref": 4
+      }
+    },
+    "Back panels": {
+      "why": "A back like this is called open, but boards still cover a part of it. Other cabinets are closed like a sealed box, and that is a different sound.",
+      "ref": 0
+    }
+  },
+  "refs": [
+    {
+      "title": "Guitar amplifier",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Guitar_amplifier",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Physics of the Electric Guitar, 11.1: Construction and function of loudspeakers",
+      "publisher": "Manfred Zollner, GITEC",
+      "url": "https://gitec-forum-eng.de/wp-content/uploads/2019/03/poteg-11-1-construction-and-function.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "C12N, vintage ceramic speaker",
+      "publisher": "Jensen",
+      "url": "https://www.jensentone.com/vintage-ceramic/c12n",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "12AX7",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/12AX7",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Reverb effect",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Reverb_effect",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Transformer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Transformer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Valve amplifier",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Valve_amplifier",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "6L6",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/6L6",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Electar Zephyr Amplifier, about 1940",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/765797",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Speaker grille",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Speaker_grille",
+      "read": "2026-12-30"
+    }
+  ]
+}

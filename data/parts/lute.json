@@ -1,0 +1,134 @@
+{
+  "id": "lute",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Top": {
+      "why": "A thin plate moves easily, so soft gut strings can drive it. Most tops are 1.5 to 2 mm thick. The first modern makers built heavy tops like those of guitars. Copies of old lutes are lighter and answer better.",
+      "ref": 0,
+      "fact": {
+        "text": "Most lute tops have no varnish. Some makers add a very thin coat, only to keep the wood clean.",
+        "ref": 0
+      }
+    },
+    "Rose": {
+      "why": "It connects the air in the bowl with the air outside. The maker does not cut an open hole. He carves a knot of bands into the wood of the top.",
+      "ref": 0
+    },
+    "Bars": {
+      "why": "They run across the top and hold it up. Their size and place decide much of the sound. This set of five main bars and four small ones follows a lute from Padua.",
+      "ref": 1,
+      "fact": {
+        "text": "The growth rings of the wood lie flat in the bars of a lute. In the braces of a guitar they stand upright.",
+        "ref": 2
+      }
+    },
+    "Bowl": {
+      "why": "Thin ribs make a round back that is strong and very light. The dark strips between them help the maker: small faults in a joint are hard to see.",
+      "ref": 2,
+      "fact": {
+        "text": "In a lute by Laux Maler, strips of old parchment hold the ribs together from the inside. They still carry Gothic handwriting that nobody can read.",
+        "ref": 3
+      }
+    },
+    "End clasp": {
+      "why": "All ribs run to one place at the lower end. The clasp outside and a second strip inside hold their tips together and give the glue more surface.",
+      "ref": 0
+    },
+    "Neck block": {
+      "why": "It closes the pointed end of the bowl and gives the neck something solid to sit on. Lime wood is the easiest one to carve for it.",
+      "ref": 2
+    },
+    "Neck": {
+      "why": "It must be strong and must not bend, but it must also be light. So it is a plain, light wood under a thin skin of hard ebony.",
+      "ref": 0,
+      "fact": {
+        "text": "Cut through this neck and you see more than half a circle. That deep shape is typical of early lutes with six courses.",
+        "ref": 4
+      }
+    },
+    "Fingerboard": {
+      "why": "Hard wood protects the neck where the strings are pressed down. It is level with the top, so the highest frets can sit on the top itself.",
+      "ref": 0
+    },
+    "Frets": {
+      "why": "A fret gives the string a new, exact end. Gut fits closely around the edge of the neck. A loose loop would kill the tone, so the knot must be tight.",
+      "ref": 5,
+      "fact": {
+        "text": "In 1676 Thomas Mace printed how to tie a fret: tie it a little too close to the nut, then push it to its place. The neck gets thicker there, so the loop gets tight.",
+        "ref": 5
+      }
+    },
+    "Nut": {
+      "why": "It ends the swinging part of the strings and keeps them apart. The maker does not glue it. The pull of the strings holds it in place.",
+      "ref": 0
+    },
+    "Pegbox": {
+      "why": "Gut strings pull with little force. The sharp bend, almost a right angle, probably has one purpose: it presses them firmly onto the nut.",
+      "ref": 0
+    },
+    "Pegs": {
+      "why": "A peg is a little thinner at one end. Push it in while you turn, and it stays. The wood must keep its round shape, or the peg slips.",
+      "ref": 0,
+      "fact": {
+        "text": "The black pegs on old lutes are often not ebony. They are fruit wood that was stained black, because ebony moves too much when the weather changes.",
+        "ref": 2
+      }
+    },
+    "Bridge": {
+      "why": "It passes the motion of the strings to the top. It has no separate saddle: each string goes through a hole and is tied to the bridge.",
+      "ref": 0
+    },
+    "Strings": {
+      "why": "The two strings of a pair are pressed and plucked together, as if they were one. In the low pairs, the second string sounds an octave higher.",
+      "ref": 0,
+      "fact": {
+        "text": "Shakespeare made a joke about them. In Much Ado about Nothing, a man wonders why the guts of sheep can pull the soul out of a body.",
+        "ref": 6
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Lute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Seven and eight course lutes, catalogue page 2",
+      "publisher": "Stephen Barber and Sandi Harris, Lutemakers",
+      "url": "https://www.lutesandguitars.co.uk/htm/cat02.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wood required",
+      "publisher": "David Van Edwards, lute maker",
+      "url": "https://www.vanedwards.co.uk/wood.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lute by Laux Maler, about 1540",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O122435/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Build your own Renaissance lute",
+      "publisher": "David Van Edwards, lute maker",
+      "url": "https://www.vanedwards.co.uk/renlute.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tying fret knots",
+      "publisher": "David Van Edwards, lute maker",
+      "url": "https://www.vanedwards.co.uk/fretknot.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About the lute",
+      "publisher": "The Lute Society",
+      "url": "https://www.lutesociety.org/pages/about-the-lute",
+      "read": "2026-12-30"
+    }
+  ]
+}

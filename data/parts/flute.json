@@ -1,0 +1,192 @@
+{
+  "id": "flute",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Crown": {
+      "why": "It closes the end and holds the screw of the cork. Players leave it alone, because one turn moves the cork.",
+      "ref": 1
+    },
+    "Cork": {
+      "why": "It stops the air 17 mm to the left of the mouth hole. The small space between them keeps the octaves in tune with each other.",
+      "ref": 0,
+      "fact": {
+        "text": "Players in the charanga style push the cork in. They reach higher notes that way, but the octaves are then badly out of tune.",
+        "ref": 0
+      }
+    },
+    "Head joint": {
+      "why": "It gets narrower toward the closed end, and that makes the low notes stronger. To tune the flute, you pull this joint out a little or push it in.",
+      "ref": 6,
+      "fact": {
+        "text": "Theobald Boehm called the shape of this taper a parabola. His own flutes show a curve that is not quite one.",
+        "ref": 6
+      }
+    },
+    "Riser": {
+      "why": "It raises the lip plate from the tube and joins the two. So the mouth hole becomes a short chimney, and you blow across its top.",
+      "ref": 6
+    },
+    "Lip plate": {
+      "why": "Your lower lip rests here and covers about a third of the hole. You blow toward the edge on the far side.",
+      "ref": 1,
+      "fact": {
+        "text": "A metal tube is much thinner than a wooden one. The plate gives a metal flute the thickness of a wooden flute at this point.",
+        "ref": 2
+      }
+    },
+    "Body": {
+      "why": "The bore is a straight cylinder here, 19 mm wide. Thirteen holes sit along it, each with a short chimney for its pad.",
+      "ref": 9,
+      "fact": {
+        "text": "The chimneys can be a part of the tube itself. One large maker draws them out of the wall and then curls the rim.",
+        "ref": 3
+      }
+    },
+    "Rods": {
+      "why": "Each rod is an axle between two posts. The key tubes turn on it, so many keys can share one line.",
+      "ref": 3
+    },
+    "Pads": {
+      "why": "They make the holes airtight. A pad is felt with a very thin skin over it.",
+      "ref": 6,
+      "fact": {
+        "text": "The skin is goldbeater's skin, from the gut of cattle. Workers who beat gold into thin leaves put it between the sheets.",
+        "ref": 10
+      }
+    },
+    "Left hand keys": {
+      "why": "Ten fingers are too few for sixteen holes. So the keys are linked, and one finger can close more than one hole.",
+      "ref": 0,
+      "fact": {
+        "text": "Boehm put the holes where the sound needs them, and not where the fingers reach. The keys bring them back under the hand.",
+        "ref": 7
+      }
+    },
+    "G keys": {
+      "why": "They stand a little to the side, because the ring finger is short. This is called an offset G.",
+      "ref": 4,
+      "fact": {
+        "text": "All of Boehm's own first models had the offset G. For years many players took it for a sign of a student flute.",
+        "ref": 6
+      }
+    },
+    "Right hand keys": {
+      "why": "Four cups for three fingers. Whichever finger goes down, the G cup goes down with it.",
+      "ref": 9,
+      "fact": {
+        "text": "Boehm first linked his keys with open rings. In German they were called Brille, the word for eyeglasses.",
+        "ref": 7
+      }
+    },
+    "G sharp key": {
+      "why": "A spring keeps it closed, and the little finger opens it. Boehm wanted it the other way around, open at rest.",
+      "ref": 6
+    },
+    "Trill keys": {
+      "why": "They change C to D, or C to D sharp, with one finger. The high A sharp and B need them too.",
+      "ref": 6,
+      "fact": {
+        "text": "There is a third trill key. It is the small lever near the first finger of the right hand, and it changes A to B flat.",
+        "ref": 6
+      }
+    },
+    "Thumb keys": {
+      "why": "The cup closes the C hole. The touch nearer to the foot is for B and most other notes, and the one nearer to the head is for B flat.",
+      "ref": 11,
+      "fact": {
+        "text": "The B flat touch is not by Boehm. It is named after Briccialdi, the player who invented it.",
+        "ref": 6
+      }
+    },
+    "Foot joint": {
+      "why": "Its three holes give D sharp, D and C sharp, and its open end gives C, the lowest note. A longer foot joint goes down to B.",
+      "ref": 6,
+      "fact": {
+        "text": "Never put cork grease on these joints. Metal slides in metal here, with a gap of a few thousandths of a millimeter.",
+        "ref": 5
+      }
+    },
+    "Foot keys": {
+      "why": "The D sharp key opens a hole. The other two keys close holes for the two lowest notes.",
+      "ref": 8,
+      "fact": {
+        "text": "The little finger holds the D sharp key down for 30 of the 37 notes from C4 to C7.",
+        "ref": 8
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Flute acoustics: an introduction",
+      "publisher": "University of New South Wales, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/jw/fluteacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The structure of the flute: how is the sound produced?",
+      "publisher": "Yamaha, Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/flute/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Why does a flute have a lip plate attached?",
+      "publisher": "Yamaha, Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/flute/trivia/trivia003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How a flute is made: constructing the body",
+      "publisher": "Yamaha, Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/flute/manufacturing/manufacturing002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choosing a flute on the basis of the key type",
+      "publisher": "Yamaha, Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/flute/selection/selection002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and maintenance of a flute: periodic maintenance",
+      "publisher": "Yamaha, Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/flute/maintenance/maintenance002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Western concert flute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Boehm system",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Boehm_system",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute fingering chart: basic fingerings",
+      "publisher": "The Woodwind Fingering Guide",
+      "url": "https://www.wfg.woodwind.org/flute/fl_bas_1.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute acoustics: measurement, modelling and design",
+      "publisher": "Paul Dickens, University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/~pdickens/PaulDickensThesisPrintVersion.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Goldbeater's skin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Goldbeater's_skin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fingering scheme for flute and piccolo",
+      "publisher": "The Woodwind Fingering Guide",
+      "url": "https://www.wfg.woodwind.org/flute/fl_fing.html",
+      "read": "2026-12-30"
+    }
+  ]
+}

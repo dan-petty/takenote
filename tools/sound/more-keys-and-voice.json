@@ -1,0 +1,173 @@
+{
+  "sources": {
+    "vcsl": {
+      "title": "Versilian Community Sample Library",
+      "publisher": "Versilian Studios, recorded by Sam Gossner and Simon Dalzell",
+      "url": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0"
+    },
+    "vocalset": {
+      "title": "VocalSet: A Singing Voice Dataset",
+      "publisher": "Julia Wilkins, Prem Seetharaman, Alison Wahl, Bryan Pardo (Zenodo)",
+      "url": "https://zenodo.org/records/1442513",
+      "license": "CC BY 4.0"
+    },
+    "model-string": {
+      "title": "Physical Audio Signal Processing: the plucked string",
+      "publisher": "Julius O. Smith III, CCRMA, Stanford University",
+      "url": "https://ccrma.stanford.edu/~jos/pasp/Extended_Karplus_Strong_Algorithm.html",
+      "license": "Formulas only, the code is our own (MIT)"
+    },
+    "model-voice": {
+      "title": "The Csound manual: formant values",
+      "publisher": "The Csound developers",
+      "url": "https://csound.com/docs/manual/MiscFormants.html",
+      "license": "A table of facts, the code is our own (MIT)"
+    }
+  },
+  "items": {
+    "positive-organ": {
+      "source": "vcsl",
+      "what": "The soft main rank of a Renaissance organ, recorded in its room. It seems to have closed pipes, like the main rank of a chest organ",
+      "kind": "hold",
+      "release": 0.3,
+      "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/",
+      "notes": {
+        "36": "RenOrgan_8foot_Room_C1_rr1.wav",
+        "42": "RenOrgan_8foot_Room_F%231_rr1.wav",
+        "48": "RenOrgan_8foot_Room_C2_rr1.wav",
+        "52": "RenOrgan_8foot_Room_E2_rr1.wav",
+        "56": "RenOrgan_8foot_Room_G%232_rr1.wav",
+        "60": "RenOrgan_8foot_Room_C3_rr1.wav",
+        "64": "RenOrgan_8foot_Room_E3_rr1.wav",
+        "68": "RenOrgan_8foot_Room_G%233_rr1.wav",
+        "72": "RenOrgan_8foot_Room_C4_rr1.wav",
+        "76": "RenOrgan_8foot_Room_E4_rr1.wav",
+        "82": "RenOrgan_8foot_Room_A%234_rr1.wav",
+        "86": "RenOrgan_8foot_Room_D5_rr1.wav"
+      }
+    },
+    "keyboard-glockenspiel": {
+      "source": "vcsl",
+      "what": "A glockenspiel that is struck hard with mallets, a near relative that also has steel bars. In the keyboard glockenspiel small bronze hammers strike them, and dampers stop them when the key comes up",
+      "kind": "ring",
+      "damped": true,
+      "release": 0.25,
+      "sec": 3,
+      "lufs": -27,
+      "gain": 1.6,
+      "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/",
+      "checked": "The upper partials of a steel bar do not fit the note, so the tool cannot measure it. The lowest partial of each bar was measured in the spectrum: 8 to 24 cents sharp, and cents corrects it.",
+      "notes": {
+        "79": "glock_loud_G4_01.wav#cents=8",
+        "84": "glock_loud_C5_01.wav#cents=12",
+        "91": "glock_loud_G5_01.wav#cents=12",
+        "96": "glock_loud_C6_01.wav#cents=15",
+        "104": "glock_loud_G%236_01.wav#cents=16",
+        "108": "glock_loud_C7_01.wav#cents=24"
+      }
+    },
+    "bass-baritone": {
+      "source": "vocalset",
+      "what": "A bass-baritone: one voice, single notes on \"a\" almost without vibrato, cut from exercises",
+      "kind": "hold",
+      "base": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male10/",
+      "checked": "Sung notes: the mean pitch in the loop was measured with the autocorrelation of windows of 50 ms",
+      "fade": 0.05,
+      "rise": 0.03,
+      "release": 0.25,
+      "notes": {
+        "48": "arpeggios/straight/m10_arpeggios_straight_a.wav#t=5.88,7.35&loop=0.478,0.99&cents=-24",
+        "52": "arpeggios/straight/m10_arpeggios_straight_a.wav#t=4.99,5.8&loop=0.286,0.682&cents=-34",
+        "55": "arpeggios/straight/m10_arpeggios_straight_a.wav#t=4.05,4.87&loop=0.184,0.71&cents=-35",
+        "60": "arpeggios/straight/m10_arpeggios_straight_a.wav#t=3.27,3.93&loop=0.118,0.552&cents=-24",
+        "65": "long_tones/straight/m10_long_straight_a.wav#t=5.6,7.65&loop=0.226,0.808&cents=25"
+      }
+    },
+    "prepared-piano": {
+      "source": "model-string",
+      "recipe": "prepared",
+      "what": "Calculated: a grand piano with the bolts, screws, rubber and plastic of Cage's Sonatas and Interludes between its strings",
+      "basis": "The partials of a string that carries a weight, found for each string. The notes that are prepared, the kind of each thing and the weights follow Cage's table and his box of parts, after the thesis of Simon Peter Anderson, Huddersfield 2012. The string of C4 is 626 mm long, as on his Steinway O. The other lengths and most places on the strings are estimated. Keys that Cage left alone sound as a normal piano.",
+      "with": {
+        "lengths": {
+          "21": 1340,
+          "40": 1240,
+          "48": 985,
+          "60": 626,
+          "72": 345,
+          "84": 185,
+          "96": 98,
+          "108": 52
+        },
+        "things": {
+          "50": "bolt rubber eraser",
+          "55": "long",
+          "56": "bolt rubber",
+          "57": "screw nuts",
+          "58": "bolt rubber",
+          "59": "bolt rubber",
+          "60": "bolt rubber",
+          "61": "bolt rubber",
+          "62": "plastic",
+          "63": "rubber plastic",
+          "67": "rubber plastic",
+          "68": "rubber plastic",
+          "70": "screw rubber",
+          "71": "bolt",
+          "72": "bolt",
+          "73": "eye",
+          "74": "eye",
+          "75": "rubber",
+          "76": "rubber",
+          "77": "screw",
+          "78": "screw",
+          "80": "eye rubber",
+          "81": "screw",
+          "83": "bolt",
+          "84": "screw",
+          "85": "screw",
+          "87": "eye",
+          "88": "screw",
+          "89": "nuts",
+          "90": "screw",
+          "91": "screw",
+          "92": "screw",
+          "93": "bolt",
+          "94": "screw",
+          "96": "eye",
+          "97": "screw",
+          "98": "small",
+          "99": "screw",
+          "100": "screw",
+          "101": "screw",
+          "103": "bolt",
+          "105": "screw"
+        },
+        "release": 0.16,
+        "seed": 31
+      }
+    },
+    "castrato": {
+      "source": "model-voice",
+      "recipe": "sung",
+      "what": "Calculated: the small vocal folds of a boy in the throat and chest of a grown man, on an open \"ah\"",
+      "basis": "No good recording of a trained opera castrato exists. The folds give a series of harmonics, and five bands of the throat and mouth, the formants, make the vowel. Values for a tenor, that is a man's throat, from the Csound manual, on notes as high as those of a soprano. The University of York combined the same two things for a broadcast in 2006.",
+      "with": {
+        "voice": "tenor",
+        "vowel": "a",
+        "ring": -3,
+        "fall": 3.4,
+        "breath": -44,
+        "scoop": 28,
+        "wobble": {
+          "rate": 5.4,
+          "cents": 42,
+          "db": 1.2,
+          "after": 0.3
+        },
+        "seed": 99
+      }
+    }
+  }
+}

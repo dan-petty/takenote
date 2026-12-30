@@ -1,0 +1,150 @@
+{
+  "id": "vibraphone",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Front bars": {
+      "why": "The bars ring for many seconds after the stroke. The first models had bars of steel. With aluminum the tone became mellower.",
+      "ref": 1,
+      "fact": {
+        "text": "Players can bend a note. They slide a hard mallet on the bar from the cord to the middle, and the pitch falls by about a half step.",
+        "ref": 1
+      }
+    },
+    "Back bars": {
+      "why": "Both rows lie at the same level, unlike those of a xylophone or a marimba.",
+      "ref": 0,
+      "fact": {
+        "text": "Some players draw a bow across the end of a bar. The note then has no stroke at its start, and it sounds like glass.",
+        "ref": 1
+      }
+    },
+    "Lowest bar": {
+      "why": "The maker grinds an arch below each bar. The arch lowers the pitch, so the bar can stay short. It also moves the second tone to exactly two octaves above the first, and that makes the sound mellow.",
+      "ref": 1,
+      "fact": {
+        "text": "The third tone gets its place too. For the lowest bar, an F, it is an A more than three octaves higher.",
+        "ref": 1
+      }
+    },
+    "Cords": {
+      "why": "The holes are at the two places where the bar hardly moves, so that it rings as long as it can. A spring at the outer end keeps the cord tight.",
+      "ref": 1,
+      "fact": {
+        "text": "In a plain bar these places lie 22.4 percent from each end. The arch moves them a little closer to the ends.",
+        "ref": 1
+      }
+    },
+    "Posts": {
+      "why": "Pins with rubber sleeves stand along each rail. The cord rests on them, and the bars hang between them.",
+      "ref": 1
+    },
+    "Damper": {
+      "why": "The bars ring for so long that the notes of a tune would run together. A spring presses the felt against both rows and stops them.",
+      "ref": 1,
+      "fact": {
+        "text": "The beam often rests on one point in the middle, so it damps the low and high notes less evenly. Some makers fill the pad with liquid, so that it fits itself to all bars.",
+        "ref": 1
+      }
+    },
+    "Frame": {
+      "why": "Four rails run from end to end. They are the bed of the bars, and they carry the pins.",
+      "ref": 1,
+      "fact": {
+        "text": "A Yamaha with the usual three octaves is 143 cm long and up to 82 cm wide, and it weighs 52 kg.",
+        "ref": 3
+      }
+    },
+    "Front tubes": {
+      "why": "The air in a tube swings with its bar and makes the note louder. The tube holds a quarter of the wave.",
+      "ref": 1,
+      "fact": {
+        "text": "Makers tune the tubes a little wrong on purpose. A perfect tube would take the energy of the bar too fast. The note would be louder, but it would die away sooner.",
+        "ref": 1
+      }
+    },
+    "Back tubes": {
+      "why": "Each bar needs a tube of its own length. Many models also have a few extra tubes without a bar. They do nothing, but the instrument looks complete.",
+      "ref": 1
+    },
+    "Discs": {
+      "why": "When a disc is open, the note is loud. When it covers the tube, the note is soft. As the shaft turns, the sound swells again and again.",
+      "ref": 2,
+      "fact": {
+        "text": "The first idea was to move all the tubes up and down. In 1921 Herman Winterhoff found the simpler way: small discs that turn below the bars.",
+        "ref": 1
+      }
+    },
+    "Stoppers": {
+      "why": "A tube that is open at both ends would have to be twice as long for the same note. So the makers close it at the bottom.",
+      "ref": 4
+    },
+    "Motor": {
+      "why": "It turns the shafts with the discs. The player sets the speed. In classical music the motor is often off.",
+      "ref": 1,
+      "fact": {
+        "text": "The first vibraphones used motors made for record players. To change the speed, one had to move the belt to another pulley.",
+        "ref": 1
+      }
+    },
+    "Belts": {
+      "why": "The motor sits below the bars. The belts bring its motion up to the shafts.",
+      "ref": 1
+    },
+    "Pull rod": {
+      "why": "The pedal is near the floor, and the damper is right below the bars. The foot must be able to lower it, so a rod joins the two.",
+      "ref": 1
+    },
+    "Pedal": {
+      "why": "It works like the right pedal of a piano. With the foot down the notes ring, with the foot up they stop. Good players press it halfway, or a moment after the stroke.",
+      "ref": 1,
+      "fact": {
+        "text": "The first vibraphones had no pedal and no damper. The Deagan company added them in 1927, and they have hardly changed since.",
+        "ref": 1
+      }
+    },
+    "Stand": {
+      "why": "The legs slide, so that the bars lie between 81 and 89 cm above the floor. The pedal turns on the long bar near the floor.",
+      "ref": 3
+    },
+    "Mallets": {
+      "why": "Heads with cord are harder than heads with yarn, and they sound brighter. Metal bars can take harder mallets than wooden ones.",
+      "ref": 0,
+      "fact": {
+        "text": "Red Norvo and others already played with four mallets, but Gary Burton made this way famous. He played chords and tune together, like a pianist.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Vibraphone, Vienna Academy",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/vibraphone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vibraphone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vibraphone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The vibraphone and its spinning fans",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/trivia/trivia004.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YV-2700, specifications",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/percussion/products/vibraphones/yv-2700/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Inside and outside the resonator pipes",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    }
+  ]
+}

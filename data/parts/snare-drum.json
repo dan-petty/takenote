@@ -1,0 +1,118 @@
+{
+  "id": "snare-drum",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Sticks": {
+      "why": "A small hard tip leaves the skin at once, so each stroke is short and clear. The skin throws the stick back, and the player uses these bounces to make a long roll out of single strokes.",
+      "ref": 0,
+      "fact": {
+        "text": "Most sticks for the concert hall are about 36 cm long. Players in the army use thicker and heavier ones, and jazz drummers use thinner and lighter ones.",
+        "ref": 0
+      }
+    },
+    "Tension rods": {
+      "why": "They pull the hoops toward the middle of the shell and stretch the skins. Each skin has its own set, so the player can tune the two skins to different notes. A small square key turns them.",
+      "ref": 1,
+      "fact": {
+        "text": "Ropes did this work for centuries. Cornelius Ward helped to bring in screws in 1837. Then the shell no longer had to be deep, and it shrank to 20 cm and sometimes to 10 cm.",
+        "ref": 0
+      }
+    },
+    "Batter hoop": {
+      "why": "It holds the upper skin on the shell. The rods go through holes in its flat rim and pull it down, and the hoop stretches the skin. Until the end of the 19th century hoops were made of wood. Then metal took over.",
+      "ref": 0,
+      "fact": {
+        "text": "Hit the skin and the hoop with the same stick at the same time, and you get a crack like a pistol shot. This rim shot comes from jazz, and it is hard to hit every time.",
+        "ref": 0
+      }
+    },
+    "Batter head": {
+      "why": "It takes the strokes, so it is the thicker of the two skins. Players mostly hit the middle. A stroke near the hoop is softer, and one hears more of the high tones.",
+      "ref": 0,
+      "fact": {
+        "text": "For a long time all drum heads came from animals. The plastic head that most drummers use today goes back to the drummer Marion Evans, called Chick, who made one in 1956.",
+        "ref": 2
+      }
+    },
+    "Lugs": {
+      "why": "They sit near the middle of the shell and have a thread inside. One rod screws in from above and one from below, so each lug takes the pull of both skins.",
+      "ref": 0,
+      "fact": {
+        "text": "The heads of the rods are square, and no common screwdriver fits. Drummers use a small wrench with a square hole for them. It is called the drum key.",
+        "ref": 1
+      }
+    },
+    "Shell": {
+      "why": "It keeps the two skins apart and closes in the air between them. The shell and this air carry each stroke down to the lower skin. The deeper the shell is, the darker the drum sounds.",
+      "ref": 0,
+      "fact": {
+        "text": "The drums of the foot soldiers in the 15th century were huge. Their shells were 50 to 70 cm deep, and some were a full meter.",
+        "ref": 0
+      }
+    },
+    "Air vent": {
+      "why": "Each stroke squeezes the air in the drum. This hole lets a little of it out and in again, so no pressure stays inside.",
+      "ref": 0,
+      "fact": {
+        "text": "Some makers drill many holes in place of one, spread evenly around the shell. They say that the air moves better that way, and that the drum sounds stronger.",
+        "ref": 2
+      }
+    },
+    "Strainer": {
+      "why": "With the lever up, the wires lie on the skin and buzz. With the lever down, they hang free, and the drum sounds like a small tom. The screw on top sets how hard the wires pull.",
+      "ref": 0,
+      "fact": {
+        "text": "Drums had snares for hundreds of years before they had a lever for them. Robert Danly invented it around 1914.",
+        "ref": 0
+      }
+    },
+    "Butt plate": {
+      "why": "The wires must be tight, so both ends need a firm hold. This end has only a clamp. The lever on the other side presses the wires to the skin or lifts them off.",
+      "ref": 0
+    },
+    "Snare head": {
+      "why": "The air pushes it, not a stick, so it can be very thin. A thin skin follows the smallest push. That is why the wires already answer when the player only touches the drum with the tips of the sticks.",
+      "ref": 2,
+      "fact": {
+        "text": "A usual upper skin of plastic is about a quarter of a millimeter thick. The lower one has only a small part of that, because no stick ever hits it.",
+        "ref": 2
+      }
+    },
+    "Snares": {
+      "why": "They give the drum its name and its bright hiss. The lower skin throws them off, and they slap back many times after each stroke. With them the drum sounds about an octave higher than without. A drum has 8 to 18 strands of wire, gut, silk or nylon.",
+      "ref": 0,
+      "fact": {
+        "text": "It began with a single string of gut across a small medieval drum, the tabor. Soldiers marched to it, and the same player often blew a little pipe.",
+        "ref": 2
+      }
+    },
+    "Snare hoop": {
+      "why": "It stretches the lower skin. The bands of the snares pass through its two gates, so they lie flat on the skin and do not run over the steel.",
+      "ref": 0,
+      "fact": {
+        "text": "The lower edge of the shell is not quite level. It has a shallow dip below each gate, called the snare bed. The dip lets the wires touch the skin along their whole length.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Snare drum",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/snare-drum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Drumhead",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Drumhead",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Snare drum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Snare_drum",
+      "read": "2026-12-30"
+    }
+  ]
+}

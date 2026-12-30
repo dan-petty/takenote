@@ -1,0 +1,164 @@
+{
+  "id": "harpsichord",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Case": {
+      "why": "All the strings together pull hard. The solid bottom and the boards across the inside keep the thin walls from bending.",
+      "ref": 2,
+      "fact": {
+        "text": "This model follows a copy of a French instrument of 1769. It is 238 cm long, but it weighs only 75 kg.",
+        "ref": 0
+      }
+    },
+    "Lid": {
+      "why": "Closed, it keeps dust out. Open, it stands behind the strings like a wall and sends the sound to the side where the listeners sit.",
+      "ref": 1,
+      "fact": {
+        "text": "In the Flemish style of the 17th century, printed paper lines the inside of the lid.",
+        "ref": 1
+      }
+    },
+    "Stand": {
+      "why": "It brings the keys to the height of a player who sits. The case only rests on it, so the two can travel apart.",
+      "ref": 2,
+      "fact": {
+        "text": "Until the late 1700s many people stood when they played. The tables for early harpsichords were quite high.",
+        "ref": 2
+      }
+    },
+    "Lower keyboard": {
+      "why": "This is the main keyboard. To join the two keyboards, the player usually pushes the upper one in a little. Then small blocks on the lower keys lift the upper keys too.",
+      "ref": 6,
+      "fact": {
+        "text": "Black long keys and white short keys are common on old harpsichords. The colors of today are only one of two ways.",
+        "ref": 2
+      }
+    },
+    "Upper keyboard": {
+      "why": "It plays one set of strings alone. So the player can change from loud to soft at once, without a hand on a stop.",
+      "ref": 3,
+      "fact": {
+        "text": "The first harpsichords with two keyboards had them for another reason. Both played the same strings, but a fourth apart, so a player could move a song to fit a singer.",
+        "ref": 3
+      }
+    },
+    "Nameboard": {
+      "why": "It closes the space behind the keys. The brass knobs are hand stops. With them the player moves the registers and chooses which strings sound.",
+      "ref": 4
+    },
+    "Pin block": {
+      "why": "The pins must not slip, so they sit in a thick plank. The two nuts on it mark where the free part of each string begins.",
+      "ref": 2
+    },
+    "Tuning pins": {
+      "why": "Each string is wound around its own pin. With a wrench the player turns the pin, and the string gets tighter and the note higher.",
+      "ref": 2
+    },
+    "Soundboard": {
+      "why": "A string alone is almost silent. The board takes over its shaking and moves much more air. A large board helps the low notes.",
+      "ref": 1,
+      "fact": {
+        "text": "The flowers are a tradition. Makers in Flanders and France had them painted right on the wood.",
+        "ref": 2
+      }
+    },
+    "Rose": {
+      "why": "The hole lets the air below the board move in and out. The ornament in it is the sign of the maker.",
+      "ref": 1,
+      "fact": {
+        "text": "The rose of the instrument from 1769 carries the letters PT, and the words around it say that Pascal Taskin was a pupil of Blanchet.",
+        "ref": 5
+      }
+    },
+    "Bridges": {
+      "why": "They carry the shaking of the strings into the board. The curve gives each note its length: long in the bass and short at the top.",
+      "ref": 1,
+      "fact": {
+        "text": "The strings of the instrument from 1769 are measured. In one of its three sets the longest is 176.5 cm long and the shortest 14.8 cm.",
+        "ref": 5
+      }
+    },
+    "Registers": {
+      "why": "A shift of one or two millimeters is enough. Then the quills of this row miss their strings, and the set is silent.",
+      "ref": 7
+    },
+    "Lower guide": {
+      "why": "The jacks are long and stand loose. This second layer of slots keeps them upright and on the right keys.",
+      "ref": 1
+    },
+    "Jacks": {
+      "why": "Each key lifts one jack for each set of strings that it plays. The quill plucks on the way up, and the felt stops the string on the way down.",
+      "ref": 1,
+      "fact": {
+        "text": "Two strings an octave apart do not sound like two notes. The ear hears one note, the lower one, with a brighter color.",
+        "ref": 2
+      }
+    },
+    "Rail over the jacks": {
+      "why": "It stops the jacks at the top of their way. They rise fast, so soft cloth below the rail takes away the knock.",
+      "ref": 2
+    },
+    "Long strings": {
+      "why": "They give the normal pitch. Twice the length for each octave down would make the lowest string 32 times as long as the highest. So bass strings are shorter and thicker instead, and they are brass, which is heavier than iron.",
+      "ref": 1,
+      "fact": {
+        "text": "The name 8-foot comes from the organ. A pipe for the low C is about 8 feet long.",
+        "ref": 1
+      }
+    },
+    "Short strings": {
+      "why": "They are half as long and sound an octave higher. They add brightness when the player turns them on.",
+      "ref": 2
+    }
+  },
+  "refs": [
+    {
+      "title": "French harpsichord after Pascal Taskin",
+      "publisher": "William Horn, harpsichord maker",
+      "url": "https://www.williamhorn.de/en/catalogue/taskin-copia-gb/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Acoustics of the Harpsichord and Clavichord, by N. H. Fletcher and C. Beebe",
+      "publisher": "University of New South Wales",
+      "url": "https://phys.unsw.edu.au/music/people/publications/Acoustics%20of%20the%20Harpsichord%20and%20Clavichord.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harpsichord",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harpsichord",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the harpsichord",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_harpsichord",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "French harpsichords",
+      "publisher": "Tomlinson Harpsichords",
+      "url": "https://www.tomlinsonharpsichords.com/instruments/french",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Double-manual harpsichord, Pascal Taskin, Paris 1769, University of Edinburgh",
+      "publisher": "Musical Instrument Museums Online (MIMO)",
+      "url": "https://mimo-international.com/MIMO/doc/IFD/MINIM_UK_UEDIN_4315/double-manual-harpsichord",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History and Construction of the Harpsichord, by John Koster",
+      "publisher": "Cambridge University Press",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/3A52A2F5D80CF9382932EF6E1024EA02/9781107156074c1_2-30.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Historical Evidence for Historical Damper Qualities, by Paul Irvin",
+      "publisher": "wekaweb.org",
+      "url": "https://www.wekaweb.org/wp-content/uploads/2011/03/Paul_Irvin_Complete.pdf",
+      "read": "2026-12-30"
+    }
+  ]
+}

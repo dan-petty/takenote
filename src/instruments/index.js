@@ -1,0 +1,17 @@
+// The instruments that come apart. The model, its view and the way to play it are in the file with the same id.
+// era: the period of the specimen that the model shows, not of the invention: this violin is one of about 1700, this flute has the keys of 1847.
+const ERAS = { 1: 'viola-da-gamba hurdy-gurdy lute recorder cornett bagpipe church-bell', 2: 'violin viola cello double-bass mandolin clavichord harpsichord harpsichord-jack fortepiano pipe-organ organ-pipes baroque-flute natural-trumpet serpent',
+  4: 'alto-saxophone trumpet trombone snare-drum drum-kit xylophone marimba vibraphone theremin ondes-martenot hammond-organ tonewheel leslie-speaker', 5: 'electric-guitar electric-bass guitar-amplifier rhodes-piano pickup steelpan congas', 6: 'minimoog moog-modular tr-808 dx7 mpc60 turntable', 7: 'voice' };
+const eraOf = id => +(Object.keys(ERAS).find(e => ERAS[e].split(' ').includes(id)) || 3), tier = (name, list) => Object.entries(list).map(([id, text]) => ({ id, name: text, tier: name, era: eraOf(id) }));
+export const catalogue = [
+  ...tier('Strings', { violin: 'Violin', viola: 'Viola', cello: 'Cello', 'double-bass': 'Double bass', 'viola-da-gamba': 'Viola da gamba', 'hurdy-gurdy': 'Hurdy-gurdy', lute: 'Lute', mandolin: 'Mandolin', 'classical-guitar': 'Classical guitar', banjo: 'Banjo', harp: 'Pedal harp' }),
+  ...tier('Keyboards', { clavichord: 'Clavichord', harpsichord: 'Harpsichord', fortepiano: 'Fortepiano', 'grand-piano': 'Grand piano', celesta: 'Celesta', 'pipe-organ': 'Pipe organ', accordion: 'Accordion' }),
+  ...tier('Winds', { recorder: 'Recorder', 'baroque-flute': 'Baroque flute', flute: 'Flute', oboe: 'Oboe', 'cor-anglais': 'English horn', bassoon: 'Bassoon', clarinet: 'Clarinet', 'bass-clarinet': 'Bass clarinet', 'alto-saxophone': 'Alto saxophone', bagpipe: 'Bagpipe', harmonica: 'Harmonica' }),
+  ...tier('Brass', { cornett: 'Cornett', serpent: 'Serpent', 'natural-trumpet': 'Natural trumpet', trumpet: 'Trumpet', 'french-horn': 'French horn', trombone: 'Trombone', tuba: 'Tuba' }),
+  ...tier('Percussion', { timpani: 'Timpani', 'snare-drum': 'Snare drum', 'bass-drum': 'Bass drum', 'drum-kit': 'Drum kit', congas: 'Congas', cymbals: 'Cymbals', xylophone: 'Xylophone', marimba: 'Marimba', vibraphone: 'Vibraphone', glockenspiel: 'Glockenspiel', 'tubular-bells': 'Tubular bells', 'church-bell': 'Church bell', 'tam-tam': 'Tam-tam', steelpan: 'Steelpan' }),
+  ...tier('Electric', { theremin: 'Theremin', 'ondes-martenot': 'Ondes Martenot', 'hammond-organ': 'Hammond organ', 'leslie-speaker': 'Leslie speaker', 'electric-guitar': 'Electric guitar', 'electric-bass': 'Electric bass', 'guitar-amplifier': 'Guitar amplifier', 'rhodes-piano': 'Rhodes piano' }),
+  ...tier('Electronic', { minimoog: 'Minimoog', 'moog-modular': 'Moog modular', 'tr-808': 'TR-808', dx7: 'DX7', mpc60: 'MPC60', turntable: 'Turntable' }),
+  ...tier('Mechanisms', { 'piano-action': 'One key of a piano', 'harpsichord-jack': 'One key of a harpsichord', 'organ-pipes': 'Two organ pipes', 'piston-valve': 'The piston valve', 'rotary-valve': 'The rotary valve', tonewheel: 'The tonewheel', pickup: 'The guitar pickup', voice: 'The human voice' }),
+];
+/** The model of a door. A door can also name a part of it: violin-sound-post. Ids can have hyphens, so the longest one that fits wins. */
+export const modelOf = arg => catalogue.filter(c => arg === c.id || arg?.startsWith(`${c.id}-`)).sort((a, b) => b.id.length - a.id.length)[0];

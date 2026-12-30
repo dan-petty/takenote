@@ -1,0 +1,4383 @@
+{
+  "group": "flutes-and-oboes",
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "panpipes",
+      "name": "Panpipes",
+      "also": {
+        "other": [
+          "pan flute",
+          "syrinx",
+          "nai",
+          "quills"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.112",
+      "from": -3700,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A row of pipes of different lengths, one pipe for each note. People on several continents have made it for thousands of years, from cane, clay, silver and even chewing gum.",
+      "how": "You blow across the open end of a pipe, as you do with a bottle. The lower end is closed, so the wave has to run down and back up twice. That makes the note one octave lower than an open pipe of the same length would give. A pipe half as long sounds one octave higher. Tilt the pipes and the note bends down by a half step.",
+      "range": {
+        "low": "B4",
+        "high": "G7",
+        "note": "The Romanian nai with 20 pipes. Other panpipes are larger or smaller.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Longest pipe, Bolivian panpipe",
+          "value": 20.3,
+          "unit": "cm",
+          "ref": 1
+        },
+        {
+          "name": "Shortest pipe, same one",
+          "value": 11.4,
+          "unit": "cm",
+          "ref": 1
+        },
+        {
+          "name": "Width, same one",
+          "value": 15.2,
+          "unit": "cm",
+          "ref": 1
+        },
+        {
+          "name": "Longest side, large set from the Solomon Islands",
+          "value": 81.3,
+          "unit": "cm",
+          "ref": 2
+        }
+      ],
+      "materials": [
+        "bamboo",
+        "cane",
+        "wood",
+        "clay",
+        "beeswax"
+      ],
+      "quirks": [
+        {
+          "text": "A museum in New York owns a set from 1944 that you could chew. It is made of gum arabic, sugar and flavoring.",
+          "ref": 3
+        },
+        {
+          "text": "Players in the Andes tune a pipe with corn. They drop small pebbles or dry kernels into it until the note is right.",
+          "ref": 4
+        },
+        {
+          "text": "In parts of Spain, Portugal, Argentina and Mexico, a run on small panpipes meant that the knife sharpener was in your street.",
+          "ref": 4
+        },
+        {
+          "text": "A wax toy panpipe with the words \"It's a Wowee\" was sold on the beach in Los Angeles in 1928.",
+          "ref": 5
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Lonely Shepherd",
+          "by": "James Last, played by Gheorghe Zamfir",
+          "year": 1977,
+          "what": "A long, breathy melody on the Romanian nai. Quentin Tarantino put it in \"Kill Bill: Volume 1\".",
+          "ref": 6
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "ocarina",
+          "flute",
+          "pipe-organ",
+          "harmonica"
+        ]
+      },
+      "scene": [
+        "folk",
+        "studio",
+        "solo"
+      ],
+      "look": "A row of thin tubes side by side, sorted by length like a small staircase, open at the top and closed at the bottom. All the tops form one line. The Andean type is flat: two rows of 6 or 7 light brown canes, the longest about 20 cm, tied together with a thin strip of split cane and colored string. The Romanian nai has 20 or more bamboo pipes in one row with a soft inward curve, glued together, with the longest on the right of the player. The lower ends make one long slanted line. Honey-colored cane with a slight shine, and darker rings at the knots.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "aulos",
+      "name": "Aulos",
+      "also": {
+        "other": [
+          "auloi",
+          "tibia (Roman)",
+          "double pipe"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": -2500,
+      "about": true,
+      "to": 400,
+      "back": null,
+      "what": "The loud double pipe of ancient Greece. One player blew two reed pipes at the same time, for wrestlers, rowers, soldiers, wild parties and the theater.",
+      "how": "Each pipe has its own reed, two blades of cane that beat against each other in the mouth, as in an oboe. Each hand plays its own pipe, so one player can make two notes at once. The bore is an even cylinder, which gives low notes from short pipes. Old pictures show a strap around the head that held the lips and cheeks.",
+      "range": {
+        "low": "F#3",
+        "high": "B4",
+        "note": "Calculated from the holes of a pair in the Louvre.",
+        "ref": 10
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of each pipe, pair in the Louvre",
+          "value": 403,
+          "unit": "mm",
+          "ref": 10
+        },
+        {
+          "name": "Outer diameter, same pair",
+          "value": 13.7,
+          "unit": "mm",
+          "ref": 10
+        },
+        {
+          "name": "Bore, same pair",
+          "value": 7.7,
+          "unit": "mm",
+          "ref": 10
+        },
+        {
+          "name": "Length, one pipe in Reading, England",
+          "value": 38,
+          "unit": "cm",
+          "ref": 11
+        }
+      ],
+      "materials": [
+        "wood",
+        "bone",
+        "ivory",
+        "bronze",
+        "silver",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "In the myth, the goddess Athena threw it away because it puffed up her cheeks and spoiled her looks.",
+          "ref": 12
+        },
+        {
+          "text": "It was a sports instrument. A piper played for wrestling, for the long jump and for the discus, and he gave the beat to the rowers of warships.",
+          "ref": 12
+        },
+        {
+          "text": "The ancient writer Lucian tells of a player named Harmonides. In his first public contest he blew so hard that he died on the spot.",
+          "ref": 156
+        },
+        {
+          "text": "One of the most complete ones cost only £100 at an auction in 1967, probably because an old repair was so clumsy. It is now a prominent piece in a museum in Reading.",
+          "ref": 11
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Odyssey (film score)",
+          "by": "Ludwig Göransson, aulos played by Callum Armstrong",
+          "year": 2026,
+          "what": "A copy of an ancient aulos plays in a new film about ancient Greece. Listen for two rough, reedy lines at once.",
+          "ref": 12
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "shawm",
+          "oboe",
+          "bagpipe"
+        ]
+      },
+      "scene": [
+        "early",
+        "solo"
+      ],
+      "look": "Two very thin straight pipes, each about 40 cm long and only 14 mm thick, held in front of the player in a narrow V. They are not joined. Each pipe starts at the mouth with a double reed, then one or two swellings shaped like an olive or a small egg, then a plain tube. Round finger holes run along the top, seven on one pipe and nine on the other, and one more hole can sit underneath for the thumb. Dark polished wood or pale bone. Rich ones have a skin of bronze with bands of silver. A dark leather strap with a hole for the reeds goes around the head of the player.",
+      "refs": [
+        10,
+        11,
+        12,
+        13,
+        116,
+        156
+      ]
+    },
+    {
+      "id": "recorder",
+      "name": "Recorder",
+      "also": {
+        "de": "Blockflöte",
+        "fr": "flûte à bec",
+        "it": "flauto dolce",
+        "other": [
+          "fipple flute",
+          "descant recorder",
+          "soprano recorder"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.221.12",
+      "from": 1350,
+      "about": true,
+      "to": 1750,
+      "back": 1919,
+      "what": "The flute that you blow into at the end, like a whistle. It was a star of the Renaissance and the Baroque, slept through the age of the big orchestra, and came back as the instrument of the classroom.",
+      "how": "You blow into a narrow slot. It aims the air at a sharp edge below a small window, and the air stream flips from one side of the edge to the other. That shakes the air inside the tube. Seven finger holes and a thumb hole make the tube shorter or longer. A thumb hole that is open by a crack makes the note jump up to the higher register.",
+      "range": {
+        "low": "C5",
+        "high": "D7",
+        "note": "The soprano, one of the most common sizes. Its notes are written one octave lower than they sound.",
+        "ref": 14
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, small recorder in D by Stanesby",
+          "value": 30.3,
+          "unit": "cm",
+          "ref": 15
+        },
+        {
+          "name": "Length, medieval recorder from Göttingen",
+          "value": 256,
+          "unit": "mm",
+          "ref": 16
+        }
+      ],
+      "materials": [
+        "boxwood",
+        "maple",
+        "ivory",
+        "cedar",
+        "plastic"
+      ],
+      "quirks": [
+        {
+          "text": "Seven of the medieval recorders that still exist came out of old latrines, wells and other foul wet places. The water kept the wood alive.",
+          "ref": 16
+        },
+        {
+          "text": "King Henry VIII of England played the recorder. The list of his goods from 1547 counts 76 of them.",
+          "ref": 14
+        },
+        {
+          "text": "From 1673 until the 1720s, the word \"flute\" in England always meant the recorder. The flute that you hold sideways was the \"German flute\".",
+          "ref": 14
+        }
+      ],
+      "hear": [
+        {
+          "work": "Der Fluyten Lust-hof",
+          "by": "Jacob van Eyck",
+          "year": 1646,
+          "what": "About 140 tunes for one soprano recorder and nothing else. Each tune comes back again and again with quicker notes.",
+          "ref": 14
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "alto-recorder",
+          "bass-recorder",
+          "tin-whistle",
+          "ocarina"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "folk",
+        "solo"
+      ],
+      "look": "A straight tube of wood, about 30 cm long. The top is a beak: the lower side is cut away in a slant, like the bill of a bird, with a thin slot for the breath at the tip. Just below the beak is a small rectangular window with a smooth ramp cut into the front. Seven finger holes run down the front in one line, the lowest two often as pairs of tiny holes. One thumb hole is at the back, near the top. The baroque pattern has three joints, head, body and foot, with round turned rings where they meet. Pale yellow boxwood or brown wood, sometimes with white rings.",
+      "refs": [
+        7,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "alto-recorder",
+      "name": "Alto recorder",
+      "also": {
+        "other": [
+          "treble recorder",
+          "common flute",
+          "consort flute"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.221.12",
+      "from": 1511,
+      "about": true,
+      "to": 1750,
+      "back": 1919,
+      "what": "The recorder of the Baroque masters. This size was so normal around 1700 that in most languages the plain word for flute meant this instrument.",
+      "how": "It works like every recorder. A slot aims your breath at a sharp edge, and the air in the tube starts to swing. The bore gets narrower toward the foot. That baroque shape gives a clear sound and helps the high notes.",
+      "range": {
+        "low": "F4",
+        "high": "G6",
+        "note": "The normal range. Music for it is most often written where it sounds.",
+        "ref": 20
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, by Beukers, Amsterdam",
+          "value": 511,
+          "unit": "mm",
+          "ref": 21
+        },
+        {
+          "name": "Largest diameter, by Beukers",
+          "value": 50,
+          "unit": "mm",
+          "ref": 21
+        },
+        {
+          "name": "Bore at the top of the body, by Schuchart",
+          "value": 18.5,
+          "unit": "mm",
+          "ref": 22
+        },
+        {
+          "name": "Bore at the end of the foot, by Schuchart",
+          "value": 12.5,
+          "unit": "mm",
+          "ref": 22
+        }
+      ],
+      "materials": [
+        "boxwood",
+        "maple",
+        "ivory"
+      ],
+      "quirks": [
+        {
+          "text": "The opera composer Rossini owned two old alto recorders, one covered with tortoiseshell, gold and mother-of-pearl. They were part of a wall decoration made of old wind instruments.",
+          "ref": 17
+        },
+        {
+          "text": "Bach asked for two \"echo flutes\" in his Fourth Brandenburg Concerto. No dictionary of his time knows that name, and scholars still argue about which instrument he meant.",
+          "ref": 14
+        },
+        {
+          "text": "Telemann wrote notes so high in one concerto that the player may have to cover the open end of the recorder to get them.",
+          "ref": 14
+        }
+      ],
+      "hear": [
+        {
+          "work": "Couplets de folies, on the CD of Marion Verbruggen",
+          "by": "Marin Marais",
+          "year": 1989,
+          "what": "One alto recorder plays variations on an old dance. Listen for the quick jumps between low and high.",
+          "ref": 18
+        },
+        {
+          "work": "Brandenburg Concerto No. 4 in G major",
+          "by": "Johann Sebastian Bach",
+          "year": 1721,
+          "what": "Two recorders and a violin lead the orchestra. The recorders chase each other in the fast parts and answer softly in the slow one.",
+          "ref": 23
+        }
+      ],
+      "links": {
+        "earlier": [
+          "recorder"
+        ],
+        "relatives": [
+          "recorder",
+          "bass-recorder",
+          "baroque-flute"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "solo"
+      ],
+      "look": "The same shape as the small recorder but half a meter long. Three joints: a head with a slanted beak, a slot for the breath and a small window with a ramp; a plain body that gets a little narrower toward the bottom; and a short foot that can turn, so that the lowest hole fits the little finger. Thick round turned rings sit at the joints, up to 5 cm wide, often of white ivory. Seven finger holes in front, one thumb hole behind. Yellow boxwood, or maple stained brown.",
+      "refs": [
+        7,
+        14,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "bass-recorder",
+      "name": "Bass recorder",
+      "also": {
+        "other": [
+          "basset recorder"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.221.12",
+      "from": 1511,
+      "about": true,
+      "to": 1750,
+      "back": 1919,
+      "what": "The low voice of the recorder family. It is as long as a walking stick, and its soft sound is more like a breath than a bass.",
+      "how": "The air goes over a sharp edge, as in every recorder, but the tube is twice as long as that of the alto, so each note is one octave lower. The lowest hole is too far away for the little finger. A key closes it. On many models the breath first goes through a cap or a bent metal pipe.",
+      "range": {
+        "low": "F3",
+        "high": "G5",
+        "note": "One octave below the alto. The notes are often written one octave lower than they sound.",
+        "ref": 24
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length with cap, 1570 to 1620",
+          "value": 84,
+          "unit": "cm",
+          "ref": 25
+        },
+        {
+          "name": "Length without cap",
+          "value": 81,
+          "unit": "cm",
+          "ref": 25
+        },
+        {
+          "name": "Length without crook, by Rippert, about 1696",
+          "value": 112.9,
+          "unit": "cm",
+          "ref": 26
+        }
+      ],
+      "materials": [
+        "boxwood",
+        "maple",
+        "brass"
+      ],
+      "quirks": [
+        {
+          "text": "The flutes at the start of \"Stairway to Heaven\" by Led Zeppelin are recorders. John Paul Jones recorded four bass recorder parts, one on top of the other.",
+          "ref": 24
+        },
+        {
+          "text": "The lonely melody that opens the Star Wars series \"The Mandalorian\" is played on a bass recorder.",
+          "ref": 24
+        },
+        {
+          "text": "On old basses the key hides inside a small wooden barrel full of holes, like a pepper shaker. It keeps the key safe and out of sight.",
+          "ref": 27
+        },
+        {
+          "text": "It is far from the largest. In 1619 Michael Praetorius listed a family of eight sizes, and the biggest one was about seven feet long, more than 2 m.",
+          "ref": 27
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Mandalorian and Grogu (film score)",
+          "by": "Ludwig Göransson",
+          "year": 2026,
+          "what": "The theme from the series returns. The hollow, breathy tune at its start is a bass recorder.",
+          "ref": 24
+        }
+      ],
+      "links": {
+        "earlier": [
+          "recorder"
+        ],
+        "relatives": [
+          "recorder",
+          "alto-recorder",
+          "bass-flute"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "studio"
+      ],
+      "look": "A thick, plain wooden tube, 80 to 110 cm long. The Renaissance type is one piece of boxwood with almost no decoration. It widens gently at both ends, and a flat cap with a hole for the breath sits on the top. A small window with a ramp is just below the cap. Six finger holes in front, a thumb hole behind, and near the bottom a wooden barrel pierced with rosettes of small holes, with a fish-tail shaped brass key that comes out of its top. The baroque type has three joints with turned rings and a thin bent brass tube at the top, which leads to the mouth.",
+      "refs": [
+        7,
+        14,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "tin-whistle",
+      "name": "Tin whistle",
+      "also": {
+        "other": [
+          "penny whistle",
+          "Irish whistle",
+          "feadóg stáin",
+          "tin flageolet"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.221.12",
+      "from": 1840,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A thin metal pipe with six holes and a whistle at the top. It costs little, fits in a pocket and is the most popular instrument in Irish traditional music.",
+      "how": "The mouthpiece aims your breath at a sharp edge, as in a recorder. Lift the fingers one by one and the part of the tube that sounds gets shorter, so the scale goes up. Blow harder and the same fingers give the next octave. There is no thumb hole and there are no keys.",
+      "range": {
+        "low": "D5",
+        "high": "D7",
+        "note": "A whistle in D, the most common one. There is one for each key.",
+        "ref": 28
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, whistle in D by Generation",
+          "value": 29.4,
+          "unit": "cm",
+          "ref": 155
+        },
+        {
+          "name": "Shortest of a London set of eight",
+          "value": 21.1,
+          "unit": "cm",
+          "ref": 29
+        },
+        {
+          "name": "Longest of the same set",
+          "value": 42.45,
+          "unit": "cm",
+          "ref": 29
+        }
+      ],
+      "materials": [
+        "tinplate",
+        "brass",
+        "nickel",
+        "plastic",
+        "wood"
+      ],
+      "quirks": [
+        {
+          "text": "It is called a penny whistle because it cost a penny, not because people threw pennies to the players.",
+          "ref": 28
+        },
+        {
+          "text": "Old whistles can be bad for you. Many had a plug of lead in the mouthpiece, and the brand Generation used lead too before it changed to plastic.",
+          "ref": 28
+        },
+        {
+          "text": "An inventor from Pennsylvania made a whistle in 1921 with a spring lever that bends each note down by a half step. Popular Mechanics printed an article about it.",
+          "ref": 30
+        }
+      ],
+      "hear": [
+        {
+          "work": "Only Teardrops",
+          "by": "Emmelie de Forest",
+          "year": 2013,
+          "what": "The song that won the Eurovision Song Contest. A tin whistle has the tune that you remember.",
+          "ref": 28
+        }
+      ],
+      "links": {
+        "earlier": [
+          "recorder"
+        ],
+        "relatives": [
+          "recorder",
+          "flute",
+          "bagpipe"
+        ]
+      },
+      "scene": [
+        "folk",
+        "studio"
+      ],
+      "look": "A thin straight pipe, about 30 cm long for the usual size and as thick as a finger. Two types. The Clarke type is a sheet of tin rolled into a cone, wider at the top, with a seam along the back and a block of wood in the flat mouth end. The common type is a plain brass or nickel tube of the same width everywhere, with a molded plastic mouthpiece, often green, blue or red, pushed over the top. The mouthpiece is a flat beak with a small window. Six round finger holes in one line on the front. Nothing on the back.",
+      "refs": [
+        7,
+        28,
+        29,
+        30,
+        155
+      ]
+    },
+    {
+      "id": "ocarina",
+      "name": "Ocarina",
+      "also": {
+        "it": "ocarina",
+        "other": [
+          "potato flute",
+          "sweet potato"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.221.42",
+      "from": 1853,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A flute without a tube. The concert ocarina is a clay vessel in the shape of an egg or a sweet potato, invented by an Italian teenager.",
+      "how": "A duct aims the breath at a sharp edge. The air inside the hollow body then bounces like a spring, all of it together, so there is no tube length that counts. The pitch depends on how much hole is open in total. Each finger that you lift makes the note higher. Blow harder and the note goes sharp, so loud and soft are hard to play in tune.",
+      "range": {
+        "low": "B4",
+        "high": "F6",
+        "note": "An alto ocarina in C with eleven holes. Other sizes are higher or lower.",
+        "ref": 31
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, by Ficinelli, Italy",
+          "value": 19.6,
+          "unit": "cm",
+          "ref": 32
+        },
+        {
+          "name": "Diameter of the same one",
+          "value": 6.1,
+          "unit": "cm",
+          "ref": 32
+        },
+        {
+          "name": "Length of a large one by Ficinelli",
+          "value": 23,
+          "unit": "cm",
+          "ref": 33
+        },
+        {
+          "name": "Weight, modern alto in C",
+          "value": 220,
+          "unit": "g",
+          "ref": 31
+        }
+      ],
+      "materials": [
+        "clay",
+        "porcelain",
+        "plastic",
+        "wood",
+        "metal"
+      ],
+      "quirks": [
+        {
+          "text": "Giuseppe Donati was 17 when he made the first modern ocarina in 1853. The name means \"little goose\" in the dialect of Bologna.",
+          "ref": 34
+        },
+        {
+          "text": "Krzysztof Penderecki gave 50 ocarinas to the singers of the choir at the end of his Eighth Symphony.",
+          "ref": 34
+        },
+        {
+          "text": "A video game made it famous again. After \"The Legend of Zelda: Ocarina of Time\" came out in 1998, sales of real ocarinas went up.",
+          "ref": 34
+        }
+      ],
+      "hear": [
+        {
+          "work": "Violin Concerto",
+          "by": "György Ligeti",
+          "year": 1993,
+          "what": "Wind players of the orchestra put down their own instruments and pick up four ocarinas. The sound is sweet, soft and slightly out of tune.",
+          "ref": 34
+        },
+        {
+          "work": "The Dream of Jacob",
+          "by": "Krzysztof Penderecki",
+          "year": 1974,
+          "what": "Twelve ocarinas make a strange soft cloud of sound above the orchestra.",
+          "ref": 34
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "recorder",
+          "tin-whistle",
+          "panpipes"
+        ]
+      },
+      "scene": [
+        "folk",
+        "orchestra",
+        "studio",
+        "solo"
+      ],
+      "look": "A closed hollow body like a fat cigar or a sweet potato: about 20 cm long and 6 cm thick, round in section, blunt at one end and drawn out to a point at the other. A flat spout for the mouth sticks out at a right angle from the side, near the thicker end. On the underside of the spout is a small window with a sharp edge. Eight finger holes lie on top, four for each hand, in two bent rows, and two thumb holes lie below. Dull black or brown fired clay, sometimes with gold print, or glossy glaze in blue or green.",
+      "refs": [
+        7,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": "baroque-flute",
+      "name": "Baroque flute",
+      "also": {
+        "de": "Traversflöte",
+        "it": "flauto traverso",
+        "fr": "flûte traversière",
+        "other": [
+          "traverso",
+          "German flute",
+          "one-key flute"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.121.12",
+      "from": 1670,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The wooden flute of Bach and of Frederick the Great, with six open holes and usually just one key. It is softer and warmer than the metal flute that replaced it.",
+      "how": "You blow across a hole in the side. The jet of air flips in and out of the hole and drives the air in the tube. The tube gets narrower toward the foot, which helps the higher register to be in tune. The key gives D sharp. The other notes outside the scale of D need crossed fingers, and each one has its own color, often soft and veiled.",
+      "range": {
+        "low": "D4",
+        "high": "G6",
+        "note": "A flute by the Hotteterre workshop as Lully used it in Paris in 1681.",
+        "ref": 35
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, copy of a Hotteterre flute",
+          "value": 70.5,
+          "unit": "cm",
+          "ref": 36
+        },
+        {
+          "name": "Length, ivory flute by Stanesby junior",
+          "value": 60.8,
+          "unit": "cm",
+          "ref": 37
+        }
+      ],
+      "materials": [
+        "boxwood",
+        "ebony",
+        "ivory",
+        "silver",
+        "brass"
+      ],
+      "quirks": [
+        {
+          "text": "King Frederick the Great of Prussia played flutes made by his own teacher, Johann Joachim Quantz. One of them is now in Washington, in the porcelain box where it was kept.",
+          "ref": 38
+        },
+        {
+          "text": "It fits left-handed players. The only key sits on the foot joint, so you can turn that joint to the other side and swap your hands.",
+          "ref": 120
+        },
+        {
+          "text": "Some flutes came with a set of spare middle joints. A player chose one to match the pitch of the town. The flute of Frederick the Great has five extra ones.",
+          "ref": 121
+        }
+      ],
+      "hear": [
+        {
+          "work": "Pièces pour la flûte traversière",
+          "by": "Michel de la Barre",
+          "year": 1702,
+          "what": "It is called the first work for this flute as a soloist. Listen for the soft low notes and the small sighs.",
+          "ref": 40
+        }
+      ],
+      "links": {
+        "earlier": [
+          "renaissance-flute"
+        ],
+        "relatives": [
+          "flute",
+          "recorder",
+          "baroque-oboe"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "orchestra",
+        "solo"
+      ],
+      "look": "A slim wooden stick held sideways, 60 to 70 cm long and about as thick as a thumb. Three or four joints with bulging sockets, often covered with thick white ivory rings, and an ivory cap at the closed end. The head joint has one small round blow hole and no lip plate. The middle has six plain finger holes in two groups of three. The short foot has one flat square or round key of silver or brass on a small pin, for the right little finger. The outside is widest at the head and gets thinner toward the foot. Honey-colored boxwood or black ebony.",
+      "refs": [
+        7,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        120,
+        121
+      ]
+    },
+    {
+      "id": "flute",
+      "name": "Flute",
+      "also": {
+        "de": "Große Flöte, Querflöte",
+        "fr": "flûte",
+        "it": "flauto",
+        "other": [
+          "flauta",
+          "concert flute",
+          "Boehm flute",
+          "transverse flute"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.121.12",
+      "from": 1847,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The silver soprano of the woodwinds. Theobald Boehm, a goldsmith and flute player in Munich, designed it anew in 1847, and it has hardly changed since.",
+      "how": "You blow across a hole, not into it. The thin jet of air wobbles in and out of the hole and keeps the air in the open tube swinging. Keys cover large holes along the tube, and each hole that opens makes the tube shorter. A faster jet makes the note jump to the next octave.",
+      "range": {
+        "low": "B3",
+        "high": "D7",
+        "note": "B3 needs a longer foot joint, otherwise C4 is the lowest. Strong players reach F7.",
+        "ref": 35
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, about",
+          "value": 67,
+          "unit": "cm",
+          "ref": 35
+        },
+        {
+          "name": "Inner diameter, about",
+          "value": 19,
+          "unit": "mm",
+          "ref": 35
+        },
+        {
+          "name": "Length of the first flute of the 1847 type",
+          "value": 63.55,
+          "unit": "cm",
+          "ref": 43
+        }
+      ],
+      "materials": [
+        "silver",
+        "nickel silver",
+        "gold",
+        "platinum",
+        "grenadilla"
+      ],
+      "quirks": [
+        {
+          "text": "We owe it to a rival. Boehm heard the powerful tone of Charles Nicholson in London in 1831, could not match it, and set out to build a louder flute. He wrote that without Nicholson it would probably never have been made.",
+          "ref": 118
+        },
+        {
+          "text": "The air leaves the lips of a flute player at 20 to 60 meters per second. The fastest jets move at more than 200 km per hour.",
+          "ref": 45
+        },
+        {
+          "text": "President James Madison owned a flute made of glass. The Paris maker Claude Laurent sent it to mark his second term, which began in 1813. In 2022 the singer Lizzo played it on stage in Washington.",
+          "ref": 117
+        },
+        {
+          "text": "The scientist Dayton C. Miller made himself a flute with a tube of 22 karat gold. The work took from 1902 to 1905.",
+          "ref": 47
+        }
+      ],
+      "hear": [
+        {
+          "work": "Prélude à l'après-midi d'un faune",
+          "by": "Claude Debussy",
+          "year": 1894,
+          "what": "The piece opens with one flute, all alone. The line slides down by small steps and climbs back up.",
+          "ref": 48
+        }
+      ],
+      "links": {
+        "earlier": [
+          "baroque-flute"
+        ],
+        "relatives": [
+          "piccolo",
+          "alto-flute",
+          "bass-flute",
+          "panpipes"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "band",
+        "opera",
+        "jazz",
+        "solo"
+      ],
+      "look": "A straight, thin metal tube, 67 cm long and about 2 cm thick, held sideways to the right of the player. Three parts: a smooth head joint with an oval lip plate that carries one rounded rectangular hole; a long body with a line of about sixteen round padded cups on rods, small levers at the side and tiny ball-ended posts; and a short foot joint with three or four more keys. The closed end has a small crown. Bright polished silver all over, sometimes a gold lip plate. Some models have a round hole in five of the cups.",
+      "refs": [
+        7,
+        35,
+        40,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        118,
+        117,
+        119
+      ]
+    },
+    {
+      "id": "piccolo",
+      "name": "Piccolo",
+      "also": {
+        "de": "Pikkoloflöte",
+        "fr": "petite flûte",
+        "it": "ottavino",
+        "other": [
+          "flauto piccolo"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.121.12",
+      "from": 1735,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A flute of half the size, one octave higher. It is the highest voice of the orchestra and can be heard above everybody else.",
+      "how": "It works like the big flute: a jet of air across a hole, and a tube that keys make shorter. The tube is only half as long, so the air swings twice as fast. Most piccolos still have a body that gets narrower toward the end, as old flutes did. Our ears are most sensitive to such high notes, so it cuts through with little effort.",
+      "range": {
+        "low": "D5",
+        "high": "C8",
+        "note": "The two top notes, B7 and C8, are only possible at full power. The music is written one octave lower.",
+        "ref": 49
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, silver piccolo by Haynes",
+          "value": 31.5,
+          "unit": "cm",
+          "ref": 50
+        },
+        {
+          "name": "Inner diameter, about",
+          "value": 13,
+          "unit": "mm",
+          "ref": 49
+        },
+        {
+          "name": "Diameter of a tone hole, about",
+          "value": 6,
+          "unit": "mm",
+          "ref": 49
+        }
+      ],
+      "materials": [
+        "grenadilla",
+        "silver",
+        "nickel silver",
+        "plastic"
+      ],
+      "quirks": [
+        {
+          "text": "A piccolo player does not have to work as hard as a tuba player to be heard. The human ear is made that way: it hears notes two to four octaves above middle C best.",
+          "ref": 51
+        },
+        {
+          "text": "Sousa wrote the famous solo in \"The Stars and Stripes Forever\" for a piccolo in D flat, an older size of the instrument.",
+          "ref": 52
+        },
+        {
+          "text": "The concertos of Vivaldi for \"flautino\" are probably not for the piccolo. The word usually meant a small recorder at that time.",
+          "ref": 52
+        },
+        {
+          "text": "The piccolo player Cantu of La Scala in Milan owned one of ivory with gold-plated keys, made by Ziegler in Vienna.",
+          "ref": 53
+        }
+      ],
+      "hear": [
+        {
+          "work": "Symphony No. 6 \"Pastoral\"",
+          "by": "Ludwig van Beethoven",
+          "year": 1808,
+          "what": "The storm. The piccolo is the wind that whistles over the rest of the orchestra.",
+          "ref": 49
+        },
+        {
+          "work": "Rigoletto",
+          "by": "Giuseppe Verdi",
+          "year": 1851,
+          "what": "In the storm scene the piccolo is the lightning.",
+          "ref": 49
+        }
+      ],
+      "links": {
+        "earlier": [
+          "baroque-flute"
+        ],
+        "relatives": [
+          "flute",
+          "alto-flute"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "band",
+        "opera",
+        "folk"
+      ],
+      "look": "A tiny flute, 31 to 33 cm long and a little more than 2 cm thick. Two parts only: a smooth head joint and a body, with no foot joint. The usual model is black grenadilla wood with silver keys, and the blow hole is cut straight into the wood without a lip plate. The head is an even cylinder and the body gets thinner toward the open end. The body is crowded with small round key cups, rods and levers almost from end to end. Metal models are all silver, with a raised lip plate.",
+      "refs": [
+        7,
+        49,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "id": "alto-flute",
+      "name": "Alto flute",
+      "also": {
+        "other": [
+          "flute in G",
+          "bass flute in G (old British name)"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.121.12",
+      "from": 1855,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A longer and wider flute that sounds a fourth lower. Its low notes are rich and mellow, and composers use it for mystery.",
+      "how": "A jet of air across the lip hole makes the air in the tube swing, as on every flute. The tube is about a third longer and also wider, so the notes are lower and the bottom octave is full. It needs more air, but slower air. The fingers do the same as on the normal flute, and the notes come out a fourth lower.",
+      "range": {
+        "low": "G3",
+        "high": "G6",
+        "note": "A few players go up to D flat 7.",
+        "ref": 54
+      },
+      "written": {
+        "key": "G",
+        "shift": -5,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, by Rudall Carte, 1900",
+          "value": 85.95,
+          "unit": "cm",
+          "ref": 55
+        },
+        {
+          "name": "Length, about 1862, attributed to Boehm & Mendler",
+          "value": 83.1,
+          "unit": "cm",
+          "ref": 56
+        },
+        {
+          "name": "Diameter, about",
+          "value": 25,
+          "unit": "mm",
+          "ref": 54
+        }
+      ],
+      "materials": [
+        "silver",
+        "nickel silver",
+        "silver-plated brass"
+      ],
+      "quirks": [
+        {
+          "text": "Theobald Boehm, the father of the modern flute, invented this one when he was about 60. It is said to have been his favorite.",
+          "ref": 54
+        },
+        {
+          "text": "A maker in Los Angeles built a low flute in 1898 from melted Mexican silver dollars, which cost 43 cents each. The lip plate was made from a 20 dollar gold coin.",
+          "ref": 57
+        },
+        {
+          "text": "The \"bass flute\" in The Planets by Gustav Holst is an alto flute. That was a name for it in Britain until the middle of the 20th century.",
+          "ref": 58
+        }
+      ],
+      "hear": [
+        {
+          "work": "Le marteau sans maître",
+          "by": "Pierre Boulez",
+          "year": 1955,
+          "what": "The alto flute winds around the low voice of the singer in this piece for a small group.",
+          "ref": 157
+        },
+        {
+          "work": "Toward the Sea",
+          "by": "Toru Takemitsu",
+          "year": 1981,
+          "what": "Alto flute and guitar, most of it without a fixed beat. Three notes of the tune spell the word \"sea\" in German note names: E flat, E, A.",
+          "ref": 158
+        }
+      ],
+      "links": {
+        "earlier": [
+          "flute"
+        ],
+        "relatives": [
+          "flute",
+          "bass-flute",
+          "piccolo"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "studio",
+        "jazz"
+      ],
+      "look": "A silver flute that is stretched to 86 cm and widened to about 2.5 cm. The parts are the same as on the normal flute: head joint with an oval lip plate, long body with round key cups on rods, short foot joint. The cups are larger and farther apart, and extra levers bring them to the fingers. There are two kinds of head joint: a straight one, or one that bends back on itself in a U, so that the lip plate sits above the body and shorter arms can reach the keys.",
+      "refs": [
+        7,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        157,
+        158
+      ]
+    },
+    {
+      "id": "bass-flute",
+      "name": "Bass flute",
+      "also": {},
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.121.12",
+      "from": 1637,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A flute one octave below the normal one, with a tube so long that it has to turn back on itself. The sound is huge in color and tiny in volume.",
+      "how": "The tube is twice as long as that of the concert flute, so each note is one octave lower. The player blows across a lip hole as usual. The low notes carry a lot of breath and little power, so in a large group it often needs a microphone. The J-shaped head brings the lip hole back to within reach of the hands.",
+      "range": {
+        "low": "C3",
+        "high": "C6",
+        "note": "B2 is possible with a longer foot joint. The music is written one octave higher.",
+        "ref": 58
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length as built, by Rudall Carte, 1933",
+          "value": 99.4,
+          "unit": "cm",
+          "ref": 60
+        },
+        {
+          "name": "Length of the tube",
+          "value": 146,
+          "unit": "cm",
+          "ref": 58
+        }
+      ],
+      "materials": [
+        "silver-plated brass",
+        "silver"
+      ],
+      "quirks": [
+        {
+          "text": "It is so heavy that some players rest it on a rod of graphite that stands on the chair between their legs. One Dutch maker builds a model that stands upright on the floor.",
+          "ref": 58
+        },
+        {
+          "text": "You have heard it in a cartoon. The bass flute plays all through the film score of \"The Jungle Book\".",
+          "ref": 58
+        },
+        {
+          "text": "Its name is a boast. The lowest octave is only as low as a tenor voice.",
+          "ref": 58
+        },
+        {
+          "text": "The bent head is an old trick. The London maker Malcolm Macgregor patented a bass flute in 1810 whose tube doubled back, so that the fingers could reach the low holes.",
+          "ref": 122
+        }
+      ],
+      "hear": [
+        {
+          "work": "Temple of Birth",
+          "by": "Jeremy Steig",
+          "year": 1975,
+          "what": "A jazz album on which Steig also plays the bass flute. Listen for the breathy low notes.",
+          "ref": 159
+        }
+      ],
+      "links": {
+        "earlier": [
+          "baroque-flute"
+        ],
+        "relatives": [
+          "alto-flute",
+          "flute",
+          "bass-recorder"
+        ]
+      },
+      "scene": [
+        "chamber",
+        "jazz",
+        "studio",
+        "solo"
+      ],
+      "look": "A thick silver tube shaped like the letter J that lies on its side. The body is a straight pipe about 1 m long with large round key cups, long rods and levers. At the closed end the head joint makes a wide U-turn and runs back above the body, so the lip plate sits over the first keys. The tube is clearly wider than on a normal flute. Many have a small metal crutch for the left hand or a thin rod below as a support. Bright silver plating all over.",
+      "refs": [
+        7,
+        58,
+        60,
+        122,
+        159
+      ]
+    },
+    {
+      "id": "shawm",
+      "name": "Shawm",
+      "also": {
+        "de": "Schalmei",
+        "fr": "chalemie",
+        "it": "ciaramella",
+        "other": [
+          "chirimía",
+          "wait-pipe",
+          "bombard",
+          "Pommer"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 1200,
+      "about": true,
+      "to": 1700,
+      "back": 1955,
+      "what": "The loudspeaker of the old town. This wooden reed pipe with a wide bell led parades, dances and feasts for some 500 years, and then it turned into the oboe.",
+      "how": "A broad double reed beats when you blow. The lips rest on a small wooden cup around the reed, called a pirouette, which saves them from getting tired. The bore is a wide cone that opens into a big bell, so the sound is strong and carries far outdoors. Extra open holes below the finger holes help the tone and the power.",
+      "range": {
+        "low": "C4",
+        "high": "C6",
+        "note": "The soprano, the most common size. The largest basses go far lower.",
+        "ref": 61
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, treble, late 1800s",
+          "value": 61,
+          "unit": "cm",
+          "ref": 62
+        },
+        {
+          "name": "Width of the bell, same one",
+          "value": 9.7,
+          "unit": "cm",
+          "ref": 62
+        },
+        {
+          "name": "Length with crook, tenor, late 1800s",
+          "value": 126.8,
+          "unit": "cm",
+          "ref": 63
+        },
+        {
+          "name": "Length, great bass, late 1800s",
+          "value": 244.7,
+          "unit": "cm",
+          "ref": 64
+        }
+      ],
+      "materials": [
+        "maple",
+        "boxwood",
+        "brass",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "It could end a quarrel. The metal band around the bell made it a solid club, handy when town musicians fought with each other.",
+          "ref": 65
+        },
+        {
+          "text": "Shakespeare made fun of it. A clown in \"Othello\" asks the pipers if their instruments have been in Naples, because they speak through the nose.",
+          "ref": 65
+        },
+        {
+          "text": "For a long time nobody knew what a \"still shawm\" was. Then one came to light in the wreck of the ship Mary Rose. It is the only one left.",
+          "ref": 66
+        },
+        {
+          "text": "The larger sizes were called bombard or Pommer, from a French word for a cannon.",
+          "ref": 67
+        }
+      ],
+      "hear": [
+        {
+          "work": "L'Homme armé, by the Boston Shawm and Sackbut Ensemble",
+          "by": "Anonymous",
+          "year": 1985,
+          "what": "An old tune about \"the armed man\", played by a shawm. This is the sound of a street, not of a hall.",
+          "ref": 67
+        },
+        {
+          "work": "Ein frölich Wesen, by the wind band Piffaro",
+          "by": "Jacobus Barbireau (tune)",
+          "year": 1994,
+          "what": "Shawms with a sackbut, the classic town band. Listen for how bright and even the group is.",
+          "ref": 67
+        }
+      ],
+      "links": {
+        "earlier": [
+          "aulos"
+        ],
+        "relatives": [
+          "baroque-oboe",
+          "bagpipe",
+          "crumhorn",
+          "dulcian"
+        ]
+      },
+      "scene": [
+        "early",
+        "folk",
+        "band"
+      ],
+      "look": "A straight wooden trumpet shape made of one piece. The treble is about 60 cm long: a slim tube that widens slowly and then opens into a round bell about 10 cm wide. The bell part is very long, almost half of the whole, with a few small open holes in it. At the top sits a small wooden cup like an egg cup, and a short, wide cane reed sticks out of it. Seven finger holes in front. On larger sizes a wooden barrel full of tiny holes covers the brass key, and a thin bent tube leads to the mouth. A brass band can protect the rim. Yellow or brown maple or boxwood, very plain.",
+      "refs": [
+        7,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        123
+      ]
+    },
+    {
+      "id": "crumhorn",
+      "name": "Crumhorn",
+      "also": {
+        "de": "Krummhorn",
+        "it": "storto",
+        "other": [
+          "krumhorn",
+          "cromorno",
+          "piva torta"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.111.2",
+      "from": 1489,
+      "about": true,
+      "to": 1650,
+      "back": 1953,
+      "what": "A wooden pipe that curves up like an umbrella handle and buzzes like a bee in a box. It was a favorite of Renaissance courts and was usually played in families of different sizes.",
+      "how": "A double reed sits inside a wooden cap, so your lips never touch it. You blow into a slot in the cap and the reed starts to beat, as in a bagpipe. The bore is an even cylinder, which keeps the sound low and rather soft. You cannot squeeze the reed, so there is no loud and soft, and the notes stop after one octave and one step.",
+      "range": {
+        "low": "C3",
+        "high": "D4",
+        "note": "The tenor in C, with nine notes. Each size covers about the same small distance.",
+        "ref": 68
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height, large copy, perhaps from the 19th century",
+          "value": 73,
+          "unit": "cm",
+          "ref": 69
+        },
+        {
+          "name": "Width across the curve, same copy",
+          "value": 30.5,
+          "unit": "cm",
+          "ref": 69
+        },
+        {
+          "name": "Height, small copy",
+          "value": 41.9,
+          "unit": "cm",
+          "ref": 70
+        }
+      ],
+      "materials": [
+        "boxwood",
+        "maple",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "The famous curve does nothing for the sound. Makers filled the pipe with sand, steamed the lower end and bent it, only for the looks.",
+          "ref": 68
+        },
+        {
+          "text": "The first half of its name is a cousin of the English words \"crumpled\" and \"crumpet\". They all come from an old word for bent.",
+          "ref": 71
+        },
+        {
+          "text": "A picture from Stuttgart, from 1599, shows crumhorn players dressed as people from South America. Perhaps the artist wanted to say that the pipes were strange and exotic.",
+          "ref": 72
+        },
+        {
+          "text": "King Henry VIII of England owned 25 of them.",
+          "ref": 68
+        }
+      ],
+      "hear": [
+        {
+          "work": "Padouana for four crumhorns, from \"Banchetto musicale\"",
+          "by": "Johann Hermann Schein",
+          "year": 1617,
+          "what": "One of the few pieces that ask for crumhorns by name. Four crumhorns buzz together in a slow, stately dance.",
+          "ref": 71
+        }
+      ],
+      "links": {
+        "earlier": [
+          "bagpipe",
+          "shawm"
+        ],
+        "relatives": [
+          "rackett",
+          "dulcian",
+          "regal"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber"
+      ],
+      "look": "The letter J in wood. A slim straight tube, 40 to 75 cm tall and about 3 cm thick, runs down and then turns up in a smooth half circle at the bottom, with a slightly open end. At the top sits a wider wooden cap, a cylinder like a large thimble, with a narrow slot in its upper end for the breath. Seven finger holes in one line on the outer side of the straight part, one thumb hole behind, and one or two small extra holes lower down. Large sizes have a key under a pierced brass or wooden cover. Plain brown boxwood or maple, almost no decoration.",
+      "refs": [
+        7,
+        68,
+        69,
+        70,
+        71,
+        72,
+        123
+      ]
+    },
+    {
+      "id": "dulcian",
+      "name": "Dulcian",
+      "also": {
+        "de": "Dulzian",
+        "fr": "douçaine",
+        "it": "dulciana",
+        "other": [
+          "curtal",
+          "bajón",
+          "Chorist-Fagott"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 1550,
+      "about": true,
+      "to": 1700,
+      "back": 1955,
+      "what": "The grandfather of the bassoon. Two bores run side by side through one block of wood, so one person can carry a deep bass instrument with ease.",
+      "how": "Your lips press a double reed on a curved metal pipe. The air goes down one bore, turns around at the bottom and comes back up the other. The tube is thus twice as long as the wood, and it gets wider all the way. The lips hold the reed directly, so the player can play softly enough for a choir or loudly enough for the street.",
+      "range": {
+        "low": "C2",
+        "high": "G#4",
+        "note": "The bass, the most common size. There were five or more sizes.",
+        "ref": 73
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "tenor"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height, bass, 17th century",
+          "value": 91,
+          "unit": "cm",
+          "ref": 74
+        }
+      ],
+      "materials": [
+        "maple",
+        "brass",
+        "cane",
+        "leather"
+      ],
+      "quirks": [
+        {
+          "text": "Some have a lid on top with small holes, like a pepper shaker. Michael Praetorius wrote that it makes the tone softer and more beautiful.",
+          "ref": 75
+        },
+        {
+          "text": "The English name \"curtal\" comes from a Latin word for short. The makers folded the long tube in two, so a deep bass fits into a short piece of wood.",
+          "ref": 75
+        },
+        {
+          "text": "Two giants from the late 1500s still exist in Augsburg and Dresden. They play one octave below the bass, and they are 1.8 and 1.9 m tall.",
+          "ref": 76
+        }
+      ],
+      "hear": [
+        {
+          "work": "Canzoni, fantasie et correnti",
+          "by": "Bartolomé de Selma y Salaverde",
+          "year": 1638,
+          "what": "Early music that treats the bass reed as a soloist. The low line runs, jumps and answers itself.",
+          "ref": 77
+        },
+        {
+          "work": "Los Ministriles, CD of the wind band Piffaro",
+          "by": "Piffaro",
+          "year": 1997,
+          "what": "Track 16 has a group of dulcians with sackbuts. Listen for the soft, reedy bass.",
+          "ref": 78
+        }
+      ],
+      "links": {
+        "earlier": [
+          "shawm"
+        ],
+        "relatives": [
+          "bassoon",
+          "rackett"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "chamber",
+        "band"
+      ],
+      "look": "One thick wooden post, oval in section, about 90 cm tall and as wide as a hand. Two bores run inside it from top to bottom. From one side of the top comes a thin brass tube, bent like an S, with a wide double reed on its end. From the other side of the top rises a short round bell, a wooden funnel, sometimes covered with a pierced lid. Six finger holes in two groups on the front, thumb holes behind, and two brass keys under pierced brass guards. Plain brown maple, sometimes with a leather cover and brass bands at the bottom and the top. No joints: it does not come apart like a bassoon.",
+      "refs": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        123
+      ]
+    },
+    {
+      "id": "rackett",
+      "name": "Rackett",
+      "also": {
+        "de": "Rankett",
+        "fr": "cervelas",
+        "it": "cervellato",
+        "other": [
+          "sausage bassoon",
+          "Wurstfagott",
+          "pocket bassoon"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 1576,
+      "about": true,
+      "to": 1700,
+      "back": 1955,
+      "what": "A bass instrument that fits in a coat pocket. Nine narrow channels run up and down inside a small wooden drum, so a tin-can shape can sing as low as a bassoon.",
+      "how": "A double reed sends the air into a thin channel in the middle. At the bottom it turns into the next channel, goes up, turns again, and so on through all nine channels. All the channels make one long narrow tube, so the note is very low. The holes lie where the channels happen to pass, all around the body, so the fingers must learn a strange pattern.",
+      "range": {
+        "low": "C2",
+        "high": "G3",
+        "note": "The tenor size, as Michael Praetorius gives it in 1619. There were four sizes.",
+        "ref": 79
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height of the body, small size, about",
+          "value": 114,
+          "unit": "mm",
+          "ref": 79
+        },
+        {
+          "name": "Height of the body, copy from the 19th century",
+          "value": 260,
+          "unit": "mm",
+          "ref": 80
+        }
+      ],
+      "materials": [
+        "wood",
+        "ivory",
+        "brass",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "Its German nickname is Wurstfagott, the sausage bassoon.",
+          "ref": 81
+        },
+        {
+          "text": "Michael Praetorius wrote in 1619 that it sounds as if somebody blows through a comb.",
+          "ref": 81
+        },
+        {
+          "text": "Water from the breath gets trapped in the bends inside, and it is a real problem to get it out again.",
+          "ref": 81
+        },
+        {
+          "text": "Only three from the Renaissance are left in the world, one in Leipzig and two in Vienna.",
+          "ref": 79
+        }
+      ],
+      "hear": [
+        {
+          "work": "Caro ortolano, on \"Instruments of the Middle Ages and Renaissance\"",
+          "by": "Giorgio Mainerio, played by the Early Music Consort of London",
+          "year": 1976,
+          "what": "Four racketts of different sizes play a dance tune from 1578. Listen for the soft, low buzz from tiny instruments.",
+          "ref": 124
+        }
+      ],
+      "links": {
+        "earlier": [
+          "shawm"
+        ],
+        "relatives": [
+          "dulcian",
+          "crumhorn",
+          "bassoon"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber"
+      ],
+      "look": "A plain upright cylinder, like a tin can or a large pepper mill, 11 to 26 cm tall and about as thick as a wrist. The top and the bottom are flat caps, sometimes covered with brass plates. From the middle of the top rises a small turned wooden cup, the pirouette, with a wide double reed in it. Finger holes are spread over the front and the back in no clear order, about a dozen in all, and some have tiny brass tubes around them. No bell and no keys. Brown wood or creamy white ivory. The baroque type has a brass tube bent in a coil instead of the cup.",
+      "refs": [
+        79,
+        80,
+        81,
+        82,
+        83,
+        123,
+        124
+      ]
+    },
+    {
+      "id": "baroque-oboe",
+      "name": "Baroque oboe",
+      "also": {
+        "fr": "hautbois",
+        "it": "oboe",
+        "other": [
+          "hautboy",
+          "hoboy",
+          "three-key oboe"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 1657,
+      "about": true,
+      "to": 1800,
+      "back": 1950,
+      "what": "A shawm that learned manners. Musicians at the court of Louis XIV made it soft and flexible enough to go indoors, and in the 1670s it found a place in the orchestra.",
+      "how": "Two blades of cane beat against each other between the lips. The bore is a cone that widens to the bell, so the tone has strong overtones and jumps by an octave when you blow harder. There are six open finger holes and only two or three keys. For the notes in between, the fingers cross, and those notes sound veiled.",
+      "range": {
+        "low": "C4",
+        "high": "D6",
+        "ref": 84
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, boxwood, perhaps by Beukers, about 1700",
+          "value": 577,
+          "unit": "mm",
+          "ref": 85
+        },
+        {
+          "name": "Largest diameter, same oboe",
+          "value": 68,
+          "unit": "mm",
+          "ref": 85
+        },
+        {
+          "name": "Length, ivory, by Anciuti, about 1730",
+          "value": 54.5,
+          "unit": "cm",
+          "ref": 86
+        }
+      ],
+      "materials": [
+        "boxwood",
+        "ivory",
+        "silver",
+        "brass",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "Many have two copies of the same key, one on the left and one on the right. Makers did not know which hand the buyer would put below.",
+          "ref": 87
+        },
+        {
+          "text": "A book from 1695 called the oboe majestic and stately, and hardly worse than the trumpet.",
+          "ref": 88
+        },
+        {
+          "text": "An ivory oboe by Anciuti, with six dancing women carved on the bell, hung on the wall in the Paris home of the composer Rossini.",
+          "ref": 86
+        },
+        {
+          "text": "An oboe in London from about 1700 shows its own band. Four musicians with oboes and a bassoon are carved on its bell.",
+          "ref": 85
+        }
+      ],
+      "hear": [
+        {
+          "work": "Le Mariage de la Grosse Cathos, by the London Oboe Band",
+          "by": "André Danican Philidor",
+          "year": 1994,
+          "what": "A whole band of old oboes and bassoons plays a gigue with drums, as in the open air at Versailles.",
+          "ref": 87
+        },
+        {
+          "work": "Sonata in B flat major, by Gonzalo Ruiz",
+          "by": "George Frideric Handel",
+          "year": 1996,
+          "what": "One baroque oboe with a small bass group. The sound is softer and more like a voice than the modern one.",
+          "ref": 87
+        }
+      ],
+      "links": {
+        "earlier": [
+          "shawm"
+        ],
+        "relatives": [
+          "oboe",
+          "oboe-d-amore",
+          "oboe-da-caccia",
+          "baroque-flute",
+          "bassoon"
+        ]
+      },
+      "scene": [
+        "early",
+        "orchestra",
+        "chamber",
+        "opera",
+        "band"
+      ],
+      "look": "A slender wooden cone, 55 to 58 cm long, in three joints. The top joint starts with a turned swelling like a small vase and a few rings. The joints meet in bulging sockets with fine turned rings, and the bell opens in a soft curve with a thick lip, about 7 cm wide, and has two small vent holes. A short thin tube wrapped with thread sticks out of the top, with a wide, flat fan of cane on it. Six finger holes, two of them as pairs of tiny holes. Low down there is one brass or silver key with a fish-tail end in the middle and a small square key on each side. Yellow boxwood, sometimes with white ivory rings.",
+      "refs": [
+        7,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "id": "oboe",
+      "name": "Oboe",
+      "also": {
+        "de": "Oboe",
+        "fr": "hautbois",
+        "it": "oboe"
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 1872,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The voice that gives the orchestra its A. It is a slim black pipe with a tiny double reed and a clear, singing tone. The modern key system came from Paris in 1872.",
+      "how": "Two thin blades of cane, tied together, beat against each other when you blow between them. The gap is tiny, so very little air goes in and much pressure is needed. The bore is a cone, so blowing harder makes the note jump by an octave, and the tone is rich in high overtones that cut through an orchestra.",
+      "range": {
+        "low": "Bb3",
+        "high": "G6",
+        "note": "A6 is possible.",
+        "ref": 89
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, about",
+          "value": 65,
+          "unit": "cm",
+          "ref": 88
+        },
+        {
+          "name": "Bore at its narrowest, French type",
+          "value": 4.1,
+          "unit": "mm",
+          "ref": 89
+        }
+      ],
+      "materials": [
+        "grenadilla",
+        "rosewood",
+        "nickel silver",
+        "silver",
+        "cane",
+        "cork"
+      ],
+      "quirks": [
+        {
+          "text": "The orchestra tunes to the oboe. One reason is its steady, clear note. The other is that the oboe can hardly tune to the orchestra. Others can pull out a joint or turn a peg. The oboe player would have to adjust the reed.",
+          "ref": 88
+        },
+        {
+          "text": "The name comes from the French \"hautbois\", which means high or loud wood. The Italians wrote it as they heard it, and \"oboe\" is the result.",
+          "ref": 88
+        },
+        {
+          "text": "A character in the play \"Angels in America\" says that it sounds like a duck, if the duck were a songbird.",
+          "ref": 88
+        },
+        {
+          "text": "Vienna has its own oboe. It has a different bore, different fingerings and a tone that blends in, and it is normally played without vibrato.",
+          "ref": 89
+        }
+      ],
+      "hear": [
+        {
+          "work": "Six Metamorphoses after Ovid",
+          "by": "Benjamin Britten",
+          "year": 1951,
+          "what": "One oboe alone, with no other instrument. Each short piece paints a figure from an old myth.",
+          "ref": 160
+        },
+        {
+          "work": "Oboe Concerto in D major",
+          "by": "Richard Strauss",
+          "year": 1945,
+          "what": "A whole concerto for one oboe. Listen for the long singing lines.",
+          "ref": 161
+        }
+      ],
+      "links": {
+        "earlier": [
+          "baroque-oboe"
+        ],
+        "relatives": [
+          "cor-anglais",
+          "oboe-d-amore",
+          "heckelphone",
+          "bassoon"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "opera",
+        "band",
+        "solo"
+      ],
+      "look": "A slim black tube, about 65 cm long with its reed, that widens slowly from the thickness of a finger to a small, gently flared bell. Three joints: upper joint, lower joint, bell. The top ends in a small rounded bulb, from which a cork-covered metal tube with a flat, narrow straw-colored reed sticks out, about as wide as a drinking straw. Both joints are packed with silver key cups, small plates, long rods and posts, much denser than on a clarinet. The Vienna type is shorter and thicker, with a ring like a little baluster at the top.",
+      "refs": [
+        7,
+        51,
+        88,
+        89,
+        160,
+        161
+      ]
+    },
+    {
+      "id": "oboe-d-amore",
+      "name": "Oboe d'amore",
+      "also": {
+        "fr": "hautbois d'amour",
+        "it": "oboe d'amore",
+        "other": [
+          "oboe of love"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 1717,
+      "about": true,
+      "to": 1780,
+      "back": 1901,
+      "what": "The \"oboe of love\", a little larger, lower and calmer than the normal one. Bach wrote many pieces for it, and then the world forgot it for about a century.",
+      "how": "It works like the oboe: a double reed beats and the air in a cone-shaped tube follows. The tube is longer, so each note sounds a minor third lower. A short metal pipe holds the reed. The bell is shaped like a pear and closes a little at the end, and the tone is less sharp and more quiet than that of the oboe.",
+      "range": {
+        "low": "G3",
+        "high": "C#6",
+        "note": "The modern one. It is written a minor third higher, from B flat 3 to E6.",
+        "ref": 90
+      },
+      "written": {
+        "key": "A",
+        "shift": -3,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, by Lorée, about 1920",
+          "value": 64.2,
+          "unit": "cm",
+          "ref": 92
+        },
+        {
+          "name": "Length without the crook, by Poerschman, about 1725",
+          "value": 630,
+          "unit": "mm",
+          "ref": 91
+        },
+        {
+          "name": "Width of the bell, same one",
+          "value": 50,
+          "unit": "mm",
+          "ref": 91
+        }
+      ],
+      "materials": [
+        "grenadilla",
+        "boxwood",
+        "brass",
+        "nickel silver",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "It has played a child. In the \"Symphonia Domestica\" by Richard Strauss, the oboe d'amore stands for the little one of the family.",
+          "ref": 93
+        },
+        {
+          "text": "Its bell has a name in German, Liebesfuß. It means \"foot of love\".",
+          "ref": 93
+        },
+        {
+          "text": "Many oboe players do not own one. They rent it when a piece needs it, because a new one cost about £8,250 in 2016.",
+          "ref": 93
+        }
+      ],
+      "hear": [
+        {
+          "work": "Boléro",
+          "by": "Maurice Ravel",
+          "year": 1928,
+          "what": "The tune passes from one player to the next. Right after the high E flat clarinet it is the turn of the oboe d'amore, soft and calm.",
+          "ref": 93
+        },
+        {
+          "work": "Akhnaten",
+          "by": "Philip Glass",
+          "year": 1983,
+          "what": "The oboe d'amore often keeps company with the very high voice of the man who sings the pharaoh.",
+          "ref": 93
+        }
+      ],
+      "links": {
+        "earlier": [
+          "baroque-oboe"
+        ],
+        "relatives": [
+          "oboe",
+          "cor-anglais",
+          "oboe-da-caccia"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "early",
+        "chamber",
+        "church",
+        "opera"
+      ],
+      "look": "Between an oboe and a cor anglais in every way. A slim straight tube, 63 to 65 cm long without the reed pipe, in three joints. At the top a short thin metal pipe, slightly bent, holds a flat cane reed. At the bottom the bell swells like a small pear and closes to an opening about 5 cm wide or less. The modern one is black wood covered with silver keys, rods and posts, like an oboe. The old one is honey-brown boxwood with turned rings at the joints, six open finger holes and two or three brass keys.",
+      "refs": [
+        7,
+        87,
+        90,
+        91,
+        92,
+        93,
+        94
+      ]
+    },
+    {
+      "id": "oboe-da-caccia",
+      "name": "Oboe da caccia",
+      "also": {
+        "fr": "hautbois de chasse",
+        "it": "oboe da caccia",
+        "other": [
+          "hunting oboe",
+          "Waldhautbois",
+          "oboe da silva"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 1722,
+      "about": true,
+      "to": 1760,
+      "back": 1973,
+      "what": "An oboe dressed up as a hunting horn. It is bent like a bow and covered in leather, and some of them end in a bell of shiny brass. Bach used it in Leipzig, and soon after him it was gone.",
+      "how": "The sound comes from a double reed and a cone-shaped tube, as in the oboe. The tube is half as long again, so the notes are a fifth lower. The curve is for the hands and the looks. The wide bell does not make it a horn: the tone is mellow and supple.",
+      "range": {
+        "low": "F3",
+        "high": "G5",
+        "note": "Written a fifth higher, from C4 to D6.",
+        "ref": 95
+      },
+      "written": {
+        "key": "F",
+        "shift": -7,
+        "clefs": [
+          "treble",
+          "alto"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length around the curve, without the crook, about",
+          "value": 87,
+          "unit": "cm",
+          "ref": 96
+        },
+        {
+          "name": "Height as it hangs",
+          "value": 67,
+          "unit": "cm",
+          "ref": 96
+        },
+        {
+          "name": "Depth of the curve",
+          "value": 38,
+          "unit": "cm",
+          "ref": 96
+        },
+        {
+          "name": "Width of the bell",
+          "value": 10.8,
+          "unit": "cm",
+          "ref": 96
+        }
+      ],
+      "materials": [
+        "wood",
+        "leather",
+        "brass",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "You cannot drill a bent hole. So the maker drills it straight, saws many slits into one side, bends it over steam, glues a strip on the slits and hides it all under leather.",
+          "ref": 95
+        },
+        {
+          "text": "For a long time, experts thought that none had survived. Then a museum man in Stockholm found that there was one in his own museum, and another in Copenhagen.",
+          "ref": 95
+        },
+        {
+          "text": "Bach reached Leipzig in 1723. About a month later he already had a part for this new instrument in a cantata.",
+          "ref": 95
+        }
+      ],
+      "hear": [
+        {
+          "work": "Christmas Oratorio, BWV 248",
+          "by": "Johann Sebastian Bach",
+          "year": 1734,
+          "what": "Look for the recording by Nikolaus Harnoncourt from 1973. It used the first copies of the two old instruments from Stockholm and Copenhagen.",
+          "ref": 95
+        },
+        {
+          "work": "St Matthew Passion, BWV 244",
+          "by": "Johann Sebastian Bach",
+          "year": 1727,
+          "what": "Two of them walk softly under a soprano aria. The sound is hollow, dark and tender.",
+          "ref": 97
+        }
+      ],
+      "links": {
+        "earlier": [
+          "baroque-oboe"
+        ],
+        "relatives": [
+          "cor-anglais",
+          "oboe-d-amore",
+          "natural-horn"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "orchestra"
+      ],
+      "look": "A quarter circle of a tube, like a slim powder horn or a hunting horn. About 87 cm long around the curve, 67 cm high and 38 cm deep. The body is one bent wooden cone, thin at the top, covered with tight black or dark brown leather. The section is slightly angular. Six finger holes run along the outer side of the curve, two of them as pairs, and there are two or three brass keys near the lower end. At the top a thin brass tube carries a cane reed. At the bottom the body goes into a round bell that flares like that of a horn, 11 cm wide or more, of bright brass on the Leipzig type and of wood on others.",
+      "refs": [
+        7,
+        87,
+        95,
+        96,
+        97
+      ]
+    },
+    {
+      "id": "cor-anglais",
+      "name": "English horn",
+      "also": {
+        "de": "Englisch Horn",
+        "fr": "cor anglais",
+        "it": "corno inglese",
+        "other": [
+          "alto oboe"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 1720,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The big sister of the oboe, a fifth lower, with a bell like a pear. When an orchestra needs loneliness or distance, it often gets the solo.",
+      "how": "A double reed on a short bent metal pipe beats when you blow into it. The tube is a cone, half as long again as that of the oboe, so everything sounds a fifth lower. The bell bulges and then closes a little. The fingers do the same as on the oboe, so one player can change between the two.",
+      "range": {
+        "low": "E3",
+        "high": "A5",
+        "note": "Strong players go up to B5 or C6.",
+        "ref": 97
+      },
+      "written": {
+        "key": "F",
+        "shift": -7,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, by Heckel, about 1900",
+          "value": 87,
+          "unit": "cm",
+          "ref": 98
+        },
+        {
+          "name": "Length of the tube with reed, at least",
+          "value": 90,
+          "unit": "cm",
+          "ref": 97
+        },
+        {
+          "name": "Length of the metal crook, about",
+          "value": 7.5,
+          "unit": "cm",
+          "ref": 97
+        }
+      ],
+      "materials": [
+        "grenadilla",
+        "rosewood",
+        "nickel silver",
+        "silver",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "It is not English, and it is not a horn.",
+          "ref": 99
+        },
+        {
+          "text": "Rossini wrote its solo in the overture to \"William Tell\" in bass clef. The player in Italy was usually a bassoonist, who could then read it with his normal fingers.",
+          "ref": 97
+        },
+        {
+          "text": "The part that is thought to be the first for it is from Vienna, in the opera \"Ezio\" by Niccolò Jommelli from 1749.",
+          "ref": 100
+        },
+        {
+          "text": "The name is probably a mix-up. In old German, \"engellisch\" meant both English and like an angel, and similar curved oboes looked like the horns of painted angels.",
+          "ref": 100
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Swan of Tuonela",
+          "by": "Jean Sibelius",
+          "year": 1893,
+          "what": "The English horn is a black swan that glides alone over dark water. It sings almost without a stop.",
+          "ref": 99
+        },
+        {
+          "work": "Symphony No. 9 \"From the New World\"",
+          "by": "Antonín Dvořák",
+          "year": 1893,
+          "what": "The large solo of the English horn is one of the best known tunes in the orchestra.",
+          "ref": 97
+        }
+      ],
+      "links": {
+        "earlier": [
+          "baroque-oboe"
+        ],
+        "relatives": [
+          "oboe",
+          "oboe-da-caccia",
+          "oboe-d-amore",
+          "heckelphone"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "opera",
+        "solo"
+      ],
+      "look": "An oboe that has grown to 80 to 90 cm. The black body is straight and slim, packed with silver keys, rods and posts. Two things tell it apart from the oboe. At the top a thin silver tube, about 7.5 cm long, bends forward toward the player and carries a flat reed. At the bottom the bell is a bulb, shaped like a pear or an onion, about 7 cm wide, with a small round opening and one key on it. Three joints: upper, lower and bell.",
+      "refs": [
+        7,
+        97,
+        98,
+        99,
+        100
+      ]
+    },
+    {
+      "id": "heckelphone",
+      "name": "Heckelphone",
+      "also": {
+        "de": "Heckelphon"
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 1904,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The giant of the oboe family, one octave below the oboe, with a ball for a bell. Richard Wagner asked for such an instrument, but he did not live to hear it.",
+      "how": "A double reed almost as large as that of the bassoon beats on a bent metal pipe. The tube is a cone about twice as long as that of the oboe and clearly wider, so it sounds one octave lower and with much more power. The sound leaves the ball at the bottom through small holes in its side.",
+      "range": {
+        "low": "A2",
+        "high": "G5",
+        "note": "Written one octave higher than it sounds.",
+        "ref": 90
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, about",
+          "value": 1.3,
+          "unit": "m",
+          "ref": 101
+        }
+      ],
+      "materials": [
+        "maple",
+        "nickel silver",
+        "silver",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "It is one of the rarest members of the orchestra. The Heckel company built only about 175 of them in more than a hundred years.",
+          "ref": 102
+        },
+        {
+          "text": "Six players met in New York on 6 August 2001. It was perhaps the first time that six heckelphones were ever in one room.",
+          "ref": 101
+        },
+        {
+          "text": "It is so heavy that it stands on the floor on a short metal peg, which sticks out from under the ball.",
+          "ref": 101
+        },
+        {
+          "text": "Richard Strauss wrote notes for it in \"An Alpine Symphony\" that it cannot play. They are too low.",
+          "ref": 101
+        }
+      ],
+      "hear": [
+        {
+          "work": "Trio for viola, heckelphone and piano, Op. 47",
+          "by": "Paul Hindemith",
+          "year": 1928,
+          "what": "Three partners that rarely meet. The heckelphone has a full, reedy voice that many people compare with a human one.",
+          "ref": 102
+        },
+        {
+          "work": "Salome",
+          "by": "Richard Strauss",
+          "year": 1905,
+          "what": "The first piece that used it. It fills the gap between the oboes and the bassoons.",
+          "ref": 101
+        }
+      ],
+      "links": {
+        "earlier": [
+          "oboe"
+        ],
+        "relatives": [
+          "cor-anglais",
+          "bassoon",
+          "oboe",
+          "bass-oboe"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "opera",
+        "chamber"
+      ],
+      "look": "A huge oboe, about 1.3 m tall, that stands on the floor in front of a seated player. Three thick parts of red-brown wood, clearly wider than those of an oboe. At the bottom sits the mark of the family: a round wooden ball as big as a large orange, with three small holes around its side and a short metal peg under it. At the top a thin silver tube bends toward the player and holds a wide cane reed. The whole body is covered with silver keys, round cups and long rods, as on a bassoon.",
+      "refs": [
+        7,
+        90,
+        101,
+        102
+      ]
+    },
+    {
+      "id": "bassoon",
+      "name": "Bassoon",
+      "also": {
+        "de": "Fagott",
+        "fr": "basson",
+        "it": "fagotto"
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 1650,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The bass and the clown and the old storyteller of the woodwinds. It is a 2.5 m tube of maple, folded in half so that one person can hold it.",
+      "how": "A wide double reed on a curved metal pipe beats between the lips. The air goes down one bore, through a metal U at the bottom and up the long side to the bell above the head of the player. The bore is a very slim cone. Some finger holes are drilled at a slant through thick wood, because hands could not reach the places where the holes should be.",
+      "range": {
+        "low": "Bb1",
+        "high": "Eb5",
+        "note": "F5 is possible. A special long bell adds A1.",
+        "ref": 77
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "tenor",
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height, by Heckel, 1932",
+          "value": 133,
+          "unit": "cm",
+          "ref": 103
+        },
+        {
+          "name": "Length of the tube, same bassoon",
+          "value": 258.5,
+          "unit": "cm",
+          "ref": 103
+        },
+        {
+          "name": "Bore at the bell, about",
+          "value": 40,
+          "unit": "mm",
+          "ref": 77
+        },
+        {
+          "name": "Width of the reed",
+          "value": 15.5,
+          "unit": "mm",
+          "ref": 77
+        }
+      ],
+      "materials": [
+        "maple",
+        "nickel silver",
+        "silver",
+        "rubber",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "Its Italian and German names come from an old French word for a bundle of sticks. The wooden parts go together like one.",
+          "ref": 104
+        },
+        {
+          "text": "Most players make their own reeds. One reed lives for about three to ten weeks.",
+          "ref": 104
+        },
+        {
+          "text": "It is one of the very few instruments that keep all ten fingers busy, both thumbs included.",
+          "ref": 105
+        },
+        {
+          "text": "Vivaldi wrote 39 concertos for it.",
+          "ref": 77
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Rite of Spring",
+          "by": "Igor Stravinsky",
+          "year": 1913,
+          "what": "The ballet starts with one bassoon, all alone and so high that you may not know what it is.",
+          "ref": 162
+        },
+        {
+          "work": "Bassoon Concerto in B flat major, K. 191",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1774,
+          "what": "Wide jumps from the bottom to the top show the two faces of the instrument, comic and tender.",
+          "ref": 163
+        }
+      ],
+      "links": {
+        "earlier": [
+          "dulcian"
+        ],
+        "relatives": [
+          "contrabassoon",
+          "oboe",
+          "heckelphone",
+          "sarrusophone"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "opera",
+        "band",
+        "solo"
+      ],
+      "look": "A tall double pipe, about 134 cm high, that the player holds at a slant in front of the body. Four wooden parts: at the bottom the boot, a thick oval block with a metal cap; beside each other in its top the slim wing joint and the long bass joint; and on the long joint the bell, which rises above everything and ends in a white ring. From the wing joint a thin silver tube bends out in the shape of a hook or an S and carries a wide flat reed. Red-brown polished maple. Silver keys, round cups and long rods on all sides, with a cluster for the thumbs at the back, and a wooden hand rest on the boot.",
+      "refs": [
+        7,
+        77,
+        103,
+        104,
+        105,
+        106,
+        162,
+        163
+      ]
+    },
+    {
+      "id": "contrabassoon",
+      "name": "Contrabassoon",
+      "also": {
+        "de": "Kontrafagott",
+        "fr": "contrebasson",
+        "it": "contrafagotto",
+        "other": [
+          "double bassoon"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 1714,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The basement of the woodwinds, one octave below the bassoon. Its tube is more than 5 m long and folds several times, and its low notes are felt as much as heard.",
+      "how": "A large double reed opens and closes and sends pulses of air into a very long cone. The tube is about twice as long as that of the bassoon, so everything sounds one octave lower. The holes would be far out of reach, so keys cover all of them. At the lowest notes the pulses are so slow that the ear can almost pick out each one.",
+      "range": {
+        "low": "Bb0",
+        "high": "C4",
+        "note": "A long metal bell adds A0. The music is written one octave higher.",
+        "ref": 76
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height, about",
+          "value": 135,
+          "unit": "cm",
+          "ref": 76
+        },
+        {
+          "name": "Length of the tube, about",
+          "value": 550,
+          "unit": "cm",
+          "ref": 76
+        },
+        {
+          "name": "Weight, about",
+          "value": 6,
+          "unit": "kg",
+          "ref": 76
+        }
+      ],
+      "materials": [
+        "maple",
+        "nickel silver",
+        "brass",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "The low B flat vibrates 29 times per second. When it is loud, you may hear each single beat of the reed.",
+          "ref": 51
+        },
+        {
+          "text": "The modern folded shape comes from a race. Makers in the 1870s fought to build the smallest one, because they hoped for big orders from army bands that march.",
+          "ref": 107
+        },
+        {
+          "text": "The oldest one that still exists was made in 1714 and is about 2.7 m tall. It stands in a museum in Leipzig.",
+          "ref": 76
+        }
+      ],
+      "hear": [
+        {
+          "work": "Bassnachtigall",
+          "by": "Erwin Schulhoff",
+          "year": 1922,
+          "what": "The title means \"bass nightingale\". A contrabassoon has the stage for itself.",
+          "ref": 107
+        },
+        {
+          "work": "Symphony No. 5",
+          "by": "Ludwig van Beethoven",
+          "year": 1808,
+          "what": "The finale. The contrabassoon joins for the first time in the symphony and puts a floor under the triumph.",
+          "ref": 164
+        }
+      ],
+      "links": {
+        "earlier": [
+          "bassoon"
+        ],
+        "relatives": [
+          "bassoon",
+          "sarrusophone",
+          "contrabass-clarinet"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "opera",
+        "band",
+        "chamber"
+      ],
+      "look": "A bundle of four thick parallel wooden pipes, about 135 cm high, joined by U-shaped metal bends at the top and at the bottom, like a huge paper clip. Dark red-brown maple. A metal spike at the bottom stands on the floor. At the upper side a thin metal tube makes a long loop and ends in a curved mouth pipe with a reed that is as wide as a thumb. The bell is either a short wooden pipe that points down beside the body, or a longer metal bell that points up. Large round silver key cups and very long rods run over the whole front. The player sits behind it.",
+      "refs": [
+        7,
+        51,
+        76,
+        107,
+        108,
+        164
+      ]
+    },
+    {
+      "id": "bagpipe",
+      "name": "Bagpipe",
+      "also": {
+        "de": "Dudelsack, Sackpfeife",
+        "fr": "cornemuse",
+        "it": "zampogna, cornamusa",
+        "other": [
+          "gaita",
+          "Great Highland bagpipe",
+          "the pipes"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 100,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Reed pipes with a spare lung. The player fills a bag with air and squeezes it with the arm, so the music never has to stop for a breath. The Scottish one is only the most famous of many.",
+      "how": "The bag feeds air to several pipes at once. The chanter has finger holes and plays the tune. The drones have none, and each one hums a single low note without end. The reeds sit hidden inside the pipes, so the lips never touch them. The sound cannot stop or get softer, so players put quick extra notes between two equal ones.",
+      "range": {
+        "low": "Ab4",
+        "high": "Bb5",
+        "note": "The chanter of the Great Highland bagpipe, nine notes. The drones hum one and two octaves below its low A.",
+        "ref": 109
+      },
+      "written": {
+        "key": "Db",
+        "shift": 1,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the chanter with its stock",
+          "value": 44.2,
+          "unit": "cm",
+          "ref": 110
+        },
+        {
+          "name": "Length of a tenor drone",
+          "value": 47,
+          "unit": "cm",
+          "ref": 110
+        },
+        {
+          "name": "Length of the bass drone",
+          "value": 94,
+          "unit": "cm",
+          "ref": 110
+        },
+        {
+          "name": "Length of the bag",
+          "value": 58.4,
+          "unit": "cm",
+          "ref": 110
+        }
+      ],
+      "materials": [
+        "African blackwood",
+        "ebony",
+        "boxwood",
+        "ivory",
+        "silver",
+        "leather",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "The Roman emperor Nero was said to play a pipe with his mouth and with a bag under his arm.",
+          "ref": 111
+        },
+        {
+          "text": "King Rama VI of Thailand ordered a set around 1921 for the marches of his Wild Tiger Corps. Nobody could play it, even with the manual, so a bassoon player took lessons at the British Embassy.",
+          "ref": 112
+        },
+        {
+          "text": "King Henry VIII of England had a bagpipe with pipes of ivory and a bag of purple velvet.",
+          "ref": 111
+        },
+        {
+          "text": "Its \"A\" is no A. Highland pipes have become so high that their note A is now above the B flat of a piano.",
+          "ref": 112
+        }
+      ],
+      "hear": [
+        {
+          "work": "An Orkney Wedding, with Sunrise",
+          "by": "Peter Maxwell Davies",
+          "year": 1985,
+          "what": "Music about a wedding on the Orkney Islands, for full orchestra. Wait for the end, when a Highland piper takes over with a solo.",
+          "ref": 112
+        },
+        {
+          "work": "Chieftain's Salute",
+          "by": "Graham Waterhouse",
+          "year": 2001,
+          "what": "Highland bagpipe with string orchestra. The piper has to stand far away from the strings so that both can be heard.",
+          "ref": 112
+        }
+      ],
+      "links": {
+        "earlier": [
+          "aulos"
+        ],
+        "relatives": [
+          "shawm",
+          "crumhorn",
+          "hurdy-gurdy",
+          "tin-whistle"
+        ]
+      },
+      "scene": [
+        "folk",
+        "band",
+        "early",
+        "rock",
+        "solo"
+      ],
+      "look": "A soft bag like a flat cushion, about 58 cm long, held under the left arm, with five black pipes tied into it. The bag has a cloth cover, often tartan or dark velvet, with a fringe. Three drones rise over the left shoulder, two short ones of about 47 cm and one long one of about 94 cm, each made of sliding parts with white or silver rings and a wide cap at the tip. Cords with tassels join them. A short blowpipe goes to the mouth. The chanter hangs down in front: a black cone about 40 cm long with eight holes and a flat white disk at the end.",
+      "refs": [
+        7,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "id": "bass-oboe",
+      "name": "Bass oboe",
+      "also": {
+        "de": "Baritonoboe",
+        "fr": "hautbois baryton",
+        "other": [
+          "baritone oboe"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112",
+      "from": 1749,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "An oboe of double size, one octave lower, with a slim body and a deep, full voice. Holst used it in The Planets, best of all in Saturn, the Bringer of Old Age.",
+      "how": "A double reed of its own size, larger than that of the oboe, sits on a bent metal tube. The two blades beat when you blow, and the air in a long narrow cone answers. The cone is about twice as long as that of the oboe, so all notes sound one octave lower. A heckelphone has a wider cone and is stronger. The fingers do almost the same as on the oboe.",
+      "range": {
+        "low": "B2",
+        "high": "Gb5",
+        "note": "An extra piece with its own key adds a low Bb2.",
+        "ref": 129
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, about",
+          "value": 1.2,
+          "unit": "m",
+          "ref": 151
+        },
+        {
+          "name": "Height of a folded one by Triébert, late 19th century",
+          "value": 777,
+          "unit": "mm",
+          "ref": 130
+        },
+        {
+          "name": "Width of the same one",
+          "value": 100,
+          "unit": "mm",
+          "ref": 130
+        }
+      ],
+      "materials": [
+        "grenadilla",
+        "rosewood",
+        "boxwood",
+        "silver plated keys",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "In December 1749 the maker Charles Bizey had to tell Paris in a newspaper that he was not dead. Jealous colleagues had spread that rumor. In the same notice he offered his newest invention: oboes that sound one octave lower, just like a horn.",
+          "ref": 152
+        },
+        {
+          "text": "In 1909 Miss Leila Bull stepped in at short notice to play the low oboe part in A Dance Rhapsody by Delius. Thomas Beecham later wrote that it sounded like a suffering mother duck with an egg that is far too big. The local paper praised her, but it called the instrument a heckelphone.",
+          "ref": 131
+        },
+        {
+          "text": "A few weeks before that concert Beecham wrote to Delius about a bass oboe. In an earlier concert it had made weird noises, because its metal crooks were missing. Now it sounded enchanting, he said, and it was the only one there was.",
+          "ref": 131
+        },
+        {
+          "text": "Robert Moran wrote a piece for nine bass oboes with microphones. It is called Survivor from Darmstadt, and it was played for the first time in 1984.",
+          "ref": 125
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Planets",
+          "by": "Gustav Holst",
+          "year": 1917,
+          "what": "Listen in the quiet parts of Saturn. There the bass oboe often stands almost alone.",
+          "ref": 125
+        },
+        {
+          "work": "The Warriors",
+          "by": "Percy Grainger",
+          "year": 1916,
+          "what": "Wait for the slow country tune. The bass oboe plays it over trembling strings, two harps and piano strings that are hit with mallets.",
+          "ref": 132
+        },
+        {
+          "work": "The East Coast",
+          "by": "Gavin Bryars",
+          "year": 1994,
+          "what": "A concerto for bass oboe and orchestra, written for the Canadian player Lawrence Cherney.",
+          "ref": 125
+        }
+      ],
+      "links": {
+        "earlier": [
+          "baroque-oboe"
+        ],
+        "relatives": [
+          "cor-anglais",
+          "heckelphone",
+          "oboe",
+          "bassoon"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "solo"
+      ],
+      "look": "A very long, slim oboe of black wood, more than one meter tall and only a little thicker than an oboe. It is straight and packed with silver keys, rods and posts from top to bottom. The bell is a slim black bulb like a pear, open at the bottom. Its best mark is the metal tube at the top: it bends away from the player first, rises, and then comes back to the lips, like a question mark that somebody pressed flat. On its end sits a cane reed. A seated player holds it down in front, between the knees. It has no ball with side holes, no red wood and no thick body, as the heckelphone has.",
+      "refs": [
+        7,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        151,
+        152,
+        153
+      ]
+    },
+    {
+      "id": "renaissance-flute",
+      "name": "Renaissance flute",
+      "also": {
+        "de": "Renaissancequerflöte",
+        "other": [
+          "transverse flute",
+          "fleuste d'allemant"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.121.12",
+      "from": 1470,
+      "about": true,
+      "to": 1670,
+      "back": 1972,
+      "what": "The plain wooden flute of the 1500s: one stick with six finger holes and no key. Four of them together, large and small, made a soft choir without words. Only about fifty old ones are left.",
+      "how": "You hold it to the side and blow across a hole. The breath flips in and out at the sharp edge of the hole and makes the air in the tube swing. The bore is a simple cylinder, and the finger holes are small. The sound is soft and a little airy. For most half steps there is no hole and no key, so the player covers the holes in a mixed order or changes the angle of the breath.",
+      "range": {
+        "low": "D4",
+        "high": "A6",
+        "note": "The tenor, the most common size. The bass goes down to G3.",
+        "ref": 133
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble",
+          "alto",
+          "tenor"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of a tenor from the Arctic, before 1597",
+          "value": 639,
+          "unit": "mm",
+          "ref": 137
+        },
+        {
+          "name": "From the blow hole to the end",
+          "value": 535,
+          "unit": "mm",
+          "ref": 137
+        },
+        {
+          "name": "Bore",
+          "value": 17.7,
+          "unit": "mm",
+          "ref": 137
+        }
+      ],
+      "materials": [
+        "boxwood",
+        "maple",
+        "plum wood"
+      ],
+      "quirks": [
+        {
+          "text": "Henry VIII of England left 74 of these flutes when he died in 1547. The court in Stuttgart counted more than 200 in 1589.",
+          "ref": 136
+        },
+        {
+          "text": "Old lists name flutes of glass, and wooden ones that were painted to look like glass. Not one of them is left.",
+          "ref": 136
+        },
+        {
+          "text": "It came with the army. Swiss and German foot soldiers marched to a flute and a big drum from about 1470, long before polite people played songs on it.",
+          "ref": 136
+        },
+        {
+          "text": "One of them spent almost 300 years in the ice. Dutch sailors looked for a way to Asia in 1596, got stuck far north in the Arctic and had to stay for the winter. Their flute was found there in 1871. It is so well kept that one can still tell its pitch.",
+          "ref": 136
+        }
+      ],
+      "hear": [
+        {
+          "work": "Vingt et sept chansons musicales",
+          "by": "Pierre Attaingnant (publisher)",
+          "year": 1533,
+          "what": "Songs in four parts from Paris. Small letters in the book tell which songs suit flutes, which suit recorders and which suit both.",
+          "ref": 136
+        },
+        {
+          "work": "The consort lessons that Thomas Morley published",
+          "by": "Several composers",
+          "year": 1599,
+          "what": "Six different players: a flute or a recorder, two bowed strings and three plucked ones.",
+          "ref": 138
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "recorder",
+          "flute"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber"
+      ],
+      "look": "One bare wooden stick, held sideways, 64 cm long and as thick as a finger, about 23 mm. It is the same width from end to end, without joints, rings, bulges or keys. That is the difference from the flute of Bach. Near one end is a small round blow hole. Far from it, in the lower half, are six small round finger holes in two groups of three. The blow hole end is closed with a cork. The other end is open. Plain yellow or light brown wood. The bass is almost one meter long and comes in two pieces with a ring of brass or horn at the joint.",
+      "refs": [
+        7,
+        40,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138
+      ]
+    },
+    {
+      "id": "sopranino-recorder",
+      "name": "Sopranino recorder",
+      "also": {
+        "de": "Sopraninoblockflöte",
+        "it": "flauto dolce sopranino",
+        "other": [
+          "octave flute",
+          "flauto piccolo"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.221.12",
+      "from": 1607,
+      "about": true,
+      "to": 1750,
+      "back": 1930,
+      "what": "The small high recorder, not much longer than a hand. Handel used it for birds, Bach for a bright star, and Vivaldi probably for three wild concertos.",
+      "how": "It works like every recorder. A slot aims your breath at a sharp edge, and the air in the tube starts to swing. The tube is only about 24 cm long, half as long as that of an alto recorder, so even the lowest note is high. The finger holes are very close together. You play it with the fingers of an alto recorder, and it sounds one octave higher.",
+      "range": {
+        "low": "F5",
+        "high": "G#7",
+        "note": "The last note of a usual fingering chart. Music for it is written one octave lower.",
+        "ref": 140
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of a modern one",
+          "value": 24,
+          "unit": "cm",
+          "ref": 154
+        },
+        {
+          "name": "Length of an ivory one, 18th century",
+          "value": 249,
+          "unit": "mm",
+          "ref": 121
+        }
+      ],
+      "materials": [
+        "boxwood",
+        "pear",
+        "ivory",
+        "plastic"
+      ],
+      "quirks": [
+        {
+          "text": "In 1619 Michael Praetorius described a full set of 21 recorders. Then he advised people to leave the small ones out, because they scream so.",
+          "ref": 139
+        },
+        {
+          "text": "At Handel's Rinaldo in London in 1711 small recorders sang like birds in one aria. At the same time real birds flew over the heads of the audience.",
+          "ref": 141
+        },
+        {
+          "text": "An ivory one of the 18th century, only 249 mm long, is a small zoo. Somebody cut a lion, a deer, a horse, birds, a snake and a player of a double flute into it, and a grapevine winds around it from end to end.",
+          "ref": 121
+        }
+      ],
+      "hear": [
+        {
+          "work": "Herr Christ, der einge Gottessohn, BWV 96",
+          "by": "Johann Sebastian Bach",
+          "year": 1724,
+          "what": "The words of the first chorus speak of the morning star. The tiny recorder glitters high above the choir like that star.",
+          "ref": 142
+        },
+        {
+          "work": "Concerto in C major for flautino, RV 443",
+          "by": "Antonio Vivaldi",
+          "year": 1728,
+          "what": "A fast and playful solo probably from the late 1720s. Nobody is sure which small flute he meant, but the sopranino is a common choice.",
+          "ref": 165
+        },
+        {
+          "work": "Augelletti, che cantate, from Rinaldo",
+          "by": "George Frideric Handel",
+          "year": 1711,
+          "what": "A sopranino and two alto recorders play birds that sing in a garden.",
+          "ref": 141
+        }
+      ],
+      "links": {
+        "earlier": [
+          "recorder"
+        ],
+        "relatives": [
+          "recorder",
+          "alto-recorder",
+          "tin-whistle",
+          "piccolo"
+        ]
+      },
+      "scene": [
+        "early",
+        "chamber",
+        "orchestra",
+        "solo"
+      ],
+      "look": "A tiny recorder, about 25 cm long, so that two hands hardly fit on it. The same shape as the larger ones: a slanted beak at the top, a small window with a ramp below it, a turned bulge at each joint, a body that gets narrower toward the bottom, and a short foot with a bulge. Seven finger holes sit close together in front, the lowest one double, and one thumb hole behind. Plain ones are of brown wood. The finest old ones are of white ivory with fine carving, such as a vine that winds around the whole tube.",
+      "refs": [
+        7,
+        14,
+        121,
+        139,
+        140,
+        141,
+        142,
+        154,
+        165
+      ]
+    },
+    {
+      "id": "slide-whistle",
+      "name": "Slide whistle",
+      "also": {
+        "de": "Kolbenflöte",
+        "fr": "flûte à coulisse",
+        "other": [
+          "swanee whistle",
+          "lotus flute",
+          "piston flute",
+          "jazz flute"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.221.312",
+      "from": 1840,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A whistle with a piston in its tube. Pull the rod and the note slides down, push it and the note shoots up. Cartoons love it, and Ravel put it into an opera.",
+      "how": "The mouthpiece is like that of a recorder: a slot aims your breath at a sharp edge. The tube has no finger holes. A piston on a rod closes its far end. Pull the rod, and the air column gets longer and the note lower. A closed tube sounds one octave lower than an open one of the same length. Blow harder and it does not jump one octave, but an octave and a fifth.",
+      "range": {
+        "low": "A4",
+        "high": "C7",
+        "note": "As the notation program MuseScore sets it. The real notes depend on the length of the tube.",
+        "ref": 147
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of a metal one, pushed in",
+          "value": 317.5,
+          "unit": "mm",
+          "ref": 148
+        },
+        {
+          "name": "The same one, pulled out, about",
+          "value": 559,
+          "unit": "mm",
+          "ref": 148
+        },
+        {
+          "name": "One with the stamp of Ludwig, Chicago, about 1910 to 1915",
+          "value": 216,
+          "unit": "mm",
+          "ref": 149
+        }
+      ],
+      "materials": [
+        "nickel plated brass",
+        "plastic",
+        "steel",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "The Clangers, the pink knitted creatures of a British TV series from 1969, speak only through slide whistles. The whistles follow real English sentences. The BBC even complained about a rude word that would only be whistled.",
+          "ref": 150
+        },
+        {
+          "text": "In the TV game Wheel of Fortune the slide whistle is the sound of losing everything. It falls when a player hits \"Bankrupt\".",
+          "ref": 145
+        },
+        {
+          "text": "Luciano Berio wrote for five slide whistles in one piece, Passaggio. In the concert hall it is no toy.",
+          "ref": 145
+        },
+        {
+          "text": "Roger Waters played two notes on one in the song Flaming, on the first album of Pink Floyd.",
+          "ref": 145
+        }
+      ],
+      "hear": [
+        {
+          "work": "L'enfant et les sortilèges",
+          "by": "Maurice Ravel",
+          "year": 1925,
+          "what": "The garden at night in the second part. The slide whistle glides among the voices of the animals.",
+          "ref": 143
+        },
+        {
+          "work": "Sobbin' Blues",
+          "by": "King Oliver's Creole Jazz Band",
+          "year": 1923,
+          "what": "Louis Armstrong puts his cornet down and plays a whole chorus on the slide whistle.",
+          "ref": 145
+        },
+        {
+          "work": "Groove Is in the Heart",
+          "by": "Deee-Lite",
+          "year": 1990,
+          "what": "The happy whistle that shoots up and down comes from an older song, Get Up by Vernon Burch.",
+          "ref": 145
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "tin-whistle",
+          "recorder",
+          "panpipes",
+          "ocarina"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "opera",
+        "jazz",
+        "studio"
+      ],
+      "look": "A smooth straight tube of nickel or bright plastic, about 32 cm long and 2 cm thick, without one finger hole. At the top a whistle mouthpiece with a flat beak and a small square window with a ramp. At the bottom a round cap with a hole in the middle. A thin steel rod comes out of the cap. Its end is bent into a loop for one finger. The rod is pulled out for a part of its length, and it can come out almost as far as the tube is long. Inside a small piston with a soft seal sits on the rod.",
+      "refs": [
+        7,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "Nai, the Romanian panpipe",
+      "publisher": "Eliznik",
+      "url": "https://eliznik.org.uk/traditions-in-romania/traditional-music/pipes/nai-the-romanian-panpipe/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Panpipe, Bolivian",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/501328",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Panpipes, Solomon Islands",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503880",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Panpipes, American, 1944",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/504398",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pan flute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pan_flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Panpipe Toy of wax, DCM 0816",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023866123/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Lonely Shepherd",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Lonely_Shepherd",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "List of aerophones by Hornbostel–Sachs number",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_aerophones_by_Hornbostel%E2%80%93Sachs_number",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Panpipes as units of cultural analysis and dispersal",
+      "publisher": "Evolutionary Human Sciences, PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10427469/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nai (pan flute)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nai_(pan_flute)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Data for Reconstructing the Louvre Aulos",
+      "publisher": "Stefan Hagel, Austrian Academy of Sciences",
+      "url": "https://www.doublepipes.info/wp-content/uploads/2014/04/Louvre-Aulos.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Reading Aulos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Reading_Aulos",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Aulos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aulos",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Aulos",
+      "publisher": "Encyclopædia Britannica 1911, Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Aulos",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Recorder (musical instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Recorder_(musical_instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Recorder in High D (Sixth Flute), Stanesby, DCM 1214",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023866501/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Surviving specimens of the medieval recorder",
+      "publisher": "Recorder Home Page, Nicholas S. Lander",
+      "url": "https://recorderhomepage.net/instruments/a-memento-the-medieval-recorder/surviving-specimens/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Repertoire",
+      "publisher": "Recorder Home Page, Nicholas S. Lander",
+      "url": "https://recorderhomepage.net/repertoire/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Recorder (Baroque)",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "http://caslabs.case.edu/medren/master-instrument-list/recorder-baroque/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Recorder",
+      "publisher": "Renaissance Workshop Company",
+      "url": "https://www.renwks.com/products/recorder/recorder.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto recorder",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alto_recorder",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto recorder by Willem Beukers",
+      "publisher": "Rijksmuseum",
+      "url": "https://www.rijksmuseum.nl/en/collection/object/Alto-recorder--a04d351ebdcecbd5a8d5a75201549a89",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Treble recorder by Schuchart",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58952/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brandenburg Concertos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brandenburg_Concertos",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass recorder",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_recorder",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass recorder, 1570 to 1620",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58900/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass Recorder, Rippert, DCM 0800",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023866107/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Recorder (Renaissance)",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "http://caslabs.case.edu/medren/renaissance-instruments/recorder-renaissance/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tin whistle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tin_whistle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Set of 8 tin flageolets, DCM 0641",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865947/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Patent Tin Whistle, Harry Bernard, DCM 0813",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023866120/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hand Made Alto C Ocarina",
+      "publisher": "Pure Ocarinas",
+      "url": "https://pureocarinas.com/shop/pure-alto-c-ocarina",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ocarina, C. Ficinelli",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503768",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ocarina, C. Ficinelli (large)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503767",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ocarina",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ocarina",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Concert flute",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/woodwinds/concert-flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute, replica after Hotteterre, DCM 0428",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865745/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ivory flute by Stanesby junior, DCM 0269",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865595/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute by Quantz, owned by Frederick the Great, DCM 0916",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2022560106/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baroque flutes",
+      "publisher": "Oldflutes.com, Rick Wilson",
+      "url": "http://www.oldflutes.com/baroq.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Western concert flute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute (Baroque)",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "http://caslabs.case.edu/medren/master-instrument-list/flute-baroque/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute",
+      "publisher": "Renaissance Workshop Company",
+      "url": "https://www.renwks.com/products/flute/flute.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute by Theobald Boehm, No. 1, 1847, DCM 0652",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865959/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "19th century Boehm flutes",
+      "publisher": "Oldflutes.com, Rick Wilson",
+      "url": "http://www.oldflutes.com/boehm.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute acoustics: an introduction",
+      "publisher": "University of New South Wales, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/jw/fluteacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glass flute by Claude Laurent, owned by James Madison, DCM 0378",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2022560105/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gold flute by Dayton C. Miller, DCM 0010",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865341/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Prélude à l'après-midi d'un faune",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pr%C3%A9lude_%C3%A0_l'apr%C3%A8s-midi_d'un_faune",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piccolo",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/woodwinds/piccolo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piccolo by Wm. S. Haynes, DCM 0562",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865870/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Introduction to woodwind acoustics",
+      "publisher": "University of New South Wales, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/jw/woodwind.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piccolo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piccolo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ivory piccolo by Ziegler, DCM 0413",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865731/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto flute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alto_flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto Flute in G by Rudall Carte, 1900, DCM 0006",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865337/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto Flute in G, attributed to Boehm & Mendler, DCM 0201",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865527/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute in Low F by George W. Haynes, DCM 0118",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865445/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass flute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Studio Alto Flute",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/products/studio/alto-flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass Flute in C by Rudall Carte, DCM 1258",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023866543/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shawm",
+      "publisher": "Renaissance Workshop Company",
+      "url": "https://www.renwks.com/products/shawm/shawm.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Treble (Soprano) Shawm",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/504831",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tenor Shawm in D",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503870",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Great Bass Shawm",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503868",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shawm",
+      "publisher": "Musica Antiqua, Iowa State University",
+      "url": "https://antiqua.music.iastate.edu/instrument/shawm.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shawm",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Shawm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shawm (Renaissance)",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "http://caslabs.case.edu/medren/renaissance-instruments/shawm-renaissance/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Crumhorn",
+      "publisher": "Musica Antiqua, Iowa State University",
+      "url": "https://antiqua.music.iastate.edu/instrument/crumhorn.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Krumhorn, large size",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/474196",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Krumhorn, small size",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/474194",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Crumhorn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Crumhorn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Crumhorn",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "http://caslabs.case.edu/medren/renaissance-instruments/crumhorn/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dulcian",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dulcian",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dulzian",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/506725",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dulcian",
+      "publisher": "Musica Antiqua, Iowa State University",
+      "url": "https://antiqua.music.iastate.edu/instrument/dulcian.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabassoon",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/woodwinds/contrabassoon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/woodwinds/bassoon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Curtal",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "http://caslabs.case.edu/medren/renaissance-instruments/curtal-renaissance/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rackett",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rackett",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Racket",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/502138",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rackett",
+      "publisher": "Musica Antiqua, Iowa State University",
+      "url": "https://antiqua.music.iastate.edu/instrument/rackett.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rackett: Caro ortolano, Early Music Consort of London",
+      "publisher": "MusicBrainz",
+      "url": "https://musicbrainz.org/recording/2cf2c2e0-64e0-4a9a-bd67-b7eebc2ab39a",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rackett",
+      "publisher": "Renaissance Workshop Company",
+      "url": "https://www.renwks.com/products/rackett/rackett.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Studio Baroque Oboe",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/products/studio/baroque-oboe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe by W. Beukers",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58639/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ivory oboe by Anciuti",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58912/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe (Baroque)",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "http://caslabs.case.edu/medren/master-instrument-list/oboe-baroque/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oboe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/woodwinds/oboe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Range table of orchestral instruments",
+      "publisher": "OrchestraLibrary.com",
+      "url": "https://www.orchestralibrary.com/reftables/rang.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe d'Amore in A, Johann Poerschman",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/502346",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe d'Amore, François Lorée",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503997",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe d'amore",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oboe_d'amore",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Boléro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bol%C3%A9ro",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe da caccia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oboe_da_caccia",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe da caccia in F",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/504847",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "English horn",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/woodwinds/english-horn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "English Horn, Wilhelm Hermann Heckel",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503663",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cor anglais",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/cor-anglais/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cor anglais",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cor_anglais",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Heckelphone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Heckelphone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Heckelphone",
+      "publisher": "Wilhelm Heckel GmbH",
+      "url": "https://www.heckel.de/en/heckelphone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon in C, Wilhelm Hermann Heckel, 1932",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/504203",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon",
+      "publisher": "Wilhelm Heckel GmbH",
+      "url": "https://www.heckel.de/en/bassoon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/bassoon/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon (Baroque)",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "http://caslabs.case.edu/medren/master-instrument-list/bassoon-baroque/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabassoon",
+      "publisher": "Wilhelm Heckel GmbH",
+      "url": "https://www.heckel.de/en/contrabassoon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabassoon",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/contrabassoon/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Pitch and Scale of the Great Highland Bagpipe",
+      "publisher": "Ewan A. Macpherson",
+      "url": "http://publish.uwo.ca/~emacphe3/pipes/acoustics/pipescale.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piob Mhór (Great Highland Bagpipe), Peter Henderson",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503473",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bagpipe",
+      "publisher": "Musica Antiqua, Iowa State University",
+      "url": "https://antiqua.music.iastate.edu/instrument/bagpipe.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Great Highland bagpipe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Great_Highland_bagpipe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bagpipes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bagpipes",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bagpipe (Medieval)",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "http://caslabs.case.edu/medren/medieval-instruments/bagpipe-medieval/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bagpipes",
+      "publisher": "Renaissance Workshop Company",
+      "url": "https://www.renwks.com/products/bagpipes/bagpipes.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chigi vase",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chigi_vase",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glass flute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glass_flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Charles Nicholson (flautist)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Charles_Nicholson_(flautist)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Theobald Boehm",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Theobald_Boehm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Left-handed flutes",
+      "publisher": "Terry McGee",
+      "url": "http://www.mcgee-flutes.com/LH-flutes.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Dayton C. Miller Flute Collection: a checklist of the instruments",
+      "publisher": "Library of Congress, 1961, Internet Archive",
+      "url": "https://archive.org/stream/daytoncmillerflu00libr/daytoncmillerflu00libr_djvu.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Story of the Flute, chapter 8",
+      "publisher": "Fitzgibbon, 1914, on Wikisource",
+      "url": "https://en.wikisource.org/wiki/The_Story_of_the_Flute/Chapter_8",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Otto Steinkopf (Instrumentenbauer)",
+      "publisher": "Wikipedia, German",
+      "url": "https://de.wikipedia.org/wiki/Otto_Steinkopf_(Instrumentenbauer)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Instruments of the Middle Ages and Renaissance, contents",
+      "publisher": "medieval.org",
+      "url": "http://www.medieval.org/emfaq/cds/emi988.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass oboe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_oboe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baritonoboe",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Baritonoboe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "On the dating of instruments marked \"Triebert\", by Robert Howe",
+      "publisher": "Journal of the American Musical Instrument Society, 2019",
+      "url": "https://amis.mircat.org/jamis/2019_186.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Planets",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Planets",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Orchestra: a user's manual, range of the oboes",
+      "publisher": "Andrew Hugill",
+      "url": "https://andrewhugill.com/OrchestraManual/oboe_range.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The oboes of the Bate Collection",
+      "publisher": "Bate Collection, University of Oxford",
+      "url": "https://www.bate.ox.ac.uk/files/oboespdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harleyford: precursor of Hoffnung, by Martin Bird",
+      "publisher": "The Elgar Society Journal, March 2010",
+      "url": "http://www.elgarsociety.org/wp-content/uploads/2014/04/Vol.-16-No.-4-March-2010-Compressed.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Warriors (Grainger)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Warriors_(Grainger)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Renaissance flutes",
+      "publisher": "Rick Wilson, Old Flutes",
+      "url": "http://www.oldflutes.com/renai.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Frequently asked questions about the Renaissance flute",
+      "publisher": "Boaz Berney, flute maker",
+      "url": "https://berneyflutes.com/images/pdf/FAQ_renaissance.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Renaissance flute",
+      "publisher": "Case Western Reserve University",
+      "url": "http://caslabs.case.edu/medren/renaissance-instruments/flute-renaissance/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Renaissance flute, PhD thesis by Nancy Hadden, 2010",
+      "publisher": "University of Leeds, White Rose eTheses",
+      "url": "https://etheses.whiterose.ac.uk/id/eprint/2581/1/Hadden_N_Music_PhD_2010.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Making woodwind instruments, 9: Flutes (traversos), by Jan Bouterse, Comm. 2068",
+      "publisher": "Fellowship of Makers and Researchers of Historical Instruments",
+      "url": "https://www.fomrhi.org/uploads/bulletins/Fomrhi-137/Comm%202068.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Broken consort",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Broken_consort",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sopranino recorder",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sopranino_recorder",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sopranino recorder fingering chart",
+      "publisher": "recorder-chart.com",
+      "url": "https://recorder-chart.com/sopranino",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "American Recorder, January 2011",
+      "publisher": "American Recorder Society",
+      "url": "https://americanrecorder.org/docs/ARjan11body.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Herr Christ, der einge Gottessohn, BWV 96",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Herr_Christ,_der_einge_Gottessohn,_BWV_96",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kolbenflöte",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Kolbenfl%C3%B6te",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flûte à coulisse",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Fl%C3%BBte_%C3%A0_coulisse",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Slide whistle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Slide_whistle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "L'enfant et les sortilèges",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/L%27enfant_et_les_sortil%C3%A8ges",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Slide whistle, instrument data",
+      "publisher": "MuseScore",
+      "url": "https://musescore.org/en/instruments/slide-whistle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Metal slide whistle",
+      "publisher": "Music in Motion",
+      "url": "https://www.musicmotion.com/2856-metal-slide-whistle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ludwig slide whistle",
+      "publisher": "Olympic Drums and Percussion",
+      "url": "https://www.olympicdrums.com/ludwig-slide-whistle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clangers",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clangers",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hautbois baryton",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Hautbois_baryton",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Eighteenth-century French oboes: a comparative study, thesis by Susannah Cleveland, 2001",
+      "publisher": "University of North Texas",
+      "url": "https://digital.library.unt.edu/ark:/67531/metadc2812/m2/1/high_res_d/Thesis.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Historic makers",
+      "publisher": "Recorder Home Page",
+      "url": "https://recorderhomepage.net/historic-makers/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The little Moeck: practical and worthwhile tips for recorder players",
+      "publisher": "Moeck, recorder makers",
+      "url": "https://www.moeck.com/fileadmin/user_upload/Moeck_KM_englisch_Ansicht.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Generation Tin Whistle Review",
+      "publisher": "Learn Tin Whistle",
+      "url": "https://learntinwhistle.com/reviews/generation/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Works of Lucian of Samosata, Volume 2 (Harmonides)",
+      "publisher": "Project Gutenberg",
+      "url": "https://www.gutenberg.org/cache/epub/6585/pg6585.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Le Marteau sans maître",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Le_Marteau_sans_ma%C3%AEtre",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Toward the Sea",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Toward_the_Sea",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Temple of Birth",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Temple_of_Birth",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Six Metamorphoses after Ovid",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Six_Metamorphoses_after_Ovid",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe Concerto in D Major, TrV 292",
+      "publisher": "Runyan Program Notes",
+      "url": "https://www.runyanprogramnotes.com/program_note/oboe-concerto-d-major-trv-292/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Rite of Spring",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Rite_of_Spring",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon Concerto in B flat major, K191",
+      "publisher": "Hyperion Records",
+      "url": "https://www.hyperion-records.co.uk/dw.asp?dc=W5352_67288",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphony No. 5 (Beethoven)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._5_(Beethoven)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Recorder Concerto in C major, RV 443 (Vivaldi, Antonio)",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Recorder_Concerto_in_C_major,_RV_443_(Vivaldi,_Antonio)",
+      "read": "2026-12-30"
+    }
+  ]
+}

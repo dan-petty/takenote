@@ -1,0 +1,134 @@
+{
+  "id": "leslie-speaker",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Top": {
+      "why": "It closes the room of the horn. The top is thin wood that swings along, so it adds a little sound of its own.",
+      "ref": 2
+    },
+    "Front board": {
+      "why": "The case is almost closed. The sound bounces around inside, and then it leaves through these long slots a little softer.",
+      "ref": 2,
+      "fact": {
+        "text": "The slots are on three sides, above for the horn and below for the drum. The room between has none.",
+        "ref": 0
+      }
+    },
+    "Sides": {
+      "why": "With slots on the sides too, the sound also meets the walls of the room. With the echoes it seems to come from many places and to move.",
+      "ref": 0,
+      "fact": {
+        "text": "Don Leslie had bought an organ in 1937. In a big showroom it sounded fine, but at home it disappointed him. So he began to build a speaker of his own.",
+        "ref": 2
+      }
+    },
+    "Base": {
+      "why": "It carries the whole weight and the lower bearing of the drum.",
+      "ref": 0,
+      "fact": {
+        "text": "The common case is 41 inches high, about 104 cm. For players who travel, the company later made models on small wheels.",
+        "ref": 2
+      }
+    },
+    "Upper shelf": {
+      "why": "It divides the case. Above it the horn can turn freely, and the driver hangs below it with its mouth in a hole.",
+      "ref": 0
+    },
+    "Lower shelf": {
+      "why": "Together with the upper one it makes the box that a bass speaker needs behind it. Both drivers and all the motors are in this middle room.",
+      "ref": 0
+    },
+    "Horn": {
+      "why": "High tones leave a horn in a narrow beam. When the mouth comes to you, the pitch rises a little. When it goes away, the pitch falls.",
+      "ref": 0,
+      "fact": {
+        "text": "Slow is about 50 turns in a minute and is called chorale. Fast is about 400 and is called tremolo.",
+        "ref": 2
+      }
+    },
+    "Dummy horn": {
+      "why": "One horn alone would wobble at full speed. This one keeps the balance, but it is plugged and stays silent.",
+      "ref": 0
+    },
+    "Horn belt": {
+      "why": "It carries the turning of the motor to the horn. The wheel of the motor has three steps, and each gives another speed.",
+      "ref": 0
+    },
+    "Treble driver": {
+      "why": "A small membrane presses air through a narrow throat, only 2 cm wide. The pipe above it leads into the horn and is also the bearing on which the horn turns.",
+      "ref": 0
+    },
+    "Horn motors": {
+      "why": "Two motors work as a pair: one is for slow, the other for fast. The player only switches between them.",
+      "ref": 0,
+      "fact": {
+        "text": "The first models had no slow speed. The switch knew only off and fast.",
+        "ref": 2
+      }
+    },
+    "Crossover": {
+      "why": "The coils let the low tones through to the bass speaker, and the capacitors let the high tones through to the horn. The border is at 800 Hz.",
+      "ref": 0
+    },
+    "Bass speaker": {
+      "why": "It lies on its face and blows straight down into the drum. It does not turn, only the drum below it does.",
+      "ref": 0,
+      "fact": {
+        "text": "It measures 15 inches, or 38 cm, across.",
+        "ref": 0
+      }
+    },
+    "Bearing bar": {
+      "why": "It holds the upper end of the shaft in the middle of the hole. The screws of the bass speaker hold it too.",
+      "ref": 0
+    },
+    "Drum motors": {
+      "why": "The drum has its own pair of motors, so there are four in the case. All of them plug into the amplifier.",
+      "ref": 0,
+      "fact": {
+        "text": "The drum turns about 40 or about 340 times in a minute, a little slower than the horn.",
+        "ref": 1
+      }
+    },
+    "Drum belt": {
+      "why": "It turns the pulley on top of the drum. The big drum needs more time than the horn to get to a new speed.",
+      "ref": 0
+    },
+    "Drum": {
+      "why": "Low tones do not make a beam. The bent board leads them to one side, and you hear them get louder and softer.",
+      "ref": 0,
+      "fact": {
+        "text": "Some organists pull the plug of the drum motors and let only the horn turn.",
+        "ref": 0
+      }
+    },
+    "Amplifier": {
+      "why": "It makes the weak current of the organ strong enough for two speakers. When its tubes are driven hard, they add a rough sound that many players want.",
+      "ref": 2,
+      "fact": {
+        "text": "It gives 40 watts. On a big stage that is too little, so microphones stand around the case.",
+        "ref": 2
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "The Leslie Speaker",
+      "publisher": "HammondWiki",
+      "url": "https://www.dairiki.org/HammondWiki/LeslieSpeaker",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Leslie Rotation Speed",
+      "publisher": "HammondWiki",
+      "url": "https://www.dairiki.org/HammondWiki/LeslieRotationSpeed",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Leslie speaker",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leslie_speaker",
+      "read": "2026-12-30"
+    }
+  ]
+}

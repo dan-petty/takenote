@@ -1,0 +1,152 @@
+{
+  "id": "classical-guitar",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Top": {
+      "why": "A string alone moves almost no air. The top is large and light, so it can push the air for it. It is usually spruce, about 2.5 mm thick.",
+      "ref": 0,
+      "fact": {
+        "text": "Torres wanted to prove that the top makes the sound. For one guitar of 1862 he used papier-mâché instead of wood, everywhere in the body but the top. It is in the music museum of Barcelona.",
+        "ref": 1
+      }
+    },
+    "Rosette": {
+      "why": "It decorates the sound hole. The hole itself has work to do: the air in it moves in and out and carries the low notes.",
+      "ref": 0,
+      "fact": {
+        "text": "Slide a piece of paper over the hole while the open A string rings. The low part of the sound disappears.",
+        "ref": 0
+      }
+    },
+    "Fan braces": {
+      "why": "The strings pull hard on the thin top. Light struts keep it flat, and they still let it swing. Their size and place shape the tone.",
+      "ref": 2,
+      "fact": {
+        "text": "Torres did not invent the fan. He perfected it: he set out the struts inside the shape of a kite, made of two triangles that share one side.",
+        "ref": 1
+      }
+    },
+    "Cross bars": {
+      "why": "The top is thin and wide, the bridge stands in its middle, and no sound post helps it as in a violin. So it needs more support from the inside.",
+      "ref": 3
+    },
+    "Sides": {
+      "why": "They hold the top and the back apart and close the box around the air. They hardly swing, so they send out little sound themselves.",
+      "ref": 0
+    },
+    "Back": {
+      "why": "It closes the box. For most notes it matters much less than the top, also because the body of the player touches it.",
+      "ref": 0
+    },
+    "Neck and head": {
+      "why": "In the Spanish way of building, the neck and the block inside the body are one piece. The sides sit in slots that are cut into it.",
+      "ref": 4
+    },
+    "Fingerboard": {
+      "why": "It is wide because nylon strings swing far and need space. A neck of today is about 52 mm wide at the nut, almost 1 cm more than on a guitar with steel strings.",
+      "ref": 5,
+      "fact": {
+        "text": "Expensive classical guitars usually have no dots to mark the frets. The instruments of the violin family have none either.",
+        "ref": 6
+      }
+    },
+    "Frets": {
+      "why": "Each fret divides the string at an exact place, so every note is in tune. Fret 12 cuts the string in half, and the note is one octave higher.",
+      "ref": 4,
+      "fact": {
+        "text": "Fret 19 is often cut in two, because the sound hole is in the way. You cannot play it on the two strings in the middle.",
+        "ref": 4
+      }
+    },
+    "Nut": {
+      "why": "Its slots space the strings and end their swinging part. It is made of cow bone. No glue holds it: it is wedged in tightly.",
+      "ref": 7
+    },
+    "Tuning machines": {
+      "why": "They stretch the string in very small steps and hold it there. The buttons point back, not out to the side. The open gears need a little grease.",
+      "ref": 8,
+      "fact": {
+        "text": "Many guitars by Torres had plain ebony pegs, as on a violin. His later ones got machines with gears.",
+        "ref": 1
+      }
+    },
+    "Bridge": {
+      "why": "It is glued to the top and passes the motion of the strings to it. Each string goes through a hole in a small block, loops around it and is tied.",
+      "ref": 9
+    },
+    "Saddle": {
+      "why": "It lifts the strings off the bridge. The place where they cross it sets the length of the part that swings.",
+      "ref": 4
+    },
+    "Strings": {
+      "why": "The thick strings need more weight to sound low. So fine silver-plated wire is wound around a core of about 200 nylon threads.",
+      "ref": 5,
+      "fact": {
+        "text": "The guitars of Torres had other strings: gut for the three high ones, and silk with silver wire for the three low ones.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "How a guitar works",
+      "publisher": "University of New South Wales, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/music/guitar/guitarintro.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Antonio de Torres Jurado",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Antonio_de_Torres_Jurado",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Position of the harmonic bar determines the timbre",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/classical_guitar/mechanism/mechanism004.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Acoustically important construction features",
+      "publisher": "University of New South Wales, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/music/guitaracoustics/construction.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classical guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Classical_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classical guitars are great for this",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/classical_guitar/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Don't classical guitars have position markers?",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/classical_guitar/trivia/trivia005.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Adjust the nut and bridge to suit the actual guitar",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/classical_guitar/manufacturing/manufacturing004.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and maintenance of the tuning keys",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/classical_guitar/maintenance/maintenance002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bridge (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bridge_(instrument)",
+      "read": "2026-12-30"
+    }
+  ]
+}

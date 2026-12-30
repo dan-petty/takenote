@@ -1,0 +1,102 @@
+{
+  "id": "cornett",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Mouthpiece": {
+      "why": "The lips swing in this cup and push the air in the pipe. One in the Bate Collection in Oxford is only about 15 mm wide, and its throat is a hole of about 4 mm.",
+      "ref": 1,
+      "fact": {
+        "text": "The mute cornett has no cup at all. A small funnel is carved into the end of the wood, and that makes the sound soft and sweet.",
+        "ref": 2
+      }
+    },
+    "Thread": {
+      "why": "It fills the gap between the shank and the socket, so that no air leaks. With the thread the player also sets how deep the mouthpiece goes in, and so the pitch.",
+      "ref": 0
+    },
+    "Upper ferrule": {
+      "why": "The wood is thinnest here, and the mouthpiece is pushed into it again and again. A ring of metal keeps the socket from cracking.",
+      "ref": 0
+    },
+    "Leather cover": {
+      "why": "The pipe is glued from two halves. The tight leather holds them together and closes the seams.",
+      "ref": 0,
+      "fact": {
+        "text": "Straight cornetts usually had no leather. Their bare boxwood is yellow, so in German such a one is a yellow Zink.",
+        "ref": 0
+      }
+    },
+    "Finger holes": {
+      "why": "So short a pipe has only a few natural tones, with wide gaps between them. Six holes on the front fill the first gap step by step, and mixed patterns of open and closed holes give the notes between the steps.",
+      "ref": 2,
+      "fact": {
+        "text": "The model uses a chart that Daniel Speer printed in 1697. It shows the fingers for 27 notes, over more than two octaves.",
+        "ref": 4
+      }
+    },
+    "Front half": {
+      "why": "Nobody can drill a hole around a bend. So the maker cuts the wood in two, carves half of the bore into each piece and glues them together.",
+      "ref": 2,
+      "fact": {
+        "text": "A few makers did it the other way around: they bored a straight piece on a lathe and then bent it with steam.",
+        "ref": 0
+      }
+    },
+    "Air column": {
+      "why": "It is a cone, narrow at the lips and wide at the open end. An open finger hole lets the air out early, so a shorter piece of it swings and the note is higher.",
+      "ref": 2,
+      "fact": {
+        "text": "With all holes closed, so short a pipe gives only four or five natural tones. Still, a player in 1738 is said to have reached 27 notes, half steps included.",
+        "ref": 0
+      }
+    },
+    "Back half": {
+      "why": "It closes the bore and has a hole for the thumb, near the top. The thumb hole gives the octave with all other holes open, so the fingers need not close them all again.",
+      "ref": 2,
+      "fact": {
+        "text": "A chart of 1732 uses it on the lowest notes too. All seven holes closed give A, and the same with an open thumb hole gives B flat.",
+        "ref": 3
+      }
+    },
+    "Lower ferrule": {
+      "why": "The rim at the open end takes the knocks. The ring protects it, and many makers in Austria and Germany made it an ornament.",
+      "ref": 0,
+      "fact": {
+        "text": "The pipe simply ends here, without the flared bell of a trumpet. An old German name for the curved cornett is Stadtkalb, the calf of the town.",
+        "ref": 2
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Cornett",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cornett",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bate Collection: Cornetts",
+      "publisher": "Bate Collection, University of Oxford",
+      "url": "https://www.bate.ox.ac.uk/sites/g/files/vzsiac3151/files/bate/documents/media/cornetts.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Cornet",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Cornet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cornett fingering chart, Museum Musicum Theoretico-Practicum, page 37",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornett_fingering_chart,_Museum_Musicum_Theoretico-Practicum_page_37.jpg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cornet finger chart from Grund-richtiger Unterricht der Musicalischen Kunst by Daniel Speer, 1697",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornet_finger_chart_from_Grund-richtiger_Unterricht_der_Musicalischen_Kunst_by_Daniel_Speer.jpg",
+      "read": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+ "celtic-harp": {
+  "36": {
+   "cents": 9,
+   "file": "celtic-harp/36.mp3",
+   "bytes": 26627,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C1_v2_RR1.wav"
+  },
+  "42": {
+   "cents": 3,
+   "file": "celtic-harp/42.mp3",
+   "bytes": 21271,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_F%231_v2_RR1.wav"
+  },
+  "46": {
+   "file": "celtic-harp/46.mp3",
+   "bytes": 21219,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_A%231_v2_RR1.wav"
+  },
+  "50": {
+   "cents": -1,
+   "file": "celtic-harp/50.mp3",
+   "bytes": 21401,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_D2_v2_RR1.wav"
+  },
+  "54": {
+   "file": "celtic-harp/54.mp3",
+   "bytes": 21557,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_F%232_v2_RR1.wav"
+  },
+  "60": {
+   "cents": -2,
+   "file": "celtic-harp/60.mp3",
+   "bytes": 21896,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C3_v2_RR1.wav"
+  },
+  "64": {
+   "cents": 2,
+   "file": "celtic-harp/64.mp3",
+   "bytes": 21584,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_E3_v2_RR1.wav"
+  },
+  "68": {
+   "cents": 2,
+   "file": "celtic-harp/68.mp3",
+   "bytes": 25796,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_G%233_v2_RR1.wav"
+  },
+  "74": {
+   "cents": 1,
+   "file": "celtic-harp/74.mp3",
+   "bytes": 30684,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_D4_v2_RR1.wav"
+  },
+  "78": {
+   "file": "celtic-harp/78.mp3",
+   "bytes": 14564,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_F%234_v2_RR1.wav"
+  },
+  "84": {
+   "cents": -1,
+   "file": "celtic-harp/84.mp3",
+   "bytes": 10196,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C5_v2_RR1.wav"
+  },
+  "90": {
+   "file": "celtic-harp/90.mp3",
+   "bytes": 7752,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_F%235_v2_RR1.wav"
+  }
+ },
+ "sitar": {
+  "36": {
+   "cents": 12,
+   "file": "sitar/36.mp3",
+   "bytes": 27252,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str01.flac"
+  },
+  "40": {
+   "cents": 17,
+   "file": "sitar/40.mp3",
+   "bytes": 24210,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str03.flac"
+  },
+  "43": {
+   "cents": -3,
+   "file": "sitar/43.mp3",
+   "bytes": 24574,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str05.flac"
+  },
+  "47": {
+   "cents": 20,
+   "file": "sitar/47.mp3",
+   "bytes": 23716,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str07.flac"
+  },
+  "50": {
+   "cents": 12,
+   "file": "sitar/50.mp3",
+   "bytes": 22546,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str09.flac"
+  },
+  "53": {
+   "cents": 11,
+   "file": "sitar/53.mp3",
+   "bytes": 22988,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str11.flac"
+  },
+  "57": {
+   "cents": -4,
+   "file": "sitar/57.mp3",
+   "bytes": 24782,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str13.flac"
+  },
+  "60": {
+   "cents": 6,
+   "file": "sitar/60.mp3",
+   "bytes": 23586,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str15.flac"
+  },
+  "65": {
+   "cents": 3,
+   "file": "sitar/65.mp3",
+   "bytes": 22988,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str18.flac"
+  },
+  "69": {
+   "cents": -11,
+   "file": "sitar/69.mp3",
+   "bytes": 23768,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str20.flac"
+  },
+  "74": {
+   "cents": 12,
+   "file": "sitar/74.mp3",
+   "bytes": 22390,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str23.flac"
+  },
+  "79": {
+   "cents": 10,
+   "file": "sitar/79.mp3",
+   "bytes": 19011,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/HEAD/Discord%20GM/Melodic/105-Sitar/Str26.flac"
+  }
+ }
+}

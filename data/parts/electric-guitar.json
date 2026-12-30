@@ -1,0 +1,184 @@
+{
+  "id": "electric-guitar",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Body": {
+      "why": "It carries the strings and stays still. A hollow body would pick up the sound of the loudspeaker and could start to howl.",
+      "ref": 1,
+      "fact": {
+        "text": "In 2022 the musician Jim Lill stretched six strings between a bench and a shelf, with no body and no neck. With the same pickups in the same place it sounded very much like his guitar.",
+        "ref": 1
+      }
+    },
+    "Neck": {
+      "why": "It must keep its shape under the pull of the strings, so it is made of a hard and stiff wood. Maple is a common choice.",
+      "ref": 1
+    },
+    "Truss rod": {
+      "why": "Steel strings pull the neck forward into a bow. The rod pulls the other way, and a turn at its end sets the balance.",
+      "ref": 4,
+      "fact": {
+        "text": "The rod is older than the electric guitar: Thaddeus McHugh, who worked for the maker Gibson, applied for a patent on it in 1921.",
+        "ref": 4
+      }
+    },
+    "Fingerboard": {
+      "why": "Its frets stop the string at exact places. The gaps between them get smaller toward the body, because each fret takes the same share of the string that is left.",
+      "ref": 10
+    },
+    "Tuning machines": {
+      "why": "A worm turns a gear, but the gear cannot turn the worm. So the string can pull as hard as it likes, and the post stays where it is.",
+      "ref": 5,
+      "fact": {
+        "text": "A ratio of 14 to 1 is usual today: 14 turns of the button for one turn of the post.",
+        "ref": 5
+      }
+    },
+    "Neck plate": {
+      "why": "Four screws go through it into the neck. A neck on screws is easy to take off, to adjust or to replace. A neck in glue is not.",
+      "ref": 11
+    },
+    "Wiring": {
+      "why": "The current of the coils is weak. The wires take it over the switch and the controls to the jack.",
+      "ref": 1,
+      "fact": {
+        "text": "Between two positions of the old three way switch, players found new sounds by balancing the lever there. In 1977 the maker gave them a switch with five positions.",
+        "ref": 0
+      }
+    },
+    "Pots and switch": {
+      "why": "The switch picks which coil is heard. One pot turns the current down, and the others take away its high tones.",
+      "ref": 0
+    },
+    "Pickups": {
+      "why": "Each one hears the string at another place. The one at the neck gives the most bass, and the one at the bridge gives the most treble.",
+      "ref": 9,
+      "fact": {
+        "text": "For years the makers wound these coils by feel until the bobbin was full. Early ones have between 8,000 and 8,700 turns.",
+        "ref": 2
+      }
+    },
+    "Pickguard": {
+      "why": "It covers the room with the wires, and it carries all electric parts except the jack. That makes the guitar quick to put together.",
+      "ref": 0
+    },
+    "Knobs": {
+      "why": "The first one sets the volume. On the early guitars the other two changed the tone of the neck pickup and the middle pickup, and the one at the bridge had no tone control.",
+      "ref": 0
+    },
+    "Output jack": {
+      "why": "The cable to the amplifier plugs in here. Without an amplifier the strings make only a small sound.",
+      "ref": 1,
+      "fact": {
+        "text": "The plug comes from the telephone. Operators needed it for their switchboards from the late 1870s.",
+        "ref": 6
+      }
+    },
+    "Bridge": {
+      "why": "It ends the string. The screws at its rear set the length of each string, and those on top set its height.",
+      "ref": 3
+    },
+    "Vibrato arm": {
+      "why": "It tilts the bridge while the hand goes on playing. The strings get slack together, and the note sinks.",
+      "ref": 3,
+      "fact": {
+        "text": "Its maker called it a tremolo, but that word means a change of loudness. This arm changes the pitch, which is vibrato.",
+        "ref": 0
+      }
+    },
+    "Block": {
+      "why": "The strings are hooked into its foot. Its weight keeps the bridge still when a string is plucked.",
+      "ref": 3
+    },
+    "Springs": {
+      "why": "They balance the pull of all strings, so that the bridge comes back to its place after each dive. The first guitars had five of them. Strings of today are lighter, and three are often enough.",
+      "ref": 7,
+      "fact": {
+        "text": "The first strings pulled with about 730 newtons, as much as the weight of a grown person. The springs can hold them because their lever is almost five times longer.",
+        "ref": 7
+      }
+    },
+    "Back cover": {
+      "why": "The springs and the foot of the block need an open room to move in. The cover closes it. New strings go in from here, through the block.",
+      "ref": 3
+    },
+    "Strings": {
+      "why": "They must be magnetic. The magnets below turn each string into a weak magnet, and its movement makes the current in the coil.",
+      "ref": 8
+    }
+  },
+  "refs": [
+    {
+      "title": "Fender Stratocaster",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fender_Stratocaster",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Electric guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electric_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Physics of the Electric Guitar, 5.1: Single-coil pickups",
+      "publisher": "Manfred Zollner, GITEC",
+      "url": "https://gitec-forum-eng.de/wp-content/uploads/2019/03/poteg-5-1-singlecoil-pus.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "US 2,741,146: Tremolo device for stringed instruments",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US2741146A/en",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Truss rod",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Truss_rod",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Machine head",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Machine_head",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Phone connector (audio)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Phone_connector_(audio)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Physics of the Electric Guitar, 7.10.3.1: Fender's Stratocaster vibrato",
+      "publisher": "Manfred Zollner, GITEC",
+      "url": "https://gitec-forum-eng.de/wp-content/uploads/2019/08/poteg-7-10-3-1-stratocaster-bridge.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pickup (music technology)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pickup_(music_technology)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Single-coil guitar pickup",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Single-coil_guitar_pickup",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fret",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fret",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bolt-on neck",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bolt-on_neck",
+      "read": "2026-12-30"
+    }
+  ]
+}

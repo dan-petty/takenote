@@ -1,0 +1,30 @@
+X:1
+T:Twelve-bar blues in A
+C:Written for this page
+M:12/8
+L:1/8
+Q:3/8=104
+V:H name="Harmonica" clef=treble
+V:G name="Electric guitar" clef=bass
+V:B name="Electric bass" clef=bass
+V:D name="Drum kit" clef=perc
+K:A
+V:H
+!f!z3 z2e =g2e a2g | e3- e2=c A3 z3 | z12 | z12 |
+z3 z2e =g2e a2g | e3- e2=c A3 z3 | z12 | z12 |
+z3 z2e =g2e b2a | =g2e d2=c A3- A2z | z12 | z3 e2=g a6 |]
+V:G
+!mp![A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] | [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] |
+[A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] | [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] |
+[D,A,]2[D,A,] [D,B,]2[D,B,] [D,A,]2[D,A,] [D,B,]2[D,B,] | [D,A,]2[D,A,] [D,B,]2[D,B,] [D,A,]2[D,A,] [D,B,]2[D,B,] |
+[A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] | [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] |
+[E,,B,,]2[E,,B,,] [E,,C,]2[E,,C,] [E,,B,,]2[E,,B,,] [E,,C,]2[E,,C,] | [D,A,]2[D,A,] [D,B,]2[D,B,] [D,A,]2[D,A,] [D,B,]2[D,B,] |
+[A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] | [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,A,]6 |]
+V:B
+!mf!A,,,3 C,,3 E,,3 F,,3 | A,,3 F,,3 E,,3 C,,3 | A,,,3 C,,3 E,,3 F,,3 | A,,3 F,,3 E,,3 C,,3 |
+D,,3 F,,3 A,,3 B,,3 | D,3 B,,3 A,,3 F,,3 | A,,,3 C,,3 E,,3 F,,3 | A,,3 F,,3 E,,3 C,,3 |
+E,,3 G,,3 B,,3 C,3 | D,,3 F,,3 A,,3 F,,3 | A,,,3 C,,3 E,,3 F,,3 | A,,3 E,,3 A,,,6 |]
+V:D
+!mp![Fa]2f [cf]2f [Ff]2f [cf]2f | [Ff]2f [cf]2f [Ff]2f [cf]2f | [Ff]2f [cf]2f [Ff]2f [cf]2f | [Ff]2f [cf]2f [Ff]2f [cf]cc |
+[Fa]2f [cf]2f [Ff]2f [cf]2f | [Ff]2f [cf]2f [Ff]2f [cf]2f | [Ff]2f [cf]2f [Ff]2f [cf]2f | [Ff]2f [cf]2f [Ff]2f [cf]cc |
+[Fa]2f [cf]2f [Ff]2f [cf]2f | [Ff]2f [cf]2f [Ff]2f [cf]2f | [Ff]2f [cf]2f [Ff]2f [cf]2f | [Ff]2f [cf]cc [Fa]6 |]

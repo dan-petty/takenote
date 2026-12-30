@@ -1,0 +1,1745 @@
+{
+  "group": "voice",
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "soprano",
+      "name": "Soprano",
+      "also": {
+        "de": "Sopran",
+        "fr": "soprano",
+        "it": "soprano",
+        "other": [
+          "superius"
+        ]
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1250,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The highest type of voice, and the most common voice of women. Composers often give it the leading role in an opera and the melody in a choir.",
+      "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. The throat, mouth and lips make some parts of that sound louder. High in the range, a soprano opens her mouth wider and so tunes this space to the note itself. That makes the note loud without a microphone.",
+      "range": {
+        "low": "C4",
+        "high": "C6",
+        "note": "The usual range. Some roles go up to F6 and more.",
+        "ref": 3
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Vocal tract of a woman, from the vocal folds to the lips",
+          "value": 141,
+          "unit": "mm",
+          "ref": 62
+        }
+      ],
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "On very high notes all vowels sound almost the same. Researchers in Sydney put five vowels of one soprano online, low and then high. Down low you hear \"la, lore, loo, ler, lee\". Up high they are very hard to tell apart.",
+          "ref": 2
+        },
+        {
+          "text": "Wagner seems to have helped his sopranos. In the parts of Brünnhilde and Isolde, the vowels that need an open mouth fall more often on the very high notes. The same study found no such effect in operas by Mozart, Rossini and Richard Strauss.",
+          "ref": 2
+        },
+        {
+          "text": "In 2017 Audrey Luna sang a written A6 at the Metropolitan Opera, in \"The Exterminating Angel\". That is two octaves above the A of 440 Hz that orchestras tune to.",
+          "ref": 3
+        }
+      ],
+      "hear": [
+        {
+          "work": "Queen of the Night in Die Zauberflöte (\"Der Hölle Rache\")",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "Fast, angry notes at the very top. This is the most famous aria of the opera.",
+          "ref": 42
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "mezzo-soprano",
+          "boy-soprano",
+          "choir"
+        ]
+      },
+      "scene": [
+        "opera",
+        "chamber",
+        "church",
+        "solo"
+      ],
+      "look": "A woman who stands upright, feet a little apart, chest open, arms relaxed. For high notes the mouth is a tall open oval and the jaw is low. To show the instrument itself, cut the head and neck down the middle: a bent tube about 17 cm long starts at the larynx in the front of the neck, goes up behind the tongue, and turns forward to the lips. Across the bottom of the tube lie two pale vocal folds. They join at the front and open at the back in a thin V. The windpipe and the lungs are below.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        40,
+        62,
+        42
+      ]
+    },
+    {
+      "id": "mezzo-soprano",
+      "name": "Mezzo-soprano",
+      "also": {
+        "de": "Mezzosopran",
+        "fr": "mezzo-soprano",
+        "it": "mezzosoprano"
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1750,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The voice between soprano and contralto. It goes almost as high as a soprano but sounds darker.",
+      "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. A mezzo-soprano sings most easily a little below a soprano, and her tone is darker. For high notes she too can tune her throat to the note. For loud middle notes some singers tune it to the second harmonic of the note.",
+      "range": {
+        "low": "A3",
+        "high": "A5",
+        "note": "The usual range. Many roles go a little lower and higher.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Vocal tract of a woman, from the vocal folds to the lips",
+          "value": 141,
+          "unit": "mm",
+          "ref": 62
+        }
+      ],
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "The name means \"half soprano\". Yet the range is only two notes short of a soprano at the top. The big difference is the color of the voice, not the height.",
+          "ref": 0
+        },
+        {
+          "text": "Mezzos often play boys and young men. Opera people call these \"trouser roles\". One of the best known is Cherubino, the page in \"The Marriage of Figaro\" by Mozart.",
+          "ref": 4
+        },
+        {
+          "text": "Bizet did not invent this famous tune for a mezzo. The Habanera in \"Carmen\" is based on \"El arreglito\", a song by the Spanish composer Sebastián Yradier.",
+          "ref": 5
+        }
+      ],
+      "hear": [
+        {
+          "work": "Habanera from Carmen",
+          "by": "Georges Bizet",
+          "year": 1875,
+          "what": "The voice slides down step by step, low and dark. Most mezzos get second roles, but Carmen is the lead.",
+          "ref": 4
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "soprano",
+          "alto",
+          "choir"
+        ]
+      },
+      "scene": [
+        "opera",
+        "chamber",
+        "solo"
+      ],
+      "look": "A woman who stands upright with an open chest and a relaxed jaw. The mouth is open, a little less tall than that of a soprano on a top note. The instrument inside has the same plan as every voice: lungs, windpipe, larynx with two pale folds in a V, and a bent tube of about 17 cm up behind the tongue and forward to the lips. For a costume, think of Carmen on an opera stage.",
+      "refs": [
+        0,
+        1,
+        4,
+        5,
+        40,
+        41,
+        62
+      ]
+    },
+    {
+      "id": "alto",
+      "name": "Alto (Contralto)",
+      "also": {
+        "de": "Alt",
+        "fr": "contralto",
+        "it": "contralto",
+        "other": [
+          "contralto",
+          "contratenor altus"
+        ]
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1450,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The low voice of women. In a choir the alto sings the part below the soprano. A true contralto, the lowest and darkest kind, is rare.",
+      "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. For low and loud notes, nearly the whole mass of the folds vibrates. Singers call this the chest register. Higher up only a part of each fold vibrates, and the tone is lighter. An alto must hide the change between the two.",
+      "range": {
+        "low": "F3",
+        "high": "F5",
+        "note": "The range of a contralto.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Vocal tract of a woman, from the vocal folds to the lips",
+          "value": 141,
+          "unit": "mm",
+          "ref": 62
+        }
+      ],
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "The name of this low voice first meant a high part. About 1450 the \"contratenor altus\" was the line above the tenor, and men sang it in church.",
+          "ref": 6
+        },
+        {
+          "text": "On Easter Sunday 1939 the contralto Marian Anderson sang on the steps of the Lincoln Memorial for 75,000 people. It was a protest: the owners of Constitution Hall in Washington restricted the access of Black artists to their stage.",
+          "ref": 7
+        },
+        {
+          "text": "Contraltos joke that opera gives them only witches, villains and men in trousers. A real contralto is so rare that a mezzo-soprano with a dark voice often gets the part.",
+          "ref": 0
+        },
+        {
+          "text": "Berlioz warned composers about Paris: contraltos were so rare there that the alto part of a big choir almost vanished.",
+          "ref": 8
+        }
+      ],
+      "hear": [
+        {
+          "work": "Alto Rhapsody, Op. 53",
+          "by": "Johannes Brahms",
+          "year": 1869,
+          "what": "One alto against an orchestra, and later with a choir of men below her. Pauline Viardot sang it first.",
+          "ref": 9
+        },
+        {
+          "work": "He's Got the Whole World in His Hands",
+          "by": "Marian Anderson",
+          "year": 1952,
+          "what": "A contralto and a piano. Listen to the low notes, which stay warm and even.",
+          "ref": 7
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "mezzo-soprano",
+          "countertenor",
+          "choir"
+        ]
+      },
+      "scene": [
+        "opera",
+        "church",
+        "chamber",
+        "solo"
+      ],
+      "look": "A woman who stands calm and upright, shoulders low, mouth open in a round shape and not very wide. The instrument inside: lungs, windpipe, larynx with two pale folds in a V, and a bent tube of about 17 cm behind the tongue to the lips. For low notes show the folds short and thick, for high notes long and thin. In a choir the altos stand beside or behind the sopranos with a music folder in their hands.",
+      "refs": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        9,
+        40,
+        62
+      ]
+    },
+    {
+      "id": "countertenor",
+      "name": "Countertenor",
+      "also": {
+        "de": "Countertenor",
+        "fr": "contre-ténor",
+        "it": "controtenore",
+        "other": [
+          "male alto",
+          "haute-contre"
+        ]
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1650,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A man who sings as high as a woman with an alto voice. Today he often sings the opera roles that were written for castrati.",
+      "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. Most countertenors use falsetto: only the edges of the folds vibrate, over about two thirds of their length, so the note is high and clear. For the lowest notes they change to the voice that they speak with, and they try to hide the change.",
+      "range": {
+        "low": "E3",
+        "high": "E5",
+        "note": "A sopranist, a rare kind of countertenor, goes up to about C6.",
+        "ref": 6
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Vocal tract, from the vocal folds to the lips",
+          "value": 170,
+          "unit": "mm",
+          "ref": 1
+        }
+      ],
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "When a countertenor stops singing and says hello, you hear a normal tenor or baritone voice.",
+          "ref": 6
+        },
+        {
+          "text": "For the film \"Farinelli\", sound engineers wanted the voice of a castrato, which nobody has today. They blended the recordings of a countertenor and a coloratura soprano into one voice.",
+          "ref": 10
+        },
+        {
+          "text": "The voice of one castrato is on record: Alessandro Moreschi, a singer of the papal chapel, sang for the microphone in 1902 and 1904. Today countertenors, mezzos and sopranos share his kind of roles.",
+          "ref": 10
+        },
+        {
+          "text": "Alfred Deller called himself an \"alto\". The composer Michael Tippett told him to use the old English word \"countertenor\", and so the name came back.",
+          "ref": 6
+        }
+      ],
+      "hear": [
+        {
+          "work": "Oberon in A Midsummer Night's Dream",
+          "by": "Benjamin Britten",
+          "year": 1960,
+          "what": "The king of the fairies sings with a high, strange voice. Britten wrote the role for Alfred Deller.",
+          "ref": 6
+        },
+        {
+          "work": "Title role of Giulio Cesare in Egitto",
+          "by": "George Frideric Handel",
+          "year": 1724,
+          "what": "Handel wrote Caesar for an alto castrato. Now a countertenor often sings the great general.",
+          "ref": 63
+        },
+        {
+          "work": "Title role of Akhnaten",
+          "by": "Philip Glass",
+          "year": 1983,
+          "what": "An Egyptian king with the voice of a countertenor, over patterns that repeat.",
+          "ref": 6
+        }
+      ],
+      "links": {
+        "earlier": [
+          "boy-soprano"
+        ],
+        "relatives": [
+          "alto",
+          "tenor"
+        ]
+      },
+      "scene": [
+        "early",
+        "opera",
+        "church",
+        "chamber",
+        "solo"
+      ],
+      "look": "A man who stands upright, chest open, jaw relaxed, eyes ahead. The mouth is open and rather round. From the outside nothing shows that the voice will be high. In a cut through the neck the folds are stretched long and thin, and a narrow slit stays open between their edges. The tube from the folds to the lips is about 17 cm long. For a costume, a gold breastplate and a red cloak as Julius Caesar in an opera by Handel fits well.",
+      "refs": [
+        0,
+        1,
+        6,
+        10,
+        11,
+        40,
+        63
+      ]
+    },
+    {
+      "id": "tenor",
+      "name": "Tenor",
+      "also": {
+        "de": "Tenor",
+        "fr": "ténor",
+        "it": "tenore"
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1300,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The high voice of men without falsetto. In opera the tenor is usually the hero and the lover.",
+      "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. A trained tenor lowers his larynx and narrows the space just above it. This makes a strong band of sound between 2 and 4 kHz. The ear is very sensitive there and an orchestra is weak there, so one man can be heard over a full orchestra.",
+      "range": {
+        "low": "C3",
+        "high": "C5",
+        "note": "C5 is the famous high C of tenors. The highest note in the repertoire is an F5.",
+        "ref": 12
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Vocal tract, from the vocal folds to the lips",
+          "value": 170,
+          "unit": "mm",
+          "ref": 1
+        }
+      ],
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "The name comes from the Latin \"tenere\", to hold. In old church music this voice did not have the fun part: it held a slow, long melody while the others moved around it.",
+          "ref": 12
+        },
+        {
+          "text": "Before Gilbert Duprez (1806 to 1896), tenors sang the high C on stage with a light head sound. He was the first to sing it there with full chest voice.",
+          "ref": 12
+        },
+        {
+          "text": "Bellini wrote an F5 for the tenor in \"I puritani\". It is so high that very few tenors sing the role without moving the music down.",
+          "ref": 12
+        },
+        {
+          "text": "Almost every choir needs more tenors. Most men are baritones, and some women with low voices help out in the tenor row.",
+          "ref": 12
+        }
+      ],
+      "hear": [
+        {
+          "work": "\"Nessun dorma\" from Turandot",
+          "by": "Giacomo Puccini",
+          "year": 1926,
+          "what": "A quiet start, then a slow climb to the last word, \"vincerò\".",
+          "ref": 64
+        },
+        {
+          "work": "Title role of L'Orfeo",
+          "by": "Claudio Monteverdi",
+          "year": 1607,
+          "what": "One of the first great roles in opera, probably for the tenor Francesco Rasi. In \"Possente spirto\" he sings to get into the underworld.",
+          "ref": 14
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "countertenor",
+          "baritone",
+          "choir"
+        ]
+      },
+      "scene": [
+        "opera",
+        "church",
+        "chamber",
+        "solo"
+      ],
+      "look": "A man who stands with his weight a little forward, chest high, one arm often lifted on the top note. The mouth is open and tall, the larynx stays low in the neck. In a cut through the head: two pale folds in a V at the bottom, a narrow collar of tissue just above them, then a bent tube of about 17 cm that widens behind the tongue and ends at the lips. Black tailcoat on the concert stage, costume of a prince on the opera stage.",
+      "refs": [
+        0,
+        1,
+        12,
+        13,
+        14,
+        40,
+        64
+      ]
+    },
+    {
+      "id": "baritone",
+      "name": "Baritone",
+      "also": {
+        "de": "Bariton",
+        "fr": "baryton",
+        "it": "baritono"
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1490,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The voice between tenor and bass, and the most common voice of men. In opera it is often the father, the rival or the villain, and sometimes the clever barber.",
+      "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. In a baritone the whole mass of the folds vibrates for most of the range. His notes are low enough that one of their many harmonics is always close to a resonance of the throat. So he needs little special tuning, only a lowered larynx to carry over an orchestra.",
+      "range": {
+        "low": "G2",
+        "high": "G4",
+        "note": "The usual range in opera. In a choir it is about F2 to F4.",
+        "ref": 15
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Vocal tract, from the vocal folds to the lips",
+          "value": 170,
+          "unit": "mm",
+          "ref": 1
+        }
+      ],
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "If you are a man and do not know your voice type, bet on this one. Baritone is the most common voice of men, but for centuries it had no place of its own and was counted among the basses.",
+          "ref": 15
+        },
+        {
+          "text": "In 1864 the English star Charles Santley asked Charles Gounod for an aria, because his role in \"Faust\" had none. Gounod wrote \"Even bravest heart\" for him, and the leading baritone of the London production had his solo.",
+          "ref": 15
+        },
+        {
+          "text": "The Greek word behind the name means \"low sounding\". In French church music of the late fifteenth century the \"baritonans\" was often the lowest voice of all.",
+          "ref": 15
+        }
+      ],
+      "hear": [
+        {
+          "work": "\"Largo al factotum\" from Il barbiere di Siviglia",
+          "by": "Gioachino Rossini",
+          "year": 1816,
+          "what": "Figaro praises himself at top speed.",
+          "ref": 65
+        },
+        {
+          "work": "Kindertotenlieder",
+          "by": "Gustav Mahler",
+          "year": 1904,
+          "what": "Five sad songs with a small orchestra. The last one begins in a storm. Friedrich Weidemann sang the first performance in 1905.",
+          "ref": 66
+        }
+      ],
+      "links": {
+        "earlier": [
+          "bass"
+        ],
+        "relatives": [
+          "tenor",
+          "bass",
+          "choir"
+        ]
+      },
+      "scene": [
+        "opera",
+        "chamber",
+        "church",
+        "solo"
+      ],
+      "look": "A man with an open chest and a relaxed, low jaw. The mouth is a medium oval. The larynx sits low in the front of the neck. In a cut through the head: thick pale folds in a V, a bent tube of about 17 cm behind the tongue, then the lips. For a costume, take Figaro the barber: short jacket, sash, a comb and a razor in the belt, arms wide.",
+      "refs": [
+        15,
+        1,
+        16,
+        17,
+        40,
+        65,
+        66
+      ]
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "also": {
+        "de": "Bass",
+        "fr": "basse",
+        "it": "basso",
+        "other": [
+          "contratenor bassus"
+        ]
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1450,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The lowest human voice. In a choir it carries the harmony, and in opera it is the wise man, the old king or the ferryman of the dead.",
+      "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. Long, thick and loose folds vibrate slowly, about 80 times a second for a low E. A low note has many harmonics close together, so some of them always meet a resonance of the throat. That is why a bass sounds rich without special tuning.",
+      "range": {
+        "low": "E2",
+        "high": "E4",
+        "note": "Trained low basses go below this.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Vocal tract, from the vocal folds to the lips",
+          "value": 170,
+          "unit": "mm",
+          "ref": 1
+        }
+      ],
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "In 2012 Tim Storms of the USA sang the lowest note on record: 0.189 Hz. One single vibration takes more than five seconds. Nobody can hear it, so an expert proved it with a special microphone and a sound analyzer.",
+          "ref": 18
+        },
+        {
+          "text": "The same singer has the widest range on record: ten octaves, from 0.7973 Hz to 807.3 Hz by the count of Guinness World Records.",
+          "ref": 19
+        },
+        {
+          "text": "The lowest note in the usual opera repertoire is a D2. Mozart wrote it for Osmin, the angry guard in \"Die Entführung aus dem Serail\". Choir music goes deeper: Mahler and Rachmaninoff ask for B-flat 1.",
+          "ref": 20
+        }
+      ],
+      "hear": [
+        {
+          "work": "Sarastro in Die Zauberflöte",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "Two slow, noble arias for a very low voice, in the same opera as the very high Queen of the Night.",
+          "ref": 42
+        },
+        {
+          "work": "Caronte in L'Orfeo",
+          "by": "Claudio Monteverdi",
+          "year": 1607,
+          "what": "The ferryman of the dead. A regal, a small organ with a nasal buzz, goes with the bass voice in the underworld.",
+          "ref": 14
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "baritone",
+          "choir"
+        ]
+      },
+      "scene": [
+        "opera",
+        "church",
+        "chamber",
+        "solo"
+      ],
+      "look": "A man, often drawn tall and broad, who stands very still. The chin is level and not pushed down, the mouth is open in a round shape. In a cut through the head: thick pale folds in a V low in the neck, a wide space above them, a bent tube of about 17 cm behind the tongue, then the lips. For a costume, take Sarastro: a long robe with a golden sun on the chest.",
+      "refs": [
+        0,
+        1,
+        18,
+        19,
+        20,
+        21,
+        14,
+        40,
+        42
+      ]
+    },
+    {
+      "id": "boy-soprano",
+      "name": "Boy soprano",
+      "also": {
+        "it": "voce bianca",
+        "other": [
+          "treble"
+        ]
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1212,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A boy who sings the soprano part before his voice breaks. For centuries women could not sing in many churches, so boys sang the high parts.",
+      "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. The folds and the throat of a child are smaller than those of an adult. So the notes are high and the tone is clear and light. When the larynx grows, the voice breaks and drops.",
+      "range": {
+        "low": "A3",
+        "high": "F5",
+        "note": "The comfortable range of most boys. Church music often asks for A5, and some solos go up to C6.",
+        "ref": 22
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "In 1519 the boys of St. Thomas in Leipzig opened a famous debate between Martin Luther and Johannes Eck. They sang a mass in twelve parts, and the music is lost.",
+          "ref": 23
+        },
+        {
+          "text": "Keith Richards of the Rolling Stones was a boy soprano. In the 1950s he sang in Westminster Abbey for Queen Elizabeth II.",
+          "ref": 22
+        },
+        {
+          "text": "The boys of St. Thomas in Leipzig have sung since 1212. In the beginning the school gave them a bed and food, and they paid with songs in church. Five centuries later their teacher was Johann Sebastian Bach.",
+          "ref": 23
+        },
+        {
+          "text": "Henry VI wanted a choir for daily services when he founded King's College, Cambridge, in 1441. Boys from nine to 13 years still sing there, before and after their normal school hours.",
+          "ref": 24
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Three Boys in Die Zauberflöte",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "Three children guide the hero. Mozart gives them a treble, a mezzo-soprano and an alto part.",
+          "ref": 42
+        },
+        {
+          "work": "Miserere",
+          "by": "Gregorio Allegri",
+          "year": 1638,
+          "what": "A treble solo climbs very high above the choir, again and again. In 1963 Roy Goodman, 12 years old, sang it on a famous record. The year is an estimate.",
+          "ref": 22
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "soprano",
+          "choir"
+        ]
+      },
+      "scene": [
+        "church",
+        "early",
+        "opera"
+      ],
+      "look": "A boy of nine to 13 years in the clothes of a church choir: a long red or black gown to the ankles, over it a loose white shirt to the knees with wide sleeves, and often a white pleated collar. He holds an open music folder at chest height. The mouth is a clear round O. He stands in a row with other boys in wooden choir stalls, under candle lamps.",
+      "refs": [
+        22,
+        23,
+        24,
+        21,
+        25,
+        40,
+        42
+      ]
+    },
+    {
+      "id": "choir",
+      "name": "Choir",
+      "also": {
+        "de": "Chor",
+        "fr": "chœur",
+        "it": "coro",
+        "other": [
+          "chorus"
+        ]
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": -150,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Many voices that sing as one instrument. The usual choir has four parts: soprano, alto, tenor and bass.",
+      "how": "Each singer makes sound with the folds in the larynx and shapes it with the throat and mouth. Many singers on one part never match exactly. The tiny differences in pitch and timing blend into a wide, soft sound. Singers take breaths at different times, so a choir can hold a note without a gap.",
+      "range": {
+        "low": "E2",
+        "high": "C6",
+        "note": "From the low note of a bass to the high C of a soprano. Most choir music stays inside F2 to A5.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "When people sing in unison, their hearts speed up and slow down at the same time. The music sets the breathing, and the breathing steers the heart. A Swedish study measured it on a small group of 18-year-olds.",
+          "ref": 26
+        },
+        {
+          "text": "The largest choir on record had 121,440 singers. They sang together for over five minutes near Chennai, India, in 2011, and 2,429 stewards were on duty.",
+          "ref": 27
+        },
+        {
+          "text": "Around 1570 Thomas Tallis wrote a piece for eight choirs with five voices each. That makes 40 different parts, and no two singers have the same music.",
+          "ref": 28
+        },
+        {
+          "text": "The word comes from the Latin \"chorus\", a dance in a circle. The oldest choir music that we can still read is Greek. The hymns of Delphi are from the second century before our era.",
+          "ref": 29
+        }
+      ],
+      "hear": [
+        {
+          "work": "Spem in alium",
+          "by": "Thomas Tallis",
+          "year": 1570,
+          "what": "One choir starts, the others join one by one, and then all 40 voices sing at once. The year is an estimate.",
+          "ref": 67
+        },
+        {
+          "work": "Messiah",
+          "by": "George Frideric Handel",
+          "year": 1741,
+          "what": "Fast, bright choruses with trumpets, among them the famous \"Hallelujah\".",
+          "ref": 30
+        },
+        {
+          "work": "Requiem, Op. 48",
+          "by": "Gabriel Fauré",
+          "year": 1893,
+          "what": "A soft and warm choir, with a small orchestra and an organ.",
+          "ref": 31
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "soprano",
+          "alto",
+          "tenor",
+          "bass",
+          "boy-soprano",
+          "overtone-singing"
+        ]
+      },
+      "scene": [
+        "church",
+        "opera",
+        "orchestra",
+        "early"
+      ],
+      "look": "Forty to a hundred people in three or four curved rows on steps, each row about one head higher than the row in front. All wear black and hold black folders at chest height. Sopranos and altos often stand in front, tenors and basses behind. A conductor stands in front in the middle. In a concert with orchestra the choir is behind the players. For a small model, four rows of eight simple figures with open mouths are enough.",
+      "refs": [
+        0,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        40,
+        67
+      ]
+    },
+    {
+      "id": "overtone-singing",
+      "name": "Overtone singing",
+      "also": {
+        "other": [
+          "Tuvan throat singing",
+          "khöömei",
+          "sygyt",
+          "harmonic singing"
+        ]
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1840,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "One person sings two notes at once: a low drone and a high whistle above it that plays a melody. The best-known styles come from Tuva and Mongolia. A paper read in Paris in 1840 already speaks of the art among the Bashkirs, and there are hints from the 16th century.",
+      "how": "The folds in the larynx make one low note, which contains many higher harmonics. The singer shapes the mouth and tongue so that two resonances of the throat join into one very narrow peak. This makes a single harmonic so loud that we hear it as a second note. Move the tongue a little, and the peak jumps to the next harmonic.",
+      "range": {
+        "low": "C3",
+        "high": "B6",
+        "note": "The drone is near C3 to E3 (130 to 164 Hz). The whistle is mostly at 1.5 to 2 kHz, up to about B6.",
+        "ref": 32
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Vocal tract, from the vocal folds to the lips",
+          "value": 170,
+          "unit": "mm",
+          "ref": 1
+        }
+      ],
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "The physicist Richard Feynman heard a record of a Tuvan \"man with two voices\" and tried for years to travel to Tuva. He died before he got there. The record was a gift from another physicist, Kip Thorne.",
+          "ref": 32
+        },
+        {
+          "text": "A Tuvan master sang inside an MRI scanner so that scientists could watch his tongue. It almost closes the mouth just behind the upper teeth, and a second narrow place farther back picks the melody.",
+          "ref": 32
+        },
+        {
+          "text": "In western Mongolia people say that singers learned khöömei from the birds.",
+          "ref": 33
+        },
+        {
+          "text": "Want to try? The acousticians of the University of New South Wales say that it takes much practice, and that a bathroom or a stairwell helps you to hear the harmonics.",
+          "ref": 34
+        }
+      ],
+      "hear": [
+        {
+          "work": "Stimmung",
+          "by": "Karlheinz Stockhausen",
+          "year": 1968,
+          "what": "Six singers with microphones, about 70 minutes long. One of the first concert pieces in the West with overtone singing.",
+          "ref": 68
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "bass",
+          "beatboxing",
+          "choir"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "studio"
+      ],
+      "look": "A singer who sits or stands with a straight back, often in a long silk robe with a sash and a pointed hat, as in Tuva and Mongolia. The lips are pushed forward into a small, slightly crooked opening. The face hardly moves. In a cut through the head the tongue rises like a wall and almost touches the roof of the mouth just behind the teeth. A second narrow place is at the back of the throat. Draw the drone as one thick line and the whistle as a thin bright line high above it.",
+      "refs": [
+        32,
+        1,
+        33,
+        34,
+        35,
+        36,
+        43,
+        68
+      ]
+    },
+    {
+      "id": "beatboxing",
+      "name": "Beatboxing",
+      "also": {
+        "other": [
+          "human beatbox",
+          "vocal percussion"
+        ]
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1980,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Drums, bass lines and scratches made only with the mouth, throat and voice. It grew up with hip hop in New York in the 1980s.",
+      "how": "Most sounds do not use the folds as a voice does. For a kick drum the performer closes the larynx and the lips, pushes the larynx up like a piston, and lets the air pop out. Hi-hats are hissed air behind the teeth. Snares and rim shots are often clicks of the tongue, which pull air in.",
+      "range": null,
+      "written": null,
+      "materials": [
+        "breath",
+        "lips",
+        "tongue",
+        "larynx"
+      ],
+      "quirks": [
+        {
+          "text": "It is a person who copies a machine that copies a drum. Early beatboxers imitated drum machines, and one kick sound in the study of 2013 is simply called \"808\".",
+          "ref": 37
+        },
+        {
+          "text": "Scientists put a beatboxer in an MRI scanner. He spoke only English and Spanish, but he made clicks like those of Xhosa in South Africa and other sounds that his own languages do not have. All 17 of his drum sounds fit into the phonetic alphabet.",
+          "ref": 37
+        },
+        {
+          "text": "The largest beatbox group on record had 6,430 people. They did it in Hong Kong in 2017.",
+          "ref": 38
+        }
+      ],
+      "hear": [
+        {
+          "work": "Human Beat Box",
+          "by": "Fat Boys",
+          "year": 1984,
+          "what": "Darren \"Buffy\" Robinson, one of the pioneers in New York, makes the drums with his mouth.",
+          "ref": 39
+        },
+        {
+          "work": "La Di Da Di",
+          "by": "Doug E. Fresh",
+          "year": 1985,
+          "what": "Fresh is another pioneer from New York. Listen for the beat of his mouth under the rap.",
+          "ref": 39
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "overtone-singing",
+          "tr-808",
+          "linndrum",
+          "drum-kit",
+          "turntable"
+        ]
+      },
+      "scene": [
+        "studio",
+        "solo",
+        "rock"
+      ],
+      "look": "A young performer in street clothes: hoodie or T-shirt, cap, sneakers. One hand holds a microphone right at the lips and closes around its metal ball, so that the hand makes a small chamber. The other hand moves in the air with the beat or presses one ear. The cheeks are full, the lips are pressed together just before a kick. For the inside view: larynx, tongue and lips each work as a separate little pump.",
+      "refs": [
+        37,
+        38,
+        39,
+        44
+      ]
+    },
+    {
+      "id": "castrato",
+      "name": "Castrato",
+      "also": {
+        "de": "Kastrat",
+        "fr": "castrat",
+        "it": "castrato",
+        "other": [
+          "musico",
+          "evirato"
+        ]
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1558,
+      "about": true,
+      "to": 1903,
+      "back": null,
+      "what": "A man with the high voice of a boy and the lungs of an adult. Boys were cut before their voice could change, so that they would go on to sing high. It was done to children, it was cruel, and it is over.",
+      "how": "When a boy grows up, his larynx grows and his voice drops. Without the hormones of the testicles this does not happen, so the vocal folds stay short and light. But the body still grows. The arms, the legs and the ribs even become longer than usual. So small folds got the air of a big chest and the wide throat of a man. After years of hard training this gave a high voice with great power and very long phrases.",
+      "range": {
+        "low": "F3",
+        "high": "D6",
+        "note": "The voice of Farinelli, a soprano. Many others, such as Senesino, were altos.",
+        "ref": 48
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Vocal tract of a grown man, from the vocal folds to the lips",
+          "value": 170,
+          "unit": "mm",
+          "ref": 1
+        },
+        {
+          "name": "Height of Farinelli, worked out from a bone of his arm",
+          "value": 190,
+          "unit": "cm",
+          "ref": 49
+        }
+      ],
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "Most boys who were cut never became stars. Only a few of them had a career in opera. Others sang in church choirs, and some children did not survive the operation.",
+          "ref": 45
+        },
+        {
+          "text": "In the 18th century the English writer Charles Burney asked all over Italy where it was done. Milan named Venice, Venice named Bologna, and so on down to Naples. It was against the law in each of these places, and everyone was ashamed.",
+          "ref": 45
+        },
+        {
+          "text": "In 1737 Farinelli, the most famous of them, came to Madrid. The queen hoped that his voice would help her husband, who suffered from a deep depression. Farinelli sang for the king every night for nine years.",
+          "ref": 48
+        },
+        {
+          "text": "The last castrato died in the 1920s. In 2006 a professor in York built such a voice in a computer. He joined the voices of choir boys, one of them his own son, with the mouths and noses of grown men.",
+          "ref": 50
+        }
+      ],
+      "hear": [
+        {
+          "work": "Ave Maria, by Bach and Gounod",
+          "by": "Alessandro Moreschi",
+          "year": 1904,
+          "what": "The best known recording of the only castrato who left solo recordings. He was a singer of the pope's chapel, and he sings with sobs in the voice, as people liked it then.",
+          "ref": 51
+        },
+        {
+          "work": "Crucifixus, by Rossini",
+          "by": "Alessandro Moreschi",
+          "year": 1902,
+          "what": "His first record, made in the Vatican in April 1902. The machine stood in a hall under paintings by Titian and Raphael.",
+          "ref": 51
+        },
+        {
+          "work": "\"Che farò senza Euridice\" from Orfeo ed Euridice",
+          "by": "Christoph Willibald Gluck",
+          "year": 1762,
+          "what": "Orpheus has lost his wife for the second time. Gluck wrote the role for the alto castrato Gaetano Guadagni. Today a countertenor or a mezzo sings it.",
+          "ref": 52
+        }
+      ],
+      "links": {
+        "earlier": [
+          "boy-soprano"
+        ],
+        "relatives": [
+          "countertenor",
+          "soprano",
+          "mezzo-soprano"
+        ]
+      },
+      "scene": [
+        "early",
+        "opera",
+        "church",
+        "solo"
+      ],
+      "look": "A very tall, slim man with long arms and legs and a broad chest, in the costume of a hero in an opera of about 1730. On his head is a helmet with three high ostrich feathers, over a white wig with curls and a tail at the back. He wears a tight, embroidered coat like a Roman breastplate, a stiff wide skirt that ends above the knee and stands out at the sides like a bell, tight breeches, white stockings and shoes with a buckle. A long cloak falls from the shoulders to the floor behind him. One arm reaches out to the side with an open hand, and the other hand rests on the hip. The mouth is small and round.",
+      "refs": [
+        45,
+        46,
+        47,
+        10,
+        48,
+        1,
+        49,
+        50,
+        51,
+        52
+      ]
+    },
+    {
+      "id": "bass-baritone",
+      "name": "Bass-baritone",
+      "also": {
+        "de": "Bassbariton",
+        "fr": "baryton-basse",
+        "it": "basso-baritono",
+        "other": [
+          "hoher Bass",
+          "high bass"
+        ]
+      },
+      "section": "voice",
+      "group": "voice",
+      "hs": null,
+      "from": 1843,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A man's voice with the dark low notes of a bass and the strong high notes of a baritone. Richard Wagner needed it for his gods, his ghosts and his shoemaker.",
+      "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. This singer has rather long, thick folds, so the low notes are full. But he sings most of the time in the upper half of his voice, where the folds are stretched. A low larynx and a wide throat keep the dark color there and make a strong band of overtones that carries over a big orchestra.",
+      "range": {
+        "low": "F2",
+        "high": "F#4",
+        "note": "The role of Wotan in Die Walküre. It seldom goes below C3.",
+        "ref": 53
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Vocal tract, from the vocal folds to the lips",
+          "value": 170,
+          "unit": "mm",
+          "ref": 1
+        }
+      ],
+      "materials": [
+        "breath",
+        "vocal folds",
+        "vocal tract"
+      ],
+      "quirks": [
+        {
+          "text": "In London in 1956 Hans Hotter threw on his cloak and stormed out as the king of the gods. The audience giggled. For more than an hour he did not know why: a fluffy pink coat hanger still stood up behind his shoulders.",
+          "ref": 56
+        },
+        {
+          "text": "Five years later the same man was blinded by the stage fire and fell off the stage in full armor, with a crash. He climbed back up, so that nobody would think the god had jumped, and the music went on to the last chord.",
+          "ref": 56
+        },
+        {
+          "text": "In the second act of Die Walküre Wotan talks about his troubles for 24 minutes. A conductor called this role the Mount Everest for such a voice.",
+          "ref": 57
+        },
+        {
+          "text": "The voice is not only for opera. A list of famous bass-baritones has Johnny Cash next to the men who sang the gods of Wagner.",
+          "ref": 54
+        }
+      ],
+      "hear": [
+        {
+          "work": "Wotan's Farewell, the end of Die Walküre",
+          "by": "Richard Wagner",
+          "year": 1870,
+          "what": "A god says goodbye to his favorite daughter and puts a ring of fire around her. Listen for five falling notes that send her to sleep, and then for the music of the fire.",
+          "ref": 58
+        },
+        {
+          "work": "Title role of Der fliegende Holländer",
+          "by": "Richard Wagner",
+          "year": 1843,
+          "what": "A captain who must sail the seas forever. Listen for the dark voice of his long first scene.",
+          "ref": 59
+        },
+        {
+          "work": "\"Wahn! Wahn!\" from Die Meistersinger von Nürnberg",
+          "by": "Richard Wagner",
+          "year": 1868,
+          "what": "The shoemaker Hans Sachs sits over a big book in the early morning and wonders why people are so foolish.",
+          "ref": 60
+        }
+      ],
+      "links": {
+        "earlier": [
+          "bass"
+        ],
+        "relatives": [
+          "baritone"
+        ]
+      },
+      "scene": [
+        "opera",
+        "solo",
+        "church"
+      ],
+      "look": "A big man with a full beard, as Wotan, the king of the gods, on his way through the world. He wears a hat with a very wide, floppy brim that hides one eye, and a patch covers this eye. A long, heavy cloak of blue gray falls from the shoulders to the ground in deep folds. In one hand he holds a spear that is taller than he is, with a leaf-shaped blade. The other hand is a little raised with an open palm. The mouth is a wide oval and the chin is low. In a cut through the neck the folds are long and rather thick.",
+      "refs": [
+        53,
+        54,
+        55,
+        1,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "Voice types",
+      "publisher": "OperaVision",
+      "url": "https://www.operavision.eu/feature/voice-types",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Voice acoustics: an introduction",
+      "publisher": "UNSW Sydney, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/jw/voice.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vocal resonance, resonance tuning and vowel changes",
+      "publisher": "UNSW Sydney, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/jw/soprane.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Soprano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Soprano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mezzo-soprano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mezzo-soprano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Carmen (Bizet, Georges)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Carmen_(Bizet,_Georges)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Countertenor",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Countertenor",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "\"He's Got the Whole World in His Hands\", Marian Anderson, essay by Randye Jones",
+      "publisher": "Library of Congress, National Recording Registry",
+      "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/HesGotTheWholeWorld.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Berlioz Treatise on orchestration",
+      "publisher": "The Hector Berlioz Website",
+      "url": "http://www.hberlioz.com/Scores/BerliozTreatise.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto Rhapsody, Op.53 (Brahms, Johannes)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Alto_Rhapsody,_Op.53_(Brahms,_Johannes)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Castrati",
+      "publisher": "OperaVision",
+      "url": "https://www.operavision.eu/feature/castrati",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Giulio Cesare in Egitto, HWV 17 (Handel, George Frideric)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Giulio_Cesare_in_Egitto,_HWV_17_(Handel,_George_Frideric)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tenor",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tenor",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Turandot, SC 91 (Puccini, Giacomo)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Turandot,_SC_91_(Puccini,_Giacomo)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "L'Orfeo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/L'Orfeo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baritone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Baritone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Il barbiere di Siviglia (Rossini, Gioacchino)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Il_barbiere_di_Siviglia_(Rossini,_Gioacchino)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kindertotenlieder (Mahler, Gustav)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Kindertotenlieder_(Mahler,_Gustav)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lowest vocal note by a male",
+      "publisher": "Guinness World Records",
+      "url": "https://www.guinnessworldrecords.com/world-records/lowest-vocal-note-by-a-male",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Greatest vocal range, male",
+      "publisher": "Guinness World Records",
+      "url": "https://www.guinnessworldrecords.com/world-records/greatest-vocal-range-male",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass (voice type)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_(voice_type)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Die Zauberflöte, K.620 (Mozart, Wolfgang Amadeus)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Die_Zauberfl%C3%B6te,_K.620_(Mozart,_Wolfgang_Amadeus)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Boy soprano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Boy_soprano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the THOMANERCHOR Leipzig",
+      "publisher": "THOMANERCHOR Leipzig",
+      "url": "https://thomanerchor.de/en/about-the-choir/our-history/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Our story",
+      "publisher": "The Choir of King's College, Cambridge",
+      "url": "https://www.kingscollegechoir.com/our-story/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Miserere (Allegri, Gregorio)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Miserere_(Allegri,_Gregorio)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music structure determines heart rate variability of singers",
+      "publisher": "Frontiers in Psychology",
+      "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00334/full",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Largest choir",
+      "publisher": "Guinness World Records",
+      "url": "https://www.guinnessworldrecords.com/world-records/largest-choir",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Spem in alium nunquam habui (Tallis, Thomas)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Spem_in_alium_nunquam_habui_(Tallis,_Thomas)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choir",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Choir",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Messiah, HWV 56 (Handel, George Frideric)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Messiah,_HWV_56_(Handel,_George_Frideric)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Requiem in D minor, Op.48 (Fauré, Gabriel)",
+      "publisher": "IMSLP Petrucci Music Library",
+      "url": "https://imslp.org/wiki/Requiem_in_D_minor,_Op.48_(Faur%C3%A9,_Gabriel)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Overtone focusing in biphonic Tuvan throat singing (Bergevin and others, eLife, 2020)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7064340/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mongolian traditional art of Khoomei",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/mongolian-traditional-art-of-khoomei-00396",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harmonic singing (or overtone singing) vs normal singing",
+      "publisher": "UNSW Sydney, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/jw/xoomi.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Overtone singing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Overtone_singing",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Complete list of works",
+      "publisher": "Karlheinz Stockhausen Foundation",
+      "url": "https://www.karlheinzstockhausen.org/complete_list_of_works_english.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Paralinguistic mechanisms of production in human beatboxing: a real-time magnetic resonance imaging study (2013)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3574116/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Largest human beatbox ensemble",
+      "publisher": "Guinness World Records",
+      "url": "https://www.guinnessworldrecords.com/world-records/largest-human-beatbox-ensemble",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Beatboxing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Beatboxing",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The names of instruments and voices in several languages",
+      "publisher": "Yale University Library",
+      "url": "https://web.library.yale.edu/printpdf/book/export/html/3376",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Voice types and professions in opera",
+      "publisher": "Greek National Opera",
+      "url": "https://operabox.nationalopera.gr/en/ti-einai-i-opera/fones-kai-eidikotites/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Magic Flute",
+      "publisher": "The Opera 101",
+      "url": "https://theopera101.com/operas/flute/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mongolian conceptualizations of overtone singing (xöömii), Carole Pegg, 1992",
+      "publisher": "Sound Transformations",
+      "url": "https://soundtransformations.co.uk/mongolian-conceptualizations-overtone-singing-xoomii-carole-pegg-1992/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fat Boys",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fat_Boys",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Castrato",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Castrato",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kastrat",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Kastrat",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Castrat",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Castrat",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Farinelli",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Farinelli",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Legendary Castrato Had Post-Menopausal Disease",
+      "publisher": "NBC News",
+      "url": "https://www.nbcnews.com/id/wbna44327977",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Haunting electronic echo of music's past created for TV",
+      "publisher": "University of York",
+      "url": "https://www.york.ac.uk/news-and-events/news/2006/electronic-echo/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alessandro Moreschi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alessandro_Moreschi",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Orfeo ed Euridice",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Orfeo_ed_Euridice",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass-baritone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass-baritone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassbariton",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Bassbariton",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basso-baritono",
+      "publisher": "Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Basso-baritono",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hans Hotter",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hans_Hotter",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ryan Speedo Green triumphs in first outing as Wagner's god in Die Walküre",
+      "publisher": "AP, Dayton Daily News",
+      "url": "https://www.daytondailynews.com/entertainment/ryan-speedo-green-triumphs-in-first-outing-as-wagner-s-god-in-die-walk-re/article_2dd549c7-3b48-50b9-b777-10d53e6f9398.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Die Walküre",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Die_Walk%C3%BCre",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Der fliegende Holländer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Der_fliegende_Holl%C3%A4nder",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Die Meistersinger von Nürnberg",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Die_Meistersinger_von_N%C3%BCrnberg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baryton (voix)",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Baryton_(voix)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vocal tract",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vocal_tract",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Giulio Cesare",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Giulio_Cesare",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nessun dorma",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nessun_dorma",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Largo al factotum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Largo_al_factotum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kindertotenlieder",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kindertotenlieder",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Spem in alium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Spem_in_alium",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Stimmung",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stimmung",
+      "read": "2026-12-30"
+    }
+  ]
+}

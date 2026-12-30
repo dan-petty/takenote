@@ -1,0 +1,1327 @@
+{
+ "accordion": {
+  "50": {
+   "loop": [
+    0.815578,
+    1.215578
+   ],
+   "match": 0.99,
+   "file": "accordion/50.mp3",
+   "bytes": 9235,
+   "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20D4.flac#cents=30",
+   "cents": 30
+  },
+  "54": {
+   "loop": [
+    1.100136,
+    1.505828
+   ],
+   "match": 0.959,
+   "file": "accordion/54.mp3",
+   "bytes": 11781,
+   "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20F%234.flac"
+  },
+  "57": {
+   "loop": [
+    0.813764,
+    1.45229
+   ],
+   "match": 0.971,
+   "file": "accordion/57.mp3",
+   "bytes": 10923,
+   "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20A4.flac#cents=22",
+   "cents": 22
+  },
+  "60": {
+   "loop": [
+    1.121066,
+    1.723129
+   ],
+   "match": 0.968,
+   "file": "accordion/60.mp3",
+   "bytes": 13472,
+   "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20C5.flac#cents=17",
+   "cents": 17
+  },
+  "64": {
+   "loop": [
+    1.209524,
+    1.814626
+   ],
+   "match": 0.984,
+   "file": "accordion/64.mp3",
+   "bytes": 13811,
+   "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20E5.flac#cents=15",
+   "cents": 15
+  },
+  "67": {
+   "loop": [
+    1.415533,
+    2.043016
+   ],
+   "match": 0.984,
+   "file": "accordion/67.mp3",
+   "bytes": 16384,
+   "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20G5.flac#cents=16",
+   "cents": 16
+  },
+  "71": {
+   "loop": [
+    1.118209,
+    1.578322
+   ],
+   "match": 0.991,
+   "file": "accordion/71.mp3",
+   "bytes": 11080,
+   "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20B5.flac#cents=15",
+   "cents": 15
+  },
+  "76": {
+   "loop": [
+    1.306372,
+    1.739365
+   ],
+   "match": 0.996,
+   "file": "accordion/76.mp3",
+   "bytes": 13706,
+   "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20E6.flac#cents=20",
+   "cents": 20
+  },
+  "79": {
+   "loop": [
+    0.803356,
+    1.251429
+   ],
+   "match": 0.997,
+   "file": "accordion/79.mp3",
+   "bytes": 9364,
+   "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20G6.flac#cents=8",
+   "cents": 8
+  }
+ },
+ "celesta": {
+  "60": {
+   "cents": 10,
+   "file": "celesta/60.mp3",
+   "bytes": 13473,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/060_C4.wav"
+  },
+  "66": {
+   "cents": 8,
+   "file": "celesta/66.mp3",
+   "bytes": 11627,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/066_Fs4.wav"
+  },
+  "70": {
+   "file": "celesta/70.mp3",
+   "bytes": 12121,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/070_As4.wav"
+  },
+  "72": {
+   "cents": 9,
+   "file": "celesta/72.mp3",
+   "bytes": 11574,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/072_C5.wav"
+  },
+  "76": {
+   "cents": 10,
+   "file": "celesta/76.mp3",
+   "bytes": 10482,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/076_E5.wav"
+  },
+  "78": {
+   "cents": 9,
+   "file": "celesta/78.mp3",
+   "bytes": 10638,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/078_Fs5.wav"
+  },
+  "82": {
+   "file": "celesta/82.mp3",
+   "bytes": 12120,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/082_As5.wav"
+  },
+  "86": {
+   "cents": 9,
+   "file": "celesta/86.mp3",
+   "bytes": 10716,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/086_D6.wav"
+  },
+  "90": {
+   "cents": 9,
+   "file": "celesta/90.mp3",
+   "bytes": 11210,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/090_Fs6.wav"
+  },
+  "94": {
+   "file": "celesta/94.mp3",
+   "bytes": 11392,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/094_As6.wav"
+  },
+  "98": {
+   "cents": 9,
+   "file": "celesta/98.mp3",
+   "bytes": 10586,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/098_D7.wav"
+  },
+  "102": {
+   "cents": 10,
+   "file": "celesta/102.mp3",
+   "bytes": 11367,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/102_Fs7.wav"
+  },
+  "108": {
+   "cents": 13,
+   "file": "celesta/108.mp3",
+   "bytes": 10716,
+   "url": "https://raw.githubusercontent.com/Digital-Defiance/copyist-celesta/HEAD/samples/108_C8.wav"
+  }
+ },
+ "church-bell": {
+  "65": {
+   "file": "church-bell/65.mp3",
+   "bytes": 57308,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Lachy_-_%C3%89glise_Saint-Gervais-Saint-Protais_-_13h30.ogg#t=1.27,10.6&cents=-48",
+   "cents": -48
+  },
+  "69": {
+   "file": "church-bell/69.mp3",
+   "bytes": 57490,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Linthelles_-_%C3%89glise_Saint-Memmie_-_14h30.ogg#t=1.29,10.6&cents=-14",
+   "cents": -14
+  }
+ },
+ "crotales": {
+  "84": {
+   "file": "crotales/84.mp3",
+   "bytes": 18258,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Crotales/Crotale.ff.C6.stereo.aif#cents=15",
+   "cents": 15
+  },
+  "87": {
+   "file": "crotales/87.mp3",
+   "bytes": 18075,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Crotales/Crotale.ff.Eb6.stereo.aif#cents=23",
+   "cents": 23
+  },
+  "90": {
+   "file": "crotales/90.mp3",
+   "bytes": 17918,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Crotales/Crotale.ff.Gb6.stereo.aif#cents=14",
+   "cents": 14
+  },
+  "92": {
+   "file": "crotales/92.mp3",
+   "bytes": 17919,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Crotales/Crotale.ff.Ab6.stereo.aif#cents=15",
+   "cents": 15
+  },
+  "96": {
+   "file": "crotales/96.mp3",
+   "bytes": 14825,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Crotales/Crotale.ff.C7.stereo.aif#cents=6",
+   "cents": 6
+  },
+  "99": {
+   "file": "crotales/99.mp3",
+   "bytes": 17606,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Crotales/Crotale.ff.Eb7.stereo.aif#cents=14",
+   "cents": 14
+  },
+  "102": {
+   "file": "crotales/102.mp3",
+   "bytes": 17710,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Crotales/Crotale.ff.Gb7.stereo.aif#cents=21",
+   "cents": 21
+  },
+  "105": {
+   "file": "crotales/105.mp3",
+   "bytes": 16307,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Crotales/Crotale.ff.A7.stereo.aif#cents=19",
+   "cents": 19
+  },
+  "108": {
+   "file": "crotales/108.mp3",
+   "bytes": 13290,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Crotales/Crotale.ff.C8.stereo.aif#cents=32",
+   "cents": 32
+  }
+ },
+ "glass-harp": {
+  "75": {
+   "cents": 29,
+   "loop": [
+    1.406327,
+    6.820975
+   ],
+   "match": 0.999,
+   "file": "glass-harp/75.mp3",
+   "bytes": 43089,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Friction%20Idiophones/Wine%20Glasses/Sustains/Fast/glass1_D%234_Fast_1_main.wav#t=3,12"
+  },
+  "78": {
+   "cents": -10,
+   "loop": [
+    1.10517,
+    7.313741
+   ],
+   "match": 0.999,
+   "file": "glass-harp/78.mp3",
+   "bytes": 36222,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Friction%20Idiophones/Wine%20Glasses/Sustains/Fast/glass2_F%234_Fast_1_Main.wav#t=3,12"
+  },
+  "83": {
+   "cents": -44,
+   "loop": [
+    1.212517,
+    6.622744
+   ],
+   "match": 1.0,
+   "file": "glass-harp/83.mp3",
+   "bytes": 44596,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Friction%20Idiophones/Wine%20Glasses/Sustains/Fast/glass3_A%234_Fast_1_Main.wav#t=2,11"
+  },
+  "86": {
+   "cents": 8,
+   "loop": [
+    1.100431,
+    5.726054
+   ],
+   "match": 1.0,
+   "file": "glass-harp/86.mp3",
+   "bytes": 32842,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Friction%20Idiophones/Wine%20Glasses/Sustains/Fast/glass4_D5_Fast_1_Main.wav#t=0.5,9.5"
+  }
+ },
+ "glockenspiel": {
+  "79": {
+   "file": "glockenspiel/79.mp3",
+   "bytes": 18646,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_G4_01.wav#cents=8",
+   "cents": 8
+  },
+  "84": {
+   "file": "glockenspiel/84.mp3",
+   "bytes": 18776,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_C5_01.wav#cents=12",
+   "cents": 12
+  },
+  "91": {
+   "file": "glockenspiel/91.mp3",
+   "bytes": 18205,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_G5_01.wav#cents=12",
+   "cents": 12
+  },
+  "96": {
+   "file": "glockenspiel/96.mp3",
+   "bytes": 18308,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_C6_01.wav#cents=15",
+   "cents": 15
+  },
+  "103": {
+   "file": "glockenspiel/103.mp3",
+   "bytes": 18049,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_G6_01.wav#cents=16",
+   "cents": 16
+  },
+  "108": {
+   "file": "glockenspiel/108.mp3",
+   "bytes": 13370,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Glockenspiel/glock_medium_C7_01.wav#cents=24",
+   "cents": 24
+  }
+ },
+ "grand-piano": {
+  "24": {
+   "file": "grand-piano/24.mp3",
+   "bytes": 29097,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_C1_vl3_rr1.wav"
+  },
+  "30": {
+   "file": "grand-piano/30.mp3",
+   "bytes": 28760,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_F%231_vl3_rr1.wav"
+  },
+  "38": {
+   "file": "grand-piano/38.mp3",
+   "bytes": 28292,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_D2_vl3_rr1.wav"
+  },
+  "46": {
+   "file": "grand-piano/46.mp3",
+   "bytes": 28161,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_A%232_vl3_rr1.wav"
+  },
+  "52": {
+   "file": "grand-piano/52.mp3",
+   "bytes": 27408,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_E3_vl3_rr1.wav"
+  },
+  "58": {
+   "file": "grand-piano/58.mp3",
+   "bytes": 28734,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_A%233_vl3_rr1.wav"
+  },
+  "64": {
+   "file": "grand-piano/64.mp3",
+   "bytes": 27642,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_E4_vl3_rr1.wav"
+  },
+  "70": {
+   "file": "grand-piano/70.mp3",
+   "bytes": 27798,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_A%234_vl3_rr1.wav"
+  },
+  "76": {
+   "file": "grand-piano/76.mp3",
+   "bytes": 27980,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_E5_vl3_rr1.wav"
+  },
+  "84": {
+   "file": "grand-piano/84.mp3",
+   "bytes": 27253,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_C6_vl3_rr1.wav"
+  },
+  "92": {
+   "file": "grand-piano/92.mp3",
+   "bytes": 26862,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_G%236_vl3_rr1.wav"
+  },
+  "102": {
+   "file": "grand-piano/102.mp3",
+   "bytes": 26082,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano,%20Steinway%20B/Sus/JHPiano_Sus_Close_F%237_vl3_rr1.wav"
+  }
+ },
+ "handbells": {
+  "60": {
+   "cents": 13,
+   "file": "handbells/60.mp3",
+   "bytes": 19791,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C3_r01_main.wav"
+  },
+  "64": {
+   "cents": 6,
+   "file": "handbells/64.mp3",
+   "bytes": 19895,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_E3_r01_main.wav"
+  },
+  "68": {
+   "cents": 2,
+   "file": "handbells/68.mp3",
+   "bytes": 19557,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_G%233_r01_main.wav"
+  },
+  "72": {
+   "cents": 1,
+   "file": "handbells/72.mp3",
+   "bytes": 19687,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C4_r01_main.wav"
+  },
+  "76": {
+   "cents": 3,
+   "file": "handbells/76.mp3",
+   "bytes": 19686,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_E4_r01_main.wav"
+  },
+  "80": {
+   "cents": 3,
+   "file": "handbells/80.mp3",
+   "bytes": 19661,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_G%234_r01_main.wav"
+  },
+  "84": {
+   "cents": 1,
+   "file": "handbells/84.mp3",
+   "bytes": 19868,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C5_r01_main.wav"
+  },
+  "88": {
+   "cents": 4,
+   "file": "handbells/88.mp3",
+   "bytes": 19817,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_E5_r01_main.wav"
+  },
+  "92": {
+   "cents": 4,
+   "file": "handbells/92.mp3",
+   "bytes": 19686,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_G%235_r01_main.wav"
+  },
+  "96": {
+   "cents": -2,
+   "file": "handbells/96.mp3",
+   "bytes": 16073,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C6_r01_main.wav"
+  }
+ },
+ "harpsichord": {
+  "26": {
+   "cents": -2,
+   "file": "harpsichord/26.mp3",
+   "bytes": 21168,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_D0_rr1_Main.wav"
+  },
+  "32": {
+   "file": "harpsichord/32.mp3",
+   "bytes": 24497,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_G%230_rr1_Main.wav"
+  },
+  "38": {
+   "cents": -3,
+   "file": "harpsichord/38.mp3",
+   "bytes": 25173,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_D1_rr1_Main.wav"
+  },
+  "44": {
+   "cents": -3,
+   "file": "harpsichord/44.mp3",
+   "bytes": 23925,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_G%231_rr1_Main.wav"
+  },
+  "48": {
+   "cents": -2,
+   "file": "harpsichord/48.mp3",
+   "bytes": 22781,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_C2_rr1_Main.wav"
+  },
+  "54": {
+   "cents": -1,
+   "file": "harpsichord/54.mp3",
+   "bytes": 22312,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_F%232_rr1_Main.wav"
+  },
+  "60": {
+   "file": "harpsichord/60.mp3",
+   "bytes": 22365,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_C3_rr1_Main.wav"
+  },
+  "66": {
+   "file": "harpsichord/66.mp3",
+   "bytes": 22391,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_F%233_rr1_Main.wav"
+  },
+  "72": {
+   "file": "harpsichord/72.mp3",
+   "bytes": 23665,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav"
+  },
+  "80": {
+   "file": "harpsichord/80.mp3",
+   "bytes": 22079,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_G%234_rr1_Main.wav"
+  },
+  "84": {
+   "cents": 2,
+   "file": "harpsichord/84.mp3",
+   "bytes": 22625,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20French/Sustains/Harpsi2_Normal_C5_rr1_Main.wav"
+  }
+ },
+ "kalimba": {
+  "59": {
+   "cents": -10,
+   "file": "kalimba/59.mp3",
+   "bytes": 13972,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba,%20Kenya/Mbira6_Normal_MainSpirit_B2_k8_vl3_rr2.wav"
+  },
+  "61": {
+   "cents": 20,
+   "file": "kalimba/61.mp3",
+   "bytes": 12979,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba,%20Kenya/Mbira6_Normal_MainSpirit_C%233_k7_vl3_rr2.wav"
+  },
+  "63": {
+   "cents": 9,
+   "file": "kalimba/63.mp3",
+   "bytes": 22030,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba,%20Kenya/Mbira6_Normal_MainSpirit_D%233_k6_vl3_rr2.wav#cents=9"
+  },
+  "66": {
+   "cents": 16,
+   "file": "kalimba/66.mp3",
+   "bytes": 15346,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba,%20Kenya/Mbira6_Normal_MainSpirit_F%233_k5_vl3_rr2.wav#cents=16"
+  },
+  "68": {
+   "cents": 44,
+   "file": "kalimba/68.mp3",
+   "bytes": 13186,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba,%20Kenya/Mbira6_Normal_MainSpirit_G%233_k4_vl3_rr2.wav#cents=44"
+  },
+  "71": {
+   "cents": 18,
+   "file": "kalimba/71.mp3",
+   "bytes": 13369,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba,%20Kenya/Mbira6_Normal_MainSpirit_B3_k3_vl3_rr2.wav"
+  },
+  "73": {
+   "cents": 20,
+   "file": "kalimba/73.mp3",
+   "bytes": 12563,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba,%20Kenya/Mbira6_Normal_MainSpirit_C%234_k2_vl3_rr2.wav#cents=20"
+  },
+  "78": {
+   "cents": 38,
+   "file": "kalimba/78.mp3",
+   "bytes": 12147,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba,%20Kenya/Mbira6_Normal_MainSpirit_F%234_k14_vl3_rr2.wav"
+  }
+ },
+ "marimba": {
+  "41": {
+   "cents": -2,
+   "file": "marimba/41.mp3",
+   "bytes": 13888,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_F1_loud_01.wav"
+  },
+  "48": {
+   "cents": 3,
+   "file": "marimba/48.mp3",
+   "bytes": 13706,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C2_loud_01.wav"
+  },
+  "55": {
+   "file": "marimba/55.mp3",
+   "bytes": 13602,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_G2_loud_01.wav"
+  },
+  "59": {
+   "cents": 2,
+   "file": "marimba/59.mp3",
+   "bytes": 13497,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_B2_loud_01.wav"
+  },
+  "65": {
+   "file": "marimba/65.mp3",
+   "bytes": 13628,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav"
+  },
+  "72": {
+   "cents": 4,
+   "file": "marimba/72.mp3",
+   "bytes": 13628,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav"
+  },
+  "79": {
+   "cents": -2,
+   "file": "marimba/79.mp3",
+   "bytes": 13472,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_G4_loud_01.wav"
+  },
+  "83": {
+   "file": "marimba/83.mp3",
+   "bytes": 12146,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_B4_loud_01.wav"
+  },
+  "89": {
+   "cents": -1,
+   "file": "marimba/89.mp3",
+   "bytes": 9988,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_F5_loud_01.wav"
+  },
+  "96": {
+   "cents": 1,
+   "file": "marimba/96.mp3",
+   "bytes": 8584,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C6_loud_01.wav"
+  }
+ },
+ "pipe-organ": {
+  "36": {
+   "loop": [
+    1.413129,
+    4.238889
+   ],
+   "match": 0.99,
+   "file": "pipe-organ/36.mp3",
+   "bytes": 23689,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_C1_rr1.wav"
+  },
+  "40": {
+   "loop": [
+    0.917642,
+    4.90449
+   ],
+   "match": 0.987,
+   "file": "pipe-organ/40.mp3",
+   "bytes": 27382,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_E1_rr1.wav"
+  },
+  "44": {
+   "loop": [
+    1.4061,
+    2.613311
+   ],
+   "match": 0.998,
+   "file": "pipe-organ/44.mp3",
+   "bytes": 14668,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_G%231_rr1.wav"
+  },
+  "48": {
+   "loop": [
+    1.303537,
+    3.983265
+   ],
+   "match": 0.999,
+   "file": "pipe-organ/48.mp3",
+   "bytes": 24313,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_C2_rr1.wav"
+  },
+  "52": {
+   "loop": [
+    1.021859,
+    2.817324
+   ],
+   "match": 0.999,
+   "file": "pipe-organ/52.mp3",
+   "bytes": 19270,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_E2_rr1.wav"
+  },
+  "56": {
+   "cents": 1,
+   "loop": [
+    1.109297,
+    4.173288
+   ],
+   "match": 0.999,
+   "file": "pipe-organ/56.mp3",
+   "bytes": 28812,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_G%232_rr1.wav"
+  },
+  "60": {
+   "cents": 1,
+   "loop": [
+    1.11263,
+    2.847438
+   ],
+   "match": 0.999,
+   "file": "pipe-organ/60.mp3",
+   "bytes": 21531,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_C3_rr1.wav"
+  },
+  "64": {
+   "loop": [
+    0.802834,
+    4.415918
+   ],
+   "match": 0.999,
+   "file": "pipe-organ/64.mp3",
+   "bytes": 33413,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_E3_rr1.wav"
+  },
+  "68": {
+   "loop": [
+    0.801497,
+    4.470295
+   ],
+   "match": 0.997,
+   "file": "pipe-organ/68.mp3",
+   "bytes": 39493,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_G%233_rr1.wav"
+  },
+  "72": {
+   "cents": -2,
+   "loop": [
+    1.001247,
+    3.365238
+   ],
+   "match": 0.997,
+   "file": "pipe-organ/72.mp3",
+   "bytes": 27333,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_C4_rr1.wav"
+  },
+  "76": {
+   "loop": [
+    1.118889,
+    2.606939
+   ],
+   "match": 0.997,
+   "file": "pipe-organ/76.mp3",
+   "bytes": 23748,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_E4_rr1.wav"
+  },
+  "80": {
+   "loop": [
+    1.400907,
+    4.509819
+   ],
+   "match": 0.992,
+   "file": "pipe-organ/80.mp3",
+   "bytes": 34766,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_G%234_rr1.wav"
+  }
+ },
+ "portative-organ": {
+  "58": {
+   "cents": -1,
+   "loop": [
+    1.413583,
+    2.623583
+   ],
+   "match": 0.999,
+   "file": "portative-organ/58.mp3",
+   "bytes": 13446,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_A%232_rr1.wav"
+  },
+  "62": {
+   "loop": [
+    1.301633,
+    2.752449
+   ],
+   "match": 0.999,
+   "file": "portative-organ/62.mp3",
+   "bytes": 15344,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_D3_rr1.wav"
+  },
+  "66": {
+   "loop": [
+    1.313628,
+    2.684172
+   ],
+   "match": 1.0,
+   "file": "portative-organ/66.mp3",
+   "bytes": 14693,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_F%233_rr1.wav"
+  },
+  "70": {
+   "loop": [
+    0.809796,
+    3.030159
+   ],
+   "match": 0.999,
+   "file": "portative-organ/70.mp3",
+   "bytes": 17735,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_A%233_rr1.wav"
+  },
+  "74": {
+   "cents": -1,
+   "loop": [
+    1.005556,
+    2.558503
+   ],
+   "match": 1.0,
+   "file": "portative-organ/74.mp3",
+   "bytes": 14121,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_D4_rr1.wav"
+  },
+  "78": {
+   "cents": -1,
+   "loop": [
+    1.304263,
+    3.093379
+   ],
+   "match": 1.0,
+   "file": "portative-organ/78.mp3",
+   "bytes": 19686,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_F%234_rr1.wav"
+  },
+  "82": {
+   "loop": [
+    0.907528,
+    2.466168
+   ],
+   "match": 0.999,
+   "file": "portative-organ/82.mp3",
+   "bytes": 19427,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_A%234_rr1.wav"
+  }
+ },
+ "rhodes-piano": {
+  "29": {
+   "cents": 10,
+   "file": "rhodes-piano/29.mp3",
+   "bytes": 23325,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_029__F1_3.flac"
+  },
+  "35": {
+   "cents": 5,
+   "file": "rhodes-piano/35.mp3",
+   "bytes": 22831,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_035__B1_3.flac"
+  },
+  "40": {
+   "cents": 7,
+   "file": "rhodes-piano/40.mp3",
+   "bytes": 22259,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_040__E2_3.flac"
+  },
+  "45": {
+   "cents": 4,
+   "file": "rhodes-piano/45.mp3",
+   "bytes": 21999,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_045__A2_3.flac"
+  },
+  "50": {
+   "cents": 6,
+   "file": "rhodes-piano/50.mp3",
+   "bytes": 21635,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_050__D3_3.flac"
+  },
+  "55": {
+   "cents": 3,
+   "file": "rhodes-piano/55.mp3",
+   "bytes": 21505,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_055__G3_3.flac"
+  },
+  "62": {
+   "cents": 5,
+   "file": "rhodes-piano/62.mp3",
+   "bytes": 21245,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_062__D4_3.flac"
+  },
+  "71": {
+   "cents": 4,
+   "file": "rhodes-piano/71.mp3",
+   "bytes": 21349,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_071__B4_4.flac"
+  },
+  "76": {
+   "cents": 5,
+   "file": "rhodes-piano/76.mp3",
+   "bytes": 21219,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_076__E5_4.flac"
+  },
+  "81": {
+   "cents": 4,
+   "file": "rhodes-piano/81.mp3",
+   "bytes": 21298,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_081__A5_4.flac"
+  },
+  "86": {
+   "cents": 4,
+   "file": "rhodes-piano/86.mp3",
+   "bytes": 21480,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_086__D6_4.flac"
+  },
+  "96": {
+   "cents": 4,
+   "file": "rhodes-piano/96.mp3",
+   "bytes": 6894,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/HEAD/jRhodes3d-mono/A_096__C7_4.flac"
+  }
+ },
+ "steelpan": {
+  "60": {
+   "cents": 9,
+   "file": "steelpan/60.mp3",
+   "bytes": 10819,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/HEAD/flac/jsdb_060__C4_3.flac"
+  },
+  "63": {
+   "cents": -2,
+   "file": "steelpan/63.mp3",
+   "bytes": 11782,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/HEAD/flac/jsdb_063_Eb4_3.flac"
+  },
+  "66": {
+   "file": "steelpan/66.mp3",
+   "bytes": 9311,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/HEAD/flac/jsdb_066_Gb4_3.flac"
+  },
+  "69": {
+   "cents": -2,
+   "file": "steelpan/69.mp3",
+   "bytes": 9572,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/HEAD/flac/jsdb_069__A4_3.flac"
+  },
+  "72": {
+   "cents": -6,
+   "file": "steelpan/72.mp3",
+   "bytes": 9624,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/HEAD/flac/SteelDrum_072__C5_3.flac"
+  },
+  "75": {
+   "cents": 5,
+   "file": "steelpan/75.mp3",
+   "bytes": 9520,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/HEAD/flac/SteelDrum_075_Eb5_3.flac"
+  },
+  "79": {
+   "cents": 8,
+   "file": "steelpan/79.mp3",
+   "bytes": 8818,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/HEAD/flac/SteelDrum_079__G5_3.flac"
+  },
+  "83": {
+   "cents": 6,
+   "file": "steelpan/83.mp3",
+   "bytes": 9364,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/HEAD/flac/SteelDrum_083__B5_3.flac"
+  }
+ },
+ "timpani": {
+  "40": {
+   "file": "timpani/40.mp3",
+   "bytes": 21349,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%202/Hit/Timpani1C_hit_v3_rr1_main.wav#cents=-2",
+   "cents": -2
+  },
+  "43": {
+   "file": "timpani/43.mp3",
+   "bytes": 21713,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%202/Hit/Timpani7C_hit_v3_rr1_main.wav#cents=11",
+   "cents": 11
+  },
+  "46": {
+   "file": "timpani/46.mp3",
+   "bytes": 21219,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%202/Hit/Timpani3A_hit_v3_rr1_main.wav#cents=16",
+   "cents": 16
+  },
+  "48": {
+   "file": "timpani/48.mp3",
+   "bytes": 21089,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%202/Hit/Timpani3B_hit_v3_rr1_main.wav#cents=7",
+   "cents": 7
+  },
+  "50": {
+   "file": "timpani/50.mp3",
+   "bytes": 21427,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%202/Hit/Timpani3C_hit_v3_rr1_main.wav#cents=4",
+   "cents": 4
+  },
+  "53": {
+   "file": "timpani/53.mp3",
+   "bytes": 9363,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%202/Hit/Timpani6A_hit_v3_rr1_main.wav#cents=6",
+   "cents": 6
+  },
+  "55": {
+   "file": "timpani/55.mp3",
+   "bytes": 15889,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%202/Hit/Timpani5A_hit_v3_rr1_main.wav#cents=17",
+   "cents": 17
+  },
+  "57": {
+   "file": "timpani/57.mp3",
+   "bytes": 12483,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%202/Hit/Timpani5B_hit_v3_rr1_main.wav#cents=18",
+   "cents": 18
+  }
+ },
+ "tubular-bells": {
+  "60": {
+   "file": "tubular-bells/60.mp3",
+   "bytes": 31985,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_C4_v4_1.wav#cents=5",
+   "cents": 5
+  },
+  "64": {
+   "file": "tubular-bells/64.mp3",
+   "bytes": 31257,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_E4_v4_1.wav#cents=6",
+   "cents": 6
+  },
+  "67": {
+   "file": "tubular-bells/67.mp3",
+   "bytes": 32037,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_G4_v4_1.wav#cents=4",
+   "cents": 4
+  },
+  "71": {
+   "file": "tubular-bells/71.mp3",
+   "bytes": 32088,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_B4_v4_1.wav#cents=9",
+   "cents": 9
+  },
+  "74": {
+   "file": "tubular-bells/74.mp3",
+   "bytes": 31598,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_D5_v4_1.wav#cents=8",
+   "cents": 8
+  },
+  "77": {
+   "file": "tubular-bells/77.mp3",
+   "bytes": 32116,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tubular%20Bells%202/TB_hit_F5_v4_1.wav#cents=6",
+   "cents": 6
+  }
+ },
+ "upright-piano": {
+  "21": {
+   "file": "upright-piano/21.mp3",
+   "bytes": 21714,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_A-1.wav"
+  },
+  "29": {
+   "file": "upright-piano/29.mp3",
+   "bytes": 21870,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_F0.wav"
+  },
+  "37": {
+   "file": "upright-piano/37.mp3",
+   "bytes": 22311,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_C%231.wav"
+  },
+  "45": {
+   "file": "upright-piano/45.mp3",
+   "bytes": 22155,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_A1.wav"
+  },
+  "53": {
+   "file": "upright-piano/53.mp3",
+   "bytes": 21687,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_F2.wav"
+  },
+  "59": {
+   "file": "upright-piano/59.mp3",
+   "bytes": 21765,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_B2.wav"
+  },
+  "65": {
+   "file": "upright-piano/65.mp3",
+   "bytes": 22259,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_F3.wav"
+  },
+  "71": {
+   "file": "upright-piano/71.mp3",
+   "bytes": 23508,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_B3.wav"
+  },
+  "77": {
+   "file": "upright-piano/77.mp3",
+   "bytes": 22598,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_F4.wav"
+  },
+  "85": {
+   "file": "upright-piano/85.mp3",
+   "bytes": 23092,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_C%235.wav"
+  },
+  "93": {
+   "file": "upright-piano/93.mp3",
+   "bytes": 22364,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_A5.wav"
+  },
+  "103": {
+   "file": "upright-piano/103.mp3",
+   "bytes": 10118,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano,%20Knight/Sustains/Player_vl2_rr1_G6.wav"
+  }
+ },
+ "vibraphone": {
+  "57": {
+   "file": "vibraphone/57.mp3",
+   "bytes": 30580,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_A2_v1_rr1_Main.wav"
+  },
+  "60": {
+   "file": "vibraphone/60.mp3",
+   "bytes": 21844,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_C3_v2_rr1_Main.wav"
+  },
+  "64": {
+   "file": "vibraphone/64.mp3",
+   "bytes": 21610,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_E3_v2_rr1_Main.wav"
+  },
+  "67": {
+   "file": "vibraphone/67.mp3",
+   "bytes": 21662,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_G3_v2_rr1_Main.wav"
+  },
+  "71": {
+   "file": "vibraphone/71.mp3",
+   "bytes": 21740,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_B3_v2_rr1_Main.wav"
+  },
+  "74": {
+   "file": "vibraphone/74.mp3",
+   "bytes": 21792,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_D4_v2_rr1_Main.wav"
+  },
+  "77": {
+   "file": "vibraphone/77.mp3",
+   "bytes": 21480,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_F4_v2_rr1_Main.wav"
+  },
+  "81": {
+   "file": "vibraphone/81.mp3",
+   "bytes": 21376,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_A4_v2_rr1_Main.wav"
+  },
+  "84": {
+   "file": "vibraphone/84.mp3",
+   "bytes": 21636,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_C5_v2_rr1_Main.wav"
+  },
+  "88": {
+   "file": "vibraphone/88.mp3",
+   "bytes": 21558,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_E5_v2_rr1_Main.wav"
+  }
+ },
+ "virginal": {
+  "37": {
+   "file": "virginal/37.mp3",
+   "bytes": 21013,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20Italian/Sustains/stop1/Harpsichord_stop1_C%231_1.wav"
+  },
+  "42": {
+   "file": "virginal/42.mp3",
+   "bytes": 21169,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20Italian/Sustains/stop1/Harpsichord_stop1_F%231_1.wav"
+  },
+  "46": {
+   "file": "virginal/46.mp3",
+   "bytes": 21299,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20Italian/Sustains/stop1/Harpsichord_stop1_A%231_1.wav"
+  },
+  "51": {
+   "file": "virginal/51.mp3",
+   "bytes": 19973,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20Italian/Sustains/stop1/Harpsichord_stop1_D%232_1.wav"
+  },
+  "56": {
+   "cents": 1,
+   "file": "virginal/56.mp3",
+   "bytes": 19739,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20Italian/Sustains/stop1/Harpsichord_stop1_G%232_1.wav"
+  },
+  "61": {
+   "file": "virginal/61.mp3",
+   "bytes": 19843,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20Italian/Sustains/stop1/Harpsichord_stop1_C%233_1.wav"
+  },
+  "66": {
+   "file": "virginal/66.mp3",
+   "bytes": 20103,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20Italian/Sustains/stop1/Harpsichord_stop1_F%233_1.wav"
+  },
+  "71": {
+   "file": "virginal/71.mp3",
+   "bytes": 20961,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20Italian/Sustains/stop1/Harpsichord_stop1_B3_1.wav"
+  },
+  "76": {
+   "cents": 1,
+   "file": "virginal/76.mp3",
+   "bytes": 20730,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20Italian/Sustains/stop1/Harpsichord_stop1_E4_1.wav"
+  },
+  "83": {
+   "cents": -2,
+   "file": "virginal/83.mp3",
+   "bytes": 19115,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Harpsichord,%20Italian/Sustains/stop1/Harpsichord_stop1_B4_1.wav"
+  }
+ },
+ "wurlitzer-piano": {
+  "33": {
+   "cents": 4,
+   "file": "wurlitzer-piano/33.mp3",
+   "bytes": 26896,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/a1f.flac"
+  },
+  "41": {
+   "cents": 6,
+   "file": "wurlitzer-piano/41.mp3",
+   "bytes": 25507,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/f2f.flac"
+  },
+  "47": {
+   "cents": 7,
+   "file": "wurlitzer-piano/47.mp3",
+   "bytes": 19274,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/b2f.flac"
+  },
+  "52": {
+   "cents": 4,
+   "file": "wurlitzer-piano/52.mp3",
+   "bytes": 11131,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/e3f.flac"
+  },
+  "56": {
+   "cents": 11,
+   "file": "wurlitzer-piano/56.mp3",
+   "bytes": 11599,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/ab3f.flac"
+  },
+  "61": {
+   "cents": 1,
+   "file": "wurlitzer-piano/61.mp3",
+   "bytes": 10741,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/db4f.flac"
+  },
+  "68": {
+   "cents": -1,
+   "file": "wurlitzer-piano/68.mp3",
+   "bytes": 12821,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/ab4f.flac"
+  },
+  "73": {
+   "cents": -2,
+   "file": "wurlitzer-piano/73.mp3",
+   "bytes": 9025,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/db5f.flac"
+  },
+  "79": {
+   "cents": 7,
+   "file": "wurlitzer-piano/79.mp3",
+   "bytes": 5151,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/g5f.flac"
+  },
+  "85": {
+   "cents": -1,
+   "file": "wurlitzer-piano/85.mp3",
+   "bytes": 6061,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/db6f.flac"
+  },
+  "92": {
+   "cents": 3,
+   "file": "wurlitzer-piano/92.mp3",
+   "bytes": 5723,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/HEAD/Wurlitzer%20EP200/Samples/ab6f.flac"
+  }
+ },
+ "xylophone": {
+  "67": {
+   "cents": 13,
+   "file": "xylophone/67.mp3",
+   "bytes": 10015,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Xylophone/Medium%20Mallets/Xylo_Medium_G3_ff_01_far.wav"
+  },
+  "72": {
+   "cents": 12,
+   "file": "xylophone/72.mp3",
+   "bytes": 9807,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Xylophone/Medium%20Mallets/Xylo_Medium_C4_ff_01_far.wav"
+  },
+  "79": {
+   "cents": 14,
+   "file": "xylophone/79.mp3",
+   "bytes": 9833,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Xylophone/Medium%20Mallets/Xylo_Medium_G4_ff_01_far.wav"
+  },
+  "84": {
+   "cents": 15,
+   "file": "xylophone/84.mp3",
+   "bytes": 9208,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Xylophone/Medium%20Mallets/Xylo_Medium_C5_ff_01_far.wav"
+  },
+  "91": {
+   "cents": 16,
+   "file": "xylophone/91.mp3",
+   "bytes": 7935,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Xylophone/Medium%20Mallets/Xylo_Medium_G5_ff_01_far.wav"
+  },
+  "96": {
+   "cents": 16,
+   "file": "xylophone/96.mp3",
+   "bytes": 7336,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Xylophone/Medium%20Mallets/Xylo_Medium_C6_ff_01_far.wav"
+  },
+  "103": {
+   "cents": 19,
+   "file": "xylophone/103.mp3",
+   "bytes": 6946,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Xylophone/Medium%20Mallets/Xylo_Medium_G6_ff_01_far.wav"
+  },
+  "108": {
+   "cents": 17,
+   "file": "xylophone/108.mp3",
+   "bytes": 5958,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Xylophone/Medium%20Mallets/Xylo_Medium_C7_ff_01_far.wav"
+  }
+ }
+}

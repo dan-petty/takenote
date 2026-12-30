@@ -1,0 +1,5048 @@
+{
+  "group": "brass",
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "lur",
+      "name": "Lur",
+      "also": {
+        "de": "Lure",
+        "other": [
+          "bronze lur"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121.22",
+      "from": -1100,
+      "about": true,
+      "to": -500,
+      "back": 1893,
+      "what": "A long S-shaped horn of cast bronze from the Bronze Age in Scandinavia and northern Germany. Many were found in matched pairs in bogs, and some lurs still play.",
+      "how": "The player buzzes the lips in a cup at the thin end. The air in the long cone answers only at the notes of its harmonic series. There are no holes and no valves, so the lips do all the work and choose which note speaks.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of the tube, longest Brudevælte lurs",
+          "value": 2.2,
+          "unit": "m",
+          "ref": 4
+        },
+        {
+          "name": "Length of the tube, short type from Norway",
+          "value": 1.5,
+          "unit": "m",
+          "ref": 1
+        }
+      ],
+      "materials": [
+        "bronze"
+      ],
+      "quirks": [
+        {
+          "text": "A farmer who was digging peat in 1797 found six lurs in one Danish bog. They are almost 3,000 years old, and people have played them for a record.",
+          "ref": 0
+        },
+        {
+          "text": "Five of those six lurs stayed in Copenhagen. Denmark gave the sixth to the tsar of Russia in 1845, so one of the matched pairs has lived apart ever since.",
+          "ref": 0
+        },
+        {
+          "text": "Nobody knows what the makers called it. Scholars borrowed the name of a straight wooden war horn from the Icelandic sagas, because they needed a label for the catalog.",
+          "ref": 2
+        },
+        {
+          "text": "The word lives on in Swedish kitchens and offices: headphones are \"hörlurar\", which means hearing lurs. The Danish butter Lurpak has its name and its picture from the lur.",
+          "ref": 3
+        }
+      ],
+      "hear": [
+        {
+          "work": "Klange fra Danmarks bronzealderlurer",
+          "by": "Palmer Traulsen and G. A. Wilkenschildt",
+          "year": 1966,
+          "what": "The real Brudevælte lurs on record. The pair in C fills the whole first side.",
+          "ref": 1
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "natural-trumpet",
+          "alphorn"
+        ]
+      },
+      "scene": [
+        "early",
+        "solo"
+      ],
+      "look": "A slim cone of golden brown bronze, about 2.2 m along the curve, bent into a large open S that also twists out of one plane. The thin end has a small cup mouthpiece cast in one style with the tube. The tube grows slowly and has visible joints where the cast parts meet. It does not end in a flared bell but in a flat round plate, like a decorated dish with the tube opening in its center. The two horns of a pair curve in opposite directions, one to the left and one to the right, like the horns of an ox. There is no strap and there are no holes or keys.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "shofar",
+      "name": "Shofar",
+      "also": {
+        "other": [
+          "ram's horn"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121.21",
+      "from": -1000,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The horn of a ram or another animal, used in Jewish worship. It sounds at Rosh Hashanah, the new year, as it has since the days of the Bible.",
+      "how": "The tip of the horn is cut or drilled open. The player buzzes the lips against that small hole, and the air in the hollow horn takes up the vibration. The hollow is short and uneven, so it gives only a few notes, and the distance between them can differ from horn to horn.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Height, ram's horn",
+          "value": 582,
+          "unit": "mm",
+          "ref": 6
+        },
+        {
+          "name": "Width of the open end",
+          "value": 60,
+          "unit": "mm",
+          "ref": 6
+        },
+        {
+          "name": "Length, long animal horn from Mumbai",
+          "value": 730,
+          "unit": "mm",
+          "ref": 7
+        },
+        {
+          "name": "Width of the open end, horn from Mumbai",
+          "value": 85,
+          "unit": "mm",
+          "ref": 7
+        }
+      ],
+      "materials": [
+        "ram's horn",
+        "kudu horn"
+      ],
+      "quirks": [
+        {
+          "text": "It is made of keratin, the same stuff as your fingernails. A crack or a hole that changes the sound makes it unfit for worship, and it may be carved but not painted in colors.",
+          "ref": 8
+        },
+        {
+          "text": "The horn calls of the Ewoks in Return of the Jedi are said to be a real shofar that Elmer Bernstein had recorded for The Ten Commandments.",
+          "ref": 8
+        },
+        {
+          "text": "An echo does not count. Old rules say that you must hear the horn itself, so most modern authorities hold that a shofar on the radio or online does not fulfill the duty.",
+          "ref": 8
+        },
+        {
+          "text": "By custom the congregation hears 100 or 101 blasts on each day of the new year feast. Only 30 of them are the strict duty.",
+          "ref": 8
+        }
+      ],
+      "hear": [
+        {
+          "work": "Shofar",
+          "by": "Alvin Curran",
+          "year": 1988,
+          "what": "A long project that treats the ram horn as a virtuoso solo instrument, alone and with natural and electronic sounds.",
+          "ref": 8
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "bugle",
+          "cornett"
+        ]
+      },
+      "scene": [
+        "church",
+        "solo"
+      ],
+      "look": "A single animal horn with no parts added. The common ram's horn is flattened and about half a meter long: a narrow, nearly straight neck with a tiny hole at the tip, and then a strong curve up to an oval mouth about 6 cm wide. Colors run from cream through honey to dark brown and black, with streaks along the length and a polished or half rough surface. The rim may be cut plain or in small waves. The Yemeni type is a kudu horn: much longer, dark and glossy, with a corkscrew twist of two or three open turns.",
+      "refs": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "cornett",
+      "name": "Cornett",
+      "also": {
+        "de": "Zink",
+        "fr": "cornet à bouquin",
+        "it": "cornetto"
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.21",
+      "from": 1500,
+      "about": true,
+      "to": 1800,
+      "back": 1955,
+      "what": "A curved wooden pipe with finger holes like a recorder and a cup mouthpiece like a trumpet. From about 1550 to 1650 it was a star solo instrument, prized because it sounded so much like a human voice.",
+      "how": "The lips buzz in a tiny cup, as on a trumpet, but the player opens finger holes to make the tube shorter, as on a recorder. The bore is a cone, which gives a soft and singing tone. The short tube holds the lips only loosely, so the player must aim each note by ear.",
+      "range": {
+        "low": "G3",
+        "high": "A5",
+        "note": "For the common treble size. A3 is the lowest fingered note and slack lips bring G3. Good players go higher.",
+        "ref": 11
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length",
+          "value": 582,
+          "unit": "mm",
+          "ref": 12
+        },
+        {
+          "name": "Length along the bore",
+          "value": 588,
+          "unit": "mm",
+          "ref": 12
+        },
+        {
+          "name": "Diameter of the wide end",
+          "value": 25,
+          "unit": "mm",
+          "ref": 12
+        },
+        {
+          "name": "Diameter of the mouthpiece",
+          "value": 15,
+          "unit": "mm",
+          "ref": 12
+        }
+      ],
+      "materials": [
+        "walnut or boxwood",
+        "black leather",
+        "ivory or horn",
+        "silver"
+      ],
+      "quirks": [
+        {
+          "text": "Many players hold it at the corner of the mouth and not in the middle, because the lips are thinner there.",
+          "ref": 11
+        },
+        {
+          "text": "It could be as loud as a trumpet and as soft as a recorder, wrote the scholar Anthony Baines, and no other instrument came closer to the human voice. Listeners compared it to a boy soprano.",
+          "ref": 11
+        },
+        {
+          "text": "It came back from the dead with the help of plastic. In 1968 the workshop of Christopher Monk found a way to make cheap cornetts from a mix of wood and resin, and thousands were made.",
+          "ref": 171
+        },
+        {
+          "text": "You cannot drill around a curve. So most makers cut the wood in two halves, carve half of the bore in each one, glue them together and wrap the pipe in black leather. A few drilled a straight piece and bent it with steam.",
+          "ref": 11
+        }
+      ],
+      "hear": [
+        {
+          "work": "Sonata pian e forte",
+          "by": "Giovanni Gabrieli",
+          "year": 1597,
+          "what": "One cornett sings on top of three trombones in the first of two groups.",
+          "ref": 14
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "serpent",
+          "sackbut",
+          "recorder"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "chamber"
+      ],
+      "look": "A slim curved pipe almost 60 cm long, bent sideways like a gentle comma. It grows from about 1.5 cm wide at the top to 3 or 4 cm at the open end, with no bell flare at all. The outside is cut to eight flat faces and wrapped in thin black leather. Six finger holes sit in a row on the front in two groups of three, and one thumb hole is on the back near the top. A small cup of ivory or horn, no bigger than an acorn, stands on a thin thread-wrapped shank in the narrow end. Some have a silver or brass ring at each end.",
+      "refs": [
+        5,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        171
+      ]
+    },
+    {
+      "id": "serpent",
+      "name": "Serpent",
+      "also": {
+        "de": "Serpent",
+        "fr": "serpent",
+        "it": "serpentone"
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.21",
+      "from": 1590,
+      "about": true,
+      "to": 1900,
+      "back": 1953,
+      "what": "A bass horn of wood and leather, bent like a snake so that the hands can reach the finger holes. It carried the low voice in French churches for 200 years, and later in military bands and the first romantic orchestras.",
+      "how": "The lips buzz in a cup the size of a trombone mouthpiece. Six finger holes sit where the fingers can reach, not where physics wants them, and the low ones are too small to shorten the air column well. So the player finds many notes mostly with the lips. The wide wooden cone gives a soft tone between bassoon and euphonium.",
+      "range": {
+        "low": "C2",
+        "high": "G4",
+        "note": "Slack lips reach down to A1 or even F1, and good players go up to C5.",
+        "ref": 13
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 815,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Length of the tube",
+          "value": 2302,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Width at the open end",
+          "value": 100,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Depth of a Paris serpent",
+          "value": 26,
+          "unit": "cm",
+          "ref": 19
+        }
+      ],
+      "materials": [
+        "walnut",
+        "leather",
+        "brass",
+        "ivory"
+      ],
+      "quirks": [
+        {
+          "text": "Handel is said to have heard it for the first time and remarked that this was not the serpent that seduced Eve.",
+          "ref": 20
+        },
+        {
+          "text": "The author of the Serpent Website warns that, played too loud, it can sound like large animals in distress.",
+          "ref": 21
+        },
+        {
+          "text": "It is a ghost in the movies: Bernard Herrmann used it in Journey to the Center of the Earth, and Jerry Goldsmith in Alien.",
+          "ref": 13
+        },
+        {
+          "text": "There is one twice as big, nicknamed the Anaconda. The first was built in Huddersfield around 1840, and nobody had written any music for it.",
+          "ref": 13
+        }
+      ],
+      "hear": [
+        {
+          "work": "Symphonie fantastique",
+          "by": "Hector Berlioz",
+          "year": 1830,
+          "what": "Early versions pair serpent and ophicleide. Period orchestras bring them back; others use two tubas.",
+          "ref": 23
+        },
+        {
+          "work": "Alien, film score",
+          "by": "Jerry Goldsmith",
+          "year": 1979,
+          "what": "Low, guttural notes for the monster, together with a didgeridoo and a conch shell.",
+          "ref": 178
+        },
+        {
+          "work": "Journey, game soundtrack",
+          "by": "Austin Wintory",
+          "year": 2012,
+          "what": "The serpent is one of five solo voices, played by Noah Gladstone.",
+          "ref": 13
+        }
+      ],
+      "links": {
+        "earlier": [
+          "cornett"
+        ],
+        "relatives": [
+          "ophicleide",
+          "tuba"
+        ]
+      },
+      "scene": [
+        "church",
+        "early",
+        "band",
+        "orchestra"
+      ],
+      "look": "A thick black snake about 80 cm tall that stands between the knees. The tube makes two S curves, one below the other, all in one flat plane, and grows from about 2.5 cm wide at the top to 10 cm at the open end, which points up or out to the side. The surface is dark leather over wood, a little uneven. There is no flared bell, only a brass ring on the rim. Two groups of three finger holes sit on two neighboring bends, some with ivory rings. From the thin top end a curved brass pipe, about a hand long, leads back to the player with an ivory cup on it. Late English models have brass stays between the bends and round flat keys.",
+      "refs": [
+        13,
+        18,
+        19,
+        20,
+        21,
+        23,
+        178
+      ]
+    },
+    {
+      "id": "ophicleide",
+      "name": "Ophicleide",
+      "also": {
+        "de": "Ophikleide",
+        "fr": "ophicléide",
+        "it": "oficleide"
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.21",
+      "from": 1817,
+      "about": false,
+      "to": 1920,
+      "back": 1965,
+      "what": "A tall brass bass horn with big padded keys. Its name is Greek for \"serpent with keys\", because it was made to replace the serpent. It was the low brass voice of Berlioz and Mendelssohn until the tuba pushed it out.",
+      "how": "The lips buzz in a cup, and keys open large holes in the wide metal cone. Almost all holes rest closed, so each key makes the tube shorter and the note higher. One hole near the bell rests open, and its key closes it to go a half step lower. The open hole does the work of the bell.",
+      "range": {
+        "low": "B1",
+        "high": "C5",
+        "note": "For the bass in C, a little over three octaves. The top depends on the player.",
+        "ref": 22
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 1070,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Length of the tube",
+          "value": 2600,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 207,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Diameter of the tube at the narrow end",
+          "value": 13.5,
+          "unit": "mm",
+          "ref": 18
+        }
+      ],
+      "materials": [
+        "brass",
+        "leather pads",
+        "ivory"
+      ],
+      "quirks": [
+        {
+          "text": "Put a clarinet mouthpiece on an ophicleide and you have, more or less, a saxophone.",
+          "ref": 15
+        },
+        {
+          "text": "British band contests around the end of its life gave euphoniums as prizes to the best ophicleide players. So the winner went home with its replacement.",
+          "ref": 23
+        },
+        {
+          "text": "It has a second home in Brazil, where choro bands used it well into the 20th century.",
+          "ref": 23
+        },
+        {
+          "text": "The conductor Edo de Waart met one in rehearsal and said: \"That sounds disgusting! What is it?\" Charles Dutoit heard one and said that this was the sound that Berlioz wanted.",
+          "ref": 20
+        }
+      ],
+      "hear": [
+        {
+          "work": "Overture to A Midsummer Night's Dream",
+          "by": "Felix Mendelssohn",
+          "year": 1826,
+          "what": "Printed for ophicleide, and often played on a tuba today.",
+          "ref": 23
+        },
+        {
+          "work": "Grande messe des morts",
+          "by": "Hector Berlioz",
+          "year": 1837,
+          "what": "Four ophicleides, one in each of the four brass groups.",
+          "ref": 23
+        },
+        {
+          "work": "Brass from the Past, concerto",
+          "by": "William Perry",
+          "year": 2012,
+          "what": "A modern solo concerto, first played by Nick Byrne.",
+          "ref": 23
+        }
+      ],
+      "links": {
+        "earlier": [
+          "serpent",
+          "bugle"
+        ],
+        "relatives": [
+          "tuba",
+          "euphonium",
+          "alto-saxophone"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "opera",
+        "band"
+      ],
+      "look": "A tall narrow brass instrument a little over 1 m high, built like a metal bassoon. Two straight tubes stand side by side and join in a tight U at the bottom. One is thin, the other is a wide cone that rises to a bell about 21 cm across, which points straight up with only a modest flare. At the top of the thin tube a pipe curls once in a small circle and brings a trombone-size cup to the lips. Nine to twelve round flat keys as wide as coins or jar lids cover holes along the wide tube, with long rods and levers that lead to both hands. Bright yellow brass, sometimes with ivory rollers.",
+      "refs": [
+        5,
+        15,
+        18,
+        20,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "natural-trumpet",
+      "name": "Natural trumpet",
+      "also": {
+        "de": "Naturtrompete",
+        "other": [
+          "baroque trumpet"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121.22",
+      "from": 1400,
+      "about": true,
+      "to": 1850,
+      "back": 1950,
+      "what": "A long folded trumpet with no valves, no keys and no slide. It gave signals on horseback, announced kings, and then became a glittering solo voice for Bach and Handel.",
+      "how": "The lips buzz in a cup, and the long tube answers only at the notes of its harmonic series. Low down these notes lie far apart, so you get fanfares. From the eighth one up they lie side by side, so a player with strong lips can play real melodies there. The seventh, eleventh and thirteenth are out of tune, and the lips must bend them.",
+      "range": {
+        "low": "A3",
+        "high": "D6",
+        "note": "For a trumpet in D: harmonics 3 to 16 of the tube, with gaps between the low notes. Bold parts go higher.",
+        "ref": 26
+      },
+      "written": {
+        "key": "D",
+        "shift": 2,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, silver trumpet by J. W. Haas, about 1700",
+          "value": 708,
+          "unit": "mm",
+          "ref": 27
+        },
+        {
+          "name": "Width across the folds",
+          "value": 127,
+          "unit": "mm",
+          "ref": 27
+        },
+        {
+          "name": "Diameter of the bell, brass trumpet by J. W. Haas",
+          "value": 113,
+          "unit": "mm",
+          "ref": 28
+        },
+        {
+          "name": "Overall length, trumpet by Simon Beale, 1667",
+          "value": 780,
+          "unit": "mm",
+          "ref": 29
+        },
+        {
+          "name": "Diameter of the bell, Simon Beale",
+          "value": 102,
+          "unit": "mm",
+          "ref": 29
+        }
+      ],
+      "materials": [
+        "brass",
+        "silver",
+        "wood",
+        "cord"
+      ],
+      "quirks": [
+        {
+          "text": "In Bach's second Brandenburg Concerto the trumpet sits out the whole slow movement. It is not a rest for the lips: the slow movement is in a minor key, and the instrument can only play in major ones.",
+          "ref": 30
+        },
+        {
+          "text": "Many \"authentic\" baroque trumpets have small finger holes that the old ones almost never had. They came in around 1950 to tame the wild notes. A few players, such as Jean-François Madeuf, do without them.",
+          "ref": 31
+        },
+        {
+          "text": "Michael Haydn, the brother of the famous one, wrote one of the highest trumpet notes ever put in a symphonic work: a G above high C, the 24th harmonic of the tube.",
+          "ref": 31
+        },
+        {
+          "text": "The best players could pull a note down with the lips alone, to one that the tube does not have. The Germans called it Heruntertreiben, driving it down.",
+          "ref": 31
+        }
+      ],
+      "hear": [
+        {
+          "work": "Brandenburg Concerto No. 2 in F major",
+          "by": "Johann Sebastian Bach",
+          "year": 1721,
+          "what": "A trumpet in high F chases a recorder, an oboe and a violin. Few parts in the whole repertoire are harder.",
+          "ref": 30
+        },
+        {
+          "work": "Symphony No. 9, finale",
+          "by": "Ludwig van Beethoven",
+          "year": 1824,
+          "what": "The trumpets double the Ode to Joy, one of the rare times that they got the tune after the baroque age.",
+          "ref": 31
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "trumpet",
+          "sackbut",
+          "bugle",
+          "natural-horn"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "orchestra",
+        "solo"
+      ],
+      "look": "A long narrow loop, about 70 to 78 cm from end to end and only 13 cm wide. The thin tube is folded twice into three parallel runs, called yards, joined by two round bends. It keeps one thickness for most of its length and opens at the end into a slim bell only 10 to 12 cm wide. A decorated ball sits on the bell pipe a little behind the flare, and an engraved band, the garland, edges the rim. The yards are not soldered to each other: a small wood block and a wrapping of colored cord hold them. Metal is yellow brass or silver, and court trumpets hang a banner and tassels from the loop. The mouthpiece is large, with a wide flat rim.",
+      "refs": [
+        5,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "trumpet",
+      "name": "Trumpet",
+      "also": {
+        "de": "Trompete",
+        "fr": "trompette",
+        "it": "tromba"
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.233",
+      "from": 1820,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The highest standard brass instrument of the orchestra and the big band. Its three valves turned an old signal horn into an instrument that can play every note.",
+      "how": "The lips buzz in a small cup and set the air in the tube swinging. Tighter lips jump to a higher note of the harmonic series. Each valve sends the air through an extra loop of tube, which makes the way longer and the note lower. Most of the tube is a cylinder, so the high overtones stay strong, and the bell throws them straight ahead.",
+      "range": {
+        "low": "E3",
+        "high": "Bb5",
+        "note": "For the trumpet in B-flat. Jazz lead players go much higher.",
+        "ref": 10
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -2,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length",
+          "value": 480,
+          "unit": "mm",
+          "ref": 29
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 123,
+          "unit": "mm",
+          "ref": 36
+        },
+        {
+          "name": "Bore at the valves",
+          "value": 11.65,
+          "unit": "mm",
+          "ref": 36
+        },
+        {
+          "name": "Length of the unrolled tube",
+          "value": 148,
+          "unit": "cm",
+          "ref": 10
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver",
+        "silver plate or lacquer"
+      ],
+      "quirks": [
+        {
+          "text": "Trumpet playing was once a contest at the ancient Olympic Games. From 396 BC the prize went to the loudest player, not to the most musical one.",
+          "ref": 37
+        },
+        {
+          "text": "Two trumpets from the tomb of Tutankhamun were blown live on BBC radio in 1939, after 3,000 silent years. The presenter later claimed that the silver one had shattered in rehearsal.",
+          "ref": 38
+        },
+        {
+          "text": "Three valves give eight combinations, but only seven different lengths of tube. One pair of valves makes the same length as the third valve alone.",
+          "ref": 10
+        },
+        {
+          "text": "The jazz player Ibrahim Maalouf has a fourth valve that lowers the note by only a quarter step. His father invented it to play Arabic scales.",
+          "ref": 10
+        }
+      ],
+      "hear": [
+        {
+          "work": "Symphony No. 5, first movement",
+          "by": "Gustav Mahler",
+          "year": 1902,
+          "what": "One trumpet, all alone, opens the whole symphony with a funeral fanfare.",
+          "ref": 33
+        },
+        {
+          "work": "Piano Concerto No. 1",
+          "by": "Dmitri Shostakovich",
+          "year": 1933,
+          "what": "The trumpet is a cheeky second soloist next to the piano.",
+          "ref": 33
+        },
+        {
+          "work": "Sinfonietta",
+          "by": "Leoš Janáček",
+          "year": 1926,
+          "what": "Nine trumpets blaze at the same time.",
+          "ref": 177
+        }
+      ],
+      "links": {
+        "earlier": [
+          "natural-trumpet",
+          "keyed-trumpet"
+        ],
+        "relatives": [
+          "cornet",
+          "flugelhorn",
+          "piccolo-trumpet",
+          "bass-trumpet"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "band",
+        "jazz",
+        "chamber",
+        "opera",
+        "studio",
+        "solo"
+      ],
+      "look": "A flat, long loop of shiny tube, about 48 cm from mouthpiece to bell and roughly as wide as a hand. From the left: a small silver cup on a thin straight lead pipe, a U-bend at the far end that slides out for tuning, then back to three upright valve cylinders side by side in the middle, each as thick as a thumb, with a pearl-topped button. After the valves the tube makes a second bend near the player and runs forward through a slow flare to a round bell about 12 cm wide. Small U-shaped slides stick out of the valves, the third one toward the bell with a finger ring. Color is gold lacquer or bright silver. Orchestras in Germany and Austria use a wider form that lies flat, with three rotary valves and thin levers.",
+      "refs": [
+        5,
+        10,
+        15,
+        29,
+        33,
+        36,
+        37,
+        38,
+        39,
+        177
+      ]
+    },
+    {
+      "id": "piccolo-trumpet",
+      "name": "Piccolo trumpet",
+      "also": {
+        "de": "Piccolotrompete",
+        "fr": "petite trompette",
+        "it": "tromba piccola"
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.233",
+      "from": 1905,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The smallest trumpet, half as long as the normal one and an octave higher. It was made to bring the sky-high trumpet parts of Bach back to life, and then it ended up on a Beatles record.",
+      "how": "It works like any trumpet: buzzing lips, a tube, and valves that make the tube longer. Because the tube is only half as long, the notes of its series lie an octave higher and are easier to hit in the high range. A fourth valve adds enough tube to win back a few low notes.",
+      "range": {
+        "low": "D4",
+        "high": "G6",
+        "note": "For the piccolo trumpet in B-flat with four valves.",
+        "ref": 40
+      },
+      "written": {
+        "key": "Bb",
+        "shift": 10,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the unrolled tube, short end",
+          "value": 65,
+          "unit": "cm",
+          "ref": 40
+        },
+        {
+          "name": "Length of the unrolled tube, long end",
+          "value": 72,
+          "unit": "cm",
+          "ref": 40
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 101,
+          "unit": "mm",
+          "ref": 41
+        },
+        {
+          "name": "Bore at the valves",
+          "value": 11.3,
+          "unit": "mm",
+          "ref": 41
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "silver plate"
+      ],
+      "quirks": [
+        {
+          "text": "Paul McCartney saw David Mason play Bach on television and asked George Martin what that tremendously high trumpet was. Soon Mason was in the studio and recorded the solo of Penny Lane.",
+          "ref": 42
+        },
+        {
+          "text": "It plays music of the 1700s, but Bach never saw one. The high B-flat model came in 1905, and players did not take it up widely before the 1960s.",
+          "ref": 40
+        },
+        {
+          "text": "A Czech maker built a tiny cornet just as high in 1862, more than 40 years earlier. It did not catch on.",
+          "ref": 42
+        },
+        {
+          "text": "It comes with two pipes for the mouthpiece. Swap the pipe, and the trumpet in B-flat becomes a trumpet in A.",
+          "ref": 42
+        }
+      ],
+      "hear": [
+        {
+          "work": "Penny Lane",
+          "by": "The Beatles",
+          "year": 1967,
+          "what": "The bright solo in the middle, played by David Mason.",
+          "ref": 43
+        },
+        {
+          "work": "Boléro",
+          "by": "Maurice Ravel",
+          "year": 1928,
+          "what": "One of the trumpets is a small one in D.",
+          "ref": 40
+        },
+        {
+          "work": "The Rite of Spring",
+          "by": "Igor Stravinsky",
+          "year": 1913,
+          "what": "A piccolo trumpet in D cuts through the giant orchestra.",
+          "ref": 40
+        }
+      ],
+      "links": {
+        "earlier": [
+          "natural-trumpet"
+        ],
+        "relatives": [
+          "trumpet",
+          "cornet"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "church",
+        "studio",
+        "solo"
+      ],
+      "look": "A trumpet that seems to have shrunk in the wash, except for the valves. Four upright valve cylinders of nearly normal size stand in a row and fill most of its length. Around them the thin tube makes one short tight loop, only about as long as a hand and a half. The bell flares quickly and is about 10 cm wide, almost as wide as on a big trumpet, so it looks too large for the body. A small shallow mouthpiece sits on a short straight pipe that pulls out for tuning. The fourth valve has its own longer loop. Silver plate or gold lacquer.",
+      "refs": [
+        5,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    },
+    {
+      "id": "bass-trumpet",
+      "name": "Bass trumpet",
+      "also": {
+        "de": "Basstrompete",
+        "fr": "trompette basse",
+        "it": "tromba bassa"
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.233",
+      "from": 1821,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A trumpet with a tube about as long as that of a trombone, an octave below the normal one. Wagner put it into his Ring to give the trumpets a dark, heroic low voice, and few composers have dared to use it since.",
+      "how": "It is a trumpet at twice the length: lips, a mostly cylindrical tube, and three or four valves that add loops. The long tube sets the notes an octave lower. The narrow bore keeps the sound harder and more metallic than that of a trombone.",
+      "range": {
+        "low": "E2",
+        "high": "C5",
+        "note": "For the bass trumpet in B-flat.",
+        "ref": 46
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -14,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the unrolled tube",
+          "value": 257,
+          "unit": "cm",
+          "ref": 46
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 200,
+          "unit": "mm",
+          "ref": 47
+        },
+        {
+          "name": "Bore",
+          "value": 11.4,
+          "unit": "mm",
+          "ref": 46
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver"
+      ],
+      "quirks": [
+        {
+          "text": "The trumpet player often does not get to play it. The mouthpiece is about as big as that of a trombone, so in many orchestras a trombonist takes the part.",
+          "ref": 46
+        },
+        {
+          "text": "Wagner first planned it even longer. Then he saw that its part would climb to the 19th harmonic of such a tube, which is close to impossible, and he had a shorter one built.",
+          "ref": 48
+        },
+        {
+          "text": "Some makers sell a bass trumpet and a valve trombone made of the same tubes, valves and bells. Only the way they are put together is different.",
+          "ref": 48
+        },
+        {
+          "text": "Willie Colón, the salsa star with the trombone, played a bass trumpet on several of his records for the Fania label.",
+          "ref": 48
+        }
+      ],
+      "hear": [
+        {
+          "work": "Der Ring des Nibelungen",
+          "by": "Richard Wagner",
+          "year": 1874,
+          "what": "It has solos in every register, and joins the trumpets, the trombones or the Wagner tubas.",
+          "ref": 46
+        },
+        {
+          "work": "The Rite of Spring",
+          "by": "Igor Stravinsky",
+          "year": 1913,
+          "what": "The fourth trumpet player changes to a bass trumpet in E-flat.",
+          "ref": 179
+        },
+        {
+          "work": "Gurrelieder",
+          "by": "Arnold Schoenberg",
+          "year": 1911,
+          "what": "Schoenberg adds it to the giant brass section of a late romantic orchestra.",
+          "ref": 180
+        }
+      ],
+      "links": {
+        "earlier": [
+          "trumpet"
+        ],
+        "relatives": [
+          "trombone",
+          "wagner-tuba",
+          "contrabass-trombone"
+        ]
+      },
+      "scene": [
+        "opera",
+        "orchestra",
+        "jazz",
+        "band"
+      ],
+      "look": "A trumpet blown up to about one and a half times the normal size, but held the same way, straight out in front. The common German model lies flat: a wide oval loop of tube, thicker than on a trumpet, with three or four round rotary valves side by side in the middle, worked by flat finger levers. One long bow runs beside the bell. The bell is about 20 cm wide, close to that of a trombone, with a gentle flare and often a nickel silver band at the rim. The mouthpiece is as large as a trombone mouthpiece, a wide silver cup. Gold colored brass with silver colored joints. Piston models look like a large normal trumpet.",
+      "refs": [
+        5,
+        46,
+        47,
+        48,
+        179,
+        180
+      ]
+    },
+    {
+      "id": "cornet",
+      "name": "Cornet",
+      "also": {
+        "de": "Kornett",
+        "fr": "cornet à pistons",
+        "it": "cornetta",
+        "other": [
+          "cornopean"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.232",
+      "from": 1828,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A short, tightly wound cousin of the trumpet with a softer voice. It leads the British brass band, and the first jazz stars of New Orleans played it before the trumpet took over.",
+      "how": "The lips buzz in a deep cup, and three valves add tube to lower the note. The pipe starts very narrow and widens little by little on its way to the bell. This cone and the deep cup soften the high overtones, so the sound is rounder than that of a trumpet of the same length, and fast runs come more easily.",
+      "range": {
+        "low": "E3",
+        "high": "Bb5",
+        "note": "For the cornet in B-flat.",
+        "ref": 49
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -2,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, cornet by Auguste Raoux, 1845 to 1850",
+          "value": 343,
+          "unit": "mm",
+          "ref": 50
+        },
+        {
+          "name": "Height, the same one",
+          "value": 324,
+          "unit": "mm",
+          "ref": 50
+        },
+        {
+          "name": "Diameter of the bell, modern",
+          "value": 125.5,
+          "unit": "mm",
+          "ref": 51
+        },
+        {
+          "name": "Bore at the valves",
+          "value": 11.9,
+          "unit": "mm",
+          "ref": 51
+        },
+        {
+          "name": "Length of the unrolled tube",
+          "value": 150,
+          "unit": "cm",
+          "ref": 49
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "silver plate",
+        "mother-of-pearl on the buttons"
+      ],
+      "quirks": [
+        {
+          "text": "The story goes that it is a mail horn with valves: around 1828 the Paris maker Halary wanted the German post horn to play every note. Others say that it grew out of a horn of the French light troops.",
+          "ref": 53
+        },
+        {
+          "text": "The echo cornet has two bells. A fourth valve sends the sound into a small muted one, so that the player can answer himself like an echo from far away.",
+          "ref": 54
+        },
+        {
+          "text": "Gustave Besson was only 18 when he got a patent for a better cornet in 1837. It beat every other model of its time.",
+          "ref": 53
+        },
+        {
+          "text": "Louis Armstrong began on the cornet. His change to the trumpet is often named as the moment when jazz left the cornet behind.",
+          "ref": 54
+        }
+      ],
+      "hear": [
+        {
+          "work": "Symphonie fantastique, second movement",
+          "by": "Hector Berlioz",
+          "year": 1830,
+          "what": "At the ball a solo cornet weaves its own tune around the waltz. Most recordings leave this part out, so look for one that has it.",
+          "ref": 181
+        },
+        {
+          "work": "Petrushka, first version",
+          "by": "Igor Stravinsky",
+          "year": 1911,
+          "what": "A famous cornet solo. When Stravinsky revised the ballet in 1946, he gave it to a trumpet.",
+          "ref": 54
+        }
+      ],
+      "links": {
+        "earlier": [
+          "post-horn"
+        ],
+        "relatives": [
+          "trumpet",
+          "flugelhorn",
+          "bugle"
+        ]
+      },
+      "scene": [
+        "band",
+        "jazz",
+        "orchestra",
+        "solo"
+      ],
+      "look": "A trumpet that has been pushed together: only about 34 cm long but deep from top to bottom, so it looks round and stubby. The silver cup sits on a short lead pipe. Three upright piston valves with pearl buttons stand in the middle. On the classic British model the tube behind the valves turns back in a tight double bend, the shepherd's crook, before it runs forward into a bell about 12.5 cm wide. The tube grows visibly thicker along the way. One small ring for a finger, two or three short U-shaped slides. Silver plate or gold lacquer. American models are longer and look more like a trumpet.",
+      "refs": [
+        5,
+        15,
+        16,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        181
+      ]
+    },
+    {
+      "id": "flugelhorn",
+      "name": "Flugelhorn",
+      "also": {
+        "de": "Flügelhorn",
+        "fr": "bugle",
+        "it": "flicorno soprano",
+        "other": [
+          "fluegelhorn"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.231",
+      "from": 1828,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A fat, soft cousin of the trumpet with the wide cone of a bugle. Bands gave it the dark soprano part, and jazz players turned it into the instrument for slow and tender solos.",
+      "how": "Lips, cup and three valves work as on a trumpet, and the fingering is the same. The difference is the tube. It starts to widen right after the valves and keeps growing to the bell. This long cone weakens the high overtones, so the tone comes out round and dark.",
+      "range": {
+        "low": "E3",
+        "high": "Bb5",
+        "note": "For the flugelhorn in B-flat. The highest notes are harder to center than on a trumpet.",
+        "ref": 39
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -2,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the unrolled tube, about",
+          "value": 137,
+          "unit": "cm",
+          "ref": 57
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 151.8,
+          "unit": "mm",
+          "ref": 58
+        },
+        {
+          "name": "Bore at the valves",
+          "value": 10.5,
+          "unit": "mm",
+          "ref": 58
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver"
+      ],
+      "quirks": [
+        {
+          "text": "Flügel is German for wing. In the early 1700s the horn belonged to the Flügelmeister, the man who led one wing of a duke's hunting party.",
+          "ref": 57
+        },
+        {
+          "text": "Chuck Mangione gave up the trumpet for it in the 1970s and had a hit with Feels So Good. Most other jazz players keep it only as a second horn.",
+          "ref": 57
+        },
+        {
+          "text": "The sad flugelhorn solo that melts the room in the film Brassed Off is really a guitar tune: the slow movement of the Concierto de Aranjuez.",
+          "ref": 57
+        },
+        {
+          "text": "Listen again to \"Uncle Albert/Admiral Halsey\" by Paul McCartney. The solos are a flugelhorn, played by Marvin Stamm.",
+          "ref": 57
+        }
+      ],
+      "hear": [
+        {
+          "work": "Feels So Good",
+          "by": "Chuck Mangione",
+          "year": 1977,
+          "what": "The title song is one long, smooth flugelhorn tune.",
+          "ref": 57
+        },
+        {
+          "work": "Miles Ahead",
+          "by": "Miles Davis with Gil Evans",
+          "year": 1957,
+          "what": "A whole album with the flugelhorn in front of a big band.",
+          "ref": 57
+        },
+        {
+          "work": "Symphony No. 9",
+          "by": "Ralph Vaughan Williams",
+          "year": 1958,
+          "what": "A rare flugelhorn part in a symphony.",
+          "ref": 57
+        }
+      ],
+      "links": {
+        "earlier": [
+          "bugle"
+        ],
+        "relatives": [
+          "cornet",
+          "trumpet",
+          "tenor-horn",
+          "euphonium"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "band",
+        "studio",
+        "orchestra"
+      ],
+      "look": "Like a trumpet that has put on weight toward the end. It is as long as a trumpet or a little shorter, but deeper from top to bottom. The mouthpiece pipe is short and runs almost straight into three upright piston valves. Everything after the valves is one wide, growing tube with a big round bend, which swells steadily to a bell about 15 cm across, wider than on a trumpet. The mouthpiece is a deep silver funnel, and its pipe slides in and out for tuning. Gold or copper colored brass. German and Austrian models lie flat and have rotary valves and a first bend shaped like a shepherd staff.",
+      "refs": [
+        5,
+        39,
+        44,
+        57,
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "bugle",
+      "name": "Bugle",
+      "also": {
+        "de": "Signalhorn",
+        "fr": "clairon",
+        "other": [
+          "duty bugle"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121.22",
+      "from": 1758,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A short horn of brass or copper with nothing to press. Its few notes have woken soldiers, sent them to eat and to fight, and said goodbye to the dead.",
+      "how": "There are no valves and no holes. The player changes notes only with the lips and the breath, and the tube answers with the notes of its harmonic series. Nearly all calls use just five of them. The wide cone makes the sound round and dark, not sharp like that of a trumpet.",
+      "range": {
+        "low": "Bb3",
+        "high": "F5",
+        "note": "For a bugle in B-flat. Only five notes: B-flat, F, B-flat, D and F.",
+        "ref": 37
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -2,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, copper duty trumpet or bugle, twice round",
+          "value": 380,
+          "unit": "mm",
+          "ref": 29
+        },
+        {
+          "name": "Diameter of the bell, the same one",
+          "value": 120,
+          "unit": "mm",
+          "ref": 29
+        },
+        {
+          "name": "Bore, modern B-flat bugle",
+          "value": 11.4,
+          "unit": "mm",
+          "ref": 62
+        }
+      ],
+      "materials": [
+        "copper",
+        "brass",
+        "braided cord"
+      ],
+      "quirks": [
+        {
+          "text": "At President Kennedy's funeral in 1963 the bugler Keith Clark cracked the sixth note of Taps before the whole world. People heard it as a sob. For weeks other buglers at Arlington missed the same note.",
+          "ref": 63
+        },
+        {
+          "text": "The name means young ox. It comes from the Latin word buculus, because the first ones were cut from the head of a bull.",
+          "ref": 64
+        },
+        {
+          "text": "Taps began as an order to put out the lights. A general of the American Civil War, Daniel Butterfield, reworked an old signal into the 24 notes that now close military funerals.",
+          "ref": 65
+        },
+        {
+          "text": "The first army bugles were half circles, called half moons, and hung from the shoulder on a strap. Around 1800 somebody bent the half moon into a loop, perhaps the London maker William Shaw.",
+          "ref": 66
+        }
+      ],
+      "hear": [
+        {
+          "work": "Taps",
+          "by": "Daniel Butterfield",
+          "year": 1862,
+          "what": "Just 24 notes, slow and alone. The best known bugle call in the United States.",
+          "ref": 185
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "natural-trumpet",
+          "post-horn",
+          "cornet",
+          "flugelhorn",
+          "ophicleide"
+        ]
+      },
+      "scene": [
+        "band",
+        "solo"
+      ],
+      "look": "A compact loop of copper or brass tube, a little under 40 cm long, with no valves, keys or slides. The tube goes round twice in a flattened oval, so that two or three runs lie on top of each other. It widens the whole way, from a finger-thin mouthpiece end to a plain bell about 12 cm across. British models are copper colored with a thin brass rim on the bell and brass joints; American ones are yellow brass. A braided cord with tassels, often green or in the colors of a regiment, wraps the middle, and a small chain can hold the silver cup mouthpiece.",
+      "refs": [
+        5,
+        29,
+        31,
+        37,
+        62,
+        63,
+        64,
+        65,
+        66,
+        167,
+        185
+      ]
+    },
+    {
+      "id": "keyed-trumpet",
+      "name": "Keyed trumpet",
+      "also": {
+        "de": "Klappentrompete"
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.21",
+      "from": 1787,
+      "about": true,
+      "to": 1845,
+      "back": 1990,
+      "what": "A trumpet with holes in the tube and padded keys, like a saxophone. It lived for only about 60 years, but it got two of the most famous trumpet concertos, by Haydn and Hummel.",
+      "how": "The lips buzz in a cup, as on any trumpet. When the player opens a key, air leaks out of a hole, so the tube acts shorter and the note rises. This fills the gaps between the natural notes. But a trumpet tube is a narrow cylinder, and a hole robs it of the bell, so the notes with open keys sound duller.",
+      "range": {
+        "low": "Bb3",
+        "high": "Db6",
+        "note": "For the instrument in E-flat of Haydn's concerto. D-flat 6 is the top note of the concerto. The low end follows from the third harmonic of the tube.",
+        "ref": 67
+      },
+      "written": {
+        "key": "Eb",
+        "shift": 3,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length without mouthpiece, in G, about 1840",
+          "value": 36,
+          "unit": "cm",
+          "ref": 68
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 13.1,
+          "unit": "cm",
+          "ref": 68
+        },
+        {
+          "name": "Bore",
+          "value": 1,
+          "unit": "cm",
+          "ref": 68
+        }
+      ],
+      "materials": [
+        "brass",
+        "copper",
+        "leather pads"
+      ],
+      "quirks": [
+        {
+          "text": "Leonardo da Vinci drew keys for trumpets around 1500. Nobody built them for almost 300 years.",
+          "ref": 67
+        },
+        {
+          "text": "One writer said that it sounded like a demented oboe.",
+          "ref": 67
+        },
+        {
+          "text": "As a rule, Austrian and German players worked the keys with the left hand, Italians with the right. A former cavalryman has an idea why: a rider held the trumpet in the right hand, so the left one was free when he was off the horse.",
+          "ref": 69
+        },
+        {
+          "text": "Haydn finished his concerto in 1796, but the audience had to wait until 1800. A scholar thinks that the new trumpet, or its player, was not ready for the music.",
+          "ref": 70
+        }
+      ],
+      "hear": [
+        {
+          "work": "Trumpet Concerto in E-flat major",
+          "by": "Joseph Haydn",
+          "year": 1796,
+          "what": "It opens with old-style fanfare notes, and then the trumpet does what the natural trumpet could not: it plays a smooth low melody.",
+          "ref": 67
+        },
+        {
+          "work": "Trumpet Concerto in E major",
+          "by": "Johann Nepomuk Hummel",
+          "year": 1803,
+          "what": "Written for the same player, Anton Weidinger.",
+          "ref": 67
+        }
+      ],
+      "links": {
+        "earlier": [
+          "natural-trumpet"
+        ],
+        "relatives": [
+          "trumpet",
+          "ophicleide",
+          "bugle"
+        ]
+      },
+      "scene": [
+        "early",
+        "orchestra",
+        "solo"
+      ],
+      "look": "A short, thick bundle of tube, about 36 cm long. The tube is long, so it goes round in three narrow loops that lie side by side like a pressed coil. One end takes a silver cup mouthpiece with a wide flat rim, the other opens to a bell about 13 cm across. Three to five round brass keys, like small pot lids with leather pads, sit on the tube along one side, each on a flat spring lever. The levers lead to one place near the middle, so that the fingers of one hand reach all of them. A green or red cord may bind the loops. Yellow brass or reddish copper. There are no valves.",
+      "refs": [
+        5,
+        67,
+        68,
+        69,
+        70,
+        71
+      ]
+    },
+    {
+      "id": "post-horn",
+      "name": "Post horn",
+      "also": {
+        "de": "Posthorn",
+        "fr": "cor de postillon",
+        "other": [
+          "tonga horn"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121.22",
+      "from": 1500,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The horn that told a town that the mail was here. It still blows in Mozart and Mahler, and its picture stands on mailboxes and stamps in many countries.",
+      "how": "A plain tube with a cup at one end. The player makes the lips buzz tighter or looser, and the tube jumps between the notes of its harmonic series. The first small coiled horns gave only one or two notes, often an octave apart. Later ones were longer, and their signals used four notes. The long straight horn of the English mail coach reaches the fifth harmonic.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Overall length, straight horn in E-flat",
+          "value": 943,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Diameter of the bell, straight horn in E-flat",
+          "value": 83,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Overall length, straight horn in C",
+          "value": 570,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Overall length, small coiled horn",
+          "value": 19.8,
+          "unit": "cm",
+          "ref": 72
+        },
+        {
+          "name": "Diameter of the bell, small coiled horn",
+          "value": 3.7,
+          "unit": "cm",
+          "ref": 72
+        }
+      ],
+      "materials": [
+        "brass",
+        "copper"
+      ],
+      "quirks": [
+        {
+          "text": "It has its own emoji. Unicode calls it POSTAL HORN, and it is the logo of the mail in dozens of countries.",
+          "ref": 73
+        },
+        {
+          "text": "The football club Leicester City has walked onto the field to the Post Horn Galop since 1935.",
+          "ref": 73
+        },
+        {
+          "text": "In Prussia it was no toy. Anyone who blew a post horn without the right to do so had to pay a fine of 12 thalers.",
+          "ref": 74
+        },
+        {
+          "text": "During the First World War people in Germany and Austria paid to hammer a nail into a big wooden post horn, until nails covered all of it. The money went to war charities.",
+          "ref": 73
+        }
+      ],
+      "hear": [
+        {
+          "work": "Serenade No. 9, \"Posthorn\"",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1779,
+          "what": "A post horn solo in the second trio of the sixth movement, a menuet.",
+          "ref": 73
+        },
+        {
+          "work": "Symphony No. 3",
+          "by": "Gustav Mahler",
+          "year": 1896,
+          "what": "A long, dreamy solo from behind the stage. Today a flugelhorn or trumpet often plays it.",
+          "ref": 186
+        },
+        {
+          "work": "Post Horn Galop",
+          "by": "Hermann Koenig",
+          "year": 1844,
+          "what": "A show piece at full gallop.",
+          "ref": 73
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "cornet",
+          "bugle",
+          "natural-horn"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "band",
+        "solo"
+      ],
+      "look": "There are two main shapes. The one in the logos is a small open ring of thin brass tube, wound round once or a few times into a circle no bigger than a hand, with a mouthpiece sticking out on one side and a little bell on the other, often with a colored cord and two tassels. The English coach version is a straight, very thin tube, 57 to 94 cm long, like a brass walking stick, made in two or three pieces that fit into each other, with a cup mouthpiece at one end and a bell of about 8 cm at the other. Bright yellow brass, sometimes with a copper colored tube and silver colored joints.",
+      "refs": [
+        5,
+        57,
+        72,
+        73,
+        74,
+        75,
+        76,
+        78,
+        186
+      ]
+    },
+    {
+      "id": "natural-horn",
+      "name": "Natural horn",
+      "also": {
+        "de": "Naturhorn",
+        "fr": "cor naturel",
+        "it": "corno naturale",
+        "other": [
+          "hand horn"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121.22",
+      "from": 1680,
+      "about": true,
+      "to": 1900,
+      "back": 1974,
+      "what": "The horn of Haydn, Mozart and Beethoven: a coil of tube, a wide bell, and no valves. The missing notes are made with the right hand inside the bell.",
+      "how": "The lips buzz in a deep funnel, and the long narrow tube gives a rich series of natural notes. A hand pushed into the bell shifts them by up to a half step and makes the sound veiled and nasal. To change the key, the player pulls out one coil of tube, the crook, and plugs in a longer or shorter one.",
+      "range": {
+        "low": "F2",
+        "high": "F5",
+        "note": "With the crook in F: harmonics 2 to 16. Other crooks shift the whole range.",
+        "ref": 77
+      },
+      "written": {
+        "key": "F",
+        "shift": -7,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, hand horn by Courtois",
+          "value": 620,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Overall width",
+          "value": 335,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 285,
+          "unit": "mm",
+          "ref": 78
+        }
+      ],
+      "materials": [
+        "brass",
+        "silver",
+        "lacquer paint inside the bell"
+      ],
+      "quirks": [
+        {
+          "text": "The story goes that its big trick was found by accident. Around 1750 Anton Hampel stuffed cotton into his horn to make it softer, as oboe players did, and was surprised that the note moved.",
+          "ref": 79
+        },
+        {
+          "text": "Horn players carried a box of spare tubes. In Don Giovanni Mozart asks them to change the pitch of the horn 36 times.",
+          "ref": 34
+        },
+        {
+          "text": "Brahms lived long into the age of valves, and still wrote his horn parts for the old instrument without them.",
+          "ref": 79
+        },
+        {
+          "text": "The inside of the bell was often painted like a picture. A horn by Courtois in Oxford is dark red in there, with flowers and lyres in gold, blue and red.",
+          "ref": 78
+        }
+      ],
+      "hear": [
+        {
+          "work": "Horn Sonata, Op. 17",
+          "by": "Ludwig van Beethoven",
+          "year": 1800,
+          "what": "Written for hand horn: listen for the notes that suddenly sound covered.",
+          "ref": 34
+        },
+        {
+          "work": "Horn Trio, Op. 40",
+          "by": "Johannes Brahms",
+          "year": 1865,
+          "what": "A late love letter to the horn without valves.",
+          "ref": 34
+        },
+        {
+          "work": "Horn Quintet, K. 407",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1782,
+          "what": "The horn sings and runs like a violin, all without valves.",
+          "ref": 34
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "french-horn",
+          "natural-trumpet",
+          "post-horn",
+          "alphorn"
+        ]
+      },
+      "scene": [
+        "early",
+        "orchestra",
+        "chamber",
+        "opera",
+        "solo"
+      ],
+      "look": "An open, airy version of the French horn. One or two large round coils of thin brass tube, about 33 cm across, with nothing in the middle but a U-shaped tuning slide. The tube runs smoothly into a very wide bell, about 28 cm across, that opens backward and down. With the bell the whole horn is about 62 cm long. At the top a separate coil, the crook, plugs in and carries the mouthpiece, a small silver funnel. Low keys use a crook with several rings, high keys a tiny one. The inside of the bell can be painted dark red or green with golden leaves. No valves, no levers.",
+      "refs": [
+        5,
+        34,
+        77,
+        78,
+        79,
+        80,
+        81,
+        169
+      ]
+    },
+    {
+      "id": "french-horn",
+      "name": "French horn",
+      "also": {
+        "de": "Horn",
+        "fr": "cor d'harmonie",
+        "it": "corno",
+        "other": [
+          "horn",
+          "double horn"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.232",
+      "from": 1818,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Nearly four meters of tube rolled up like a snail, with a hand hidden in its bell. It can growl like a hunt, sing like a cello, or melt into the woodwinds.",
+      "how": "The lips buzz in a small funnel at the end of a very long, narrow tube. The player mostly uses high harmonics, which lie close together, so a tiny slip of the lips gives the wrong note. A double horn has two horns in one: a thumb valve switches from the long F tube to the shorter B-flat tube, where the high notes are safer. The hand in the bell shades the sound and tunes it.",
+      "range": {
+        "low": "B1",
+        "high": "F5",
+        "ref": 34
+      },
+      "written": {
+        "key": "F",
+        "shift": -7,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, Hawkes horn",
+          "value": 640,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Overall width, the same one",
+          "value": 340,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Diameter of the bell, the same one",
+          "value": 270,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Diameter of the bell, Vienna horn",
+          "value": 305,
+          "unit": "mm",
+          "ref": 34
+        },
+        {
+          "name": "Bore, double horn",
+          "value": 12,
+          "unit": "mm",
+          "ref": 82
+        },
+        {
+          "name": "Length of the unrolled tube, F side",
+          "value": 370,
+          "unit": "cm",
+          "ref": 83
+        },
+        {
+          "name": "Length of the unrolled tube, B-flat side",
+          "value": 275,
+          "unit": "cm",
+          "ref": 83
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver"
+      ],
+      "quirks": [
+        {
+          "text": "The French horn in a modern orchestra is a German one. Since 1971 the International Horn Society has asked everybody to just say horn.",
+          "ref": 84
+        },
+        {
+          "text": "Mozart loved to tease his friend, the horn player Leitgeb. On one concerto he noted that he took pity on Leitgeb, ass, ox and fool. He wrote down another one in red, green, blue and black ink.",
+          "ref": 165
+        },
+        {
+          "text": "In 1951 the star Dennis Brain changed from his old French instrument to a safer German one, because he was \"paid to get the notes\". His father announced that his son had given up the horn.",
+          "ref": 84
+        },
+        {
+          "text": "The bell points backward, away from the listeners. For the wildest moments some scores tell the players to lift it into the air.",
+          "ref": 173
+        }
+      ],
+      "hear": [
+        {
+          "work": "Till Eulenspiegel",
+          "by": "Richard Strauss",
+          "year": 1895,
+          "what": "The horn tells the whole joke in one jumping solo at the start.",
+          "ref": 34
+        },
+        {
+          "work": "Adagio and Allegro, Op. 70",
+          "by": "Robert Schumann",
+          "year": 1849,
+          "what": "One of the first pieces that needs the valves: a song first, then a storm.",
+          "ref": 34
+        },
+        {
+          "work": "Serenade for Tenor, Horn and Strings",
+          "by": "Benjamin Britten",
+          "year": 1943,
+          "what": "The horn begins and ends the piece alone, on the natural notes only. Some of them sound wrong, and they should.",
+          "ref": 87
+        }
+      ],
+      "links": {
+        "earlier": [
+          "natural-horn"
+        ],
+        "relatives": [
+          "wagner-tuba",
+          "mellophone",
+          "tenor-horn"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "opera",
+        "band",
+        "studio",
+        "solo"
+      ],
+      "look": "A round coil about 34 cm across with a very wide bell, about 27 to 31 cm, that sticks out to one side and points back and down. With the bell the whole is about 64 cm long. The bell flares fast, like a big flower, from a neck as thin as a wrist. Inside the coil lies a dense nest of thin parallel tubes and many U-shaped slides, all soldered together. In the middle sit three rotary valves, short round cans, worked by three flat finger levers for the left hand, and a fourth one with a thumb lever. A thin lead pipe curves around the outside to a small silver funnel mouthpiece. Yellow or reddish gold brass, or silvery nickel silver, and the bell often screws off.",
+      "refs": [
+        5,
+        15,
+        34,
+        78,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        165,
+        166,
+        173
+      ]
+    },
+    {
+      "id": "wagner-tuba",
+      "name": "Wagner tuba",
+      "also": {
+        "de": "Wagnertuba",
+        "fr": "tuba wagnérien",
+        "it": "tuba wagneriana",
+        "other": [
+          "tenor tuba in B-flat",
+          "bass tuba in F",
+          "Bayreuth tuba"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.232",
+      "from": 1875,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "An oval brass instrument that Richard Wagner ordered for the castle of the gods in his Ring. It looks like a small tuba, but horn players play it, and under the skin it is a horn.",
+      "how": "The player uses the same funnel mouthpiece as on the horn, and four rotary valves with the left hand. The tube is wider than that of a horn but narrower than that of a tuba. It points up and there is no hand in the bell, so the sound is more open, dark and solemn than that of a horn.",
+      "range": {
+        "low": "B1",
+        "high": "F5",
+        "note": "About the range of the horn. The very highest notes are harder than on a horn, and pedal notes go lower.",
+        "ref": 84
+      },
+      "written": {
+        "key": "F",
+        "shift": -7,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the unrolled tube, tenor in B-flat",
+          "value": 290,
+          "unit": "cm",
+          "ref": 89
+        },
+        {
+          "name": "Length of the unrolled tube, bass in F",
+          "value": 380,
+          "unit": "cm",
+          "ref": 89
+        },
+        {
+          "name": "Diameter of the bell, tenor",
+          "value": 230,
+          "unit": "mm",
+          "ref": 90
+        },
+        {
+          "name": "Diameter of the bell, bass",
+          "value": 250,
+          "unit": "mm",
+          "ref": 91
+        },
+        {
+          "name": "Bore, tenor",
+          "value": 12.5,
+          "unit": "mm",
+          "ref": 90
+        },
+        {
+          "name": "Bore, bass",
+          "value": 13.5,
+          "unit": "mm",
+          "ref": 91
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver"
+      ],
+      "quirks": [
+        {
+          "text": "Wagner had the idea in 1853. The first set of instruments was built more than 20 years later, and when he heard it he was not happy.",
+          "ref": 92
+        },
+        {
+          "text": "The sound that Wagner had in his head was that of the lur, the ancient bronze horn of the north. Some had come out of the ground in 1797 and could still be blown.",
+          "ref": 93
+        },
+        {
+          "text": "Nobody knows where to put the players. They are horn players, but they belong with the tuba, so one of the two has to move. No seat is right.",
+          "ref": 94
+        },
+        {
+          "text": "Wagner himself changed the way he wrote for it from opera to opera and even inside one opera. Players had to work out again and again which note he meant.",
+          "ref": 95
+        }
+      ],
+      "hear": [
+        {
+          "work": "Der Ring des Nibelungen",
+          "by": "Richard Wagner",
+          "year": 1874,
+          "what": "Listen for Valhalla, the castle of the gods: four of them, soft and golden.",
+          "ref": 93
+        },
+        {
+          "work": "Symphony No. 7, slow movement",
+          "by": "Anton Bruckner",
+          "year": 1883,
+          "what": "The first symphony with Wagner tubas. Bruckner began this movement when he felt that Wagner would soon die.",
+          "ref": 96
+        },
+        {
+          "work": "Edel Rhapsody",
+          "by": "Stephen Caudel",
+          "year": 1993,
+          "what": "The first concert piece with a solo Wagner tuba in front of the orchestra.",
+          "ref": 97
+        }
+      ],
+      "links": {
+        "earlier": [
+          "french-horn"
+        ],
+        "relatives": [
+          "euphonium",
+          "baritone-horn",
+          "bass-trumpet",
+          "contrabass-trombone",
+          "lur"
+        ]
+      },
+      "scene": [
+        "opera",
+        "orchestra"
+      ],
+      "look": "A tall, slim egg of brass tube that stands upright in the lap. The tube runs in long oval loops, and the bell rises out of the top and leans slightly to one side. The bell is modest, 23 cm wide on the tenor and 25 cm on the bass, with a soft flare. In the middle sit four rotary valves with flat levers, placed for the left hand, which makes the instrument a mirror image of a German baritone. A thin lead pipe leaves the oval halfway up and ends in a small silver funnel mouthpiece, not a wide cup. The bass model is the same shape, only bigger. Yellow or reddish brass with silver colored valve parts.",
+      "refs": [
+        5,
+        84,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ]
+    },
+    {
+      "id": "mellophone",
+      "name": "Mellophone",
+      "also": {
+        "other": [
+          "marching mellophone",
+          "mellophonium",
+          "concert mellophone"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.232",
+      "from": 1957,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The marching stand-in for the French horn: a trumpet with a giant bell that points the sound straight ahead. Older ones were round like a horn. The type with the bell in front began with a model of 1957.",
+      "how": "The tube is only half as long as that of a horn in F. So its harmonics lie an octave higher and farther apart, and the player hits the right note more safely, even while walking. Three piston valves work with trumpet fingering. The tube is a cone and the cup is deep, which keeps the sound round, and the big bell throws it forward across the field.",
+      "range": {
+        "low": "B2",
+        "high": "F5",
+        "note": "Worked out, not quoted: harmonics 2 to 8 of the tube in F, with three valves below them.",
+        "ref": 100
+      },
+      "written": {
+        "key": "F",
+        "shift": -7,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length",
+          "value": 438,
+          "unit": "mm",
+          "ref": 101
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 268.5,
+          "unit": "mm",
+          "ref": 101
+        },
+        {
+          "name": "Bore",
+          "value": 11.73,
+          "unit": "mm",
+          "ref": 101
+        },
+        {
+          "name": "Weight",
+          "value": 1.6,
+          "unit": "kg",
+          "ref": 101
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "silver plate"
+      ],
+      "quirks": [
+        {
+          "text": "When the bandleader Stan Kenton brought four of its ancestors into his big band in 1960, several of his trumpet players quit rather than play them.",
+          "ref": 100
+        },
+        {
+          "text": "The first one with a bell to the front, the Conn 16E, had valve slides made for a key between F and E-flat. A player who owned one says that it plays best in E, a key that nobody wanted.",
+          "ref": 102
+        },
+        {
+          "text": "Two of the albums that Kenton made with his four players won a Grammy. One of them was his big band version of West Side Story.",
+          "ref": 100
+        },
+        {
+          "text": "A horn is played with the left hand on the valves, a mellophone with the right hand.",
+          "ref": 100
+        }
+      ],
+      "hear": [
+        {
+          "work": "Mellophonium Moods",
+          "by": "Stan Kenton Orchestra",
+          "year": 1962,
+          "what": "Four mellophoniums fill the space between the trumpets and the trombones.",
+          "ref": 103
+        }
+      ],
+      "links": {
+        "earlier": [
+          "french-horn",
+          "post-horn"
+        ],
+        "relatives": [
+          "flugelhorn",
+          "tenor-horn",
+          "trumpet"
+        ]
+      },
+      "scene": [
+        "band",
+        "jazz"
+      ],
+      "look": "Imagine a trumpet for a giant. It is only about 44 cm long, shorter than a trumpet, but everything after the valves is fat. The bell is huge, almost 27 cm across, as wide as the bell of a French horn, and it faces straight forward. In the middle stand three upright piston valves with buttons for the right hand. A thin lead pipe with a cup mouthpiece runs above them, and the wide tube makes one round bend behind the hand. Two or three short slides stick out, with rings for the fingers. Bright silver plate or yellow lacquer. The old concert model looks different: a round coil like a French horn, with three piston valves and the bell to the rear.",
+      "refs": [
+        5,
+        83,
+        100,
+        101,
+        102,
+        103
+      ]
+    },
+    {
+      "id": "alphorn",
+      "name": "Alphorn",
+      "also": {
+        "de": "Alphorn",
+        "fr": "cor des Alpes",
+        "it": "corno alpino",
+        "other": [
+          "alpenhorn",
+          "alpine horn"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121.12",
+      "from": 1527,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A wooden horn almost twice as long as its player is tall, with its bell resting on the grass. Herders in the Alps blew it to call cattle and to talk across valleys.",
+      "how": "It is made of wood, but it works like a brass instrument: buzzing lips drive a long widening tube. There are no holes and no valves, so only the notes of the harmonic series come out. One of them, the eleventh, falls between two notes of the piano. This crooked note, the alphorn fa, is what makes the tunes sound like the mountains.",
+      "range": {
+        "low": "F2",
+        "high": "F5",
+        "note": "For an alphorn in F: harmonics 2 to 16, with gaps between the low notes.",
+        "ref": 104
+      },
+      "written": {
+        "key": "F",
+        "shift": -7,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, in F",
+          "value": 3.7,
+          "unit": "m",
+          "ref": 105
+        },
+        {
+          "name": "Overall length, modern Swiss model in F-sharp",
+          "value": 3.4,
+          "unit": "m",
+          "ref": 106
+        },
+        {
+          "name": "Overall length, old horn in C",
+          "value": 2.24,
+          "unit": "m",
+          "ref": 107
+        },
+        {
+          "name": "Weight, about",
+          "value": 3.5,
+          "unit": "kg",
+          "ref": 105
+        },
+        {
+          "name": "Thickness of the wooden wall, from",
+          "value": 6,
+          "unit": "mm",
+          "ref": 104
+        }
+      ],
+      "materials": [
+        "spruce",
+        "rattan binding",
+        "wood for the mouthpiece",
+        "carbon fiber in travel models"
+      ],
+      "quirks": [
+        {
+          "text": "It was once the horn of beggars. Poor herders played it for coins in the towns, people laughed at it, and it almost vanished. English tourists helped to bring it back in the 1800s.",
+          "ref": 104
+        },
+        {
+          "text": "The longest one is 47 meters long. No one can play it. With some pieces left out it does work.",
+          "ref": 104
+        },
+        {
+          "text": "The curve at the end was once grown, not carved. A spruce on a steep slope grows crooked, and makers split such a trunk and hollowed it out. That takes more than 70 hours by hand.",
+          "ref": 104
+        },
+        {
+          "text": "The big horn tune in the finale of the First Symphony by Brahms began as an alphorn tune. He had heard it on holiday and sent it to Clara Schumann for her birthday in 1868.",
+          "ref": 105
+        }
+      ],
+      "hear": [
+        {
+          "work": "Concerto for Alphorn and Orchestra",
+          "by": "Daniel Schnyder",
+          "year": 2004,
+          "what": "The mountain horn in front of a full orchestra, halfway to jazz.",
+          "ref": 104
+        },
+        {
+          "work": "concerto grosso No. 1",
+          "by": "Georg Friedrich Haas",
+          "year": 2013,
+          "what": "Four alphorns and an orchestra explore the notes between the notes.",
+          "ref": 105
+        },
+        {
+          "work": "Sinfonia pastorella",
+          "by": "Leopold Mozart",
+          "year": 1755,
+          "what": "The solo part needs only four notes.",
+          "ref": 104
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "natural-horn",
+          "lur",
+          "post-horn"
+        ]
+      },
+      "scene": [
+        "folk",
+        "orchestra",
+        "solo"
+      ],
+      "look": "A straight, slim wooden pipe, about 3.4 m long, that lies on the ground at a low angle and turns up at the far end like the bowl of a tobacco pipe. It starts as thin as a finger at the player and grows slowly to an open bell that rests on a small wooden foot. The surface is pale spruce, wrapped tightly from end to end in strips of light brown rattan, so it looks ribbed. Two metal or wood sleeves show where the three parts fit together. A small turned wooden cup is the mouthpiece. The bell is often painted inside or outside with alpine flowers or a coat of arms. The player stands behind it, and the bell is far in front.",
+      "refs": [
+        5,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "id": "sackbut",
+      "name": "Sackbut",
+      "also": {
+        "de": "Posaune",
+        "fr": "sacqueboute",
+        "it": "trombone",
+        "other": [
+          "sacabuche",
+          "draucht trumpet",
+          "baroque trombone"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.22",
+      "from": 1450,
+      "about": true,
+      "to": 1750,
+      "back": 1976,
+      "what": "The trombone of the Renaissance, slim and soft enough to sing with a choir. With its slide it could play the notes that a trumpet of its time had to skip.",
+      "how": "The lips buzz in a cup, and the player pulls a U-shaped tube in and out. A longer tube gives a lower note, so the slide fills all the gaps between the natural notes. The narrow tube and the small bell keep the sound light, so it mixes with voices and cornetts and does not cover them.",
+      "range": {
+        "low": "F2",
+        "high": "A4",
+        "note": "The comfortable notes of a tenor sackbut.",
+        "ref": 176
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "tenor"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, copy of an old tenor",
+          "value": 1125,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Diameter of the bell, the same one",
+          "value": 106,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Bore",
+          "value": 10,
+          "unit": "mm",
+          "ref": 111
+        }
+      ],
+      "materials": [
+        "brass",
+        "sometimes silver fittings",
+        "wooden or metal handle on the bass"
+      ],
+      "quirks": [
+        {
+          "text": "Luther's Bible of 1534 uses a word for the horn that wakes the dead which later came to mean only trombone. So German readers wait for the last trombone.",
+          "ref": 111
+        },
+        {
+          "text": "English clerks had no idea how to write its name. They tried sagbut, shagbolt and shakbusshe.",
+          "ref": 111
+        },
+        {
+          "text": "A French scholar warned in 1636 that it should sound like a sweet human voice and not like a trumpet, or it would make people think of war.",
+          "ref": 111
+        },
+        {
+          "text": "It got into the King James Bible by mistake. The word there really meant a kind of harp.",
+          "ref": 111
+        }
+      ],
+      "hear": [
+        {
+          "work": "Sonata pian e forte",
+          "by": "Giovanni Gabrieli",
+          "year": 1597,
+          "what": "Two groups of players answer each other across the church, soft and loud.",
+          "ref": 187
+        },
+        {
+          "work": "L'Orfeo",
+          "by": "Claudio Monteverdi",
+          "year": 1607,
+          "what": "Four and once even five of them give the underworld its voice.",
+          "ref": 111
+        },
+        {
+          "work": "Fili mi, Absalon",
+          "by": "Heinrich Schütz",
+          "year": 1629,
+          "what": "Four sackbuts share the grief of a father with a bass singer.",
+          "ref": 111
+        }
+      ],
+      "links": {
+        "earlier": [
+          "natural-trumpet"
+        ],
+        "relatives": [
+          "trombone",
+          "alto-trombone",
+          "bass-trombone",
+          "cornett"
+        ]
+      },
+      "scene": [
+        "early",
+        "church",
+        "chamber",
+        "opera"
+      ],
+      "look": "A trombone on a diet. From the side it is a long, narrow S, a little over 1.1 m long with the slide pushed in. The tube is only about as thick as a finger and stays that way almost to the end. The bell is a small funnel about 10 cm wide, half as wide as on a modern trombone, with an engraved band along the rim. In front runs the slide, two thin parallel tubes joined by a U-bend at the far end. Flat metal strips, sometimes with a pattern, hold the parallel tubes together, not round bars. There is no tuning slide in the bell curve and no counterweight. The large ones have a hinged handle on the slide, because an arm is too short. Plain yellow brass.",
+      "refs": [
+        5,
+        14,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        168,
+        176,
+        187
+      ]
+    },
+    {
+      "id": "alto-trombone",
+      "name": "Alto trombone",
+      "also": {
+        "de": "Altposaune",
+        "fr": "trombone alto"
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.22",
+      "from": 1550,
+      "about": true,
+      "to": 1850,
+      "back": 1980,
+      "what": "The small, high trombone with the light voice. It doubled the altos in church, played concertos long before the big trombone did, and has come back into orchestras.",
+      "how": "It works like any trombone: buzzing lips and a slide. The tube is about a quarter shorter than that of the tenor trombone, so every note lies a fourth higher and the slide steps are smaller. High notes come on lower harmonics, which makes them easier to hit, and the narrow tube keeps them bright and light.",
+      "range": {
+        "low": "A2",
+        "high": "Bb5",
+        "note": "Worked out, not quoted: the range of the tenor trombone moved up by a fourth.",
+        "ref": 117
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "alto"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, German instrument of 1814",
+          "value": 790,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Diameter of the bell, the same one",
+          "value": 120,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Diameter of the bell, modern",
+          "value": 181.8,
+          "unit": "mm",
+          "ref": 118
+        },
+        {
+          "name": "Bore, modern, first leg of the slide",
+          "value": 11.95,
+          "unit": "mm",
+          "ref": 118
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver slide"
+      ],
+      "quirks": [
+        {
+          "text": "The first known trombone concerto, by Wagenseil, is not for the big one but for this one. The parts for it in serenades of the time are really small concertos too.",
+          "ref": 184
+        },
+        {
+          "text": "The Encyclopaedia Britannica of 1911 had no mercy: neither power nor richness of tone, it said, something between a trumpet and a horn.",
+          "ref": 119
+        },
+        {
+          "text": "There are even smaller ones. Louis Armstrong and Dizzy Gillespie both played a soprano trombone, which was sold as a slide cornet.",
+          "ref": 117
+        },
+        {
+          "text": "Some have a valve that is there for trills. It makes the tube just a little longer, so the hand can leave the slide alone.",
+          "ref": 117
+        }
+      ],
+      "hear": [
+        {
+          "work": "Serenade in D major",
+          "by": "Leopold Mozart",
+          "year": 1755,
+          "what": "Some movements are a trombone concerto in disguise.",
+          "ref": 183
+        },
+        {
+          "work": "Divertimento in D major",
+          "by": "Michael Haydn",
+          "year": 1764,
+          "what": "High, quick and elegant, not at all like a big brass solo.",
+          "ref": 117
+        },
+        {
+          "work": "Concerto for Alto Trombone and Strings in B-flat major",
+          "by": "Johann Georg Albrechtsberger",
+          "year": 1769,
+          "what": "One of the oldest trombone concertos.",
+          "ref": 117
+        }
+      ],
+      "links": {
+        "earlier": [
+          "sackbut"
+        ],
+        "relatives": [
+          "trombone",
+          "bass-trombone"
+        ]
+      },
+      "scene": [
+        "church",
+        "orchestra",
+        "early",
+        "solo"
+      ],
+      "look": "A normal trombone at three quarters of its size, about 80 cm long with the slide pushed in. The bell of a modern one is about 18 cm across, on an old one only 12 cm. The tubes look thin and the whole is light and narrow, with little room between the bell and the slide. Front half: a U-shaped slide of two parallel tubes with a cross bar for the right hand and a small silver cup mouthpiece. Back half: the bell pipe, which folds back over the left shoulder in one tight bend with a tuning slide. Some have a tiny extra loop with one valve inside the bell bend. Yellow or reddish brass with silver colored slide tubes.",
+      "refs": [
+        5,
+        110,
+        112,
+        117,
+        118,
+        119,
+        183,
+        184
+      ]
+    },
+    {
+      "id": "trombone",
+      "name": "Trombone",
+      "also": {
+        "de": "Posaune",
+        "fr": "trombone",
+        "it": "trombone",
+        "other": [
+          "tenor trombone"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.22",
+      "from": 1750,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The brass instrument with the long arm. Its slide can stop anywhere, so it can glide, growl and laugh, and it has gone from the Last Judgment to salsa and jazz.",
+      "how": "The lips buzz in a cup and set the air in the tube swinging. The slide has seven places. Each one farther out makes the tube longer and the note a half step lower, and tighter lips jump to a higher harmonic. Nothing fixes the places, so the player finds them by ear and can slide smoothly from note to note. The tube is mostly a cylinder, which keeps the tone hard and brilliant.",
+      "range": {
+        "low": "E2",
+        "high": "F5",
+        "note": "Pedal notes from E1 to B-flat 1 lie below a small gap.",
+        "ref": 112
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "tenor"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, slide pushed in",
+          "value": 1160,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 220,
+          "unit": "mm",
+          "ref": 120
+        },
+        {
+          "name": "Bore",
+          "value": 13.89,
+          "unit": "mm",
+          "ref": 120
+        },
+        {
+          "name": "Length of the unrolled tube, first position",
+          "value": 270,
+          "unit": "cm",
+          "ref": 175
+        },
+        {
+          "name": "Length of the unrolled tube, seventh position",
+          "value": 380,
+          "unit": "cm",
+          "ref": 175
+        },
+        {
+          "name": "Travel of the slide",
+          "value": 60,
+          "unit": "cm",
+          "ref": 112
+        },
+        {
+          "name": "Length of the slide tubes",
+          "value": 70,
+          "unit": "cm",
+          "ref": 121
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver slide"
+      ],
+      "quirks": [
+        {
+          "text": "While you play, nothing holds the slide. The outer tube is only pushed over the inner one, so if you let go, it falls to the floor. A small lock keeps it on during the breaks.",
+          "ref": 174
+        },
+        {
+          "text": "Around 1820 French army bands marched with trombones that ended in the painted head of a dragon. The metal tongue flapped at every step.",
+          "ref": 123
+        },
+        {
+          "text": "Riders in cavalry bands are said to have fallen off their horses while they played it. So somebody built a short one with valves for them.",
+          "ref": 124
+        },
+        {
+          "text": "The humorist Peter Schickele put the reed of a bassoon on a trombone and called the result a tromboon.",
+          "ref": 117
+        }
+      ],
+      "hear": [
+        {
+          "work": "Requiem, Tuba mirum",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "A single trombone calls the dead. It is still a test piece for orchestra jobs.",
+          "ref": 117
+        },
+        {
+          "work": "Grande symphonie funèbre et triomphale",
+          "by": "Hector Berlioz",
+          "year": 1840,
+          "what": "The whole second movement is a trombone solo, like a speech at a grave.",
+          "ref": 117
+        },
+        {
+          "work": "Sequenza V",
+          "by": "Luciano Berio",
+          "year": 1966,
+          "what": "One player with a trombone, a mute and his own voice.",
+          "ref": 117
+        }
+      ],
+      "links": {
+        "earlier": [
+          "sackbut"
+        ],
+        "relatives": [
+          "alto-trombone",
+          "bass-trombone",
+          "contrabass-trombone",
+          "bass-trumpet"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "jazz",
+        "band",
+        "chamber",
+        "church",
+        "studio",
+        "solo"
+      ],
+      "look": "A long, open S of bright tube, about 1.16 m from end to end with the slide pushed in, and very narrow for its length. The front part is the slide: two thin parallel tubes about 70 cm long, joined by a U-bend with a small rubber foot, with a cross bar that the right hand holds between two fingers. The tube then turns back beside the left ear, makes a wide bend behind the head with a tuning slide and a round counterweight, and comes forward again as the bell, about 21 cm across. A silver cup mouthpiece, larger than on a trumpet, sits at the back of the slide. Gold colored bell, silver colored inner slide. Many models have a big extra loop with one rotary valve inside the bell bend, worked by the left thumb.",
+      "refs": [
+        5,
+        15,
+        110,
+        111,
+        112,
+        116,
+        117,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        174,
+        175
+      ]
+    },
+    {
+      "id": "bass-trombone",
+      "name": "Bass trombone",
+      "also": {
+        "de": "Bassposaune",
+        "fr": "trombone basse",
+        "it": "trombone basso"
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.22",
+      "from": 1839,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A trombone as long as the normal one, but wider in every part and with two valves for the left thumb. It gives the trombone section its floor.",
+      "how": "The slide works as on the tenor trombone. The thumb valves add loops of tube, which bring the notes that the slide alone cannot reach. Both the bore and the bell are wider and the mouthpiece is bigger, so more air moves and the deep notes speak easily and sound broad.",
+      "range": {
+        "low": "Bb0",
+        "high": "F5",
+        "ref": 127
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "tenor"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, tenor trombone with the same length of tube",
+          "value": 1160,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Length of the unrolled tube, first position",
+          "value": 290,
+          "unit": "cm",
+          "ref": 127
+        },
+        {
+          "name": "Overall length, old bass in F, 1814",
+          "value": 1455,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Diameter of the bell, modern",
+          "value": 241,
+          "unit": "mm",
+          "ref": 128
+        },
+        {
+          "name": "Bore, modern",
+          "value": 14.3,
+          "unit": "mm",
+          "ref": 128
+        },
+        {
+          "name": "Diameter of the bell, old bass in F",
+          "value": 162,
+          "unit": "mm",
+          "ref": 110
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver slide"
+      ],
+      "quirks": [
+        {
+          "text": "The old one was so long that no arm could reach the last positions. The slide had a handle, like a tool on a stick, and a German one of 1814 still has its wooden grip.",
+          "ref": 110
+        },
+        {
+          "text": "British brass bands held on to an old model in G until the 1950s, long after the rest of the world had changed.",
+          "ref": 117
+        },
+        {
+          "text": "Look for the snakes. Many German trombones carry two little metal snakes that curl along the bell bend, a fashion of the 1800s.",
+          "ref": 126
+        },
+        {
+          "text": "With a valve open and the slide far out, the air travels through 5.6 meters of tube. That is the length of a tuba.",
+          "ref": 127
+        }
+      ],
+      "hear": [
+        {
+          "work": "New Orleans",
+          "by": "Eugène Bozza",
+          "year": 1962,
+          "what": "A show piece with piano: slides, blues and very deep notes.",
+          "ref": 127
+        }
+      ],
+      "links": {
+        "earlier": [
+          "sackbut",
+          "trombone"
+        ],
+        "relatives": [
+          "contrabass-trombone",
+          "cimbasso",
+          "tuba"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "jazz",
+        "band",
+        "studio",
+        "opera"
+      ],
+      "look": "A trombone with broad shoulders. The outline and the length are those of the tenor trombone, about 1.2 m with the slide pushed in, but the tubes are thicker and the bell is about 24 cm across, clearly wider. What gives it away sits inside the bend behind the head: two big coils of tube with two round rotary valves, stacked one behind the other and worked by two levers under the left thumb. They make the back half look full and heavy. The slide is wide and has a cross bar for the right hand, the mouthpiece is a large deep silver cup. Yellow or reddish gold brass with silver colored slide tubes and valve parts.",
+      "refs": [
+        5,
+        110,
+        117,
+        126,
+        127,
+        128
+      ]
+    },
+    {
+      "id": "contrabass-trombone",
+      "name": "Contrabass trombone",
+      "also": {
+        "de": "Kontrabassposaune",
+        "fr": "trombone contrebasse",
+        "it": "trombone contrabbasso"
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.22",
+      "from": 1830,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The deepest trombone. Wagner needed it for the spear of the god Wotan, then it stayed rare for a century, and now film and game studios cannot get enough of it.",
+      "how": "The deeper the note, the longer the tube, and at this length no arm could reach the far end of a simple slide. Old models fold the slide twice: four tubes move together, so a pull of one hand width counts double. Modern ones are built in F, a bit shorter, and have two valves that add the rest.",
+      "range": {
+        "low": "C1",
+        "high": "F4",
+        "note": "For the modern type in F. The comfortable part is E1 to D4.",
+        "ref": 129
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "tenor"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, old slide trombone in F with the same length of tube",
+          "value": 1455,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Length of the unrolled tube, in F, first position",
+          "value": 386,
+          "unit": "cm",
+          "ref": 130
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 254,
+          "unit": "mm",
+          "ref": 131
+        },
+        {
+          "name": "Bore",
+          "value": 14.9,
+          "unit": "mm",
+          "ref": 131
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver slide"
+      ],
+      "quirks": [
+        {
+          "text": "Players of a London giant from 1898 gave it a name of its own: King Kong.",
+          "ref": 129
+        },
+        {
+          "text": "It got into the movies through Planet of the Apes in 1968. Today a bass trombonist who wants studio work has to own one or know how to play one.",
+          "ref": 129
+        },
+        {
+          "text": "There was one in the time of Shakespeare. Only a few of these giant sackbuts are left. One of them, built in 1639, stands in a museum in Stockholm.",
+          "ref": 111
+        },
+        {
+          "text": "The old type with the double slide eats air, because its tube is so long and even. It weighs about twice as much as a normal trombone and needs more breath than a tuba of the same pitch.",
+          "ref": 129
+        }
+      ],
+      "hear": [
+        {
+          "work": "Der Ring des Nibelungen",
+          "by": "Richard Wagner",
+          "year": 1874,
+          "what": "In Das Rheingold the spear motif marches down to a very low E.",
+          "ref": 129
+        },
+        {
+          "work": "Elektra",
+          "by": "Richard Strauss",
+          "year": 1908,
+          "what": "The floor of a huge and brutal orchestra.",
+          "ref": 129
+        },
+        {
+          "work": "Planet of the Apes",
+          "by": "Jerry Goldsmith",
+          "year": 1968,
+          "what": "Its first film score, played by Phil Teele.",
+          "ref": 129
+        }
+      ],
+      "links": {
+        "earlier": [
+          "sackbut"
+        ],
+        "relatives": [
+          "bass-trombone",
+          "cimbasso",
+          "trombone",
+          "tuba",
+          "wagner-tuba"
+        ]
+      },
+      "scene": [
+        "opera",
+        "orchestra",
+        "studio"
+      ],
+      "look": "A bass trombone enlarged by a third. The modern type in F has a simple wide slide, a bell about 25 to 30 cm across, and two large coils with rotary valves inside the bend behind the head, so the back half looks like a small pipe organ of loops. The old type in low B-flat has a double slide: seen from the front there are four parallel tubes instead of two, in two layers, with one U-bend at the bottom of each pair and another on top, all moved by a single cross bar. That makes it short but thick and heavy. The mouthpiece is a deep silver cup close to that of a tuba. Yellow brass with silver colored slide tubes.",
+      "refs": [
+        5,
+        110,
+        111,
+        117,
+        119,
+        129,
+        130,
+        131,
+        170
+      ]
+    },
+    {
+      "id": "cimbasso",
+      "name": "Cimbasso",
+      "also": {
+        "it": "cimbasso",
+        "other": [
+          "trombone basso Verdi",
+          "contrabass valve trombone"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.233",
+      "from": 1881,
+      "about": true,
+      "to": 1910,
+      "back": 1985,
+      "what": "A bass trombone with valves that stands on the floor like a cello and shoots over the shoulder of the player. Verdi wanted it because he disliked the tuba, and loud film scores such as Inception made it popular again.",
+      "how": "The lips buzz in a cup as large as that of a tuba. The tube is as long as that of a bass tuba, but it is mostly a narrow cylinder, not a wide cone, so the sound is warm and compact, closer to a trombone than to a tuba. Four or five valves add loops of tube and play fast runs that no slide could follow.",
+      "range": {
+        "low": "F1",
+        "high": "F4",
+        "note": "For the modern type in F.",
+        "ref": 132
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height, with the pin on the floor",
+          "value": 120,
+          "unit": "cm",
+          "ref": 132
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 270,
+          "unit": "mm",
+          "ref": 133
+        },
+        {
+          "name": "Bore, narrow model",
+          "value": 14.9,
+          "unit": "mm",
+          "ref": 133
+        },
+        {
+          "name": "Bore, wide model",
+          "value": 18.5,
+          "unit": "mm",
+          "ref": 132
+        },
+        {
+          "name": "Length of the unrolled tube",
+          "value": 340,
+          "unit": "cm",
+          "ref": 132
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver",
+        "steel pin"
+      ],
+      "quirks": [
+        {
+          "text": "In 1872 Verdi complained about \"that devilish bombardone\", an early tuba, under his trombones. For his Otello a Milan maker had a trombone in the deep bass ready.",
+          "ref": 134
+        },
+        {
+          "text": "No one knows exactly what the first one looked like. Not one instrument, drawing or photograph by its maker Pelitti is left.",
+          "ref": 134
+        },
+        {
+          "text": "The strange name is probably an accident of writing. Scores shortened corno in basso, low horn, to c. in basso, and musicians made one word of it.",
+          "ref": 134
+        },
+        {
+          "text": "The band Korn used two of them in the orchestra for its acoustic MTV show, and the Los Angeles player Jim Self had a small one built that is called the Jimbasso.",
+          "ref": 134
+        }
+      ],
+      "hear": [
+        {
+          "work": "Otello",
+          "by": "Giuseppe Verdi",
+          "year": 1887,
+          "what": "It locks together with the trombones as their fourth and lowest voice.",
+          "ref": 132
+        },
+        {
+          "work": "Falstaff",
+          "by": "Giuseppe Verdi",
+          "year": 1893,
+          "what": "Quick, dry and funny bass notes.",
+          "ref": 132
+        },
+        {
+          "work": "Exquisite Corpse",
+          "by": "Anders Hillborg",
+          "year": 2005,
+          "what": "One of the few new concert pieces that ask for it.",
+          "ref": 134
+        }
+      ],
+      "links": {
+        "earlier": [
+          "ophicleide",
+          "serpent"
+        ],
+        "relatives": [
+          "contrabass-trombone",
+          "bass-trombone",
+          "tuba"
+        ]
+      },
+      "scene": [
+        "opera",
+        "studio",
+        "orchestra"
+      ],
+      "look": "Take a trombone, stand its body upright and bend the bell forward. The whole is about 1.2 m high and rests on the floor with a thin metal pin, between the knees of the seated player. The lower part is a tall narrow frame of parallel tubes with a dense pack of rotary valves in the middle, four or five, with flat levers for the right hand. From there the tube climbs straight up beside the head, turns over the left shoulder in a right angle, and ends in a trombone bell, about 27 cm wide, that points straight ahead and a little down. A short pipe brings a large cup mouthpiece to the lips. Yellow or reddish brass with silver colored valves and joints.",
+      "refs": [
+        5,
+        132,
+        133,
+        134,
+        135
+      ]
+    },
+    {
+      "id": "tenor-horn",
+      "name": "Tenor horn",
+      "also": {
+        "de": "Althorn",
+        "fr": "saxhorn alto",
+        "it": "flicorno contralto",
+        "other": [
+          "alto horn",
+          "peck horn",
+          "genis"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.232",
+      "from": 1843,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The gentle middle voice of the British brass band, and the oom-pah chords of a Mexican banda. It looks like a small tuba that a child could carry.",
+      "how": "The lips buzz in a deep cup, and three piston valves lengthen the tube. The tube is about two meters long and widens steadily, which gives a soft, round tone somewhere between a cornet and a French horn. Its harmonics are not as crowded as those of the French horn, so the right note is easier to hit.",
+      "range": {
+        "low": "A2",
+        "high": "Eb5",
+        "note": "Good players go higher.",
+        "ref": 136
+      },
+      "written": {
+        "key": "Eb",
+        "shift": -9,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 521,
+          "unit": "mm",
+          "ref": 137
+        },
+        {
+          "name": "Height, student model",
+          "value": 547,
+          "unit": "mm",
+          "ref": 138
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 210,
+          "unit": "mm",
+          "ref": 137
+        },
+        {
+          "name": "Bore at the valves",
+          "value": 11.9,
+          "unit": "mm",
+          "ref": 137
+        },
+        {
+          "name": "Length of the unrolled tube, about",
+          "value": 2,
+          "unit": "m",
+          "ref": 139
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "silver plate",
+        "lacquer"
+      ],
+      "quirks": [
+        {
+          "text": "Americans call it the peck horn, because in marches it only pecks at the offbeats. The musical The Music Man mentions it.",
+          "ref": 136
+        },
+        {
+          "text": "In the American Civil War many of these horns had the bell pointing backward over the shoulder. The band marched in front, and the soldiers behind it wanted to hear the music.",
+          "ref": 136
+        },
+        {
+          "text": "In Umberto Eco's novel Foucault's Pendulum a boy plays this horn in a band. He would rather have the trumpet, to impress a girl.",
+          "ref": 140
+        },
+        {
+          "text": "The same name means different things. A German Tenorhorn is a bigger instrument, and the German name of this one is Althorn.",
+          "ref": 141
+        }
+      ],
+      "hear": [
+        {
+          "work": "Sonata for Althorn and Piano",
+          "by": "Paul Hindemith",
+          "year": 1943,
+          "what": "Hindemith wanted to write a sonata for every instrument, and this one got its first solo piece.",
+          "ref": 136
+        },
+        {
+          "work": "September Fantasy",
+          "by": "Eric Ball",
+          "year": 1977,
+          "what": "Written when a player of the Black Dyke band set out to make the horn a solo instrument.",
+          "ref": 136
+        }
+      ],
+      "links": {
+        "earlier": [
+          "bugle"
+        ],
+        "relatives": [
+          "baritone-horn",
+          "flugelhorn",
+          "euphonium",
+          "french-horn",
+          "mellophone"
+        ]
+      },
+      "scene": [
+        "band",
+        "folk",
+        "jazz",
+        "solo"
+      ],
+      "look": "A toy tuba, only about 52 to 55 cm tall. An upright oval of brass tube with the bell pointing straight up, about 21 cm wide. In front, a little to the side, stand three piston valves in a row with round buttons on top, pressed from above by the right hand. The mouthpiece pipe comes out near the top at the side and curves toward the player, with a deep silver cup. The tube grows from pencil thin at the mouthpiece to arm thick below the bell and makes a full bend at the bottom. A few short U-shaped slides stick out of the valves. Bright silver plate is common in British bands, otherwise gold lacquer.",
+      "refs": [
+        5,
+        60,
+        61,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141
+      ]
+    },
+    {
+      "id": "baritone-horn",
+      "name": "Baritone horn",
+      "also": {
+        "de": "Tenorhorn",
+        "fr": "saxhorn baryton",
+        "it": "flicorno tenore",
+        "other": [
+          "baritone"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.232",
+      "from": 1843,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The slim sister of the euphonium. It has the same notes and the same fingering, but a narrower tube and a lighter, clearer voice in the middle of the brass band.",
+      "how": "Lips, a cup and three or four valves, as on most saxhorns. The tube is about as long as that of a trombone and widens from the mouthpiece to the bell, but more slowly than that of a euphonium. That puts the tone halfway between a trombone and a euphonium.",
+      "range": {
+        "low": "E2",
+        "high": "Bb4",
+        "note": "Without pedal notes. The top is open for good players.",
+        "ref": 141
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -14,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 592,
+          "unit": "mm",
+          "ref": 142
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 211,
+          "unit": "mm",
+          "ref": 142
+        },
+        {
+          "name": "Bore, first valves",
+          "value": 12.8,
+          "unit": "mm",
+          "ref": 142
+        },
+        {
+          "name": "Length of the unrolled tube",
+          "value": 262,
+          "unit": "cm",
+          "ref": 143
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "silver plate",
+        "lacquer"
+      ],
+      "quirks": [
+        {
+          "text": "Never order one by name alone. In Britain it is a baritone, in Germany a tenor horn, and what Germans call a baritone is close to a euphonium.",
+          "ref": 143
+        },
+        {
+          "text": "American schools used the word for a fat horn with a bent bell that is nearly a euphonium. German instrument makers who moved to the United States may have brought the mix-up along.",
+          "ref": 141
+        },
+        {
+          "text": "Respighi used it as a time machine. In Pines of Rome baritones play off stage, because they had to stand in for the war horns of a Roman legion.",
+          "ref": 141
+        }
+      ],
+      "hear": [
+        {
+          "work": "Concerto No. 3, Diran",
+          "by": "Alan Hovhaness",
+          "year": 1948,
+          "what": "A rare concerto for baritone horn and strings.",
+          "ref": 182
+        },
+        {
+          "work": "Rhapsody",
+          "by": "Philip Sparke",
+          "year": 1991,
+          "what": "A solo piece that the baritone did not have to borrow from the trombone.",
+          "ref": 141
+        },
+        {
+          "work": "Gospel John",
+          "by": "Maynard Ferguson",
+          "year": 1974,
+          "what": "The trumpet star changes to the baritone horn.",
+          "ref": 141
+        }
+      ],
+      "links": {
+        "earlier": [
+          "bugle"
+        ],
+        "relatives": [
+          "euphonium",
+          "tenor-horn",
+          "trombone",
+          "wagner-tuba"
+        ]
+      },
+      "scene": [
+        "band",
+        "jazz",
+        "orchestra"
+      ],
+      "look": "Between a tenor horn and a euphonium in size: about 59 cm tall, an upright oval of tube with the bell pointing up. The bell is only 21 cm wide, small for the height, so the instrument looks slim and long. Three piston valves with buttons stand upright in front and are pressed from above by the right hand. The mouthpiece pipe leaves the body near the top and bends to the player. The thin tube makes several parallel turns and becomes thick only in the last bend at the bottom. Silver plate or gold lacquer. The German type is an oval like an egg, with three or four rotary valves and flat levers at the side.",
+      "refs": [
+        5,
+        60,
+        61,
+        141,
+        142,
+        143,
+        144,
+        182
+      ]
+    },
+    {
+      "id": "euphonium",
+      "name": "Euphonium",
+      "also": {
+        "de": "Euphonium",
+        "fr": "euphonium",
+        "it": "eufonio",
+        "other": [
+          "tenor tuba",
+          "baritone",
+          "flicorno basso"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.231",
+      "from": 1843,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The cello of the brass band. This small tuba with the big warm voice gets the love songs, the show pieces with a thousand notes, and now and then a solo in the orchestra.",
+      "how": "The tube is as long as that of a trombone, but it is a wide cone that grows for most of its length. That makes the high overtones weak and the deep ones strong, so the sound is soft and full. Three valves lie under the right hand, and a fourth under the left opens the low notes. Good models send the air through extra little loops when the fourth valve is down, so that the low notes stay in tune.",
+      "range": {
+        "low": "B0",
+        "high": "D5",
+        "note": "The full range of modern solo pieces. The easy part is E2 to G4. British bands write it in treble clef, a major ninth above the sound.",
+        "ref": 145
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "tenor"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 664,
+          "unit": "mm",
+          "ref": 146
+        },
+        {
+          "name": "Diameter of the bell",
+          "value": 300,
+          "unit": "mm",
+          "ref": 146
+        },
+        {
+          "name": "Bore, first valves",
+          "value": 15,
+          "unit": "mm",
+          "ref": 146
+        },
+        {
+          "name": "Bore, fourth valve",
+          "value": 16.8,
+          "unit": "mm",
+          "ref": 146
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "silver plate",
+        "lacquer"
+      ],
+      "quirks": [
+        {
+          "text": "Its name comes from a Greek word that means sweet-voiced.",
+          "ref": 145
+        },
+        {
+          "text": "Some Americans of around 1900 played one with two bells. A valve sent the sound to a small second bell that was meant to sound like a trombone, even for a single note.",
+          "ref": 145
+        },
+        {
+          "text": "It could have been a Sommerophone. That is what Ferdinand Sommer called his invention, after himself, before it got its patent in 1844 as the Euphonion.",
+          "ref": 145
+        },
+        {
+          "text": "Composers hide it under a false name. Holst gave it solos in The Planets, but his score calls it a tenor tuba.",
+          "ref": 147
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Planets",
+          "by": "Gustav Holst",
+          "year": 1917,
+          "what": "Listen in Mars: it cuts in with short, threatening calls.",
+          "ref": 188
+        },
+        {
+          "work": "Concerto per flicorno basso",
+          "by": "Amilcare Ponchielli",
+          "year": 1872,
+          "what": "The oldest solo piece written for it that we still have.",
+          "ref": 145
+        },
+        {
+          "work": "Ein Heldenleben",
+          "by": "Richard Strauss",
+          "year": 1898,
+          "what": "The tenor tuba part is often played on it.",
+          "ref": 145
+        }
+      ],
+      "links": {
+        "earlier": [
+          "ophicleide",
+          "serpent"
+        ],
+        "relatives": [
+          "baritone-horn",
+          "tuba",
+          "tenor-horn",
+          "wagner-tuba"
+        ]
+      },
+      "scene": [
+        "band",
+        "orchestra",
+        "solo"
+      ],
+      "look": "A tuba for the lap, about 66 cm tall. A thick upright oval of tube, with the wide bell pointing up, about 30 cm across. Everything is rounder and fatter than on a baritone horn. Three piston valves with buttons stand upright in the upper middle for the right hand. The fourth valve sits lower on the right side, and the left hand reaches around the body to press it. Behind the valves lies a pack of short slides and the little extra loops. The mouthpiece pipe comes from the upper side to a large deep silver cup. The bottom bend is as thick as an arm. Bright silver plate in most bands, or gold lacquer.",
+      "refs": [
+        5,
+        141,
+        145,
+        146,
+        147,
+        148,
+        188
+      ]
+    },
+    {
+      "id": "tuba",
+      "name": "Tuba",
+      "also": {
+        "de": "Tuba",
+        "fr": "tuba",
+        "it": "tuba",
+        "other": [
+          "bass tuba",
+          "contrabass tuba",
+          "bombardon"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.231",
+      "from": 1835,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The deep voice at the bottom of the brass section, born in Berlin in 1835. It carries the whole orchestra on its back, and it can also sing, run and dance.",
+      "how": "Slow, wide lip buzzes drive a very long tube, more than five meters on the big model in B-flat. The tube is a wide cone from end to end, so the sound is round and deep and not sharp. Three to six valves add more tube. So much air needs time to start swinging, so the player begins every note a moment early.",
+      "range": {
+        "low": "D1",
+        "high": "G4",
+        "note": "For the bass tuba in F. The contrabass tuba in B-flat goes from A0 to B3.",
+        "ref": 149
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height, contrabass in B-flat",
+          "value": 1018,
+          "unit": "mm",
+          "ref": 150
+        },
+        {
+          "name": "Diameter of the bell, contrabass",
+          "value": 419,
+          "unit": "mm",
+          "ref": 150
+        },
+        {
+          "name": "Bore, contrabass",
+          "value": 20.6,
+          "unit": "mm",
+          "ref": 150
+        },
+        {
+          "name": "Height, bass in F",
+          "value": 874,
+          "unit": "mm",
+          "ref": 151
+        },
+        {
+          "name": "Diameter of the bell, bass in F",
+          "value": 446,
+          "unit": "mm",
+          "ref": 151
+        },
+        {
+          "name": "Length of the unrolled tube, contrabass",
+          "value": 540,
+          "unit": "cm",
+          "ref": 152
+        },
+        {
+          "name": "Length of the unrolled tube, bass in F, at least",
+          "value": 350,
+          "unit": "cm",
+          "ref": 149
+        }
+      ],
+      "materials": [
+        "yellow brass",
+        "gold brass",
+        "nickel silver",
+        "lacquer or silver plate"
+      ],
+      "quirks": [
+        {
+          "text": "Around 1911 the makers Bohland & Fuchs in Bohemia built a giant one that needs two players: one blows, and one works the valves.",
+          "ref": 172
+        },
+        {
+          "text": "In December crowds of tuba players meet for Tubachristmas. Harvey Phillips started it in 1974 for his teacher, who was born on Christmas Day, and it now takes place in over 100 cities.",
+          "ref": 154
+        },
+        {
+          "text": "Many American players say that the two best tubas of all time were made in Michigan in 1933. Makers on three continents have measured and copied them. Both belong to the Chicago Symphony Orchestra.",
+          "ref": 154
+        },
+        {
+          "text": "In 2019 the Harvard University Band brought a monster from the 1890s back to life. It is called La Prodigieuse and plays an octave below the normal big tuba.",
+          "ref": 154
+        }
+      ],
+      "hear": [
+        {
+          "work": "Tuba Concerto in F minor",
+          "by": "Ralph Vaughan Williams",
+          "year": 1954,
+          "what": "Proof that a tuba can sing a love song.",
+          "ref": 154
+        },
+        {
+          "work": "Pictures at an Exhibition, Bydło",
+          "by": "Modest Mussorgsky, scored by Maurice Ravel",
+          "year": 1922,
+          "what": "An ox cart rolls by, and the tuba pulls it with a high, tired tune.",
+          "ref": 189
+        },
+        {
+          "work": "Lenox Avenue Breakdown",
+          "by": "Arthur Blythe, with Bob Stewart",
+          "year": 1979,
+          "what": "A jazz guide counts this solo among the few by a tuba that really matter.",
+          "ref": 154
+        }
+      ],
+      "links": {
+        "earlier": [
+          "ophicleide",
+          "serpent"
+        ],
+        "relatives": [
+          "euphonium",
+          "sousaphone",
+          "cimbasso",
+          "contrabass-trombone"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "band",
+        "opera",
+        "chamber",
+        "jazz",
+        "solo"
+      ],
+      "look": "A big upright oval of shiny tube, 87 to 102 cm tall, that fills the lap and arms of a seated player. The bell on top is about 42 to 45 cm wide and opens to the ceiling, tilted a little to one side. From there the thickest tube, as wide as a thigh near the bell, runs down, makes a round bend at the bottom, and goes up and around again, each turn thinner than the last. In the middle, protected by the big bends, sits a nest of thin tubes and slides with three to six valves: either pistons on the front or side, or round rotary valves with flat levers. A thin pipe carries a very large silver cup mouthpiece at the height of the face. Gold lacquer or silver plate.",
+      "refs": [
+        5,
+        15,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        172,
+        189
+      ]
+    },
+    {
+      "id": "sousaphone",
+      "name": "Sousaphone",
+      "also": {
+        "de": "Sousaphon",
+        "fr": "soubassophone",
+        "other": [
+          "rain catcher"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.231",
+      "from": 1895,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A tuba that you wear. The tube wraps around the body like a snake, the weight sits on the left shoulder, and a bell as wide as a bicycle wheel shines over the marching band.",
+      "how": "It is a contrabass tuba in another shape: large cup, three piston valves, and more than five meters of wide conical tube. The circle around the body brings the weight close to the player, so that he can walk with it. The bell sits above the head and points forward, so the bass goes straight to the crowd.",
+      "range": {
+        "low": "F1",
+        "high": "C4",
+        "note": "The notes that are easy on a tuba of any size.",
+        "ref": 154
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height, the first Conn model of 1898",
+          "value": 152,
+          "unit": "cm",
+          "ref": 157
+        },
+        {
+          "name": "Width, the same one",
+          "value": 122,
+          "unit": "cm",
+          "ref": 157
+        },
+        {
+          "name": "Diameter of the bell, modern",
+          "value": 660,
+          "unit": "mm",
+          "ref": 160
+        },
+        {
+          "name": "Bore",
+          "value": 18.5,
+          "unit": "mm",
+          "ref": 164
+        },
+        {
+          "name": "Weight",
+          "value": 12.5,
+          "unit": "kg",
+          "ref": 164
+        }
+      ],
+      "materials": [
+        "brass",
+        "fiberglass",
+        "silver plate or lacquer"
+      ],
+      "quirks": [
+        {
+          "text": "The oldest one was lost for decades. In 1973 a young tuba player saw it at a flea market in Pennsylvania, hanging upside down from the roof on a piece of twine. He paid 50 dollars.",
+          "ref": 157
+        },
+        {
+          "text": "The first ones pointed at the sky, and people called them rain catchers. John Philip Sousa wanted the sound to spread over his band like the frosting on a cake.",
+          "ref": 157
+        },
+        {
+          "text": "At Ohio State University the marching band writes the word Ohio on the field. The honor of being the dot on the i goes to a sousaphone player.",
+          "ref": 159
+        },
+        {
+          "text": "The sousaphone player of The Roots, who plays on The Tonight Show, goes by the name of Tuba Gooding Jr.",
+          "ref": 160
+        }
+      ],
+      "hear": [
+        {
+          "work": "Script Ohio, to Le Régiment de Sambre et Meuse",
+          "by": "Robert Planquette, played by the Ohio State University Marching Band",
+          "year": 1936,
+          "what": "Watch as you listen: near the end the sousaphone struts out to dot the i.",
+          "ref": 159
+        }
+      ],
+      "links": {
+        "earlier": [
+          "tuba"
+        ],
+        "relatives": [
+          "euphonium",
+          "cimbasso"
+        ]
+      },
+      "scene": [
+        "band",
+        "jazz",
+        "folk"
+      ],
+      "look": "A giant ring of tube with a person inside. The thick conical tube makes one wide circle that rests on the left shoulder and runs down across the body to the right hip. Above the head it rises in a short neck, bends forward, and opens into an enormous flat bell, 66 cm across, that faces the audience like a satellite dish. In front of the belly sit three upright piston valves with a small tangle of slides. A thin bent pipe, the gooseneck, made of short pieces that turn, leads up to a large cup mouthpiece. The bell comes off for travel and often wears a cloth cover with a letter of the school name. Silver plate, gold lacquer, or a white fiberglass body with a brass valve block.",
+      "refs": [
+        5,
+        152,
+        154,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "The Brudevælte Lurs",
+      "publisher": "O.J.'s Trumpet Page",
+      "url": "https://ojtrumpet.no/lur/bronze/brudevaelte.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Bronze Lurs",
+      "publisher": "O.J.'s Trumpet Page",
+      "url": "https://ojtrumpet.no/lur/bronze/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Brudevaelte Lurs",
+      "publisher": "Per-Olof Johansson",
+      "url": "http://www.per-olof.dk/lur/lurs.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lur",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lur",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brudevælte Lurs",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brudevælte_Lurs",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "List of aerophones by Hornbostel-Sachs number",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_aerophones_by_Hornbostel%E2%80%93Sachs_number",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shofar, ram's horn, 89.4.2899",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503949",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shofar, Mumbai, 89.4.372",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/500994",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shofar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Shofar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Shofar",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Shofar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trumpet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cornett",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cornett",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bate Collection: Cornetts",
+      "publisher": "Bate Collection, University of Oxford",
+      "url": "https://www.bate.ox.ac.uk/sites/g/files/vzsiac3151/files/bate/documents/media/cornetts.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Serpent (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Serpent_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trombone History: 16th Century",
+      "publisher": "Kimball Trombone",
+      "url": "https://kimballtrombone.com/trombone-history-timeline/trombone-history-16th-century-2",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brass instrument (lip reed) acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/brassacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Cornet",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Cornet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cornetto in A, 89.4.1134",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/501710",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bate Collection: Serpents, Bass Horns and Ophicleides",
+      "publisher": "Bate Collection, University of Oxford",
+      "url": "https://www.bate.ox.ac.uk/sites/g/files/vzsiac3151/files/bate/documents/media/serpents_0.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Serpent, C. Baudouin, 2012.568",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/506816",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Serpent Anecdotes & Quotes",
+      "publisher": "The Serpent Website, Paul Schmidt",
+      "url": "https://www.serpentwebsite.com/quote.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "What is a Serpent?",
+      "publisher": "The Serpent Website, Paul Schmidt",
+      "url": "https://www.serpentwebsite.com/what.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Ophicleide",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ophicleide",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ophicleide",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ophicleide",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Ophicleide!",
+      "publisher": "Contrabass.com, Grant Green",
+      "url": "http://www.contrabass.com/pages/ophicleide.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass Ophicleide in C, 89.4",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/505058",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Trumpet",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Natural Trumpet, Johann Wilhelm Haas, 54.32.1",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503968",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Natural Trumpet, Johann Wilhelm Haas, 89.4.2375",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503971",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bate Collection: Trumpets",
+      "publisher": "Bate Collection, University of Oxford",
+      "url": "https://www.bate.ox.ac.uk/sites/g/files/vzsiac3151/files/bate/documents/media/trumpets.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brandenburg Concertos",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brandenburg_Concertos",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Natural trumpet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Natural_trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Natural Trumpet in D, Andreas Naeplaesnigg, 89.4.1097",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/501675",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trumpet in C",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/trumpet-c",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Horn in F",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/horn-f",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: Trumpet Trivia",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trumpet/trivia/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YTR-2330 Bb Trumpet: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/trumpets/bb-trumpets/ytr-2330/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "An Introductory History of the Bugle",
+      "publisher": "TapsBugler, Jari Villanueva",
+      "url": "https://www.tapsbugler.com/history-of-the-bugle/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tutankhamun's trumpets",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tutankhamun's_trumpets",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Instrument: Trumpet",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/trumpet/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piccolo trumpet",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/piccolo-trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YTR-9825 Bb/A Piccolo Trumpet: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/trumpets/bba-piccolo-trumpets/ytr-9825/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piccolo trumpet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piccolo_trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Penny Lane",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Penny_Lane",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: The trumpet family",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trumpet/structure/structure003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YTR-6810 Bb/A Piccolo Trumpet: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/trumpets/bba-piccolo-trumpets/ytr-6810/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass trumpet",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/bass-trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bb Bass Trumpet 10",
+      "publisher": "Miraphone",
+      "url": "https://www.miraphone.de/bb-bass-trumpet-10.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass trumpet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cornet à pistons",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Cornet_à_pistons",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cornet a Pistons in B-flat, Auguste Raoux",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503617",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YCR-8335 Cornet: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/cornets/ycr-8335/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bb Cornet CR90",
+      "publisher": "Wessex Tubas",
+      "url": "https://www.wessex-tubas.com/products/bb-cornet-cr90",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kornett (Instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Kornett_(Instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cornet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cornet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cornet à Pistons in B-flat, Courtois frères",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503546",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cornetta",
+      "publisher": "Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Cornetta",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flugelhorn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Flugelhorn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YFH-8310Z Flugelhorn: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/flugelhorns/yfh-8310z/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bb Flugel Horn FH50",
+      "publisher": "Wessex Tubas",
+      "url": "https://www.wessex-tubas.com/products/bb-flugel-horn-fh50",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saxhorn",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Saxhorn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flicorni",
+      "publisher": "Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Flicorni",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bb Bugle/Natural Trumpet BU1",
+      "publisher": "Wessex Tubas",
+      "url": "https://www.wessex-tubas.com/products/bb-bugle-natural-trumpet-bu1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A Bugle Call Remembered",
+      "publisher": "TapsBugler, Jari Villanueva",
+      "url": "https://www.tapsbugler.com/a-bugle-call-remembered-2/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Bugle",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Bugle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Butterfield's Lullaby",
+      "publisher": "TapsBugler, Jari Villanueva",
+      "url": "https://www.tapsbugler.com/butterfields-lullaby-2/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bugle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bugle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Keyed trumpet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Keyed_trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Keyed Trumpet in G, Leonardo Massarenti",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503809",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Keyed Trumpet: Background Research",
+      "publisher": "The Keyed Trumpet",
+      "url": "https://www.thekeyedtrumpet.co.uk/background.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Proksch: article on the keyed trumpet, HBSJ 2015",
+      "publisher": "Historic Brass Society Journal",
+      "url": "https://www.historicbrass.org/images/hbj/hbj-2015/HBSJ_2015_JL01_001_Proksch.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Klappentrompete",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Klappentrompete",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Posthorn",
+      "publisher": "Yale Collection of Musical Instruments",
+      "url": "https://music.yale.edu/browse-collection/posthorn-36031981",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Post horn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Post_horn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Posthorn",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Posthorn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cor postal",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Cor_postal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Post horn",
+      "publisher": "David Darling, Encyclopedia of Music",
+      "url": "https://www.daviddarling.info/encyclopedia_of_music/P/post_horn.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Horn",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Horn_(music)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bate Collection: Horns",
+      "publisher": "Bate Collection, University of Oxford",
+      "url": "https://www.bate.ox.ac.uk/sites/g/files/vzsiac3151/files/bate/documents/media/horns.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Natural horn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Natural_horn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Corno naturale",
+      "publisher": "Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Corno_naturale",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cor naturel",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Cor_naturel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YHR-567 French Horn: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/frenchhorns/yhr-567/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: The structure of the horn",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/mechanism/mechanism003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "French horn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/French_horn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: Mozart loved a good prank",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/trivia/trivia006.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: The visual effect of \"bells up\"",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/trivia/trivia005.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Serenade for Tenor, Horn and Strings",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Serenade_for_Tenor,_Horn_and_Strings",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Instrument: Horn",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/horn/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wagner tuba",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/wagner-tuba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wagner tuba in B-flat, Modell 108",
+      "publisher": "Gebr. Alexander, Mainz",
+      "url": "https://gebr-alexander.de/products/b-wagnertube-modell-108",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wagner tuba in F, Modell 111",
+      "publisher": "Gebr. Alexander, Mainz",
+      "url": "https://gebr-alexander.de/products/f-wagnertube-modell-111",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The First Wagner Tuba (Ottensteiner)",
+      "publisher": "The Wagner Tuba",
+      "url": "https://www.wagner-tuba.com/first-wagner-tuba/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wagner tuba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wagner_tuba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Seating Within the Orchestra for Wagner Tubas",
+      "publisher": "The Wagner Tuba",
+      "url": "https://www.wagner-tuba.com/wagner-tuba/seating-within-orchestra/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Notation for the Wagner Tuba",
+      "publisher": "The Wagner Tuba",
+      "url": "https://www.wagner-tuba.com/notation/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphony No. 7 (Bruckner)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._7_(Bruckner)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Composers, Works for the Wagner Tuba",
+      "publisher": "The Wagner Tuba",
+      "url": "https://www.wagner-tuba.com/composers-works/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuba wagnérien",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Tuba_wagnérien",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuba wagneriana",
+      "publisher": "Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Tuba_wagneriana",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mellophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mellophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YMP-204M Marching Mellophone: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/marching-brass/ymp-204m/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mellophonium",
+      "publisher": "Tiffany Johns",
+      "url": "http://tiffanyjohns.com/blog/mellophonium",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "My Mellophonium Mood",
+      "publisher": "Horn Matters, John Ericson",
+      "url": "https://www.hornmatters.com/2025/04/my-mellophonium-mood/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alphorn",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Alphorn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alphorn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alphorn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alphorn",
+      "publisher": "World Instruments",
+      "url": "https://worldinstruments.org/instruments/alphorn/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alpine Horn in C, 19th century",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/501722",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Alpenhorn",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Alpenhorn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: What does a very long horn sound like?",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/trivia/trivia004.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bate Collection: Trombones",
+      "publisher": "Bate Collection, University of Oxford",
+      "url": "https://www.bate.ox.ac.uk/sites/g/files/vzsiac3151/files/bate/documents/media/trombones_web_page_0.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sackbut",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sackbut",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tenor trombone",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/tenor-trombone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sacqueboute",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Sacqueboute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Sackbut",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Sackbut",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sackbut (Renaissance)",
+      "publisher": "Early Music Instrument Database, Case Western Reserve University",
+      "url": "https://caslabs.case.edu/medren/renaissance-instruments/sackbut-renaissance/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: The birth of the trombone",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/structure/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trombone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trombone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YSL-872/871 Alto Trombone: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/trombones/ysl-872-871/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Trombone",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Trombone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YSL-882 Trombone: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/trombones/ysl-882/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: How a trombone is made",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/manufacturing/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: The instrument that extends and retracts",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Buccin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Buccin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: The trombone was a bit of a problem for cavalries",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/trivia/trivia002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Instrument: Trombone",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/trombone/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "10 facts about the trombone",
+      "publisher": "Oxford University Press blog",
+      "url": "https://blog.oup.com/2016/08/trombone-10-fun-facts/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass trombone",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/bass-trombone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YBL-835 Bass Trombone: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/trombones/ybl-835-series/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabass trombone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Contrabass_trombone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabass trombone",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/contrabass-trombone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "F Contrabass Trombone PF588",
+      "publisher": "Wessex Tubas",
+      "url": "https://www.wessex-tubas.com/products/f-contrabass-trombone-pf588",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cimbasso",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/cimbasso",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cimbasso",
+      "publisher": "Thein Brass",
+      "url": "https://thein-brass.de/instrument/cimbasso/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cimbasso",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cimbasso",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: The cimbasso, popular in Italian opera",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/trivia/trivia003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tenor horn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tenor_horn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YAH-803S Alto Horn: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/altohorns/yah-803s/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YAH-203 Alto Horn: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/altohorns/yah-203/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Althorn",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Althorn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flicorno contralto",
+      "publisher": "Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Flicorno_contralto",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baritone horn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Baritone_horn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YBH-621 Baritone: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/baritones/ybh-621/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baritonhorn",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Baritonhorn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: Depending on the country, a baritone is not a baritone",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/trivia/trivia002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Euphonium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Euphonium",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YEP-642II Euphonium: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/euphoniums/yep-642ii/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Planets",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Planets",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Euphonium",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Euphonium",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass tuba in F",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/bass-tuba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YBB-641 Tuba: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/tubas/ybb-641/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YFB-822 Tuba: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/tubas/yfb-822/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabass tuba in B-flat",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/contrabass-tuba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Instrument: Tuba",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/tuba/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tuba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: A massive tuba from 100 years ago",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/trivia/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1911 Encyclopaedia Britannica: Tuba",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Tuba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marching Through the Early History of the Sousaphone, by Dave Detwiler",
+      "publisher": "IBEW, the internet bandsman",
+      "url": "http://www.ibew.org.uk/dvarch/DV05200.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YSH-411 Sousaphone: Specs",
+      "publisher": "Yamaha",
+      "url": "https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/marching-brass/ysh-411/specs.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Script Ohio",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Script_Ohio",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sousaphone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sousaphone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sousaphon",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Sousaphon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Soubassophone",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Soubassophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical Instrument Guide: The tuba family",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/structure/structure003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "BBb Sousaphone SP23",
+      "publisher": "Wessex Tubas",
+      "url": "https://www.wessex-tubas.com/products/bbb-sousaphone-sp23",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Horn Concerto No. 2 (Mozart)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Horn_Concerto_No._2_(Mozart)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Horn Concerto No. 4",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Horn_Concerto_No._4",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Taps (bugle call)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Taps_(bugle_call)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Les Sacqueboutiers",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Les_Sacqueboutiers",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hermann Baumann (musician)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hermann_Baumann_(musician)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Der Ring des Nibelungen",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Der_Ring_des_Nibelungen",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Christopher Monk",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Christopher_Monk",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Subcontrabass tuba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Subcontrabass_tuba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "What Does Bells Up Mean?",
+      "publisher": "James Boldin's Horn World",
+      "url": "https://jamesboldin.com/2011/08/10/what-does-bells-up-mean/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A Trombone Experience, a method book",
+      "publisher": "Bandworld",
+      "url": "https://www.bandworld.org/pdfs/tromboneabc_burdick.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "[Experiment] Let's make a straight trombone",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/mechanism/mechanism006.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Writing for cornett and sackbut",
+      "publisher": "NCEM Young Composers Award",
+      "url": "https://www.youngcomposersaward.co.uk/writing-for-cornett-and-sackbut",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sinfonietta (Janáček)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sinfonietta_(Jan%C3%A1%C4%8Dek)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alien, Jerry Goldsmith",
+      "publisher": "Movie Music UK",
+      "url": "https://moviemusicuk.us/2024/11/28/alien-jerry-goldsmith/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Rite of Spring",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Rite_of_Spring",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gurre-Lieder",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gurre-Lieder",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphonie fantastique",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphonie_fantastique",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alan Hovhaness List of Orchestral Works",
+      "publisher": "hovhaness.com",
+      "url": "https://hovhaness.com/hovhaness-orchestral-works.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Serenade (Mozart, Leopold)",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Serenade_(Mozart,_Leopold)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto trombone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alto_trombone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "24 Notes That Tap Deep Emotions (Jari A. Villanueva)",
+      "publisher": "west-point.org",
+      "url": "https://www.west-point.org/taps/Taps.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphony No. 3 (Mahler)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._3_(Mahler)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sonata pian' e forte",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sonata_pian%27_e_forte",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Star Wars & The Planets: program notes",
+      "publisher": "Jackson Symphony Orchestra",
+      "url": "https://www.jacksonsymphony.org/concerts-and-events/star-wars-the-planets/program-notes/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Modeste Mussorgsky: Pictures at an Exhibition",
+      "publisher": "Winston-Salem Symphony",
+      "url": "https://www.wssymphony.org/program-notes/modeste-mussorgsky-pictures-at-an-exhibition/",
+      "read": "2026-12-30"
+    }
+  ]
+}

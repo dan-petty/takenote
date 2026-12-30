@@ -1,0 +1,148 @@
+{
+  "id": "piston-valve",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Button": {
+      "why": "It is screwed on the stem and gives the finger a flat place to push. The piston is down only while the finger holds it there.",
+      "ref": 5,
+      "fact": {
+        "text": "Three buttons give eight combinations but only seven lengths of tube. Valves one and two together make about the same length as valve three alone.",
+        "ref": 8
+      }
+    },
+    "Top cap": {
+      "why": "It closes the casing at the top and keeps the piston inside. Unscrew it, and the whole piston comes out for oil and cleaning.",
+      "ref": 5
+    },
+    "Felts": {
+      "why": "When the finger pushes the piston down, the button would hit the cap. The soft pad takes the blow.",
+      "ref": 9,
+      "fact": {
+        "text": "The small pad inside the cap works on the way up. Without it the valve would make a loud clunk each time it comes back.",
+        "ref": 6
+      }
+    },
+    "Spring": {
+      "why": "The finger pushes the piston down, and the spring brings it up again. So the valve always rests at the top, where the straight port meets the tubes.",
+      "ref": 5
+    },
+    "Valve guide": {
+      "why": "The holes only meet the tubes if the piston does not turn. The guide clicks into a slot in the casing and keeps the piston in the right position.",
+      "ref": 5
+    },
+    "Piston": {
+      "why": "It slides past the ends of four tubes and decides which of them are joined. It must be round and smooth, or it sticks and leaks.",
+      "ref": 2,
+      "fact": {
+        "text": "The gap between a good piston and its casing is only about 0.013 to 0.025 mm. The piston does not really touch the wall: it floats on a film of oil.",
+        "ref": 2
+      }
+    },
+    "Straight port": {
+      "why": "At rest the air should not notice the valve. This port carries it straight through, and the loop stays shut off.",
+      "ref": 7
+    },
+    "Loop ports": {
+      "why": "One hole pair is not enough: the air must get into the loop and out again. When the piston is down, these two ports do both jobs at the same time.",
+      "ref": 1,
+      "fact": {
+        "text": "Three ports must share the inside of one thin piston. In the first valves of this kind, the way to the loop and back was much narrower than the rest of the tube.",
+        "ref": 3
+      }
+    },
+    "Casing": {
+      "why": "It is the wall in which the piston slides, and the four tubes end in it. If spit eats into the brass, the piston begins to catch.",
+      "ref": 2,
+      "fact": {
+        "text": "The most common reason for a stuck valve is dried spit. The minerals in it cement the piston to the wall when nobody cleans the instrument.",
+        "ref": 4
+      }
+    },
+    "Air tubes": {
+      "why": "On a trumpet three valves stand in a row, and short tubes join them. The air passes all three valves, also when nobody presses them.",
+      "ref": 7
+    },
+    "Loop": {
+      "why": "A longer tube sounds lower. This loop adds 17.9 cm to a tube of 148 cm, and the pitch falls by a whole step.",
+      "ref": 7,
+      "fact": {
+        "text": "Loops do not add up well. A loop that fits the open tube is a little too short when another valve is also down, so these notes come out too high.",
+        "ref": 0
+      }
+    },
+    "Valve slide": {
+      "why": "The bend pulls out to make the loop longer. On many trumpets the player moves such a slide during the music to correct a note that is too high.",
+      "ref": 0
+    },
+    "Bottom cap": {
+      "why": "It closes the casing at the bottom. Its hole lets out the air that the piston pushes down.",
+      "ref": 3,
+      "fact": {
+        "text": "In most valves air also passes through the inside of the piston. A repairer who printed closed pistons from plastic feared that this hole would whistle. So far it has not.",
+        "ref": 3
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Brass instrument (lip reed) acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/brassacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brass instrument valve",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brass_instrument_valve",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Valve Problems",
+      "publisher": "Robb Stewart Brass Instruments",
+      "url": "https://www.robbstewart.com/valve-problems",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3D Printing Valves",
+      "publisher": "Robb Stewart Brass Instruments",
+      "url": "https://www.robbstewart.com/3d-printing-valves",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Freeing Stuck Valves",
+      "publisher": "Robb Stewart Brass Instruments",
+      "url": "https://www.robbstewart.com/freeing-valves",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care & Feeding of the Trumpet",
+      "publisher": "Nick Rail Music",
+      "url": "https://www.nickrailmusic.com/t-trumpetcare.aspx",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Parts of the Trumpet",
+      "publisher": "The Tuning Note",
+      "url": "http://thetuningnote.com/lessonsTrumpet/Parts%20of%20the%20Trumpet.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Trumpet",
+      "publisher": "HyperPhysics, Georgia State University",
+      "url": "https://hyperphysics.gsu.edu/hbase/Music/trumpet.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trumpet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "What Are the Different Parts of the Trumpet? Instrument Anatomy",
+      "publisher": "Jazzfuel",
+      "url": "https://jazzfuel.com/parts-of-the-trumpet/",
+      "read": "2026-12-30"
+    }
+  ]
+}

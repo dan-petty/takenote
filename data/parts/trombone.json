@@ -1,0 +1,196 @@
+{
+  "id": "trombone",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Bell": {
+      "why": "The flare sends the high partials out into the room, so the sound is bright and loud. Together with the mouthpiece it also shifts the tones of the plain tube until they fit each other as one series.",
+      "ref": 0,
+      "fact": {
+        "text": "A bell can start as one flat sheet of brass that is hammered to its shape. The hammer blows change its sound, although one can hardly see a change in the metal.",
+        "ref": 1
+      }
+    },
+    "Tuning slide": {
+      "why": "It pulls out by hand and makes the whole tube a little longer. So the player can match the pitch of the others and still use the same seven positions.",
+      "ref": 2,
+      "fact": {
+        "text": "A French maker added it in the early 19th century. Many German trombones had none until well into the 20th.",
+        "ref": 2
+      }
+    },
+    "Counterweight": {
+      "why": "The slide and the bell reach far out in front, so the instrument tends to dip and gets tiring to hold. A weight at the back end pulls the other way.",
+      "ref": 3,
+      "fact": {
+        "text": "Makers have tried different places for it. A patent of 1952 says that a weight on the cross bar can balance the length and still tip the instrument to the side.",
+        "ref": 3
+      }
+    },
+    "Bell braces": {
+      "why": "They keep the thin tubes of the bell section in line. The left thumb goes around the front one, and the left hand carries the whole instrument, so that the right hand is free for the slide.",
+      "ref": 4,
+      "fact": {
+        "text": "The bell and the slide are joined at a right angle, so that a player who holds the instrument up sees a mirrored L.",
+        "ref": 4
+      }
+    },
+    "Neckpipe": {
+      "why": "It joins the slide to the tuning slide. The slide has the same width everywhere, and from here on the tube slowly grows wider on its way to the bell.",
+      "ref": 2
+    },
+    "Bell lock nut": {
+      "why": "A threaded ring pulls the bell onto the slide and holds it at a right angle. Without it the bell could turn while the slide moves.",
+      "ref": 4,
+      "fact": {
+        "text": "Until the early 20th century there was no screw. The two halves were only pushed together and held by friction.",
+        "ref": 2
+      }
+    },
+    "Mouthpiece": {
+      "why": "The lips are what swings, and the cup gives them room. A deep cup gives a full sound, a shallow one a bright sound.",
+      "ref": 5,
+      "fact": {
+        "text": "Nothing in a mouthpiece moves. A trombone has no reed, so the lips of the player do that job.",
+        "ref": 5
+      }
+    },
+    "Leadpipe": {
+      "why": "It starts narrow and opens slowly to the width of the slide. Its shape decides how easily the instrument answers and how it sounds.",
+      "ref": 6,
+      "fact": {
+        "text": "Nobody sees it, but it is there: 13 to 23 cm of extra tube inside the inner slide. Makers only began to add it in the 20th century.",
+        "ref": 6
+      }
+    },
+    "Inner slide": {
+      "why": "Its two tubes guide the outer slide, so they must be straight and parallel. On a tube of 70 cm, a bend of 0.2 mm is enough to ruin it.",
+      "ref": 7,
+      "fact": {
+        "text": "The wall of these tubes is only about 0.25 mm thick, and the gap to the outer slide is about 0.1 mm.",
+        "ref": 7
+      }
+    },
+    "Stockings": {
+      "why": "Only these last 10 cm rub on the outer slide. If the whole tube touched, the slide would be hard to move and quick tunes would be hard to play.",
+      "ref": 8,
+      "fact": {
+        "text": "They are only about 0.3 mm thicker than the rest of the tube, and shaped like a barrel, so that even less metal rubs.",
+        "ref": 8
+      }
+    },
+    "Slide lock": {
+      "why": "Apart from this small lock, nothing holds the outer slide. Players close it when they stop playing, so the slide cannot slip off and fall when they pick the instrument up.",
+      "ref": 13
+    },
+    "Outer slide": {
+      "why": "It makes the tube longer, and a longer tube sounds lower. It has two legs, so each centimeter of movement adds two centimeters of tube.",
+      "ref": 10,
+      "fact": {
+        "text": "With the slide closed, the tube is about 270 cm long. With the slide all the way out it is about 380 cm.",
+        "ref": 10
+      }
+    },
+    "Slide brace": {
+      "why": "It ties the two moving tubes together, and the right hand moves the slide by it. The slide has no stops at the seven positions: the arm and the ear must find them.",
+      "ref": 9,
+      "fact": {
+        "text": "The slide has no steps, so a trombone can play the pitches between the keys of a piano, even eighth tones.",
+        "ref": 9
+      }
+    },
+    "Water key": {
+      "why": "Warm breath leaves water on cold metal, and it collects in the lowest bend. If it stays there, the air bubbles through it and the sound crackles.",
+      "ref": 11,
+      "fact": {
+        "text": "The trombones of the 16th century had no such valve. A painting of a wedding feast from that time seems to show a player who empties his instrument.",
+        "ref": 12
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Brass instrument (lip reed) acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/brassacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How the Instrument is Made: How the bell is made",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/manufacturing/manufacturing002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trombone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trombone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "US2615361A: Trombone balancer",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US2615361",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to Hold a Trombone",
+      "publisher": "wikiHow",
+      "url": "https://www.wikihow.com/Hold-a-Trombone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Try out a mouthpiece!",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/mechanism/mechanism005.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Leadpipe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leadpipe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The slide must be straight, no exceptions!",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/manufacturing/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Stockings on the tubing!?",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/manufacturing/manufacturing003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The trombone: The instrument that extends and retracts",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "[Experiment] Let's make a straight trombone",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/mechanism/mechanism006.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Water key",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Water_key",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trombone History: 16th Century",
+      "publisher": "Kimball Trombone",
+      "url": "https://kimballtrombone.com/trombone-history-timeline/trombone-history-16th-century-2",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Different Parts Of A Trombone",
+      "publisher": "Hello Music Theory",
+      "url": "https://hellomusictheory.com/learn/parts-of-the-trombone/",
+      "read": "2026-12-30"
+    }
+  ]
+}

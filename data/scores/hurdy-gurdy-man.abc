@@ -1,0 +1,25 @@
+X:1
+T:Winterreise, D. 911: The Hurdy-Gurdy Man, bars 1-14
+C:Franz Schubert
+M:3/4
+L:1/8
+Q:"Etwas langsam" 1/4=80
+V:T name="Tenor" clef=bass
+V:R name="Fortepiano, right hand" clef=treble
+V:L name="Fortepiano, left hand" clef=bass
+K:Am
+V:T
+z6 | z6 | z6 | z4 z2 |
+z6 | z2 z4 | z6 | z6 |
+!mp!A,E, A,B, CA, | E,A, ^G,B, E,2 | z6 | z6 |
+A,E, A,B, CA, | E,A, ^G,B, E,2 |]
+V:R
+z6 | z6 | (A/!pp!c/B/d/ cA B^G) | (Ac/)z/ L[E^GB]4 |
+(Ac/)z/ L[E^GB]4 | (A/e/d/f/ eA Bc) | (L[D^G]B/)z/ [CE]4 | (L[D^G]B/)z/ [CE]4 |
+z6 | z6 | (A/c/B/d/ cA B^G) | (LAc/)z/ (L[E^GB]4 |
+[EA]2) z2 z2 | z6 |]
+V:L
+!pp!{^D,}[A,,E,]6 | {^D,}[A,,E,]6 | [A,,E,]6 | [A,,E,]6 |
+[A,,E,]6 | [A,,E,]6 | [A,,-E,-B,]2 [A,,E,A,]4 | [A,,-E,-B,]2 [A,,E,A,]4 |
+[A,,E,]6 | [A,,E,]6 | [A,,E,]6 | [A,,E,]6 |
+[A,,E,]6 | [A,,E,]6 |]

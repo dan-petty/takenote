@@ -1,0 +1,31 @@
+name: Suggest an instrument
+description: An instrument, ensemble, piece of music or sound that the site should show.
+title: "Suggestion: "
+labels: [enhancement]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: What should the site show?
+      description: Use the search on the site first. It can be there under another name.
+      placeholder: Glass harmonica
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it interesting?
+      description: For example, how it makes its sound, what it changed, or a surprising fact about it.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Do you know good sources?
+      description: Links to a museum, a maker, a book or a paper. For an instrument, drawings with dimensions help most. For a sound, we need a recording with a free license.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Do you want to help?
+      options:
+        - label: I would like to add it myself.

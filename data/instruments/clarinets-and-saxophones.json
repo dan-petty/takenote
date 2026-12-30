@@ -1,0 +1,2950 @@
+{
+  "group": "clarinets-and-saxophones",
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "chalumeau",
+      "name": "Chalumeau",
+      "also": {
+        "fr": "chalumeau",
+        "it": "salmoe",
+        "other": [
+          "salamuri"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": null,
+      "from": 1687,
+      "about": true,
+      "to": 1800,
+      "back": null,
+      "what": "A small single reed pipe of the Baroque that looks like a recorder with a clarinet mouthpiece. It is the parent of the clarinet, and the low notes of the clarinet still carry its name.",
+      "how": "The player blows, and a cane reed opens and closes against the mouthpiece. The tube is a cylinder that is shut at the reed end, so it sounds much lower than its short length suggests. Two keys sit right across from each other near the top. In that place they do not help the player jump to the higher register, so one pipe stays with its low, warm notes.",
+      "range": {
+        "low": "F3",
+        "high": "Bb4",
+        "note": "The tenor size in F. Soprano, alto and bass sizes lie above and below it.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, tenor by Denner",
+          "value": 500,
+          "unit": "mm",
+          "ref": 1
+        },
+        {
+          "name": "Overall length, soprano",
+          "value": 290,
+          "unit": "mm",
+          "ref": 1
+        },
+        {
+          "name": "Overall length, alto",
+          "value": 399,
+          "unit": "mm",
+          "ref": 1
+        },
+        {
+          "name": "Overall length, bass by Kress",
+          "value": 140,
+          "unit": "cm",
+          "ref": 1
+        }
+      ],
+      "materials": [
+        "boxwood",
+        "brass keys",
+        "cane reed",
+        "twine"
+      ],
+      "quirks": [
+        {
+          "text": "One chalumeau has only about twelve good notes. Makers solved this with a whole family of sizes, and composers wrote for two or three of them at once.",
+          "ref": 2
+        },
+        {
+          "text": "Old mouthpieces usually have the reed on top, so it buzzed against the upper lip. Clarinet players today hold it the other way up.",
+          "ref": 2
+        },
+        {
+          "text": "Emperor Joseph I of the Habsburg court wrote an opera aria that has a part for the chalumeau.",
+          "ref": 1
+        },
+        {
+          "text": "Few old ones survive, and one of them is missing. A tenor by the maker Liebau, 526 mm long, disappeared from the collection of a museum in Stockholm.",
+          "ref": 1
+        }
+      ],
+      "hear": [
+        {
+          "work": "Endimione",
+          "by": "Giovanni Battista Bononcini",
+          "year": 1706,
+          "what": "One of the first operas with a chalumeau. Listen for a soft, dark reed that is close to a speaking voice.",
+          "ref": 1
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "clarinet",
+          "recorder"
+        ]
+      },
+      "scene": [
+        "early",
+        "opera",
+        "chamber"
+      ],
+      "look": "It looks almost like a tenor recorder, 50 cm long and slim, in three joints with turned rings where they meet. The top joint does not have a whistle window. It ends in a broad, blunt beak mouthpiece with a cane reed tied on with many turns of twine. The body is a straight cylinder in honey yellow boxwood, with seven finger holes in a row on the front and one thumb hole at the back. Just above the finger holes sit two small flat brass keys, one on the front and one on the back, exactly opposite each other, in raised wooden rings. The foot joint is short and has a soft bulge like a recorder foot. There is no flared bell. No metal except the two keys.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "clarinet",
+      "name": "Clarinet",
+      "also": {
+        "de": "Klarinette",
+        "fr": "clarinette",
+        "it": "clarinetto",
+        "other": [
+          "B-flat clarinet"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.211.2",
+      "from": 1700,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The standard clarinet in B flat, with a twin in A. It has one of the widest ranges of all the woodwinds and is at home in orchestras, bands, jazz and folk music.",
+      "how": "A single cane reed beats against the mouthpiece and lets the air through in puffs. The tube is almost a plain cylinder, shut at the reed and open at the bell. Such a tube favors the odd harmonics, which gives the hollow low notes. It also sounds about an octave lower than an open tube of the same length. The register key makes it jump up a twelfth, not an octave, so the fingers must cover more notes than on a flute. That is why it has so many keys.",
+      "range": {
+        "low": "D3",
+        "high": "Bb6",
+        "note": "For the B flat clarinet. Orchestra parts seldom go above G6. The clarinet in A lies a half step lower.",
+        "ref": 6
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -2,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, B flat",
+          "value": 66,
+          "unit": "cm",
+          "ref": 6
+        },
+        {
+          "name": "Overall length, A",
+          "value": 71,
+          "unit": "cm",
+          "ref": 6
+        },
+        {
+          "name": "Bore, about",
+          "value": 14.6,
+          "unit": "mm",
+          "ref": 0
+        },
+        {
+          "name": "Reed width at the tip, at most",
+          "value": 12.5,
+          "unit": "mm",
+          "ref": 6
+        }
+      ],
+      "materials": [
+        "grenadilla",
+        "ebonite",
+        "nickel silver",
+        "cane reed",
+        "cork"
+      ],
+      "quirks": [
+        {
+          "text": "A clarinet is shorter than a soprano saxophone but plays much lower. Its cylinder acts like a tube that is twice as long. The cone of the saxophone does not.",
+          "ref": 7
+        },
+        {
+          "text": "Orchestra players bring two clarinets to the stage, one in B flat and one in A. When the music changes key, they quickly move the mouthpiece with its reed from one to the other.",
+          "ref": 8
+        },
+        {
+          "text": "When the player plays loud, the reed keeps the mouthpiece fully shut for up to half of the time.",
+          "ref": 0
+        },
+        {
+          "text": "There is a clarinet of clear acrylic. After some minutes of playing, the inside turns white with the mist of the player's breath.",
+          "ref": 9
+        }
+      ],
+      "hear": [
+        {
+          "work": "Rhapsody in Blue",
+          "by": "George Gershwin",
+          "year": 1924,
+          "what": "The first sound is one clarinet that slides up like a siren. The player shapes the slide with the throat and mouth, not only with the fingers.",
+          "ref": 10
+        },
+        {
+          "work": "Overture to Der Freischütz",
+          "by": "Carl Maria von Weber",
+          "year": 1821,
+          "what": "A long clarinet melody floats over trembling strings. Berlioz praised it as the lonely voice of the heroine.",
+          "ref": 13
+        },
+        {
+          "work": "Abîme des oiseaux, from Quartet for the End of Time",
+          "by": "Olivier Messiaen",
+          "year": 1941,
+          "what": "Clarinet alone. Notes grow from almost nothing to very loud.",
+          "ref": 114
+        }
+      ],
+      "links": {
+        "earlier": [
+          "chalumeau"
+        ],
+        "relatives": [
+          "e-flat-clarinet",
+          "basset-clarinet",
+          "basset-horn",
+          "bass-clarinet",
+          "soprano-saxophone"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "opera",
+        "band",
+        "folk",
+        "jazz",
+        "solo"
+      ],
+      "look": "A straight black tube, 66 cm long and about 3 cm thick, in five parts. From the top: a black beak mouthpiece with a cane reed held by a metal ring with two screws, a short barrel shaped like a small cask, the upper joint, the lower joint, and a bell that opens like a funnel. Thin silver rings mark each place where the parts meet. The French model has 17 silver keys and 6 open rings around finger holes. Long thin rods run along the tube on little posts, with round cups over the tone holes. A bunch of four small levers for the little fingers sits on each side of the middle. A curved metal thumb rest is at the back of the lower joint. The wood is grenadilla, nearly black with a silk shine.",
+      "refs": [
+        0,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        114
+      ]
+    },
+    {
+      "id": "e-flat-clarinet",
+      "name": "E-flat clarinet",
+      "also": {
+        "de": "kleine Klarinette",
+        "fr": "petite clarinette",
+        "it": "clarinetto piccolo",
+        "other": [
+          "quartino",
+          "terzino",
+          "piccolo clarinet"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.211.2",
+      "from": 1815,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The small, bright, sharp member of the clarinet family. One player can cut through a whole orchestra or band with it.",
+      "how": "It works like the big clarinet: a single reed on a cylinder that is shut at one end. The tube is only 49 cm long, so every fingering sounds a fourth higher than on the B flat clarinet. The mouthpiece, the reed and the space between the keys are all smaller. The high notes are strong and piercing.",
+      "range": {
+        "low": "G3",
+        "high": "Bb6",
+        "note": "Many books give this top note. Skilled players go higher.",
+        "ref": 14
+      },
+      "written": {
+        "key": "Eb",
+        "shift": 3,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length",
+          "value": 49,
+          "unit": "cm",
+          "ref": 6
+        },
+        {
+          "name": "Overall length, sister in D",
+          "value": 52,
+          "unit": "cm",
+          "ref": 14
+        },
+        {
+          "name": "Bore, model by Stephen Fox",
+          "value": 12.8,
+          "unit": "mm",
+          "ref": 15
+        },
+        {
+          "name": "Length of the shorter barrel, Selmer Muse",
+          "value": 43,
+          "unit": "mm",
+          "ref": 16
+        }
+      ],
+      "materials": [
+        "grenadilla",
+        "silver plated keys",
+        "ebonite",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "Berlioz used it to insult his own love theme. In his treatise he says that he chose the small clarinet to make the melody sound mean and cheap.",
+          "ref": 13
+        },
+        {
+          "text": "A concert band has many players on the B flat clarinet, but usually only one on the E flat. One small clarinet is loud and shrill enough.",
+          "ref": 14
+        },
+        {
+          "text": "Italian scores call it quartino, a little fourth, because it stands a fourth above the normal clarinet. Another old name was Elafà.",
+          "ref": 14
+        }
+      ],
+      "hear": [
+        {
+          "work": "Symphonie fantastique, last movement",
+          "by": "Hector Berlioz",
+          "year": 1830,
+          "what": "At the witches' party the tune of the beloved comes back as a cackling dance.",
+          "ref": 115
+        },
+        {
+          "work": "Boléro",
+          "by": "Maurice Ravel",
+          "year": 1928,
+          "what": "The E flat clarinet has the tune in the fourth round, after flute, clarinet and bassoon.",
+          "ref": 18
+        },
+        {
+          "work": "Till Eulenspiegels lustige Streiche",
+          "by": "Richard Strauss",
+          "year": 1895,
+          "what": "The prankster laughs and squeals in the small clarinet. The part is written for one in D, but in many countries players today use the E flat.",
+          "ref": 14
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clarinet"
+        ],
+        "relatives": [
+          "clarinet",
+          "piccolo"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "band",
+        "chamber"
+      ],
+      "look": "A clarinet in small, 49 cm long and about three quarters of the size of the normal one. The parts are the same: black beak mouthpiece with a metal ring around the reed, a very short barrel of 43 mm, one or two joints, and a funnel bell. Because the tube is short, the silver keys crowd close together and hardly any black wood shows between them. Body of grenadilla, nearly black. Keys, rings and posts in bright silver plate. Show it next to a normal clarinet: the player holds it higher and the hands almost touch.",
+      "refs": [
+        6,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        115
+      ]
+    },
+    {
+      "id": "basset-clarinet",
+      "name": "Basset clarinet",
+      "also": {
+        "de": "Bassettklarinette"
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.211.2",
+      "from": 1770,
+      "about": true,
+      "to": 1800,
+      "back": 1950,
+      "what": "A clarinet in A with a longer tube and four extra low notes. Mozart wrote his Clarinet Concerto and Clarinet Quintet for it.",
+      "how": "It is a normal clarinet with a longer lower end. Extra keys, mostly for the right thumb, close the added holes, so the scale goes on down to a written low C. The reed and the cylinder work as on every clarinet. On copies of the one that Mozart's friend Stadler played, the player can even get one more note by covering an open hole near the bell with the leg.",
+      "range": {
+        "low": "A2",
+        "high": "A6",
+        "note": "For the clarinet in A. Some models go down one more half step. The top is that of the normal A clarinet.",
+        "ref": 22
+      },
+      "written": {
+        "key": "A",
+        "shift": -3,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, about (A clarinet of 71 cm plus 18 cm)",
+          "value": 89,
+          "unit": "cm",
+          "ref": 0
+        },
+        {
+          "name": "Extra length compared with an A clarinet, about",
+          "value": 18,
+          "unit": "cm",
+          "ref": 0
+        },
+        {
+          "name": "Length of the normal A clarinet",
+          "value": 71,
+          "unit": "cm",
+          "ref": 6
+        }
+      ],
+      "materials": [
+        "boxwood",
+        "grenadilla",
+        "brass keys",
+        "silver plated keys",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "Nobody knew what the clarinet of Mozart's friend Anton Stadler looked like. Then in 1992 concert programs from 1794 turned up in a library in Riga, with a picture of it.",
+          "ref": 22
+        },
+        {
+          "text": "To reach the lowest note of all, a player of the old model closes a hole with the knee or the thigh.",
+          "ref": 22
+        },
+        {
+          "text": "Mozart's own version of the Clarinet Concerto for this instrument is lost. What came down to us is a version that somebody changed to fit the normal clarinet, so players today have to guess the low notes.",
+          "ref": 23
+        }
+      ],
+      "hear": [
+        {
+          "work": "Clarinet Concerto in A major, K. 622",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "Pick a recording with a basset clarinet. In the slow movement a run then goes all the way down and does not jump up an octave.",
+          "ref": 116
+        },
+        {
+          "work": "Parto, parto, from La clemenza di Tito",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "A duel between a singer and a basset clarinet in B flat, about eight minutes long.",
+          "ref": 22
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clarinet",
+          "basset-horn"
+        ],
+        "relatives": [
+          "clarinet",
+          "basset-horn"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "opera",
+        "early",
+        "solo"
+      ],
+      "look": "Today's model looks like a normal black clarinet with silver keys, but clearly longer: about 89 cm in place of 71 cm. The added part is the lower joint, with extra keys at the back for the right thumb. The bell is a plain funnel and points straight down. The old model of 1794 looks very different and is better for a museum room. It is of yellow boxwood with brass keys. The tube goes straight down, then a short joint bends off at an angle, and the end is a round, bulb shaped bell with a narrow mouth that points back to the player.",
+      "refs": [
+        0,
+        6,
+        11,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        116
+      ]
+    },
+    {
+      "id": "basset-horn",
+      "name": "Basset horn",
+      "also": {
+        "de": "Bassetthorn",
+        "fr": "cor de basset",
+        "it": "corno di bassetto"
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.211.2",
+      "from": 1765,
+      "about": true,
+      "to": 1850,
+      "back": 1909,
+      "what": "A long, dark clarinet in F with extra low notes. It is not a horn at all. Mozart loved its soft and serious sound and put two of them in his Requiem.",
+      "how": "A single reed drives the air in a narrow cylinder, as in a clarinet. The tube is much longer, so it sounds a fifth lower than written. The bore is only a little wider than that of a clarinet, and this mix of long and thin gives a veiled, quiet tone. Extra keys for the thumb, or on French models for the little finger, take the scale down to a written low C.",
+      "range": {
+        "low": "F2",
+        "high": "F6",
+        "note": "The four octaves that an encyclopedia of 1911 gives. Few parts go so high.",
+        "ref": 29
+      },
+      "written": {
+        "key": "F",
+        "shift": -7,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length",
+          "value": 107,
+          "unit": "cm",
+          "ref": 6
+        },
+        {
+          "name": "Overall length, bent English model, 1800 to 1825",
+          "value": 98,
+          "unit": "cm",
+          "ref": 30
+        },
+        {
+          "name": "Bore, narrow model by Selmer",
+          "value": 15.8,
+          "unit": "mm",
+          "ref": 31
+        }
+      ],
+      "materials": [
+        "grenadilla",
+        "boxwood",
+        "ivory rings",
+        "brass bell",
+        "silver plated keys",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "The playwright George Bernard Shaw signed his early music reviews with the name Corno di Bassetto, which is Italian for basset horn.",
+          "ref": 32
+        },
+        {
+          "text": "Old ones hide a trick above the bell. A wooden box holds three bores side by side, joined into one long path. The tube folds up inside it like a paper clip.",
+          "ref": 30
+        },
+        {
+          "text": "Some of the first ones carry a proud stamp in Latin. It says that Anton and Michael Mayrhofer of Passau invented and made them.",
+          "ref": 32
+        }
+      ],
+      "hear": [
+        {
+          "work": "Concert Piece No. 1, op. 113, for clarinet and basset horn",
+          "by": "Felix Mendelssohn",
+          "year": 1832,
+          "what": "A cheerful chase between the two cousins. Its other title is The Battle of Prague.",
+          "ref": 33
+        },
+        {
+          "work": "Requiem in D minor, K. 626",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "The orchestra has no flutes, oboes or clarinets. Two basset horns are the highest woodwinds, and they give the whole piece its dark color.",
+          "ref": 34
+        },
+        {
+          "work": "Non più di fiori, from La clemenza di Tito",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "The singer shares her great aria with one basset horn that dives to its lowest notes.",
+          "ref": 32
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clarinet"
+        ],
+        "relatives": [
+          "basset-clarinet",
+          "bass-clarinet",
+          "clarinet"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "opera",
+        "early"
+      ],
+      "look": "The modern one is a thin black clarinet, 107 cm long. From the top: a beak mouthpiece with reed, a short curved silver neck or an angled joint so that the head tilts to the player, a long black body with many silver keys, and a silver metal bell that curves up and forward. The old one, about 1770 to 1830, is a favorite of museums. Two joints of yellow boxwood with ivory rings meet at a knee, a wide blunt angle. Under them sits a wooden box with a triangular cross section and a brass plate on its top and bottom. From the box comes a flattened oval bell of brass. Square brass keys, a black ebony mouthpiece.",
+      "refs": [
+        6,
+        11,
+        20,
+        25,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "bass-clarinet",
+      "name": "Bass clarinet",
+      "also": {
+        "de": "Bassklarinette",
+        "fr": "clarinette basse",
+        "it": "clarinetto basso",
+        "other": [
+          "clarone"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.211.2",
+      "from": 1772,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A clarinet an octave below the normal one, with a silver neck and an upturned bell. Its soft, inky low notes can whisper more quietly than a bassoon.",
+      "how": "A wide single reed beats against a big mouthpiece and shakes the air in a long, narrow cylinder. The tube acts like a stopped pipe, so it goes very deep for its length. A metal neck brings the mouthpiece to the player, and a peg carries the weight. Two register keys at the top help the notes jump up a twelfth.",
+      "range": {
+        "low": "Bb1",
+        "high": "B5",
+        "note": "With the extra keys down to written low C. Older models stop at a written E flat.",
+        "ref": 36
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -14,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length",
+          "value": 132,
+          "unit": "cm",
+          "ref": 36
+        },
+        {
+          "name": "Bell rim diameter",
+          "value": 13,
+          "unit": "cm",
+          "ref": 36
+        }
+      ],
+      "materials": [
+        "grenadilla",
+        "rosewood",
+        "brass",
+        "nickel silver",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "In the first movement of Tchaikovsky's Sixth Symphony a bassoon has to play pppppp, six times soft. That is nearly impossible, so a bass clarinet commonly takes over the last four notes. It is not in the score, but it can whisper.",
+          "ref": 94
+        },
+        {
+          "text": "Baritone saxophone players look at the small case of the bass clarinet with envy. Both reach about the same low notes, but a cone needs a tube of nearly twice the length.",
+          "ref": 7
+        },
+        {
+          "text": "As far as we know, the first full solo recital on the bass clarinet took place only on March 23, 1955. The player was Josef Horák, a Czech.",
+          "ref": 37
+        },
+        {
+          "text": "Mercadante wrote one of its first big solos in 1834. In the score he called the instrument glicibarifono.",
+          "ref": 37
+        }
+      ],
+      "hear": [
+        {
+          "work": "Les Huguenots, trio of the fifth act",
+          "by": "Giacomo Meyerbeer",
+          "year": 1836,
+          "what": "The bass clarinet speaks almost alone. Berlioz called this solo an eloquent monologue.",
+          "ref": 13
+        },
+        {
+          "work": "The Nutcracker, Dance of the Sugar Plum Fairy",
+          "by": "Pyotr Ilyich Tchaikovsky",
+          "year": 1892,
+          "what": "After each sparkle of the celesta the bass clarinet slides down into the dark.",
+          "ref": 117
+        },
+        {
+          "work": "Music for 18 Musicians",
+          "by": "Steve Reich",
+          "year": 1976,
+          "what": "Two bass clarinets pulse in short, deep waves and work almost like drums.",
+          "ref": 37
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clarinet"
+        ],
+        "relatives": [
+          "clarinet",
+          "basset-horn",
+          "contrabass-clarinet",
+          "bassoon"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "opera",
+        "band",
+        "jazz",
+        "solo"
+      ],
+      "look": "A tall, thin black tube that stands on a metal peg, 132 cm long in all. At the top a silver neck in the shape of a flat S leads to a black mouthpiece as wide as that of a tenor saxophone. There is no barrel. The body has two straight joints of black or dark brown wood, covered with large round silver keys and long parallel rods. At the bottom a silver metal bell turns up and forward in a U, with a rim of 13 cm, like a small saxophone bell. The spike comes out under the bell. The player sits and holds it between the knees, slightly tilted.",
+      "refs": [
+        7,
+        11,
+        13,
+        20,
+        36,
+        37,
+        38,
+        39,
+        94,
+        117
+      ]
+    },
+    {
+      "id": "contrabass-clarinet",
+      "name": "Contrabass clarinet",
+      "also": {
+        "de": "Kontrabassklarinette",
+        "fr": "clarinette contrebasse",
+        "it": "clarinetto contrabbasso",
+        "other": [
+          "pedal clarinet"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.211.2",
+      "from": 1808,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The giant of the clarinet family, two octaves below the normal clarinet. Its lowest note is as deep as the bottom B flat of a piano, and you feel it as much as you hear it.",
+      "how": "A very large single reed sets the air in a tube of more than two and a half meters in motion. The tube is a cylinder that is shut at the reed, so it sounds as deep as an open tube of twice that length. To make it easy to hold, some makers fold the tube, and then it looks like a paper clip. Others build it straight, like a giant bass clarinet.",
+      "range": {
+        "low": "Bb0",
+        "high": "Eb4",
+        "note": "For models with keys down to written low C. The top depends on the player.",
+        "ref": 40
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -26,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall height, folded model",
+          "value": 119,
+          "unit": "cm",
+          "ref": 41
+        },
+        {
+          "name": "Tube length",
+          "value": 265,
+          "unit": "cm",
+          "ref": 6
+        },
+        {
+          "name": "Bore, the smaller of two, Eppelsheim",
+          "value": 32,
+          "unit": "mm",
+          "ref": 41
+        }
+      ],
+      "materials": [
+        "silver plated metal",
+        "rosewood",
+        "grenadilla",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "Many are made of metal for a simple reason. Grenadilla trees do not grow tall enough to give wood for such a long tube.",
+          "ref": 42
+        },
+        {
+          "text": "The maker Leblanc built an even bigger one in 1935, a full octave lower. It stands 2.49 m high. Leblanc never built a second one, and today the giant is silent in a French museum, because nobody can play it any more.",
+          "ref": 40
+        },
+        {
+          "text": "At Covent Garden this instrument played for the dragon Fafner in Wagner's Ring. A writer in 1911 said that its mouthpiece sticks out like the head of a viper.",
+          "ref": 43
+        },
+        {
+          "text": "Schoenberg asked for a contrabass clarinet in A in his Five Pieces for Orchestra. There is no sign that anybody ever made one.",
+          "ref": 40
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Complete Braxton 1971",
+          "by": "Anthony Braxton",
+          "year": 1971,
+          "what": "One track is for contrabass clarinet alone, with high squeaks and split notes.",
+          "ref": 44
+        },
+        {
+          "work": "The Clarinet Family",
+          "by": "Hamiet Bluiett",
+          "year": 1987,
+          "what": "Eight clarinet players of all sizes play free jazz. The contrabass is the floor under them.",
+          "ref": 44
+        }
+      ],
+      "links": {
+        "earlier": [
+          "bass-clarinet"
+        ],
+        "relatives": [
+          "bass-clarinet",
+          "contrabassoon"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "band",
+        "jazz",
+        "studio",
+        "solo"
+      ],
+      "look": "Model the folded metal type, the paper clip. It is 119 cm high and stands on a floor peg. A shiny silver tube, about 3 to 4 cm thick everywhere, runs down, makes a tight U bend, runs up again, bends once more and ends in a bell of medium size that opens at the upper side. The runs lie close together and parallel, so the whole thing is flat and narrow. At the top a thin curved neck holds a large black mouthpiece. Big round pad cups sit in one line along the front. The other type is straight, a very tall bass clarinet of dark wood with a silver bell that turns up at the floor.",
+      "refs": [
+        6,
+        11,
+        20,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        97
+      ]
+    },
+    {
+      "id": "soprano-saxophone",
+      "name": "Soprano saxophone",
+      "also": {
+        "de": "Sopransaxophon",
+        "fr": "saxophone soprano",
+        "it": "sassofono soprano",
+        "other": [
+          "soprano sax"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.212",
+      "from": 1846,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The smallest of the four common saxophones, usually straight like a golden clarinet. It leads the saxophone quartet and has a sweet, piercing voice in jazz.",
+      "how": "A single cane reed beats against the mouthpiece. The tube is a cone that grows wider all the way down. A cone lets all the harmonics sound, so the instrument jumps up a plain octave, and the fingers stay the same in both registers. The tube is brass, but the reed makes the tone, so it belongs to the woodwinds.",
+      "range": {
+        "low": "Ab3",
+        "high": "E6",
+        "note": "With the high F sharp key. Players can go higher with special fingerings.",
+        "ref": 46
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -2,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length with mouthpiece",
+          "value": 710,
+          "unit": "mm",
+          "ref": 47
+        },
+        {
+          "name": "Length with mouthpiece, Selmer Mark VI",
+          "value": 69.5,
+          "unit": "cm",
+          "ref": 48
+        },
+        {
+          "name": "Bell width",
+          "value": 9,
+          "unit": "cm",
+          "ref": 48
+        },
+        {
+          "name": "Weight",
+          "value": 1.24,
+          "unit": "kg",
+          "ref": 49
+        }
+      ],
+      "materials": [
+        "brass",
+        "lacquer",
+        "mother of pearl",
+        "felt and leather pads",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "It is a little longer than a clarinet and yet it cannot play as low. The reason is the shape: a cone sounds higher than a cylinder of the same length.",
+          "ref": 7
+        },
+        {
+          "text": "Ravel asked for a tiny saxophone in F in Boléro. That size never existed, so players have used the soprano since the first night.",
+          "ref": 18
+        },
+        {
+          "text": "In 2001 François Louis built the aulochrome. It is two soprano saxophones joined side by side for one player, who can play both at once in harmony.",
+          "ref": 46
+        }
+      ],
+      "hear": [
+        {
+          "work": "My Favorite Things",
+          "by": "John Coltrane",
+          "year": 1961,
+          "what": "A waltz from a musical becomes a long, spinning dance on the soprano.",
+          "ref": 113
+        },
+        {
+          "work": "Summertime",
+          "by": "Sidney Bechet",
+          "year": 1939,
+          "what": "A wide, shaking tone that is full of blues.",
+          "ref": 118
+        },
+        {
+          "work": "Boléro",
+          "by": "Maurice Ravel",
+          "year": 1928,
+          "what": "The soprano takes the tune directly after the tenor saxophone.",
+          "ref": 18
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clarinet",
+          "ophicleide"
+        ],
+        "relatives": [
+          "alto-saxophone",
+          "tenor-saxophone",
+          "clarinet"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "chamber",
+        "band",
+        "orchestra",
+        "studio",
+        "solo"
+      ],
+      "look": "A straight golden cone, 71 cm long. It starts about as thin as a finger at the top and grows evenly to a bell 9 cm wide at the bottom. At the top sits a short black mouthpiece with a reed and a metal ring, on a cork. The tube is brass with a clear gold lacquer. Round padded key cups cover the front, and they get larger toward the bell. Thin rods and small posts run beside them. The finger buttons are white mother of pearl. A thumb hook and a small ring for a strap are on the back. No bend anywhere on the usual model. Some have a slightly curved neck.",
+      "refs": [
+        7,
+        11,
+        18,
+        20,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        113,
+        118
+      ]
+    },
+    {
+      "id": "alto-saxophone",
+      "name": "Alto saxophone",
+      "also": {
+        "de": "Altsaxophon",
+        "fr": "saxophone alto",
+        "it": "sassofono contralto",
+        "other": [
+          "alto sax"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.212",
+      "from": 1846,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The most common saxophone and the usual first one for beginners. It sings in jazz, in school bands and in most classical saxophone solos.",
+      "how": "The reed opens and closes on the mouthpiece and shakes the air in a cone of thin brass. Keys close the big holes, because fingers are far too small for them. When all holes are shut, the whole tube sounds. A small hole near the neck opens for the upper octave. The brass itself hardly matters for the tone: the reed and the cone do the work.",
+      "range": {
+        "low": "Db3",
+        "high": "A5",
+        "note": "With the high F sharp key. Skilled players go higher.",
+        "ref": 52
+      },
+      "written": {
+        "key": "Eb",
+        "shift": -9,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall height, about",
+          "value": 70,
+          "unit": "cm",
+          "ref": 53
+        },
+        {
+          "name": "Body length without neck",
+          "value": 57.2,
+          "unit": "cm",
+          "ref": 54
+        },
+        {
+          "name": "Neck length",
+          "value": 16.5,
+          "unit": "cm",
+          "ref": 54
+        },
+        {
+          "name": "Largest pad",
+          "value": 5,
+          "unit": "cm",
+          "ref": 55
+        },
+        {
+          "name": "Weight",
+          "value": 2.47,
+          "unit": "kg",
+          "ref": 56
+        }
+      ],
+      "materials": [
+        "brass",
+        "lacquer",
+        "mother of pearl",
+        "felt and leather pads",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "The first instrument of David Bowie was an alto of cream plastic. He got the Grafton as a Christmas gift when he was 14.",
+          "ref": 57
+        },
+        {
+          "text": "One saxophone has about 600 parts, although the player has only 25 holes to cover.",
+          "ref": 55
+        },
+        {
+          "text": "Stand it next to a soprano saxophone and both are about 70 cm tall. The tube of the alto is still 1.5 times longer, because it is bent.",
+          "ref": 53
+        },
+        {
+          "text": "A saxophonist with an ear infection could not hear the people around him, but he played his concert as always. He heard his own sound through his bones.",
+          "ref": 58
+        }
+      ],
+      "hear": [
+        {
+          "work": "Take Five",
+          "by": "Dave Brubeck Quartet, with Paul Desmond on alto",
+          "year": 1959,
+          "what": "A dry, cool alto floats over five beats in a bar.",
+          "ref": 59
+        },
+        {
+          "work": "Concertino da camera",
+          "by": "Jacques Ibert",
+          "year": 1935,
+          "what": "A sparkling little concerto with eleven other instruments.",
+          "ref": 60
+        },
+        {
+          "work": "L'Arlésienne Suite No. 2",
+          "by": "Georges Bizet, arranged by Ernest Guiraud",
+          "year": 1879,
+          "what": "An early orchestra solo. In the Menuet the harp and the flute begin, and later the saxophone sings, too.",
+          "ref": 96
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clarinet",
+          "ophicleide"
+        ],
+        "relatives": [
+          "soprano-saxophone",
+          "tenor-saxophone",
+          "baritone-saxophone"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "band",
+        "chamber",
+        "orchestra",
+        "rock",
+        "studio",
+        "solo"
+      ],
+      "look": "The classic saxophone shape, about 70 cm tall. A thin neck leaves the top at almost a right angle and holds a black mouthpiece with a reed. This neck is a simple curve without a dip, which tells an alto from a tenor. The body is a cone that widens as it goes down, turns in a U bow at the bottom and rises to a flared bell that ends at about half the height and points up and forward. Gold lacquered brass, with round pad cups up to 5 cm wide on the lower body, the bow and the bell. Wire guards protect the bell keys. Finger buttons of white mother of pearl, many long rods, a thumb hook and a strap ring at the back.",
+      "refs": [
+        11,
+        20,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        96
+      ]
+    },
+    {
+      "id": "tenor-saxophone",
+      "name": "Tenor saxophone",
+      "also": {
+        "de": "Tenorsaxophon",
+        "fr": "saxophone ténor",
+        "it": "sassofono tenore",
+        "other": [
+          "tenor sax"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.212",
+      "from": 1846,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The big, breathy voice of jazz, rhythm and blues and rock. It sounds an octave below the soprano saxophone.",
+      "how": "A broad reed drives the air in a cone of almost one and a half meters. The cone starts narrow in the neck and opens to a wide bell, so the instrument is loud and rich in harmonics. The notes above the normal range are hard, because the tube no longer helps enough. For those notes players shape the mouth and throat so that this space resonates too.",
+      "range": {
+        "low": "Ab2",
+        "high": "E5",
+        "note": "With the high F sharp key. Skilled players go higher.",
+        "ref": 63
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -14,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Tube length, as if it were straight",
+          "value": 1490,
+          "unit": "mm",
+          "ref": 47
+        },
+        {
+          "name": "Weight",
+          "value": 3.39,
+          "unit": "kg",
+          "ref": 64
+        }
+      ],
+      "materials": [
+        "brass",
+        "lacquer",
+        "mother of pearl",
+        "felt and leather pads",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "One tenor player became president of the United States: Bill Clinton. While he was in office, he even received a special edition of the instrument.",
+          "ref": 63
+        },
+        {
+          "text": "Its reed is so close in size to that of the bass clarinet that players can swap them.",
+          "ref": 63
+        },
+        {
+          "text": "If you could pull the tube straight, it would be about 1.5 m long. A few makers really built straight tenors, but they are very awkward to hold.",
+          "ref": 63
+        }
+      ],
+      "hear": [
+        {
+          "work": "Body and Soul",
+          "by": "Coleman Hawkins",
+          "year": 1939,
+          "what": "Two choruses of free melody. After this record the tenor was a leading voice of jazz.",
+          "ref": 119
+        },
+        {
+          "work": "Saxophone Colossus",
+          "by": "Sonny Rollins",
+          "year": 1956,
+          "what": "A whole album with one tenor out in front. Only piano, bass and drums play with it.",
+          "ref": 120
+        },
+        {
+          "work": "Boléro",
+          "by": "Maurice Ravel",
+          "year": 1928,
+          "what": "The tenor has the seventh round of the tune and slides through it like a jazz singer.",
+          "ref": 121
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clarinet",
+          "ophicleide"
+        ],
+        "relatives": [
+          "soprano-saxophone",
+          "alto-saxophone",
+          "baritone-saxophone",
+          "bass-clarinet"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "rock",
+        "band",
+        "studio",
+        "chamber",
+        "orchestra",
+        "solo"
+      ],
+      "look": "The same shape as the alto but clearly larger and slimmer in feeling. The sign of a tenor is the neck: it rises from the body, dips and rises again like a flat swan neck before it reaches the black mouthpiece. The body is a long cone that turns in a U bow at the bottom and comes up to a wide flared bell. The tube would be 1.49 m long if it were straight. Gold lacquered brass, round pad cups that grow from the size of a coin to the size of a saucer, wire or sheet guards over the bell keys, mother of pearl finger buttons, long rods on posts. A strap ring sits in the middle of the back.",
+      "refs": [
+        7,
+        11,
+        18,
+        20,
+        47,
+        50,
+        63,
+        64,
+        119,
+        120,
+        121
+      ]
+    },
+    {
+      "id": "baritone-saxophone",
+      "name": "Baritone saxophone",
+      "also": {
+        "de": "Baritonsaxophon",
+        "fr": "saxophone baryton",
+        "it": "sassofono baritono",
+        "other": [
+          "bari sax"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.212",
+      "from": 1846,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The deepest saxophone that is in everyday use. It is the bass of the saxophone quartet and gives big bands and funk bands their growl.",
+      "how": "It plays an octave below the alto. The reed is large, and the cone is so long that the maker coils it once at the top like the tail of a pig. Without this loop it would be too tall to handle. The wide end of the cone sends a lot of sound into the room, so it is much louder than a bass clarinet of the same depth.",
+      "range": {
+        "low": "C2",
+        "high": "A4",
+        "note": "With the low A key and the high F sharp key. Models without low A stop at D flat 2.",
+        "ref": 65
+      },
+      "written": {
+        "key": "Eb",
+        "shift": -21,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall height",
+          "value": 102.5,
+          "unit": "cm",
+          "ref": 66
+        },
+        {
+          "name": "Depth",
+          "value": 30,
+          "unit": "cm",
+          "ref": 66
+        },
+        {
+          "name": "Width",
+          "value": 17.5,
+          "unit": "cm",
+          "ref": 66
+        },
+        {
+          "name": "Weight",
+          "value": 5.78,
+          "unit": "kg",
+          "ref": 67
+        }
+      ],
+      "materials": [
+        "brass",
+        "lacquer",
+        "mother of pearl",
+        "felt and leather pads",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "Players wanted one more low note, so they pushed a pipe into the bell to make the tube longer. It worked, but it spoiled two other notes. Some still do it today.",
+          "ref": 65
+        },
+        {
+          "text": "A player can read a tuba part at sight with a trick. Pretend that the bass clef is a treble clef, add three sharps, and the notes come out right.",
+          "ref": 65
+        },
+        {
+          "text": "The oldest saxophone by Adolphe Sax on a list of all known ones is a baritone. It has the number 2686 and dates from about 1846.",
+          "ref": 68
+        },
+        {
+          "text": "Lisa Simpson of The Simpsons plays one.",
+          "ref": 65
+        }
+      ],
+      "hear": [
+        {
+          "work": "Entente for Baritone Saxophone and Orchestra",
+          "by": "Gerry Mulligan",
+          "year": 1984,
+          "what": "The great jazz baritone player wrote this for himself and a symphony orchestra.",
+          "ref": 69
+        },
+        {
+          "work": "Gerry Mulligan Quartet Volume 1",
+          "by": "Gerry Mulligan with Chet Baker",
+          "year": 1952,
+          "what": "No piano at all. The baritone and the trumpet talk to each other and fill the gap.",
+          "ref": 70
+        },
+        {
+          "work": "HandClap",
+          "by": "Fitz and the Tantrums",
+          "year": 2016,
+          "what": "A pop hit with alto and baritone saxophone played by one member of the band.",
+          "ref": 65
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clarinet",
+          "ophicleide"
+        ],
+        "relatives": [
+          "alto-saxophone",
+          "tenor-saxophone",
+          "bass-saxophone",
+          "bass-clarinet"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "band",
+        "chamber",
+        "rock",
+        "studio"
+      ],
+      "look": "A tall saxophone, a little over 1 m high, 30 cm deep and 17.5 cm wide. Its sign is the loop at the top: the tube leaves the body, curls over in a tight round coil and comes forward as a short neck with a large black mouthpiece. The mouthpiece sits lower than the top of the coil. The body is a wide cone that turns in a big U bow close to the floor. The bell rises on the front to more than half the height and has a broad flare. Models with low A have a longer bell with one more large key near the rim. Gold lacquered brass, very large pad cups, strong wire guards, mother of pearl buttons, sometimes a peg under the bow.",
+      "refs": [
+        7,
+        11,
+        20,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "id": "bass-saxophone",
+      "name": "Bass saxophone",
+      "also": {
+        "de": "Basssaxophon",
+        "fr": "saxophone basse",
+        "it": "sassofono basso",
+        "other": [
+          "bass sax"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.212",
+      "from": 1842,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A huge saxophone, an octave below the tenor, and probably the first one that Adolphe Sax made. In the 1920s it was the bass and even a star soloist of jazz bands.",
+      "how": "A very big reed and a wide brass cone move a lot of air. The cone must be about twice as long as that of the tenor to sound an octave lower. The keys need long levers, because the holes are far apart and the largest key cups are as wide as a hand. The low notes sound like thunder, and the instrument is very heavy to hold.",
+      "range": {
+        "low": "Ab1",
+        "high": "E4",
+        "note": "For a modern model with a high F sharp key.",
+        "ref": 71
+      },
+      "written": {
+        "key": "Bb",
+        "shift": -26,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, American model of the 1920s",
+          "value": 132.5,
+          "unit": "cm",
+          "ref": 111
+        },
+        {
+          "name": "Largest key cup",
+          "value": 95,
+          "unit": "mm",
+          "ref": 72
+        },
+        {
+          "name": "Weight, American model of the 1920s",
+          "value": 7.49,
+          "unit": "kg",
+          "ref": 73
+        },
+        {
+          "name": "Weight, modern model by Eppelsheim",
+          "value": 9,
+          "unit": "kg",
+          "ref": 72
+        }
+      ],
+      "materials": [
+        "brass",
+        "lacquer",
+        "mother of pearl",
+        "felt and leather pads",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "This giant most likely came first, and the small saxophones came later. One story says that Sax walked the 186 miles from Brussels to Paris to show it.",
+          "ref": 74
+        },
+        {
+          "text": "The first concert with a saxophone was on February 3, 1844. Berlioz had arranged a piece for new instruments from the shop of Adolphe Sax, and Sax most likely played the big saxophone himself.",
+          "ref": 74
+        },
+        {
+          "text": "The first model did not look like the saxophones of today. It stood upright like an ophicleide, the old brass bass with keys that it was meant to replace. The S shape that we know first appears in a sales brochure of 1850.",
+          "ref": 95
+        }
+      ],
+      "hear": [
+        {
+          "work": "Beatin' the Dog",
+          "by": "Joe Venuti and Adrian Rollini",
+          "year": 1927,
+          "what": "Rollini makes the monster dance as lightly as a clarinet.",
+          "ref": 75
+        },
+        {
+          "work": "Thinking Big",
+          "by": "Scott Robinson",
+          "year": 1997,
+          "what": "Jazz on the largest saxophones, with the bass on Sleepy Time Gal and Stompin' at the Savoy.",
+          "ref": 76
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clarinet",
+          "ophicleide"
+        ],
+        "relatives": [
+          "baritone-saxophone",
+          "tenor-saxophone",
+          "sarrusophone"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "band",
+        "orchestra",
+        "studio",
+        "solo"
+      ],
+      "look": "A baritone saxophone made much larger. It stands nearly as high as its player and usually rests on a stand or a peg. American models have a tall neck that rises far above the body, bends over and comes down to the mouthpiece. French models have a shorter, tighter coil at the top. The body is a very wide cone with a large U bow at the floor. The bell is huge and opens up and forward. Pad cups grow up to 95 mm across. The brass is gold lacquered or silver plated. Long key rods, heavy wire guards, a big ring for the strap.",
+      "refs": [
+        7,
+        11,
+        20,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        95,
+        111
+      ]
+    },
+    {
+      "id": "sarrusophone",
+      "name": "Sarrusophone",
+      "also": {
+        "de": "Sarrusofon",
+        "fr": "sarrusophone",
+        "it": "sarrusofono"
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.112",
+      "from": 1856,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A brass tube with a double reed, a cross between a bassoon and a saxophone. The French maker Gautrot built it for military bands, and only the contrabass became popular.",
+      "how": "Two blades of cane beat against each other, as on a bassoon. They drive the air in a metal cone. The cone is narrower than that of a saxophone and has nearly the same fingering. The double reed gives it a strong buzz. It sounds rougher and less clear than a saxophone, but it was built to carry in the open air.",
+      "range": {
+        "low": "Db1",
+        "high": "Bb3",
+        "note": "For the contrabass in E flat, the most common size. The family went from sopranino to contrabass in B flat.",
+        "ref": 78
+      },
+      "written": {
+        "key": "Eb",
+        "shift": -33,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height, contrabass by Conn, about 1940",
+          "value": 127,
+          "unit": "cm",
+          "ref": 112
+        },
+        {
+          "name": "Reed length, contrabass in E flat",
+          "value": 85,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Reed width at the tip, contrabass in E flat",
+          "value": 22,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Reed length, soprano",
+          "value": 50,
+          "unit": "mm",
+          "ref": 78
+        }
+      ],
+      "materials": [
+        "brass",
+        "silver or nickel plate",
+        "leather pads",
+        "cane double reed"
+      ],
+      "quirks": [
+        {
+          "text": "Adolphe Sax was not amused. The keys were so much like those of his saxophone that he took the makers to court again and again.",
+          "ref": 79
+        },
+        {
+          "text": "Sidney Bechet, a star of the soprano saxophone, is said to play the sarrusophone solo on a jazz record of 1924. When somebody asked him about it later, he only made a face.",
+          "ref": 78
+        },
+        {
+          "text": "Players call the baritone size the combat bassoon.",
+          "ref": 79
+        },
+        {
+          "text": "On the album Callings by Paul Winter, two contrabass sarrusophones imitate blue whales. In one place a sarrusophone and a real whale call and answer each other.",
+          "ref": 79
+        }
+      ],
+      "hear": [
+        {
+          "work": "L'apprenti sorcier",
+          "by": "Paul Dukas",
+          "year": 1897,
+          "what": "Dukas wrote for the contrabass sarrusophone where most orchestras now use a contrabassoon. Listen for the broom that comes back to life.",
+          "ref": 78
+        },
+        {
+          "work": "Mandy, Make Up Your Mind",
+          "by": "Clarence Williams' Blue Five, with Sidney Bechet",
+          "year": 1924,
+          "what": "A very rare guest in early jazz: a deep, funny buzz takes a solo.",
+          "ref": 78
+        }
+      ],
+      "links": {
+        "earlier": [
+          "bassoon",
+          "ophicleide"
+        ],
+        "relatives": [
+          "contrabassoon",
+          "bass-saxophone",
+          "oboe"
+        ]
+      },
+      "scene": [
+        "band",
+        "orchestra",
+        "jazz"
+      ],
+      "look": "Model the contrabass in E flat. It looks like a metal bassoon crossed with a saxophone. The brass or silver plated tube is folded several times into tall parallel runs that stand close together, with tight U bends at the top and the bottom. The runs grow slowly wider. The bell points straight up, as on a bassoon, and has only a modest flare. A thin curved metal crook comes out near the top and carries a broad double reed of cane, 85 mm long and 22 mm wide at the tip. No black mouthpiece. Round pad cups and long rods as on an old saxophone, but fewer. The small soprano size is a straight metal oboe.",
+      "refs": [
+        11,
+        20,
+        78,
+        79,
+        80,
+        81,
+        112
+      ]
+    },
+    {
+      "id": "harmonica",
+      "name": "Harmonica",
+      "also": {
+        "de": "Mundharmonika",
+        "fr": "harmonica",
+        "it": "armonica a bocca",
+        "other": [
+          "mouth organ",
+          "blues harp",
+          "French harp"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "412.132",
+      "from": 1821,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A mouth organ with free reeds that fits in a pocket. It is the voice of the blues and folk music, and it also has concertos with orchestra.",
+      "how": "Each hole leads to a small chamber with thin brass tongues. A tongue is fixed at one end over a slot that fits it closely. Breath makes it swing through the slot and cut the air into pulses. This is a free reed, because it does not hit anything. One reed sounds when you blow and another when you draw, so you play while you breathe in, too.",
+      "range": {
+        "low": "C4",
+        "high": "C#7",
+        "note": "For the chromatic harmonica with 12 holes and a slide button. The small one with 10 holes comes in many keys.",
+        "ref": 82
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, 10 holes",
+          "value": 10,
+          "unit": "cm",
+          "ref": 83
+        },
+        {
+          "name": "Width",
+          "value": 2.6,
+          "unit": "cm",
+          "ref": 84
+        }
+      ],
+      "materials": [
+        "brass reeds",
+        "pearwood comb",
+        "stainless steel covers",
+        "nails"
+      ],
+      "quirks": [
+        {
+          "text": "A tiny Hohner harmonica was one of the first instruments played in space. In December 1965 the crew of Gemini 6A reported a strange flying object, and then Mission Control heard Jingle Bells on eight notes and some small bells.",
+          "ref": 85
+        },
+        {
+          "text": "A Hohner harmonica stopped a bullet and saved the life of a German soldier in the First World War. The damaged instrument is in the museum in Trossingen.",
+          "ref": 86
+        },
+        {
+          "text": "Little Walter got his famous blues sound from a microphone that was sold for taxi radio. Players have called the harmonica the Mississippi saxophone.",
+          "ref": 82
+        },
+        {
+          "text": "Around 1900 some harmonicas had small bells on the cover. The player rang them with a button.",
+          "ref": 82
+        }
+      ],
+      "hear": [
+        {
+          "work": "Juke",
+          "by": "Little Walter",
+          "year": 1952,
+          "what": "A blues without words. The harmonica growls through a tube amplifier.",
+          "ref": 122
+        },
+        {
+          "work": "Romance in D flat for harmonica, piano and strings",
+          "by": "Ralph Vaughan Williams",
+          "year": 1952,
+          "what": "Written for Larry Adler. The harmonica opens the piece with its own chords.",
+          "ref": 123
+        },
+        {
+          "work": "Love Me Do",
+          "by": "The Beatles",
+          "year": 1962,
+          "what": "John Lennon opens the first single of the band with a dry, bluesy harmonica tune.",
+          "ref": 88
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "melodica",
+          "accordion",
+          "concertina",
+          "harmonium"
+        ]
+      },
+      "scene": [
+        "folk",
+        "rock",
+        "jazz",
+        "studio",
+        "orchestra",
+        "solo"
+      ],
+      "look": "A small flat box, 10 cm long, 2.6 cm wide and about 2 cm high. It is a sandwich of five layers: a bright steel cover on top, a thin brass plate with reeds, a comb of brown lacquered pearwood, a second brass plate and a second cover. The front long side shows 10 square holes in a row in the brown wood, with thin gold lines of brass above and below. The two covers are gently arched, open at the back, and have small vents at the sides and small nails at the edges. The top cover has engraved writing and numbers from 1 to 10 above the holes. Model invented letters, not the real brand.",
+      "refs": [
+        11,
+        20,
+        50,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        122,
+        123
+      ]
+    },
+    {
+      "id": "melodica",
+      "name": "Melodica",
+      "also": {
+        "de": "Melodica",
+        "other": [
+          "melodion",
+          "pianica",
+          "triola",
+          "clavietta"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "412.132",
+      "from": 1958,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A small piano keyboard that you blow into. It works with free reeds, like a harmonica. Many children learn on it in school, and reggae made it famous.",
+      "how": "The player blows into a mouthpiece or a tube, and the air fills a box behind the keys. Each key opens a valve to one metal reed. The reed swings freely through its slot and cuts the air into pulses. It can play chords, as long as the breath lasts. More breath makes it louder, so it can swell like a voice.",
+      "range": {
+        "low": "F3",
+        "high": "C6",
+        "note": "For the common size with 32 keys. Sizes from 13 to 45 keys exist.",
+        "ref": 89
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Overall length, 32 keys",
+          "value": 42,
+          "unit": "cm",
+          "ref": 89
+        },
+        {
+          "name": "Overall length, 37 keys",
+          "value": 56,
+          "unit": "cm",
+          "ref": 90
+        },
+        {
+          "name": "Weight, 32 keys",
+          "value": 0.58,
+          "unit": "kg",
+          "ref": 89
+        }
+      ],
+      "materials": [
+        "plastic",
+        "metal reeds",
+        "plastic tube"
+      ],
+      "quirks": [
+        {
+          "text": "The rock band The Hooters got its name from this instrument. A sound engineer did not know what it was and called it a hooter.",
+          "ref": 91
+        },
+        {
+          "text": "If your lungs give up, you can play some of them with a foot pump.",
+          "ref": 91
+        },
+        {
+          "text": "It has a cousin called the accordina. That one has the round buttons of an accordion in place of the piano keys and a body that is usually metal.",
+          "ref": 91
+        }
+      ],
+      "hear": [
+        {
+          "work": "Melodica",
+          "by": "Steve Reich",
+          "year": 1966,
+          "what": "A tape piece made from one short tune on a toy instrument. Copies of it slowly drift apart.",
+          "ref": 124
+        },
+        {
+          "work": "Java",
+          "by": "Augustus Pablo",
+          "year": 1972,
+          "what": "A lonely, floating melodica over deep reggae bass.",
+          "ref": 125
+        },
+        {
+          "work": "Clint Eastwood",
+          "by": "Gorillaz",
+          "year": 2001,
+          "what": "The melodica plays the dark tune that comes back all through the song.",
+          "ref": 93
+        }
+      ],
+      "links": {
+        "earlier": [
+          "harmonica",
+          "accordion"
+        ],
+        "relatives": [
+          "harmonica",
+          "accordion",
+          "harmonium"
+        ]
+      },
+      "scene": [
+        "folk",
+        "rock",
+        "studio",
+        "solo"
+      ],
+      "look": "A slim plastic box, 42 cm long, with a small piano keyboard along the top. It has 32 keys: 19 white ones and 13 short black ones, from F to C, each much narrower than a real piano key. The case is black with rounded corners and a strap for the left hand along the back. At the left end is a round hole. A short white or black mouthpiece plugs into it, or a flexible ribbed tube of about half a meter, so that the box can lie flat on a table. Small slots at the side let the sound out. The right hand plays, and the left hand holds the case under the keys.",
+      "refs": [
+        11,
+        20,
+        89,
+        90,
+        91,
+        92,
+        93,
+        124,
+        125
+      ]
+    },
+    {
+      "id": "alto-clarinet",
+      "name": "Alto clarinet",
+      "also": {
+        "de": "Alt-Klarinette",
+        "fr": "clarinette alto",
+        "it": "clarinetto alto"
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.211.2",
+      "from": 1809,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The clarinet between the normal one and the bass, in E flat. The composer Charles Koechlin gave it the job of the viola: the warm voice in the middle of a clarinet quartet.",
+      "how": "A single reed beats against a mouthpiece and drives the air in a straight tube of even width. The tube is about half as long again as that of the B flat clarinet, so it sounds a fifth lower. A bent metal neck brings the mouthpiece to the lips, and a metal bell turns the last notes up and forward. The bore is wider than that of a basset horn, and that makes it louder. The fingers do the same as on every clarinet.",
+      "range": {
+        "low": "G2",
+        "high": "Bb5",
+        "note": "Some go down to Gb2. The top depends on the player.",
+        "ref": 98
+      },
+      "written": {
+        "key": "Eb",
+        "shift": -9,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, by Buffet Crampon",
+          "value": 99,
+          "unit": "cm",
+          "ref": 101
+        },
+        {
+          "name": "Width of the bell, by Buffet Crampon",
+          "value": 10,
+          "unit": "cm",
+          "ref": 101
+        },
+        {
+          "name": "Bore, at least",
+          "value": 17,
+          "unit": "mm",
+          "ref": 99
+        }
+      ],
+      "materials": [
+        "grenadilla",
+        "hard rubber",
+        "plastic",
+        "silver plated metal",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "Hector Berlioz wrote in his famous book that this very beautiful instrument should have a place in every good orchestra. He never used it in one of his own works.",
+          "ref": 99
+        },
+        {
+          "text": "In 2011 a professor from Alaska called it the endangered species of the American band. Many publishers and composers had begun to leave it out.",
+          "ref": 102
+        },
+        {
+          "text": "An American one from about 1820 looks like a bassoon. It is in the Metropolitan Museum in New York, and nobody knows who made it.",
+          "ref": 98
+        },
+        {
+          "text": "Around 1809 Iwan Müller played one with 16 keys. The normal clarinet of that time usually had no more than 10 to 12.",
+          "ref": 98
+        }
+      ],
+      "hear": [
+        {
+          "work": "Lincolnshire Posy",
+          "by": "Percy Grainger",
+          "year": 1937,
+          "what": "There are two ways to start the third movement. In one of them the piccolo and the alto clarinet begin the song about the poachers together, and the oboe and the bassoon follow like an echo.",
+          "ref": 100
+        },
+        {
+          "work": "Elegy for J.F.K.",
+          "by": "Igor Stravinsky",
+          "year": 1964,
+          "what": "One singer and three clarinets, the lowest one an alto. The words are four tiny poems by W. H. Auden, and the first one comes back at the end.",
+          "ref": 103
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clarinet"
+        ],
+        "relatives": [
+          "basset-horn",
+          "bass-clarinet",
+          "clarinet"
+        ]
+      },
+      "scene": [
+        "band",
+        "chamber",
+        "jazz"
+      ],
+      "look": "A straight black tube of wood, about one meter tall with its metal ends, clearly shorter than a bass clarinet. At the top a black mouthpiece with a cane reed on a short silver neck that bends back to the player. The neck has one simple curve, not the double bend of the bass clarinet. The body is a little thicker than that of a normal clarinet and full of silver keys, with covered finger holes and long rods on both sides. At the bottom a silver bell, 10 cm wide, curves up and forward like the bowl of a pipe. It hangs on a strap, or a short peg carries it.",
+      "refs": [
+        11,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103
+      ]
+    },
+    {
+      "id": "sheng",
+      "name": "Sheng",
+      "also": {
+        "other": [
+          "Chinese mouth organ"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "412.132",
+      "from": -1100,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The Chinese mouth organ: a small bowl with a ring of bamboo pipes. It plays chords, it needs no pause for breath, and pictures of its kind are 3,000 years old.",
+      "how": "Each pipe that sounds has a small bronze tongue near its foot, inside the bowl. This free reed swings through a slot that fits it closely. You blow into the bowl or draw air out of it, and both give the same note. A pipe is silent until you close the small hole in its side with a finger. Then its air can swing together with the reed. Players like to add the fifth and the octave to a tune.",
+      "range": {
+        "low": "C4",
+        "high": "G5",
+        "note": "A traditional one with 17 reeds. A modern soprano with 36 reeds goes from G3 to F#6.",
+        "ref": 106
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 42.5,
+          "unit": "cm",
+          "ref": 101
+        },
+        {
+          "name": "Length of one from about 1850",
+          "value": 41.9,
+          "unit": "cm",
+          "ref": 107
+        },
+        {
+          "name": "Height of the bowl",
+          "value": 6,
+          "unit": "cm",
+          "ref": 101
+        },
+        {
+          "name": "Thickness of a pipe",
+          "value": 9,
+          "unit": "mm",
+          "ref": 101
+        }
+      ],
+      "materials": [
+        "bamboo",
+        "lacquered wood",
+        "bronze",
+        "ivory",
+        "horn",
+        "red wax"
+      ],
+      "quirks": [
+        {
+          "text": "A Chinese proverb is about a man named Nanguo. A king had 300 players of the yu, a mouth organ like the sheng. Nanguo took the wage and only pretended to play. Then a new king wanted to hear them one by one, and he ran away.",
+          "ref": 108
+        },
+        {
+          "text": "A traditional one has 17 pipes, but often only 13 or 14 of them make a sound. The others are there for the shape.",
+          "ref": 104
+        },
+        {
+          "text": "In the tomb of a marquis from about 433 BC lay mouth organs made from gourds. The gourds had grown inside a mold, so that nature built the bowl.",
+          "ref": 109
+        },
+        {
+          "text": "You tune it with dots of red wax on the reeds. More wax makes a reed heavier and the note lower.",
+          "ref": 106
+        }
+      ],
+      "hear": [
+        {
+          "work": "Šu, for sheng and orchestra",
+          "by": "Unsuk Chin",
+          "year": 2009,
+          "what": "About 21 minutes for one sheng and a large orchestra. The sheng begins with one soft tone that it circles around, and later it plays a square rhythm like a hurdy-gurdy, in a dialogue with harmonicas.",
+          "ref": 110
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "accordion",
+          "harmonica",
+          "concertina",
+          "harmonium"
+        ]
+      },
+      "scene": [
+        "folk",
+        "opera",
+        "orchestra",
+        "solo"
+      ],
+      "look": "It looks like a small bird at rest. At the bottom a round bowl of black lacquered wood, 6 cm high, narrower at the base, with a short flat mouthpiece on the front. Seventeen thin bamboo pipes, each about 9 mm thick, stand on the bowl in a ring that has a gap. They have five lengths, from about 15 to 42 cm, and stand like two closed wings: two tall points, one on each side, and shorter pipes between them. A band of horn or metal holds the ring together at half height. Dark brown bamboo with light tips, and small finger holes low on the pipes.",
+      "refs": [
+        11,
+        101,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "Clarinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About the chalumeau",
+      "publisher": "Baltimore Recorders",
+      "url": "https://www.baltimorerecorders.org/chalumeau.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chalumeau",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chalumeau",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chalumeaux after Denner",
+      "publisher": "Guy Cowley Clarinets",
+      "url": "https://www.guycowley.com/chalumeaux-after-denner.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "J. C. Denner tenor chalumeau",
+      "publisher": "Stephen Fox Clarinets",
+      "url": "http://www.sfoxclarinets.com/Denner_chalumeau.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chronology of the clarinet and its music",
+      "publisher": "Stephen Fox Clarinets",
+      "url": "http://www.sfoxclarinets.com/chronology.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet",
+      "publisher": "Vienna Symphonic Library Academy",
+      "url": "https://www.vsl.co.at/academy/woodwinds/clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saxophone acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/saxacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The clarinet, unique among wind instruments?",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism005.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet trivia: a transparent clarinet",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/trivia/trivia006.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/clarinetacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "List of aerophones by Hornbostel-Sachs number",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_aerophones_by_Hornbostel%E2%80%93Sachs_number",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rhapsody in Blue",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Rhapsody_in_Blue_(Gershwin%2C_George)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Berlioz: Treatise on instrumentation, extracts in English",
+      "publisher": "The Hector Berlioz Website",
+      "url": "http://www.hberlioz.com/Scores/BerliozTreatise.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "E-flat clarinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/E-flat_clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "E-flat and D clarinets",
+      "publisher": "Stephen Fox Clarinets",
+      "url": "http://www.sfoxclarinets.com/Eb_D_Clarinets.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "E-flat clarinet Muse",
+      "publisher": "Henri Selmer Paris",
+      "url": "https://www.selmer.fr/en/products/clarinette-mib-muse",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphonie fantastique",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Symphonie_fantastique%2C_H_48_(Berlioz%2C_Hector)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Boléro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bol%C3%A9ro",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Till Eulenspiegels lustige Streiche",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Till_Eulenspiegels_lustige_Streiche%2C_Op.28_(Strauss%2C_Richard)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music theory: instrument names and transpositions",
+      "publisher": "Dolmetsch Online",
+      "url": "https://www.dolmetsch.com/musictheory29.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet family",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/structure/structure002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basset clarinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Basset_clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet trivia: the clarinet of Mozart's concerto",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/trivia/trivia007.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet Concerto in A major, K. 622",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Clarinet_Concerto_in_A_major%2C_K.622_(Mozart%2C_Wolfgang_Amadeus)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "La clemenza di Tito, K. 621",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/La_clemenza_di_Tito%2C_K.621_(Mozart%2C_Wolfgang_Amadeus)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassettklarinette",
+      "publisher": "Wikipedia (de)",
+      "url": "https://de.wikipedia.org/wiki/Bassettklarinette",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basset clarinet after Stadler",
+      "publisher": "Stephen Fox Clarinets",
+      "url": "http://www.sfoxclarinets.com/Stadler.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basset horn and basset clarinet keywork",
+      "publisher": "Stephen Fox Clarinets",
+      "url": "http://www.sfoxclarinets.com/basskey.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basset Horn, Encyclopaedia Britannica 1911",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Basset_Horn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basset horn, O157456",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O157456",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basset horn",
+      "publisher": "Henri Selmer Paris",
+      "url": "https://www.selmer.fr/en/products/cor-de-basset",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basset horn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Basset_horn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Concert Piece No. 1, op. 113",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Concert_Piece_No.1%2C_Op.113_(Mendelssohn%2C_Felix)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Requiem in D minor, K. 626",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Requiem_in_D_minor%2C_K.626_(Mozart%2C_Wolfgang_Amadeus)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Basset horn",
+      "publisher": "Stephen Fox Clarinets",
+      "url": "http://www.sfoxclarinets.com/Basset_horn.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass clarinet",
+      "publisher": "Vienna Symphonic Library Academy",
+      "url": "https://www.vsl.co.at/academy/woodwinds/bass-clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass clarinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Les Huguenots",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Les_Huguenots_(Meyerbeer%2C_Giacomo)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Nutcracker, op. 71",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/The_Nutcracker_(ballet)%2C_Op.71_(Tchaikovsky%2C_Pyotr)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabass clarinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Contrabass_clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabass clarinet",
+      "publisher": "Benedikt Eppelsheim Wind Instruments",
+      "url": "https://www.eppelsheim.com/en/instruments/contrabass-clarinet/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet trivia: the metal clarinet",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/trivia/trivia005.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pedal Clarinet, Encyclopaedia Britannica 1911",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Pedal_Clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabass clarinet discography",
+      "publisher": "Contrabass Compendium, Grant Green",
+      "url": "http://www.contrabass.com/pages/dis-cbcl.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabass clarinets",
+      "publisher": "Contrabass Compendium, Grant Green",
+      "url": "http://www.contrabass.com/pages/cbcl.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Soprano saxophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Soprano_saxophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saxophone acoustics: introducing a compendium of impedance and sound spectra",
+      "publisher": "Acoustics Australia, Chen, Smith and Wolfe, 2009",
+      "url": "https://newt.phys.unsw.edu.au/jw/reprints/ChenetalAA.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Selmer soprano saxophone, O1781869",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1781869",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha YSS-62R soprano saxophone review",
+      "publisher": "Stephen Howard Woodwind",
+      "url": "https://www.shwoodwind.co.uk/Reviews/Saxes/Sop/yamaha_yss62r.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "GRAMMY Hall of Fame Award: list of recordings",
+      "publisher": "Recording Academy",
+      "url": "https://www.grammy.com/awards/hall-of-fame-award",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The origins of the saxophone",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/structure/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto saxophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alto_saxophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choosing a saxophone",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/selection/selection003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha alto saxophone, O1781871",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1781871",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The structure of the saxophone",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/mechanism/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha YAS-62 alto saxophone review",
+      "publisher": "Stephen Howard Woodwind",
+      "url": "https://www.shwoodwind.co.uk/Reviews/Saxes/Alto/Yamaha_YAS62.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Grafton alto saxophone of David Bowie, O1781874",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1781874",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saxophone trivia: I played even when I had an ear infection",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/trivia/trivia002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Take Five",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Take_Five",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Concertino da camera",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Concertino_da_camera_(Ibert%2C_Jacques)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "L'Arlésienne Suite No. 2",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/L%27Arl%C3%A9sienne_Suite_No.2_(Bizet%2C_Georges)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saxophone trivia: the saxophone in the orchestra",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/saxophone/trivia/trivia006.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tenor saxophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tenor_saxophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha YTS-62 tenor saxophone review",
+      "publisher": "Stephen Howard Woodwind",
+      "url": "https://www.shwoodwind.co.uk/Reviews/Saxes/Tenor/Yamaha_YTS62.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baritone saxophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Baritone_saxophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha baritone saxophone, O1781868",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1781868",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha YBS-62E baritone saxophone review",
+      "publisher": "Stephen Howard Woodwind",
+      "url": "https://www.shwoodwind.co.uk/Reviews/Saxes/Bari/YamahaYBS62E_bari.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "List of surviving instruments by Adolphe Sax",
+      "publisher": "Mitroulia and Myers, University of Edinburgh",
+      "url": "http://www.euchmi.ed.ac.uk/am/gdsl.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gerry Mulligan biography",
+      "publisher": "The Official Gerry Mulligan Website",
+      "url": "https://www.gerrymulligan.com/gerry-mulligan-biography/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gerry Mulligan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gerry_Mulligan",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass saxophone",
+      "publisher": "Benedikt Eppelsheim Wind Instruments",
+      "url": "https://www.eppelsheim.com/en/instruments/bass-saxophone/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Eppelsheim bass saxophone review",
+      "publisher": "Stephen Howard Woodwind",
+      "url": "https://www.shwoodwind.co.uk/Reviews/Saxes/Bari/eppelsheim_bass.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pan American bass saxophone review",
+      "publisher": "Stephen Howard Woodwind",
+      "url": "https://www.shwoodwind.co.uk/Reviews/Saxes/Bari/Pan_American_bass.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass saxophones",
+      "publisher": "Contrabass Compendium, Grant Green",
+      "url": "http://www.contrabass.com/pages/basssax.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The bass saxophone",
+      "publisher": "Jay C. Easton",
+      "url": "https://www.jayeaston.com/galleries/sax_family/bass_page/bass_sax.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass saxophone discography",
+      "publisher": "Contrabass Compendium, Grant Green",
+      "url": "http://www.contrabass.com/pages/dis-bssx.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saxophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saxophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sarrusophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sarrusophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sarrusophones",
+      "publisher": "Contrabass Compendium, Grant Green",
+      "url": "http://www.contrabass.com/pages/sarrus.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "L'apprenti sorcier",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/L%27apprenti_sorcier_(Dukas%2C_Paul)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gallery of woodwind arcana",
+      "publisher": "Jay C. Easton",
+      "url": "https://www.jayeaston.com/galleries/Unusual_instruments/Unusual_p_rothphone.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harmonica",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harmonica",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marine Band 1896",
+      "publisher": "Hohner",
+      "url": "https://www.hohner.de/en/instruments/harmonicas/diatonic/marine-band/marine-band-1896",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harmonicas of David Bowie, O1781910",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1781910",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gemini 6A",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gemini_6A",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Permanent exhibition",
+      "publisher": "German Harmonica Museum, Trossingen",
+      "url": "https://harmonika-museum.de/en/ausstellungen/dauerausstellung",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Larry Adler",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Larry_Adler",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Love Me Do",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Love_Me_Do",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Student 32 melodica",
+      "publisher": "Hohner",
+      "url": "https://www.hohner.de/en/instruments/melodica/student-melodicas/student-32-melodica",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Performer 37 melodica (Superforce 37)",
+      "publisher": "Hohner",
+      "url": "https://www.hohner.de/en/instruments/melodica/student-melodicas/superforce-37",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Melodica",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Melodica",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Augustus Pablo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Augustus_Pablo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clint Eastwood (song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clint_Eastwood_(song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphony No. 6 (Tchaikovsky)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._6_(Tchaikovsky)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass saxophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_saxophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "L'Arlésienne (Bizet)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/L'Arlésienne_(Bizet)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Complete Braxton",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Complete_Braxton",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto clarinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alto_clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinette alto",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Clarinette_alto",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lincolnshire Posy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lincolnshire_Posy",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Catalogue of the Stearns Collection of Musical Instruments",
+      "publisher": "University of Michigan, 1918, Internet Archive",
+      "url": "https://archive.org/stream/catalogueofstear00michuoft/catalogueofstear00michuoft_djvu.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto clarinet: the endangered species of the American band, by Mark Wolbers",
+      "publisher": "College Band Directors National Association, 2011",
+      "url": "https://depts.washington.edu/uwwinds/cbdna/wordpress/wp-content/uploads/2010/10/A.%20Cl.%20Paper.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Elegy for J.F.K.",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Elegy_for_J.F.K.",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sheng (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sheng_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Acoustics of Asian free reed mouth organs, by James Cottingham",
+      "publisher": "International Symposium on Musical and Room Acoustics, 2016",
+      "url": "http://ica2016.org.ar/ismra2016proceedings/ismra2016/ISMRA2016-46.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sheng, by Samuel Wong",
+      "publisher": "Atlas Ensemble",
+      "url": "https://www.atlasensemble.nl/assets/files/instruments/Sheng/Sheng%20by%20Samuel%20Wong%20Shengmiao.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sheng, about 1850, photo of the Metropolitan Museum of Art",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Sheng_MET_DP216617.jpg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yu (wind instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yu_(wind_instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tomb of Marquis Yi of Zeng",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tomb_of_Marquis_Yi_of_Zeng",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Šu, concerto for sheng and orchestra",
+      "publisher": "Boosey & Hawkes",
+      "url": "https://www.boosey.com/cr/music/Unsuk-Chin-Su/52419",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass saxophone in B-flat",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503471",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contrabass-sarrusophone",
+      "publisher": "Kunstmuseum Den Haag",
+      "url": "https://www.kunstmuseum.nl/en/collection/contrabass-sarrusophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "My Favorite Things (John Coltrane album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/My_Favorite_Things_(John_Coltrane_album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Messiaen Pt. 3: The Grand Drama",
+      "publisher": "Catherine Duncan",
+      "url": "https://www.catherineduncan.co.uk/post/messiaen-pt-3-the-central-drama",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphonie fantastique",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphonie_fantastique",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mozart's Clarinet Concerto",
+      "publisher": "h2g2",
+      "url": "https://h2g2.com/edited_entry/A87824433",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Selections from The Nutcracker, Pyotr Ilyich Tchaikovsky",
+      "publisher": "Hollywood Bowl, Los Angeles Philharmonic",
+      "url": "https://www.hollywoodbowl.com/musicdb/pieces/748/selections-from-the-nutcracker",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Dozens: Summertime",
+      "publisher": "Jazz.com",
+      "url": "https://www.jazz.com/dozens/the-dozens-summertime",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Coleman Hawkins",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Coleman_Hawkins",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saxophone Colossus",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saxophone_Colossus",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Turning Inward in Maurice Ravel's Boléro, by Gurminder Bhogal",
+      "publisher": "Music Theory Online 26.2",
+      "url": "https://mtosmt.org/issues/mto.20.26.2/mto.20.26.2.bhogal.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Juke (instrumental)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Juke_(instrumental)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vaughan Williams: Notes on Concerti for Soloist and Orchestra",
+      "publisher": "Classical Net",
+      "url": "http://www.classical.net/music/comp.lst/works/v-w/concertos.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Melodica, by Steve Reich",
+      "publisher": "Boosey & Hawkes",
+      "url": "https://www.boosey.com/cr/music/Steve-Reich-Melodica/3275",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pablo, Augustus",
+      "publisher": "Encyclopedia.com",
+      "url": "https://www.encyclopedia.com/education/news-wires-white-papers-and-books/pablo-augustus",
+      "read": "2026-12-30"
+    }
+  ]
+}

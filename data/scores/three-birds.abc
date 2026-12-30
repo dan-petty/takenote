@@ -1,0 +1,24 @@
+X:1
+T:Symphony No. 6 in F major (Pastoral), Op. 68: II, bars 129-132
+C:Ludwig van Beethoven
+%%setbarnb 129
+M:12/8
+L:1/16
+Q:"Andante molto mosso" 3/8=50
+V:Fl name="Flute (nightingale)" clef=treble
+V:Ob name="Oboe (quail)" clef=treble
+V:C1 name="Clarinet 1 (cuckoo)" clef=treble
+V:C2 name="Clarinet 2 (cuckoo)" clef=treble
+K:Bb
+V:Fl
+!mf!f2- f2z2f2- f2z2(f2 | g2f2)z2 (g2f2)z2 (g2f2)(g.f) (g.f)(g.f)(g.f) |
+!trill!f24 | f6 (f=ef2)z2 |]
+V:Ob
+z2 z12 | z12 z4z2 z4!mf!.d'3/2.d'/ |
+.d'2z2z2 z4.d'3/2.d'/ .d'2z2z2 z4.d'3/2.d'/ | .d'2z2.d'3/2.d'/ .d'2z2z2 |]
+V:C1
+z2 z12 | z24 |
+!mf!.d2.B2z2 z4z2 .d2.B2z2 z4z2 | .d2.B2z2 .d2.B2z2 |]
+V:C2
+z2 z12 | z24 |
+!mf!.d2.B2z2 z4z2 .d2.B2z2 z4z2 | .d2.B2z2 .d2.B2z2 |]

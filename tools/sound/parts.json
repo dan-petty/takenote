@@ -1,0 +1,36 @@
+{
+ "items": {
+  "voice": {
+   "as": "tenor",
+   "what": "A tenor sings single notes on \"a\", also when the drawing shows another vowel"
+  },
+  "piano-action": {
+   "as": "grand-piano",
+   "what": "You hear a whole grand piano, a Steinway model B"
+  },
+  "harpsichord-jack": {
+   "as": "harpsichord",
+   "what": "You hear a whole French harpsichord, one set of strings"
+  },
+  "organ-pipes": {
+   "as": "positive-organ",
+   "what": "You hear one soft rank of flue pipes of a Renaissance organ, and not the reed pipe"
+  },
+  "piston-valve": {
+   "as": "trumpet",
+   "what": "You hear a trumpet, played loud and without vibrato"
+  },
+  "rotary-valve": {
+   "as": "french-horn",
+   "what": "You hear a French horn, played loud"
+  },
+  "tonewheel": {
+   "as": "hammond-organ",
+   "what": "You hear a Hammond organ, which adds the tones of several such wheels for each key"
+  },
+  "pickup": {
+   "as": "electric-guitar",
+   "what": "You hear the string of an electric guitar above one pickup"
+  }
+ }
+}

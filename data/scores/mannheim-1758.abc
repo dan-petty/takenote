@@ -1,0 +1,108 @@
+X:1
+T:Symphony in D major (La Melodia Germanica No. 1): I. Presto
+C:Johann Stamitz
+% Notes: typed from Denkmäler der Tonkunst in Bayern, volume 3.1, edited by Hugo Riemann, Leipzig 1902, pages 14 and 15 (public domain): https://www.digitale-sammlungen.de/en/view/bsb00064300?page=74
+% The two horns are compared note by note with the parts of the first print, Paris 1761 (public domain): https://www.digitale-sammlungen.de/en/view/bsb00026699?page=3 The other parts are compared with the piano score below them.
+% Bars 1 to 24. The crescendo, "cresc. il fr." in the print, begins in bar 13 and ends in bar 17. The strokes through the notes are written out here.
+% The clarinets play in unison with the oboes, as the print says. The print has one line for the basses: cello, double bass (an octave lower) and bassoon play it here.
+%%setbarnb 1
+M:4/4
+L:1/16
+Q:1/2=88
+V:H1 name="Natural horn 1 in D" clef=treble
+V:H2 name="Natural horn 2 in D" clef=bass
+V:O1 name="Baroque oboe 1" clef=treble
+V:O2 name="Baroque oboe 2" clef=treble
+V:C1 name="Clarinet 1" clef=treble
+V:C2 name="Clarinet 2" clef=treble
+V:Bn name="Bassoon" clef=bass
+V:V1 name="Violin I" clef=treble
+V:V2 name="Violin II" clef=treble
+V:Va name="Viola" clef=alto
+V:Vc name="Cello" clef=bass
+V:Cb name="Double bass" clef=bass
+K:D
+V:H1
+!f!D8 D8 | D16 | z16 | z16 |
+D8 D8 | D16 | z16 | z16 |
+!pp!(D4 E4 F4 G4) | A8 z8 | (D4 E4 F4 G4) | A8 z8 |
+!p!D16- | !mp!D16- | !mf!D4 (E4 F4 G4) | !f!A8 B4 c4 |
+!ff!d4 A4 F4 D4 | A8 z4 A4 | d4 A4 F4 D4 | A8 z4 A4 |
+d4 A4 F4 D4 | A8 z4 A4 | d4 A4 F4 D4 | !fermata!A8 |]
+V:H2
+!f!D,8 D,8 | D,16 | z16 | z16 |
+D,8 D,8 | D,16 | z16 | z16 |
+!pp!(F,4 A,4 D4 E4) | F8 z8 | (F,4 A,4 D4 E4) | F8 z8 |
+!p!D,16- | !mp!D,16- | !mf!D,4 (A,4 D4 E4) | !f!F8 G4 E4 |
+!ff!D4 A,4 F,4 D,4 | A,8 z4 A,4 | D4 A,4 F,4 D,4 | A,8 z4 A,4 |
+D4 A,4 F,4 D,4 | A,8 z4 A,4 | D4 A,4 F,4 D,4 | !fermata!A,8 |]
+V:O1
+!f!d8 d8 | d16 | z16 | z16 |
+d8 d8 | d16 | z16 | z16 |
+!pp!(d4 e4 f4 g4) | a8 z8 | (d4 e4 f4 g4) | a8 z8 |
+!p!d16- | !mp!d16- | !mf!d4 (e4 f4 g4) | !f!a8 b4 c'4 |
+!ff!d'8 z8 | z4 a4 b4 c'4 | d'8 z8 | z4 a4 b4 c'4 |
+d'8 z8 | z4 a4 b4 c'4 | d'4 a4 f4 d4 | !fermata!A8 |]
+V:O2
+!f!d8 d8 | d16 | z16 | z16 |
+d8 d8 | d16 | z16 | z16 |
+!pp!(d4 c4 d4 e4) | f8 z8 | (d4 c4 d4 e4) | f8 z8 |
+!p!d16- | !mp!d16- | !mf!d4 (c4 d4 e4) | !f!f8 g4 e4 |
+!ff!d8 z8 | z4 c4 d4 e4 | d8 z8 | z4 c4 d4 e4 |
+d8 z8 | z4 c4 d4 e4 | d4 a4 f4 d4 | !fermata!A8 |]
+V:C1
+!f!d8 d8 | d16 | z16 | z16 |
+d8 d8 | d16 | z16 | z16 |
+!pp!(d4 e4 f4 g4) | a8 z8 | (d4 e4 f4 g4) | a8 z8 |
+!p!d16- | !mp!d16- | !mf!d4 (e4 f4 g4) | !f!a8 b4 c'4 |
+!ff!d'8 z8 | z4 a4 b4 c'4 | d'8 z8 | z4 a4 b4 c'4 |
+d'8 z8 | z4 a4 b4 c'4 | d'4 a4 f4 d4 | !fermata!A8 |]
+V:C2
+!f!d8 d8 | d16 | z16 | z16 |
+d8 d8 | d16 | z16 | z16 |
+!pp!(d4 c4 d4 e4) | f8 z8 | (d4 c4 d4 e4) | f8 z8 |
+!p!d16- | !mp!d16- | !mf!d4 (c4 d4 e4) | !f!f8 g4 e4 |
+!ff!d8 z8 | z4 c4 d4 e4 | d8 z8 | z4 c4 d4 e4 |
+d8 z8 | z4 c4 d4 e4 | d4 a4 f4 d4 | !fermata!A8 |]
+V:Bn
+!f!D,8 D,8 | D,16 | z16 | z16 |
+D,8 D,8 | D,16 | z16 | z16 |
+!pp!D,4 z4 z8 | z4 A,,4 B,,4 C,4 | D,4 z4 z8 | z4 A,,4 B,,4 C,4 |
+!p!D,2D,2D,2D,2 D,2D,2D,2D,2 | !mp!D,2D,2D,2D,2 D,2D,2D,2D,2 | !mf!D,2D,2D,2D,2 D,2D,2D,2D,2 | !f!D,2D,2D,2D,2 D,2D,2D,2D,2 |
+!ff!D,2C,2D,2E,2 F,2E,2F,2^G,2 | A,2^G,2A,2B,2 A,2=G,2F,2E,2 | D,2C,2D,2E,2 F,2E,2F,2^G,2 | A,2^G,2A,2B,2 A,2=G,2F,2E,2 |
+D,2C,2D,2E,2 F,2E,2F,2^G,2 | A,2^G,2A,2B,2 A,2=G,2F,2E,2 | D4 A,4 F,4 D,4 | !fermata!A,,8 |]
+V:V1
+!f!D8 D8 | D16 | !p!defe d4 z8 | defe d4 z8 |
+!f!D8 D8 | D16 | !p!defe d4 z8 | defe d4 z8 |
+!pp!DDDD EEEE FFFF GGGG | AAAA A,A,A,A, B,B,B,B, CCCC | DDDD EEEE FFFF GGGG | AAAA A,A,A,A, B,B,B,B, CCCC |
+!p!DDDD EEEE FFFF GGGG | !mp!AAAA FFFF BBBB cccc | !mf!dddd eeee ffff gggg | !f!aaaa ffff bbbb c'c'c'c' |
+!ff!d'4 d4 z4 d'2b2 | a4 e4 z4 a4 | d'4 d4 z4 d'2b2 | a4 e4 z4 a4 |
+d'4 d4 z4 d'2b2 | a4 e4 z4 a4 | d'4 a4 f4 d4 | !fermata!A8 |]
+V:V2
+!f!D8 D8 | D16 | !p!z8 (B8 | A8 G8) |
+!f!D8 D8 | D16 | !p!z8 (B8 | A8 G8) |
+!pp!DDDD CCCC DDDD EEEE | FFFF A,A,A,A, B,B,B,B, CCCC | DDDD CCCC DDDD EEEE | FFFF A,A,A,A, B,B,B,B, CCCC |
+!p!DDDD CCCC DDDD EEEE | !mp!FFFF DDDD GGGGGGGG | !mf!FFFF cccc dddd eeee | !f!ffff dddd gggggggg |
+!ff!ffff aaaa ffff dddd | cccc AAAA BBBB cccc | dddd aaaa ffff dddd | cccc AAAA BBBB cccc |
+dddd aaaa ffff dddd | cccc AAAA BBBB cccc | d4 A4 F4 D4 | !fermata!A,8 |]
+V:Va
+!f!D8 D8 | D16 | !p!z8 (G8 | F8 E8) |
+!f!D8 D8 | D16 | !p!z8 (G8 | F8 E8) |
+!pp!D4 z4 z8 | z4 A,4 B,4 C4 | D4 z4 z8 | z4 A,4 B,4 C4 |
+!p!D2D2D2D2 D2D2D2D2 | !mp!D2D2D2D2 D2D2D2D2 | !mf!D2D2D2D2 D2D2D2D2 | !f!D2D2D2D2 D2D2D2D2 |
+!ff!DDDD FFFF DDDD FFFF | EEEE CCCC DDDD EEEE | FFFFFFFF DDDD FFFF | EEEE CCCC DDDD EEEE |
+FFFFFFFF DDDD FFFF | EEEE CCCC DDDD EEEE | D4 A,4 F,4 D,4 | !fermata!A,8 |]
+V:Vc
+!f!D,8 D,8 | D,16 | z16 | z16 |
+D,8 D,8 | D,16 | z16 | z16 |
+!pp!D,4 z4 z8 | z4 A,,4 B,,4 C,4 | D,4 z4 z8 | z4 A,,4 B,,4 C,4 |
+!p!D,2D,2D,2D,2 D,2D,2D,2D,2 | !mp!D,2D,2D,2D,2 D,2D,2D,2D,2 | !mf!D,2D,2D,2D,2 D,2D,2D,2D,2 | !f!D,2D,2D,2D,2 D,2D,2D,2D,2 |
+!ff!D,2C,2D,2E,2 F,2E,2F,2^G,2 | A,2^G,2A,2B,2 A,2=G,2F,2E,2 | D,2C,2D,2E,2 F,2E,2F,2^G,2 | A,2^G,2A,2B,2 A,2=G,2F,2E,2 |
+D,2C,2D,2E,2 F,2E,2F,2^G,2 | A,2^G,2A,2B,2 A,2=G,2F,2E,2 | D4 A,4 F,4 D,4 | !fermata!A,,8 |]
+V:Cb
+!f!D,,8 D,,8 | D,,16 | z16 | z16 |
+D,,8 D,,8 | D,,16 | z16 | z16 |
+!pp!D,,4 z4 z8 | z4 A,,,4 B,,,4 C,,4 | D,,4 z4 z8 | z4 A,,,4 B,,,4 C,,4 |
+!p!D,,2D,,2D,,2D,,2 D,,2D,,2D,,2D,,2 | !mp!D,,2D,,2D,,2D,,2 D,,2D,,2D,,2D,,2 | !mf!D,,2D,,2D,,2D,,2 D,,2D,,2D,,2D,,2 | !f!D,,2D,,2D,,2D,,2 D,,2D,,2D,,2D,,2 |
+!ff!D,,2C,,2D,,2E,,2 F,,2E,,2F,,2^G,,2 | A,,2^G,,2A,,2B,,2 A,,2=G,,2F,,2E,,2 | D,,2C,,2D,,2E,,2 F,,2E,,2F,,2^G,,2 | A,,2^G,,2A,,2B,,2 A,,2=G,,2F,,2E,,2 |
+D,,2C,,2D,,2E,,2 F,,2E,,2F,,2^G,,2 | A,,2^G,,2A,,2B,,2 A,,2=G,,2F,,2E,,2 | D,4 A,,4 F,,4 D,,4 | !fermata!A,,,8 |]

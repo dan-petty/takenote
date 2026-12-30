@@ -1,0 +1,11 @@
+X:1
+T:Boléro: the snare drum
+C:Maurice Ravel
+M:3/4
+L:1/16
+Q:1/4=72
+V:Sn name="Snare drum" clef=perc
+K:C
+V:Sn
+!pp!c2(3ccc c2(3ccc c2c2 | c2(3ccc c2(3ccc (3ccc(3ccc |
+c2(3ccc c2(3ccc c2c2 | c2(3ccc c2(3ccc (3ccc(3ccc |]

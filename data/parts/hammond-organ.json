@@ -1,0 +1,194 @@
+{
+  "id": "hammond-organ",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Legs": {
+      "why": "They carry a heavy case and leave the space below free for the feet. A church model has wooden walls down to the floor instead.",
+      "ref": 3,
+      "fact": {
+        "text": "With the bench and the pedals the organ weighs 425 pounds, or 193 kg.",
+        "ref": 3
+      }
+    },
+    "Case": {
+      "why": "It holds the whole machine but no loudspeaker. For the sound one needs an extra cabinet with an amplifier and speakers.",
+      "ref": 1,
+      "fact": {
+        "text": "The company sold it to churches as a cheaper pipe organ. It was the jazz clubs that made it famous: a trio with this organ cost less than a big band.",
+        "ref": 1
+      }
+    },
+    "Top and lid": {
+      "why": "Dust is the enemy of the many small contacts below. One grain can make a note scratchy or silent.",
+      "ref": 0,
+      "fact": {
+        "text": "For a scratchy note the manual says: strike the key 15 or 20 times, short and fast. That shakes the dirt off.",
+        "ref": 0
+      }
+    },
+    "Music rack": {
+      "why": "The organ was made for churches and homes, where one plays from sheet music. To reach the manuals, a repairer takes it off with the top.",
+      "ref": 0
+    },
+    "Lower manual": {
+      "why": "Two manuals can have two different sounds at the same time: soft chords here, and the tune above.",
+      "ref": 0,
+      "fact": {
+        "text": "A piano tone dies away. Here the tone stays the same for as long as the key is down.",
+        "ref": 1
+      }
+    },
+    "Upper manual": {
+      "why": "Only this manual has the percussion, a short ping at the start of a note. It works only when the last preset key is down.",
+      "ref": 0,
+      "fact": {
+        "text": "Players call these keys waterfall keys, because their front drops straight down. The keys of a church organ have a lip there, like a diving board.",
+        "ref": 1
+      }
+    },
+    "Preset keys": {
+      "why": "A player changes the whole sound with one touch. The key locks down, and the next one lets it jump up again.",
+      "ref": 0,
+      "fact": {
+        "text": "The nine stored sounds are not fixed. Inside the case there is a panel with wires and screws, and one changes a sound with a screwdriver.",
+        "ref": 0
+      }
+    },
+    "Busbars": {
+      "why": "The key does not make a tone. It only connects nine wheels, which have been turning all the time, with the drawbars.",
+      "ref": 0,
+      "fact": {
+        "text": "The nine contacts never close at exactly the same moment. This gives a click. The maker tried to remove it, and the players protested.",
+        "ref": 6
+      }
+    },
+    "Panel": {
+      "why": "The vibrato and the percussion make a plain tone lively. The knob at the left chooses among three kinds of vibrato and three of chorus.",
+      "ref": 1,
+      "fact": {
+        "text": "Turning the motor switch off and on again for a moment makes the pitch sink and rise. Some players use this as an effect.",
+        "ref": 1
+      }
+    },
+    "Drawbars": {
+      "why": "Each adds one partial tone: brown for the two low ones, white for octaves, and black for the others. So the player builds a new sound by hand.",
+      "ref": 7,
+      "fact": {
+        "text": "A sound is written as nine digits. 888000000 is the setting of the jazz organist Jimmy Smith, and it is the one you hear and see here.",
+        "ref": 1
+      }
+    },
+    "Pedalboard": {
+      "why": "The feet play the bass line. The pedals have only two drawbars of their own, between those of the two manuals.",
+      "ref": 0,
+      "fact": {
+        "text": "Church organs usually have 32 pedals. Laurens Hammond left out the top seven, because he found that players seldom used them.",
+        "ref": 1
+      }
+    },
+    "Expression pedal": {
+      "why": "The keys are only switches, so a hard blow is not louder than a soft one. The right foot has to do all of this.",
+      "ref": 0,
+      "fact": {
+        "text": "It does more than turn the volume up and down. It also changes the color of the sound.",
+        "ref": 5
+      }
+    },
+    "Generator": {
+      "why": "Each wheel has its own magnet and coil. Steel walls divide the long box into 24 cells, so that one tone does not leak into the next.",
+      "ref": 2,
+      "fact": {
+        "text": "For the highest keys there are not enough wheels. Some of their partial tones come from an octave below instead.",
+        "ref": 4
+      }
+    },
+    "Tonewheels": {
+      "why": "They do the work of the pipes of an organ. The teeth and the speed of a wheel make its pitch, so it never has to be tuned.",
+      "ref": 8,
+      "fact": {
+        "text": "Laurens Hammond made clocks before he made organs. The hum of the gears in his electric clocks gave him the idea.",
+        "ref": 1
+      }
+    },
+    "Filters": {
+      "why": "No wheel is cut perfectly. Each filter lets the main tone of its wheel pass and holds back the rest.",
+      "ref": 2,
+      "fact": {
+        "text": "They stand at an angle on purpose. In this position they disturb each other least.",
+        "ref": 2
+      }
+    },
+    "Motor and scanner": {
+      "why": "The motor follows the power line and so keeps the pitch. The scanner takes the signal from points of a delay line one after another, and the pitch swings like that of a violinist.",
+      "ref": 0
+    },
+    "Starter": {
+      "why": "The main motor can keep a speed, but it cannot begin to turn. So a second motor must start the wheels.",
+      "ref": 0,
+      "fact": {
+        "text": "To start the organ, one holds one switch for eight seconds, adds the second one, and waits four seconds more.",
+        "ref": 0
+      }
+    },
+    "Preamplifier": {
+      "why": "The coils give far too little for a loudspeaker. The tubes strengthen the signal, and this box also adds the percussion and the vibrato.",
+      "ref": 5
+    }
+  },
+  "refs": [
+    {
+      "title": "A-100 Service Manual",
+      "publisher": "Hammond Organ Company, at theatreorgans.com",
+      "url": "http://theatreorgans.com/hammond/faq/a-100/a-100.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hammond organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hammond_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hammond Organ Technical Information: Detailed theory of operation",
+      "publisher": "Keyboard Exchange International, B3World",
+      "url": "https://b3world.com/hammond-technical-information.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hammond organ models list",
+      "publisher": "theatreorgans.com",
+      "url": "http://www.theatreorgans.com/hammond/faq/all_hammonds.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Technical aspects of the Hammond Organ",
+      "publisher": "Electric Druid",
+      "url": "https://electricdruid.net/technical-aspects-of-the-hammond-organ/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "All About Jazz Organ: Inside the Hammond B-3",
+      "publisher": "All About Jazz",
+      "url": "https://www.allaboutjazz.com/all-about-jazz-organ-inside-the-hammond-b3-jimmy-smith",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Key Click",
+      "publisher": "HammondWiki",
+      "url": "http://www.dairiki.org/HammondWiki/KeyClick",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Synthesizing Tonewheel Organs: Part 1",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/synthesizing-tonewheel-organs-part-1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Instruments Ken Griffin Played",
+      "publisher": "theatreorgans.com (Eric C. Larson)",
+      "url": "http://theatreorgans.com/hammond/keng/kenhtml/HammondEricb.htm",
+      "read": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "marimba",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Front bars": {
+      "why": "The lower the note, the longer and wider the bar. That is half of the work. For the rest the maker takes wood from the underside.",
+      "ref": 1,
+      "fact": {
+        "text": "The bars are rosewood from Central and South America. The trees are 200 to 400 years old when they are cut.",
+        "ref": 5
+      }
+    },
+    "Back bars": {
+      "why": "The second row makes the scale complete, like the black keys of a piano. It usually lies about 4 cm higher than the front row.",
+      "ref": 0,
+      "fact": {
+        "text": "Early marimbas in Latin America had only one row. Corazón de Jesús Borras Moreno added the row of the black keys in 1892.",
+        "ref": 4
+      }
+    },
+    "Lowest bar": {
+      "why": "The arch lowers the note, so a low bar can stay short. That saves weight and costly wood. The arch also moves the second tone to about four times the main one, two octaves above it.",
+      "ref": 12,
+      "fact": {
+        "text": "In the low bars the maker tunes three tones: the note itself, one with 4 times its speed, and one with 10 times its speed. The last one is an E above a C.",
+        "ref": 1
+      }
+    },
+    "Cords": {
+      "why": "The cord goes through the two places of the bar that hardly move. It is pulled tight, so that the bars do not sag and still swing freely.",
+      "ref": 0,
+      "fact": {
+        "text": "Knots and springs at the low end set how tight the cord is. When a player presses it with a finger, it should give a little.",
+        "ref": 6
+      }
+    },
+    "Posts": {
+      "why": "The cord rests on them. So the bars hang above the frame and do not lie on it.",
+      "ref": 0,
+      "fact": {
+        "text": "A cart full of bells looks handy on top of a marimba. But the weight brings the bars too close to the tubes, and the notes die. Even the elbows of a player can do harm.",
+        "ref": 7
+      }
+    },
+    "Rails": {
+      "why": "The frame is a trapezoid: wide where the long bars lie, and narrow at the high end. Its rails carry the posts along this slant.",
+      "ref": 0
+    },
+    "End blocks": {
+      "why": "They close the frame at both ends. With five octaves it is about 250 cm long, and up to 106 cm wide.",
+      "ref": 0
+    },
+    "Front tubes": {
+      "why": "The bar alone gives only a soft pop. The air in the tube swings along and makes a full note of it. The lower the note, the longer the tube.",
+      "ref": 2,
+      "fact": {
+        "text": "Warm air makes the tubes sound higher and the bars lower. Players then lift the tubes a little closer to the bars, and that brings the two together again.",
+        "ref": 9
+      }
+    },
+    "Folded tubes": {
+      "why": "The lowest tube is longer than the space below the bars. People play standing, so the bars cannot lie much higher. So the maker turns the tube up again.",
+      "ref": 3,
+      "fact": {
+        "text": "For a few tall instruments the players stand on a platform.",
+        "ref": 3
+      }
+    },
+    "Back tubes": {
+      "why": "A stopper inside each tube sits where the note needs it. The rest of the tube is only there for the arch, which looks good on a stage.",
+      "ref": 2
+    },
+    "False tubes": {
+      "why": "Between the groups of two and three black keys there is no bar, so there is no need for a tube. Makers fill the gaps for the eye, and the row looks complete.",
+      "ref": 2,
+      "fact": {
+        "text": "A tube without a bar can still swing with a neighbor. Makers put a lid on it if they do not want that.",
+        "ref": 2
+      }
+    },
+    "Stoppers": {
+      "why": "The closed end turns the wave around. It sets how much of the tube works, and so the note of the air. Some makers let the player move the stoppers, because the best place changes with warmth and damp air.",
+      "ref": 4
+    },
+    "Stand": {
+      "why": "It carries a heavy load: with its stand a marimba of five octaves weighs 100 to 120 kg. On most of them the player can set the height.",
+      "ref": 0,
+      "fact": {
+        "text": "For a long time marimbas had four octaves. The player Keiko Abe wanted more music for it, and five octaves came from her work with a maker.",
+        "ref": 10
+      }
+    },
+    "Wheels": {
+      "why": "The metal stand rests on wheels. Nobody would like to carry 100 kg across a stage.",
+      "ref": 0
+    },
+    "Mallets": {
+      "why": "The yarn softens the stroke, and the deep tone comes out. The low bars are thin in the middle, and a hard mallet could break them.",
+      "ref": 8,
+      "fact": {
+        "text": "Most players use two or four mallets. With two in each hand, they can play four notes at once. Some people play with eight.",
+        "ref": 11
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Marimba, Vienna Academy",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/marimba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "There is craft to the design of the tone plates, too",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/mechanism/mechanism003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Inside and outside the resonator pipes",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Is it hard to create bass notes?",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/trivia/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marimba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Marimba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choosing the material for, and cutting, the tone plates",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/manufacturing/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and maintenance of the tone plate suspension cords",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/maintenance/maintenance003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to perform while producing better notes",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/play/play002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Types of mallets and mallet selection",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/selection/selection002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and maintenance of the resonator pipes",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/maintenance/maintenance002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Keiko Abe, a prominent figure behind the development of the marimba",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/trivia/trivia003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Various playing techniques",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/play/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3.3 Marimbas and xylophones",
+      "publisher": "Euphonics (Jim Woodhouse, Cambridge)",
+      "url": "https://euphonics.org/3-3-marimbas-and-xylophones/",
+      "read": "2026-12-30"
+    }
+  ]
+}

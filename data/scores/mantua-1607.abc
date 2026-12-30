@@ -1,0 +1,81 @@
+X:1
+T:L'Orfeo: Toccata
+C:Claudio Monteverdi
+% Notes: typed from the print of Ricciardo Amadino, Venice 1615 (public domain): https://archive.org/details/imslp-favola-in-musica-sv-318-monteverdi-claudio
+% Compared note by note with a picture of the first print of 1609: https://sscm-jscm.org/v25/till/Till-fig-1.pdf
+% The print is in C. It says that the piece sounds a tone higher when the trumpets have mutes: so it is in D here.
+% The print has five parts: clarino, quinta, alto e basso, vulgano, basso. It asks for "all the instruments" and does not say who plays what: from bar 9 on they double the five parts here.
+M:4/4
+L:1/16
+Q:1/2=72
+V:T1 name="Natural trumpet 1 in D (clarino)" clef=treble
+V:T2 name="Natural trumpet 2 in D (quinta)" clef=treble
+V:T3 name="Natural trumpet 3 in D (alto e basso)" clef=treble
+V:T4 name="Natural trumpet 4 in D (vulgano)" clef=treble
+V:Sb name="Sackbut (basso)" clef=bass
+V:Vn name="Violin (clarino)" clef=treble
+V:Co name="Cornett (quinta)" clef=treble
+V:Va name="Viola (alto e basso)" clef=alto
+V:Gb name="Viola da gamba (vulgano)" clef=bass
+V:Vc name="Cello (basso)" clef=bass
+V:Vo name="Violone (basso)" clef=bass
+V:Th name="Theorbo (basso)" clef=bass
+V:Hc name="Harpsichord (vulgano, basso)" clef=bass
+V:Rg name="Regal (vulgano, basso)" clef=bass
+K:D
+V:T1
+!f!z12 defg | a3a g3g f3f e3e | d8 z8 | z4 defg a8- | a4 f2g2 a4 f2g2 | a4 f2g2 a4 f2g2 |
+a4 a4 a8- | a4 gfgf gfgf e2d2 | z8 def2 efg2 | fga2 gab2 a8- | a4 gfgf gfgf e2d2 | z4 d2e2 f4 f4 |
+f8 z4 d2e2 | f4 f4 f8 | f16 | f16- | f16 |]
+V:T2
+!f!z12 d2d2 | A16 | F4 D4 z8 | A2A2A4 F2F2F4 | A2A2A4 F2F2F4 | d2d2d4 A2A2A4 |
+F4 D4 z8 | AAAA A4 FFFF F4 | AAAA A4 FFFF F4 | AAAA A6 A2F2D2 | z4 A4 AAAA F4 | A4 AAAA F4 D4 |
+AAAA A2d2 A8 | A4 FFFF F4 FFFF | F8 F8 | F16- | F16 |]
+V:T3
+!f!z12 F4 | DDDD A,4 DDDD A,4 | DDDD A,4 DDDD D4 | A,4 D4 D4 A,4 | D4 D4 A,4 D4 | D4 A,4 D8 |
+z4 F4 DDDD A,4 | DDDD A,4 DDDD D4 | z4 F4 DDDD A,4 | D4 A,4 D8 | z4 D2A,2 D8- | D4 D2A,2 D8- |
+D4 F4 DDDD A,4 | F4 DDDD A,4 DDDD | D4 DDDD D8 | D16- | D16 |]
+V:T4
+!f!A,16 | A,16 | A,16 | A,16 | A,16 | A,16 |
+A,16 | A,16 | A,16 | A,16 | A,16 | A,16 |
+A,16 | A,16 | A,16 | A,16- | A,16 |]
+V:Sb
+!f!D,16 | D,16 | D,16 | D,16 | D,16 | D,16 |
+D,16 | D,16 | D,16 | D,16 | D,16 | D,16 |
+D,16 | D,16 | D,16 | D,16- | D,16 |]
+V:Vn
+z16 | z16 | z16 | z16 | z16 | z16 |
+z16 | z16 | !f!z8 def2 efg2 | fga2 gab2 a8- | a4 gfgf gfgf e2d2 | z4 d2e2 f4 f4 |
+f8 z4 d2e2 | f4 f4 f8 | f16 | f16- | f16 |]
+V:Co
+z16 | z16 | z16 | z16 | z16 | z16 |
+z16 | z16 | !f!AAAA A4 FFFF F4 | AAAA A6 A2F2D2 | z4 A4 AAAA F4 | A4 AAAA F4 D4 |
+AAAA A2d2 A8 | A4 FFFF F4 FFFF | F8 F8 | F16- | F16 |]
+V:Va
+z16 | z16 | z16 | z16 | z16 | z16 |
+z16 | z16 | !f!z4 F4 DDDD A,4 | D4 A,4 D8 | z4 D2A,2 D8- | D4 D2A,2 D8- |
+D4 F4 DDDD A,4 | F4 DDDD A,4 DDDD | D4 DDDD D8 | D16- | D16 |]
+V:Gb
+z16 | z16 | z16 | z16 | z16 | z16 |
+z16 | z16 | !f!A,16 | A,16 | A,16 | A,16 |
+A,16 | A,16 | A,16 | A,16- | A,16 |]
+V:Vc
+z16 | z16 | z16 | z16 | z16 | z16 |
+z16 | z16 | !f!D,16 | D,16 | D,16 | D,16 |
+D,16 | D,16 | D,16 | D,16- | D,16 |]
+V:Vo
+z16 | z16 | z16 | z16 | z16 | z16 |
+z16 | z16 | !f!D,,16 | D,,16 | D,,16 | D,,16 |
+D,,16 | D,,16 | D,,16 | D,,16- | D,,16 |]
+V:Th
+z16 | z16 | z16 | z16 | z16 | z16 |
+z16 | z16 | !f!D,16 | D,16 | D,16 | D,16 |
+D,16 | D,16 | D,16 | D,16- | D,16 |]
+V:Hc
+z16 | z16 | z16 | z16 | z16 | z16 |
+z16 | z16 | !f![D,A,]16 | [D,A,]16 | [D,A,]16 | [D,A,]16 |
+[D,A,]16 | [D,A,]16 | [D,A,]16 | [D,A,]16- | [D,A,]16 |]
+V:Rg
+z16 | z16 | z16 | z16 | z16 | z16 |
+z16 | z16 | !f![D,A,]16 | [D,A,]16 | [D,A,]16 | [D,A,]16 |
+[D,A,]16 | [D,A,]16 | [D,A,]16 | [D,A,]16- | [D,A,]16 |]

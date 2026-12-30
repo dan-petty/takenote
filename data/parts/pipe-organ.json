@@ -1,0 +1,214 @@
+{
+  "id": "pipe-organ",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Front pipes": {
+      "why": "They are principals. Pipes of this middle width make the typical sound of an organ, and many builders put them in the front, where you can see them.",
+      "ref": 9,
+      "fact": {
+        "text": "Some front pipes are longer than their note needs, only for the look. Openings in the back end the air at the right place.",
+        "ref": 2
+      }
+    },
+    "Case": {
+      "why": "It blends the sound of all the pipes and helps to send it out into the room. Many cases match the style of their building.",
+      "ref": 0,
+      "fact": {
+        "text": "Not every pipe in a front can sound. Some organs have dummies there, which are only a decoration.",
+        "ref": 0
+      }
+    },
+    "Metal pipes": {
+      "why": "These rows sound one octave and two octaves above the keys. The player adds them to change the color of the sound.",
+      "ref": 0,
+      "fact": {
+        "text": "Builders pour the metal out as a flat sheet. They cut it, roll it around a form and solder the seam. That is why metal pipes are round.",
+        "ref": 1
+      }
+    },
+    "Wooden pipes": {
+      "why": "The stopper saves space. A stopped pipe sounds an octave lower than an open pipe of the same length.",
+      "ref": 1,
+      "fact": {
+        "text": "A stopped pipe has only the odd partials. Its tone is often gentler and sweeter than the tone of an open pipe.",
+        "ref": 1
+      }
+    },
+    "Pedal pipes": {
+      "why": "Bass notes need a lot of wind and long pipes. So the pedal has its own row of pipes, and they stand on a chest of their own.",
+      "ref": 6,
+      "fact": {
+        "text": "Builders gave the pedal its own chest as early as the 14th century. They often built it into tall towers.",
+        "ref": 6
+      }
+    },
+    "Sliders": {
+      "why": "Each strip has three places. A small push to one side gives the row of pipes to the upper keyboard. A push to the other side gives it to the lower one. In the middle the row is silent.",
+      "ref": 3,
+      "fact": {
+        "text": "Strips of paper or card set the gap around a slider. It must be wide enough for the slider to move, and too narrow for the wind to escape.",
+        "ref": 3
+      }
+    },
+    "Windchest": {
+      "why": "It brings the wind to the right pipes. The two channels of a key lie side by side below its pipes. So both keyboards can share the pipes, and the organ stays small.",
+      "ref": 3,
+      "fact": {
+        "text": "Builders pour plenty of glue through the wooden channels. It closes the small gaps, so that no wind can slip from one channel into the next.",
+        "ref": 3
+      }
+    },
+    "Pallets": {
+      "why": "A spring and the wind itself hold them shut. When a key pulls one open, the wind rushes into its channel. At this moment the key suddenly feels lighter.",
+      "ref": 0,
+      "fact": {
+        "text": "The box around the valves has boards at its front that come off. So a builder can reach a valve and repair it.",
+        "ref": 3
+      }
+    },
+    "Roller board": {
+      "why": "Pipes need more room than keys, so most channels do not lie above their key. A roller turns, and the small lever at its other end passes the pull on.",
+      "ref": 12
+    },
+    "Trackers": {
+      "why": "They only pull and never push. So a thin strip of wood is strong enough, about 10 mm wide and 2 mm thick.",
+      "ref": 4,
+      "fact": {
+        "text": "The big organ in the Sydney Opera House also works with trackers. It has more than 10,000 pipes.",
+        "ref": 4
+      }
+    },
+    "Keyboards": {
+      "why": "In this small organ both of them share the same pipes. A knob gives a row of pipes to one keyboard or to the other, so each one can have a sound of its own.",
+      "ref": 3,
+      "fact": {
+        "text": "Players call a keyboard for the hands a manual. The word comes from manus, which is Latin for hand.",
+        "ref": 5
+      }
+    },
+    "Stop knobs": {
+      "why": "With them the player chooses the sound. Each knob lets the wind into one row of pipes, or keeps it out.",
+      "ref": 0,
+      "fact": {
+        "text": "To pull out all the stops: this saying comes from the organ. When all knobs are out, all pipes are ready to sound.",
+        "ref": 0
+      }
+    },
+    "Stop action": {
+      "why": "A knob and its slider lie far apart. A rod turns a roller, the roller pulls a second rod, and a lever at the end of the chest moves the slider.",
+      "ref": 10,
+      "fact": {
+        "text": "The roller has a long arm for the knob and a short one for the slider. So the knob goes farther than the slider, and it is easier to pull.",
+        "ref": 10
+      }
+    },
+    "Pedalboard": {
+      "why": "It lets the feet play the bass line, while both hands are free for the other voices.",
+      "ref": 6,
+      "fact": {
+        "text": "Many organists have special shoes. They are narrow, so that a foot does not hit two pedals, and their leather soles slide easily.",
+        "ref": 8
+      }
+    },
+    "Bellows": {
+      "why": "The upper part stores the wind. The weights on it set the pressure, and they keep it even between two strokes of the pump.",
+      "ref": 7,
+      "fact": {
+        "text": "Much weight makes little pressure. On bellows of 1.8 by 1.4 m it takes about 190 kg to push the water in a glass tube up by 7.6 cm.",
+        "ref": 7
+      }
+    },
+    "Pump handle": {
+      "why": "It moves the lower bellows, which fills the upper one. Today most organs have an electric blower, and some still have the handle too.",
+      "ref": 0,
+      "fact": {
+        "text": "The organ of Winchester had 400 pipes in the 10th century. One report says that it took 70 men to give it wind.",
+        "ref": 0
+      }
+    },
+    "Wind trunk": {
+      "why": "It joins the bellows to the chests. The chests are always full of wind, so a pipe can speak as soon as a key opens its valve.",
+      "ref": 11
+    }
+  },
+  "refs": [
+    {
+      "title": "Pipe organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pipe_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Organ pipe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Organ_pipe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Orgelpfeife",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Orgelpfeife",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Windlade",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Windlade",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tracker action",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tracker_action",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Organ console",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Organ_console",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pedal keyboard",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pedal_keyboard",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The physics of organ blowing",
+      "publisher": "Colin Pykett",
+      "url": "https://www.colinpykett.org.uk/physics-of-organ-blowing.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Organ shoes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Organ_shoes",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flue pipe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Flue_pipe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mechanical Draw-Stop Action Diagram",
+      "publisher": "Craftsman Pipe Organs",
+      "url": "https://www.craftsmanpipeorgans.com/illustrations/audsley-mechanical-draw-stop-action-1905/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Follow the Wind",
+      "publisher": "Pipe Organ Map",
+      "url": "https://pipeorganmap.com/learn/organ-mechanics/wind-system",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Windchests and Actions: Mechanical Action",
+      "publisher": "Organ Historical Society",
+      "url": "https://organhistoricalsociety.org/OrganHistory/works/works12.htm",
+      "read": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,3430 @@
+{
+ "asOf": "2026-12-30",
+ "items": [
+  {
+   "id": "munich-1568",
+   "name": "A piece in 40 parts at a wedding in Munich",
+   "short": "Munich, 1568",
+   "year": 1568,
+   "place": "Munich",
+   "kind": "chamber",
+   "what": "The court musicians of Orlando di Lasso play at the wedding of Wilhelm of Bavaria and Renata of Lorraine. A motet by Alessandro Striggio has 40 parts, and all are different. An eyewitness lists the players, but not the title. Scholars think that it was \"Ecce beatam lucem\", but one of them has doubts.",
+   "podium": true,
+   "led": "Lasso gives the time. Massimo Troiano, who described the wedding, praised how firm his beat was.",
+   "ledRef": 46,
+   "quirks": [
+    {
+     "text": "With the fruit of the last banquet came a piece in 24 parts. Eight \"viole\", eight \"viole da braccio\" and eight wind instruments played it. All eight winds were different, from a mute cornett to a large trombone.",
+     "ref": 43
+    },
+    {
+     "text": "Lasso was not only the music master. At the wedding he also acted in a comedy, sang and played the lute.",
+     "ref": 44
+    },
+    {
+     "text": "Early paintings of this court band show a rackett, a very short wind instrument with a very low sound. The first written record of a rackett is younger than this wedding. It is from 1576.",
+     "ref": 45
+    },
+    {
+     "text": "Another piece by Striggio was for six bass trombones, and one of them played an octave lower than usual.",
+     "ref": 43
+    }
+   ],
+   "piece": {
+    "work": "Ecce beatam lucem",
+    "by": "Alessandro Striggio",
+    "year": 1568
+   },
+   "players": [
+    {
+     "inst": "viola-da-gamba",
+     "n": 8,
+     "as": "Viols, bowed strings with frets",
+     "exact": true,
+     "ref": 43
+    },
+    {
+     "inst": "bass-recorder",
+     "n": 8,
+     "as": "Large recorders. The eyewitness wrote \"flauti grossi\", large flutes",
+     "exact": true,
+     "ref": 78
+    },
+    {
+     "inst": "sackbut",
+     "n": 8,
+     "as": "Trombones, the slim early kind",
+     "exact": true,
+     "ref": 43
+    },
+    {
+     "inst": "lute",
+     "n": 1,
+     "as": "Bass lute",
+     "exact": true,
+     "ref": 43
+    },
+    {
+     "inst": "harpsichord",
+     "n": 1,
+     "as": "Harpsichord",
+     "exact": true,
+     "ref": 43
+    },
+    {
+     "inst": "choir",
+     "n": 16,
+     "as": "Singers for the other 16 parts, probably one for each part",
+     "exact": false,
+     "ref": 78
+    }
+   ],
+   "refs": [
+    43,
+    44,
+    45,
+    46,
+    47,
+    78
+   ]
+  },
+  {
+   "id": "mantua-1607",
+   "name": "Monteverdi's opera L'Orfeo at the court of Mantua",
+   "short": "Mantua, 1607",
+   "year": 1607,
+   "place": "Mantua",
+   "kind": "opera",
+   "what": "The first fully developed opera, written for the carnival at the court of Mantua. The score of 1609 lists about 41 instruments, each chosen for its color.",
+   "podium": false,
+   "led": "The leader is not known. No detailed report of the first night exists. In Germany a music master of that time tapped the beat with a staff or a roll of paper.",
+   "ledRef": 48,
+   "quirks": [
+    {
+     "text": "After the Toccata they never all played at once. Strings, harpsichords and recorders stand for the green fields of the living. Cornetts, trombones and a buzzing regal stand for the underworld.",
+     "ref": 0
+    },
+    {
+     "text": "Rooms for such shows were small. The conductor Nikolaus Harnoncourt says that the audience was often hardly larger than the group of performers.",
+     "ref": 0
+    }
+   ],
+   "piece": {
+    "work": "L'Orfeo",
+    "by": "Claudio Monteverdi",
+    "year": 1607,
+    "part": "the Toccata, a fanfare before the curtain",
+    "score": "mantua-1607"
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 4,
+     "as": "Violins, in two groups, from the ten \"viole da brazzo\"",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "violino-piccolo",
+     "n": 2,
+     "as": "Small French violins, \"violini piccoli alla francese\"",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "viola",
+     "n": 4,
+     "as": "Violas, from the ten \"viole da brazzo\"",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "cello",
+     "n": 2,
+     "as": "Bass violins, from the ten \"viole da brazzo\"",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "violone",
+     "n": 2,
+     "as": "Contrabass viols, \"contrabassi de viola\"",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "viola-da-gamba",
+     "n": 3,
+     "as": "Bass viols",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "theorbo",
+     "n": 3,
+     "as": "Chitarroni, very large lutes",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "triple-harp",
+     "n": 1,
+     "as": "Double harp, \"arpa doppia\"",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "harpsichord",
+     "n": 2,
+     "as": "Harpsichords, \"gravicembani\"",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "positive-organ",
+     "n": 2,
+     "as": "Small organs, with wooden pipes, \"organi di legno\"",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "regal",
+     "n": 1,
+     "as": "Regal",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "recorder",
+     "n": 2,
+     "as": "Small recorders",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "cornett",
+     "n": 2,
+     "as": "Cornetts",
+     "exact": true,
+     "ref": 0
+    },
+    {
+     "inst": "sackbut",
+     "n": 5,
+     "as": "Trombones, four or five",
+     "exact": false,
+     "ref": 0
+    },
+    {
+     "inst": "natural-trumpet",
+     "n": 4,
+     "as": "Trumpets, three of them with mutes",
+     "exact": false,
+     "ref": 82
+    },
+    {
+     "inst": "tenor",
+     "n": 1,
+     "as": "Orfeo, probably Francesco Rasi, tenor",
+     "exact": true,
+     "ref": 0
+    }
+   ],
+   "seating": "Not known. Even the room is not certain. It was perhaps the Galleria dei Fiumi in the palace.",
+   "refs": [
+    0,
+    1,
+    48,
+    82
+   ]
+  },
+  {
+   "id": "france-1670",
+   "name": "The 24 Violins of the King",
+   "short": "French court, 1670",
+   "year": 1670,
+   "place": "The court of Louis XIV",
+   "kind": "orchestra",
+   "what": "The string band of Louis XIV. It played at royal suppers, balls, weddings and funerals, and other courts copied it. Jean-Baptiste Lully wrote for it and asked for strict discipline. A decree ended it in 1761, and Italian and German instruments slowly took the place of its own.",
+   "podium": true,
+   "led": "The king's music master on duty beats the time. That is how a report of 1737 describes it.",
+   "ledRef": 2,
+   "quirks": [
+    {
+     "text": "It is an orchestra of violins in five parts. The middle is full: twelve players share three viola parts with their own names, haute-contre, taille and quinte.",
+     "ref": 2
+    },
+    {
+     "text": "The violins and violas of this band are back. Two makers began to build them again in a project of 2008. The six basses are due in 2026 and 2027.",
+     "ref": 3
+    },
+    {
+     "text": "The sources differ about Lully. One says that he directed the 24 from 1653. Another says that he got a second band then, the Petits Violons. They were open to his new ideas, and the 24 were slow to change.",
+     "ref": 49
+    },
+    {
+     "text": "Lully beat the time with a long staff. In a Te Deum for the king he hit his own foot. He did not let the doctors cut off the toe, and he died of the infection.",
+     "ref": 49
+    }
+   ],
+   "piece": {
+    "work": "Le Bourgeois gentilhomme",
+    "by": "Jean-Baptiste Lully",
+    "year": 1670
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 6,
+     "as": "Dessus de violon, the top part",
+     "exact": true,
+     "ref": 2
+    },
+    {
+     "inst": "viola",
+     "n": 4,
+     "as": "Hautes-contre, \"hautes-contre de violon\", the first viola part",
+     "exact": true,
+     "ref": 2
+    },
+    {
+     "inst": "viola",
+     "n": 4,
+     "as": "Tailles, \"tailles de violon\", the second viola part",
+     "exact": true,
+     "ref": 2
+    },
+    {
+     "inst": "viola",
+     "n": 4,
+     "as": "Quintes, \"quintes de violon\", the third viola part",
+     "exact": true,
+     "ref": 2
+    },
+    {
+     "inst": "cello",
+     "n": 6,
+     "as": "Basses de violon, the low violins of the French",
+     "exact": true,
+     "ref": 2
+    }
+   ],
+   "seating": "At the royal supper they gathered in the antechamber where the king ate in public. The twelve \"Grands Hautbois\" of the stables often joined them.",
+   "refs": [
+    2,
+    3,
+    4,
+    5,
+    49
+   ]
+  },
+  {
+   "id": "leipzig-1730",
+   "name": "Bach's church music in Leipzig",
+   "short": "Leipzig, 1730",
+   "year": 1730,
+   "place": "Leipzig",
+   "kind": "church",
+   "what": "In August 1730 Bach told the town council what good church music needs: at least 18 players, 20 with flutes, and 12 or better 16 singers for each choir. This is his wish list.",
+   "podium": false,
+   "led": "Bach directs the music himself. At least once, in 1727, he led from the harpsichord.",
+   "ledRef": 50,
+   "quirks": [
+    {
+     "text": "The town gave him eight players: four town pipers, three fiddlers and an assistant. Bach wrote that he would rather not comment on their skill.",
+     "ref": 6
+    },
+    {
+     "text": "Why three singers for each part and not two? Because singers often got sick at this time of year. As proof Bach pointed to the prescriptions of the school doctor for the apothecary.",
+     "ref": 83
+    },
+    {
+     "text": "In the 18th century the leader of a group of players was usually one of them. He gave the beat with the bow of his violin, or with his hands at the keyboard.",
+     "ref": 48
+    }
+   ],
+   "piece": {
+    "work": "Wir danken dir, Gott, BWV 29",
+    "by": "Johann Sebastian Bach",
+    "year": 1731,
+    "part": "the start of the Sinfonia with solo organ",
+    "score": "leipzig-1730"
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 4,
+     "as": "Violins, first and second, at least two each",
+     "exact": true,
+     "ref": 6
+    },
+    {
+     "inst": "viola",
+     "n": 4,
+     "as": "Violas, first and second, two each",
+     "exact": true,
+     "ref": 6
+    },
+    {
+     "inst": "cello",
+     "n": 2,
+     "as": "Cellos",
+     "exact": true,
+     "ref": 6
+    },
+    {
+     "inst": "violone",
+     "n": 1,
+     "as": "Violone",
+     "exact": true,
+     "ref": 6
+    },
+    {
+     "inst": "baroque-flute",
+     "n": 2,
+     "as": "Flutes, if the piece needs them",
+     "exact": true,
+     "ref": 6
+    },
+    {
+     "inst": "baroque-oboe",
+     "n": 2,
+     "as": "Oboes, or three if necessary",
+     "exact": true,
+     "ref": 6
+    },
+    {
+     "inst": "bassoon",
+     "n": 1,
+     "as": "Bassoon, or two",
+     "exact": true,
+     "ref": 6
+    },
+    {
+     "inst": "natural-trumpet",
+     "n": 3,
+     "as": "Trumpets",
+     "exact": true,
+     "ref": 6
+    },
+    {
+     "inst": "timpani",
+     "n": 1,
+     "as": "Kettledrums",
+     "exact": true,
+     "ref": 6
+    },
+    {
+     "inst": "pipe-organ",
+     "n": 1,
+     "as": "Organ, as in Cantata BWV 29",
+     "exact": false,
+     "ref": 7
+    },
+    {
+     "inst": "choir",
+     "n": 12,
+     "as": "Choir, boys and young men of St. Thomas, three to a part",
+     "exact": true,
+     "ref": 6
+    }
+   ],
+   "refs": [
+    6,
+    7,
+    48,
+    50,
+    83
+   ]
+  },
+  {
+   "id": "london-1749",
+   "name": "Handel's Music for the Royal Fireworks",
+   "short": "London, 1749",
+   "year": 1749,
+   "place": "Green Park, London",
+   "kind": "band",
+   "what": "An outdoor band, made to be heard between cannons and fireworks. The score asks for 55 wind players and three kettledrummers. Side drums may join in, but they have no written part. Britain was celebrating a peace treaty.",
+   "podium": true,
+   "led": "Handel conducts his own music. The notes of the Santa Barbara Symphony say so.",
+   "ledRef": 8,
+   "quirks": [
+    {
+     "text": "The music and the fireworks shared a wooden building over 100 feet tall. During the show a part of it caught fire, and the crowd ran away.",
+     "ref": 8
+    },
+    {
+     "text": "King George II wanted \"martial\" instruments only and hoped that there would be \"no fiddles\". Handel added strings later, for a concert in the Foundling Hospital.",
+     "ref": 51
+    },
+    {
+     "text": "Six days before, people came to hear the rehearsal in Vauxhall Gardens. Reports speak of over 12,000 visitors, and of a traffic jam of carriages on London Bridge that lasted three hours.",
+     "ref": 51
+    }
+   ],
+   "piece": {
+    "work": "Music for the Royal Fireworks",
+    "by": "George Frideric Handel",
+    "year": 1749,
+    "part": "La Réjouissance",
+    "score": "london-1749"
+   },
+   "players": [
+    {
+     "inst": "baroque-oboe",
+     "n": 24,
+     "as": "Oboes, in three parts",
+     "exact": true,
+     "ref": 8
+    },
+    {
+     "inst": "bassoon",
+     "n": 12,
+     "as": "Bassoons",
+     "exact": true,
+     "ref": 8
+    },
+    {
+     "inst": "contrabassoon",
+     "n": 1,
+     "as": "Contrabassoon",
+     "exact": true,
+     "ref": 51
+    },
+    {
+     "inst": "natural-horn",
+     "n": 9,
+     "as": "Horns, three to a part",
+     "exact": true,
+     "ref": 8
+    },
+    {
+     "inst": "natural-trumpet",
+     "n": 9,
+     "as": "Trumpets, three to a part",
+     "exact": true,
+     "ref": 8
+    },
+    {
+     "inst": "timpani",
+     "n": 3,
+     "as": "Kettledrummers, with a pair each",
+     "exact": true,
+     "ref": 8
+    }
+   ],
+   "seating": "The musicians played in the wooden building that was made for the fireworks.",
+   "refs": [
+    8,
+    51
+   ]
+  },
+  {
+   "id": "mannheim-1758",
+   "name": "The court orchestra of Mannheim",
+   "short": "Mannheim, 1758",
+   "year": 1758,
+   "place": "Mannheim",
+   "kind": "orchestra",
+   "what": "An orchestra famous all over Europe, twice the size of the one that Haydn had. Johann Stamitz, who died in 1757, had taught every player himself. The clarinets came in 1758.",
+   "podium": false,
+   "led": "Christian Cannabich leads from the first violin chair, with a nod of the head and a jerk of the elbow.",
+   "ledRef": 9,
+   "quirks": [
+    {
+     "text": "The English traveler Charles Burney called it \"an army of generals\", fit to plan a battle and to fight it.",
+     "ref": 9
+    },
+    {
+     "text": "They were famous for playing softer and louder together. A writer of the time heard thunder in their loud playing, a waterfall in the crescendo and a breath of spring in the soft notes.",
+     "ref": 9
+    },
+    {
+     "text": "In most orchestras the bows of a group go up and down together. Mannheim often gets the thanks for this, but Corelli in Rome asked for it long before. He stopped a rehearsal as soon as he saw one irregular bow.",
+     "ref": 84
+    }
+   ],
+   "piece": {
+    "work": "Symphony in D major (printed after his death)",
+    "by": "Johann Stamitz",
+    "year": 1759,
+    "part": "the first bars, with the famous crescendo",
+    "score": "mannheim-1758"
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 20,
+     "as": "Violins, first and second",
+     "exact": true,
+     "ref": 9
+    },
+    {
+     "inst": "viola",
+     "n": 4,
+     "as": "Violas",
+     "exact": true,
+     "ref": 9
+    },
+    {
+     "inst": "cello",
+     "n": 4,
+     "as": "Cellos",
+     "exact": true,
+     "ref": 9
+    },
+    {
+     "inst": "double-bass",
+     "n": 2,
+     "as": "Double basses. Another source counts four in 1756",
+     "exact": false,
+     "ref": 81
+    },
+    {
+     "inst": "baroque-flute",
+     "n": 2,
+     "as": "Flutes",
+     "exact": true,
+     "ref": 9
+    },
+    {
+     "inst": "baroque-oboe",
+     "n": 2,
+     "as": "Oboes",
+     "exact": true,
+     "ref": 9
+    },
+    {
+     "inst": "clarinet",
+     "n": 2,
+     "as": "Clarinets, new in 1758",
+     "exact": true,
+     "ref": 9
+    },
+    {
+     "inst": "bassoon",
+     "n": 2,
+     "as": "Bassoons",
+     "exact": true,
+     "ref": 9
+    },
+    {
+     "inst": "natural-horn",
+     "n": 2,
+     "as": "Horns, two as in a symphony by Stamitz",
+     "exact": false,
+     "ref": 52
+    }
+   ],
+   "refs": [
+    9,
+    52,
+    80,
+    81,
+    84
+   ]
+  },
+  {
+   "id": "vienna-1781",
+   "name": "A string quartet plays Haydn's Opus 33",
+   "short": "Vienna, 1781",
+   "year": 1781,
+   "place": "Vienna",
+   "kind": "chamber",
+   "what": "Four players and no conductor: two violins, a viola and a cello. At Christmas 1781 four men probably played one of the new quartets by Haydn for a grand duchess from Russia.",
+   "podium": false,
+   "led": "Nobody conducts. In a quartet the first violin usually starts the music with a sign of the head or the bow.",
+   "ledRef": 53,
+   "quirks": [
+    {
+     "text": "Haydn knew how to sell. He sent several letters with the same words and told each customer that these quartets were written \"in a completely new, special way\".",
+     "ref": 10
+    },
+    {
+     "text": "Four players, four names: probably Luigi Tomasini and Franz Asplmayr, violins, Thaddäus Huber, viola, and Joseph Weigl, cello. The hostess took two lessons from Haydn during her visit.",
+     "ref": 10
+    },
+    {
+     "text": "Four composers once sat down as a quartet at a party in Vienna: Haydn and Dittersdorf on violins, Mozart on the viola, Vanhal on the cello. One guest, the singer Michael Kelly, called the playing only \"tolerable\", but he loved the evening.",
+     "ref": 11
+    }
+   ],
+   "piece": {
+    "work": "String Quartets, Op. 33",
+    "by": "Joseph Haydn",
+    "year": 1781,
+    "part": "the end of number 2, \"The Joke\"",
+    "score": "vienna-1781"
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 2,
+     "as": "Violins, first and second",
+     "exact": true,
+     "ref": 10
+    },
+    {
+     "inst": "viola",
+     "n": 1,
+     "as": "Viola",
+     "exact": true,
+     "ref": 10
+    },
+    {
+     "inst": "cello",
+     "n": 1,
+     "as": "Cello",
+     "exact": true,
+     "ref": 10
+    }
+   ],
+   "refs": [
+    10,
+    11,
+    12,
+    53
+   ]
+  },
+  {
+   "id": "vienna-1824",
+   "name": "The first night of Beethoven's Ninth Symphony",
+   "short": "Vienna, 1824",
+   "year": 1824,
+   "place": "Theater am Kärntnertor, Vienna",
+   "kind": "orchestra",
+   "what": "A symphony with a choir. Beethoven asked for 24 violins, two players for each wind part and 80 to 100 singers.",
+   "podium": true,
+   "led": "Michael Umlauf conducts. The almost deaf Beethoven stands there too and beats time, but the players must not follow him.",
+   "ledRef": 54,
+   "quirks": [
+    {
+     "text": "The orchestra was a mix of professionals and amateurs, and there was time for only two rehearsals.",
+     "ref": 13
+    },
+    {
+     "text": "Beethoven could not hear the applause. The singer Caroline Unger went to him and turned him around, so that he could see the people clap.",
+     "ref": 54
+    },
+    {
+     "text": "Two of the solo singers were very young. Henriette Sontag was 18 and Caroline Unger was 20.",
+     "ref": 54
+    }
+   ],
+   "piece": {
+    "work": "Symphony No. 9",
+    "by": "Ludwig van Beethoven",
+    "year": 1824,
+    "part": "the choir sings the Ode to Joy",
+    "score": "vienna-1824"
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 24,
+     "as": "Violins, 12 first and 12 second, as Beethoven asked for",
+     "exact": false,
+     "ref": 13
+    },
+    {
+     "inst": "viola",
+     "n": 10,
+     "as": "Violas, as Beethoven asked for",
+     "exact": false,
+     "ref": 13
+    },
+    {
+     "inst": "cello",
+     "n": 6,
+     "as": "Cellos. A letter by Beethoven asks for 12 cellos and basses together",
+     "exact": false,
+     "ref": 55
+    },
+    {
+     "inst": "double-bass",
+     "n": 6,
+     "as": "Double basses. Some scholars read the letter as 12 cellos and 12 basses",
+     "exact": false,
+     "ref": 79
+    },
+    {
+     "inst": "piccolo",
+     "n": 1,
+     "as": "Piccolo",
+     "exact": true,
+     "ref": 14
+    },
+    {
+     "inst": "flute",
+     "n": 4,
+     "as": "Flutes, two parts with two players each",
+     "exact": true,
+     "ref": 13
+    },
+    {
+     "inst": "oboe",
+     "n": 4,
+     "as": "Oboes, two parts with two players each",
+     "exact": true,
+     "ref": 13
+    },
+    {
+     "inst": "clarinet",
+     "n": 4,
+     "as": "Clarinets, two parts with two players each",
+     "exact": true,
+     "ref": 13
+    },
+    {
+     "inst": "bassoon",
+     "n": 4,
+     "as": "Bassoons, two parts with two players each",
+     "exact": true,
+     "ref": 13
+    },
+    {
+     "inst": "contrabassoon",
+     "n": 1,
+     "as": "Contrabassoon",
+     "exact": true,
+     "ref": 14
+    },
+    {
+     "inst": "natural-horn",
+     "n": 8,
+     "as": "Horns, four parts with two players each",
+     "exact": false,
+     "ref": 13
+    },
+    {
+     "inst": "natural-trumpet",
+     "n": 4,
+     "as": "Trumpets, two parts with two players each",
+     "exact": false,
+     "ref": 13
+    },
+    {
+     "inst": "trombone",
+     "n": 3,
+     "as": "Trombones, alto, tenor and bass",
+     "exact": false,
+     "ref": 14
+    },
+    {
+     "inst": "timpani",
+     "n": 1,
+     "as": "Kettledrums",
+     "exact": true,
+     "ref": 14
+    },
+    {
+     "inst": "bass-drum",
+     "n": 1,
+     "as": "Bass drum",
+     "exact": true,
+     "ref": 14
+    },
+    {
+     "inst": "cymbals",
+     "n": 1,
+     "as": "Cymbals",
+     "exact": true,
+     "ref": 14
+    },
+    {
+     "inst": "triangle",
+     "n": 1,
+     "as": "Triangle",
+     "exact": true,
+     "ref": 14
+    },
+    {
+     "inst": "soprano",
+     "n": 1,
+     "as": "Henriette Sontag, soprano",
+     "exact": true,
+     "ref": 54
+    },
+    {
+     "inst": "alto",
+     "n": 1,
+     "as": "Caroline Unger, alto",
+     "exact": true,
+     "ref": 54
+    },
+    {
+     "inst": "tenor",
+     "n": 1,
+     "as": "Anton Haizinger, tenor",
+     "exact": true,
+     "ref": 54
+    },
+    {
+     "inst": "bass",
+     "n": 1,
+     "as": "Joseph Seipelt, bass",
+     "exact": true,
+     "ref": 54
+    },
+    {
+     "inst": "choir",
+     "n": 90,
+     "as": "Choir, 80 to 100 singers",
+     "exact": false,
+     "ref": 13
+    }
+   ],
+   "seating": "In Vienna most players stood. First and second violins faced each other, winds stood in a line, trumpets, trombones and drums at the back. A choir usually stood in front of the orchestra, toward the audience.",
+   "refs": [
+    13,
+    14,
+    54,
+    55,
+    79
+   ]
+  },
+  {
+   "id": "paris-1830",
+   "name": "Berlioz's Symphonie fantastique",
+   "short": "Paris, 1830",
+   "year": 1830,
+   "place": "Hall of the Conservatoire, Paris",
+   "kind": "orchestra",
+   "what": "A symphony that tells an opium dream, with harps at a ball, thunder in the country and bells at a witches' party. The score asks for bells, two harp parts, an English horn and four timpani players. The numbers here are from the score of 1845.",
+   "podium": true,
+   "led": "François-Antoine Habeneck conducts, the leader of the famous concerts of the Conservatoire.",
+   "ledRef": 19,
+   "quirks": [
+    {
+     "text": "Four players at the timpani make the sound of far thunder. The drums are tuned to four different notes.",
+     "ref": 85
+    },
+    {
+     "text": "This was still small for Berlioz. In his book on orchestration he planned a festival orchestra of 467 players, with 120 violins.",
+     "ref": 16
+    },
+    {
+     "text": "The dream is about a real woman, the actress Harriet Smithson, who refused to meet him. She was not there on the first night. She heard the work in 1832, and a year later she married Berlioz.",
+     "ref": 17
+    },
+    {
+     "text": "Berlioz had clear ideas about the stick of a conductor: light, half a meter long, and white, so that all can see it. He knew violinists who conducted with their bow, but a bow bends too much.",
+     "ref": 56
+    }
+   ],
+   "piece": {
+    "work": "Symphonie fantastique",
+    "by": "Hector Berlioz",
+    "year": 1830,
+    "part": "the end of the March to the Scaffold",
+    "score": "paris-1830"
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 30,
+     "as": "Violins, 15 first and 15 second, the least that the score asks for",
+     "exact": false,
+     "ref": 17
+    },
+    {
+     "inst": "viola",
+     "n": 10,
+     "as": "Violas, the least that the score asks for",
+     "exact": false,
+     "ref": 17
+    },
+    {
+     "inst": "cello",
+     "n": 11,
+     "as": "Cellos, the least that the score asks for",
+     "exact": false,
+     "ref": 17
+    },
+    {
+     "inst": "double-bass",
+     "n": 9,
+     "as": "Double basses, the least that the score asks for",
+     "exact": false,
+     "ref": 17
+    },
+    {
+     "inst": "flute",
+     "n": 2,
+     "as": "Flutes, the second also piccolo",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "oboe",
+     "n": 2,
+     "as": "Oboes, the second also English horn",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "clarinet",
+     "n": 2,
+     "as": "Clarinets, one also the shrill E-flat clarinet",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "bassoon",
+     "n": 4,
+     "as": "Bassoons",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "natural-horn",
+     "n": 4,
+     "as": "Horns",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "natural-trumpet",
+     "n": 2,
+     "as": "Trumpets",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "cornet",
+     "n": 2,
+     "as": "Cornets",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "trombone",
+     "n": 3,
+     "as": "Trombones",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "ophicleide",
+     "n": 2,
+     "as": "Ophicleides, played on tubas today",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "timpani",
+     "n": 4,
+     "as": "Timpani, four players",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "bass-drum",
+     "n": 1,
+     "as": "Bass drum",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "snare-drum",
+     "n": 1,
+     "as": "Snare drum",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "cymbals",
+     "n": 1,
+     "as": "Cymbals",
+     "exact": true,
+     "ref": 18
+    },
+    {
+     "inst": "church-bell",
+     "n": 2,
+     "as": "Bells, in C and G",
+     "exact": false,
+     "ref": 17
+    },
+    {
+     "inst": "harp",
+     "n": 4,
+     "as": "Harps, two parts for several players each",
+     "exact": false,
+     "ref": 18
+    }
+   ],
+   "seating": "Berlioz writes that this hall had only four or five rows of steps. The basses and the winds sat on them, and the violins and violas on the flat stage. He himself wanted steps for the whole orchestra, eight rows or at least five.",
+   "refs": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    56,
+    57,
+    85
+   ]
+  },
+  {
+   "id": "london-1860",
+   "name": "A brass band contest at the Crystal Palace",
+   "short": "Crystal Palace, 1860",
+   "year": 1860,
+   "place": "Crystal Palace, London",
+   "kind": "band",
+   "what": "Two days of contests for brass bands. The Cyfarthfa Band, from an ironworks in Wales, comes third in the national contest on the first day and wins the contest on the second. A photograph of the 1850s shows these 21 players. How many came to London is not known.",
+   "podium": true,
+   "led": "Ralph Livsey conducts. A newspaper of 1860 lists him as the conductor of the band.",
+   "ledRef": 58,
+   "quirks": [
+    {
+     "text": "On the first afternoon all bands played together, Handel's Hallelujah Chorus and Mendelssohn's Wedding March. One count says 1,390 players. A newspaper of the time guessed about 900.",
+     "ref": 58
+    },
+    {
+     "text": "A gong seven feet wide stood in the middle of the orchestra. Two men beat it with sticks \"as big as babies\", and the work was so hard that others had to take over.",
+     "ref": 58
+    },
+    {
+     "text": "Robert Thompson Crawshay, the son of the owner of the ironworks, became famous with his band. He knew little about music, and from 1859 he was nearly deaf.",
+     "ref": 59
+    },
+    {
+     "text": "Before he came to Wales, Livsey played solos on the keyed bugle in the band of a traveling circus with wild animals.",
+     "ref": 59
+    }
+   ],
+   "piece": {
+    "work": "Overture to \"Nabucco\"",
+    "by": "Giuseppe Verdi",
+    "year": 1842
+   },
+   "players": [
+    {
+     "inst": "keyed-trumpet",
+     "n": 3,
+     "as": "Keyed bugles, shown here as keyed trumpets",
+     "exact": false,
+     "ref": 59
+    },
+    {
+     "inst": "cornet",
+     "n": 4,
+     "as": "Cornets",
+     "exact": false,
+     "ref": 59
+    },
+    {
+     "inst": "tenor-horn",
+     "n": 2,
+     "as": "Tenor horns",
+     "exact": false,
+     "ref": 59
+    },
+    {
+     "inst": "baritone-horn",
+     "n": 2,
+     "as": "Unknown brass, two instruments that nobody can name, shown here as baritone horns",
+     "exact": false,
+     "ref": 59
+    },
+    {
+     "inst": "trombone",
+     "n": 4,
+     "as": "Trombones",
+     "exact": false,
+     "ref": 59
+    },
+    {
+     "inst": "euphonium",
+     "n": 1,
+     "as": "Euphonium",
+     "exact": false,
+     "ref": 59
+    },
+    {
+     "inst": "ophicleide",
+     "n": 1,
+     "as": "Ophicleide",
+     "exact": false,
+     "ref": 59
+    },
+    {
+     "inst": "tuba",
+     "n": 2,
+     "as": "Valved basses, shown here as tubas",
+     "exact": false,
+     "ref": 59
+    },
+    {
+     "inst": "field-drum",
+     "n": 1,
+     "as": "Side drum",
+     "exact": false,
+     "ref": 59
+    },
+    {
+     "inst": "bass-drum",
+     "n": 1,
+     "as": "Bass drum",
+     "exact": false,
+     "ref": 59
+    }
+   ],
+   "refs": [
+    58,
+    59,
+    60,
+    61
+   ]
+  },
+  {
+   "id": "bayreuth-1876",
+   "name": "Wagner's Ring at Bayreuth",
+   "short": "Bayreuth, 1876",
+   "year": 1876,
+   "place": "Festspielhaus, Bayreuth",
+   "kind": "opera",
+   "what": "The first complete Ring, four operas in a theater that Wagner built for it. The score asks for more than 100 players. They sat in a pit under the stage, away from the eyes of the audience.",
+   "podium": true,
+   "led": "Hans Richter conducts the first complete Ring.",
+   "ledRef": 63,
+   "quirks": [
+    {
+     "text": "Eighteen anvils hammer behind the stage in \"Das Rheingold\", when Wotan goes down to the dwarfs. They have different sizes and are tuned to F in three octaves.",
+     "ref": 86
+    },
+    {
+     "text": "Wagner called the covered pit the \"mystic abyss\". It goes down in steps under the stage. Two rows of seats had to go so that the orchestra would fit.",
+     "ref": 21
+    },
+    {
+     "text": "The musicians hardly hear the singers, and in some corners not even themselves. Some of the conductors there wear shirts that reflect light.",
+     "ref": 21
+    }
+   ],
+   "piece": {
+    "work": "Das Rheingold",
+    "by": "Richard Wagner",
+    "year": 1854,
+    "part": "the last bars, when the gods enter Valhalla",
+    "score": "bayreuth-1876"
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 32,
+     "as": "Violins, 16 first and 16 second",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "viola",
+     "n": 12,
+     "as": "Violas",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "cello",
+     "n": 12,
+     "as": "Cellos",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "double-bass",
+     "n": 8,
+     "as": "Double basses",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "harp",
+     "n": 6,
+     "as": "Harps, and a seventh off the stage",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "piccolo",
+     "n": 1,
+     "as": "Piccolo",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "flute",
+     "n": 3,
+     "as": "Flutes",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "oboe",
+     "n": 3,
+     "as": "Oboes",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "cor-anglais",
+     "n": 1,
+     "as": "English horn",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "clarinet",
+     "n": 3,
+     "as": "Clarinets",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "bass-clarinet",
+     "n": 1,
+     "as": "Bass clarinet",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "bassoon",
+     "n": 3,
+     "as": "Bassoons",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "french-horn",
+     "n": 4,
+     "as": "Horns, the players 1 to 4",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "wagner-tuba",
+     "n": 4,
+     "as": "Wagner tubas, played by horns 5 to 8",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "trumpet",
+     "n": 3,
+     "as": "Trumpets",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "bass-trumpet",
+     "n": 1,
+     "as": "Bass trumpet",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "trombone",
+     "n": 2,
+     "as": "Tenor trombones",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "bass-trombone",
+     "n": 1,
+     "as": "Bass trombone",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "contrabass-trombone",
+     "n": 1,
+     "as": "Contrabass trombone",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "tuba",
+     "n": 1,
+     "as": "Contrabass tuba",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "timpani",
+     "n": 2,
+     "as": "Timpani, two players",
+     "exact": true,
+     "ref": 62
+    },
+    {
+     "inst": "bass-drum",
+     "n": 1,
+     "as": "Bass drum",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "cymbals",
+     "n": 1,
+     "as": "Cymbals",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "triangle",
+     "n": 1,
+     "as": "Triangle",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "tam-tam",
+     "n": 1,
+     "as": "Tam-tam",
+     "exact": true,
+     "ref": 20
+    },
+    {
+     "inst": "anvil",
+     "n": 18,
+     "as": "Anvils, off the stage",
+     "exact": true,
+     "ref": 62
+    }
+   ],
+   "seating": "First violins on the right of the conductor, seconds on the left, the reverse of the usual order. Then down the steps: violas, cellos, basses and harps, woodwinds, horns and trumpets. Trombones, tubas and drums are deepest under the stage.",
+   "refs": [
+    20,
+    21,
+    22,
+    62,
+    63,
+    86
+   ]
+  },
+  {
+   "id": "munich-1910",
+   "name": "The first night of Mahler's Eighth Symphony",
+   "short": "Munich, 1910",
+   "year": 1910,
+   "place": "Neue Musik-Festhalle, Munich",
+   "kind": "orchestra",
+   "what": "About a thousand people, and Mahler in front of them. Several sources say 858 singers and 171 players, another counts 1,015 people in all. Perhaps some singers from Vienna never reached the hall. The number of strings here is an estimate.",
+   "podium": true,
+   "led": "Gustav Mahler conducts. It was the last time that he led the first night of a work of his own.",
+   "ledRef": 23,
+   "quirks": [
+    {
+     "text": "The name \"Symphony of a Thousand\" was an advertisement by the concert agent Emil Gutmann. Mahler did not like it. He feared \"a catastrophic Barnum and Bailey show\".",
+     "ref": 23
+    },
+    {
+     "text": "Even a mandolin, a harmonium and a church organ are in the score. Seven more brass players stand somewhere else in the hall and join for the ends.",
+     "ref": 24
+    },
+    {
+     "text": "Mahler drafted it in about eight weeks in the summer of 1906.",
+     "ref": 25
+    }
+   ],
+   "piece": {
+    "work": "Symphony No. 8",
+    "by": "Gustav Mahler",
+    "year": 1906,
+    "part": "the first bars, \"Veni, creator spiritus\"",
+    "score": "munich-1910"
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 58,
+     "as": "Violins, first and second, a share of about 116 strings",
+     "exact": false,
+     "ref": 26
+    },
+    {
+     "inst": "viola",
+     "n": 22,
+     "as": "Violas, an estimate",
+     "exact": false,
+     "ref": 26
+    },
+    {
+     "inst": "cello",
+     "n": 22,
+     "as": "Cellos, an estimate",
+     "exact": false,
+     "ref": 26
+    },
+    {
+     "inst": "double-bass",
+     "n": 14,
+     "as": "Double basses, an estimate",
+     "exact": false,
+     "ref": 26
+    },
+    {
+     "inst": "piccolo",
+     "n": 2,
+     "as": "Piccolos",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "flute",
+     "n": 4,
+     "as": "Flutes",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "oboe",
+     "n": 4,
+     "as": "Oboes",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "cor-anglais",
+     "n": 1,
+     "as": "English horn",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "e-flat-clarinet",
+     "n": 1,
+     "as": "E-flat clarinet",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "clarinet",
+     "n": 3,
+     "as": "Clarinets",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "bass-clarinet",
+     "n": 1,
+     "as": "Bass clarinet",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "bassoon",
+     "n": 4,
+     "as": "Bassoons",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "contrabassoon",
+     "n": 1,
+     "as": "Contrabassoon",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "french-horn",
+     "n": 8,
+     "as": "Horns",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "trumpet",
+     "n": 4,
+     "as": "Trumpets",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "trombone",
+     "n": 4,
+     "as": "Trombones",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "tuba",
+     "n": 1,
+     "as": "Tuba",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "trumpet",
+     "n": 4,
+     "as": "Off-stage trumpets",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "trombone",
+     "n": 3,
+     "as": "Off-stage trombones",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "timpani",
+     "n": 1,
+     "as": "Timpani",
+     "exact": false,
+     "ref": 24
+    },
+    {
+     "inst": "bass-drum",
+     "n": 1,
+     "as": "Percussion, bass drum and cymbals",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "glockenspiel",
+     "n": 1,
+     "as": "Percussion, glockenspiel, bells, triangle and tam-tam",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "celesta",
+     "n": 1,
+     "as": "Celesta",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "grand-piano",
+     "n": 1,
+     "as": "Piano",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "harmonium",
+     "n": 1,
+     "as": "Harmonium",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "pipe-organ",
+     "n": 1,
+     "as": "Organ",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "harp",
+     "n": 2,
+     "as": "Harps, two or more",
+     "exact": false,
+     "ref": 24
+    },
+    {
+     "inst": "mandolin",
+     "n": 1,
+     "as": "Mandolin, or several",
+     "exact": false,
+     "ref": 24
+    },
+    {
+     "inst": "soprano",
+     "n": 3,
+     "as": "Solo sopranos",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "alto",
+     "n": 2,
+     "as": "Solo altos",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "tenor",
+     "n": 1,
+     "as": "Solo tenor",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "baritone",
+     "n": 1,
+     "as": "Solo baritone",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "bass",
+     "n": 1,
+     "as": "Solo bass",
+     "exact": true,
+     "ref": 24
+    },
+    {
+     "inst": "choir",
+     "n": 500,
+     "as": "Two mixed choirs, from Munich, Leipzig and Vienna. The number is what remains without the children and the soloists",
+     "exact": false,
+     "ref": 26
+    },
+    {
+     "inst": "choir",
+     "n": 350,
+     "as": "Children's choir, from the Munich Zentral-Singschule",
+     "exact": true,
+     "ref": 23
+    }
+   ],
+   "refs": [
+    23,
+    24,
+    25,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "paris-1913",
+   "name": "Stravinsky's Rite of Spring",
+   "short": "Paris, 1913",
+   "year": 1913,
+   "place": "Théâtre des Champs-Élysées, Paris",
+   "kind": "orchestra",
+   "what": "A ballet about a girl who dances herself to death. The 99 players hardly fit into the pit. The score asks for 20 woodwinds, 18 brass players and a güiro, a gourd that is scraped with a stick.",
+   "podium": true,
+   "led": "Pierre Monteux conducts. People throw things at the orchestra, and he plays on to the end.",
+   "ledRef": 64,
+   "quirks": [
+    {
+     "text": "The first night on 29 May 1913 ended in a brawl. First some people laughed, then two camps shouted at each other. Sergei Diaghilev switched the lights off and on. One account says that the police were called.",
+     "ref": 28
+    },
+    {
+     "text": "About forty of the worst troublemakers were thrown out of the hall. Perhaps the police helped, but nothing confirms it.",
+     "ref": 64
+    },
+    {
+     "text": "The noise in the hall was so great that the dancers needed help. Their choreographer Vaslav Nijinsky stood behind the stage and screamed the counts.",
+     "ref": 28
+    },
+    {
+     "text": "Monteux did not like the music when he first heard it, and that never changed. After he had conducted it fifty times he said: \"I do not like it now.\" He held 17 rehearsals with the orchestra.",
+     "ref": 64
+    }
+   ],
+   "piece": {
+    "work": "The Rite of Spring",
+    "by": "Igor Stravinsky",
+    "year": 1913
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 26,
+     "as": "Violins, first and second, a share of the 52 strings that remain of 99 players",
+     "exact": false,
+     "ref": 64
+    },
+    {
+     "inst": "viola",
+     "n": 10,
+     "as": "Violas, a share of the 52 strings",
+     "exact": false,
+     "ref": 64
+    },
+    {
+     "inst": "cello",
+     "n": 10,
+     "as": "Cellos, a share of the 52 strings",
+     "exact": false,
+     "ref": 64
+    },
+    {
+     "inst": "double-bass",
+     "n": 6,
+     "as": "Double basses, a share of the 52 strings",
+     "exact": false,
+     "ref": 64
+    },
+    {
+     "inst": "piccolo",
+     "n": 1,
+     "as": "Piccolo",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "flute",
+     "n": 3,
+     "as": "Flutes, the third also piccolo",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "alto-flute",
+     "n": 1,
+     "as": "Alto flute",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "oboe",
+     "n": 4,
+     "as": "Oboes, the fourth also English horn",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "cor-anglais",
+     "n": 1,
+     "as": "English horn",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "e-flat-clarinet",
+     "n": 1,
+     "as": "E-flat clarinet",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "clarinet",
+     "n": 3,
+     "as": "Clarinets, the third also bass clarinet",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "bass-clarinet",
+     "n": 1,
+     "as": "Bass clarinet",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "bassoon",
+     "n": 4,
+     "as": "Bassoons, the first opens the piece, very high",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "contrabassoon",
+     "n": 1,
+     "as": "Contrabassoon",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "french-horn",
+     "n": 6,
+     "as": "Horns, the players 1 to 6",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "wagner-tuba",
+     "n": 2,
+     "as": "Wagner tubas, played by horns 7 and 8",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "piccolo-trumpet",
+     "n": 1,
+     "as": "Piccolo trumpet",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "trumpet",
+     "n": 4,
+     "as": "Trumpets, the fourth also bass trumpet",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "trombone",
+     "n": 3,
+     "as": "Trombones",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "tuba",
+     "n": 2,
+     "as": "Tubas",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "timpani",
+     "n": 2,
+     "as": "Timpani, two players",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "bass-drum",
+     "n": 1,
+     "as": "Bass drum",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "tam-tam",
+     "n": 1,
+     "as": "Tam-tam",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "triangle",
+     "n": 1,
+     "as": "Triangle",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "tambourine",
+     "n": 1,
+     "as": "Tambourine",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "guiro",
+     "n": 1,
+     "as": "Güiro",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "crotales",
+     "n": 1,
+     "as": "Crotales",
+     "exact": true,
+     "ref": 29
+    },
+    {
+     "inst": "cymbals",
+     "n": 1,
+     "as": "Cymbals",
+     "exact": true,
+     "ref": 29
+    }
+   ],
+   "refs": [
+    28,
+    29,
+    64
+   ]
+  },
+  {
+   "id": "chicago-1923",
+   "name": "King Oliver's Creole Jazz Band",
+   "short": "Chicago, 1923",
+   "year": 1923,
+   "place": "Lincoln Gardens, Chicago",
+   "kind": "jazz",
+   "what": "Seven players with the sound of New Orleans, no conductor and no violins. In 1923 they made records, with two cornets in front.",
+   "podium": false,
+   "led": "Nobody conducts. King Oliver leads the band and plays the first cornet himself.",
+   "ledRef": 30,
+   "quirks": [
+    {
+     "text": "The second cornet was a young man whom King Oliver called to Chicago by telegram in 1922. His name was Louis Armstrong.",
+     "ref": 30
+    },
+    {
+     "text": "Armstrong married the pianist, Lil Hardin. She told him to leave the band, so that he would not stay number two next to Oliver.",
+     "ref": 30
+    },
+    {
+     "text": "Oliver changed the sound of his cornet with household things: a rubber plunger, a hat, bottles and cups. \"Dippermouth\" was a nickname of Armstrong.",
+     "ref": 31
+    }
+   ],
+   "piece": {
+    "work": "Dipper Mouth Blues",
+    "by": "King Oliver and Louis Armstrong",
+    "year": 1923
+   },
+   "players": [
+    {
+     "inst": "cornet",
+     "n": 1,
+     "as": "King Oliver, first cornet and leader",
+     "exact": true,
+     "ref": 30
+    },
+    {
+     "inst": "cornet",
+     "n": 1,
+     "as": "Louis Armstrong, second cornet",
+     "exact": true,
+     "ref": 30
+    },
+    {
+     "inst": "clarinet",
+     "n": 1,
+     "as": "Johnny Dodds, clarinet",
+     "exact": true,
+     "ref": 30
+    },
+    {
+     "inst": "trombone",
+     "n": 1,
+     "as": "Honoré Dutrey, trombone",
+     "exact": true,
+     "ref": 30
+    },
+    {
+     "inst": "upright-piano",
+     "n": 1,
+     "as": "Lil Hardin, piano",
+     "exact": true,
+     "ref": 30
+    },
+    {
+     "inst": "double-bass",
+     "n": 1,
+     "as": "Bill Johnson, bass",
+     "exact": true,
+     "ref": 30
+    },
+    {
+     "inst": "drum-kit",
+     "n": 1,
+     "as": "Baby Dodds, drums",
+     "exact": true,
+     "ref": 30
+    }
+   ],
+   "refs": [
+    30,
+    31
+   ]
+  },
+  {
+   "id": "new-york-1938",
+   "name": "Benny Goodman at Carnegie Hall",
+   "short": "New York, 1938",
+   "year": 1938,
+   "place": "Carnegie Hall, New York",
+   "kind": "jazz",
+   "what": "The big band enters the temple of classical music. On 16 January 1938 the band of Benny Goodman played in three sections, trumpets, trombones and saxophones, with piano, guitar, bass and drums.",
+   "podium": false,
+   "led": "Benny Goodman leads the band and plays the clarinet himself.",
+   "ledRef": 33,
+   "quirks": [
+    {
+     "text": "The idea began as a stunt of his publicist. All 2,760 seats sold out weeks before the concert.",
+     "ref": 33
+    },
+    {
+     "text": "People danced in the aisles of Carnegie Hall. The recording was a present from a man to his wife, a former singer of the band. A copy lay in a closet of Goodman for 12 years. It came out in 1950 and sold over a million copies.",
+     "ref": 32
+    },
+    {
+     "text": "In the last big number, \"Sing, Sing, Sing\", Goodman gave a solo to the pianist Jess Stacy without warning. A critic called the quiet solo the best thing that Stacy ever did.",
+     "ref": 33
+    }
+   ],
+   "piece": {
+    "work": "Sing, Sing, Sing (With a Swing)",
+    "by": "Benny Goodman and his orchestra",
+    "year": 1938
+   },
+   "players": [
+    {
+     "inst": "clarinet",
+     "n": 1,
+     "as": "Benny Goodman, clarinet and leader",
+     "exact": true,
+     "ref": 33
+    },
+    {
+     "inst": "trumpet",
+     "n": 3,
+     "as": "Trumpets, Harry James, Ziggy Elman and Chris Griffin",
+     "exact": true,
+     "ref": 33
+    },
+    {
+     "inst": "trombone",
+     "n": 2,
+     "as": "Trombones, Red Ballard and Vernon Brown",
+     "exact": true,
+     "ref": 33
+    },
+    {
+     "inst": "alto-saxophone",
+     "n": 2,
+     "as": "Alto saxophones, Hymie Schertzer and George Koenig",
+     "exact": true,
+     "ref": 33
+    },
+    {
+     "inst": "tenor-saxophone",
+     "n": 2,
+     "as": "Tenor saxophones, Art Rollini and Babe Russin",
+     "exact": true,
+     "ref": 33
+    },
+    {
+     "inst": "grand-piano",
+     "n": 1,
+     "as": "Jess Stacy, piano. Teddy Wilson took over for the trio and the quartet",
+     "exact": true,
+     "ref": 33
+    },
+    {
+     "inst": "archtop-guitar",
+     "n": 1,
+     "as": "Allan Reuss, guitar",
+     "exact": true,
+     "ref": 33
+    },
+    {
+     "inst": "double-bass",
+     "n": 1,
+     "as": "Harry Goodman, bass",
+     "exact": true,
+     "ref": 33
+    },
+    {
+     "inst": "drum-kit",
+     "n": 1,
+     "as": "Gene Krupa, drums",
+     "exact": true,
+     "ref": 33
+    },
+    {
+     "inst": "vibraphone",
+     "n": 1,
+     "as": "Lionel Hampton, vibraphone, only in the quartet",
+     "exact": true,
+     "ref": 33
+    },
+    {
+     "inst": "mezzo-soprano",
+     "n": 1,
+     "as": "Martha Tilton, singer",
+     "exact": true,
+     "ref": 33
+    }
+   ],
+   "refs": [
+    32,
+    33
+   ]
+  },
+  {
+   "id": "buenos-aires-1939",
+   "name": "The tango orchestra of Osvaldo Pugliese",
+   "short": "Buenos Aires, 1939",
+   "year": 1939,
+   "place": "Café El Nacional, Buenos Aires",
+   "kind": "jazz",
+   "what": "An \"orquesta típica\", the tango band of Buenos Aires: bandoneons, violins, piano and bass, and a singer. On 11 August 1939 the pianist Osvaldo Pugliese showed his new orchestra in a café on Corrientes Avenue.",
+   "podium": false,
+   "led": "Nobody stands in front. Osvaldo Pugliese leads the band from the piano.",
+   "ledRef": 66,
+   "quirks": [
+    {
+     "text": "The orchestra belonged to its players. Pugliese started it as a cooperative.",
+     "ref": 65
+    },
+    {
+     "text": "Pugliese wrote his first tango, \"Recuerdo\", when he was 19. Two years later the first recording made it a classic.",
+     "ref": 65
+    },
+    {
+     "text": "As a teenager he played in the group of Paquita Bernardo, the first woman bandoneon player of the country.",
+     "ref": 66
+    },
+    {
+     "text": "When he was a boy, his mother whispered \"To the Colón!\" while he practiced. In 1985, at the age of 80, he played with his orchestra in this famous theater.",
+     "ref": 65
+    }
+   ],
+   "piece": {
+    "work": "Recuerdo",
+    "by": "Osvaldo Pugliese",
+    "year": 1924
+   },
+   "players": [
+    {
+     "inst": "grand-piano",
+     "n": 1,
+     "as": "Osvaldo Pugliese, piano and leader",
+     "exact": true,
+     "ref": 66
+    },
+    {
+     "inst": "bandoneon",
+     "n": 3,
+     "as": "Bandoneons, Enrique Alessio, Osvaldo Ruggiero and a player named Armengol",
+     "exact": true,
+     "ref": 66
+    },
+    {
+     "inst": "violin",
+     "n": 3,
+     "as": "Violins, Enrique Camerano, Julio Carrasco and Jaime Tursky",
+     "exact": true,
+     "ref": 66
+    },
+    {
+     "inst": "double-bass",
+     "n": 1,
+     "as": "Aniceto Rossi, bass",
+     "exact": true,
+     "ref": 66
+    },
+    {
+     "inst": "baritone",
+     "n": 1,
+     "as": "Amadeo Mandarino, singer",
+     "exact": true,
+     "ref": 67
+    }
+   ],
+   "refs": [
+    65,
+    66,
+    67
+   ]
+  },
+  {
+   "id": "fargo-1940",
+   "name": "Duke Ellington's orchestra plays for a dance",
+   "short": "Fargo, 1940",
+   "year": 1940,
+   "place": "Crystal Ballroom, Fargo, North Dakota",
+   "kind": "jazz",
+   "what": "A dance on 7 November 1940, on the second floor of the city auditorium. Fifteen players and two singers made the music, and two fans recorded the night.",
+   "podium": false,
+   "led": "The band starts alone. Then Duke Ellington comes out and leads from the piano.",
+   "ledRef": 68,
+   "quirks": [
+    {
+     "text": "Jack Towers and Richard Burris put their record cutter next to the piano. It cut the music into coated metal discs 16 inches wide, with room for 15 minutes on each side.",
+     "ref": 68
+    },
+    {
+     "text": "The two had to promise that they would never sell the music. Copies came out in Europe without permission. In 1980 the official album won a Grammy.",
+     "ref": 68
+    },
+    {
+     "text": "The trumpeter Cootie Williams had just left to play with Benny Goodman, and Ray Nance was brand new. Ellington warned Towers that the trumpets were in \"rough shape\".",
+     "ref": 68
+    },
+    {
+     "text": "A glass ball two feet wide hung from the ceiling and threw the light around the hall.",
+     "ref": 68
+    }
+   ],
+   "piece": {
+    "work": "Sepia Panorama",
+    "by": "Duke Ellington",
+    "year": 1940
+   },
+   "players": [
+    {
+     "inst": "alto-saxophone",
+     "n": 2,
+     "as": "Alto saxophones, Johnny Hodges and Otto Hardwick",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "tenor-saxophone",
+     "n": 1,
+     "as": "Ben Webster, tenor saxophone",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "baritone-saxophone",
+     "n": 1,
+     "as": "Harry Carney, baritone saxophone",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "clarinet",
+     "n": 1,
+     "as": "Barney Bigard, clarinet",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "cornet",
+     "n": 1,
+     "as": "Rex Stewart, cornet",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "trumpet",
+     "n": 2,
+     "as": "Trumpets, Ray Nance and Wallace Jones",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "trombone",
+     "n": 3,
+     "as": "Trombones, Tricky Sam Nanton, Juan Tizol and Lawrence Brown",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "grand-piano",
+     "n": 1,
+     "as": "Duke Ellington, piano and leader",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "archtop-guitar",
+     "n": 1,
+     "as": "Fred Guy, guitar",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "double-bass",
+     "n": 1,
+     "as": "Jimmy Blanton, bass",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "drum-kit",
+     "n": 1,
+     "as": "Sonny Greer, drums",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "mezzo-soprano",
+     "n": 1,
+     "as": "Ivie Anderson, singer",
+     "exact": true,
+     "ref": 68
+    },
+    {
+     "inst": "baritone",
+     "n": 1,
+     "as": "Herb Jeffries, singer",
+     "exact": true,
+     "ref": 69
+    }
+   ],
+   "refs": [
+    68,
+    69
+   ]
+  },
+  {
+   "id": "new-york-1959",
+   "name": "Miles Davis records \"Kind of Blue\"",
+   "short": "New York, 1959",
+   "year": 1959,
+   "place": "Columbia 30th Street Studio, New York",
+   "kind": "jazz",
+   "what": "Six men in a recording studio, on two days in March and April 1959. They got short sketches instead of written parts and made up most of the music on the spot.",
+   "podium": false,
+   "led": "Nobody conducts. Miles Davis gives brief instructions for each piece, and then the tape runs.",
+   "ledRef": 70,
+   "quirks": [
+    {
+     "text": "There was almost no rehearsal. Davis brought only sketches of scales and melodies, and the players hardly knew what they would record.",
+     "ref": 70
+    },
+    {
+     "text": "People like to say that every piece was right at the first try. That is not true. Only \"Flamenco Sketches\" had a complete first take, and that one came out in 1997.",
+     "ref": 70
+    },
+    {
+     "text": "Side one ran at a slightly wrong speed on every record that was sold, so it was a little out of tune. Only a new edition of 1992 corrected it.",
+     "ref": 70
+    },
+    {
+     "text": "For one piece, \"Freddie Freeloader\", another man sat at the piano: Wynton Kelly.",
+     "ref": 70
+    }
+   ],
+   "piece": {
+    "work": "So What",
+    "by": "Miles Davis",
+    "year": 1959
+   },
+   "players": [
+    {
+     "inst": "trumpet",
+     "n": 1,
+     "as": "Miles Davis, trumpet and leader",
+     "exact": true,
+     "ref": 70
+    },
+    {
+     "inst": "alto-saxophone",
+     "n": 1,
+     "as": "Cannonball Adderley, alto saxophone",
+     "exact": true,
+     "ref": 70
+    },
+    {
+     "inst": "tenor-saxophone",
+     "n": 1,
+     "as": "John Coltrane, tenor saxophone",
+     "exact": true,
+     "ref": 70
+    },
+    {
+     "inst": "grand-piano",
+     "n": 1,
+     "as": "Bill Evans, piano. Wynton Kelly played in one piece",
+     "exact": true,
+     "ref": 70
+    },
+    {
+     "inst": "double-bass",
+     "n": 1,
+     "as": "Paul Chambers, bass",
+     "exact": true,
+     "ref": 70
+    },
+    {
+     "inst": "drum-kit",
+     "n": 1,
+     "as": "Jimmy Cobb, drums",
+     "exact": true,
+     "ref": 70
+    }
+   ],
+   "refs": [
+    70
+   ]
+  },
+  {
+   "id": "london-1969",
+   "name": "The Beatles on the roof",
+   "short": "London, 1969",
+   "year": 1969,
+   "place": "3 Savile Row, London",
+   "kind": "rock",
+   "what": "Four men, a guest at the electric piano, and amplifiers. On 30 January 1969 the Beatles played their last public concert on the roof of their own office, for 42 minutes.",
+   "podium": false,
+   "led": "Nobody conducts. John Lennon ends the show with thanks and the hope that they have \"passed the audition\".",
+   "ledRef": 71,
+   "quirks": [
+    {
+     "text": "It was so cold and windy that John Lennon wore the fur coat of Yoko Ono, and Ringo Starr wore the red raincoat of his wife Maureen.",
+     "ref": 34
+    },
+    {
+     "text": "The police came to stop the noise. A hidden camera in the reception was ready to film them.",
+     "ref": 34
+    },
+    {
+     "text": "The fifth player was Billy Preston. Lennon wanted to make him a full member of the band. Paul McCartney said no, because the Beatles were close to the end anyway.",
+     "ref": 35
+    },
+    {
+     "text": "The police told a helper of the band to switch off the guitar amplifiers in the middle of a song. George Harrison switched his on again.",
+     "ref": 71
+    }
+   ],
+   "piece": {
+    "work": "Get Back",
+    "by": "The Beatles",
+    "year": 1969
+   },
+   "players": [
+    {
+     "inst": "electric-guitar",
+     "n": 2,
+     "as": "Electric guitars, John Lennon and George Harrison",
+     "exact": true,
+     "ref": 34
+    },
+    {
+     "inst": "electric-bass",
+     "n": 1,
+     "as": "Paul McCartney, bass",
+     "exact": true,
+     "ref": 34
+    },
+    {
+     "inst": "drum-kit",
+     "n": 1,
+     "as": "Ringo Starr, drums",
+     "exact": true,
+     "ref": 34
+    },
+    {
+     "inst": "rhodes-piano",
+     "n": 1,
+     "as": "Billy Preston, electric piano",
+     "exact": true,
+     "ref": 35
+    },
+    {
+     "inst": "guitar-amplifier",
+     "n": 3,
+     "as": "Amplifiers, one for each guitar and one for the bass",
+     "exact": false,
+     "ref": 34
+    }
+   ],
+   "seating": "Ringo Starr had to move his drums first, because a helper had nailed them down in the wrong place.",
+   "refs": [
+    34,
+    35,
+    71
+   ]
+  },
+  {
+   "id": "bronx-1973",
+   "name": "DJ Kool Herc at a party in the Bronx",
+   "short": "The Bronx, 1973",
+   "year": 1973,
+   "place": "1520 Sedgwick Avenue, the Bronx, New York",
+   "kind": "electronic",
+   "what": "A party in the recreation room of an apartment house, on 11 August 1973. Two record players, a microphone and big loudspeakers are the whole band. Many people call this night the birth of hip hop.",
+   "podium": false,
+   "led": "Nobody conducts. DJ Kool Herc, 18 years old, decides at the turntables what the room dances to.",
+   "ledRef": 73,
+   "quirks": [
+    {
+     "text": "His sister Cindy gave the party, because she wanted money for new school clothes. Girls paid 25 cents and boys 50 cents.",
+     "ref": 87
+    },
+    {
+     "text": "Herc saw that people waited for the short part where only the drums play. With two record players he made this part longer, and went from one drum break straight to the next. He called it the Merry-Go-Round.",
+     "ref": 73
+    },
+    {
+     "text": "Coke La Rock spoke over the records. He called out the names of his friends and pretended that somebody had parked a car badly, to impress the girls.",
+     "ref": 74
+    },
+    {
+     "text": "Hip hop grew slowly, in many places and from many people. But in 2007 the state of New York recognized this house as its birthplace.",
+     "ref": 72
+    }
+   ],
+   "piece": {
+    "work": "Give It Up or Turnit a Loose",
+    "by": "James Brown",
+    "year": 1970
+   },
+   "players": [
+    {
+     "inst": "turntable",
+     "n": 1,
+     "as": "DJ Kool Herc, at two turntables",
+     "exact": true,
+     "ref": 73
+    },
+    {
+     "inst": "baritone",
+     "n": 1,
+     "as": "Coke La Rock, who speaks and does not sing",
+     "exact": true,
+     "ref": 74
+    },
+    {
+     "inst": "guitar-amplifier",
+     "n": 2,
+     "as": "Loudspeaker columns, with two amplifiers",
+     "exact": false,
+     "ref": 73
+    }
+   ],
+   "refs": [
+    72,
+    73,
+    74,
+    75,
+    87
+   ]
+  },
+  {
+   "id": "dusseldorf-1977",
+   "name": "Kraftwerk in the Kling Klang studio",
+   "short": "Düsseldorf, 1977",
+   "year": 1977,
+   "place": "Düsseldorf",
+   "kind": "electronic",
+   "what": "Four men, no guitars and no normal drums. Kraftwerk made pop music with synthesizers, sequencers, a vocoder and custom-built drum pads.",
+   "podium": false,
+   "led": "Nobody conducts. A sequencer, a machine that plays rows of notes again and again, keeps the beat.",
+   "ledRef": 38,
+   "quirks": [
+    {
+     "text": "The choir on their records of the 1970s is not a choir. It comes from an Orchestron, a keyboard that reads real voices from optical discs.",
+     "ref": 36
+    },
+    {
+     "text": "For the song \"Pocket Calculator\" (1981) they used toys and office tools: a Stylophone, a toy keyboard by Mattel with the name of the Bee Gees, and probably a Casio pocket calculator.",
+     "ref": 36
+    }
+   ],
+   "piece": {
+    "work": "Trans-Europe Express",
+    "by": "Kraftwerk",
+    "year": 1977
+   },
+   "players": [
+    {
+     "inst": "minimoog",
+     "n": 1,
+     "as": "Ralf Hütter, voice and synthesizers, shown here with a Minimoog",
+     "exact": true,
+     "ref": 76
+    },
+    {
+     "inst": "vocoder",
+     "n": 1,
+     "as": "Florian Schneider, voice and vocoder",
+     "exact": true,
+     "ref": 38
+    },
+    {
+     "inst": "simmons-drums",
+     "n": 2,
+     "as": "Drum pads, custom-built, played by Karl Bartos and Wolfgang Flür",
+     "exact": true,
+     "ref": 38
+    }
+   ],
+   "refs": [
+    36,
+    37,
+    38,
+    76
+   ]
+  },
+  {
+   "id": "new-york-1982",
+   "name": "\"Planet Rock\" at Intergalactic Studio",
+   "short": "New York, 1982",
+   "year": 1982,
+   "place": "Intergalactic Studio, New York",
+   "kind": "studio",
+   "what": "A new kind of ensemble: one keyboard player, a drum machine and three rappers, Mr. Biggs, Pow Wow and G.L.O.B.E. Producer Arthur Baker and Afrika Bambaataa built the record in about three nights. The record came out in 1982. Baker is not sure when they made it.",
+   "podium": false,
+   "led": "Nobody conducts. The drum machine gives the beat, and the producer Arthur Baker decides.",
+   "ledRef": 39,
+   "quirks": [
+    {
+     "text": "They had no drum machine of their own. They found a small ad in a newspaper, \"Man with drum machine, 20 dollars a session\". The man was called Joe, and he brought a Roland TR-808.",
+     "ref": 39
+    },
+    {
+     "text": "The studio owned a Fairlight, a very expensive sampler. They used it for sounds such as an explosion. Baker later called it a \"$100,000 waste of space\".",
+     "ref": 39
+    },
+    {
+     "text": "The rappers hated the music at first. Pow Wow forgot his words during the recording and sang \"zz-zz-zz\" instead. It stayed on the record.",
+     "ref": 39
+    }
+   ],
+   "piece": {
+    "work": "Planet Rock",
+    "by": "Afrika Bambaataa and the Soul Sonic Force",
+    "year": 1982
+   },
+   "players": [
+    {
+     "inst": "tr-808",
+     "n": 1,
+     "as": "Joe, with his Roland TR-808 drum machine",
+     "exact": true,
+     "ref": 39
+    },
+    {
+     "inst": "prophet-5",
+     "n": 1,
+     "as": "John Robie, on a Prophet-5 and a Micromoog",
+     "exact": true,
+     "ref": 39
+    },
+    {
+     "inst": "fairlight-cmi",
+     "n": 1,
+     "as": "Arthur Baker, producer, with the Fairlight CMI of the studio",
+     "exact": true,
+     "ref": 39
+    },
+    {
+     "inst": "baritone",
+     "n": 3,
+     "as": "Three rappers, Mr. Biggs, Pow Wow and G.L.O.B.E., who speak and do not sing",
+     "exact": true,
+     "ref": 39
+    }
+   ],
+   "seating": "No stage and no audience. The music went on tape on the first night, the raps on the second, and the mix was made on the third.",
+   "refs": [
+    39
+   ]
+  },
+  {
+   "id": "amsterdam-2026",
+   "name": "A symphony orchestra of today",
+   "short": "Amsterdam, 2026",
+   "year": 2026,
+   "place": "Concertgebouw, Amsterdam",
+   "kind": "orchestra",
+   "what": "The Royal Concertgebouw Orchestra has 119 players on its list in December 2026. They do not all play in every piece. Compare that with the 40 of Mannheim or the 24 of the French king.",
+   "podium": true,
+   "led": "A conductor stands in front. The next chief conductor, Klaus Mäkelä, starts in 2027.",
+   "ledRef": 77,
+   "quirks": [
+    {
+     "text": "Of the 119 players, 74 are strings, and 35 of those are violinists. There is only one tuba player.",
+     "ref": 40
+    },
+    {
+     "text": "Richard Strauss dedicated \"Ein Heldenleben\" (1898) to this orchestra and its conductor Willem Mengelberg.",
+     "ref": 41
+    }
+   ],
+   "piece": {
+    "work": "Ein Heldenleben",
+    "by": "Richard Strauss",
+    "year": 1898
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 35,
+     "as": "Violins, 19 first and 16 second",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "viola",
+     "n": 16,
+     "as": "Violas",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "cello",
+     "n": 14,
+     "as": "Cellos",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "double-bass",
+     "n": 9,
+     "as": "Double basses",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "flute",
+     "n": 4,
+     "as": "Flutes",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "piccolo",
+     "n": 1,
+     "as": "Piccolo",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "oboe",
+     "n": 4,
+     "as": "Oboes",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "cor-anglais",
+     "n": 1,
+     "as": "English horn",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "clarinet",
+     "n": 4,
+     "as": "Clarinets",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "bass-clarinet",
+     "n": 1,
+     "as": "Bass clarinet",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "bassoon",
+     "n": 5,
+     "as": "Bassoons",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "french-horn",
+     "n": 7,
+     "as": "Horns",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "trumpet",
+     "n": 5,
+     "as": "Trumpets",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "trombone",
+     "n": 3,
+     "as": "Trombones",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "bass-trombone",
+     "n": 2,
+     "as": "Bass trombones, one plays the tenor trombone too",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "tuba",
+     "n": 1,
+     "as": "Tuba",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "timpani",
+     "n": 2,
+     "as": "Timpani",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "snare-drum",
+     "n": 3,
+     "as": "Percussionists, who share all drums, bells and metals",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "harp",
+     "n": 2,
+     "as": "Harps",
+     "exact": true,
+     "ref": 40
+    }
+   ],
+   "refs": [
+    40,
+    41,
+    77
+   ]
+  },
+  {
+   "id": "princeton-2026",
+   "name": "Princeton Laptop Orchestra",
+   "short": "Princeton, 2026",
+   "year": 2026,
+   "place": "Princeton",
+   "kind": "electronic",
+   "what": "Ten players and their computers. A student ensemble and Sideband, a professional group that grew out of it, write the software, build the instruments and then play them together over a network.",
+   "podium": false,
+   "led": "Jeff Snyder directs the group, but in \"Waves at Whidbey\" each player chooses the speed freely.",
+   "ledRef": 42,
+   "quirks": [
+    {
+     "text": "In \"Sonic Lanterns\" the players walk through the audience and play instruments made from phones. The compass and the motion sensors in each phone shape the sound.",
+     "ref": 42
+    },
+    {
+     "text": "In \"Ghost Line\" by Jeff Snyder the computer reads a picture of the player like a sound wave. Even the blink of an eye makes a sound.",
+     "ref": 42
+    },
+    {
+     "text": "In \"Waves at Whidbey\" the network deals out the notes to the players, and each of them decides how fast to go.",
+     "ref": 42
+    }
+   ],
+   "piece": {
+    "work": "Radigue Resonators",
+    "by": "Ellie Cherry and Gulli Björnsson",
+    "year": 2026
+   },
+   "players": [
+    {
+     "inst": "audio-workstation",
+     "n": 10,
+     "as": "Laptop players, six of PLOrk and four of Sideband",
+     "exact": true,
+     "ref": 42
+    }
+   ],
+   "seating": "For \"Sonic Lanterns\" some players sit around the edge of the audience while others walk through it.",
+   "refs": [
+    42
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "L'Orfeo",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/L'Orfeo",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "L'Orfeo, SV 318 (Monteverdi, Claudio)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/L'Orfeo,_SV_318_(Monteverdi,_Claudio)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Les Vingt-quatre Violons du roi : l'orchestre de Versailles (1626-1761)",
+   "publisher": "Centre de musique baroque de Versailles",
+   "url": "https://cmbv.fr/en/node/3241",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Les Vingt-quatre Violons du roi (reconstruction of the instruments)",
+   "publisher": "Centre de musique baroque de Versailles",
+   "url": "https://cmbv.fr/fr/node/4843",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Les Vingt-quatre Violons du roi; the Versailles orchestra (1626-1761)",
+   "publisher": "Centre de musique baroque de Versailles",
+   "url": "https://cmbv.fr/fr/node/4844",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Le bourgeois gentilhomme, LWV 43 (Lully, Jean-Baptiste)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/Le_bourgeois_gentilhomme,_LWV_43_(Lully,_Jean-Baptiste)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How Many Musicians Did Bach Think Necessary to Perform His Church Music? (1730)",
+   "publisher": "Cengage Learning",
+   "url": "https://www.cengage.com/music/book_content/049557273X_wrightSimms/assets/ITOW/7273X_40_ITOW.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Wir danken dir, Gott, wir danken dir, BWV 29 (Bach, Johann Sebastian)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/Wir_danken_dir,_Gott,_wir_danken_dir,_BWV_29_(Bach,_Johann_Sebastian)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Royal Fireworks Program Notes",
+   "publisher": "Santa Barbara Symphony",
+   "url": "https://thesymphony.org/program_notes/royal-fireworks-program-notes/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mannheim, Mozart's musical Mecca?",
+   "publisher": "Notes from the garrett",
+   "url": "https://notesfromthegarrett.com/articles/symphony-services-international/mannheim-mozarts-musical-mecca",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Chronicle",
+   "publisher": "Joseph Haydn, his life and works",
+   "url": "https://www.joseph-haydn.art/en/chronicle",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Haydn and Mozart",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Haydn_and_Mozart",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "String Quartets, Op.33 (Haydn, Joseph)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/String_Quartets,_Op.33_(Haydn,_Joseph)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Beethoven's Classical Inheritance: the Symphony and the Orchestra",
+   "publisher": "Eastman School of Music, University of Rochester",
+   "url": "https://www.esm.rochester.edu/beethoven/orchestra-discussions/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Symphony No.9, Op.125 (Beethoven, Ludwig van)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Symphonie fantastique",
+   "publisher": "Boston Symphony Orchestra",
+   "url": "https://www.bso.org/works/symphonie-fantastique",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Berlioz Treatise on orchestration",
+   "publisher": "The Hector Berlioz Website",
+   "url": "http://www.hberlioz.com/Scores/BerliozTreatise.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Symphonie fantastique",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Symphonie_fantastique",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Symphonie fantastique, H 48 (Berlioz, Hector)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/Symphonie_fantastique,_H_48_(Berlioz,_Hector)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Berlioz in Paris: Conservatoire",
+   "publisher": "The Hector Berlioz Website",
+   "url": "http://www.hberlioz.com/Paris/BPConservatoire.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Das Rheingold, WWV 86A (Wagner, Richard)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/Das_Rheingold,_WWV_86A_(Wagner,_Richard)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The orchestra pit of Bayreuth: Myths and facts (J. Acoust. Soc. Am. 157, 2025)",
+   "publisher": "Acoustical Society of America",
+   "url": "https://pubs.aip.org/asa/jasa/article/157/5/3436/3345816/The-orchestra-pit-of-Bayreuth-Myths-and-facts",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Festival Orchestra of the Bayreuth Festival",
+   "publisher": "Bayreuth Festival",
+   "url": "https://www.bayreuther-festspiele.de/en/festspiele/festspielorchester/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Symphony No. 8 (Mahler)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Symphony_No._8_(Mahler)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Symphony No.8 (Mahler, Gustav)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/Symphony_No.8_(Mahler,_Gustav)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Gustav Mahler's Symphony No. 8: Its Composition and Premiere",
+   "publisher": "Interlude",
+   "url": "https://interlude.hk/on-this-day-12-september-gustav-mahler-symphony-no-8-was-premiered/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mahler Listening Guide: Symphony No. 8 in E-flat Major",
+   "publisher": "Utah Symphony",
+   "url": "https://usuo.org/explore/2016/02/mahler-8-listening-guide/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Gustav Mahler, Symphony No. 8",
+   "publisher": "American Symphony Orchestra",
+   "url": "https://americansymphony.org/concert-notes/gustav-mahlers-symphony-no-8/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Rite of Spring",
+   "publisher": "Boston Symphony Orchestra",
+   "url": "https://www.bso.org/works/the-rite-of-spring",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Rite of Spring (Stravinsky, Igor)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/The_Rite_of_Spring_(Stravinsky,_Igor)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "King Oliver's Creole Jazz Band",
+   "publisher": "The Syncopated Times",
+   "url": "https://syncopatedtimes.com/king-olivers-creole-jazz-band/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "King Oliver",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/King_Oliver",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "\"Carnegie Hall Jazz Concert\", Benny Goodman (1938), essay by Cary O'Dell",
+   "publisher": "Library of Congress, National Recording Registry",
+   "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/BennyGoodman.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Famous 1938 Carnegie Hall Jazz Concert",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Famous_1938_Carnegie_Hall_Jazz_Concert",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Beatles' rooftop concert, Apple building",
+   "publisher": "The Beatles Bible",
+   "url": "https://www.beatlesbible.com/1969/01/30/the-beatles-rooftop-concert-apple-building/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Billy Preston",
+   "publisher": "The Beatles Bible",
+   "url": "https://www.beatlesbible.com/people/billy-preston/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Equipment",
+   "publisher": "The Kraftwerk FAQ",
+   "url": "https://www.kraftwerkfaq.com/equipment.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Members of Kraftwerk",
+   "publisher": "The Kraftwerk FAQ",
+   "url": "https://www.kraftwerkfaq.com/members.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Kraftwerk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kraftwerk",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Planet Rock (song)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Planet_Rock_(song)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Meet our world-class, top-level musicians",
+   "publisher": "Royal Concertgebouw Orchestra",
+   "url": "https://www.concertgebouworkest.nl/en/musicians",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ein Heldenleben, Op.40 (Strauss, Richard)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/Ein_Heldenleben,_Op.40_(Strauss,_Richard)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "PLOrk 2026: Homecoming with Sideband",
+   "publisher": "Princeton Laptop Orchestra",
+   "url": "https://plork.princeton.edu/media/2026_homecoming.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Trombone History: 16th Century (Second Half)",
+   "publisher": "Will Kimball, Kimball Trombone",
+   "url": "https://kimballtrombone.com/trombone-history-timeline/trombone-history-16th-century-2/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Orlando di Lasso",
+   "publisher": "Wikipedia (German)",
+   "url": "https://de.wikipedia.org/wiki/Orlando_di_Lasso",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Rackett",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rackett",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Lassus, Orlandus (A Dictionary of Music and Musicians, vol. 2, page 95)",
+   "publisher": "Wikisource",
+   "url": "https://en.wikisource.org/wiki/Page:A_Dictionary_of_Music_and_Musicians_vol_2.djvu/107",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Alessandro Striggio",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alessandro_Striggio",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Conducting",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Conducting",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Jean-Baptiste Lully",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jean-Baptiste_Lully",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Johann Sebastian Bach: His Life, Art, and Work (J. N. Forkel, edited by C. S. Terry, 1920)",
+   "publisher": "Project Gutenberg",
+   "url": "https://www.gutenberg.org/cache/epub/35041/pg35041.txt",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music for the Royal Fireworks",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Music_for_the_Royal_Fireworks",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Symphony in D major, DTB VII/2.3 (Stamitz, Johann)",
+   "publisher": "IMSLP Petrucci Music Library",
+   "url": "https://imslp.org/wiki/Symphony_in_D_major,_DTB_VII/2.3_(Stamitz,_Johann)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Chamber music",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chamber_music",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Symphony No. 9 (Beethoven)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Life of Ludwig van Beethoven, Volume III (A. W. Thayer, 1921)",
+   "publisher": "Project Gutenberg",
+   "url": "https://www.gutenberg.org/cache/epub/43593/pg43593.txt",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Le chef d'orchestre (Hector Berlioz)",
+   "publisher": "The Hector Berlioz Website",
+   "url": "http://www.hberlioz.com/Scores/Chefdorchestre.htm",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Habeneck, François (A Dictionary of Music and Musicians)",
+   "publisher": "Wikisource",
+   "url": "https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Habeneck,_Fran%C3%A7ois",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The first National Brass Band Contest, 1860",
+   "publisher": "IBEW, the History of Brass Bands",
+   "url": "https://ibewbrass.wordpress.com/2020/04/06/the-first-national-brass-band-contest-1860/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Cyfarthfa Band",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cyfarthfa_Band",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Livsey, George Frederick (1834-1923), bandmaster",
+   "publisher": "Dictionary of Welsh Biography",
+   "url": "https://biography.wales/article/s10-LIVS-FRE-1834",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Nabucco",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nabucco",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Der Ring des Nibelungen",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Der_Ring_des_Nibelungen",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Hans Richter (conductor)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hans_Richter_(conductor)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Rite of Spring",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Rite_of_Spring",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Osvaldo Pugliese",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Osvaldo_Pugliese",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Osvaldo Pugliese",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Osvaldo_Pugliese",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Amadeo Mandarino",
+   "publisher": "Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Amadeo_Mandarino",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Duke Ellington at Fargo, 1940 Live",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Duke_Ellington_at_Fargo,_1940_Live",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Herb Jeffries",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Herb_Jeffries",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Kind of Blue",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kind_of_Blue",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Beatles' rooftop concert",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Beatles'_rooftop_concert",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "1520 Sedgwick Avenue",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1520_Sedgwick_Avenue",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "DJ Kool Herc",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DJ_Kool_Herc",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Coke La Rock",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Coke_La_Rock",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Hip-hop is born at a teen party in the Bronx",
+   "publisher": "HISTORY",
+   "url": "https://www.history.com/this-day-in-history/august-11/hip-hop-is-born-at-a-birthday-party-in-the-bronx",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Trans-Europe Express (album)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trans-Europe_Express_(album)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Royal Concertgebouw Orchestra",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Royal_Concertgebouw_Orchestra",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "La quale fu cantata molto bene: the performances of Alessandro Striggio's monumental 40-part compositions in Munich 1567/68 (Bernhard Rainer)",
+   "publisher": "Mirabilia Journal 33, 2021",
+   "url": "https://www.revistamirabilia.com/sites/default/files/pdfs/07._rainer.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "May 7, 1824: The 200th Anniversary of the Premiere of Beethoven's Symphony No. 9",
+   "publisher": "WETA Classical",
+   "url": "https://weta.org/fm/classical-score/may-7-1824-200th-anniversary-premiere-beethovens-symphony-no-9",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mannheim School 1743-1778",
+   "publisher": "Kurpfälzer Meile der Innovationen",
+   "url": "https://www.meile-der-innovationen.de/en/innovationen/1743-1778-mannheimer-schule",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mozart y el clarinete: introducción en la orquesta (José María Martínez Rus)",
+   "publisher": "CSIF Andalucía, teachers' journal no. 27, 2010",
+   "url": "https://archivos.csif.es/archivos/andalucia/ensenanza/revistas/csicsif/revista/pdf/Numero_27/JOSE_MARIA_MARTINEZ_RUS_01.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "\"A Free and Knightly Art\": Monteverdi's Toccata for Orfeo",
+   "publisher": "Journal of Seventeenth-Century Music, vol. 25, no. 1",
+   "url": "https://sscm-jscm.org/jscm-issues/volume-25-no-1/till-a-free-and-knightly-art/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Bach's choir and orchestra",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bach%27s_choir_and_orchestra",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Juilliard415 program, November 17, 2023",
+   "publisher": "The Juilliard School",
+   "url": "https://www.juilliard.edu/sites/default/files/11.17_juilliard415.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Symphonie fantastique",
+   "publisher": "Wikipedia (French)",
+   "url": "https://fr.wikipedia.org/wiki/Symphonie_fantastique",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Das Rheingold",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Das_Rheingold",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "50 years ago, teenagers partied in the Bronx — and gave rise to hip-hop",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2023/07/11/1186407223/50-years-ago-teenagers-partied-in-the-bronx-and-gave-rise-to-hip-hop",
+   "read": "2026-12-30"
+  }
+ ]
+}

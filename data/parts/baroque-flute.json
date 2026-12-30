@@ -1,0 +1,142 @@
+{
+  "id": "baroque-flute",
+  "asOf": "2026-12-30",
+  "parts": {
+    "End cap": {
+      "why": "It closes the head joint. Take it off, and you can move the cork with a stick.",
+      "ref": 0,
+      "fact": {
+        "text": "Some later flutes have a screw between cap and cork. You turn the cap to move the cork, and a thin ivory rod shows where it stands.",
+        "ref": 0
+      }
+    },
+    "Cork": {
+      "why": "It stops the air on the left side of the mouth hole. Its place decides if the octaves are true. Too close to the mouth hole they are too wide, and too far away they are too narrow.",
+      "ref": 0,
+      "fact": {
+        "text": "In this model the cork stands 19 mm from the middle of the mouth hole. Some players call that the best place, but good flutes have it anywhere from 15 to 25 mm.",
+        "ref": 0
+      }
+    },
+    "Head joint": {
+      "why": "It has the mouth hole. The bore is a plain cylinder here, and it gets narrower in the joints that follow.",
+      "ref": 4,
+      "fact": {
+        "text": "The flute that Quantz made for Frederick the Great has a wooden tuning slide in the head joint.",
+        "ref": 2
+      }
+    },
+    "Head ring": {
+      "why": "Rings of ivory or horn make the sockets and the ends of the wood stronger. They are called mounts.",
+      "ref": 0
+    },
+    "Upper middle joint": {
+      "why": "The joint that you change to change the pitch. A longer one makes the whole flute lower.",
+      "ref": 0,
+      "fact": {
+        "text": "Many flutes came with three to seven of these joints. From one to the next the length changed by about 5 mm, and the pitch by about 5 Hz.",
+        "ref": 0
+      }
+    },
+    "Tenon thread": {
+      "why": "Waxed thread around the tenons makes them fit tightly into the sockets.",
+      "ref": 0
+    },
+    "Middle ring": {
+      "why": "It makes the second socket stronger, like the ring at the head.",
+      "ref": 0
+    },
+    "Lower middle joint": {
+      "why": "Older flutes had one long middle joint. Two short ones are easier to make: a maker finds good wood more easily, and the narrowing bore comes out better.",
+      "ref": 0,
+      "fact": {
+        "text": "Notes such as G sharp need forked fingers: an open hole with closed holes below it. They sound veiled. Some players are ashamed of that, but the author of the fingering chart asks them to enjoy it.",
+        "ref": 1
+      }
+    },
+    "Foot joint": {
+      "why": "The tube is narrowest here. The long narrowing toward the foot helps to bring the higher notes in tune.",
+      "ref": 6,
+      "fact": {
+        "text": "Some flutes have a foot that you can pull out by up to 10 mm. It helps the tuning, but it changes only the D notes and a few of the highest ones.",
+        "ref": 0
+      }
+    },
+    "Key": {
+      "why": "Six fingers and six holes give the scale of D major. D sharp was missing, and this key opens one more hole for it.",
+      "ref": 0,
+      "fact": {
+        "text": "Quantz added a second key, so that a player could tell E flat from D sharp. In the tuning of his time E flat was a little higher.",
+        "ref": 0
+      }
+    },
+    "Spring": {
+      "why": "It holds the flap down on its hole. The key is closed at rest and opens only under the little finger.",
+      "ref": 0,
+      "fact": {
+        "text": "The old ivory flute that this model follows has lost its key spring.",
+        "ref": 3
+      }
+    },
+    "Pad": {
+      "why": "The flap is flat metal. A piece of leather under it closes the hole.",
+      "ref": 5,
+      "fact": {
+        "text": "The English maker Potter used soft plugs of pewter instead of leather. Some of his flutes still close well after more than 200 years.",
+        "ref": 5
+      }
+    },
+    "Pin": {
+      "why": "It holds the key in the slot of the turned ring. Pull it out, and the key comes off.",
+      "ref": 0
+    },
+    "End ring": {
+      "why": "It makes the open end stronger. When all holes are closed, the lowest note, D, leaves the flute here.",
+      "ref": 0
+    }
+  },
+  "refs": [
+    {
+      "title": "Baroque flutes",
+      "publisher": "Oldflutes.com, Rick Wilson",
+      "url": "http://www.oldflutes.com/baroq.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fingering chart for one-key flutes",
+      "publisher": "Oldflutes.com, Rick Wilson",
+      "url": "http://www.oldflutes.com/charts/onekey/index.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute by Quantz, owned by Frederick the Great, DCM 0916",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2022560106/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ivory flute by Stanesby junior, DCM 0269",
+      "publisher": "Library of Congress, Dayton C. Miller Collection",
+      "url": "http://www.loc.gov/item/2023865595/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Quick comparison of four flute types",
+      "publisher": "Oldflutes.com, Rick Wilson",
+      "url": "http://www.oldflutes.com/compare.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classical flutes",
+      "publisher": "Oldflutes.com, Rick Wilson",
+      "url": "http://www.oldflutes.com/classical.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute (Baroque)",
+      "publisher": "Case Western Reserve University, Early Music Instrument Database",
+      "url": "https://caslabs.case.edu/medren/baroque-instruments/flute-baroque/",
+      "read": "2026-12-30"
+    }
+  ]
+}

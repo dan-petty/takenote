@@ -1,0 +1,114 @@
+{
+  "id": "congas",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Tuning hooks": {
+      "why": "Each hook grips the rim, and a nut on its lower end pulls it down. The player tightens them in small equal steps, until the skin has the same tone above every hook.",
+      "ref": 0,
+      "fact": {
+        "text": "Screws on congas are only as old as the 1950s. Two famous players worked on them, Carlos Valdés, called Patato, in Cuba and Candido Camero in the United States.",
+        "ref": 0
+      }
+    },
+    "Rim": {
+      "why": "It presses on a ring in the edge of the skin and stretches the skin over the shell. Its top is broad and round. Players asked for that, because their hands come down here all the time.",
+      "ref": 4,
+      "fact": {
+        "text": "Older congas have no rim. The skin was nailed to the wood, and the player warmed it with care to make it tight.",
+        "ref": 0
+      }
+    },
+    "Skin": {
+      "why": "One skin gives many tones. Four fingers near the edge make it ring. The palm near the middle gives a low, dull bass tone. A slap, the hardest stroke to learn, makes it pop.",
+      "ref": 0,
+      "fact": {
+        "text": "A player can make the skin moan. The tip of a damp finger rubs across it, and the tone slides like the call of a moose. Some players put a little beeswax on the skin for it.",
+        "ref": 0
+      }
+    },
+    "Staves": {
+      "why": "One thick piece of wood would crack in such a bend. So the maker bends narrow boards and glues them edge to edge, like the boards of a barrel. Each board is widest where the belly is widest.",
+      "ref": 3,
+      "fact": {
+        "text": "Cubans of African descent made the first congas in the late 19th or early 20th century. The yuka and the makuta, with Bantu roots, and the bembé drums, with Yoruba roots, are thought to be the ancestors.",
+        "ref": 0
+      }
+    },
+    "Shell": {
+      "why": "It holds a tall column of air that is closed by the skin above and open below. The drum sounds best when the pitch of the skin fits this air. The player finds that pitch by singing near the open end.",
+      "ref": 0,
+      "fact": {
+        "text": "In Cuba most people call this drum tumbadora. The name conga comes from a rhythm of the carnival, la conga, and it spread in the United States in the 1930s.",
+        "ref": 0
+      }
+    },
+    "Bands": {
+      "why": "The boards are bent, and they want to spring back. Steel bands are driven down around them and force them into place. Many congas have no bands. Then glue holds the boards, with pins or strips of wood in the joints.",
+      "ref": 2,
+      "fact": {
+        "text": "Wood swells and shrinks with the weather. When it swells, it makes the band a little wider. When it shrinks again, the band is loose. Nobody sees that, but everybody hears it rattle.",
+        "ref": 3
+      }
+    },
+    "Side plates": {
+      "why": "The hooks pull hard on these plates, mostly at the upper edge. So the plate is wide at the top and spreads the pull over more wood. Good drums have a second plate inside, so that the shell does not crack.",
+      "ref": 4,
+      "fact": {
+        "text": "A tight skin is easier on the hands than a loose one. A loose skin does not throw the hand back, and it can bruise the joints of the player.",
+        "ref": 0
+      }
+    },
+    "Foot ring": {
+      "why": "When a drum falls, it often lands on this edge. The steel ring keeps the wood whole. Some makers put a ring of rubber under it, so that the drum stands softly and does not slip.",
+      "ref": 2
+    },
+    "Tumba": {
+      "why": "It has a wider skin and so a lower tone. With two drums, players often set the tones a fourth apart, as in the first two notes of the song Here Comes the Bride.",
+      "ref": 0,
+      "fact": {
+        "text": "For a long time each player had one drum only. In 1946 Candido Camero played two at once in the United States. Later he took three and tuned them to a chord, like timpani.",
+        "ref": 1
+      }
+    },
+    "Stand": {
+      "why": "Players can sit with the drum on the floor. A stand lifts both drums to the height of the hands, so the player can stand and change from one drum to the other.",
+      "ref": 0,
+      "fact": {
+        "text": "Candido Camero tuned his congas and bongos so exactly that he could play a song on them. His best known one was Tea for Two.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Conga",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Conga",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Candido Camero",
+      "publisher": "Percussive Arts Society",
+      "url": "https://pas.org/candido-camero/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Anatomy of the Conga Drum",
+      "publisher": "Volcano Percussion",
+      "url": "http://www.volcanopercussion.com/conga_anatomy.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Why Buy Latin Percussion Congas, part 1",
+      "publisher": "X8 Drums",
+      "url": "https://www.x8drums.com/blog/why-buy-latin-percussion-congas/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Why Buy Latin Percussion Congas, part 2",
+      "publisher": "X8 Drums",
+      "url": "https://www.x8drums.com/blog/why-buy-latin-percussion-congas-part-2/",
+      "read": "2026-12-30"
+    }
+  ]
+}

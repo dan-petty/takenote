@@ -1,0 +1,39 @@
+X:1
+T:String Quartet in E flat, Op. 33 No. 2, "The Joke": Finale
+C:Joseph Haydn
+% Notes: typed from the parts printed by Sieber, Paris 1783 (public domain): https://archive.org/details/sixquatuorspourd00hayd_0
+% Compared note by note with the parts of the edition of Kistner, Leipzig 1896 (public domain): https://archive.org/details/31761048704324, 31761115742413, 31761115742397 and 31761115742405
+% The end of the quartet, bars 141 to 172. The rests between the phrases are the joke: they are all in the print. Bar 145 begins with b natural, as in the edition of 1896; in the parts of 1783 the sign stands only before the upbeat.
+%%setbarnb 140
+M:6/8
+L:1/8
+Q:3/8=132
+V:V1 name="Violin I" clef=treble
+V:V2 name="Violin II" clef=treble
+V:Va name="Viola" clef=alto
+V:Vc name="Cello" clef=bass
+K:Eb
+V:V1
+!p!g | (g2a) fga | (bg)e e2f | (f2g) edc | (B=AB) B2=B | (=B2c) AGF | Bcd efg | a2z ({/g}fe)d |
+e2z !fermata!z2 [Q:1/4=44]z/!f![Dc]/ | [M:2/4] [Dc]2 !p!(B/4A/2)z/4 (G/4F/2)z/4 | B z z3/2 !f![A,A]/ | [A,A]2 !p!(G/4F/2)z/4 (E/4D/2)z/4 | E z !fermata!z [Q:3/8=132]!p!g | [M:6/8]  (g2a) fga | (bg)e e z2 | z6 |
+z4z f | (f2g) edc | (B=AB) B z2 | z6 | z4z =B | (=B2c) AGF | Bcd e z2 | z6 |
+z4z g | (g2a) fed | e2z4 | z6 | z6 | z6 | z4z !pp!g | (g2a) fga |
+(bg)e e z2 |]
+V:V2
+z | !p!B2z A2z | G2z4 | d2z =A2z | F2z4 | (E3 D3) | E2z4 | c2z (AG)F |
+E2z !fermata!z2 [Q:1/4=44]z/!f![A,A]/ | [M:2/4] [A,A]2 !p!Fz | E z z3/2 !f!C/ | C2 !p!A,z | G, z !fermata!z [Q:3/8=132]z | [M:6/8]  !p!B2z A2z | G2z4 | z6 |
+z6 | d2z =A2z | F2z4 | z6 | z6 | (E3 D3) | E2z4 | z6 |
+z6 | c3 A3 | G2z4 | z6 | z6 | z6 | z6 | !pp!B2z A2z |
+G2z4 |]
+V:Va
+z | !p!G2z F2z | E2z4 | B2z F2z | D2z4 | (A,3 B,3) | B,2z4 | A,3 B,3 |
+E,2z !fermata!z2 [Q:1/4=44]z/!f!F,/ | [M:2/4] F,2 !p!Dz | B, z z3/2 !f!C/ | C2 !p!Dz | E z !fermata!z [Q:3/8=132]z | [M:6/8]  !p!G2z F2z | E2z4 | z6 |
+z6 | B2z F2z | D2z4 | z6 | z6 | (A,3 B,3) | B,2z4 | z6 |
+z6 | C3 DEF | E2z4 | z6 | z6 | z6 | z6 | !pp!G2z F2z |
+E2z4 |]
+V:Vc
+z | !p!E,2z B,,2z | E,,2z4 | z6 | z6 | (A,6 | G,2)z4 | F,2z B,2z |
+E,2z !fermata!z2 [Q:1/4=44]z/!f!B,,/ | [M:2/4] B,,2 !p!B,,z | G,, z z3/2 !f!A,,/ | A,,2 !p!B,,z | E,, z !fermata!z [Q:3/8=132]z | [M:6/8]  !p!E,2z B,,2z | E,,2z4 | z6 |
+z6 | z6 | z6 | z6 | z6 | (A,6 | G,2)z4 | z6 |
+z6 | A,,3 B,,3 | E,2z4 | z6 | z6 | z6 | z6 | !pp!E,2z B,,2z |
+E,,2z4 |]

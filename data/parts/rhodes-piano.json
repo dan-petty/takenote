@@ -1,0 +1,158 @@
+{
+  "id": "rhodes-piano",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Lid": {
+      "why": "One piece of tough molded plastic keeps the works covered. Lift its two back corners, pull the front free, and you can reach everything inside.",
+      "ref": 5,
+      "fact": {
+        "text": "The first tops, on a small bass version, came from a boat builder in the colors that he just had in stock. They were of fiberglass. In 1969 plastic took its place.",
+        "ref": 3
+      }
+    },
+    "Name rail": {
+      "why": "The socket is the way out for the sound. A cable goes from here to an amplifier, because this model has no speaker of its own.",
+      "ref": 3
+    },
+    "Tone bars": {
+      "why": "The bar is much heavier than the tine but has the same pitch. It takes up the swing and gives it back, so the note rings on. Squeeze the bar with your fingers and the tone dies at once.",
+      "ref": 0
+    },
+    "Tines": {
+      "why": "The hammer hits this rod, and its free end swings in a wide arc. Long rods swing slowly and sound low, short ones swing fast and sound high.",
+      "ref": 0,
+      "fact": {
+        "text": "In a test machine, tines withstood more than six million blows. On the stage they can still break, like the strings of a guitar.",
+        "ref": 0
+      }
+    },
+    "Tuning springs": {
+      "why": "Each little spring sits tightly on its tine and adds weight. Slide it to the free end and the note gets lower, slide it back and it gets higher.",
+      "ref": 0,
+      "fact": {
+        "text": "The whole piano does not go out of tune at once, as one with strings does. Only single notes slip, because a spring is loose or a tine is worn.",
+        "ref": 4
+      }
+    },
+    "Pickups": {
+      "why": "When the steel tine swings in front of the magnet, a weak current with the same rhythm begins to flow in the coil.",
+      "ref": 3,
+      "fact": {
+        "text": "The tine points a little above the middle of the magnet. Straight at the middle, one hears almost only overtones, far above it only the plain tone.",
+        "ref": 2
+      }
+    },
+    "Harp frame": {
+      "why": "It holds each tine right above its hammer and in front of its pickup. The front board is curved, since each length of tine has its own best place for the blow.",
+      "ref": 2,
+      "fact": {
+        "text": "The lowest hammer hits its tine 57 mm from the held end, the highest one only 3 mm from it.",
+        "ref": 2
+      }
+    },
+    "Release bar": {
+      "why": "The foot pushes a rod up against its back edge. Then its front edge goes down and presses all the dampers away from the tines.",
+      "ref": 1
+    },
+    "Dampers": {
+      "why": "At rest the felt lies on the tine from below and keeps it quiet. A strap ties it to the hammer: when the hammer flies up, it pulls the felt away.",
+      "ref": 2,
+      "fact": {
+        "text": "With the key down there are 10 to 13 mm between felt and tine. Let the key go, and the felt comes back and ends the note.",
+        "ref": 2
+      }
+    },
+    "Hammers": {
+      "why": "The back end of the key throws it up. There is no other lever between the two, as there would be in a normal piano.",
+      "ref": 6,
+      "fact": {
+        "text": "The tips have five grades, from soft rubber in the bass to very hard ones with a wrapping at the top. Where one grade ends and the next begins, the tone can change.",
+        "ref": 2
+      }
+    },
+    "Action rail": {
+      "why": "It is one long piece of aluminum with a very exact shape. All hammers turn on it, twelve to a block, and the dampers are screwed to it too.",
+      "ref": 1
+    },
+    "Keys": {
+      "why": "Each key is a wooden lever on a pin. It is made to feel like the key of a normal piano.",
+      "ref": 3,
+      "fact": {
+        "text": "A key goes down 9.5 mm. When a repairer changes that, he must also set the hammers and the harp again.",
+        "ref": 2
+      }
+    },
+    "Key bed": {
+      "why": "Its pins keep the keys in line, and its felts stop them without a noise.",
+      "ref": 1
+    },
+    "Case": {
+      "why": "The box has the same black covering as the guitar amplifiers of its maker. This model was made to be easier to move than the older one, but it is still heavy.",
+      "ref": 3,
+      "fact": {
+        "text": "The model with 73 keys weighs about 59 kg. The version of 2021 weighs 34 kg.",
+        "ref": 3
+      }
+    },
+    "Legs": {
+      "why": "They screw out for the trip. The older model stood on a big box with an amplifier and speakers instead.",
+      "ref": 3,
+      "fact": {
+        "text": "The legs were first made for pedal steel guitars of the same company.",
+        "ref": 3
+      }
+    },
+    "Pedal": {
+      "why": "It works like the right pedal of a piano: all notes ring on, and the other tines swing softly with them.",
+      "ref": 1,
+      "fact": {
+        "text": "It was made from the stand of a hi-hat, the pair of cymbals that a drummer plays with the foot.",
+        "ref": 3
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Rhodes service manual, chapter 1: The Rhodes tone source",
+      "publisher": "CBS Musical Instruments, copy at FenderRhodes.com",
+      "url": "https://www.fenderrhodes.com/org/manual/ch1.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rhodes service manual, chapter 2: The Rhodes modular action",
+      "publisher": "CBS Musical Instruments, copy at FenderRhodes.com",
+      "url": "https://www.fenderrhodes.com/org/manual/ch2.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rhodes service manual, chapter 4: Dimensional standards and adjustments",
+      "publisher": "CBS Musical Instruments, copy at FenderRhodes.com",
+      "url": "https://www.fenderrhodes.com/org/manual/ch4.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rhodes piano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rhodes_piano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rhodes service manual, chapter 5: Tuning",
+      "publisher": "CBS Musical Instruments, copy at FenderRhodes.com",
+      "url": "https://www.fenderrhodes.com/org/manual/ch5.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rhodes service manual, chapter 3: Instructions for disassembly",
+      "publisher": "CBS Musical Instruments, copy at FenderRhodes.com",
+      "url": "https://www.fenderrhodes.com/org/manual/ch3.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Miracle Mod: key pedestal and hammer cam of the Rhodes",
+      "publisher": "Shadetree Keys",
+      "url": "https://www.shadetreekeys.com/blog/",
+      "read": "2026-12-30"
+    }
+  ]
+}

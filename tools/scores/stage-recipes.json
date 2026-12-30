@@ -1,0 +1,47 @@
+{
+  "vienna-1824": {
+    "url": "https://raw.githubusercontent.com/MarkGotham/Hauptstimme/main/data/Beethoven,_Ludwig_van/Symphony_No.9,_Op.125/4/Beethoven_Op.125_4.mxl",
+    "title": "Symphony No. 9 in D minor, Op. 125: IV, bars 541-558 (Ode to Joy, the choir)",
+    "composer": "Ludwig van Beethoven",
+    "source": [
+      "Notes: OpenScore Orchestra, https://github.com/MarkGotham/Hauptstimme, CC0 1.0. Its file counts one bar more: 542-559.",
+      "Checked note by note with a second encoding (MuseData, after Breitkopf & Haertel) and with a print of Breitkopf & Haertel, Leipzig 1862: https://archive.org/details/gb-lam_13147-2001",
+      "Corrected after the print: the bassoons rest in bars 541-542, the altos sing C natural in bar 553, octaves of viola, cello and bass in bars 544, 552 and 553."
+    ],
+    "fix": {
+      "B1": [["!pp!(F6 | G3 A3)", "z6 | z6"]],
+      "B2": [["!pp!(D6 | E3 F3)", "z6 | z6"]],
+      "A": [["!sfz!c3 B3", "!sfz!=c3 B3"]],
+      "Va": [[".G,.A,.B, .=C.D.E", ".G,.A.B .=c.d.e"]],
+      "Vc": [[".C,.B,,.A,, | .A,,.A,.B,", ".C,.B,,.A, | .A,,.A,.B,"], [".D,.E.D .=C.B,.A, |\n.G,.A,", ".D,.E,.D, .=C,.B,,.A,, |\n.G,,.A,"]],
+      "Cb": [[".C,,.B,,,.A,,, | .A,,,.A,,.B,,", ".C,,.B,,,.A,, | .A,,,.A,,.B,,"], [".D,,.E,.D, .=C,.B,,.A,, |\n.G,,.A,,", ".D,,.E,,.D,, .=C,,.B,,,.A,,, |\n.G,,,.A,,"]]
+    },
+    "first": 541,
+    "bars": [542, 559],
+    "unit": "1/8",
+    "tempo": "\"Allegro assai vivace. Alla marcia\" 3/8=84",
+    "row": 6,
+    "voices": [
+      {"part": "P2", "id": "F1", "name": "Flute 1", "clef": "treble"},
+      {"part": "P3", "id": "F2", "name": "Flute 2", "clef": "treble"},
+      {"part": "P4", "id": "O1", "name": "Oboe 1", "clef": "treble"},
+      {"part": "P5", "id": "O2", "name": "Oboe 2", "clef": "treble"},
+      {"part": "P8", "id": "B1", "name": "Bassoon 1", "clef": "bass"},
+      {"part": "P9", "id": "B2", "name": "Bassoon 2", "clef": "bass"},
+      {"part": "P11", "id": "H1", "name": "Natural horn 1 in D", "clef": "treble"},
+      {"part": "P12", "id": "H2", "name": "Natural horn 2 in D", "clef": "treble"},
+      {"part": "P15", "id": "T1", "name": "Natural trumpet 1 in D", "clef": "treble"},
+      {"part": "P16", "id": "T2", "name": "Natural trumpet 2 in D", "clef": "treble"},
+      {"part": "P20", "id": "Ti", "name": "Timpani", "clef": "bass"},
+      {"part": "P28", "id": "S", "name": "Choir (soprano)", "clef": "treble"},
+      {"part": "P29", "id": "A", "name": "Choir (alto)", "clef": "treble"},
+      {"part": "P30", "id": "T", "name": "Choir (tenor)", "clef": "treble"},
+      {"part": "P31", "id": "B", "name": "Choir (bass)", "clef": "bass"},
+      {"part": "P32", "id": "V1", "name": "Violin I", "clef": "treble"},
+      {"part": "P33", "id": "V2", "name": "Violin II", "clef": "treble"},
+      {"part": "P34", "id": "Va", "name": "Viola", "clef": "alto"},
+      {"part": "P35", "id": "Vc", "name": "Cello", "clef": "bass"},
+      {"part": "P36", "id": "Cb", "name": "Double bass", "clef": "bass"}
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "tours": [
+    {
+      "id": "four-hundred-years",
+      "name": "Four hundred years on one stage",
+      "what": "From a room in a palace to a thousand people, and back to four players with machines.",
+      "stops": [
+        ["stage:mantua-1607", "Carnival in Mantua, and one of the first operas. There is no single orchestra. Strings and recorders stand for the fields of the living. Cornetts, trombones and a buzzing regal stand for the underworld. Press \"Play the piece\" to hear the fanfare."],
+        ["stage:france-1670", "The king of France wants one sound, so there is only one family here. All 24 players hold a violin of some size, and twelve of them share the three middle parts. Other courts copied this band."],
+        ["stage:leipzig-1730", "Bach asks his town for 18 players and at least 12 singers. The town gives him eight players. He writes that he would rather not comment on their skill. Compare the choir with the one that comes in 1910."],
+        ["stage:mannheim-1758", "Now the strings lead, and the winds stand in pairs behind them. A traveler called this orchestra an army of generals. It was famous for playing softer and louder together. The clarinets are brand new."],
+        ["stage:vienna-1824", "Beethoven puts a choir into a symphony. Professionals and amateurs play side by side, and there was time for only two rehearsals. Count them: 24 violins, two players for each wind part, and a choir of about 90."],
+        ["stage:paris-1830", "Berlioz wants new colors: harps at a ball, bells at a witches' party, and four timpani players for far thunder. In a book he later planned an orchestra of 467 players."],
+        ["stage:munich-1910", "The peak. There are 858 singers and 171 players, with a church organ, a mandolin and brass players in another corner of the hall. The next stage has seven people."],
+        ["stage:chicago-1923", "Seven people, no conductor and no violins. The second cornet player is Louis Armstrong. He came because King Oliver called him by telegram. In this year the band made records."],
+        ["stage:dusseldorf-1977", "Four people, no guitars and no normal drums. They play synthesizers, sequencers and drum pads that were built for them. The choir on their records is not a choir. It is a keyboard that reads voices from discs."],
+        ["stage:amsterdam-2026", "A symphony orchestra of today has 119 players on its list. Of these, 74 play strings, and there is only one tuba. Pull the slider and compare it with the 24 violins of the king."]
+      ]
+    },
+    {
+      "id": "how-a-string-sings",
+      "name": "How a string gets a voice",
+      "what": "A string alone is almost silent. Follow the shaking from the bow to the air.",
+      "stops": [
+        ["sound:string", "Start with the string alone. Press it and watch it swing in slow motion. It swings as a whole, and also in halves, in thirds and so on. The bars show how much there is of each."],
+        ["workshop:violin", "The bow hair is sticky with rosin. It takes the string along, the string slips back, and this happens once in every swing. A thin string moves very little air, so it needs help. Pull the slider to close the box and to open it again.", [[55, 0, 1.1], [62, 1.2, 1.1], [69, 2.4, 1.1], [76, 3.6, 1.6]]],
+        ["workshop:viola", "The box of a viola is too small for its low notes. In true proportion it would be about 54 cm long, too much for an arm. That is why its low strings sound a little covered.", [[48, 0, 1.4], [55, 1.5, 1.4], [62, 3, 1.4], [69, 4.5, 1.8]]],
+        ["workshop:double-bass", "Slow waves need a large box. The strings are tuned in fourths, not in fifths, because the notes lie so far apart that a hand could not reach. An open string can ring for more than ten seconds.", [[28, 0, 1.6], [33, 1.8, 1.6], [38, 3.6, 1.6], [43, 5.4, 2]]],
+        ["workshop:classical-guitar", "Nobody drives a plucked string. It gets one push and then dies away. In 1862 the maker Torres built a guitar with a back and sides of papier-mâché, to show that the thin top makes the sound.", [[40, 0, 3], [45, 0.5, 3], [50, 1, 3], [55, 1.5, 3], [59, 2, 3], [64, 2.5, 3.5]]],
+        ["workshop:banjo", "A skin instead of a wooden top. It is so light that it takes the energy out of the string at once. The note is loud, sharp and short, and players fill the gaps with quick rolling patterns.", [[62, 0, 0.3], [50, 0.25, 0.3], [55, 0.5, 0.3], [59, 0.75, 0.3], [62, 1, 0.3], [50, 1.25, 0.3], [55, 1.5, 0.3], [59, 1.75, 0.8]]],
+        ["workshop:pickup", "Here the box is gone. The magnet turns the steel string into a weak magnet, and when it moves, a current flows in the coil. One turn of wire would give almost nothing, so there are thousands."],
+        ["workshop:electric-guitar", "So the body can be a solid plank, and a note can last very long. The Patent Office did not know what this was: an electrical device or a musical instrument.", [[40, 0, 3], [47, 0.1, 3], [52, 0.2, 3]]]
+      ]
+    },
+    {
+      "id": "louder",
+      "name": "The race to be louder",
+      "what": "For centuries makers fought for more sound. Then a guitar got a plug.",
+      "stops": [
+        ["workshop:lute", "This was the leading solo instrument of the 1500s. Its top is only 1.5 to 2 mm thick, and the whole body is very light. It answers to a soft touch, and it is soft itself.", [[55, 0, 0.9], [60, 0.8, 0.9], [64, 1.6, 0.9], [67, 2.4, 0.9], [72, 3.2, 1.8]]],
+        ["workshop:clavichord", "Two meters away it has only about 50 decibels. But it obeys the finger: press harder and the note is louder, rock the key and it wavers. No other keyboard with strings can make a note waver after it has started.", [[60, 0, 0.5], [64, 0.45, 0.5], [67, 0.9, 0.5], [72, 1.35, 0.5], [76, 1.8, 0.5], [67, 2.25, 0.5], [72, 2.7, 0.5], [76, 3.15, 1.2]]],
+        ["workshop:harpsichord", "It is louder, but it has only one loudness. A pick plucks the string, and the string goes off in the same way for every touch. For more sound the player adds more sets of strings.", [[60, 0, 0.5], [64, 0.45, 0.5], [67, 0.9, 0.5], [72, 1.35, 0.5], [76, 1.8, 0.5], [67, 2.25, 0.5], [72, 2.7, 0.5], [76, 3.15, 1.2]]],
+        ["workshop:fortepiano", "Hammers bring both together. A harder touch gives a louder note, so Italians called it soft and loud, piano e forte. The tone still dies away fast. Mozart's own piano weighs only 85 kg.", [[60, 0, 0.5], [64, 0.45, 0.5], [67, 0.9, 0.5], [72, 1.35, 0.5], [76, 1.8, 0.5], [67, 2.25, 0.5], [72, 2.7, 0.5], [76, 3.15, 1.2]]],
+        ["workshop:grand-piano", "Thicker strings, more pull, more sound. The strings of a concert grand pull with a force of about 21 tons, so the frame is iron. A piano of 1720 had less than a twentieth of that.", [[60, 0, 0.5], [64, 0.45, 0.5], [67, 0.9, 0.5], [72, 1.35, 0.5], [76, 1.8, 0.5], [67, 2.25, 0.5], [72, 2.7, 0.5], [76, 3.15, 1.2]]],
+        ["field:resonator-guitar", "The guitar had a problem: nobody could hear it over horns and drums. In 1927 thin cones of aluminum went into the body, like loudspeakers without electricity."],
+        ["workshop:guitar-amplifier", "The end of the race. Tubes make the tiny current of a guitar many thousands of times stronger. Asked for more than they can give, they cut off the tops of the waves. Engineers fought this fault, and players fell in love with it."],
+        ["stage:london-1969", "Four men, a guest and their amplifiers on a roof. They need no hall. The noise brought the police."]
+      ]
+    },
+    {
+      "id": "air-and-lips",
+      "name": "Three thousand years of buzzing lips",
+      "what": "A tube has only a few notes of its own. This is how players got all the others.",
+      "stops": [
+        ["sound:lips", "The lips open and close, and the tube holds one of its own tones. Tighter lips jump to the next one. Press the numbers: low down the steps are wide, and high up they come close together."],
+        ["field:lur", "A farmer found six of these in a Danish bog in 1797. They are almost 3,000 years old, and they still play. There are no holes and no valves, so the lips do all the work."],
+        ["workshop:natural-trumpet", "The same rule in Bach's time. Low notes give fanfares. From the eighth note up they lie side by side, and strong lips can play a melody there. Listen to the row of notes.", [[57, 0, 0.7], [62, 0.75, 0.7], [66, 1.5, 0.7], [69, 2.25, 0.7], [74, 3, 0.7], [76, 3.75, 0.7], [78, 4.5, 1.4]]],
+        ["workshop:cornett", "First idea: holes for the fingers, as on a recorder. Now every note is there, and the voice is soft. Listeners compared it to a boy soprano.", [[69, 0, 0.6], [71, 0.55, 0.6], [72, 1.1, 0.6], [74, 1.65, 0.6], [76, 2.2, 1.4]]],
+        ["workshop:serpent", "The same idea in the bass. The holes sit where the fingers can reach, not where physics wants them. So the lips must find many notes almost alone.", [[43, 0, 0.8], [45, 0.75, 0.8], [46, 1.5, 0.8], [48, 2.25, 0.8], [43, 3, 1.4]]],
+        ["workshop:trombone", "Second idea: a longer tube, made with the arm. Each of the seven places is a half step lower. Nothing fixes the places, so the player finds them by ear and can glide between them.", [[58, 0, 0.6], [57, 0.55, 0.6], [56, 1.1, 0.6], [55, 1.65, 0.6], [54, 2.2, 0.6], [53, 2.75, 0.6], [52, 3.3, 1.4]]],
+        ["workshop:piston-valve", "Third idea: a door in the tube. Push the piston, and the air has to go around a loop. On a trumpet this loop adds 17.9 cm, and the note falls by a whole step. Try it."],
+        ["workshop:trumpet", "Three valves give eight combinations and seven lengths, the same seven as the trombone. With them the old signal horn can play every note.", [[60, 0, 0.45], [62, 0.4, 0.45], [64, 0.8, 0.45], [65, 1.2, 0.45], [67, 1.6, 0.45], [69, 2, 0.45], [71, 2.4, 0.45], [72, 2.8, 1.4]]],
+        ["workshop:tuba", "Valves made a real bass possible. It was born in Berlin in 1835 and pushed the ophicleide out. The big model has more than five meters of tube, so the player starts every note a moment early.", [[34, 0, 1], [41, 1, 0.5], [38, 1.5, 0.5], [34, 2, 1.6]]],
+        ["field:sousaphone", "A tuba that you wear. The first ones pointed at the sky, and people called them rain catchers."]
+      ]
+    },
+    {
+      "id": "under-the-keys",
+      "name": "What happens under a key",
+      "what": "The keyboard stays almost the same. The machine below it is new every time.",
+      "stops": [
+        ["workshop:organ-pipes", "The oldest key is a valve. The finger pulls a thin strip of wood, and a small door lets the wind into the pipe. On an action like this the player can open it slowly or fast."],
+        ["workshop:clavichord", "The simplest one. The key is a lever with a small brass blade. The blade hits the string and stays there, so the finger holds the note in its hand.", [[69, 0, 0.8], [71, 0.8, 0.8], [72, 1.6, 0.8], [69, 2.4, 1.6]]],
+        ["workshop:harpsichord-jack", "The key throws up a slip of wood with a quill, and the quill plucks. On the way down a small tongue swings back, so that it does not pluck again. Drawings of such jacks exist from about 1440."],
+        ["workshop:piano-action", "A key throws a hammer and must let go of it before the blow, or the note would be choked. The top of the jack slips away a few thousandths of a second before the hammer hits the string. Hold a key and watch it in slow motion."],
+        ["workshop:celesta", "Hammers on steel plates, with a box of air under each plate. Tchaikovsky found it in Paris in 1891 and asked his publisher to order one. It became the voice of the Sugar Plum Fairy.", [[79, 0, 0.5], [83, 0.4, 0.5], [86, 0.8, 0.5], [91, 1.2, 1.5]]],
+        ["workshop:tonewheel", "No string, no pipe, no plate. A steel wheel with bumps turns past a magnet, and each bump makes one wave. A key only closes switches."],
+        ["workshop:rhodes-piano", "Hammers once more. They strike thin steel rods, and a magnet with a coil listens to each one. Its inventor began with small pianos for wounded soldiers.", [[60, 0, 2.4], [63, 0.1, 2.4], [67, 0.2, 2.4], [70, 0.3, 2.4], [74, 0.4, 2.6]]],
+        ["workshop:minimoog", "Now the key moves nothing at all. It only gives a voltage, and circuits do the rest. The first model began with a saw: an engineer cut a keyboard in half.", [[36, 0, 0.35], [36, 0.4, 0.35], [48, 0.8, 0.35], [46, 1.2, 0.35], [43, 1.6, 0.35], [36, 2, 1]]]
+      ]
+    },
+    {
+      "id": "struck",
+      "name": "When a bang becomes a note",
+      "what": "Most things only clatter when you hit them. Makers found ways to make them sing.",
+      "stops": [
+        ["sound:skin", "A round skin swings in many ways at once, and they do not fit together. That is why most drums have no clear note. Drag the stick to another place and compare."],
+        ["workshop:timpani", "The kettle and the air in it pull the strongest tones of the skin close to the steps 2 to 3 to 4. Then the ear hears one clear note. In the exact center there is only a dull thud.", [[45, 0, 0.9], [50, 0.9, 0.9], [45, 1.8, 0.4], [45, 2.2, 0.4], [50, 2.6, 1.6]]],
+        ["sound:bar", "A plain bar clatters too. Cut an arch into its underside, and the second tone moves. Pull the middle of the bar until the two fit."],
+        ["workshop:xylophone", "Here the second tone is exactly three times as fast as the first. Cut a string in half and it goes up one octave. Cut one of these bars in half and it goes up two.", [[72, 0, 0.3], [76, 0.25, 0.3], [79, 0.5, 0.3], [84, 0.75, 0.3], [79, 1, 0.3], [76, 1.25, 0.3], [72, 1.5, 0.6]]],
+        ["workshop:marimba", "Cut the arch deeper, and the second tone is four times as fast. The sound gets round and mellow. Some tubes in the back row are false: they only fill the gaps.", [[48, 0, 1.4], [55, 0.4, 1.4], [60, 0.8, 1.4], [64, 1.2, 1.4], [67, 1.6, 2]]],
+        ["workshop:church-bell", "A bell has five tones with names: hum, prime, tierce, quint and nominal. The founder cuts metal from the inside until they fit. The tierce gives the bell its sad color."],
+        ["workshop:tubular-bells", "The note that you hear is not there. Three tones of the tube stand close to the steps 2 to 3 to 4, and your brain adds the deep one below them.", [[72, 0, 1.6], [67, 1.4, 1.6], [69, 2.8, 1.6], [64, 4.2, 2.6]]],
+        ["workshop:tam-tam", "Here nobody wants a note. The first waves are slow and low. Within a second or two they break into many small ones, so the loudest moment comes after the stroke."],
+        ["workshop:steelpan", "An oil drum with many notes in one sheet of steel. The curve around each oval keeps the shaking inside. The tuner hammers until note, octave and double octave fit.", [[62, 0, 0.3], [66, 0.25, 0.3], [69, 0.5, 0.3], [74, 0.75, 0.3], [73, 1, 0.3], [69, 1.25, 0.3], [66, 1.5, 0.3], [62, 1.75, 0.8]]]
+      ]
+    },
+    {
+      "id": "from-the-socket",
+      "name": "Music from the socket",
+      "what": "From a power station of 200 tons to a box with 16 pads.",
+      "stops": [
+        ["field:telharmonium", "Before the loudspeaker there was this. In 1906 its dynamos sent concerts down the telephone wires of New York. It leaked, and people on ordinary calls suddenly heard music."],
+        ["workshop:theremin", "Nobody touches it. Two circuits hum far too high for us, and we hear only the difference. The hand near the rod changes one of them, and the pitch moves.", [[69, 0, 1.2], [76, 1.2, 1.2], [74, 2.4, 0.6], [72, 3, 0.6], [71, 3.6, 0.6], [69, 4.2, 1.8]]],
+        ["workshop:ondes-martenot", "The same trick, with keys. The idea came to an army radio operator who played tunes with the howl of his radio set. Push a key sideways and the note bends.", [[60, 0, 1], [64, 1, 1], [67, 2, 1], [72, 3, 2]]],
+        ["workshop:hammond-organ", "The idea of the telharmonium in the size of a table: 91 steel wheels and an amplifier. In a test behind screens the listeners had to tell it from a pipe organ, and they were wrong ten times out of thirty.", [[60, 0, 1.4], [64, 0, 1.4], [67, 0, 1.4], [60, 1.6, 2], [65, 1.6, 2], [69, 1.6, 2]]],
+        ["workshop:leslie-speaker", "A loudspeaker that spins. When the horn comes toward you the pitch rises a little, and when it moves away the pitch falls. Hammond did not want it and even changed the plug."],
+        ["workshop:moog-modular", "One box makes a wave, one box takes away its high parts, one box opens and closes. A cord decides which box controls which. One volt more is one octave more."],
+        ["workshop:tr-808", "No recording at all: every drum is a circuit. People called the sounds toy-like, and it was dropped in 1983. In the end no other drum machine was on so many hits. Press the 16 buttons."],
+        ["workshop:dx7", "It lets one pure tone shake another, hundreds of times a second. The ear hears new bright tones and not a wobble. In 1986 one of its sounds was on 40 percent of the number one hits in the United States.", [[60, 0, 1.8], [64, 0.05, 1.8], [67, 0.1, 1.8], [71, 0.15, 1.8], [76, 0.2, 2]]],
+        ["workshop:mpc60", "It records any sound and puts it under a finger. The designer expected single drum hits. People took whole pieces of songs, and hip hop had its tool."],
+        ["stage:new-york-1982", "A new kind of ensemble: one keyboard player, three rappers and a drum machine from a newspaper ad, for 20 dollars a session."]
+      ]
+    },
+    {
+      "id": "large-and-small",
+      "name": "Why large is low",
+      "what": "Low notes are long waves. See what that means for a body that must carry them.",
+      "stops": [
+        ["range:size", "Every instrument stands at the low end of its beam. On the left are the long waves and the large bodies. Go to the right, and both get smaller together."],
+        ["field:piccolo", "Half the size of a flute, so the air swings twice as fast. A piccolo player does not need much force to be heard. Our ears like notes two to four octaves above middle C best."],
+        ["workshop:flute", "The tube is open at both ends, and you blow across a hole. Each hole that opens makes the tube shorter and the note higher.", [[60, 0, 0.5], [64, 0.45, 0.5], [67, 0.9, 0.5], [72, 1.35, 0.5], [76, 1.8, 0.5], [79, 2.25, 0.5], [84, 2.7, 1.2]]],
+        ["workshop:clarinet", "About as long as a flute, but much deeper. The reed shuts the tube at one end, and such a tube sounds as if it were twice as long.", [[50, 0, 0.8], [53, 0.7, 0.8], [57, 1.4, 0.8], [62, 2.1, 1.6]]],
+        ["workshop:bassoon", "Two and a half meters of maple, folded in half so that one person can hold it. Some holes run at a slant through the thick wood, because no hand could reach the places where they should be."],
+        ["field:contrabassoon", "More than five meters of tube, folded several times. The lowest B flat has 29 swings in a second. When it is loud, you may hear each beat of the reed."],
+        ["field:octobass", "A bass of twice the size. The strings are too long and too thick for a hand, so levers and pedals press metal fingers onto them. Only three were built around 1850."],
+        ["workshop:pipe-organ", "The whole row in one instrument. The smallest pipe of the giant in Atlantic City is thinner than a pencil. The longest is 64 feet long, and it has a bend, or it would not fit into its room.", [[36, 0, 4], [43, 0.6, 3.4], [48, 1.2, 2.8], [52, 1.8, 2.2], [60, 2.4, 1.6]]]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "minimoog",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Case": {
+      "why": "One box holds the keys, the knobs and all circuits. The modular systems before it stood in studios, and players joined their parts with cords. This one was made for the stage.",
+      "ref": 3,
+      "fact": {
+        "text": "The first model was made with a saw. An engineer cut a keyboard in half and wired some spare modules into a small cabinet.",
+        "ref": 2
+      }
+    },
+    "Key contacts": {
+      "why": "The same current flows through a chain of 43 resistors, so each key finds its own voltage on the chain. The first rail takes this voltage to the oscillators and the filter. The second one starts the note a moment later, when the pitch is already right.",
+      "ref": 0,
+      "fact": {
+        "text": "There is a third rail behind the other two. It does nothing: the service manual says that nobody needs to clean it.",
+        "ref": 0
+      }
+    },
+    "Keyboard": {
+      "why": "The keys make no sound. They only say how high the note is and when it starts. If you hold several keys, only the lowest one counts, because the instrument plays one note at a time.",
+      "ref": 1,
+      "fact": {
+        "text": "These keys do not know how hard you play. Keys that feel a hard touch came only in 2002, with the Minimoog Voyager.",
+        "ref": 7
+      }
+    },
+    "Wheels": {
+      "why": "A key can only be on or off. With the wheels the left hand bends a note up or down, or lets it shake, as a guitar player does with a string. The first wheel clicks softly in its middle, so you find the true pitch again.",
+      "ref": 1,
+      "fact": {
+        "text": "This was the first synthesizer with a wheel to bend the pitch. Its maker did not patent it, and a friend thought that this cost him a fortune.",
+        "ref": 2
+      }
+    },
+    "Hinge strip": {
+      "why": "The panel turns up from this strip. The knobs then face the player, and the right hand can stay on the keys. A metal prop behind the panel holds it up.",
+      "ref": 1,
+      "fact": {
+        "text": "With the panel down the whole instrument is only about 14 cm high, knobs and rubber feet included.",
+        "ref": 5
+      }
+    },
+    "Front panel": {
+      "why": "Read it from left to right: the controls, the oscillators, the mixer, the filter and the output. The sound takes the same way. No cords are needed, because the maker joined the circuits inside.",
+      "ref": 3,
+      "fact": {
+        "text": "Many later makers copied this order from left to right, and also the wheels to the left of the keys.",
+        "ref": 3
+      }
+    },
+    "Controllers": {
+      "why": "Glide lets the pitch slide from key to key, as a singer does. The tuning knob brings the instrument in tune with a band. The third knob chooses what shakes the sound: the third oscillator, noise, or both.",
+      "ref": 1
+    },
+    "Oscillator bank": {
+      "why": "The first knob of each row picks the octave, and the last one picks the form of the wave: triangle, sawtooth, square or pulse. A triangle sounds soft. The narrow pulse has the most overtones, so the filter has more to cut.",
+      "ref": 1,
+      "fact": {
+        "text": "The third oscillator can also be silent and slow. Then it is not a tone but a hand that shakes the other two, for vibrato.",
+        "ref": 1
+      }
+    },
+    "Mixer": {
+      "why": "Five sources meet here: three oscillators, noise, and a sound from outside, such as a guitar. Each one has a switch and a knob, and the sum goes on to the filter.",
+      "ref": 1,
+      "fact": {
+        "text": "The engineers made a mistake in a calculation, so the sound reaches the filter too strong. This makes the tone richer, and players like it.",
+        "ref": 6
+      }
+    },
+    "Modifiers": {
+      "why": "The top row sets the filter, and the other two rows draw the rise and fall of each note. Watch the last line above the panel: at the start of a note the filter is open and the wave is rough. Then it closes, and the wave gets smooth.",
+      "ref": 1,
+      "fact": {
+        "text": "Turn the knob called emphasis all the way up, and the filter begins to whistle by itself. You can play this pure tone from the keys, as a sixth source of sound.",
+        "ref": 1
+      }
+    },
+    "Output": {
+      "why": "Here the tone leaves for an amplifier or for headphones. A switch turns on a fixed tone of 440 hertz to tune by, because the oscillators drift when they are cold.",
+      "ref": 1,
+      "fact": {
+        "text": "The maker asked players to switch it on ten minutes before they tune it. The circuits must be warm first.",
+        "ref": 1
+      }
+    },
+    "Contour board": {
+      "why": "It turns the on and off signal of a key into two curves with a rise, a fall and a level that lasts. One curve moves the filter, the other one the loudness. Without it each note would start and stop like a doorbell.",
+      "ref": 0,
+      "fact": {
+        "text": "The rise can take a hundredth of a second or ten seconds. So the same tone can sound like a plucked string or like a slow wave.",
+        "ref": 1
+      }
+    },
+    "Oscillator board": {
+      "why": "Three silver capacitors fill up slowly and empty at once, again and again. This makes a sawtooth. Other circuits bend it into a triangle or a pulse. One more volt from the keys makes the pitch jump up one octave.",
+      "ref": 3,
+      "fact": {
+        "text": "The three oscillators are never perfectly in step. The engineers could not make the voltage fully steady, and this fault gave the instrument its warm sound.",
+        "ref": 2
+      }
+    },
+    "Power supply board": {
+      "why": "The pitch follows the voltage, so the voltage must not move. This board holds it at plus and minus 10 volts. The two gold colored plates lead the heat of its transistors away.",
+      "ref": 3,
+      "fact": {
+        "text": "The hiss for wind and surf comes from one transistor that is wired the wrong way around on purpose. Its random current is made louder and becomes noise.",
+        "ref": 0
+      }
+    },
+    "Filter board": {
+      "why": "Pairs of transistors with a capacitor between them stand in a row, like a ladder that lies on its side. On the way through this ladder a wave loses its high tones, and a voltage says from which pitch on.",
+      "ref": 3,
+      "fact": {
+        "text": "Far above its limit the filter takes away 24 decibels for each octave. A tone that lies one octave higher keeps only one sixteenth of its swing.",
+        "ref": 4
+      }
+    },
+    "Transformer": {
+      "why": "The wall socket gives more than 100 volts, and the circuits need 10. The transformer brings the voltage down. The small board below it turns the current into one direction, and three big capacitors smooth it.",
+      "ref": 3
+    },
+    "Sockets": {
+      "why": "The sound leaves here for an amplifier. Voltages come in from pedals or from a sequencer, a machine that plays the notes by itself. They can move the pitch, the filter and the loudness.",
+      "ref": 1,
+      "fact": {
+        "text": "One socket takes in a voice, a guitar or a radio. This sound then runs through the filter like the waves of the instrument.",
+        "ref": 1
+      }
+    },
+    "Back cover": {
+      "why": "It closes the metal box behind the boards. The boards stand in long sockets, so a technician can pull one out and put in another. First 18 screws must come out.",
+      "ref": 0,
+      "fact": {
+        "text": "Tuning works without opening it, through the small holes. The manual tells the owner in capital letters not to take this cover off.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "The Minimoog Model D technical service manual, by R. J. Folkman, 1973",
+      "publisher": "Moog Music, scan at the Internet Archive",
+      "url": "https://archive.org/stream/moog_MINIMOOG-D_SERVICE_MANUAL/MINIMOOG-D_SERVICE_MANUAL_djvu.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Minimoog synthesizer operation manual, 1971",
+      "publisher": "Moog Music, scan at the Internet Archive",
+      "url": "https://archive.org/stream/synthmanual-moog-minimoog-owners-manual/moogminimoogownersmanual_djvu.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Minimoog",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Minimoog",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Minimoog Model D, a look inside",
+      "publisher": "The Secret Life of Synthesizers",
+      "url": "https://secretlifeofsynthesizers.com/minimoog-model-d/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Minimoog Model D (2023 version), size and data",
+      "publisher": "Analogue Haven",
+      "url": "https://analoguehaven.com/moog-music/minimoog-model-d-2023/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Model D measurement, the heights of the case and the keys",
+      "publisher": "Moog Forum",
+      "url": "https://forum.moogmusic.com/t/model-d-measurement/22570",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog Minimoog Model D analog monophonic synthesizer, with photos from all sides",
+      "publisher": "SMEM, a museum of electronic instruments in Fribourg",
+      "url": "https://www.smemmusic.ch/index.php/en/moog-minimoog-model-d-analog-monophonic-synthesizer-1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Minimoog Voyager",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Minimoog_Voyager",
+      "read": "2026-12-30"
+    }
+  ]
+}

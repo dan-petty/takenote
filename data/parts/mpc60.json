@@ -1,0 +1,168 @@
+{
+  "id": "mpc60",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Panel": {
+      "why": "All controls and their boards hang on this one sheet. A repair begins here: four screws out, and the panel swings up like the hood of a car.",
+      "ref": 0,
+      "fact": {
+        "text": "The designer Roger Linn planned where each control stands. He wanted a machine that nobody has to study in a manual first.",
+        "ref": 3
+      }
+    },
+    "Display": {
+      "why": "Many controls would confuse, so most settings live on the screen. It names what the four soft keys below it do at the moment. It tilts because players sit or stand at different heights.",
+      "ref": 0,
+      "fact": {
+        "text": "It has room for 320 characters, in 8 lines of 40. It can also draw the levels of the mixer.",
+        "ref": 1
+      }
+    },
+    "Drum pads": {
+      "why": "A finger feels rubber better than a button, and four rows are easy to reach with two hands. So a player can tap a beat and does not have to write it step by step.",
+      "ref": 3,
+      "fact": {
+        "text": "A second blow on the same pad does not cut off the first one. Both ring on, as on a real drum.",
+        "ref": 1
+      }
+    },
+    "Pad sensors": {
+      "why": "Each dark field lies below a pad and answers to pressure. Chips compare the answer again and again, so the machine learns when a pad was struck and how hard.",
+      "ref": 0,
+      "fact": {
+        "text": "The pads also feel the pressure after the stroke. Hold a pad for a roll, and more pressure makes the roll louder.",
+        "ref": 2
+      }
+    },
+    "Keys": {
+      "why": "Record, play and stop work like the keys of a tape recorder, which each studio knew. The blue block takes numbers, and the four soft keys change their job with the screen.",
+      "ref": 2,
+      "fact": {
+        "text": "Overdub adds a new part and keeps the old one. Record wipes the old part while you play the new one.",
+        "ref": 1
+      }
+    },
+    "Key boards": {
+      "why": "Each key presses a small switch. A little computer of its own looks at all switches and pads and tells the main computer, so that one is free for the music.",
+      "ref": 0,
+      "fact": {
+        "text": "There are 56 switches on these two boards.",
+        "ref": 0
+      }
+    },
+    "Knobs": {
+      "why": "A long row of numbers is slow to type while a beat is running. One turn of the dial at the right goes through the values, and the ear decides.",
+      "ref": 2,
+      "fact": {
+        "text": "The dial turns without an end. Each click moves the number on the screen by one step.",
+        "ref": 2
+      }
+    },
+    "Hi-hat slider": {
+      "why": "A drummer opens and closes the hi-hat with a foot. The machine has no pedal there, so the left hand moves this slider while the right hand taps the pad.",
+      "ref": 2,
+      "fact": {
+        "text": "It picks one of three recordings: closed, medium or open. It also sets how long the chosen one rings.",
+        "ref": 2
+      }
+    },
+    "Voice board": {
+      "why": "A chip made for this machine fetches the numbers of all sounds that play and passes them to a converter, which turns them into a voltage. Filters smooth it on the way to the sockets.",
+      "ref": 0,
+      "fact": {
+        "text": "Up to 16 sounds can play at the same time, and eight sockets behind can send them to a mixer one by one.",
+        "ref": 1
+      }
+    },
+    "Sound memory": {
+      "why": "The recordings lie here while the machine is on. The voice chip reads up to 16 of them at once. Without power the chips forget everything.",
+      "ref": 2,
+      "fact": {
+        "text": "All six chips together hold 13.1 seconds of sound. A small extra board doubles that.",
+        "ref": 1
+      }
+    },
+    "Computer board": {
+      "why": "It runs the clock, remembers each stroke with its time and force, and plays all of them back. It can also move a stroke that came late to the right place in the bar.",
+      "ref": 2,
+      "fact": {
+        "text": "Its memory holds about 60,000 notes, and it cuts one beat into 96 parts.",
+        "ref": 1
+      }
+    },
+    "Input board": {
+      "why": "A chip can only store numbers. So this board measures the voltage of a record player or a microphone at regular moments and passes the numbers on.",
+      "ref": 0,
+      "fact": {
+        "text": "It always listens a little ahead. The machine can keep the last moment before a sound got loud, so the start is not cut off.",
+        "ref": 2
+      }
+    },
+    "Sync board": {
+      "why": "A studio had tapes that ran at their own speed. This board reads a time signal from the tape, so the machine starts at the right place and keeps up.",
+      "ref": 1,
+      "fact": {
+        "text": "The machine knows seven ways to follow another clock. One of them is the time code of film and video.",
+        "ref": 1
+      }
+    },
+    "Floppy drive": {
+      "why": "The memory is empty when the machine is switched on. The player puts in a disk with the sounds of a song, and a few moments later the pads have voices.",
+      "ref": 2,
+      "fact": {
+        "text": "One disk of 3.5 inches takes 793 kilobytes. That is one full memory of 13.1 seconds and not much more.",
+        "ref": 2
+      }
+    },
+    "Power supply": {
+      "why": "The chips need low and steady voltages. The fins carry the heat away, and it leaves through the slits above them.",
+      "ref": 0,
+      "fact": {
+        "text": "The whole machine takes about 32 watts, about as much as a dim old light bulb.",
+        "ref": 0
+      }
+    },
+    "Wrist rest": {
+      "why": "Tapping for hours tires the hands. The heel of the hand can lie on the soft bar, and only the fingers move.",
+      "ref": 0
+    },
+    "Chassis": {
+      "why": "It carries four large boards on two floors. The sockets stand on the boards and look out through the back.",
+      "ref": 0,
+      "fact": {
+        "text": "The machine weighs 10.5 kg, and it is almost square: 495 mm wide and 471 mm deep.",
+        "ref": 0
+      }
+    },
+    "Side panels": {
+      "why": "They cover the bent steel at both ends. They are much higher behind than in front, and so the pads lean toward the player.",
+      "ref": 0
+    }
+  },
+  "refs": [
+    {
+      "title": "MPC60 Service Manual",
+      "publisher": "Akai, scan at the Internet Archive",
+      "url": "https://archive.org/details/akai-mpc60-service-manual",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "MPC60 brochure",
+      "publisher": "Akai Professional, scan at the Internet Archive",
+      "url": "https://archive.org/details/Akai_MPC60_brochure",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "MPC60 Owner's Manual, version 3.1",
+      "publisher": "Roger Linn and David Battino, scan at the Internet Archive",
+      "url": "https://archive.org/details/synthmanual_MPC60_V3.1_owners_manual",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Akai MPC",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Akai_MPC",
+      "read": "2026-12-30"
+    }
+  ]
+}

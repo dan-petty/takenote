@@ -1,0 +1,154 @@
+{
+  "id": "double-bass",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Top plate": {
+      "why": "The strings alone move little air and make almost no sound. The bridge turns their small, strong pushes into wider motion of this plate of spruce, and the plate moves the air.",
+      "ref": 0,
+      "fact": {
+        "text": "The bass of Domenico Dragonetti is 2.88 m tall and has f-holes 34 cm long. That is almost the length of a whole violin body.",
+        "ref": 1
+      }
+    },
+    "Bass bar": {
+      "why": "It lies along the inside of the top below the low strings. It carries the motion of that foot of the bridge over a large part of the plate.",
+      "ref": 2,
+      "fact": {
+        "text": "In the giant bass of Dragonetti the bar is about 3 cm deep. The belly above it is made of five pieces of pine.",
+        "ref": 1
+      }
+    },
+    "Sound post": {
+      "why": "A thick rod takes the vibration from the top into the body, and it holds the top up against the strings. No glue holds it, only the pull of the strings.",
+      "ref": 0,
+      "fact": {
+        "text": "Players are told to lay the bass on its back when the strings come off. Otherwise the post can fall, and a repairer has to set it up again through the f-hole.",
+        "ref": 0
+      }
+    },
+    "Ribs": {
+      "why": "They make the box deep enough for the low notes. At 23 cm they are twice as high as those of a cello. Toward the neck they get lower.",
+      "ref": 3,
+      "fact": {
+        "text": "The shoulders slope like those of a viol. That makes it easier to reach the high notes, far down the strings.",
+        "ref": 0
+      }
+    },
+    "Back": {
+      "why": "This back is flat, with a bend toward the neck, as on many viols. The bend makes it easier to reach around the instrument. Other basses have a round back like a cello.",
+      "ref": 0,
+      "fact": {
+        "text": "The back of a bass by Vuillaume, made in Paris around 1850, has a picture of a saint painted on it.",
+        "ref": 4
+      }
+    },
+    "Neck and scroll": {
+      "why": "The neck carries the board and lets the thumb slide along. The machines are screwed to the sides of the pegbox. The scroll above it is an ornament.",
+      "ref": 0,
+      "fact": {
+        "text": "Some basses carry a longer board past the nut, up along the scroll. The lowest string then reaches down to C1, four half steps below E1.",
+        "ref": 0
+      }
+    },
+    "Fingerboard": {
+      "why": "The strings are pressed onto it. It is curved across, so that the bow can reach the two middle strings alone. A flat board would need a flat bridge, and that works only for plucking.",
+      "ref": 0,
+      "fact": {
+        "text": "There are no frets on a bass today. Some old basses still have them.",
+        "ref": 3
+      }
+    },
+    "Tuning machines": {
+      "why": "The key turns a steel worm, and the worm turns a small brass wheel that winds up the string. The wheel cannot turn without the worm, so the thick string holds its pitch.",
+      "ref": 5,
+      "fact": {
+        "text": "Some basses also have pegs at the sides of the pegbox. They are there only for show and tune nothing.",
+        "ref": 0
+      }
+    },
+    "Bridge": {
+      "why": "It lifts the strings high above the top and leads their motion down through two legs. No glue holds it, only the pressure of the strings.",
+      "ref": 0,
+      "fact": {
+        "text": "Wood moves with the weather, and the height of the strings changes with it. Many professional players have screws in the bridge to set the height again.",
+        "ref": 0
+      }
+    },
+    "Tailpiece": {
+      "why": "The balls at the ends of the strings sit in it. A strong loop leads from there around the socket of the endpin.",
+      "ref": 0,
+      "fact": {
+        "text": "The tailpiece on the giant bass of Dragonetti was made for four strings. Later it was changed for three. His name is cut into the brass of the tuning machines.",
+        "ref": 1
+      }
+    },
+    "Endpin": {
+      "why": "The player stands or sits on a high stool, and the bass rests on this rod. The length sets how high the strings are. A screw holds it.",
+      "ref": 0,
+      "fact": {
+        "text": "A bare tip is sharp and leaves holes in wooden floors. Many music rooms show that. A rubber cap helps.",
+        "ref": 6
+      }
+    },
+    "Strings": {
+      "why": "Tuned to E1, A1, D2 and G2, in fourths, while the violin, the viola and the cello use fifths. Steel has mostly replaced gut, because it keeps its pitch better and is louder under the bow.",
+      "ref": 0,
+      "fact": {
+        "text": "Wire around the gut may have saved the bass. Before about 1650 the low strings were plain gut, so thick that they were almost impossible to play.",
+        "ref": 0
+      }
+    },
+    "Bow": {
+      "why": "The bow is short, thick and heavy, because it has to move thick strings. Two forms are in use. This is the French one, held from above. The German one has a taller frog and is held from below.",
+      "ref": 0,
+      "fact": {
+        "text": "Bass bows can have white hair, black hair or a mix of both. Players call the mix salt and pepper.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Double bass",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Double_bass",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Double bass of Domenico Dragonetti",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58642/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Double bass",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/strings/double-bass",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Double bass by Jean-Baptiste Vuillaume, about 1850",
+      "publisher": "Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/doc/MUSEE/0130205",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Machine head",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Machine_head",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Endpin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Endpin",
+      "read": "2026-12-30"
+    }
+  ]
+}

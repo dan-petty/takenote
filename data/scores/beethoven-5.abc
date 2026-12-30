@@ -1,0 +1,55 @@
+X:1
+T:Symphony No. 5 in C minor, Op. 67: I, bars 1-21
+C:Ludwig van Beethoven
+M:2/4
+L:1/8
+Q:"Allegro con brio" 1/2=108
+V:Fl name="Flute" clef=treble
+V:Ob name="Oboe" clef=treble
+V:Cl name="Clarinet in B flat" clef=treble
+V:Fg name="Bassoon" clef=bass
+V:Hn name="Natural horn in E flat" clef=treble
+V:Tr name="Natural trumpet in C" clef=treble
+V:Ti name="Timpani" clef=bass
+V:V1 name="Violin I" clef=treble
+V:V2 name="Violin II" clef=treble
+V:Va name="Viola" clef=alto
+V:Vc name="Cello" clef=bass
+V:Cb name="Double bass" clef=bass
+K:Cm
+V:Fl
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z!p!g' g'f' | !f!e'2 z2 | c'2 z2 | g'2 !fermata!z2 |]
+V:Ob
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z!p!g gf | e2 z2 | ^f2 z2 | g2 !fermata!z2 |]
+V:Cl
+z!ff!G GG | !fermata!E4 | zF FF | D4- | !fermata!D4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z!p!=B, DG | !f!G2 z2 | ^F2 z2 | D2 !fermata!z2 |]
+V:Fg
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | !p!C4- | C4- | C4- | C4 | =B,4- |
+=B,4- | =B,4- | =B,4 | C4 | =B,4 | C4 | =B,B, B,B, | !f!C2 z2 | A,,2 z2 | G,,2 !fermata!z2 |]
+V:Hn
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z!p!G GG | !f!G2 z2 | E2 z2 | G2 !fermata!z2 |]
+V:Tr
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z!p!G GG | !f!c2 z2 | c2 z2 | G2 !fermata!z2 |]
+V:Ti
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z!p!G,, G,,G,, | !f!C,2 z2 | C,2 z2 | G,,2 !fermata!z2 |]
+V:V1
+z!ff!G GG | !fermata!E4 | zF FF | D4- | !fermata!D4 | z4 | z4 | z!p!e ee | c4- | c2 z2 | z4 |
+zf ff | d4- | dg gf | (e4 | d)g gf | (e4 | d)g gf | !f!e2 z2 | [A,^Fc]2 z2 | !fermata!g4 |]
+V:V2
+z!ff!G GG | !fermata!E4 | zF FF | D4- | !fermata!D4 | z!p!G GG | E4- | E4- | E4- | EG GG | D4- |
+D4 | G4- | G4- | GE EF | G4- | GE EF | Gd dG | !f![CGe]2 z2 | [A,^Fc]2 z2 | [G,D=B]2 !fermata!z2 |]
+V:Va
+z!ff!G, G,G, | !fermata!E,4 | zF, F,F, | D,4- | !fermata!D,4 | z4 | z!p!A AA | G4- | G4- | G2 z2 | zA AA |
+G4 | D4- | D4 | EE EF | G4- | GE EF | G3D | !f!E2 z2 | A,2 z2 | G,2 !fermata!z2 |]
+V:Vc
+z!ff!G,, G,,G,, | !fermata!E,,4 | zF,, F,,F,, | D,,4- | !fermata!D,,4 | z4 | !p!C4- | C4- | C4- | C4 | =B,4- |
+=B,4- | =B,4- | =B,4 | C4 | =B,4 | C4 | =B,B, B,B, | C2 z2 | A,,2 z2 | G,,2 !fermata!z2 |]
+V:Cb
+z!ff!G,, G,,G,, | !fermata!E,,4 | zF,, F,,F,, | D,,4- | !fermata!D,,4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z!p!=B,,, B,,,B,,, | !f!C,,2 z2 | A,,,2 z2 | G,,,2 !fermata!z2 |]

@@ -1,0 +1,182 @@
+{
+  "id": "timpani",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Mallets": {
+      "why": "A soft and wide ball wakes the deep tones of the skin, so the sound is dark and the note is clear. A small ball wakes more of the high tones and sounds brighter. Players own many pairs, because each kind sounds different.",
+      "ref": 1,
+      "fact": {
+        "text": "Hector Berlioz was the first composer who wrote down which sticks the player should take, such as wood or felt. He also asked for more than one player at the timpani.",
+        "ref": 0
+      }
+    },
+    "Counter hoop": {
+      "why": "The skin is wrapped around a thin hoop, and this strong ring presses on it all around. It moves only a little, and it must stay level. If one side pulls harder, the note is not clear.",
+      "ref": 0,
+      "fact": {
+        "text": "At first the skin was simply nailed to the bowl. The ring came in the 15th century, tied down with cords. Screws took the place of the cords early in the 16th century.",
+        "ref": 0
+      }
+    },
+    "Head": {
+      "why": "The player hits it about 10 cm from the rim. There the skin likes to swing with one line at rest across the middle, and this swing gives the note. A stroke in the center only gives a dull thud.",
+      "ref": 2,
+      "fact": {
+        "text": "A calfskin for timpani is only 0.12 to 0.17 mm thick. The damp breath of an audience makes it slack, so the player tunes again and again during a concert. A plastic head does not mind the weather.",
+        "ref": 1
+      }
+    },
+    "Tension rods": {
+      "why": "They run up inside the struts and end in screws on the ring. The player turns these screws with a key until the skin has the same note at every rod. Then the pedal can move all of them together.",
+      "ref": 5,
+      "fact": {
+        "text": "Before there were pedals, the player had to turn six or more screws for each new note. Composers left rests in the music, so that there was time for it.",
+        "ref": 0
+      }
+    },
+    "Kettle": {
+      "why": "A bare round skin gives a jumble of tones. The bowl closes in the air below it, and this air moves the strong tones close to the steps 2 to 3 to 4. The ear then hears one clear note.",
+      "ref": 3,
+      "fact": {
+        "text": "The bowl has a small hole at its lowest point. No sound is meant to come out there. It only lets the air pressure inside and outside become equal.",
+        "ref": 1
+      }
+    },
+    "Tuning gauge": {
+      "why": "A thin rod from the pedal turns the pointer, so the player can find a new note while the orchestra plays. The gauge only shows where the pedal stands. It does not hear the skin, so the player still needs the ear.",
+      "ref": 6,
+      "fact": {
+        "text": "Warm rooms, damp air and a ride in a truck all change the skin. After that the marks of the gauge are wrong until somebody sets them again.",
+        "ref": 0
+      }
+    },
+    "Frame": {
+      "why": "The bowl sits in the ring at the top of the struts and touches nothing else, so it can ring freely. The maker Ludwig gives its wide bowls eight struts and its small ones six. The rods run inside them, where nothing can bend them.",
+      "ref": 7,
+      "fact": {
+        "text": "Some early machine drums were tuned by turning the whole bowl. That moved the best place for the stroke to another side each time.",
+        "ref": 1
+      }
+    },
+    "Spider": {
+      "why": "The pedal moves one point, but the skin needs an even pull all around. The spider shares the pull among all the rods. With an uneven pull the note would rise or fall after each stroke.",
+      "ref": 0,
+      "fact": {
+        "text": "A court drummer in Munich, Gerhard Kramer, was the first to join all the screws of a drum to one. That was around 1812, about sixty years before the pedal.",
+        "ref": 1
+      }
+    },
+    "Base": {
+      "why": "It carries the struts, and it covers the small moving pieces so that nothing can hit them. A rod comes up through the hole in its middle and holds the spider.",
+      "ref": 5,
+      "fact": {
+        "text": "Many drums have only two wheels, on the side away from the pedal. To move such a drum, the player holds it by two struts and tilts it until it rolls.",
+        "ref": 5
+      }
+    },
+    "Spring": {
+      "why": "The skin always tries to pull the toe of the pedal up again. The spring pulls the other way with about the same force. So the pedal floats, and it stays where the foot leaves it.",
+      "ref": 8,
+      "fact": {
+        "text": "A guide for players calls this a tug of war. If the skin wins, the note slides down. If the spring wins, the note slides up. The knob on the base makes the spring tighter or looser until neither side wins.",
+        "ref": 8
+      }
+    },
+    "Crank": {
+      "why": "The rod from the pedal lies flat, but the spider must go straight down. This bent lever turns the pull around the corner. The spring holds its other arm, so the foot, the skin and the spring all meet here.",
+      "ref": 8,
+      "fact": {
+        "text": "The flat rod has a screw at each end. One turns to the left and one to the right, so a turn of the rod makes it longer or shorter. Two turns are already a big change.",
+        "ref": 8
+      }
+    },
+    "Pedal": {
+      "why": "Toe down pulls the skin tighter, and the note goes up. The hands stay free to play. This kind has no lock. Other drums hold the pedal with a toothed rack or with a clamp, and the foot must open it first.",
+      "ref": 0,
+      "fact": {
+        "text": "The pedal drum comes from Dresden, in the 1870s. By 1915 Carl Nielsen used it to let two sets of timpani slide from note to note in his Fourth Symphony. With hand screws nobody could play that.",
+        "ref": 0
+      }
+    },
+    "32 inch drum": {
+      "why": "The bowl is 81 cm wide and has the lowest notes, from D2 to A2. A wide skin swings more slowly than a narrow one with the same pull, so this drum carries the deepest notes of the set.",
+      "ref": 4,
+      "fact": {
+        "text": "In most orchestras of the United States, Britain and France the largest drum stands on the left. In Germany and Austria it often stands on the right, as the low strings do on a double bass.",
+        "ref": 0
+      }
+    },
+    "29 inch drum": {
+      "why": "It goes from F2 to about C3. Older sets had only two drums, and they were close to this one and the next smaller one. School bands started with these two and bought the others later.",
+      "ref": 4,
+      "fact": {
+        "text": "For a long time one player had only two drums, the lower one for the fifth note of the scale and the higher one for the first. Beethoven gave them other steps, such as an octave.",
+        "ref": 0
+      }
+    },
+    "23 inch drum": {
+      "why": "The smallest drum of the usual set has the notes from D3 to A3. With all four drums a player can play most of the music for orchestra.",
+      "ref": 0,
+      "fact": {
+        "text": "There are smaller ones. For The Rite of Spring, Igor Stravinsky asks for a little drum that is tuned to B3.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Timpani",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Timpani",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Timpani",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/timpani",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Timpani",
+      "publisher": "HyperPhysics, Georgia State University",
+      "url": "http://hyperphysics.gsu.edu/hbase/Music/timpani.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3.6 Tuned drums",
+      "publisher": "The Science of Musical Instruments (euphonics.org)",
+      "url": "https://euphonics.org/3-6-tuned-drums/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Timpani sizes and ranges",
+      "publisher": "kettledrummer.com",
+      "url": "https://www.kettledrummer.com/?p=17",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A Comprehensive Method for Tuning and Pedaling Timpani",
+      "publisher": "Brandon Arvay, Percussive Arts Society",
+      "url": "https://development.pas.org/wp-content/uploads/2023/07/Arvay_BrandonM.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Professional Generation II Timpani Manual",
+      "publisher": "Adams Musical Instruments",
+      "url": "https://pearldrum.com/sites/default/files/image_folder/SUPPORT/MANUAL/CONCERT/Manual_Timpani_Professional_II_English_1.1.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Timpani Owner's Manual",
+      "publisher": "Ludwig Drum Company",
+      "url": "https://www.ludwig-drums.com/application/files/3214/6712/2669/AV3LU700.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Balancing Act: Adjusting Ludwig Balanced Action Timpani",
+      "publisher": "Bandworld",
+      "url": "https://www.bandworld.org/pdfs/JimCatalanoFiles/BalancingAct.pdf",
+      "read": "2026-12-30"
+    }
+  ]
+}

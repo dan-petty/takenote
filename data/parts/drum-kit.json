@@ -1,0 +1,236 @@
+{
+  "id": "drum-kit",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Bass drum": {
+      "why": "It gives the kit its lowest beat. The drum lies on its side, so that the pedal can stand before the skin. Two legs, the spurs, keep it from rolling to the side and from sliding away under the strokes.",
+      "ref": 3,
+      "fact": {
+        "text": "Many drummers put a pillow or a blanket inside. It leans on the skin and turns the long boom into a short thud.",
+        "ref": 0
+      }
+    },
+    "Front head": {
+      "why": "When one skin of a drum is struck, the other one moves with it, because the air between them passes the push on. So this side also sounds, and it faces the listeners.",
+      "ref": 1,
+      "fact": {
+        "text": "Some front heads have a hole. It lets air out, which makes the sound shorter, and a microphone fits through it.",
+        "ref": 0
+      }
+    },
+    "Batter head": {
+      "why": "It takes the stroke. Hooks and long screws pull its hoop toward the shell and stretch the skin. The screws sit evenly around the drum. A tighter skin gives a higher tone.",
+      "ref": 13,
+      "fact": {
+        "text": "Drum heads were animal skin until the 1950s. In 1956 the drummer Chick Evans made one of plastic, which does not go slack in wet weather.",
+        "ref": 2
+      }
+    },
+    "Bass pedal": {
+      "why": "The foot plate pulls a chain, and the chain swings the beater forward into the skin. A spring sets how hard the foot must push and how fast the beater comes back.",
+      "ref": 0,
+      "fact": {
+        "text": "Players tried foot pedals as early as the 1840s, because they wanted to play more than one instrument at a time. The first one that sold well came from the firm that the Ludwig brothers founded in 1909.",
+        "ref": 4
+      }
+    },
+    "Tom holder": {
+      "why": "It carries both toms on the bass drum, so the kit needs no extra stand or rack for them. Each arm turns and tilts, so the player can bring the drums into the right place.",
+      "ref": 0,
+      "fact": {
+        "text": "The post needs a hole in the bass drum. A bass drum without this hole is called virgin, and some professionals like it better.",
+        "ref": 0
+      }
+    },
+    "High tom": {
+      "why": "The narrower the shell, the higher the tone. This is the narrowest drum of the kit, so it has the highest tone of the three toms.",
+      "ref": 13,
+      "fact": {
+        "text": "The toms of the first American drum sets had skins of pig, nailed to the shell with tacks. Nobody could tune them. In 1936 the first toms with screws at both ends went on sale.",
+        "ref": 5
+      }
+    },
+    "Middle tom": {
+      "why": "It fills the step between the high tom and the floor tom. With a high, a middle and a low tone a player has more choice for fills and solos.",
+      "ref": 4,
+      "fact": {
+        "text": "The size of this drum, 13 by 9 inches, goes back to the drummer Gene Krupa. His choice stayed the standard for decades.",
+        "ref": 5
+      }
+    },
+    "Floor tom": {
+      "why": "It is the lowest drum that the sticks play, with a deep, booming sound. It stands on three legs, as most floor toms do. Only the smaller ones hang on a holder at the shell.",
+      "ref": 6,
+      "fact": {
+        "text": "Some jazz drummers lay a floor tom on its side and use it as a small bass drum. There are sets of parts for the change.",
+        "ref": 6
+      }
+    },
+    "Snare drum": {
+      "why": "It gives the sharp, strong accents of the beat. The lower skin is only a few hundredths of a millimeter thick, so it follows each move of the upper skin at once and shakes the wires.",
+      "ref": 1,
+      "fact": {
+        "text": "It seems to come from the tabor, a drum of the Middle Ages with one gut string across its skin. The same player often blew a pipe with the other hand.",
+        "ref": 1
+      }
+    },
+    "Snares": {
+      "why": "These stiff wires lie tight against the lower skin. When the stick hits the upper skin, they shake too and add the short, snappy buzz that makes the drum easy to know.",
+      "ref": 4,
+      "fact": {
+        "text": "A lever on the side of the drum lets them hang loose. Then the drum sounds like a tom, and the bass can no longer make the wires buzz.",
+        "ref": 3
+      }
+    },
+    "Snare stand": {
+      "why": "Three arms form a basket around the lower hoop. A screw in the middle pulls them tight, so the drum sits firm at any angle.",
+      "ref": 3
+    },
+    "Upper hi-hat": {
+      "why": "The pedal moves this cymbal, and the lower one stays in its place. It is fixed to the thin rod by the clutch: a small tube with a thread, a collar below the cymbal and two rings above it that lock each other.",
+      "ref": 7,
+      "fact": {
+        "text": "One of its ancestors was the clanger: small cymbals on the rim of the bass drum that an arm on the bass pedal struck.",
+        "ref": 7
+      }
+    },
+    "Lower hi-hat": {
+      "why": "It stays fixed and lies upside down, so the hollow sides of the two cymbals face each other. When the foot goes down, the upper one moves down and strikes it.",
+      "ref": 4,
+      "fact": {
+        "text": "On the low boy, an older form, the two cymbals sat only about 15 cm above the floor. Only the foot could play them.",
+        "ref": 8
+      }
+    },
+    "Hi-hat stand": {
+      "why": "The tube carries the lower cymbal, and a rod inside it carries the upper one. The foot board pulls the rod down. When the foot goes up, a spring opens the cymbals again.",
+      "ref": 4,
+      "fact": {
+        "text": "The first pedal of this kind was the snowshoe: a wooden board with a strap, so that the foot did not slip off.",
+        "ref": 8
+      }
+    },
+    "Crash cymbal": {
+      "why": "It is there for single, loud accents and not for the steady beat. Thick or thin, every crash cymbal has a fairly thin edge, and there the stick strikes it.",
+      "ref": 9,
+      "fact": {
+        "text": "A crack at the edge can follow the fine grooves around the cymbal. In the worst case the whole outer ring falls off.",
+        "ref": 9
+      }
+    },
+    "Ride cymbal": {
+      "why": "It keeps the steady pattern. Its sound is long and shimmering, where a crash is shorter. A stroke on the bell gives a clear ping. About 50 cm is the usual width.",
+      "ref": 10,
+      "fact": {
+        "text": "Baby Dodds hung a cymbal over his bass drum in 1918, when he played with Louis Armstrong on boats on the Mississippi. It became the ride cymbal.",
+        "ref": 4
+      }
+    },
+    "Cymbal stands": {
+      "why": "The tubes slide into each other to set the height, and the joint at the top sets the angle. The cymbal sits between two felts under a wing nut. A long arm brings it over the drums.",
+      "ref": 11,
+      "fact": {
+        "text": "Well into the 20th century, stands had no joint for this. The cymbal lay flat, without the upper felt and without a nut.",
+        "ref": 11
+      }
+    },
+    "Stool": {
+      "why": "The player sits, so both feet are free for the pedals. The seat is padded, stands on three legs, and goes up and down to fit the player.",
+      "ref": 3
+    },
+    "Sticks": {
+      "why": "Each place on the stick has its own work. The tip plays the skins and the ride, the thicker shoulder often plays the bell, and the shaft on the edge makes the loudest crash.",
+      "ref": 12,
+      "fact": {
+        "text": "Most sticks are cut from one piece of hickory. Since 1958 there are also sticks with a tip of nylon, which makes a brighter ping.",
+        "ref": 12
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Bass drum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_drum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Snare drum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Snare_drum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Drumhead",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Drumhead",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Drum hardware",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Drum_hardware",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Drum kit, with the usual sizes of drums and cymbals",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Drum_kit",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tom drum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tom_drum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Floor tom",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Floor_tom",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hi-hat",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hi-hat",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Evolution of the Ride Pattern, installment 3",
+      "publisher": "Zildjian",
+      "url": "https://ae.zildjian.com/education/evolution-of-the-ride-pattern/evolution-of-the-ride-pattern-installment-3/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Crash cymbal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Crash_cymbal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ride cymbal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ride_cymbal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cymbal stand",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cymbal_stand",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Drum stick",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Drum_stick",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Drum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Drum",
+      "read": "2026-12-30"
+    }
+  ]
+}

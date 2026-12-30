@@ -1,0 +1,537 @@
+{
+  "brandenburg-4": {
+    "url": "https://raw.githubusercontent.com/MarkGotham/Hauptstimme/main/data/Bach,_Johann_Sebastian/Brandenburg_Concerto_No.4,_BWV.1049/1/Bach_BWV.1049_1.mxl",
+    "title": "Brandenburg Concerto No. 4 in G major, BWV 1049: I, bars 1-25",
+    "composer": "Johann Sebastian Bach",
+    "bars": [
+      1,
+      25
+    ],
+    "unit": "1/16",
+    "tempo": "\"Allegro\" 3/8=66",
+    "row": 6,
+    "voices": [
+      {
+        "part": "P1",
+        "id": "Vp",
+        "name": "Solo violin",
+        "clef": "treble",
+        "dyn": "f"
+      },
+      {
+        "part": "P2",
+        "id": "R1",
+        "name": "Alto recorder 1",
+        "clef": "treble",
+        "dyn": "f"
+      },
+      {
+        "part": "P3",
+        "id": "R2",
+        "name": "Alto recorder 2",
+        "clef": "treble",
+        "dyn": "f"
+      },
+      {
+        "part": "P4",
+        "id": "V1",
+        "name": "Violin I",
+        "clef": "treble",
+        "dyn": "mf"
+      },
+      {
+        "part": "P5",
+        "id": "V2",
+        "name": "Violin II",
+        "clef": "treble",
+        "dyn": "mf"
+      },
+      {
+        "part": "P6",
+        "id": "Va",
+        "name": "Viola",
+        "clef": "alto",
+        "dyn": "mf"
+      },
+      {
+        "part": "P7",
+        "id": "Vc",
+        "name": "Cello",
+        "clef": "bass",
+        "dyn": "mf"
+      },
+      {
+        "part": "P8",
+        "id": "Vo",
+        "name": "Violone",
+        "clef": "bass",
+        "dyn": "mf"
+      },
+      {
+        "part": "P9",
+        "id": "Hc",
+        "name": "Harpsichord",
+        "clef": "bass",
+        "dyn": "mf"
+      }
+    ]
+  },
+  "quoniam": {
+    "url": "https://raw.githubusercontent.com/MarkGotham/Hauptstimme/main/data/Bach,_Johann_Sebastian/B_Minor_Mass,_BWV.232/09a/Bach_BWV.232_09a.mxl",
+    "title": "Mass in B minor, BWV 232: Quoniam, bars 1-13",
+    "composer": "Johann Sebastian Bach",
+    "bars": [
+      1,
+      13
+    ],
+    "beats": [
+      0,
+      1
+    ],
+    "unit": "1/16",
+    "tempo": "1/4=84",
+    "row": 4,
+    "voices": [
+      {
+        "part": "P1",
+        "id": "Hn",
+        "name": "Natural horn in D",
+        "clef": "treble",
+        "dyn": "f",
+        "key": false
+      },
+      {
+        "part": "P2",
+        "id": "B1",
+        "name": "Bassoon 1",
+        "clef": "bass",
+        "dyn": "mf",
+        "lead": true
+      },
+      {
+        "part": "P3",
+        "id": "B2",
+        "name": "Bassoon 2",
+        "clef": "bass",
+        "dyn": "mf"
+      },
+      {
+        "part": "P5",
+        "id": "Vc",
+        "name": "Cello",
+        "clef": "bass",
+        "dyn": "mf"
+      }
+    ]
+  },
+  "emperor-quartet": {
+    "url": "https://raw.githubusercontent.com/OpenScore/StringQuartets/main/scores/Haydn,_Joseph/String_Quartet_in_C_major,_Hob.III77,_Op.76_No.3/sq20428156.mxl",
+    "title": "String Quartet in C major, Op. 76 No. 3 (Emperor): II, bars 1-8",
+    "composer": "Joseph Haydn",
+    "count": "place",
+    "bars": [
+      129,
+      137
+    ],
+    "beats": [
+      0,
+      2
+    ],
+    "unit": "1/8",
+    "tempo": "\"Poco adagio\" 1/4=72",
+    "row": 5,
+    "voices": [
+      {
+        "part": "P1",
+        "id": "V1",
+        "name": "Violin I",
+        "clef": "treble",
+        "voices": [
+          "1"
+        ]
+      },
+      {
+        "part": "P2",
+        "id": "V2",
+        "name": "Violin II",
+        "clef": "treble"
+      },
+      {
+        "part": "P3",
+        "id": "Va",
+        "name": "Viola",
+        "clef": "alto"
+      },
+      {
+        "part": "P4",
+        "id": "Vc",
+        "name": "Cello",
+        "clef": "bass"
+      }
+    ],
+    "differs": [
+      "Violin I 12.5/69: missing",
+      "Violin I 28.5/69: missing"
+    ],
+    "why": "A small extra note in a second voice of the file. The first voice has the note as well."
+  },
+  "beethoven-5": {
+    "url": "https://raw.githubusercontent.com/MarkGotham/Hauptstimme/main/data/Beethoven,_Ludwig_van/Symphony_No.5,_Op.67/1/Beethoven_Op.67_1.mxl",
+    "title": "Symphony No. 5 in C minor, Op. 67: I, bars 1-21",
+    "composer": "Ludwig van Beethoven",
+    "bars": [
+      1,
+      21
+    ],
+    "unit": "1/8",
+    "tempo": "\"Allegro con brio\" 1/2=108",
+    "row": 11,
+    "key": "Cm",
+    "voices": [
+      {
+        "part": "P1",
+        "id": "Fl",
+        "name": "Flute",
+        "clef": "treble"
+      },
+      {
+        "part": "P3",
+        "id": "Ob",
+        "name": "Oboe",
+        "clef": "treble"
+      },
+      {
+        "part": "P5",
+        "id": "Cl",
+        "name": "Clarinet in B flat",
+        "clef": "treble"
+      },
+      {
+        "part": "P7",
+        "id": "Fg",
+        "name": "Bassoon",
+        "clef": "bass"
+      },
+      {
+        "part": "P9",
+        "id": "Hn",
+        "name": "Natural horn in E flat",
+        "clef": "treble"
+      },
+      {
+        "part": "P11",
+        "id": "Tr",
+        "name": "Natural trumpet in C",
+        "clef": "treble"
+      },
+      {
+        "part": "P13",
+        "id": "Ti",
+        "name": "Timpani",
+        "clef": "bass"
+      },
+      {
+        "part": "P14",
+        "id": "V1",
+        "name": "Violin I",
+        "clef": "treble",
+        "lead": true
+      },
+      {
+        "part": "P15",
+        "id": "V2",
+        "name": "Violin II",
+        "clef": "treble"
+      },
+      {
+        "part": "P16",
+        "id": "Va",
+        "name": "Viola",
+        "clef": "alto"
+      },
+      {
+        "part": "P17",
+        "id": "Vc",
+        "name": "Cello",
+        "clef": "bass"
+      },
+      {
+        "part": "P18",
+        "id": "Cb",
+        "name": "Double bass",
+        "clef": "bass"
+      }
+    ]
+  },
+  "three-birds": {
+    "url": "https://raw.githubusercontent.com/MarkGotham/Hauptstimme/main/data/Beethoven,_Ludwig_van/Symphony_No.6,_Op.68/2/Beethoven_Op.68_2.mxl",
+    "title": "Symphony No. 6 in F major (Pastoral), Op. 68: II, bars 129-132",
+    "composer": "Ludwig van Beethoven",
+    "bars": [
+      129,
+      132
+    ],
+    "beats": [
+      "5/2",
+      3
+    ],
+    "unit": "1/16",
+    "tempo": "\"Andante molto mosso\" 3/8=50",
+    "row": 2,
+    "voices": [
+      {
+        "part": "P1",
+        "id": "Fl",
+        "name": "Flute (nightingale)",
+        "clef": "treble",
+        "dyn": "mf"
+      },
+      {
+        "part": "P3",
+        "id": "Ob",
+        "name": "Oboe (quail)",
+        "clef": "treble",
+        "dyn": "mf"
+      },
+      {
+        "part": "P5",
+        "id": "C1",
+        "name": "Clarinet 1 (cuckoo)",
+        "clef": "treble",
+        "dyn": "mf"
+      },
+      {
+        "part": "P6",
+        "id": "C2",
+        "name": "Clarinet 2 (cuckoo)",
+        "clef": "treble",
+        "dyn": "mf"
+      }
+    ]
+  },
+  "hurdy-gurdy-man": {
+    "url": "https://raw.githubusercontent.com/OpenScore/Lieder/main/scores/Schubert,_Franz/Winterreise,_D.911/24_Der_Leiermann_(Spätere_Fassung)/lc5014023.mxl",
+    "title": "Winterreise, D. 911: The Hurdy-Gurdy Man, bars 1-14",
+    "composer": "Franz Schubert",
+    "bars": [
+      1,
+      14
+    ],
+    "unit": "1/8",
+    "tempo": "\"Etwas langsam\" 1/4=80",
+    "row": 4,
+    "key": "Am",
+    "voices": [
+      {
+        "part": "P1",
+        "id": "T",
+        "name": "Tenor",
+        "clef": "bass",
+        "octave": -1,
+        "dyn": "mp"
+      },
+      {
+        "part": "P2",
+        "id": "R",
+        "name": "Fortepiano, right hand",
+        "clef": "treble",
+        "staff": "1"
+      },
+      {
+        "part": "P2",
+        "id": "L",
+        "name": "Fortepiano, left hand",
+        "clef": "bass",
+        "staff": "2",
+        "merge": true,
+        "dyn": "pp"
+      }
+    ]
+  },
+  "alphorn": {
+    "url": "https://raw.githubusercontent.com/MarkGotham/Hauptstimme/main/data/Brahms,_Johannes/Symphony_No.1,_Op.68/4/Brahms_Op.68_4.mxl",
+    "title": "Symphony No. 1 in C minor, Op. 68: IV, bars 30-38",
+    "composer": "Johannes Brahms",
+    "bars": [
+      30,
+      38
+    ],
+    "beats": [
+      0,
+      1
+    ],
+    "unit": "1/8",
+    "tempo": "\"Più andante\" 1/4=80",
+    "row": 3,
+    "key": "C",
+    "voices": [
+      {
+        "part": "P10",
+        "id": "H1",
+        "name": "Horn 1 in C",
+        "clef": "treble",
+        "octave": -1,
+        "lead": true
+      },
+      {
+        "part": "P11",
+        "id": "H2",
+        "name": "Horn 2 in C",
+        "clef": "treble",
+        "octave": -1
+      },
+      {
+        "part": "P16",
+        "id": "T1",
+        "name": "Trombone 1",
+        "clef": "bass"
+      },
+      {
+        "part": "P17",
+        "id": "T2",
+        "name": "Trombone 2",
+        "clef": "bass"
+      },
+      {
+        "part": "P18",
+        "id": "T3",
+        "name": "Bass trombone",
+        "clef": "bass"
+      },
+      {
+        "part": "P23",
+        "id": "Vc",
+        "name": "Cello",
+        "clef": "bass"
+      },
+      {
+        "part": "P24",
+        "id": "Cb",
+        "name": "Double bass",
+        "clef": "bass"
+      }
+    ]
+  },
+  "maple-leaf-rag": {
+    "by": "hand",
+    "url": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/master/ftp/JoplinS/maple/maple.ly",
+    "from": 0,
+    "to": 32,
+    "voices": [
+      {
+        "part": "top"
+      },
+      {
+        "part": "bottom"
+      }
+    ]
+  },
+  "come-again": {
+    "by": "hand",
+    "url": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/master/ftp/DowlandJ/ALS17/ComeAgain/ComeAgain.ly",
+    "from": 56,
+    "to": 104,
+    "voices": [
+      {
+        "part": "cantus"
+      },
+      {
+        "part": "altus"
+      },
+      {
+        "part": "tenor"
+      },
+      {
+        "part": "bassus"
+      }
+    ],
+    "differs": [
+      "altus 29.5/66",
+      "altus 29.5/65"
+    ],
+    "why": "The alto part has an F, and the tablature of the lute in the same print has an F sharp at this place. A tablature names the fret, so there is no doubt about it."
+  },
+  "cello-suite": {
+    "by": "hand",
+    "print": "https://archive.org/details/bach-gesellschaft-ausgabe",
+    "license": "Public domain",
+    "why": "Typed from the Bach edition, volume 27 (1), page 59. All 64 notes agree with a second edition, Mutopia 517."
+  },
+  "ode-to-joy": {
+    "by": "hand",
+    "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.9%2C_Op.125/4",
+    "why": "Typed from two encodings that agree: OpenScore Orchestra and one after the edition of Breitkopf & Härtel."
+  },
+  "faun": {
+    "by": "hand",
+    "print": "https://archive.org/details/prludelaprsmidid00debu",
+    "license": "Public domain",
+    "why": "Typed from the score of Jobert, Paris 1922, page 1. All 27 notes agree with the example in Wikipedia."
+  },
+  "witches-sabbath": {
+    "by": "hand",
+    "print": "https://en.wikipedia.org/wiki/Symphonie_fantastique",
+    "license": "Public domain",
+    "why": "Typed from the example in Wikipedia. The notes are those of the medieval chant, a whole step lower."
+  },
+  "bolero": {
+    "by": "hand",
+    "print": "https://en.wikipedia.org/wiki/Bol%C3%A9ro",
+    "license": "Public domain in the European Union, and in the United States since 2025",
+    "why": "The rhythm in the example of Wikipedia."
+  },
+  "mantua-1607": {
+    "by": "hand",
+    "print": "https://archive.org/details/imslp-favola-in-musica-sv-318-monteverdi-claudio",
+    "license": "Public domain",
+    "why": "Typed from the print of 1615 and compared with a picture of the print of 1609."
+  },
+  "leipzig-1730": {
+    "by": "hand",
+    "print": "https://archive.org/details/bach-gesellschaft-ausgabe",
+    "license": "Public domain",
+    "why": "Typed from the Bach edition, volume 5.1, pages 275 to 277, and compared note by note with MuseData. The differences are in the comment lines of the score."
+  },
+  "london-1749": {
+    "by": "hand",
+    "print": "https://www.digitale-sammlungen.de/en/view/bsb00016884?page=134",
+    "license": "Public domain",
+    "why": "Typed from the Handel edition, volume 47, pages 124 and 125. The first trumpet and the bass agree with Mutopia 1864 (CC0)."
+  },
+  "mannheim-1758": {
+    "by": "hand",
+    "print": "https://www.digitale-sammlungen.de/en/view/bsb00064300?page=74",
+    "license": "Public domain",
+    "why": "Typed from Riemann's edition of 1902, pages 14 and 15. The horns agree with the first print, Paris 1761, the other parts with the piano score below them."
+  },
+  "vienna-1781": {
+    "by": "hand",
+    "print": "https://archive.org/details/sixquatuorspourd00hayd_0",
+    "license": "Public domain",
+    "why": "Typed from the parts of Sieber, Paris 1783, and compared note by note with the parts of Kistner, Leipzig 1896."
+  },
+  "vienna-1824": {
+    "by": "hand",
+    "print": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.9%2C_Op.125/4",
+    "license": "CC0 1.0",
+    "why": "Not typed: stage.py makes it from OpenScore Orchestra with stage-recipes.json. Compared note by note with MuseData and with the print of Breitkopf & Härtel, 1862."
+  },
+  "paris-1830": {
+    "by": "hand",
+    "print": "https://www.digitale-sammlungen.de/en/view/bsb11462728?page=91",
+    "license": "Public domain",
+    "why": "Typed from the full score of Brandus, Paris, pages 83 to 85, and compared bar by bar with the piano score by Liszt."
+  },
+  "bayreuth-1876": {
+    "by": "hand",
+    "print": "https://www.digitale-sammlungen.de/en/view/bsb00069313?page=466",
+    "license": "Public domain",
+    "why": "Typed from a handwritten full score of about 1869, pages 454 to 457, and compared bar by bar with the concert version by Zumpe, Schott, about 1879."
+  },
+  "munich-1910": {
+    "by": "hand",
+    "print": "https://archive.org/details/imslp-no8-mahler-gustav",
+    "license": "Public domain",
+    "why": "Typed from the first printed parts and compared note by note with the first score, Universal-Edition 1911, pages 3 to 5."
+  }
+}

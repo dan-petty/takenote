@@ -1,0 +1,132 @@
+{
+  "id": "pickup",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Board": {
+      "why": "On a guitar the body does this work. The pickup does not hear the air. It feels only how the strings move above it.",
+      "ref": 2
+    },
+    "Lower plate": {
+      "why": "The magnets are pressed into it, and together they are the frame for the wire. The two ends of the coil are fixed to it.",
+      "ref": 0,
+      "fact": {
+        "text": "The first plates were made of vulcanized fiber, a tough material that is close to horn. Plastic frames in one piece came around 1980.",
+        "ref": 0
+      }
+    },
+    "Coil": {
+      "why": "One turn of wire would give almost nothing. Thousands of turns add up to a signal that an amplifier can use.",
+      "ref": 0,
+      "fact": {
+        "text": "A guitar writer worked it out for a coil of 7,500 turns: its wire is about 1,100 meters long.",
+        "ref": 5
+      }
+    },
+    "Upper plate": {
+      "why": "It keeps the wire from sliding off the magnets. The strings pass close above it.",
+      "ref": 0
+    },
+    "Magnets": {
+      "why": "Each one turns the steel string above it into a weak magnet. When that magnet moves, the field in the coil changes, and a current flows.",
+      "ref": 2,
+      "fact": {
+        "text": "They stick out by different amounts to even out the loudness of the strings. A player who pushes them with a hammer can tear the wire that lies on them. Then all strings are equally silent.",
+        "ref": 0
+      }
+    },
+    "Cover": {
+      "why": "It protects the thin wire and has room for the poles. It is made of plastic, because a cover of steel would keep the changing field away from the coil.",
+      "ref": 0
+    },
+    "Base plate": {
+      "why": "It carries the magnet, the metal bar and the two coils, and screws at its ends hold it in the guitar.",
+      "ref": 1
+    },
+    "Bar magnet": {
+      "why": "Its field goes up through the slugs, over to the strings, and down through the screws. So one magnet serves both coils.",
+      "ref": 1,
+      "fact": {
+        "text": "Its material was not always the same. The inventor said that his company took what it could buy, because all of these magnets were good.",
+        "ref": 1
+      }
+    },
+    "Coil with slugs": {
+      "why": "Its field points up, and that of the other coil points down. So the two coils agree about the strings, and disagree about the hum.",
+      "ref": 1,
+      "fact": {
+        "text": "The poles of the two coils are about 19 mm apart. They feel each string at two places, and that takes away some of the brightest tones.",
+        "ref": 1
+      }
+    },
+    "Coil with screws": {
+      "why": "Power lines and lamps send a hum into every coil. This one is connected the other way around, so its hum cancels the hum of its neighbor.",
+      "ref": 1,
+      "fact": {
+        "text": "The name says what it does: it bucks the hum. The idea is from the 1930s, long before the famous pickup of 1957.",
+        "ref": 1
+      }
+    },
+    "Metal cover": {
+      "why": "It shields the coils against electric noise. It must not be magnetic, and even so it takes away a little of the high tones.",
+      "ref": 0,
+      "fact": {
+        "text": "A sticker below said Patent Applied For. It stayed until 1962, although the patent came in 1959. Early ones are still called PAF, and their prices are now in the thousands of dollars.",
+        "ref": 1
+      }
+    },
+    "Leads": {
+      "why": "They take the signal to the controls of the guitar and then to the amplifier. The two coils of the humbucker are joined in a row, so that their signals add.",
+      "ref": 3
+    },
+    "Current": {
+      "why": "It is a copy of the movement of the string. The small slow wave on the line of the single coil is the hum of the power lines, 60 hertz here.",
+      "ref": 4,
+      "fact": {
+        "text": "One string gave 16 thousandths of a volt in a test, and a full chord gave 128.",
+        "ref": 2
+      }
+    },
+    "Strings": {
+      "why": "They are a part of the machine: the magnet makes them magnetic, and then their own field moves with them. For that they need steel or nickel.",
+      "ref": 2
+    }
+  },
+  "refs": [
+    {
+      "title": "Physics of the Electric Guitar, 5.1: Single-coil pickups",
+      "publisher": "Manfred Zollner, GITEC",
+      "url": "https://gitec-forum-eng.de/wp-content/uploads/2019/03/poteg-5-1-singlecoil-pus.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Physics of the Electric Guitar, 5.2: Humbucking pickups",
+      "publisher": "Manfred Zollner, GITEC",
+      "url": "https://gitec-forum-eng.de/wp-content/uploads/2019/03/poteg-5-2-humbucking-pus.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pickup (music technology)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pickup_(music_technology)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Humbucker",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Humbucker",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Electric guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electric_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pickup DC resistance and output levels",
+      "publisher": "Planet Z",
+      "url": "https://www.planetz.com/pickup-dc-resistance-and-output-levels/",
+      "read": "2026-12-30"
+    }
+  ]
+}

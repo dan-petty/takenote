@@ -1,0 +1,96 @@
+// Tests the data against the rules of docs/DATA.md and docs/MODELS.md.
+// usage: node tools/check.mjs [data/instruments/bowed.json data/parts/violin.json ...]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const FOLDER = path.join(ROOT, 'data/instruments');
+export const SECTIONS = ['strings', 'keyboards', 'winds', 'brass', 'percussion', 'electronic', 'voice'];
+export const PLACES = ['orchestra', 'chamber', 'early', 'opera', 'band', 'church', 'folk', 'jazz', 'rock', 'studio', 'electronic', 'solo'];
+/** What kind of ensemble. The bands of the last four play to the front. */
+export const KINDS = ['orchestra', 'opera', 'church', 'band', 'chamber', 'jazz', 'rock', 'electronic', 'studio'];
+const UNITS = ['mm', 'cm', 'm', 'kg', 'g'];
+const NOTE = /^([A-G])([#b]?)(-?\d)$/;
+const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+/** The MIDI number of a note name: C4 is 60. NaN when it is not a note. */
+export function midi(name) {
+  const m = NOTE.exec(name ?? '');
+  return m ? STEP[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 12 * (+m[3] + 1) : NaN;
+}
+
+/** All faults of one file as a list of sentences. ids: the ids of all files, for the links; without it links are not tested. */
+export function faults(file, ids) {
+  const out = [], refs = file.refs || [], used = new Set(), seen = new Set();
+  const say = (x, text) => out.push(`${x.id || '?'}: ${text}`);
+  if (!file.group || !Array.isArray(file.items)) return ['the file needs "group" and "items"'];
+  refs.forEach((r, i) => { if (!r.title || !r.publisher || !/^https?:\/\/\S+$/.test(r.url || '')) out.push(`refs[${i}]: needs title, publisher and url`); });
+  for (const x of file.items) {
+    const cite = (n, where) => { if (!Number.isInteger(n) || !refs[n]) say(x, `${where} has no source`); else { used.add(n); if (!x.refs?.includes(n)) say(x, `source ${n} of ${where} is not in its "refs"`); } };
+    const text = (key, least, most) => { const v = x[key]; if (typeof v !== 'string' || v.length < least || v.length > most) say(x, `"${key}" needs ${least} to ${most} letters, it has ${v?.length ?? 0}`); };
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.id || '')) say(x, 'the id may have only small letters, digits and hyphens');
+    if (seen.has(x.id)) say(x, 'the id is there twice'); seen.add(x.id);
+    text('name', 2, 40); text('what', 40, 320); text('how', 80, 700); text('look', 80, 900);
+    if (!SECTIONS.includes(x.section)) say(x, `unknown section ${x.section}`);
+    if (x.group !== file.group) say(x, `its group is ${x.group}, the file has ${file.group}`);
+    if (!Number.isInteger(x.from)) say(x, '"from" needs a year');
+    if (x.to != null && !(x.to > x.from)) say(x, '"to" must be later than "from"');
+    if (x.back != null && !(x.to != null && x.back > x.to)) say(x, '"back" needs an earlier "to"');
+    if (x.range) {
+      const a = midi(x.range.low), b = midi(x.range.high);
+      if (Number.isNaN(a) || Number.isNaN(b) || a > b) say(x, `range ${x.range.low} to ${x.range.high} is not right`); cite(x.range.ref, 'range');
+    } else if (x.range === undefined) say(x, '"range" is missing: use null for an instrument without a definite pitch');
+    if (x.written && !Number.isInteger(x.written.shift)) say(x, '"written" needs "shift" in semitones');
+    for (const n of x.tuning || []) if (Number.isNaN(midi(n))) say(x, `tuning: ${n} is not a note`);
+    if (!x.sizes?.length && x.section !== 'voice') say(x, 'needs one size at least');
+    for (const s of x.sizes || []) { if (!s.name || !(typeof s.value === 'number' && s.value > 0) || !UNITS.includes(s.unit)) say(x, `size ${s.name}: needs a name, a number and one of ${UNITS.join(', ')}`); cite(s.ref, `size ${s.name}`); }
+    if (!(x.quirks?.length >= 2 && x.quirks.length <= 4)) say(x, 'needs two to four quirks');
+    for (const q of x.quirks || []) { if (!(q.text?.length >= 30 && q.text.length <= 320)) say(x, `a quirk needs 30 to 320 letters: ${q.text?.slice(0, 40)}`); cite(q.ref, 'a quirk'); }
+    if (!(x.hear?.length >= 1 && x.hear.length <= 3)) say(x, 'needs one to three pieces in "hear"');
+    for (const h of x.hear || []) { if (!h.work || !h.by || !Number.isInteger(h.year)) say(x, `hear ${h.work}: needs work, by and year`); cite(h.ref, `hear ${h.work}`); }
+    for (const k of ['earlier', 'relatives']) { if (!Array.isArray(x.links?.[k])) say(x, `links.${k} must be a list`); for (const i of x.links?.[k] || []) { if (i === x.id) say(x, 'it has a link to itself'); if (ids && !ids.has(i)) say(x, `links.${k}: there is no ${i}`); } }
+    if (!x.scene?.length || x.scene.some(s => !PLACES.includes(s))) say(x, `"scene" needs one or more of ${PLACES.join(', ')}`);
+    for (const r of x.refs || []) { if (!refs[r]) say(x, `refs: there is no source ${r}`); used.add(r); }
+    for (const k of ['what', 'how', 'look']) if (/[\u2014\u2013]/.test(x[k] || '')) say(x, `"${k}" has a dash: write two sentences`);
+  }
+  refs.forEach((r, i) => { if (!used.has(i)) out.push(`refs[${i}] ${r.url}: nobody uses it`); });
+  return out;
+}
+
+/** All faults of the texts of one model, data/parts/<id>.json. */
+export function partFaults(file) {
+  const out = [], refs = file.refs || [], used = new Set(); refs.forEach((r, i) => { if (!r.title || !r.publisher || !/^https?:\/\/\S+$/.test(r.url || '')) out.push(`refs[${i}]: needs title, publisher and url`); });
+  if (!Object.keys(file.parts || {}).length) out.push('it has no parts');
+  for (const [name, p] of Object.entries(file.parts || {})) {
+    const text = (v, most, where) => { if (!(v?.length >= 30 && v.length <= most)) out.push(`${name}: ${where} needs 30 to ${most} letters, it has ${v?.length ?? 0}`); if (/[\u2014\u2013]/.test(v || '')) out.push(`${name}: ${where} has a dash: write two sentences`); }, cite = (n, where) => { if (!Number.isInteger(n) || !refs[n]) out.push(`${name}: ${where} has no source`); else used.add(n); };
+    text(p.why, 320, 'why'); cite(p.ref, 'why'); if (p.fact) { text(p.fact.text, 320, 'fact'); cite(p.fact.ref, 'fact'); }
+  }
+  if (Object.values(file.parts || {}).filter(p => p.fact).length < 3) out.push('it needs three facts at least'); refs.forEach((r, i) => { if (!used.has(i)) out.push(`refs[${i}] ${r.url}: nobody uses it`); }); return out;
+}
+
+/** All faults of data/ensembles.json. ids: the instruments that exist. scores: the names of the files in data/scores without their ending. */
+export function ensembleFaults(file, ids, scores) {
+  const out = [], refs = file.refs || [], used = new Set(), seen = new Set(); refs.forEach((r, i) => { if (!r.title || !r.publisher || !/^https?:\/\/\S+$/.test(r.url || '')) out.push(`refs[${i}]: needs title, publisher and url`); });
+  for (const e of file.items || []) {
+    const say = t => out.push(`${e.id || '?'}: ${t}`), cite = (n, where) => { if (!Number.isInteger(n) || !refs[n]) say(`${where} has no source`); else { used.add(n); if (!e.refs?.includes(n)) say(`source ${n} of ${where} is not in its "refs"`); } }, text = (v, least, most, where) => { if (!(v?.length >= least && v.length <= most)) say(`${where} needs ${least} to ${most} letters, it has ${v?.length ?? 0}`); if (/[\u2014\u2013]/.test(v || '')) say(`${where} has a dash: write two sentences`); };
+    if (!/^[a-z-]+-\d{4}$/.test(e.id || '') || !e.id.endsWith(String(e.year))) say('the id is a place and the year, such as paris-1830'); if (seen.has(e.id)) say('the id is there twice'); seen.add(e.id); if (!KINDS.includes(e.kind)) say(`unknown kind ${e.kind}`);
+    text(e.name, 4, 60, 'name'); text(e.short, 4, 40, 'short'); text(e.what, 40, 320, 'what'); text(e.led, 15, 160, 'led'); cite(e.ledRef, 'led'); if (typeof e.podium !== 'boolean') say('"podium" must be true or false');
+    if (!(e.quirks?.length >= 1 && e.quirks.length <= 4)) say('needs one to four quirks'); for (const q of e.quirks || []) { text(q.text, 30, 320, 'a quirk'); cite(q.ref, 'a quirk'); }
+    if (!e.players?.length) say('it has no players'); for (const p of e.players || []) { if (!ids.has(p.inst)) say(`there is no ${p.inst}`); if (!(Number.isInteger(p.n) && p.n > 0)) say(`${p.inst}: how many?`); if (p.ref != null) cite(p.ref, p.as || p.inst); }
+    if (e.piece && !(e.piece.work && e.piece.by && Number.isInteger(e.piece.year))) say('the piece needs work, by and year'); if (e.piece?.score && scores && !scores.has(e.piece.score)) say(`there is no data/scores/${e.piece.score}.abc`); for (const r of e.refs || []) { if (!refs[r]) say(`refs: there is no source ${r}`); used.add(r); }
+  }
+  refs.forEach((r, i) => { if (!used.has(i)) out.push(`refs[${i}] ${r.url}: nobody uses it`); }); return out;
+}
+
+/** All files of the folder: [{ name, file }]. */
+export const load = (names = fs.existsSync(FOLDER) ? fs.readdirSync(FOLDER).filter(f => f.endsWith('.json')).map(f => path.join(FOLDER, f)) : []) => names.map(n => ({ name: path.basename(n), file: JSON.parse(fs.readFileSync(n, 'utf8')) }));
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const PARTS = path.join(ROOT, 'data/parts'), named = process.argv.slice(2), isPart = f => path.basename(path.dirname(path.resolve(f))) === 'parts', texts = named.length ? named.filter(isPart) : fs.existsSync(PARTS) ? fs.readdirSync(PARTS).filter(f => f.endsWith('.json')).map(f => path.join(PARTS, f)) : [];
+  let m = 0; for (const f of texts) for (const x of partFaults(JSON.parse(fs.readFileSync(f, 'utf8')))) { console.log(`parts/${path.basename(f)}: ${x}`); m++; } if (texts.length) console.log(m ? `${m} faults in the texts of the parts` : `${texts.length} texts of parts, no faults`);
+  const BANDS = path.join(ROOT, 'data/ensembles.json'), isBands = f => path.resolve(f) === BANDS; if (fs.existsSync(BANDS) && (!named.length || named.some(isBands))) { const all = new Set(load().flatMap(f => f.file.items.map(i => i.id))), notes = path.join(ROOT, 'data/scores'), bad = ensembleFaults(JSON.parse(fs.readFileSync(BANDS, 'utf8')), all, new Set(fs.existsSync(notes) ? fs.readdirSync(notes).filter(f => f.endsWith('.abc')).map(f => f.slice(0, -4)) : [])); for (const x of bad) console.log(`ensembles: ${x}`); m += bad.length; if (!bad.length) console.log('ensembles, no faults'); } if (named.length && named.every(f => isPart(f) || isBands(f))) process.exit(m ? 1 : 0);
+  const own = named.filter(f => !isPart(f) && !isBands(f)), files = load(own.length ? own : undefined), ids = new Set([...files, ...(own.length ? load() : [])].flatMap(f => f.file.items.map(i => i.id)));
+  let n = 0; for (const { name, file } of files) for (const f of faults(file, ids)) { console.log(`${name}: ${f}`); n++; }
+  console.log(n ? `${n} faults` : `${files.reduce((k, f) => k + f.file.items.length, 0)} instruments, no faults`); process.exit(n || m ? 1 : 0);
+}

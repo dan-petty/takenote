@@ -1,0 +1,96 @@
+{
+  "id": "bass-drum",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Beater": {
+      "why": "The ball is thick and heavy, 7 to 8 cm wide, so one stroke can move this large drum. The soft felt takes the click out of it. A wooden stick on the same skin sounds dry and hard.",
+      "ref": 0,
+      "fact": {
+        "text": "The composer Gaspare Spontini was the first to ask for a beater covered with felt, in his opera La vestale of 1807.",
+        "ref": 0
+      }
+    },
+    "T-handle screws": {
+      "why": "They pull the hoop toward the shell and so stretch the skin. The handle is shaped like a T, so that the player can turn it by hand. A drum has 10 to 16 of them on each skin, depending on its size.",
+      "ref": 0,
+      "fact": {
+        "text": "Until the middle of the 19th century ropes did this work. Then screws took their place, as on the snare drum.",
+        "ref": 0
+      }
+    },
+    "Hoop": {
+      "why": "The skin is fixed to a thin ring that is a little wider than the shell. The wooden hoop presses on this ring all around. So the pull of a few screws reaches every point of the skin.",
+      "ref": 0,
+      "fact": {
+        "text": "In the 19th century many orchestras fixed a cymbal on the drum, so that one person could play both. This is rare now, but some composers still ask for it.",
+        "ref": 0
+      }
+    },
+    "Batter head": {
+      "why": "It takes the strokes, so it is a little thicker than the other skin. It is wide and not very tight, and that makes it slow and deep. The best place for a full stroke is about a hand from the middle.",
+      "ref": 0,
+      "fact": {
+        "text": "Every drum has its own best place for the stroke. No table helps, and the player finds it by trying.",
+        "ref": 0
+      }
+    },
+    "Shell": {
+      "why": "It holds the two skins apart, and the air inside carries the push of the first skin to the second. Beech and walnut are common for it. The shell is about half as deep as it is wide.",
+      "ref": 0,
+      "fact": {
+        "text": "A few drums are much larger. For the Requiem by Giuseppe Verdi some orchestras add one that is about 150 cm wide. It is not there for the loud strokes, but for the very soft rolls.",
+        "ref": 1
+      }
+    },
+    "Lugs": {
+      "why": "They sit on the shell, and the screws pull against them. So the hoop comes closer and stretches the skin. Each skin has its own row, and the two can have different notes.",
+      "ref": 0
+    },
+    "Straps": {
+      "why": "The drum hangs in them inside the ring, so it can swing freely after each stroke. They also hold it when the player tips it. Some drums have rubber in place of leather, and a few hang on wires.",
+      "ref": 0,
+      "fact": {
+        "text": "A stroke of medium strength sounds for three to four seconds. To stop it, the player lays the fingers, the hand or the whole arm on the skin.",
+        "ref": 0
+      }
+    },
+    "Ring": {
+      "why": "It goes around the drum without touching it and carries the straps. It turns on two pins. The player can tip the skins to the angle that suits the stroke.",
+      "ref": 0,
+      "fact": {
+        "text": "A drum that lies quite flat sounds poorer, because the floor throws its swings back. That is why most players keep the skins upright, or tip them only a little.",
+        "ref": 0
+      }
+    },
+    "Second head": {
+      "why": "Nobody strikes it. The air pushes it, and it swings with the first one. Because it is tuned about a half step lower, the two notes blur, and the drum does not clash with the harmony of the orchestra.",
+      "ref": 0,
+      "fact": {
+        "text": "The first roll for this drum is in the Symphonie fantastique by Hector Berlioz, of 1830. It needs two players. Franz Liszt gave a roll to one player alone in 1849.",
+        "ref": 0
+      }
+    },
+    "Stand": {
+      "why": "A bass drum that stands on the floor sounds dry and dead. So the orchestra hangs it up. Two posts hold the ring, and a screw at the top of each one keeps it at the angle that the player likes.",
+      "ref": 0,
+      "fact": {
+        "text": "The ancestor of this drum needed no stand. Turkish drummers carried it in front of them, and Vittore Carpaccio painted one of them in 1502.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Bass drum",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/bass-drum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Requiem (Verdi)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Requiem_(Verdi)",
+      "read": "2026-12-30"
+    }
+  ]
+}

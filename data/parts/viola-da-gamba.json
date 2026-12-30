@@ -1,0 +1,170 @@
+{
+  "id": "viola-da-gamba",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Top plate": {
+      "why": "Thin spruce swings with the strings and gives the sound to the air. The two C-holes connect the air in the body with the room.",
+      "ref": 0,
+      "fact": {
+        "text": "Most early C-holes opened toward the middle of the viol. In the later 16th century makers turned them around, and that became the rule.",
+        "ref": 0
+      }
+    },
+    "Bass bar": {
+      "why": "A strip of wood under the top, on the side of the low strings. The viols of the Baroque have one, as violins do. They are built stronger than the viols of the Renaissance.",
+      "ref": 0,
+      "fact": {
+        "text": "The low strings changed too. Around 1660 strings with copper wire around a core of gut or silk first came from Bologna.",
+        "ref": 0
+      }
+    },
+    "Sound post": {
+      "why": "It stands between top and back on the side of the high strings, as in a violin. It supports the bridge and brings the back into the sound.",
+      "ref": 1,
+      "fact": {
+        "text": "The first viols had no post. Their tops could swing more freely, and that gave them a humming tone.",
+        "ref": 0
+      }
+    },
+    "Ribs": {
+      "why": "They join the plates and make the body deep. The first viols had quite low ribs. In the 16th century makers built them higher.",
+      "ref": 0,
+      "fact": {
+        "text": "A viol by Voigt from 1726 has ribs and a back made of narrow strips of ebony with lines of ivory. The back alone has 25 strips.",
+        "ref": 3
+      }
+    },
+    "Back": {
+      "why": "The flat back bends inward near the neck, and a bar on the inside strengthens the bend. So the body gets thinner toward the neck.",
+      "ref": 2,
+      "fact": {
+        "text": "The museum in London bought the viol that this model follows for 4 pounds and 11 shillings.",
+        "ref": 2
+      }
+    },
+    "Neck and head": {
+      "why": "The neck carries the fingerboard with its frets. The head has no work to do. Makers finished the pegbox with a carved person, an animal or a scroll.",
+      "ref": 0,
+      "fact": {
+        "text": "On a viol by Richard Meares from 1677 the woman wears a bow in her hair. A bee or a wasp is carved on the back of the pegbox.",
+        "ref": 4
+      }
+    },
+    "Fingerboard": {
+      "why": "It carries the frets, and the fingers press the strings down behind them. It is curved like the bridge, so that the bow can reach each string alone.",
+      "ref": 5,
+      "fact": {
+        "text": "The real board of this viol is covered with flowers cut from ivory and tortoiseshell. When the museum bought the viol, the board was thought to be a later part. Now the museum doubts the tailpiece instead.",
+        "ref": 2
+      }
+    },
+    "Frets": {
+      "why": "A fret stops the string at the right place, and the finger does not damp it. So a stopped note rings almost like an open one. These frets are pieces of gut, tied around the neck.",
+      "ref": 5,
+      "fact": {
+        "text": "The player can move them to tune the scale. Some even spread the two strands of one fret, to get a G sharp and an A flat that differ a little.",
+        "ref": 0
+      }
+    },
+    "Pegs": {
+      "why": "Six strings need six pegs, three on each side of the long pegbox. They hold by friction, like those of a violin.",
+      "ref": 6,
+      "fact": {
+        "text": "The old viol of John Cawse has brass machines in place of its pegs. In 1845 it was played in a concert that Prince Albert held at Windsor, long after viols had gone out of use.",
+        "ref": 7
+      }
+    },
+    "Bridge": {
+      "why": "It carries six strings over a high arch. The arch gives the bow room to play each of the six strings alone.",
+      "ref": 0,
+      "fact": {
+        "text": "The first viols had a flat bridge that was glued on, like a guitar. The bow could not pick out one string. The arched bridge came soon after.",
+        "ref": 0
+      }
+    },
+    "Tailpiece": {
+      "why": "It holds the lower ends of the strings. A notch at its end hangs on the hook bar, so no loop is needed.",
+      "ref": 2,
+      "fact": {
+        "text": "The tailpiece of the real viol shows a bird and a butterfly. The museum thinks that an owner took it from an English viol.",
+        "ref": 2
+      }
+    },
+    "Hook bar": {
+      "why": "This bar stands at the lower end of the body, and its hook catches the tailpiece. It does the work of the end button of a violin.",
+      "ref": 2
+    },
+    "Strings": {
+      "why": "Six strings of gut: D2, G2, C3, E3, A3 and D4. They go up in fourths with one third in the middle, like a lute. The pull is lower than on a cello, and the tone is softer.",
+      "ref": 0,
+      "fact": {
+        "text": "In 17th century France some bass viols got a seventh string below the others. The idea is said to come from Monsieur de Sainte-Colombe.",
+        "ref": 0
+      }
+    },
+    "Bow": {
+      "why": "The hand holds it from below, with the palm up. The stick curves away from the hair. One or two fingers press on the hair and make it tighter or looser during the stroke.",
+      "ref": 0,
+      "fact": {
+        "text": "The strong stroke goes the other way than on a violin. A violinist pulls the bow on the main beat. A gamba player pushes it.",
+        "ref": 8
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Viol",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Viol",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sound post",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sound_post",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass viol by Joachim Tielke, about 1700",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58911/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass viol by Voigt, 1726",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58919/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass viol by Richard Meares, 1677",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58970/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fingerboard",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fingerboard",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuning mechanisms for stringed instruments",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tuning_mechanisms_for_stringed_instruments",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass viol of John Cawse",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O90818/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bow (music)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bow_(music)",
+      "read": "2026-12-30"
+    }
+  ]
+}

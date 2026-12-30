@@ -1,0 +1,124 @@
+{
+  "id": "harpsichord-jack",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Case": {
+      "why": "The string pulls hard on both of its ends. The box holds the pin block and the far end apart, and it keeps the key, the jack and the string in line.",
+      "ref": 1
+    },
+    "Key frame": {
+      "why": "A pin goes up from the middle rail through a hole in the key. So the key can rock like a seesaw, but it cannot slide away.",
+      "ref": 1
+    },
+    "Key": {
+      "why": "It turns a push down into a push up. It does not hit anything. It only lifts the jack.",
+      "ref": 1,
+      "fact": {
+        "text": "However hard you press, the string goes off at the same bend of the quill. So a harpsichord is about equally loud for every touch.",
+        "ref": 1
+      }
+    },
+    "Jack": {
+      "why": "It carries the quill up to the string and the felt back down to it. It falls by its own weight, so nothing has to pull it.",
+      "ref": 0,
+      "fact": {
+        "text": "If the quill sits very close to the string, the jack can hang on the string and stay up. Makers then put a small lead weight in it.",
+        "ref": 2
+      }
+    },
+    "Lower guide": {
+      "why": "A tall thin slip of wood would tip over. The jack passes through two slotted strips, one near its foot and one near the string.",
+      "ref": 0
+    },
+    "Register": {
+      "why": "The slots decide how far the quill reaches under the string. When the player slides the strip a little, the quills of the whole row miss their strings, and that set is silent.",
+      "ref": 0
+    },
+    "Jack rail": {
+      "why": "The key throws the jack upward. The rail catches it, and its soft cloth takes away the noise.",
+      "ref": 1
+    },
+    "Pin block": {
+      "why": "Each string is wound around a pin. A turn of the pin makes the string tighter and the note higher. The thick plank of hardwood holds the pins so firmly that they stay where they are.",
+      "ref": 1
+    },
+    "Soundboard": {
+      "why": "A thin wire alone moves almost no air. The bridge passes its shaking on to the wide wooden board, and the board moves the air.",
+      "ref": 0,
+      "fact": {
+        "text": "The board of a harpsichord is only about 3 mm thick.",
+        "ref": 0
+      }
+    },
+    "String": {
+      "why": "It makes the pitch. A shorter string is higher. The wire between the pin and the nut and the wire behind the bridge do not take part.",
+      "ref": 1,
+      "fact": {
+        "text": "Where the quill plucks changes the sound. Close to the end of the string it is quieter than a little farther in, but also brighter and more nasal.",
+        "ref": 0
+      }
+    },
+    "Jack head": {
+      "why": "The slot holds the tongue from both sides and stops it at the front. So the quill stands firm on the way up.",
+      "ref": 0
+    },
+    "Tongue": {
+      "why": "Without it the quill would pluck a second time on the way down. The slanted lower side of the quill meets the string, and the tongue swings back and lets it pass.",
+      "ref": 1,
+      "fact": {
+        "text": "A book from about 1440 by Henri Arnault de Zwolle already has drawings of three kinds of jacks.",
+        "ref": 3
+      }
+    },
+    "Tongue pin": {
+      "why": "The tongue turns on this thin pin. On the way down a light push from the string tips the tongue back, and the quill flips past.",
+      "ref": 0
+    },
+    "Quill": {
+      "why": "It must be stiff enough to lift the string and soft enough to bend and let it go. A longer quill bends more easily, which gives a lighter touch and a softer sound.",
+      "ref": 0,
+      "fact": {
+        "text": "Old quills came from the feathers of crows and ravens. Today most are made of a hard, springy plastic.",
+        "ref": 0
+      }
+    },
+    "Spring": {
+      "why": "After the quill has passed the string, the spring pushes the tongue forward again. Then the next note is ready.",
+      "ref": 0,
+      "fact": {
+        "text": "The first springs were the bristles of a hog. Now many are thin wire or plastic thread.",
+        "ref": 0
+      }
+    },
+    "Damper": {
+      "why": "It leaves the string a moment before the quill plucks. When the key goes up, it falls back and ends the note in a fraction of a second.",
+      "ref": 0
+    }
+  },
+  "refs": [
+    {
+      "title": "Acoustics of the Harpsichord and Clavichord, by N. H. Fletcher and C. Beebe",
+      "publisher": "University of New South Wales",
+      "url": "https://phys.unsw.edu.au/music/people/publications/Acoustics%20of%20the%20Harpsichord%20and%20Clavichord.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harpsichord",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harpsichord",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Stringing the Harpsichord, by Klaus Scholl",
+      "publisher": "Vogel and Scheer",
+      "url": "https://www.vogel-scheer.de/images/pdf/Infos/Saiten-Scholl-StringingTheHarpsichord-en.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the harpsichord",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_harpsichord",
+      "read": "2026-12-30"
+    }
+  ]
+}

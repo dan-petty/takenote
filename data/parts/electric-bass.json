@@ -1,0 +1,150 @@
+{
+  "id": "electric-bass",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Body": {
+      "why": "It carries the strings and stays still. With an amplifier it howls much less than a double bass, whose hollow body picks up the sound of the loudspeaker.",
+      "ref": 1,
+      "fact": {
+        "text": "The first ones by Fender, of 1951, were flat slabs with hard edges. The slopes for the arm and the ribs came later.",
+        "ref": 1
+      }
+    },
+    "Neck": {
+      "why": "Low notes need long strings, and long strings need a long neck. Here the string swings over 864 mm, much more than on a guitar.",
+      "ref": 1
+    },
+    "Truss rod": {
+      "why": "It works against the pull of the strings, which would bend the wood forward and lift the strings too high.",
+      "ref": 4
+    },
+    "Fingerboard": {
+      "why": "The frets make it easy to play in tune. On a double bass the finger must find the place alone.",
+      "ref": 1,
+      "fact": {
+        "text": "The name of the first big success, Precision Bass, stands for these frets: they make each note precise.",
+        "ref": 1
+      }
+    },
+    "Tuning machines": {
+      "why": "The strings are thick and pull hard. So the gears and the buttons are larger than on a guitar.",
+      "ref": 3,
+      "fact": {
+        "text": "A ratio of 20 to 1 is common here. Players call the large buttons elephant ears.",
+        "ref": 3
+      }
+    },
+    "Neck plate": {
+      "why": "Four screws go through it into the neck. A neck on screws is easy to take off, to adjust or to replace.",
+      "ref": 8
+    },
+    "Wiring": {
+      "why": "It joins the two coils so that their hum cancels, and it takes the sum to the controls and the jack.",
+      "ref": 2
+    },
+    "Pots": {
+      "why": "Each one is a resistor with a moving contact. It lets a part of the current through, from nothing to all.",
+      "ref": 7
+    },
+    "Output jack": {
+      "why": "The cable to the amplifier plugs in here. The solid body alone makes only a small sound.",
+      "ref": 5,
+      "fact": {
+        "text": "The plug comes from the telephone. Operators needed it for their switchboards from the late 1870s.",
+        "ref": 6
+      }
+    },
+    "Split pickup": {
+      "why": "Each string runs between two magnets and not over one. So its wide swing gives an even tone, whatever its direction.",
+      "ref": 2,
+      "fact": {
+        "text": "The two halves are wound in opposite directions and have opposite magnets. Hum from power lines cancels, and the strings do not.",
+        "ref": 2
+      }
+    },
+    "Pickguard": {
+      "why": "It carries the controls and covers the room with the wires. The wood below it stays free of scratches.",
+      "ref": 0,
+      "fact": {
+        "text": "On the first ones the guard covered much of the body. In 1957 it got smaller and was made of gold colored aluminum for a while.",
+        "ref": 0
+      }
+    },
+    "Knobs": {
+      "why": "They turn the pots below. The ear hears loudness in steps of ratio, so a volume pot does not grow evenly.",
+      "ref": 7
+    },
+    "Bridge": {
+      "why": "It ends the strings and sets their length and height. Each string has its own saddle.",
+      "ref": 0,
+      "fact": {
+        "text": "Before 1957 two saddles of pressed fiber had to serve four strings, two on each.",
+        "ref": 0
+      }
+    },
+    "Strings": {
+      "why": "They are heavy, so that they swing slowly. E, A, D and G sound an octave below the four low strings of a guitar.",
+      "ref": 1,
+      "fact": {
+        "text": "Paul Tutmarc of Seattle built an electric bass with frets in the 1930s. His catalog of 1935 calls it a bass fiddle.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Fender Precision Bass",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fender_Precision_Bass",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "US 2,976,755: Electromagnetic pickup for lute-type musical instrument",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US2976755A/en",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Machine head",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Machine_head",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Truss rod",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Truss_rod",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Electric guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electric_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Phone connector (audio)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Phone_connector_(audio)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Potentiometer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Potentiometer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bolt-on neck",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bolt-on_neck",
+      "read": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "viola",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Top plate": {
+      "why": "It turns the motion of the strings into sound. It works like the top of a violin, only larger. The f-holes connect the air inside with the air outside.",
+      "ref": 2,
+      "fact": {
+        "text": "The dark line along the edge is inlaid wood, not paint. The earliest known one is on a violin by Andrea Amati from 1564: two strips of black pear wood with poplar between them.",
+        "ref": 1
+      }
+    },
+    "Bass bar": {
+      "why": "It runs along the inside of the top, under the foot of the bridge at the low strings. It spreads the push of that foot over a large part of the plate.",
+      "ref": 2,
+      "fact": {
+        "text": "A viola that Auguste Bernardel made in Paris in 1834 still has its first bar and its first neck. The fingerboard is newer.",
+        "ref": 3
+      }
+    },
+    "Sound post": {
+      "why": "It stands between the plates, just behind the foot of the bridge at the high strings. It helps the top to carry the strings. If all strings go slack at once, it can fall over.",
+      "ref": 4,
+      "fact": {
+        "text": "Makers set it up through an f-hole with a tool shaped like an S. A step toward the fingerboard makes the sound brighter and louder. A step toward the tailpiece makes it softer and richer.",
+        "ref": 5
+      }
+    },
+    "Ribs": {
+      "why": "They set the depth of the box and hold the plates apart. On this viola they are 40 mm high. Strips of wood along their edges give the glue enough surface.",
+      "ref": 4,
+      "fact": {
+        "text": "The viola is too small for its own notes. To suit its tuning, the body would have to be about 12 cm longer.",
+        "ref": 6
+      }
+    },
+    "Back": {
+      "why": "It closes the box from below. The sound post joins it to the top. It is much stiffer than the top, so it moves less.",
+      "ref": 2,
+      "fact": {
+        "text": "There is no fixed size for a viola. Full size bodies run from about 38 to 46 cm. Players with short arms often choose a smaller one.",
+        "ref": 0
+      }
+    },
+    "Neck and scroll": {
+      "why": "The neck holds the fingerboard and the pegbox. The scroll and the pegbox are carved from one piece of wood.",
+      "ref": 7,
+      "fact": {
+        "text": "You may read that the scroll follows the golden spiral. It does not. It is near to a spiral in which each turn grows by the same factor, but that factor is not the golden one.",
+        "ref": 7
+      }
+    },
+    "Fingerboard": {
+      "why": "The fingers press the strings onto it to change the pitch. On the longer strings of the viola the notes lie farther apart than on a violin, so the hand has to stretch more.",
+      "ref": 0,
+      "fact": {
+        "text": "The composer Harry Partch put the neck of a cello on a viola. He needed the room for his own scale of 43 notes in an octave.",
+        "ref": 0
+      }
+    },
+    "Pegs": {
+      "why": "A string is wound around each peg. A turn makes the string tighter and the note higher. The peg must turn easily and still hold, so players coat it with a paste or with soap or graphite.",
+      "ref": 8,
+      "fact": {
+        "text": "A few violists swap the two low strings at the pegs. The thick C string then runs straighter over the nut and bends less.",
+        "ref": 0
+      }
+    },
+    "Bridge": {
+      "why": "It stands on two feet between the f-holes and hands the motion of the strings to the top. One foot stands near the sound post and stays almost still. The other one moves up and down.",
+      "ref": 2,
+      "fact": {
+        "text": "A mute is a small clip for the bridge. It adds weight, the bridge then moves less, and the sound gets softer and darker.",
+        "ref": 2
+      }
+    },
+    "Tailpiece": {
+      "why": "It anchors the strings at the lower end. Most violas have small screws here for the last bit of tuning, on the highest string alone or on all four.",
+      "ref": 0,
+      "fact": {
+        "text": "A good instrument reacts even to the weight of the tailpiece and to the place where its loop lies.",
+        "ref": 9
+      }
+    },
+    "End button": {
+      "why": "It holds the loop of the tailpiece. Behind it sits the end block, a solid piece of wood that joins the ribs and gives the button a firm hole.",
+      "ref": 9
+    },
+    "Chin rest": {
+      "why": "It gives the jaw a firm hold on the viola, so the left hand can move more freely. It should not touch the tailpiece, or it may buzz.",
+      "ref": 10,
+      "fact": {
+        "text": "There are at least 50 kinds of chin rest. Some stand beside the tailpiece, some reach over it.",
+        "ref": 10
+      }
+    },
+    "Strings": {
+      "why": "Tuned to C3, G3, D4 and A4, a fifth below the violin and an octave above the cello. They are thicker than violin strings, and that makes the tone deeper and softer.",
+      "ref": 0,
+      "fact": {
+        "text": "Thick strings answer late. When a violist plays with a violinist, the violist has to start the bow a moment earlier.",
+        "ref": 0
+      }
+    },
+    "Bow": {
+      "why": "It keeps the strings moving. Thick strings need more weight, so the bow is heavier than a violin bow: 70 to 74 g in place of 58 to 61 g. The ribbon of hair is wider too.",
+      "ref": 0,
+      "fact": {
+        "text": "You can often tell a viola bow by its frog, the black piece at the hand. Its outer corner is usually rounder than on a violin bow.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Viola",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Viola",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Purfling",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Purfling",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola by Auguste Bernardel, 1834",
+      "publisher": "Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/doc/MUSEE/0158213",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin construction and mechanics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Violin_construction_and_mechanics",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sound post",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sound_post",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/strings/viola",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Scroll (music)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Scroll_(music)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuning mechanisms for stringed instruments",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tuning_mechanisms_for_stringed_instruments",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tailpiece",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tailpiece",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chinrest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chinrest",
+      "read": "2026-12-30"
+    }
+  ]
+}

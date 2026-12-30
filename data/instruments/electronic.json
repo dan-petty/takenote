@@ -1,0 +1,4715 @@
+{
+  "group": "electronic",
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "rca-synthesizer",
+      "name": "RCA synthesizer",
+      "also": {
+        "other": [
+          "RCA Mark II",
+          "Victor"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1955,
+      "about": false,
+      "to": 1976,
+      "back": null,
+      "what": "A machine as big as a wall that played music from holes in a paper roll. RCA showed the first one in 1955. The larger Mark II went to a studio at Columbia University in New York.",
+      "how": "The composer typed each note as a code, and the keys punched holes in a roll of paper. The holes set the pitch, the loudness, the color and the length of the note. As the roll moved, it switched circuits with vacuum tubes on and off. Oscillators made the tones, filters shaped them, and a lathe cut the result into a record.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of the Mark II",
+          "value": 6.1,
+          "unit": "m",
+          "ref": 0
+        },
+        {
+          "name": "Height of the Mark II",
+          "value": 2.1,
+          "unit": "m",
+          "ref": 0
+        },
+        {
+          "name": "Weight of the Mark II, three tons",
+          "value": 2700,
+          "unit": "kg",
+          "ref": 0
+        }
+      ],
+      "materials": [
+        "steel racks",
+        "vacuum tubes",
+        "paper rolls",
+        "patch cords"
+      ],
+      "quirks": [
+        {
+          "text": "The story goes that RCA hoped to replace the musicians of its own radio orchestras with this machine. It was too big and too complicated for that. The people who loved it were composers of very difficult modern music.",
+          "ref": 0
+        },
+        {
+          "text": "The paper roll ran at 10 centimeters per second. That set a speed limit on the music: 240 beats per minute at most.",
+          "ref": 1
+        },
+        {
+          "text": "It fell silent for years, but one more composer got a sound out of it: R. Luke DuBois used it on an album of the Freight Elevator Quartet in 1997. The dead machine still stands at Columbia University.",
+          "ref": 2
+        }
+      ],
+      "hear": [
+        {
+          "work": "Time's Encomium",
+          "by": "Charles Wuorinen",
+          "year": 1969,
+          "what": "All sounds come from the Mark II. It won the Pulitzer Prize for music in 1970, the first electronic piece to do so.",
+          "ref": 3
+        },
+        {
+          "work": "Philomel",
+          "by": "Milton Babbitt",
+          "year": 1964,
+          "what": "A live soprano sings with her own recorded voice and the synthesizer. It tells of a girl who becomes a nightingale.",
+          "ref": 4
+        }
+      ],
+      "links": {
+        "earlier": [
+          "telharmonium",
+          "player-piano"
+        ],
+        "relatives": [
+          "moog-modular",
+          "buchla-box"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic"
+      ],
+      "look": "A straight wall of nine or so tall metal racks, side by side, 2.1 m high and 6.1 m long in all. The racks are dark gray and full of panels with rows of small black knobs, switches, white labels and patch cords with black plugs. A round green scope screen and a few dial meters sit at eye level. Two paper punches stick out at waist height like typewriters: each has a small keyboard, a roller and a wide sheet of white paper that hangs down. Two people can stand in front of it and look small.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        136
+      ]
+    },
+    {
+      "id": "moog-modular",
+      "name": "Moog modular synthesizer",
+      "also": {
+        "other": [
+          "Moog synthesizer"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1964,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A cabinet full of small electronic boxes that the player joins with cords to build a sound. It was the first synthesizer on sale, and it made electronic sound famous.",
+      "how": "Oscillators make plain, buzzing waves. A filter takes away the high parts of the wave, and an amplifier opens and closes to shape each note. The secret is voltage: one volt more makes the pitch jump one octave. One box can thus control another, and a cord decides which box controls which.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Keyboard unit of the first prototype, long side",
+          "value": 930,
+          "unit": "mm",
+          "ref": 5
+        },
+        {
+          "name": "Keyboard unit of the first prototype, height",
+          "value": 210,
+          "unit": "mm",
+          "ref": 5
+        },
+        {
+          "name": "Module case of the prototype, height",
+          "value": 480,
+          "unit": "mm",
+          "ref": 5
+        },
+        {
+          "name": "Module case of the prototype, width",
+          "value": 255,
+          "unit": "mm",
+          "ref": 5
+        }
+      ],
+      "materials": [
+        "walnut",
+        "aluminum panels",
+        "silicon transistors",
+        "patch cords"
+      ],
+      "quirks": [
+        {
+          "text": "The circuit that starts and ends each note began as a doorbell button. Moog's friend Herb Deutsch wanted notes that fade in and out, so Moog built a test with the button.",
+          "ref": 6
+        },
+        {
+          "text": "Studio players saw the Moog as a threat to their jobs. For a time it was banned from commercial work in the United States.",
+          "ref": 6
+        },
+        {
+          "text": "Mick Jagger bought a huge Moog in 1967. It served as a prop in one film and was later sold to the band Tangerine Dream.",
+          "ref": 7
+        },
+        {
+          "text": "By 1970 musicians owned only 28 of them. Most stood in universities and record companies.",
+          "ref": 6
+        }
+      ],
+      "hear": [
+        {
+          "work": "Switched-On Bach",
+          "by": "Wendy Carlos",
+          "year": 1968,
+          "what": "Music by Bach, built up one line at a time. More than a million copies were sold.",
+          "ref": 0
+        },
+        {
+          "work": "Lucky Man",
+          "by": "Emerson, Lake & Palmer",
+          "year": 1970,
+          "what": "An acoustic song. Near the end a deep Moog tone rises and swoops over everything.",
+          "ref": 0
+        }
+      ],
+      "links": {
+        "earlier": [
+          "theremin",
+          "rca-synthesizer"
+        ],
+        "relatives": [
+          "buchla-box",
+          "minimoog",
+          "eurorack",
+          "arp-2600"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic",
+        "rock"
+      ],
+      "look": "A wide, low wooden cabinet, open at the front, with one or more rows of narrow black metal modules side by side. Each module is a tall strip with silver lines and white letters, two or three large black knobs with silver caps, and a row of round metal sockets at the bottom. Dozens of thick cords hang in loops from socket to socket. A separate piano keyboard in a flat wooden case stands in front of the cabinet. An early one in Paris stands on a wooden table with four thin legs. Colors: brown walnut, black, silver.",
+      "refs": [
+        0,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "buchla-box",
+      "name": "Buchla box",
+      "also": {
+        "other": [
+          "Buchla 100 series",
+          "Modular Electronic Music System"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1965,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A modular synthesizer from California without a piano keyboard. Don Buchla wanted sounds that no old instrument could make, so he left out the old keys.",
+      "how": "Each module does one job: it makes a tone, shapes it, mixes it or sends out timing pulses. The player joins them with cords. In place of keys there are flat metal plates that feel the touch of a finger and send out a voltage. A sequencer steps through a row of knobs, so a pattern can play alone, again and again.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Height of the case",
+          "value": 787,
+          "unit": "mm",
+          "ref": 9
+        },
+        {
+          "name": "Width of the case",
+          "value": 610,
+          "unit": "mm",
+          "ref": 9
+        },
+        {
+          "name": "Depth of the case",
+          "value": 610,
+          "unit": "mm",
+          "ref": 9
+        },
+        {
+          "name": "Height of one module",
+          "value": 178,
+          "unit": "mm",
+          "ref": 10
+        },
+        {
+          "name": "Width of one module",
+          "value": 108,
+          "unit": "mm",
+          "ref": 10
+        }
+      ],
+      "materials": [
+        "walnut",
+        "aluminum panels",
+        "patch cords",
+        "metal touch plates"
+      ],
+      "quirks": [
+        {
+          "text": "Buchla thought that a piano keyboard was a dictator. He said it was invented to throw hammers at strings, so he saw no reason to borrow it for a new instrument.",
+          "ref": 11
+        },
+        {
+          "text": "The first one was paid for with 500 dollars from a grant of the Rockefeller Foundation.",
+          "ref": 12
+        },
+        {
+          "text": "Audio and control signals use different cords. Gray cords with small plugs carry the sound, and cords with banana plugs carry the control voltages: black for voltage, red for timing pulses.",
+          "ref": 10
+        },
+        {
+          "text": "Columbia University bought three in the late 1960s. Two are gone. One student tracked down every old lamp and jack, and a team brought the third one back to life.",
+          "ref": 13
+        }
+      ],
+      "hear": [
+        {
+          "work": "Silver Apples of the Moon",
+          "by": "Morton Subotnick",
+          "year": 1967,
+          "what": "His first big electronic work, made on a Buchla box in New York. Listen for fast chirps and pulses that repeat.",
+          "ref": 14
+        },
+        {
+          "work": "Illuminations",
+          "by": "Buffy Sainte-Marie",
+          "year": 1969,
+          "what": "A folk album that uses the very same Buchla box as Silver Apples of the Moon.",
+          "ref": 12
+        }
+      ],
+      "links": {
+        "earlier": [
+          "rca-synthesizer"
+        ],
+        "relatives": [
+          "moog-modular",
+          "eurorack",
+          "vcs3",
+          "arp-2600"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic"
+      ],
+      "look": "A deep walnut case shaped like a desk with a high back. The back wall leans a little and holds three rows of five modules. Below, a sloped panel comes toward the player. The panels are light silver gray with small black knobs in neat lines and many tiny sockets. Red, yellow, gray, green and blue cords cross the front in a thick web. At the front edge lie long, narrow touch plates of bare metal on a dark strip, like flat keys without gaps in height. Two cases often stand side by side.",
+      "refs": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "minimoog",
+      "name": "Minimoog",
+      "also": {
+        "other": [
+          "Minimoog Model D",
+          "Mini"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1970,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A small synthesizer with the keys, the knobs and all circuits in one wooden case. It needs no cords, and a player can carry it on stage. It was the first synthesizer sold in music stores.",
+      "how": "Three oscillators make buzzing waves that are never perfectly in step, so the sound is thick and warm. A filter cuts the high part of the wave, and an envelope opens the filter at the start of each note. It plays one note at a time. A wheel at the left bends the pitch, as a guitar player bends a string.",
+      "range": {
+        "low": "F0",
+        "high": "C4",
+        "note": "The 44 keys as the maker counts them. Switches on the oscillators move the sound up by several octaves.",
+        "ref": 15
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width",
+          "value": 727,
+          "unit": "mm",
+          "ref": 15
+        },
+        {
+          "name": "Depth",
+          "value": 435,
+          "unit": "mm",
+          "ref": 15
+        },
+        {
+          "name": "Height with the panel down",
+          "value": 146,
+          "unit": "mm",
+          "ref": 15
+        },
+        {
+          "name": "Weight",
+          "value": 14.5,
+          "unit": "kg",
+          "ref": 15
+        }
+      ],
+      "materials": [
+        "wood",
+        "aluminum",
+        "plastic keys",
+        "transistors"
+      ],
+      "quirks": [
+        {
+          "text": "The first model began with a saw. The engineer Bill Hemsath cut a keyboard in half and put spare modules in a small box.",
+          "ref": 16
+        },
+        {
+          "text": "The engineers feared for their jobs and finished the Minimoog while Robert Moog was away. When he came back, he scolded them. Then he approved it.",
+          "ref": 16
+        },
+        {
+          "text": "It was sold with help from fast food. The founder of Taco Bell lent a building on his private island in Florida for a show called Island of Electronicus.",
+          "ref": 16
+        },
+        {
+          "text": "The team thought that it would sell maybe 100. More than 12,000 were made.",
+          "ref": 16
+        }
+      ],
+      "hear": [
+        {
+          "work": "Autobahn",
+          "by": "Kraftwerk",
+          "year": 1974,
+          "what": "The smooth bass and the lead lines of a long drive on the highway.",
+          "ref": 16
+        },
+        {
+          "work": "Flash Light",
+          "by": "Parliament",
+          "year": 1977,
+          "what": "Bernie Worrell plays the bouncing bass line on at least three Minimoogs joined together.",
+          "ref": 17
+        },
+        {
+          "work": "My Brother the Wind",
+          "by": "Sun Ra",
+          "year": 1970,
+          "what": "Wild jazz solos, perhaps the first ones ever recorded on a Minimoog.",
+          "ref": 16
+        }
+      ],
+      "links": {
+        "earlier": [
+          "moog-modular"
+        ],
+        "relatives": [
+          "arp-2600",
+          "prophet-5",
+          "tb-303"
+        ]
+      },
+      "scene": [
+        "rock",
+        "jazz",
+        "electronic",
+        "studio"
+      ],
+      "look": "A box of honey brown wood, 727 mm wide and 435 mm deep. The front half holds 44 full size piano keys, from F to C. The back half is a black metal panel on a hinge that stands up at a steep angle like the lid of a desk. White letters divide the panel into five blocks. It has about 25 round black knobs with silver tops, and small rocker switches in orange and blue. At the left of the keys two clear plastic wheels stand upright in slots: one bends the pitch, one adds vibrato.",
+      "refs": [
+        0,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "arp-2600",
+      "name": "ARP 2600",
+      "also": {
+        "other": [
+          "Blue Marvin",
+          "Gray Meanie"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1971,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A synthesizer in a suitcase, made to teach. Lines and words on the panel show how the sound flows. It works without cords, but cords can change most paths.",
+      "how": "Three oscillators and a noise source feed a filter and an amplifier, and hidden wires already join them. A slider sets how much of each signal passes. A cord in a socket breaks the hidden wire and makes a new path. It also has an input for a microphone, so a voice can control the sound.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Main unit, width",
+          "value": 787,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Main unit, height",
+          "value": 457,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Main unit, depth",
+          "value": 216,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Keyboard, width",
+          "value": 787,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Keyboard, depth",
+          "value": 400,
+          "unit": "mm",
+          "ref": 18
+        },
+        {
+          "name": "Keyboard, height",
+          "value": 76,
+          "unit": "mm",
+          "ref": 18
+        }
+      ],
+      "materials": [
+        "aluminum",
+        "wood",
+        "vinyl",
+        "plastic sliders",
+        "steel springs"
+      ],
+      "quirks": [
+        {
+          "text": "It is the voice of R2-D2. The sound designer Ben Burtt mixed his own voice with an ARP 2600 for the robot in Star Wars.",
+          "ref": 19
+        },
+        {
+          "text": "Stevie Wonder had one with labels in Braille.",
+          "ref": 19
+        },
+        {
+          "text": "The first blue model has the nickname Blue Marvin, after Marvin Cohen, who looked after the company's money. Most of the first 25 or so were built in a garage.",
+          "ref": 20
+        },
+        {
+          "text": "The owner's manual has a sense of humor. It congratulates the people who own one and offers its sympathy to those who do not.",
+          "ref": 18
+        }
+      ],
+      "hear": [
+        {
+          "work": "Frankenstein",
+          "by": "The Edgar Winter Group",
+          "year": 1972,
+          "what": "A rock piece without words. On stage Winter wore the ARP keyboard on a strap around his neck.",
+          "ref": 21
+        },
+        {
+          "work": "Thriller",
+          "by": "Michael Jackson",
+          "year": 1983,
+          "what": "An ARP 2600 makes several of the sounds in this single.",
+          "ref": 19
+        }
+      ],
+      "links": {
+        "earlier": [
+          "moog-modular"
+        ],
+        "relatives": [
+          "minimoog",
+          "vcs3",
+          "buchla-box"
+        ]
+      },
+      "scene": [
+        "studio",
+        "rock",
+        "electronic",
+        "jazz"
+      ],
+      "look": "Two flat black suitcases with metal corners and latches. The main one stands upright, 787 mm wide, 457 mm high and 216 mm deep, with a handle on top. Its front is one dark blue or gray panel full of white lines and small words, with about 60 short vertical sliders in groups and one long row of small sockets below them. A round grid at the lower left and right hides a speaker. The second case lies flat in front of it: 49 piano keys, with a few knobs and switches to the left. A thick gray cable joins the two.",
+      "refs": [
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "id": "vcs3",
+      "name": "EMS VCS 3",
+      "also": {
+        "other": [
+          "The Putney",
+          "Voltage Controlled Studio 3"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1969,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A small British synthesizer in a wooden case. It joins its parts with pins in a board and not with cords. It is weak at tunes and very strong at strange sounds.",
+      "how": "Three oscillators, a noise source, a filter and a spring reverb sit in one box. A board with 16 rows and 16 columns joins them: each row is a source and each column a place to send it. A pin in a hole makes the link. A joystick moves two settings at once.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Height",
+          "value": 444,
+          "unit": "mm",
+          "ref": 22
+        },
+        {
+          "name": "Width",
+          "value": 438,
+          "unit": "mm",
+          "ref": 22
+        },
+        {
+          "name": "Depth",
+          "value": 419,
+          "unit": "mm",
+          "ref": 22
+        }
+      ],
+      "materials": [
+        "wood",
+        "aluminum panel",
+        "metal pins",
+        "steel springs"
+      ],
+      "quirks": [
+        {
+          "text": "Parts came from junk shops. The joystick is from a kit for a remote control airplane.",
+          "ref": 23
+        },
+        {
+          "text": "Peter Zinovieff offered his studio to the British nation in a letter to The Times. Few cared, so he sold small synthesizers to pay for it.",
+          "ref": 23
+        },
+        {
+          "text": "An advertisement of the company claimed that every nun needs a Synthi.",
+          "ref": 24
+        },
+        {
+          "text": "The colors of the pins mean something. Red pins are exact to 1 percent, white pins to 5 percent, and green pins make the signal weaker.",
+          "ref": 23
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Dark Side of the Moon",
+          "by": "Pink Floyd",
+          "year": 1973,
+          "what": "Listen to Any Colour You Like and Brain Damage. The VCS 3 plays in both.",
+          "ref": 25
+        }
+      ],
+      "links": {
+        "earlier": [
+          "moog-modular"
+        ],
+        "relatives": [
+          "buchla-box",
+          "arp-2600",
+          "vocoder",
+          "minimoog"
+        ]
+      },
+      "scene": [
+        "studio",
+        "rock",
+        "electronic"
+      ],
+      "look": "An L of brown wood, about 440 mm wide, 440 mm high and 420 mm deep. Two solid wooden side walls hold two light gray metal panels. The upper panel stands almost upright. It has four rows of round knobs, set in blocks with thin black lines, and a small meter at the lower right. The lower panel slopes to the player. At its left is a square board with 16 by 16 small holes and a dozen colored pins. At its right is a short joystick on a round black base, with a few knobs near it. There are no keys: a separate flat keyboard can stand in front.",
+      "refs": [
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "vocoder",
+      "name": "Vocoder",
+      "also": {
+        "de": "Vocoder",
+        "other": [
+          "voice coder"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1937,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "An electronic box that makes an instrument talk. It takes the shape of a voice and puts it on another sound, so a synthesizer seems to sing words like a robot.",
+      "how": "A set of filters splits the voice into about 8 to 20 bands, from low to high. The box measures how loud each band is, moment by moment. A second set of filters splits the sound of a synthesizer in the same way. The loudness of each voice band then opens or closes the same band of the synthesizer. Many vocoders also add hiss for letters such as s and f.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (Sennheiser VSM201)",
+          "value": 475,
+          "unit": "mm",
+          "ref": 26
+        },
+        {
+          "name": "Height",
+          "value": 270,
+          "unit": "mm",
+          "ref": 26
+        },
+        {
+          "name": "Depth",
+          "value": 235,
+          "unit": "mm",
+          "ref": 26
+        },
+        {
+          "name": "Weight",
+          "value": 12.5,
+          "unit": "kg",
+          "ref": 26
+        }
+      ],
+      "materials": [
+        "steel",
+        "aluminum panel",
+        "plastic knobs",
+        "electronic filters"
+      ],
+      "quirks": [
+        {
+          "text": "It was made for telephones and not for music. Homer Dudley of Bell Labs wanted to squeeze speech into a thin line.",
+          "ref": 27
+        },
+        {
+          "text": "It helped to keep secrets in World War II. The SIGSALY machine hid the calls of the Allied leaders. It weighed more than 50 tons and filled 40 racks, and a vocoder was only one part of it.",
+          "ref": 135
+        },
+        {
+          "text": "At the New York World's Fair of 1939 a trained woman played the talking half of it with keys and a pedal. An announcer talked to the public, and the machine spoke its answers to him.",
+          "ref": 28
+        },
+        {
+          "text": "Neil Young, a folk and rock singer, sang through a Sennheiser vocoder on six of the nine songs of his 1982 album Trans.",
+          "ref": 27
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Man-Machine",
+          "by": "Kraftwerk",
+          "year": 1978,
+          "what": "An album about people and machines, with voices that pass through a vocoder.",
+          "ref": 29
+        },
+        {
+          "work": "Around the World",
+          "by": "Daft Punk",
+          "year": 1997,
+          "what": "Three words, again and again, in a robot voice. Some call it a vocoder, but Daft Punk spoke of a talk box.",
+          "ref": 167
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "talk-box",
+          "auto-tune",
+          "moog-modular"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic",
+        "rock"
+      ],
+      "look": "Modeled on the Sennheiser VSM201 of the 1970s. A black box like a small guitar amplifier, 475 mm wide, 270 mm high and 235 mm deep, with metal corners and four rubber feet. The front is one dark gray panel. Five rows of ten small black knobs with white marks fill the middle. Under them runs a row of red lights and two rows of round sockets. At the left stand three thin green level bars and a round microphone socket. A microphone on a cable and a synthesizer belong next to it.",
+      "refs": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        135,
+        167
+      ]
+    },
+    {
+      "id": "prophet-5",
+      "name": "Prophet-5",
+      "also": {
+        "other": [
+          "Sequential Circuits Prophet-5"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1978,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The first synthesizer that plays several notes at once and remembers every sound. One press of a button brings back a sound that took an hour to find.",
+      "how": "It holds five small synthesizers, one for each note of a chord. Each has two oscillators, a filter and an amplifier. A computer chip reads the knobs many times per second and stores their positions as numbers. When the player picks a program, the chip sends the same numbers back to all five voices.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (2020 model)",
+          "value": 949,
+          "unit": "mm",
+          "ref": 32
+        },
+        {
+          "name": "Depth",
+          "value": 415,
+          "unit": "mm",
+          "ref": 32
+        },
+        {
+          "name": "Height",
+          "value": 151,
+          "unit": "mm",
+          "ref": 32
+        },
+        {
+          "name": "Weight",
+          "value": 14.5,
+          "unit": "kg",
+          "ref": 32
+        }
+      ],
+      "materials": [
+        "walnut",
+        "steel",
+        "plastic keys",
+        "analog chips",
+        "microprocessor"
+      ],
+      "quirks": [
+        {
+          "text": "It was meant to be the Prophet-10. With ten voices it got too hot and went out of tune, so the makers took out half of the electronics.",
+          "ref": 33
+        },
+        {
+          "text": "Dave Smith had the idea but waited, because he was sure that Moog or ARP would build it first. Nobody did, so he quit his job.",
+          "ref": 33
+        },
+        {
+          "text": "The first 182 were built by hand in a hurry to bring in money. They have cases of koa wood. The next model changed to walnut.",
+          "ref": 33
+        }
+      ],
+      "hear": [
+        {
+          "work": "In the Air Tonight",
+          "by": "Phil Collins",
+          "year": 1981,
+          "what": "The dark, soft chords before the famous drum fill.",
+          "ref": 33
+        },
+        {
+          "work": "Everything in Its Right Place",
+          "by": "Radiohead",
+          "year": 2000,
+          "what": "The whole song hangs on a line of warm Prophet chords.",
+          "ref": 33
+        }
+      ],
+      "links": {
+        "earlier": [
+          "minimoog"
+        ],
+        "relatives": [
+          "jupiter-8",
+          "dx7",
+          "linndrum"
+        ]
+      },
+      "scene": [
+        "studio",
+        "rock",
+        "electronic"
+      ],
+      "look": "A long, flat keyboard, about 950 mm wide, 415 mm deep and 115 to 150 mm high, with a frame of brown walnut. It has 61 full size keys, five octaves from C to C. Behind the keys runs a strip of wood with the name, and behind that a black panel that slopes up a little. White outlines group about 25 black knobs with silver tops, with small square buttons between them. A tiny red number display shows the program. To the left of the keys are two black wheels, for pitch and vibrato.",
+      "refs": [
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "id": "jupiter-8",
+      "name": "Jupiter-8",
+      "also": {
+        "other": [
+          "Roland Jupiter-8",
+          "JP-8"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1981,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The big Roland synthesizer of the early 1980s, with eight voices and rainbow buttons. Its wide, clean chords are all over the pop music of that time.",
+      "how": "Each of the eight voices has two oscillators, two filters and two envelopes, so 16 oscillators can sound at once. The left half of the keys can play one sound and the right half another. A circuit called an arpeggiator takes a held chord and plays its notes one after the other, in time with a clock.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width",
+          "value": 1036,
+          "unit": "mm",
+          "ref": 35
+        },
+        {
+          "name": "Depth",
+          "value": 485,
+          "unit": "mm",
+          "ref": 35
+        },
+        {
+          "name": "Height",
+          "value": 120,
+          "unit": "mm",
+          "ref": 35
+        },
+        {
+          "name": "Weight",
+          "value": 22,
+          "unit": "kg",
+          "ref": 35
+        }
+      ],
+      "materials": [
+        "painted metal",
+        "plastic keys and buttons",
+        "analog circuits"
+      ],
+      "quirks": [
+        {
+          "text": "All 16 oscillators can pile up on a single key. Press more keys, and the pile is shared out among them. No other synthesizer of its time that plays chords did this.",
+          "ref": 36
+        },
+        {
+          "text": "It has a button to tune itself. On some early ones the result was not exact, so Roland changed one chip from 12 to 14 bits.",
+          "ref": 36
+        },
+        {
+          "text": "Only about 3,300 were made, and good ones now sell for more than most new synthesizers. Alicia Keys plays one in the video of No One, 26 years after it came out.",
+          "ref": 36
+        }
+      ],
+      "hear": [
+        {
+          "work": "Axel F",
+          "by": "Harold Faltermeyer",
+          "year": 1984,
+          "what": "The bright, buzzing lead tune of the film Beverly Hills Cop is a Jupiter-8.",
+          "ref": 137
+        },
+        {
+          "work": "No One",
+          "by": "Alicia Keys",
+          "year": 2007,
+          "what": "A piano ballad. She plays a Jupiter-8 on screen in the video.",
+          "ref": 36
+        }
+      ],
+      "links": {
+        "earlier": [
+          "minimoog",
+          "prophet-5"
+        ],
+        "relatives": [
+          "tr-808",
+          "dx7"
+        ]
+      },
+      "scene": [
+        "studio",
+        "rock",
+        "electronic"
+      ],
+      "look": "A wide, heavy, flat keyboard of dark metal, 1036 mm wide, 485 mm deep and 120 mm high, with silver end caps. It has 61 full size keys. The long black panel behind the keys has orange title bars with black words, and below them a line of small sliders and round knobs. Under these runs one long row of flat square buttons in rainbow order: orange, yellow, white, green, light blue, blue. A small dark window near the middle shows numbers. The name JUPITER-8 stands in large silver letters at the upper right. A low block with a white pitch lever sits at the left of the keys.",
+      "refs": [
+        35,
+        36,
+        37,
+        137
+      ]
+    },
+    {
+      "id": "fairlight-cmi",
+      "name": "Fairlight CMI",
+      "also": {
+        "other": [
+          "Computer Musical Instrument"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1979,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "An Australian computer with a piano keyboard, a screen and a light pen. It could record any sound and play it as notes, and its makers gave this trick the name sampling.",
+      "how": "A microphone picks up a sound. The computer measures it thousands of times a second and keeps the list of numbers in memory. A key makes the computer read the list aloud: slowly for a low note, fast for a high one. The player can also draw a wave on the screen with a light pen and hear it. In the first models memory was so small that a sound usually lasted one second or less.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Music keyboard, width (Series III of 1985)",
+          "value": 1230,
+          "unit": "mm",
+          "ref": 38
+        },
+        {
+          "name": "Music keyboard, depth",
+          "value": 440,
+          "unit": "mm",
+          "ref": 38
+        },
+        {
+          "name": "Music keyboard, height",
+          "value": 100,
+          "unit": "mm",
+          "ref": 38
+        },
+        {
+          "name": "Computer box, width (Series III of 1985)",
+          "value": 750,
+          "unit": "mm",
+          "ref": 39
+        },
+        {
+          "name": "Computer box, height",
+          "value": 345,
+          "unit": "mm",
+          "ref": 39
+        },
+        {
+          "name": "Computer box, depth",
+          "value": 480,
+          "unit": "mm",
+          "ref": 39
+        },
+        {
+          "name": "Computer box, weight",
+          "value": 45,
+          "unit": "kg",
+          "ref": 39
+        }
+      ],
+      "materials": [
+        "wood",
+        "metal",
+        "plastic",
+        "glass screen",
+        "floppy disks"
+      ],
+      "quirks": [
+        {
+          "text": "It is named after a ferry. A hydrofoil called Fairlight passed the house of the grandmother of one of the makers in Sydney.",
+          "ref": 41
+        },
+        {
+          "text": "The makers felt that sampling was cheating. They had failed to build good sounds with math, and they were not proud of the shortcut.",
+          "ref": 41
+        },
+        {
+          "text": "In 1985 Phil Collins printed a note on his album No Jacket Required: there is no Fairlight on this record. He wanted to make clear that the horns and strings were not made with one.",
+          "ref": 42
+        },
+        {
+          "text": "The third model lost the famous light pen. Users had sore arms from holding it against the screen.",
+          "ref": 42
+        }
+      ],
+      "hear": [
+        {
+          "work": "Never for Ever",
+          "by": "Kate Bush",
+          "year": 1980,
+          "what": "One of the first albums with a Fairlight on it.",
+          "ref": 42
+        },
+        {
+          "work": "Running Up That Hill",
+          "by": "Kate Bush",
+          "year": 1985,
+          "what": "The sad main tune is a recorded cello, played on the keys of the Fairlight.",
+          "ref": 43
+        }
+      ],
+      "links": {
+        "earlier": [
+          "mellotron"
+        ],
+        "relatives": [
+          "synclavier",
+          "sp-1200",
+          "audio-workstation"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic",
+        "rock"
+      ],
+      "look": "Four parts on and next to a table. First a long, low music keyboard in a plain rectangular case of light natural wood, 1230 mm wide, with six octaves of keys and a small number pad at the right end. On it or behind it stands a black box monitor, about 380 mm wide, with green lines on a black screen and a light pen on a coiled cable. In front lies a black typewriter keyboard with white keys. The fourth part is a large metal computer box, 750 mm wide and 345 mm high, with two slots for big 8 inch floppy disks. It stands on the floor.",
+      "refs": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "synclavier",
+      "name": "Synclavier",
+      "also": {
+        "other": [
+          "Synclavier II"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1977,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "An American computer that became a synthesizer, a sampler and in the end a whole recording studio. It cost as much as a house, so mostly rich studios and stars owned one.",
+      "how": "A computer adds many pure tones together, one for each part of a sound, and changes the loudness of each part over time. It can also shake one tone very fast with another one, which makes bright new tones. Later models record real sounds to a hard disk as numbers and play them from the keys. A press on the lit buttons picks a value, and the big knob changes it.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width of the Regen, the small desk model of 2022",
+          "value": 310,
+          "unit": "mm",
+          "ref": 44
+        },
+        {
+          "name": "Depth of the Regen",
+          "value": 260,
+          "unit": "mm",
+          "ref": 44
+        },
+        {
+          "name": "Height of the Regen",
+          "value": 42,
+          "unit": "mm",
+          "ref": 44
+        }
+      ],
+      "materials": [
+        "wood",
+        "metal",
+        "plastic keys",
+        "circuit boards",
+        "computer disks"
+      ],
+      "quirks": [
+        {
+          "text": "The first one had no keys and no control panel. The musician worked at a computer terminal with a screen and a typing keyboard.",
+          "ref": 44
+        },
+        {
+          "text": "A small version cost 57,000 dollars and a large one 148,000 dollars. Years later one reviewer got an abandoned older one for next to nothing, and it filled his car.",
+          "ref": 44
+        },
+        {
+          "text": "Beat It by Michael Jackson opens with seven strange notes. They are taken note for note from a demo record that was made to sell the Synclavier.",
+          "ref": 45
+        },
+        {
+          "text": "The big silver knob has fans of its own. In 2019 the company sold a copy of the knob alone for 399 dollars. Some people came to its booth at a trade show just to see it.",
+          "ref": 138
+        }
+      ],
+      "hear": [
+        {
+          "work": "Beat It",
+          "by": "Michael Jackson",
+          "year": 1982,
+          "what": "The seven slow notes at the very start.",
+          "ref": 45
+        },
+        {
+          "work": "Jazz from Hell",
+          "by": "Frank Zappa",
+          "year": 1986,
+          "what": "All pieces but one are played by the Synclavier. The one exception is a guitar solo.",
+          "ref": 47
+        }
+      ],
+      "links": {
+        "earlier": [
+          "moog-modular"
+        ],
+        "relatives": [
+          "fairlight-cmi",
+          "dx7",
+          "audio-workstation"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic",
+        "rock"
+      ],
+      "look": "Modeled on the Synclavier II of 1980. A long, flat keyboard in a case of red brown wood, with 61 piano keys, five octaves from C to C. Behind the keys lies a black panel. At its far left is one large silver knob, about as wide as three white keys. Next to it glows a red number display. The rest of the panel holds four blocks of small square buttons in neat rows, and each button has a red light inside. The name Synclavier II stands in thin white letters. A thick cable goes to a tall metal cabinet with the computer, two slots for floppy disks and a green screen on top.",
+      "refs": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        138
+      ]
+    },
+    {
+      "id": "linndrum",
+      "name": "LinnDrum",
+      "also": {
+        "other": [
+          "Linn"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1982,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A drum machine that plays recordings of real drums. It is the cheaper younger brother of the Linn LM-1 of 1980, the first drum machine with such recordings.",
+      "how": "Each drum was recorded once and stored as numbers in a memory chip. When a button is pressed or the pattern reaches a note, the machine turns the numbers back into sound. It plays them faster for a higher drum and slower for a deeper one. The player taps a rhythm on the buttons, and the machine can move every hit to the nearest exact step.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width",
+          "value": 559,
+          "unit": "mm",
+          "ref": 50
+        },
+        {
+          "name": "Depth",
+          "value": 295,
+          "unit": "mm",
+          "ref": 50
+        },
+        {
+          "name": "Height",
+          "value": 105,
+          "unit": "mm",
+          "ref": 50
+        },
+        {
+          "name": "Weight",
+          "value": 10,
+          "unit": "kg",
+          "ref": 50
+        }
+      ],
+      "materials": [
+        "painted steel",
+        "wood",
+        "plastic buttons",
+        "memory chips"
+      ],
+      "quirks": [
+        {
+          "text": "The hand claps of the first Linn machine are a rock band: Tom Petty and the Heartbreakers.",
+          "ref": 51
+        },
+        {
+          "text": "Its most copied trick was a surprise. Roger Linn found that his program had stored his playing in perfect sixteenth notes, so it had fixed his timing.",
+          "ref": 51
+        },
+        {
+          "text": "The first Linn machine has no cymbals. A cymbal rings for a long time, and memory for long sounds cost too much. The LinnDrum has two.",
+          "ref": 52
+        },
+        {
+          "text": "To change the sound of a drum, the owner opened the lid, pulled out a chip and put in another one.",
+          "ref": 52
+        }
+      ],
+      "hear": [
+        {
+          "work": "Running Up That Hill",
+          "by": "Kate Bush",
+          "year": 1985,
+          "what": "The rolling drum pattern is a LinnDrum. A real drummer added hits on top.",
+          "ref": 43
+        },
+        {
+          "work": "When Doves Cry",
+          "by": "Prince",
+          "year": 1984,
+          "what": "A hit without a bass line. The hard, dry drums come from the older brother, the LM-1.",
+          "ref": 53
+        }
+      ],
+      "links": {
+        "earlier": [
+          "drum-kit"
+        ],
+        "relatives": [
+          "tr-808",
+          "mpc60",
+          "sp-1200",
+          "simmons-drums"
+        ]
+      },
+      "scene": [
+        "studio",
+        "rock",
+        "electronic"
+      ],
+      "look": "A flat box, 559 mm wide, 295 mm deep and 105 mm high, that slopes up to the back. The case is black metal with a side wall of light brown oak at each end. All words and lines on the top are thin and orange, and the name LinnDrum stands large at the upper left. The left half has groups of square black push buttons with small red lights. Two rows of eight in front are the drums. The right half is a small mixer: a row of round black knobs, a row of short sliders below it, and a row of long sliders at the front.",
+      "refs": [
+        43,
+        50,
+        51,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "id": "tr-808",
+      "name": "Roland TR-808",
+      "also": {
+        "other": [
+          "808",
+          "Rhythm Composer"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1980,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A Japanese drum machine that makes every drum with electric circuits and not with recordings. Its deep, long bass drum became the floor of hip hop and of dance music.",
+      "how": "The bass drum is a circuit that rings like a struck bell and dies away slowly. The snare adds hiss to short tones, and the claps are short bursts of hiss alone. Hi-hats and cymbal mix several buzzing tones and keep only the high part. A row of 16 buttons shows the 16 steps of a bar. A lit button means that the drum plays on that step.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width",
+          "value": 508,
+          "unit": "mm",
+          "ref": 55
+        },
+        {
+          "name": "Depth",
+          "value": 305,
+          "unit": "mm",
+          "ref": 55
+        },
+        {
+          "name": "Height",
+          "value": 110,
+          "unit": "mm",
+          "ref": 55
+        },
+        {
+          "name": "Weight",
+          "value": 5,
+          "unit": "kg",
+          "ref": 55
+        }
+      ],
+      "materials": [
+        "painted metal",
+        "plastic buttons and knobs",
+        "transistors"
+      ],
+      "quirks": [
+        {
+          "text": "It failed in the shops. Musicians wanted real drum sounds, and these were called toy-like. Roland stopped it in 1983. In the end no other drum machine was on so many hits.",
+          "ref": 57
+        },
+        {
+          "text": "New it cost 1,195 dollars. Three years later used ones often sold for less than 100 dollars. So young people without much money could buy one and make beats.",
+          "ref": 57
+        },
+        {
+          "text": "Its hiss comes from bad parts. The head of Roland bought faulty transistors on purpose. When better ones took their place in the factories, the 808 could not be made any more.",
+          "ref": 57
+        },
+        {
+          "text": "Kanye West used an 808 on every song of one album. He even put the machine in the title: 808s & Heartbreak, from 2008.",
+          "ref": 57
+        }
+      ],
+      "hear": [
+        {
+          "work": "Planet Rock",
+          "by": "Afrika Bambaataa and the Soul Sonic Force",
+          "year": 1982,
+          "what": "Hip hop with the beat of a machine and a melody by Kraftwerk.",
+          "ref": 58
+        },
+        {
+          "work": "Sexual Healing",
+          "by": "Marvin Gaye",
+          "year": 1982,
+          "what": "The soft tick, the claps and the deep thump are all from the 808.",
+          "ref": 59
+        }
+      ],
+      "links": {
+        "earlier": [
+          "drum-kit"
+        ],
+        "relatives": [
+          "tr-909",
+          "tb-303",
+          "linndrum",
+          "maracas",
+          "cowbell"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic"
+      ],
+      "look": "A flat box, 508 mm wide, 305 mm deep and 110 mm high, in dark gray metal with a raised black foot along each side. The words Roland and Rhythm Composer TR-808 are orange. Most of the top holds a block of narrow columns, one for each drum. Each has two to four small round knobs and a white strip with the name. A large black tempo knob sits at the left. The front edge has the famous row of 16 flat keys in four colors from left to right: four red, four orange, four yellow, four white. Each key has a tiny red light above it.",
+      "refs": [
+        55,
+        56,
+        57,
+        58,
+        59
+      ]
+    },
+    {
+      "id": "tr-909",
+      "name": "Roland TR-909",
+      "also": {
+        "other": [
+          "909",
+          "Rhythm Composer"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1983,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The drum machine that followed the TR-808. It mixes electric drums with recorded cymbals, and its hard, dry bass drum is the heartbeat of house and techno.",
+      "how": "The bass drum is a tone that starts high and falls very fast, so it hits like a punch. Snare, toms and claps are also made by circuits. Hi-hats and cymbals are recordings of real ones, stored in chips. A button called shuffle delays every second step a little, and this makes the beat swing.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width",
+          "value": 486,
+          "unit": "mm",
+          "ref": 60
+        },
+        {
+          "name": "Depth",
+          "value": 300,
+          "unit": "mm",
+          "ref": 60
+        },
+        {
+          "name": "Height",
+          "value": 105,
+          "unit": "mm",
+          "ref": 60
+        },
+        {
+          "name": "Weight",
+          "value": 4.5,
+          "unit": "kg",
+          "ref": 60
+        }
+      ],
+      "materials": [
+        "plastic",
+        "metal",
+        "memory chips",
+        "transistors"
+      ],
+      "quirks": [
+        {
+          "text": "The cymbals were recorded in the office. The programmer brought his own drum kit and waited until the other workers had gone home.",
+          "ref": 61
+        },
+        {
+          "text": "It sold badly and was made for only one year. Buyers liked the real drum sounds of the LinnDrum better.",
+          "ref": 61
+        },
+        {
+          "text": "It has its own holiday. Fans call September 9 the 909 day, because the date is 9/09.",
+          "ref": 61
+        },
+        {
+          "text": "The TR-909 has no cowbell, claves or maracas. The older TR-808 has all three.",
+          "ref": 61
+        }
+      ],
+      "hear": [
+        {
+          "work": "Killer",
+          "by": "Adamski",
+          "year": 1990,
+          "what": "A dance hit with the beat of the TR-909.",
+          "ref": 61
+        }
+      ],
+      "links": {
+        "earlier": [
+          "tr-808"
+        ],
+        "relatives": [
+          "tb-303",
+          "linndrum",
+          "cymbals",
+          "hi-hat"
+        ]
+      },
+      "scene": [
+        "electronic",
+        "studio"
+      ],
+      "look": "A flat plastic box, 486 mm wide, 300 mm deep and 105 mm high, that rises to the back. It is off white with an olive gray strip along each side. The Roland name is orange, and TR-909 stands in dark blue letters. The upper half has columns of small dark gray knobs, one column for each drum, under short orange title bars. A small display with red numbers sits at the left, near a larger tempo knob. Along the front edge runs one row of 16 square keys in light gray with small red lights. Two bigger cream keys at the left start and stop the beat.",
+      "refs": [
+        60,
+        61
+      ]
+    },
+    {
+      "id": "tb-303",
+      "name": "Roland TB-303",
+      "also": {
+        "other": [
+          "303",
+          "Bass Line"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1981,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A small silver box that was meant to replace a bass guitar player. It failed at that. In the hands of young DJs its rubbery, chirping sound started acid house.",
+      "how": "One oscillator makes a buzzing wave. A filter cuts off the high part and adds a sharp whistle at the edge of the cut. When a hand turns the filter knob, the sound opens from a dull thump to a wet scream. The notes come from a short pattern that repeats. Some notes slide into the next one, and some are louder.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width",
+          "value": 300,
+          "unit": "mm",
+          "ref": 62
+        },
+        {
+          "name": "Depth",
+          "value": 146,
+          "unit": "mm",
+          "ref": 62
+        },
+        {
+          "name": "Height",
+          "value": 55,
+          "unit": "mm",
+          "ref": 62
+        },
+        {
+          "name": "Weight",
+          "value": 1,
+          "unit": "kg",
+          "ref": 62
+        }
+      ],
+      "materials": [
+        "silver plastic",
+        "metal",
+        "transistors"
+      ],
+      "quirks": [
+        {
+          "text": "Acid house began with people who did not know how to use it. DJ Pierre said that the famous sound was an accident, made of plain ignorance of the machine.",
+          "ref": 63
+        },
+        {
+          "text": "In the United States it came without a manual in English, so it was hard to learn how to program it.",
+          "ref": 64
+        },
+        {
+          "text": "When a DJ first played Acid Tracks in a Chicago club, everybody left the floor. He played it four times that night. By the last time the crowd was wild, and one man lay on his back and kicked his legs in the air.",
+          "ref": 63
+        },
+        {
+          "text": "Years before acid house, the Indian musician Charanjit Singh used one for ten old ragas with a disco beat, in 1982. Almost nobody noticed for decades.",
+          "ref": 64
+        }
+      ],
+      "hear": [
+        {
+          "work": "Acid Tracks",
+          "by": "Phuture",
+          "year": 1987,
+          "what": "One short pattern comes again and again while the knobs turn.",
+          "ref": 63
+        },
+        {
+          "work": "Synthesizing: Ten Ragas to a Disco Beat",
+          "by": "Charanjit Singh",
+          "year": 1982,
+          "what": "Indian melodies that glide on a TB-303 over a TR-808 beat.",
+          "ref": 64
+        },
+        {
+          "work": "Everybody Needs a 303",
+          "by": "Fatboy Slim",
+          "year": 1996,
+          "what": "His first single, named after the machine.",
+          "ref": 64
+        }
+      ],
+      "links": {
+        "earlier": [
+          "minimoog",
+          "electric-bass"
+        ],
+        "relatives": [
+          "tr-808",
+          "tr-909"
+        ]
+      },
+      "scene": [
+        "electronic",
+        "studio"
+      ],
+      "look": "A small, flat box of silver plastic, 300 mm wide, 146 mm deep and 55 mm high, as light as a book. Across the top runs a row of six small silver knobs with fine ribs. Below at the left are a larger knob for the tempo and two for the pattern and the mode, and at the right one big knob for the volume. The front third has a black strip with thirteen small buttons laid out like one octave of piano keys, light gray for the white keys and dark for the black ones. Tiny red lights sit above the buttons. The words Bass Line and Computer Controlled are printed in black.",
+      "refs": [
+        62,
+        63,
+        64,
+        65
+      ]
+    },
+    {
+      "id": "dx7",
+      "name": "Yamaha DX7",
+      "also": {
+        "other": [
+          "DX7"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1983,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The first digital synthesizer that sold in large numbers. Its glassy bells and electric pianos are the sound of the pop music of the 1980s.",
+      "how": "It has no filter and no buzzing waves. It uses pure tones, called operators, and lets one shake the pitch of another hundreds of times per second. The ear does not hear a shaking tone any more: it hears new, bright tones on top. Six operators play for each note, joined in one of 32 ways. A harder touch shakes more, and the sound gets brighter.",
+      "range": {
+        "low": "C2",
+        "high": "C7",
+        "note": "The 61 keys. The manual calls them C1 to C6, because Yamaha gives middle C the number 3.",
+        "ref": 66
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width",
+          "value": 1018,
+          "unit": "mm",
+          "ref": 67
+        },
+        {
+          "name": "Depth",
+          "value": 329,
+          "unit": "mm",
+          "ref": 67
+        },
+        {
+          "name": "Height",
+          "value": 102,
+          "unit": "mm",
+          "ref": 67
+        },
+        {
+          "name": "Weight",
+          "value": 14.2,
+          "unit": "kg",
+          "ref": 67
+        }
+      ],
+      "materials": [
+        "painted metal",
+        "plastic keys",
+        "flat membrane switches",
+        "digital chips"
+      ],
+      "quirks": [
+        {
+          "text": "The math behind it was found by ear. John Chowning at Stanford made a vibrato faster and faster until it was no longer a wobble but a new tone.",
+          "ref": 68
+        },
+        {
+          "text": "It is brown because Yamaha also sold a brown home computer, and the two were meant to match.",
+          "ref": 69
+        },
+        {
+          "text": "Two players flew to Japan to make its 128 sounds and had less than four days. In 1986 one of them, the electric piano, was on 40 percent of the number one hits in the United States.",
+          "ref": 70
+        },
+        {
+          "text": "American organ makers, Hammond and Wurlitzer among them, turned the idea down. An engineer from Yamaha in Japan came to Stanford and understood it in ten minutes.",
+          "ref": 70
+        }
+      ],
+      "hear": [
+        {
+          "work": "Danger Zone",
+          "by": "Kenny Loggins",
+          "year": 1986,
+          "what": "The hard, fast bass line comes from a DX7.",
+          "ref": 71
+        },
+        {
+          "work": "Take My Breath Away",
+          "by": "Berlin",
+          "year": 1986,
+          "what": "The slow main riff is a bass sound that came with every DX7.",
+          "ref": 70
+        }
+      ],
+      "links": {
+        "earlier": [
+          "rhodes-piano",
+          "synclavier"
+        ],
+        "relatives": [
+          "prophet-5",
+          "korg-m1",
+          "jupiter-8"
+        ]
+      },
+      "scene": [
+        "studio",
+        "rock",
+        "electronic",
+        "jazz"
+      ],
+      "look": "A slim, flat keyboard, 1018 mm wide, 329 mm deep and 102 mm high, in very dark brown. It has 61 full size keys, five octaves from C to C. The panel behind the keys is flat and almost without knobs. It has two long rows of flat rectangles in bright blue green, each with a thin line of white text. A small screen with two lines of text sits near the middle. At the left are two short sliders and a few flat buttons in pink and blue green. Two wheels stand in a block to the left of the keys. YAMAHA DX7 is printed at the upper left, and a slot for memory cartridges is at the right.",
+      "refs": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        139
+      ]
+    },
+    {
+      "id": "simmons-drums",
+      "name": "Simmons drums",
+      "also": {
+        "other": [
+          "SDS-V",
+          "SDS5"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1980,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "An electronic drum kit with flat pads that have six sides. It took the place of a real drum kit on stage, and its falling boom is one of the best known sounds of the 1980s.",
+      "how": "Under the hard plate of each pad sits a small pickup. A hit makes a short electric kick, and a harder hit makes a bigger one. The kick starts a module in a box: a tone that drops in pitch, a burst of hiss and a click. The player sets the mix of the three with knobs. Without the box and a loudspeaker the pads only click.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Small pad, corner to corner",
+          "value": 362,
+          "unit": "mm",
+          "ref": 73
+        },
+        {
+          "name": "Small pad, thickness",
+          "value": 57,
+          "unit": "mm",
+          "ref": 73
+        },
+        {
+          "name": "Bass drum pad, corner to corner",
+          "value": 559,
+          "unit": "mm",
+          "ref": 73
+        },
+        {
+          "name": "Sound box, width",
+          "value": 445,
+          "unit": "mm",
+          "ref": 73
+        },
+        {
+          "name": "Sound box, depth",
+          "value": 298,
+          "unit": "mm",
+          "ref": 73
+        },
+        {
+          "name": "Sound box, height",
+          "value": 140,
+          "unit": "mm",
+          "ref": 73
+        }
+      ],
+      "materials": [
+        "polycarbonate plates",
+        "chipboard",
+        "steel stands",
+        "analog circuits"
+      ],
+      "quirks": [
+        {
+          "text": "The first kit was sold to a man on the Isle of Wight. He brought it back a week later and wanted his money.",
+          "ref": 74
+        },
+        {
+          "text": "The pads are made of the same plastic as the shields of riot police. Players said that it was too hard for their hands, and the pain had a name: Simmons wrist.",
+          "ref": 74
+        },
+        {
+          "text": "The pads could have been hearts or bat wings. All three shapes were planned, but the one with six sides was the easiest to build and was ready first.",
+          "ref": 74
+        },
+        {
+          "text": "A London sculptor made twelve kits in the shape of skulls. The company later lost track of nine of them.",
+          "ref": 74
+        }
+      ],
+      "hear": [
+        {
+          "work": "Chant No. 1 (I Don't Need This Pressure On)",
+          "by": "Spandau Ballet",
+          "year": 1981,
+          "what": "The first record on which a drummer plays the six sided pads with his sticks.",
+          "ref": 75
+        }
+      ],
+      "links": {
+        "earlier": [
+          "drum-kit"
+        ],
+        "relatives": [
+          "linndrum",
+          "tr-808",
+          "arp-2600"
+        ]
+      },
+      "scene": [
+        "rock",
+        "studio",
+        "electronic"
+      ],
+      "look": "Five flat pads with six sides, like cells of a honeycomb. The four small ones are 362 mm from corner to corner and only 57 mm thick. They sit on thin chrome stands and tilt toward the player: one at the left as the snare drum, three in an arc as the toms. The fifth, 559 mm wide, stands upright on the floor with a pedal in front of it. Each has a smooth, shiny plate, most often black, and a black rim. Some kits are red, white or yellow. A cable runs from each pad to a black box with a silver front. The front has a tall strip for each drum, with a column of small white knobs and four black buttons.",
+      "refs": [
+        73,
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "id": "sp-1200",
+      "name": "E-mu SP-1200",
+      "also": {
+        "other": [
+          "SP-1200"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1987,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A drum machine that lets the player record short pieces of any sound, mostly from old records. Its rough, dusty tone shaped the hip hop of New York around 1990.",
+      "how": "It measures a sound 26,040 times per second and stores each value with 12 bits. That is less than a compact disc, so the high part turns grainy. To play a sound lower, it repeats some of the values, and this adds more grit. Eight sliders set the pitch or the loudness of eight sounds, and eight buttons below them play the sounds.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Weight of the new edition of 2021",
+          "value": 11.8,
+          "unit": "kg",
+          "ref": 77
+        }
+      ],
+      "materials": [
+        "metal and plastic case",
+        "plastic buttons and sliders",
+        "memory chips",
+        "floppy disk drive"
+      ],
+      "quirks": [
+        {
+          "text": "It holds only ten seconds of sound. Producers found a trick: play the record too fast, record it, and slow it down again in the machine. It saves memory and adds dirt.",
+          "ref": 78
+        },
+        {
+          "text": "It forgets all its sounds when the power goes off. Each session starts with a floppy disk.",
+          "ref": 79
+        },
+        {
+          "text": "It was too popular to die. The makers stopped it in 1990, had to bring it back in 1993, and gave up only in 1998 when one filter chip ran out.",
+          "ref": 78
+        }
+      ],
+      "hear": [
+        {
+          "work": "They Reminisce Over You (T.R.O.Y.)",
+          "by": "Pete Rock & CL Smooth",
+          "year": 1992,
+          "what": "Soft horns and dusty drums from old records.",
+          "ref": 78
+        },
+        {
+          "work": "Critical Beatdown",
+          "by": "Ultramagnetic MCs",
+          "year": 1988,
+          "what": "Drums cut into small pieces and put together in a new order.",
+          "ref": 78
+        },
+        {
+          "work": "Homework",
+          "by": "Daft Punk",
+          "year": 1997,
+          "what": "House music from Paris with the same rough machine.",
+          "ref": 78
+        }
+      ],
+      "links": {
+        "earlier": [
+          "linndrum",
+          "fairlight-cmi"
+        ],
+        "relatives": [
+          "mpc60",
+          "turntable",
+          "tr-808"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic"
+      ],
+      "look": "A wide, black box like a low desk, deeper than it is high, with a top that slopes toward the player. The panel on top is gray blue with white lines and words. In the middle stand eight long black sliders side by side, and right below each slider is one large square black button. At the upper right is a small green screen with two lines. Around it are many small white buttons in groups, a block of number keys, three round knobs and one red button that starts the recording. A slot for 3.5 inch floppy disks is in the front edge.",
+      "refs": [
+        77,
+        78,
+        79
+      ]
+    },
+    {
+      "id": "mpc60",
+      "name": "Akai MPC60",
+      "also": {
+        "other": [
+          "MPC",
+          "MIDI Production Center"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1988,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A sampler and drum machine with 16 soft rubber pads. The player records any sound, puts it on a pad and taps out a beat. It became the standard tool of hip hop.",
+      "how": "A sound goes in through a cable and is stored as numbers, 40,000 for each second. The player cuts it into pieces and gives each piece to a pad. The pads feel how hard a finger hits. A clock in the machine remembers every hit, moves it to the nearest beat if asked, and plays the pattern again and again.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width",
+          "value": 495,
+          "unit": "mm",
+          "ref": 80
+        },
+        {
+          "name": "Depth",
+          "value": 471,
+          "unit": "mm",
+          "ref": 80
+        },
+        {
+          "name": "Height",
+          "value": 127,
+          "unit": "mm",
+          "ref": 80
+        },
+        {
+          "name": "Weight",
+          "value": 10.5,
+          "unit": "kg",
+          "ref": 80
+        }
+      ],
+      "materials": [
+        "plastic",
+        "metal",
+        "rubber pads",
+        "memory chips",
+        "floppy disk drive"
+      ],
+      "quirks": [
+        {
+          "text": "The designer expected people to record single drum hits. They took whole pieces of songs. Roger Linn called it a very pleasant surprise.",
+          "ref": 81
+        },
+        {
+          "text": "J Dilla switched off the function that corrects the timing, so his beats stumble in a human way. His MPC is now in a museum of the Smithsonian.",
+          "ref": 81
+        },
+        {
+          "text": "Roger Linn was not impressed by the new models that Akai made without him. He compared the small changes to moving the deck chairs on the Titanic.",
+          "ref": 81
+        },
+        {
+          "text": "In the 1990s Akai took the name of Roger Linn off the machine. Many years later the company sent him two new ones as a gift. Now he likes to make music on them more than on his computer.",
+          "ref": 82
+        }
+      ],
+      "hear": [
+        {
+          "work": "Endtroducing.....",
+          "by": "DJ Shadow",
+          "year": 1996,
+          "what": "An album made almost only of pieces of old records, on an MPC60 MKII.",
+          "ref": 83
+        },
+        {
+          "work": "The College Dropout",
+          "by": "Kanye West",
+          "year": 2004,
+          "what": "Much of this album was made on an MPC, with old soul voices played faster and higher.",
+          "ref": 81
+        }
+      ],
+      "links": {
+        "earlier": [
+          "linndrum"
+        ],
+        "relatives": [
+          "sp-1200",
+          "turntable",
+          "grid-controller",
+          "audio-workstation"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic"
+      ],
+      "look": "A large, almost square desk box, 495 mm wide, 471 mm deep and 127 mm high, off white with gray sides. At the lower left are 16 gray rubber pads in four rows of four, each big enough for two fingers. At the upper right a wide screen in a black frame tilts up. Below it are a block of blue number keys, small gray buttons, a large gray wheel and red buttons for recording. A soft black wrist rest runs along the front edge. The red words AKAI professional and the black signature of Roger Linn are printed on the top. The slot for floppy disks is at the lower right.",
+      "refs": [
+        80,
+        81,
+        82,
+        83
+      ]
+    },
+    {
+      "id": "korg-m1",
+      "name": "Korg M1",
+      "also": {
+        "other": [
+          "M1",
+          "Music Workstation"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1988,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A keyboard with recorded sounds, effects, drums and an eight track recorder for notes, all in one case. A single player could make a complete song on it.",
+      "how": "Its memory holds short recordings of real instruments, only four megabytes in all. It plays the start of a real sound, which tells the ear what the instrument is. Then it repeats a tiny piece of the rest as long as the key is down. Echo and room effects make the short recordings sound large. The recorder stores which keys were pressed, not the sound.",
+      "range": {
+        "low": "C2",
+        "high": "C7",
+        "note": "The 61 keys without transpose, as the manual counts them.",
+        "ref": 84
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width",
+          "value": 1058,
+          "unit": "mm",
+          "ref": 84
+        },
+        {
+          "name": "Depth",
+          "value": 356,
+          "unit": "mm",
+          "ref": 84
+        },
+        {
+          "name": "Height",
+          "value": 110,
+          "unit": "mm",
+          "ref": 84
+        },
+        {
+          "name": "Weight",
+          "value": 13.5,
+          "unit": "kg",
+          "ref": 84
+        }
+      ],
+      "materials": [
+        "metal",
+        "plastic keys",
+        "memory chips"
+      ],
+      "quirks": [
+        {
+          "text": "One of its sounds is a bottle of rice wine. The makers blew a pan flute over a large sake bottle and recorded it.",
+          "ref": 85
+        },
+        {
+          "text": "The famous organ bass of Show Me Love was found by going one sound further. The producer StoneBridge switched to the next preset, an organ, and kept it.",
+          "ref": 86
+        },
+        {
+          "text": "Other makers chose different sounds for different countries. The head of Korg and his son decided that the whole world should get the same ones.",
+          "ref": 85
+        }
+      ],
+      "hear": [
+        {
+          "work": "Show Me Love (StoneBridge remix)",
+          "by": "Robin S.",
+          "year": 1992,
+          "what": "The hollow, bouncing organ bass is a sound straight from the M1.",
+          "ref": 86
+        },
+        {
+          "work": "Vogue",
+          "by": "Madonna",
+          "year": 1990,
+          "what": "House piano chords from the M1.",
+          "ref": 85
+        }
+      ],
+      "links": {
+        "earlier": [
+          "dx7",
+          "fairlight-cmi"
+        ],
+        "relatives": [
+          "synclavier",
+          "midi-keyboard",
+          "audio-workstation",
+          "hammond-organ"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic",
+        "rock"
+      ],
+      "look": "A slim, black keyboard with rounded ends, 1058 mm wide, 356 mm deep and 110 mm high. It has 61 full size keys, five octaves from C to C. The top behind the keys is smooth and nearly empty. In the middle sits a small screen with a pale light, with a row of small dark buttons under it and a pad of number keys to the right. One slider is near the left. A short black joystick stands up at the left of the keys. The letters M1 stand large and white at the right end, with the name KORG at the left. Slots for memory cards are at the back.",
+      "refs": [
+        84,
+        85,
+        86,
+        87
+      ]
+    },
+    {
+      "id": "turntable",
+      "name": "Turntable",
+      "also": {
+        "de": "Plattenspieler",
+        "fr": "platine",
+        "other": [
+          "decks",
+          "wheels of steel"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1972,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A record player that DJs turned into an instrument. They push the record back and forth under the needle, stop it and jump between two copies of it. The year is that of the most used model, the Technics SL-1200.",
+      "how": "A record has a groove with tiny waves in it. The needle shakes as it follows them, and a small magnet and coil turn the shaking into electricity. When the hand moves the record, the needle runs faster, slower or backward, and the sound bends into a scratch. The motor sits right under the plate and keeps its speed while the record slips on a mat.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (Technics SL-1200MK2)",
+          "value": 453,
+          "unit": "mm",
+          "ref": 88
+        },
+        {
+          "name": "Depth",
+          "value": 360,
+          "unit": "mm",
+          "ref": 88
+        },
+        {
+          "name": "Height with the lid",
+          "value": 162,
+          "unit": "mm",
+          "ref": 88
+        },
+        {
+          "name": "Diameter of the platter",
+          "value": 332,
+          "unit": "mm",
+          "ref": 88
+        },
+        {
+          "name": "Weight",
+          "value": 12.5,
+          "unit": "kg",
+          "ref": 88
+        }
+      ],
+      "materials": [
+        "cast aluminum",
+        "rubber base",
+        "steel",
+        "diamond needle",
+        "felt slip mat"
+      ],
+      "quirks": [
+        {
+          "text": "The scratch was found because a mother called. The young Grand Wizzard Theodore held a record still to hear her, moved it a little, and liked the noise.",
+          "ref": 89
+        },
+        {
+          "text": "John Cage wrote for turntables in 1939, long before hip hop. His piece asks for two that can change speed.",
+          "ref": 89
+        },
+        {
+          "text": "Technics called the SL-1200 the Middle Class Player System. It was made for the living room, and the DJs found out that its motor does not mind a hand on the record.",
+          "ref": 90
+        },
+        {
+          "text": "The word turntablist follows pianist and guitarist. DJ Babu asked why a person who plays the turntable should not have such a name.",
+          "ref": 89
+        }
+      ],
+      "hear": [
+        {
+          "work": "Rockit",
+          "by": "Herbie Hancock",
+          "year": 1983,
+          "what": "A jazz pianist gives the solo to a DJ, who scratches like a percussion player.",
+          "ref": 89
+        },
+        {
+          "work": "The Adventures of Grandmaster Flash on the Wheels of Steel",
+          "by": "Grandmaster Flash",
+          "year": 1981,
+          "what": "Played live on three turntables, with no band at all.",
+          "ref": 91
+        },
+        {
+          "work": "Imaginary Landscape No. 1",
+          "by": "John Cage",
+          "year": 1939,
+          "what": "Two turntables with test tones, a muted piano and a cymbal.",
+          "ref": 89
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "sp-1200",
+          "beatboxing",
+          "tr-808"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic",
+        "jazz"
+      ],
+      "look": "Modeled on the Technics SL-1200MK2. A heavy, flat box, 453 mm wide and 360 mm deep, silver gray on top and black rubber below, on four round feet. A round metal platter, 332 mm wide, fills the left and middle. Its edge has rows of small raised dots, and a black mat lies on it. At the right stands a silver arm bent like an S, with a weight at the back end and the needle at the front end. To the right of it runs a long slider for the speed. At the lower left are a square start button and a small round lamp tower with a red light. A clear lid on hinges can close over it.",
+      "refs": [
+        88,
+        89,
+        90,
+        91
+      ]
+    },
+    {
+      "id": "tracker",
+      "name": "Tracker",
+      "also": {
+        "other": [
+          "music tracker",
+          "Ultimate Soundtracker"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1987,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A way to write music on a home computer. Notes are typed as letters and numbers into a list that rolls down the screen. It is a program and not an instrument of its own, but it plays the finished song too.",
+      "how": "The screen shows columns and rows. Each column is one voice, and each row is one short step in time. The musician types a note, the number of a recorded sound and a code for an effect such as a slide. The computer reads one row after the other from top to bottom and plays each sound faster or slower to get the right pitch.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (Polyend Tracker, a tracker in its own box)",
+          "value": 282,
+          "unit": "mm",
+          "ref": 92
+        },
+        {
+          "name": "Depth",
+          "value": 207,
+          "unit": "mm",
+          "ref": 92
+        },
+        {
+          "name": "Height",
+          "value": 33,
+          "unit": "mm",
+          "ref": 92
+        },
+        {
+          "name": "Weight",
+          "value": 1.2,
+          "unit": "kg",
+          "ref": 168
+        }
+      ],
+      "materials": [
+        "computer program",
+        "aluminum",
+        "glass screen",
+        "silicone keys"
+      ],
+      "quirks": [
+        {
+          "text": "The first one was made as a favor. Karsten Obarski wrote it to help a friend who needed music for a computer game.",
+          "ref": 94
+        },
+        {
+          "text": "Hackers took the first program apart and spread its source code. Free copies such as NoiseTracker and ProTracker grew from it.",
+          "ref": 92
+        },
+        {
+          "text": "The first tracker had only four voices. They were named Melody, Accompany, Bass and Percussions.",
+          "ref": 94
+        },
+        {
+          "text": "A modern tracker in a box can invent names for your sounds when you are too lazy. One reviewer got soggy frogs and acid ladybug.",
+          "ref": 92
+        }
+      ],
+      "hear": [
+        {
+          "work": "Amegas, music of the computer game",
+          "by": "Karsten Obarski",
+          "year": 1987,
+          "what": "The game that the first tracker was written for. Four voices do everything.",
+          "ref": 94
+        }
+      ],
+      "links": {
+        "earlier": [
+          "fairlight-cmi"
+        ],
+        "relatives": [
+          "audio-workstation",
+          "sp-1200",
+          "player-piano",
+          "grid-controller"
+        ]
+      },
+      "scene": [
+        "electronic",
+        "studio"
+      ],
+      "look": "In 1987 it was a picture on the screen of an Amiga home computer: four narrow columns of letters and numbers, with one bright row across the middle, and the list moves up behind it. A model can use the box of the Polyend Tracker of 2020, 282 mm wide, 207 mm deep and 33 mm high. It is a flat black metal wedge. A 7 inch screen fills the upper left, with columns of small green and yellow text. Below it are eight black keys and then four rows of twelve small white and gray keys. At the right are square keys, a few of them red, green, yellow, purple and blue, and a large black metal wheel.",
+      "refs": [
+        92,
+        93,
+        94,
+        95,
+        168
+      ]
+    },
+    {
+      "id": "midi-keyboard",
+      "name": "MIDI keyboard",
+      "also": {
+        "other": [
+          "controller keyboard",
+          "master keyboard"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1983,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A piano keyboard that makes no sound of its own. It tells a computer or a synthesizer which key was pressed, when and how hard. The year is that of the first public show of MIDI, the language that it speaks.",
+      "how": "Each key closes two switches, one after the other. The time between them tells how fast the key went down, and so how loud the note should be. The keyboard sends this as a short message of numbers: note on, which key, how hard. A computer receives it and plays a piano, a choir or a drum. The same key can be any instrument.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (Nektar Impact GX49, 49 keys)",
+          "value": 803,
+          "unit": "mm",
+          "ref": 96
+        },
+        {
+          "name": "Depth",
+          "value": 197,
+          "unit": "mm",
+          "ref": 96
+        },
+        {
+          "name": "Height",
+          "value": 70,
+          "unit": "mm",
+          "ref": 96
+        },
+        {
+          "name": "Weight",
+          "value": 2.2,
+          "unit": "kg",
+          "ref": 96
+        }
+      ],
+      "materials": [
+        "plastic",
+        "steel springs",
+        "rubber contacts",
+        "circuit board"
+      ],
+      "quirks": [
+        {
+          "text": "MIDI almost had the name UMI, to be said like \"you, me\". Dave Smith suggested the name MIDI in its place.",
+          "ref": 97
+        },
+        {
+          "text": "It exists because rivals worked together. Roland, Yamaha, Korg and Kawai in Japan met about once a month to improve a plan from an American maker.",
+          "ref": 97
+        },
+        {
+          "text": "The first public test was in January 1983 in California. A cable joined a Sequential and a Roland, keyboards of two companies that fought for the same buyers.",
+          "ref": 97
+        },
+        {
+          "text": "A real grand piano can be a MIDI keyboard too, if sensors are built into it.",
+          "ref": 98
+        }
+      ],
+      "hear": [
+        {
+          "work": "Visions",
+          "by": "Grimes",
+          "year": 2012,
+          "what": "An album made at home in three weeks with a computer program and mostly one keyboard, a Roland Juno-G. That one also has sounds of its own.",
+          "ref": 99
+        }
+      ],
+      "links": {
+        "earlier": [
+          "prophet-5",
+          "dx7"
+        ],
+        "relatives": [
+          "korg-m1",
+          "audio-workstation",
+          "seaboard",
+          "wind-controller",
+          "grid-controller"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic",
+        "rock"
+      ],
+      "look": "Modeled on the Nektar Impact GX49. A light, narrow plastic box, 803 mm wide, 197 mm deep and 70 mm high, all black or all white. It has 49 full size piano keys, four octaves from C to C, that fill most of the front. The strip behind the keys is thin and empty. To the left of the keys is a small panel. It has one round knob at the top, two rows of tiny buttons with green, orange and blue lights, and at the bottom two upright wheels side by side, for bending the pitch and for vibrato. One thin USB cable leaves the back and goes to a computer.",
+      "refs": [
+        96,
+        97,
+        98,
+        99
+      ]
+    },
+    {
+      "id": "eurorack",
+      "name": "Eurorack modular",
+      "also": {
+        "other": [
+          "Doepfer A-100"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1995,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A modular synthesizer of small metal modules that all fit the same frame. Hundreds of makers build for it, so each player can put together an instrument of their own.",
+      "how": "Each module does one small job: it makes a wave, filters it, opens and closes it, or counts beats. Short cords with small plugs carry a voltage from one to the next. One volt more means one octave higher. The sound and the controls are the same kind of electricity, so any output may go into any input, even a wrong one.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Height of every module",
+          "value": 128.5,
+          "unit": "mm",
+          "ref": 100
+        },
+        {
+          "name": "Width of a full row in the frame",
+          "value": 426.4,
+          "unit": "mm",
+          "ref": 100
+        },
+        {
+          "name": "One unit of module width",
+          "value": 5.08,
+          "unit": "mm",
+          "ref": 100
+        },
+        {
+          "name": "Thickness of the front panels",
+          "value": 2,
+          "unit": "mm",
+          "ref": 100
+        }
+      ],
+      "materials": [
+        "anodized aluminum",
+        "plastic knobs",
+        "circuit boards",
+        "patch cords"
+      ],
+      "quirks": [
+        {
+          "text": "The size of the modules was not chosen for music. It is that of Euro card frames, which hold circuit boards in industry.",
+          "ref": 101
+        },
+        {
+          "text": "It started with one small company in Germany in the 1990s. By 2022 there were more than 15,000 kinds of modules from over 600 makers.",
+          "ref": 101
+        },
+        {
+          "text": "Some makers give their plans away. Anybody may build a module such as the Turing Machine at home from open drawings.",
+          "ref": 101
+        },
+        {
+          "text": "With the right modules the first system can play the part of two much older instruments, the trautonium and the theremin.",
+          "ref": 102
+        }
+      ],
+      "hear": [
+        {
+          "work": "Ecstatic Computation",
+          "by": "Caterina Barbieri",
+          "year": 2019,
+          "what": "Patterns that repeat and slowly change. She worked out this way of writing on a modular sequencer, the ER-101.",
+          "ref": 140
+        }
+      ],
+      "links": {
+        "earlier": [
+          "moog-modular",
+          "buchla-box"
+        ],
+        "relatives": [
+          "trautonium",
+          "theremin",
+          "arp-2600"
+        ]
+      },
+      "scene": [
+        "electronic",
+        "studio",
+        "solo"
+      ],
+      "look": "Modeled on the first Doepfer A-100 system. A silver aluminum frame, about 450 mm wide, holds two rows of modules, one above the other, 23 in all. Each module is a flat, upright strip, 128.5 mm high and from 20 to 100 mm wide, with a screw at the top and at the bottom. The strips are silver with thin black lines and small black words. On each are one to eight round gray knobs, a column of small black sockets and a few bright red lights. Dozens of thin cords in many colors hang from socket to socket and hide half of the front.",
+      "refs": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        140
+      ]
+    },
+    {
+      "id": "loop-pedal",
+      "name": "Loop pedal",
+      "also": {
+        "other": [
+          "looper",
+          "loop station"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1995,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A box on the floor that records a few bars and repeats them at once, so one person can play a whole band. It is a sound tool and not an instrument of its own: it only repeats what another instrument gives it.",
+      "how": "One step on the pedal starts the recording, and the next step closes the circle. The pedal stores the sound as numbers in memory and plays them again and again without a gap. Each new layer is added to the numbers that are already there. The hard part is the foot: a late step makes a loop that limps.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (Boss RC-20)",
+          "value": 173,
+          "unit": "mm",
+          "ref": 105
+        },
+        {
+          "name": "Depth",
+          "value": 158,
+          "unit": "mm",
+          "ref": 105
+        },
+        {
+          "name": "Height",
+          "value": 57,
+          "unit": "mm",
+          "ref": 105
+        },
+        {
+          "name": "Weight",
+          "value": 1.2,
+          "unit": "kg",
+          "ref": 105
+        },
+        {
+          "name": "Width of a small one (Boss RC-5)",
+          "value": 73,
+          "unit": "mm",
+          "ref": 106
+        },
+        {
+          "name": "Depth of a small one",
+          "value": 129,
+          "unit": "mm",
+          "ref": 106
+        },
+        {
+          "name": "Height of a small one",
+          "value": 56,
+          "unit": "mm",
+          "ref": 106
+        }
+      ],
+      "materials": [
+        "painted metal",
+        "rubber",
+        "plastic knobs"
+      ],
+      "quirks": [
+        {
+          "text": "Loops are older than the pedal. In Paris in 1963 an engineer stretched one tape across two recorders for Terry Riley, so that each sound came back later.",
+          "ref": 107
+        },
+        {
+          "text": "Terry Riley gave that machine a proud name, the Time Lag Accumulator. The name did not catch on with other musicians.",
+          "ref": 108
+        },
+        {
+          "text": "The guitarist Les Paul showed live looping on television in 1953, decades before the first loop pedals.",
+          "ref": 108
+        },
+        {
+          "text": "Early loop machines forgot everything when the power went off. So each loop had to be made new in front of the public.",
+          "ref": 108
+        }
+      ],
+      "hear": [
+        {
+          "work": "Music for The Gift",
+          "by": "Terry Riley with Chet Baker",
+          "year": 1963,
+          "what": "The trumpet of a jazz star, cut up and repeated by two tape machines.",
+          "ref": 107
+        },
+        {
+          "work": "(No Pussyfooting)",
+          "by": "Robert Fripp and Brian Eno",
+          "year": 1973,
+          "what": "On the first side, one guitar and two tape recorders build a slow cloud of sound.",
+          "ref": 107
+        },
+        {
+          "work": "Black Horse and the Cherry Tree",
+          "by": "KT Tunstall",
+          "year": 2004,
+          "what": "On stage she builds the song alone, one layer of guitar and voice after the other.",
+          "ref": 109
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "fuzz-pedal",
+          "wah-pedal",
+          "beatboxing",
+          "audio-workstation",
+          "electric-guitar"
+        ]
+      },
+      "scene": [
+        "solo",
+        "rock",
+        "studio"
+      ],
+      "look": "Modeled on the small Boss RC-5. A box of bright red metal, 73 mm wide, 129 mm long and 56 mm high, that slopes up from the toe to the heel. The front half is one large black rubber plate with the raised word BOSS: this is the switch for the foot. Behind it stands the white name Loop Station. The top end has a small blue and white screen, a silver knob and a row of four tiny round buttons in red, green and gray. Two sockets for thick guitar plugs sit in each side. A black screw knob sticks out at the front edge.",
+      "refs": [
+        105,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "id": "wind-controller",
+      "name": "Wind controller",
+      "also": {
+        "other": [
+          "Lyricon",
+          "EWI",
+          "electronic wind instrument"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1974,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "An electronic instrument that is blown and fingered like a clarinet or a saxophone. The breath makes no tone in the tube. It steers a synthesizer, so the player can sound like anything.",
+      "how": "A sensor in the mouthpiece measures how hard the player blows, and that sets the loudness. On many models another one feels the lip or the bite and makes the pitch bend or shake. On the Akai EWI the keys are metal contacts that feel the skin and do not move, and the thumb slides over small rollers to change the octave. All of this becomes electric signals for a synthesizer.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length (Akai EWI4000s)",
+          "value": 670.5,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Width",
+          "value": 61,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Depth",
+          "value": 69,
+          "unit": "mm",
+          "ref": 110
+        },
+        {
+          "name": "Weight without batteries",
+          "value": 874,
+          "unit": "g",
+          "ref": 110
+        }
+      ],
+      "materials": [
+        "plastic",
+        "metal touch plates",
+        "metal rollers"
+      ],
+      "quirks": [
+        {
+          "text": "The Lyricon of 1974 measured the breath with light. The wind moved a thin skin in front of a small lamp, and a light cell saw the change.",
+          "ref": 111
+        },
+        {
+          "text": "Only about 200 of the first Lyricon were made, all by hand. The inventor has died, and few people can repair one.",
+          "ref": 111
+        },
+        {
+          "text": "The player of an EWI must keep a thumb on a bare metal plate at all times. The body is a part of the circuit.",
+          "ref": 110
+        },
+        {
+          "text": "The shape of the tube sets no limit on the sound. It can be a trumpet, a choir or a rooster on a farm.",
+          "ref": 112
+        }
+      ],
+      "hear": [
+        {
+          "work": "Peg",
+          "by": "Steely Dan",
+          "year": 1977,
+          "what": "Tom Scott plays the Lyricon at the start of the song.",
+          "ref": 111
+        },
+        {
+          "work": "Michael Brecker",
+          "by": "Michael Brecker",
+          "year": 1987,
+          "what": "One of the great jazz saxophone players on tenor saxophone and on the EWI.",
+          "ref": 113
+        }
+      ],
+      "links": {
+        "earlier": [
+          "soprano-saxophone",
+          "minimoog"
+        ],
+        "relatives": [
+          "alto-saxophone",
+          "midi-keyboard",
+          "seaboard"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "studio",
+        "electronic",
+        "solo"
+      ],
+      "look": "Modeled on the Akai EWI4000s. A straight, slim stick, 670 mm long, 61 mm wide and 69 mm deep, with flat sides and no bell and no holes. A short, soft black mouthpiece sits on the top end. The front is dark with a line of small, bright metal plates for the fingers, which are flat and do not move. The lower part of the front has a few buttons and a tiny display. On the back at the upper end are a row of small metal rollers for the left thumb with smooth plates on both sides, and lower down plates for the right thumb. A ring for a neck strap is in the middle of the back.",
+      "refs": [
+        110,
+        111,
+        112,
+        113,
+        114
+      ]
+    },
+    {
+      "id": "seaboard",
+      "name": "Seaboard",
+      "also": {
+        "other": [
+          "ROLI Seaboard"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 2013,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A keyboard of soft rubber in one piece, with waves in place of keys. A finger can press, slide and wobble on it, so each note of a chord can bend like a note on a violin.",
+      "how": "Sensors under the soft skin feel where each finger is and how hard it presses. A move to the side bends the pitch. More pressure makes the note louder or changes its color. Each finger sends its own signals, so one note of a chord can slide while the others stay still. A synthesizer, in the box or in a computer, makes the sound.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (Seaboard 2, 49 waves)",
+          "value": 834,
+          "unit": "mm",
+          "ref": 115
+        },
+        {
+          "name": "Depth",
+          "value": 210,
+          "unit": "mm",
+          "ref": 115
+        },
+        {
+          "name": "Height",
+          "value": 23,
+          "unit": "mm",
+          "ref": 115
+        },
+        {
+          "name": "Weight",
+          "value": 5.5,
+          "unit": "kg",
+          "ref": 115
+        },
+        {
+          "name": "Width of the older Seaboard Grand",
+          "value": 937,
+          "unit": "mm",
+          "ref": 116
+        }
+      ],
+      "materials": [
+        "silicone rubber",
+        "aluminum",
+        "pressure sensors"
+      ],
+      "quirks": [
+        {
+          "text": "A jazz pianist made it because the piano could not do what he wanted. Roland Lamb wished to bend notes like a violin or a horn, and built the first one as a student in London.",
+          "ref": 117
+        },
+        {
+          "text": "It has no moving keys at all. The soft waves only sink in by 4 or 5 millimeters and jump back.",
+          "ref": 116
+        },
+        {
+          "text": "A pianist has to learn again. One reviewer found fast runs full of notes that were far too loud or almost silent.",
+          "ref": 116
+        },
+        {
+          "text": "Prizes did not save the company. Its instruments were on the lists of best inventions of Time magazine, but in October 2026 it collapsed for the second time.",
+          "ref": 117
+        }
+      ],
+      "hear": [
+        {
+          "work": "Levin Minnemann Rudess",
+          "by": "Levin Minnemann Rudess",
+          "year": 2013,
+          "what": "A trio album. Jordan Rudess plays the Seaboard next to his other keyboards.",
+          "ref": 141
+        }
+      ],
+      "links": {
+        "earlier": [
+          "ondes-martenot"
+        ],
+        "relatives": [
+          "midi-keyboard",
+          "wind-controller",
+          "grid-controller",
+          "theremin"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic",
+        "solo"
+      ],
+      "look": "A thin, flat board, 834 mm wide, 210 mm deep and only 23 mm high, with a dark aluminum frame and rounded corners. Almost the whole top is one sheet of matte black silicone. It rises and falls in 49 soft, smooth waves, laid out like piano keys: long low waves for the white keys, and shorter, higher ones toward the back for the black keys. There are no gaps. Thin white lines and fine ridges run along the crests. In front of the waves and behind them the rubber is a flat strip. At the left end is a small panel with three touch strips and a square touch pad.",
+      "refs": [
+        115,
+        116,
+        117,
+        118,
+        141,
+        142
+      ]
+    },
+    {
+      "id": "grid-controller",
+      "name": "Grid controller",
+      "also": {
+        "other": [
+          "monome grid",
+          "Launchpad",
+          "pad controller"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 2006,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A flat board of square buttons that light up. Alone it is silent. A computer decides what each button does: start a loop, hit a drum or play a note.",
+      "how": "Each button sends its row and its column to the computer. The computer sends back which buttons should glow. So the board is a keyboard and a picture at once: the player sees the beat run across it and presses into the gaps. On some boards each pad also feels how hard the finger presses.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (monome grid zero, 256 buttons)",
+          "value": 259,
+          "unit": "mm",
+          "ref": 119
+        },
+        {
+          "name": "Depth",
+          "value": 259,
+          "unit": "mm",
+          "ref": 119
+        },
+        {
+          "name": "Height",
+          "value": 13,
+          "unit": "mm",
+          "ref": 119
+        },
+        {
+          "name": "Weight",
+          "value": 1.27,
+          "unit": "kg",
+          "ref": 119
+        },
+        {
+          "name": "Width of the first Launchpad, 64 buttons",
+          "value": 239,
+          "unit": "mm",
+          "ref": 120
+        },
+        {
+          "name": "Height of the first Launchpad",
+          "value": 24,
+          "unit": "mm",
+          "ref": 120
+        }
+      ],
+      "materials": [
+        "aluminum",
+        "silicone buttons",
+        "lights",
+        "walnut on early ones"
+      ],
+      "quirks": [
+        {
+          "text": "Its makers say with pride that it does nothing. The monome has no words, no icons and no fixed task. The player must find or write a program for it.",
+          "ref": 121
+        },
+        {
+          "text": "The French musician Madeon had an idea, bought a Launchpad, and recorded his famous video with it on the same day. It was watched six million times within days.",
+          "ref": 122
+        },
+        {
+          "text": "A reviewer looked at the glowing squares of the first Launchpad and thought of the dance floor in the film Saturday Night Fever.",
+          "ref": 120
+        }
+      ],
+      "hear": [
+        {
+          "work": "Pop Culture",
+          "by": "Madeon",
+          "year": 2011,
+          "what": "Pieces of 39 pop songs, mixed live on the buttons of a Launchpad.",
+          "ref": 122
+        }
+      ],
+      "links": {
+        "earlier": [
+          "mpc60"
+        ],
+        "relatives": [
+          "audio-workstation",
+          "midi-keyboard",
+          "tracker",
+          "seaboard"
+        ]
+      },
+      "scene": [
+        "electronic",
+        "studio",
+        "solo"
+      ],
+      "look": "Modeled on the monome grid with 256 buttons. A thin, square plate of silver gray aluminum, 259 mm wide, 259 mm deep and only 13 mm high. The top has 16 rows of 16 small square buttons with rounded corners, all the same, in milky soft rubber. They glow warm white from below, each with its own brightness, and there are no words at all. One small USB socket is in the back edge. The other common type is the Launchpad: a black square, 239 mm wide and 24 mm high, with eight by eight larger buttons in red, amber and green, a row of round buttons on top and a column of round buttons at the right.",
+      "refs": [
+        119,
+        120,
+        121,
+        122,
+        123
+      ]
+    },
+    {
+      "id": "audio-workstation",
+      "name": "Digital audio workstation",
+      "also": {
+        "other": [
+          "DAW",
+          "music software"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1978,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A computer program that takes the place of a recording studio. It records, cuts, mixes and plays many tracks at once. It is a sound tool and not an instrument of its own, but whole songs are made in it with nothing else.",
+      "how": "A box turns the signal of a microphone into numbers, many thousands for each second, and the computer stores them. The screen shows each track as a strip with the shape of the sound, and time runs from left to right. The program can move, copy, stretch or color a piece without touching the first recording. In the end it adds up all tracks to one.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width of a computer that runs it (iMac 24 inch)",
+          "value": 547,
+          "unit": "mm",
+          "ref": 124
+        },
+        {
+          "name": "Height",
+          "value": 461,
+          "unit": "mm",
+          "ref": 124
+        },
+        {
+          "name": "Depth of the stand",
+          "value": 147,
+          "unit": "mm",
+          "ref": 124
+        },
+        {
+          "name": "Weight",
+          "value": 4.46,
+          "unit": "kg",
+          "ref": 124
+        }
+      ],
+      "materials": [
+        "computer program",
+        "aluminum",
+        "glass screen"
+      ],
+      "quirks": [
+        {
+          "text": "The one that may count as the first, in 1978, was a computer as big as a cupboard. It had a hard disk with plates 14 inches wide and drew the sound waves on the screen of a test instrument.",
+          "ref": 125
+        },
+        {
+          "text": "The man who mixed Bad Guy for Billie Eilish says that the great studio desks slowly turned into giant elbow rests. He now mixes on a computer.",
+          "ref": 126
+        },
+        {
+          "text": "A program can add the hiss of old tape on purpose. Billie Eilish and her brother asked their mixer to turn the hiss off again.",
+          "ref": 126
+        },
+        {
+          "text": "Its best trick may be undo. On tape, a new recording over an old one wiped the old one forever.",
+          "ref": 125
+        }
+      ],
+      "hear": [
+        {
+          "work": "Livin' la Vida Loca",
+          "by": "Ricky Martin",
+          "year": 1999,
+          "what": "A world hit made on a computer system with 169 tracks, without the usual studio machines.",
+          "ref": 127
+        },
+        {
+          "work": "When We All Fall Asleep, Where Do We Go?",
+          "by": "Billie Eilish",
+          "year": 2019,
+          "what": "Recorded with a computer program in the small bedroom of her brother.",
+          "ref": 128
+        }
+      ],
+      "links": {
+        "earlier": [
+          "synclavier"
+        ],
+        "relatives": [
+          "auto-tune",
+          "midi-keyboard",
+          "tracker",
+          "grid-controller",
+          "fairlight-cmi"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic"
+      ],
+      "look": "It is a picture on a screen, so a model shows a thin desktop computer, 547 mm wide and 461 mm high, on a metal foot. The program window is dark gray. Along the left runs a column of track names with small round buttons. To the right of it lie long colored bars in many rows, blue, green, orange and purple, and each bar holds the jagged shape of a sound. A thin white line crosses all rows and moves to the right. At the top are the buttons for play, stop and record, and a clock with large numbers. Below is a mixer with a row of narrow sliders and green level lights. In front lie a keyboard and a mouse, with a small loudspeaker on each side.",
+      "refs": [
+        124,
+        125,
+        126,
+        127,
+        128
+      ]
+    },
+    {
+      "id": "auto-tune",
+      "name": "Auto-Tune",
+      "also": {
+        "other": [
+          "pitch correction",
+          "Cher effect"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1997,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A computer program that moves a sung note to the nearest right note. It was made to hide mistakes. Singers then used it as an effect that makes the voice jump like a robot. It is a sound tool and not an instrument of its own.",
+      "how": "A sung tone repeats the same wave hundreds of times per second. The program compares the wave with itself to find how long one repeat is, and that gives the pitch. Then it squeezes or stretches the waves to the pitch of the nearest note, and repeats or drops single waves to keep the time. When the change is slow, it is hard to hear. When it is instant, the voice snaps from note to note.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width of a computer that runs it (iMac 24 inch)",
+          "value": 547,
+          "unit": "mm",
+          "ref": 124
+        },
+        {
+          "name": "Height",
+          "value": 461,
+          "unit": "mm",
+          "ref": 124
+        },
+        {
+          "name": "Depth of the stand",
+          "value": 147,
+          "unit": "mm",
+          "ref": 124
+        }
+      ],
+      "materials": [
+        "computer program"
+      ],
+      "quirks": [
+        {
+          "text": "Its inventor looked for oil. Andy Hildebrand used sound waves to map the rock under the ground for Exxon, and the same kind of math finds the pitch of a voice.",
+          "ref": 129
+        },
+        {
+          "text": "It began as a joke at lunch. A woman wished for a box that would let her sing in tune. The whole table looked down at the plates, and Hildebrand forgot the idea for six months.",
+          "ref": 129
+        },
+        {
+          "text": "The producers of Cher's Believe did not want to share the trick. They told a magazine that they had used a vocoder.",
+          "ref": 130
+        },
+        {
+          "text": "Time magazine put it on a list of the 50 worst inventions. Asked if it was evil, Hildebrand said that his wife wears makeup, and is that evil?",
+          "ref": 131
+        }
+      ],
+      "hear": [
+        {
+          "work": "Believe",
+          "by": "Cher",
+          "year": 1998,
+          "what": "Listen to the verses. The voice jumps from note to note in hard steps.",
+          "ref": 132
+        },
+        {
+          "work": "Amnesiac",
+          "by": "Radiohead",
+          "year": 2001,
+          "what": "Here it makes a voice thin and nasal, and turns speech into a melody.",
+          "ref": 131
+        }
+      ],
+      "links": {
+        "earlier": [
+          "vocoder",
+          "talk-box"
+        ],
+        "relatives": [
+          "audio-workstation",
+          "soprano"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic"
+      ],
+      "look": "It has no body. It is a window on a computer screen, so a model shows a thin desktop computer, 547 mm wide and 461 mm high, on a metal foot. The program window is a dark gray panel with a large round dial in the middle. The needle of the dial shows how far the voice is from the right note, from flat at the left to sharp at the right. Around it are a few round knobs and a small piano keyboard. There was also a version in a box, the Antares ATR1: a black metal strip for a rack with a small two line screen, one big knob, a few buttons and two rows of lights.",
+      "refs": [
+        124,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134
+      ]
+    },
+    {
+      "id": "tape-recorder",
+      "name": "Tape recorder",
+      "also": {
+        "de": "Tonbandgerät",
+        "fr": "magnétophone",
+        "it": "registratore a nastro",
+        "other": [
+          "tape machine",
+          "reel to reel recorder",
+          "Magnetophon"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1935,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A studio machine that writes sound on a long brown ribbon. Cut the ribbon, glue it, turn it around or tie it in a loop, and the recorder is an instrument itself.",
+      "how": "A motor pulls the tape from one reel to the other. On the way it passes three small heads: one wipes it, one writes the sound as magnetism, and one reads it. Now the player can work like a film cutter. A cut and a piece of sticky tape put sounds side by side. A tape at double speed sounds one octave higher and lasts half as long. A tape that runs backward plays the end first. A loop plays one bit forever.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (Studer A80 on its stand)",
+          "value": 700,
+          "unit": "mm",
+          "ref": 144
+        },
+        {
+          "name": "Depth",
+          "value": 600,
+          "unit": "mm",
+          "ref": 144
+        },
+        {
+          "name": "Height with wheels",
+          "value": 840,
+          "unit": "mm",
+          "ref": 144
+        },
+        {
+          "name": "Weight",
+          "value": 95.6,
+          "unit": "kg",
+          "ref": 144
+        },
+        {
+          "name": "Reel, across",
+          "value": 27,
+          "unit": "cm",
+          "ref": 145
+        }
+      ],
+      "materials": [
+        "steel",
+        "aluminum",
+        "plastic tape with iron oxide",
+        "electronic circuits"
+      ],
+      "quirks": [
+        {
+          "text": "In 1963 the first Doctor Who theme was made at the BBC from bits of tape, and many bits were just one note. When it was done, one note sounded wrong. So they rolled the whole tape out along a corridor of the building and checked it note by note until they had the bad bit.",
+          "ref": 147
+        },
+        {
+          "text": "Before plastic tape, radio stations recorded on a ribbon of steel that ran 1.5 meters each second. People compared it to a flying razor blade. When it snapped, the floor was soon full of sharp loops.",
+          "ref": 145
+        },
+        {
+          "text": "For the tape loops of Tomorrow Never Knows, machines ran in several rooms of the Abbey Road studio. A technician stood at each of them and held a pencil in the loop to keep it tight.",
+          "ref": 149
+        },
+        {
+          "text": "Bing Crosby did not like to sing his radio show live, 39 weeks a year. In 1947 his show was the first in America to come from tape, and he put $50,000 of his own money into Ampex, a small firm that soon built such machines.",
+          "ref": 145
+        }
+      ],
+      "hear": [
+        {
+          "work": "Gesang der Jünglinge",
+          "by": "Karlheinz Stockhausen",
+          "year": 1956,
+          "what": "A boy sings in the studio in Cologne. The tape cuts his voice into pieces and mixes it with electric tones.",
+          "ref": 148
+        },
+        {
+          "work": "It's Gonna Rain",
+          "by": "Steve Reich",
+          "year": 1965,
+          "what": "Two recorders play the same loop of a street preacher. They slowly slide apart, and new rhythms come out.",
+          "ref": 150
+        },
+        {
+          "work": "Tomorrow Never Knows",
+          "by": "The Beatles",
+          "year": 1966,
+          "what": "The cry like a seagull is a laugh on a tape loop at high speed.",
+          "ref": 149
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "turntable",
+          "mellotron",
+          "sequencer",
+          "loop-pedal",
+          "fairlight-cmi"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic"
+      ],
+      "look": "A heavy gray metal desk on small wheels, 70 cm wide, 60 cm deep and 84 cm high. Two big reels lie side by side on its slightly tilted top. They are silver wheels with three wide windows, and one sees the brown tape that is wound on them. The tape runs from the left reel past a row of small metal blocks, the heads, to the right reel. In front of the heads are square buttons, one of them red. A low wall behind the reels has two meters with needles.",
+      "refs": [
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150
+      ]
+    },
+    {
+      "id": "sequencer",
+      "name": "Step sequencer",
+      "also": {
+        "other": [
+          "analog sequencer",
+          "music sequencer"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1965,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A machine that makes no sound of its own. It tells a synthesizer which note comes next, again and again, in perfect time. The pulse of Tangerine Dream, Kraftwerk and electronic disco comes from it.",
+      "how": "A clock inside steps along a row of knobs, for example 8, 12 or 16 of them, and then starts again. Each knob sends out an electric voltage, and a lamp shows which one has its turn. The first row often sets the pitch of each note. A second row can open the filter, and a third row can set the loudness or the length. The player turns the knobs while the pattern runs. A key on a keyboard can lift the whole pattern higher or lower.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (Korg SQ-10)",
+          "value": 499,
+          "unit": "mm",
+          "ref": 151
+        },
+        {
+          "name": "Height",
+          "value": 249,
+          "unit": "mm",
+          "ref": 151
+        },
+        {
+          "name": "Depth",
+          "value": 170,
+          "unit": "mm",
+          "ref": 151
+        },
+        {
+          "name": "Weight",
+          "value": 5.1,
+          "unit": "kg",
+          "ref": 151
+        }
+      ],
+      "materials": [
+        "steel",
+        "wood sides",
+        "plastic knobs",
+        "red lamps",
+        "electronic circuits"
+      ],
+      "quirks": [
+        {
+          "text": "Before this machine, a row of notes at a steady beat meant many bits of tape, cut and glued one by one. Don Buchla did the math: one sequencer with 16 steps saves 16 cuts.",
+          "ref": 152
+        },
+        {
+          "text": "An early one filled a whole wall. Raymond Scott built it in the 1940s and 1950s from switches for telephone exchanges. Robert Moog remembered how the whole room went clack, clack, clack.",
+          "ref": 154
+        },
+        {
+          "text": "The pitch drifts when the machines get warm. In the famous opening of Phaedra by Tangerine Dream the pattern goes out of tune, and you can hear Chris Franke tune it again while the tape runs.",
+          "ref": 155
+        },
+        {
+          "text": "Kraftwerk had one built to order in Bonn in 1976. It was a colleague that never got tired. Once sequencers did the work, the drummer Wolfgang Flür had less and less to do.",
+          "ref": 156
+        }
+      ],
+      "hear": [
+        {
+          "work": "Phaedra",
+          "by": "Tangerine Dream",
+          "year": 1974,
+          "what": "The bass notes come from a Moog sequencer. This record gave the Berlin School its pulse.",
+          "ref": 159
+        },
+        {
+          "work": "Trans-Europe Express",
+          "by": "Kraftwerk",
+          "year": 1977,
+          "what": "The machine from Bonn was new on this record. It is easy to hear in the piece called Franz Schubert, near the end.",
+          "ref": 157
+        },
+        {
+          "work": "I Feel Love",
+          "by": "Donna Summer",
+          "year": 1977,
+          "what": "A sequencer plays the bass from start to end. Only the voice and the bass drum are human.",
+          "ref": 158
+        }
+      ],
+      "links": {
+        "earlier": [
+          "player-piano",
+          "moog-modular",
+          "buchla-box"
+        ],
+        "relatives": [
+          "tb-303",
+          "tr-808",
+          "eurorack",
+          "tape-recorder"
+        ]
+      },
+      "scene": [
+        "electronic",
+        "studio",
+        "rock"
+      ],
+      "look": "A dark metal panel that stands upright on a table, 50 cm wide and 25 cm high, with a strip of wood at each end. Three rows of 12 round knobs fill it like a grid. Each white pointer looks another way. Above every column is a small red lamp, and only one of them is lit. At the right are a few bigger knobs and buttons for speed, start and stop. Along the bottom are rows of round sockets, and a colored cord hangs from one of them.",
+      "refs": [
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159
+      ]
+    },
+    {
+      "id": "cs-80",
+      "name": "CS-80",
+      "also": {
+        "other": [
+          "Yamaha CS-80"
+        ]
+      },
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 1977,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A giant of a synthesizer from Yamaha, and the voice of the film Blade Runner. Every key feels the finger, so a chord can swell and shake like a section of brass players.",
+      "how": "Each of the eight notes that can sound together has two complete voices of its own, with their own filters. The keys feel how fast you strike them, and also how hard you lean on them later. One finger in a chord can make its own note louder, brighter or shaky, while the other notes stay calm. A long soft ribbon above the keys bends the pitch: the finger lands on it and slides.",
+      "range": {
+        "low": "C2",
+        "high": "C7",
+        "note": "Worked out for the 61 keys, C to C, with the control for the pitch at 8 feet, which the manual calls normal. It can also play one octave lower and up to two octaves higher.",
+        "ref": 161
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width",
+          "value": 1205,
+          "unit": "mm",
+          "ref": 161
+        },
+        {
+          "name": "Height of the case, without legs",
+          "value": 304,
+          "unit": "mm",
+          "ref": 161
+        },
+        {
+          "name": "Depth",
+          "value": 702,
+          "unit": "mm",
+          "ref": 161
+        },
+        {
+          "name": "Weight with legs and pedals",
+          "value": 100,
+          "unit": "kg",
+          "ref": 161
+        }
+      ],
+      "materials": [
+        "black leatherette",
+        "walnut veneer",
+        "metal corners",
+        "chrome legs",
+        "electronic circuits"
+      ],
+      "quirks": [
+        {
+          "text": "It weighs 100 kg, more than most people who play it. And it does not like to travel: if you stand it upright on its back edge for a trip, it will not be in tune when you arrive.",
+          "ref": 162
+        },
+        {
+          "text": "It can remember four sounds of your own, but not with a computer. Under a small flap are four tiny copies of the control panel, and you push the tiny sliders by hand.",
+          "ref": 161
+        },
+        {
+          "text": "The long ribbon has no fixed middle. The point that your finger touches first becomes the middle, wherever that is. Slide from there and the sound can dive until it is only a slow throb.",
+          "ref": 163
+        },
+        {
+          "text": "Vangelis said that it was the only synthesizer that he could call a real instrument. He also said that it needs a lot of practice.",
+          "ref": 160
+        }
+      ],
+      "hear": [
+        {
+          "work": "To the Unknown Man",
+          "by": "Vangelis",
+          "year": 1977,
+          "what": "From Spiral, his first album with this synthesizer.",
+          "ref": 166
+        },
+        {
+          "work": "Blade Runner",
+          "by": "Vangelis",
+          "year": 1982,
+          "what": "The huge, slow brass sound over the city at the start. He played to the film while it ran on a video screen.",
+          "ref": 165
+        }
+      ],
+      "links": {
+        "earlier": [
+          "moog-modular",
+          "minimoog"
+        ],
+        "relatives": [
+          "prophet-5",
+          "jupiter-8",
+          "seaboard",
+          "ondes-martenot"
+        ]
+      },
+      "scene": [
+        "studio",
+        "electronic",
+        "rock"
+      ],
+      "look": "A very big, deep black box on four chrome legs, 120 cm wide and 70 cm deep, with metal corners and walnut ends. It has 61 full size keys. A long black felt ribbon runs above them. Behind it is a row of flat buttons in bright colors, and then a sloped black panel with two long lines of short levers. The caps of the levers are green, red, white, gray, yellow and black, and each color stands for one job. At the top left a small flap is open over four sets of tiny sliders.",
+      "refs": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "How Robert Moog Launched Music into the Electronic Age",
+      "publisher": "Columbia Magazine",
+      "url": "https://magazine.columbia.edu/article/how-robert-moog-launched-music-electronic-age",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The 'RCA Synthesiser I & II'",
+      "publisher": "120 Years of Electronic Music",
+      "url": "https://120years.net/the-rca-synthesiser-i-iiharry-olsen-hebert-belarusa1952/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "RCA Mark II Sound Synthesizer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/RCA_Mark_II_Sound_Synthesizer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Time's Encomium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Time's_Encomium",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Philomel (Babbitt)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Philomel_(Babbitt)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The First Moog Synthesizer",
+      "publisher": "Moog Archives",
+      "url": "http://moogarchives.com/moog1.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog synthesizer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Moog_synthesizer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "'Moog Synthesisers' Robert Moog, USA, 1964",
+      "publisher": "120 Years of Electronic Music",
+      "url": "https://120years.net/moog-synthesisersrobert-moogusa1963-2/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "US3475623A, Electronic high-pass and low-pass filters",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US3475623A/en",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Buchla 100 Series",
+      "publisher": "Vintage Synth Explorer",
+      "url": "https://www.vintagesynth.com/buchla/100-series",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Modular Electronic Music System, manual of the Buchla 100 series",
+      "publisher": "Buchla Associates, scan at the Internet Archive",
+      "url": "https://archive.org/details/buchla-100-manual",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "'Buchla Synthesisers', Donald Buchla, USA, 1966",
+      "publisher": "120 Years of Electronic Music",
+      "url": "https://120years.net/buchla-synthesisersdonald-buchlausa1963/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Buchla Electronic Musical Instruments",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Buchla_Electronic_Musical_Instruments",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A 1960s Synthesizer is Brought Back to Life",
+      "publisher": "Columbia Magazine",
+      "url": "https://magazine.columbia.edu/article/1960s-synthesizer-brought-back-life",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Silver Apples of the Moon (Morton Subotnick album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Silver_Apples_of_the_Moon_(Morton_Subotnick_album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Minimoog Model D (2023 version)",
+      "publisher": "Analogue Haven",
+      "url": "https://analoguehaven.com/moog-music/minimoog-model-d-2023/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Minimoog",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Minimoog",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flash Light (song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Flash_Light_(song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "ARP 2600 Owner's Manual",
+      "publisher": "ARP Instruments, scan at the Internet Archive",
+      "url": "https://archive.org/details/arp-2600-owners-manual",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "ARP 2600",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/ARP_2600",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "ARP 2600",
+      "publisher": "Vintage Synth Explorer",
+      "url": "https://www.vintagesynth.com/arp/2600",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Frankenstein (instrumental)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Frankenstein_(instrumental)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "EMS Synthi VCS3",
+      "publisher": "Big Blue Wave",
+      "url": "http://www.bigbluewave.co.uk/ems_synthi_vcs3.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "EMS Synthesisers, Peter Zinovieff, Tristram Cary, David Cockerell, United Kingdom, 1969",
+      "publisher": "120 Years of Electronic Music",
+      "url": "https://120years.net/ems-synthesisers-peter-zinovief-united-kingdom-1969/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "EMS VCS 3",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/EMS_VCS_3",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Dark Side of the Moon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sennheiser Vocoder VSM201",
+      "publisher": "Radiomuseum",
+      "url": "https://www.radiomuseum.org/r/sennheiser_vocoder_vsm201vsm_20.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vocoder",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vocoder",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The 'Voder' & 'Vocoder', Homer Dudley, USA, 1940",
+      "publisher": "120 Years of Electronic Music",
+      "url": "https://120years.net/the-voder-vocoderhomer-dudleyusa1940/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Man-Machine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Man-Machine",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "US2151091A, Signal transmission",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US2151091A/en",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vox Ex Machina",
+      "publisher": "99% Invisible",
+      "url": "https://99percentinvisible.org/episode/vox-ex-machina/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Prophet-5 and Prophet-10",
+      "publisher": "Sequential",
+      "url": "https://sequential.com/product/prophet-5/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Prophet-5",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Prophet-5",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sequential Circuits Prophet 5",
+      "publisher": "Polynominal",
+      "url": "https://www.polynominal.com/sequential-circuits-prophet5/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland Jupiter-8",
+      "publisher": "Polynominal",
+      "url": "https://www.polynominal.com/roland-jupiter8/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland Jupiter-8",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Roland_Jupiter-8",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland Jupiter-8",
+      "publisher": "Vintage Synth Explorer",
+      "url": "https://www.vintagesynth.com/roland/jupiter-8",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fairlight CMI Series 3 music keyboard",
+      "publisher": "Science Museum Group",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8607598/fairlight-cmi-series-3-music-keyboard-keyboard",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fairlight CMI Series 3 mainframe",
+      "publisher": "Science Museum Group",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8607596/fairlight-cmi-series-3-mainframe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Computer musical instrument by Fairlight Instruments, 1978-1980",
+      "publisher": "Powerhouse Museum, Sydney",
+      "url": "https://collection.powerhouse.com.au/object/152404",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fairlight: The Whole Story",
+      "publisher": "Audio Media, copy at anerd.com",
+      "url": "https://www.anerd.com/fairlight/fairlightstory.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fairlight CMI",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fairlight_CMI",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Running Up That Hill",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Running_Up_That_Hill",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Synclavier Regen",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/reviews/synclavier-regen",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Beat It",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Beat_It",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the Synclavier",
+      "publisher": "Perfect Circuit",
+      "url": "https://www.perfectcircuit.com/signal/synclavier-history",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Jazz from Hell",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jazz_from_Hell",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Synclavier",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Synclavier",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Synclavier Early History",
+      "publisher": "Synclavier European Services",
+      "url": "http://www.500sound.com/synclavierhistory.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "LinnDrum",
+      "publisher": "Forat Music and Electronics",
+      "url": "http://www.forat.com/drummachines/drum.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Linn LM-1",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Linn_LM-1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Museum of past products",
+      "publisher": "Roger Linn Design",
+      "url": "https://www.rogerlinndesign.com/about/about-museum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "When Doves Cry",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/When_Doves_Cry",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "LinnDrum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/LinnDrum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland TR-808 Service Manual",
+      "publisher": "Roland, scan at the Internet Archive",
+      "url": "https://archive.org/details/roland_Roland_TR-808_Service_Manual",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How the Roland TR-808 revolutionized music",
+      "publisher": "The Verge",
+      "url": "https://www.theverge.com/2017/4/3/15162488/roland-tr-808-music-drum-machine-revolutionized-music",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland TR-808",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Roland_TR-808",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Planet Rock (song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Planet_Rock_(song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sexual Healing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sexual_Healing",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland TR-909 Service Notes",
+      "publisher": "Roland, scan at the Internet Archive",
+      "url": "https://archive.org/details/synth_Roland_TR-909_service_notes",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland TR-909",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Roland_TR-909",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland TB-303 Service Notes",
+      "publisher": "Roland, scan at the Internet Archive",
+      "url": "https://archive.org/details/roland_Roland_TB303",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Acid Tracks",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Acid_Tracks",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland TB-303",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Roland_TB-303",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland TB-303",
+      "publisher": "Vintage Synth Explorer",
+      "url": "https://www.vintagesynth.com/roland/tb-303",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha DX7 user's guide",
+      "publisher": "Yamaha, scan at the Internet Archive",
+      "url": "https://archive.org/details/manualsonline-id-950d77be-e778-449e-9aa3-885790bf3d91",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha DX7 and DX9 Service Manual",
+      "publisher": "Yamaha, scan at the Internet Archive",
+      "url": "https://archive.org/details/yamaha_dx7_9_service_manual",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "An Introduction to FM",
+      "publisher": "CCRMA, Stanford University",
+      "url": "https://ccrma.stanford.edu/software/snd/snd/fm.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "FM Tone Generators and the Dawn of Home Music Production",
+      "publisher": "Yamaha",
+      "url": "https://uk.yamaha.com/en/products/contents/music_production/synth_40th/history/chapter02/index.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha DX7",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yamaha_DX7",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Danger Zone (song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Danger_Zone_(song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Synapses 009, the design of the DX7 (in Japanese)",
+      "publisher": "Yamaha Design Laboratory",
+      "url": "https://www.yamaha.com/en/about/design/synapses/id_009/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Simmons SDS5 owner's manual",
+      "publisher": "Simmons, scan at the Internet Archive",
+      "url": "https://archive.org/details/synthmanual-sds-5-owners-manual",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Company Report: Simmons (One Two Testing, June 1985)",
+      "publisher": "muzines",
+      "url": "https://www.muzines.co.uk/articles/company-report-simmons/11795",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Simmons SDSV",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Simmons_SDSV",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Simmons SDS5",
+      "publisher": "Hollow Sun",
+      "url": "https://hollowsun.com/nostalgia/vintage/sds5/index.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "SP-1200",
+      "publisher": "Rossum Electro-Music",
+      "url": "https://www.rossum-electro.com/products/sp-1200",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "E-mu SP-1200",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/E-mu_SP-1200",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "This Year's Model (Music Technology, January 1988)",
+      "publisher": "muzines",
+      "url": "https://www.muzines.co.uk/articles/this-years-model/2225",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Akai MPC60 brochure",
+      "publisher": "Akai, scan at the Internet Archive",
+      "url": "https://archive.org/details/Akai_MPC60_brochure",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Akai MPC",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Akai_MPC",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roger FAQ",
+      "publisher": "Roger Linn Design",
+      "url": "https://www.rogerlinndesign.com/about/roger-faq",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Endtroducing.....",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Endtroducing.....",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Korg M1 owner's manual",
+      "publisher": "Korg, scan at the Internet Archive",
+      "url": "https://archive.org/details/JL11255",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Korg M1",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Korg_M1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Show Me Love (Robin S. song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Show_Me_Love_(Robin_S._song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Korg M1",
+      "publisher": "Vintage Synth Explorer",
+      "url": "https://www.vintagesynth.com/korg/m1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Technics SL-1200MK2",
+      "publisher": "Hifi-Wiki",
+      "url": "https://hifi-wiki.com/index.php/Technics_SL-1200MK2",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Turntablism",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Turntablism",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Technics SL-1200",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Technics_SL-1200",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Adventures of Grandmaster Flash on the Wheels of Steel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Grandmaster_Flash_on_the_Wheels_of_Steel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Polyend Tracker",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/reviews/polyend-tracker",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tracker+",
+      "publisher": "Polyend",
+      "url": "https://polyend.com/tracker-plus/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music tracker",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Music_tracker",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Manual: Patterns",
+      "publisher": "OpenMPT Wiki",
+      "url": "https://wiki.openmpt.org/Manual:_Patterns",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Impact GX49 and GX61 mk3",
+      "publisher": "Nektar Technology",
+      "url": "https://nektartech.com/impact-gx49-gx61/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "MIDI History Chapter 6: MIDI Begins 1981-1983",
+      "publisher": "The MIDI Association",
+      "url": "https://midi.org/midi-history-chapter-6-midi-begins-1981-1983",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "MIDI controller",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/MIDI_controller",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Visions (Grimes album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Visions_(Grimes_album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Construction Details A-100",
+      "publisher": "Doepfer Musikelektronik",
+      "url": "https://www.doepfer.de/a100_man/a100m_e.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Eurorack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eurorack",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Doepfer A-100",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Doepfer_A-100",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Caterina Barbieri",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Caterina_Barbieri",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Doepfer A100",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/reviews/doepfer-a100",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "RC-20 Loop Station, owner's manual",
+      "publisher": "Boss, scan at the Internet Archive",
+      "url": "https://archive.org/details/manualzz-id-1100512",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "RC-5 Loop Station, specifications",
+      "publisher": "Boss",
+      "url": "https://www.boss.info/global/products/rc-5/specifications/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The history of looping music",
+      "publisher": "Looper's Delight",
+      "url": "https://www.loopers-delight.com/history/Loophist.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Live looping",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Live_looping",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Black Horse and the Cherry Tree",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Black_Horse_and_the_Cherry_Tree",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "EWI4000s operator's manual",
+      "publisher": "Akai, scan at the Internet Archive",
+      "url": "https://archive.org/details/manualzilla-id-7307682",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lyricon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lyricon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wind controller",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wind_controller",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Michael Brecker (album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Michael_Brecker_(album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "US4038895A, Breath pressure actuated electronic musical instrument",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US4038895A/en",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "ROLI Seaboard 2",
+      "publisher": "ROLI",
+      "url": "https://roli.com/products/seaboard/rise2",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "ROLI Seaboard Grand",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/reviews/roli-seaboard-grand",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "ROLI",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/ROLI",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "La La Land",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/La_La_Land",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "monome",
+      "publisher": "monome",
+      "url": "https://monome.org",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Novation Launchpad",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/reviews/novation-launchpad",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Monome",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Monome",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Madeon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Madeon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "grid editions",
+      "publisher": "monome docs",
+      "url": "https://monome.org/docs/grid/editions/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "iMac (24-inch, M1, 2021), technical specifications",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/111895",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Digital audio workstation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Digital_audio_workstation",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Inside Track: Billie Eilish 'Bad Guy'",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/inside-track-billie-eilish-bad-guy",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Livin' la Vida Loca",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Livin'_la_Vida_Loca",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "When We All Fall Asleep, Where Do We Go?",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/When_We_All_Fall_Asleep,_Where_Do_We_Go%3F",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Inventor of Auto-Tune",
+      "publisher": "Priceonomics",
+      "url": "https://priceonomics.com/the-inventor-of-auto-tune/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Recording Cher's 'Believe'",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/recording-cher-believe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "AutoTune",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/AutoTune",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Believe (Cher song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Believe_(Cher_song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "US5973252A, Pitch detection and intonation correction apparatus and method",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US5973252A/en",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Antares ATR1",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/reviews/antares-atr1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "SIGSALY",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SIGSALY",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "American Innovations in Electronic Musical Instruments",
+      "publisher": "New Music USA",
+      "url": "https://newmusicusa.org/nmbx/american-innovations-in-electronic-musical-instruments/12",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Axel F",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Axel_F",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Synclavier KNOB, news of April 2019",
+      "publisher": "MusicPlayers.com",
+      "url": "https://musicplayers.com/2019/04/synclavier-knob-synclavier-digital-re-engineers-original-knob-from-synclavier-ii-as-standalone-knob-for-iconic-instrument-ios-apps/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "40 Years of the Yamaha DX7",
+      "publisher": "Gearnews",
+      "url": "https://www.gearnews.com/40-years-of-the-dx7-ring-those-fm-bells/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Caterina Barbieri",
+      "publisher": "Elektronmusikstudion EMS, Stockholm",
+      "url": "https://elektronmusikstudion.se/en/guest-composers/guest-composers-2026/caterina-barbieri/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Levin Minnemann Rudess",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Levin_Minnemann_Rudess",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "ROLI in financial difficulties: now officially in administration for the second time",
+      "publisher": "Synth Anatomy",
+      "url": "https://synthanatomy.com/2026/10/roli-is-facing-serious-financial-difficulties-for-the-second-time.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Studer A80 Master Audio Tape Recorder",
+      "publisher": "Science Museum Group",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8355670/studer-a80-master-audio-tape-recorder",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Studer A80 master tape machine",
+      "publisher": "Tannoyista",
+      "url": "https://www.tannoyista.com/2021/09/studer-a80-master-tape-machine.html?m=1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tape recorder",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tape_recorder",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musique concrète",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Musique_concrète",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Delia and the Doctor Who theme",
+      "publisher": "Delia Derbyshire Day",
+      "url": "https://deliaderbyshireday.com/delia-and-the-doctor-who-theme/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gesang der Jünglinge",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gesang_der_Jünglinge",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tomorrow Never Knows",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tomorrow_Never_Knows",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "It's Gonna Rain",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/It's_Gonna_Rain",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Korg SQ-10 Analog Sequencer: Owner's Manual",
+      "publisher": "Korg, at Vintage Synth Explorer",
+      "url": "https://www.vintagesynth.com/sites/default/files/2017-05/SQ-10_Usermanual.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Don Buchla: Passing the Acid Test",
+      "publisher": "Red Bull Music Academy",
+      "url": "https://www.redbullmusicacademy.com/lectures/don-buchla-passing-the-acid-test/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Remembering Synthesizer Innovator Don Buchla (1937 to 2016)",
+      "publisher": "Bob Moog Foundation",
+      "url": "https://moogfoundation.org/remembering-synthesizer-innovator-don-buchla-1937-2016/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music sequencer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Music_sequencer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Analog sequencer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Analog_sequencer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kraftwerk",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kraftwerk",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trans-Europe Express (album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trans-Europe_Express_(album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "I Feel Love",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/I_Feel_Love",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Phaedra (album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Phaedra_(album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha CS-80",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yamaha_CS-80",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha CS-80 Owner's Manual",
+      "publisher": "Yamaha, at the Internet Archive",
+      "url": "https://archive.org/stream/synthmanual-yamaha-cs-80-owners-manual/yamahacs-80ownersmanual_djvu.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha CS80",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/reviews/yamaha-cs80",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha CS-80",
+      "publisher": "Hollow Sun",
+      "url": "http://hollowsun.com/nostalgia/contributors/cs80/index.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha CS-80",
+      "publisher": "Polynominal",
+      "url": "https://www.polynominal.com/yamaha-cs80/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Blade Runner (soundtrack)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Blade_Runner_(soundtrack)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Spiral (Vangelis album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Spiral_(Vangelis_album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Around the World (Daft Punk song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Around_the_World_(Daft_Punk_song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tracker",
+      "publisher": "Polyend",
+      "url": "https://polyend.com/tracker/",
+      "read": "2026-12-30"
+    }
+  ]
+}

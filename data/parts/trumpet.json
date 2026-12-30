@@ -1,0 +1,174 @@
+{
+  "id": "trumpet",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Mouthpiece": {
+      "why": "The tube is far too narrow for the lips. The cup gives them room to buzz, and its rim limits how much of them can move. Then a narrow throat leads into the tube.",
+      "ref": 0,
+      "fact": {
+        "text": "Slap the wide end on the palm of your hand and it pops with a note of its own. Players compare mouthpieces this way. A bigger cup pops lower.",
+        "ref": 0
+      }
+    },
+    "Leadpipe": {
+      "why": "It joins the narrow end of the mouthpiece to the wider tube. The way it widens changes the pitch and the feel of single notes, but hardly the tone color.",
+      "ref": 4,
+      "fact": {
+        "text": "In the late 1860s Besson sold trumpets with a pipe that came off, so players could fit crooks for other keys. The B-flat trumpets that followed in the 1880s had a fixed pipe.",
+        "ref": 5
+      }
+    },
+    "Tuning slide": {
+      "why": "The player must match the pitch of the others. Pulled out, this bend makes the tube longer, and the pitch falls by up to a half step.",
+      "ref": 3,
+      "fact": {
+        "text": "The first main slide of this kind was not made for a trumpet. It appeared on a horn in 1781.",
+        "ref": 3
+      }
+    },
+    "Water key": {
+      "why": "Water gathers at the lowest bend, and it makes the note pop and bubble. The key opens a small hole there. Without it the player would have to turn the trumpet over.",
+      "ref": 10,
+      "fact": {
+        "text": "Many people call it a spit valve, but much of this water is not spit. It is the warm breath of the player, which turns to water on the cool metal.",
+        "ref": 10
+      }
+    },
+    "Valve casings": {
+      "why": "They hold the pistons and all the tubes that meet there. The air comes from the tuning slide into the third valve and leaves from the first one, whether a valve is down or not.",
+      "ref": 5,
+      "fact": {
+        "text": "Why does the middle valve have the shortest loop? The loops of the outer valves can lie flat in line with the valves. The middle one has to stick out, so it got the one that is least in the way.",
+        "ref": 0
+      }
+    },
+    "Pistons": {
+      "why": "Each one switches a loop into the tube or out of it. With three of them the player can reach all the notes between the natural tones.",
+      "ref": 2,
+      "fact": {
+        "text": "Good pistons are often made of Monel, a metal of about two parts nickel and one part copper. It resists corrosion better than nickel silver.",
+        "ref": 6
+      }
+    },
+    "Springs": {
+      "why": "The finger only pushes a piston down. The spring brings it up again when the finger lets go.",
+      "ref": 7
+    },
+    "Top caps": {
+      "why": "They close the casings and keep the pistons in their place. The player unscrews them to oil the valves.",
+      "ref": 7,
+      "fact": {
+        "text": "Never use pliers on a stuck cap. A repairer taps gently around it with a wooden mallet, and then it turns.",
+        "ref": 9
+      }
+    },
+    "Finger buttons": {
+      "why": "Three fingers are enough. With eight combinations, and the right lips, they give all twelve notes of the scale.",
+      "ref": 2,
+      "fact": {
+        "text": "Eight combinations make only seven lengths of tube, because valves one and two together are about as long as valve three alone.",
+        "ref": 2
+      }
+    },
+    "Bottom caps": {
+      "why": "They close the casings from below. When a piston comes down, the air under it leaves through the hole in the cap.",
+      "ref": 6
+    },
+    "First valve slide": {
+      "why": "It belongs to the loop that lowers the tube by a whole step. The left thumb can push it out a little during the music to correct a note.",
+      "ref": 8,
+      "fact": {
+        "text": "How long is this loop? This model has 17.9 cm, a calculated length for a tube of 148 cm. One large maker writes 16 cm.",
+        "ref": 8
+      }
+    },
+    "Second valve slide": {
+      "why": "Its loop has only 8.6 cm and lowers the tube by a half step, the smallest step on the keyboard.",
+      "ref": 1
+    },
+    "Third valve slide": {
+      "why": "Two loops together are a little too short, because the tube is longer now and each half step needs more. The player pushes this slide out to make up for it.",
+      "ref": 0,
+      "fact": {
+        "text": "Valve one alone needs 17.9 cm for its two half steps. If the tube is already longer by valve three, the same two half steps would need more than 21 cm.",
+        "ref": 1
+      }
+    },
+    "Bell": {
+      "why": "It lets the sound out and tunes the trumpet. The flare moves the low natural tones up until they stand in a clean series, and it throws the high ones forward.",
+      "ref": 0,
+      "fact": {
+        "text": "Mainly the last 15 cm shape the tone. A slim flare sounds bright and piercing, and a wide, quick flare sounds dark and warm.",
+        "ref": 4
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Brass instrument (lip reed) acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/brassacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Trumpet",
+      "publisher": "HyperPhysics, Georgia State University",
+      "url": "https://hyperphysics.gsu.edu/hbase/Music/trumpet.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trumpet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trumpet in C",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/brass/trumpet-c",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Difference Between Trumpet and Cornet",
+      "publisher": "Robb Stewart Brass Instruments",
+      "url": "https://www.robbstewart.com/difference-between-trumpet-and-cornet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the Modern Trumpet",
+      "publisher": "Robb Stewart Brass Instruments",
+      "url": "https://www.robbstewart.com/history-of-the-modern-trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3D Printing Valves",
+      "publisher": "Robb Stewart Brass Instruments",
+      "url": "https://www.robbstewart.com/3d-printing-valves",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care & Feeding of the Trumpet",
+      "publisher": "Nick Rail Music",
+      "url": "https://www.nickrailmusic.com/t-trumpetcare.aspx",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Structure of the Trumpet",
+      "publisher": "Yamaha, Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/trumpet/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Freeing Stuck Valves",
+      "publisher": "Robb Stewart Brass Instruments",
+      "url": "https://www.robbstewart.com/freeing-valves",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Water key",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Water_key",
+      "read": "2026-12-30"
+    }
+  ]
+}

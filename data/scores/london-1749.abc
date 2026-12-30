@@ -1,0 +1,83 @@
+X:1
+T:Music for the Royal Fireworks, HWV 351: La Réjouissance
+C:George Frideric Handel
+% Notes: typed from the edition of the German Handel Society, volume 47, Leipzig 1886, pages 124 and 125 (public domain): https://www.digitale-sammlungen.de/en/view/bsb00016884?page=134
+% The first trumpet and the bass are compared note by note with an encoding by Cyprien Lecourt (CC0): https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1864
+% The whole piece once, without the repeats. The print asks for it three times: by the trumpets, by the horns and oboes, and "all together". This is the third time.
+% The horns read the notes of the second and third trumpet and sound an octave lower. The contrabassoon plays the part of the bassoons an octave lower.
+% End of bar 10: the print has d for the second trumpet, but e for the horn that plays the same notes. The chord is A major, so both have e here.
+%%setbarnb 0
+M:4/4
+L:1/16
+Q:1/4=112
+V:T1 name="Natural trumpet 1 in D" clef=treble
+V:T2 name="Natural trumpet 2 in D" clef=treble
+V:T3 name="Natural trumpet 3 in D (principal)" clef=treble
+V:H1 name="Natural horn 1 and 2 in D" clef=treble
+V:H3 name="Natural horn 3 in D" clef=treble
+V:Ti name="Timpani" clef=bass
+V:O1 name="Baroque oboe 1" clef=treble
+V:O2 name="Baroque oboe 2" clef=treble
+V:Bn name="Bassoon" clef=bass
+V:Cb name="Contrabassoon" clef=bass
+K:D
+V:T1
+!f!A2 | d2d2d2d2 defe d2de | f2f2f2f2 fgag f2fg | a2a2a2a2 a6 d'2 |
+a2f2z2d'2 a2f2z2a2 | a2ba g2f2 e6 a2 | a2ba g2f2 e3fe3f | efef efef e6 e2 |
+f^gab ^g3a a6 e2 | e2fg a2f2 e4- e2df | e4- e2df e4 z2a2 | a2bc' d'2b2 a4- a2gb |
+a4- a2gb a6 a2 | b4- b2gb a4- a2fa | g4- g2eg f4- f2df | e2A2A2e2 f2d2d2ef |
+g2e2e2fg a2f2f2ga | b3g a3f g2fe a2g2 | f3e e3d d6 |]
+V:T2
+!f!z2 | z4z2A2 A4 z2A2 | d2d2d2d2 defe d2de | f2f2f2f2 f6 a2 |
+f2d2z2a2 f2d2z2f2 | f2gf e2d2 e6 f2 | f2gf e2d2 a6 d2 | e3de3d e2A2e2e2 |
+d2f2e2e2 e6 e2 | e2de f2d2 e2A2 A4 | A2e2A2Ad A6 e2 | f4- f2ge f4- f2eg |
+f4- f2eg f6 f2 | g4- g2eg f4- f2df | e6 e2 d2A2A2A2 | e4 z2e2 d2A2A2d2 |
+e2A2A2e2 f2d2d2ef | g3e f3d e2g2f2e2 | d2F2A2A2 F6 |]
+V:T3
+!f!z2 | z4z2F2 F4z4 | z4z2A2 A4 z2A2 | d2d2d2d2 d2A2F2D2 |
+d2A2F2D2 d2A2F2D2 | d2DF A2A2 A2AA A2F2 | d2DF A2A2 A4 A,4 | A4A4 A4 A2A2 |
+A2d2D2D2 A6 A2 | A4 z2A2 A4 z2A2 | A2A,A, A,2F2 A2AA A2A2 | F2D2 d4 z2D2 D4 |
+z2d2d2A2 d2A2d2d2 | d2D2 d4 z2d2 A4 | z2A2A2A2 A2D2D2F2 | A4 z2A2 A2F2F2A2 |
+A4 z2A2 d2A2A2d2 | d4d4A4A4 | A2A,2A2A2 A6 |]
+V:H1
+!f!z2 | z4z2A,2 A,4 z2A,2 | D2D2D2D2 DEFE D2DE | F2F2F2F2 F6 A2 |
+F2D2z2A2 F2D2z2F2 | F2GF E2D2 E6 F2 | F2GF E2D2 A6 D2 | E3DE3D E2A,2E2E2 |
+D2F2E2E2 E6 E2 | E2DE F2D2 E2A,2 A,4 | A,2E2A,2A,D A,6 E2 | F4- F2GE F4- F2EG |
+F4- F2EG F6 F2 | G4- G2EG F4- F2DF | E6 E2 D2A,2A,2A,2 | E4 z2E2 D2A,2A,2D2 |
+E2A,2A,2E2 F2D2D2EF | G3E F3D E2G2F2E2 | D2F,2A,2A,2 F,6 |]
+V:H3
+!f!z2 | z4z2F,2 F,4z4 | z4z2A,2 A,4 z2A,2 | D2D2D2D2 D2A,2F,2D,2 |
+D2A,2F,2D,2 D2A,2F,2D,2 | D2D,F, A,2A,2 A,2A,A, A,2F,2 | D2D,F, A,2A,2 A,4 A,,4 | A,4A,4 A,4 A,2A,2 |
+A,2D2D,2D,2 A,6 A,2 | A,4 z2A,2 A,4 z2A,2 | A,2A,,A,, A,,2F,2 A,2A,A, A,2A,2 | F,2D,2 D4 z2D,2 D,4 |
+z2D2D2A,2 D2A,2D2D2 | D2D,2 D4 z2D2 A,4 | z2A,2A,2A,2 A,2D,2D,2F,2 | A,4 z2A,2 A,2F,2F,2A,2 |
+A,4 z2A,2 D2A,2A,2D2 | D4D4A,4A,4 | A,2A,,2A,2A,2 A,6 |]
+V:Ti
+!f!z2 | z4z2D,2 D,4z4 | z4z2D,2 D,4z4 | z4z2A,,2 D,2D,2D,2D,2 |
+D,2D,D, D,2D,2 D,2D,D, D,2D,2 | D,2D,2A,,2D,2 A,,2A,,A,, A,,2A,,2 | D,2D,2A,,2D,2 A,,4A,,4 | A,,4A,,4 A,,6A,,2 |
+D,2A,,2D,3D, A,,6 A,,2 | A,,4z2D,2 A,,4z2D,2 | A,,4z2D,2 A,,4z2A,,2 | D,4z2D,2 D,4z2D,2 |
+D,4z2D,2 D,4z2D,2 | D,2D,D, D,2D,2 D,2D,D, D,2D,2 | A,,2A,,A,, A,,2A,,2 D,2D,D, D,2D,2 | A,,4z2A,,2 D,4z2D,2 |
+A,,4z2A,,2 D,2D,2D,2D,2 | D,4D,4D,4A,,2A,,2 | D,2D,D, A,,2A,,2 D,6 |]
+V:O1
+!f!A2 | d2d2d2d2 defe d2de | f2f2f2f2 fgag f2fg | a2a2a2a2 a6 d'2 |
+a2f2z2d'2 a2f2z2a2 | a2ba g2f2 e6 a2 | a2ba g2f2 e3fe3f | efef efef e6 e2 |
+f^gab ^g3a a6 e2 | e2fg a2f2 e4- e2df | e4- e2df e4 z2a2 | a2bc' d'2b2 a4- a2gb |
+a4- a2gb a6 a2 | b2b2- bagb a2a2- agfa | g2g2- gfeg f2f2- fedf | e2e2- efge f2d2 d2ef |
+g2e2e2fg a2f2f2ga | b3g a3f g2fe a2g2 | f3e e3d d6 |]
+V:O2
+!f!z2 | z4z2A2 A4z2A2 | d2d2d2d2 defe d2de | f2f2f2f2 f6 a2 |
+f2d2z2a2 f2d2z2f2 | f2gf e2d2 c6 f2 | f2gf e2d2 c3dc3d | cdcd cdcd c6 c2 |
+d2dc B3B c6 c2 | c2de f2d2 c4- c2Ad | c4- c2Ad c2cd e2c2 | f4- f2ge f4- f2eg |
+f4- f2eg f6 f2 | g2g2- gfeg f2f2- fedf | e2e2- edce d2A2 d4- | d2cB cdec A6 d2 |
+e2c2c2de f2d2d2ef | g3e f3d c2d2e2c2 | d2B2 c3d d6 |]
+V:Bn
+!f!z2 | z4z2D,2 D,4z4 | z4z2D,2 D,4z4 | z2D,2F,2A,2 D2A,2F,2D,2 |
+D2A,2F,2D,2 D2A,2F,2D,2 | D2D,2C,2D,2 A,2A,B, C2A,2 | D,2D2C2D2 A,3D,A,3D, | A,2A,,2C,2E,2 A,2E,2C,2A,,2 |
+D,2B,,2E,2E,,2 A,,6 A,,2 | A,4 z2D,2 A,2A,B, C2D2 | A,2A,,B,, C,2D,2 A,2A,B, C2A,2 | D2D,2B,,2G,,2 D,2D2B,2G,2 |
+D2D,2B,,2G,,2 D,2D,E, F,2D,2 | G,2D,2B,,2C,2 D,2F,2A,2D2 | E,2F,G, A,2A,,2 D,6 F,2 | A,2A,,2A,2C2 D2F,2F,2B,2 |
+E,2A,2A,2G,2 F,2A,2D2D,2 | G,2G,,2D,2F,2 E,2D2C2A,2 | D2G,2A,2A,,2 D,6 |]
+V:Cb
+!f!z2 | z4z2D,,2 D,,4z4 | z4z2D,,2 D,,4z4 | z2D,,2F,,2A,,2 D,2A,,2F,,2D,,2 |
+D,2A,,2F,,2D,,2 D,2A,,2F,,2D,,2 | D,2D,,2C,,2D,,2 A,,2A,,B,, C,2A,,2 | D,,2D,2C,2D,2 A,,3D,,A,,3D,, | A,,2A,,,2C,,2E,,2 A,,2E,,2C,,2A,,,2 |
+D,,2B,,,2E,,2E,,,2 A,,,6 A,,,2 | A,,4 z2D,,2 A,,2A,,B,, C,2D,2 | A,,2A,,,B,,, C,,2D,,2 A,,2A,,B,, C,2A,,2 | D,2D,,2B,,,2G,,,2 D,,2D,2B,,2G,,2 |
+D,2D,,2B,,,2G,,,2 D,,2D,,E,, F,,2D,,2 | G,,2D,,2B,,,2C,,2 D,,2F,,2A,,2D,2 | E,,2F,,G,, A,,2A,,,2 D,,6 F,,2 | A,,2A,,,2A,,2C,2 D,2F,,2F,,2B,,2 |
+E,,2A,,2A,,2G,,2 F,,2A,,2D,2D,,2 | G,,2G,,,2D,,2F,,2 E,,2D,2C,2A,,2 | D,2G,,2A,,2A,,,2 D,,6 |]

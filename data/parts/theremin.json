@@ -1,0 +1,206 @@
+{
+  "id": "theremin",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Cabinet": {
+      "why": "It holds all the electric parts. The rod stands on its top, and the loop hangs at its side. The front slopes like a desk and has a shelf for the music, because both hands stay in the air.",
+      "ref": 10,
+      "fact": {
+        "text": "The cabinets came from the Jamestown Mantel Company. Its furniture makers joined the boards with a tongue and groove that you can see only when the doors are open.",
+        "ref": 1
+      }
+    },
+    "Stand": {
+      "why": "It lifts the rod to the right height. The makers told the player to stand so that the stretched right arm, with the hand closed, just reaches the rod.",
+      "ref": 0,
+      "fact": {
+        "text": "With the hand back at the shoulder, the tone should sink so low that it stops. So the whole range of the instrument is about as long as one arm.",
+        "ref": 0
+      }
+    },
+    "Rear doors": {
+      "why": "They let a repairer reach the tubes. A switch behind one of them turns the power off when the doors open, because the parts inside carry a high voltage. They are closed while someone plays.",
+      "ref": 0,
+      "fact": {
+        "text": "Both doors at the bottom have a number stamped into the wood. It is usually not higher than 500.",
+        "ref": 2
+      }
+    },
+    "Pitch rod": {
+      "why": "People call it an antenna, but it sends and receives no message. It is one side of a capacitor, a thing that stores a little charge. The hand is the other side.",
+      "ref": 3,
+      "fact": {
+        "text": "The inventor first worked on a radio alarm that noticed people. A body near the device changed its signal. In 1920 he turned this effect into an instrument.",
+        "ref": 4
+      }
+    },
+    "Volume loop": {
+      "why": "The sound of a theremin never stops by itself. The hand at this loop must make each beginning, each end and each pause. About 8 cm above the loop the sound is gone.",
+      "ref": 0,
+      "fact": {
+        "text": "Some players swap the hands. Then the left one makes the pitch, and the right one the loudness.",
+        "ref": 3
+      }
+    },
+    "Controls": {
+      "why": "One knob moves the place in the air where the tone stops, so that the range fits the arm of the player. The other one sets the greatest loudness. Both are set before the music starts.",
+      "ref": 0,
+      "fact": {
+        "text": "Between the knobs shines a small lamp behind colored glass. It is one of the parts that are most often missing today.",
+        "ref": 5
+      }
+    },
+    "Chassis": {
+      "why": "It holds the tubes, the coils and the wires in one unit. It can slide out through the rear doors for a repair.",
+      "ref": 2,
+      "fact": {
+        "text": "Two factories built it for the same seller. General Electric made 300 and Westinghouse made 200, and experts tell them apart by the screws.",
+        "ref": 2
+      }
+    },
+    "Oscillator tubes": {
+      "why": "Each of them keeps a circuit swinging about 172,000 times in a second. Your ear stops at about 20,000. The hand at the rod slows one circuit down by up to 1,400 swings.",
+      "ref": 0,
+      "fact": {
+        "text": "Three tubes in the chassis are of the same type. If you let them change places, the theremin can get a different tone. There are six ways to do it.",
+        "ref": 6
+      }
+    },
+    "Mixer tube": {
+      "why": "It gets both circuits at once. Where they swing together they add up, and where they swing against each other they cancel. This happens as often as the two differ, and that you can hear.",
+      "ref": 3,
+      "fact": {
+        "text": "Radio operators knew this trick already. Reginald Fessenden used it in 1901 to turn silent radio waves into a tone for the ear.",
+        "ref": 7
+      }
+    },
+    "Volume tubes": {
+      "why": "The large tube drives the circuit of the loop, and this circuit heats the thin wire in the small tube. A hand near the loop puts the circuit out of tune. The wire cools, less current passes, and the sound fades.",
+      "ref": 0,
+      "fact": {
+        "text": "This circuit swings about 420,000 times in a second. That is more than twice as fast as the two circuits for the pitch.",
+        "ref": 0
+      }
+    },
+    "Amplifier": {
+      "why": "The note from the mixer is far too weak for a loudspeaker. Two tubes make it stronger, one after the other, and a transformer leads it into each of them. The loudspeaker itself is a separate piece of furniture.",
+      "ref": 0,
+      "fact": {
+        "text": "In 1929 the theremin cost 175 dollars without its tubes. With the tubes and the loudspeaker one paid about 232 dollars. Ten days after the first shows in the shops the stock market crashed.",
+        "ref": 8
+      }
+    },
+    "Oscillator coils": {
+      "why": "A coil and a capacitor pass a charge back and forth, like a weight on a spring. Their size sets the speed. Two of these coils must be nearly equal, so that the difference between them is small.",
+      "ref": 3
+    },
+    "Pitch coil": {
+      "why": "Without it, the high notes would crowd together close to the rod. The coil evens out the distances, so that an octave takes a more equal piece of air.",
+      "ref": 3,
+      "fact": {
+        "text": "Its wire is as thin as a hair. A theremin in Philadelphia was silent for more than 50 years. Among its faults were two breaks in this wire that the eye could hardly see.",
+        "ref": 1
+      }
+    },
+    "Volume coil": {
+      "why": "It tunes the loop, so that a hand can disturb it easily. A second, small winding on it takes the energy that heats the volume tube.",
+      "ref": 0,
+      "fact": {
+        "text": "The rod comes off, and it looks as if it belongs inside the cabinet when nobody plays. Restorers warn against that: it can damage the tall coils for good.",
+        "ref": 5
+      }
+    },
+    "Power unit": {
+      "why": "Tubes need a high and steady voltage. This unit makes it from the current in the wall. The tube on it lets the current pass in one direction only.",
+      "ref": 0,
+      "fact": {
+        "text": "The maker called it a socket power unit. In the 1920s some rooms had no outlet, only a lamp on the ceiling. People took out the bulb and connected their devices there.",
+        "ref": 5
+      }
+    },
+    "Pitch hand": {
+      "why": "The body holds a little charge, as if it were connected to the ground. The closer the hand, the more charge the rod can hold, and the slower its circuit swings. There are no frets and no marks: the ear must find each note.",
+      "ref": 3,
+      "fact": {
+        "text": "Clara Rockmore found that the tone is steadier when the tips of the thumb and the forefinger touch. The hand is drawn like this.",
+        "ref": 9
+      }
+    },
+    "Volume hand": {
+      "why": "It works like the bow of a violin. If it stays up while the other hand moves, you hear every pitch on the way as one long howl. So it dips between the notes.",
+      "ref": 3,
+      "fact": {
+        "text": "A theremin player must play the rests as well as the notes, said Clara Rockmore.",
+        "ref": 3
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "RCA Theremin service notes",
+      "publisher": "RCATheremin.com",
+      "url": "https://www.rcatheremin.com/servicenotes.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Theremin repair and restoration",
+      "publisher": "RCATheremin.com",
+      "url": "https://www.rcatheremin.com/restoration.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "RCA Theremin identification and serial numbers",
+      "publisher": "RCATheremin.com",
+      "url": "https://www.rcatheremin.com/identification.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Theremin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Theremin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "From Physical Law to Artistic Expression: An Analysis of the Theremin",
+      "publisher": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/21m-380-music-and-technology-contemporary-history-and-aesthetics-fall-2009/4c9f255eb012c3147cd9b2f12d156d2d_MIT21M_380F09_proj_mtech_1.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "RCA Theremin frequently asked questions",
+      "publisher": "RCATheremin.com",
+      "url": "https://www.rcatheremin.com/faq.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "RCA Theremin sound, tone, and vacuum tube advice",
+      "publisher": "RCATheremin.com",
+      "url": "https://www.rcatheremin.com/tone.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Heterodyne",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Heterodyne",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The RCA Theremin",
+      "publisher": "RCATheremin.com",
+      "url": "https://www.rcatheremin.com/index.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clara Rockmore",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clara_Rockmore",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "RCA Theremin instruction manual",
+      "publisher": "RCATheremin.com",
+      "url": "https://www.rcatheremin.com/instructionmanual.php",
+      "read": "2026-12-30"
+    }
+  ]
+}

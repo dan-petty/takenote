@@ -1,0 +1,164 @@
+{
+  "id": "mandolin",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Top": {
+      "why": "The strings shake the bridge, and the bridge shakes the top. Eight metal strings pull hard. A flat, thin board would sink under that load, so the top has a bend that takes the tension.",
+      "ref": 0,
+      "fact": {
+        "text": "Some mandolins with bronze strings had the bent top already. Pasquale Vinaccia took it over for his stronger steel strings, about 1835.",
+        "ref": 1
+      }
+    },
+    "Rosette": {
+      "why": "The hole connects the air in the bowl with the air outside. Some makers fill it with a carved rose. Others leave it open, as here, and put a border around it.",
+      "ref": 0
+    },
+    "Scratch plate": {
+      "why": "The pick crosses the strings fast and can hit the wood below them. The hard plate takes these hits. In the 1800s, plates of tortoise shell in the shape of a butterfly were in fashion.",
+      "ref": 2,
+      "fact": {
+        "text": "On a mandolin that Antonio Vinaccia made in Naples in 1772, this plate is made of tortoise shell. It lies between the hole and the bridge.",
+        "ref": 3
+      }
+    },
+    "Bars": {
+      "why": "They keep the thin top stable under the strings. Two tall bars stand above and below the sound hole. The third one and the flat strip came later, when the instrument grew.",
+      "ref": 9,
+      "fact": {
+        "text": "Giovanni Battista Fabricatore, a maker in Naples, added the third bar and the strip in 1793. Makers in Italy still use both.",
+        "ref": 9
+      }
+    },
+    "Bowl": {
+      "why": "It holds the air that swings with the top. Narrow strips are easy to bend, and together they make a deep, light shell. A deeper bowl gives the tone more resonance.",
+      "ref": 1,
+      "fact": {
+        "text": "In the United States people call it the potato bug or tater bug, because of its round back with stripes of two colors.",
+        "ref": 0
+      }
+    },
+    "End clasp": {
+      "why": "All the ribs run to one point at the end, where they are very narrow. The clasp covers their ends and ties them together.",
+      "ref": 4
+    },
+    "Blocks": {
+      "why": "The strings pull at both ends of the thin bowl. Solid wood inside takes this pull. The tailpiece is fixed to the block at the end.",
+      "ref": 5
+    },
+    "Neck and head": {
+      "why": "It holds the strings at their full length, and its flat front carries the fingerboard. The flat head gives room for the eight posts.",
+      "ref": 0
+    },
+    "Fingerboard": {
+      "why": "Hard wood resists the steel strings. On early mandolins the board was level with the top. When it was raised, it could go on over the body to the sound hole and carry more frets.",
+      "ref": 1
+    },
+    "Frets": {
+      "why": "The finger presses the pair of strings behind a fret, and the string then ends at the metal. Each fret makes the note one half step higher.",
+      "ref": 0,
+      "fact": {
+        "text": "About 1835 Pasquale Vinaccia raised the fingerboard and made it longer, so that it had 17 frets.",
+        "ref": 1
+      }
+    },
+    "Nut": {
+      "why": "The open strings swing between this strip and the bridge, which stand 330 mm apart. The strings of a cello are about twice as long.",
+      "ref": 0
+    },
+    "Tuning machines": {
+      "why": "Steel strings are tight, and a small turn changes the note a lot. The worm and the wheel make the turn slow, and the string cannot pull the post back.",
+      "ref": 8,
+      "fact": {
+        "text": "On old mandolins the posts often stand 23 to 25 mm apart. A new set fits only if this distance is the same.",
+        "ref": 6
+      }
+    },
+    "Bridge": {
+      "why": "It carries the shake of the strings into the top. It is not glued, so the player can move it until the notes at the frets are right.",
+      "ref": 0,
+      "fact": {
+        "text": "Bridges from Naples often have a brass rod under the strings. German makers used bone.",
+        "ref": 7
+      }
+    },
+    "Tailpiece": {
+      "why": "The bridge stands loose, so it cannot hold the strings. They pass over it and over the edge of the body, and their loops hang on these posts.",
+      "ref": 5
+    },
+    "Strings": {
+      "why": "Two equal strings give a louder and fuller note than one. The pairs have the notes of the four strings of a violin: G, D, A and E.",
+      "ref": 0,
+      "fact": {
+        "text": "In 1805 the player Bartolomeo Bortolazzi did not like the new wire strings. He found their tone hard, like that of a zither.",
+        "ref": 0
+      }
+    },
+    "Pick": {
+      "why": "A plucked note on a mandolin fades fast. The pick goes down and up very quickly over the pair, and the ear hears one long note. This is called tremolo.",
+      "ref": 0
+    }
+  },
+  "refs": [
+    {
+      "title": "Mandolin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mandolin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the mandolin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_mandolin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mandolin: a brief history",
+      "publisher": "Mandolin Luthier, repairer of mandolins",
+      "url": "http://www.mandolinluthier.com/history.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mandolin by Antonio Vinaccia, Naples 1772",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O372400/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mandolin: tailpieces",
+      "publisher": "Mandolin Luthier, repairer of mandolins",
+      "url": "http://www.mandolinluthier.com/mandolin%20tailpieces.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mandolin: tuners",
+      "publisher": "Mandolin Luthier, repairer of mandolins",
+      "url": "http://www.mandolinluthier.com/mandolin%20tuners.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mandolin: bridges",
+      "publisher": "Mandolin Luthier, repairer of mandolins",
+      "url": "http://www.mandolinluthier.com/mandolin-bridges.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Machine head",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Machine_head",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Soundboard construction of Vinaccia mandolins around 1900",
+      "publisher": "Alfred Woll, Guild of American Luthiers",
+      "url": "https://luth.org/2021_0352100-143-woll-vin/",
+      "read": "2026-12-30"
+    }
+  ]
+}

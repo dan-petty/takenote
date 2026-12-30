@@ -1,0 +1,70 @@
+X:1
+T:Brandenburg Concerto No. 4 in G major, BWV 1049: I, bars 1-25
+C:Johann Sebastian Bach
+M:3/8
+L:1/16
+Q:"Allegro" 3/8=66
+V:Vp name="Solo violin" clef=treble
+V:R1 name="Alto recorder 1" clef=treble
+V:R2 name="Alto recorder 2" clef=treble
+V:V1 name="Violin I" clef=treble
+V:V2 name="Violin II" clef=treble
+V:Va name="Viola" clef=alto
+V:Vc name="Cello" clef=bass
+V:Vo name="Violone" clef=bass
+V:Hc name="Harpsichord" clef=bass
+K:G
+V:Vp
+!f!g2z2z2 | a2z2z2 | b2z2z2 | z6 | z6 | z6 |
+g2z2z2 | a2z2z2 | b2z2z2 | z6 | z6 | z6 |
+zBcdef | gbbgge | e^cdefg | a^c'c'aaf | fdefga | gd'd'bbg |
+gbbgge | eggee^c | ^ceeccA | A^ccAAF | FAdAFD | ^CEAECA, |
+a6- |]
+V:R1
+!f!d'6- | d'6- | d'2c'2b2 | z2bc'd'2 | c'2b2a2 | z2abc'2 |
+bd'g'd'bg | fad'afd | b2a2g2 | z2gab2 | a2g2f2 | z2fga2 |
+g6- | g6- | gefgab | ^c'af^cfa | d2 b4- | b6- |
+b2g2b2 | e'6- | e'AA^cce | e^cceea | a6- | a6- |
+a2g2f2 |]
+V:R2
+!f!bd'g'd'bg | fad'afd | b2a2g2 | z2gab2 | a2g2f2 | z2fga2 |
+d6- | d6- | d2c2B2 | z2Bcd2 | c2B2A2 | z2ABc2 |
+Bdefga | bgeBeg | ^c2 a4- | a6 | afgabc' | d'bgdgb |
+g6- | g6- | g6- | gAA^cce | dfafdf | e^cAceg |
+f2e2d2 |]
+V:V1
+!mf!g2z2z2 | a2z2z2 | b2z2z2 | z6 | z6 | z6 |
+g2z2z2 | a2z2z2 | b2z2z2 | z6 | z6 | z6 |
+z6 | zbbgge | ^c2z2z2 | z^c'c'aaf | d2z2z2 | zd'd'bbg |
+g2z2z2 | zggee^c | ^c2z2z2 | zEEAA^c | d2z2z2 | e2z2z2 |
+f2z2z2 |]
+V:V2
+!mf!d2z2z2 | f2z2z2 | g2z2z2 | z6 | z6 | z6 |
+d2z2z2 | f2z2z2 | g2z2z2 | z6 | z6 | z6 |
+z6 | zggggg | g2z2z2 | zaaaaa | a2z2z2 | zbbbbb |
+b2z2z2 | zeeeee | e2z2z2 | zAAAAA | A2z2z2 | ^c2z2z2 |
+d2z2z2 |]
+V:Va
+!mf!B2z2z2 | A2z2z2 | G2z2z2 | z6 | z6 | z6 |
+B2z2z2 | A2z2z2 | G2z2z2 | G,2z2z2 | D2z2z2 | D,2z2z2 |
+G,2z2z2 | zEEEEE | E2z2z2 | zFFFFF | F2z2z2 | zGGGGG |
+G2z2z2 | zEEEEE | A2z2z2 | zEEEEE | F2z2z2 | E2z2z2 |
+D2z2z2 |]
+V:Vc
+!mf!G,2z2z2 | D,2z2z2 | G,,2z2z2 | G,2z2z2 | D,2z2z2 | D,,2z2z2 |
+G,,2z2z2 | D,2z2z2 | G,2z2z2 | z6 | z6 | z6 |
+z2G,2F,2 | E,2G,2E,2 | A,,2A,2G,2 | F,2A,2F,2 | B,,2B,2A,2 | G,2B,2G,2 |
+E,2E2D2 | ^CEECCA, | A,^CCA,A,F, | F,A,A,F,F,D, | D,2z2z2 | A,,2z2z2 |
+D,,2z2z2 |]
+V:Vo
+!mf!G,,2z2z2 | D,,2z2z2 | G,,,2z2z2 | z6 | z6 | z6 |
+G,,,2z2z2 | D,,2z2z2 | G,,2z2z2 | z6 | z6 | z6 |
+z6 | z2G,,2E,,2 | A,,2z2z2 | z2A,,2F,,2 | B,,2z2z2 | z2B,,2G,,2 |
+E,,2z2z2 | z2E,,2^C,,2 | A,,,2^C,,2A,,,2 | F,,,2A,,,2F,,,2 | D,,,2z2z2 | A,,,2z2z2 |
+D,,2z2z2 |]
+V:Hc
+!mf!G,2z2z2 | D,2z2z2 | G,,2z2z2 | G,2z2z2 | D,2z2z2 | D,,2z2z2 |
+G,,2z2z2 | D,2z2z2 | G,2z2z2 | G,2z2z2 | D2z2z2 | D,2z2z2 |
+G,2G,2G,2 | E,2G,2E,2 | A,,2A,2G,2 | F,2A,2F,2 | B,,2B,2A,2 | G,2B,2G,2 |
+E,2E2D2 | ^CEECCA, | A,^CCA,A,F, | F,A,A,F,F,D, | D,2z2z2 | A,,2z2z2 |
+D,,2z2z2 |]

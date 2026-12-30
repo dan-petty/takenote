@@ -1,0 +1,164 @@
+{
+  "id": "natural-trumpet",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Mouthpiece": {
+      "why": "The lips stretch across its rim and swing. A shallow cup makes the high notes easier, and those are the notes that lie close enough for a melody.",
+      "ref": 2,
+      "fact": {
+        "text": "Old mouthpieces that survive are clearly wider than those of a modern trumpet. The cup does not run smoothly into the throat: it ends in a sharp edge.",
+        "ref": 8
+      }
+    },
+    "Receiver": {
+      "why": "The mouthpiece slides in here. A sleeve, called a ferrule, joins this end to the first yard.",
+      "ref": 0,
+      "fact": {
+        "text": "A short extra tube in front of the trumpet makes it lower. Michael Praetorius already tells how a trumpet in D becomes one in C this way.",
+        "ref": 2
+      }
+    },
+    "First yard": {
+      "why": "It carries the air from the mouthpiece toward the bell. Its bore is narrow and does not grow, and that shape gives a trumpet its bright sound.",
+      "ref": 2,
+      "fact": {
+        "text": "Three runs side by side are an old idea. Luca della Robbia already carved a trumpet with its tube bent back like this, for the cathedral of Florence.",
+        "ref": 2
+      }
+    },
+    "First bow": {
+      "why": "It turns the tube back, so more than two meters of tube become a short trumpet. A wire through a small hole in the bell holds this bow, because nothing is soldered here.",
+      "ref": 8,
+      "fact": {
+        "text": "A silver trumpet made around 1700 is only 71 cm long and 13 cm wide, thanks to its two bends.",
+        "ref": 4
+      }
+    },
+    "Second yard": {
+      "why": "It makes the tube long. In a long tube the partials from the eighth up are low enough to play, and they lie side by side like a scale.",
+      "ref": 0,
+      "fact": {
+        "text": "Many copies of today have one, three or four small holes in the tube, which help to hit and tune the notes. This model has none, like the trumpets of Bach's time.",
+        "ref": 1
+      }
+    },
+    "Second bow": {
+      "why": "It turns the air a second time, so the bell points away from the player.",
+      "ref": 0,
+      "fact": {
+        "text": "There is no water key on an old trumpet. The player turns the whole instrument until the water runs out at one of its ends.",
+        "ref": 5
+      }
+    },
+    "Bell": {
+      "why": "It lets the sound out and tunes the trumpet. The flare moves the low natural tones up until they stand in a clean series, the only notes this trumpet has.",
+      "ref": 6,
+      "fact": {
+        "text": "For some copies a maker of today hammers the bell by hand until the metal is only 0.3 mm thin, to come close to the old sound.",
+        "ref": 3
+      }
+    },
+    "Ball": {
+      "why": "It is a place for fine work, like the garland and the sleeves. It sits around the pipe and does not change the way of the air.",
+      "ref": 3,
+      "fact": {
+        "text": "On English trumpets of that time the ball is bigger and has a job. It is soldered to the bell and holds the first pipe too, in place of a wood block.",
+        "ref": 8
+      }
+    },
+    "Garland": {
+      "why": "It is a band around the edge of the bell. It gives the maker a place for his name and for fine engraving.",
+      "ref": 9,
+      "fact": {
+        "text": "One maker of today also builds a baroque trumpet in solid silver, with heads of angels engraved on the garland by hand.",
+        "ref": 3
+      }
+    },
+    "Wood block": {
+      "why": "It sits between the bell pipe and the first yard. With the cord around it, the long loop is one firm thing in the hand.",
+      "ref": 8,
+      "fact": {
+        "text": "It is not always wood. In a trumpet made in Nuremberg in 1650 the block under the cord is pressed paper.",
+        "ref": 9
+      }
+    },
+    "Cord": {
+      "why": "It is wound around the bell pipe, the first yard and the block, and holds the three together.",
+      "ref": 8,
+      "fact": {
+        "text": "This binding has real work to do, because the five joints of the tube are only pushed together and not soldered.",
+        "ref": 1
+      }
+    },
+    "Tassels": {
+      "why": "They finish the two ends of the cord. They are there for the eye and do nothing for the sound.",
+      "ref": 7,
+      "fact": {
+        "text": "The trumpet of 1650 seems to have its first tassels still. There are balls of wood in them, and worms have eaten some of the wood.",
+        "ref": 9
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Natural trumpet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Natural_trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baroque trumpet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Baroque_trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trumpet, Encyclopaedia Britannica of 1911",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Trumpet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Natural trumpets",
+      "publisher": "Egger, maker of historical brass instruments",
+      "url": "https://eggerinstruments.ch/en/historic/trumpets/natural-trumpets/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Natural Trumpet, about 1700, silver",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503968",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Water key",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Water_key",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brass instrument (lip reed) acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/brassacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baroque trumpet, a modern copy (photo)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Baroque_repro_trumpet.jpeg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Natural Trumpet",
+      "publisher": "Julian Zimmermann, trumpeter",
+      "url": "https://naturtrompete.ch/en/natural-trumpet/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Historical: the trumpet by Wolff Birckholtz of 1650",
+      "publisher": "Michael Münkwitz, trumpet maker",
+      "url": "https://trompetenmacher.de/en/category/historical/",
+      "read": "2026-12-30"
+    }
+  ]
+}

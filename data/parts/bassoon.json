@@ -1,0 +1,194 @@
+{
+  "id": "bassoon",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Reed": {
+      "why": "It starts the sound: two blades of cane beat against each other in the breath. With small movements of the lips and the jaw the player controls the tone and the pitch.",
+      "ref": 0,
+      "fact": {
+        "text": "A bassoon reed is about 13.5 to 15.9 mm wide, an oboe reed about 7 mm. The ball of thread at its foot covers a sharp wire, so that the player can hold the reed there.",
+        "ref": 0
+      }
+    },
+    "Bocal": {
+      "why": "It connects the reed to the bassoon. Its bend helps to set the angle at which the reed meets the mouth. The cork at its lower end must not leak.",
+      "ref": 1,
+      "fact": {
+        "text": "A longer bocal makes the whole bassoon sound lower. A number tells the length, often from 0 for the shortest to 3 for the longest.",
+        "ref": 2
+      }
+    },
+    "Wing joint": {
+      "why": "Three holes for one hand would lie too far apart for the fingers. So the wood is thick here, and the holes run at a slant: close together outside, farther apart in the bore.",
+      "ref": 2,
+      "fact": {
+        "text": "Water from the breath can gurgle in a finger hole. Then the player blows into that hole to push the water back into the bore.",
+        "ref": 3
+      }
+    },
+    "Boot": {
+      "why": "It folds the tube back on itself. So a tube of about two and a half meters becomes an instrument that two hands can reach.",
+      "ref": 2,
+      "fact": {
+        "text": "The holes, cups and keys of this model were measured on a photo of a modern bassoon from the front and from the back.",
+        "ref": 4
+      }
+    },
+    "U-bend": {
+      "why": "The air goes down one bore of the boot and up the other one. This bent tube of metal joins the two at the lowest point and turns the air around.",
+      "ref": 2
+    },
+    "Boot cap": {
+      "why": "It closes the foot of the boot. A seated player can let it rest in a leather cup on a strap, and then the strap carries the weight and the hands are free to move.",
+      "ref": 1
+    },
+    "Long joint": {
+      "why": "It takes the air up again on the way to the bell. All its keys are for the left hand: a row for the thumb at the back and two for the little finger at the front.",
+      "ref": 5,
+      "fact": {
+        "text": "Unfolded, the tube of a bassoon is about 2.54 m long, but the instrument stands only 1.34 m high.",
+        "ref": 2
+      }
+    },
+    "Bell": {
+      "why": "It makes the tube long enough for the lowest note, B flat. The one key on it closes the last hole. A small bridge links this key to the long joint.",
+      "ref": 5,
+      "fact": {
+        "text": "Some players push a small tube into the bell to get an A below the lowest note. Often the low B is then gone: its fingering now gives B flat, because the whole tube is longer.",
+        "ref": 2
+      }
+    },
+    "Whisper key": {
+      "why": "The bocal has one very small hole. When it is open, high notes speak more easily. For low notes this key closes it, so that they do not jump up an octave.",
+      "ref": 6,
+      "fact": {
+        "text": "The big plate for the right thumb closes the same hole through a bridge between the joints. So the left thumb is free for the lowest keys.",
+        "ref": 7
+      }
+    },
+    "Left thumb keys": {
+      "why": "One thumb works nine keys: four for the lowest notes, one for C sharp, three for high notes and the whisper key. Long levers bring all of them to one place.",
+      "ref": 2,
+      "fact": {
+        "text": "Players flick the keys for high A, C and D: a short touch at the start of a note in the middle octave stops it from cracking. Play B3 or C4 on this model to see it.",
+        "ref": 2
+      }
+    },
+    "Right thumb keys": {
+      "why": "The back of the boot faces the player, so these four keys belong to the right thumb: low E, B flat, F sharp and G sharp.",
+      "ref": 5,
+      "fact": {
+        "text": "The large round plate for low E has the nickname pancake key. Its hole must be closed for low E and for all notes below it.",
+        "ref": 7
+      }
+    },
+    "Left hand keys": {
+      "why": "On this model a ring around the third hole moves a second cup farther down. The two other touch pieces serve trills and very high notes.",
+      "ref": 2
+    },
+    "Left little finger keys": {
+      "why": "E flat and C sharp have their own holes in the long joint. No other finger is free for them, so the little finger opens both.",
+      "ref": 5,
+      "fact": {
+        "text": "The E flat key does a second job: many players add it to notes of the high register, and to G3 to bring its pitch down.",
+        "ref": 2
+      }
+    },
+    "Right hand keys": {
+      "why": "Only the index finger covers a bare hole here. The middle finger has a ring around its hole, and the ring finger works a lever that closes a hole farther down.",
+      "ref": 2
+    },
+    "Right little finger keys": {
+      "why": "The F key stays down for all notes from low F sharp to the lowest B flat. The two others open their own cups for G sharp and for F sharp.",
+      "ref": 8
+    },
+    "Pads": {
+      "why": "Fingers cannot reach all the holes, so cups with soft pads close them. Each hole that closes makes the air column longer and the note lower.",
+      "ref": 9,
+      "fact": {
+        "text": "Moisture can ruin pads, tone holes and wood. So players pull a cloth through the wing and the boot after they play.",
+        "ref": 10
+      }
+    },
+    "Rods and posts": {
+      "why": "A key on a long rod turns at both ends at the same time. So the keywork spans nearly the whole instrument, and the fingers can stay in one place.",
+      "ref": 2,
+      "fact": {
+        "text": "In a hot or dry climate the rods get small drops of key oil three or four times a year. One drop for each rod is enough.",
+        "ref": 10
+      }
+    },
+    "Hand rest": {
+      "why": "It holds the right hand at the same place, so that the fingers stay flat on the holes. Many players use it, and a screw sets how far it stands out.",
+      "ref": 2
+    }
+  },
+  "refs": [
+    {
+      "title": "Double reed",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Double_reed",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bocals and seat straps",
+      "publisher": "Carol Lowe, A Modern Guide to Teaching and Playing the Bassoon",
+      "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/bocals-and-seat-straps-teaching-and-playing-the-bassoon-a-modern-guide/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bassoon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Getting rid of water in the instrument",
+      "publisher": "Carol Lowe, A Modern Guide to Teaching and Playing the Bassoon",
+      "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/getting-rid-of-water-in-the-instrument-teaching-and-playing-the-bassoon-a-modern-guide/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon, front and back, photo",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:FoxBassoon.jpg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon joints",
+      "publisher": "Carol Lowe, A Modern Guide to Teaching and Playing the Bassoon",
+      "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/the-jointed-bassoon-teaching-and-playing-the-bassoon-a-modern-guide/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About the whisper key",
+      "publisher": "Carol Lowe, A Modern Guide to Teaching and Playing the Bassoon",
+      "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/about-the-whisper-key/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About the low E key and playing low notes",
+      "publisher": "Carol Lowe, A Modern Guide to Teaching and Playing the Bassoon",
+      "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/part-xviii-low-note-tips-amp-low-e-key-teaching-and-playing-the-bassoon-a-modern-guide/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon, basic fingering chart, first octave",
+      "publisher": "The Woodwind Fingering Guide",
+      "url": "https://www.wfg.woodwind.org/bassoon/basn_bas_1.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Introduction to woodwind acoustics",
+      "publisher": "University of New South Wales, Music Acoustics",
+      "url": "https://newt.phys.unsw.edu.au/jw/woodwind.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Maintenance",
+      "publisher": "Howarth of London",
+      "url": "https://www.howarthlondon.com/maintenance/",
+      "read": "2026-12-30"
+    }
+  ]
+}

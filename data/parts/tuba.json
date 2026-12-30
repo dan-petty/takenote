@@ -1,0 +1,176 @@
+{
+  "id": "tuba",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Bell": {
+      "why": "It lets the sound out into the room. The wide end sends the short waves of the high tones out well, and turns the long waves back into the tube. That keeps the low note going.",
+      "ref": 0,
+      "fact": {
+        "text": "While somebody plays a tuba with rotary valves, the bell is on the left side of the player. With valves on top it is on the right side. This matters for the seats in an orchestra.",
+        "ref": 1
+      }
+    },
+    "Bottom bow": {
+      "why": "Workers bend the finished cone. This crushes the tube, so they put it into a metal mold and press water into it until it is round again.",
+      "ref": 2
+    },
+    "Top bow": {
+      "why": "A tuba is a cone over most of its length, and this makes it different from a trumpet or a trombone. The tube has to grow in each bend as well.",
+      "ref": 7,
+      "fact": {
+        "text": "A smooth cone cannot be made from a pipe in one step, because the metal would wrinkle or break. Workers widen it bit by bit.",
+        "ref": 2
+      }
+    },
+    "Inner branches": {
+      "why": "They bring the air from the main slide to the wide bows. They lie one inside the other, so that a tube of more than 5 meters fits into an instrument of about 1 meter.",
+      "ref": 3
+    },
+    "Mouthpiece": {
+      "why": "The lips open and close here and let the air into the tube in pulses. The rim sets how much of the lips can move.",
+      "ref": 0,
+      "fact": {
+        "text": "The cup is much deeper than the one of other brass instruments, and usually 32 to 34 mm wide at the rim.",
+        "ref": 9
+      }
+    },
+    "Leadpipe": {
+      "why": "It takes the breath round the bell and straight into the first valve.",
+      "ref": 4,
+      "fact": {
+        "text": "Do not push a brush through this pipe. Dirt gathers here more than anywhere else in the tuba, and the brush would push it into the valves.",
+        "ref": 4
+      }
+    },
+    "Valve casings": {
+      "why": "The four valves sit one after the other in the tube. At rest the air goes straight through all of them. Each pressed lever opens the way into one loop.",
+      "ref": 3,
+      "fact": {
+        "text": "The instrument maker Johann Moritz and the bandmaster Wilhelm Wieprecht made the first tuba. Their patent is from September 12, 1835. It had valves from the start.",
+        "ref": 9
+      }
+    },
+    "Rotors": {
+      "why": "A turn of about 90 degrees is enough to change the way of the air, so the finger has a short way. The piston of other tubas moves much farther.",
+      "ref": 1
+    },
+    "Caps": {
+      "why": "Under each cap is a bearing of the rotor. Take the cap off to put oil on it.",
+      "ref": 5
+    },
+    "Stop arms": {
+      "why": "Each arm stops its rotor after a quarter turn. Here a rod with two ball joints pulls the arm. Many horns use a string for the same job.",
+      "ref": 6
+    },
+    "Levers": {
+      "why": "The right arm goes around the side of the tuba, and the hand presses these plates. The left hand holds the tuba and can also reach a slide.",
+      "ref": 10
+    },
+    "First slide": {
+      "why": "This loop lowers the note by two half steps. The slides are the only parts of the tube that keep one width, so that one tube can move inside the other.",
+      "ref": 3,
+      "fact": {
+        "text": "The bore that a maker gives for a tuba is the width of these slides. A larger bore does not always mean a bigger sound.",
+        "ref": 7
+      }
+    },
+    "Second slide": {
+      "why": "A half step is the smallest step of the keyboard. For it the tube must grow by about 6 percent. On this large tuba that is 32 cm.",
+      "ref": 0
+    },
+    "Third slide": {
+      "why": "It lowers the note by three half steps. Players mostly use valves 1 and 2 together for this step, and keep valve 3 for longer combinations.",
+      "ref": 8
+    },
+    "Fourth slide": {
+      "why": "It lowers the note by five half steps. Valves 1 and 3 together do the same, but they sound a little too high. The fourth valve is closer to the right note.",
+      "ref": 9,
+      "fact": {
+        "text": "One maker says that the air travels about 9.6 meters when all four levers are down. The loops of this model are calculated from the notes, and give 9.2 meters.",
+        "ref": 3
+      }
+    },
+    "Main slide": {
+      "why": "It sets the pitch of the whole tuba. Water from the breath gathers in the tube, and the player lets it out through the key.",
+      "ref": 11,
+      "fact": {
+        "text": "This is also the place to let water in when one washes the tuba. Then the dirt from the leadpipe does not reach the valves.",
+        "ref": 4
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Brass instrument (lip reed) acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/brassacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Structure of the Tuba: The Tuba Can Have Various Styles",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/mechanism/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How a Tuba is Made: Making the Body",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/manufacturing/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Structure of the Tuba: A Conical Tube as Long as 9.6 Meters",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and Maintenance of a Tuba: Basic Care and Maintenance",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/maintenance/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and Maintenance of a Horn: Weekly care and maintenance",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/maintenance/maintenance002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choosing a Horn: Choose the type of lever action",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/selection/selection003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Structure of the Tuba: Is There No Relationship between Bore Size and Volume?",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/mechanism/mechanism003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuba fingering chart",
+      "publisher": "Tonalics",
+      "url": "https://tonalics.com/play/tuba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tuba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "2.5: The Tuba",
+      "publisher": "LibreTexts",
+      "url": "https://human.libretexts.org/Bookshelves/Music/Music_Performance/Brass_Techniques_and_Pedagogy_(Weidner)/02:_Instrument_Specific_Techniques_and_Pedagogies/2.05:_The_Tuba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Band Tuner: Trumpet, Trombone, French Horn, Tuba & Every Wind Instrument",
+      "publisher": "Tonalics",
+      "url": "https://tonalics.com/tuner/tuba",
+      "read": "2026-12-30"
+    }
+  ]
+}

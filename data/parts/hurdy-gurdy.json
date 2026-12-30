@@ -1,0 +1,192 @@
+{
+  "id": "hurdy-gurdy",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Lute back": {
+      "why": "Bare strings are almost silent. The hollow body and its thin top make them loud enough for a dance.",
+      "ref": 0,
+      "fact": {
+        "text": "Near the end of the 1600s a maker in Versailles began to put the wheel and keys on the bodies of guitars and lutes. The new sound was sweeter and also louder.",
+        "ref": 1
+      }
+    },
+    "Soundboard": {
+      "why": "All bridges stand on this board, so every string shakes it. The board then moves far more air than a thin string can.",
+      "ref": 0,
+      "fact": {
+        "text": "Makers liked to dress it up. A hurdy-gurdy of 1742 in London has a top of mahogany, with stripes of ebony and ivory around the edge like a barber's pole.",
+        "ref": 2
+      }
+    },
+    "Wheel": {
+      "why": "It does the work of a violin bow. A bow must turn back at its end, but a wheel can go on for as long as the hand turns it.",
+      "ref": 0,
+      "fact": {
+        "text": "Damp air can bend a wooden wheel, and then the pitch wobbles in each turn. One theory says that the name hurdy-gurdy copies that wobble.",
+        "ref": 0
+      }
+    },
+    "Crank": {
+      "why": "It turns the wheel. It also makes the rhythm: a quick push at the right moment starts the buzz.",
+      "ref": 0,
+      "fact": {
+        "text": "Skilled players can place six, eight or even twelve buzzes in one single turn.",
+        "ref": 0
+      }
+    },
+    "Wheel cover": {
+      "why": "The rim of the wheel is sensitive and wears a coat of rosin. The cover, a bent strip of wood, stands over it like a bridge and protects it.",
+      "ref": 6,
+      "fact": {
+        "text": "It was also a place to show off. On a small French one of about 1770 to 1785 it carries a garland with musical instruments inside.",
+        "ref": 3
+      }
+    },
+    "Keybox": {
+      "why": "Its two long walls guide the keys, so each one slides straight across the melody strings that run between the walls.",
+      "ref": 4,
+      "fact": {
+        "text": "French boxes are narrow, and the drones pass outside. In Central and Eastern Europe many boxes are wide, and the drones run inside.",
+        "ref": 0
+      }
+    },
+    "Lid": {
+      "why": "It closes the box over the keys and tangents. It hangs on hinges, so that the player can still reach them.",
+      "ref": 7,
+      "fact": {
+        "text": "On a rich little instrument for the drawing room, the lid has tortoiseshell with silver and brass, and a panel of red-brown lacquer.",
+        "ref": 3
+      }
+    },
+    "Keys": {
+      "why": "The left hand pushes them in, and each one gives one note. They need no springs, because they drop back when the finger lets go.",
+      "ref": 4,
+      "fact": {
+        "text": "On the first big hurdy-gurdies the keys had to be pulled up. That was so awkward that only slow tunes were possible.",
+        "ref": 0
+      }
+    },
+    "Tangents": {
+      "why": "They do what the fingertips do on a violin: they make the string shorter, and its note goes up.",
+      "ref": 4,
+      "fact": {
+        "text": "Each tangent can be moved a little. So a player can tune every single note, and set almost any old or new tuning system.",
+        "ref": 0
+      }
+    },
+    "Pegbox and head": {
+      "why": "The box holds the pegs that pull the strings tight. The head is only an ornament, and other boxes are plain.",
+      "ref": 6,
+      "fact": {
+        "text": "The carved woman on a hurdy-gurdy of 1742 wore the fashion of her time: a cap with a crescent above the forehead. The crescent has broken off.",
+        "ref": 2
+      }
+    },
+    "Pegs": {
+      "why": "They tighten the strings to the right pitch. One maker of today uses geared tuners instead, because they stay in tune better.",
+      "ref": 5
+    },
+    "Main bridge": {
+      "why": "It carries the melody strings and sends their shaking into the top. It also sets how hard the strings press on the wheel.",
+      "ref": 7,
+      "fact": {
+        "text": "A slip of paper decides a lot here. Players put small pieces between string and bridge until the height above the wheel is right.",
+        "ref": 0
+      }
+    },
+    "Drone bridges": {
+      "why": "The drones run outside the keybox and touch the rim of the wheel. So they need two low bridges of their own beside the main one.",
+      "ref": 6,
+      "fact": {
+        "text": "The two sides have different jobs. The deep drones run on the side of the audience, and the trompette with its buzz runs on the side of the player.",
+        "ref": 7
+      }
+    },
+    "Buzzing bridge": {
+      "why": "It is the drum of the instrument. One end sits in a slot. A push of the crank makes the free end jump and rattle on the top.",
+      "ref": 0,
+      "fact": {
+        "text": "Hieronymus Bosch painted one around 1500 in The Garden of Earthly Delights. It is the first known picture of a buzzing bridge on a hurdy-gurdy.",
+        "ref": 4
+      }
+    },
+    "Tailpiece": {
+      "why": "It holds the ends of the melody strings behind the bridge. The peg that tunes the buzz sits in it too.",
+      "ref": 6
+    },
+    "Tirant": {
+      "why": "It pulls the trompette sideways through a thread. That sets how fast the wheel must speed up before the bridge begins to buzz.",
+      "ref": 0,
+      "fact": {
+        "text": "Players say that a bridge is dry when it is hard to wake, and fat when it buzzes easily.",
+        "ref": 0
+      }
+    },
+    "Melody strings": {
+      "why": "The keys play the tune on them. The French word for them is chanterelles, the singing ones.",
+      "ref": 0,
+      "fact": {
+        "text": "Each string wears a thin coat of cotton where it meets the wheel. With the wrong amount the tone gets raspy, most of all on high notes.",
+        "ref": 0
+      }
+    },
+    "Drone strings": {
+      "why": "They hold their notes under the tune, as the drones of a bagpipe do. The player can lift them off the wheel to change the key.",
+      "ref": 0,
+      "fact": {
+        "text": "The trompette sounds highest. The mouche is a fourth or a fifth lower, and the two bourdons play an octave below these two.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Hurdy-gurdy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hurdy-gurdy",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vielle à roue",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Vielle_%C3%A0_roue",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hurdy-gurdy, France, 1742",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O131669/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hurdy-gurdy, France, about 1770 to 1785",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O58966/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Drehleier",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Drehleier",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "publisher": "Altarwind Music",
+      "url": "https://www.altarwind.com/faq.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The hurdy-gurdy",
+      "publisher": "Cordiola",
+      "url": "https://www.cordiola.fr/en/tip-sheets/the-hurdy-gurdy/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "What is a hurdy-gurdy and how does it work?",
+      "publisher": "GurdyWorld",
+      "url": "https://gurdyworld.com/gurdyblogs/what-is-the-hurdy-gurdy-a-complete-introduction/",
+      "read": "2026-12-30"
+    }
+  ]
+}

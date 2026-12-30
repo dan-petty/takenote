@@ -1,0 +1,31 @@
+name: Pages
+
+# Publish the page on GitHub Pages, via dan-petty/github-workflows. A pull request runs the tests and
+# makes the site folder, and publishes nothing. The tests also run the rules for the data (tools/check.mjs).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    name: Pages
+    # yamllint disable-line rule:line-length
+    uses: dan-petty/github-workflows/.github/workflows/pages.yml@3fa57aaf395fa51841d4d974c0136a0037c974ba # v0.29.0
+    permissions:
+      contents: read # Check out the repository.
+      pages: write # Deploy the site to GitHub Pages.
+      id-token: write # Authenticate the Pages deployment via OIDC.
+    with:
+      deploy: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+      build-command: |
+        node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
+        node tools/site.mjs dist
+      site-path: dist

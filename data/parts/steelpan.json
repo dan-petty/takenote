@@ -1,0 +1,172 @@
+{
+  "id": "steelpan",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Outer notes": {
+      "why": "Low notes need large fields, and the ring at the rim has the most space. Neighbors are a fourth or a fifth apart. Those tones fit together, so a neighbor that rings along helps the note.",
+      "ref": 0,
+      "fact": {
+        "text": "All of these notes lie in one sheet of steel. Each field is a flat place in a round bowl, and the curve around it keeps the swing inside.",
+        "ref": 2
+      }
+    },
+    "Middle notes": {
+      "why": "Each one lies as close as possible to the note an octave below it. The two swing together, and the high one makes the low one brighter.",
+      "ref": 1,
+      "fact": {
+        "text": "Put a finger on a high note and play the same note an octave lower: the low note loses its shine.",
+        "ref": 1
+      }
+    },
+    "Inner notes": {
+      "why": "High notes need small fields of thin steel. The deeper the bowl is hammered, the thinner its middle gets, so the highest notes go there.",
+      "ref": 3,
+      "fact": {
+        "text": "Laser pictures of another pan show how the notes help each other: one of the high tones of a low A also makes the fields of the two higher A notes swing.",
+        "ref": 2
+      }
+    },
+    "Grooves": {
+      "why": "The groove makes the steel softer along its line, like a joint. Most of the swing turns back there and stays in the note.",
+      "ref": 4,
+      "fact": {
+        "text": "The tuner Denzil Fernandez tried rows of small holes for the borders. The closer the holes, the longer and the weaker the tone.",
+        "ref": 4
+      }
+    },
+    "Bowl": {
+      "why": "The steel between the notes must stay quiet. A deep round bowl is so stiff that its own tones lie far above the notes.",
+      "ref": 3,
+      "fact": {
+        "text": "The maker hammers the flat end of the drum down to this shape. Some use an iron ball of 5 kg: they drop it and catch it when it jumps back.",
+        "ref": 5
+      }
+    },
+    "Rim": {
+      "why": "It is the edge of the drum, where the bottom was joined to the side. The steel is thicker near it than in the middle, and the lines between the outer notes stop about 4 or 5 cm before it.",
+      "ref": 10
+    },
+    "Skirt": {
+      "why": "It keeps the air from flowing around the edge, from the front of a note to its back. Without it the low notes would be weak. Pans with lower notes need a longer skirt.",
+      "ref": 6,
+      "fact": {
+        "text": "The lead pan keeps only about 14 cm of the drum. For the lowest basses even the whole barrel is a little too short.",
+        "ref": 6
+      }
+    },
+    "Cords": {
+      "why": "The pan must hang free. When its side leans on something firm, some of the outer notes lose their power.",
+      "ref": 6,
+      "fact": {
+        "text": "The holes for the cords are not in the middle. They sit one or two centimeters behind it, and so the pan tilts toward the player by its own weight.",
+        "ref": 7
+      }
+    },
+    "Arms": {
+      "why": "They stand a little wider than the drum and hold it at the height of the hands. The lower side of the pan faces the player.",
+      "ref": 8,
+      "fact": {
+        "text": "The first pans had no stand. They hung from the neck of the player, and some street bands still play this way.",
+        "ref": 8
+      }
+    },
+    "Base": {
+      "why": "The two arms join down here, below the skirt. So the pan hangs free between them.",
+      "ref": 8
+    },
+    "Wheels": {
+      "why": "A pan has to travel. For carnival, pans hang in racks on wheels, and this stand can roll too.",
+      "ref": 8
+    },
+    "Sticks": {
+      "why": "A longer stick plays louder and reaches farther, but it is harder to control. High pans have short and light sticks.",
+      "ref": 9,
+      "fact": {
+        "text": "For the lead pan the sticks measure 15 to 18 cm, a little less than a new pencil. For the bass pans they are twice as long, and they end in a rubber ball.",
+        "ref": 11
+      }
+    },
+    "Rubber tips": {
+      "why": "The soft tip stays on the steel for a moment and damps the high tones that do not fit. A hard stick sounds harsh, and one that is too soft kills the note.",
+      "ref": 9,
+      "fact": {
+        "text": "The rubber is often a strip cut from the inner tube of a bicycle tire, wound around the stick several times.",
+        "ref": 9
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Steel Pan Tuning: Tenor (Soprano)",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/app_a_soprano.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: Layout",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/theory25_layout.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3.5 Steel pans and the musical saw",
+      "publisher": "Euphonics (Jim Woodhouse, Cambridge Philosophical Society)",
+      "url": "https://euphonics.org/3-5-steel-pans-and-the-musical-saw/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: The sink",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/theory22_sink.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: The groove",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/theory23_groove.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: Sinking",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/building02_sinking.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: The skirt",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/theory26_skirt.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: Holes for hanging",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/building10_holes.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: Stands",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/building14_stands.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: Sticks",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/building15_sticks.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: Grooving",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/building05_grooving.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: Measures for sticks",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/app_c.php",
+      "read": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "harp",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Body": {
+      "why": "It holds air behind the soundboard. The air shakes with the board, and that makes the strings loud enough for a hall.",
+      "ref": 3,
+      "fact": {
+        "text": "A small wooden dowel must not lie loose in here. It would buzz along with the music.",
+        "ref": 2
+      }
+    },
+    "Soundboard": {
+      "why": "A string alone moves very little air. It pulls at this wide, thin board, and the board passes the shaking on.",
+      "ref": 3,
+      "fact": {
+        "text": "It is often made of Sitka spruce, the wood that is also used for the soundboards of pianos.",
+        "ref": 3
+      }
+    },
+    "Center strip": {
+      "why": "All 47 strings pull at this one line. The strip of hard wood keeps their knots from breaking through the soft board, and it spreads the shaking over a wider area.",
+      "ref": 5,
+      "fact": {
+        "text": "A player can pluck close to this strip with the fingernails. The French name for it is près de la table, and the sound is almost brassy.",
+        "ref": 3
+      }
+    },
+    "Column": {
+      "why": "The strings try to pull the neck down to the body. The column stands against them. It is hollow, because the rods of the pedals run inside.",
+      "ref": 1,
+      "fact": {
+        "text": "A concert harp weighs only about 35 kg, but its strings together pull as hard as a weight of 700 to 1,400 kg.",
+        "ref": 1
+      }
+    },
+    "Crown": {
+      "why": "It ends the column with an ornament. On some harps it can be taken off, so a damaged one can go back to the workshop alone.",
+      "ref": 2,
+      "fact": {
+        "text": "If a harp buzzes with every pedal in every place, a loose column top may be the reason. On Camac harps, two screws on its top make it tight again.",
+        "ref": 2
+      }
+    },
+    "Rods": {
+      "why": "They carry the movement of the feet up to the neck, almost two meters above the pedals.",
+      "ref": 3,
+      "fact": {
+        "text": "Some makers now use cables in place of rods. When the pedals get new cushions, the length of the cables must be checked.",
+        "ref": 2
+      }
+    },
+    "Base": {
+      "why": "The harp stands on it, and it guides the pedals. A pedal stays in its notch, so the foot is free for the next one.",
+      "ref": 0
+    },
+    "Pedals": {
+      "why": "A harp has only seven strings in each octave. A pedal changes one note name, and it does so in all octaves at once.",
+      "ref": 0,
+      "fact": {
+        "text": "Their order looks odd, but it helps. When a key gets one more sharp or flat, its pedal is mostly on the other side, so the feet take turns.",
+        "ref": 4
+      }
+    },
+    "Neck": {
+      "why": "It carries the tuning pins and the machine. Its curve gives each string its length: long for the bass and short for the treble.",
+      "ref": 0,
+      "fact": {
+        "text": "The strings pull at the neck with almost one ton.",
+        "ref": 4
+      }
+    },
+    "Knee block": {
+      "why": "The strings hang on one side of the neck and try to tip it over. This block ties the neck to the top of the body and helps to keep it upright.",
+      "ref": 5
+    },
+    "Linkage": {
+      "why": "It splits one push from the foot into many small turns, one for each string with the same name.",
+      "ref": 3,
+      "fact": {
+        "text": "Jacob Hochbrucker in Bavaria made a harp with a simple pedal machine in 1720. It could make notes higher by one half step only.",
+        "ref": 0
+      }
+    },
+    "Neck plates": {
+      "why": "All the axles of the disks turn in these plates. They hold them in line, so that each disk meets its string at the right place.",
+      "ref": 2,
+      "fact": {
+        "text": "The machine in the neck has over 1,400 parts.",
+        "ref": 0
+      }
+    },
+    "Natural disks": {
+      "why": "In the middle notch the two posts of a disk grip the string. The part that swings gets shorter, and the note goes up by a half step.",
+      "ref": 3,
+      "fact": {
+        "text": "For the highest strings there is so little room that a disk has only one post.",
+        "ref": 2
+      }
+    },
+    "Sharp disks": {
+      "why": "In the lowest notch the second disk turns too, and the note goes up by one more half step.",
+      "ref": 3,
+      "fact": {
+        "text": "They turn the other way round than the upper disks. So their screws have a left-hand thread, and one must turn them to the right to open them.",
+        "ref": 2
+      }
+    },
+    "Nuts": {
+      "why": "They mark the upper end of the part that swings. They also keep the string in the middle between the two posts of each disk.",
+      "ref": 2
+    },
+    "Tuning pins": {
+      "why": "They hold the strings at the right pull. The pins are slightly cone-shaped, so they sit tight in the wood by friction alone.",
+      "ref": 2,
+      "fact": {
+        "text": "The tuning key can make music too. A player shakes it fast between two bass strings, and the harp turns into a percussion instrument.",
+        "ref": 3
+      }
+    },
+    "Upper strings": {
+      "why": "They have no keys to show the way. So each C is red and each F is black or blue, and the eye finds the rest.",
+      "ref": 0,
+      "fact": {
+        "text": "Harpists play with eight fingers. The little fingers are too short to reach the strings in the right way.",
+        "ref": 0
+      }
+    },
+    "Bass strings": {
+      "why": "A low note needs a heavy string. A steel wire with copper wire around it is heavy, but it can still bend and swing freely.",
+      "ref": 3,
+      "fact": {
+        "text": "The lowest C and D have no disks at all. The player tunes them by hand before the piece begins.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Pedal harp",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pedal_harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harp",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/strings/harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pedal harp technical manual",
+      "publisher": "Camac Harps",
+      "url": "https://www.camac-harps.com/wp-content/uploads/2024/11/pedal-harp-technical-manual-2024.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pedal Harp 101",
+      "publisher": "Harp Spectrum",
+      "url": "https://www.harpspectrum.org/pedal/wooster.shtml",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harp",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/harp/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Structural Analysis of Folk Harps",
+      "publisher": "Sligo Harps",
+      "url": "https://www.sligoharps.com/struc1.htm",
+      "read": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "piano-action",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Key frame": {
+      "why": "The key needs a firm rail to rock on. Felt or leather lies at each place where parts meet, so that the action moves softly and makes no noise of its own.",
+      "ref": 0
+    },
+    "Key": {
+      "why": "It works as a seesaw. Your finger pushes one end down, and the other end lifts first the wippen and then the damper. The weight of the hammer and the wippen brings it back.",
+      "ref": 0,
+      "fact": {
+        "text": "At a medium loudness the key reaches its bottom at the same moment as the hammer reaches the string. In loud playing the key is there first, and in soft playing the hammer is.",
+        "ref": 1
+      }
+    },
+    "Capstan": {
+      "why": "You can turn it. This sets how far the resting hammer is from the string, usually 45 to 47 mm.",
+      "ref": 0,
+      "fact": {
+        "text": "Only 3 mm more between hammer and string change the timing between finger and tone so much that a pianist will probably feel it.",
+        "ref": 1
+      }
+    },
+    "Backcheck": {
+      "why": "It takes hold of the hammer by its tail when it falls back, and keeps it there until the key comes up.",
+      "ref": 0,
+      "fact": {
+        "text": "After a loud note it catches the hammer lower than after a soft one, because the hammer comes back faster.",
+        "ref": 2
+      }
+    },
+    "Wippen": {
+      "why": "The capstan lifts it, and it turns about a pin at its far end. So one push of the key moves the jack and the repetition lever together.",
+      "ref": 0
+    },
+    "Repetition spring": {
+      "why": "It holds up the repetition lever with the weight of the hammer on it. After the stroke it lifts the hammer a little, and this makes room for the jack.",
+      "ref": 0
+    },
+    "Jack": {
+      "why": "It pushes the hammer up, but it must be gone before the blow. The let-off button stops its tail, its top turns away, and the hammer flies on alone.",
+      "ref": 0,
+      "fact": {
+        "text": "In a loud note its top starts to slip away only a few thousandths of a second before the hammer hits the string.",
+        "ref": 3
+      }
+    },
+    "Repetition lever": {
+      "why": "It holds the hammer up after the stroke, so the jack can slip back under it. The next stroke is ready when the key has come up by only a third.",
+      "ref": 0,
+      "fact": {
+        "text": "Sébastien Érard of France invented this. People say that he showed an early form to Beethoven in 1803. A key of today can play up to 15 times in a second.",
+        "ref": 4
+      }
+    },
+    "Let-off button": {
+      "why": "It stops the tail of the jack while the wippen still rises. A technician sets its height so that the hammer is let off 1 to 3 mm below the string.",
+      "ref": 0
+    },
+    "Action bracket": {
+      "why": "All levers turn on thin metal pins in felt, with almost no play. The bracket and its rails keep these pins in their exact places.",
+      "ref": 0
+    },
+    "Shank and knuckle": {
+      "why": "The jack pushes close to the pin of the shank. So the hammer at the far end goes about five times as far as the key, and five times as fast.",
+      "ref": 2,
+      "fact": {
+        "text": "The shank bends. After a hard push from the finger the hammer head swings up and down on it, and the pianist can probably feel this in the key.",
+        "ref": 2
+      }
+    },
+    "Hammer head": {
+      "why": "Felt acts harder the faster it hits. It then leaves the string sooner, and this brings out more high overtones. So a loud note is also a brighter note.",
+      "ref": 5,
+      "fact": {
+        "text": "In a modern grand piano the largest hammer head, in the bass, weighs about 11 grams. The smallest one, in the treble, weighs only about 3.5 grams.",
+        "ref": 6
+      }
+    },
+    "Drop screw": {
+      "why": "It stops the front of the repetition lever just before the stroke. The lever waits there for the hammer that comes back from the string.",
+      "ref": 0
+    },
+    "Damper lever": {
+      "why": "The end of the key lifts this lever, and the lever lifts the damper. Weights of lead pull it down again when the key comes back.",
+      "ref": 0
+    },
+    "Damper": {
+      "why": "It lies on the string and stops it as soon as the finger leaves the key.",
+      "ref": 4,
+      "fact": {
+        "text": "In a measured loud note the damper left the string 15 thousandths of a second before the hammer arrived.",
+        "ref": 3
+      }
+    },
+    "Strings": {
+      "why": "Only the part between the brass stud and the bridge gives the note. In the middle of the piano the hammer hits it at about an eighth of this length. This place decides which overtones are strong.",
+      "ref": 7,
+      "fact": {
+        "text": "At middle C the hammer touches the strings for only about 2 thousandths of a second. All the energy of the note goes over in this time.",
+        "ref": 3
+      }
+    },
+    "Pin block": {
+      "why": "The strings of a concert grand pull with a force of about 21 metric tons in all. Wood alone cannot hold that, so an iron plate lies on the pin block.",
+      "ref": 8,
+      "fact": {
+        "text": "The strings of a piano that Cristofori built in 1720 pull with less than a twentieth of this force. Its frame is all wood.",
+        "ref": 8
+      }
+    },
+    "Bridge and soundboard": {
+      "why": "The bridge joins the strings to the soundboard, and the wide board gives the sound to the air. The other end of the strings sits on heavy iron, which gives off almost no sound.",
+      "ref": 8,
+      "fact": {
+        "text": "The soundboard of a modern piano is only about 6.5 to 9.5 mm thick.",
+        "ref": 9
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "From touch to string vibration: Timing in the action",
+      "publisher": "A. Askenfelt and E. Jansson, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/askenflt/timing.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "From touch to string vibration: Key bottom and hammer-string contact",
+      "publisher": "A. Askenfelt and E. Jansson, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/askenflt/keybott.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "From touch to string vibration: The motions of the key and the hammer",
+      "publisher": "A. Askenfelt and E. Jansson, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/askenflt/motions.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "From touch to string vibration: Measuring the timing",
+      "publisher": "A. Askenfelt and E. Jansson, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/askenflt/measure.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "What is a piano's action?",
+      "publisher": "Yamaha Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/mechanism/mechanism003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "From touch to string vibration: String contact duration and dynamic level",
+      "publisher": "A. Askenfelt and E. Jansson, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/askenflt/stricont.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano design factors: The hammers",
+      "publisher": "H. A. Conklin, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/thehammers.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano design factors: Where should the hammer hit the string?",
+      "publisher": "H. A. Conklin, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/whereshould.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano design factors: The cast-iron plate",
+      "publisher": "H. A. Conklin, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/thecastiron.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano design factors: Soundboards",
+      "publisher": "H. A. Conklin, KTH Stockholm",
+      "url": "https://www.speech.kth.se/music/5_lectures/conklin/soundboards.html",
+      "read": "2026-12-30"
+    }
+  ]
+}

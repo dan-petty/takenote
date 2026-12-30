@@ -1,0 +1,43 @@
+X:1
+T:Symphony No. 1 in C minor, Op. 68: IV, bars 30-38
+C:Johannes Brahms
+%%setbarnb 30
+M:4/4
+L:1/8
+Q:"Più andante" 1/4=80
+V:H1 name="Horn 1 in C" clef=treble
+V:H2 name="Horn 2 in C" clef=treble
+V:T1 name="Trombone 1" clef=bass
+V:T2 name="Trombone 2" clef=bass
+V:T3 name="Bass trombone" clef=bass
+V:Vc name="Cello" clef=bass
+V:Cb name="Double bass" clef=bass
+K:C
+V:H1
+!f!E6 D/C3/2 | G,6 z2 | (D6 E2) |
+C6 z2 | (G6 ^F2) | D4 z4 |
+G,8 | (D6 E2) | C2 |]
+V:H2
+z8 | !f!G,8 | z8 |
+C8 | z8 | D8 |
+z8 | z8 | z2 |]
+V:T1
+z4 !pp!G,4- | G,4 C4- | C4 B,4 |
+C6 z2 | z8 | z8 |
+z8 | z8 | !pp!G,2 |]
+V:T2
+!pp!E,8- | (E,8 | D,4) F,4 |
+E,6 z2 | z8 | z8 |
+z8 | z8 | !pp!E,2 |]
+V:T3
+!pp!C,8- | C,4 G,,4- | G,,8- |
+G,,4 C,2 z2 | z8 | z8 |
+z8 | z8 | !pp!C,2 |]
+V:Vc
+!pp!G,,8- | G,,8- | G,,8- |
+(G,,4 C,,4-) | C,,8- | C,,8- |
+C,,8- | C,,8 | !pp!C,,2 |]
+V:Cb
+!pp!G,,,8- | G,,,8- | G,,,8- |
+(G,,,4 C,,4-) | C,,8- | C,,8- |
+C,,8- | C,,8 | C,,2 |]

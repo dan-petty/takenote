@@ -1,0 +1,224 @@
+{
+  "id": "moog-modular",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Lower cabinet": {
+      "why": "All modules have the same height and a width of one, two or more units, so each one fits in each place. The buyer chose the modules, and two systems could be quite different.",
+      "ref": 0,
+      "fact": {
+        "text": "A restorer estimates that a system of three cabinets cost about 9,400 dollars in 1969. At the average wage in the United States, that was more than a year and a half of work.",
+        "ref": 1
+      }
+    },
+    "Upper cabinet": {
+      "why": "One cabinet has room for 22 units, each 54 mm wide. More modules mean more layers of sound, so the instrument grew upward, one box on top of the other.",
+      "ref": 0,
+      "fact": {
+        "text": "The first order for a whole synthesizer came from the composer Eric Siday. For this order the maker had to design a cabinet and a keyboard.",
+        "ref": 3
+      }
+    },
+    "Oscillator controllers": {
+      "why": "Voltages from the keyboard, a ribbon controller or another module meet here and are added up. The circuit then turns equal steps of voltage into equal musical steps: one volt more is one octave higher. One controller drives up to three oscillators.",
+      "ref": 9,
+      "fact": {
+        "text": "The idea of a whole row of oscillators that follow one single voltage came from a customer, the composer Eric Siday.",
+        "ref": 0
+      }
+    },
+    "Oscillators": {
+      "why": "Here a capacitor fills and empties again and again, and this makes a wave like the teeth of a saw. Other circuits bend the same wave into a triangle, a sine and a pulse, so one module offers four tone colors.",
+      "ref": 5,
+      "fact": {
+        "text": "The oscillators were hard to keep in tune. Small changes of temperature made them drift.",
+        "ref": 3
+      }
+    },
+    "Single oscillator": {
+      "why": "It has its own controller inside, and a loudness knob for each of its four waves. It is useful when one voice must move apart from the others.",
+      "ref": 6,
+      "fact": {
+        "text": "On its lowest range it can take 28 seconds for one single wave. Nobody hears that, but it can move a filter very slowly.",
+        "ref": 6
+      }
+    },
+    "Noise source": {
+      "why": "Noise has all pitches at the same time and no tune. With a filter and a short envelope it becomes wind, waves or a drum. One pair of sockets gives white noise, and the other pair a darker kind.",
+      "ref": 0
+    },
+    "High pass filter": {
+      "why": "It lets the high part of a wave through and holds the low part back, so the sound gets thin. Together with the low pass filter and the coupler, only a band in the middle is left, or a gap in the middle.",
+      "ref": 0
+    },
+    "Low pass filter": {
+      "why": "A sawtooth from the oscillator is bright and always the same. The filter makes it dark or bright while the note sounds, and this is what makes it seem alive. Pairs of transistors with capacitors between them stand in a row like the rungs of a ladder.",
+      "ref": 3,
+      "fact": {
+        "text": "This ladder was the only thing in the whole synthesizer that its maker patented. The patent came on October 28, 1969.",
+        "ref": 3
+      }
+    },
+    "Amplifiers": {
+      "why": "The oscillators never stop. The amplifier opens when a note begins and closes when it ends, as the envelope tells it. Without it you would hear one endless tone.",
+      "ref": 10,
+      "fact": {
+        "text": "Each of its two outputs gives the same sound, but one of them is upside down.",
+        "ref": 10
+      }
+    },
+    "Envelope generators": {
+      "why": "A plucked string starts at once and dies away, a horn swells and stays. Four knobs copy such shapes: how fast the note rises, how fast it falls, where it stays, and how long it rings after the key goes up.",
+      "ref": 11,
+      "fact": {
+        "text": "The composer Herb Deutsch wished for a way to fade notes in and out. The first trial used the button of a doorbell.",
+        "ref": 3
+      }
+    },
+    "Filter bank": {
+      "why": "The body of a violin makes some pitches stronger, whatever note you play. These filters do the same: eight narrow bands, one for all below and one for all above, each with its own knob.",
+      "ref": 8,
+      "fact": {
+        "text": "In 1967 it cost 360 dollars, three times as much as an oscillator controller.",
+        "ref": 4
+      }
+    },
+    "Follower and delay": {
+      "why": "The first module turns the loudness of a voice or a guitar into a voltage, so a sound from outside can play the synthesizer. The second one waits for a set time before it starts an envelope.",
+      "ref": 12,
+      "fact": {
+        "text": "The composer Vladimir Ussachevsky wrote down exactly what he needed. Both this follower and the four steps of the envelope come from his list of 1965.",
+        "ref": 0
+      }
+    },
+    "Reverberation": {
+      "why": "The dry sound of a circuit seems to have no room around it. Here the sound shakes two springs, runs to their far end and back several times, and so returns late and blurred, like the echo of a hall.",
+      "ref": 7,
+      "fact": {
+        "text": "The springs hide in a finished unit from another maker, a metal channel that is open here. It lies at a slant over the circuit board, and it only just clears the socket at the front.",
+        "ref": 7
+      }
+    },
+    "Matrix mixer": {
+      "why": "It has 16 knobs in a square: each of four inputs can go to each of four outputs in its own share. So one sound can go to several places at once, for example to a loudspeaker and to a filter.",
+      "ref": 13,
+      "fact": {
+        "text": "This mixer alone had a price of 280 dollars in 1967.",
+        "ref": 4
+      }
+    },
+    "Console panels": {
+      "why": "Some connections are needed all the time. For these, small switches replace the cords: the ones at the left of each panel send the voltage of the keyboard to the oscillators above. The knobs beside them mix the waves before the filter.",
+      "ref": 0
+    },
+    "Power supply": {
+      "why": "The pitch hangs on exact voltages. If the supply moves, all oscillators go out of tune together. So the box holds its voltages steady while modules are switched and connected.",
+      "ref": 1,
+      "fact": {
+        "text": "The modules run on 12 volts and minus 6 volts, and the oscillators also need minus 10 volts.",
+        "ref": 1
+      }
+    },
+    "Patch cords": {
+      "why": "Nothing sounds before somebody plugs in the cords. The cords here make a real voice: three oscillators, mixer, filter, amplifier. Sound and control voltages use the same kind of plug, so you can try wrong connections and find new sounds.",
+      "ref": 0,
+      "fact": {
+        "text": "There was no way to store a sound. Players had to remember or write down the place of each cord and each knob.",
+        "ref": 3
+      }
+    },
+    "Keyboard": {
+      "why": "The voltage rises by one twelfth of a volt from key to key, and 12 keys make one volt, which is one octave. A small memory holds the voltage of the last key, so the pitch stays while the note dies away.",
+      "ref": 2,
+      "fact": {
+        "text": "Some composers did not want piano keys on this machine at all. The maker kept them, also because they show in a photo that the thing is for music.",
+        "ref": 3
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "900 Series (Moog)",
+      "publisher": "Zoë Blade's notebook",
+      "url": "https://notebook.zoeblade.com/900_Series_Moog.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Three Cabinet Moog Restoration",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/moog1/moog1.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "950 Keyboard Controller, from the catalogs of 1965 and 1967",
+      "publisher": "Moog Archives",
+      "url": "http://moogarchives.com/m950.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog synthesizer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Moog_synthesizer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Price list of 1967, R. A. Moog Company",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/Moog%20Price%20List%201967.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog 901-B Oscillator",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/901b/901b.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog 901 Oscillator",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/901/901.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog 905 Reverberation Unit",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/905/905.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog 907 Fixed Filter Bank",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/907/907.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "901-A Oscillator Controller",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/901a/901a.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog 902 Voltage Controlled Amplifier",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/902/902.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog 911 Envelope Generator",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/911/911.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog 912 Envelope Follower",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/912/912.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog 984 Four Channel Mixer",
+      "publisher": "ModularSynthesis",
+      "url": "https://modularsynthesis.com/moog/984/984.htm",
+      "read": "2026-12-30"
+    }
+  ]
+}

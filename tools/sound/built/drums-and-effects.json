@@ -1,0 +1,482 @@
+{
+ "anvil": {
+  "60": {
+   "file": "anvil/60.mp3",
+   "bytes": 12562,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Anvil/Anvil_Hit1_v3_rr1_Mid.wav"
+  }
+ },
+ "bass-drum": {
+  "35": {
+   "file": "bass-drum/35.mp3",
+   "bytes": 24937,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%202/bassdrum_hit_mp1.wav"
+  },
+  "36": {
+   "file": "bass-drum/36.mp3",
+   "bytes": 25145,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%202/bassdrum_hit_ff.wav"
+  }
+ },
+ "bongos": {
+  "60": {
+   "file": "bongos/60.mp3",
+   "bytes": 6349,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bongos/BongoH_Hit1_v3_rr1_Mid.wav"
+  },
+  "61": {
+   "file": "bongos/61.mp3",
+   "bytes": 6348,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bongos/BongoL_Hit1_v3_rr1_Mid.wav"
+  }
+ },
+ "cabasa": {
+  "69": {
+   "file": "cabasa/69.mp3",
+   "bytes": 6976,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cabasa/Cabasa1_Rub_v2_rr1_Mid.wav"
+  }
+ },
+ "cajon": {
+  "36": {
+   "file": "cajon/36.mp3",
+   "bytes": 7675,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cajon/Cajon_hit3_f_rr1.wav"
+  },
+  "38": {
+   "file": "cajon/38.mp3",
+   "bytes": 6895,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cajon/Cajon_hit1_f_rr1.wav"
+  }
+ },
+ "castanets": {
+  "60": {
+   "file": "castanets/60.mp3",
+   "bytes": 3073,
+   "url": "https://raw.githubusercontent.com/freepats/world-percussion/HEAD/samples/Castanets/01.flac"
+  }
+ },
+ "claves": {
+  "75": {
+   "file": "claves/75.mp3",
+   "bytes": 7051,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claves/Claves1_Hit_v3_rr1_Mid.wav"
+  }
+ },
+ "congas": {
+  "62": {
+   "file": "congas/62.mp3",
+   "bytes": 4606,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/perc/close/conga/Conga_17_HitHM1_71_127_rr1_Close.wav"
+  },
+  "63": {
+   "file": "congas/63.mp3",
+   "bytes": 6634,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/perc/close/conga/Conga_22_HitN_101_127_rr1_Close.wav"
+  },
+  "64": {
+   "file": "congas/64.mp3",
+   "bytes": 5101,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/perc/close/tumba/Tumba_24_HitN_101_127_rr1_Close.wav"
+  }
+ },
+ "cowbell": {
+  "56": {
+   "file": "cowbell/56.mp3",
+   "bytes": 9287,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cowbells/Cowbell2_Normal_v3_rr1_Mid.wav"
+  }
+ },
+ "cymbals": {
+  "49": {
+   "file": "cymbals/49.mp3",
+   "bytes": 41873,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Clash%20Cymbals%202/cymbal_crash2_f1.wav"
+  },
+  "57": {
+   "file": "cymbals/57.mp3",
+   "bytes": 42984,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Suspended%20Cymbal%202/susCymb2_hit_stick_mf1.wav"
+  },
+  "59": {
+   "file": "cymbals/59.mp3",
+   "bytes": 47973,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Suspended%20Cymbal%202/susCymb2_cresc_2.5s2.wav"
+  }
+ },
+ "djembe": {
+  "62": {
+   "file": "djembe/62.mp3",
+   "bytes": 4606,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Djembe_bass%2C_tone%2C_tonpalo%2C_slap.ogg#t=3.93,4.49"
+  },
+  "63": {
+   "file": "djembe/63.mp3",
+   "bytes": 2369,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Djembe_bass%2C_tone%2C_tonpalo%2C_slap.ogg#t=1.5,1.8"
+  },
+  "64": {
+   "file": "djembe/64.mp3",
+   "bytes": 9105,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Djembe_bass%2C_tone%2C_tonpalo%2C_slap.ogg#t=0,1.65"
+  }
+ },
+ "drum-kit": {
+  "35": {
+   "file": "drum-kit/35.mp3",
+   "bytes": 10091,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/kick/mid_kick_snoff_vl3_rr1.flac"
+  },
+  "36": {
+   "file": "drum-kit/36.mp3",
+   "bytes": 11418,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/kick/mid_kick_snon_vl4_rr1.flac"
+  },
+  "37": {
+   "file": "drum-kit/37.mp3",
+   "bytes": 13394,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/oh/snare/oh_snare_crossstick_vl12.flac"
+  },
+  "38": {
+   "file": "drum-kit/38.mp3",
+   "bytes": 8871,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/oh/snare/oh_snare_center_vl24.flac"
+  },
+  "40": {
+   "file": "drum-kit/40.mp3",
+   "bytes": 11315,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/oh/snare/oh_snare_rimshot_vl10.flac"
+  },
+  "41": {
+   "file": "drum-kit/41.mp3",
+   "bytes": 17762,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/ltom/mid_ltom_center_vl13.flac"
+  },
+  "42": {
+   "file": "drum-kit/42.mp3",
+   "bytes": 5465,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/oh/hh/oh_hh_closed_vl4_rr1.flac"
+  },
+  "43": {
+   "file": "drum-kit/43.mp3",
+   "bytes": 17997,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/ltom/mid_ltom_offcenter_vl11.flac"
+  },
+  "44": {
+   "file": "drum-kit/44.mp3",
+   "bytes": 12330,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/oh/hh/oh_hh_pedal_vl3_rr2.flac"
+  },
+  "45": {
+   "file": "drum-kit/45.mp3",
+   "bytes": 9936,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/ltom/mid_ltom_halfopen_vl13.flac"
+  },
+  "46": {
+   "file": "drum-kit/46.mp3",
+   "bytes": 24419,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/oh/hh/oh_hh_open_vl4_rr1.flac"
+  },
+  "47": {
+   "file": "drum-kit/47.mp3",
+   "bytes": 11964,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/htom/mid_htom_offcenter_vl13.flac"
+  },
+  "48": {
+   "file": "drum-kit/48.mp3",
+   "bytes": 9468,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/htom/mid_htom_center_vl13.flac"
+  },
+  "49": {
+   "file": "drum-kit/49.mp3",
+   "bytes": 26369,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/oh/crash/oh_crash_crash_vl3_rr1.flac"
+  },
+  "50": {
+   "file": "drum-kit/50.mp3",
+   "bytes": 13004,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/htom/mid_htom_offcenter_vl15.flac"
+  },
+  "51": {
+   "file": "drum-kit/51.mp3",
+   "bytes": 27877,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/ride/mid_ride_ride_vl3_rr2.flac"
+  },
+  "53": {
+   "file": "drum-kit/53.mp3",
+   "bytes": 24601,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/ride/mid_ride_bell_vl2_rr1.flac"
+  },
+  "57": {
+   "file": "drum-kit/57.mp3",
+   "bytes": 30036,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/oh/crash/oh_crash_sizzle_vl3_rr1.flac"
+  },
+  "59": {
+   "file": "drum-kit/59.mp3",
+   "bytes": 29072,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/mid/flatride/mid_flatride_ride_vl3_rr3.flac"
+  }
+ },
+ "field-drum": {
+  "37": {
+   "file": "field-drum/37.mp3",
+   "bytes": 6947,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Rope%20Tension/RopeSnare_sidestick_Main_vl2_rr1.wav"
+  },
+  "38": {
+   "file": "field-drum/38.mp3",
+   "bytes": 12120,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Rope%20Tension/Low/RopeSnare_low_sn_Main_vl3_rr1.wav"
+  },
+  "40": {
+   "file": "field-drum/40.mp3",
+   "bytes": 9364,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Rope%20Tension/Low/RopeSnare_low_ns_Main_vl3_rr1.wav"
+  }
+ },
+ "flexatone": {
+  "60": {
+   "file": "flexatone/60.mp3",
+   "bytes": 38283,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Flexatone/flexatone1.wav"
+  }
+ },
+ "frame-drum": {
+  "60": {
+   "file": "frame-drum/60.mp3",
+   "bytes": 13914,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumL_Hit_v3_rr1_Sum.wav"
+  },
+  "62": {
+   "file": "frame-drum/62.mp3",
+   "bytes": 8845,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumL_HitMuted_v3_rr1_Sum.wav"
+  }
+ },
+ "gong": {
+  "63": {
+   "cents": 24,
+   "file": "gong/63.mp3",
+   "bytes": 27409,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Thai%20Gongs/thaigong.ff.Eb4.stereo.aif"
+  },
+  "66": {
+   "cents": 11,
+   "file": "gong/66.mp3",
+   "bytes": 27747,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Thai%20Gongs/thaigong.ff.Gb4.stereo.aif"
+  },
+  "69": {
+   "cents": 10,
+   "file": "gong/69.mp3",
+   "bytes": 21586,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Thai%20Gongs/thaigong.ff.A4.stereo.aif"
+  },
+  "72": {
+   "cents": 34,
+   "file": "gong/72.mp3",
+   "bytes": 20909,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Thai%20Gongs/thaigong.ff.C5.stereo.aif"
+  }
+ },
+ "guiro": {
+  "73": {
+   "file": "guiro/73.mp3",
+   "bytes": 10618,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Guiro/Guiro_Fast_rr1_Mid.wav"
+  },
+  "74": {
+   "file": "guiro/74.mp3",
+   "bytes": 21515,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Guiro/Guiro_Slow_rr2_Mid.wav"
+  }
+ },
+ "hi-hat": {
+  "42": {
+   "file": "hi-hat/42.mp3",
+   "bytes": 9053,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitC_v3_rr2_Mid.wav"
+  },
+  "44": {
+   "file": "hi-hat/44.mp3",
+   "bytes": 8299,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_Close_rr2_Mid.wav"
+  },
+  "46": {
+   "file": "hi-hat/46.mp3",
+   "bytes": 21627,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitO_rr1_Mid.wav"
+  }
+ },
+ "maracas": {
+  "70": {
+   "file": "maracas/70.mp3",
+   "bytes": 4246,
+   "url": "https://raw.githubusercontent.com/freepats/world-percussion/HEAD/samples/Maracas/01_04.flac"
+  }
+ },
+ "mark-tree": {
+  "84": {
+   "file": "mark-tree/84.mp3",
+   "bytes": 58723,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Mark%20Trees/Legacy/windchimes_desc1.wav"
+  }
+ },
+ "ratchet": {
+  "60": {
+   "file": "ratchet/60.mp3",
+   "bytes": 27754,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Ratchet/Ratchet1_Fast_rr1_Mid.wav#t=3.6,6.6"
+  }
+ },
+ "sleigh-bells": {
+  "83": {
+   "file": "sleigh-bells/83.mp3",
+   "bytes": 15010,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Sleigh%20Bells/Sleighbells_Hit_rr1_Mid.wav"
+  }
+ },
+ "snare-drum": {
+  "37": {
+   "file": "snare-drum/37.mp3",
+   "bytes": 4503,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Modern%202/Snare3M_Xstick_v2_rr1_Mid.wav#t=0,0.6"
+  },
+  "38": {
+   "file": "snare-drum/38.mp3",
+   "bytes": 7545,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Modern%202/Snare3M_HitSN_v5_rr1_Mid.wav"
+  },
+  "39": {
+   "file": "snare-drum/39.mp3",
+   "bytes": 34607,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Modern%202/Snare3M_rollSN_v4_rr1_Mid.wav#t=2.4,6.9"
+  },
+  "40": {
+   "file": "snare-drum/40.mp3",
+   "bytes": 6400,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Modern%202/Snare3M_HitNS_v5_rr1_Mid.wav"
+  }
+ },
+ "suspended-cymbal": {
+  "49": {
+   "file": "suspended-cymbal/49.mp3",
+   "bytes": 45695,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Suspended%20Cymbal%201/susCymb1_hit_f1.wav"
+  },
+  "53": {
+   "file": "suspended-cymbal/53.mp3",
+   "bytes": 34820,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Suspended%20Cymbal%201/susCymb1_hit_bell_mf1.wav"
+  },
+  "57": {
+   "file": "suspended-cymbal/57.mp3",
+   "bytes": 46157,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Suspended%20Cymbal%201/susCymb1_cresc_2s.wav"
+  }
+ },
+ "tam-tam": {
+  "49": {
+   "file": "tam-tam/49.mp3",
+   "bytes": 78290,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Tamtams/40tamtam.ff.stereo.aif"
+  },
+  "57": {
+   "file": "tam-tam/57.mp3",
+   "bytes": 75481,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Percussion/gongs%20&%20tamtams/40tamtam.mf.aif"
+  }
+ },
+ "tambourine": {
+  "54": {
+   "file": "tambourine/54.mp3",
+   "bytes": 10202,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tambourine%201/Tamb1_Hit_v2_rr1_Mid.wav"
+  }
+ },
+ "temple-blocks": {
+  "60": {
+   "file": "temple-blocks/60.mp3",
+   "bytes": 4086,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Granite%20Blocks/graniteblock1.ff.stereo.aif"
+  },
+  "61": {
+   "file": "temple-blocks/61.mp3",
+   "bytes": 2838,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Granite%20Blocks/graniteblock2.ff.stereo.aif"
+  },
+  "62": {
+   "file": "temple-blocks/62.mp3",
+   "bytes": 2916,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Granite%20Blocks/graniteblock3.ff.stereo.aif"
+  },
+  "63": {
+   "file": "temple-blocks/63.mp3",
+   "bytes": 3021,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Granite%20Blocks/graniteblock4.ff.stereo.aif"
+  },
+  "64": {
+   "file": "temple-blocks/64.mp3",
+   "bytes": 3228,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Granite%20Blocks/graniteblock5.ff.stereo.aif"
+  }
+ },
+ "tenor-drum": {
+  "45": {
+   "file": "tenor-drum/45.mp3",
+   "bytes": 12016,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Toms/tenor_lower/tenor_ff_rr2.wav"
+  },
+  "48": {
+   "file": "tenor-drum/48.mp3",
+   "bytes": 9598,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Toms/tenor_higher/tenorH_ff_rr2.wav"
+  }
+ },
+ "timbales": {
+  "65": {
+   "file": "timbales/65.mp3",
+   "bytes": 10196,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/perc/oh/timbales/timb13_vl4_rr1.wav"
+  },
+  "66": {
+   "file": "timbales/66.mp3",
+   "bytes": 12770,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/perc/oh/timbales/timb14_vl4_rr1.wav"
+  }
+ },
+ "triangle": {
+  "81": {
+   "file": "triangle/81.mp3",
+   "bytes": 33090,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Triangles/6triangle.ff.stereo.aif"
+  }
+ },
+ "vibraslap": {
+  "58": {
+   "file": "vibraslap/58.mp3",
+   "bytes": 26094,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraslap/Legacy/vibraslap_rr1.wav"
+  }
+ },
+ "whip": {
+  "60": {
+   "file": "whip/60.mp3",
+   "bytes": 7337,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Slapstick/slapstick_rr1.wav"
+  }
+ },
+ "woodblock": {
+  "76": {
+   "file": "woodblock/76.mp3",
+   "bytes": 3280,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Woodblocks/6.5wb.ff.stereo.aif"
+  },
+  "77": {
+   "file": "woodblock/77.mp3",
+   "bytes": 4268,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Woodblocks/10wb.ff.stereo.aif"
+  }
+ }
+}

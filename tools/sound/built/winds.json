@@ -1,0 +1,1847 @@
+{
+ "alto-flute": {
+  "57": {
+   "cents": -20,
+   "loop": [
+    1.203379,
+    2.259184
+   ],
+   "match": 0.972,
+   "file": "alto-flute/57.mp3",
+   "bytes": 16513,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Alto%20Flute/AltoFlute.vib.ff.A3.stereo.aif"
+  },
+  "62": {
+   "cents": 1,
+   "loop": [
+    1.114739,
+    2.118027
+   ],
+   "match": 0.982,
+   "file": "alto-flute/62.mp3",
+   "bytes": 16097,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Alto%20Flute/AltoFlute.vib.ff.D4.stereo.aif"
+  },
+  "66": {
+   "cents": 17,
+   "loop": [
+    0.912766,
+    2.12093
+   ],
+   "match": 0.97,
+   "file": "alto-flute/66.mp3",
+   "bytes": 17112,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Alto%20Flute/AltoFlute.vib.ff.Gb4.stereo.aif#cents=17"
+  },
+  "71": {
+   "cents": 2,
+   "loop": [
+    0.817778,
+    2.148027
+   ],
+   "match": 0.996,
+   "file": "alto-flute/71.mp3",
+   "bytes": 17346,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Alto%20Flute/AltoFlute.vib.ff.B4.stereo.aif"
+  },
+  "75": {
+   "cents": 27,
+   "loop": [
+    0.921202,
+    1.945828
+   ],
+   "match": 0.966,
+   "file": "alto-flute/75.mp3",
+   "bytes": 16756,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Alto%20Flute/AltoFlute.vib.ff.Eb5.stereo.aif#cents=27"
+  },
+  "78": {
+   "cents": 37,
+   "loop": [
+    1.305918,
+    2.428095
+   ],
+   "match": 0.963,
+   "file": "alto-flute/78.mp3",
+   "bytes": 21025,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Alto%20Flute/AltoFlute.vib.ff.Gb5.stereo.aif#cents=37"
+  },
+  "83": {
+   "cents": 34,
+   "loop": [
+    0.810045,
+    2.322086
+   ],
+   "match": 0.992,
+   "file": "alto-flute/83.mp3",
+   "bytes": 20560,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Alto%20Flute/AltoFlute.vib.ff.B5.stereo.aif"
+  },
+  "87": {
+   "cents": 33,
+   "loop": [
+    1.118254,
+    2.11873
+   ],
+   "match": 0.988,
+   "file": "alto-flute/87.mp3",
+   "bytes": 18377,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Alto%20Flute/AltoFlute.vib.ff.Eb6.stereo.aif"
+  },
+  "91": {
+   "cents": 55,
+   "loop": [
+    0.905873,
+    2.346689
+   ],
+   "match": 0.998,
+   "file": "alto-flute/91.mp3",
+   "bytes": 21374,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Alto%20Flute/AltoFlute.vib.ff.G6.stereo.aif"
+  }
+ },
+ "alto-recorder": {
+  "65": {
+   "cents": 4,
+   "loop": [
+    1.409116,
+    2.675102
+   ],
+   "match": 0.997,
+   "file": "alto-recorder/65.mp3",
+   "bytes": 19087,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_F3_rr1_Main.wav#cents=4"
+  },
+  "68": {
+   "cents": 5,
+   "loop": [
+    1.104331,
+    2.398231
+   ],
+   "match": 0.998,
+   "file": "alto-recorder/68.mp3",
+   "bytes": 17476,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_G%233_rr1_Main.wav"
+  },
+  "72": {
+   "cents": 1,
+   "loop": [
+    1.307823,
+    2.829864
+   ],
+   "match": 0.999,
+   "file": "alto-recorder/72.mp3",
+   "bytes": 20258,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_C4_rr1_Main.wav#cents=1"
+  },
+  "76": {
+   "cents": 1,
+   "loop": [
+    1.007324,
+    2.518027
+   ],
+   "match": 0.998,
+   "file": "alto-recorder/76.mp3",
+   "bytes": 18075,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_E4_rr1_Main.wav"
+  },
+  "78": {
+   "cents": 10,
+   "loop": [
+    0.80585,
+    2.047687
+   ],
+   "match": 0.999,
+   "file": "alto-recorder/78.mp3",
+   "bytes": 14357,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_F%234_rr1_Main.wav"
+  },
+  "82": {
+   "cents": -1,
+   "loop": [
+    1.101565,
+    2.489342
+   ],
+   "match": 0.997,
+   "file": "alto-recorder/82.mp3",
+   "bytes": 20523,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_A%234_rr1_Main.wav"
+  },
+  "84": {
+   "cents": -1,
+   "loop": [
+    0.817234,
+    2.056916
+   ],
+   "match": 0.998,
+   "file": "alto-recorder/84.mp3",
+   "bytes": 15527,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_C5_rr1_Main.wav#t=3,6.2"
+  },
+  "88": {
+   "cents": 2,
+   "loop": [
+    1.019841,
+    2.228209
+   ],
+   "match": 0.999,
+   "file": "alto-recorder/88.mp3",
+   "bytes": 16331,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_E5_rr1_Main.wav"
+  }
+ },
+ "alto-saxophone": {
+  "49": {
+   "loop": [
+    1.204626,
+    2.914671
+   ],
+   "match": 0.997,
+   "file": "alto-saxophone/49.mp3",
+   "bytes": 34968,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.weresax/HEAD/Samples/alto/db2_f_rr1_cnd.wav"
+  },
+  "52": {
+   "loop": [
+    0.912109,
+    2.125624
+   ],
+   "match": 0.995,
+   "file": "alto-saxophone/52.mp3",
+   "bytes": 15481,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.weresax/HEAD/Samples/alto/e2_f_rr1_cnd.wav"
+  },
+  "56": {
+   "loop": [
+    1.304739,
+    2.629161
+   ],
+   "match": 0.993,
+   "file": "alto-saxophone/56.mp3",
+   "bytes": 17034,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.weresax/HEAD/Samples/alto/ab2_f_rr1_cnd.wav"
+  },
+  "60": {
+   "loop": [
+    1.109116,
+    2.660975
+   ],
+   "match": 0.997,
+   "file": "alto-saxophone/60.mp3",
+   "bytes": 17190,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.weresax/HEAD/Samples/alto/c3_f_rr1_cnd.wav"
+  },
+  "64": {
+   "loop": [
+    0.801633,
+    2.160748
+   ],
+   "match": 0.999,
+   "file": "alto-saxophone/64.mp3",
+   "bytes": 14486,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.weresax/HEAD/Samples/alto/e3_f_rr2_cnd.wav"
+  },
+  "68": {
+   "loop": [
+    1.215986,
+    2.439274
+   ],
+   "match": 0.999,
+   "file": "alto-saxophone/68.mp3",
+   "bytes": 16072,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.weresax/HEAD/Samples/alto/ab3_f_rr2_cnd.wav"
+  },
+  "72": {
+   "loop": [
+    1.41898,
+    2.925125
+   ],
+   "match": 0.994,
+   "file": "alto-saxophone/72.mp3",
+   "bytes": 19739,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.weresax/HEAD/Samples/alto/c4_f_rr1_cnd.wav"
+  },
+  "76": {
+   "loop": [
+    1.308367,
+    2.570567
+   ],
+   "match": 0.996,
+   "file": "alto-saxophone/76.mp3",
+   "bytes": 21353,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.weresax/HEAD/Samples/alto/e4_f_rr2_cnd.wav"
+  },
+  "80": {
+   "loop": [
+    1.106871,
+    2.318186
+   ],
+   "match": 0.994,
+   "file": "alto-saxophone/80.mp3",
+   "bytes": 17970,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.weresax/HEAD/Samples/alto/ab4_f_rr2_cnd.wav"
+  }
+ },
+ "bagpipe": {
+  "43": {
+   "cents": 4,
+   "loop": [
+    1.416463,
+    2.292222
+   ],
+   "match": 0.994,
+   "file": "bagpipe/43.mp3",
+   "bytes": 21532,
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/HEAD/samples/drone_G2_1.flac"
+  },
+  "55": {
+   "cents": 3,
+   "loop": [
+    1.413764,
+    2.294422
+   ],
+   "match": 0.995,
+   "file": "bagpipe/55.mp3",
+   "bytes": 17529,
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/HEAD/samples/drone_G3_3.flac#t=1,4"
+  },
+  "67": {
+   "cents": -37,
+   "loop": [
+    1.004263,
+    2.114558
+   ],
+   "match": 0.997,
+   "file": "bagpipe/67.mp3",
+   "bytes": 14903,
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/HEAD/samples/G4_31.flac#t=1.5,4.4"
+  },
+  "70": {
+   "cents": -46,
+   "loop": [
+    1.40449,
+    2.21
+   ],
+   "match": 0.959,
+   "file": "bagpipe/70.mp3",
+   "bytes": 17218,
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/HEAD/samples/A%234_31.flac#t=1.5,4.4"
+  },
+  "72": {
+   "cents": -34,
+   "loop": [
+    0.912063,
+    2.387891
+   ],
+   "match": 0.976,
+   "file": "bagpipe/72.mp3",
+   "bytes": 19064,
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/HEAD/samples/C5_31.flac#t=3,5.9"
+  },
+  "74": {
+   "cents": -28,
+   "loop": [
+    1.309252,
+    2.112494
+   ],
+   "match": 0.986,
+   "file": "bagpipe/74.mp3",
+   "bytes": 15630,
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/HEAD/samples/D5_32.flac#t=3.25,5.9"
+  },
+  "76": {
+   "cents": -64,
+   "loop": [
+    1.214399,
+    2.302358
+   ],
+   "match": 0.984,
+   "file": "bagpipe/76.mp3",
+   "bytes": 17841,
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/HEAD/samples/E5_31.flac#t=.25,3.2"
+  },
+  "79": {
+   "cents": -32,
+   "loop": [
+    1.315465,
+    2.11619
+   ],
+   "match": 0.969,
+   "file": "bagpipe/79.mp3",
+   "bytes": 14850,
+   "url": "https://raw.githubusercontent.com/freepats/bagpipe/HEAD/samples/G5_31.flac#t=3.25,6"
+  }
+ },
+ "baritone-saxophone": {
+  "37": {
+   "loop": [
+    1.411338,
+    2.854422
+   ],
+   "match": 0.997,
+   "file": "baritone-saxophone/37.mp3",
+   "bytes": 34589,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.bear-sax/HEAD/Samples/db1_looped_f.wav"
+  },
+  "41": {
+   "loop": [
+    1.121451,
+    2.75932
+   ],
+   "match": 0.996,
+   "file": "baritone-saxophone/41.mp3",
+   "bytes": 33284,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.bear-sax/HEAD/Samples/f1_looped_f.wav"
+  },
+  "45": {
+   "cents": 1,
+   "loop": [
+    1.21644,
+    2.725578
+   ],
+   "match": 0.995,
+   "file": "baritone-saxophone/45.mp3",
+   "bytes": 33387,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.bear-sax/HEAD/Samples/a1_looped_f.wav"
+  },
+  "49": {
+   "cents": 1,
+   "loop": [
+    1.001746,
+    2.264444
+   ],
+   "match": 0.991,
+   "file": "baritone-saxophone/49.mp3",
+   "bytes": 25319,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.bear-sax/HEAD/Samples/db2_looped_f.wav"
+  },
+  "52": {
+   "cents": 1,
+   "loop": [
+    0.815828,
+    2.077914
+   ],
+   "match": 0.997,
+   "file": "baritone-saxophone/52.mp3",
+   "bytes": 17654,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.bear-sax/HEAD/Samples/e2_looped_f.wav"
+  },
+  "56": {
+   "cents": 4,
+   "loop": [
+    1.400975,
+    2.614603
+   ],
+   "match": 0.997,
+   "file": "baritone-saxophone/56.mp3",
+   "bytes": 19180,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.bear-sax/HEAD/Samples/ab2_looped_f.wav"
+  },
+  "60": {
+   "cents": 2,
+   "loop": [
+    1.417166,
+    2.888889
+   ],
+   "match": 0.992,
+   "file": "baritone-saxophone/60.mp3",
+   "bytes": 18908,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.bear-sax/HEAD/Samples/c3_looped_f.wav"
+  },
+  "64": {
+   "cents": 1,
+   "loop": [
+    1.406599,
+    2.62619
+   ],
+   "match": 0.994,
+   "file": "baritone-saxophone/64.mp3",
+   "bytes": 17815,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.bear-sax/HEAD/Samples/e3_looped_f.wav"
+  },
+  "68": {
+   "cents": -1,
+   "loop": [
+    1.414399,
+    2.685873
+   ],
+   "match": 0.989,
+   "file": "baritone-saxophone/68.mp3",
+   "bytes": 19505,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.bear-sax/HEAD/Samples/ab3_looped_f.wav"
+  }
+ },
+ "bass-clarinet": {
+  "37": {
+   "cents": -1,
+   "loop": [
+    0.821882,
+    1.717642
+   ],
+   "match": 0.997,
+   "file": "bass-clarinet/37.mp3",
+   "bytes": 16533,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.Db2.stereo.aif"
+  },
+  "41": {
+   "cents": -7,
+   "loop": [
+    0.919728,
+    1.748005
+   ],
+   "match": 0.996,
+   "file": "bass-clarinet/41.mp3",
+   "bytes": 13922,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.F2.stereo.aif#cents=-7"
+  },
+  "45": {
+   "cents": -6,
+   "loop": [
+    0.803288,
+    1.714671
+   ],
+   "match": 0.997,
+   "file": "bass-clarinet/45.mp3",
+   "bytes": 12691,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.A2.stereo.aif"
+  },
+  "49": {
+   "cents": -9,
+   "loop": [
+    0.902358,
+    1.716259
+   ],
+   "match": 0.994,
+   "file": "bass-clarinet/49.mp3",
+   "bytes": 13290,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.Db3.stereo.aif"
+  },
+  "53": {
+   "cents": -10,
+   "loop": [
+    0.814376,
+    1.614717
+   ],
+   "match": 0.994,
+   "file": "bass-clarinet/53.mp3",
+   "bytes": 11860,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.F3.stereo.aif"
+  },
+  "56": {
+   "cents": -21,
+   "loop": [
+    0.901429,
+    1.70551
+   ],
+   "match": 0.988,
+   "file": "bass-clarinet/56.mp3",
+   "bytes": 12537,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.Ab3.stereo.aif"
+  },
+  "60": {
+   "cents": -14,
+   "loop": [
+    0.820045,
+    1.649365
+   ],
+   "match": 0.996,
+   "file": "bass-clarinet/60.mp3",
+   "bytes": 12016,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.C4.stereo.aif"
+  },
+  "64": {
+   "cents": -12,
+   "loop": [
+    0.808934,
+    1.627143
+   ],
+   "match": 0.994,
+   "file": "bass-clarinet/64.mp3",
+   "bytes": 12016,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.E4.stereo.aif"
+  },
+  "68": {
+   "cents": -7,
+   "loop": [
+    1.013243,
+    1.828617
+   ],
+   "match": 0.989,
+   "file": "bass-clarinet/68.mp3",
+   "bytes": 14798,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.Ab4.stereo.aif#cents=-7"
+  },
+  "72": {
+   "cents": 2,
+   "loop": [
+    0.900385,
+    1.764717
+   ],
+   "match": 0.995,
+   "file": "bass-clarinet/72.mp3",
+   "bytes": 13915,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.C5.stereo.aif"
+  },
+  "75": {
+   "cents": -1,
+   "loop": [
+    0.802766,
+    1.708345
+   ],
+   "match": 0.989,
+   "file": "bass-clarinet/75.mp3",
+   "bytes": 14071,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Clarinet/BassClarinet.ff.Eb5.stereo.aif#cents=-1"
+  }
+ },
+ "bass-flute": {
+  "49": {
+   "cents": -11,
+   "loop": [
+    0.813787,
+    1.893968
+   ],
+   "match": 0.984,
+   "file": "bass-flute/49.mp3",
+   "bytes": 12978,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Flute/BassFlute.ff.Db3.stereo.aif"
+  },
+  "53": {
+   "cents": -7,
+   "loop": [
+    0.818753,
+    2.019977
+   ],
+   "match": 0.991,
+   "file": "bass-flute/53.mp3",
+   "bytes": 13627,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Flute/BassFlute.ff.F3.stereo.aif"
+  },
+  "59": {
+   "cents": 21,
+   "loop": [
+    0.911769,
+    1.925193
+   ],
+   "match": 0.996,
+   "file": "bass-flute/59.mp3",
+   "bytes": 14044,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Flute/BassFlute.ff.B3.stereo.aif#cents=21"
+  },
+  "63": {
+   "cents": 3,
+   "loop": [
+    0.900703,
+    2.050363
+   ],
+   "match": 0.982,
+   "file": "bass-flute/63.mp3",
+   "bytes": 14850,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Flute/BassFlute.ff.Eb4.stereo.aif"
+  },
+  "68": {
+   "cents": 17,
+   "loop": [
+    0.914172,
+    1.920522
+   ],
+   "match": 0.992,
+   "file": "bass-flute/68.mp3",
+   "bytes": 15319,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Flute/BassFlute.ff.Ab4.stereo.aif#cents=17"
+  },
+  "72": {
+   "cents": 51,
+   "loop": [
+    0.82195,
+    1.949138
+   ],
+   "match": 0.977,
+   "file": "bass-flute/72.mp3",
+   "bytes": 16780,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Flute/BassFlute.ff.C5.stereo.aif#cents=51"
+  },
+  "74": {
+   "cents": 51,
+   "loop": [
+    1.004603,
+    2.039864
+   ],
+   "match": 0.992,
+   "file": "bass-flute/74.mp3",
+   "bytes": 16305,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Flute/BassFlute.ff.D5.stereo.aif#cents=51"
+  },
+  "78": {
+   "cents": 51,
+   "loop": [
+    1.311156,
+    2.531497
+   ],
+   "match": 0.988,
+   "file": "bass-flute/78.mp3",
+   "bytes": 21432,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Flute/BassFlute.ff.Gb5.stereo.aif#cents=51"
+  },
+  "82": {
+   "cents": 1,
+   "loop": [
+    0.812472,
+    1.968254
+   ],
+   "match": 0.995,
+   "file": "bass-flute/82.mp3",
+   "bytes": 17090,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bass%20Flute/BassFlute.ff.Bb5.stereo.aif"
+  }
+ },
+ "bass-recorder": {
+  "54": {
+   "cents": -3,
+   "loop": [
+    0.817392,
+    2.341134
+   ],
+   "match": 0.999,
+   "file": "bass-recorder/54.mp3",
+   "bytes": 13862,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Bass%20Recorder/Sustain/BassRecorder_Sus_F%232_rr1_Main.wav"
+  },
+  "58": {
+   "cents": -6,
+   "loop": [
+    1.115669,
+    2.391497
+   ],
+   "match": 0.997,
+   "file": "bass-recorder/58.mp3",
+   "bytes": 17319,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Bass%20Recorder/Sustain/BassRecorder_Sus_A%232_rr1_Main.wav"
+  },
+  "62": {
+   "cents": 2,
+   "loop": [
+    1.005692,
+    2.424308
+   ],
+   "match": 0.999,
+   "file": "bass-recorder/62.mp3",
+   "bytes": 15838,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Bass%20Recorder/Sustain/BassRecorder_Sus_D3_rr1_Main.wav#cents=2"
+  },
+  "66": {
+   "cents": 1,
+   "loop": [
+    0.811678,
+    2.027143
+   ],
+   "match": 0.999,
+   "file": "bass-recorder/66.mp3",
+   "bytes": 14357,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Bass%20Recorder/Sustain/BassRecorder_Sus_F%233_rr1_Main.wav"
+  },
+  "70": {
+   "cents": -3,
+   "loop": [
+    0.900998,
+    2.171678
+   ],
+   "match": 1.0,
+   "file": "bass-recorder/70.mp3",
+   "bytes": 14252,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Bass%20Recorder/Sustain/BassRecorder_Sus_A%233_rr1_Main.wav"
+  },
+  "74": {
+   "cents": -3,
+   "loop": [
+    0.914082,
+    2.164603
+   ],
+   "match": 0.997,
+   "file": "bass-recorder/74.mp3",
+   "bytes": 16566,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Bass%20Recorder/Sustain/BassRecorder_Sus_D4_rr1_Main.wav"
+  },
+  "76": {
+   "cents": -3,
+   "loop": [
+    1.007755,
+    2.345442
+   ],
+   "match": 0.999,
+   "file": "bass-recorder/76.mp3",
+   "bytes": 16202,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Bass%20Recorder/Sustain/BassRecorder_Sus_E4_rr1_Main.wav"
+  }
+ },
+ "bassoon": {
+  "34": {
+   "loop": [
+    1.400159,
+    2.601542
+   ],
+   "match": 0.999,
+   "file": "bassoon/34.mp3",
+   "bytes": 13497,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/sus/PSBassoon_A%230_v2_1.wav"
+  },
+  "37": {
+   "loop": [
+    0.813447,
+    2.040159
+   ],
+   "match": 0.999,
+   "file": "bassoon/37.mp3",
+   "bytes": 12145,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/sus/PSBassoon_C%231_v2_1.wav"
+  },
+  "41": {
+   "loop": [
+    1.406916,
+    3.124921
+   ],
+   "match": 0.996,
+   "file": "bassoon/41.mp3",
+   "bytes": 19062,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/sus/PSBassoon_F1_v2_1.wav"
+  },
+  "45": {
+   "loop": [
+    1.117324,
+    2.371859
+   ],
+   "match": 0.998,
+   "file": "bassoon/45.mp3",
+   "bytes": 14018,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/sus/PSBassoon_A1_v2_1.wav"
+  },
+  "48": {
+   "loop": [
+    1.111043,
+    3.243832
+   ],
+   "match": 1.0,
+   "file": "bassoon/48.mp3",
+   "bytes": 19010,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/sus/PSBassoon_C2_v2_1.wav"
+  },
+  "55": {
+   "loop": [
+    1.313401,
+    3.297438
+   ],
+   "match": 0.999,
+   "file": "bassoon/55.mp3",
+   "bytes": 21765,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/sus/PSBassoon_G2_v2_1.wav"
+  },
+  "60": {
+   "loop": [
+    1.421111,
+    3.060771
+   ],
+   "match": 0.993,
+   "file": "bassoon/60.mp3",
+   "bytes": 16929,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/sus/PSBassoon_C3_v2_1.wav"
+  },
+  "63": {
+   "cents": 1,
+   "loop": [
+    1.111723,
+    2.316417
+   ],
+   "match": 0.995,
+   "file": "bassoon/63.mp3",
+   "bytes": 14329,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/sus/PSBassoon_D%233_v2_1.wav"
+  },
+  "68": {
+   "loop": [
+    1.210136,
+    2.563311
+   ],
+   "match": 0.999,
+   "file": "bassoon/68.mp3",
+   "bytes": 19843,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/sus/PSBassoon_G%233_v2_1.wav"
+  },
+  "72": {
+   "loop": [
+    0.918005,
+    2.380204
+   ],
+   "match": 0.998,
+   "file": "bassoon/72.mp3",
+   "bytes": 16357,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/vib/PSBassoon_C4_v2_1.wav"
+  },
+  "75": {
+   "loop": [
+    1.409751,
+    2.783605
+   ],
+   "match": 1.0,
+   "file": "bassoon/75.mp3",
+   "bytes": 20102,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Bassoon/sus/PSBassoon_D%234_v2_1.wav"
+  }
+ },
+ "clarinet": {
+  "50": {
+   "cents": 3,
+   "loop": [
+    1.304649,
+    2.530907
+   ],
+   "match": 0.993,
+   "file": "clarinet/50.mp3",
+   "bytes": 16461,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v2_rr1_sum.wav#t=.5,4"
+  },
+  "53": {
+   "cents": 2,
+   "loop": [
+    1.400113,
+    2.877937
+   ],
+   "match": 0.993,
+   "file": "clarinet/53.mp3",
+   "bytes": 18827,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v2_rr1_sum.wav"
+  },
+  "58": {
+   "loop": [
+    1.11068,
+    2.332766
+   ],
+   "match": 0.987,
+   "file": "clarinet/58.mp3",
+   "bytes": 14797,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_A%232_v2_rr1_sum.wav"
+  },
+  "62": {
+   "cents": 4,
+   "loop": [
+    1.307914,
+    2.847959
+   ],
+   "match": 0.999,
+   "file": "clarinet/62.mp3",
+   "bytes": 17813,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v2_rr1_sum.wav"
+  },
+  "65": {
+   "cents": 5,
+   "loop": [
+    1.003401,
+    2.538753
+   ],
+   "match": 0.998,
+   "file": "clarinet/65.mp3",
+   "bytes": 17086,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav"
+  },
+  "70": {
+   "cents": 3,
+   "loop": [
+    1.405646,
+    2.724739
+   ],
+   "match": 0.998,
+   "file": "clarinet/70.mp3",
+   "bytes": 17475,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_A%233_v2_rr1_sum.wav"
+  },
+  "74": {
+   "cents": 4,
+   "loop": [
+    1.200884,
+    3.17542
+   ],
+   "match": 0.99,
+   "file": "clarinet/74.mp3",
+   "bytes": 22727,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav"
+  },
+  "77": {
+   "cents": 3,
+   "loop": [
+    1.412608,
+    2.613946
+   ],
+   "match": 0.985,
+   "file": "clarinet/77.mp3",
+   "bytes": 21928,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v3_rr1_sum.wav"
+  },
+  "82": {
+   "cents": 5,
+   "loop": [
+    1.208163,
+    2.520771
+   ],
+   "match": 0.973,
+   "file": "clarinet/82.mp3",
+   "bytes": 24078,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_A%234_v2_rr1_sum.wav"
+  },
+  "86": {
+   "cents": 6,
+   "loop": [
+    1.420227,
+    2.950317
+   ],
+   "match": 0.995,
+   "file": "clarinet/86.mp3",
+   "bytes": 17996,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_D5_v2_rr1_sum.wav"
+  },
+  "89": {
+   "cents": 2,
+   "loop": [
+    1.318231,
+    3.054649
+   ],
+   "match": 0.989,
+   "file": "clarinet/89.mp3",
+   "bytes": 22471,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Clarinet/susLong/DCClar_susLong_F%235_v2_rr1_sum.wav"
+  }
+ },
+ "e-flat-clarinet": {
+  "55": {
+   "cents": -14,
+   "loop": [
+    0.900998,
+    1.813084
+   ],
+   "match": 0.998,
+   "file": "e-flat-clarinet/55.mp3",
+   "bytes": 13081,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Clarinet/EbClarinet.ff.G3.stereo.aif"
+  },
+  "59": {
+   "cents": -16,
+   "loop": [
+    0.91873,
+    1.822268
+   ],
+   "match": 0.995,
+   "file": "e-flat-clarinet/59.mp3",
+   "bytes": 13030,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Clarinet/EbClarinet.ff.B3.stereo.aif#cents=-16"
+  },
+  "63": {
+   "cents": -2,
+   "loop": [
+    0.809909,
+    1.668118
+   ],
+   "match": 0.995,
+   "file": "e-flat-clarinet/63.mp3",
+   "bytes": 12770,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Clarinet/EbClarinet.ff.Eb4.stereo.aif"
+  },
+  "67": {
+   "cents": -18,
+   "loop": [
+    0.815986,
+    1.619433
+   ],
+   "match": 0.997,
+   "file": "e-flat-clarinet/67.mp3",
+   "bytes": 13474,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Clarinet/EbClarinet.ff.G4.stereo.aif"
+  },
+  "71": {
+   "cents": -26,
+   "loop": [
+    0.913447,
+    1.768345
+   ],
+   "match": 0.996,
+   "file": "e-flat-clarinet/71.mp3",
+   "bytes": 13915,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Clarinet/EbClarinet.ff.B4.stereo.aif#cents=-26"
+  },
+  "75": {
+   "cents": -14,
+   "loop": [
+    0.902971,
+    1.725193
+   ],
+   "match": 0.993,
+   "file": "e-flat-clarinet/75.mp3",
+   "bytes": 13706,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Clarinet/EbClarinet.ff.Eb5.stereo.aif"
+  },
+  "79": {
+   "cents": -11,
+   "loop": [
+    0.801769,
+    1.637052
+   ],
+   "match": 0.996,
+   "file": "e-flat-clarinet/79.mp3",
+   "bytes": 17938,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Clarinet/EbClarinet.ff.G5.stereo.aif"
+  },
+  "83": {
+   "cents": -11,
+   "loop": [
+    0.911156,
+    1.716054
+   ],
+   "match": 0.995,
+   "file": "e-flat-clarinet/83.mp3",
+   "bytes": 14959,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Clarinet/EbClarinet.ff.B5.stereo.aif"
+  },
+  "86": {
+   "cents": -17,
+   "loop": [
+    0.803469,
+    1.642358
+   ],
+   "match": 0.991,
+   "file": "e-flat-clarinet/86.mp3",
+   "bytes": 13082,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Clarinet/EbClarinet.ff.D6.stereo.aif"
+  },
+  "90": {
+   "cents": -38,
+   "loop": [
+    0.813991,
+    1.811882
+   ],
+   "match": 0.996,
+   "file": "e-flat-clarinet/90.mp3",
+   "bytes": 12693,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Eb%20Clarinet/EbClarinet.ff.Gb6.stereo.aif"
+  }
+ },
+ "flute": {
+  "60": {
+   "cents": 3,
+   "loop": [
+    1.307415,
+    3.044694
+   ],
+   "match": 0.992,
+   "file": "flute/60.mp3",
+   "bytes": 21974,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/susvib/LDFlute_susvib_C3_v1_1.wav"
+  },
+  "64": {
+   "cents": -1,
+   "loop": [
+    1.206939,
+    2.531247
+   ],
+   "match": 0.995,
+   "file": "flute/64.mp3",
+   "bytes": 18802,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/susvib/LDFlute_susvib_E3_v1_1.wav"
+  },
+  "69": {
+   "cents": 1,
+   "loop": [
+    0.811701,
+    2.026961
+   ],
+   "match": 0.975,
+   "file": "flute/69.mp3",
+   "bytes": 13628,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/expvib/LDFlute_expvib_A3_v1_1.wav"
+  },
+  "72": {
+   "cents": 1,
+   "loop": [
+    1.200567,
+    2.470839
+   ],
+   "match": 0.983,
+   "file": "flute/72.mp3",
+   "bytes": 20285,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav"
+  },
+  "76": {
+   "cents": 1,
+   "loop": [
+    1.116236,
+    2.998005
+   ],
+   "match": 0.998,
+   "file": "flute/76.mp3",
+   "bytes": 24003,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_1.wav"
+  },
+  "81": {
+   "loop": [
+    1.221429,
+    2.840181
+   ],
+   "match": 0.997,
+   "file": "flute/81.mp3",
+   "bytes": 22494,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/expvib/LDFlute_expvib_A4_v1_1.wav"
+  },
+  "84": {
+   "cents": 1,
+   "loop": [
+    0.920295,
+    2.1561
+   ],
+   "match": 0.985,
+   "file": "flute/84.mp3",
+   "bytes": 18733,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/expvib/LDFlute_expvib_C5_v1_1.wav"
+  },
+  "88": {
+   "cents": 3,
+   "loop": [
+    0.908481,
+    2.116054
+   ],
+   "match": 0.996,
+   "file": "flute/88.mp3",
+   "bytes": 19002,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/susvib/LDFlute_susvib_E5_v1_1.wav"
+  },
+  "93": {
+   "loop": [
+    0.917256,
+    2.696803
+   ],
+   "match": 0.999,
+   "file": "flute/93.mp3",
+   "bytes": 20726,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/susNV/LDFlute_susNV_A5_v1_1.wav"
+  },
+  "96": {
+   "loop": [
+    1.415057,
+    2.620998
+   ],
+   "match": 0.999,
+   "file": "flute/96.mp3",
+   "bytes": 19686,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/susNV/LDFlute_susNV_C6_v1_1.wav"
+  }
+ },
+ "harmonica": {
+  "60": {
+   "cents": 1,
+   "loop": [
+    1.306485,
+    2.312063
+   ],
+   "match": 0.981,
+   "file": "harmonica/60.mp3",
+   "bytes": 17529,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C/Sustains/Soft/Hohner-Special20_Soft_C3.wav"
+  },
+  "64": {
+   "loop": [
+    0.810658,
+    2.051066
+   ],
+   "match": 0.987,
+   "file": "harmonica/64.mp3",
+   "bytes": 15216,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_E3.wav"
+  },
+  "67": {
+   "cents": 1,
+   "loop": [
+    1.321111,
+    2.405261
+   ],
+   "match": 0.992,
+   "file": "harmonica/67.mp3",
+   "bytes": 18000,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C/Sustains/Soft/Hohner-Special20_Soft_G3.wav"
+  },
+  "72": {
+   "cents": 1,
+   "loop": [
+    1.416032,
+    2.497914
+   ],
+   "match": 0.99,
+   "file": "harmonica/72.mp3",
+   "bytes": 21380,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_C4.wav"
+  },
+  "76": {
+   "cents": -1,
+   "loop": [
+    0.805646,
+    1.87102
+   ],
+   "match": 0.99,
+   "file": "harmonica/76.mp3",
+   "bytes": 15918,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_E4.wav#t=1,4.1"
+  },
+  "79": {
+   "cents": -1,
+   "loop": [
+    1.200431,
+    2.466757
+   ],
+   "match": 0.992,
+   "file": "harmonica/79.mp3",
+   "bytes": 25657,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_G4.wav"
+  },
+  "84": {
+   "cents": -2,
+   "loop": [
+    1.018866,
+    2.089433
+   ],
+   "match": 0.99,
+   "file": "harmonica/84.mp3",
+   "bytes": 21014,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_C5.wav"
+  },
+  "88": {
+   "cents": -2,
+   "loop": [
+    1.317868,
+    2.400952
+   ],
+   "match": 0.995,
+   "file": "harmonica/88.mp3",
+   "bytes": 21792,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_E5.wav"
+  },
+  "91": {
+   "cents": 2,
+   "loop": [
+    1.211156,
+    2.521837
+   ],
+   "match": 0.996,
+   "file": "harmonica/91.mp3",
+   "bytes": 17685,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_G5.wav"
+  },
+  "96": {
+   "cents": 2,
+   "loop": [
+    0.919501,
+    1.987392
+   ],
+   "match": 0.992,
+   "file": "harmonica/96.mp3",
+   "bytes": 15631,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_C6.wav#t=0,2.05"
+  }
+ },
+ "oboe": {
+  "58": {
+   "cents": 3,
+   "loop": [
+    1.401111,
+    2.618571
+   ],
+   "match": 0.985,
+   "file": "oboe/58.mp3",
+   "bytes": 14694,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Oboe/Sus/Oboe_Sus_A%232_v3_Main.wav#t=.75,4.3"
+  },
+  "62": {
+   "cents": 3,
+   "loop": [
+    0.802494,
+    2.04737
+   ],
+   "match": 0.985,
+   "file": "oboe/62.mp3",
+   "bytes": 12717,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Oboe/Sus/Oboe_Sus_D3_v3_Main.wav"
+  },
+  "65": {
+   "cents": 4,
+   "loop": [
+    1.100952,
+    2.345283
+   ],
+   "match": 0.99,
+   "file": "oboe/65.mp3",
+   "bytes": 14589,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Oboe/Sus/Oboe_Sus_F3_v3_Main.wav"
+  },
+  "70": {
+   "loop": [
+    0.917029,
+    2.162018
+   ],
+   "match": 0.996,
+   "file": "oboe/70.mp3",
+   "bytes": 14667,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Oboe/Sus/Oboe_Sus_A%233_v3_Main.wav"
+  },
+  "74": {
+   "cents": 2,
+   "loop": [
+    0.813605,
+    2.051587
+   ],
+   "match": 0.956,
+   "file": "oboe/74.mp3",
+   "bytes": 15006,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Oboe/Sus/Oboe_Sus_D4_v3_Main.wav"
+  },
+  "77": {
+   "cents": 3,
+   "loop": [
+    1.009773,
+    2.291043
+   ],
+   "match": 0.999,
+   "file": "oboe/77.mp3",
+   "bytes": 16748,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Oboe/Sus/Oboe_Sus_F4_v3_Main.wav"
+  },
+  "82": {
+   "loop": [
+    1.312222,
+    2.556054
+   ],
+   "match": 0.988,
+   "file": "oboe/82.mp3",
+   "bytes": 23124,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Oboe/Sus/Oboe_Sus_A%234_v3_Main.wav"
+  },
+  "86": {
+   "cents": 1,
+   "loop": [
+    1.416871,
+    2.839841
+   ],
+   "match": 0.993,
+   "file": "oboe/86.mp3",
+   "bytes": 18490,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Oboe/Sus/Oboe_Sus_D5_v3_Main.wav"
+  },
+  "89": {
+   "cents": 3,
+   "loop": [
+    1.400272,
+    3.112018
+   ],
+   "match": 0.995,
+   "file": "oboe/89.mp3",
+   "bytes": 25180,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Oboe/Sus/Oboe_Sus_F5_v1_Main.wav"
+  }
+ },
+ "ocarina": {
+  "69": {
+   "cents": 2,
+   "loop": [
+    1.410023,
+    2.726304
+   ],
+   "match": 0.999,
+   "file": "ocarina/69.mp3",
+   "bytes": 14382,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Ocarina,%20Typical/Sustains/Sus/StdOcarina_Sus_A3.wav"
+  },
+  "73": {
+   "loop": [
+    1.208685,
+    2.855057
+   ],
+   "match": 1.0,
+   "file": "ocarina/73.mp3",
+   "bytes": 13914,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Ocarina,%20Typical/Sustains/Sus/StdOcarina_Sus_C%234.wav"
+  },
+  "76": {
+   "cents": 1,
+   "loop": [
+    0.918639,
+    2.24644
+   ],
+   "match": 1.0,
+   "file": "ocarina/76.mp3",
+   "bytes": 13446,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Ocarina,%20Typical/Sustains/Sus/StdOcarina_Sus_E4.wav"
+  },
+  "80": {
+   "cents": 7,
+   "loop": [
+    0.809478,
+    2.480454
+   ],
+   "match": 0.998,
+   "file": "ocarina/80.mp3",
+   "bytes": 15343,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Ocarina,%20Typical/Sustains/Sus/StdOcarina_Sus_G%234.wav#t=.75,4"
+  },
+  "82": {
+   "cents": 2,
+   "loop": [
+    1.305079,
+    2.870454
+   ],
+   "match": 0.999,
+   "file": "ocarina/82.mp3",
+   "bytes": 19010,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Ocarina,%20Typical/Sustains/Sus/StdOcarina_Sus_A%234.wav#t=.25,3.5&cents=2"
+  },
+  "85": {
+   "cents": 8,
+   "loop": [
+    0.813265,
+    2.071134
+   ],
+   "match": 0.966,
+   "file": "ocarina/85.mp3",
+   "bytes": 13836,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Ocarina,%20Typical/Sustains/Sus/StdOcarina_Sus_C%235.wav#t=0,2.3"
+  }
+ },
+ "piccolo": {
+  "79": {
+   "cents": -4,
+   "loop": [
+    1.020295,
+    3.344104
+   ],
+   "match": 0.994,
+   "file": "piccolo/79.mp3",
+   "bytes": 26109,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav#cents=-4"
+  },
+  "84": {
+   "cents": 2,
+   "loop": [
+    1.203129,
+    2.46907
+   ],
+   "match": 0.996,
+   "file": "piccolo/84.mp3",
+   "bytes": 18984,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav#t=2,6.5"
+  },
+  "91": {
+   "cents": 3,
+   "loop": [
+    0.80941,
+    2.449297
+   ],
+   "match": 0.997,
+   "file": "piccolo/91.mp3",
+   "bytes": 19322,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav#cents=3"
+  },
+  "96": {
+   "cents": 4,
+   "loop": [
+    1.41,
+    2.99356
+   ],
+   "match": 0.998,
+   "file": "piccolo/96.mp3",
+   "bytes": 20285,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav#cents=4"
+  },
+  "103": {
+   "loop": [
+    1.102268,
+    2.319433
+   ],
+   "match": 0.997,
+   "file": "piccolo/103.mp3",
+   "bytes": 18335,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav#t=.25,4.8"
+  }
+ },
+ "recorder": {
+  "72": {
+   "cents": -1,
+   "loop": [
+    1.021088,
+    2.429365
+   ],
+   "match": 0.999,
+   "file": "recorder/72.mp3",
+   "bytes": 16852,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_C4_rr1_Main.wav"
+  },
+  "76": {
+   "cents": 7,
+   "loop": [
+    1.31737,
+    2.617551
+   ],
+   "match": 0.999,
+   "file": "recorder/76.mp3",
+   "bytes": 19218,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_E4_rr1_Main.wav"
+  },
+  "80": {
+   "cents": 2,
+   "loop": [
+    0.807732,
+    2.895261
+   ],
+   "match": 0.998,
+   "file": "recorder/80.mp3",
+   "bytes": 21506,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_G%234_rr1_Main.wav"
+  },
+  "84": {
+   "cents": 1,
+   "loop": [
+    0.815918,
+    2.082608
+   ],
+   "match": 1.0,
+   "file": "recorder/84.mp3",
+   "bytes": 15579,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_C5_rr1_Main.wav"
+  },
+  "88": {
+   "cents": -1,
+   "loop": [
+    1.003401,
+    2.6339
+   ],
+   "match": 0.999,
+   "file": "recorder/88.mp3",
+   "bytes": 22501,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_E5_rr1_Main.wav#t=6.75,9.9"
+  },
+  "91": {
+   "cents": 2,
+   "loop": [
+    1.106961,
+    2.372041
+   ],
+   "match": 1.0,
+   "file": "recorder/91.mp3",
+   "bytes": 12562,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_G5_rr1_Main.wav#t=1,4.2"
+  },
+  "94": {
+   "cents": 1,
+   "loop": [
+    0.81898,
+    2.22966
+   ],
+   "match": 0.994,
+   "file": "recorder/94.mp3",
+   "bytes": 17944,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_A%235_rr1_Main.wav#t=4,7.2"
+  },
+  "96": {
+   "loop": [
+    1.106893,
+    2.41102
+   ],
+   "match": 0.993,
+   "file": "recorder/96.mp3",
+   "bytes": 20888,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_C6_rr1_Main.wav#t=5.25,8.4"
+  }
+ },
+ "soprano-saxophone": {
+  "56": {
+   "cents": 6,
+   "loop": [
+    0.805692,
+    1.808594
+   ],
+   "match": 0.995,
+   "file": "soprano-saxophone/56.mp3",
+   "bytes": 12589,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Soprano%20Saxophone/SopSax.vib.ff.Ab3.stereo.aif"
+  },
+  "60": {
+   "cents": 5,
+   "loop": [
+    0.815125,
+    1.873537
+   ],
+   "match": 0.995,
+   "file": "soprano-saxophone/60.mp3",
+   "bytes": 12849,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Soprano%20Saxophone/SopSax.vib.ff.C4.stereo.aif"
+  },
+  "64": {
+   "cents": 6,
+   "loop": [
+    0.813107,
+    1.82093
+   ],
+   "match": 0.993,
+   "file": "soprano-saxophone/64.mp3",
+   "bytes": 12692,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Soprano%20Saxophone/SopSax.vib.ff.E4.stereo.aif"
+  },
+  "68": {
+   "cents": -1,
+   "loop": [
+    0.818639,
+    1.823515
+   ],
+   "match": 0.995,
+   "file": "soprano-saxophone/68.mp3",
+   "bytes": 13628,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Soprano%20Saxophone/SopSax.vib.ff.Ab4.stereo.aif"
+  },
+  "72": {
+   "cents": 20,
+   "loop": [
+    0.802562,
+    1.941156
+   ],
+   "match": 0.99,
+   "file": "soprano-saxophone/72.mp3",
+   "bytes": 15812,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Soprano%20Saxophone/SopSax.vib.ff.C5.stereo.aif"
+  },
+  "76": {
+   "loop": [
+    1.206984,
+    2.336984
+   ],
+   "match": 0.998,
+   "file": "soprano-saxophone/76.mp3",
+   "bytes": 18387,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Soprano%20Saxophone/SopSax.vib.ff.E5.stereo.aif"
+  },
+  "80": {
+   "cents": 15,
+   "loop": [
+    1.021655,
+    2.174921
+   ],
+   "match": 0.998,
+   "file": "soprano-saxophone/80.mp3",
+   "bytes": 16540,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Soprano%20Saxophone/SopSax.vib.ff.Ab5.stereo.aif#cents=15"
+  },
+  "84": {
+   "cents": 4,
+   "loop": [
+    1.209501,
+    2.595261
+   ],
+   "match": 0.994,
+   "file": "soprano-saxophone/84.mp3",
+   "bytes": 21100,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Soprano%20Saxophone/SopSax.vib.ff.C6.stereo.aif#cents=4"
+  },
+  "88": {
+   "cents": -59,
+   "loop": [
+    0.91712,
+    2.001837
+   ],
+   "match": 0.985,
+   "file": "soprano-saxophone/88.mp3",
+   "bytes": 16831,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Woodwinds/Bb%20Soprano%20Saxophone/SopSax.vib.ff.E6.stereo.aif"
+  }
+ },
+ "tenor-saxophone": {
+  "44": {
+   "loop": [
+    1.421156,
+    2.625011
+   ],
+   "match": 0.997,
+   "file": "tenor-saxophone/44.mp3",
+   "bytes": 21237,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_G%231_vl3_rr1.wav"
+  },
+  "48": {
+   "loop": [
+    1.005986,
+    2.358957
+   ],
+   "match": 0.998,
+   "file": "tenor-saxophone/48.mp3",
+   "bytes": 16124,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_C2_vl3_rr1.wav"
+  },
+  "52": {
+   "loop": [
+    1.009773,
+    2.314354
+   ],
+   "match": 0.999,
+   "file": "tenor-saxophone/52.mp3",
+   "bytes": 14980,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_E2_vl3_rr1.wav"
+  },
+  "54": {
+   "loop": [
+    1.312381,
+    2.604263
+   ],
+   "match": 0.999,
+   "file": "tenor-saxophone/54.mp3",
+   "bytes": 16853,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_F%232_vl3_rr1.wav"
+  },
+  "58": {
+   "loop": [
+    1.401837,
+    2.684762
+   ],
+   "match": 0.997,
+   "file": "tenor-saxophone/58.mp3",
+   "bytes": 19062,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_A%232_vl3_rr1.wav"
+  },
+  "62": {
+   "loop": [
+    1.406893,
+    2.629456
+   ],
+   "match": 0.999,
+   "file": "tenor-saxophone/62.mp3",
+   "bytes": 17841,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_D3_vl3_rr1.wav"
+  },
+  "66": {
+   "loop": [
+    1.114989,
+    2.447392
+   ],
+   "match": 0.993,
+   "file": "tenor-saxophone/66.mp3",
+   "bytes": 17008,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_F%233_vl3_rr1.wav"
+  },
+  "70": {
+   "loop": [
+    1.213583,
+    2.429864
+   ],
+   "match": 0.996,
+   "file": "tenor-saxophone/70.mp3",
+   "bytes": 16254,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_A%233_vl3_rr1.wav"
+  },
+  "74": {
+   "loop": [
+    1.319864,
+    2.658073
+   ],
+   "match": 0.998,
+   "file": "tenor-saxophone/74.mp3",
+   "bytes": 19869,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_D4_vl3_rr1.wav"
+  }
+ }
+}

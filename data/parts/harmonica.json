@@ -1,0 +1,122 @@
+{
+  "id": "harmonica",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Cover nails": {
+      "why": "They fix the covers. To reach the reeds, one has to lift the covers with a knife and pull the nails out with pliers. So some players change them for screws.",
+      "ref": 4,
+      "fact": {
+        "text": "The maker of one famous model still uses nails today, for the traditional look and feel.",
+        "ref": 5
+      }
+    },
+    "Draw cover": {
+      "why": "It keeps lips and fingers off the reeds and leaves them room to swing. The back is wide open, so the sound goes straight out to the listeners.",
+      "ref": 2,
+      "fact": {
+        "text": "Some old harmonicas had small bells on their covers. The player rang them with a button.",
+        "ref": 0
+      }
+    },
+    "Draw reeds": {
+      "why": "They sit on the outside of their plate, so they answer when you breathe in. When you breathe out, they stay almost silent.",
+      "ref": 0,
+      "fact": {
+        "text": "Blues players often use a harp in C for songs in G and call this cross harp. They then play much of the music while they breathe in.",
+        "ref": 3
+      }
+    },
+    "Draw plate": {
+      "why": "It holds the reeds, and it closes one side of all ten rooms. The slots are cut with great care. When a tongue fits its slot closely, it answers fast and wastes little breath.",
+      "ref": 2,
+      "fact": {
+        "text": "The sheet of brass is only 0.9 mm thick on one famous model.",
+        "ref": 5
+      }
+    },
+    "Plate nails": {
+      "why": "They press the plate on the wood. A gap between the two would let the air leak out, and the reed would answer badly.",
+      "ref": 0,
+      "fact": {
+        "text": "On one famous model, the lower plate had seven nails at first, eight in the 1930s and only six in the 1980s. Later there were seven again.",
+        "ref": 1
+      }
+    },
+    "Comb": {
+      "why": "It makes a small room for each hole, so that your breath reaches only two reeds. Wood takes up water from the breath and swells a little, and then the harmonica gets uncomfortable to play.",
+      "ref": 0,
+      "fact": {
+        "text": "Players argue about whether the material of the comb changes the sound. Those who say no point out that it is too small and too stiff to act like the top of a violin.",
+        "ref": 0
+      }
+    },
+    "Blow reeds": {
+      "why": "They sit inside the rooms, so they answer when you breathe out. Long, heavy or soft tongues swing slowly and give low notes. Short or stiff ones give high notes.",
+      "ref": 0,
+      "fact": {
+        "text": "An expert can make the silent reed of a hole sound against its usual direction. This trick, the overblow, adds notes that a harmonica of this kind does not have.",
+        "ref": 6
+      }
+    },
+    "Blow plate": {
+      "why": "It closes the other side of the rooms. Because each hole has one reed on each plate, one hole can give two notes.",
+      "ref": 0,
+      "fact": {
+        "text": "Ten holes with two notes make 20, but this harmonica has only 19 different notes. Hole 2 and hole 3 share a G.",
+        "ref": 3
+      }
+    },
+    "Blow cover": {
+      "why": "It protects the reeds and sends out the sound. Its shape has a part in the tone. Players open and close their hands around it to make the sound shake.",
+      "ref": 0,
+      "fact": {
+        "text": "On one famous model, the covers were first made of brass with a coat of nickel, then for about 80 years of steel with nickel, and since about 2000 of stainless steel.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Harmonica",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harmonica",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How has the Hohner Marine Band changed over the years?",
+      "publisher": "Pat Missin",
+      "url": "https://www.patmissin.com/ffaq/q38.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "1847 Classic (in German)",
+      "publisher": "C. A. Seydel Söhne",
+      "url": "https://www.seydel1847.de/1847-CLASSIC/16201C",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Richter-tuned harmonica",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Richter-tuned_harmonica",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Checklist: convert a Marine Band 1896 to screws",
+      "publisher": "Andrew Zajac",
+      "url": "https://harp.andrewzajac.ca/blog/1?page=9",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marine Band 1896",
+      "publisher": "Hohner",
+      "url": "https://hohner.de/en/instruments/harmonicas/diatonic/marine-band/marine-band-1896",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Overblowing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Overblowing",
+      "read": "2026-12-30"
+    }
+  ]
+}

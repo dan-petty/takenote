@@ -1,0 +1,182 @@
+{
+  "id": "organ-pipes",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Pipe body": {
+      "why": "The body holds the air that sounds. A push of air runs up and comes back, and each round trip is one swing of the note. A pipe of half the length sounds an octave higher.",
+      "ref": 0,
+      "fact": {
+        "text": "Wide pipes sound like flutes and narrow ones like strings. Pipes of middle width make the typical sound of the organ, and they often stand in front.",
+        "ref": 4
+      }
+    },
+    "Air sheet": {
+      "why": "This sheet of wind takes the place of a moving part. The air in the pipe pulls it in and pushes it out, and it gives a new push each time.",
+      "ref": 0,
+      "fact": {
+        "text": "When the valve opens, the sheet often flies too far out of the mouth. It can need fifty swings or more to settle. You hear this as the small cough at the start of a note.",
+        "ref": 1
+      }
+    },
+    "Languid": {
+      "why": "It shuts the pipe between foot and body and leaves only a thin slit open. Without it, the wind would rush through and there would be no sheet.",
+      "ref": 4,
+      "fact": {
+        "text": "Many builders cut small notches into its front edge. They make the start of the tone calmer.",
+        "ref": 0
+      }
+    },
+    "Pipe foot": {
+      "why": "It carries the pipe and leads the wind to the slit. The size of the hole at its tip sets how loud the pipe is.",
+      "ref": 1,
+      "fact": {
+        "text": "The length of the foot does not change the pitch. So builders choose it for the looks: it puts the mouths in the front of an organ in a line or a curve.",
+        "ref": 4
+      }
+    },
+    "Resonator": {
+      "why": "The tongue alone only buzzes. The air in this cone answers the tones that fit and gives the pipe its voice.",
+      "ref": 2,
+      "fact": {
+        "text": "Without this tube the tongue makes only a thin squeak. The cone takes the strong puffs at its narrow end and passes them on to the wide air of the room.",
+        "ref": 2
+      }
+    },
+    "Block": {
+      "why": "The block closes the boot and holds all parts of the reed. The only way out for the wind is through the shallot and up the hole in the block.",
+      "ref": 2
+    },
+    "Shallot": {
+      "why": "The tongue needs something firm to beat on. Each time it opens this tube, a puff of wind goes in and up to the resonator.",
+      "ref": 2,
+      "fact": {
+        "text": "The size and the shape of its opening change the tone. So builders cut it in different ways for different sounds.",
+        "ref": 2
+      }
+    },
+    "Tongue": {
+      "why": "It is the valve that cuts the wind into puffs. The wind pulls it shut, its own spring opens it, and the number of beats is the note.",
+      "ref": 2,
+      "fact": {
+        "text": "The tongue does not slap flat on the brass. It has a slight curve and rolls down and up again. The voicer bends this curve by hand, and it needs much skill.",
+        "ref": 2
+      }
+    },
+    "Tuning wire": {
+      "why": "It holds the tongue down, so that only the part below it can move. Push the wire down and the note goes up. Here it moves with each note. On a real pipe it moves only a little, to tune it.",
+      "ref": 2,
+      "fact": {
+        "text": "Tuners do not have to open the pipe. They knock the wire up or down from the outside, with a tool that is called a reed knife.",
+        "ref": 2
+      }
+    },
+    "Boot": {
+      "why": "It stands in the chest like the foot of a flue pipe. It fills with wind and keeps the wind around the tongue.",
+      "ref": 2
+    },
+    "Length rule": {
+      "why": "It shows why a row of pipes has its curved outline. The pipe gets half as long with each octave, so the lines come closer and closer. The long lines are the notes C.",
+      "ref": 3,
+      "fact": {
+        "text": "The width shrinks more slowly than the length. In the usual scale a pipe is half as wide only 16 keys higher. High pipes would be thin and weak otherwise.",
+        "ref": 7
+      }
+    },
+    "Toe board": {
+      "why": "It leads the wind from the slider to the foot of each pipe. The slider below it moves, but this board never does, so the pipes stand still.",
+      "ref": 8
+    },
+    "Sliders": {
+      "why": "They choose the stops. A key gives wind to its whole channel, and only the pipes above an open slider can take it.",
+      "ref": 8,
+      "fact": {
+        "text": "Each row of pipes is a sound of its own. The player opens a few of the rows or all of them, so one key can sound one pipe or many.",
+        "ref": 5
+      }
+    },
+    "Key channel": {
+      "why": "It gives the wind of one pallet to all pipes of the key. The air in it is also a cushion that softens the first rush of wind.",
+      "ref": 0
+    },
+    "Pallet": {
+      "why": "It keeps the wind out of the channel until you press the key. The wind presses on it too, so the first bit of the way needs the most force.",
+      "ref": 5,
+      "fact": {
+        "text": "Organists call this first resistance pluck. For one low key of a big organ with strong wind, an organ expert calculated 337 grams. As soon as the valve opens, it is gone.",
+        "ref": 6
+      }
+    },
+    "Wind box": {
+      "why": "It closes the valves in, and the wind of the bellows goes straight into it. So there is wind at the pallet before you press a key.",
+      "ref": 8
+    },
+    "Tracker": {
+      "why": "It carries the movement of the finger to the valve, without a motor and without electricity. It must be light, or the key would come back too slowly.",
+      "ref": 6,
+      "fact": {
+        "text": "A strip of hardwood 10 by 3 mm can be about 9 meters long and still let a key repeat 6 times in a second. For 8 times in a second it must be shorter than 3.5 meters.",
+        "ref": 6
+      }
+    },
+    "Key": {
+      "why": "It turns the push of the finger into a pull on the tracker. On an action like this one, the player can open the valve slowly or fast and shape the start of the note.",
+      "ref": 0
+    }
+  },
+  "refs": [
+    {
+      "title": "How the Flue Pipe Speaks",
+      "publisher": "Colin Pykett",
+      "url": "http://www.colinpykett.org.uk/how_the_flue_pipe_speaks.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The physics of voicing organ flue pipes",
+      "publisher": "Colin Pykett",
+      "url": "http://www.colinpykett.org.uk/physics-of-voicing-organ-flue-pipes.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How the Reed Pipe Speaks",
+      "publisher": "Colin Pykett",
+      "url": "http://www.colinpykett.org.uk/reedpipe.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Organ pipe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Organ_pipe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flue pipe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Flue_pipe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pipe organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pipe_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Touch Relief in Mechanical Actions",
+      "publisher": "Colin Pykett",
+      "url": "http://www.colinpykett.org.uk/touch_relief_in_mechanical_actions.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Effect of Organ Pipe Scales on their Harmonic Spectra",
+      "publisher": "Colin Pykett",
+      "url": "http://www.colinpykett.org.uk/effect-of-organ-pipe-scale-on-harmonic-spectra.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Windlade",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Windlade",
+      "read": "2026-12-30"
+    }
+  ]
+}

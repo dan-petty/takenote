@@ -1,0 +1,23 @@
+X:1
+T:String Quartet in C major, Op. 76 No. 3 (Emperor): II, bars 1-8
+C:Joseph Haydn
+M:2/2
+L:1/8
+Q:"Poco adagio" 1/4=72
+V:V1 name="Violin I" clef=treble
+V:V2 name="Violin II" clef=treble
+V:Va name="Viola" clef=alto
+V:Vc name="Cello" clef=bass
+K:G
+V:V1
+!p!(G3A | B2 A2 c2 B2) | (AF G2) (e2 d2 | c2 B2) (A2 BG) | d4 (G3A |
+B2 A2 c2 B2) | (AF G2) (e2 d2 | c2 B2) (A2 BG) | d4 |]
+V:V2
+!p!(B,3D | G2 F2 A2 G2) | (C2 B,2) (c2 B2 | F2 G2) (E4 | D4) (B,3D |
+G2 F2 A2 G2) | (C2 B,2) (c2 B2 | F2 G2) (E4 | D4) |]
+V:Va
+!p!G,2 z2 | z4 (.D2 .D2) | (F,A, G,2) z4 | (A,2 B,2 E2 G,2) | (F,4 G,2) z2 |
+z4 (.D2 .D2) | (F,A, G,2) z4 | (A,2 B,2 E2 G,2) | F,4 |]
+V:Vc
+!p!G,2 z2 | z4 (F,2 G,2) | D,2 G,,2 z4 | (D,2 G,2 C,2 ^C,2) | (D,4 G,2) z2 |
+z4 (F,2 G,2) | D,2 G,,2 z4 | (D,2 G,2 C,2 ^C,2) | D,4 |]

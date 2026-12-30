@@ -1,0 +1,202 @@
+{
+  "id": "clarinet",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Mouthpiece": {
+      "why": "It leaves a thin gap at the tip of the reed. For the sound this end of the tube is as good as closed, so the clarinet plays far lower than an open tube of its length.",
+      "ref": 0,
+      "fact": {
+        "text": "Many early players held it the other way around, with the reed against the upper lip. The reed on the lower lip became the standard by the 1830s.",
+        "ref": 1
+      }
+    },
+    "Reed": {
+      "why": "It works like a valve. The returning wave opens it, and it lets a puff of breath into the tube each time. So the player's breath keeps the wave alive.",
+      "ref": 1,
+      "fact": {
+        "text": "When a player blows hard, the reed shuts completely for a part of each swing. That makes the tone brighter as well as louder.",
+        "ref": 0
+      }
+    },
+    "Ligature": {
+      "why": "It presses the thick end of the reed on the mouthpiece and leaves the thin end free to swing.",
+      "ref": 1,
+      "fact": {
+        "text": "Players once tied the reed on with string. Iwan Müller, who also added keys and better pads, is named as the inventor of the metal ligature.",
+        "ref": 1
+      }
+    },
+    "Barrel": {
+      "why": "An orchestra needs one common pitch, and a cold clarinet is lower than a warm one. Pulled out a little, the barrel makes the tube longer and the pitch lower.",
+      "ref": 3,
+      "fact": {
+        "text": "About 2 mm are enough. In German this joint is called the pear, after its shape.",
+        "ref": 3
+      }
+    },
+    "Upper joint": {
+      "why": "It holds the holes for the left hand. The bore stays almost equally wide, and that is why the register key lifts the notes by a twelfth (an octave and a fifth) and not by an octave.",
+      "ref": 1,
+      "fact": {
+        "text": "The bore looks like a plain cylinder but has a faint waist. Its narrowest place lies just below the joint in the middle.",
+        "ref": 1
+      }
+    },
+    "Lower joint": {
+      "why": "It holds the holes for the right hand. They are wider than those of the upper joint, and near the lower end the bore begins to widen.",
+      "ref": 7,
+      "fact": {
+        "text": "The wood dries for several years before a maker drills it. Later the inner edges of the holes are cut at a slant and finished by hand. This is called undercutting.",
+        "ref": 6
+      }
+    },
+    "Bell": {
+      "why": "It makes the lowest notes of each register match the others. Higher notes leave through open holes before they reach it.",
+      "ref": 1,
+      "fact": {
+        "text": "It does not make the clarinet louder. If you take it off, only the very low notes change much.",
+        "ref": 0
+      }
+    },
+    "Register key": {
+      "why": "It opens a tiny hole that spoils the lowest way of swinging and leaves the higher ones alone. The air jumps to three times the frequency, a twelfth higher.",
+      "ref": 0,
+      "fact": {
+        "text": "One hole serves a whole register, so its place is a compromise. For the low notes of that register it sits too near the mouthpiece, and for the high ones too far from it.",
+        "ref": 10
+      }
+    },
+    "Throat keys": {
+      "why": "The gap between the registers is wider than on an octave instrument. These keys fill it with a few more notes from holes high on the tube.",
+      "ref": 1,
+      "fact": {
+        "text": "For the written B flat above them, the register key opens as well, and its tiny hole has to serve as a tone hole. Several inventors built extra mechanisms to avoid that.",
+        "ref": 2
+      }
+    },
+    "Upper rings": {
+      "why": "Nine fingers must rule many more holes. A finger that covers its hole pushes the ring down too, and the ring shuts a pad at another place.",
+      "ref": 2,
+      "fact": {
+        "text": "Rings on a common axle came from the flute of Theobald Boehm. He had no part in the clarinet that bears his name: Hyacinthe Klosé and Auguste Buffet designed it.",
+        "ref": 2
+      }
+    },
+    "Side keys": {
+      "why": "They open small holes high on the tube. The right index finger can add a trill, a quick change between two notes, while the other fingers stay where they are.",
+      "ref": 9,
+      "fact": {
+        "text": "The lowest of the four is more than a trill key. It is the usual way to play one note of the low register, the written E flat.",
+        "ref": 9
+      }
+    },
+    "Left hand keys": {
+      "why": "The holes for some half steps lie on the far side of the tube, out of reach. A lever carries the finger's work there.",
+      "ref": 8
+    },
+    "Lower rings": {
+      "why": "Any of the three fingers of the right hand also shuts the pad above the rings. So one hole can stand open for a full tone and still close when it must.",
+      "ref": 4,
+      "fact": {
+        "text": "Buffet added needle springs to move such rods. They sit in posts that are screwed right into the wood, and clarinets still use them.",
+        "ref": 2
+      }
+    },
+    "Little finger keys": {
+      "why": "The lowest holes are up to 12 mm wide and far below the hand. The little finger closes them through long rods.",
+      "ref": 7,
+      "fact": {
+        "text": "The teardrop shape of these keys is a memory of the Art Nouveau style around 1900.",
+        "ref": 5
+      }
+    },
+    "Left hand levers": {
+      "why": "Each low pad has a key for both little fingers. Then a player can go from one to the next without sliding a finger.",
+      "ref": 2
+    },
+    "Pads": {
+      "why": "Each closed hole must be airtight, or the notes below it fail. The soft pad takes up what the metal cup cannot.",
+      "ref": 1,
+      "fact": {
+        "text": "Early felt pads leaked, so makers dared to add only a few keys. Around 1812 stuffed pads of kid leather made 13 keys possible.",
+        "ref": 1
+      }
+    },
+    "Thumb rest": {
+      "why": "It lets the right thumb carry the clarinet while the other fingers stay free to move.",
+      "ref": 1,
+      "fact": {
+        "text": "This one thumb holds the whole weight of the instrument. Larger clarinets need a strap or a peg on the floor.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Clarinet acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/clarinetacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clarinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Boehm system (clarinet)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Boehm_system_(clarinet)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The modern clarinet",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism004.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A single barrel for many keys",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Boehm system and the Öhler system",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Making the body",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/manufacturing/manufacturing002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flute acoustics: measurement, modelling and design (bore and tone holes of a B-flat clarinet, listing B.6)",
+      "publisher": "Paul Dickens, thesis, University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/~pdickens/PaulDickensThesisPrintVersion.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "From C up to high G",
+      "publisher": "Yamaha Corporation",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism006.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fingering scheme for clarinet",
+      "publisher": "The Woodwind Fingering Guide",
+      "url": "https://www.wfg.woodwind.org/clarinet/cl_fing.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Analysis and optimisation of the tuning of the twelfths for a clarinet resonator",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/physics/0309051",
+      "read": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "accordion",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Keys": {
+      "why": "The keys choose the notes. They cannot make a note louder: a soft and a hard touch open the same hole.",
+      "ref": 0,
+      "fact": {
+        "text": "The first accordion with piano keys was probably made in Paris in 1852 by a maker named Bouton.",
+        "ref": 6
+      }
+    },
+    "Levers and pallets": {
+      "why": "A pallet is a small lid with a soft face. While it lies on its holes, no air can pass, and the reeds stay silent. It opens the way to all reeds of its key at once.",
+      "ref": 0,
+      "fact": {
+        "text": "Some costly models have a side chamber, the cassotto, that makes part of the reeds sound soft and round. There each key has to open two ways for the air, at right angles to each other.",
+        "ref": 8
+      }
+    },
+    "Treble cover": {
+      "why": "It keeps fingers and dust away from the levers and lets the sound out. Its shape also filters the tone, and some covers have a shutter that the player can close.",
+      "ref": 1
+    },
+    "Register switches": {
+      "why": "They push thin slides under the reed blocks and close the holes of some rows. So one key can sound with one, two, three or four reeds.",
+      "ref": 1,
+      "fact": {
+        "text": "Large concert accordions have up to 15 different registers for the right hand.",
+        "ref": 1
+      }
+    },
+    "Treble case": {
+      "why": "It carries the keyboard and closes the air space. It must be tight as long as no pallet is open. A leak would waste the air of the bellows.",
+      "ref": 1,
+      "fact": {
+        "text": "The body is mostly made of wood, but the board under the pallets is often a sheet of aluminum.",
+        "ref": 1
+      }
+    },
+    "Treble reed blocks": {
+      "why": "Each reed plate sits over its own small room, so the air of one key reaches only its own reeds. Without the walls the neighbors would sound as well.",
+      "ref": 1,
+      "fact": {
+        "text": "The rail along the top and the base with the holes are often made of a harder wood than the walls.",
+        "ref": 1
+      }
+    },
+    "Treble reeds": {
+      "why": "The bellows push air past a steel tongue. The tongue swings into its slot and out again and chops the air into sound. A longer, heavier or softer tongue gives a lower note.",
+      "ref": 7,
+      "fact": {
+        "text": "In the best reeds of one maker, the gap between the tongue and its slot is at most 0.03 mm wide on each side.",
+        "ref": 3
+      }
+    },
+    "Bellows": {
+      "why": "They push and pull the air through the reeds. Only they make the sound swell and fade, as a bow does on a violin.",
+      "ref": 0,
+      "fact": {
+        "text": "Shaking the bellows quickly in and out repeats a note while the key stays down. In Brazil this has a name of its own, resfulego.",
+        "ref": 0
+      }
+    },
+    "Bass reeds": {
+      "why": "Low notes need long and heavy tongues, so these plates are the largest ones in the instrument.",
+      "ref": 4,
+      "fact": {
+        "text": "With four rows of 41 treble notes and five rows of 12 bass notes, there are 448 steel tongues inside.",
+        "ref": 2
+      }
+    },
+    "Bass reed blocks": {
+      "why": "They hold the plates for the left hand. In most accordions wax fixes each plate and closes the gap around it, so that air goes only through the slot.",
+      "ref": 1,
+      "fact": {
+        "text": "When the wax of an old accordion gets loose, one small knock can throw reeds out of place, and nobody can play the instrument.",
+        "ref": 2
+      }
+    },
+    "Bass case": {
+      "why": "It is the second air box, with the reeds and the machine for the left hand. Like the other case, it must be tight as long as no button is down.",
+      "ref": 1
+    },
+    "Bass machine": {
+      "why": "A chord button sounds three different notes. The machine passes the push of one finger on to the pads of all three.",
+      "ref": 9,
+      "fact": {
+        "text": "Chord buttons for the left hand were the heart of the patent of 1829 that gave the accordion its name.",
+        "ref": 0
+      }
+    },
+    "Bass buttons": {
+      "why": "Neighbors in a row are a fifth apart, because these are the chords that follow each other most often. The player cannot see them. A few buttons have a hollow or a stud for the fingertip.",
+      "ref": 0,
+      "fact": {
+        "text": "The bass notes span only one octave, but a single button can sound in up to five octaves at the same time.",
+        "ref": 1
+      }
+    },
+    "Bass switches": {
+      "why": "They choose which rows of bass reeds sound, and so how high and how full the bass is. Small accordions often do not have them.",
+      "ref": 9
+    },
+    "Bass cover": {
+      "why": "It protects the machine. Each half of the body needs openings, so that air can go in and out and the sound can leave.",
+      "ref": 0
+    },
+    "Hand strap": {
+      "why": "The left hand has to move the whole box and still find the buttons. The strap turns the back of the hand into the motor of the instrument.",
+      "ref": 0,
+      "fact": {
+        "text": "This hand moves a good part of a heavy instrument: a full size model with 41 keys weighs more than 10 kg.",
+        "ref": 5
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Accordion",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Accordion",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Akkordeon (in German)",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Akkordeon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "General accordion questions",
+      "publisher": "Liberty Bellows",
+      "url": "https://www.libertybellows.com/faq.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Reeds: A Mano Professional",
+      "publisher": "Harmonikas, Louny",
+      "url": "https://www.harmonikas.cz/en/?s=nabidka&id_kategorie=8",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harmonikas catalogue, with the size table of the reed plates",
+      "publisher": "Harmonikas, Louny",
+      "url": "https://www.harmonikas.cz/getfile.php?id=165",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Weltmeister Saphir piano accordion, 41 keys and 120 basses",
+      "publisher": "Liberty Bellows",
+      "url": "https://www.libertybellows.com/shop/Piano-Accordions/p/NEW-Blue-Weltmeister-Saphir-Piano-Accordion-LMMH-41-120-x106620950.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Piano accordion",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Piano_accordion",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harmonica",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harmonica",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Accordion reed ranks and switches",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Accordion_reed_ranks_and_switches",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Stradella bass system",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stradella_bass_system",
+      "read": "2026-12-30"
+    }
+  ]
+}

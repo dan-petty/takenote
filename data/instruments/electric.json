@@ -1,0 +1,3343 @@
+{
+  "group": "electric",
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "telharmonium",
+      "name": "Telharmonium",
+      "also": {
+        "other": [
+          "dynamophone"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1901,
+      "about": true,
+      "to": 1914,
+      "back": null,
+      "what": "A power station that made music. In New York in 1906 its 200 tons of dynamos sent live concerts down telephone wires to hotels and restaurants, years before there were radio stations.",
+      "how": "Every note starts as a spinning steel rotor with teeth. Its teeth pass a magnet and make an alternating current. The speed and the number of teeth set the pitch. The players mix several pure tones to build one sound color, as organ stops do. There were no amplifiers yet, so the machine had to make all the power itself. A telephone receiver with a paper horn turned the current into sound.",
+      "range": {
+        "low": "E1",
+        "high": "B7",
+        "note": "Worked out from the dynamos, which ran from 40 to 4,000 cycles per second.",
+        "ref": 0
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of the generator frame",
+          "value": 18.3,
+          "unit": "m",
+          "ref": 0
+        },
+        {
+          "name": "Diameter of each rotor shaft",
+          "value": 279,
+          "unit": "mm",
+          "ref": 0
+        }
+      ],
+      "materials": [
+        "steel",
+        "copper wire",
+        "brick"
+      ],
+      "quirks": [
+        {
+          "text": "The second machine weighed about 200 tons and filled 30 railroad boxcars. Mark Twain heard it in New York and said that he had to postpone his death. He could not leave the world until he had heard it again and again.",
+          "ref": 1
+        },
+        {
+          "text": "Mark Twain had its music at his New Year's party at the end of 1906. He boasted that he was the first man with this music turned on in his house, like gas. When he was dead, he joked, he could look down on the other dead people.",
+          "ref": 96
+        },
+        {
+          "text": "It leaked. Its strong currents crossed into nearby wires, so people on ordinary telephone calls suddenly heard music.",
+          "ref": 3
+        },
+        {
+          "text": "The small model of 1901 could play only the white keys, because just eight of its twelve generators were built. It still weighed 7 tons. The inventor's brother kept it for decades. In 1962 it was scrapped too.",
+          "ref": 3
+        }
+      ],
+      "hear": [
+        {
+          "work": "Arkansas Traveler, as played at a demonstration",
+          "by": "Traditional",
+          "year": 1906,
+          "what": "You cannot hear the machine itself, because no recording is known. A reporter heard this fiddle tune on it next to Bach and Schubert. Listen to a Hammond organ for the same idea in a small box.",
+          "ref": 0
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "hammond-organ",
+          "pipe-organ"
+        ]
+      },
+      "scene": [
+        "electronic",
+        "solo"
+      ],
+      "look": "Two places, one above the other. Upstairs, in a room with plants and columns: an organ console where two players sit side by side. It has two stacked keyboards, each made of several rows of keys in which black and white alternate evenly, with no groups of two and three. Below are pedals. In the basement: a machine hall. A frame of steel girders 18 m (60 ft) long stands on brick feet. Eight thick steel shafts, each 28 cm (11 in) wide, lie in a row on it and carry 145 toothed rotors like fat gear wheels, with copper coils around them. Behind stand ten tall switchboard panels with almost 2,000 switches and bundles of cable. The sound comes out upstairs from telephone receivers with large paper horns, hidden behind ferns.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        96
+      ]
+    },
+    {
+      "id": "theremin",
+      "name": "Theremin",
+      "also": {
+        "other": [
+          "aetherphone",
+          "termenvox",
+          "thereminvox"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1920,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "An electronic instrument that nobody touches. The player moves both hands in the air near two antennas. The RCA company sold it in shops from 1929.",
+      "how": "Two circuits hum far above human hearing, at almost the same frequency. We hear only the difference between them. Your hand and the upright rod together store a tiny electric charge. This changes one of the circuits, and the pitch goes up as you come closer. The other hand works the volume at the loop: near the loop is silent, far from it is loud. There are no frets and no keys, so the ear must find every note.",
+      "range": {
+        "low": "B2",
+        "high": "F6",
+        "note": "For the RCA model of 1929: about three and a half octaves, up to about 1,400 cycles per second. The low end is worked out from that. Later models go further.",
+        "ref": 4
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height to the top of the pitch rod (RCA, 1929)",
+          "value": 1626,
+          "unit": "mm",
+          "ref": 4
+        },
+        {
+          "name": "Height of the cabinet",
+          "value": 1181,
+          "unit": "mm",
+          "ref": 4
+        },
+        {
+          "name": "Width of the cabinet",
+          "value": 483,
+          "unit": "mm",
+          "ref": 4
+        },
+        {
+          "name": "Width with the volume loop",
+          "value": 800,
+          "unit": "mm",
+          "ref": 4
+        },
+        {
+          "name": "Depth",
+          "value": 305,
+          "unit": "mm",
+          "ref": 4
+        },
+        {
+          "name": "Weight",
+          "value": 30.6,
+          "unit": "kg",
+          "ref": 4
+        }
+      ],
+      "materials": [
+        "wood",
+        "brass",
+        "vacuum tubes",
+        "copper wire"
+      ],
+      "quirks": [
+        {
+          "text": "Its inventor also built a spy bug with no battery. Soviet children gave it to the American ambassador in 1945 inside a wooden carving of the Great Seal of the United States. It listened in his study for seven years.",
+          "ref": 5
+        },
+        {
+          "text": "In 2001 a radio dish in Crimea sent a theremin concert to the stars, in a message to possible aliens. The program had Beethoven, Gershwin and Kalinka.",
+          "ref": 6
+        },
+        {
+          "text": "The wobbly voice in \"Good Vibrations\" by the Beach Boys is not a theremin. It is an Electro-Theremin played by Paul Tanner, a different instrument that only sounds much the same.",
+          "ref": 123
+        },
+        {
+          "text": "In 2019 in Kobe, Japan, 289 people played together and set a world record. All their theremins had the shape of a Russian nesting doll.",
+          "ref": 97
+        }
+      ],
+      "hear": [
+        {
+          "work": "Eight Seasons, concerto for theremin and chamber orchestra",
+          "by": "Kalevi Aho",
+          "year": 2011,
+          "what": "A whole concerto for Carolina Eyck. Listen to how one voice can slide like a singer and then hit clean separate notes.",
+          "ref": 6
+        },
+        {
+          "work": "Ecuatorial",
+          "by": "Edgard Varèse",
+          "year": 1934,
+          "what": "Written for two theremin cellos next to brass, piano, organ and percussion. The electric voices glide far above the band.",
+          "ref": 6
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "ondes-martenot",
+          "trautonium",
+          "moog-modular"
+        ]
+      },
+      "scene": [
+        "electronic",
+        "solo",
+        "orchestra",
+        "studio"
+      ],
+      "look": "The RCA model of 1929 looks like a small lectern. A slim wooden cabinet, 48 cm wide, 30 cm deep and 118 cm high, stands on four thin legs. The legs are open for the lower 56 cm, and the box fills the upper 62 cm. The front has a flat panel 25 cm high with two black knobs and two switches. Above it a sloping music desk leans back, so that seen from the side the box narrows to only 8 cm at the top. At the right a straight rod of brass with a skin of nickel, as thick as a finger, stands upright and ends 163 cm above the floor. At the left a flat brass loop sticks out sideways at the height of the panel, like a big hairpin that lies flat. Dark polished wood, bright brass. A separate loudspeaker, a flat diamond shape on a stand, belongs to it.",
+      "refs": [
+        4,
+        5,
+        6,
+        7,
+        97,
+        123
+      ]
+    },
+    {
+      "id": "ondes-martenot",
+      "name": "Ondes Martenot",
+      "also": {
+        "de": "Ondes Martenot",
+        "fr": "ondes Martenot",
+        "other": [
+          "ondes musicales"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1928,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A French electronic keyboard that sings like a voice or a cello. It is one of the very few electronic instruments that classical composers made their own, with more than 1,000 works.",
+      "how": "Two circuits run at about 80,000 cycles per second, too high to hear. The audible note is the difference between them. The right hand plays keys, or slides a ring along a ribbon to glide between notes. The sound starts only when the left hand presses a soft key in a small drawer. That key does the work of a violin bow: a light touch whispers and a deep one roars. Special loudspeakers with a gong or with strings color the tone.",
+      "range": {
+        "low": "C1",
+        "high": "C8",
+        "note": "With the octave switch, on models with 72 keys. One note at a time.",
+        "ref": 8
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length (instrument of 1930 to 1934)",
+          "value": 1220,
+          "unit": "mm",
+          "ref": 9
+        },
+        {
+          "name": "Width",
+          "value": 500,
+          "unit": "mm",
+          "ref": 9
+        },
+        {
+          "name": "Height of the case",
+          "value": 240,
+          "unit": "mm",
+          "ref": 9
+        },
+        {
+          "name": "Height of the palme loudspeaker (1992)",
+          "value": 833,
+          "unit": "mm",
+          "ref": 10
+        },
+        {
+          "name": "Width of the palme loudspeaker (1992)",
+          "value": 436,
+          "unit": "mm",
+          "ref": 10
+        }
+      ],
+      "materials": [
+        "light wood",
+        "ribbon",
+        "vacuum tubes",
+        "metal strings"
+      ],
+      "quirks": [
+        {
+          "text": "After the first tours the New York Herald wrote that in the Middle Ages the inventor would have been called a witch and burned in the town square.",
+          "ref": 11
+        },
+        {
+          "text": "The idea came from the First World War. Maurice Martenot was an army radio operator who played tunes with the howl of his radio set to amuse the other soldiers. He called the trick the Mexican singing dog.",
+          "ref": 12
+        },
+        {
+          "text": "The keys wiggle. Push a key to the left or right and the note bends a little, so the player makes vibrato on a keyboard as on a cello string.",
+          "ref": 8
+        },
+        {
+          "text": "Martenot built a special microtone model for the Indian poet Rabindranath Tagore, so that it could play the scales of ragas.",
+          "ref": 12
+        }
+      ],
+      "hear": [
+        {
+          "work": "Turangalîla-Symphonie",
+          "by": "Olivier Messiaen",
+          "year": 1949,
+          "what": "The instrument swoops above a huge orchestra and sings the love theme together with the strings.",
+          "ref": 8
+        },
+        {
+          "work": "Fête des belles eaux",
+          "by": "Olivier Messiaen",
+          "year": 1937,
+          "what": "Six ondes and nothing else, written for fountains and lights on the Seine at the world fair in Paris.",
+          "ref": 99
+        },
+        {
+          "work": "How to Disappear Completely",
+          "by": "Radiohead",
+          "year": 2000,
+          "what": "Jonny Greenwood recorded several layers of ondes. They mix with a string orchestra behind the voice.",
+          "ref": 124
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "theremin",
+          "trautonium",
+          "clavioline"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "electronic",
+        "studio",
+        "solo"
+      ],
+      "look": "A small keyboard table of light, warm wood on four slim legs. The case is long and shallow: 122 cm wide, 50 cm deep, 24 cm high. The keyboard has seven octaves (later models six) of nearly normal piano keys. In front of the keys a thin ribbon runs over the full width, with a metal ring for the first finger in the middle. Under the ribbon is a strip with small dents and bumps that mark the notes. At the left end a flat drawer slides out. It holds a row of little switches and one fat, soft white key. Two pedals stand below. The loudspeakers are the showpiece: one is a wooden flame or lotus leaf 83 cm high, open in front, with 24 thin strings stretched over it. Another is a box with a round brass gong in place of a cone. The third is a plain large cabinet.",
+      "refs": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        99,
+        124
+      ]
+    },
+    {
+      "id": "trautonium",
+      "name": "Trautonium",
+      "also": {
+        "de": "Trautonium"
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1930,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A German electronic instrument with a wire in place of keys. One man, Oskar Sala, played and rebuilt it for more than 70 years and made the bird screams in a Hitchcock film with it.",
+      "how": "A wire with a coat of fine resistance wire hangs above a metal rail. Press it down anywhere and it closes a circuit, and the place sets the pitch. A finger can slide, shake or land between two notes, as on a violin. A gas-filled tube makes a buzzing wave that is rich in overtones. Filters then cut out parts of it, so the sound can be like an oboe, a violin or even a vowel. Finger pressure and a pedal set the volume.",
+      "range": null,
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Width (Telefunken home model, 1933)",
+          "value": 730,
+          "unit": "mm",
+          "ref": 14
+        },
+        {
+          "name": "Height",
+          "value": 235,
+          "unit": "mm",
+          "ref": 14
+        },
+        {
+          "name": "Depth",
+          "value": 260,
+          "unit": "mm",
+          "ref": 14
+        },
+        {
+          "name": "Weight",
+          "value": 11.5,
+          "unit": "kg",
+          "ref": 14
+        }
+      ],
+      "materials": [
+        "wood",
+        "steel rail",
+        "resistance wire",
+        "leather",
+        "gas-filled tube"
+      ],
+      "quirks": [
+        {
+          "text": "All the screeches in the film \"The Birds\" are electronic. Alfred Hitchcock flew to Berlin and visited Oskar Sala in his studio for them.",
+          "ref": 15
+        },
+        {
+          "text": "For decades it was an instrument with a single player. Sala first played it in public in 1930, and the museum that owns his estate says that he was the only one until he died in 2002.",
+          "ref": 15
+        },
+        {
+          "text": "The cover text of a Sala record from 1961 warns that the music can blow out your speakers, traumatize cats and wake up the landlord.",
+          "ref": 16
+        },
+        {
+          "text": "Telefunken made a home model that you plugged into your radio, and hoped for a hit. About 200 were built. It was too expensive, and it did not sell.",
+          "ref": 15
+        }
+      ],
+      "hear": [
+        {
+          "work": "Des kleinen Elektromusikers Lieblinge, for three trautoniums",
+          "by": "Paul Hindemith",
+          "year": 1930,
+          "what": "Played at the first public showing in Berlin in June 1930 by the composer, Oskar Sala and Rudolph Schmidt.",
+          "ref": 15
+        },
+        {
+          "work": "Concerto for Mixtur-Trautonium and large orchestra",
+          "by": "Harald Genzmer",
+          "year": 1952,
+          "what": "Sala plays two wires at once on his own larger model. Listen for the strange chords that hang below each note.",
+          "ref": 15
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "ondes-martenot",
+          "theremin"
+        ]
+      },
+      "scene": [
+        "electronic",
+        "solo",
+        "orchestra",
+        "studio"
+      ],
+      "look": "The home model of 1933 is a long, low wooden box, 73 cm wide, 26 cm deep and 24 cm high, like a table radio. The front half is a shallow shelf. A black wire as thin as a string runs over a straight metal rail from the left end to the right end, close to the front edge. Several short spring tongues with leather on them reach over the wire like small fingers, and mark the notes. Behind them a raised panel has a few round black knobs. A small pedal, 31 cm long, lies on the floor. The later concert instrument of Oskar Sala is a big dark console with two such wire manuals, one above the other, two pedals, and a tall wall of switches and dials at the back.",
+      "refs": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "hammond-organ",
+      "name": "Hammond organ",
+      "also": {
+        "de": "Hammondorgel"
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1935,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "An electric organ from a clock maker in Chicago. It was built as a cheap replacement for the church pipe organ. Jazz, gospel and rock players then made it their own.",
+      "how": "Inside, 91 metal wheels as big as a silver dollar spin all the time. Each has bumps on its edge that pass a magnet with a coil and make one pure tone. A key closes nine switches at once: the note itself and eight related tones, higher and lower. The player pulls out sliders called drawbars to mix these nine, so each sound is built from simple parts. An amplifier and a speaker make it loud.",
+      "range": {
+        "low": "C2",
+        "high": "C7",
+        "note": "The pitch of the two keyboards with the drawbar marked 8. The other drawbars add tones from one octave lower to three octaves higher.",
+        "ref": 19
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Width (model B-3)",
+          "value": 1238,
+          "unit": "mm",
+          "ref": 20
+        },
+        {
+          "name": "Height",
+          "value": 1168,
+          "unit": "mm",
+          "ref": 20
+        },
+        {
+          "name": "Depth with pedals and bench",
+          "value": 1257,
+          "unit": "mm",
+          "ref": 20
+        },
+        {
+          "name": "Weight with pedals and bench",
+          "value": 193,
+          "unit": "kg",
+          "ref": 20
+        }
+      ],
+      "materials": [
+        "walnut",
+        "steel",
+        "copper wire",
+        "vacuum tubes"
+      ],
+      "quirks": [
+        {
+          "text": "Laurens Hammond was no musician. Before the organ he sold an electric card table that shuffled and dealt the cards: 14,000 of them by Christmas 1932, for 25 dollars each.",
+          "ref": 21
+        },
+        {
+          "text": "A listening test hid the players behind screens in a Chicago chapel. Fifteen students and fifteen experts had to tell the Hammond from the pipe organ, and they were wrong ten times out of thirty.",
+          "ref": 21
+        },
+        {
+          "text": "Keith Emerson stabbed knives into the keys of his Hammond on stage. It also has a metal foot plate on the side, so that he could leap on top of it.",
+          "ref": 22
+        },
+        {
+          "text": "The model C of 1939 got wooden \"modesty panels\" on the front and sides. They hid the legs of women organists in skirts from the people in church.",
+          "ref": 19
+        }
+      ],
+      "hear": [
+        {
+          "work": "A Whiter Shade of Pale",
+          "by": "Procol Harum",
+          "year": 1967,
+          "what": "Matthew Fisher plays the slow, winding tune at the start that everybody knows.",
+          "ref": 19
+        },
+        {
+          "work": "Billy's Bag",
+          "by": "Billy Preston",
+          "year": 1965,
+          "what": "An instrumental with the organ in front. Listen for the click at the start of each note.",
+          "ref": 19
+        }
+      ],
+      "links": {
+        "earlier": [
+          "telharmonium",
+          "pipe-organ"
+        ],
+        "relatives": [
+          "leslie-speaker",
+          "harmonium"
+        ]
+      },
+      "scene": [
+        "church",
+        "jazz",
+        "rock",
+        "studio"
+      ],
+      "look": "A heavy wooden desk in brown walnut, about 124 cm wide and 117 cm high, on four turned legs. Under the music rack are two keyboards, one above the other like stairs, with 61 keys each. At the left end of each keyboard is one octave with swapped colors: black naturals and white sharps. These keys are switches for stored sounds. Above the upper keyboard is a row of drawbars: brown, white and black plastic tips on flat metal rods that slide out toward the player. Between the legs is a fan of 25 long wooden pedals for the feet, and at the right a wide foot pedal for the volume. A wooden bench stands over the pedals. There is no loudspeaker in it. The sound comes from a separate cabinet.",
+      "refs": [
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "leslie-speaker",
+      "name": "Leslie speaker",
+      "also": {
+        "de": "Leslie-Lautsprecher"
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1941,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A sound tool and not an instrument of its own: a loudspeaker in a wooden cabinet in which the sound itself spins. It gives the Hammond organ its famous swirl.",
+      "how": "A motor turns a horn for the high tones and a drum for the low ones. When the horn comes toward you, the pitch rises a little. When it moves away, the pitch falls, like the siren of a passing car. That is the Doppler effect. The loudness goes up and down too, and the sound bounces around in the room. The player has two speeds: slow is like a choir, fast is a strong shake. The change between them is the best part.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Height (model 122H)",
+          "value": 1045,
+          "unit": "mm",
+          "ref": 23
+        },
+        {
+          "name": "Width",
+          "value": 743,
+          "unit": "mm",
+          "ref": 23
+        },
+        {
+          "name": "Depth",
+          "value": 525,
+          "unit": "mm",
+          "ref": 23
+        },
+        {
+          "name": "Weight",
+          "value": 64,
+          "unit": "kg",
+          "ref": 23
+        },
+        {
+          "name": "Diameter of the bass speaker",
+          "value": 380,
+          "unit": "mm",
+          "ref": 24
+        }
+      ],
+      "materials": [
+        "wood",
+        "plywood",
+        "plastic horn",
+        "paper cone",
+        "vacuum tubes"
+      ],
+      "quirks": [
+        {
+          "text": "Don Leslie built his whole company on a speaker for Hammond organs. He bought such an organ in 1937, and its sound at home let him down. He once said: \"I hate those damn things.\"",
+          "ref": 24
+        },
+        {
+          "text": "Hammond did not want the speaker. The company even changed the plug on its organs to lock Leslie out. He quickly found a way around it.",
+          "ref": 24
+        },
+        {
+          "text": "Only one of the two spinning horns makes sound. The other one is closed inside and is there just as a counterweight.",
+          "ref": 24
+        }
+      ],
+      "hear": [
+        {
+          "work": "Tomorrow Never Knows",
+          "by": "The Beatles",
+          "year": 1966,
+          "what": "It is not an organ here but the voice of John Lennon that goes through the spinning speaker. He wanted to sound like the Dalai Lama on a mountain top.",
+          "ref": 24
+        },
+        {
+          "work": "Badge",
+          "by": "Cream",
+          "year": 1969,
+          "what": "In the middle part the guitar goes through a Leslie and suddenly shimmers.",
+          "ref": 24
+        }
+      ],
+      "links": {
+        "earlier": [
+          "pipe-organ"
+        ],
+        "relatives": [
+          "hammond-organ",
+          "electric-guitar",
+          "guitar-amplifier"
+        ]
+      },
+      "scene": [
+        "church",
+        "jazz",
+        "rock",
+        "studio"
+      ],
+      "look": "A plain, tall wooden cupboard, 105 cm high, 74 cm wide and 53 cm deep, in brown polished wood. There are no speakers to be seen. Narrow slots like window blinds run around the front and the sides in two bands, one near the top and one near the bottom. Open the back and you see three floors. On top, two black plastic horns like small trumpets stick out left and right from a hub and turn in a circle; only one is real, the other is a dummy. In the middle, on wooden shelves, sit the horn driver and a big round bass speaker, 38 cm wide, that points down. At the bottom a wooden drum with a curved scoop turns under the bass speaker. Belts and small motors drive both. A tube amplifier stands on the floor of the cabinet.",
+      "refs": [
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "clavioline",
+      "name": "Clavioline",
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1947,
+      "about": false,
+      "to": 1969,
+      "back": null,
+      "what": "A small electronic keyboard from France that plays one note at a time. People screwed it under the keys of a piano, so that one player could add a trumpet, a violin or a sound from outer space.",
+      "how": "One electronic tube makes a very high tone. Simple circuits cut its speed in half again and again, and each half is an octave lower. The raw wave is almost square, so it buzzes with overtones. White switches turn filters on, and each filter takes away some of the overtones. A lever at the knee works like the breath of a player: at rest there is silence, and the harder you push, the louder it gets. If you press two keys, only the higher one sounds.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Weight of the complete set, about",
+          "value": 22.7,
+          "unit": "kg",
+          "ref": 26
+        }
+      ],
+      "materials": [
+        "wood",
+        "black leathercloth",
+        "vacuum tubes",
+        "steel stand",
+        "white plastic switches"
+      ],
+      "quirks": [
+        {
+          "text": "The maker printed a list of switch settings for other instruments. It had trumpet, saxophone, banjo and bagpipes, and even the musical saw.",
+          "ref": 26
+        },
+        {
+          "text": "It has its own smell. Dust on the hot glass tubes burns off, and an expert says that with a good Clavioline you should be able to smell them.",
+          "ref": 26
+        },
+        {
+          "text": "A story says that John Lennon played his wailing Clavioline tune by rolling an orange along the keys. A historian of the instrument tells it only as a legend.",
+          "ref": 27
+        },
+        {
+          "text": "In India it became a snake charmer. In the film \"Nagin\" of 1954, a Clavioline plays the tune of the snake charmer's pipe.",
+          "ref": 28
+        }
+      ],
+      "hear": [
+        {
+          "work": "Telstar",
+          "by": "The Tornados",
+          "year": 1962,
+          "what": "The bright, buzzing tune that flies over the band. It is named after a satellite.",
+          "ref": 27
+        },
+        {
+          "work": "Baby, You're a Rich Man",
+          "by": "The Beatles",
+          "year": 1967,
+          "what": "John Lennon plays the nasal, twisting line that sounds like an oboe from India.",
+          "ref": 27
+        },
+        {
+          "work": "Man Dole Mera, from the film Nagin",
+          "by": "Hemant Kumar",
+          "year": 1954,
+          "what": "Kalyanji Virji Shah plays the winding snake charmer melody.",
+          "ref": 28
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "ondes-martenot",
+          "trautonium",
+          "mellotron",
+          "minimoog",
+          "harmonium"
+        ]
+      },
+      "scene": [
+        "studio",
+        "rock",
+        "electronic",
+        "solo"
+      ],
+      "look": "Two parts, joined by a thick black cable. The first is a small, flat, shiny black wooden box with a keyboard of only 36 keys, three octaves, a little smaller than piano keys. The keys fill the top of the front edge. Below them the front leans back a little. The name stands there in thin gold letters, over a row of small white switches, close together like teeth, each with a number or a letter. Two short metal rods stick out below and move the pitch by an octave. A bent metal lever hangs down for the right knee. The box is clamped under a piano or stands on a thin steel stand: two tubes on a flat frame on the floor. The second part looks like a big old suitcase that stands on its long side: a box covered with dark leathercloth, with a carrying handle on top and a round-cornered window of cloth in front of the speaker.",
+      "refs": [
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "id": "electric-guitar",
+      "name": "Electric guitar",
+      "also": {
+        "de": "E-Gitarre",
+        "fr": "guitare électrique",
+        "it": "chitarra elettrica"
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1932,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A guitar that needs no hollow body, because magnets and an amplifier do the work. It is quiet without a plug and can fill a stadium with one. Rock music grew around it.",
+      "how": "Under the steel strings sit pickups: magnets with thousands of turns of thin copper wire around them. A string that shakes above a magnet disturbs its field, and this makes a small current in the coil. An amplifier turns it into sound. A pickup near the bridge sounds thin and sharp, and one near the neck sounds round. The body hardly has to ring, so it can be a solid plank, and a note can last very long.",
+      "range": {
+        "low": "E2",
+        "high": "E6",
+        "note": "Six strings and 24 frets. Many guitars have 21 or 22 frets and stop a little lower.",
+        "ref": 29
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "tuning": [
+        "E2",
+        "A2",
+        "D3",
+        "G3",
+        "B3",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Overall length (Fender Stratocaster, early 1960s)",
+          "value": 975,
+          "unit": "mm",
+          "ref": 30
+        },
+        {
+          "name": "Width of the body",
+          "value": 320,
+          "unit": "mm",
+          "ref": 30
+        },
+        {
+          "name": "Depth of the body (1954)",
+          "value": 44,
+          "unit": "mm",
+          "ref": 31
+        },
+        {
+          "name": "String length, nut to bridge",
+          "value": 648,
+          "unit": "mm",
+          "ref": 31
+        },
+        {
+          "name": "Width of the neck at the nut",
+          "value": 41,
+          "unit": "mm",
+          "ref": 31
+        }
+      ],
+      "materials": [
+        "ash or alder",
+        "maple",
+        "steel strings",
+        "magnets",
+        "copper wire",
+        "plastic"
+      ],
+      "quirks": [
+        {
+          "text": "George Beauchamp wound the coil of his first pickup at the dining table. He used the motor of the family washing machine to turn it.",
+          "ref": 32
+        },
+        {
+          "text": "The Patent Office did not know what to do with the first electric guitar. Is it an electrical device or a musical instrument? No class of patents covered both.",
+          "ref": 32
+        },
+        {
+          "text": "Les Paul built a guitar from a plain wooden post in 1940. He then fixed the two halves of a normal guitar body to its sides, only for the looks.",
+          "ref": 33
+        },
+        {
+          "text": "A guitar given by the glam rock star Marc Bolan plays the loud chords at the end of \"Lazarus\" by David Bowie. It is now in a museum in London.",
+          "ref": 30
+        }
+      ],
+      "hear": [
+        {
+          "work": "While My Guitar Gently Weeps",
+          "by": "The Beatles",
+          "year": 1968,
+          "what": "The crying solo is by a guest, Eric Clapton. He plays the red Gibson Les Paul that he had given to George Harrison.",
+          "ref": 34
+        },
+        {
+          "work": "Shine On You Crazy Diamond",
+          "by": "Pink Floyd",
+          "year": 1975,
+          "what": "David Gilmour plays a long, slow blues solo on a Stratocaster. Every note has a lot of space around it.",
+          "ref": 35
+        },
+        {
+          "work": "Lazarus",
+          "by": "David Bowie",
+          "year": 2015,
+          "what": "At the end, heavy chords crash in over the quiet band.",
+          "ref": 30
+        }
+      ],
+      "links": {
+        "earlier": [
+          "archtop-guitar",
+          "lap-steel"
+        ],
+        "relatives": [
+          "electric-bass",
+          "guitar-amplifier",
+          "pedal-steel"
+        ]
+      },
+      "scene": [
+        "rock",
+        "jazz",
+        "studio",
+        "band"
+      ],
+      "look": "Think of a Stratocaster. The whole guitar is 98 cm long. The body is a flat, solid piece of wood, 32 cm wide and 4 cm thick, with a narrow waist and two horns that point toward the head. The edges are round and the back is hollowed for the ribs. It is painted in sunburst, yellow in the middle and dark at the rim, under a high gloss. A white plastic plate covers the front half. Three narrow pickups in white covers lie across it under the strings, the one at the bridge on a slant. Below are three white knobs, a switch, a socket for the cable and a thin steel arm at the bridge. The neck is pale maple, 41 mm wide at the top, with thin metal frets and round dots. The flat head has six tuning pegs in one row on the upper side.",
+      "refs": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "electric-bass",
+      "name": "Electric bass",
+      "also": {
+        "de": "E-Bass",
+        "fr": "guitare basse",
+        "it": "basso elettrico",
+        "other": [
+          "bass guitar"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1935,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The electric guitar's deeper relative. It took over from the bulky double bass in dance halls and in pop music, because it fits in a car and can be as loud as the amplifier allows.",
+      "how": "Four thick, wound strings are tuned like those of a double bass, one octave below the low strings of a guitar. Low notes need long and heavy strings, so the neck is longer than on a guitar. Magnets with coils turn the shaking of the steel into a current, and an amplifier makes it loud. The body does not have to push air, so it can be small and solid. Metal frets give the exact pitch.",
+      "range": {
+        "low": "E1",
+        "high": "G4",
+        "note": "Four strings and 24 frets. Basses with 20 frets stop lower, and five-string basses go down to B0.",
+        "ref": 29
+      },
+      "written": {
+        "key": "C",
+        "shift": -12,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "tuning": [
+        "E1",
+        "A1",
+        "D2",
+        "G2"
+      ],
+      "sizes": [
+        {
+          "name": "Overall length (Audiovox 736, 1930s)",
+          "value": 965,
+          "unit": "mm",
+          "ref": 36
+        },
+        {
+          "name": "Width of the body, about",
+          "value": 254,
+          "unit": "mm",
+          "ref": 36
+        },
+        {
+          "name": "String length (Audiovox 736)",
+          "value": 775,
+          "unit": "mm",
+          "ref": 37
+        },
+        {
+          "name": "String length (Fender, the usual size today)",
+          "value": 864,
+          "unit": "mm",
+          "ref": 37
+        }
+      ],
+      "materials": [
+        "walnut, ash or alder",
+        "maple",
+        "wound steel strings",
+        "magnets",
+        "copper wire"
+      ],
+      "quirks": [
+        {
+          "text": "The first one was born from pity. Paul Tutmarc of Seattle felt sorry for bass players: with the big bass in the car, there was room only for the driver, and he missed all the fun with the band.",
+          "ref": 36
+        },
+        {
+          "text": "Only four of the first model from the 1930s are known. One of them was kept under a bed in a mobile home near Seattle.",
+          "ref": 36
+        },
+        {
+          "text": "The Fender \"Precision Bass\" of 1951 has its name from the frets. They let a player hit each note exactly, which is hard on a double bass with its bare neck.",
+          "ref": 37
+        },
+        {
+          "text": "James Jamerson was apparently too drunk to sit when he recorded \"What's Going On\". He lay down on the studio floor and played one of the most admired bass lines of all time.",
+          "ref": 38
+        }
+      ],
+      "hear": [
+        {
+          "work": "What's Going On",
+          "by": "Marvin Gaye",
+          "year": 1971,
+          "what": "Follow only the bass. James Jamerson never stands still and sings a second tune under the voice.",
+          "ref": 38
+        },
+        {
+          "work": "Session with the Art Farmer Septet",
+          "by": "Monk Montgomery on bass",
+          "year": 1953,
+          "what": "Made on July 2, 1953. It is possibly the first recording with an electric bass.",
+          "ref": 37
+        }
+      ],
+      "links": {
+        "earlier": [
+          "double-bass",
+          "electric-guitar"
+        ],
+        "relatives": [
+          "guitar-amplifier",
+          "lap-steel"
+        ]
+      },
+      "scene": [
+        "rock",
+        "jazz",
+        "studio",
+        "band"
+      ],
+      "look": "It looks like an electric guitar that somebody has pulled longer. The neck is the main thing: strings of 86 cm swing between the nut and the bridge, against 65 cm on a guitar. The body is a flat slab of solid wood with a waist and two horns. The upper horn is long, so that the bass hangs level on its strap. Only four strings, as thick as a shoelace at the low end, with a wound metal surface. The head has four large tuning pegs with leaf-shaped steel buttons, all in one row. On the body there are one or two short pickups with round magnet tips, a plastic plate, two or three knobs, a socket and a strong steel bridge. The very first one from Seattle is shorter: 97 cm long, 25 cm wide, black walnut, with a slim body like a paddle.",
+      "refs": [
+        29,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "id": "lap-steel",
+      "name": "Lap steel guitar",
+      "also": {
+        "de": "Lap-Steel-Gitarre",
+        "other": [
+          "Hawaiian guitar"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1932,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A guitar that lies flat on the knees. The player slides a steel bar over the strings, and the notes glide like a voice. It came from Hawaii about 1885. The electric model of 1932 was the first electric guitar that sold.",
+      "how": "The strings sit so high that they never touch the neck. A smooth metal bar in the left hand rests on them, and its place sets the pitch. When the bar moves, all notes slide together. The frets are only marks for the eye. The strings are tuned to a chord, since a straight bar can only make copies of the chord of the open strings. The right hand plucks with picks. A magnet with a coil turns the shaking of the steel strings into a current for the amplifier.",
+      "range": {
+        "low": "C3",
+        "high": "E6",
+        "note": "With six strings in the tuning called C6. The top is two octaves above the highest open string. The bar can go higher still.",
+        "ref": 121
+      },
+      "written": null,
+      "tuning": [
+        "C3",
+        "E3",
+        "G3",
+        "A3",
+        "C4",
+        "E4"
+      ],
+      "sizes": [
+        {
+          "name": "Overall length (Rickenbacker A-22, 1934)",
+          "value": 737,
+          "unit": "mm",
+          "ref": 39
+        },
+        {
+          "name": "Diameter of the round body",
+          "value": 181,
+          "unit": "mm",
+          "ref": 39
+        },
+        {
+          "name": "Depth",
+          "value": 41,
+          "unit": "mm",
+          "ref": 39
+        },
+        {
+          "name": "String length",
+          "value": 559,
+          "unit": "mm",
+          "ref": 39
+        }
+      ],
+      "materials": [
+        "cast aluminum",
+        "steel strings",
+        "horseshoe magnets",
+        "steel bar"
+      ],
+      "quirks": [
+        {
+          "text": "Workers stuffed the hollow bodies and necks of the \"Frying Pan\" with newspaper. Today the old news helps to find out when a guitar was made.",
+          "ref": 32
+        },
+        {
+          "text": "Sol Hoopii, perhaps the most famous Hawaiian player of all, came to California as a stowaway. As a teenager he hid on a ship from Hawaii to San Francisco.",
+          "ref": 40
+        },
+        {
+          "text": "In 1916, records of Hawaiian music sold more in the United States than any other kind of music.",
+          "ref": 40
+        },
+        {
+          "text": "Old Hawaiian tunings were family secrets. Players loosened their strings after they had played, so that nobody could find out how the guitar was tuned.",
+          "ref": 40
+        }
+      ],
+      "hear": [
+        {
+          "work": "Steel Guitar Rag",
+          "by": "Bob Wills and his Texas Playboys",
+          "year": 1936,
+          "what": "Leon McAuliffe plays the tune on an electric Rickenbacker lap steel. It became a great hit.",
+          "ref": 40
+        },
+        {
+          "work": "Shine On You Crazy Diamond, Part VI",
+          "by": "Pink Floyd",
+          "year": 1975,
+          "what": "David Gilmour climbs higher and higher with a lap steel, just before the voices come in.",
+          "ref": 35
+        }
+      ],
+      "links": {
+        "earlier": [
+          "steel-string-guitar"
+        ],
+        "relatives": [
+          "pedal-steel",
+          "resonator-guitar",
+          "electric-guitar"
+        ]
+      },
+      "scene": [
+        "folk",
+        "jazz",
+        "rock",
+        "studio"
+      ],
+      "look": "The famous \"Frying Pan\" looks just like its name. A flat, round disc with a long, straight handle, 74 cm in all, cast in one piece of aluminum and painted gold. The disc is only 18 cm across and 4 cm thick. Two steel horseshoe magnets, 38 mm wide, stand over the strings in the middle of the disc like a small bridge, and the strings run through them. There is one knob for the volume. The neck is square and heavy, with raised ridges in the metal in place of frets, and colored dots between them. The head has two long slots with open gears, like a classical guitar. The strings are high above the neck. It lies flat on the knees with the strings up. The left hand holds a polished steel bar as long as a finger.",
+      "refs": [
+        32,
+        35,
+        39,
+        40,
+        121
+      ]
+    },
+    {
+      "id": "pedal-steel",
+      "name": "Pedal steel guitar",
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1940,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A steel guitar on legs, with pedals and knee levers that bend single strings while the others stay still. It makes the crying sound of country music.",
+      "how": "The player plucks with one hand and slides a heavy steel bar over the strings with the other. Rods run from each pedal and knee lever to small turning fingers at the end of the strings. Press one and it makes one or two strings tighter or looser by an exact amount, while the rest of the chord rings on. So one note can melt into the next inside a chord. With a volume pedal the player can hide the sharp start of a note and keep it sounding longer. Magnets with coils send the sound to an amplifier.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "String length",
+          "value": 616,
+          "unit": "mm",
+          "ref": 41
+        },
+        {
+          "name": "Weight with one neck of ten strings (SD-10), about",
+          "value": 16.8,
+          "unit": "kg",
+          "ref": 42
+        },
+        {
+          "name": "Weight with two necks of ten strings (D-10), about",
+          "value": 21.3,
+          "unit": "kg",
+          "ref": 42
+        },
+        {
+          "name": "Length of a common steel bar, about",
+          "value": 76,
+          "unit": "mm",
+          "ref": 43
+        },
+        {
+          "name": "Diameter of a common steel bar, about",
+          "value": 19,
+          "unit": "mm",
+          "ref": 43
+        }
+      ],
+      "materials": [
+        "maple",
+        "aluminum",
+        "steel strings",
+        "steel rods",
+        "magnets"
+      ],
+      "quirks": [
+        {
+          "text": "It needs both hands, both feet and often both knees at the same time. The same note can wait at up to four places on a single string.",
+          "ref": 44
+        },
+        {
+          "text": "Players thought that it was wrong to press a pedal while a note still sounded. They called it \"un-Hawaiian\". Bud Isaacs did it anyway in 1953, the song became a number one hit, and everybody wanted pedals.",
+          "ref": 45
+        },
+        {
+          "text": "No two are quite the same. Two stars had the first two pedals the other way around, so makers still ask each buyer: Emmons or Day?",
+          "ref": 44
+        }
+      ],
+      "hear": [
+        {
+          "work": "Slowly",
+          "by": "Webb Pierce",
+          "year": 1954,
+          "what": "Bud Isaacs on steel. Listen for the moment when two notes of the chord slide up and the others stay.",
+          "ref": 45
+        },
+        {
+          "work": "Steel Guitar Jazz",
+          "by": "Buddy Emmons",
+          "year": 1963,
+          "what": "A whole jazz album led by a pedal steel. Forget the cowboy hat.",
+          "ref": 45
+        },
+        {
+          "work": "It's So Nice to Be with You",
+          "by": "Gallery",
+          "year": 1972,
+          "what": "A pop hit on the radio, with the young prodigy Paul Franklin on steel.",
+          "ref": 44
+        }
+      ],
+      "links": {
+        "earlier": [
+          "lap-steel"
+        ],
+        "relatives": [
+          "electric-guitar",
+          "resonator-guitar",
+          "guitar-amplifier"
+        ]
+      },
+      "scene": [
+        "folk",
+        "rock",
+        "jazz",
+        "studio",
+        "church"
+      ],
+      "look": "It looks like a narrow table with strings on top. A long, shallow body of shiny colored maple stands on four thin metal legs. On its top lie one or two flat necks side by side, each with ten strings that run from left to right. Fret lines and markers are only printed on. At the left end is an aluminum head with ten tuning pegs that point up. At the right end is a polished block with ten small rollers, the changer, and in front of it a pickup under the strings. Low between the two front legs hangs a metal bar with three to ten narrow pedals, joined to the body by thin upright rods. Four or five flat metal levers hang down under the body at the height of the knees. The player sits behind it with a bright steel bar, as thick as a thumb and 8 cm long, in the left hand.",
+      "refs": [
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    },
+    {
+      "id": "guitar-amplifier",
+      "name": "Guitar amplifier",
+      "also": {
+        "de": "Gitarrenverstärker",
+        "fr": "ampli",
+        "it": "amplificatore"
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1928,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A sound tool and not an instrument of its own: the box that makes an electric guitar loud. Players treat it as half of the instrument, because its faults are the sound of rock.",
+      "how": "The current from a guitar pickup is tiny. Electronic tubes make it many thousands of times stronger, until it can push the paper cones of big speakers. If the guitar asks for more than the tubes can give, they cut off the tops of the waves. That is distortion: new overtones appear, the sound gets rough and thick, and notes hold on longer. Engineers fought this fault, and guitar players fell in love with it.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Height of the amplifier head",
+          "value": 340,
+          "unit": "mm",
+          "ref": 46
+        },
+        {
+          "name": "Width of the head",
+          "value": 750,
+          "unit": "mm",
+          "ref": 46
+        },
+        {
+          "name": "Weight of the head",
+          "value": 22,
+          "unit": "kg",
+          "ref": 46
+        },
+        {
+          "name": "Height of the upper speaker box",
+          "value": 755,
+          "unit": "mm",
+          "ref": 47
+        },
+        {
+          "name": "Height of the lower speaker box",
+          "value": 830,
+          "unit": "mm",
+          "ref": 48
+        },
+        {
+          "name": "Width of the lower speaker box",
+          "value": 760,
+          "unit": "mm",
+          "ref": 48
+        },
+        {
+          "name": "Depth of the lower speaker box",
+          "value": 360,
+          "unit": "mm",
+          "ref": 48
+        }
+      ],
+      "materials": [
+        "plywood or chipboard",
+        "black vinyl",
+        "fabric",
+        "vacuum tubes",
+        "paper speaker cones",
+        "steel"
+      ],
+      "quirks": [
+        {
+          "text": "Dave Davies of the Kinks cut the speaker of his little amplifier with a razor blade and poked it with knitting needles. The torn paper gave \"You Really Got Me\" its nasty buzz.",
+          "ref": 49
+        },
+        {
+          "text": "Tubes disappeared from almost every radio and television long ago. Guitar players still buy them new, because they like how a tube amplifier bends the sound.",
+          "ref": 125
+        },
+        {
+          "text": "For \"Crimson and Clover\" in 1968 an engineer sent the voice of the singer through a guitar amplifier that trembled in time with the song. Some people heard the words as \"Christmas is over\".",
+          "ref": 50
+        },
+        {
+          "text": "At first, a big Marshall amplifier came with one box of eight speakers, and it was too hard to move. So the maker cut it in two: two boxes with four speakers each, one on top of the other. That is the \"stack\".",
+          "ref": 51
+        }
+      ],
+      "hear": [
+        {
+          "work": "You Really Got Me",
+          "by": "The Kinks",
+          "year": 1964,
+          "what": "The rough riff at the start is a cut speaker in a cheap little amplifier that feeds a bigger one.",
+          "ref": 49
+        },
+        {
+          "work": "Rocket 88",
+          "by": "Jackie Brenston and his Delta Cats (the band of Ike Turner)",
+          "year": 1951,
+          "what": "The guitar growls along with the bass line. The speaker of its amplifier was damaged on the way to the studio.",
+          "ref": 98
+        },
+        {
+          "work": "Sweet Home Alabama",
+          "by": "Lynyrd Skynyrd",
+          "year": 1974,
+          "what": "Ed King plays the clear opening riff. He had to turn his Fender Twin amplifier almost all the way up to make the notes last.",
+          "ref": 53
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "electric-guitar",
+          "electric-bass",
+          "fuzz-pedal",
+          "leslie-speaker"
+        ]
+      },
+      "scene": [
+        "rock",
+        "jazz",
+        "studio",
+        "band"
+      ],
+      "look": "The famous picture is the \"stack\", three black boxes on top of each other, about 190 cm high and 76 cm wide, as tall as a tall man. The two lower boxes are nearly square speaker cabinets, 36 cm deep, covered with black textured vinyl. Each has four round speakers, 30 cm wide, behind a tight black cloth. The top part of the upper box leans back a little. White piping frames the front. On top lies the amplifier head, a long box 34 cm high and 22 cm deep, with a gold metal strip, a row of black or gold knobs, two switches and a red lamp. A white plastic script with the name of the maker sits in the middle. Metal corners protect the boxes, and a strap handle is on the head. A small \"combo\" has the amplifier and the speakers in one box: 57 cm high, 70 cm wide and 25 cm deep.",
+      "refs": [
+        32,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        98,
+        125
+      ]
+    },
+    {
+      "id": "fuzz-pedal",
+      "name": "Fuzz pedal",
+      "also": {
+        "other": [
+          "fuzz box"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1962,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A sound tool and not an instrument of its own: a small box between the guitar and the amplifier. One step on the switch and a clean guitar buzzes like a giant bee.",
+      "how": "The box makes the small guitar signal so strong that its few transistors cannot follow. They cut the top and the bottom off every wave, and a round wave turns into an almost square one. A square wave is full of overtones, and the ear hears them as buzz. Quiet and loud notes come out nearly the same, so a note seems to last forever. One knob sets how much is cut and the other sets the volume.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length (small modern distortion box)",
+          "value": 120,
+          "unit": "mm",
+          "ref": 55
+        },
+        {
+          "name": "Width",
+          "value": 64,
+          "unit": "mm",
+          "ref": 55
+        },
+        {
+          "name": "Height",
+          "value": 43,
+          "unit": "mm",
+          "ref": 55
+        },
+        {
+          "name": "Length (large pedal with fuzz and wah)",
+          "value": 220,
+          "unit": "mm",
+          "ref": 56
+        },
+        {
+          "name": "Weight (large pedal with fuzz and wah)",
+          "value": 1.05,
+          "unit": "kg",
+          "ref": 56
+        }
+      ],
+      "materials": [
+        "cast aluminum",
+        "steel",
+        "germanium or silicon transistors",
+        "rubber",
+        "plastic knobs"
+      ],
+      "quirks": [
+        {
+          "text": "Fuzz began as a broken machine. A fault in a mixing desk in Nashville spoiled a guitar solo. Other musicians asked for that sound, so the engineer Glenn Snoddy built a box that did it on purpose.",
+          "ref": 57
+        },
+        {
+          "text": "The Fuzz Face of 1966 is said to be round because its maker looked at the foot of a microphone stand. Two knobs are the eyes, and a rubber mat is the beard.",
+          "ref": 58
+        },
+        {
+          "text": "The story goes that a London guitarist lent his American fuzz box to Gary Hurst and never saw it again. He got a new one in a wooden box instead, and that became a famous model.",
+          "ref": 59
+        },
+        {
+          "text": "Keith Richards played the riff of \"Satisfaction\" through a fuzz box only as a note for a brass section. The brass never came, and he did not want the fuzz on the record. The song sold out every box in the shops.",
+          "ref": 60
+        }
+      ],
+      "hear": [
+        {
+          "work": "(I Can't Get No) Satisfaction",
+          "by": "The Rolling Stones",
+          "year": 1965,
+          "what": "The buzzing riff with the three rising notes at the start is a Maestro Fuzz-Tone.",
+          "ref": 60
+        },
+        {
+          "work": "Hold Me",
+          "by": "P. J. Proby",
+          "year": 1964,
+          "what": "One of the earliest British records with fuzz. \"Big Jim\" Sullivan plays the guitar through an American Fuzz-Tone.",
+          "ref": 59
+        },
+        {
+          "work": "I'll Take You There",
+          "by": "The Staple Singers",
+          "year": 1972,
+          "what": "Toward the end of the song a guitar goes through an early Gibson Fuzz-Tone and answers the voices.",
+          "ref": 61
+        }
+      ],
+      "links": {
+        "earlier": [
+          "guitar-amplifier"
+        ],
+        "relatives": [
+          "wah-pedal",
+          "electric-guitar",
+          "talk-box"
+        ]
+      },
+      "scene": [
+        "rock",
+        "studio"
+      ],
+      "look": "The best known one, the Fuzz Face, is a round, flat metal disc that lies on the floor, about as big as a small dinner plate. It is cast aluminum with a rough paint in red, blue, gray, black or silver, and a steel plate closes the bottom. From above it is a funny face. Two black knobs near the top are the eyes. A round metal foot switch in the middle is the nose. The curved name under it is the smile, and a black rubber mat with ribs for the shoe is the beard. Two sockets for cables are in the back edge. Other fuzz boxes are just small rectangular metal boxes: 12 cm long, 6 cm wide and 4 cm high, with two knobs at the far end, one round switch near the player and a socket on each side.",
+      "refs": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "id": "wah-pedal",
+      "name": "Wah pedal",
+      "also": {
+        "de": "Wah-Wah-Pedal",
+        "other": [
+          "wah-wah pedal",
+          "Cry Baby"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1966,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A sound tool and not an instrument of its own: a pedal that lets an electric guitar say \"wah\". The foot does what the mouth does when it opens and closes.",
+      "how": "Say \"oo\" and slide to \"ah\". Your mouth lets first the low and then the high overtones through. The pedal does the same with a filter: a circuit that lifts one narrow band of tones above the rest. When the toe goes down, a small gear turns a control inside and the band moves up. When the heel goes down, the band moves back. The notes stay the same, but the color sweeps, and the ear hears vowels.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 254,
+          "unit": "mm",
+          "ref": 63
+        },
+        {
+          "name": "Width",
+          "value": 102,
+          "unit": "mm",
+          "ref": 63
+        },
+        {
+          "name": "Height",
+          "value": 99,
+          "unit": "mm",
+          "ref": 63
+        }
+      ],
+      "materials": [
+        "cast metal",
+        "rubber",
+        "copper coil",
+        "electronic parts"
+      ],
+      "quirks": [
+        {
+          "text": "It was found by accident in 1966. An organ company was testing a new circuit for an amplifier. The first man who insisted on playing through it had a saxophone. The guitar came later.",
+          "ref": 64
+        },
+        {
+          "text": "The patent was written to copy a trumpet player who moves a mute in front of the bell. Its drawing shows the pedal next to a guitar with only four strings.",
+          "ref": 64
+        },
+        {
+          "text": "The whale song in \"Echoes\" by Pink Floyd is a mistake. A helper plugged the cables into the wah pedal the wrong way round, it screamed, and the band kept the sound.",
+          "ref": 64
+        },
+        {
+          "text": "It can do more than say \"wah\". On \"The Queen Is Dead\" by the Smiths, Johnny Marr used the pedal on a howling guitar to change the pitch of the feedback. The engineer called it a happy accident.",
+          "ref": 65
+        }
+      ],
+      "hear": [
+        {
+          "work": "Theme from Shaft",
+          "by": "Isaac Hayes",
+          "year": 1971,
+          "what": "Charles Pitts plays the ticking \"wacka wacka\" guitar from the first minute.",
+          "ref": 64
+        },
+        {
+          "work": "Burning of the Midnight Lamp",
+          "by": "The Jimi Hendrix Experience",
+          "year": 1967,
+          "what": "One of the first records with a wah pedal. The guitar seems to cry the melody.",
+          "ref": 64
+        },
+        {
+          "work": "Fools Gold",
+          "by": "The Stone Roses",
+          "year": 1989,
+          "what": "John Squire plays small wah licks between the main lines, almost like a second drummer.",
+          "ref": 66
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "fuzz-pedal",
+          "talk-box",
+          "electric-guitar",
+          "clavinet"
+        ]
+      },
+      "scene": [
+        "rock",
+        "studio",
+        "jazz"
+      ],
+      "look": "A heavy black pedal that looks like the gas pedal of a car, 25 cm long, 10 cm wide and 10 cm high. The bottom part is a hollow box of cast metal with a rough black finish, a little wider at the toe than at the heel, on four round rubber feet. On top of it rocks a foot plate as long as a shoe. Its hinge is a pin near the heel. The plate is covered with black rubber with long, thin ribs. In the rest position the toe end is up, so that a dark gap opens between the plate and the box. Inside this gap, under the toe, stands a round silver switch, and a hard push with the toe turns the effect on and off. A toothed bar goes down from the plate into the box and turns the control. There is one round cable socket on the left side and one on the right side. On the front wall, below the toe, sits a flat black badge with the name \"cry baby\" in white letters.",
+      "refs": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ]
+    },
+    {
+      "id": "rhodes-piano",
+      "name": "Rhodes piano",
+      "also": {
+        "other": [
+          "Fender Rhodes"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1965,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "An electric piano without strings that sounds like soft bells. Harold Rhodes began with small pianos for wounded soldiers. In the 1970s his piano was all over jazz, soul and pop.",
+      "how": "A small hammer strikes a thin steel rod, called a tine. Above the tine is a heavier metal bar. The tine makes this bar swing along at the same speed. The two work like a tuning fork with one thin and one thick arm, so the note rings for a long time. A magnet with a coil sits at the tip of each tine and turns its movement into a current. Play softly and it is round and dark. Play hard and it barks. A little spring on the tine tunes the note: slide it along and the pitch changes.",
+      "range": {
+        "low": "E1",
+        "high": "E7",
+        "note": "For the usual model with 73 keys. The model with 88 keys has the full range of a piano.",
+        "ref": 69
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Width (Stage 61, the small model of today)",
+          "value": 1012,
+          "unit": "mm",
+          "ref": 70
+        },
+        {
+          "name": "Depth (Stage 61)",
+          "value": 570,
+          "unit": "mm",
+          "ref": 70
+        },
+        {
+          "name": "Height of the case (Stage 61)",
+          "value": 233,
+          "unit": "mm",
+          "ref": 70
+        },
+        {
+          "name": "Height of the stand",
+          "value": 680,
+          "unit": "mm",
+          "ref": 70
+        },
+        {
+          "name": "Weight (73 keys, 1970), about",
+          "value": 59,
+          "unit": "kg",
+          "ref": 71
+        }
+      ],
+      "materials": [
+        "steel tines",
+        "aluminum",
+        "wood",
+        "black vinyl",
+        "plastic lid",
+        "copper wire"
+      ],
+      "quirks": [
+        {
+          "text": "In the Second World War Harold Rhodes built little pianos for wounded soldiers to play in bed. The sound bars were cut from metal pipes in the wings of B-17 bombers.",
+          "ref": 72
+        },
+        {
+          "text": "The tops of the first Fender models came from a boat builder. He sent whatever color he had in the shop, so the pianos came out in many colors.",
+          "ref": 71
+        },
+        {
+          "text": "The jazz pianist Hal Galper wanted to go back to the real piano. He wheeled his Rhodes to a dock on the Hudson River, threw it in and watched the bubbles rise.",
+          "ref": 73
+        },
+        {
+          "text": "Another company bought his name and put it on a digital piano. He said: \"When I heard it, I just felt sick!\" He planned to call his next piano Sedohr, which is Rhodes backward.",
+          "ref": 72
+        }
+      ],
+      "hear": [
+        {
+          "work": "I'm Not in Love",
+          "by": "10cc",
+          "year": 1975,
+          "what": "Eric Stewart plays the soft chords, and his left hand is the bass. A bass guitar comes in only for a solo. A cloud of voices floats above.",
+          "ref": 74
+        },
+        {
+          "work": "In a Silent Way",
+          "by": "Miles Davis",
+          "year": 1969,
+          "what": "Electric pianos glow under the trumpet. After this record the Rhodes was the main keyboard on his albums for years.",
+          "ref": 71
+        },
+        {
+          "work": "Angela, the theme from Taxi",
+          "by": "Bob James",
+          "year": 1978,
+          "what": "The warm, bell-like tune of a television show.",
+          "ref": 71
+        }
+      ],
+      "links": {
+        "earlier": [
+          "celesta",
+          "upright-piano"
+        ],
+        "relatives": [
+          "wurlitzer-piano",
+          "clavinet",
+          "electric-guitar"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "studio",
+        "band",
+        "electronic"
+      ],
+      "look": "The Stage model is a flat black suitcase with a keyboard, on four legs. The case is covered with black textured vinyl and has metal corners. The 61-key model is 101 cm wide, 57 cm deep and 23 cm high; the usual one with 73 keys is wider. White and black piano keys fill the front. Above them is a narrow metal strip with the name at one side, two knobs and a cable socket at the other. Behind it a smooth black plastic lid, slightly curved, covers the inside and slopes down to the back. Four round chrome legs screw into the bottom and spread out a little, with two crossed braces at the back. A single metal pedal stands on the floor and a thin rod joins it to the case. Under the lid lies a row of 73 steel rods, long at the left and short at the right, each with a small coil at its tip.",
+      "refs": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "id": "wurlitzer-piano",
+      "name": "Wurlitzer electronic piano",
+      "also": {
+        "other": [
+          "Wurli"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1954,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "An electric piano with thin steel reeds where a piano has strings. Played softly it is sweet like a small bell, and played hard it barks. Schools bought it for whole classes with headphones.",
+      "how": "A felt hammer, as in a real piano, hits a flat steel reed that is fixed at one end. The free end swings up and down in the gap of a metal plate. The plate carries an electric charge, and each swing changes its voltage a little. An amplifier turns the change into sound. A soft touch gives an almost pure tone. A hard touch bends the reed so far that the wave gets sharp corners, and the note growls. Short reeds are high and long reeds are low.",
+      "range": {
+        "low": "A1",
+        "high": "C7",
+        "note": "64 keys. It is a normal piano without the lowest and the highest octave.",
+        "ref": 75
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Width (model 200A)",
+          "value": 102,
+          "unit": "cm",
+          "ref": 119
+        },
+        {
+          "name": "Depth (standard portable models)",
+          "value": 470,
+          "unit": "mm",
+          "ref": 76
+        },
+        {
+          "name": "Weight (model 200, without legs and pedal)",
+          "value": 25,
+          "unit": "kg",
+          "ref": 77
+        },
+        {
+          "name": "Length of the longest reed",
+          "value": 75,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Length of the shortest reed",
+          "value": 25,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Length of each oval speaker (model 200)",
+          "value": 203,
+          "unit": "mm",
+          "ref": 76
+        },
+        {
+          "name": "Width of each oval speaker (model 200)",
+          "value": 102,
+          "unit": "mm",
+          "ref": 76
+        }
+      ],
+      "materials": [
+        "steel reeds",
+        "felt",
+        "wood",
+        "plastic lid",
+        "chrome legs"
+      ],
+      "quirks": [
+        {
+          "text": "In 1971 American Airlines put them in the cocktail lounges of its 747 jets. The body looked like a small grand piano, was upholstered like a couch, and served as a bar with ashtrays at both ends.",
+          "ref": 76
+        },
+        {
+          "text": "You can play it with headphones, and that was the news when it came out. A headline of the time promised hope for the neighbors of young musicians.",
+          "ref": 79
+        },
+        {
+          "text": "You tune it with a file. A blob of solder sits on the tip of each reed. File some off, and the note goes up.",
+          "ref": 77
+        },
+        {
+          "text": "When the factory in Mississippi closed in 1988, the new owner demanded that all its records be destroyed, and with them the designs of these pianos.",
+          "ref": 77
+        }
+      ],
+      "hear": [
+        {
+          "work": "What'd I Say",
+          "by": "Ray Charles",
+          "year": 1959,
+          "what": "The rolling riff at the start is a Wurlitzer alone. Later the whole band answers it.",
+          "ref": 78
+        },
+        {
+          "work": "Mercy, Mercy, Mercy",
+          "by": "Cannonball Adderley Quintet",
+          "year": 1966,
+          "what": "Joe Zawinul wrote it and plays the slow, churchy tune on a Wurlitzer.",
+          "ref": 122
+        },
+        {
+          "work": "The Logical Song",
+          "by": "Supertramp",
+          "year": 1979,
+          "what": "Roger Hodgson drives the song with hard, even chords. The saxophone player of the band called him \"Hammer hands\".",
+          "ref": 80
+        }
+      ],
+      "links": {
+        "earlier": [
+          "upright-piano"
+        ],
+        "relatives": [
+          "rhodes-piano",
+          "clavinet",
+          "celesta",
+          "harmonica"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "rock",
+        "studio",
+        "band"
+      ],
+      "look": "The famous model is the 200A, a compact black keyboard on four plain chrome legs that lean out a little. It is 47 cm deep. The lower part is a thin, flat black tray with 64 keys, white and black, along the whole front, and a thin silver line on its edge. On top sits a curved black plastic lid with a fine grain, high and round at the back like the hood of an old car. Its front slopes down to the keys. In this slope there are two speaker grilles, one at the left and one at the right, each a field of small round holes. Between them is a long silver plate with two round knobs, a small orange lamp, and the name in thin black writing. A music stand of bent wire is plugged into the lid. A single pedal hangs on a cable below. Other colors were red, beige and dark green. Inside are 64 thin steel reeds in a row, 75 mm long at the left and 25 mm at the right.",
+      "refs": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        119,
+        122
+      ]
+    },
+    {
+      "id": "clavinet",
+      "name": "Clavinet",
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1964,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "An electric clavichord with 60 strings under the keys. It was made to play Bach at home. Then funk players found it, and it became the sharp, chopping sound of \"Superstition\".",
+      "how": "Each key has a small rubber tip below it. Press the key and the tip pushes a steel string down on a metal block. That one move does two jobs: it starts the string and it sets its length, just as when a guitar player hammers a finger on a fret. Two magnetic pickups, one above and one below the strings, turn the motion into current. Yarn is woven through the far end of the strings. As soon as you let go, the yarn stops the sound, so the notes are short and dry.",
+      "range": {
+        "low": "F1",
+        "high": "E6",
+        "note": "60 keys.",
+        "ref": 83
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the model D6, at most (inside of a travel case for it)",
+          "value": 119.6,
+          "unit": "cm",
+          "ref": 120
+        },
+        {
+          "name": "Weight when packed for shipping, more than",
+          "value": 31.8,
+          "unit": "kg",
+          "ref": 84
+        }
+      ],
+      "materials": [
+        "steel strings",
+        "rubber tips",
+        "yarn",
+        "wood",
+        "black vinyl",
+        "steel legs"
+      ],
+      "quirks": [
+        {
+          "text": "A rare version of the model from 1968, the Echolette Beat Spinett, had black and white keys the other way round, like an old harpsichord. It also had a built-in ashtray.",
+          "ref": 85
+        },
+        {
+          "text": "Without yarn every note would ring on forever. A repair guide tells owners to buy polyester yarn for rugs, and says that the color does not matter.",
+          "ref": 86
+        },
+        {
+          "text": "Its inventor, Ernst Zacharias, grew up with Bach on the harpsichord. The first advertisements showed the Clavinet in a Baroque setting.",
+          "ref": 85
+        },
+        {
+          "text": "Stevie Wonder put it in a love song. In \"Sweet Little Girl\" of 1972 he tells a girl that he loves her more than he loves his Clavinet.",
+          "ref": 85
+        }
+      ],
+      "hear": [
+        {
+          "work": "Superstition",
+          "by": "Stevie Wonder",
+          "year": 1972,
+          "what": "The famous riff is a Clavinet, recorded several times on top of itself. Wonder made it up on the spot over a drum beat.",
+          "ref": 87
+        },
+        {
+          "work": "Outa-Space",
+          "by": "Billy Preston",
+          "year": 1972,
+          "what": "A whole piece without a singer, led by a Clavinet that quacks like a funk guitar.",
+          "ref": 85
+        },
+        {
+          "work": "Could You Be Loved",
+          "by": "Bob Marley and the Wailers",
+          "year": 1980,
+          "what": "Earl Lindo plays the bubbling riff that drives the song.",
+          "ref": 85
+        }
+      ],
+      "links": {
+        "earlier": [
+          "clavichord"
+        ],
+        "relatives": [
+          "harpsichord",
+          "rhodes-piano",
+          "wurlitzer-piano",
+          "wah-pedal",
+          "electric-guitar"
+        ]
+      },
+      "scene": [
+        "rock",
+        "studio",
+        "jazz",
+        "band"
+      ],
+      "look": "The famous model is the D6 from 1971: a long, low, straight box like a flat suitcase, covered with black textured vinyl, on four thin black steel legs that get narrower toward the floor. The flat top behind the keys is a strip of brown teak wood, and a part of it folds up. The keyboard has 60 keys, five octaves, with normal white and black keys. It does not fill the whole box: at each end is a wooden block. The left block carries one round volume knob and six small white rocker switches in a row. The right block has a small slider that mutes the strings. Under the keys, the narrow black front panel has the name in small, light letters. Unscrew this panel and you see 60 tuning pins in a row. Inside, 60 steel strings run at a slant below the keys, with a long black pickup bar across them and a band of yarn at one end. For the stage, a lid closes the whole box, and the legs go inside.",
+      "refs": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        120
+      ]
+    },
+    {
+      "id": "mellotron",
+      "name": "Mellotron",
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1963,
+      "about": false,
+      "to": 1986,
+      "back": 1999,
+      "what": "A keyboard full of tapes. Each key plays a recording of a real violin, flute or choir. It is the grandfather of the digital sampler, and the ghostly orchestra of 1970s rock.",
+      "how": "Under every key lies its own strip of magnetic tape. Press the key and the tape is pushed on a turning metal rod, which pulls it past a playback head. You hear a real player who held that one note in a studio. After a few seconds the strip ends and the sound stops. Let go and a spring pulls the tape back to the start. The motor is never quite steady, so the pitch trembles a little and no note is the same twice.",
+      "range": {
+        "low": "G3",
+        "high": "F6",
+        "note": "For the violin tapes on a keyboard of 35 notes, from G to F. Other tapes can sound lower: the cello set has a double bass for its lowest notes.",
+        "ref": 88
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height (FX console with two keyboards, about 1970)",
+          "value": 1060,
+          "unit": "mm",
+          "ref": 89
+        },
+        {
+          "name": "Width",
+          "value": 1270,
+          "unit": "mm",
+          "ref": 89
+        },
+        {
+          "name": "Depth",
+          "value": 660,
+          "unit": "mm",
+          "ref": 89
+        },
+        {
+          "name": "Weight",
+          "value": 125,
+          "unit": "kg",
+          "ref": 89
+        },
+        {
+          "name": "Weight (M400, the stage model), more than",
+          "value": 55,
+          "unit": "kg",
+          "ref": 88
+        }
+      ],
+      "materials": [
+        "wood",
+        "magnetic tape",
+        "steel",
+        "rubber rollers",
+        "electric motor"
+      ],
+      "quirks": [
+        {
+          "text": "The string sound has a passenger. In one of its notes you can hear somebody scrape a chair in the recording studio.",
+          "ref": 88
+        },
+        {
+          "text": "The BBC had one for radio and television with over 1,200 noises on its tapes: steam trains, football crowds and several kinds of frog.",
+          "ref": 89
+        },
+        {
+          "text": "It began as a toy for rich homes. At 1,000 pounds it cost a third of a house or more. Princess Margaret of Britain owned one and loved it. Her husband hated it.",
+          "ref": 88
+        },
+        {
+          "text": "Robert Fripp of King Crimson said it in four words: \"Tuning a Mellotron doesn't.\" With too many keys down, the motor slows and everything goes flat.",
+          "ref": 88
+        }
+      ],
+      "hear": [
+        {
+          "work": "Strawberry Fields Forever",
+          "by": "The Beatles",
+          "year": 1967,
+          "what": "The wobbly flutes at the very start are Mellotron tapes.",
+          "ref": 88
+        },
+        {
+          "work": "Nights in White Satin",
+          "by": "The Moody Blues",
+          "year": 1967,
+          "what": "Mike Pinder fades each string chord in with a pedal, to hide the hard start of the tapes.",
+          "ref": 90
+        },
+        {
+          "work": "Kashmir",
+          "by": "Led Zeppelin",
+          "year": 1975,
+          "what": "John Paul Jones plays strings and brass on a Mark II, mixed with a real orchestra.",
+          "ref": 91
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "fairlight-cmi",
+          "hammond-organ",
+          "synclavier"
+        ]
+      },
+      "scene": [
+        "rock",
+        "studio",
+        "electronic"
+      ],
+      "look": "The famous stage model, the M400, is a plain white wooden cupboard, about as high as a kitchen counter, with a keyboard in its front. The short keyboard has just 35 keys, from G to F, and sits under a flat top. At its left is a small panel with three round knobs. The sides are smooth and closed, and the front below the keys is one flat white board. Lift the lid and you see 35 long tape strips side by side, which run down into the box, and one long shiny rod across the whole width. The older home model is far bigger: a brown wooden console like an organ, 127 cm wide, 106 cm high and 66 cm deep, with two 35-key keyboards next to each other, not one above the other, a row of buttons over them, and loudspeakers behind cloth near the floor.",
+      "refs": [
+        88,
+        89,
+        90,
+        91
+      ]
+    },
+    {
+      "id": "talk-box",
+      "name": "Talk box",
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1964,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A sound tool and not an instrument of its own: a loudspeaker in a box that sends the sound of a guitar through a plastic tube into the mouth of the player. The lips shape the sound, and the guitar talks.",
+      "how": "When you speak, your vocal cords make a buzz and your mouth turns it into vowels. The talk box puts the buzz of a guitar in the place of the vocal cords. A small, strong speaker is closed so tightly that its sound can only leave through the tube. The tube ends between the teeth. The player moves tongue and lips without using the voice, as if to whisper a word. The mouth makes some overtones louder and others softer, and a normal singing microphone picks up the result.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of the tube (Heil Talk Box)",
+          "value": 1981,
+          "unit": "mm",
+          "ref": 92
+        },
+        {
+          "name": "Length of the tube (MXR Talk Box)",
+          "value": 2438,
+          "unit": "mm",
+          "ref": 93
+        }
+      ],
+      "materials": [
+        "metal case",
+        "plastic tube",
+        "loudspeaker driver"
+      ],
+      "quirks": [
+        {
+          "text": "In 1939 Alvino Rey made his steel guitar sing in another way. His wife stood hidden behind a curtain with a microphone on her throat and shaped the words with her mouth.",
+          "ref": 94
+        },
+        {
+          "text": "Peter Frampton got his from the builder Bob Heil as a Christmas present in 1974. He locked himself in a room for two weeks until he could make it speak.",
+          "ref": 94
+        },
+        {
+          "text": "The steel player Pete Drake built his from a loudspeaker, a funnel and a clear tube. It was so quiet that it worked only in a recording studio.",
+          "ref": 94
+        },
+        {
+          "text": "The voice of the round robot BB-8 in the Star Wars film of 2015 was made with a talk box that was connected to an iPad.",
+          "ref": 94
+        }
+      ],
+      "hear": [
+        {
+          "work": "Do You Feel Like We Do (live)",
+          "by": "Peter Frampton",
+          "year": 1976,
+          "what": "In the long quiet middle part, the guitar asks the crowd: \"Do you feel like I do?\"",
+          "ref": 95
+        },
+        {
+          "work": "Forever",
+          "by": "Pete Drake",
+          "year": 1964,
+          "what": "A pedal steel guitar sings the words softly. The sound went through a tube into his mouth.",
+          "ref": 94
+        },
+        {
+          "work": "Haitian Divorce",
+          "by": "Steely Dan",
+          "year": 1976,
+          "what": "Walter Becker added the talking sound later, on top of a guitar solo that Dean Parks had already played.",
+          "ref": 94
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "vocoder",
+          "wah-pedal",
+          "pedal-steel",
+          "electric-guitar",
+          "auto-tune"
+        ]
+      },
+      "scene": [
+        "rock",
+        "studio"
+      ],
+      "look": "A small, heavy, almost square metal box that stands on the floor. It is painted black with a rough surface like leather. Seen from the side, the back half of the top is flat and the front third slopes down to the player. On the slope sits one round silver foot switch. In the middle of the flat part a thick black plastic nozzle stands up, round, with a step in it. Big purple letters behind it say \"The Talk Box\", and small purple arrows point to the cable sockets, one on the left side and one on the right side. A clear, soft plastic tube, about 2 m long, is pushed over the nozzle. It runs up a microphone stand and is taped next to the microphone, so that its open end sticks out a few centimeters toward the mouth.",
+      "refs": [
+        92,
+        93,
+        94,
+        95
+      ]
+    },
+    {
+      "id": "tape-echo",
+      "name": "Tape echo",
+      "also": {
+        "other": [
+          "echo box",
+          "Copicat",
+          "Echoplex",
+          "Space Echo"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1953,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A sound tool and not an instrument of its own: a box with a loop of tape inside that says everything again. Rockabilly guitars and dub reggae would be flat without it.",
+      "how": "One magnetic head writes the sound on a moving loop of tape. A moment later the same bit of tape runs past one, two or three heads that read it, and each gives an echo. A slower tape, or a head farther away, makes a longer wait. A knob sends some of the echo back to the first head, so the echo gets an echo of its own. The tape wears out, and then the player puts in a new loop.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Width (Space Echo)",
+          "value": 420,
+          "unit": "mm",
+          "ref": 100
+        },
+        {
+          "name": "Depth",
+          "value": 290,
+          "unit": "mm",
+          "ref": 100
+        },
+        {
+          "name": "Height, closed",
+          "value": 180,
+          "unit": "mm",
+          "ref": 100
+        }
+      ],
+      "materials": [
+        "magnetic tape",
+        "steel",
+        "black leather or vinyl cloth",
+        "electronic circuits"
+      ],
+      "quirks": [
+        {
+          "text": "Ray Butts had a music store in Cairo, Illinois, and built an amplifier with a tape loop in it. He took it to Nashville and found the guitar star Chet Atkins in the phone book. The next night Atkins played it at the Grand Ole Opry.",
+          "ref": 103
+        },
+        {
+          "text": "Charlie Watkins of London built 100 of his Copicat boxes and put them on sale on a Saturday. All 100 were gone the same day. The very first went to the singer Johnny Kidd.",
+          "ref": 102
+        },
+        {
+          "text": "Turn up the knob for the repeats too far, and every echo comes back as strong as the last one. Then the box goes on alone and never stops, even when nobody touches the guitar.",
+          "ref": 107
+        },
+        {
+          "text": "A museum in London keeps the echo box of David Bowie, and its cleaning kit too. The museum list has every piece, down to a cleaning stick of 9.5 cm and a tiny bottle.",
+          "ref": 100
+        }
+      ],
+      "hear": [
+        {
+          "work": "Mystery Train",
+          "by": "Elvis Presley",
+          "year": 1955,
+          "what": "The guitar of Scotty Moore clicks and gallops because an amplifier with a tape loop repeats each note.",
+          "ref": 103
+        },
+        {
+          "work": "Shakin' All Over",
+          "by": "Johnny Kidd & the Pirates",
+          "year": 1960,
+          "what": "The shivering guitar goes through a Copicat. It was number one in Britain.",
+          "ref": 102
+        },
+        {
+          "work": "Revolution Dub",
+          "by": "Lee Perry and the Upsetters",
+          "year": 1975,
+          "what": "Dub from Jamaica: Perry took his own songs apart and let the pieces fly away in echoes. They come from an Echoplex, another box with a tape loop.",
+          "ref": 117
+        }
+      ],
+      "links": {
+        "earlier": [
+          "tape-recorder",
+          "guitar-amplifier"
+        ],
+        "relatives": [
+          "electric-guitar",
+          "loop-pedal",
+          "wah-pedal",
+          "fuzz-pedal",
+          "mellotron"
+        ]
+      },
+      "scene": [
+        "rock",
+        "studio",
+        "electronic"
+      ],
+      "look": "A black box like a small suitcase, 42 cm wide, 29 cm deep and 18 cm high. The front is a metal panel. One big knob sits there with a ring of marks around it, beside a round meter with a needle, a row of small black knobs and a few sockets. The lid on top is open. Under it lies the loop of thin brown tape, loose, in many soft waves like noodles. The tape runs through a line of small metal heads. A guitar cable goes in at the front.",
+      "refs": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        117
+      ]
+    },
+    {
+      "id": "combo-organ",
+      "name": "Combo organ",
+      "also": {
+        "other": [
+          "transistor organ",
+          "Vox Continental",
+          "Farfisa Compact"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": null,
+      "from": 1962,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A small, light organ with transistors, made for bands with a van. Its thin, bright, cheeky tone cuts through any guitar, and it is the organ sound of 1960s garage rock.",
+      "how": "Twelve small circuits each make one high note of the scale. Other circuits halve that note again and again, and so make the same note for all the lower octaves. A key switches on several octaves at one time. On the Vox Continental, sliders called drawbars set how loud each octave is. Two more sliders choose between a round flute tone and a sharp reed tone. The sound goes to an amplifier, like a guitar.",
+      "range": {
+        "low": "C2",
+        "high": "C6",
+        "note": "Worked out for the four octaves of a Vox Continental, 49 keys from C to C, with the drawbar marked 8. The drawbar marked 16 adds one octave below, and the one marked IV adds four tones, up to three octaves above.",
+        "ref": 118
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Width (Vox Continental, without legs)",
+          "value": 914,
+          "unit": "mm",
+          "ref": 109
+        },
+        {
+          "name": "Depth",
+          "value": 553,
+          "unit": "mm",
+          "ref": 109
+        },
+        {
+          "name": "Height of the case",
+          "value": 152,
+          "unit": "mm",
+          "ref": 109
+        },
+        {
+          "name": "Weight, about",
+          "value": 18,
+          "unit": "kg",
+          "ref": 109
+        }
+      ],
+      "materials": [
+        "wood",
+        "vinyl cloth",
+        "plastic keys",
+        "chrome steel legs",
+        "transistors"
+      ],
+      "quirks": [
+        {
+          "text": "On the Vox Continental the colors of the keys are swapped, as on many harpsichords: the long keys are black and the short ones are white. It does nothing for the sound. It is there to look different.",
+          "ref": 118
+        },
+        {
+          "text": "In 1967 a car builder made the Voxmobile. Two giant bass guitars were its sides, a double Vox organ sat on the back, and a Ford Cobra engine pushed it down the road.",
+          "ref": 108
+        },
+        {
+          "text": "Farfisa, the other famous maker, began as a group of accordion factories that could make 180 accordions in one day. Today the name is mostly on door intercoms.",
+          "ref": 112
+        },
+        {
+          "text": "In 1970 Steve Reich wrote a piece for four small Farfisa organs that stays on one chord for about 16 minutes. At Carnegie Hall in 1973 a woman banged her head on the edge of the stage and cried: Stop, stop, I confess.",
+          "ref": 114
+        }
+      ],
+      "hear": [
+        {
+          "work": "The House of the Rising Sun",
+          "by": "The Animals",
+          "year": 1964,
+          "what": "The pulsing organ of Alan Price is a Vox Continental. The whole song was recorded in one take.",
+          "ref": 115
+        },
+        {
+          "work": "Light My Fire",
+          "by": "The Doors",
+          "year": 1967,
+          "what": "Ray Manzarek plays the opening on a Vox Continental. In concerts his left hand played the bass on another keyboard at the same time.",
+          "ref": 116
+        }
+      ],
+      "links": {
+        "earlier": [
+          "hammond-organ",
+          "clavioline"
+        ],
+        "relatives": [
+          "harpsichord",
+          "rhodes-piano",
+          "accordion",
+          "guitar-amplifier"
+        ]
+      },
+      "scene": [
+        "rock",
+        "band",
+        "studio"
+      ],
+      "look": "A flat, thin case with a bright orange top, 91 cm wide, 55 cm deep and only 15 cm high. It stands on two shiny chrome legs that are bent like the letter Z. There is one row of 49 keys, and the colors are the wrong way around: the long keys are black and the short keys are white. A narrow panel runs behind the keys. Four short sliders stick out of it at the left and two at the right. A foot pedal for the loudness stands on the floor.",
+      "refs": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        118
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "The Telharmonium or Dynamophone, Thaddeus Cahill, USA 1897",
+      "publisher": "120 Years of Electronic Music",
+      "url": "https://120years.net/the-telharmonium-thaddeus-cahill-usa-1897/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Thaddeus Cahill's \"Music Plant\"",
+      "publisher": "Cabinet Magazine",
+      "url": "https://www.cabinetmagazine.org/issues/9/dewan.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Telharmonium Was the Spotify of 1906",
+      "publisher": "Atlas Obscura",
+      "url": "https://www.atlasobscura.com/articles/the-telharmonium-was-the-spotify-of-1906",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Telharmonium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Telharmonium",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "RCA Theremin Service Notes (1929)",
+      "publisher": "RCATheremin.com, from the RCA Service Department original",
+      "url": "https://www.rcatheremin.com/servicenotes.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Great Seal Bug",
+      "publisher": "Crypto Museum",
+      "url": "https://www.cryptomuseum.com/covert/bugs/thing/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Theremin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Theremin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "RCA cabinet dimensions",
+      "publisher": "Theremin Vox",
+      "url": "https://thereminvox.com/stories/tech/rca-cabinet-dimensions/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ondes Martenot",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ondes_Martenot",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ondes Martenot, E.982.9.1, record",
+      "publisher": "Musee de la musique, Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/collectionsdumusee/doc/MUSEE/0162041/ondes-martenot?_lg=fr-FR",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ondes Martenot, Jean-Louis Martenot, 1992, record",
+      "publisher": "Musee de la musique, Philharmonie de Paris",
+      "url": "https://edutheque.philharmoniedeparis.fr/edutheque/doc/MUSEE/0156698/ondes-martenot",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ondes Martenot: the instrument, videos, pictures, works, facts",
+      "publisher": "Thomas Bloch",
+      "url": "https://www.thomasbloch.net/en_ondes-martenot.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Ondes-Martenot, Maurice Martenot, France, 1928",
+      "publisher": "120 Years of Electronic Music",
+      "url": "https://120years.net/the-ondes-martenotmaurice-martenotfrance1928/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ondes Martenot, Maurice Martenot, article on the instrument E.982.9.1",
+      "publisher": "Musee de la musique, Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/0162041-ondes-martenot.aspx?_lg=fr-FR",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trautonium Ela T 42 \"Volkstrautonium\", Telefunken",
+      "publisher": "Radiomuseum.org",
+      "url": "https://www.radiomuseum.org/r/telefunken_trautonium_ela_t_42_t42vo.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ein Leben fuer die elektronische Musik",
+      "publisher": "Deutsches Museum",
+      "url": "https://www.deutsches-museum.de/museum/aktuell/ein-leben-fuer-die-elektronische-musik",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oskar Sala's Mixtur-Trautonium at the Musikinstrumenten-Museum",
+      "publisher": "Nervous Squirrel",
+      "url": "https://www.nervoussquirrel.com/trautonium.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Trautonium, Dr Friedrich Trautwein, Germany, 1930",
+      "publisher": "120 Years of Electronic Music",
+      "url": "https://120years.net/wordpress/the-trautoniumdr-freidrich-trautweingermany1930/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Trautonium",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trautonium",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hammond organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hammond_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hammond organ models list",
+      "publisher": "TheatreOrgans.com, Hammond FAQ",
+      "url": "http://www.theatreorgans.com/hammond/faq/all_hammonds.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Hammond Story",
+      "publisher": "TheatreOrgans.com",
+      "url": "http://www.theatreorgans.com/grounds/docs/hamco.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "L-100 Hammond Organ played by Keith Emerson, O1770648",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1770648/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hammond Leslie 122H speaker, specifications",
+      "publisher": "MusicPlanet",
+      "url": "https://www.musicplanet.co.nz/hammond-leslie-122h-speaker",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Leslie speaker",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leslie_speaker",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Don Leslie obituary (Los Angeles Times)",
+      "publisher": "ProcolHarum.com",
+      "url": "https://www.procolharum.com/99/leslie_obit.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Otherworldly Sounds of the Clavioline, From Musical Saw to Wailing Cat",
+      "publisher": "Collectors Weekly",
+      "url": "https://www.collectorsweekly.com/articles/the-otherworldly-sounds-of-the-clavioline/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The story of the Clavioline",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/reviews/story-clavioline",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clavioline",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clavioline",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Structure of the Electric Guitar, with ranges of guitar and bass",
+      "publisher": "Yamaha Corporation, Musical Instrument Guide",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/electric_guitar/mechanism",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fender Stratocaster owned by David Bowie, O1781840",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1781840/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fender Stratocaster solid body electric guitar (1954)",
+      "publisher": "Retrofret Vintage Guitars",
+      "url": "https://retrofret.com/products/fender-stratocaster-solid-body-electric-guitar-1954-13890",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Earliest Days of the Electric Guitar",
+      "publisher": "Rickenbacker International Corporation",
+      "url": "https://www.rickenbacker.com/history_early.asp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Electric guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electric_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: The Beatles, While My Guitar Gently Weeps",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-beatles-while-my-guitar-gently-weeps",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: Pink Floyd, Shine On You Crazy Diamond",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-pink-floyd-shine-you-crazy-diamond",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "On eBay: the world's first electric bass guitar, forgotten and made in Seattle",
+      "publisher": "The Seattle Times",
+      "url": "https://www.seattletimes.com/seattle-news/on-ebay-the-worlds-first-electric-bass-guitar-forgotten-and-made-in-seattle/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bass guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bass_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: Marvin Gaye, What's Going On",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-marvin-gaye-whats-going",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rickenbacker Electro A-22 Frypan lap steel (1934)",
+      "publisher": "Retrofret Vintage Guitars",
+      "url": "https://retrofret.com/products/rickenbacker-electro-a-22-frypan-lap-steel-electric-guitar-1934-2884",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lap steel guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lap_steel_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Legend pedal steel guitar",
+      "publisher": "MSA Pedal Steel Guitars",
+      "url": "https://www.msapedalsteels.com/legend",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "G2 pedal steel guitar, features and weights",
+      "publisher": "Mullen Guitar Company",
+      "url": "https://mullenguitars.com/g2/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pedal steel",
+      "publisher": "California Bluegrass Association",
+      "url": "https://californiabluegrass.org/pedal-steel/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pedal to the Metal: A Short History of the Pedal Steel Guitar",
+      "publisher": "Premier Guitar",
+      "url": "https://premierguitar.com/articles/22152-pedal-to-the-metal-a-short-history-of-the-pedal-steel-guitar?page=2",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pedal steel guitar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pedal_steel_guitar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marshall JVM410H-H 100W guitar amplifier head",
+      "publisher": "Science Museum Group",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8610612/marshall-jvm410h-h-100w-guitar-amplifier-head",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marshall 1960A-H 300W 4x12 angled cabinet",
+      "publisher": "Science Museum Group",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8610616/marshall-1960a-h-300w-4x12-switchable-stereo-angled-cabinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marshall 1960B-H 300W 4x12 base cabinet",
+      "publisher": "Science Museum Group",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8610619/marshall-1960b-h-300w-4x12-switchable-stereo-base-cabinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: The Kinks, You Really Got Me",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-kinks-you-really-got-me",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: Tommy James and the Shondells, Crimson and Clover",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-tommy-james-shondells-crimson-clover",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitar amplifier",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Guitar_amplifier",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Distortion (music)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Distortion_(music)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: Lynyrd Skynyrd, Sweet Home Alabama",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-lynyrd-skynyrd-sweet-home-alabama",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marshall JCM800 amplifier owned by David Bowie, O1781895",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1781895/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Manlay \"Ronno Bender\" distortion pedal owned by David Bowie, O1782802",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1782802/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Guitar effect pedal, wah-fuzz type, by Colorsound (1999)",
+      "publisher": "Science Museum Group",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8635782/guitar-effect-pedal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glenn Snoddy, oral history",
+      "publisher": "NAMM",
+      "url": "https://www.namm.org/library/oral-history/glenn-snoddy",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Fuzz Face",
+      "publisher": "Fuzzboxes.org",
+      "url": "https://fuzzboxes.org/fuzzface",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Tone Bender MKI",
+      "publisher": "Fuzzboxes.org",
+      "url": "https://fuzzboxes.org/tonebendermki",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Maestro FZ-1 Fuzz-Tone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Maestro_FZ-1_Fuzz-Tone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: The Staple Singers, I'll Take You There",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-staple-singers-ill-take-you-there",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Timeline of fuzz boxes",
+      "publisher": "Fuzzboxes.org",
+      "url": "https://fuzzboxes.org/timeline",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cry Baby GCB-95 wah pedal owned by David Bowie, O1781905",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1781905/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wah-wah pedal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wah-wah_pedal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: The Smiths, The Queen Is Dead",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-the-smiths-the-queen-is-dead",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: The Stone Roses, Fools Gold",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-stone-roses-fools-gold",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cry Baby Standard Wah",
+      "publisher": "Dunlop Manufacturing",
+      "url": "https://www.jimdunlop.com/cry-baby-standard-wah/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Foot-controlled continuously variable preference circuit for musical instruments, US patent 3,530,224",
+      "publisher": "United States Patent Office, copy at Google Patents",
+      "url": "https://patents.google.com/patent/US3530224A/en",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rhodes service manual, chapter 6 (key numbers)",
+      "publisher": "CBS Musical Instruments, copy at FenderRhodes.com",
+      "url": "http://www.fenderrhodes.com/org/manual/ch6.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Frequently asked questions, weight and dimensions",
+      "publisher": "Rhodes Music Group",
+      "url": "https://rhodesmusic.com/faq/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rhodes piano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rhodes_piano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harold Rhodes, the story of the Rhodes piano",
+      "publisher": "FenderRhodes.com",
+      "url": "http://www.fenderrhodes.com/history/narrative.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rhodes anecdotes",
+      "publisher": "FenderRhodes.com",
+      "url": "http://www.fenderrhodes.com/history/anecdotes.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: 10cc, I'm Not In Love",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-10cc-not-love",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "110 (1954-5) Wurlitzer Electronic Piano",
+      "publisher": "DocWurly",
+      "url": "https://docwurly.com/02-110-1955/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wurlitzer Electric Piano models: a list",
+      "publisher": "DocWurly",
+      "url": "https://docwurly.com/wurlitzer-ep-history/wurlitzer-electric-piano-models-a-list/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wurlitzer electronic piano",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wurlitzer_electronic_piano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "120 Wurlitzer Electronic Piano",
+      "publisher": "DocWurly",
+      "url": "https://docwurly.com/06-120-1956/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "100 (Prototype, 1954) Wurlitzer Electronic Piano",
+      "publisher": "DocWurly",
+      "url": "https://docwurly.com/01-100-1954/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: Supertramp, The Logical Song",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-supertramp-logical-song",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A Practical Guide to Choosing a Wurlitzer",
+      "publisher": "Tropical Fish Vintage",
+      "url": "https://tropicalfishvintage.com/a-practical-guide-to-choosing-a-wurlitzer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Early vs late 200 and 200A series Wurlitzer Electric Pianos",
+      "publisher": "DocWurly",
+      "url": "https://docwurly.com/early-vs-late-200-and-200a-series-wurlitzer-electric-pianos/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hohner Clavinet D6, servicing instructions",
+      "publisher": "Matth. Hohner AG, copy at Clavinet.com",
+      "url": "https://www.clavinet.com/clavinet_d6.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clavinet frequently asked questions",
+      "publisher": "Clavinet.com",
+      "url": "https://www.clavinet.com/clavfaq.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clavinet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clavinet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Restoration guide: re-yarning the Clavinet",
+      "publisher": "Clavinet.com",
+      "url": "https://www.clavinet.com/yarn.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Superstition (song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Superstition_(song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mellotron",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mellotron",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mellotron FX Sound Effects Console",
+      "publisher": "Science Museum Group",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8970174/mellotron-fx-sound-effects-console",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: The Moody Blues, Nights In White Satin",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-moody-blues-nights-white-satin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Classic Tracks: Led Zeppelin, Kashmir",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/techniques/classic-tracks-led-zeppelin-kashmir",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Heil Talk Box",
+      "publisher": "Dunlop Manufacturing",
+      "url": "https://www.jimdunlop.com/heil-talk-box/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "MXR Talk Box",
+      "publisher": "Dunlop Manufacturing",
+      "url": "https://www.jimdunlop.com/mxr-talk-box/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Talk box",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Talk_box",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Do You Feel Like We Do",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Do_You_Feel_Like_We_Do",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mark Twain and Twin Cheer New Year's Party, The New York Times, January 1, 1907",
+      "publisher": "TwainQuotes.com, transcript",
+      "url": "http://www.twainquotes.com/19070101.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Largest theremin ensemble",
+      "publisher": "Guinness World Records",
+      "url": "https://www.guinnessworldrecords.com/world-records/81753-largest-theremin-ensemble",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rocket 88",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rocket_88",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fête des belles eaux (in French)",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/F%C3%AAte_des_belles_eaux",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Space Echo RE-201 owned by David Bowie",
+      "publisher": "Victoria and Albert Museum",
+      "url": "https://collections.vam.ac.uk/item/O1781931",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Watkins Electric Music Copicat tape delay",
+      "publisher": "Science Museum Group",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8649072/watkins-electric-music-copicat-tape-delay",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Here's how the Watkins Copicat tape delay helped define the sound of an era",
+      "publisher": "Guitar Player",
+      "url": "https://www.guitarplayer.com/gear/heres-how-the-watkins-copicat-tape-delay-helped-define-the-sound-of-an-era",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ray Butts EchoSonic",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ray_Butts_EchoSonic",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Watkins Copicat",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Watkins_Copicat",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Delay (audio effect)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Delay_(audio_effect)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland Space Echo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Roland_Space_Echo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Producer's guide: Roland Space Echo",
+      "publisher": "MusicRadar",
+      "url": "https://www.musicradar.com/news/producers-guide-roland-space-echo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vox Continental",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vox_Continental",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ray Manzarek's Vox Continental, collection of the Rock & Roll Hall of Fame",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ray_Manzarek_(The_Doors)'s_ca.1962-65_Vox_Continental_-_(Collection_of_the_Rock_&_Roll_Hall_of_Fame)_-_Play_It_Loud._MET_(2019-05-13_19.03.24_by_Eden,_Janine_and_Jim).jpg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vox User Guide",
+      "publisher": "Hollow Sun",
+      "url": "https://hollowsun.com/HS2/products/vox/Vox%20User%20Guide.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Combo organ tone generation",
+      "publisher": "Sand, software and sound",
+      "url": "http://sandsoftwaresound.net/combo-organ-tone-generation/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Farfisa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Farfisa",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Combo organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Combo_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Four Organs",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Four_Organs",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The House of the Rising Sun",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_House_of_the_Rising_Sun",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Light My Fire",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Light_My_Fire",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Revolution Dub",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Revolution_Dub",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vox: single manual organs",
+      "publisher": "Combo Organ Heaven",
+      "url": "https://www.combo-organ.com/Vox/Single/index.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "200A Electronic Piano",
+      "publisher": "Tropical Fish Archive",
+      "url": "https://www.tropicalfisharchive.com/200a-electronic-piano",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hohner Clavinet D6 Keyboard Flightcase",
+      "publisher": "Swan Flight, maker of cases",
+      "url": "https://www.swanflight.com/hohner-clavinet-d6-keyboard-flightcase.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "C6 tuning",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/C6_tuning",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mercy, Mercy, Mercy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mercy,_Mercy,_Mercy",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Good Vibrations",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Good_Vibrations",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to Disappear Completely",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/How_to_Disappear_Completely",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Valve amplifier",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Valve_amplifier",
+      "read": "2026-12-30"
+    }
+  ]
+}

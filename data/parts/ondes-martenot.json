@@ -1,0 +1,200 @@
+{
+  "id": "ondes-martenot",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Case": {
+      "why": "It holds the keys, the ribbon and all the electric parts in one box. Only the loudspeakers stand apart. This model of 1937 won a grand prize at the world exhibition in Paris.",
+      "ref": 3,
+      "fact": {
+        "text": "Of the 18 new works for the light shows at that exhibition, 11 used at least one ondes Martenot.",
+        "ref": 1
+      }
+    },
+    "Side boards": {
+      "why": "They bring the keys to the height of a table, so the player can sit. Players of the first models stood a little way off and pulled a string.",
+      "ref": 2,
+      "fact": {
+        "text": "The first public concert was in 1928 at the Paris Opera. The instrument had no real keys yet, only the ribbon.",
+        "ref": 2
+      }
+    },
+    "Lid": {
+      "why": "Closed, it protects the keys. Open, it lies over the tubes behind them, and its three bent bands carry the music.",
+      "ref": 3,
+      "fact": {
+        "text": "The museum in Paris has about 20 of these instruments. Only a few hundred were built by hand, and about 70 are left.",
+        "ref": 6
+      }
+    },
+    "Keyboard": {
+      "why": "It gives safe notes for fast music. Only one note sounds at a time: if the player holds two keys, the lower one wins.",
+      "ref": 7,
+      "fact": {
+        "text": "The composer Maurice Ravel gave the idea for the shaking keys. The inventor was a cellist and wanted the tremble of a cello string.",
+        "ref": 7
+      }
+    },
+    "Key frame": {
+      "why": "Springs carry it, so a small push to the side raises or lowers the note. Without them the keys would be as stiff in pitch as a piano.",
+      "ref": 7,
+      "fact": {
+        "text": "The keys can move about one centimeter to each side. Their weight and the springs are matched, so that they like to swing three to six times in a second, as a good vibrato does.",
+        "ref": 7
+      }
+    },
+    "Key coils": {
+      "why": "A coil and a capacitor set how fast a circuit swings. Each key adds the coils up to its own place, and that gives its pitch.",
+      "ref": 6,
+      "fact": {
+        "text": "There are as many small coils in the row as there are keys. The first keyboards made no sound: they were dummies that only showed where the notes are.",
+        "ref": 6
+      }
+    },
+    "Marker strip": {
+      "why": "The finger in the ring slides here. With no marks, the player would have to find each note by ear alone. The hollows and the studs can be seen and also felt.",
+      "ref": 2,
+      "fact": {
+        "text": "One octave takes 150 millimeters on the strip, the same as on the keys. So a finger that points at a key also has its note.",
+        "ref": 7
+      }
+    },
+    "Ring": {
+      "why": "It ties the finger to the ribbon. The pitch follows each small movement, so the player can slide and tremble as on a string or with a voice.",
+      "ref": 2,
+      "fact": {
+        "text": "The first models had no other way to choose a note. The player pulled the string with the ring and stood before the box.",
+        "ref": 0
+      }
+    },
+    "Ribbon": {
+      "why": "It brings the movement of the ring to the capacitor behind the keys. It is a closed loop, and an aluminum wheel leads its charge to the circuit.",
+      "ref": 7,
+      "fact": {
+        "text": "Copper threads are braided into the cloth, few near the ring and more and more toward the far end. This cloth is no longer made, so a torn ribbon is a great loss.",
+        "ref": 7
+      }
+    },
+    "Ribbon capacitor": {
+      "why": "The copper in the ribbon and the metal teeth beside it store a little charge. When the ring moves to the right, more copper comes between the teeth, and the note rises.",
+      "ref": 7,
+      "fact": {
+        "text": "The makers tuned it by hand: they bent the soft teeth a little closer or farther away until each note was right. Each octave has its own section.",
+        "ref": 6
+      }
+    },
+    "Drawer": {
+      "why": "The left hand rests here. Each button adds or removes one ingredient of the tone, or sends the sound to another loudspeaker.",
+      "ref": 7,
+      "fact": {
+        "text": "Four loudspeakers belong to the instrument. One of them shakes a gong in place of the usual paper cone.",
+        "ref": 0
+      }
+    },
+    "Intensity key": {
+      "why": "It works like the bow of a violin: no sound without it, and each change of pressure is heard. A soft touch gives a whisper, a quick tap gives a knock.",
+      "ref": 1,
+      "fact": {
+        "text": "The way down is only a few millimeters, but it goes from very soft to very loud. The composer Olivier Messiaen found this key the greatest invention of the instrument.",
+        "ref": 5
+      }
+    },
+    "Powder bag": {
+      "why": "Loose powder is a bad path for current. When the key presses it, more grains touch, more current gets through, and the note grows.",
+      "ref": 5,
+      "fact": {
+        "text": "The powder is a mix of graphite, which carries current, and mica, which does not. The carbon microphone works in the same way.",
+        "ref": 5
+      }
+    },
+    "Circuit": {
+      "why": "One circuit always swings about 80,000 times in a second. The keys or the ribbon change the other one. The ear cannot hear them, but it hears the difference.",
+      "ref": 1,
+      "fact": {
+        "text": "The inventor met this whistle as a radio operator in the First World War, when two radio tubes swung at almost the same speed.",
+        "ref": 2
+      }
+    },
+    "Palme body": {
+      "why": "Strings alone move little air. The hollow box makes them loud enough, like the body of a guitar.",
+      "ref": 7,
+      "fact": {
+        "text": "It came out in 1950, together with the sixth version of the instrument.",
+        "ref": 0
+      }
+    },
+    "Palme board": {
+      "why": "The bridges press the strings against this thin wood. It swings with them and has a large face, so it moves much air.",
+      "ref": 7,
+      "fact": {
+        "text": "The palme is 833 millimeters high, but only 115 millimeters deep.",
+        "ref": 4
+      }
+    },
+    "Palme strings": {
+      "why": "They have the twelve notes of one octave, so each note finds a string that agrees with it. That string goes on ringing when the note has ended.",
+      "ref": 7,
+      "fact": {
+        "text": "The two strings in the middle are tuned to 220 and 233 swings in a second. From there each string is a whole step higher than its inner neighbor.",
+        "ref": 7
+      }
+    },
+    "Palme motor": {
+      "why": "A usual loudspeaker has such a coil too, but there it pushes a paper cone. Here it shakes a metal rod with a bridge at each end.",
+      "ref": 7,
+      "fact": {
+        "text": "The rod goes through the whole box, so the twelve strings at the back move as well. When the front ones are pushed, the back ones are pulled.",
+        "ref": 7
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Ondes Martenot",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ondes_Martenot",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ondes Martenot (French)",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Ondes_Martenot",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ondes Martenot: the instrument",
+      "publisher": "Thomas Bloch, player of the instrument",
+      "url": "https://www.thomasbloch.net/en_ondes-martenot.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ondes Martenot with its main loudspeaker, 1937 (E.991.8.4)",
+      "publisher": "Musée de la musique, Philharmonie de Paris",
+      "url": "https://collectionsdumusee.philharmoniedeparis.fr/collectionsdumusee/doc/MUSEE/0157111/ondes-martenot-avec-diffuseur-principal?_lg=fr-FR",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ondes Martenot, 1992 (E.992.17.1)",
+      "publisher": "Musée de la musique, Philharmonie de Paris",
+      "url": "https://edutheque.philharmoniedeparis.fr/edutheque/doc/MUSEE/0156698/ondes-martenot",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Intensity Key of the Ondes Martenot: An Early Mechanical Haptic Device",
+      "publisher": "L. Quartier and others, Acta Acustica united with Acustica, 2015",
+      "url": "https://ondes.net/publications/Intensity%20Key%20of%20the%20Ondes%20Marteno%20-%20An%20Early%20Mechanical%20Haptic%20Device.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Real-time simulation of the ondes Martenot (French)",
+      "publisher": "Judy Najnudel, report for the Musée de la musique, 2018",
+      "url": "https://ondes.net/publications/NAJNUDEL_Judy_Memoire_Stage_2.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Les ondes Martenot: technical analysis (French)",
+      "publisher": "Maxime François, SAE Paris",
+      "url": "https://ondes.net/publications/memoire%20Ondes%20Martenot.pdf",
+      "read": "2026-12-30"
+    }
+  ]
+}

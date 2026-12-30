@@ -1,0 +1,178 @@
+{
+  "id": "tr-808",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Panel": {
+      "why": "Each drum has a column of its own, so a hand finds its knobs without a menu. The panel also carries the boards: pull it off, and most of the machine hangs below it.",
+      "ref": 0,
+      "fact": {
+        "text": "There are eleven columns of drums and one for the accent. The accent has no sound. It makes all drums on its step louder.",
+        "ref": 1
+      }
+    },
+    "Tempo knob": {
+      "why": "It sets the speed of the clock that counts the steps. It clicks into fixed places, so a player finds a speed again. A small knob beside it does the fine work.",
+      "ref": 1,
+      "fact": {
+        "text": "It has 40 click stops, and the machine runs from 40 to 300 beats in a minute.",
+        "ref": 1
+      }
+    },
+    "Selector knobs": {
+      "why": "The large ones change what the machine does: write a pattern, play it, or join patterns to a song. One of them says which drum the step keys write at the moment.",
+      "ref": 1,
+      "fact": {
+        "text": "One knob can call a fill by itself after every 2, 4, 8, 12 or 16 bars, as a drummer would do at the end of a phrase.",
+        "ref": 1
+      }
+    },
+    "Start button": {
+      "why": "It starts the clock at step 1 and stops it. The small square one calls a fill while the pattern runs, so a player can use the machine on a stage.",
+      "ref": 1,
+      "fact": {
+        "text": "A pedal can do the same work. The machine has two sockets for foot switches on its back.",
+        "ref": 1
+      }
+    },
+    "Step keys": {
+      "why": "A bar becomes 16 places in a row. Press a key, and the drum plays at that place each time. So one can write a beat without being able to play it.",
+      "ref": 1,
+      "fact": {
+        "text": "One beat can be cut into 3, 4, 6 or 8 steps. So the row also takes triplets and very fast notes.",
+        "ref": 1
+      }
+    },
+    "Step board": {
+      "why": "The keys are only switches. The board leads them to the computer chip, which looks at them again and again, and which also lights their lamps.",
+      "ref": 0,
+      "fact": {
+        "text": "The chip reads the step keys once in 7.6 thousandths of a second. A press of a finger lasts much longer.",
+        "ref": 0
+      }
+    },
+    "Voice knobs": {
+      "why": "They change the circuits directly. With Decay the bass drum rings long or sounds muffled. Snappy adds more of the hiss that stands for the wires of a snare drum.",
+      "ref": 1,
+      "fact": {
+        "text": "Turned up, the bass drum rings for 0.8 seconds. Turned down, it is over after 0.05 seconds.",
+        "ref": 0
+      }
+    },
+    "Voice circuits": {
+      "why": "A short pulse hits a circuit, and it rings and dies away like a drum that was struck. Memory was expensive then, so the makers built the sounds and did not record them.",
+      "ref": 4,
+      "fact": {
+        "text": "The head of the company bought faulty transistors on purpose, because they gave the hiss that he wanted. When they could not be bought any more, the machine ended.",
+        "ref": 4
+      }
+    },
+    "Main board": {
+      "why": "It joins the parts: computer, memory, clock and the circuits of seven drums. The computer sends one common pulse, and gates let it through to the drums whose turn it is.",
+      "ref": 0,
+      "fact": {
+        "text": "On a step with an accent this pulse is higher, up to about 14 volts and not 4. That makes the whole step louder.",
+        "ref": 0
+      }
+    },
+    "Computer chip": {
+      "why": "It is the drummer. It reads the keys, counts the steps, looks up the pattern and sends the pulses. It makes no sound itself.",
+      "ref": 0,
+      "fact": {
+        "text": "It handles only 4 bits at a time, so it can count to 15 in one go. Its program was built into the chip at the factory.",
+        "ref": 2
+      }
+    },
+    "Memory chips": {
+      "why": "They remember which drum plays on which step, and the order of the patterns in a song. Four chips hold 2 kilobytes together.",
+      "ref": 2,
+      "fact": {
+        "text": "A song can have up to 768 bars. They sit in 12 tracks with 64 bars each.",
+        "ref": 1
+      }
+    },
+    "Cymbal board": {
+      "why": "Metal does not ring with one clear tone. So six simple oscillators buzz at the same time, out of tune with each other, and filters keep only the high part.",
+      "ref": 3,
+      "fact": {
+        "text": "Somebody spilled tea on a test circuit, and it hissed like a cymbal. Don Lewis, who was there, says that it took months to find that sound again.",
+        "ref": 3
+      }
+    },
+    "Outputs": {
+      "why": "Each drum can leave the machine alone. So a studio can make only the snare drum louder, or send only the claps through an echo.",
+      "ref": 1,
+      "fact": {
+        "text": "A plug in one of these sockets takes that drum out of the common mix.",
+        "ref": 1
+      }
+    },
+    "Power supply": {
+      "why": "The sound circuits need 15 volts above and below zero, and the chips need 5 volts. If a voltage is not clean, the computer is held still until it is.",
+      "ref": 0,
+      "fact": {
+        "text": "The whole machine needs only 8 watts.",
+        "ref": 0
+      }
+    },
+    "Transformer": {
+      "why": "Two coils on one iron core bring the dangerous voltage of the wall down to a small one. It sits in the corner, away from the sound circuits.",
+      "ref": 0,
+      "fact": {
+        "text": "Roland listed a different one for 100 volts, for 117 volts, and for 220 or 240 volts.",
+        "ref": 0
+      }
+    },
+    "Batteries": {
+      "why": "The memory forgets everything without a voltage. These cells take over when the machine is off, and so the patterns stay.",
+      "ref": 2,
+      "fact": {
+        "text": "The memory needs less than a hundred millionth of an ampere while it sleeps. A large capacitor alone can keep it alive for about a day.",
+        "ref": 2
+      }
+    },
+    "Chassis": {
+      "why": "It holds what is heavy or carries the voltage of the wall, away from the fingers and far below the sound circuits.",
+      "ref": 0,
+      "fact": {
+        "text": "The machine weighs 5 kg, and it is 508 mm wide.",
+        "ref": 0
+      }
+    },
+    "Side panels": {
+      "why": "They close the box at both ends. They are higher at the back, so the panel leans toward the player and the far knobs are easy to see.",
+      "ref": 0
+    }
+  },
+  "refs": [
+    {
+      "title": "TR-808 Service Notes",
+      "publisher": "Roland, scan at the Internet Archive",
+      "url": "https://archive.org/details/synthmanual-roland-tr-808-service-notes",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "TR-808 Operation Manual",
+      "publisher": "Roland, scan at the Internet Archive",
+      "url": "https://archive.org/details/synthmanual-roland-tr-808-owners-manual",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Memory Backup for the Modified TR-808",
+      "publisher": "Robin Whittle, First Principles",
+      "url": "https://www.firstpr.com.au/rwi/tr-808/TR-808-Memory-Backup.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The TR-808 Cymbal: a Physically-Informed, Circuit-Bendable, Digital Model",
+      "publisher": "Kurt James Werner, Jonathan S. Abel and Julius O. Smith, ICMC and SMC 2014",
+      "url": "http://smc.afim-asso.org/smc-icmc-2014/papers/images/VOL_2/1453.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland TR-808",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Roland_TR-808",
+      "read": "2026-12-30"
+    }
+  ]
+}

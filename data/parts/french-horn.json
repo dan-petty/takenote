@@ -1,0 +1,174 @@
+{
+  "id": "french-horn",
+  "asOf": "2026-12-30",
+  "parts": {
+    "Bell": {
+      "why": "It lets the sound out. The hand inside it sends more of the high waves back into the tube. This makes high notes easier to play, and the sound gets darker.",
+      "ref": 0,
+      "fact": {
+        "text": "When the hand closes the bell all the way, the F side sounds about a half step higher, with a keen metallic tone. A plus sign in the notes asks for this.",
+        "ref": 1
+      }
+    },
+    "Body": {
+      "why": "A plain pipe that is closed by the lips gives only every second note of the natural series, and these are far apart. A tube that widens toward the bell moves them closer together.",
+      "ref": 0,
+      "fact": {
+        "text": "Workers fill the wide tube with water and freeze it before they bend it. After that, water under high pressure gives it the final shape.",
+        "ref": 2
+      }
+    },
+    "Mouthpiece": {
+      "why": "It joins the tube to a comfortable piece of the lips. Many horn mouthpieces are shaped like a cone inside. Most other brass instruments have a cup.",
+      "ref": 0,
+      "fact": {
+        "text": "Most players set it two thirds on the upper lip and one third on the lower lip.",
+        "ref": 3
+      }
+    },
+    "Leadpipe": {
+      "why": "It takes the air from the mouthpiece to the wider tube. It starts about as wide as a ballpoint pen.",
+      "ref": 4,
+      "fact": {
+        "text": "One horn maker says that it is usually made of nickel silver when the horn is brass. Saliva can attack brass from the inside.",
+        "ref": 5
+      }
+    },
+    "Main slide": {
+      "why": "The air of both sides passes here, before it comes to the thumb valve. If the player pulls the slide out, the whole horn gets longer and sounds lower.",
+      "ref": 10
+    },
+    "B-flat tube": {
+      "why": "The B-flat side needs about 275 cm of tube. The two sides share about 245 cm, so this branch has to add only about 30 cm.",
+      "ref": 6,
+      "fact": {
+        "text": "On the shorter B-flat side the natural notes lie farther apart. So it is less likely that the player hits the wrong one, and many prefer this side for high notes.",
+        "ref": 0
+      }
+    },
+    "F tube": {
+      "why": "The F side needs about 370 cm. Its own branch is about 125 cm long. It leads from the valves back to the thumb valve, and follows the large circle for a part of the way.",
+      "ref": 6,
+      "fact": {
+        "text": "A lighter kind, the semi-double horn, saves tube. There the air for F runs through an extra branch and then through the whole B-flat horn. It weighs 100 to 200 grams less.",
+        "ref": 6
+      }
+    },
+    "Valve casings": {
+      "why": "The valves of a double horn stand on two floors. One lever turns both floors at once, but the air uses only one of them. The thumb valve chooses which one.",
+      "ref": 6,
+      "fact": {
+        "text": "The double horn came in 1897, from the Kruspe workshop in Erfurt, Germany. It had taken the place of the single horn in F by the 1920s.",
+        "ref": 3
+      }
+    },
+    "F slides": {
+      "why": "Valve 1 lowers the note by two half steps, valve 2 by one and valve 3 by three. The longer F side needs longer loops for the same steps.",
+      "ref": 0,
+      "fact": {
+        "text": "Hold the lever down when you pull one of these slides out. If you do not, it comes off with a pop.",
+        "ref": 7
+      }
+    },
+    "B-flat slides": {
+      "why": "A full double horn has a full set of loops for each side. This way the player can tune the two sides one by one.",
+      "ref": 3,
+      "fact": {
+        "text": "Some horns save weight here. They use the B-flat loops for both sides, and add only a short extra piece to each when the horn plays in F.",
+        "ref": 3
+      }
+    },
+    "Rotors": {
+      "why": "A quarter turn puts a loop into the way of the air or takes it out. Each of these rotors has two passages for the F side and two for the B-flat side.",
+      "ref": 8,
+      "fact": {
+        "text": "In one factory, a lathe that a computer guides cuts the rotors and their casings from bars of brass.",
+        "ref": 2
+      }
+    },
+    "Caps": {
+      "why": "They keep the bearings clean. A player takes them off about once a week and puts a small drop of oil on the pin of each rotor.",
+      "ref": 7
+    },
+    "Stop arms": {
+      "why": "Each arm turns with its rotor and stops when it meets a bumper. A string runs from the lever round the hub to the arm and back, so it pulls both ways.",
+      "ref": 9
+    },
+    "Levers": {
+      "why": "The left hand plays the valves, because the right hand is in the bell. The thumb has a lever of its own, which switches between the F side and the B-flat side.",
+      "ref": 3,
+      "fact": {
+        "text": "Before horns had valves, players used the right hand to find the missing notes. The horn player Hampel made this popular in the middle of the 18th century.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Brass instrument (lip reed) acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/brassacoustics.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to Play the Horn: The biggest mystery of the horn, putting the right hand in the bell",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/play/play002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How a Horn is Made: Visiting a horn factory",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/manufacturing/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "French horn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/French_horn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and Maintenance of a Horn: How to take care of a horn",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/maintenance/maintenance004.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Schallbecher",
+      "publisher": "Engelbert Schmid Horns",
+      "url": "https://www.engelbert-schmid-horns.com/de/wissen/schallbecher",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Structure of the Horn: The structure of the horn",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/mechanism/mechanism003.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Care and Maintenance of a Horn: Weekly care and maintenance",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/horn/maintenance/maintenance002.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brass instrument valve",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brass_instrument_valve",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Helpful Horn Hints: How to String a French Horn Valve",
+      "publisher": "Band Directors Talk Shop",
+      "url": "https://banddirectorstalkshop.com/how-to-string-a-french-horn-valve/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tuning setup",
+      "publisher": "Houghton Horns",
+      "url": "https://houghtonhorns.com/pages/tuning-setup",
+      "read": "2026-12-30"
+    }
+  ]
+}

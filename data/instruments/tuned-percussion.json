@@ -1,0 +1,3115 @@
+{
+  "group": "tuned-percussion",
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "timpani",
+      "name": "Timpani",
+      "also": {
+        "de": "Pauken",
+        "fr": "timbales",
+        "it": "timpani",
+        "other": [
+          "kettledrums"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "211.11",
+      "from": 1450,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Big copper bowls with a skin on top that play exact notes. For more than three centuries they have been the heartbeat of the orchestra, from a far rumble to the last great blow.",
+      "how": "The player strikes the skin near the rim, about 10 cm in. A plain round skin alone gives a jumble of tones. The air and the kettle pull its strongest tones close to the steps 2 to 3 to 4, and the ear then hears one clear note. Players usually stay away from the exact center, because it gives only a dull thud. A foot pedal pulls the skin tighter and the note goes up.",
+      "range": {
+        "low": "C2",
+        "high": "C4",
+        "note": "All sizes together. A usual set of four covers about D2 to A3, and one drum covers about a sixth.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height of a drum",
+          "value": 80,
+          "unit": "cm",
+          "ref": 0
+        },
+        {
+          "name": "Diameter of the large bass drum",
+          "value": 76,
+          "unit": "cm",
+          "ref": 0
+        },
+        {
+          "name": "Diameter of the small piccolo drum",
+          "value": 52,
+          "unit": "cm",
+          "ref": 0
+        },
+        {
+          "name": "Thickness of the copper wall",
+          "value": 0.5,
+          "unit": "mm",
+          "ref": 0
+        }
+      ],
+      "materials": [
+        "copper",
+        "brass",
+        "calfskin or plastic",
+        "steel",
+        "felt"
+      ],
+      "quirks": [
+        {
+          "text": "Edward Elgar wanted the timpani to sound like the engine of an ocean liner in his Enigma Variations. The snare drum sticks that he asked for were too loud, so timpanists play the passage with coins.",
+          "ref": 1
+        },
+        {
+          "text": "In 1528 Emperor Charles V gave the guild of trumpeters and kettledrummers imperial rank. The art was a guarded privilege for almost three hundred years, until the guilds closed between 1810 and 1831.",
+          "ref": 0
+        },
+        {
+          "text": "Hector Berlioz asked for 16 timpani and ten players in his Requiem. Together the drums play whole chords.",
+          "ref": 1
+        },
+        {
+          "text": "Old scores can mislead. Bach and Mozart wrote only the notes C and G for the two drums, whatever the key was. The real notes stood at the top of the score.",
+          "ref": 1
+        }
+      ],
+      "hear": [
+        {
+          "work": "Violin Concerto in D major",
+          "by": "Ludwig van Beethoven",
+          "year": 1806,
+          "what": "The first sound of the whole piece is the timpani alone, with soft and even strokes on one note.",
+          "ref": 1
+        },
+        {
+          "work": "Symphony No. 103, \"Drumroll\"",
+          "by": "Joseph Haydn",
+          "year": 1795,
+          "what": "It opens with a long roll on one drum, which gave the symphony its name.",
+          "ref": 114
+        },
+        {
+          "work": "Music for Strings, Percussion and Celesta",
+          "by": "Béla Bartók",
+          "year": 1936,
+          "what": "Listen for notes that slide. The player moves the pedal while the skin still rings.",
+          "ref": 115
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "roto-toms",
+          "bass-drum"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "opera"
+      ],
+      "look": "Half an egg of shiny copper with the open side up, closed by a flat white skin. The bowls are 52 to 76 cm wide (20 to 30 in), and the drum stands about 80 cm high. The larger the bowl, the deeper it is. A metal hoop presses the skin over the rim. Six to eight long screws hold it, spaced evenly round the edge. The bowl touches no floor: it hangs by its rim in a frame of slim metal struts. Below in front is a broad foot pedal. On the rim sits a small tuning gauge with a pointer, and at the lowest point of the bowl is one small hole. Make four drums in a quarter circle round the player, from small to large, with all skins at nearly one height. The sticks are thin rods about as long as a forearm with a round ball of white felt.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        114,
+        115
+      ]
+    },
+    {
+      "id": "xylophone",
+      "name": "Xylophone",
+      "also": {
+        "de": "Xylophon",
+        "fr": "xylophone",
+        "it": "silofono",
+        "other": [
+          "xilofono",
+          "straw fiddle"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.212",
+      "from": 1511,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "Two rows of hard wooden bars laid out like piano keys. Its notes are short, dry and bright, so it cuts through a whole orchestra.",
+      "how": "A mallet makes a free wooden bar bend and swing. Its tones would clash, so the maker cuts an arch into the underside until the second tone is three times as fast as the first, or on some models four times. Each bar rests on a cord at the two places where it hardly moves. A metal tube under each bar makes the lowest tone louder.",
+      "range": {
+        "low": "F4",
+        "high": "C8",
+        "note": "The usual size of three and a half octaves. The smallest models start at C5, the largest at C4.",
+        "ref": 5
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the frame, largest models",
+          "value": 145,
+          "unit": "cm",
+          "ref": 5
+        },
+        {
+          "name": "Width at the wide end, largest models",
+          "value": 80,
+          "unit": "cm",
+          "ref": 5
+        },
+        {
+          "name": "Height, largest models",
+          "value": 95,
+          "unit": "cm",
+          "ref": 5
+        },
+        {
+          "name": "Longest bar",
+          "value": 38,
+          "unit": "cm",
+          "ref": 5
+        },
+        {
+          "name": "Shortest bar",
+          "value": 13.5,
+          "unit": "cm",
+          "ref": 5
+        }
+      ],
+      "materials": [
+        "rosewood",
+        "cord",
+        "metal"
+      ],
+      "quirks": [
+        {
+          "text": "The first known European picture of a xylophone shows a skeleton at play. Hans Holbein put it in his Dance of Death in 1523.",
+          "ref": 5
+        },
+        {
+          "text": "An old German name for it means wooden laughter. The organist Arnold Schlick used it in a book of 1511.",
+          "ref": 5
+        },
+        {
+          "text": "Cut a string in half and it sounds one octave higher. Cut a xylophone bar in half and it jumps two octaves. This is why the longest bar is only about three times as long as the shortest.",
+          "ref": 5
+        },
+        {
+          "text": "Before it joined the orchestra it was a novelty act in garden concerts and variety shows. Michael Josef Gusikov played 28 rough wooden bars that lay on straw, and his sticks had the shape of spoons.",
+          "ref": 6
+        }
+      ],
+      "hear": [
+        {
+          "work": "Danse macabre",
+          "by": "Camille Saint-Saëns",
+          "year": 1874,
+          "what": "The dry clatter is the bones of the dancing skeletons.",
+          "ref": 7
+        },
+        {
+          "work": "The Carnival of the Animals: Fossils",
+          "by": "Camille Saint-Saëns",
+          "year": 1886,
+          "what": "The composer makes fun of himself. The xylophone brings back the bones of his Danse macabre as old fossils.",
+          "ref": 95
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "marimba",
+          "glockenspiel",
+          "vibraphone"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "band",
+        "solo"
+      ],
+      "look": "A waist high table of wooden bars on a light metal frame with wheels. Seen from above it is a trapezoid: up to 145 cm long, up to 80 cm wide at the low end on the player's left, and narrow at the high end. The bars are reddish brown wood with a satin shine, 38 cm long on the left and 13.5 cm on the right, each 2.5 to 4.5 cm wide and 1.5 to 2.5 cm thick. They lie in two rows like piano keys. The far row has the black keys in groups of two and three, and sits a little higher. Each bar floats on a cord that runs through it at two points. Under each bar hangs a metal tube, long on the left and short on the right, so the lower edge makes a slope. The mallets are thin sticks 30 to 40 cm long with hard round heads of 2 to 3 cm.",
+      "refs": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        95
+      ]
+    },
+    {
+      "id": "marimba",
+      "name": "Marimba",
+      "also": {
+        "de": "Marimbaphon",
+        "fr": "marimbaphone",
+        "it": "marimbafono"
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.212",
+      "from": 1892,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The big, warm sister of the xylophone. Wide rosewood bars over long tubes give deep, round notes, and one player with four mallets can fill a hall. The form with two rows of bars comes from Chiapas in Mexico, from about 1892.",
+      "how": "The bars work like those of a xylophone, but they are wider and cut much thinner in the middle. The thin middle lowers the main tone until the second tone is about four times as fast, two octaves above. That makes the sound mellow. Under each bar hangs a closed tube. Its air column is tuned to the same note and makes it much stronger. Soft yarn heads keep the attack gentle.",
+      "range": {
+        "low": "C2",
+        "high": "C7",
+        "note": "The five octave concert model.",
+        "ref": 10
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length, five octave model",
+          "value": 250,
+          "unit": "cm",
+          "ref": 10
+        },
+        {
+          "name": "Width at the wide end, five octave model",
+          "value": 106,
+          "unit": "cm",
+          "ref": 10
+        },
+        {
+          "name": "Height, highest setting",
+          "value": 100,
+          "unit": "cm",
+          "ref": 10
+        },
+        {
+          "name": "Longest bar, about",
+          "value": 620,
+          "unit": "mm",
+          "ref": 11
+        },
+        {
+          "name": "Width of the lowest bar",
+          "value": 80,
+          "unit": "mm",
+          "ref": 11
+        },
+        {
+          "name": "Shortest bar",
+          "value": 19,
+          "unit": "cm",
+          "ref": 10
+        }
+      ],
+      "materials": [
+        "rosewood",
+        "aluminum or brass tubes",
+        "cord",
+        "steel"
+      ],
+      "quirks": [
+        {
+          "text": "Not all the pipes are real. The row under the black keys would have gaps, so makers fill them with false tubes that make no difference to the sound.",
+          "ref": 10
+        },
+        {
+          "text": "In many folk marimbas of Central America a thin skin from the gut of a pig covers a hole in each resonator. It adds a buzz on purpose.",
+          "ref": 12
+        },
+        {
+          "text": "The favorite wood for the bars comes from one small region. This rosewood tree grows in the wet forests of southern Belize and the nearby parts of Guatemala and Mexico.",
+          "ref": 116
+        },
+        {
+          "text": "The marimba master Clair Omar Musser led an orchestra of 100 marimbas at the world's fair of 1933 in Chicago. Later he built an instrument with bars and frame made from 678 pounds (308 kg) of meteorites.",
+          "ref": 13
+        }
+      ],
+      "hear": [
+        {
+          "work": "Concertino for Marimba and Orchestra",
+          "by": "Paul Creston",
+          "year": 1940,
+          "what": "The first solo concerto for the marimba. It was played in Carnegie Hall in New York in the same year.",
+          "ref": 12
+        },
+        {
+          "work": "Under My Thumb",
+          "by": "The Rolling Stones",
+          "year": 1966,
+          "what": "The hook of the song is a marimba, played by Brian Jones.",
+          "ref": 12
+        }
+      ],
+      "links": {
+        "earlier": [
+          "xylophone"
+        ],
+        "relatives": [
+          "vibraphone",
+          "kalimba"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "band",
+        "folk",
+        "solo"
+      ],
+      "look": "A very long table of dark red wooden bars: 2.5 m long (8 ft), about 1 m wide at the low end on the player's left, and narrow at the high end. The bars lie in two rows like piano keys, and the far row sits about 4 cm higher. The lowest bar is about 62 cm long and 8 cm wide, the highest 19 cm long and 4 cm wide. All are only 2 to 2.5 cm thick. Cords carry them. Below hang two rows of shiny gold or silver metal tubes. On the left they are fat and almost reach the floor, and the lowest ones are bent up like a U or are flat boxes. To the right they get shorter, but many makers let the front line rise again in an arch, with false tubes. The frame stands on wheels, 86 to 100 cm high. The player holds two mallets in each hand, with heads like small balls of yarn.",
+      "refs": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        116
+      ]
+    },
+    {
+      "id": "vibraphone",
+      "name": "Vibraphone",
+      "also": {
+        "de": "Vibraphon",
+        "fr": "vibraphone",
+        "it": "vibrafono",
+        "other": [
+          "vibes",
+          "vibraharp"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.222",
+      "from": 1921,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Metal bars with long, silky notes that seem to breathe. It began as a trick for variety shows in the 1920s and became a great solo voice of jazz.",
+      "how": "The bars are aluminum, so they ring for many seconds. Under each bar stands a tube that makes the note louder. At the top of the tubes small round plates turn on a long rod, driven by an electric motor. They open and close the tubes, the sound swells and fades, and this pulse gives the instrument its name. A foot pedal pulls a felt strip down from the bars and lets the notes ring.",
+      "range": {
+        "low": "F3",
+        "high": "F6",
+        "note": "The standard three octave model. Larger ones start at C3.",
+        "ref": 15
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the frame, larger models",
+          "value": 143,
+          "unit": "cm",
+          "ref": 15
+        },
+        {
+          "name": "Width at the wide end, larger models",
+          "value": 82,
+          "unit": "cm",
+          "ref": 15
+        },
+        {
+          "name": "Height, highest setting",
+          "value": 94,
+          "unit": "cm",
+          "ref": 15
+        },
+        {
+          "name": "Longest bar",
+          "value": 35,
+          "unit": "cm",
+          "ref": 15
+        },
+        {
+          "name": "Shortest bar",
+          "value": 18,
+          "unit": "cm",
+          "ref": 15
+        }
+      ],
+      "materials": [
+        "aluminum alloy",
+        "felt",
+        "steel",
+        "yarn"
+      ],
+      "quirks": [
+        {
+          "text": "Lionel Hampton was a drummer. At a session with Louis Armstrong somebody had left a vibraphone in the studio, and Hampton tried it. The result was Memories of You, and a jazz instrument was born.",
+          "ref": 16
+        },
+        {
+          "text": "Makers tune the tubes slightly wrong on purpose. A perfect match would drink the energy of the bar and make the note loud but short.",
+          "ref": 16
+        },
+        {
+          "text": "The motors of the first models were made for record players, so they could hardly change speed. In classical music the motor often stands still.",
+          "ref": 16
+        },
+        {
+          "text": "The first tremolo model from the Leedy company had steel bars. The rival Deagan company brought aluminum bars and the pedal in 1927, and that design won.",
+          "ref": 16
+        }
+      ],
+      "hear": [
+        {
+          "work": "Memories of You",
+          "by": "Louis Armstrong, with Lionel Hampton",
+          "year": 1930,
+          "what": "Many call this the first improvised solo on a vibraphone. Hampton had just found it in the studio.",
+          "ref": 16
+        },
+        {
+          "work": "Chega de Saudade",
+          "by": "Gary Burton",
+          "year": 1971,
+          "what": "One player alone with four mallets. Melody, chords and bass at the same time, as on a piano.",
+          "ref": 16
+        }
+      ],
+      "links": {
+        "earlier": [
+          "marimba"
+        ],
+        "relatives": [
+          "glockenspiel",
+          "xylophone"
+        ]
+      },
+      "scene": [
+        "jazz",
+        "orchestra",
+        "chamber",
+        "studio",
+        "solo"
+      ],
+      "look": "A silver or gold table of metal bars on wheels, 124 to 143 cm long, up to 82 cm wide at the low end and 81 to 94 cm high. The flat bars are only 1 to 1.3 cm thick, with a dull metal shine. They lie in two rows like piano keys, both at the same height, from 35 cm long on the left to 18 cm on the right. A long felt strip runs under the inner ends of both rows. Below hang two rows of round metal tubes, 5 to 6 cm thick, long on the left and short on the right. In the mouth of each tube sits a thin round disc on a rod that runs along the whole row and turns. A small motor box with a belt sits at one end of the frame. In the center near the floor is a wide pedal bar, joined to the felt strip by a rod. The mallets are 31 to 35 cm long with heads wrapped in colored yarn.",
+      "refs": [
+        8,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "glockenspiel",
+      "name": "Glockenspiel",
+      "also": {
+        "de": "Glockenspiel",
+        "fr": "jeu de timbres",
+        "it": "campanelli",
+        "other": [
+          "orchestra bells"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.222",
+      "from": 1700,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Small steel bars in a flat case, with a sound like tiny bells or drops of light. A few notes sparkle above the whole orchestra.",
+      "how": "A hard mallet strikes a thin steel bar. Steel loses little energy, so the note rings long. The bars are all equally wide and thick, and only the length sets the pitch. The high extra tones do not fit the main one, but they die out quickly, so the ear gets one clear, bright note. Most have no tubes: the open case is the sound box.",
+      "range": {
+        "low": "G5",
+        "high": "C8",
+        "note": "The usual two and a half octaves. Some models go down to F5, and the type with keys covers C5 to C8.",
+        "ref": 20
+      },
+      "written": {
+        "key": "C",
+        "shift": 24,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the case",
+          "value": 76,
+          "unit": "cm",
+          "ref": 20
+        },
+        {
+          "name": "Depth of the case, larger models",
+          "value": 46,
+          "unit": "cm",
+          "ref": 20
+        },
+        {
+          "name": "Height of the case, larger models",
+          "value": 8,
+          "unit": "cm",
+          "ref": 20
+        },
+        {
+          "name": "Height on its stand, highest setting",
+          "value": 94,
+          "unit": "cm",
+          "ref": 20
+        },
+        {
+          "name": "Width of a bar, about",
+          "value": 2.5,
+          "unit": "cm",
+          "ref": 20
+        }
+      ],
+      "materials": [
+        "steel",
+        "wood",
+        "felt"
+      ],
+      "quirks": [
+        {
+          "text": "Handel used a kind of glockenspiel with keys to drive King Saul mad in his oratorio Saul. The writer of the text saw the strange machine in Handel's room and complained in a letter that the composer's head was full of maggots.",
+          "ref": 21
+        },
+        {
+          "text": "The architect William Kent heard the first performance of Handel's Saul. He wrote to a friend that the passage with the little bells had made him think of squirrels in a cage.",
+          "ref": 21
+        },
+        {
+          "text": "It sounds two octaves higher than its written notes. Otherwise the player would read a forest of extra lines.",
+          "ref": 20
+        },
+        {
+          "text": "Many of us learned the wrong word as children. The Pixiphone was a toy glockenspiel with metal bars, but it was sold as a xylophone. A real xylophone has wooden bars.",
+          "ref": 22
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Magic Flute",
+          "by": "Wolfgang Amadeus Mozart",
+          "year": 1791,
+          "what": "The magic bells of Papageno, the man who catches birds.",
+          "ref": 20
+        },
+        {
+          "work": "The Sorcerer's Apprentice",
+          "by": "Paul Dukas",
+          "year": 1897,
+          "what": "Bright points of sound on top of the orchestra while the magic runs wild.",
+          "ref": 117
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "celesta",
+          "xylophone",
+          "vibraphone",
+          "crotales"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "opera",
+        "band"
+      ],
+      "look": "A flat black suitcase that opens to show two rows of shiny steel bars. The case is about 76 cm long (30 in), 36 to 46 cm deep and only 5 to 8 cm high. The bars lie in two rows like piano keys. All are 2.5 to 3 cm wide and less than 1 cm thick, and only the length changes: longest on the left, about half as long on the right. Each bar rests on two strips of felt and is held by small pins or screws. The far row sits a little higher. Often the case stands on a folding stand, 81 to 94 cm high. It has no tubes. The mallets are thin sticks 24 to 37 cm long with small hard balls of brass or plastic, 1.4 to 2.8 cm wide. For marching there is a second form: the bars hang in a frame shaped like a lyre, held upright.",
+      "refs": [
+        8,
+        20,
+        21,
+        22,
+        117
+      ]
+    },
+    {
+      "id": "tubular-bells",
+      "name": "Tubular bells",
+      "also": {
+        "de": "Röhrenglocken",
+        "fr": "cloches tubulaires",
+        "it": "campane tubolari",
+        "other": [
+          "chimes"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.232",
+      "from": 1865,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Long metal tubes on a tall rack that stand in for church bells. A real bell of the same depth would weigh tons.",
+      "how": "The player hits the edge at the top of a tube with a hammer of leather or plastic. The tube bends in many ways at once. Three of its tones stand close to the steps 2 to 3 to 4. The ear takes them for the overtones of a deeper note and hears that note, although the tube does not make it. A pedal lifts a damper so that the tubes can ring.",
+      "range": {
+        "low": "C4",
+        "high": "F5",
+        "note": "The usual set of 18 tubes. Sources do not agree in which octave the ear hears the note.",
+        "ref": 23
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height of the stand",
+          "value": 180,
+          "unit": "cm",
+          "ref": 23
+        },
+        {
+          "name": "Width of the stand",
+          "value": 90,
+          "unit": "cm",
+          "ref": 23
+        },
+        {
+          "name": "Depth of the stand",
+          "value": 70,
+          "unit": "cm",
+          "ref": 23
+        },
+        {
+          "name": "Longest tube, C4",
+          "value": 155,
+          "unit": "cm",
+          "ref": 23
+        },
+        {
+          "name": "Shortest tube, F5",
+          "value": 75,
+          "unit": "cm",
+          "ref": 23
+        },
+        {
+          "name": "Diameter of a tube",
+          "value": 3.8,
+          "unit": "cm",
+          "ref": 23
+        }
+      ],
+      "materials": [
+        "brass, often chromed",
+        "steel",
+        "rawhide or plastic hammer"
+      ],
+      "quirks": [
+        {
+          "text": "The note that you hear is not there. Your brain builds it from three higher tones of the tube.",
+          "ref": 24
+        },
+        {
+          "text": "The Pummerin, the great bell of the cathedral in Vienna, weighs 20 tons for its low C. A whole set of tubes with its stand weighs about 100 kg.",
+          "ref": 23
+        },
+        {
+          "text": "They were sold to churches too. John Harrington of Coventry took out a patent in 1884. Next to real bells, tubes were small and cheap.",
+          "ref": 25
+        },
+        {
+          "text": "Mike Oldfield hit them so hard in the studio that he damaged them. That gave the designer the idea for the bent bell on the cover of the album Tubular Bells.",
+          "ref": 26
+        }
+      ],
+      "hear": [
+        {
+          "work": "Tubular Bells",
+          "by": "Mike Oldfield",
+          "year": 1973,
+          "what": "At the end of the first side a speaker names one instrument after the other. The tubular bells come at the very end.",
+          "ref": 26
+        },
+        {
+          "work": "Tosca",
+          "by": "Giacomo Puccini",
+          "year": 1900,
+          "what": "The morning bells of Rome at the start of the third act. Tubes often stand in for the real bells.",
+          "ref": 23
+        }
+      ],
+      "links": {
+        "earlier": [
+          "church-bell"
+        ],
+        "relatives": [
+          "glockenspiel",
+          "carillon"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "opera",
+        "rock",
+        "studio"
+      ],
+      "look": "A tall metal frame like a coat rack, 180 cm high (6 ft), 90 cm wide and 70 cm deep, on small wheels. Eighteen shiny chrome tubes hang from the top by cords, each as thick as a broom handle or a little more (3 to 4 cm). They hang in two rows like piano keys. The front row has the white keys, the back row the black ones, and the back row hangs about 20 cm higher. The longest tube, on the left, is 155 cm long, the shortest, on the right, 75 cm. All tops are in line, so the lower ends make a slope. Each tube has a closed cap at the top, and this is where the hammer hits. A damper box runs across, and a rod leads down to a wide pedal at the floor. The hammer is a small mallet with a head like a barrel, 25 to 30 cm long. The player stands and reaches up.",
+      "refs": [
+        8,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "crotales",
+      "name": "Crotales",
+      "also": {
+        "de": "antike Zimbeln",
+        "fr": "cymbales antiques",
+        "other": [
+          "antique cymbals",
+          "crotals"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.222",
+      "from": 1839,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "Small thick discs of bronze, each tuned to one exact note. They ring like stars: very high, very clear and very long.",
+      "how": "A crotale is a cymbal that is small and thick, so it does not splash. It rings with one clear note and dies away slowly. The disc hangs free or sits on a post, held only in the center, where it hardly moves. The player strikes the rim with a hard mallet, or draws a violin bow across the edge. The bow gives an eerie tone, like that of a glass armonica.",
+      "range": {
+        "low": "C6",
+        "high": "C8",
+        "note": "Two sets of 13 discs, one octave each. They are often sold one octave at a time.",
+        "ref": 27
+      },
+      "written": {
+        "key": "C",
+        "shift": 24,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Diameter of the lowest disc, C6",
+          "value": 133,
+          "unit": "mm",
+          "ref": 27
+        },
+        {
+          "name": "Diameter of the middle disc, C7",
+          "value": 102,
+          "unit": "mm",
+          "ref": 27
+        },
+        {
+          "name": "Diameter of the highest disc, C8",
+          "value": 76,
+          "unit": "mm",
+          "ref": 28
+        },
+        {
+          "name": "Weight of the 13 low discs",
+          "value": 7.1,
+          "unit": "kg",
+          "ref": 27
+        }
+      ],
+      "materials": [
+        "bronze"
+      ],
+      "quirks": [
+        {
+          "text": "Hector Berlioz saw tiny ancient cymbals in the Pompeii museum in Naples. The smallest were so weak that he could hardly hear them. For his Romeo and Juliet of 1839 he took two pairs of the size of the largest ones.",
+          "ref": 96
+        },
+        {
+          "text": "The rock song YYZ by Rush opens with Morse code on crotales. They tap out the letters Y, Y and Z, the code of the airport in Toronto.",
+          "ref": 30
+        },
+        {
+          "text": "Igor Stravinsky needed two exact notes for Les Noces, so in 1918 he had two crotales cast in Paris. They were only about 5 cm wide.",
+          "ref": 29
+        },
+        {
+          "text": "They cost a lot for their size. In 2026 a shop in the United States asks 2,399.95 dollars for a set of 13 discs that weighs about 7 kg (16 lb).",
+          "ref": 27
+        }
+      ],
+      "hear": [
+        {
+          "work": "Prelude to the Afternoon of a Faun",
+          "by": "Claude Debussy",
+          "year": 1894,
+          "what": "Two tiny notes in the very last bars, like light on water.",
+          "ref": 29
+        },
+        {
+          "work": "YYZ",
+          "by": "Rush",
+          "year": 1981,
+          "what": "The first seconds: the Morse code rhythm on crotales, before the band comes in.",
+          "ref": 30
+        },
+        {
+          "work": "Romeo and Juliet: Queen Mab Scherzo",
+          "by": "Hector Berlioz",
+          "year": 1839,
+          "what": "Small silver points in a fast and quiet dance of fairies.",
+          "ref": 29
+        }
+      ],
+      "links": {
+        "earlier": [
+          "cymbals"
+        ],
+        "relatives": [
+          "glockenspiel",
+          "vibraphone",
+          "handbells"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber",
+        "rock"
+      ],
+      "look": "Thirteen round discs of golden bronze on a black metal bar or board, like small plates. The lowest disc is 13 cm wide (5 in) and the last one of the set 10 cm (4 in). A second, higher set goes on down to 7.5 cm (3 in). They are much thicker than a cymbal, with a flat top that shines and a round knob on the underside. Each disc sits level on its own short post and is held by a screw through the hole in the center. They stand close together in two rows like piano keys: eight in front, five behind and a little higher, largest on the left. A stand like one for a snare drum or a cymbal holds the board at waist height. Beside it lie two thin mallets with small hard balls of brass or plastic, and a double bass bow.",
+      "refs": [
+        8,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        96
+      ]
+    },
+    {
+      "id": "handbells",
+      "name": "Handbells",
+      "also": {
+        "de": "Handglocken"
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.242.222",
+      "from": 1700,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A set of small bronze bells that a whole team plays as one instrument. Each ringer owns only a few notes, and the melody runs from hand to hand.",
+      "how": "The clapper inside a handbell swings in one plane only, on a hinge with a spring. A quick move of the arm throws it against the bell once, and the spring pulls it back so that the bell can ring. The maker of an English handbell shapes it so that the ear hears the main note and one clear tone an octave and a fifth above it. A touch of the hand, the body or a soft table top stops the sound.",
+      "range": {
+        "low": "C2",
+        "high": "C9",
+        "note": "The largest sets of one maker, with 85 bells. A small set of 25 bells covers G4 to G6.",
+        "ref": 33
+      },
+      "written": {
+        "key": "C",
+        "shift": 12,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Diameter at the mouth, lowest one, C2",
+          "value": 38.4,
+          "unit": "cm",
+          "ref": 113
+        },
+        {
+          "name": "Diameter at the mouth, highest one, C9",
+          "value": 3,
+          "unit": "cm",
+          "ref": 113
+        },
+        {
+          "name": "Weight of a large bronze bell, C3",
+          "value": 3.74,
+          "unit": "kg",
+          "ref": 34
+        },
+        {
+          "name": "Weight of the smallest bell, C9",
+          "value": 0.11,
+          "unit": "kg",
+          "ref": 34
+        },
+        {
+          "name": "Weight of a deep aluminum bell, F#2",
+          "value": 5,
+          "unit": "kg",
+          "ref": 34
+        }
+      ],
+      "materials": [
+        "bronze",
+        "aluminum for deep bells",
+        "leather or plastic handle",
+        "felt"
+      ],
+      "quirks": [
+        {
+          "text": "Church ringers wanted a warm place for winter practice, and the tower bells annoyed the neighbors. So they took a set of small bells to the pub.",
+          "ref": 35
+        },
+        {
+          "text": "P. T. Barnum brought a team of ringers from Lancashire to the United States in the 1840s and sold them as Swiss. They had to wear Alpine costumes, and he told them not to speak English in public.",
+          "ref": 34
+        },
+        {
+          "text": "Handbells were once a mass sport. The big contests, such as the yearly one at the Belle Vue zoo from 1855 to 1925, drew up to 20,000 people.",
+          "ref": 35
+        },
+        {
+          "text": "The ringers wear gloves. At first the gloves protected the leather handles from the oil of the skin. Now they keep the bronze clean and the hands safe.",
+          "ref": 34
+        }
+      ],
+      "hear": [
+        {
+          "work": "Merry and Bright: A Celebration of Carols",
+          "by": "Back Bay Ringers",
+          "year": 2007,
+          "what": "A handbell choir plays carols. Try to follow one melody as it jumps from ringer to ringer.",
+          "ref": 36
+        },
+        {
+          "work": "Perpetual Motion",
+          "by": "Back Bay Ringers",
+          "year": 2010,
+          "what": "Concert pieces that show how fast a team can pass the notes.",
+          "ref": 36
+        }
+      ],
+      "links": {
+        "earlier": [
+          "church-bell"
+        ],
+        "relatives": [
+          "carillon",
+          "crotales"
+        ]
+      },
+      "scene": [
+        "church",
+        "chamber",
+        "folk"
+      ],
+      "look": "A bell of polished golden bronze with a loop for a handle. The bell has a round shoulder, a straight waist and a wide open mouth, a little like a tulip upside down. The handle is a flat strap of stiff plastic or leather, bent to a loop and about as long as the bell. Between the bell and the handle sits a round plastic disc that protects the hand. Inside hangs a short metal arm on a hinge, with a head of felt or plastic. It can swing only forward and back. The sizes differ a lot: the smallest fits into a hand, the largest is as wide as a bucket. Place 25 of them on a long table with a thick foam top and a dark cloth. They lie on their sides in one row, handles to the ringer, largest on the left. The ringers stand behind the table and wear black or white gloves.",
+      "refs": [
+        8,
+        33,
+        34,
+        35,
+        36,
+        37,
+        113
+      ]
+    },
+    {
+      "id": "church-bell",
+      "name": "Church bell",
+      "also": {
+        "de": "Kirchenglocke",
+        "fr": "cloche",
+        "it": "campana",
+        "other": [
+          "Glocke",
+          "tower bell"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.242.122",
+      "from": 400,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A huge cup of bronze in a tower, heard over a whole town. For some fifteen hundred years bells have called the people of Europe to church.",
+      "how": "The clapper strikes the thick rim, and the whole bell bends in and out like a ring. It gives many tones at once, and founders have fixed names for the lowest ones: hum, prime, tierce, quint and nominal. The founder cuts metal from the inside until they fit. The tierce is a minor third, and it gives a bell its sad color. The main note of a stroke is not really there: the ear builds it from three higher tones.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Height of Big Ben",
+          "value": 2.29,
+          "unit": "m",
+          "ref": 38
+        },
+        {
+          "name": "Diameter of Big Ben at the mouth",
+          "value": 2.74,
+          "unit": "m",
+          "ref": 38
+        },
+        {
+          "name": "Weight of Big Ben",
+          "value": 13700,
+          "unit": "kg",
+          "ref": 38
+        },
+        {
+          "name": "Weight of the Liberty Bell",
+          "value": 943,
+          "unit": "kg",
+          "ref": 39
+        },
+        {
+          "name": "Height of the Tsar Bell",
+          "value": 6.14,
+          "unit": "m",
+          "ref": 40
+        }
+      ],
+      "materials": [
+        "bronze, about 80 percent copper and 20 percent tin",
+        "iron clapper",
+        "wood"
+      ],
+      "quirks": [
+        {
+          "text": "Big Ben is cracked. The foundry said that the first hammer was more than twice as heavy as allowed. The bell cracked within three months of its first strike in 1859. Workers turned it by an eighth so that the hammer hits another place, and it still rings with the crack.",
+          "ref": 38
+        },
+        {
+          "text": "The Tsar Bell in Moscow, the heaviest one, has never rung. In a fire in 1737 people threw cold water on it, it cracked, and a piece of more than ten tons broke off. The rest later served as a chapel.",
+          "ref": 40
+        },
+        {
+          "text": "The wide gap in the Liberty Bell is not the crack. It is the repair. In 1846 workers drilled the thin crack wider to keep it from growing, and more than 40 drill marks still show. Then a second crack ended its voice.",
+          "ref": 39
+        },
+        {
+          "text": "A bell mold is made of loam mixed with straw and horse manure. The thickest part of the finished bell is about one thirteenth of its width.",
+          "ref": 41
+        }
+      ],
+      "hear": [
+        {
+          "work": "Tosca",
+          "by": "Giacomo Puccini",
+          "year": 1900,
+          "what": "The start of the third act. Puccini went to Rome to listen to the bells of St. Peter's before he wrote it.",
+          "ref": 42
+        },
+        {
+          "work": "Symphonie fantastique",
+          "by": "Hector Berlioz",
+          "year": 1830,
+          "what": "Deep bells toll in the last part, the dream of a witches' sabbath.",
+          "ref": 43
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "carillon",
+          "handbells",
+          "tubular-bells"
+        ]
+      },
+      "scene": [
+        "church",
+        "orchestra",
+        "opera"
+      ],
+      "look": "A heavy cup of bronze with its mouth down, a little wider than it is high: Big Ben is 2.29 m high and 2.74 m wide. From the top: a crown of thick loops, a flat round head, a rounded shoulder, a long waist that curves inward, and a rim that flares out. Just above the rim is the thickest part, the sound bow, about one thirteenth of the width. The color is dark brown with green streaks, and brighter where the clapper strikes. Raised lines run round the shoulder and the waist, with letters between them. The crown is bolted to a thick beam of oak or steel with a bearing at each end, and one end carries a large wheel for the rope. Inside hangs an iron clapper with a ball near the end. It reaches just below the rim. Set the bell in a strong frame of oak beams in a stone room with slatted windows.",
+      "refs": [
+        8,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    },
+    {
+      "id": "cimbalom",
+      "name": "Cimbalom",
+      "also": {
+        "fr": "cymbalum",
+        "other": [
+          "cimbál",
+          "țambal",
+          "tsymbaly"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "314.122-4,5",
+      "from": 1874,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "The concert dulcimer of Hungary: a grand piano without keys. The player strikes the strings with two light beaters, and the sound is wild, bright and full of echoes.",
+      "how": "Two beaters wrapped in cotton strike steel strings that lie flat above a thin soundboard. Each note has three or four strings, all tuned alike. The bridges stand on the board and pass the shaking on to it. Some bridges divide a string, so that both parts give a different note. All strings ring on together until the player lifts a foot from the pedal and dampers press on them.",
+      "range": {
+        "low": "C2",
+        "high": "E6",
+        "note": "The model of Schunda. Modern concert instruments reach further, from A1 to A6.",
+        "ref": 46
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the front side",
+          "value": 140,
+          "unit": "cm",
+          "ref": 46
+        },
+        {
+          "name": "Length of the back side",
+          "value": 95,
+          "unit": "cm",
+          "ref": 46
+        },
+        {
+          "name": "Length of a sloping side",
+          "value": 74,
+          "unit": "cm",
+          "ref": 46
+        },
+        {
+          "name": "Depth of the case",
+          "value": 15,
+          "unit": "cm",
+          "ref": 46
+        },
+        {
+          "name": "Weight, heavy models",
+          "value": 95,
+          "unit": "kg",
+          "ref": 46
+        }
+      ],
+      "materials": [
+        "softwood soundboard",
+        "hardwood case",
+        "steel strings",
+        "copper wound bass strings",
+        "iron",
+        "cotton"
+      ],
+      "quirks": [
+        {
+          "text": "Its strings pull with a force of about ten tons. Two iron beams and a row of posts hide inside the case and keep it from folding up.",
+          "ref": 46
+        },
+        {
+          "text": "Igor Stravinsky heard Aladár Rácz play one and then bought his own. He put it into several works, among them Renard.",
+          "ref": 47
+        },
+        {
+          "text": "The voice of the spy film The Ipcress File from 1965 is a cimbalom. John Barry used it for the main theme.",
+          "ref": 47
+        },
+        {
+          "text": "Before József Schunda gave it four legs and then, in 1874, a pedal, players put a small one on a barrel, on a table or on their knees.",
+          "ref": 46
+        }
+      ],
+      "hear": [
+        {
+          "work": "Háry János Suite",
+          "by": "Zoltán Kodály",
+          "year": 1927,
+          "what": "The cimbalom sits in the middle of a symphony orchestra and brings the sound of a Hungarian village band.",
+          "ref": 48
+        },
+        {
+          "work": "The Ipcress File",
+          "by": "John Barry, with John Leach",
+          "year": 1965,
+          "what": "The lonely main theme.",
+          "ref": 47
+        }
+      ],
+      "links": {
+        "earlier": [
+          "hammered-dulcimer"
+        ],
+        "relatives": [
+          "zither",
+          "grand-piano"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "folk",
+        "studio",
+        "solo"
+      ],
+      "look": "A heavy trapezoid table of dark polished wood on four turned legs, without a lid when played. The long side, 140 cm, faces the player. The far side is 95 cm long, the two slanting sides 74 cm, and the case is 15 cm deep. On top lies a pale soundboard with two or more round holes with carved roses. Many strings cross it from left to right in groups of three or four, silver in the high notes and copper brown in the low ones. They run over small bridges that look like rows of chess pawns under long rods, set in slanting lines, so the strings cross in a flat X. Rows of steel tuning pins stand on the right edge. Two felt dampers lie across the strings near the sides, and a pedal hangs between the legs. The two beaters are thin and curved up at the end, with white cotton round the tip.",
+      "refs": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "id": "hammered-dulcimer",
+      "name": "Hammered dulcimer",
+      "also": {
+        "de": "Hackbrett",
+        "fr": "tympanon",
+        "it": "salterio",
+        "other": [
+          "dulcimer"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1140,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A flat box full of strings, played with two small wooden hammers. The notes run into each other like rain. Like a piano it makes its sound with hammers, but here the player holds them.",
+      "how": "Light hammers bounce on pairs of steel strings. A bridge under each pair sends the shaking into the thin top, and the box makes it loud. The treble bridge stands where it divides the string in two parts, two to three. So one string gives two notes, a fifth apart, one on each side. Many have no dampers, so the old notes ring on under the new ones.",
+      "range": {
+        "low": "D3",
+        "high": "E6",
+        "note": "A small modern concert model. The largest ones start at A1.",
+        "ref": 51
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the long side, small concert model",
+          "value": 104,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Length of the short side",
+          "value": 46,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Depth from front to back",
+          "value": 43,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Thickness",
+          "value": 10,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Weight",
+          "value": 6.8,
+          "unit": "kg",
+          "ref": 51
+        },
+        {
+          "name": "Length of the long side, largest model",
+          "value": 127,
+          "unit": "cm",
+          "ref": 52
+        }
+      ],
+      "materials": [
+        "sapele or birch",
+        "maple",
+        "steel strings",
+        "bronze strings",
+        "wood hammers"
+      ],
+      "quirks": [
+        {
+          "text": "Paul Van Arsdale played with hammers made from hacksaw blades. The Irish player John Rea made his from old bicycle spokes with wool round them.",
+          "ref": 53
+        },
+        {
+          "text": "The oldest sure picture of one is carved in ivory. On the cover of a prayer book from about 1140 King David strikes the strings with two little sticks.",
+          "ref": 54
+        },
+        {
+          "text": "The first tuning of a new one takes a long time. With practice a player tunes the whole instrument in less than 15 minutes.",
+          "ref": 55
+        },
+        {
+          "text": "The name comes from a Latin and a Greek word and means sweet song. The town council book of Zurich used the plainer German name Hackbrett in 1447.",
+          "ref": 54
+        }
+      ],
+      "hear": [
+        {
+          "work": "Traditional Music on the Hammer Dulcimer",
+          "by": "John Rea",
+          "year": 1979,
+          "what": "Irish dance tunes on the instrument that his brother built, struck with hammers of bicycle spokes.",
+          "ref": 56
+        },
+        {
+          "work": "Drops of Brandy",
+          "by": "John Rea and Seán McAloon",
+          "year": 1976,
+          "what": "Two players share old Irish tunes.",
+          "ref": 56
+        }
+      ],
+      "links": {
+        "earlier": [
+          "psaltery"
+        ],
+        "relatives": [
+          "cimbalom",
+          "zither",
+          "square-piano"
+        ]
+      },
+      "scene": [
+        "folk",
+        "early",
+        "solo"
+      ],
+      "look": "A flat wooden box in the shape of a trapezoid, tilted toward the player on a light stand. The long side is near the player: 104 cm (41 in). The far side is only 46 cm (18 in), the box is 43 cm from front to back and 10 cm thick. The top is brown wood with a satin shine and one or two round holes with a carved rose. Two long bridges run from front to back, one near the middle and one near the right side. They are strips of wood with a row of small black and white saddles, and the white ones mark the start of a scale. Some 30 pairs of thin silver strings cross from left to right. They rise to one bridge and pass through gaps under the other, so the two sets cross like fingers. Steel tuning pins stand on the right rail. The hammers are 20 cm wooden sticks, as thin as spoons, with a small curved head.",
+      "refs": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "steelpan",
+      "name": "Steelpan",
+      "also": {
+        "other": [
+          "steel drum",
+          "pan"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.24",
+      "from": 1947,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "An oil drum that became an instrument with exact notes. It was born in Trinidad in the 1930s and 1940s and is now the national instrument of Trinidad and Tobago.",
+      "how": "The bowl holds many flat ovals, one for each note. The steel around an oval curves, and the curve keeps the shaking inside, so each oval sounds for itself. The tuner hammers every oval until its first few tones fit together: main note, octave and double octave. The player lets short sticks with rubber tips bounce on the center of an oval.",
+      "range": {
+        "low": "D4",
+        "high": "F6",
+        "note": "The lead pan with 28 notes. Some start at C4. Deeper pans of the family use several whole drums.",
+        "ref": 57
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Diameter of the drum",
+          "value": 59.5,
+          "unit": "cm",
+          "ref": 58
+        },
+        {
+          "name": "Height of the cut side of a lead pan",
+          "value": 140,
+          "unit": "mm",
+          "ref": 57
+        },
+        {
+          "name": "Depth of the bowl",
+          "value": 200,
+          "unit": "mm",
+          "ref": 57
+        },
+        {
+          "name": "Length of the largest note, D4",
+          "value": 155,
+          "unit": "mm",
+          "ref": 57
+        },
+        {
+          "name": "Length of the smallest note, F6",
+          "value": 55,
+          "unit": "mm",
+          "ref": 57
+        }
+      ],
+      "materials": [
+        "steel",
+        "chrome",
+        "rubber",
+        "wood sticks"
+      ],
+      "quirks": [
+        {
+          "text": "The rulers of colonial Trinidad banned drums. People then made music with bamboo, later with biscuit tins, and at last with empty oil drums.",
+          "ref": 59
+        },
+        {
+          "text": "The steel becomes hard and brittle from all the hammer blows. In the old way the maker softens it over a bonfire with worn car tires in it.",
+          "ref": 60
+        },
+        {
+          "text": "The pan with the highest notes of the band is called the tenor. The odd name is a leftover from its history.",
+          "ref": 57
+        },
+        {
+          "text": "In 1951 a band from Trinidad sailed to the Festival of Britain. It was the first steelband with instruments made only from oil drums, and it showed the pan to the world.",
+          "ref": 61
+        }
+      ],
+      "hear": [
+        {
+          "work": "NO one To kNOW one",
+          "by": "Andy Akiho",
+          "year": 2011,
+          "what": "New chamber music with the steelpan in the center, written by a composer who plays it.",
+          "ref": 62
+        },
+        {
+          "work": "Music from Oil Drums",
+          "by": "Pete Seeger, with Kim Loy Wong",
+          "year": 1956,
+          "what": "A film that shows how a plain oil drum turns into a pan, with music by the players.",
+          "ref": 59
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "gong",
+          "marimba"
+        ]
+      },
+      "scene": [
+        "folk",
+        "band",
+        "jazz",
+        "solo"
+      ],
+      "look": "The top end of an oil drum, hammered down to a round bowl and shiny like a mirror from chrome. It is 60 cm wide (23 in). The bowl is 20 cm deep, and a straight side of only 14 cm (6 in) is left below the rim, so from the side it looks like a flat cake tin with a rounded belly. The inside is covered with 28 ovals that bulge up a little, each with a thin groove round it: 12 large ones in a ring at the rim, 11 smaller ones in a second ring, and 5 small round ones at the bottom. The largest is 15 cm long, the smallest 5.5 cm. The pan hangs at waist height from a stand with two arms, by two short cords at the rim, and tilts a little toward the player. The two sticks are as short as pencils, wrapped at the tip with strips of rubber, often from a bicycle inner tube.",
+      "refs": [
+        8,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ]
+    },
+    {
+      "id": "musical-saw",
+      "name": "Musical saw",
+      "also": {
+        "de": "Singende Säge",
+        "fr": "scie musicale",
+        "it": "sega musicale",
+        "other": [
+          "singing saw",
+          "lame sonore"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "132.1",
+      "from": 1870,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A carpenter's saw played with a violin bow. Its voice slides from note to note like a ghost or a lonely soprano.",
+      "how": "The player holds the handle between the knees and bends the blade into the shape of an S. At the place where the curve changes its direction, the steel can shake and the energy stays there. It does not leak away to the hand or the handle. The bow strokes the smooth back edge exactly at this sweet spot. More bend moves the spot to a narrower part of the blade, and the note goes up.",
+      "range": {
+        "low": "Ab3",
+        "high": "F6",
+        "note": "A tenor saw from an American maker. Most saws cover two to two and a half octaves.",
+        "ref": 65
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of a common musical saw",
+          "value": 711,
+          "unit": "mm",
+          "ref": 66
+        },
+        {
+          "name": "Length of an ordinary carpenter saw",
+          "value": 660,
+          "unit": "mm",
+          "ref": 66
+        },
+        {
+          "name": "Width at the handle",
+          "value": 13,
+          "unit": "cm",
+          "ref": 67
+        },
+        {
+          "name": "Width at the tip",
+          "value": 2.5,
+          "unit": "cm",
+          "ref": 67
+        }
+      ],
+      "materials": [
+        "spring steel",
+        "wooden handle",
+        "violin or cello bow"
+      ],
+      "quirks": [
+        {
+          "text": "Marlene Dietrich played it. A fellow actor taught her in Vienna in 1927 and gave her his saw as a farewell gift. In 1944 she played it in shows for American soldiers.",
+          "ref": 67
+        },
+        {
+          "text": "Physicists at Harvard compared the sweet spot with a topological insulator, a strange kind of matter that carries current only at its edge. Any S shape works. A plain arch stays dull.",
+          "ref": 68
+        },
+        {
+          "text": "On 18 July 2009 in New York 53 people played the saw together, a Guinness world record.",
+          "ref": 67
+        },
+        {
+          "text": "The saw was once a craze. In the 1920s and 1930s people bought about 30,000 musical saws in a normal year.",
+          "ref": 66
+        }
+      ],
+      "hear": [
+        {
+          "work": "Ancient Voices of Children",
+          "by": "George Crumb",
+          "year": 1970,
+          "what": "A saw glides through a dream world of voices, oboe, harp and toy piano.",
+          "ref": 118
+        },
+        {
+          "work": "Œdipe",
+          "by": "George Enescu",
+          "year": 1931,
+          "what": "The end of the second act: the Sphinx dies with a long slide that starts in the singer and goes on in the saw.",
+          "ref": 67
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "flexatone",
+          "theremin"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "studio",
+        "opera"
+      ],
+      "look": "A long hand saw, 71 cm (28 in) from end to end. The blade is a slim trapezoid of bright steel, 13 cm wide at the handle and only 2.5 cm at the tip, and thinner than a coin. The handle is brown wood with a closed grip and a few brass screws. The lower edge has short dull teeth, and the best French saws have none at all. For the playing position, let a person sit on a chair and hold the handle between the thighs, with the blade upright and the teeth toward the body. The left hand holds the tip and bends the blade sideways into a soft S. Some players use a small wooden grip clamped to the tip. The right hand draws a violin bow across the smooth back edge at the straight part in the middle of the S.",
+      "refs": [
+        8,
+        60,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        118
+      ]
+    },
+    {
+      "id": "glass-harp",
+      "name": "Glass harp",
+      "also": {
+        "de": "Glasharfe",
+        "fr": "verrillon",
+        "other": [
+          "musical glasses",
+          "singing glasses"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "133.2",
+      "from": 1741,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A table of wine glasses that sing when a wet finger rubs the rim. In the 1740s people in Dublin and London went to concerts to hear it, years before Benjamin Franklin turned the idea into a machine.",
+      "how": "A wet finger does not slide evenly over glass. It sticks and slips hundreds of times each second and pushes the rim in and out. The glass answers at its own pitch, and the sound swells as long as the finger moves. The size and the thickness of the glass set the note. Water in the glass makes it lower. Some modern sets need no water, because each glass is ground or chosen for its own note.",
+      "range": {
+        "low": "G4",
+        "high": "C7",
+        "note": "A maker's set with 30 glasses. Bruno Hoffmann played a larger one from G3 to D7.",
+        "ref": 71
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the case",
+          "value": 98,
+          "unit": "cm",
+          "ref": 71
+        },
+        {
+          "name": "Depth of the case",
+          "value": 37,
+          "unit": "cm",
+          "ref": 71
+        },
+        {
+          "name": "Height with the glasses",
+          "value": 18,
+          "unit": "cm",
+          "ref": 71
+        },
+        {
+          "name": "Weight",
+          "value": 9,
+          "unit": "kg",
+          "ref": 71
+        }
+      ],
+      "materials": [
+        "blown glass",
+        "hardwood",
+        "flock cloth"
+      ],
+      "quirks": [
+        {
+          "text": "Richard Pockrich of Dublin first struck his glasses with sticks. The story goes that he played for the bailiffs who came to arrest him, and the music charmed them so much that they let him go.",
+          "ref": 72
+        },
+        {
+          "text": "The same Pockrich proposed a law for the day when people live forever: everybody who reaches the age of 999 shall count as dead.",
+          "ref": 73
+        },
+        {
+          "text": "Before he became a famous opera composer, Christoph Willibald Gluck played a concert in London in 1746 on 26 drinking glasses filled with spring water.",
+          "ref": 74
+        },
+        {
+          "text": "The GlassDuo from Poland ordered about 2,000 glasses to find the right ones for its own instrument, and says that it is the biggest in the world.",
+          "ref": 75
+        }
+      ],
+      "hear": [
+        {
+          "work": "Shine On You Crazy Diamond",
+          "by": "Pink Floyd",
+          "year": 1975,
+          "what": "The soft glow at the very beginning has the sound of rubbed glasses in it.",
+          "ref": 74
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "glass-armonica"
+        ]
+      },
+      "scene": [
+        "chamber",
+        "solo",
+        "rock"
+      ],
+      "look": "A shallow case of dark hardwood, 98 cm long, 37 cm deep and 18 cm high with the glasses. About 30 thin wine glasses stand in it in three rows, close together but not touching. All are clear glass with stems, and all have the same round bowl shape in different sizes. The largest are on the left, the smallest, not much larger than an egg, on the right. The stems reach different depths, so all rims lie at exactly one height, like a flat field of shining circles. The floor of the case is covered with black or dark red cloth, and the feet of the glasses are fixed in it. There is no water in the glasses, only a small bowl beside the case to wet the fingers. The case stands on a table. The player bends over it with flat hands and circles on two or more rims at once.",
+      "refs": [
+        8,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "id": "kalimba",
+      "name": "Kalimba",
+      "also": {
+        "de": "Kalimba",
+        "other": [
+          "thumb piano",
+          "mbira",
+          "sansa",
+          "karimba"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "122.1",
+      "from": 1954,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A little box with metal tongues that you play with your thumbs. Its family is more than a thousand years old in Africa, and in 1954 Hugh Tracey made this form of it for the whole world.",
+      "how": "Each tongue is a strip of spring steel, held firmly near one end by a bar. The thumb pushes the free end down and lets it snap up. A long tongue shakes slowly and sounds low, a short one sounds high. Each tongue can slide under the bar, and this tunes it. The high extra tones die in a moment and leave an almost pure note. The wooden box makes it louder.",
+      "range": {
+        "low": "B3",
+        "high": "D6",
+        "note": "The treble model of Hugh Tracey with 17 tongues, in the key of G. The alto covers G3 to G5.",
+        "ref": 79
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length, treble model",
+          "value": 178,
+          "unit": "mm",
+          "ref": 79
+        },
+        {
+          "name": "Width at the wide end",
+          "value": 127,
+          "unit": "mm",
+          "ref": 79
+        },
+        {
+          "name": "Width at the narrow end",
+          "value": 105,
+          "unit": "mm",
+          "ref": 79
+        },
+        {
+          "name": "Depth",
+          "value": 33,
+          "unit": "mm",
+          "ref": 79
+        },
+        {
+          "name": "Width of a tongue",
+          "value": 4,
+          "unit": "mm",
+          "ref": 79
+        },
+        {
+          "name": "Weight",
+          "value": 0.3,
+          "unit": "kg",
+          "ref": 79
+        }
+      ],
+      "materials": [
+        "kiaat wood",
+        "spring steel"
+      ],
+      "quirks": [
+        {
+          "text": "The longest tongue is in the middle. The scale goes up by jumping left, right, left, right to both sides, so the thumbs take turns.",
+          "ref": 82
+        },
+        {
+          "text": "In 1586 the Portuguese missionary Father dos Santos described one with nine iron tongues. The players let their thumb nails grow long for it.",
+          "ref": 81
+        },
+        {
+          "text": "When Hugh Tracey showed a few kalimbas in the United States in the early 1960s, a toy company liked them so much that it ordered 10,000.",
+          "ref": 80
+        },
+        {
+          "text": "Among the Shona of Zimbabwe a buzz belongs to the sound. Bottle caps or shells rattle on the instrument and help to call the spirits of the ancestors.",
+          "ref": 82
+        }
+      ],
+      "hear": [
+        {
+          "work": "Kalimba Story",
+          "by": "Earth, Wind & Fire",
+          "year": 1974,
+          "what": "Maurice White plays it through an amplifier, and the band leaves room for it.",
+          "ref": 83
+        },
+        {
+          "work": "Evil",
+          "by": "Earth, Wind & Fire",
+          "year": 1973,
+          "what": "A treble kalimba against a hard funk band. Maurice White had changed its tuning so that he could trill with both thumbs.",
+          "ref": 83
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "marimba",
+          "toy-piano"
+        ]
+      },
+      "scene": [
+        "folk",
+        "studio",
+        "rock",
+        "solo"
+      ],
+      "look": "A small flat box of reddish brown wood that fits into two hands: 18 cm long (7 in), 12.7 cm wide at the near end, 10.5 cm at the far end and only 3.3 cm deep. The top has one round sound hole in the lower half, and the back has two small holes for the fingers. Across the upper half lies a metal bracket like a low bridge. It presses 17 flat tongues of silver steel onto two small rails. Each tongue is 4 mm wide and bends up a little at its free end, which points to the player. The longest is in the middle, and they get shorter to both sides, so the ends form a V or a wide arrow. The marked ones have a dab of color. The player holds the box by its sides, with the thumbs above the tongues and the fingers below.",
+      "refs": [
+        8,
+        79,
+        80,
+        81,
+        82,
+        83
+      ]
+    },
+    {
+      "id": "roto-toms",
+      "name": "Roto-toms",
+      "also": {
+        "de": "Rototoms",
+        "other": [
+          "rototom"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1965,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Drums without a body. You turn the whole drum like a wheel, and the note climbs or falls while it sounds.",
+      "how": "A drumhead sits in a ring on a light metal wheel, and the wheel sits on a long screw. When the drum turns, the wheel moves along the screw and pulls the head tighter, so the note goes up. There is no shell and no air chamber. This gives a clear and dry note, but not a loud one, so a microphone helps.",
+      "range": null,
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "bass",
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Diameter of the largest head",
+          "value": 46,
+          "unit": "cm",
+          "ref": 84
+        },
+        {
+          "name": "Diameter of the smallest head",
+          "value": 15,
+          "unit": "cm",
+          "ref": 84
+        },
+        {
+          "name": "Length of the center bolt, drums of 15 to 25 cm",
+          "value": 178,
+          "unit": "mm",
+          "ref": 85
+        }
+      ],
+      "materials": [
+        "plastic drumhead",
+        "aluminum",
+        "steel"
+      ],
+      "quirks": [
+        {
+          "text": "The inventors built the first one from a practice pad and the tuning wheel of a bongo. They made fifteen of them for a new piece by Michael Colgrass in 1965.",
+          "ref": 86
+        },
+        {
+          "text": "The name took a while. First it was the Colgrass Drum, then the Tim-Tom, then the Timp-Tom. Only when the company Remo improved it did it become the Roto Tom.",
+          "ref": 86
+        },
+        {
+          "text": "Michael Tippett asked for 38 of them in The Rose Lake. Together they cover three octaves like a giant keyboard of drums.",
+          "ref": 84
+        }
+      ],
+      "hear": [
+        {
+          "work": "Time",
+          "by": "Pink Floyd",
+          "year": 1973,
+          "what": "After the clocks: two minutes of roto-toms, played by Nick Mason.",
+          "ref": 87
+        },
+        {
+          "work": "The Rose Lake",
+          "by": "Michael Tippett",
+          "year": 1993,
+          "what": "Listen for the drums that play real melodies, tuned in half steps.",
+          "ref": 84
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "timpani",
+          "drum-kit",
+          "timbales",
+          "tom-toms"
+        ]
+      },
+      "scene": [
+        "rock",
+        "orchestra",
+        "studio"
+      ],
+      "look": "A drum that is only a lid. A white or clear drumhead, 15 to 46 cm wide (6 to 18 in), is held by a flat steel hoop. Below it sits an open wheel of cast aluminum with a hub and curved spokes, a little wider than the head, so the edge sticks out by about 2 cm all round. Short tension screws run from the hoop to the wheel. The hub turns on one thick threaded steel bolt, 18 cm long, that points straight down. There is no shell at all: from the side it is a flat disc, a few centimeters thick, on a post, and from below you see through the spokes to the head. Make a set of three, with heads of 15, 20 and 25 cm (6, 8 and 10 in), side by side on one chrome rail, on a single stand with three legs. The rims lie level or tilt a little toward the player.",
+      "refs": [
+        84,
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "id": "flexatone",
+      "name": "Flexatone",
+      "also": {
+        "de": "Flexaton",
+        "fr": "flexatone",
+        "it": "flessatono"
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "112.12",
+      "from": 1922,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A small steel sheet that wails when you shake it. In cartoons it is the sound of ghosts and of things that slide.",
+      "how": "Two wooden balls sit on springs, one on each side of a thin steel sheet. When the player shakes the frame, the balls hit the sheet from both sides in fast turns. The thumb pushes on the free end and bends the sheet. The more it bends, the higher the note. So the player steers the melody with one thumb, and it always slides.",
+      "range": null,
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the steel sheet, large model",
+          "value": 22,
+          "unit": "cm",
+          "ref": 89
+        },
+        {
+          "name": "Weight, large model",
+          "value": 0.32,
+          "unit": "kg",
+          "ref": 90
+        }
+      ],
+      "materials": [
+        "spring steel",
+        "steel wire",
+        "wooden balls"
+      ],
+      "quirks": [
+        {
+          "text": "A company in New York sold it in the 1920s for dance bands. The advertisement promised that it makes jazz even jazzier.",
+          "ref": 91
+        },
+        {
+          "text": "Composers mixed up the words. In many scores flexaton means the musical saw, which can play a slow melody. The famous case is the piano concerto by Khachaturian, who probably wanted the saw.",
+          "ref": 70
+        },
+        {
+          "text": "It went from dance bands into serious music. Arnold Schoenberg used it in 1928 in his Variations for Orchestra, and later in two operas.",
+          "ref": 92
+        },
+        {
+          "text": "Gamers know it from the title music of Grand Theft Auto: San Andreas. It is also a typical sound of G-funk.",
+          "ref": 91
+        }
+      ],
+      "hear": [
+        {
+          "work": "Variations for Orchestra, op. 31",
+          "by": "Arnold Schoenberg",
+          "year": 1928,
+          "what": "Short trembling slides on top of the orchestra.",
+          "ref": 93
+        },
+        {
+          "work": "Sing Swan Song",
+          "by": "Can",
+          "year": 1972,
+          "what": "Its whine floats over the slow beat.",
+          "ref": 91
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "musical-saw",
+          "vibraslap",
+          "theremin"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "studio",
+        "rock"
+      ],
+      "look": "It looks like a small trowel in a wire frame, and one hand holds it. A thick steel wire is bent to a long narrow loop, and both ends meet in the grip. Inside the loop lies a thin sheet of shiny spring steel, about 22 cm long (9 in) on the large model. It is shaped like a tongue: wide at the far end, where it is fixed to the frame, and narrow at the free end near the grip, where the thumb lies. Two thin flat springs are fixed to the frame too, one above the sheet and one below. Each has a ball of pale wood at its tip, as large as a cherry, and the ball sits near the middle of the sheet, a finger's width away. The player closes the fist round the grip with the thumb on the sheet and shakes the thing from the wrist. No part is painted except perhaps the name of the maker on the steel.",
+      "refs": [
+        8,
+        70,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ]
+    },
+    {
+      "id": "almglocken",
+      "name": "Almglocken",
+      "also": {
+        "de": "Almglocken",
+        "other": [
+          "tuned cowbells",
+          "cencerros",
+          "alpine bells",
+          "cloches à vache"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.242.221",
+      "from": 1955,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "Cowbells with exact notes, hung in rows like the keys of a piano. Do not mix them up with the herd bells of Mahler and Strauss, which have no fixed notes and only paint the mountains.",
+      "how": "Each bell has a round belly of metal: sheet steel with a skin of copper, or brass. The clapper is gone. The player hits the wall near the rim with a mallet, and the wall swings in several ways at once. The tones do not fit together like those of a string, so the note is clear but a little sour. A big bell sounds low, a small one high. Herd bells are another thing. They keep their clappers, and the score does not say which notes they have. Mahler wants them very discreet, like a herd that grazes far away.",
+      "range": {
+        "low": "F3",
+        "high": "F7",
+        "note": "A full set of four octaves from one maker. The first piece, by Stockhausen, used 13 bells from F3 to C#7.",
+        "ref": 98
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Width of the rim, bell F3",
+          "value": 22,
+          "unit": "cm",
+          "ref": 97
+        },
+        {
+          "name": "Width of the rim, bell F4",
+          "value": 16,
+          "unit": "cm",
+          "ref": 97
+        },
+        {
+          "name": "Weight, lowest octave, 13 bells",
+          "value": 30.7,
+          "unit": "kg",
+          "ref": 97
+        }
+      ],
+      "materials": [
+        "sheet steel with a copper coat, or brass",
+        "steel rack",
+        "rubber or yarn mallets"
+      ],
+      "quirks": [
+        {
+          "text": "Karlheinz Stockhausen found the first set himself. He went to a cowbell factory in Lindau and picked the bells that had the right notes. They cost him about 60 dollars, and some were stolen later.",
+          "ref": 98
+        },
+        {
+          "text": "In the late 1840s American minstrel troupes already played tunes on cowbells. They made fun of the popular handbell choirs and called themselves Cowbellogians.",
+          "ref": 98
+        },
+        {
+          "text": "Cows do not seem to like them. In a Swiss study cows with a bell of 5.5 kg around the neck chewed the cud for more than two hours less a day, even if the bell made no sound.",
+          "ref": 99
+        },
+        {
+          "text": "Mahler was so careful about his herd bells that he promised to bring them along in person when another conductor played his Sixth Symphony in Berlin.",
+          "ref": 98
+        }
+      ],
+      "hear": [
+        {
+          "work": "Gruppen",
+          "by": "Karlheinz Stockhausen",
+          "year": 1957,
+          "what": "Three orchestras around the audience, and tuned cowbells in the middle of the storm.",
+          "ref": 100
+        },
+        {
+          "work": "Et exspecto resurrectionem mortuorum",
+          "by": "Olivier Messiaen",
+          "year": 1964,
+          "what": "Whole tunes on cowbells, played like a keyboard, between winds and gongs.",
+          "ref": 103
+        },
+        {
+          "work": "An Alpine Symphony",
+          "by": "Richard Strauss",
+          "year": 1915,
+          "what": "For comparison: here the bells are a herd on the pasture, without any fixed notes.",
+          "ref": 101
+        }
+      ],
+      "links": {
+        "earlier": [
+          "cowbell"
+        ],
+        "relatives": [
+          "handbells",
+          "crotales",
+          "tubular-bells",
+          "church-bell"
+        ]
+      },
+      "scene": [
+        "orchestra",
+        "chamber"
+      ],
+      "look": "Two rows of round, fat metal bells on a steel rack, from large to small. In a full set the upper row has the black keys. Each bell is bulging like a pear or a bowl, almost as wide as it is high, with an oval mouth that points down. The color is dull copper or brown. The lowest bells are as large as a bucket, 22 cm wide at the rim, and the smallest fit into a fist. The metal is thin, and you can see a seam on the narrow sides. A flat loop or a screw on the shoulder fixes each bell to its bar. There is no clapper inside. The player stands behind the rack with two or four mallets. The bells of herds look much the same, but they hang on wide leather straps and have clappers.",
+      "refs": [
+        8,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103
+      ]
+    },
+    {
+      "id": "jews-harp",
+      "name": "Jew's harp",
+      "also": {
+        "de": "Maultrommel",
+        "fr": "guimbarde",
+        "it": "scacciapensieri",
+        "other": [
+          "jaw harp",
+          "mouth harp",
+          "trump"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "121.221",
+      "from": -2000,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A small metal frame with a springy tongue that you hold to your teeth and pluck. Your own mouth is its body and picks the notes. It is one of the oldest instruments we know.",
+      "how": "A finger plucks the bent end of the tongue. The tongue hums one deep note that never changes, and in it hide many high overtones. Your mouth is a small room. Shape it as if you wanted to say a, o or e, and it makes one overtone louder than the others. In this way you pull a tune out of the hum. Breath makes it stronger. The frame rests on parted teeth, so that the tongue can swing freely between them. For more chords players change quickly between two or more harps of different pitch.",
+      "range": {
+        "low": "Bb3",
+        "high": "Eb7",
+        "note": "The overtones 3 to 32 of a harp with the deep note Eb2, about 7 cm long. Only the notes of this series exist, so there are gaps. A smaller harp starts higher.",
+        "ref": 104
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length, harp from Molln, 1950s",
+          "value": 64,
+          "unit": "mm",
+          "ref": 105
+        },
+        {
+          "name": "Width of the frame",
+          "value": 41.7,
+          "unit": "mm",
+          "ref": 105
+        },
+        {
+          "name": "Length, small Austrian harp, 19th century",
+          "value": 50.4,
+          "unit": "mm",
+          "ref": 105
+        },
+        {
+          "name": "Length, English cast iron harp",
+          "value": 104.3,
+          "unit": "mm",
+          "ref": 105
+        }
+      ],
+      "materials": [
+        "iron or brass frame",
+        "steel tongue",
+        "bamboo or bone for the oldest types"
+      ],
+      "quirks": [
+        {
+          "text": "Nobody knows for sure where the English name comes from. It has no special tie to the Jewish people. An English customs book wrote Jue harpes in 1481. Jaw harp sounds logical, but this word came only in the 1700s.",
+          "ref": 106
+        },
+        {
+          "text": "Its sound was too tempting, tells a magazine for folk music in Austria. Young men played it at night below the windows of their sweethearts, so in 1856 the Church banned it for some years.",
+          "ref": 104
+        },
+        {
+          "text": "In 1827 Charles Eulenstein amazed London with sixteen of them. The iron ruined his teeth, until a dentist made a sticky cover for them. Then he could play again.",
+          "ref": 107
+        },
+        {
+          "text": "A teacher of Beethoven wrote concertos for it. Johann Georg Albrechtsberger made seven, with a small orchestra, and four of them still exist.",
+          "ref": 108
+        }
+      ],
+      "hear": [
+        {
+          "work": "Concerto for jew's harp, mandora and orchestra",
+          "by": "Johann Georg Albrechtsberger",
+          "year": 1771,
+          "what": "A farm boy's instrument as a star in front of elegant strings.",
+          "ref": 108
+        },
+        {
+          "work": "Washington's Birthday",
+          "by": "Charles Ives",
+          "year": 1909,
+          "what": "Jew's harps twang in the middle of a wild barn dance.",
+          "ref": 109
+        },
+        {
+          "work": "Join Together",
+          "by": "The Who",
+          "year": 1972,
+          "what": "Pete Townshend twangs it over a synthesizer.",
+          "ref": 110
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "kalimba",
+          "overtone-singing",
+          "harmonica"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "rock",
+        "orchestra"
+      ],
+      "look": "It is tiny, only 6 to 10 cm long, and lies in one hand. The frame is one bent iron bar in the shape of a keyhole or a pear: a round loop at one end and two straight arms, close together, at the other. A thin blue steel tongue is fixed in the middle of the loop. It runs between the two arms with almost no gap, and past their ends it bends up at a right angle to a small hook. The left hand holds the loop, and the two arms touch the front teeth. The right finger plucks the hook in front of the lips. In Asia there are flat types of bamboo or brass, as long and thin as a comb.",
+      "refs": [
+        8,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "Timpani, Vienna Academy",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/timpani",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Timpani",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Timpani",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "List of membranophones by Hornbostel–Sachs number",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_membranophones_by_Hornbostel–Sachs_number",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3.6 Tuned drums",
+      "publisher": "Euphonics (Jim Woodhouse, Cambridge Philosophical Society)",
+      "url": "https://euphonics.org/3-6-tuned-drums/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Timpani",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/timpani/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Xylophone, Vienna Academy",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/xylophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Xylophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Xylophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Danse macabre (Saint-Saëns)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Danse_macabre_(Saint-Saëns)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "List of idiophones by Hornbostel–Sachs number",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_idiophones_by_Hornbostel–Sachs_number",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3.3 Marimbas and xylophones",
+      "publisher": "Euphonics (Jim Woodhouse, Cambridge Philosophical Society)",
+      "url": "https://euphonics.org/3-3-marimbas-and-xylophones/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marimba, Vienna Academy",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/marimba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Structure of the Marimba",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/mechanism/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marimba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Marimba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clair Omar Musser",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clair_Omar_Musser",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The origins of the Marimba",
+      "publisher": "Yamaha",
+      "url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/structure/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vibraphone, Vienna Academy",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/vibraphone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vibraphone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vibraphone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Memories of You",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Memories_of_You",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Deagan Vibraharps",
+      "publisher": "The Mallet Shop",
+      "url": "https://www.malletshop.com/deagan-archives/deagan-vibraharps",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About the vibraphone",
+      "publisher": "Jay Hoggard",
+      "url": "https://jayhoggard.com/blogs/vibes/posts/about-the-vibraphone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glockenspiel, Vienna Academy",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/glockenspiel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saul (Handel)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saul_(Handel)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glockenspiel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glockenspiel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tubular bells, Vienna Academy",
+      "publisher": "Vienna Symphonic Library",
+      "url": "https://www.vsl.co.at/academy/percussion/tubular-bells",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tubular bells",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tubular_bells",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel, tubular, hemispherical and ceramic bells",
+      "publisher": "Bill Hibbert, The Sound of Bells",
+      "url": "https://www.hibberts.co.uk/steel-bells/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tubular Bells (album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tubular_Bells",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Zildjian Low Octave Crotales (13 Notes)",
+      "publisher": "Steve Weiss Music",
+      "url": "https://www.steveweissmusic.com/products/zildjian-crotales-p0625",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Zildjian High Octave Crotales (13 Notes)",
+      "publisher": "Steve Weiss Music",
+      "url": "https://www.steveweissmusic.com/products/zildjian-crotales-p0615",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Crotales",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Crotales",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YYZ (song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/YYZ_(song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Crotales",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Crotales",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Percussion instruments",
+      "publisher": "Philharmonia Orchestra",
+      "url": "https://philharmonia.co.uk/resources/instruments/percussion/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Schulmerich Bells",
+      "publisher": "Schulmerich Bells",
+      "url": "https://www.schulmerichbells.com/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The history of English handbell ringing",
+      "publisher": "Chad Lawrence Nielsen",
+      "url": "https://chadlawrencenielsen.wordpress.com/the-history-of-english-handbell-ringing/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Handbell",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Handbell",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About the Back Bay Ringers",
+      "publisher": "Back Bay Ringers, Boston",
+      "url": "https://backbayringers.org/about/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Handglocke",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Handglocke",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Big Ben",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Big_Ben",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Liberty Bell",
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/inde/learn/historyculture/stories-libertybell.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tsar Bell",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tsar_Bell",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bell",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bell",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Puccini: Tosca",
+      "publisher": "Boston Symphony Orchestra",
+      "url": "https://www.bso.org/works/tosca",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Berlioz: Symphonie fantastique",
+      "publisher": "Boston Symphony Orchestra",
+      "url": "https://www.bso.org/works/symphonie-fantastique",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3.4 Church bells",
+      "publisher": "Euphonics (Jim Woodhouse, Cambridge Philosophical Society)",
+      "url": "https://euphonics.org/3-4-shells-bells-saws-and-steel-pans/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kirchenglocke",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Kirchenglocke",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cimbalom",
+      "publisher": "Budapest City (budapestcity.org)",
+      "url": "https://budapestcity.org/egyeb/hungaricum/magyar-hagyomany/cimbalom/index-en.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cimbalom",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cimbalom",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Háry János",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Háry_János",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cimbalom",
+      "publisher": "zithers.org",
+      "url": "https://zithers.org/cimbalom/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cymbalum",
+      "publisher": "Wikipedia (French)",
+      "url": "https://fr.wikipedia.org/wiki/Cymbalum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "D300 Hammered Dulcimer",
+      "publisher": "Dusty Strings",
+      "url": "https://manufacturing.dustystrings.com/dulcimer-models/d300",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "D670 Hammered Dulcimer",
+      "publisher": "Dusty Strings",
+      "url": "https://manufacturing.dustystrings.com/dulcimer-models/d670",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hammered dulcimer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hammered_dulcimer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hackbrett",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Hackbrett",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Beginner's Guide to Hammered Dulcimers",
+      "publisher": "Dusty Strings",
+      "url": "https://manufacturing.dustystrings.com/hammered-dulcimers/about-hammered-dulcimers/beginners-guide",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "John Rea (musician)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/John_Rea_(musician)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steel Pan Tuning: Tenor (Soprano)",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/app_a_soprano.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Pan Page: Choosing the drum",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/building01_choosing_drum.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Pan Page: History",
+      "publisher": "Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/pan/history.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "3.5 Steel pans and the musical saw",
+      "publisher": "Euphonics (Jim Woodhouse, Cambridge Philosophical Society)",
+      "url": "https://euphonics.org/3-5-steel-pans-and-the-musical-saw/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steelpan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Steelpan",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Discography",
+      "publisher": "Andy Akiho",
+      "url": "https://www.andyakiho.com/pages/discography",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Elliott \"Ellie\" Mannette, National Heritage Fellow",
+      "publisher": "National Endowment for the Arts",
+      "url": "https://www.arts.gov/honors/heritage/elliott-ellie-mannette",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Pan Page: Making the sticks",
+      "publisher": "Ulf Kronman, Stockholm Steelband",
+      "url": "https://stockholmsteelband.se/pan/tuning/building15_sticks.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saws",
+      "publisher": "Mussehl & Westphal",
+      "url": "https://www.musicalsaws.com/saws",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The musical saw",
+      "publisher": "theremin-saw.com",
+      "url": "https://www.theremin-saw.com/saw.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical saw",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Musical_saw",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The physics of a singing saw",
+      "publisher": "Harvard University, at ScienceDaily",
+      "url": "https://www.sciencedaily.com/releases/2022/04/220422114732.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Singende Säge",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Singende_Säge",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Khachaturian: Piano Concerto",
+      "publisher": "singende-saege.com",
+      "url": "https://www.singende-saege.com/khachaturian-piano-concerto.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glass harp",
+      "publisher": "G2 Glass Instrument Makers",
+      "url": "https://glassharp.eu/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Richard Pockrich and the Glass Harp",
+      "publisher": "National Museum of Ireland",
+      "url": "https://www.museum.ie/en-ie/collections-research/art-and-industry-collections/art-industry-collections-list/furniture/four-centuries-of-furnishings/19th-century-furniture/richard-pockrich-and-the-glass-harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Richard Pockrich (inventor)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Richard_Pockrich_(inventor)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glass harp",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glass_harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "GlassDuo's glass harp",
+      "publisher": "GlassDuo",
+      "url": "https://www.glassduo.com/en/glass-harp/glassduos-glass-harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History of the glass harp",
+      "publisher": "GlassDuo",
+      "url": "https://www.glassduo.com/en/glass-harp/history-of-the-glass-harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bruno Hoffmann",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bruno_Hoffmann",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glasharfe",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Glasharfe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alto, treble and 17-note kalimba: what is the difference?",
+      "publisher": "Kalimba Magic",
+      "url": "https://www.kalimbamagic.com/news-and-announcements/what-is-the-difference-between-alto-kalimba-treble-kalimba-17-note-kalimba-in-c",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hugh Tracey founds African Musical Instruments",
+      "publisher": "Kalimba Magic",
+      "url": "https://www.kalimbamagic.com/info/history/hugh-tracey-founds-african-musical-instruments-ami",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Very early kalimba history",
+      "publisher": "Kalimba Magic",
+      "url": "https://www.kalimbamagic.com/info/history/very-early-kalimba-history",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mbira",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mbira",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The kalimba meets pop culture",
+      "publisher": "Kalimba Magic",
+      "url": "https://www.kalimbamagic.com/info/history/the-kalimba-meets-pop-culture",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rototom",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rototom",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rototom",
+      "publisher": "Remo",
+      "url": "https://remo.com/product/rototom",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Al Payson and the history of the RotoTom",
+      "publisher": "rototomdrums.com",
+      "url": "https://www.rototomdrums.com/article_al_payson_history.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Time (Pink Floyd song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Time_(Pink_Floyd_song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rototom",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Rototom",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "LP 1-8 Flex-A-Tone Large",
+      "publisher": "Thomann",
+      "url": "https://www.thomann.de/intl/lp_18_flexaton_large.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "LP Flex-A-Tone Large (LP1-8)",
+      "publisher": "Steve Weiss Music",
+      "url": "https://www.steveweissmusic.com/products/lp-flex-a-tone-large",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flexatone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Flexatone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flexatone",
+      "publisher": "The Concise Oxford Dictionary of Music, at Encyclopedia.com",
+      "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/flexatone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Variations for Orchestra (Schoenberg)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Variations_for_Orchestra_(Schoenberg)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flexaton",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Flexaton",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Carnival of the Animals",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Carnival_of_the_Animals",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Berlioz: Treatise on instrumentation, extracts in English",
+      "publisher": "The Hector Berlioz Website",
+      "url": "http://www.hberlioz.com/Scores/BerliozTreatise.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cencerro, cowbell, tuned",
+      "publisher": "Kolberg Percussion",
+      "url": "https://kolberg.com/en/Cencerro-cowbell-tuned/CBF0-F1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Cowbell in Music and Culture",
+      "publisher": "John Matthew McGovern, University of Maryland",
+      "url": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/be8480db-e368-4ca8-9eb7-2322639487ca/content",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bells and Cowbells: Chronic Bell Exposure and Its Effect on Cows",
+      "publisher": "PLOS ONE",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0131632",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gruppen",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gruppen",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "An Alpine Symphony",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/An_Alpine_Symphony",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cowbell (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cowbell_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Et exspecto resurrectionem mortuorum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Et_exspecto_resurrectionem_mortuorum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Der Vierzeiler 1/2019: Das Zaubereisen, by Wolf Janscha",
+      "publisher": "Steirisches Volksliedwerk",
+      "url": "https://www.steirisches-volksliedwerk.at/download/277.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Maultrommeln",
+      "publisher": "Institute of Musicology, University of Würzburg",
+      "url": "https://www.musikwissenschaft.uni-wuerzburg.de/musikinstrumente/bestand/inventarliste/r1-2-lo3-7-w3-7-maultrommeln/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Michael Wright: The Search for the Origins of the Jew’s Harp",
+      "publisher": "Tran Quang Hai",
+      "url": "https://tranquanghaidanmoivn.wordpress.com/2014/06/17/michael-wright-the-search-for-the-origins-of-the-jews-harp-united-kingdom/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Eulenstein, Charles",
+      "publisher": "A Dictionary of Music and Musicians, Wikisource",
+      "url": "https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Eulenstein,_Charles",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Jew’s harp",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jew's_harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A Symphony: New England Holidays",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/New_England_Holidays",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Join Together (The Who song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Join_Together_(The_Who_song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Maultrommel",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Maultrommel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Jew’s Harp",
+      "publisher": "Encyclopædia Britannica 1911, Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Jew%27s_Harp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Handbells Available by Manufacturer",
+      "publisher": "Tortoise Climbing",
+      "url": "https://www.tortoiseclimbing.net/Recordings/HaSfL/Phase%20II/Hand%20Bells/Handbells-Available-by-Manufacturer.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphony No. 103 (Haydn)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._103_(Haydn)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music for Strings, Percussion and Celesta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Music_for_Strings,_Percussion_and_Celesta",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dalbergia stevensonii",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dalbergia_stevensonii",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Sorcerer's Apprentice (Dukas)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Sorcerer's_Apprentice_(Dukas)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ancient Voices of Children",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ancient_Voices_of_Children",
+      "read": "2026-12-30"
+    }
+  ]
+}
