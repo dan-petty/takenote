@@ -1,0 +1,3786 @@
+{
+ "asOf": "2026-12-30",
+ "refs": [
+  {
+   "title": "Infants relax in response to unfamiliar foreign lullabies",
+   "publisher": "Bainbridge and others, Nature Human Behaviour, 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8220405/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music playschool enhances children's linguistic skills",
+   "publisher": "Linnavalli and others, Scientific Reports, 2018",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5993803/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Two randomized trials provide no consistent evidence for nonmusical cognitive benefits of brief preschool music enrichment",
+   "publisher": "Mehr and others, PLOS ONE, 2013",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3859544/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The effects of musical training on child development: a randomized trial of El Sistema in Venezuela",
+   "publisher": "Alemán and others, Prevention Science, 2017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5602103/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music training alters the course of adolescent auditory development",
+   "publisher": "Tierney and others, PNAS, 2015",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4538630/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Deafness and hearing loss: safe listening",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The ice-breaker effect: singing mediates fast social bonding",
+   "publisher": "Pearce and others, Royal Society Open Science, 2015",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4632513/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "A community choir intervention to promote well-being among diverse older adults",
+   "publisher": "Johnson and others, Journals of Gerontology: Series B, 2018",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7328053/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Improved speech in noise perception in the elderly after 6 months of musical instruction",
+   "publisher": "Worschech and others, Frontiers in Neuroscience, 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8299120/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Never too late to start musical instrument training: effects on working memory and subcortical preservation in healthy older adults across 4 years",
+   "publisher": "Wang and others, Imaging Neuroscience, 2025",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12319798/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Learn to ring",
+   "publisher": "Central Council of Church Bell Ringers",
+   "url": "https://cccbr.org.uk/bellringing/learn/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Effect of singing interventions on symptoms of postnatal depression",
+   "publisher": "Fancourt and Perkins, British Journal of Psychiatry, 2018",
+   "url": "https://doi.org/10.1192/bjp.2017.29",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "White Hands Chorus NIPPON",
+   "publisher": "El Sistema Connect",
+   "url": "https://elsistemaconnect.or.jp/activity/whc-nippon/index.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Breathe Melodies for Mums",
+   "publisher": "Breathe Arts Health Research",
+   "url": "https://breatheahr.org/programmes/melodies-for-mums/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sing&Grow Music Therapy",
+   "publisher": "Play Matters Australia",
+   "url": "https://playmatters.org.au/sing-and-grow",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Enhancing lives through singing",
+   "publisher": "Sing Ireland",
+   "url": "https://singireland.ie/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Cantar: songs for small children (in Spanish)",
+   "publisher": "Maguaré, Ministry of Culture of Colombia",
+   "url": "https://maguare.gov.co/cantar/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Bookbug",
+   "publisher": "Scottish Book Trust",
+   "url": "https://www.scottishbooktrust.com/about/our-programmes/bookbug/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Nursery rhymes and songs",
+   "publisher": "Scottish Book Trust",
+   "url": "https://www.scottishbooktrust.com/resources-and-articles/nursery-rhymes-and-songs/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Free early literacy activities for children at your local library",
+   "publisher": "First 5 Forever, State Library of Queensland",
+   "url": "https://www.slq.qld.gov.au/first5forever/free-early-literacy-activities-children-your-local-library",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Wriggle and Rhyme",
+   "publisher": "Auckland Council Libraries",
+   "url": "https://www.aucklandlibraries.govt.nz/en/events/wriggle-and-rhyme.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Resources",
+   "publisher": "Hearing Aids for Music, a research project",
+   "url": "https://musicandhearingaids.org/resources/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music service and materials",
+   "publisher": "National Library Service for the Blind and Print Disabled, Library of Congress",
+   "url": "https://www.loc.gov/nls/services-and-resources/music-service-and-materials/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tutti Choir",
+   "publisher": "Tutti Arts",
+   "url": "https://tutti.org.au/arts-programs/tutti-choir/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Welcome to Natural Voice Network",
+   "publisher": "Natural Voice Network",
+   "url": "https://www.naturalvoice.net/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Who we are",
+   "publisher": "New Zealand Choral Federation",
+   "url": "https://nzcf.org.nz/about/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Community Music Victoria",
+   "publisher": "Community Music Victoria",
+   "url": "https://cmvic.org.au/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Effectiveness and cost-effectiveness of community singing on mental health-related quality of life of older people",
+   "publisher": "Coulton and others, British Journal of Psychiatry, 2015",
+   "url": "https://doi.org/10.1192/bjp.bp.113.129908",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Lungekor (lung choirs)",
+   "publisher": "Danish Lung Association",
+   "url": "https://lunge.dk/viden-hjaelp/lungehold-og-netvaerk/lungekor/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "ENO Breathe",
+   "publisher": "English National Opera",
+   "url": "https://www.eno.org/engage/eno-breathe/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "SingStrong",
+   "publisher": "COPD Support Ireland",
+   "url": "https://copd.ie/singstrong/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Singing for adults with chronic obstructive pulmonary disease",
+   "publisher": "McNamara and others, Cochrane Database of Systematic Reviews, 2017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5835013/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Use of Singing for Lung Health as an alternative training modality within pulmonary rehabilitation",
+   "publisher": "Kaasgaard and others, European Respiratory Journal, 2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117735/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Efficacy of a multicomponent singing intervention on communication and psychosocial functioning in chronic aphasia",
+   "publisher": "Siponkoski and others, Brain Communications, 2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9847537/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Neurological choirs and singing groups",
+   "publisher": "Music Therapy New Zealand",
+   "url": "https://www.musictherapy.org.nz/whats-happening/neuro-choirs/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Stroke a Chord",
+   "publisher": "Music and the Brain Foundation",
+   "url": "https://www.musicandthebrain.org.au/stroke-a-chord.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Group singing map",
+   "publisher": "The SingWell Project",
+   "url": "https://www.singwell.ca/group-singing-map/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "CeleBRation Choir",
+   "publisher": "University of Auckland, Centre for Brain Research",
+   "url": "https://www.auckland.ac.nz/en/fmhs/research/our-research-centres/fmhs-university-research-centres/cbr/community-initiatives/celebration-choir.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Get started",
+   "publisher": "Playlist for Life",
+   "url": "https://www.playlistforlife.org.uk/get-started/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About Voices in Motion",
+   "publisher": "Voices in Motion Choral Society",
+   "url": "https://voicesinmotionchoirs.org/about-voices-in-motion/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Singing for the Brain",
+   "publisher": "Alzheimer's Society",
+   "url": "https://www.alzheimers.org.uk/get-support/dementia-support-services/your-local-services/singing-for-the-brain",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music and Memory",
+   "publisher": "Music and Memory",
+   "url": "https://musicandmemory.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music-based therapeutic interventions for people with dementia",
+   "publisher": "van der Steen and others, Cochrane Database of Systematic Reviews, 2025",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11884930/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Hearing essay",
+   "publisher": "Evelyn Glennie",
+   "url": "https://www.evelyn.co.uk/hearing-essay/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music and the Deaf",
+   "publisher": "Music and the Deaf",
+   "url": "https://www.matd.org.uk/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The White Hands Chorus NIPPON",
+   "publisher": "Zero Project",
+   "url": "https://zeroproject.org/view/project/aa23b6e3-9f8b-409c-a9fe-6ce3bc437320",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Meet the White Hands Choir",
+   "publisher": "Dudamel Foundation",
+   "url": "https://www.dudamelfoundation.org/news/meet-the-white-hands-choir",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Vibrotactile beat sensitivity in deaf individuals: behavioral and neural evidence",
+   "publisher": "Gilmore and others, Cerebral Cortex, 2026",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13421781/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The saman dance (in French)",
+   "publisher": "UNESCO Intangible Cultural Heritage",
+   "url": "https://ich.unesco.org/fr/USL/saman-dance-00509",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Gumboot dance",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gumboot_dance",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "International Body Music Festival",
+   "publisher": "International Body Music Festival",
+   "url": "https://internationalbodymusicfestival.com/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About us",
+   "publisher": "Te Matatini Society",
+   "url": "https://www.tematatini.co.nz/about-us/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Getting started for beginners",
+   "publisher": "Dance for PD, Mark Morris Dance Group",
+   "url": "https://danceforparkinsons.org/take-a-class/for-dance-for-pd-beginners/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Dance by Phone",
+   "publisher": "Dance for PD, Mark Morris Dance Group",
+   "url": "https://danceforparkinsons.org/take-a-class/dance-by-phone/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tango (in Spanish)",
+   "publisher": "UNESCO Intangible Cultural Heritage",
+   "url": "https://ich.unesco.org/es/RL/tango-00258",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Folk England, before: English Folk Dance and Song Society",
+   "publisher": "Folk England",
+   "url": "https://www.folkengland.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sensory processing",
+   "publisher": "National Autistic Society",
+   "url": "https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Accessibility",
+   "publisher": "Sydney Opera House",
+   "url": "https://www.sydneyoperahouse.com/visit/accessibility",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Deep Listening",
+   "publisher": "Center for Deep Listening at Rensselaer",
+   "url": "https://www.deeplistening.rpi.edu/deep-listening/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "World Listening Project",
+   "publisher": "World Listening Project",
+   "url": "https://www.worldlisteningproject.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Festivals and series",
+   "publisher": "Esplanade, Theatres on the Bay",
+   "url": "https://www.esplanade.com/whats-on/festivals-and-series",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Improving access together",
+   "publisher": "Attitude is Everything",
+   "url": "https://attitudeiseverything.org.uk/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ocarina",
+   "publisher": "OHMI Connect",
+   "url": "https://ohmiconnect.org.uk/instruments/ocarina/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ukulele",
+   "publisher": "OHMI Connect",
+   "url": "https://ohmiconnect.org.uk/instruments/ukulele/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Studios",
+   "publisher": "Helsinki Central Library Oodi",
+   "url": "https://oodihelsinki.fi/en/services/studios/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Borrow a musical instrument",
+   "publisher": "Toronto Public Library",
+   "url": "https://tpl.ca/using-the-library/services/borrow-a-musical-instrument/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Musical instrument lending library",
+   "publisher": "Brooklyn Public Library",
+   "url": "https://www.bklynlibrary.org/music-instruments/more-details",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Drums",
+   "publisher": "OHMI Connect",
+   "url": "https://ohmiconnect.org.uk/instruments/drums/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The 28th Japan taiko festival of disabled players (in Japanese)",
+   "publisher": "Nippon Taiko Foundation",
+   "url": "https://nippon-taiko.or.jp/whatwedo/shogai/3809/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Taiko Community Alliance",
+   "publisher": "Taiko Community Alliance",
+   "url": "https://www.taikocommunityalliance.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Candombe and its social space (in Spanish)",
+   "publisher": "UNESCO Intangible Cultural Heritage",
+   "url": "https://ich.unesco.org/es/RL/candombe-and-its-socio-cultural-space-a-community-practice-00182",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About the guild",
+   "publisher": "Drum Circle Facilitators Guild",
+   "url": "https://dcfg.net/about/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Effects of group drumming interventions on anxiety, depression, social resilience and inflammatory immune response among mental health service users",
+   "publisher": "Fancourt and others, PLOS ONE, 2016",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4790847/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The 2026 carnival of Rio and inclusion (in Portuguese)",
+   "publisher": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-02/carnaval-2026-do-rio-reafirma-compromisso-com-diversidade-e-inclusao",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Membership and fees (in Finnish)",
+   "publisher": "Sambakoulu Império do Papagaio",
+   "url": "https://papagaio.fi/fi/etusivu/jasenyys/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "London School of Samba",
+   "publisher": "London School of Samba",
+   "url": "https://londonschoolofsamba.co.uk/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Community Balinese gamelan",
+   "publisher": "University of Waterloo and Conrad Grebel University College",
+   "url": "https://uwaterloo.ca/music/community-engagement/community-gamelan",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Gamelan (in French)",
+   "publisher": "UNESCO Intangible Cultural Heritage",
+   "url": "https://ich.unesco.org/fr/RL/gamelan-01607",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Melbourne Community Gamelan",
+   "publisher": "Melbourne Community Gamelan",
+   "url": "https://melgamelan.com.au/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Join us",
+   "publisher": "Gamelan Naga Mas",
+   "url": "https://www.nagamas.co.uk/join-us/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Trumpet and cornet",
+   "publisher": "OHMI Connect",
+   "url": "https://ohmiconnect.org.uk/instruments/trumpet-cornet/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "BandSafe",
+   "publisher": "Brass Bands England",
+   "url": "https://www.bbe.org.uk/bandsafe",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Protect your hearing",
+   "publisher": "Help Musicians",
+   "url": "https://www.helpmusicians.org.uk/get-support/physical-health/protect-your-hearing",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About us",
+   "publisher": "Field Band Foundation",
+   "url": "https://fieldband.org.za/about-us/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Find a band",
+   "publisher": "Brass Bands England",
+   "url": "https://www.bbe.org.uk/find-a-band",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Member bands",
+   "publisher": "Pan Trinbago",
+   "url": "https://www.pantrinbago.co.tt/Membership/MembershipDirectory.aspx",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Nongak, music, dance and rituals of village bands in Korea (in French)",
+   "publisher": "UNESCO Intangible Cultural Heritage",
+   "url": "https://ich.unesco.org/fr/RL/nongak-community-band-music-dance-and-rituals-in-the-republic-of-korea-00717",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Find a group",
+   "publisher": "New Horizons International Music Association",
+   "url": "https://newhorizonsmusic.org/Find_a_Group",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "East London Late Starters Orchestra",
+   "publisher": "East London Late Starters Orchestra",
+   "url": "https://www.ellso.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "An emerging late starters orchestra global network",
+   "publisher": "Irish Association of Youth Orchestras, 2021",
+   "url": "https://www.iayo.ie/news/emerging-late-starters-orchestra-network/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About the association",
+   "publisher": "New Horizons International Music Association",
+   "url": "https://newhorizonsmusic.org/about",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music institute and orchestra for blind girls",
+   "publisher": "Al Nour Wal Amal Association",
+   "url": "https://alnourwalamal-eg.org/en/mat_dept/music-institute-orchestra-for-blind-girls/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The occurrence of musculoskeletal complaints among professional musicians: a systematic review",
+   "publisher": "Kok and others, International Archives of Occupational and Environmental Health, 2015",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4786597/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Australian Society for Performing Arts Healthcare",
+   "publisher": "Australian Society for Performing Arts Healthcare",
+   "url": "https://www.aspah.org.au/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About the federation (in Japanese)",
+   "publisher": "Federation of Japan Amateur Orchestras",
+   "url": "https://www.jao.or.jp/about/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About us",
+   "publisher": "Making Music",
+   "url": "https://www.makingmusic.org.uk/about-us",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Bundesmusikverband Chor und Orchester (in German)",
+   "publisher": "Bundesmusikverband Chor und Orchester",
+   "url": "https://bundesmusikverband.de/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Orchestre Symphonique Kimbanguiste",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Orchestre_Symphonique_Kimbanguiste",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Figurenotes",
+   "publisher": "Drake Music Scotland",
+   "url": "https://drakemusicscotland.org/project/figurenotes/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Finding a tutor for your child",
+   "publisher": "NSPCC",
+   "url": "https://www.nspcc.org.uk/keeping-children-safe/outside-the-home/find-tutor-child/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Places for 2027 in the Red de Músicas de Medellín (in Spanish)",
+   "publisher": "Telemedellín",
+   "url": "https://telemedellin.tv/preinscripciones-red-de-musicas-medellin-2027/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "NEOJIBA (in Portuguese)",
+   "publisher": "State youth and children's orchestras of Bahia",
+   "url": "https://www.neojiba.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Buskaid",
+   "publisher": "Buskaid Trust",
+   "url": "https://buskaid.org.za/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Art of Music Foundation",
+   "publisher": "The Art of Music Foundation",
+   "url": "https://www.artofmusic.co.ke/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music Generation",
+   "publisher": "Music Generation",
+   "url": "https://www.musicgeneration.ie/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About Sistema Aotearoa",
+   "publisher": "Sistema Aotearoa",
+   "url": "https://www.sistemaaotearoa.org.nz/about",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music programs in 25 countries",
+   "publisher": "Playing For Change Foundation",
+   "url": "https://playingforchange.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Whistles",
+   "publisher": "OHMI Connect",
+   "url": "https://ohmiconnect.org.uk/instruments/whistles/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Comhaltas",
+   "publisher": "Comhaltas Ceoltóirí Éireann",
+   "url": "https://comhaltas.ie/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Fandango's Living Museum (in Spanish)",
+   "publisher": "UNESCO Intangible Cultural Heritage",
+   "url": "https://ich.unesco.org/es/BSP/fandango-s-living-museum-00502",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Jamulus: getting started",
+   "publisher": "Jamulus",
+   "url": "https://jamulus.app/wiki/Getting-Started",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Jamulus: play music online",
+   "publisher": "Jamulus",
+   "url": "https://jamulus.app/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "JackTrip",
+   "publisher": "CCRMA, Stanford University",
+   "url": "https://ccrma.stanford.edu/software/jacktrip/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sacred Harp singing",
+   "publisher": "Sacred Harp Musical Heritage Association",
+   "url": "https://fasola.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "North American Guild of Change Ringers",
+   "publisher": "North American Guild of Change Ringers",
+   "url": "https://www.nagcr.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Church music and church communities",
+   "publisher": "Royal School of Church Music",
+   "url": "https://www.rscm.org.uk/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sankirtana, ritual singing, drumming and dancing of Manipur (in French)",
+   "publisher": "UNESCO Intangible Cultural Heritage",
+   "url": "https://ich.unesco.org/fr/RL/sankirtana-ritual-singing-drumming-and-dancing-of-manipur-00843",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Welcome",
+   "publisher": "Australian and New Zealand Association of Bellringers",
+   "url": "https://www.anzab.org.au/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Wheelchair one-man band",
+   "publisher": "Drake Music",
+   "url": "https://www.drakemusic.org/technology/instruments-projects/wheelchair-one-man-band/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Questions about safeguarding",
+   "publisher": "Brass Bands England",
+   "url": "https://www.bbe.org.uk/BBEPortal/FAQ/Safeguarding_BandSafe_FAQ.aspx",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About the busking scheme",
+   "publisher": "National Arts Council, Singapore",
+   "url": "https://www.nac.gov.sg/support-your-practice/busking-scheme/about-the-busking-scheme/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Busking and street entertainment",
+   "publisher": "Westminster City Council",
+   "url": "https://www.westminster.gov.uk/busking",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "MTA Music",
+   "publisher": "Metropolitan Transportation Authority",
+   "url": "https://www.mta.info/agency/arts-design/music",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Recorder",
+   "publisher": "OHMI Connect",
+   "url": "https://ohmiconnect.org.uk/instruments/recorder/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Instrument hire scheme",
+   "publisher": "The OHMI Trust",
+   "url": "https://www.ohmi.org.uk/instrument-hire-scheme.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Piano",
+   "publisher": "OHMI Connect",
+   "url": "https://ohmiconnect.org.uk/instruments/piano/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "One-Handed Woodwinds Program",
+   "publisher": "University of Nebraska at Kearney",
+   "url": "https://www.unk.edu/academics/music/unk-one-handed-winds-program.php",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Kellycaster",
+   "publisher": "Drake Music",
+   "url": "https://www.drakemusic.org/technology/instruments-projects/the-kellycaster/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Paul Wittgenstein",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Paul_Wittgenstein",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "EyeHarp, music of the eyes",
+   "publisher": "EyeHarp Association",
+   "url": "https://eyeharp.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "AUMI user guide",
+   "publisher": "Adaptive Use Musical Instruments consortium",
+   "url": "https://aumiapp.com/docs/AUMI_4_User_Guide_web.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Magic Flute (in Dutch)",
+   "publisher": "My Breath My Music",
+   "url": "https://mybreathmymusic.com/magic-flute",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Instruments on loan (in Dutch)",
+   "publisher": "My Breath My Music",
+   "url": "https://mybreathmymusic.com/het-uitleenprogramma",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "National Open Youth Orchestra",
+   "publisher": "Open Up Music",
+   "url": "https://noyo.org.uk/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "What is the EyeHarp",
+   "publisher": "EyeHarp Association",
+   "url": "https://eyeharp.org/about/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Something else",
+   "publisher": "OHMI Connect",
+   "url": "https://ohmiconnect.org.uk/instruments/something-else/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sao Mai Braille",
+   "publisher": "Sao Mai Center for the Blind",
+   "url": "https://saomaicenter.org/en/smsoft/smb",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "dzb lesen (in German)",
+   "publisher": "German Center for Accessible Reading",
+   "url": "https://www.dzblesen.de/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Braille music",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Braille_music",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Straw oboe",
+   "publisher": "Exploratorium",
+   "url": "https://www.exploratorium.edu/snacks/straw-oboe",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "What is a Repair Café?",
+   "publisher": "Repair Café International",
+   "url": "https://www.repaircafe.org/en/about/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "We support musicians and instrument repair technicians",
+   "publisher": "Music Fund",
+   "url": "https://musicfund.eu/en/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Instruments repairing and making workshops",
+   "publisher": "Al Kamandjati",
+   "url": "https://www.alkamandjati.org/en/article/1138/Instruments-repairing-and-making--workshops",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "LMMS",
+   "publisher": "LMMS project",
+   "url": "https://lmms.io/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ardour",
+   "publisher": "Ardour project",
+   "url": "https://ardour.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Frequently asked questions",
+   "publisher": "Freesound, Universitat Pompeu Fabra",
+   "url": "https://freesound.org/help/faq/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Questions about Singing Wells",
+   "publisher": "Ketebul Music and the Abubilla Music Foundation",
+   "url": "https://www.singingwells.org/faqs/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "SongwritingWith:Soldiers",
+   "publisher": "SongwritingWith:Soldiers",
+   "url": "https://songwritingwithsoldiers.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About Vox Liminis",
+   "publisher": "Vox Liminis",
+   "url": "https://www.voxliminis.co.uk/about/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music and gigs",
+   "publisher": "Carousel",
+   "url": "https://carousel.org.uk/music/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Girls Rock Camp Brasil (in Portuguese)",
+   "publisher": "Girls Rock Camp Brasil",
+   "url": "https://www.girlsrockcampbrasil.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Desert Pea Media",
+   "publisher": "Desert Pea Media",
+   "url": "https://www.desertpeamedia.com/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tidal Cycles",
+   "publisher": "Tidal Cycles project",
+   "url": "https://tidalcycles.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "SuperCollider",
+   "publisher": "SuperCollider project",
+   "url": "https://supercollider.github.io/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Algorave, with a list of dates",
+   "publisher": "Algorave",
+   "url": "https://algorave.com/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About Algorave",
+   "publisher": "Algorave",
+   "url": "https://algorave.com/about/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How to contribute",
+   "publisher": "MusicBrainz, MetaBrainz Foundation",
+   "url": "https://musicbrainz.org/doc/How_to_Contribute",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About the library",
+   "publisher": "International Library of African Music, Rhodes University",
+   "url": "https://www.ru.ac.za/ilam/about/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "PARADISEC",
+   "publisher": "Pacific and Regional Archive for Digital Sources in Endangered Cultures",
+   "url": "https://www.paradisec.org.au/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Get involved",
+   "publisher": "Musicians On Call",
+   "url": "https://www.musiciansoncall.org/get-involved/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Volunteer with us",
+   "publisher": "Esplanade, Theatres on the Bay",
+   "url": "https://www.esplanade.com/support-the-arts/volunteer-with-us",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "SPIC MACAY",
+   "publisher": "Society for the Promotion of Indian Classical Music and Culture Amongst Youth",
+   "url": "https://spicmacay.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Volunteer",
+   "publisher": "Al Kamandjati",
+   "url": "https://www.alkamandjati.org/en/article/1551/Volunteer",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "What we do",
+   "publisher": "Music in Hospitals and Care",
+   "url": "https://mihc.org.uk/what-we-do/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Músicos por la Salud (in Spanish)",
+   "publisher": "Fundación Músicos por la Salud",
+   "url": "https://www.musicosporlasalud.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Yehudi Menuhin Live Music Now (in German)",
+   "publisher": "Live Music Now Germany",
+   "url": "https://livemusicnow.de/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Rwanda Youth Music",
+   "publisher": "Musicians Without Borders",
+   "url": "https://www.musicianswithoutborders.org/our-work/rwanda-youth-music/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Referral directory",
+   "publisher": "Performing Arts Medicine Association",
+   "url": "https://pama.memberclicks.net/referral-directory",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Starting a group",
+   "publisher": "New Horizons International Music Association",
+   "url": "https://newhorizonsmusic.org/Starting_a_Group",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Performance anxiety in professional musicians: a systematic review on prevalence, risk factors and clinical treatment effects",
+   "publisher": "Fernholz and others, Psychological Medicine, 2019",
+   "url": "https://doi.org/10.1017/S0033291719001910",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Choir singing and music appreciation training enhances unaided speech-in-noise perception for older adult hearing aid users",
+   "publisher": "Lo and others, Seminars in Hearing, 2025",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12483580/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "What the residents do (in Italian)",
+   "publisher": "Casa Verdi, Fondazione Giuseppe Verdi",
+   "url": "https://www.casaverdi.it/storia/storia-di-casa-verdi/le-attivita-degli-ospiti/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Support Act",
+   "publisher": "Support Act",
+   "url": "https://supportact.org.au/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Free voice care leaflets",
+   "publisher": "British Voice Association",
+   "url": "https://britishvoiceassociation.org.uk/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Effects of music learning and piano practice on cognitive function, mood and quality of life in older adults",
+   "publisher": "Seinfeld and others, Frontiers in Psychology, 2013",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3814522/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Prevalence of congenital amusia",
+   "publisher": "Peretz and Vuvan, European Journal of Human Genetics, 2017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5437896/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The role of deliberate practice in expert performance: revisiting Ericsson, Krampe and Tesch-Römer (1993)",
+   "publisher": "Macnamara and Maitra, Royal Society Open Science, 2019",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6731745/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Cognitive and academic benefits of music training with children: a multilevel meta-analysis",
+   "publisher": "Sala and Gobet, Memory and Cognition, 2020",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7683441/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Playing a musical instrument as a protective factor against dementia and cognitive impairment: a population-based twin study",
+   "publisher": "Balbag and others, International Journal of Alzheimer's Disease, 2014",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4269311/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Incidence and relative risk of hearing disorders in professional musicians",
+   "publisher": "Schink and others, Occupational and Environmental Medicine, 2014",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4078669/",
+   "read": "2026-12-30"
+  }
+ ],
+ "ages": [
+  {
+   "id": "baby",
+   "name": "Babies",
+   "from": 0,
+   "to": 2,
+   "says": "A baby is an audience of one, and it listens with the whole body. A study in the US played songs from other parts of the world to 144 babies in their first year. Their hearts slowed down more with lullabies than with other songs, although they did not know the language. You need no good voice for this. Sing close, softly and often.",
+   "ref": [
+    0
+   ]
+  },
+  {
+   "id": "before-school",
+   "name": "Before school",
+   "from": 3,
+   "to": 5,
+   "says": "At this age music is a game with the whole body: sing, clap, jump, stop. In Finland a study followed 66 children who were 5 to 6 years old. Those with a music playschool each week for two years learned words and sounds of speech better than the others. The children were not put into the groups by chance, so the study is not strong proof. In the US, two trials with six weeks of classes found no steady gain. So play music because the child enjoys it.",
+   "ref": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "school",
+   "name": "School years",
+   "from": 6,
+   "to": 12,
+   "says": "Many children get their first own instrument now, and their first group. In Venezuela a trial gave 2,914 children a place in one of 16 music centers by chance, at once or a year later. After a year the first group had a little more self-control and fewer problems in behavior. The gains were small and not quite certain. Nothing else that the study measured had changed. A group of friends, a teacher who listens and an instrument that fits the hands are good reasons enough.",
+   "ref": [
+    3
+   ]
+  },
+  {
+   "id": "teens",
+   "name": "Teens",
+   "from": 13,
+   "to": 19,
+   "says": "The hearing part of the brain still grows, and it is not too late to begin. A study in the US compared 19 high school pupils who began music in a class at school with 21 who had a training in the style of the army. Three years later the brains of the players answered to sound more steadily, and one sign of grown-up hearing had come earlier. The groups were small and not made by chance, so this is no strong proof. Now is also the time to learn how loud is too loud: at 90 decibels, four hours a week are the limit.",
+   "ref": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "adults",
+   "name": "Grown up",
+   "from": 20,
+   "to": 59,
+   "says": "Work and family take the hours, and many people stop now. Many also begin, or come back. A study with a charity in Britain followed 135 people from 18 to 83 years in new weekly classes. Those who sang together felt close to each other in the first month. Those who wrote or made crafts needed until the third month. One class a week was enough for that. People were not put into the classes by chance.",
+   "ref": [
+    6
+   ]
+  },
+  {
+   "id": "sixty",
+   "name": "From 60",
+   "from": 60,
+   "to": 79,
+   "says": "For many people there is time again. In San Francisco 390 people over 60 joined a trial in 12 senior centers. Those who sang in a choir felt less lonely after six months, and more interested in life. Memory and strength did not change. In Germany and Switzerland 156 people from 62 to 78 years had half a year of piano lessons or of listening classes. Afterwards both groups understood speech in noise a little better. There was no group without lessons, so a part of this gain may come from doing the test twice.",
+   "ref": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "eighty",
+   "name": "Over 80",
+   "from": 80,
+   "to": null,
+   "says": "Music sets no last year. In England people ring church bells into their eighties. In Kyoto a study tracked older people who had begun to play the melodica. Four years later, 13 had gone on and were 78 years old on average. They could hold words and numbers in mind better than the 19 who had stopped. The group was small, and people chose for themselves. Short meetings, a good chair, large print and a ride home make it easy to stay.",
+   "ref": [
+    9,
+    10
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "lullaby",
+   "name": "Sing to a small child",
+   "what": "You hold a child and sing, hum or rock. Old songs, new songs and songs without words all work. In groups for parents you learn songs from the others and meet people with the same short nights.",
+   "first": "Choose one song that you know by heart. Sing it slowly each evening, at the same moment.",
+   "for": {
+    "ages": [
+     "baby",
+     "before-school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "quiet",
+    "hours": "1 to 3"
+   },
+   "adapt": [
+    {
+     "who": "low mood after the birth",
+     "how": "Join a singing group for mothers and babies, in a room or online from home. In a trial with 134 mothers all groups got better with time. Among those with moderate or strong signs of depression, the singers got better faster than the mothers with the usual care. It is not certain that they were faster than a third group, which played with the babies. Singing comes with the help of a doctor or midwife and does not replace it.",
+     "ref": 11
+    },
+    {
+     "who": "deaf parents or babies",
+     "how": "Sing with your hands. Shape the words as signs, slowly and in the rhythm of the song, where the baby can see them. A choir in Japan makes whole concerts in this way.",
+     "ref": 12
+    }
+   ],
+   "examples": [
+    {
+     "name": "Breathe Melodies for Mums",
+     "place": "London and online, UK",
+     "url": "https://breatheahr.org/programmes/melodies-for-mums/",
+     "what": "Free singing groups for new mothers with low mood, worries or stress, and their babies. There are groups for fathers, too.",
+     "ref": 13
+    },
+    {
+     "name": "Sing&Grow",
+     "place": "Australia",
+     "url": "https://playmatters.org.au/sing-and-grow",
+     "what": "Music therapists make music with young children and their families. Nobody needs to be musical.",
+     "ref": 14
+    },
+    {
+     "name": "Star Songs of Sing Ireland",
+     "place": "Ireland",
+     "url": "https://singireland.ie/",
+     "what": "Songs for the early years, from the national body for group singing.",
+     "ref": 15
+    },
+    {
+     "name": "Maguaré",
+     "place": "Colombia and online",
+     "url": "https://maguare.gov.co/cantar/",
+     "what": "The Ministry of Culture has free songs and films for small children, in Spanish.",
+     "ref": 16
+    }
+   ],
+   "tries": "Press the tube that sings and drag the tongue: the pitch stays, and \"oo\" becomes \"ah\". Then write a lullaby of four bars as your own score and send the link to the family.",
+   "doors": [
+    "sound:voice",
+    "score:own"
+   ],
+   "scene": "A figure in a rocking chair holds a small bundle and leans over it. A second figure sits on the floor and turns the handle of a [carillon] no larger than a hand. One window, evening.",
+   "ref": [
+    0,
+    11
+   ]
+  },
+  {
+   "id": "rhyme-time",
+   "name": "Songs and rhymes in a library",
+   "what": "Many public libraries have half an hour of songs, finger rhymes and dance for babies and small children. The adults sing with them. At home you go on with a pot, a wooden spoon, and your knees as a horse.",
+   "first": "Call your library and ask for the next hour of songs for small children. Until then, sing one song with your hands each day.",
+   "for": {
+    "ages": [
+     "baby",
+     "before-school"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "free",
+    "noise": "quiet",
+    "hours": "0.5 to 1"
+   },
+   "adapt": [
+    {
+     "who": "you cannot get to the library",
+     "how": "Ask if somebody can come to you. The program in Scotland has special help for songs and rhymes in the home of the family.",
+     "ref": 17
+    },
+    {
+     "who": "low vision",
+     "how": "Ask for books to touch. In Scotland a child who needs them gets them together with the free bag of books.",
+     "ref": 17
+    },
+    {
+     "who": "you do not know the songs",
+     "how": "Learn them first. The Scottish page has free recordings to sing with, and films that show the moves, in several languages.",
+     "ref": 18
+    }
+   ],
+   "examples": [
+    {
+     "name": "First 5 Forever",
+     "place": "Queensland, Australia",
+     "url": "https://www.slq.qld.gov.au/first5forever/free-early-literacy-activities-children-your-local-library",
+     "what": "Free hours of play, rhymes and stories in the public libraries, for children up to 5 years.",
+     "ref": 19
+    },
+    {
+     "name": "Bookbug",
+     "place": "Scotland, UK",
+     "url": "https://www.scottishbooktrust.com/about/our-programmes/bookbug/",
+     "what": "Free hours of stories, songs and rhymes in libraries and other places of the town.",
+     "ref": 17
+    },
+    {
+     "name": "Wriggle and Rhyme",
+     "place": "Auckland, New Zealand",
+     "url": "https://www.aucklandlibraries.govt.nz/en/events/wriggle-and-rhyme.html",
+     "what": "Half an hour of movement and rhymes in the libraries, for children up to 2 years.",
+     "ref": 20
+    }
+   ],
+   "tries": "Go to the handbells and the triangle. Let the child point at the one that you play next. Keep the volume low.",
+   "doors": [
+    "field:handbells",
+    "field:triangle"
+   ],
+   "scene": "A carpet between low shelves of books. Eight adults sit in a ring, each with a baby or a small child on the knees. All lift their arms at the same word. One child holds a [tambourine], another one looks only at the lamp.",
+   "ref": [
+    17,
+    19
+   ]
+  },
+  {
+   "id": "open-choir",
+   "name": "A choir without audition",
+   "what": "You come, you stand between two people who know the song, and you sing. The leader sings a line and all repeat it. Nobody tests you. A trial in England had 258 people over 60. Those who sang each week for 14 weeks felt a little better in mind, half a year after the start, than those who did not.",
+   "first": "Find an open choir near you in one of the lists below. Ask one question: may I come once and only listen?",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "low",
+    "noise": "loud",
+    "hours": "1.5 to 3"
+   },
+   "adapt": [
+    {
+     "who": "hearing aids",
+     "how": "Ask the person who fits your aids for a program for music. The usual one is made for speech. A research project has free leaflets for you and for that person.",
+     "ref": 21
+    },
+    {
+     "who": "blind or low vision",
+     "how": "Ask for the words before the first evening, and get the notes in braille or large print from a library for blind people.",
+     "ref": 22
+    },
+    {
+     "who": "learning disability",
+     "how": "Look for a choir where disabled and other singers stand side by side. In Adelaide in Australia one sings gospel, jazz, rock and classical music on big stages, and it takes singers of any age.",
+     "ref": 23
+    }
+   ],
+   "examples": [
+    {
+     "name": "Natural Voice Network",
+     "place": "UK, Ireland and other countries",
+     "url": "https://www.naturalvoice.net/",
+     "what": "Leaders who believe that singing is for everybody. The page finds a choir near you.",
+     "ref": 24
+    },
+    {
+     "name": "New Zealand Choral Federation",
+     "place": "New Zealand",
+     "url": "https://nzcf.org.nz/about/",
+     "what": "Hundreds of choirs, from school choirs and gospel to kapa haka of the Maori.",
+     "ref": 25
+    },
+    {
+     "name": "Community Music Victoria",
+     "place": "Australia",
+     "url": "https://cmvic.org.au/",
+     "what": "A list of groups and open music events in the state of Victoria.",
+     "ref": 26
+    },
+    {
+     "name": "Tutti Choir",
+     "place": "Adelaide, Australia",
+     "url": "https://tutti.org.au/arts-programs/tutti-choir/",
+     "what": "A choir of disabled and non-disabled singers of any age, from an arts organization of learning disabled and neurodivergent artists.",
+     "ref": 23
+    }
+   ],
+   "tries": "Start the Ode to Joy, choose \"Hear this player alone\" for the melody, and hum it. Then let all play again and stay with your line. That is the whole art of a choir.",
+   "doors": [
+    "score:ode-to-joy",
+    "field:choir"
+   ],
+   "scene": "Twelve figures of all sizes stand in a half circle, one of them in a wheelchair in the first row, one with a white cane. The leader has empty hands and an open mouth. A village hall with stacked chairs. [choir]",
+   "ref": [
+    27,
+    24
+   ]
+  },
+  {
+   "id": "lung-choir",
+   "name": "Sing for your breath",
+   "what": "People with a lung disease sing together. The leader shows how to use the breath for a song, and you can use the same way of breathing on a staircase. In a trial in Denmark 270 people with COPD had ten weeks of singing or of the usual training. Both groups could walk a little farther afterwards, and singing was no worse. An older review of three small trials found no change in shortness of breath. So it is a choir and not a cure.",
+   "first": "Sit up, breathe out on a long quiet \"sss\", and count. Do it three times. Then sing one line of a song in one breath. Ask your doctor about a group if you are ill.",
+   "for": {
+    "ages": [
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "low",
+    "noise": "loud",
+    "hours": "1 to 2"
+   },
+   "adapt": [
+    {
+     "who": "little breath",
+     "how": "Come as you are, and sit while you sing. The lung choirs in Denmark are open to all, whatever the voice or the state of the lungs.",
+     "ref": 28
+    },
+    {
+     "who": "you cannot leave home",
+     "how": "Sing with a choir online. You see the leader on the screen, and nobody hears your breaks.",
+     "ref": 28
+    }
+   ],
+   "examples": [
+    {
+     "name": "Lungekor",
+     "place": "Denmark",
+     "url": "https://lunge.dk/viden-hjaelp/lungehold-og-netvaerk/lungekor/",
+     "what": "More than 100 choirs of the Danish Lung Association, some of them online.",
+     "ref": 28
+    },
+    {
+     "name": "ENO Breathe",
+     "place": "England",
+     "url": "https://www.eno.org/engage/eno-breathe/",
+     "what": "An opera company teaches breathing through songs, online and free, to people with a lung disease whom the health service sends.",
+     "ref": 29
+    },
+    {
+     "name": "SingStrong",
+     "place": "Ireland, online",
+     "url": "https://copd.ie/singstrong/",
+     "what": "Classes of an hour for people with COPD, asthma and other lung diseases, with a national charity.",
+     "ref": 30
+    }
+   ],
+   "tries": "Press the lips, then the reed, then the open pipe: three ways to turn breath into tone. After that, sing one long note along with the open pipe.",
+   "doors": [
+    "sound:lips",
+    "sound:reed",
+    "sound:open-pipe"
+   ],
+   "scene": "Eight figures sit in a circle on simple chairs, hands on their ribs, shoulders low. One has a small oxygen bottle beside the chair. A leader draws a long line in the air. Morning light in a library. [choir]",
+   "ref": [
+    31,
+    32
+   ]
+  },
+  {
+   "id": "neuro-choir",
+   "name": "Sing after a stroke",
+   "what": "People who live with a stroke, Parkinson's, a brain injury or another condition of the brain sing together, often with family. Some people who lost words can still sing them. A meeting has warm-ups, exercises and songs of many kinds.",
+   "first": "Sing \"Happy Birthday\" or an old song of your country with somebody at home. Note which words come more easily with the tune. Then ask a speech therapist or a music therapist about a group.",
+   "for": {
+    "ages": [
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "low",
+    "noise": "quiet",
+    "hours": "1 to 2"
+   },
+   "adapt": [
+    {
+     "who": "aphasia",
+     "how": "Choose songs that you know well, and sing slowly together with others. In a trial with 50 people in Finland they sang in a group each week and at home with a tablet. After four months they could use speech better in daily life, and they took part in more social life.",
+     "ref": 33
+    },
+    {
+     "who": "Parkinson's",
+     "how": "Look for a group that warms up the voice and lets partners take part. New Zealand has a list of such choirs, and no experience is needed.",
+     "ref": 34
+    }
+   ],
+   "examples": [
+    {
+     "name": "Neurological choirs",
+     "place": "New Zealand",
+     "url": "https://www.musictherapy.org.nz/whats-happening/neuro-choirs/",
+     "what": "A list of choirs for people with aphasia, Parkinson's, dementia or brain injury.",
+     "ref": 34
+    },
+    {
+     "name": "Stroke a Chord",
+     "place": "Melbourne, Australia",
+     "url": "https://www.musicandthebrain.org.au/stroke-a-chord.html",
+     "what": "A choir of people with aphasia after a stroke. It meets each week, and partners and carers may come.",
+     "ref": 35
+    },
+    {
+     "name": "SingWell map",
+     "place": "Canada",
+     "url": "https://www.singwell.ca/group-singing-map/",
+     "what": "A map of singing groups in the whole country, also for people with aphasia, Parkinson's, dementia or a lung disease.",
+     "ref": 36
+    },
+    {
+     "name": "CeleBRation Choir",
+     "place": "Auckland, New Zealand",
+     "url": "https://www.auckland.ac.nz/en/fmhs/research/our-research-centres/fmhs-university-research-centres/cbr/community-initiatives/celebration-choir.html",
+     "what": "A choir at the university that sings and helps to study what singing does.",
+     "ref": 37
+    }
+   ],
+   "tries": "Hear the melody of the Ode to Joy alone at a slow speed and sing it on \"la\". Then add the words that you know, in your language.",
+   "doors": [
+    "score:ode-to-joy",
+    "sound:voice"
+   ],
+   "scene": "Pairs of figures side by side: one of each pair leans on a stick or sits in a wheelchair, the other holds the same song sheet. A figure at an [upright-piano] turns the head to them and waits for their breath.",
+   "ref": [
+    33,
+    34
+   ]
+  },
+  {
+   "id": "dementia-songs",
+   "name": "Songs with people with dementia",
+   "what": "You sing with people who live with dementia, or you make a list of the songs of one life. A song from youth can open a talk when names are gone. A review of 30 trials with 1,720 people says: after some weeks of sessions with music, a low mood was probably a little lighter. No gain in memory was shown, and nobody has shown that the effect stays.",
+   "first": "Ask one older person: which song did you dance to when you were young? Find it, listen together, and write it down.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "quiet",
+    "hours": "0.5 to 2"
+   },
+   "adapt": [
+    {
+     "who": "dementia",
+     "how": "Look for the tunes that bring back a time, a person or a place. Write them on paper, so that each carer can use the list. It can be short. If there is no machine, sing them.",
+     "ref": 38
+    },
+    {
+     "who": "carers",
+     "how": "Come together. In some choirs people with dementia, their partners, friends and pupils of a school sing side by side.",
+     "ref": 39
+    }
+   ],
+   "examples": [
+    {
+     "name": "Singing for the Brain",
+     "place": "UK",
+     "url": "https://www.alzheimers.org.uk/get-support/dementia-support-services/your-local-services/singing-for-the-brain",
+     "what": "Groups with warm-ups, old and new songs. Nobody has to sing well.",
+     "ref": 40
+    },
+    {
+     "name": "Playlist for Life",
+     "place": "Scotland, UK",
+     "url": "https://www.playlistforlife.org.uk/get-started/",
+     "what": "Free guides that show how to find the songs of a person.",
+     "ref": 38
+    },
+    {
+     "name": "Voices in Motion",
+     "place": "Victoria, Canada",
+     "url": "https://voicesinmotionchoirs.org/about-voices-in-motion/",
+     "what": "Choirs of adults with memory loss, their families and students.",
+     "ref": 39
+    },
+    {
+     "name": "Music and Memory",
+     "place": "US",
+     "url": "https://musicandmemory.org/",
+     "what": "Trains care homes to use music that belongs to one person.",
+     "ref": 41
+    }
+   ],
+   "tries": "Look for the song years of a grandmother on the time line of the ensembles: Chicago 1923, New York 1938 or London 1969. Play it, and ask what she sees.",
+   "doors": [
+    "stage:new-york-1938",
+    "stage:london-1969"
+   ],
+   "scene": "Two figures on a sofa share one song. A [turntable] turns on a low table, an old photo leans on it, and one foot beats time in a slipper.",
+   "ref": [
+    42,
+    38
+   ]
+  },
+  {
+   "id": "touch-and-sign",
+   "name": "Music by touch, sight and sign",
+   "what": "Deaf people make music with the skin, the eyes and the hands. A large drum or a wooden floor carries the beat into the body. A signing choir shapes a song in the air.",
+   "first": "Take off your shoes on a wooden floor and put both hands on a drum, a piano or a loudspeaker. Close your eyes. Find where in your body the low notes sit, and where the high ones.",
+   "for": {
+    "ages": [
+     "baby",
+     "before-school",
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "quiet",
+    "hours": "1 to 3"
+   },
+   "adapt": [
+    {
+     "who": "deaf",
+     "how": "Touch the wall, the floor or the instrument, and look for the place in your body where each note sits. Evelyn Glennie, a profoundly deaf percussionist, learned this with her hands on the wall of the class room while her teacher played the timpani. She feels low notes mainly in the legs and feet, and high ones on the face, neck and chest.",
+     "ref": 43
+    },
+    {
+     "who": "you learn at home",
+     "how": "Let a deaf musician teach you. Music and the Deaf has free films with deaf music leaders, for children and for everybody else.",
+     "ref": 44
+    }
+   ],
+   "examples": [
+    {
+     "name": "Music and the Deaf",
+     "place": "UK",
+     "url": "https://www.matd.org.uk/",
+     "what": "Lessons and free films with deaf music leaders.",
+     "ref": 44
+    },
+    {
+     "name": "White Hands Chorus NIPPON",
+     "place": "Tokyo and Kyoto, Japan",
+     "url": "https://zeroproject.org/view/project/aa23b6e3-9f8b-409c-a9fe-6ce3bc437320",
+     "what": "Deaf, blind and other children in one choir. One part sings, the other part signs. Lessons are free.",
+     "ref": 45
+    },
+    {
+     "name": "Coro de Manos Blancas",
+     "place": "Venezuela",
+     "url": "https://www.dudamelfoundation.org/news/meet-the-white-hands-choir",
+     "what": "A choir of El Sistema. One part sings, the other part signs in Venezuelan Sign Language.",
+     "ref": 46
+    }
+   ],
+   "tries": "Press the skin: it swings in slow motion, and you see what a hand on the drum feels. Lay your hand on the loudspeaker of your computer while it sounds. Then take the timpani apart.",
+   "doors": [
+    "sound:skin",
+    "workshop:timpani"
+   ],
+   "scene": "Barefoot figures stand around [timpani] with their palms on the kettles. Behind them a row of figures in white gloves lifts the hands at the same moment. The floor is wood, and rings run through it.",
+   "ref": [
+    47,
+    43
+   ]
+  },
+  {
+   "id": "body-music",
+   "name": "Music with hands and feet",
+   "what": "You clap, snap, stamp, and slap your chest and thighs. No instrument, no cost, no notes. In Aceh rows of dancers do it in rhythms that change all the time. In South Africa miners who were not allowed to talk sent signs with the stamp of their boots.",
+   "first": "Stamp left, stamp right, clap. Repeat it for two minutes without a break. Then ask a friend to clap in the gaps. With thin walls, tap with two fingers on your chest and knees.",
+   "for": {
+    "ages": [
+     "before-school",
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "loud",
+    "hours": "0.5 to 2"
+   },
+   "adapt": [
+    {
+     "who": "you sit",
+     "how": "Sit in a row, close to your neighbors. The dancers of the saman kneel or sit, too, and play with hands, chest and thighs. A chair or a wheelchair is as good as the floor.",
+     "ref": 48
+    },
+    {
+     "who": "deaf",
+     "how": "Sit shoulder to shoulder or hold the same table, so that the beat goes through the skin. In a study deaf people tapped to a felt beat more steadily than hearing people.",
+     "ref": 47
+    }
+   ],
+   "examples": [
+    {
+     "name": "Saman",
+     "place": "Aceh, Indonesia",
+     "url": "https://ich.unesco.org/fr/USL/saman-dance-00509",
+     "what": "Rows of players from the Gayo people clap and slap in turns. Villages invite each other to it.",
+     "ref": 48
+    },
+    {
+     "name": "Gumboot dance",
+     "place": "South Africa",
+     "url": "https://en.wikipedia.org/wiki/Gumboot_dance",
+     "what": "A dance in rubber boots that began in the gold mines.",
+     "ref": 49
+    },
+    {
+     "name": "International Body Music Festival",
+     "place": "San Francisco, US, and guest places such as Bali, Ghana and Istanbul",
+     "url": "https://internationalbodymusicfestival.com/",
+     "what": "Groups from many countries play music made with the body alone. The non-profit group Crosspulse began the festival.",
+     "ref": 50
+    },
+    {
+     "name": "Te Matatini",
+     "place": "New Zealand",
+     "url": "https://www.tematatini.co.nz/about-us/",
+     "what": "The national organization for kapa haka of the Maori. Its next national festival is in 2027.",
+     "ref": 51
+    }
+   ],
+   "tries": "Play the rock groove slowly. Take the bass drum with the foot, the snare drum with a clap and the hi-hat with your fingers on your knee.",
+   "doors": [
+    "score:rock-groove",
+    "field:drum-kit"
+   ],
+   "scene": "Eight figures kneel shoulder to shoulder in one line, hands crossed over the next neighbor. In front of them three figures in high boots, one leg up. An open place, dust under the boots.",
+   "ref": [
+    48,
+    49
+   ]
+  },
+  {
+   "id": "dance",
+   "name": "Dance to music",
+   "what": "Dancing is listening with the whole body. You do not need steps to begin. In many countries the dance evening is also where people meet, across ages.",
+   "first": "Choose one song. Move only one hand to it, then the shoulders, then the feet. In socks and with headphones, nobody below you hears it. One song each day.",
+   "for": {
+    "ages": [
+     "baby",
+     "before-school",
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "quiet",
+    "hours": "1 to 4"
+   },
+   "adapt": [
+    {
+     "who": "Parkinson's",
+     "how": "Sit on a firm kitchen chair, begin with about 15 minutes, and stop the film to work out a move. Change each move as you need it.",
+     "ref": 52
+    },
+    {
+     "who": "no internet",
+     "how": "Dance by telephone. The teacher tells the moves with words, and you follow at home. The calls are free in North America.",
+     "ref": 53
+    }
+   ],
+   "examples": [
+    {
+     "name": "Dance for PD",
+     "place": "New York, US, and other countries",
+     "url": "https://danceforparkinsons.org/take-a-class/for-dance-for-pd-beginners/",
+     "what": "Classes and free films for people with Parkinson's, made by dancers.",
+     "ref": 52
+    },
+    {
+     "name": "Tango",
+     "place": "Buenos Aires, Argentina, and Montevideo, Uruguay",
+     "url": "https://ich.unesco.org/es/RL/tango-00258",
+     "what": "A dance that working people in the two cities made together: immigrants from Europe, descendants of enslaved Africans and people of the region. It lives in the old dance halls.",
+     "ref": 54
+    },
+    {
+     "name": "Folk England",
+     "place": "London, UK",
+     "url": "https://www.folkengland.org/",
+     "what": "The charity for folk dance and song, with dances and classes for adults, for the young and for disabled young people.",
+     "ref": 55
+    }
+   ],
+   "tries": "Go to Buenos Aires in 1939 and press \"Let them come in\". Walk on each beat of the double bass, one step for one beat.",
+   "doors": [
+    "stage:buenos-aires-1939",
+    "field:bandoneon"
+   ],
+   "scene": "A wooden floor, four pairs, one of them with a wheelchair user who leads. A small band with [bandoneon], [violin] and [double-bass] at the wall. Lamps on a string.",
+   "ref": [
+    52,
+    54
+   ]
+  },
+  {
+   "id": "listen",
+   "name": "Listen as an art",
+   "what": "You sit still and hear everything, near and far, a street or a symphony. Listeners keep concert halls alive. For some people this is the whole of music, and it is enough. A baby on your arm can listen, too.",
+   "first": "Sit for five minutes at a window. Count the sounds that you can tell apart. Then listen to one piece in the same way, and do nothing else.",
+   "for": {
+    "ages": [
+     "baby",
+     "before-school",
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "silent",
+    "hours": "0.5 to 5"
+   },
+   "adapt": [
+    {
+     "who": "autistic",
+     "how": "Look at the hall, the length and the breaks before you go. Take ear defenders or headphones that lower the noise. Do not wear them all day, because much use can make you more sensitive.",
+     "ref": 56
+    },
+    {
+     "who": "wheelchair user",
+     "how": "Ask the hall for a wheelchair place with a seat for your companion beside it. The Sydney Opera House has them in all its theaters.",
+     "ref": 57
+    }
+   ],
+   "examples": [
+    {
+     "name": "Center for Deep Listening",
+     "place": "New York State, US",
+     "url": "https://www.deeplistening.rpi.edu/deep-listening/",
+     "what": "Keeps the exercises of the composer Pauline Oliveros. No musical training is needed.",
+     "ref": 58
+    },
+    {
+     "name": "World Listening Project",
+     "place": "US and online",
+     "url": "https://www.worldlisteningproject.org/",
+     "what": "A day each year when people around the world listen to the place where they are.",
+     "ref": 59
+    },
+    {
+     "name": "Esplanade",
+     "place": "Singapore",
+     "url": "https://www.esplanade.com/whats-on/festivals-and-series",
+     "what": "A center for the arts with its own list of free programs, month by month.",
+     "ref": 60
+    },
+    {
+     "name": "Attitude is Everything",
+     "place": "UK",
+     "url": "https://attitudeiseverything.org.uk/",
+     "what": "Disabled fans who help halls and festivals to become open to all.",
+     "ref": 61
+    }
+   ],
+   "tries": "Hear three birds that Beethoven wrote into a symphony. Choose one player alone, then the next one. Then hear all three and keep one bird in your ear.",
+   "doors": [
+    "score:three-birds",
+    "sound:string"
+   ],
+   "scene": "One figure on a bench under a tree, eyes closed. Thin rings come from a bird, a bicycle, a far [church-bell]. Another figure sits in a concert hall with ear defenders and smiles.",
+   "ref": [
+    58,
+    5,
+    0
+   ]
+  },
+  {
+   "id": "borrow",
+   "name": "Borrow and try an instrument",
+   "what": "Libraries lend instruments like books. You take a ukulele home for some weeks, and you learn whether you like it before you spend money. Small instruments with few keys or strings give you a tune on the first day.",
+   "first": "Call your library and ask: do you lend instruments, or do you know who does? Take the one that you want to touch, not the one that is good for you.",
+   "for": {
+    "ages": [
+     "before-school",
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "quiet",
+    "hours": "1 to 3"
+   },
+   "adapt": [
+    {
+     "who": "one hand",
+     "how": "Try an ocarina with four holes. School classes play the same one, and one hand is enough for it, left or right.",
+     "ref": 62
+    },
+    {
+     "who": "one hand for the strings",
+     "how": "Hold the chords of a ukulele with one hand and let a foot or a knee move the pick. A small device does this.",
+     "ref": 63
+    },
+    {
+     "who": "left-handed",
+     "how": "Ask for a left-handed guitar. The library Oodi in Helsinki has instruments for left-handed players.",
+     "ref": 64
+    },
+    {
+     "who": "autistic",
+     "how": "Try the instrument alone, in a room that you can book, as softly as you like. In Oodi some of the music rooms are soundproof, so nobody hears you and you hear nobody.",
+     "ref": 64
+    }
+   ],
+   "examples": [
+    {
+     "name": "Toronto Public Library",
+     "place": "Toronto, Canada",
+     "url": "https://tpl.ca/using-the-library/services/borrow-a-musical-instrument/",
+     "what": "Guitars, ukuleles, bongos, violins and more, free with a library card.",
+     "ref": 65
+    },
+    {
+     "name": "Brooklyn Public Library",
+     "place": "New York, US",
+     "url": "https://www.bklynlibrary.org/music-instruments/more-details",
+     "what": "Adults borrow an instrument for three weeks without a fee.",
+     "ref": 66
+    },
+    {
+     "name": "Central Library Oodi",
+     "place": "Helsinki, Finland",
+     "url": "https://oodihelsinki.fi/en/services/studios/",
+     "what": "Free music rooms. With a library card you borrow a guitar, a bass or a concert kantele to play there.",
+     "ref": 64
+    }
+   ],
+   "tries": "Walk through the instruments and press \"Surprise me\" five times. Hear each one. The one that you play twice is a good one to ask for.",
+   "doors": [
+    "field:ukulele",
+    "field:kalimba"
+   ],
+   "scene": "A library with shelves. Between the books hang a [ukulele], a [classical-guitar], [bongos] and a [violin]. A child, a mother and an older man each carry one to the desk.",
+   "ref": [
+    65,
+    64
+   ]
+  },
+  {
+   "id": "drum-circle",
+   "name": "Drum in a circle",
+   "what": "All sit in a circle, each with a drum or a rattle. One person starts a beat, the others join. There is no wrong note. Someone helps the group to start, to get softer and to end. In London 30 people who used mental health services drummed for ten weeks and then felt less low and less afraid. A group of 15 without drums did not change. Nobody was put into a group by chance, so this is a first hint only.",
+   "first": "Turn over a bucket. Tap a slow beat with flat hands together with a friend, for three minutes. Then one of you keeps the beat, and the other one plays with it.",
+   "for": {
+    "ages": [
+     "before-school",
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "low",
+    "noise": "loud",
+    "hours": "1 to 2"
+   },
+   "adapt": [
+    {
+     "who": "little strength in the legs",
+     "how": "Put the djembe on a stand. Then you need not hold it between your legs.",
+     "ref": 67
+    },
+    {
+     "who": "deaf",
+     "how": "Take the lowest drum, sit close and watch the leader. In Toyonaka in Japan deaf people have their own taiko club, and it plays at the national festival of disabled taiko players.",
+     "ref": 68
+    },
+    {
+     "who": "your ears",
+     "how": "Use ear plugs, sit outdoors if you can, and take breaks. The World Health Organization counts 80 decibels as safe for 40 hours a week, but 90 decibels for only four.",
+     "ref": 5
+    }
+   ],
+   "examples": [
+    {
+     "name": "Festival of disabled taiko players",
+     "place": "Gifu, Japan",
+     "url": "https://nippon-taiko.or.jp/whatwedo/shogai/3809/",
+     "what": "The 28th one took place in October 2026, with groups from schools, clubs and homes.",
+     "ref": 68
+    },
+    {
+     "name": "Taiko Community Alliance",
+     "place": "North America",
+     "url": "https://www.taikocommunityalliance.org/",
+     "what": "Helps groups that play the large drums of Japan.",
+     "ref": 69
+    },
+    {
+     "name": "Candombe",
+     "place": "Montevideo, Uruguay",
+     "url": "https://ich.unesco.org/es/RL/candombe-and-its-socio-cultural-space-a-community-practice-00182",
+     "what": "People of African descent call with drums each Sunday. They warm the skins at a fire, and the quarter walks along.",
+     "ref": 70
+    },
+    {
+     "name": "Drum Circle Facilitators Guild",
+     "place": "US and other countries",
+     "url": "https://dcfg.net/about/",
+     "what": "The guild of the people who lead such circles.",
+     "ref": 71
+    }
+   ],
+   "tries": "Hear the djembe, the congas and the cajon one after the other. Then press the skin and hit it near the edge: the sound gets thin.",
+   "doors": [
+    "field:djembe",
+    "sound:skin"
+   ],
+   "scene": "Ten figures in a ring on stools: [djembe], [congas], [cajon], [frame-drum], [maracas]. One figure sits in a wheelchair with a drum on a stand. In the middle a small fire warms a drum skin.",
+   "ref": [
+    72,
+    71
+   ]
+  },
+  {
+   "id": "samba-school",
+   "name": "Join a samba school",
+   "what": "A samba school is not a school. It is a club that makes a carnival parade: hundreds of people drum, sing, dance, sew and build wagons. You learn one simple beat, and forty others carry you.",
+   "first": "Clap the bass drum of samba: a soft one, then a strong one, soft, strong. Say \"one, TWO, one, TWO\" while you walk through the room.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "low",
+    "noise": "loud",
+    "hours": "2 to 5"
+   },
+   "adapt": [
+    {
+     "who": "disabled people",
+     "how": "Choose the part that fits you: drums, dance, song, wagon or costume. A school in Rio was founded for this, and 280 of its people play the drums.",
+     "ref": 73
+    },
+    {
+     "who": "new and shy",
+     "how": "Take a shaker first. Stand in the last row and watch the hands of your neighbor. At a samba club in Helsinki the first class is free.",
+     "ref": 74
+    }
+   ],
+   "examples": [
+    {
+     "name": "Embaixadores da Alegria",
+     "place": "Rio de Janeiro, Brazil",
+     "url": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-02/carnaval-2026-do-rio-reafirma-compromisso-com-diversidade-e-inclusao",
+     "what": "About 1,200 people with and without a disability. The news agency calls it the first samba school of its kind in the world.",
+     "ref": 73
+    },
+    {
+     "name": "London School of Samba",
+     "place": "London, UK",
+     "url": "https://londonschoolofsamba.co.uk/",
+     "what": "Drum and dance classes each Sunday. It has gone through the streets at Notting Hill since 1984.",
+     "ref": 75
+    },
+    {
+     "name": "Império do Papagaio",
+     "place": "Helsinki, Finland",
+     "url": "https://papagaio.fi/fi/etusivu/jasenyys/",
+     "what": "A club without paid staff that teaches the carnival samba of Rio.",
+     "ref": 74
+    }
+   ],
+   "tries": "Hear the cowbell, the tambourine and the snare drum. They are cousins of the small drums in a samba group. Then put a simple beat into your own score.",
+   "doors": [
+    "field:snare-drum",
+    "field:tambourine",
+    "score:own"
+   ],
+   "scene": "A parade from the left to the right: a row of [bass-drum] players, a row with [snare-drum] and [tambourine], dancers with high feathers, a decorated wagon with a wheelchair user on top who sings into a microphone.",
+   "ref": [
+    73,
+    75
+   ]
+  },
+  {
+   "id": "gamelan",
+   "name": "Play in a gamelan",
+   "what": "A gamelan is an orchestra of bronze gongs and bars from Indonesia. The instruments belong together and stay in one room. The parts of the players lock into each other and make one rhythm. Many groups take people who have never played.",
+   "first": "Find a gamelan at a university, a museum or an embassy near you, and ask for the evening for beginners.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "low",
+    "noise": "loud",
+    "hours": "2 to 3"
+   },
+   "adapt": [
+    {
+     "who": "you do not read notes",
+     "how": "You need not. In the group in Waterloo in Canada nobody has to read music or to know gamelan, and the first time is a free trial.",
+     "ref": 76
+    },
+    {
+     "who": "children and families",
+     "how": "Come together. In Indonesia men, women and children of all ages play, and they learn it by watching, at school and in clubs.",
+     "ref": 77
+    }
+   ],
+   "examples": [
+    {
+     "name": "Gamelan in Indonesia",
+     "place": "Java, Bali and other islands, Indonesia",
+     "url": "https://ich.unesco.org/fr/RL/gamelan-01607",
+     "what": "People learn it in families, in schools and in clubs after school.",
+     "ref": 77
+    },
+    {
+     "name": "Grebel Community Gamelan",
+     "place": "Waterloo, Canada",
+     "url": "https://uwaterloo.ca/music/community-engagement/community-gamelan",
+     "what": "A Balinese group with a teacher from Bali, twice a week, at a university college.",
+     "ref": 76
+    },
+    {
+     "name": "Melbourne Community Gamelan",
+     "place": "Melbourne, Australia",
+     "url": "https://melgamelan.com.au/",
+     "what": "A club that plays music from Central Java and gives lessons.",
+     "ref": 78
+    },
+    {
+     "name": "Gamelan Naga Mas",
+     "place": "Glasgow, UK",
+     "url": "https://www.nagamas.co.uk/join-us/",
+     "what": "A community group on Thursday evenings. Newcomers need no experience.",
+     "ref": 79
+    }
+   ],
+   "tries": "Take the tam-tam and the vibraphone apart. Then press the wooden bar and drag it up: that is how a maker tunes it.",
+   "doors": [
+    "workshop:tam-tam",
+    "sound:bar"
+   ],
+   "scene": "Figures sit cross-legged on mats behind low frames with bars. A large [gong] hangs in a carved frame, and a child waits beside it with a soft beater, for the one stroke that counts.",
+   "ref": [
+    77,
+    76
+   ]
+  },
+  {
+   "id": "community-band",
+   "name": "Play in a town band",
+   "what": "Brass, winds and drums play at feasts, funerals and on the village square. Players of all ages sit side by side. Ask if the band lends instruments and teaches beginners, because some do.",
+   "first": "Go to a rehearsal of the nearest band and ask for the training group. If you played at school, take the old mouthpiece out of the drawer.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "low",
+    "noise": "loud",
+    "hours": "2 to 4"
+   },
+   "adapt": [
+    {
+     "who": "one hand or little strength",
+     "how": "Put the trumpet on a stand on the floor. Then any three fingers can play it.",
+     "ref": 80
+    },
+    {
+     "who": "children",
+     "how": "Ask the band for its written rules that keep children safe, for the name of the person who looks after them, and how the adults are checked. In England the brass bands have a free tool that helps to write such rules. A photo needs a yes from the child and from the parents.",
+     "ref": 81
+    },
+    {
+     "who": "your ears",
+     "how": "Wear ear plugs near the drums and the trumpets. Plugs that are made for your own ears fit best, and hearing that is lost does not come back.",
+     "ref": 82
+    }
+   ],
+   "examples": [
+    {
+     "name": "Field Band Foundation",
+     "place": "South Africa",
+     "url": "https://fieldband.org.za/about-us/",
+     "what": "Brass bands that dance, for young people, since 1997.",
+     "ref": 83
+    },
+    {
+     "name": "Brass Bands England",
+     "place": "England, UK",
+     "url": "https://www.bbe.org.uk/find-a-band",
+     "what": "A list of brass bands with their addresses.",
+     "ref": 84
+    },
+    {
+     "name": "Steelbands of Trinidad and Tobago",
+     "place": "Trinidad and Tobago",
+     "url": "https://www.pantrinbago.co.tt/Membership/MembershipDirectory.aspx",
+     "what": "The national body lists its member bands by region, with an address and a telephone number for each.",
+     "ref": 85
+    },
+    {
+     "name": "Nongak",
+     "place": "South Korea",
+     "url": "https://ich.unesco.org/fr/RL/nongak-community-band-music-dance-and-rituals-in-the-republic-of-korea-00717",
+     "what": "Village bands with drums and gongs. They dance and play theater, ask for a rich harvest and collect money for the village.",
+     "ref": 86
+    }
+   ],
+   "tries": "Go to a contest of brass bands in London in 1860. Choose the cornet, then the tuba, and hear each one alone. Then take a tuba apart.",
+   "doors": [
+    "stage:london-1860",
+    "workshop:tuba"
+   ],
+   "scene": "A village square. A band marches past a baker: [cornet], [tenor-horn], [euphonium], [tuba], [bass-drum]. Three players push a [steelpan] on wheels. The smallest figure carries the [triangle]. The player with the white hair keeps the step for all.",
+   "ref": [
+    84,
+    83
+   ]
+  },
+  {
+   "id": "late-band",
+   "name": "A band for late beginners",
+   "what": "You learn an instrument as an adult, in a group with others who begin or begin again. You need not learn alone first. In an orchestra in London even complete beginners play along from the first day, and nobody has an audition.",
+   "first": "Look at the list of New Horizons groups. If none is near, ask a school or a senior center for a room and call a first meeting.",
+   "for": {
+    "ages": [
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play"
+    ],
+    "alone": false,
+    "cost": "some",
+    "noise": "loud",
+    "hours": "2 to 4"
+   },
+   "adapt": [
+    {
+     "who": "stiff fingers",
+     "how": "Try the instrument before you rent it. A trumpet needs three fingers of one hand. A stand on the floor can carry its weight.",
+     "ref": 80
+    },
+    {
+     "who": "new hearing aids",
+     "how": "Go for your hearing test before the first lesson, take the aids to the rehearsal, and ask for a program for music.",
+     "ref": 21
+    }
+   ],
+   "examples": [
+    {
+     "name": "New Horizons",
+     "place": "US, Canada and other countries",
+     "url": "https://newhorizonsmusic.org/Find_a_Group",
+     "what": "Bands, orchestras and choirs for adults who never played, or who played at school long ago.",
+     "ref": 87
+    },
+    {
+     "name": "East London Late Starters Orchestra",
+     "place": "London, UK",
+     "url": "https://www.ellso.org/",
+     "what": "A charity where adults learn violin, viola, cello or bass together. It is 40 years old and takes complete beginners.",
+     "ref": 88
+    },
+    {
+     "name": "Orchestras of late starters",
+     "place": "Ireland and other countries",
+     "url": "https://www.iayo.ie/news/emerging-late-starters-orchestra-network/",
+     "what": "In 2020 late starters from Ireland, Britain, Germany, the Netherlands, Spain and the US met in Dublin and began a network. The report names their orchestras.",
+     "ref": 89
+    },
+    {
+     "name": "The New Horizons association",
+     "place": "US",
+     "url": "https://newhorizonsmusic.org/about",
+     "what": "Helps new groups, with a newsletter, advice and music camps.",
+     "ref": 90
+    }
+   ],
+   "tries": "Choose three winds and hear them: clarinet, alto saxophone, euphonium. Then see on the long keyboard which notes each one can play.",
+   "doors": [
+    "field:clarinet",
+    "field:euphonium",
+    "range:alto-saxophone"
+   ],
+   "scene": "Twenty figures from 30 to 85 years with shining new instruments sit in a school room, two of them in wheelchairs. All play the same long note. [clarinet] [trumpet] [alto-saxophone] [euphonium]",
+   "ref": [
+    87,
+    88
+   ]
+  },
+  {
+   "id": "amateur-orchestra",
+   "name": "Play in an amateur orchestra",
+   "what": "A doctor, a baker and a pupil share a stand and play Beethoven. The word amateur comes from a word for love, not from lack of skill. Many groups rehearse one evening a week.",
+   "first": "Tune your old instrument, or let a maker look at it. Write to one orchestra and ask which part it needs and whether there is an audition.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "low",
+    "noise": "loud",
+    "hours": "3 to 6"
+   },
+   "adapt": [
+    {
+     "who": "blind",
+     "how": "Get the part before the others, in braille, large print or as a recording, and learn it by heart. In Cairo there is a whole orchestra of blind women. It has played in 31 countries.",
+     "ref": 91
+    },
+    {
+     "who": "back after many years",
+     "how": "Ask for the second part and play only the first note of each bar for a week. Add the others later. Trouble in the neck, the shoulders and the arms is common in players, so stop for a break before it hurts.",
+     "ref": 92
+    },
+    {
+     "who": "pain while you play",
+     "how": "Stop, rest, and ask a doctor or physical therapist who knows players. The society for the health of artists in Australia has a list.",
+     "ref": 93
+    }
+   ],
+   "examples": [
+    {
+     "name": "Federation of Japan Amateur Orchestras",
+     "place": "Japan",
+     "url": "https://www.jao.or.jp/about/",
+     "what": "131 orchestras in 2023, a festival each year, and camps.",
+     "ref": 94
+    },
+    {
+     "name": "Making Music",
+     "place": "UK",
+     "url": "https://www.makingmusic.org.uk/about-us",
+     "what": "A charity for music groups in free time. Its page has a search for groups.",
+     "ref": 95
+    },
+    {
+     "name": "Bundesmusikverband Chor und Orchester",
+     "place": "Germany",
+     "url": "https://bundesmusikverband.de/",
+     "what": "The umbrella of the amateur choirs and orchestras.",
+     "ref": 96
+    },
+    {
+     "name": "Orchestre Symphonique Kimbanguiste",
+     "place": "Kinshasa, DR Congo",
+     "url": "https://en.wikipedia.org/wiki/Orchestre_Symphonique_Kimbanguiste",
+     "what": "Twelve amateurs who shared instruments began in 1994. It grew to about 200 people.",
+     "ref": 97
+    }
+   ],
+   "tries": "Vienna 1824: for the Ninth Symphony, amateurs sat beside professionals. Look at the stage, then choose your player in the score and hear the part alone.",
+   "doors": [
+    "stage:vienna-1824",
+    "score:vienna-1824"
+   ],
+   "scene": "An orchestra in a school gym, with a climbing wall behind it. [violin] [viola] [cello] [double-bass] [oboe] [french-horn]. Work clothes, a nurse in a blue coat, a bicycle helmet under a chair.",
+   "ref": [
+    94,
+    95
+   ]
+  },
+  {
+   "id": "free-school",
+   "name": "A free music school for the young",
+   "what": "In many cities children and teens get an instrument, a teacher and an orchestra without a fee. They play together from the first weeks on. The older ones help the younger ones.",
+   "first": "Ask the school, the town hall or the library for the free music school of your city, and for the day when it takes new pupils.",
+   "for": {
+    "ages": [
+     "before-school",
+     "school",
+     "teens"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play"
+    ],
+    "alone": false,
+    "cost": "free",
+    "noise": "loud",
+    "hours": "3 to 10"
+   },
+   "adapt": [
+    {
+     "who": "learning disability",
+     "how": "Begin with Figurenotes: a shape and a color for each note, the same sticker on the key or string. The length of the picture is the length of the note. Three steps lead to usual notes.",
+     "ref": 98
+    },
+    {
+     "who": "children",
+     "how": "Ask how the teachers are checked, and visit a lesson. When a child is alone with a teacher, the door stays open and another adult is near enough to hear. The teacher writes to you and not to the child. Ask your child often how it goes. A no to a photo, a hug or a concert counts.",
+     "ref": 99
+    }
+   ],
+   "examples": [
+    {
+     "name": "Red de Músicas de Medellín",
+     "place": "Medellín, Colombia",
+     "url": "https://telemedellin.tv/preinscripciones-red-de-musicas-medellin-2027/",
+     "what": "29 schools of the city, free, for people from 3 to 28 years.",
+     "ref": 100
+    },
+    {
+     "name": "NEOJIBA",
+     "place": "Bahia, Brazil",
+     "url": "https://www.neojiba.org/",
+     "what": "Orchestras and choirs for young people, paid by the state, since 2007.",
+     "ref": 101
+    },
+    {
+     "name": "Buskaid",
+     "place": "Soweto, South Africa",
+     "url": "https://buskaid.org.za/",
+     "what": "A charity that teaches string instruments, and trains players, teachers and repairers.",
+     "ref": 102
+    },
+    {
+     "name": "Art of Music Foundation",
+     "place": "Nairobi and Mombasa, Kenya",
+     "url": "https://www.artofmusic.co.ke/",
+     "what": "Runs Ghetto Classics and other programs of music and dance for thousands of children.",
+     "ref": 103
+    },
+    {
+     "name": "Music Generation",
+     "place": "Ireland",
+     "url": "https://www.musicgeneration.ie/",
+     "what": "The national program. It reached 132,500 children and teens in 2024.",
+     "ref": 104
+    },
+    {
+     "name": "Sistema Aotearoa",
+     "place": "Auckland, New Zealand",
+     "url": "https://www.sistemaaotearoa.org.nz/about",
+     "what": "Free lessons in groups for children of South Auckland, with instruments on loan.",
+     "ref": 105
+    },
+    {
+     "name": "Playing For Change Foundation",
+     "place": "25 countries, for example Bangladesh, Thailand, Peru, Ghana and Morocco",
+     "url": "https://playingforchange.org/",
+     "what": "A non-profit group with local teachers. The lessons in Dhaka, in Bangkok and near Cusco are free.",
+     "ref": 106
+    }
+   ],
+   "tries": "Choose an instrument by its sound, not by its look. Close your eyes, let a friend press \"Hear it\" on a violin, a trumpet, a flute and a cello, and point at the one that you like.",
+   "doors": [
+    "field:violin",
+    "field:trumpet",
+    "field:flute",
+    "field:cello"
+   ],
+   "scene": "A yard with a tin roof. Children on benches with [violin], [cello], [flute] and [trumpet]. A teen kneels and puts the fingers of a small one on the string. A teacher holds the door open, so that all can look in.",
+   "ref": [
+    3,
+    100
+   ]
+  },
+  {
+   "id": "session",
+   "name": "Join a jam or a session",
+   "what": "Musicians sit around a table and play tunes that all know. No conductor, no program. You learn by ear: first listen, then play the last note of each line, then more. In jazz and blues the chords stay, and each player makes up a tune in turn.",
+   "first": "Learn one tune, slowly and by heart. Go to a session without your instrument, sit near, and ask for the name of a tune that you like.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "free",
+    "noise": "loud",
+    "hours": "1 to 4"
+   },
+   "adapt": [
+    {
+     "who": "blind",
+     "how": "Learn a tune at home from a recorded lesson, which libraries for blind people lend. In the session all play by heart, so nobody has an advantage. Ask your neighbor to say the name of each tune.",
+     "ref": 22
+    },
+    {
+     "who": "one hand",
+     "how": "Take a tin whistle with keys that let one hand reach all the notes. There are models for the left hand and for the right hand.",
+     "ref": 107
+    }
+   ],
+   "examples": [
+    {
+     "name": "Comhaltas",
+     "place": "Ireland, and more than 450 branches in the world",
+     "url": "https://comhaltas.ie/",
+     "what": "Volunteers of all ages teach and play Irish music. There are more than 1,500 classes a week.",
+     "ref": 108
+    },
+    {
+     "name": "Fandango's Living Museum",
+     "place": "South and southeast coast of Brazil",
+     "url": "https://ich.unesco.org/es/BSP/fandango-s-living-museum-00502",
+     "what": "About 300 players opened their houses and workshops for guests, with viola, fiddle and frame drum.",
+     "ref": 109
+    },
+    {
+     "name": "Folk England",
+     "place": "London, UK",
+     "url": "https://www.folkengland.org/",
+     "what": "Workshops, evenings for singers, and a calendar of dances.",
+     "ref": 55
+    }
+   ],
+   "tries": "Play the twelve bar blues again and again at a slow speed. It is in A. Play A, C, D, E and G on your own instrument, in any order, and leave long gaps.",
+   "doors": [
+    "score:twelve-bar-blues",
+    "stage:new-york-1959"
+   ],
+   "scene": "A kitchen table, eight chairs, cups. [hardanger-fiddle], [tin-whistle], [concertina], [frame-drum], [banjo]. One chair is free and stands a little open to the viewer.",
+   "ref": [
+    108,
+    109
+   ]
+  },
+  {
+   "id": "online",
+   "name": "Play together online",
+   "what": "You play in your room with people in other rooms, at the same time. The sound needs a moment for the way, so play with people who live near, and follow the sound in your ears and not your own hands.",
+   "first": "Get a wired connection and wired headphones, install a free program, and meet one friend online for a tune of four bars.",
+   "for": {
+    "ages": [
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "low",
+    "noise": "quiet",
+    "hours": "1 to 3"
+   },
+   "adapt": [
+    {
+     "who": "you cannot leave the house",
+     "how": "Meet the band in the evening from your bed or chair. Each player has a slider on your screen. Move it up, and you hear this player louder. The others do not notice it.",
+     "ref": 110
+    },
+    {
+     "who": "neighbors",
+     "how": "Use an instrument with a cable and headphones. Wireless ones add a delay, so take a cable.",
+     "ref": 110
+    }
+   ],
+   "examples": [
+    {
+     "name": "Jamulus",
+     "place": "Everywhere",
+     "url": "https://jamulus.app/",
+     "what": "Free and open, made by volunteers. You choose a style in it and meet others.",
+     "ref": 111
+    },
+    {
+     "name": "JackTrip",
+     "place": "Stanford University, US",
+     "url": "https://ccrma.stanford.edu/software/jacktrip/",
+     "what": "An open program from a research center for music. It sends the sound uncompressed.",
+     "ref": 112
+    }
+   ],
+   "tries": "Write four bars as your own score. The address then holds the notes, so send it to a friend. The friend adds a second voice and sends it back.",
+   "doors": [
+    "score:own",
+    "stage:princeton-2026"
+   ],
+   "scene": "Four small rooms side by side like boxes in a shelf, one figure in each: [electric-guitar], [midi-keyboard], [violin], [clarinet]. All wear headphones, and one line of light goes through all the walls.",
+   "ref": [
+    111,
+    110
+   ]
+  },
+  {
+   "id": "worship",
+   "name": "Make music in worship",
+   "what": "Temples, churches, mosques, synagogues and shrines have music, or the art of chanting, for each week of the year. In some towers people ring the bells, too: one rope for each, in changing orders, by counting and not from notes. Each place has its own rules on who sings and when, so ask first.",
+   "first": "Go to a service or a festival as a guest and listen. Afterwards ask the person who leads the music what a newcomer may do.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "free",
+    "noise": "loud",
+    "hours": "1 to 4"
+   },
+   "adapt": [
+    {
+     "who": "low vision",
+     "how": "Ask for the words in large print, or learn them by ear. Libraries for blind people lend scores in braille and large print.",
+     "ref": 22
+    },
+    {
+     "who": "you do not read music",
+     "how": "Sing the shapes. In the Sacred Harp books each note has a shape with a name, and the singings began as schools for beginners.",
+     "ref": 113
+    },
+    {
+     "who": "you do not sing",
+     "how": "Ring the church bells. The ringers say that a ringer may be unmusical or not very strong, and that some of them have disabilities. The first lessons take some weeks.",
+     "ref": 10
+    },
+    {
+     "who": "no stairs",
+     "how": "Ring handbells. The changes are the same as in the tower. You hold two bells, and a room without steps is enough.",
+     "ref": 114
+    }
+   ],
+   "examples": [
+    {
+     "name": "Royal School of Church Music",
+     "place": "UK and other countries",
+     "url": "https://www.rscm.org.uk/",
+     "what": "Courses, choirs and advice for church musicians, children too.",
+     "ref": 115
+    },
+    {
+     "name": "Sacred Harp singing",
+     "place": "US, England and Canada",
+     "url": "https://fasola.org/",
+     "what": "Loud singing in four parts around a square. Beginners are welcome, with or without a religion.",
+     "ref": 113
+    },
+    {
+     "name": "Sankirtana",
+     "place": "Manipur, India",
+     "url": "https://ich.unesco.org/fr/RL/sankirtana-ritual-singing-drumming-and-dancing-of-manipur-00843",
+     "what": "Two drummers and about ten singers who dance tell the life of Krishna in the temple.",
+     "ref": 116
+    },
+    {
+     "name": "Central Council of Church Bell Ringers",
+     "place": "UK and other countries",
+     "url": "https://cccbr.org.uk/bellringing/learn/",
+     "what": "Finds a tower near you. Its ringers are between ten and more than eighty years old.",
+     "ref": 10
+    },
+    {
+     "name": "ANZAB",
+     "place": "Australia and New Zealand",
+     "url": "https://www.anzab.org.au/",
+     "what": "About 400 bell ringers at more than 70 towers.",
+     "ref": 117
+    }
+   ],
+   "tries": "Hear the choir and the organ of Leipzig in 1730. Then take the pipe organ apart and find the pipe that sings the lowest note. Strike the church bell and listen for the low hum that stays.",
+   "doors": [
+    "stage:leipzig-1730",
+    "workshop:pipe-organ",
+    "workshop:church-bell"
+   ],
+   "scene": "One wide room with four corners: a figure at a [pipe-organ] with a small choir, a square of singers on benches who beat time with their hands, two drummers with ten dancing singers in white, and four figures who pull the ropes of [church-bell] and count.",
+   "ref": [
+    113,
+    116
+   ]
+  },
+  {
+   "id": "street",
+   "name": "Play in the street",
+   "what": "You play where people pass by. They stop for a song, or they walk on. You learn to begin, to look up and to end well. Many cities have rules for place, time and loudness.",
+   "first": "Read the rules of your city first. Then play three songs for half an hour with a friend, in the afternoon, not under a bedroom window.",
+   "for": {
+    "ages": [
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "loud",
+    "hours": "1 to 6"
+   },
+   "adapt": [
+    {
+     "who": "wheelchair user",
+     "how": "Fix the instruments to the chair and move while you play. Steve Varden, a musician in England, had the idea for a wheelchair that is a one-man band with power from the sun. A team helped him to make a first model.",
+     "ref": 118
+    },
+    {
+     "who": "children and teens",
+     "how": "Go with an adult who stays. Do not tell strangers your full name, your school or your address. Ask the town hall about the law: England, for example, has a license for some shows with children.",
+     "ref": 119
+    },
+    {
+     "who": "your ears",
+     "how": "Keep away from the loudspeaker, also from your own. If people beside you must shout to talk, you may be near 90 decibels, and then four hours a week are the limit.",
+     "ref": 5
+    }
+   ],
+   "examples": [
+    {
+     "name": "Busking Scheme",
+     "place": "Singapore",
+     "url": "https://www.nac.gov.sg/support-your-practice/busking-scheme/about-the-busking-scheme/",
+     "what": "An audition, then a letter, then about 90 places in the city. It began in 1997.",
+     "ref": 120
+    },
+    {
+     "name": "Busking in Westminster",
+     "place": "London, UK",
+     "url": "https://www.westminster.gov.uk/busking",
+     "what": "A license, marked places and a code of conduct from the city council.",
+     "ref": 121
+    },
+    {
+     "name": "MTA Music",
+     "place": "New York, US",
+     "url": "https://www.mta.info/agency/arts-design/music",
+     "what": "More than 150 artists and groups play in the stations of the subway. No auditions are planned at the moment.",
+     "ref": 122
+    }
+   ],
+   "tries": "Go to London in 1969: a band plays on a roof, and the street stands still. Then choose the one song that you would play there.",
+   "doors": [
+    "stage:london-1969",
+    "field:accordion"
+   ],
+   "scene": "A street corner. One figure with an [accordion], one with a [steelpan], one wheelchair user with a [ukulele] and a small box beside the wheel. Passersby are only outlines, but a child stands in full color.",
+   "ref": [
+    120,
+    121
+   ]
+  },
+  {
+   "id": "one-hand",
+   "name": "Play with one hand",
+   "what": "One hand is enough for real music. There are recorders, ocarinas, whistles and saxophones for one hand, and stands that hold what the other hand would hold. Composers wrote whole concertos for the left hand.",
+   "first": "Play a tune on a keyboard with one hand and hold the pedal. Then use the finder of OHMI: choose your instrument or your body, and it shows what exists.",
+   "for": {
+    "ages": [
+     "before-school",
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "low",
+    "noise": "quiet",
+    "hours": "1 to 7"
+   },
+   "adapt": [
+    {
+     "who": "one hand",
+     "how": "Play a recorder with keys for one hand. They exist in wood and in plastic, in three sizes.",
+     "ref": 123
+    },
+    {
+     "who": "one hand, before you buy",
+     "how": "Hire it first. A trust in the UK has 241 adapted instruments, for the left hand and for the right hand, for a fee per year.",
+     "ref": 124
+    },
+    {
+     "who": "one hand, piano",
+     "how": "Play pieces for one hand. An examination board has a whole set of them, from grade 1 to grade 8.",
+     "ref": 125
+    },
+    {
+     "who": "a stroke, you played before",
+     "how": "Look for your own instrument with other keys. The saxophonist David Nabb had a stroke in 2000. He teaches and plays again on a saxophone for one hand, and his university leases such instruments.",
+     "ref": 126
+    }
+   ],
+   "examples": [
+    {
+     "name": "The OHMI Trust",
+     "place": "UK",
+     "url": "https://www.ohmi.org.uk/instrument-hire-scheme.html",
+     "what": "Adapted instruments and stands for hire, for people with one working hand or arm.",
+     "ref": 124
+    },
+    {
+     "name": "One-Handed Woodwinds Program",
+     "place": "Kearney, Nebraska, US",
+     "url": "https://www.unk.edu/academics/music/unk-one-handed-winds-program.php",
+     "what": "Saxophones and recorders with keys for one hand, at a public university.",
+     "ref": 126
+    },
+    {
+     "name": "The Kellycaster of Drake Music",
+     "place": "UK",
+     "url": "https://www.drakemusic.org/technology/instruments-projects/the-kellycaster/",
+     "what": "A guitar for John Kelly: he strums the strings and chooses the chords with a keyboard.",
+     "ref": 127
+    }
+   ],
+   "tries": "Play the melody of the Ode to Joy with one hand on the keys of your computer or a MIDI keyboard. Paul Wittgenstein lost an arm in a war and asked composers for concertos: they came.",
+   "doors": [
+    "score:ode-to-joy",
+    "field:ocarina",
+    "field:recorder"
+   ],
+   "scene": "Three figures at one table: one plays an [ocarina] with the left hand, one a [recorder] on a stand with the right hand, one an [alto-saxophone] that hangs in a frame. A [grand-piano] behind them, and one hand flies over its keys.",
+   "ref": [
+    126,
+    128
+   ]
+  },
+  {
+   "id": "eyes-and-breath",
+   "name": "Play with eyes, head or breath",
+   "what": "A camera sees where you look or how your head moves, and plays the note. A tube feels your breath. A joystick like the one of a power wheelchair chooses notes and chords. These are instruments, and people learn them for years as others learn the violin.",
+   "first": "Open the free program AUMI on a computer with a camera. Move one finger, an eyebrow or your head, and hear what happens.",
+   "for": {
+    "ages": [
+     "before-school",
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "quiet",
+    "hours": "1 to 7"
+   },
+   "adapt": [
+    {
+     "who": "you move your eyes",
+     "how": "Play the EyeHarp: look at a field and it sounds. It needs an eye tracker, a small camera below the screen. You can try the program for 30 days without a fee.",
+     "ref": 129
+    },
+    {
+     "who": "any small movement",
+     "how": "Use AUMI. Set the lines on the camera picture where your body moves, so that a very small movement is enough.",
+     "ref": 130
+    },
+    {
+     "who": "breath and head",
+     "how": "Play the Magic Flute. You blow into it, without much air and without hands, and move your head up or down for a higher or lower note.",
+     "ref": 131
+    },
+    {
+     "who": "little strength",
+     "how": "Try an electronic saxophone of 300 grams on a stand, or a guitar that plays three chords with two switches. A foundation in the Netherlands lends them for 75 euros a year, or 125 euros from the age of 26.",
+     "ref": 132
+    }
+   ],
+   "examples": [
+    {
+     "name": "National Open Youth Orchestra",
+     "place": "UK",
+     "url": "https://noyo.org.uk/",
+     "what": "Disabled and non-disabled players from 11 to 25 years. Some play the Clarion with head movements. They played at the BBC Proms in 2026.",
+     "ref": 133
+    },
+    {
+     "name": "My Breath My Music",
+     "place": "Rotterdam, Netherlands",
+     "url": "https://mybreathmymusic.com/het-uitleenprogramma",
+     "what": "A foundation that lends instruments for breath, head and light touch, to children and adults.",
+     "ref": 132
+    },
+    {
+     "name": "EyeHarp Association",
+     "place": "Online",
+     "url": "https://eyeharp.org/about/",
+     "what": "A non-profit group. It began in 2010 for a friend who had an accident on a motorcycle.",
+     "ref": 134
+    },
+    {
+     "name": "AUMI",
+     "place": "US and Canada",
+     "url": "https://aumiapp.com/docs/AUMI_4_User_Guide_web.html",
+     "what": "Universities that make a free instrument for all bodies.",
+     "ref": 130
+    }
+   ],
+   "tries": "Play the wind controller and the theremin: one needs only breath and light keys, the other one no touch at all. Then take the theremin apart.",
+   "doors": [
+    "field:wind-controller",
+    "workshop:theremin"
+   ],
+   "scene": "Four players on a stage, as equals of the string players behind them: one looks at a screen with a circle of colors, one blows into a tube on a stand, one moves the chin before a camera, one holds a joystick. [theremin] [wind-controller]",
+   "ref": [
+    133,
+    135
+   ]
+  },
+  {
+   "id": "braille",
+   "name": "Read music with your fingers",
+   "what": "The six dots of Louis Braille write music, too. Many instruments need both hands, so a blind player often reads a few bars with the fingers, learns them by heart, and then plays them. Others learn by ear from recorded lessons.",
+   "first": "Ask the library for blind people in your country for one easy piece in braille and for a lesson on sound file. If you see, learn the signs for seven notes in an evening and write a line for a friend.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "silent",
+    "hours": "1 to 7"
+   },
+   "adapt": [
+    {
+     "who": "blind",
+     "how": "Order scores in braille and lessons on audio by mail. The national library service in the US has more than 25,000 titles and sends them without postage to its readers.",
+     "ref": 22
+    },
+    {
+     "who": "no braille scores in your country",
+     "how": "Make them. A free program from Vietnam turns scores into braille.",
+     "ref": 136
+    }
+   ],
+   "examples": [
+    {
+     "name": "National Library Service",
+     "place": "US",
+     "url": "https://www.loc.gov/nls/services-and-resources/music-service-and-materials/",
+     "what": "Braille and large print scores, and audio lessons, free for people who cannot read print.",
+     "ref": 22
+    },
+    {
+     "name": "dzb lesen",
+     "place": "Leipzig, Germany",
+     "url": "https://www.dzblesen.de/",
+     "what": "A public library that makes and lends scores in braille.",
+     "ref": 137
+    },
+    {
+     "name": "Sao Mai Center for the Blind",
+     "place": "Ho Chi Minh City, Vietnam",
+     "url": "https://saomaicenter.org/en/smsoft/smb",
+     "what": "A non-profit center that makes free programs for braille and for music in braille.",
+     "ref": 136
+    },
+    {
+     "name": "Al Nour Wal Amal",
+     "place": "Cairo, Egypt",
+     "url": "https://alnourwalamal-eg.org/en/mat_dept/music-institute-orchestra-for-blind-girls/",
+     "what": "A music school and an orchestra of blind women. The orchestra began in 1981.",
+     "ref": 91
+    }
+   ],
+   "tries": "Close your eyes and let the Cello Suite play. Learn the first bar by ear, one group of notes at a time. That is how a long piece gets into the memory.",
+   "doors": [
+    "score:cello-suite",
+    "field:pipe-organ"
+   ],
+   "scene": "A figure at an [upright-piano]: the left hand glides over a sheet with raised dots, the right hand plays. Beside her a guide dog. Behind them five string players without music stands, faces turned to each other.",
+   "ref": [
+    22,
+    138
+   ]
+  },
+  {
+   "id": "build-and-repair",
+   "name": "Build and repair instruments",
+   "what": "You make a flute from a straw, a drum from a can, or a violin in many long evenings. Or you save an old one: a new string, a glued crack, a clean key. Each town needs a person who can do this.",
+   "first": "Flatten the end of a drinking straw, cut two lips into it, and blow. Then cut the straw shorter while you play.",
+   "for": {
+    "ages": [
+     "before-school",
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "low",
+    "noise": "loud",
+    "hours": "1 to 10"
+   },
+   "adapt": [
+    {
+     "who": "children",
+     "how": "Begin with the straw. It needs scissors and teeth to press it flat, and no knife. Each child has a straw that nobody else blows. Saw, knife and hot glue are for later, with an adult beside.",
+     "ref": 139
+    },
+    {
+     "who": "you cannot do it alone",
+     "how": "Take the broken thing to a repair café. You hold and ask, a volunteer does the fine work, and it costs nothing.",
+     "ref": 140
+    }
+   ],
+   "examples": [
+    {
+     "name": "Music Fund",
+     "place": "Belgium, with projects in Africa, Haiti and the Middle East",
+     "url": "https://musicfund.eu/en/",
+     "what": "Collects old instruments, repairs them, and trains repairers who can live from it.",
+     "ref": 141
+    },
+    {
+     "name": "Al Kamandjati",
+     "place": "Ramallah, Palestine",
+     "url": "https://www.alkamandjati.org/en/article/1138/Instruments-repairing-and-making--workshops",
+     "what": "A music school with a workshop that repairs string instruments and builds violins.",
+     "ref": 142
+    },
+    {
+     "name": "Workshops of NEOJIBA",
+     "place": "Bahia, Brazil",
+     "url": "https://www.neojiba.org/",
+     "what": "Four school workshops where young people learn to make instruments.",
+     "ref": 101
+    },
+    {
+     "name": "Buskaid",
+     "place": "Soweto, South Africa",
+     "url": "https://buskaid.org.za/",
+     "what": "Trains some of its string players as repairers.",
+     "ref": 102
+    },
+    {
+     "name": "Repair Café",
+     "place": "Netherlands and other countries",
+     "url": "https://www.repaircafe.org/en/about/",
+     "what": "Free meetings with tools and volunteers.",
+     "ref": 140
+    }
+   ],
+   "tries": "Take a violin apart, part by part, and put it together again. Then press the reed in the page on sound: it is your straw.",
+   "doors": [
+    "workshop:violin",
+    "sound:reed"
+   ],
+   "scene": "A workbench with a lamp. One figure bends over an open [violin], a second one drills holes in a tube, a child blows a straw. On the wall hang a [cello] made from a can and a [banjo] without a skin.",
+   "ref": [
+    139,
+    141
+   ]
+  },
+  {
+   "id": "record",
+   "name": "Record and produce",
+   "what": "You collect sounds, cut them, lay them over each other and make a record at the kitchen table. The studio is now a program, and good ones are free. Some people never play in public and make music for years.",
+   "first": "Record five sounds of your kitchen with a phone. Put them in a row in a free program and repeat them.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "silent",
+    "hours": "1 to 10"
+   },
+   "adapt": [
+    {
+     "who": "neighbors and night hours",
+     "how": "Work with headphones at no more than 60 percent of the volume, and give your ears many short breaks.",
+     "ref": 5
+    },
+    {
+     "who": "no room and no money",
+     "how": "Use the studio of a library. In Helsinki it is free and has microphones, a drum set and synthesizers.",
+     "ref": 64
+    }
+   ],
+   "examples": [
+    {
+     "name": "LMMS",
+     "place": "Everywhere",
+     "url": "https://lmms.io/",
+     "what": "A free program for beats and songs, made by volunteers.",
+     "ref": 143
+    },
+    {
+     "name": "Ardour",
+     "place": "Everywhere",
+     "url": "https://ardour.org/",
+     "what": "An open program for recording many tracks. The code is free, the ready-made version costs a little.",
+     "ref": 144
+    },
+    {
+     "name": "Freesound",
+     "place": "Barcelona, Spain",
+     "url": "https://freesound.org/help/faq/",
+     "what": "A university keeps sounds that people gave away. You can take some and give some.",
+     "ref": 145
+    },
+    {
+     "name": "Singing Wells",
+     "place": "Kenya, Uganda and their neighbors",
+     "url": "https://www.singingwells.org/faqs/",
+     "what": "A non-profit studio from Kenya and a charity from the UK record music where it lives.",
+     "ref": 146
+    }
+   ],
+   "tries": "Build a beat: open the drum machine, change one letter in the text, and hear it. Then take the MPC60 apart, which made records out of other records.",
+   "doors": [
+    "score:drum-machine",
+    "workshop:mpc60"
+   ],
+   "scene": "A small room at night. A figure with headphones in front of an [audio-workstation], a [grid-controller] and a [midi-keyboard]. A cat walks over the keys. Behind the wall a neighbor sleeps.",
+   "ref": [
+    143,
+    145
+   ]
+  },
+  {
+   "id": "songs",
+   "name": "Write songs with others",
+   "what": "You have something to say, and somebody helps you to make it a song. In workshops people write in pairs or small groups and sing the song at the end of the day. The words may be funny, angry or sad. The song belongs to those who wrote it: ask all of them before you record it or put it on the web.",
+   "first": "Write down one sentence that you heard today. Say it four times in a rhythm. Sing the last word higher.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "quiet",
+    "hours": "1 to 4"
+   },
+   "adapt": [
+    {
+     "who": "you have words but no music",
+     "how": "Bring only your story. A songwriter finds the tune with you, and you decide what stays out. A group in the US does this with veterans on weekends.",
+     "ref": 147
+    },
+    {
+     "who": "in prison, or just out",
+     "how": "Ask for a workshop inside, and for a group that goes on outside. In Scotland a charity does both, and families can join.",
+     "ref": 148
+    },
+    {
+     "who": "learning disability",
+     "how": "Write your own songs in a group. In Brighton in England five learning disabled artists do this as the Carousel Chorus and sing them on stage.",
+     "ref": 149
+    }
+   ],
+   "examples": [
+    {
+     "name": "Girls Rock Camp Brasil",
+     "place": "Brazil",
+     "url": "https://www.girlsrockcampbrasil.org/",
+     "what": "Girls and gender-diverse children from 7 to 17 years form bands, write a song and play a concert. Volunteers run it.",
+     "ref": 150
+    },
+    {
+     "name": "Desert Pea Media",
+     "place": "Australia",
+     "url": "https://www.desertpeamedia.com/",
+     "what": "A charity that makes songs and films with First Nations communities.",
+     "ref": 151
+    },
+    {
+     "name": "Vox Liminis",
+     "place": "Scotland, UK",
+     "url": "https://www.voxliminis.co.uk/about/",
+     "what": "A charity that writes songs in prisons and with families of prisoners.",
+     "ref": 148
+    },
+    {
+     "name": "SongwritingWith:Soldiers",
+     "place": "US",
+     "url": "https://songwritingwithsoldiers.org/",
+     "what": "Weekends for veterans and songwriters since 2012.",
+     "ref": 147
+    }
+   ],
+   "tries": "Open your own score and write four bars. Take the chords of the twelve bar blues below your words. Copy the address: it is your song.",
+   "doors": [
+    "score:own",
+    "score:twelve-bar-blues"
+   ],
+   "scene": "A garden table with paper. Two figures share a [steel-string-guitar], one writes, one crosses out. Three teens tune an [electric-bass] and a [drum-kit] in a garage behind them.",
+   "ref": [
+    147,
+    150
+   ]
+  },
+  {
+   "id": "code",
+   "name": "Write music as code",
+   "what": "You type a line, and a rhythm starts. You change a number while it plays, and the music changes at once. There are dance parties where all the music is written in this way, in front of the dancers.",
+   "first": "Open the drum machine of this page and change the notes in the text while you listen. That is your first program.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "silent",
+    "hours": "1 to 6"
+   },
+   "adapt": [
+    {
+     "who": "slow or few movements",
+     "how": "Type at your own speed, with the keyboard, switch or voice control that you use each day. You write a pattern, and the computer keeps the time.",
+     "ref": 152
+    },
+    {
+     "who": "no money",
+     "how": "You need no instrument and no license, only a computer. The programs are free for Windows, Mac and Linux.",
+     "ref": 153
+    }
+   ],
+   "examples": [
+    {
+     "name": "Tidal Cycles",
+     "place": "Everywhere",
+     "url": "https://tidalcycles.org/",
+     "what": "A free language for patterns, made by a community.",
+     "ref": 152
+    },
+    {
+     "name": "SuperCollider",
+     "place": "Everywhere",
+     "url": "https://supercollider.github.io/",
+     "what": "A free workshop for sounds from code. It has been open for all since 2002.",
+     "ref": 153
+    },
+    {
+     "name": "Algorave",
+     "place": "Cities such as Buenos Aires, London, Lyon and Mexico City",
+     "url": "https://algorave.com/",
+     "what": "Dance parties with music from code. The page has a list of dates.",
+     "ref": 154
+    }
+   ],
+   "tries": "Go to the laptop orchestra of Princeton. Then change the acid bass line: put a letter up an octave and hear how it jumps.",
+   "doors": [
+    "stage:princeton-2026",
+    "score:acid-bass"
+   ],
+   "scene": "A dark room with a large bright screen full of text. One figure types standing up, two more sit on the floor with small computers, and eight dance. [tracker] [sequencer]",
+   "ref": [
+    152,
+    155
+   ]
+  },
+  {
+   "id": "collect",
+   "name": "Collect and describe music",
+   "what": "Somebody must write down who played what, where and when. You ask your grandmother for songs, you sort old records, or you check the names in an open encyclopedia. The oldest music archive of Africa holds the songs that one man, Hugh Tracey, recorded in many countries.",
+   "first": "Ask an older neighbor for one song of her childhood. Ask if you may record it. Write down her name, the place and the year.",
+   "for": {
+    "ages": [
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": true,
+    "cost": "free",
+    "noise": "silent",
+    "hours": "1 to 5"
+   },
+   "adapt": [
+    {
+     "who": "you work from your bed",
+     "how": "Add missing data to MusicBrainz, a line at a time, whenever you have strength. You can also check what others wrote, or translate.",
+     "ref": 156
+    },
+    {
+     "who": "the person who sings",
+     "how": "Ask for consent in plain words: what you record, who will hear it, and that it can be taken back. Give the singer a copy. The archive ILAM brings its old recordings home to the places where they were made.",
+     "ref": 157
+    }
+   ],
+   "examples": [
+    {
+     "name": "International Library of African Music",
+     "place": "Makhanda, South Africa",
+     "url": "https://www.ru.ac.za/ilam/about/",
+     "what": "The oldest music archive of the African continent, founded in 1954. It also teaches African instruments to the public.",
+     "ref": 157
+    },
+    {
+     "name": "PARADISEC",
+     "place": "Australia and the Pacific",
+     "url": "https://www.paradisec.org.au/",
+     "what": "Saves 20,500 hours of sound, with songs and stories, that could have been lost.",
+     "ref": 158
+    },
+    {
+     "name": "Singing Wells",
+     "place": "East Africa",
+     "url": "https://www.singingwells.org/faqs/",
+     "what": "Records village groups and shares the films and sounds.",
+     "ref": 146
+    },
+    {
+     "name": "MusicBrainz",
+     "place": "US and online",
+     "url": "https://musicbrainz.org/doc/How_to_Contribute",
+     "what": "An open encyclopedia of records that volunteers write.",
+     "ref": 156
+    }
+   ],
+   "tries": "Walk through the periods of the instruments and choose one that you do not know. Hear it, read where it came from, and tell one person about it today.",
+   "doors": [
+    "field:kalimba",
+    "field:hurdy-gurdy",
+    "field:nyckelharpa"
+   ],
+   "scene": "A yard under a tree. An old figure sings and plays a [kalimba]. A young one kneels with a [tape-recorder] and holds the microphone, a third one writes. Boxes with labels stand behind them in a shelf.",
+   "ref": [
+    157,
+    156
+   ]
+  },
+  {
+   "id": "help",
+   "name": "Help or teach",
+   "what": "Each concert needs hands: for the door, the chairs, the light, the soup, the list of members. A club needs a treasurer as much as a singer. If you play, or played once, sit beside a beginner for an hour a week. You hear the music, and you belong.",
+   "first": "Ask a choir, band or festival near you: what do you need on the day of the concert? Offer two hours. Or show one person the first three notes on your instrument.",
+   "for": {
+    "ages": [
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "free",
+    "noise": "quiet",
+    "hours": "1 to 5"
+   },
+   "adapt": [
+    {
+     "who": "disabled volunteers",
+     "how": "Tell the team in advance what you need: a seat, a ramp, a quiet break. A charity in the UK helps halls and festivals to plan for this.",
+     "ref": 61
+    },
+    {
+     "who": "autistic",
+     "how": "Ask for a task with a clear start and end, away from the loudspeakers, and take your ear defenders.",
+     "ref": 56
+    }
+   ],
+   "examples": [
+    {
+     "name": "Musicians On Call",
+     "place": "US",
+     "url": "https://www.musiciansoncall.org/get-involved/",
+     "what": "Brings music to hospital beds. You can volunteer as a musician, or as a guide without an instrument.",
+     "ref": 159
+    },
+    {
+     "name": "Esplanade",
+     "place": "Singapore",
+     "url": "https://www.esplanade.com/support-the-arts/volunteer-with-us",
+     "what": "Volunteers welcome guests, help at festivals or are a buddy for people in its care programs.",
+     "ref": 160
+    },
+    {
+     "name": "SPIC MACAY",
+     "place": "India",
+     "url": "https://spicmacay.org/",
+     "what": "Volunteers bring about 5,000 programs of classical and folk arts a year to schools and colleges. Pupils, teachers and parents can join.",
+     "ref": 161
+    },
+    {
+     "name": "Al Kamandjati",
+     "place": "Palestine, Lebanon and France",
+     "url": "https://www.alkamandjati.org/en/article/1551/Volunteer",
+     "what": "Music schools that look for volunteers: teachers, artists and people for the office.",
+     "ref": 162
+    }
+   ],
+   "tries": "Count the people behind a concert. Go to the orchestra of today, look at the chairs, stands and drums, and ask yourself who carried them.",
+   "doors": [
+    "stage:amsterdam-2026",
+    "field:grand-piano"
+   ],
+   "scene": "Behind a curtain: two figures roll a [grand-piano], one tapes a cable, one gives a program to a guest in a wheelchair, one stirs a pot. In a side room an older figure moves the finger of a beginner on a [violin]. Through a gap one sees the backs of the players.",
+   "ref": [
+    159,
+    160
+   ]
+  },
+  {
+   "id": "bring-music",
+   "name": "Play for people who are ill",
+   "what": "You bring music to a bed, a care home or a stairwell. It is not a concert. You play softly, look, wait, and stop when the person is tired. Hospitals need people who are trained and checked.",
+   "first": "Play three songs for one neighbor who does not go out much. Ask before, come on time, and stay ten minutes to talk.",
+   "for": {
+    "ages": [
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "free",
+    "noise": "quiet",
+    "hours": "1 to 4"
+   },
+   "adapt": [
+    {
+     "who": "people who are ill",
+     "how": "Talk first. Ask which music the person likes, look at the face while you play, and change the music or stop. A no is a good answer. Do not come with a cold, and do not promise that music heals.",
+     "ref": 163
+    },
+    {
+     "who": "dementia",
+     "how": "Ask the family for the list of personal songs and play from it, one song at a time.",
+     "ref": 38
+    }
+   ],
+   "examples": [
+    {
+     "name": "Music in Hospitals and Care",
+     "place": "UK",
+     "url": "https://mihc.org.uk/what-we-do/",
+     "what": "A charity since 1948. Professional musicians play and talk in hospitals and care homes.",
+     "ref": 163
+    },
+    {
+     "name": "Músicos por la Salud",
+     "place": "Spain",
+     "url": "https://www.musicosporlasalud.org/",
+     "what": "A foundation that brings small concerts to hospitals and homes, and looks for volunteers.",
+     "ref": 164
+    },
+    {
+     "name": "Live Music Now",
+     "place": "Germany, Austria and Switzerland",
+     "url": "https://livemusicnow.de/",
+     "what": "Clubs that send young musicians to people who cannot go to a concert.",
+     "ref": 165
+    },
+    {
+     "name": "Rwanda Youth Music",
+     "place": "Kigali and the east of Rwanda",
+     "url": "https://www.musicianswithoutborders.org/our-work/rwanda-youth-music/",
+     "what": "Music leaders from the neighborhood play with children with disabilities and with young people with HIV.",
+     "ref": 166
+    }
+   ],
+   "tries": "Find a soft piece for a small room: Come Again with voice and lute, at half speed. Which two instruments of the page could you carry up the stairs?",
+   "doors": [
+    "score:come-again",
+    "field:celtic-harp",
+    "field:ukulele"
+   ],
+   "scene": "A quiet room with one bed. A figure with a [celtic-harp] sits lower than the bed, a second one hums. The person in the bed moves one finger to the beat. A nurse stops at the door.",
+   "ref": [
+    163,
+    166
+   ]
+  }
+ ],
+ "stay": [
+  {
+   "when": "You move to another place",
+   "do": "Look for the new group before you pack. A town with nobody you know has a choir, a band or a session where you have a chair on the first evening. Some networks have branches in many countries, for example more than 450 for Irish music.",
+   "ref": 108
+  },
+  {
+   "when": "A baby is born",
+   "do": "Take the baby with you: to a singing group for parents, to a choir that allows a blanket on the floor. At home, sing what you want to practice. The baby has no opinion on wrong notes.",
+   "ref": 14
+  },
+  {
+   "when": "Work eats the week",
+   "do": "Keep one fixed evening instead of a plan for each day. In a British study one singing class a week was enough to feel close to the group after a month. On other days, five minutes with the instrument out of its case are a success.",
+   "ref": 6
+  },
+  {
+   "when": "It hurts when you play",
+   "do": "Stop at the first pain. Rest, look at chair, stand, strap and hands with a teacher, and begin again with short times. If it stays, go to a doctor or therapist who knows players. The Performing Arts Medicine Association has a list to search.",
+   "ref": 167
+  },
+  {
+   "when": "There is no group near you",
+   "do": "Begin one. Call a meeting, find a room in a church, a school or a senior center, and ask one music teacher. The New Horizons association gives advice on how to start. Three people are a group.",
+   "ref": 168
+  },
+  {
+   "when": "You are afraid to play for others",
+   "do": "You are in good company. In studies between 16.5 and 60 percent of professional musicians had this fear. Therapy that works with thoughts and behavior helped in several studies, although better trials are needed. Begin small: one friend, then two, then a room.",
+   "ref": 169
+  },
+  {
+   "when": "Your hearing gets worse",
+   "do": "Have it tested early, and say to the specialist that you make music. In a small trial with people who wear hearing aids, 14 weeks in a choir helped them to understand speech in noise, but only when they took the aids out. Listening classes did as well. So singing is worth it, and it does not replace the aids.",
+   "ref": 170
+  },
+  {
+   "when": "There is no money",
+   "do": "Sing, clap and listen: this costs nothing. Borrow an instrument from a library. Look for free schools and free concerts. Ask a group openly if it has a lower fee.",
+   "ref": 66
+  },
+  {
+   "when": "A hand or an arm no longer works",
+   "do": "The music is still yours. Paul Wittgenstein lost his right arm in the First World War and went on as a concert pianist with the left hand. Today there are instruments and stands for one hand. You can also change to singing, to writing, or to a program on a computer.",
+   "ref": 128
+  },
+  {
+   "when": "You leave the stage",
+   "do": "Give away what you know. In Casa Verdi in Milan, a home for retired musicians, some residents still teach singing and instruments, and young students live in the house. Teach one person, sit in an amateur orchestra, or play only what you never had time for.",
+   "ref": 171
+  },
+  {
+   "when": "A crisis, an illness, no work",
+   "do": "Do not wait. In several countries charities for musicians help with money, advice and somebody to talk to. In Australia the helpline of Support Act is open day and night, also for stage crews.",
+   "ref": 172
+  },
+  {
+   "when": "Your voice changes",
+   "do": "Voices change in the teens, in pregnancy, after illness and with age. Move the song lower or higher, change the part in the choir, and breathe more often. If you are hoarse for weeks, see a doctor. The British Voice Association has free leaflets on the care of the voice.",
+   "ref": 173
+  }
+ ],
+ "myths": [
+  {
+   "says": "I am too old to begin.",
+   "truth": "People begin at 60, 70 and 80. In Barcelona 13 people from 61 to 84 years, who had never learned it, had piano lessons and practiced for four months. They did better on a test of attention and felt better, compared with 16 people with other hobbies. The groups were small and not made by chance. They show that beginners of this age learn, and not that piano is a medicine.",
+   "ref": 174
+  },
+  {
+   "says": "I cannot sing in tune, so I am tone deaf.",
+   "truth": "Probably not. In tests on the web with more than 16,000 people only 1.5 percent had real tone deafness. But of those without it, one in five still said that he or she lacks a sense for music. People with real tone deafness do not notice a wrong note, not even their own. If you hear that you are out of tune, you can work on it.",
+   "ref": 175
+  },
+  {
+   "says": "You need talent, or 10,000 hours.",
+   "truth": "Neither rule is true. In a study with 39 violin students the hours of practice alone explained 26 percent of the differences between them. That is a lot, and it leaves much to other causes. The best ones had not practiced more than the good ones. To play with friends you need far less than to win a prize.",
+   "ref": 176
+  },
+  {
+   "says": "Music makes children clever.",
+   "truth": "Not in tests. A review put together 54 studies with 6,984 children. The better a study was made, the smaller the effect on thinking and school marks, and in the best ones it was zero. Music teaches music, and this is reason enough.",
+   "ref": 177
+  },
+  {
+   "says": "Music is not for deaf people.",
+   "truth": "They feel it, see it and make it. In a study 17 deaf and 16 hearing adults felt rhythms on the skin. The brains of the deaf people followed the beat more strongly, and they tapped along more steadily, most of all with difficult rhythms.",
+   "ref": 47
+  },
+  {
+   "says": "It has to hurt, or you do not practice enough.",
+   "truth": "Pain is common, and it is a warning. In a review of 21 studies with 5,424 professional musicians, between 41 and 93 percent had trouble with muscles or joints within a year, most often in the neck and shoulders. Those who play for fun can stop, change something and go on.",
+   "ref": 92
+  },
+  {
+   "says": "If I play, I will not get dementia.",
+   "truth": "Nobody can promise that. In Sweden researchers looked at twins where only one had dementia or weak memory. In 27 pairs at least one twin played an instrument. In 17 of them only the healthy twin played, in 6 only the ill one. But healthy people may also find it easier to go on playing. Play for today.",
+   "ref": 178
+  },
+  {
+   "says": "Loud is part of it, the ears get used to it.",
+   "truth": "Ears do not get used to it, they get damaged. In data on more than 3 million insured people in Germany, professional musicians had hearing loss from noise 3.6 times as often as others. Ear plugs, distance and breaks help. What is lost does not come back.",
+   "ref": 179
+  }
+ ]
+}
