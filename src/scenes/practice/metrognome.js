@@ -44,7 +44,7 @@ export default {
 
     // ---- begin and stop ----
     const state = () => { const on = asked || m.going; go.textContent = on ? 'Stop' : 'Start'; go.classList.toggle('going', on); says.setAttribute('aria-live', on ? 'off' : 'polite'); /* the clicks are what one listens to */ if (!on) { says.textContent = ''; lock?.release().catch(() => {}); lock = null; if (last) sink = { from: last, at: performance.now() }; show(null, 0); words(); } };
-    const quiet = e => { console.warn(e.message); asked = false; m.stop(); state(); says.replaceChildren('This sound did not load. Try the soft click. ', ...tellUs('sound')); };
+    const quiet = e => { console.warn(e.message); asked = false; m.stop(); state(); clearTimeout(told); told = 0; /* what he says about the taps ends now, and this stays */ says.replaceChildren('This sound did not load. Try the soft click. ', ...tellUs('sound')); };
     async function toggle() {
       if (asked || m.going) { asked = false; m.stop(); return state(); } asked = true; beat = null; state(); says.textContent = 'He lifts the baton.'; try { await m.start(); } catch (e) { return quiet(e); } asked = false; state(); if (still) follow();
       try { lock = await navigator.wakeLock?.request('screen'); if (!m.going) lock?.release(); } catch { /* the screen may sleep then */ }

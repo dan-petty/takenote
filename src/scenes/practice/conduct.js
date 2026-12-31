@@ -116,8 +116,8 @@ export default {
       const picture = () => { if (!run) return; if (run.pad) { run.who.look(); if (run?.pad) follow(); } else run.follow?.(); light(); }, loop = () => { if (!run) return; picture(); requestAnimationFrame(loop); }; // without motion the page draws nothing by itself, and the words and the lamps still follow the music
 
       // ---- the delay of the sound ----
-      /** The test comes in place of the panel. done(): what goes on by itself after it. */
-      const test = done => { const over = then => () => { trial?.end(); trial = null; delete panel.dataset.view; fill(); go.focus({ preventScroll: true }); then?.(); }; trial = measure(sound, delay, { done: over(done), back: over() }); panel.dataset.view = 'delay'; panel.replaceChildren(trial.node); panel.scrollTop = 0; trial.first.focus({ preventScroll: true }); };
+      /** The test comes in place of the panel, and the players stop. done(): what goes on by itself after it. */
+      const test = done => { stop(); const over = then => () => { trial?.end(); trial = null; delete panel.dataset.view; fill(); go.focus({ preventScroll: true }); then?.(); }; trial = measure(sound, delay, { done: over(done), back: over() }); panel.dataset.view = 'delay'; panel.replaceChildren(trial.node); panel.scrollTop = 0; trial.first.focus({ preventScroll: true }); };
 
       // ---- the panel ----
       const steps = el('div', { className: 'topics steps', role: 'group', 'aria-label': 'Level' }), tell = () => steps.replaceChildren(...LEVELS.map(l => { const n = memory.done[l.id] || 0; return el('button', { type: 'button', 'aria-pressed': l === level, 'aria-label': `${l.pieces ? `Level ${l.id}: ` : ''}${l.name}${n ? `, done${n > 1 ? ` with ${n - 1} ${n > 2 ? 'steps' : 'step'} less help` : ''}` : ''}`, title: l.name, onclick: () => { if (l !== level) { stop(); show(l, (l.pieces || ids)[0]); } } }, l.pieces ? l.id : 'Free', n > 0 && el('i', { className: 'dots' }, '\u2022'.repeat(n))); }));

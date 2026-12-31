@@ -3,7 +3,6 @@
 import { hz } from '../core/music.js';
 import { makes } from './acoustic.js';
 import { sorted } from './ahead.js';
-import { Ear } from './clock.js';
 import { Partials } from './partials.js';
 import { fits, heard, Player } from './player.js';
 import { recipes } from './recipes.js';

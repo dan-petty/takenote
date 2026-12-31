@@ -104,7 +104,7 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 
 The tests need no browser and no packages. The first run loads abcjs and three.js from jsDelivr, and after that they need no internet. `node tools/check.mjs` tests only the data files.
 
-Three files are made from others. A test fails when one of them is old:
+These files are made from others. A test fails when one of them is old:
 
 | Command | Writes | Run it after a change of |
 | --- | --- | --- |
