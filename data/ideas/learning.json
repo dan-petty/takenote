@@ -1,0 +1,1730 @@
+{
+ "asOf": "2026-12-30",
+ "group": [
+  "violin -.7 0 28",
+  "violin .15 .35 -30 child",
+  "give .8 -.2 -34 child"
+ ],
+ "refs": [
+  {
+   "title": "The Suzuki method",
+   "publisher": "International Suzuki Association",
+   "url": "https://internationalsuzuki.org/method",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Comparative Analysis of Kodály, Suzuki, Dalcroze, Orff, and Gordon Music Learning Theory, by Jay P. Mabini",
+   "publisher": "International Journal of Research Publications",
+   "url": "https://www.ijrp.org/paper-detail/6668.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Playing by Ear in the Suzuki Method, by Gilles Comeau",
+   "publisher": "University of Ottawa",
+   "url": "https://piano.uottawa.ca/wp-content/uploads/2016/04/Publications/Methods/Suzuki%20Method/Playingbyear...Suzukimethod.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Kodály approach, by Jill Trinka",
+   "publisher": "Alliance for Active Music Making",
+   "url": "https://www.allianceamm.org/resources/kod%C3%A1ly/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "\"Reading\" Methods, by Cathy Benedict, 2015",
+   "publisher": "Cathy Benedict",
+   "url": "https://www.cathybenedict.com/uploads/7/5/4/8/7548967/16._benedict.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Orff Schulwerk, by Mary Shamrock",
+   "publisher": "Alliance for Active Music Making",
+   "url": "https://www.allianceamm.org/resources/orff-schulwerk/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Rhythm, Music and Education, by Émile Jaques-Dalcroze, translated by Harold Rubinstein, 1921",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/stream/cu31924022478634/cu31924022478634_djvu.txt",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Imparting Indigenous Knowledge through Traditional Forms of Entertainment: The Role of Ewe Play Games, by Martin Q. Amlor, 2016",
+   "publisher": "World Journal of Social Science",
+   "url": "https://www.sciedu.ca/journal/index.php/wjss/article/download/9934/6055",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The films of Growing into Music: Mali and Guinea, by Lucy Durán",
+   "publisher": "Growing into Music",
+   "url": "https://www.growingintomusic.co.uk/mali-and-guinea-music-of/films-of-growing-into-music.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music and movement pedagogy in basic education: a systematic review, 2024",
+   "publisher": "Frontiers in Education",
+   "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2024.1403745/full",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Contributions of age of start, cognitive abilities and practice to musical task performance in childhood, 2019",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483258/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Guido of Arezzo and His Influence on Music Learning, by Anna J. Reisenweaver, 2012",
+   "publisher": "Musical Offerings",
+   "url": "https://pdfs.semanticscholar.org/ad5a/6bbb32f8581b0a3fecca195ec935b72b1611.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Panyard as a Model Space for Training, by Jeannine Remy, 2006",
+   "publisher": "University of the West Indies, on seetobago.org",
+   "url": "http://www.seetobago.org/trinidad/pan/archive/r&d/uwi/PMST_v04_edit-b.htm",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music Learning Theory in Collegiate Music Education",
+   "publisher": "College Music Symposium",
+   "url": "https://symposium.music.org/31/forums/music-learning-theory-in-collegiate-music-education",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Gordon Approach: Music Learning Theory, by Wendy Valerio",
+   "publisher": "Alliance for Active Music Making",
+   "url": "https://www.allianceamm.org/resources/gordon/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Iran xi. Music, by Bruno Nettl",
+   "publisher": "Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/articles/iran-xi-persian-music/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Radif of Iranian music",
+   "publisher": "UNESCO",
+   "url": "https://ich.unesco.org/en/RL/radif-of-iranian-music-00279",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Introduction to Javanese Gamelan, by Sumarsam",
+   "publisher": "Wesleyan University",
+   "url": "https://sumarsam.faculty.wesleyan.edu/files/2023/01/1_Introduction_to_Javanese_Gamelan.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Ear Playing Project: an experiment with matched pairs, by David Baker and Lucy Green, 2013",
+   "publisher": "University College London",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/10123257/1/Green_ABRSM%20test%20article%20D10%20FINAL%20in%20WORD%2018%20Sep%2013.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Solfège",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Solf%C3%A8ge",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Solfege Wars: a brief history, by Kurt Knecht, 2025",
+   "publisher": "Goldengrove unleaving",
+   "url": "https://knecht.substack.com/p/the-solfege-wars-a-brief-history",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sarah Anna Glover",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sarah_Anna_Glover",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Hooked on Sol-Fa: the do-re-mi heuristic for Yorùbá speech tones, by Aaron Carter-Ényì, 2018",
+   "publisher": "Africa, Cambridge University Press",
+   "url": "https://www.cambridge.org/core/journals/africa/article/hooked-on-solfa-the-doremi-heuristic-for-yoruba-speech-tones/909799F6B46F08DC5CD8B357E1E7DB26",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Rāgs Around the Clock, by David Clarke, 2024",
+   "publisher": "Open Book Publishers",
+   "url": "https://books.openbookpublishers.com/10.11647/obp.0313.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Numbered musical notation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Numbered_musical_notation",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Conversation with the erhu player Patty Chan",
+   "publisher": "Conversations with Musicians, with Leah Roseman",
+   "url": "https://www.leahroseman.com/blog/e4-s1-patty-chan-transcript-links-for-podcast-and-video",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Fixed-do and Movable-do Solfège Systems and Sight-Singing Pitch Accuracy, by Jou-Lu Hung, 2012",
+   "publisher": "University of San Francisco",
+   "url": "https://repository.usfca.edu/diss/38/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music Literacy and Sight-Singing Techniques, by Wendie Joyce Conrad, with a report of the study by Demorest and May",
+   "publisher": "OhioLINK",
+   "url": "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=csu1198290006&disposition=inline",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Recognition of notated melodies by possessors and nonpossessors of absolute pitch, by Miyazaki and Rakowski, 2002",
+   "publisher": "Europe PMC",
+   "url": "https://europepmc.org/article/MED/12519030",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Iemoto System in Japanese Performing Arts in Southern California, by Minako Waseda, 2008",
+   "publisher": "Asian Studies, University of the Philippines",
+   "url": "https://asj.upd.edu.ph/mediabox/archive/ASJ-44-1-2008/waseda.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Taking a name",
+   "publisher": "Araki Kodō VI",
+   "url": "https://www.arakikodo.com/blog/taking-a-name",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Fauré's Reforms and the Conservatoire Concours: the Sight-Reading Works for Brass, by James R. Briscoe, 2007",
+   "publisher": "Cité de la musique",
+   "url": "http://www.citedelamusique.fr/pdf/insti/recherche/colloques_factures/briscoe.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "One-to-One Tuition in a Conservatoire: The Perceptions of Instrumental and Vocal Teachers, 2008",
+   "publisher": "ERIC",
+   "url": "https://eric.ed.gov/?id=EJ846851",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Find A Helpline: free help lines in many countries",
+   "publisher": "ThroughLine",
+   "url": "https://findahelpline.com/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Informal learning, introduction",
+   "publisher": "Musical Futures",
+   "url": "https://www.musicalfutures.org/wp-content/uploads/2022/12/Informal-Learning-Introduction.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Informal Learning Practices in Distance Music Teacher Education, by Flávia Motoyama Narita, 2018",
+   "publisher": "Action, Criticism, and Theory for Music Education",
+   "url": "https://act.maydaygroup.org/volume-17-issue-3/act-17-3-57-78/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Survey of Musical Futures, by Susan Hallam and others, 2008",
+   "publisher": "Institute of Education, London",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/10002301/1/Hallam2008_Musical_Futures_report_final_version.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Review of Saberes musicais em uma bateria de escola de samba by Luciana Prass, 2006",
+   "publisher": "Música e Cultura",
+   "url": "https://www.abet.mus.br/wp-content/uploads/2021/12/5_vol_1_prass-ramalho.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Thinking in Jazz, by Ratzo B Harris, 2012",
+   "publisher": "New Music USA",
+   "url": "https://newmusicusa.org/nmbx/thinking-in-jazz/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Paul Berliner",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Paul_Berliner_(ethnomusicologist)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Role of Deliberate Practice in the Acquisition of Expert Performance, by Ericsson, Krampe and Tesch-Römer, 1993",
+   "publisher": "Psychological Review, copy on gwern.net",
+   "url": "https://gwern.net/doc/psychology/writing/1993-ericsson.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The role of deliberate practice in expert performance: revisiting Ericsson, Krampe and Tesch-Römer, 2019",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6731745/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Autonomous Instrumental Music Learning on an Online Platform, by Tuuri, Vahlo and Koskela, 2025",
+   "publisher": "University of Jyväskylä",
+   "url": "https://jyx.jyu.fi/bitstreams/90ebddc6-4b87-4719-9919-285f80f485a0/download",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Deliberate Practice and Performance: a meta-analysis, by Macnamara, Hambrick and Oswald, 2014",
+   "publisher": "Psychological Science, copy on scottbarrykaufman.com",
+   "url": "https://scottbarrykaufman.com/wp-content/uploads/2014/07/Macnamara-et-al.-2014.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Practice does not make perfect: no causal effect of music practice on music ability, by Mosing and others, 2014",
+   "publisher": "Europe PMC",
+   "url": "https://europepmc.org/article/MED/25079217",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Reply by Ericsson and Harwell on deliberate practice, 2019",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6824411/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "John Blacking",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_Blacking",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "John Blacking, his life and work",
+   "publisher": "Experience Rich Anthropology",
+   "url": "https://era.anthropology.ac.uk/Era_Resources/Era/VendaGirls/Introduction/I_Blacking.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Review of the work of John Blacking, by Kofi Agawu, 1997",
+   "publisher": "Experience Rich Anthropology",
+   "url": "https://era.anthropology.ac.uk/Era_Resources/Era/VendaGirls/Bibliography/agawu.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tabla, by Eric Phinney",
+   "publisher": "Bloomingdale School of Music",
+   "url": "https://www.bsmny.org/instrument-discovery/tabla/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tabla",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tabla",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Musculoskeletal disorders in musicians: an overview of systematic reviews, by Cerda-Díaz and others, 2026",
+   "publisher": "Europe PMC",
+   "url": "https://europepmc.org/article/MED/41691705",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Optimizing Music Learning, by Carter and Grahn, 2016",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4989027/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "High contextual interference improves retention in motor learning, by Czyż and others, 2024",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11237090/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "It's Not How Much; It's How, by Duke, Simmons and Cash, 2009",
+   "publisher": "ERIC",
+   "url": "https://eric.ed.gov/?id=EJ824079",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mental practice and visualization in Piano performance, by Andreea Bratu, 2024",
+   "publisher": "Bulletin of the Transilvania University of Brașov",
+   "url": "https://webbut.unitbv.ro/index.php/Series_VIII/article/download/8901/6243/17648",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mental practice of expert pianists, by Bernardi and others, 2013",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3747442/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Distributed Practice and Procedural Memory Consolidation in Musicians, by Amy Simmons, 2012",
+   "publisher": "ERIC",
+   "url": "https://eric.ed.gov/?id=EJ951332",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "French School Pianists play French Concertos",
+   "publisher": "MusicWeb International",
+   "url": "https://musicwebinternational.com/2025/07/french-school-pianists-play-french-concertos-apr/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Marie-Thérèse Fourneau, with a passage from Le Piano by Marguerite Long",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marie-Th%C3%A9r%C3%A8se_Fourneau",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Marguerite Long",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marguerite_Long",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "On Technique, from The Art of Piano Playing, by Heinrich Neuhaus",
+   "publisher": "University of Aveiro",
+   "url": "http://baes.ua.pt/bitstream/10849/296/12/Chapter%204_On%20Technique.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Heinrich Neuhaus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heinrich_Neuhaus",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Healthy Virtuosity with the Taubman Approach, by Therese Milanovic, 2011",
+   "publisher": "Therese Milanovic",
+   "url": "https://www.theresemilanovic.com/wp-content/uploads/2014/04/Milanovic-2011-APPC-Healthy-Virtuosity-with-the-Taubman-Approach.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Musical athletes, from The New York Times, 2012",
+   "publisher": "Golandsky Institute",
+   "url": "https://www.golandskyinstitute.org/wp-content/uploads/2019/04/2012-07-19_-_musical_athletes_nytimes.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Alexander Technique",
+   "publisher": "Society of Teachers of the Alexander Technique",
+   "url": "https://alexandertechnique.co.uk/alexander-technique",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Alexander technique",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alexander_Technique",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About the Feldenkrais Method",
+   "publisher": "Feldenkrais Guild of North America",
+   "url": "https://feldenkrais.com/about-the-feldenkrais-method/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Alexander Technique and musicians: a systematic review of controlled trials, by Klein and others, 2014",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4287507/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Efficacy of Therapeutic Exercise in Reducing Pain in Instrumental Musicians: Systematic Review and Meta-Analysis, 2024",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11241052/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Effect of a rehabilitation program on orchestral musicians, by Roos and Roy, 2018",
+   "publisher": "Europe PMC",
+   "url": "https://europepmc.org/article/MED/29954190",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Effectiveness of the Feldenkrais Method, by Hillier and Worley, 2015",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408630/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Upper limb movement of expert pianists and novices, by Furuya and Kinoshita, 2008",
+   "publisher": "Europe PMC",
+   "url": "https://europepmc.org/article/MED/17989970",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The history of the Alexander Technique",
+   "publisher": "Society of Teachers of the Alexander Technique",
+   "url": "https://alexandertechnique.co.uk/alexander-technique/history",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "About Moshe Feldenkrais",
+   "publisher": "Feldenkrais Guild of North America",
+   "url": "https://feldenkrais.com/about-moshe-feldenkrais/",
+   "read": "2026-12-31"
+  }
+ ],
+ "topics": [
+  {
+   "id": "start",
+   "question": "How should a child begin with music?",
+   "short": "First steps",
+   "why": "The first weeks decide if music feels like a game, like a language, or like homework. Parents who look for a teacher meet these five answers again and again.",
+   "views": [
+    {
+     "name": "Like the mother tongue",
+     "who": "Shinichi Suzuki",
+     "from": 1931,
+     "place": "Japan",
+     "says": "Every child learns to speak, because it hears the language all day long. Music can come in the same way: listen a lot, begin early, play first, and read later. No child is without talent. The aim is a fine human being, and not a professional player, for \"what a child becomes depends entirely on how he is educated.\"",
+     "does": "A child of four stands with a very small violin. A parent sits beside it and learns too. The teacher plays a short tune, the child plays it back, and there is no paper in the room. Once a week many children play the same tune together.",
+     "critics": "Some fear that reading comes too late. Gilles Comeau, who studied the method, warns of something else: a child who is shown each finger, step by step, copies. That is not yet playing by ear.",
+     "ref": [
+      0,
+      1,
+      2
+     ],
+     "group": [
+      "violin -.95 0 40",
+      "violin 0 .35 -17 child",
+      "lap .95 .05 -40 sit"
+     ]
+    },
+    {
+     "name": "Sing first",
+     "who": "Zoltán Kodály",
+     "from": 1929,
+     "place": "Hungary",
+     "says": "The voice is the one instrument that everybody has. A child who sings the songs of its own people, and knows each step by name, carries the music inside. \"A deeper musical education can at all times develop only where singing forms its basis.\"",
+     "does": "No instrument is in sight. The children stand in a ring and sing a game song with two notes. The teacher shows high and low with hand signs, says nothing, and the children sing what the hand tells them.",
+     "critics": "The steps come in a strict order, and that can be hard for a small child. The teacher Peggy Bennett asked if the order has made the songs too simple: songs for school, and not songs for home.",
+     "ref": [
+      3,
+      1,
+      4
+     ],
+     "group": [
+      "hand -.95 .1 50",
+      "stand -.25 -.3 17 child",
+      "sing .25 -.4 0 child",
+      "stand .78 -.25 -23 child",
+      "sing 1.1 .2 -63 child",
+      "stand .1 .5 150 child"
+     ]
+    },
+    {
+     "name": "Play, speak, move",
+     "who": "Carl Orff, Gunild Keetman",
+     "from": 1950,
+     "place": "Bavaria, Germany",
+     "says": "A child does not need a finished piece. It needs a word with a rhythm, a clap, a step, and a bar that rings. Then it invents. Orff wanted music \"that one must make himself, into which one is drawn in not as listener, but as participant.\"",
+     "does": "Children sit on the floor behind xylophones. The teacher has lifted some bars off, so that almost all notes fit together. Two children keep a deep pattern going, one claps, and one makes up a tune.",
+     "critics": "In 1969 the teacher Denise Bacon asked: \"Does the Orff really lead to musical literacy?\" It also needs many instruments, and a teacher who is good at making things up.",
+     "ref": [
+      5,
+      4,
+      1
+     ],
+     "group": [
+      "xylophone -.85 .15 20 child",
+      "glockenspiel .1 .3 0 child",
+      "clap .72 -.05 -17 child",
+      "arms 1.22 .2 -40 child"
+     ]
+    },
+    {
+     "name": "The body first",
+     "who": "Émile Jaques-Dalcroze",
+     "from": 1905,
+     "place": "Geneva, Switzerland",
+     "says": "He saw that the feet and the heads of his pupils moved while they played. So the body already understands. Let it be the link, he wrote, the \"intermediary between sounds and thought.\" Whoever can walk a rhythm can play it.",
+     "does": "The teacher sits at the piano, and the children walk through an empty room. The music stops, and all stand still. It becomes slow, and the steps become long. Nobody has touched an instrument yet.",
+     "critics": "It needs much free space, and many schools do not have it. The teacher must also learn a new way to teach.",
+     "ref": [
+      6,
+      1
+     ],
+     "group": [
+      "upright-piano -.92 .1 86",
+      "walk .22 .3 77 child",
+      "step .7 .15 77 child",
+      "walk 1.18 .02 77 child"
+     ]
+    },
+    {
+     "name": "Grow into it",
+     "who": "J. H. Kwabena Nketia",
+     "from": 1974,
+     "place": "Ghana",
+     "says": "There is no first lesson. A mother sings to the baby and rocks it to the beat of the drums. Later the child stands beside the players. With eyes, ears, and memory it gains \"musical knowledge through slow absorption.\"",
+     "does": "A feast in a village. The grown-ups play drums and a bell. At the side, children play the same music on empty cans, pans, and pieces of wood. No one gives a lesson.",
+     "critics": "It needs music all around, every day. Films about musician families in Mali show how city life, school, and many distractions leave less room for it.",
+     "ref": [
+      7,
+      8
+     ],
+     "group": [
+      "djembe -.95 -.1 23",
+      "cowbell -.25 -.3 6",
+      "djembe .42 -.1 -17",
+      "clap .85 .45 -50 child",
+      "clap 1.2 .15 -57 child"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Which of the five is best? We found no good study that puts them side by side with similar children for years. So nobody can say it, although many do.",
+     "strength": "none",
+     "ref": 1
+    },
+    {
+     "text": "A review of music and movement in school found only 29 suitable papers from ten years. It asks for more research. The idea is well loved, but it is not well tested.",
+     "strength": "weak",
+     "ref": 9
+    },
+    {
+     "text": "Must it be very early? Among 130 young players in Canada, those who had begun earlier were better at telling simple tunes apart. In copying rhythms, and with tunes in a new key, the start made no difference. The children were compared once, not followed.",
+     "strength": "mixed",
+     "ref": 10
+    }
+   ],
+   "try": [
+    {
+     "do": "Make up a tune on the bars. Two bars are lifted off. Then put them back and play again.",
+     "needs": "Sound xylophone, bars 72 74 76 79 81 84. The bars 77 and 83 lie beside the instrument and make no sound. Under it, sound marimba: 48 and 55 together every 1.2 s, force 0.4, for 30 s, from the first touch. A button puts 77 and 83 back, and the 30 s start again. No score, no right or wrong.",
+     "learn": "With five notes almost everything fits. With all seven, some notes rub against others, and you must choose. That is why the bars come off for the first lesson."
+    },
+    {
+     "do": "Stand up and walk on the spot to the piano, or tap with one finger. When the piano stops, you stop.",
+     "needs": "Sound grand-piano. On each beat play 48 (odd beats) or 55 (even beats) with 60 64 67, force 0.6. Part 1: 7 beats, one every 0.6 s, then 2.4 s of silence. Part 2: 5 beats at 0.6 s, silence 1.8 s. Part 3: 10 beats at 0.45 s, silence 2.4 s. Part 4: 6 beats at 0.9 s. About 25 s. Count a tap as too late if it comes more than 0.3 s after the last beat of a part. Say the number of late taps for each part.",
+     "learn": "Did you take one step too many? Do it again. Now you listen while you move, and that is the lesson."
+    }
+   ],
+   "scene": "One room, the same six children, one grown-up. Mother tongue: one child with a violin, a parent on a chair beside it, the teacher with a violin in front. Sing first: a ring without instruments, the hand of the teacher at the height of the note. Play, speak, move: the children sit on the floor behind xylophone and glockenspiel, two bars lie on the carpet. The body first: the teacher at the grand-piano, the children walk and freeze. Grow into it: the wall is gone, three grown-ups with djembe and cowbell in the middle, the children at the side with cans. The children stay the same, only the room around them changes.",
+   "links": {
+    "instruments": [
+     "violin",
+     "xylophone",
+     "glockenspiel",
+     "grand-piano",
+     "djembe",
+     "cowbell"
+    ],
+    "stage": [],
+    "scores": [
+     "ode-to-joy"
+    ]
+   },
+   "more": [
+    {
+     "title": "Rhythm, Music and Education",
+     "by": "Émile Jaques-Dalcroze",
+     "year": 1921,
+     "what": "The man who let his pupils walk tells how he came to it. Free to read. Some remarks about peoples and races are of his time and wrong.",
+     "ref": 6
+    }
+   ]
+  },
+  {
+   "id": "ear-or-page",
+   "question": "Learn by ear first, or from the page?",
+   "short": "Ear or page?",
+   "why": "A song can live in the ear or on paper. What you learn first shapes what is easy later: to join in anywhere, or to open a score that nobody has ever played to you.",
+   "views": [
+    {
+     "name": "Write it down",
+     "who": "Guido of Arezzo",
+     "from": 1025,
+     "place": "Arezzo, Italy",
+     "says": "A singer who must hear each song first always depends on a master. With notes on lines and a name for each step, Guido promised his singers, \"you may competently sing unheard chants as soon as you see them written down.\"",
+     "does": "Singers stand around one large book. The master points with a stick, and they sing a chant that none of them has heard before. It takes days, he says, where it once took many weeks.",
+     "critics": "The page shows the notes, but not how they breathe. Ray Holman, who arranges for steel bands, says that people forget how to listen when they rely only on their eyes.",
+     "ref": [
+      11,
+      12
+     ],
+     "group": [
+      "point -1.1 .1 55",
+      "table -.25 .3",
+      "book -.25 .3 0 y.75",
+      "sing .35 0 -25",
+      "sing .6 -.55 -30",
+      "sing 1.1 .05 -45",
+      "sing .1 -.5 -10"
+     ]
+    },
+    {
+     "name": "Sound before sign",
+     "who": "Edwin Gordon, Shinichi Suzuki",
+     "from": 1976,
+     "place": "United States and Japan",
+     "says": "First we hear a language, then we speak, and only then we read. Gordon gave the goal a name, audiation: \"the ability to hear music for which the sound is not physically present.\" A page is of use when you hear it in your head.",
+     "does": "The books stay closed. The teacher sings a short pattern without words, and one child sings an answer. At the end they open the book and find the pattern that they already know.",
+     "critics": "Learning by ear can turn into mere copying of fingers, most of all at the piano. And the teacher needs a long training of his or her own.",
+     "ref": [
+      13,
+      14,
+      2,
+      1
+     ],
+     "group": [
+      "sing -.95 0 45",
+      "books -.45 .4 20",
+      "sing .1 .1 -30 child",
+      "stand .5 -.2 -30 child",
+      "stand .85 .15 -45 child",
+      "stand 1.2 -.15 -45 child"
+     ]
+    },
+    {
+     "name": "See it, hear it, feel it",
+     "who": "Steel bands, described by Jeannine Remy",
+     "from": 2006,
+     "place": "Trinidad and Tobago",
+     "says": "In the yard of a steel band you learn with three senses at once. You see the hands of the others, you hear the notes, and you feel the pattern in your arms. The music goes from player to player like rings on a pond.",
+     "does": "Night in the yard. The arranger calls the notes and taps the rhythm on the side of a pan. The first player has it, then the row, then the whole band. No music stand is in the way.",
+     "critics": "Remy herself wants both ways. Some yards now have a blackboard with notes, so that the music can also be kept and taught in school.",
+     "ref": [
+      12
+     ],
+     "group": [
+      "point -1.25 .1 55",
+      "steelpan -.55 -.1 15",
+      "steelpan .25 -.3 0",
+      "steelpan 1.05 -.1 -15"
+     ]
+    },
+    {
+     "name": "Carry it inside you",
+     "who": "Mirza Abdollah and the masters of the radif",
+     "from": 1900,
+     "place": "Iran",
+     "says": "The radif is a treasure of more than 250 short pieces. You take it from the hands and the voice of a master, slowly, until it is a part of you. Then you can invent, because the old music is always there to start from.",
+     "does": "Two people sit on a carpet, each with a long lute. The master plays one short piece. The pupil plays it back. They do it again, and they will do it again tomorrow. No paper lies between them.",
+     "critics": "It takes years. And each master has a version of his own. So in the 20th century others wrote radifs down and tried to make one standard version.",
+     "ref": [
+      15,
+      16
+     ],
+     "group": [
+      "mat 0 .05",
+      "pluck -.75 0 35 floor",
+      "pluck .55 .05 -30 floor"
+     ]
+    },
+    {
+     "name": "The page only reminds you",
+     "who": "Sumarsam",
+     "from": 1988,
+     "place": "Java, Indonesia",
+     "says": "\"Listening, imitating, and observing are the thrust of traditional gamelan learning.\" You know your part only when you feel how it lies among the parts of the others. A sheet with numbers may help the memory. It is not the music.",
+     "does": "Many people sit on the floor among gongs and metal bars. The new one has an easy part and watches the neighbor. One sheet of numbers lies on the floor, and few look at it.",
+     "critics": "People who have no gamelan in the next street need some help. That is why Sumarsam uses numbers in his own class in the United States, and why they are common in teaching in Java too.",
+     "ref": [
+      17
+     ],
+     "group": [
+      "gongs -.7 .6",
+      "reach -.7 0 0 floor",
+      "=gong .25 -.35 0",
+      "think .25 .15 -30 floor",
+      "sheet .75 .5 10",
+      "lap 1.05 0 -35 floor"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Does the ear first harm reading? Gilles Comeau read the experiments and found none that shows harm. Some show that reading becomes better, others show no difference. So far the tests do not support this fear.",
+     "strength": "mixed",
+     "ref": 2
+    },
+    {
+     "text": "String beginners in the sixth grade had one school year of lessons. The group that began by ear read as well as the group that began with notes. 70 percent of it went on, against 32 percent of the other group. It was one study in one place.",
+     "strength": "mixed",
+     "ref": 2
+    },
+    {
+     "text": "In the Ear Playing Project in the United Kingdom, 16 pairs of pupils were compared. One of each pair also copied recordings, about ten minutes in each lesson for some weeks. These pupils were better in rhythm and in ending a tune. In pitch and in tempo the gain was not certain. The teachers chose the pairs, so there is some doubt.",
+     "strength": "weak",
+     "ref": 18
+    }
+   ],
+   "try": [
+    {
+     "do": "Learn two short tunes. The first one only by ear, the second one only from the page. Then play both once more without help.",
+     "needs": "Sound grand-piano, 0.5 s per note, keys 60 to 72. Tune A, only heard, as often as one likes: 64 67 69 67 64 60. Tune B, only seen: ABC \"X:1\\nL:1/8\\nK:C\\nG E C D E G |]\", which is 67 64 60 62 64 67, with the letter names on the keys. The page plays B only after the visitor has played it. When both were right once, wait 20 s with a small picture, then ask for A and B again without sound and without score. Show how many notes were right.",
+     "learn": "Which tune stayed? Which one could you play with more feeling? Players from the two schools often give opposite answers, and both ways can be trained."
+    }
+   ],
+   "scene": "Five small groups around one tune that hangs in the air as a ribbon. Write it down: singers of the choir around a large book, the ribbon lies flat on the page. Sound before sign: a teacher and a child, the ribbon goes from mouth to ear, the book is closed. See it, hear it, feel it: four players with steelpan in a row, the ribbon runs from hand to hand. Carry it inside you: two figures sit on a carpet with lutes, and the ribbon is wound up in the chest of the pupil. The page has no setar, so show only a simple outline of it. The page only reminds you: a ring of figures with gong and glockenspiel, a small sheet on the floor, and the ribbon is woven from all parts.",
+   "links": {
+    "instruments": [
+     "choir",
+     "steelpan",
+     "gong",
+     "violin",
+     "glockenspiel"
+    ],
+    "stage": [],
+    "scores": [
+     "quoniam",
+     "come-again",
+     "ode-to-joy"
+    ]
+   },
+   "more": [
+    {
+     "title": "Introduction to Javanese Gamelan",
+     "by": "Sumarsam",
+     "year": 1988,
+     "what": "The notes for his beginners, free to read, with the parts of each instrument and how they fit together.",
+     "ref": 17
+    },
+    {
+     "title": "Radif of Iranian music",
+     "by": "UNESCO",
+     "year": 2009,
+     "what": "A page with pictures and a film about the music that is learned by heart.",
+     "ref": 16
+    }
+   ]
+  },
+  {
+   "id": "note-names",
+   "question": "Is do a fixed place, or the home of the song?",
+   "short": "What is do?",
+   "why": "Two people sing the same song, and each one gives the notes different names. Both are sure. Behind the names are two ways to hear: how high is it, or how far from home?",
+   "views": [
+    {
+     "name": "Do is a place",
+     "who": "Paris Conservatoire, Kurt Knecht",
+     "from": 1795,
+     "place": "France",
+     "says": "One sound, one name, in each piece and for each instrument. Sing la at the same height every day, and you begin to know it by itself. And the names still work in new music that has no home note at all.",
+     "does": "A class stands with open books. Each pupil sings a line and says the name of each note, fast, while one hand beats the time. A trumpet player and a pianist use the same names.",
+     "critics": "The names do not say what a note does in the song. Move the tune up, and all names change, although your ear hears the same tune.",
+     "ref": [
+      19,
+      20,
+      31
+     ],
+     "group": [
+      "upright-piano -1.4 -.1 90",
+      "read .05 .2 -25 teen",
+      "read .45 -.2 -25 teen",
+      "read .8 .25 -30 teen",
+      "trumpet 1.25 -.05 -30 stand"
+     ]
+    },
+    {
+     "name": "Do is home",
+     "who": "Sarah Glover, John Curwen, Zoltán Kodály",
+     "from": 1812,
+     "place": "Norwich, England",
+     "says": "We remember a song by its steps, not by its height. So let do be the home of each song, high or low. Then a song learned once is learned in all keys, and a choir needs no piano. Glover made it for children. Today it lives on strongly in Nigeria and Fiji.",
+     "does": "The leader of a choir hums a note that suits the voices and says: this is do. Then a finger moves up and down a chart with the letters d r m f s l t, and forty people sing in four parts.",
+     "critics": "In music that changes its home every few bars, or has none, somebody must move do all the time. In Africa the system also has a hard past: missions used it to form people after a European model.",
+     "ref": [
+      21,
+      22,
+      20
+     ],
+     "group": [
+      "point -1.05 .1 45",
+      "board -.35 -.4 0",
+      "sing .6 .2 -25",
+      "sing .9 -.5 -30",
+      "sing 1.2 .15 -40",
+      "sing .2 -.1 -20 teen"
+     ]
+    },
+    {
+     "name": "You choose where home is",
+     "who": "Singers of raga",
+     "from": 700,
+     "place": "India",
+     "says": "The first note, Sa, stands where your own voice is at ease. All other notes take their place from it. So a deep voice and a high voice sing the same raga with the same names, and nobody has to strain.",
+     "does": "A singer sits on a carpet and tries three notes. At the third one she nods. A second person tunes the drone to it, and the drone will not stop until the last note. Now she sings: Sa, Re, Ga, Ma.",
+     "critics": "The names alone do not tell a stranger how high to play. Who joins with an instrument of fixed notes must first ask: where is your Sa?",
+     "ref": [
+      23
+     ],
+     "group": [
+      "mat 0 .05",
+      "sing -.65 .1 20 floor",
+      "drone .1 -.05 0 floor",
+      "lap .85 .1 -40 floor"
+     ]
+    },
+    {
+     "name": "Numbers are enough",
+     "who": "Jean-Jacques Rousseau, later the players of China",
+     "from": 1742,
+     "place": "Paris, later China",
+     "says": "Write 1 for home, 2 for the next step, and so on. You need no lines and no special paper, a typewriter is enough. Others in Europe had the same idea, but most musicians there stayed with the five lines. In China many song books and scores of traditional music use the numbers.",
+     "does": "An evening class for the erhu, the fiddle with two strings. On the board stands: 1 2 3 5. All play. Then the teacher writes a new key above it, all move the hand, and the numbers stay.",
+     "critics": "Many parts at once are hard to write in this way. The erhu player Patty Chan now asks her students to learn the five lines too, because new pieces no longer come in numbers.",
+     "ref": [
+      24,
+      25
+     ],
+     "group": [
+      "fiddle -1.05 0 25 sit",
+      "fiddle -.35 .1 15 sit",
+      "board .7 -.4 -5",
+      "hand 1.3 0 -50"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "85 music students in California sang nine lines at sight. Those trained with the fixed do sang more correct notes, in easy and in hard music. But nobody was placed in a group by chance, so other things may explain it.",
+     "strength": "mixed",
+     "ref": 26
+    },
+    {
+     "text": "414 choir singers of four high schools in Texas gave the opposite result: the movable do was ahead. But those choirs also had more private lessons and more regular tests. The authors themselves thought that the tests could be the reason.",
+     "strength": "mixed",
+     "ref": 27
+    },
+    {
+     "text": "So there is no winner. Kurt Knecht, who has used both, says that each system trains a different skill. That is the view of one musician, and it fits both studies.",
+     "strength": "none",
+     "ref": 20
+    },
+    {
+     "text": "Each kind of ear has its price. Trained listeners with perfect pitch, who name any note without help, were the best when a tune had the same height as on paper. When it was moved, they were the weakest. The other listeners did not mind the move.",
+     "strength": "mixed",
+     "ref": 28
+    }
+   ],
+   "try": [
+    {
+     "do": "Hear one tune in two places and watch the names. Switch between \"do is a place\" and \"do is home\".",
+     "needs": "Sound grand-piano, 0.45 s per note. In C: 64 64 65 67 67 65 64 62 60 60 62 64 64 62 62. In G: 71 71 72 74 74 72 71 69 67 67 69 71 71 69 69. Names if do is a place: in C mi mi fa sol sol fa mi re do do re mi mi re re, in G si si do re re do si la sol sol la si si la la. Names if do is home: in both keys mi mi fa sol sol fa mi re do do re mi mi re re. Show the name above each key at the moment when it sounds. A switch for the names and a switch for the key.",
+     "learn": "With the first switch the names move and the ear says \"same tune\". With the second one the names stay and the piano says \"other keys\". Both are true."
+    },
+    {
+     "do": "Find your own Sa. Hum along with each of the five notes, and take the one that feels easy. Then hear the same line from your Sa.",
+     "needs": "Five buttons, sound harmonium, each held for 4 s: 53, 55, 57, 60, 62. The chosen note is S. Then a drone, sound harmonium, S and S+7, force 0.3, for 12 s. After 1 s, sound sitar, 0.8 s per note: S S+2 S+4 S+5 S+7 S+5 S+4 S+2 S (last note 2 s). Show Sa Re Ga Ma Pa Ma Ga Re Sa. The visitor can go back and choose another S.",
+     "learn": "The line is the same from each Sa. The height has changed, and the song has not."
+    }
+   ],
+   "scene": "A flight of eight steps and a figure who sings. Do is a place: the names are carved into the steps, the steps never move, and the singer walks from step to step beside a grand-piano. Do is home: the names stand on a small ladder that the leader of the choir pushes up and down along the steps. You choose where home is: the ladder is gone, a singer sits on a carpet with sitar and harmonium, and the first step grows under her. Numbers are enough: the same ladder, but with 1 2 3 on a school board and three figures with a fiddle.",
+   "links": {
+    "instruments": [
+     "grand-piano",
+     "choir",
+     "harmonium",
+     "sitar",
+     "trumpet"
+    ],
+    "stage": [],
+    "scores": [
+     "ode-to-joy"
+    ]
+   },
+   "more": [
+    {
+     "title": "Hooked on Sol-Fa",
+     "by": "Aaron Carter-Ényì",
+     "year": 2018,
+     "what": "How the names do, re, mi came to West Africa, and how people there use them to write down the melody of their own language.",
+     "ref": 22
+    }
+   ]
+  },
+  {
+   "id": "teacher",
+   "question": "Who should hand music on: a master, a family, or a school?",
+   "short": "Master or school?",
+   "why": "Music goes from person to person. The way that it takes decides who may learn, what it costs, and what is still the same after two hundred years.",
+   "care": {
+    "text": "If somebody harms you, tell an adult you trust, or find help in your country:",
+    "ref": 33
+   },
+   "views": [
+    {
+     "name": "Live with the master",
+     "who": "Guru and shishya, ustad and shagird",
+     "from": 1200,
+     "place": "North India",
+     "says": "You do not learn an hour a week. You live in the house of the master or near it, carry the instrument, hear the practice in the morning, and take in much more than notes. People call it \"from heart to heart.\" In principle, such teaching has no price.",
+     "does": "Early morning. The master sings one line, and three pupils sing it back. Later one of them brings tea and stays to listen. At the door, years ago, the master tied a thread around the wrist of each: now you belong to us.",
+     "critics": "Pupils speak of masters who teach \"with a closed fist\" and keep the best for themselves. The power is all on one side, and there are reports of abuse. And before the real lessons begin, a pupil may serve and only listen for a long time.",
+     "ref": [
+      23
+     ],
+     "group": [
+      "mat .1 .05",
+      "sing -.85 .05 45 floor",
+      "cup -.35 .35",
+      "sing .3 .15 -35 floor teen",
+      "sing .65 -.2 -40 floor teen",
+      "sing 1.15 .2 -50 floor teen"
+     ]
+    },
+    {
+     "name": "Born into it",
+     "who": "The jeli families, also called griots",
+     "from": 1230,
+     "place": "Mali and Guinea",
+     "says": "Some families have carried the songs and the history of a people for centuries. A child hears them at home, from parents and grandparents. It gets the songs together with their stories, and with the right moment to sing them.",
+     "does": "A courtyard in the evening. A grandmother sings a line, and two little girls answer. A boy sits beside his father behind the drum, with a drum of his own.",
+     "critics": "What about a child of another family, or a child of this one who would rather do something else? The families in the films also say that talent is not always enough: school and city life take the time.",
+     "ref": [
+      8
+     ],
+     "group": [
+      "sing -1.1 0 45 sit",
+      "sing -.55 .3 -30 child",
+      "sing -.25 -.1 -35 child",
+      "djembe .55 -.1 -15",
+      "djembe 1.1 .1 -30 child"
+     ]
+    },
+    {
+     "name": "A house with a head",
+     "who": "The iemoto schools",
+     "from": 1750,
+     "place": "Japan",
+     "says": "An art is like an old house. One person, the iemoto, answers for it. You climb rank by rank, and one day you receive a name of the house and may teach. So a piece for the koto or the shakuhachi stays what it was, and good teachers can live from it.",
+     "does": "A quiet room with mats. A pupil kneels, plays the test piece, and bows. The head of the house hands over a paper with the new name. Behind him hang the names of those who came before.",
+     "critics": "Names cost money. For the koto in California, researcher Minako Waseda noted 400 to 5,000 dollars. Araki Kodo VI, himself the head of a line, defends the bond with the old masters, but calls the money side of the old days an \"ugly nexus.\"",
+     "ref": [
+      29,
+      30
+     ],
+     "group": [
+      "mat 0 .05",
+      "lap -.8 .15 50 floor bow",
+      "low .05 .25",
+      "paper .05 .25 0 y.3",
+      "give .8 .05 -50 floor",
+      "sign 1.05 -.5",
+      "sign 1.4 -.45"
+     ]
+    },
+    {
+     "name": "A school with exams",
+     "who": "Conservatoire of Paris",
+     "from": 1795,
+     "place": "Paris, France",
+     "says": "Not the family counts, but what you can do. The new school was free for all who passed the test, and it was planned for as many women as men. Many teachers, one plan, and a jury that hears everybody play the same piece.",
+     "does": "A stage and a long table. One player after the other gets a page that nobody has seen before, plays it at sight, and then plays the contest piece of the year. The jury writes.",
+     "critics": "A yearly contest can make players who all shine in the same way. In the time of Gabriel Fauré, critics wanted a full musical education, and not only fast fingers. As head of the school from 1905 he changed much.",
+     "ref": [
+      31
+     ],
+     "group": [
+      "clarinet -1.35 -.15 30 stand",
+      "violin -.8 .05 30 stand",
+      "music -.3 .35 -140",
+      "desk .85 .6",
+      "write .55 -.1 -5 sit",
+      "write 1.2 -.15 -15 sit",
+      "paper .55 .6 0 y.75",
+      "paper 1.15 .6 0 y.75"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Which way makes the better musicians? We found no study that compares them fairly. They also want different things: to keep, to belong, to win a post. So this is mostly a question of what you value.",
+     "strength": "none",
+     "ref": 32
+    },
+    {
+     "text": "The lesson of one teacher and one pupil is the heart of three of the four ways. 20 teachers of a British conservatoire were asked about it. They wanted free, independent pupils, but told of lessons that the teacher led. The study warns that so close a bond can also hold a pupil back. If a teacher harms you, tell an adult you trust, the police, or the child protection service of your country, or find a help line at findahelpline.com.",
+     "strength": "weak",
+     "ref": 32
+    },
+    {
+     "text": "Schools opened the music of India to many people who had no master. But the historian Janaki Bakhle writes that the reformer Bhatkhande looked down on the old, mostly Muslim, families of musicians. The scholar Max Katz shows that he also worked well with one of them, the sarod player Sakhawat Hussain Khan.",
+     "strength": "mixed",
+     "ref": 23
+    }
+   ],
+   "try": [
+    {
+     "do": "Be a chain of three generations. Learn a line from the master. Then learn it only from your own copy, and then from the copy of the copy.",
+     "needs": "Sound sitar, 0.5 s per note, keys 60 to 72. Line of the master: 62 64 67 69 67 64 62 60, heard once. The visitor plays eight notes, and the page records pitch and time. Pause 5 s. The page plays only this recording, and the visitor copies it. Pause 5 s. Once more with the second recording. Then play the first line and the last copy one after the other, and show the eight notes of each as dots, one row above the other. A second button does the same, but plays the line of the master before each copy.",
+     "learn": "Without the master the line drifts. With the master in the room it stays. But listen: sometimes the new line is not bad at all, and that is how styles are born."
+    }
+   ],
+   "scene": "Four houses in a row with the front wall open. First house: a master and three pupils on a carpet with sitar and harmonium, a bed and a cooking pot in the same room. Second house: a courtyard, a grandmother, two girls, a father and a son with djembe and marimba in place of the balafon. Third house: mats, one figure kneels, one sits higher, a row of name boards on the wall. Fourth house: a stage, a long table with a jury of five, a line of players with violin, clarinet and trumpet at the door. When the view changes, one child walks from door to door, and each door has a different height: birth, trust, money, exam.",
+   "links": {
+    "instruments": [
+     "sitar",
+     "harmonium",
+     "djembe",
+     "marimba",
+     "violin",
+     "clarinet",
+     "trumpet"
+    ],
+    "stage": [
+     "france-1670",
+     "paris-1830"
+    ],
+    "scores": [
+     "cello-suite"
+    ]
+   },
+   "more": [
+    {
+     "title": "Growing into Music: Da Kali",
+     "by": "Lucy Durán",
+     "year": 2012,
+     "what": "A film about children of four musician families in Mali, made from 2009 to 2012.",
+     "ref": 8
+    },
+    {
+     "title": "Rāgs Around the Clock",
+     "by": "David Clarke",
+     "year": 2024,
+     "what": "A free book with recordings by the singer Vijay Rajput. One chapter tells what it is like to learn from a guru, with its good and its dark sides.",
+     "ref": 23
+    },
+    {
+     "title": "Find A Helpline",
+     "by": "ThroughLine",
+     "year": 2026,
+     "what": "A worldwide list of free help lines, by phone, text, or chat. Abuse is one of the topics.",
+     "ref": 33
+    }
+   ]
+  },
+  {
+   "id": "no-teacher",
+   "question": "Can you learn music without a teacher?",
+   "short": "Without a teacher",
+   "why": "Lessons cost money and time, and for much music in the world there never was a lesson. But is it a short way, or a long way around?",
+   "views": [
+    {
+     "name": "Friends and records",
+     "who": "Lucy Green",
+     "from": 2002,
+     "place": "London, England",
+     "says": "Green asked popular musicians how they had learned. They took music that they loved, copied it from recordings, and did it with friends. They began with the whole song, and not with an exercise. This can work at school too, if the teacher first steps back and watches.",
+     "does": "Four friends in a garage with an electric guitar, a bass, a drum kit, and a loudspeaker. They play four seconds of a song, stop it, and look for the notes. The teacher, if there is one, leans at the door and waits until somebody asks.",
+     "critics": "Some teachers who used it at school found it too free. Others say that Green watched grown players, and that children may need more help.",
+     "ref": [
+      34,
+      35,
+      36
+     ],
+     "group": [
+      "electric-guitar -1.3 .1 35",
+      "electric-bass -.75 -.4 20",
+      "drum-kit .35 -.35 -5",
+      "stand 1.4 .15 -60"
+     ]
+    },
+    {
+     "name": "Go into the middle",
+     "who": "The samba school Bambas da Orgia, described by Luciana Prass",
+     "from": 2003,
+     "place": "Porto Alegre, Brazil",
+     "says": "Prass, a trained musician, wanted to learn a small drum in the band of a samba school. A player told her: \"quer aprender, tem que ir pro meio.\" It means: if you want to learn, you must go into the middle. First you watch and listen, until your hands want to begin.",
+     "does": "A hall full of drums, one week before carnival. A new player stands between two good ones with a small drum, watches their hands, and plays only the strokes that he can. Children at the side copy the best.",
+     "critics": "It is free, but it is not loose: to be accepted you need discipline, and you must come to rehearsal after rehearsal. And you learn the music of this group, not of all groups.",
+     "ref": [
+      37
+     ],
+     "group": [
+      "snare-drum -1 -.1 20",
+      "snare-drum -.3 .05 5 teen",
+      "snare-drum .4 -.1 -10",
+      "clap .95 .3 -60 child",
+      "dance 1.3 -.05 -50 child"
+     ]
+    },
+    {
+     "name": "Copy a master, then sit in",
+     "who": "Jazz musicians, told by Paul Berliner and Ratzo B Harris",
+     "from": 1980,
+     "place": "New York, United States",
+     "says": "More than 50 jazz players told Berliner how they had learned, and much of it did not happen in a school. They wrote down solos from records, met in small groups, found an older player who helped them, and went where the music was played. Your teacher is whoever plays better than you tonight.",
+     "does": "Late evening, a small stage. A young player with a saxophone stands beside the piano and waits. The drummer nods. She plays one round of the blues, the others answer, and an old trumpet player says two words to her at the bar.",
+     "critics": "You need such a place near you, and the courage to go in. Today many learn jazz at a university. Harris regrets that some students there hardly listen to it.",
+     "ref": [
+      38,
+      39
+     ],
+     "group": [
+      "upright-piano -1.4 -.1 90",
+      "alto-saxophone -.05 .4 15",
+      "drum-kit .9 -.7 -10"
+     ]
+    },
+    {
+     "name": "You need a coach",
+     "who": "K. Anders Ericsson",
+     "from": 1993,
+     "place": "Berlin, Germany, and United States",
+     "says": "To play is one thing, and to become better is another. A good teacher hears the one weak spot, makes an exercise for it, and hears at once if it works. Alone, most of us play again and again what we can play already.",
+     "does": "A lesson with a violin. The teacher stops the pupil after two bars, marks one place in the score, and writes a small exercise. In the next picture the pupil is alone at home with exactly this exercise and a clock.",
+     "critics": "When others repeated his study in 2019, the violinists found practice alone more useful than the practice that a teacher had designed. And the hours with a teacher did not explain more.",
+     "ref": [
+      40,
+      41
+     ],
+     "group": [
+      "write -1.25 0 45",
+      "violin -.6 .1 10 teen stand",
+      "wall 0 0 30",
+      "violin .55 0 20 teen stand",
+      "music .95 .4 -140",
+      "clock 1.35 -.3"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "We found no study that gives beginners a teacher, or no teacher, by chance and follows them for years. So nobody can say how many get stuck alone.",
+     "strength": "none",
+     "ref": 42
+    },
+    {
+     "text": "English teachers who tried the way of friends and records reported that more pupils chose music later: on average 27 instead of 19. These are their own reports, without a group to compare.",
+     "strength": "weak",
+     "ref": 36
+    }
+   ],
+   "try": [
+    {
+     "do": "Copy a record. A short bass line goes round and round. Find its notes by ear while it plays.",
+     "needs": "Tempo 100, loop of 2.4 s. Sound electric-bass: 40 at 0, 40 at 0.6, 43 at 0.9, 45 at 1.2, 43 at 1.8, 40 at 2.1 (each 0.25 s). Sound drum-kit: 36 at 0 and 1.2, 38 at 0.6 and 1.8, 42 every 0.3 s, force 0.4. Keys 40 to 52, sound electric-bass. The page compares the last loop of the visitor with the line: right note, less than 0.15 s away. A help button lights up one more key each time. After a full right loop the recorded bass falls silent and the visitor carries on alone with the drums.",
+     "learn": "Nobody told you the notes. You found them, and that is why you will still know them tomorrow. If you were stuck, you also saw what a teacher is for."
+    },
+    {
+     "do": "Sit in. The band plays a blues. Wait until the harmonica stops, and answer it.",
+     "needs": "Score twelve-bar-blues (in A, one bar = 2.31 s). Keys, sound alto-saxophone: 69 72 74 75 76 79 81. The harmonica rests in bars 3 and 4 (4.62 to 9.23 s), 7 and 8 (13.85 to 18.46 s), and 11 (23.08 to 25.38 s). In these places a lamp says \"you\", in the others \"listen\". The keys work all the time. Nothing is counted.",
+     "learn": "A few notes at the right moment say more than many. The band teaches you when to speak."
+    }
+   ],
+   "scene": "One street in the evening with four open doors. Friends and records: a garage, three figures with electric-guitar, electric-bass and drum-kit around one loudspeaker. Go into the middle: a yard full of drummers with snare-drum, tom-toms and tambourine, and one new figure between two others. Copy a master, then sit in: a small stage with grand-piano, double-bass and drum-kit, a figure with alto-saxophone one step below it. You need a coach: a lit room, a teacher and a pupil with violin. The same figure in a red scarf goes from door to door. In each picture the distance to the one who helps is another.",
+   "links": {
+    "instruments": [
+     "electric-guitar",
+     "electric-bass",
+     "drum-kit",
+     "snare-drum",
+     "tambourine",
+     "alto-saxophone",
+     "grand-piano",
+     "violin"
+    ],
+    "stage": [
+     "chicago-1923",
+     "new-york-1959",
+     "london-1969",
+     "bronx-1973"
+    ],
+    "scores": [
+     "twelve-bar-blues",
+     "rock-groove",
+     "boogie-woogie"
+    ]
+   },
+   "more": [
+    {
+     "title": "How Popular Musicians Learn",
+     "by": "Lucy Green",
+     "year": 2002,
+     "what": "The book behind the garage band at school.",
+     "ref": 35
+    },
+    {
+     "title": "Thinking in Jazz",
+     "by": "Paul Berliner",
+     "year": 1994,
+     "what": "A thick book full of voices: players tell how they learned to improvise.",
+     "ref": 39
+    }
+   ]
+  },
+  {
+   "id": "talent",
+   "question": "Is it talent, or is it practice?",
+   "short": "Talent or practice?",
+   "why": "Many people say that they are not musical, and so they never begin. It matters if that is true, and what the word means.",
+   "views": [
+    {
+     "name": "Practice makes the master",
+     "who": "K. Anders Ericsson, Ralf Krampe, Clemens Tesch-Römer",
+     "from": 1993,
+     "place": "Berlin, Germany",
+     "says": "The best violin students in Berlin had practiced alone for far more hours than the others. What looks like a gift is ten years or more of the right work, with full attention. \"Many characteristics once believed to reflect innate talent are actually the result of intense practice extended for a minimum of 10 years.\"",
+     "does": "Three violinists stand side by side. Behind each one grows a tower of days, one block for each day with practice. The tower of the third one goes up to the ceiling.",
+     "critics": "The players told from memory how much they had practiced. And maybe it goes the other way too: who learns fast has more joy, and so practices more.",
+     "ref": [
+      40,
+      43,
+      44
+     ],
+     "group": [
+      "violin -1.15 .15 15 stand",
+      "tower -.75 -.25 0 baby",
+      "violin -.2 .15 10 stand",
+      "tower .25 -.25 0 child",
+      "violin .8 .15 5 stand",
+      "tower 1.3 -.25"
+     ]
+    },
+    {
+     "name": "The genes open the door",
+     "who": "Miriam Mosing, Fredrik Ullén",
+     "from": 2014,
+     "place": "Sweden",
+     "says": "Twins with the same genes hear differences in rhythm, melody, and pitch equally well, also when one of them has practiced far more. Even the wish to practice runs in the genes to a good part. So practice brings out what is there.",
+     "does": "Two sisters who look the same. One sits at a piano among piles of scores, the other has a ball under her arm. Both put on headphones for a hearing test, and both get the same result.",
+     "critics": "The test asked what they hear, and not how well they play a sonata. No one learns the fingering of a sonata from the genes.",
+     "ref": [
+      44,
+      45
+     ],
+     "group": [
+      "upright-piano -1.4 0 90 phones",
+      "books -.15 .5",
+      "wall .25 -.1 30",
+      "stand .85 0 -10 phones",
+      "ball 1.25 .3"
+     ]
+    },
+    {
+     "name": "It takes many things",
+     "who": "Brooke Macnamara, David Hambrick, Frederick Oswald",
+     "from": 2014,
+     "place": "United States",
+     "says": "Practice is important, \"but not as important as has been argued.\" When all studies are put together, it explains about a fifth of the differences between players. The rest may be the age at the start, a good short memory, and more that nobody has measured yet.",
+     "does": "A cook at a table with many bowls: hours, ears, memory, a good teacher, a family that sings, luck. She takes some of each. The bowl with the hours is big, but it is not the only one.",
+     "critics": "Ericsson answered that they had counted all kinds of playing. With a stricter meaning of practice, he found 29 percent instead of 14 for all fields together, and even 61 percent after a correction for errors in the measuring.",
+     "ref": [
+      43,
+      45
+     ],
+     "group": [
+      "desk 0 .4",
+      "reach 0 0 0",
+      "pot -.35 .4 0 y.75",
+      "pan -.02 .45 180 y.75",
+      "cup .12 .35 0 y.75",
+      "pot .38 .4 0 y.75 child",
+      "clock -1 -.2",
+      "books .95 .1"
+     ]
+    },
+    {
+     "name": "Everybody is musical",
+     "who": "John Blacking",
+     "from": 1973,
+     "place": "South Africa and Northern Ireland",
+     "says": "Among the Venda in South Africa, Blacking lived with people who all speak to each other through music. To be musical is a part of being human, he said. If so many people in the West are silent, it is because narrow ideas of who is good enough have made them so.",
+     "does": "A round dance in the open air. Everybody sings or claps or drums, small children too, and there are no chairs for an audience. Then a glass wall comes down, five players stay inside, and the others must sit and be quiet.",
+     "critics": "His colleague John Baily said later that Blacking painted the Venda too equal, and paid too little attention to the specialists whom they had as well.",
+     "ref": [
+      46,
+      47,
+      48
+     ],
+     "group": [
+      "clap -1.25 .35 60",
+      "dance -.85 -.2 30",
+      "djembe -.35 -.15 10",
+      "sing .15 -.35 0",
+      "dance .5 -.05 -30 child",
+      "clap .9 .05 -50",
+      "clap 1.25 .25 -60 child"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "That practice counts is settled. No one plays well without it. How much it explains is not settled. In one review of music studies the hours explained 21 percent of the differences between players, and in a newer study of violinists 26 percent. The other side says that such numbers are too low.",
+     "strength": "strong",
+     "ref": 43
+    },
+    {
+     "text": "The Berlin study was repeated in Cleveland in 2019 with 39 violinists. The weakest group again had the fewest hours. But the best had not practiced more than the good ones: 8,224 hours against 9,844 by the age of 18.",
+     "strength": "mixed",
+     "ref": 41
+    },
+    {
+     "text": "The famous rule that 10,000 hours make an expert is not a law. A popular book made it famous after the Berlin study. In the new study, the best violinists had between 4,000 and 14,700 hours by the age of 18.",
+     "strength": "strong",
+     "ref": 41
+    },
+    {
+     "text": "10,500 Swedish twins: practice and musical hearing went together, but only loosely, and mostly through shared genes. The identical twin who had practiced more did not hear better. It is a large study, and it says nothing about playing.",
+     "strength": "mixed",
+     "ref": 44
+    }
+   ],
+   "try": [
+    {
+     "do": "A small game for the ear. You hear two short tunes. One note is different. Which one? Do five rounds, take a rest, and do five more.",
+     "needs": "Sound grand-piano, 0.4 s per note, 1 s between the two tunes, answer by a click on one of the dots. Round 1: 60 64 67 65 / 60 64 69 65 (note 3). Round 2: 67 65 62 64 60 / 67 65 62 65 60 (note 4). Round 3: 62 66 69 67 64 / 62 65 69 67 64 (note 2). Round 4: 60 61 65 63 68 66 / 60 61 65 63 67 66 (note 5). Round 5: 71 66 68 61 63 70 / 71 66 68 61 64 70 (note 5). Rounds 6 to 10: the same pairs moved up by 3 and in the order 3, 1, 5, 2, 4. Show the score of the first five beside the score of the last five.",
+     "learn": "Was the second half better? Then you have just practiced. Ten rounds say nothing about talent. They show only how fast one gets used to a game."
+    }
+   ],
+   "scene": "A hill with a small house at the top, and music comes from the house. Practice makes the master: a long stair, and a figure with a violin sets one block after the other. The genes open the door: two equal figures start, but on different heights of the hill. It takes many things: a rope bridge of five ropes, and each rope has a sign: hours, ears, memory, teacher, joy. Everybody is musical: the hill sinks into the ground, the house opens, and all figures stand in one ring with djembe, tambourine and voices.",
+   "links": {
+    "instruments": [
+     "violin",
+     "grand-piano",
+     "djembe",
+     "tambourine",
+     "choir"
+    ],
+    "stage": [],
+    "scores": []
+   },
+   "more": [
+    {
+     "title": "How Musical Is Man?",
+     "by": "John Blacking",
+     "year": 1973,
+     "what": "Four short talks that changed how many people think about talent.",
+     "ref": 46
+    },
+    {
+     "title": "The role of deliberate practice in expert performance",
+     "by": "Brooke Macnamara, Megha Maitra",
+     "year": 2019,
+     "what": "The famous Berlin study, done again. Free to read, and a good lesson in how science checks itself.",
+     "ref": 41
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "question": "What is the best way to practice?",
+   "short": "How to practice",
+   "why": "Most hours with an instrument are spent alone. If the same hour could give twice as much, that would be the best present for any player.",
+   "views": [
+    {
+     "name": "Again, and again, and again",
+     "who": "Tabla players, told by Eric Phinney",
+     "from": 1750,
+     "place": "India",
+     "says": "The hands must know it when the head is tired. So a serious player of the tabla one day makes a vow, called chilla: to play from waking up to falling asleep, for days, once even for forty days. You meet yourself, and something changes for good.",
+     "does": "A small room, the window is covered. One figure sits on the floor behind two drums. Somebody puts food inside the door and goes. The candle becomes shorter, and the pattern goes on.",
+     "critics": "To repeat makes strong whatever you repeat, the mistakes too. And very long practice goes together with more trouble in hands, neck, and shoulders. The tradition itself says: ask your teacher first.",
+     "ref": [
+      49,
+      50,
+      51
+     ],
+     "group": [
+      "mat .1 .1",
+      "lap .05 -.05 0 floor",
+      "tabla .05 .45",
+      "curtain -.85 -.5 10",
+      "candle .65 .35",
+      "pot 1.15 .1"
+     ]
+    },
+    {
+     "name": "Mix it",
+     "who": "Christine Carter, Jessica Grahn",
+     "from": 2016,
+     "place": "Canada",
+     "says": "After ten repeats a passage feels easy, but that feeling can deceive you. Change after a few minutes, and come back later. Each time the head must fetch it again, and this effort is what makes it stay until tomorrow.",
+     "does": "A clarinet player with four pieces on four stands and a small clock. Every three minutes it rings, and she moves on to the next stand. In the evening she has been at each of them four times.",
+     "critics": "It feels worse while you do it, and the gain is not certain in real music lessons. A player who cannot play a passage at all may need some quiet repeats first.",
+     "ref": [
+      52,
+      53
+     ],
+     "group": [
+      "music -1.2 .15 50",
+      "music -.6 .4 25",
+      "clarinet 0 -.05 0 stand",
+      "music .6 .4 -25",
+      "music 1.2 .15 -50",
+      "clock .85 -.5"
+     ]
+    },
+    {
+     "name": "Stop at the mistake",
+     "who": "Robert Duke, Amy Simmons, Carla Davis Cash",
+     "from": 2009,
+     "place": "Texas, United States",
+     "says": "The hands also learn the wrong version, each time that you play it. So it is not how much, it is how. Stop at once, find the exact place, make it small or slow, and let the next try be a right one.",
+     "does": "A pianist plays and stops. She circles one spot with a pencil. She plays two notes, slowly, then four, then the bar. Only then does she start from the top.",
+     "critics": "It was a look at 17 good pianists and one short passage. And a player who always stops must also learn, on another day, to play on after a mistake.",
+     "ref": [
+      54
+     ],
+     "group": [
+      "upright-piano -.55 0 86",
+      "lamp .85 -.2",
+      "books 1.15 .15"
+     ]
+    },
+    {
+     "name": "Practice without the instrument",
+     "who": "Karl Leimer, Walter Gieseking",
+     "from": 1931,
+     "place": "Germany",
+     "says": "First read the piece in silence, until you hear it and see it in your head. Learn it by heart there. Then go to the piano, and the fingers have little left to ask. Gieseking learned new works in this way while he traveled.",
+     "does": "A man in a train with a score on his knees. His hands lie still. Above his head floats a piano that plays. In the next picture he sits down in a hall and plays the piece.",
+     "critics": "Gieseking had perfect pitch and a very rare memory. For most people the head helps the hands, but it does not take their place.",
+     "ref": [
+      55,
+      56
+     ],
+     "group": [
+      "read -1.1 0 25 sit",
+      "case -.75 .5 10",
+      "wall -.35 -.1 30",
+      "upright-piano .15 0 90"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "17 pianists learned three hard bars. The next day neither the minutes nor the number of tries told who played best. The share of right tries did. It is a small study, but it fits what other studies show.",
+     "strength": "mixed",
+     "ref": 54
+    },
+    {
+     "text": "Mixed or in blocks? In 54 studies of movement, mixing helped grown-ups to remember. In the laboratory the gain was clear. In real life, and for the young, it was close to zero.",
+     "strength": "mixed",
+     "ref": 53
+    },
+    {
+     "text": "Ten clarinet players tried both. Where the three judges heard a difference, the mixed pieces were better. But the judges did not agree with each other.",
+     "strength": "weak",
+     "ref": 52
+    },
+    {
+     "text": "Sleep on it. 29 musicians learned nine notes on a piano in three sessions. Only the group with a day between them made fewer mistakes in the second session.",
+     "strength": "mixed",
+     "ref": 57
+    },
+    {
+     "text": "Pianists who practiced for 14 minutes only in their heads made fewer mistakes afterward. Those who used their fingers improved more. Those who did not practice did not improve. There were eight players in each group.",
+     "strength": "weak",
+     "ref": 56
+    }
+   ],
+   "try": [
+    {
+     "do": "Learn two patterns in blocks and two patterns mixed. After a short rest, play all four from memory.",
+     "needs": "Sound marimba, 0.35 s per note, keys 60 to 72, each pattern with a picture. Star: 60 64 62 65. Moon: 67 64 65 62. Fish: 64 67 60 69. Leaf: 72 67 69 65. In blocks: star four times, then moon four times. Mixed: fish, leaf, leaf, fish, fish, leaf, fish, leaf. Each time the page plays the pattern once and the visitor plays it back (3.5 s in all). Then 15 s of rest. Test, only with the picture and the first note: leaf, star, fish, moon. Show the right notes for both ways. Next time the page swaps the pairs.",
+     "learn": "Which way felt easier, and which way won the test? They need not be the same. One round is only a game: try it with your own piece for two weeks."
+    },
+    {
+     "do": "Play eight notes. At the first wrong one the page stops you, goes back two notes, and becomes slower.",
+     "needs": "Sound grand-piano, keys 60 to 72, line 64 62 60 62 64 67 65 62, first 0.4 s per note, shown as dots, heard once. A wrong key: stop, step back two notes, play these two and the right one at 0.8 s per note, and the visitor goes on from there. Three right rounds in a row end the game. Show two numbers: all tries, and the share of right tries.",
+     "learn": "The second number is the one that counted in the study with the pianists."
+    }
+   ],
+   "scene": "One evening, one lamp, one player, and a large clock on the wall. Again and again: a figure on the floor with a frame-drum, because the page has no tabla. The hand of the clock turns fast, and the same short wave comes from the drum each time. Mix it: four music stands in a ring, the figure with the clarinet walks from one to the next. Stop at the mistake: a figure at the grand-piano, one bar of the score hangs in the air, large, with a circle around one note. Without the instrument: the figure sits on a bench with a score, and the piano above it is only drawn with thin lines.",
+   "links": {
+    "instruments": [
+     "frame-drum",
+     "clarinet",
+     "grand-piano",
+     "marimba"
+    ],
+    "stage": [],
+    "scores": [
+     "cello-suite",
+     "maple-leaf-rag"
+    ]
+   },
+   "more": [
+    {
+     "title": "Optimizing Music Learning",
+     "by": "Christine Carter, Jessica Grahn",
+     "year": 2016,
+     "what": "The study with the clarinets, free to read. It also explains older research in clear words.",
+     "ref": 52
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "question": "Is there one right way to sit and to move?",
+   "short": "Schools of the body",
+   "why": "Pain can end a musical life early. Every school of playing promises a free body, and they do not all say the same. If a pain stays, ask a doctor.",
+   "care": true,
+   "views": [
+    {
+     "name": "The school of the fingers",
+     "who": "Marguerite Long",
+     "from": 1906,
+     "place": "Paris, France",
+     "says": "French music, she said, is \"lucid, precise and slender.\" So the piano needs a school of the fingers, with the greatest precision. Her ideal was a playing \"concentrating above all on grace, rather than force.\"",
+     "does": "A pianist sits quietly, and the arms hardly move. Ten fingers run over the keys, and each note is as clear as a small bell.",
+     "critics": "Heinrich Neuhaus made fun of players who use only small fingers, in every piece, and have no idea of weight.",
+     "ref": [
+      58,
+      59,
+      60,
+      61
+     ],
+     "group": [
+      "upright-piano -1.3 0 90",
+      "stand .45 0 -60"
+     ]
+    },
+    {
+     "name": "The weight of the arm",
+     "who": "Heinrich Neuhaus",
+     "from": 1922,
+     "place": "Moscow, Russia",
+     "says": "A big sound does not come from strong fingers, but from the weight behind them. From the wrist to the shoulder all is relaxed, and the fingers stand like pillars, \"strong supports capable of bearing any amount of weight.\"",
+     "does": "A pianist lifts the arm and lets it fall into a deep chord. The back takes part, the shoulders stay low, and the sound fills the hall.",
+     "critics": "Not every sound wants weight. Neuhaus knew this himself: fast and light notes, he wrote, belong to the finger. And \"relax\" is easy to say and hard to teach.",
+     "ref": [
+      61,
+      62
+     ],
+     "group": [
+      "grand-piano -1.45 -.1 90"
+     ]
+    },
+    {
+     "name": "Turn and line up",
+     "who": "Dorothy Taubman, Edna Golandsky",
+     "from": 1976,
+     "place": "New York, United States",
+     "says": "Pain is not the price of music. Fingers, hand, and forearm are one unit, and a small turn of the forearm helps each finger. No joint is bent to its end. Old rules must be tested, for, said Taubman, \"Ours is a hearsay tradition.\"",
+     "does": "A teacher holds the forearm of a pianist as one holds a door handle. It turns a little to the left, a little to the right, very slowly, one note for each turn.",
+     "critics": "To some in the music world it seemed \"inflexible and dogmatic,\" because a player may have to begin again from zero. We found no controlled test of it.",
+     "ref": [
+      63,
+      64
+     ],
+     "group": [
+      "upright-piano -.75 -.05 88",
+      "reach -1.15 .45 95"
+     ]
+    },
+    {
+     "name": "Stop and notice",
+     "who": "F. M. Alexander, Moshé Feldenkrais",
+     "from": 1894,
+     "place": "Australia, England, and Israel",
+     "says": "It is not the violin that hurts you, but the habit that you bring to it. First notice how you raise the shoulders before the first note. Stop. Choose something else. The head, the neck, and the back find their way, and then the hands do too.",
+     "does": "A lesson with no music at first. The violin lies on the table. The pupil sits down and stands up, again and again, or lies on the floor and turns the head slowly. Then the pupil takes the violin, and waits one breath before the first note.",
+     "critics": "It is mostly taught in private lessons, and that costs. The proof that it makes the playing better is thin.",
+     "ref": [
+      65,
+      66,
+      67,
+      68,
+      73,
+      74
+     ],
+     "group": [
+      "desk -1 .1",
+      "=violin -1 .1 0 y.75",
+      "stand -.2 .15 10 bow",
+      "chair .3 -.2 -10",
+      "stand 1 0 -30"
+     ]
+    },
+    {
+     "name": "Train like an athlete",
+     "who": "Cristina Iglesias-Carrasco and other physical therapists",
+     "from": 2024,
+     "place": "Seville, Spain",
+     "says": "To hold up a violin for four hours is hard work for a few small muscles. So make these muscles strong away from the instrument: neck, shoulders, back, and arms, with exercises two or three times a week, and let the hours of playing grow slowly. A stronger body gets tired later.",
+     "does": "Six players of an orchestra stand in a gym. The violins are in their cases. They pull rubber bands apart, lift light weights, and lie on their backs with the arms up. A clock shows thirty minutes.",
+     "critics": "The studies are few and small, and they last weeks, not years. A larger overview still calls the proof not conclusive.",
+     "ref": [
+      69,
+      70,
+      51
+     ],
+     "group": [
+      "arms -1.1 -.1 15",
+      "give -.4 -.25 5",
+      "clock .1 -.5",
+      "stand .8 -.35 0 sit",
+      "stand .75 .45 -90 lie teen"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Trouble with muscles and joints is common. In the studies that were reviewed, 39 to 93 percent of musicians had it, most often in the neck, the shoulders, and the hands. Players of strings and keyboards, women, and those who practice very much have it more often.",
+     "strength": "strong",
+     "ref": 51
+    },
+    {
+     "text": "Exercise has the best support so far. In five trials with 273 musicians, training of about half an hour, two times a week for eight weeks, made pain smaller. The trials were short, and the players knew in which group they were.",
+     "strength": "mixed",
+     "ref": 69
+    },
+    {
+     "text": "Alexander Technique: in two of two trials by chance, stage fright became less. The playing was better in only one of three. Breathing did not change in two. The groups were small.",
+     "strength": "mixed",
+     "ref": 68
+    },
+    {
+     "text": "Feldenkrais: most of the 20 trials in a review report a gain, for example in balance. But most were not well protected against error, and the review names no musicians.",
+     "strength": "weak",
+     "ref": 71
+    },
+    {
+     "text": "Does the whole arm help? Seven expert pianists and seven beginners struck octaves. The experts used shoulder and forearm together and loaded the small muscles of the hand less. That fits the schools of weight and of the whole arm, but it is one movement of 14 people.",
+     "strength": "weak",
+     "ref": 72
+    },
+    {
+     "text": "We found no study that compares the schools of piano playing with each other for health. For the sound and the style you may choose by taste.",
+     "strength": "none",
+     "ref": 51
+    }
+   ],
+   "try": [
+    {
+     "do": "Lay one hand on the table and the other hand on its forearm. Tap with a finger, then turn the forearm, then let it fall. Feel what becomes hard. Stop if anything hurts.",
+     "needs": "No keys are needed. Sound woodblock gives the beat. Part 1, \"finger only\": 8 beats, one every 0.5 s. Rest 3 s. Part 2, \"turn like a key in a lock, thumb and little finger in turn\": 8 beats, one every 0.5 s. Rest 3 s. Part 3, \"lift the arm and let it drop\": 6 beats, one every 1 s. At each beat a small figure does the movement. After it, the same three parts with sound grand-piano: finger 60 62 64 65 67 65 64 62, turn 60 67 60 67 60 67 60 67, drop 48 with 55 and 60, six times. About 45 s in all.",
+     "learn": "The same table, three kinds of work. Many pieces need all three, and that is why the schools could argue for so long."
+    },
+    {
+     "do": "Wait before you play. The page gives a sign. Do nothing. Notice your shoulders and your jaw. Then play four notes.",
+     "needs": "Sound triangle, note 81, as the sign. The keys sleep for 3 s, and a slow ring closes on the screen. Then the keys 60 64 67 72 wake up, sound grand-piano. Four rounds. In round 3 the sign comes, but the page says: not this time. After it, one question with three buttons: what moved before you played? Shoulders, jaw, breath.",
+     "learn": "The body begins before the finger does. This short stop is the main tool of the Alexander Technique."
+    }
+   ],
+   "scene": "One figure, seen from the side as if through glass, with a simple skeleton of a few sticks. The school of the fingers: at the grand-piano, only the sticks of the fingers glow. The weight of the arm: a soft wave runs from the shoulder down into the key. Turn and line up: the forearm turns like a key, and a thin line goes straight from the elbow to the finger. Stop and notice: the violin lies on the table, the figure stands, and the neck grows a little longer. Train like an athlete: three figures with rubber bands, violin, cello and trombone lean at the wall. The figure is the same in all pictures, and what glows shows which part does the work. Show the glow also with thicker lines, not only with color.",
+   "links": {
+    "instruments": [
+     "grand-piano",
+     "violin",
+     "cello",
+     "trombone",
+     "woodblock",
+     "triangle"
+    ],
+    "stage": [
+     "amsterdam-2026"
+    ],
+    "scores": [
+     "faun",
+     "cello-suite"
+    ]
+   },
+   "more": [
+    {
+     "title": "The Art of Piano Playing",
+     "by": "Heinrich Neuhaus",
+     "year": 1958,
+     "what": "Warm, funny, and sometimes rude advice of a great teacher. The chapter on technique can be read online. His jokes about women at the piano are of the past.",
+     "ref": 61
+    },
+    {
+     "title": "The Alexander Technique and musicians",
+     "by": "Sabine Klein and others",
+     "year": 2014,
+     "what": "What was tested, and what was not. Free to read.",
+     "ref": 68
+    }
+   ]
+  }
+ ]
+}

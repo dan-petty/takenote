@@ -5,10 +5,10 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 | Style | Technique | Period |
 | --- | --- | --- |
 | `ages` | Of its time: each part in the style of its period, on the sheet of `studio` | all |
-| `woodcut` | one set of black strokes around the form, a second block in red | until 1649 |
-| `copper` | one set of fine lines along the form, never solid black | 1650 to 1799 |
-| `chromo` | a flat yellow under red, blue and brown dots | 1800 to 1899 |
-| `poster` | six flat inks with hard borders, no outlines | 1900 to 1945 |
+| `woodcut` | one set of black strokes around the form, a block of ochre for wood, one of red for sound | until 1649 |
+| `copper` | one set of fine lines along the form, never solid black, a wash of bistre on wood | 1650 to 1799 |
+| `chromo` | a flat yellow under red, blue and dark dots, which are brown only on wood | 1800 to 1899 |
+| `poster` | seven flat inks with hard borders, no outlines | 1900 to 1945 |
 | `sleeve` | black halftone photograph and flat color | 1946 to 1967 |
 | `panel` | front of a synthesizer, true colors, red lights | 1968 to 1999 |
 | `studio` | photograph on a gray sweep, true colors | since 2000 |
@@ -20,7 +20,7 @@ export default {
   id, name, note, scheme: 'light' /* or 'dark' */,
   css: { paper, ink, soft, signal, font, label, size, 'label-size', display, 'head-weight', 'key-white', 'key-black' },
   light: [-.6, .7, .3], edge: { sil, part, crease, creaseCos, jump }, fine: .5, ss: 2, aoRadius: .05, glow: 0, reach: 12,
-  roles: roles(ink, sound, other, edge), uniforms: { uPaper: '#f3e6c8' }, paint: `vec3 paint(G g, vec2 px){ ... }`,
+  roles: roles(ink, sound, other, edge), uniforms: { uPaper: paper }, paint: `vec3 paint(G g, vec2 px){ ... }`,
 };
 ```
 
@@ -32,6 +32,22 @@ export default {
 - `finish(c, glow, px)` is optional and works on the whole picture, lines included. In the mixed style only the one of the base sheet runs.
 - `reach` says how many css pixels a thing changes around it, with its lines, its glow and the shadow that it throws on the paper. A part that moves in each picture, such as the arm of the MetroGnome, is drawn again with so much around it (`eng.stir()`), and the rest of the picture stays. Too small, and it leaves traces.
 - Fonts: add the family to the list in `index.html` and end each stack with `type(name, rest)`: it adds Libertinus Serif for ♭, ♮ and ♯. The browser gets the file of a font only when a style uses it.
+
+## Paper and brown
+
+Most instruments are wood, so brown comes by itself. The paper, the ink, the buttons and the shadows are therefore not brown, and brown stands only on wood (`wood(g.mat)`). Each style has a paper of its own, and only one of them is a warm cream:
+
+| Style | Paper | Ink | Brown |
+| --- | --- | --- | --- |
+| `woodcut` | pale rag paper | black | a flat block of ochre on wood, but not on spruce |
+| `copper` | white with a little blue | black | a pale wash on wood |
+| `chromo` | white card | dark blue | the dark dots on wood |
+| `poster` | night blue | cream | the dark side of wood, and dark wood |
+| `sleeve` | cream | black | none: the photograph is black |
+| `panel` | black | white | the true colors of wood, varnish a little darker |
+| `studio` | gray | black | the true colors of wood |
+
+A new style keeps this. Look at it beside the others with "Compare styles", and look at its color of sound beside wood and beside brass, also as a person sees it who does not see red and green well. On the paper, `ink` has a contrast of at least 7 to 1, and `soft` and `signal` of at least 4.5 to 1.
 
 ## Light patterns
 

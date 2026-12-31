@@ -1,0 +1,2066 @@
+{
+ "asOf": "2026-12-30",
+ "group": [
+  "=turntable -.7 .1 28",
+  "ear .1 .05 -28 sit",
+  "think .85 .2 -34 sit"
+ ],
+ "refs": [
+  {
+   "title": "Eduard Hanslick, The Beautiful in Music (1854), an excerpt in the translation of Gustav Cohen, 1891",
+   "publisher": "Thomas Patteson, course reading",
+   "url": "https://www.thomaspatteson.com/uploads/7/3/8/8/7388316/eduard_hanslick_on_musical_beauty.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "History of Western Philosophy of Music: since 1800",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/hist-westphilmusic-since-1800/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Nicole Grimes, A Critical Inferno? Hoplit, Hanslick and Liszt's Dante Symphony",
+   "publisher": "Journal of the Society for Musicology in Ireland, 7 (2011-12), at eScholarship",
+   "url": "https://escholarship.org/content/qt7q1594xs/qt7q1594xs_noSplash_ff691a2b8e0f3e14d73fa62692471a47.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Symphonie fantastique",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Symphonie_fantastique",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mencke, Omigie, Wald-Fuhrmann and Brattico, Atonal Music: Can Uncertainty Lead to Pleasure? (2019)",
+   "publisher": "Frontiers in Neuroscience",
+   "url": "https://www.frontiersin.org/articles/10.3389/fnins.2018.00979/full",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Cheung and others, Uncertainty and surprise jointly predict musical pleasure (2019)",
+   "publisher": "Centre for Music and Science, University of Cambridge",
+   "url": "https://cms.mus.cam.ac.uk/publications/cheung-uncertainty-surprise/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Aaron Copland: How We Listen, from What to Listen for in Music",
+   "publisher": "The Sublime Blog",
+   "url": "https://thesublimeblog.org/2021/07/19/aaron-copeland-how-we-listen/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Christopher Small, Musicking: A Ritual in Social Space, a lecture of 1995",
+   "publisher": "Charles Keil's archive",
+   "url": "https://charleskeil.org/docs/muse-musicking-a-ritual-in-social-space-small.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Friendship beyond death: Narratives from ancient China",
+   "publisher": "Diogenes 65 (2024), Cambridge University Press",
+   "url": "https://www.cambridge.org/core/journals/diogenes/article/friendship-beyond-death-narratives-from-ancient-china/B474D83EAEDAD831F81A8DEEA7432BBF",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Lüshi Chunqiu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/L%C3%BCshi_Chunqiu",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Margulis and others, Narratives imagined in response to instrumental music reveal culture-bounded intersubjectivity (2022)",
+   "publisher": "PNAS, at PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8795501",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Barbara Tillmann and Emmanuel Bigand, The Relative Importance of Local and Global Structures in Music Perception (2004)",
+   "publisher": "The Journal of Aesthetics and Art Criticism, copy of the authors' laboratory",
+   "url": "https://lead.ube.fr/wp-content/uploads/2023/09/000126-the-relative-importance-of-local-and-global-structures-in-music-perception.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Enjoyment of pop music classics linked to combination of uncertainty and surprise",
+   "publisher": "EurekAlert, AAAS",
+   "url": "https://www.eurekalert.org/news-releases/471938",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Samuel Parrott and Amy Simmons, The Role of Program Notes in Nonmusicians' Enjoyment of Choral Music (2016)",
+   "publisher": "Texas Music Education Research, at ERIC",
+   "url": "https://files.eric.ed.gov/fulltext/EJ1183309.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Li Ki, book XVII: Record of Music, translated by James Legge, 1885",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/stream/sacredbooksofchi04conf/sacredbooksofchi04conf_djvu.txt",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Record of Music",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Record_of_Music",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Gavin Lee, Global Philosophy of Music: Ji Kang versus Hanslick (2023)",
+   "publisher": "Music Theory Online 29.4",
+   "url": "https://mtosmt.org/issues/mto.23.29.4/mto.23.29.4.lee.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Yuxuan Francis Liu, Music and Philosophy, with passages of Ji Kang in the translation of Robert Henricks",
+   "publisher": "Ink & Space",
+   "url": "https://inkandspace.substack.com/p/music-and-philosophy",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Natyashastra, chapter VI: Sentiments (rasa)",
+   "publisher": "Wisdom Library",
+   "url": "https://www.wisdomlib.org/hinduism/book/the-natyashastra/d/doc209700.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Rasa (aesthetics)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rasa_(aesthetics)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Abhinavabharati",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Abhinavabharati",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Joscelyn Godwin, Sacred and Profane in Music Therapy (2023)",
+   "publisher": "Religions 14(10), MDPI",
+   "url": "https://www.mdpi.com/2077-1444/14/10/1229",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ikhwan al-Safa'",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/ikhwan-al-safa/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Al-Farabi",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Al-Farabi",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Fritz and others, Universal Recognition of Three Basic Emotions in Music (2009)",
+   "publisher": "Current Biology, copy of the author",
+   "url": "https://stefan-koelsch.de/papers/Fritz_2009CurrBiol_emotion_music_universals_consonance_dissonance.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Athanasopoulos and others, Harmonic organisation conveys both universal and culture-specific cues for emotional expression in music (2021)",
+   "publisher": "PLOS ONE",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0244964",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Smit and others, Emotional responses in Papua New Guinea show negligible evidence for a universal effect of major versus minor music (2022)",
+   "publisher": "PLOS ONE",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0269597",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mathur and others, Emotional responses to Hindustani raga music: the role of musical structure (2015)",
+   "publisher": "Frontiers in Psychology",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2015.00513/full",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Taruffi and Koelsch, The Paradox of Music-Evoked Sadness: An Online Survey (2014)",
+   "publisher": "PLOS ONE",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0110490",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "David Hume, Of the Standard of Taste, in Four Dissertations (1757)",
+   "publisher": "Wikisource",
+   "url": "https://en.wikisource.org/wiki/Four_Dissertations/Of_the_Standard_of_Taste",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Marcia J. Citron, Gender and the Musical Canon, the publisher's description",
+   "publisher": "University of Illinois Press, at Google Books",
+   "url": "https://books.google.com/books/about/Gender_and_the_Musical_Canon.html?id=E70Prb9Eo-kC",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Theodor W. Adorno",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/adorno/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Distinction (book)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Distinction_(book)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "David Yamane, Contemporary Application of Bourdieu's Distinction in Musical Taste (2014)",
+   "publisher": "David Yamane, sociologist",
+   "url": "https://davidyamane.com/2014/04/21/contemporary-application-of-bourdieus-distinction-in-musical-taste/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "John Blacking",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_Blacking",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Salganik, Dodds and Watts, Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market (2006)",
+   "publisher": "Science, copy of the author at Princeton University",
+   "url": "https://www.princeton.edu/~mjs3/salganik_dodds_watts06_full.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Research: Equality and Diversity in Global Repertoire, season 2025/2026",
+   "publisher": "Donne, Women in Music",
+   "url": "https://donne-uk.org/research/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Alex Ross, Applause: A Rest Is Noise Special Report",
+   "publisher": "The Rest Is Noise",
+   "url": "https://therestisnoise.com/applause_a_rest/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Clara Wenz, Aleppo's Good Listeners: The Sammi'ah (2016)",
+   "publisher": "The Aleppo Project",
+   "url": "https://www.thealeppoproject.com/aleppos-good-listeners-the-sammi%CA%BFah/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Pansori",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pansori",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Pansori epic chant",
+   "publisher": "UNESCO, Intangible Cultural Heritage",
+   "url": "https://ich.unesco.org/en/RL/pansori-epic-chant-00070",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "James Burns, Rhythmic Archetypes in Instrumental Music from Africa and the Diaspora (2010)",
+   "publisher": "Music Theory Online 16.4",
+   "url": "https://www.mtosmt.org/issues/mto.10.16.4/mto.10.16.4.burns.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sounding Identity: A Technical Analysis of Singing Styles in the Traditional Music of Sub-Saharan Africa (2025)",
+   "publisher": "Arts 14(3), MDPI",
+   "url": "https://www.mdpi.com/2076-0752/14/3/68",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mann and others, The dynamics of audience applause (2013)",
+   "publisher": "Journal of the Royal Society Interface, at PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4043176/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tschacher and others, Audience synchronies in live concerts illustrate the embodiment of music experience (2023)",
+   "publisher": "Scientific Reports, copy of the author",
+   "url": "https://embodiment.ch/research/papers/Tschacher%20etal-2023-SciReports.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "4'33\"",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/4%E2%80%B233%E2%80%B3",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tōru Takemitsu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/T%C5%8Dru_Takemitsu",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ma (negative space)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ma_(negative_space)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Laozi, The Tao Teh King, translated by James Legge, chapter 41",
+   "publisher": "Project Gutenberg",
+   "url": "https://www.gutenberg.org/files/216/216-h/216-h.htm",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tao Te Ching",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tao_Te_Ching",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tao Yuanming",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tao_Yuanming",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Guqin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guqin",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About Deep Listening, with words of Pauline Oliveros",
+   "publisher": "The Center for Deep Listening, Rensselaer Polytechnic Institute",
+   "url": "https://www.deeplistening.rpi.edu/deep-listening/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Bernardi and others, Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music: the importance of silence (2006)",
+   "publisher": "Heart, at PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1860846/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The perception of silence, with the sounds of the experiments",
+   "publisher": "Perception research page of the authors",
+   "url": "https://www.perceptionresearch.org/silence/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Arnold Dolmetsch, The Interpretation of the Music of the XVIIth and XVIIIth Centuries",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/stream/interpretationof00dolm/interpretationof00dolm_djvu.txt",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Historically informed performance",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Historically_informed_performance",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Philosophy of Music",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/music/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Richard Taruskin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Richard_Taruskin",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Taonga pūoro",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Taonga_p%C5%ABoro",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Concert pitch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Concert_pitch",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Walter Benjamin, The Work of Art in the Age of Mechanical Reproduction",
+   "publisher": "Marxists Internet Archive",
+   "url": "https://www.marxists.org/reference/subject/philosophy/works/ge/benjamin.htm",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "John Philip Sousa, The Menace of Mechanical Music, Appleton's Magazine, 1906",
+   "publisher": "Taps Bugler",
+   "url": "https://www.tapsbugler.com/the-menace-of-mechanical-music/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Wolastoqiyik Lintuwakonawa",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wolastoqiyik_Lintuwakonawa",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Paul Théberge, Counterpoint: Glenn Gould and Marshall McLuhan (1986)",
+   "publisher": "Canadian Journal of Political and Social Theory",
+   "url": "https://journals.uvic.ca/index.php/ctheory/article/download/14079/4850",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Trond Lossius, Musique d'ameublement as spatial music (2011)",
+   "publisher": "Trond Lossius",
+   "url": "https://trondlossius.no/articles/2011-04-23-musique-d-ameublement-as-spatial-music-.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Furniture music",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Furniture_music",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Swarbrick and others, How Live Music Moves Us (2019)",
+   "publisher": "Frontiers in Psychology, at PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336707/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Live music emotionally moves us more than streamed music (2024)",
+   "publisher": "University of Zurich, at EurekAlert",
+   "url": "https://www.eurekalert.org/news-releases/1035629",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Algorithmic Effects on the Diversity of Consumption on Spotify (2020)",
+   "publisher": "Spotify Research",
+   "url": "https://research.atspotify.com/algorithmic-effects-on-the-diversity-of-consumption-on-spotify/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music Maker, May 2012, with the prospectus of the Society for Private Musical Performances",
+   "publisher": "Australian National Academy of Music",
+   "url": "https://anam.com.au/cms_uploads/docs/music-maker-may-2012-.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Le Marteau sans maître, with passages from Fred Lerdahl, Cognitive Constraints on Compositional Systems",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Le_Marteau_sans_ma%C3%AEtre",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Who Cares if You Listen",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Who_Cares_if_You_Listen",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Why we like the music we do (2016)",
+   "publisher": "MIT News",
+   "url": "https://news.mit.edu/2016/music-tastes-cultural-not-hardwired-brain-0713",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Madison and Schiölde, Repeated Listening Increases the Liking for Music Regardless of Its Complexity (2017)",
+   "publisher": "Frontiers in Neuroscience",
+   "url": "https://www.frontiersin.org/articles/10.3389/fnins.2017.00147/full",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Evelyn Glennie, Hearing Essay",
+   "publisher": "Evelyn Glennie",
+   "url": "https://www.evelyn.co.uk/hearing-essay/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Christine Sun Kim, The enchanting music of sign language (2015)",
+   "publisher": "TED",
+   "url": "https://www.ted.com/talks/christine_sun_kim_the_enchanting_music_of_sign_language/transcript",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Christine Sun Kim",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Christine_Sun_Kim",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Anabel Maler, Songs for Hands: Analyzing Interactions of Sign Language and Music (2013)",
+   "publisher": "Music Theory Online 19.1",
+   "url": "https://mtosmt.org/issues/mto.13.19.1/mto.13.19.1.maler.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tranchant and others, Feeling the Beat: Bouncing Synchronization to Vibrotactile Music in Hearing and Early Deaf People (2017)",
+   "publisher": "Frontiers in Neuroscience",
+   "url": "https://www.frontiersin.org/articles/10.3389/fnins.2017.00507/full",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Hopkins and others, Vibrotactile Presentation of Musical Notes to the Glabrous Skin (2016)",
+   "publisher": "PLOS ONE",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0155807",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Stephen Davies (philosopher)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stephen_Davies_(philosopher)",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Alex Ross, Why So Serious? (2008)",
+   "publisher": "The New Yorker",
+   "url": "https://www.newyorker.com/magazine/2008/09/08/why-so-serious",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Cheering news for clapping concert-goers, on the lecture of Alex Ross (2010)",
+   "publisher": "The National",
+   "url": "https://www.thenationalnews.com/arts-culture/music/cheering-news-for-clapping-concert-goers-1.511894",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Emanuel Ax, When to Applaud (2008)",
+   "publisher": "Emanuel Ax",
+   "url": "https://emanuelax.wordpress.com/2008/11/14/when-to-applaud/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Applause, with passages on Stokowski from Oliver Daniel (2005)",
+   "publisher": "Greg Sandow, ArtsJournal",
+   "url": "https://www.artsjournal.com/sandow/2005/02/applause.html",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Shushed at the symphony: Is it time to clap back at no-clapping rules? (2022)",
+   "publisher": "The Boston Globe",
+   "url": "https://www.bostonglobe.com/2022/09/24/arts/shushed-symphony/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Goh, Phillips and Firestone, The perception of silence (2023)",
+   "publisher": "PNAS, at PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10629541/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Ferreri and others, Dopamine modulates the reward experiences elicited by music (2019)",
+   "publisher": "PNAS, at PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6397525/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Some people really just don't like music, on Mas-Herrero and others (2014)",
+   "publisher": "Cell Press, at ScienceDaily",
+   "url": "https://www.sciencedaily.com/releases/2014/03/140306130411.htm",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Want to fire up the dance floor? Play low-frequency bass, on Cameron and others (2022)",
+   "publisher": "Cell Press, at EurekAlert",
+   "url": "https://www.eurekalert.org/news-releases/970158",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Duengen, Sarfati and Ravignani, Cross-Species Research in Biomusicality, in The Science-Music Borderlands (2023)",
+   "publisher": "MIT Press, copy at the Max Planck Society",
+   "url": "https://pure.mpg.de/rest/items/item_3512752_1/component/file_3512753/content",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Ariana Tikao",
+   "publisher": "AudioCulture, New Zealand",
+   "url": "https://audioculture.co.nz/profile/ariana-tikao",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Jeremy Dutcher gives new life to wax cylinder recordings of his ancestors (2018)",
+   "publisher": "CBC Radio, Canada",
+   "url": "https://www.cbc.ca/radio/unreserved/lost-and-found-indigenous-music-culture-language-and-artifacts-1.4563023/voices-from-the-past-musician-jeremy-dutcher-gives-new-life-to-wax-cylinder-recordings-of-his-ancestors-1.4569534",
+   "read": "2026-12-31"
+  }
+ ],
+ "topics": [
+  {
+   "id": "understanding",
+   "question": "What does it mean to understand a piece of music?",
+   "short": "Understanding a piece",
+   "why": "Many people say that they do not understand a piece and feel left out. It helps to know that the experts do not agree on what there is to understand.",
+   "views": [
+    {
+     "name": "Follow the sounds",
+     "who": "Eduard Hanslick",
+     "from": 1854,
+     "place": "Vienna",
+     "says": "Music is sound that moves, and its meaning lies in that movement. People disagree about the feeling in a piece, but everybody can hear how a theme grows, changes and comes back. In Hanslick's words: \"The essence of music is sound and motion.\"",
+     "does": "Three listeners sit beside a string quartet. The theme lies on the floor as a ribbon with a shape. Each time the theme comes back, somebody lifts the ribbon and hands it to the player who has it now.",
+     "critics": "Others say that this leaves out the reason why most people listen. Liszt held that a composer may well start from a clear picture or feeling, and may tell us so.",
+     "ref": [
+      0,
+      1,
+      2
+     ],
+     "group": [
+      "violin -1.25 .15 45",
+      "violin -.75 -.35 20",
+      "viola 0 -.55 0",
+      "cello .35 -.05 -30",
+      "lap .95 .3 -60 sit",
+      "hand 1.3 -.1 -60 sit"
+     ]
+    },
+    {
+     "name": "Know the story",
+     "who": "Hector Berlioz, Franz Liszt",
+     "from": 1830,
+     "place": "Paris",
+     "says": "A composer often begins with a scene, a poem or a state of mind, and when we know it, each sound has its place. Berlioz wanted people to treat his printed story like the spoken text of an opera. Liszt said that a program names the moment that moved the composer to write.",
+     "does": "Every visitor gets a sheet with the story. Behind the orchestra stand painted pictures: a ball, a field, a march to the scaffold. When the clarinet plays alone, all heads turn to the picture of the beloved.",
+     "critics": "For Hanslick, a composer who paints a subject steps outside the real domain of music. Berlioz himself later hoped that his symphony would also be interesting without its story.",
+     "ref": [
+      3,
+      2,
+      0
+     ],
+     "group": [
+      "clarinet -1.1 0 30",
+      "board -.3 -.45 0",
+      "read .35 .25 -50",
+      "read .65 -.2 -50",
+      "read 1.15 .25 -55"
+     ]
+    },
+    {
+     "name": "Guess what comes next",
+     "who": "Leonard B. Meyer",
+     "from": 1956,
+     "place": "United States",
+     "says": "While we listen, we always guess how the music goes on, mostly without knowing it. The composer plays with our guess: he keeps us waiting, takes another road, and arrives at last. To understand a style is to have good guesses, and the feeling grows out of this game.",
+     "does": "A quartet stops just before the last chord. The listeners hold up cards: home, or somewhere else? The players go on, and some faces laugh.",
+     "critics": "Philosophers doubt the first step of the idea: does a feeling really arise when something holds back our wish to react?",
+     "ref": [
+      1,
+      4,
+      5
+     ],
+     "group": [
+      "violin -1.3 .1 45",
+      "viola -.7 -.35 25",
+      "cello -.1 -.05 5",
+      "hand .65 .15 -50",
+      "hand 1 -.2 -50",
+      "think 1.3 .2 -60"
+     ]
+    },
+    {
+     "name": "Listen on three levels",
+     "who": "Aaron Copland",
+     "from": 1939,
+     "place": "New York",
+     "says": "We bathe in the pure sound, we feel that the music says something, and we can follow the notes themselves. Music has a meaning, but nobody can say it exactly in words. A good listener is active and listens for something.",
+     "does": "A class hears the same piece three times. First with closed eyes. Then each person looks for a word that fits, and the words differ. Then a hand goes up whenever the theme returns.",
+     "critics": "The three levels begin with a finished piece and a person who sits and listens. For Christopher Small, music is first of all something that people do together, and listening is one part in it.",
+     "ref": [
+      6,
+      7
+     ],
+     "group": [
+      "=turntable -1.05 0 25",
+      "ear -.3 .15 -40 sit",
+      "think .2 -.1 -40 sit",
+      "hand .7 .15 -50 sit",
+      "hand 1.15 -.1 -50 sit"
+     ]
+    },
+    {
+     "name": "Hear the heart of the player",
+     "who": "Boya and Zhong Ziqi, in an old story",
+     "from": -239,
+     "about": true,
+     "place": "China",
+     "says": "Boya plays the qin, a quiet zither, and thinks of a high mountain, and his friend Ziqi hears the mountain. Boya thinks of rivers, and Ziqi hears the water. To understand music is to understand a person, and in Chinese \"one who knows the sound\" still means a true friend.",
+     "does": "Two people sit on the ground. One has a zither, the other has closed eyes. After each piece the friend says in one sentence what he saw, and the player nods.",
+     "critics": "It is a story about friendship and not a method. When Ziqi dies, Boya destroys his instrument, because nobody else is worth playing for, and that leaves little room for the rest of us.",
+     "ref": [
+      8,
+      9
+     ],
+     "group": [
+      "qin -.4 .4",
+      "reach -.4 0 0 floor",
+      "ear .55 .15 -40 floor",
+      "tree 1.1 -.35"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "In a study of 2022, 622 people in Arkansas, in Michigan and in Dimen, a village in China, heard pieces without words and wrote down the story that they imagined. The two American groups imagined similar stories. Those from Dimen were different. So music can call up the same story, but only in people whose lives have something in common. One large study.",
+     "strength": "mixed",
+     "ref": 10
+    },
+    {
+     "text": "Large forms are hard to hear. In one test, trained musicians had to say if a piece of less than two minutes ended in its first key. They were right in 64 of 100 answers, and guessing gives 50. When short pieces were cut into four parts and put in another order, only 55 of 100 answers were right. Several other tests found about the same: listeners rated pieces in the wrong order almost as highly.",
+     "strength": "strong",
+     "ref": 11
+    },
+    {
+     "text": "A computer calculated how surprising each of 80,000 chords from 745 pop songs was. Listeners liked a chord most when it surprised them at a moment when they felt sure, or when it was the expected one at a moment when they felt unsure. This fits the idea of guessing. But the test used chords alone, without tune or words.",
+     "strength": "mixed",
+     "ref": 12
+    },
+    {
+     "text": "Does it help to read about a piece first? A small study of 2010 found that people enjoyed parts of Beethoven quartets less after they had read a description. A later one with 269 students and choral music found no difference at all.",
+     "strength": "mixed",
+     "ref": 13
+    }
+   ],
+   "try": [
+    {
+     "do": "Hear three chords and bet: does the fourth one go home, or somewhere else? Then say how much you liked it.",
+     "needs": "Instrument grand-piano. Chord 1: MIDI 48, 60, 64, 67. Chord 2: 53, 60, 65, 69. Chord 3: 43, 59, 62, 67. Each lasts 1.0 s. Then 1.5 s of silence with two buttons, \"home\" and \"somewhere else\". Chord 4 lasts 2.5 s: home is 48, 60, 64, 67, somewhere else is 45, 60, 64, 69. Four rounds, two with each ending, in random order. After each round a line from 0 to 10 for liking. At the end show the average for bets that came true and for bets that failed.",
+     "learn": "Your ear had made its guess before the last chord came. You can also see whether you prefer a promise that is kept or one that is broken."
+    },
+    {
+     "do": "Listen to the end of a march by Berlioz twice: first without a word, then with the story in your hand.",
+     "needs": "Score paris-1830 from its first bar to its end, twice. First time: no title and no text, then a field for one word. Second time, show these lines before the start: \"A man is led to the scaffold. He thinks once more of the woman he loves. The blade falls. The crowd cheers.\" Light up the clarinet figure while it plays alone. At the end show the word from the first time.",
+     "learn": "The lonely clarinet and the hard chord after it are the same both times. Ask yourself if the story opened the music for you, or if it closed other doors."
+    }
+   ],
+   "scene": "A string quartet (violin, violin, viola, cello) sits in the middle, and one listener stands beside it. View 1: a ribbon in the shape of the theme lies on the floor and goes from hand to hand. View 2: painted boards with a ball, a field and a scaffold rise behind the players, and a clarinet player steps forward. View 3: the players freeze before the last chord, and two paths of light lead from them, one to a small house and one into the dark. View 4: three rings around the listener light up one after the other. View 5: all leave but two, who sit on the ground with a zither between them, and behind them stands a mountain in outline. The page has no qin, so the zither needs a line of text that says so.",
+   "links": {
+    "instruments": [
+     "violin",
+     "viola",
+     "cello",
+     "clarinet",
+     "zither",
+     "grand-piano"
+    ],
+    "stage": [
+     "paris-1830",
+     "vienna-1781"
+    ],
+    "scores": [
+     "vienna-1781",
+     "emperor-quartet",
+     "paris-1830",
+     "witches-sabbath"
+    ]
+   },
+   "more": [
+    {
+     "title": "What to Listen for in Music",
+     "by": "Aaron Copland",
+     "year": 1939,
+     "what": "A composer explains how he listens, for people without any training. This excerpt is a good start.",
+     "ref": 6
+    },
+    {
+     "title": "The Beautiful in Music",
+     "by": "Eduard Hanslick",
+     "year": 1854,
+     "what": "Short, sharp and still good for a quarrel among friends.",
+     "ref": 0
+    }
+   ]
+  },
+  {
+   "id": "feeling",
+   "question": "Is the sadness in the music, or is it in us?",
+   "short": "Where feeling lives",
+   "why": "Everybody knows a tune that hurts in a good way. For more than two thousand years people have asked where that feeling comes from, and science can now answer a part of it.",
+   "views": [
+    {
+     "name": "The heart makes the sound",
+     "who": "The Record of Music, by scholars in the school of Confucius",
+     "from": -200,
+     "about": true,
+     "place": "China",
+     "says": "Something touches the heart, and the heart moves the voice: \"When the mind is moved to sorrow, the sound is sharp and fading away.\" So the feeling is in the sound, for all to hear. A country in good order has calm songs, and it matters which music people live with.",
+     "does": "An official with a scroll walks from village to village. People sing at work in a field and at a well. He listens and writes down: content, angry, afraid.",
+     "critics": "Ji Kang did not believe this. The wise rulers of old, he said, judged a country by all that they knew of it, and not by its music alone.",
+     "ref": [
+      14,
+      15,
+      16
+     ],
+     "group": [
+      "read -1.1 .1 45",
+      "tree -.45 -.45 0",
+      "sing .1 -.05 -25",
+      "reach .75 .15 -40 bow",
+      "pot .5 .6",
+      "sing 1.3 -.1 -45"
+     ]
+    },
+    {
+     "name": "Music has neither grief nor joy",
+     "who": "Ji Kang",
+     "from": 250,
+     "about": true,
+     "place": "China",
+     "says": "Sounds have their own harmony, but grief and joy belong to people. Music only sets free what is in the heart already: \"The grieved heart is stored inside. When it encounters harmonious sounds, only then is it released.\"",
+     "does": "A dinner among friends. One musician plays one tune on a zither. One guest weeps, one smiles, one looks at the moon. The musician plays on, calm and even.",
+     "critics": "If music has no part in the feeling, why do people agree so often on which tune sounds sad? Today's scholars find gaps in the essay at this point.",
+     "ref": [
+      16,
+      17
+     ],
+     "group": [
+      "think -1.1 .15 55 floor",
+      "qin 0 .4",
+      "reach 0 0 0 floor",
+      "lap .8 -.15 -40 floor",
+      "point 1.3 .25 -20 floor",
+      "cup -.75 .5",
+      "cup .85 .4"
+     ]
+    },
+    {
+     "name": "A feeling that one can taste",
+     "who": "Bharata, and later Abhinavagupta",
+     "from": 200,
+     "about": true,
+     "place": "India",
+     "says": "An artist mixes gestures, words and sounds, and the audience tastes the result as one enjoys \"food cooked with many kinds of spice\". This taste is called rasa: love, courage, wonder, sorrow. It is not your own bad day but the feeling freed from you and me, and so even sorrow is a joy.",
+     "does": "A sitar player starts slowly over a steady low sound and stays with one mood. The listeners sit close on the floor. One closes the eyes, one lifts a hand at a beautiful turn.",
+     "critics": "The idea was made for the theater, and people argued for centuries whether peace belongs on the list. The taste also needs an audience that knows how to taste.",
+     "ref": [
+      18,
+      19,
+      20
+     ],
+     "group": [
+      "mat 0 .05",
+      "sitar -.75 0 20 floor",
+      "drone .05 -.25 0 floor",
+      "ear .6 .2 -40 floor",
+      "hand 1.05 0 -50 floor"
+     ]
+    },
+    {
+     "name": "Each string moves something in the body",
+     "who": "The Brethren of Purity, and in the same age al-Farabi",
+     "from": 960,
+     "about": true,
+     "place": "Basra, in today's Iraq",
+     "says": "Music and the world follow the same numbers. Each of the four strings of the oud acts on one of the four fluids of the body, so a player who knows can cool the anger of a sick person. Al-Farabi also wrote that different kinds of music act on the soul in different ways.",
+     "does": "A hospital at a quiet hour. A player sits beside a bed with an oud, looks at the patient, and chooses the string on which to begin.",
+     "critics": "Medicine has given up the four fluids. A writer of our time adds that every good player uses all four strings anyway.",
+     "ref": [
+      21,
+      22,
+      23
+     ],
+     "group": [
+      "oud -.95 .05 40",
+      "lamp -.5 -.35",
+      "bed .6 -.05",
+      "stand .6 -.05 -90 lie y.52 teen"
+     ]
+    },
+    {
+     "name": "Music moves like a person",
+     "who": "Stephen Davies and other philosophers",
+     "from": 1980,
+     "place": "Auckland, New Zealand",
+     "says": "A sad person walks slowly, speaks softly and lets the shoulders hang. Slow, soft, falling music has the same shape, and we hear it. We call music sad as we call a weeping willow sad: neither needs to feel anything.",
+     "does": "A teacher plays a slow line on the cello, and the class walks to it. All heads sink. Then the line jumps, and everybody jumps too. Nobody had to explain it.",
+     "critics": "Likeness is cheap: many things look a little like many other things. Jerrold Levinson asks why we hear sadness in the funeral march, and not in a cup of coffee.",
+     "ref": [
+      57,
+      81
+     ],
+     "group": [
+      "cello -1.15 -.05 30",
+      "walk -.4 .15 65 bow",
+      "step .2 -.15 65 bow",
+      "walk .6 .2 65 bow",
+      "arms 1.15 -.15 40"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Some feelings cross borders. In Cameroon, 21 Mafa people who had never heard Western music pointed to a happy, a sad or a scared face while Western pieces played. They chose the expected face more often than by chance, and 2 of the 21 did not. Western listeners did much better. So a part seems to be shared, and a part learned.",
+     "strength": "mixed",
+     "ref": 24
+    },
+    {
+     "text": "\"Major is happy, minor is sad\" is not a law of nature. In northwest Pakistan, 68 Kho and Kalash listeners gave major and minor versions about the same marks for a good or a bad feeling, while 101 listeners in Britain heard major as the happier one.",
+     "strength": "mixed",
+     "ref": 25
+    },
+    {
+     "text": "In Papua New Guinea, 170 people chose the happier of two short pieces. Groups that knew Western harmony from church chose major more often when they heard chords. For the people with the least contact with such music there was no clear result in either direction.",
+     "strength": "mixed",
+     "ref": 26
+    },
+    {
+     "text": "When 122 Indian adults rated twelve ragas online, the slow openings were mostly calm or sad, and the faster parts with drums were happy or tense. A very small step above the home note was the best sign of tension. One player and one instrument, so take it as a first look.",
+     "strength": "mixed",
+     "ref": 27
+    },
+    {
+     "text": "Sad music does not simply make people sad. In an online survey with 772 people, the feeling that they named most often was nostalgia, before calm, tenderness and sadness. They looked back from memory, so the numbers are rough.",
+     "strength": "weak",
+     "ref": 28
+    },
+    {
+     "text": "Dopamine, a messenger of the brain, really has a part in it. 27 people listened three times: once after a drug that raises dopamine, once after a drug that blocks it, once after an empty pill. With more dopamine they enjoyed the music more and wanted it more. With less, both fell. This is a true test of cause, but with a small group.",
+     "strength": "mixed",
+     "ref": 88
+    },
+    {
+     "text": "Some healthy people feel almost nothing with music, although they enjoy winning money as others do. So one can lack the love of music and lack nothing else. If you know such a person, he or she is not cold.",
+     "strength": "mixed",
+     "ref": 89
+    }
+   ],
+   "try": [
+    {
+     "do": "Hear one little tune in four versions and give each a face: glad, sad, calm, scared, or no feeling at all.",
+     "needs": "Instrument clarinet. Tune in major: MIDI 60, 62, 64, 67, 64, 62, 60. In minor: 60, 62, 63, 67, 63, 62, 60. The last note is twice as long as the others. Slow: 0.9 s for each note. Fast: 0.25 s. Four buttons in random order without names: major slow, major fast, minor slow, minor fast. After all four choices show what each one was.",
+     "learn": "Two things changed: one note, and the speed. See which of them moved your faces more. Many listeners in northwest Pakistan would not agree with you about the note."
+    },
+    {
+     "do": "Move one note by the smallest step of the piano and feel the mood turn.",
+     "needs": "Instrument sitar. Under all of it MIDI 48 and 55 together, struck again each 2.0 s. Phrase A: 60 for 1.0 s, 62 for 1.0 s, 64 for 0.5 s, 62 for 0.5 s, 60 for 2.0 s. Phrase B: the same times with 60, 61, 64, 61, 60. The visitor switches between A and B as often as wanted. Then a line from calm to tense for each.",
+     "learn": "Only the second step is lower, by one semitone. In the test with Indian listeners, this small step was the best sign of tension."
+    }
+   ],
+   "scene": "One musician and three listeners around a low table. View 1: threads run from the heart of a singer into the sound and on to a man with a scroll. View 2: the threads begin in the listeners, each in another shape, and the musician with a zither has none. View 3: a sitar player, and above a large bowl in the middle hangs one shape that all share. View 4: a bed, an oud player, and four strings that light four bands on the body of the patient. View 5: a cello plays a slow line that falls, and beside it a figure walks with a low head. Then the line jumps, and the figure jumps too.",
+   "links": {
+    "instruments": [
+     "oud",
+     "sitar",
+     "zither",
+     "clarinet",
+     "tenor",
+     "cello"
+    ],
+    "stage": [
+     "munich-1910"
+    ],
+    "scores": [
+     "hurdy-gurdy-man",
+     "come-again"
+    ]
+   },
+   "more": [
+    {
+     "title": "The Li Ki, Record of Music",
+     "by": "translated by James Legge",
+     "year": 1885,
+     "what": "The old Chinese text itself, free to read. Look for book XVII.",
+     "ref": 14
+    },
+    {
+     "title": "Global Philosophy of Music: Ji Kang versus Hanslick",
+     "by": "Gavin Lee",
+     "year": 2023,
+     "what": "Two thinkers, 1600 years apart, who seem to say the same and do not.",
+     "ref": 16
+    }
+   ]
+  },
+  {
+   "id": "better",
+   "question": "Is some music better than other music?",
+   "short": "Better and worse",
+   "why": "Schools, prizes and friends tell us what is great. It is good to know how such a list comes about, and that one may ask.",
+   "views": [
+    {
+     "name": "Time is the judge",
+     "who": "David Hume",
+     "from": 1757,
+     "place": "Scotland",
+     "says": "Tastes differ, but a judge who has practiced, who compares and who leaves prejudice at the door notices more. What such people still love after many centuries has earned its name. Homer, Hume writes, pleased Athens and Rome and is still admired in Paris and London.",
+     "does": "A jury sits at a long table with scores from five centuries. They hear each piece twice, compare, argue and put a few on a shelf.",
+     "critics": "Who chooses the judges? Works that nobody printed or played never came before them.",
+     "ref": [
+      29,
+      30
+     ],
+     "group": [
+      "desk -.55 .55",
+      "think -.95 0 10 sit",
+      "read -.25 -.1 0 sit",
+      "books -.85 .55 0 y.75",
+      "paper -.5 .55 0 y.75",
+      "stand .3 0 40",
+      "shelf 1.05 -.25"
+     ]
+    },
+    {
+     "name": "Good music asks something of you",
+     "who": "Theodor W. Adorno",
+     "from": 1938,
+     "place": "New York",
+     "says": "The culture industry builds its songs on one pattern, so that they need no effort from us, and such a song \"listens for the listener\". People who hear only this lose the power to follow a whole piece, and perhaps to judge for themselves. Serious music resists, and that keeps us awake.",
+     "does": "A row of radios plays the same chorus, and people nod in step. In a corner four players rehearse a new piece, and two listeners lean forward.",
+     "critics": "He dismissed jazz as well. The scholar Fumi Okiji answers that jazz has the very qualities that he praised in new music, and that he took for granted a freedom which Black people did not have.",
+     "ref": [
+      1,
+      31
+     ],
+     "group": [
+      "table -1.2 .1",
+      "radio -1.2 .1 25 y.75",
+      "stand -.6 .2 -45",
+      "stand -.3 -.3 -45",
+      "wall .1 -.1 30",
+      "violin .6 .1 20",
+      "cello 1.2 -.05 -25"
+     ]
+    },
+    {
+     "name": "Taste shows where you come from",
+     "who": "Pierre Bourdieu",
+     "from": 1979,
+     "place": "France",
+     "says": "We think that we choose freely, but in his surveys the love of Bach's keyboard music, of Gershwin or of a waltz went with school and social class. We learn taste as children. To call one taste \"good\" is also a way to keep other people outside.",
+     "does": "An apartment house, open like a doll's house. On each floor another record plays. The bell rings, and a man quickly changes his record before he opens.",
+     "critics": "His numbers come from France in the 1960s, and a sociologist who asked his American students found that they liked the waltz, against the theory. And if a taste comes from a class, that does not tell us what the music itself is worth.",
+     "ref": [
+      32,
+      33
+     ],
+     "group": [
+      "shelf -1.1 -.35",
+      "=turntable -.35 .25 10",
+      "reach .1 -.3 -20",
+      "door .8 -.35",
+      "hand 1.35 .1 -60"
+     ]
+    },
+    {
+     "name": "Ask who was let in",
+     "who": "Marcia J. Citron",
+     "from": 1993,
+     "place": "United States",
+     "says": "The list of masterworks is not a pure result of quality. Publishers, orchestras, critics, record companies and schools made it, and their habits kept women out. So it also shows who found an open door, and not only who wrote well.",
+     "does": "A concert hall with a long row of busts of men. A woman carries scores up from the cellar. The players try one, and the busts are turned to the wall while they listen.",
+     "critics": "Friends of the old list answer with Hume: a work that still moves people after centuries has proved itself, whoever wrote it.",
+     "ref": [
+      30,
+      29
+     ],
+     "group": [
+      "bust -1.25 -.2",
+      "bust -.85 -.3",
+      "bust -.45 -.4",
+      "give 0 0 25",
+      "books .15 .32 25 y1.13",
+      "violin .65 .1 15",
+      "cello 1.2 -.1 -25"
+     ]
+    },
+    {
+     "name": "Each music has its own measure",
+     "who": "John Blacking, after his years with the Venda",
+     "from": 1973,
+     "place": "South Africa",
+     "says": "Making music is something that all people do, and a style makes sense in the life of those who make it. In his words: \"no musical style has 'its own terms': its terms are the terms of its society and culture\". So ask first what a music is for.",
+     "does": "Two circles. In one, a village drums, sings and dances, and children learn by joining in. In the other, a quartet plays for people in chairs. A visitor walks from one to the other and asks: what went well tonight?",
+     "critics": "If every society is its own judge, it becomes hard to say anything about a song from next door. It also becomes hard to find fault with the music of your own people.",
+     "ref": [
+      34
+     ],
+     "group": [
+      "djembe -1.25 .1 40",
+      "dance -.75 -.25 20",
+      "clap -.45 .3 -40 child",
+      "stand .1 .45 180",
+      "violin .45 -.2 20",
+      "cello 1.2 0 -25"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Whether one piece is better than another is a question of value, and no experiment decides it. But experiments show how fame grows. On a web page, 14,341 people could download 48 unknown songs. Some saw how often others had taken each song, in eight separate worlds. In these worlds the hits became bigger, and they were not the same songs in each world. The best songs rarely did badly, the worst rarely did well, and for all others anything was possible.",
+     "strength": "strong",
+     "ref": 35
+    },
+    {
+     "text": "A count of 110 orchestras in 30 countries for the season 2025/2026: of 20,091 works on the programs, 8.5 percent were by women, with 4.5 percent of the playing time. The count shows what is played. It does not show why.",
+     "strength": "strong",
+     "ref": 36
+    }
+   ],
+   "try": [
+    {
+     "do": "Choose your favorite of four little tunes. Then let dice make a hit list, and choose again.",
+     "needs": "Instrument kalimba. Four tunes in ABC notation with M:4/4, L:1/8, Q:1/4=120, K:C. Tune 1: C2E2 G2E2 | F2D2 C4 |. Tune 2: G2G2 A2G2 | E2D2 C4 |. Tune 3: c2BA G2E2 | A2G2 c4 |. Tune 4: E2G2 c2A2 | G2E2 D2C2 |. Each lasts 4 s. Round one: four equal buttons, one heart to give. Then the page says that it now throws dice, and gives the tunes the numbers 412, 57, 18 and 3 in random order, sorted as a chart. Round two: listen again and give a heart again. Show both hearts.",
+     "learn": "You know that the numbers mean nothing. See if you still began at the top of the chart, or if the tune with the number 3 looked poor."
+    }
+   ],
+   "scene": "A round square with one shelf in the middle, full of small instruments and busts. View 1: a jury at a table hands pieces up to the shelf. View 2: a row of equal radios on one side, a string quartet on the other. View 3: the square becomes a house with three floors, with a harpsichord, a grand piano and an accordion. View 4: a door in the shelf opens, and a woman comes out with an armful of scores. View 5: the shelf sinks into the floor, and people with djembe, frame drum, steelpan, violin and gong stand in their own circles.",
+   "links": {
+    "instruments": [
+     "djembe",
+     "kalimba",
+     "steelpan",
+     "gong",
+     "violin",
+     "harpsichord",
+     "accordion"
+    ],
+    "stage": [
+     "new-york-1938",
+     "bronx-1973",
+     "amsterdam-2026"
+    ],
+    "scores": [
+     "beethoven-5",
+     "twelve-bar-blues"
+    ]
+   },
+   "more": [
+    {
+     "title": "How Musical Is Man?",
+     "by": "John Blacking",
+     "year": 1973,
+     "what": "A short book that grew out of two years of work with the Venda.",
+     "ref": 34
+    },
+    {
+     "title": "Of the Standard of Taste",
+     "by": "David Hume",
+     "year": 1757,
+     "what": "The classic essay, free to read. It is older than Beethoven and still fresh.",
+     "ref": 29
+    }
+   ]
+  },
+  {
+   "id": "applause",
+   "question": "May we clap whenever we like?",
+   "short": "Clapping and silence",
+   "why": "Many people stay away from concerts because they fear to clap at the wrong moment. The rule is younger than most of the music, and in many places a silent audience would worry the players.",
+   "views": [
+    {
+     "name": "Silence until the end",
+     "who": "Hermann Abendroth, Karl Klingler, Leopold Stokowski",
+     "from": 1905,
+     "place": "Germany, later the United States",
+     "says": "A symphony is one large arch, and noise between the parts breaks it. In a silent hall everybody can hear the softest note, and the quiet after a slow movement belongs to the music. We are guests in the work, as in a church.",
+     "does": "The lights go down. Rows of listeners sit still while the orchestra turns its pages between two movements. Nobody even coughs. After the last chord there is one breath of silence, and then the storm.",
+     "critics": "The pianist Arthur Rubinstein said: \"It's barbaric to tell people it is uncivilized to applaud something you like.\" The rule can also make newcomers feel stupid.",
+     "ref": [
+      37,
+      85,
+      83
+     ],
+     "group": [
+      "cello -1.25 -.05 40",
+      "lead -.5 .25 -60",
+      "lap .1 .25 -50 sit",
+      "lap .4 -.3 -50 sit",
+      "lap .8 .25 -55 sit",
+      "lap 1.15 -.15 -55 sit"
+     ]
+    },
+    {
+     "name": "Clap when it moves you",
+     "who": "Wolfgang Amadeus Mozart, and in our time Emanuel Ax",
+     "from": 1778,
+     "place": "Paris",
+     "says": "Applause is a part of the conversation. Mozart wrote a passage that was sure to please Paris, the audience was carried away, and he told his father so with pride. A first movement that ends like fireworks asks for an answer, and people feel for themselves when to be quiet.",
+     "does": "The first movement ends with a bang, and half of the hall jumps up. The conductor turns, smiles and bows. Then he lifts a hand, and the slow movement begins in complete quiet.",
+     "critics": "Some composers asked for the opposite. Schumann and Mendelssohn seem to have disliked such breaks, and at Parsifal in 1882 Wagner asked people not to call the singers out after the second act.",
+     "ref": [
+      37,
+      83,
+      84,
+      86
+     ],
+     "group": [
+      "stand -1 -.1 45 bow",
+      "music -1.15 .5 30",
+      "arms .05 .25 -45",
+      "clap .4 -.2 -45",
+      "arms .85 .25 -50",
+      "clap 1.25 -.15 -55"
+     ]
+    },
+    {
+     "name": "The good listener answers",
+     "who": "The sammi'ah of Aleppo and Cairo, and the audience of pansori",
+     "from": 1850,
+     "about": true,
+     "place": "Syria, Egypt, Korea",
+     "says": "The singer needs the listeners to reach the high state that is called tarab in Arabic. Those who listen well cry \"Ah!\" or \"Allah!\" exactly when a turn succeeds, and this carries the singer further. At a Korean pansori the audience does not sit quietly, but calls out its praise.",
+     "does": "A singer, an oud, a frame drum, and the best listeners in the front row. A phrase falls home, hands fly up, voices call. The singer smiles and sings the line again, in a new way.",
+     "critics": "One has to know the music to call at the right moment, so this too has its experts and its mistakes. But singers want it: \"If it weren't for your beautiful souls, I wouldn't be able to perform,\" said Adeeb ad-Dayekh of Aleppo.",
+     "ref": [
+      38,
+      39,
+      40
+     ],
+     "group": [
+      "oud -1.3 -.05 35",
+      "frame-drum -.65 -.35 20 sit",
+      "sing -.1 .05 15",
+      "hand .65 .2 -50 sit",
+      "arms 1.15 0 -60 sit"
+     ]
+    },
+    {
+     "name": "Nobody only listens",
+     "who": "Christopher Small, and communities in West Africa",
+     "from": 1987,
+     "place": "Togo and Benin",
+     "says": "Music is not a thing but something that people do. Small defined it so: \"To music is to take part, in any capacity, in a musical performance.\" At an Afa event of the Ewe in West Africa, several hundred people move, clap and sing, and they are by far the most of the music makers.",
+     "does": "There is no stage. Drummers and a bell stand in the middle, and around them a ring of people claps, sings and steps. A child finds its place between two aunts.",
+     "critics": "Some music is so quiet or so dense that a clapping ring would cover it. And strong loudspeakers can turn a shared circle into a one-way concert, as a study of singing in Ghana warned in 2025.",
+     "ref": [
+      7,
+      41,
+      42
+     ],
+     "group": [
+      "clap -1.2 .3 60",
+      "dance -.8 -.25 35",
+      "djembe -.2 -.1 10",
+      "cowbell .25 .1 -10",
+      "clap .75 -.25 -35",
+      "clap .95 .35 -70 child",
+      "clap 1.3 .1 -65"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "The rule of silence is a custom with a date. Before 1900 people often clapped between movements, and at times during them. The silence that we know came later.",
+     "strength": "strong",
+     "ref": 82
+    },
+    {
+     "text": "Clapping is catching. Researchers watched 107 students in six small groups after short talks. The more people clapped already, the sooner the others joined, and they stopped in the same way. So by the model of the researchers the length of the applause can differ widely even if the talks are equally good. One university, and talks, not concerts.",
+     "strength": "mixed",
+     "ref": 43
+    },
+    {
+     "text": "A silent audience is not a passive one. At three string quintet concerts in Germany with 132 listeners in the study, heart rates and small movements went up and down together more than by chance, although people sat still in the dark. The hearts agreed more when people felt moved.",
+     "strength": "mixed",
+     "ref": 44
+    },
+    {
+     "text": "Does clapping between movements spoil or lift a concert? For this page we found no experiment that compares the two. It stays a matter of taste and of good manners toward your neighbors.",
+     "strength": "none",
+     "ref": 84
+    }
+   ],
+   "try": [
+    {
+     "do": "Sit among forty listeners after a last chord. Clap first, or wait, and watch what the others do.",
+     "needs": "Score emperor-quartet, the last two bars of the excerpt, or one chord on violin, viola and cello (MIDI 50, 57, 62, 66) for 2.0 s. Then forty figures, all silent. Button \"clap\". In each step of 0.1 s every silent figure starts with the chance 0.1 x 2 x (share of those who clap now), and after 4 s each clapping figure stops with the chance 0.1 x (0.1 + 1.5 x share of those who have stopped). If the visitor does nothing for 6 s, one figure by chance begins. One clap is 0.02 s of noise through a band-pass filter at 1200 Hz, about 3.5 per second for each figure, never in step. A curve shows how many clap. The numbers are ours, the idea comes from the study.",
+     "learn": "One pair of hands can wake a hall. The curve is steep like that of an infection, and nobody asked if the piece was good."
+    },
+    {
+     "do": "Be the good listener: call \"Ah!\" when the melody comes home, and hear what the player gives back.",
+     "needs": "Instrument oud. Phrase 1, MIDI and seconds: 69 0.4, 70 0.4, 69 0.4, 67 0.4, 66 0.6, 67 0.4, 66 0.4, 63 0.4, 62 2.0, then 1.5 s of silence. Phrase 2: 74 0.6, 72 0.3, 70 0.3, 69 0.6, 67 0.3, 66 0.3, 63 0.4, 62 2.4, then 1.5 s of silence. A tap or the space bar is a call. If it comes while note 62 sounds or in the silence after it, two figures lift their hands and the player adds 62, 63, 66, 67, 69, 70, 69, 67, 66, 63 with 0.15 s each and 62 for 2.0 s. A call at any other time: one head turns and looks.",
+     "learn": "You had to feel where the melody was going, or you would have come too early. In this kind of listening the audience has work to do."
+    }
+   ],
+   "scene": "The same hall in four states. View 1: straight rows of seated figures in the dark, an orchestra in light, all heads to the front. View 2: the same rows, but half of the figures stand with raised hands between two movements. View 3: the rows bend into a half circle, close around a singer, an oud and a frame drum, with some arms up. View 4: the chairs disappear and all figures form a ring around djembe, congas and cowbell. The number of figures stays the same, so one sees that only the order changes.",
+   "links": {
+    "instruments": [
+     "oud",
+     "frame-drum",
+     "djembe",
+     "violin",
+     "french-horn"
+    ],
+    "stage": [
+     "bayreuth-1876",
+     "vienna-1824",
+     "new-york-1938",
+     "fargo-1940",
+     "amsterdam-2026"
+    ],
+    "scores": [
+     "vienna-1781",
+     "vienna-1824"
+    ]
+   },
+   "more": [
+    {
+     "title": "Applause: A Rest Is Noise Special Report",
+     "by": "Alex Ross",
+     "year": 2010,
+     "what": "The history of the rule, with many voices for and against.",
+     "ref": 37
+    },
+    {
+     "title": "Musicking: A Ritual in Social Space",
+     "by": "Christopher Small",
+     "year": 1995,
+     "what": "A lecture that looks at a concert as if one had never seen one.",
+     "ref": 7
+    }
+   ]
+  },
+  {
+   "id": "silence",
+   "question": "Is silence a part of the music?",
+   "short": "Silence",
+   "why": "We live with sound at every hour. Musicians in China, Japan and America have asked what we hear when the notes stop.",
+   "views": [
+    {
+     "name": "There is no silence",
+     "who": "John Cage",
+     "from": 1952,
+     "place": "Woodstock, New York",
+     "says": "Open your ears, and the world is already playing: even in a room without any echo, Cage heard two sounds of his own body. So he wrote a piece without notes. When people took offense, he said: \"They missed the point. There's no such thing as silence.\"",
+     "does": "A pianist sits down and closes the lid. He opens it for a moment and closes it again for the next part. The hall hears the wind, the rain, a chair, a whisper.",
+     "critics": "Many of the first listeners took it for a joke or an insult. The critic Kyle Gann defends it as a thought experiment and says that few pieces have been so badly understood.",
+     "ref": [
+      45
+     ],
+     "group": [
+      "upright-piano -1.4 0 90 rest",
+      "lap .35 .2 -50 sit",
+      "ear .65 -.2 -50 sit",
+      "lap 1.2 .15 -55 sit"
+     ]
+    },
+    {
+     "name": "The space between is full",
+     "who": "Tōru Takemitsu",
+     "from": 1966,
+     "place": "Japan",
+     "says": "In Japan the word ma names the space between two things. In music it is not a hole but a stretch full of tension that balances the note beside it. \"Just one sound can be complete in itself\", because it is so rich, and the silence lets us hear that.",
+     "does": "Two players, one with a lute and one with a bamboo flute, sit far apart. One strikes a single note. Nobody moves until it is gone, and nobody knows when the next one will come.",
+     "critics": "Is this only Japanese? The violinist Isaac Stern also said that the silences between the notes give the form.",
+     "ref": [
+      46,
+      47
+     ],
+     "group": [
+      "pluck -1.05 0 25 floor",
+      "blow 1.05 0 -30 floor"
+     ]
+    },
+    {
+     "name": "The greatest sound is hardly heard",
+     "who": "Laozi, and the poet Tao Yuanming",
+     "from": -300,
+     "about": true,
+     "place": "China",
+     "says": "An old Chinese book says of the highest things: \"Loud is its sound, but never word it said\". Players of the qin love soft notes that fade under the finger while the ear goes on alone. The poet Tao Yuanming kept a qin without strings and said that he did not need the sound to value it.",
+     "does": "A small room with an open window. A person sits before a zither, slides a finger along a string that no longer sounds, and one friend listens.",
+     "critics": "This is an ideal for a quiet room and a few friends, and in a concert hall the qin mostly needs a microphone. And an instrument without strings teaches nobody to play.",
+     "ref": [
+      48,
+      49,
+      50,
+      51
+     ],
+     "group": [
+      "qin -.45 .4",
+      "reach -.45 0 0 floor",
+      "candle .3 .4",
+      "ear .75 .1 -40 floor"
+     ]
+    },
+    {
+     "name": "Listen to everything",
+     "who": "Pauline Oliveros",
+     "from": 1999,
+     "place": "United States",
+     "says": "Hearing happens by itself, and listening is something that one does on purpose. One can practice it like an instrument, and one need not be a musician. Deep Listening takes in all sounds: those of daily life, of nature, of music, and one's own thoughts.",
+     "does": "A group lies on the floor of a large room. For some minutes nobody makes a sound. Then one person hums a note, and others join or leave as they like.",
+     "critics": "If every sound is worth the same attention, what is a composer for? People who love form want a shape that somebody has made.",
+     "ref": [
+      52,
+      0
+     ],
+     "group": [
+      "sing -1.1 -.1 30 floor",
+      "stand .05 .4 -90 lie teen",
+      "ear 1.15 0 -35 floor",
+      "lap 0 -.45 0 floor"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "We really hear silence, and do not only notice that sound is missing. In seven experiments of 2023, known tricks of the ear that make sounds seem longer or shorter worked in the same way with silences. One team, and well tested against other explanations.",
+     "strength": "mixed",
+     "ref": 87
+    },
+    {
+     "text": "A pause works on the body. When 24 adults heard six kinds of music in a laboratory, a pause of two minutes that came by surprise calmed heart, blood pressure and breath more than any of the music, and more than five minutes of rest before it. A small study.",
+     "strength": "weak",
+     "ref": 53
+    },
+    {
+     "text": "Whether 4'33\" is music, is a question of what you want to call music. No measurement can answer that.",
+     "strength": "none",
+     "ref": 45
+    }
+   ],
+   "try": [
+    {
+     "do": "Give yourself 33 seconds in which this page plays nothing. Afterward, count what you heard.",
+     "needs": "The figure at the grand piano closes the lid. All sound is off for 33 s, and a thin line on the floor grows as a clock. No microphone. Then the lid opens, and a list appears to tick: a machine, a voice, a street, an animal, wind or water, my own breath, something else, nothing. Show how many are ticked.",
+     "learn": "Few places on earth are silent for half a minute. The piece was different for each visitor, and nobody can hear yours again."
+    },
+    {
+     "do": "Play the same three notes and pull them apart until the silence begins to carry weight.",
+     "needs": "Instrument zither, MIDI 62, 69, 67, each note left to ring. A slider sets the time from one start to the next: 0.3 s, 1.0 s, 2.5 s, 5.0 s. Three figures sit around the player and breathe in slowly while they wait. Tick a box at the setting where it is most exciting.",
+     "learn": "At 0.3 seconds it is a tune. At 5 seconds each note is an event, and you catch yourself waiting. Somewhere between, the space becomes a part of the music."
+    }
+   ],
+   "scene": "A large empty floor with one instrument. View 1: a figure at a grand piano with a closed lid, and around it faint rings that come from the walls, the door and the listeners. View 2: two players far apart, with a thread stretched tight between them that shines when nobody plays. View 3: one figure at a zither without strings near a window, and one friend. View 4: figures lie on the floor like the rays of a star, and rings go out from all of them. The rings of light belong to the sounds that nobody planned.",
+   "links": {
+    "instruments": [
+     "grand-piano",
+     "zither",
+     "flute",
+     "gong"
+    ],
+    "stage": [
+     "vienna-1781"
+    ],
+    "scores": [
+     "vienna-1781",
+     "faun"
+    ]
+   },
+   "more": [
+    {
+     "title": "The perception of silence, the demonstrations",
+     "by": "Rui Zhe Goh, Ian Phillips, Chaz Firestone",
+     "year": 2023,
+     "what": "Hear the tricks with silence yourself, on the page of the researchers.",
+     "ref": 54
+    },
+    {
+     "title": "About Deep Listening",
+     "by": "The Center for Deep Listening",
+     "year": null,
+     "what": "What the practice is, in the words of its founder and her pupils.",
+     "ref": 52
+    }
+   ]
+  },
+  {
+   "id": "old-sound",
+   "question": "Should old music sound as it did when it was new?",
+   "short": "Old or new sound",
+   "why": "The page shows a harpsichord and a grand piano, a natural trumpet and one with valves. Which one should play Bach is one of the liveliest quarrels in music.",
+   "views": [
+    {
+     "name": "Ask the people of that time",
+     "who": "Arnold Dolmetsch",
+     "from": 1915,
+     "place": "England",
+     "says": "A page of old music does not tell us all: the speed, the rhythm and the ornaments stand in the lesson books of the time. The old instruments had voices that nothing has replaced. \"We can no longer allow anyone to stand between us and the composer.\"",
+     "does": "A workshop with a harpsichord, a viola da gamba, a cornett and recorders. A player reads in a very old book, tries an ornament, shakes her head and tries again.",
+     "critics": "Even with the right instrument we have the ears of today. The philosopher James Young says that we cannot fully get back what people then heard.",
+     "ref": [
+      55,
+      56,
+      57
+     ],
+     "group": [
+      "harpsichord -1.4 -.35 90",
+      "recorder .3 .6 -10",
+      "viola-da-gamba 1.1 .5 -25"
+     ]
+    },
+    {
+     "name": "It is our own time that we hear",
+     "who": "Richard Taruskin",
+     "from": 1988,
+     "place": "United States",
+     "says": "What we call the old sound mostly follows the values of the 20th century. Players \"pick and choose from history's wares\" and take what they like. That need not make the music worse, but it tells us more about ourselves than about the past.",
+     "does": "Two stages show the same piece. On one the players wear wigs, on the other black T-shirts. A listener with closed eyes finds that they play in the same lively way.",
+     "critics": "The philosopher Stephen Davies answers that we nearly always know something about the old way. A performance can be true in some points and not in others, and partly true is better than not at all.",
+     "ref": [
+      56,
+      58,
+      57
+     ],
+     "group": [
+      "violin -1.4 -.1 30 light",
+      "cello -.65 -.1 -5 light",
+      "wall -.05 -.3 30",
+      "violin .4 -.1 25 dark",
+      "cello 1.15 0 -15 dark",
+      "ear 0 .6 180 sit"
+     ]
+    },
+    {
+     "name": "The notes are the work",
+     "who": "Thinkers called sonicists, and every pianist who plays Bach",
+     "from": 1988,
+     "place": "Concert halls everywhere",
+     "says": "A piece is a pattern of tones and rhythms. If these are right, it is the piece, on a harpsichord, on a grand piano or on a synthesizer. Each instrument shows another side of it.",
+     "does": "One sheet of music lies in the middle. A harpsichord, a grand piano, a marimba and a synthesizer play from it in turn.",
+     "critics": "Many composers wrote for the breath of a real flute or the bite of a real string. Then the instrument is a part of the work, and not only its dress.",
+     "ref": [
+      57
+     ],
+     "group": [
+      "harpsichord -1.4 -.4 90",
+      "sheet .1 .7",
+      "midi-keyboard 1.05 .3 -30"
+     ]
+    },
+    {
+     "name": "Give a lost voice back",
+     "who": "Hirini Melbourne, Richard Nunns, Brian Flintoff, and players such as Ariana Tikao",
+     "from": 1990,
+     "place": "Aotearoa New Zealand",
+     "says": "Many traditions of the Māori instruments, the taonga pūoro, were lost after colonization. To make them and play them again returns something to living people. So the players of today also write new music for them, even a concerto with orchestra.",
+     "does": "A carver, a player and an elder sit together with flutes of bone and wood. They try what the shape allows. Later one of them stands in front of an orchestra.",
+     "critics": "When the chain of teachers is broken, nobody can be sure how it all once sounded. A part of this is new art and not a copy.",
+     "ref": [
+      59,
+      92
+     ],
+     "group": [
+      "low -.85 .6",
+      "reach -.85 0 0 floor",
+      "blow .05 0 5 floor",
+      "lap .85 .1 -40 floor"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "There was never one old pitch. Tuning forks of the 18th century give an A of 409 Hz and of 422.5 Hz, and between cities the pitch could differ by several semitones. The 415 Hz of many early music groups is an agreement of today, close to one semitone below 440.",
+     "strength": "strong",
+     "ref": 60
+    }
+   ],
+   "try": [
+    {
+     "do": "Hear one bar of Bach on three hidden keyboards, choose the one that you like, and only then see its name.",
+     "needs": "Bar 1 of score cello-suite, MIDI 43, 50, 59, 57, 59, 50, 59, 50, played twice, 0.21 s for each note, the last note 1.0 s. Instruments harpsichord, fortepiano and grand-piano in random order behind three curtains, at the same loudness. First question: which do you like best? Second: which one is the oldest kind? Then the curtains open. A switch then plays the bar with A at 440 Hz or at 415 Hz: all notes 101 cents lower.",
+     "learn": "Liking and knowing are two things. And the lower pitch changes the color a little, although hardly anybody can say what is different."
+    }
+   ],
+   "scene": "One sheet of music lies on a stand in the middle, with four places around it. View 1: a harpsichord, a viola da gamba and a cornett, players close together, an old book on the floor. View 2: the same players, and a mirror behind them shows people in clothes of today. View 3: a grand piano, a marimba and a minimoog in turn on the same spot. View 4: a player with a small flute in front of a carver's bench. The page has no taonga pūoro yet, so an ocarina or panpipes must not stand for them: show only the hands and the bench, or build a model first.",
+   "links": {
+    "instruments": [
+     "harpsichord",
+     "fortepiano",
+     "grand-piano",
+     "viola-da-gamba",
+     "cornett",
+     "natural-trumpet",
+     "baroque-oboe",
+     "violin"
+    ],
+    "stage": [
+     "leipzig-1730",
+     "london-1749",
+     "amsterdam-2026"
+    ],
+    "scores": [
+     "leipzig-1730",
+     "brandenburg-4",
+     "cello-suite",
+     "london-1749"
+    ]
+   },
+   "more": [
+    {
+     "title": "The Interpretation of the Music of the XVIIth and XVIIIth Centuries",
+     "by": "Arnold Dolmetsch",
+     "year": 1915,
+     "what": "The book that opened the lesson books of the past, free to read.",
+     "ref": 55
+    },
+    {
+     "title": "Taonga pūoro",
+     "by": "Wikipedia",
+     "year": null,
+     "what": "The names, the makers and the players of today, and where to go on.",
+     "ref": 59
+    }
+   ]
+  },
+  {
+   "id": "recording",
+   "question": "Is a recording as good as a concert?",
+   "short": "Concert or recording",
+   "why": "Most music today comes out of a loudspeaker. Some call that a loss, some a gift, and one great pianist gave up concerts for it.",
+   "views": [
+    {
+     "name": "Here and now",
+     "who": "Walter Benjamin",
+     "from": 1935,
+     "place": "Paris",
+     "says": "A copy can go where the original cannot, and the choir from the hall sings in your living room. But one thing is missing: \"its presence in time and space\". The light around the one real thing he called its aura, and in the age of copies it fades.",
+     "does": "A singer stands before two hundred people. Somebody coughs, the singer waits, and the next note is for this evening only. Tomorrow it cannot be had at any price.",
+     "critics": "Benjamin himself saw a gain too. The record comes to meet the listener, and what was for few is now for many.",
+     "ref": [
+      61
+     ],
+     "group": [
+      "tenor -1.1 0 40",
+      "lap 0 .3 -50 sit",
+      "lap .35 -.2 -50 sit",
+      "lap .8 .3 -55 sit",
+      "lap 1.2 -.2 -55 sit"
+     ]
+    },
+    {
+     "name": "Make it yourself",
+     "who": "John Philip Sousa",
+     "from": 1906,
+     "place": "United States",
+     "says": "If machines sing for us, who will still learn to sing? The child will not want to practice, the amateur will disappear, and with him the teacher. He asked: \"Then what of the national throat? Will it not weaken?\"",
+     "does": "Two houses side by side. In one a family stands around an upright piano with a banjo and sings, not quite in tune. In the other a family sits silent before a machine with a horn.",
+     "critics": "A record can also be a teacher. A century later a young singer learned old songs of his people from wax cylinders of that very time.",
+     "ref": [
+      62,
+      63,
+      93
+     ],
+     "group": [
+      "upright-piano -1.5 -.1 90",
+      "banjo -.05 .1 -35 stand",
+      "sing .25 -.35 -40 child",
+      "wall .5 -.35 30",
+      "table .95 .4",
+      "horn .95 .4 40 y.75",
+      "lap 1.35 -.25 -40 sit"
+     ]
+    },
+    {
+     "name": "The studio is the better hall",
+     "who": "Glenn Gould",
+     "from": 1966,
+     "place": "Canada",
+     "says": "A concert gives the player one chance. In the studio one can try ten ways and join the best thoughts, and at home the listener sits very near and takes part: \"Dial twiddling is in its limited way an interpretive act.\" Gould played his last public concert in 1964 and stayed in the studio.",
+     "does": "A pianist, a microphone, a tape recorder and a pair of scissors. He plays a fugue twice, once strict and once dancing, and joins the two. Far away a person at home turns a knob.",
+     "critics": "Critics called the cut dishonest. And he foretold in the 1960s that the public concert would be gone in a hundred years, which does not look likely now.",
+     "ref": [
+      64
+     ],
+     "group": [
+      "upright-piano -1.4 -.1 90",
+      "mic -.15 .45 -90",
+      "=tape-recorder .3 .15 -10",
+      "reach .3 -.4 0",
+      "wall .8 -.3 30",
+      "table 1.15 .5",
+      "radio 1.15 .5 -5 y.75",
+      "lap 1.3 -.25 -20 sit"
+     ]
+    },
+    {
+     "name": "The record brings a voice home",
+     "who": "Jeremy Dutcher and Maggie Paul",
+     "from": 2018,
+     "place": "Canada",
+     "says": "Between 1907 and 1914 a researcher recorded songs of the Wolastoqiyik on wax, because he thought that they would soon be gone. A century later the elder Maggie Paul told a young singer of them. He wrote the songs down from the old voices and sings together with them on his album.",
+     "does": "A tenor sits at a grand piano. Beside him stands an old machine with a horn. The thin old voice begins, he listens, and then he joins in.",
+     "critics": "For a long time the wax kept the voices in a museum and not with their people. A record alone does not carry a song on: somebody must sing it.",
+     "ref": [
+      63,
+      93
+     ],
+     "group": [
+      "grand-piano -1.45 -.3 90",
+      "table .95 .65",
+      "horn .95 .65 -40 y.75"
+     ]
+    },
+    {
+     "name": "Music as furniture",
+     "who": "Erik Satie",
+     "from": 1920,
+     "place": "Paris",
+     "says": "Not all music wants to be looked at, and some may stand in a room like a chair or a warm light. People may talk and walk about while it plays. Today the long playlist does this work.",
+     "does": "A gallery during an intermission. Clarinets stand in three corners, a piano in the fourth and a trombone up in a box. They repeat short pieces while people drink and talk.",
+     "critics": "The first test failed. By the report of Darius Milhaud, Satie called out: \"Talk, for heaven's sake! Move around! Don't listen!\", but the people fell silent and listened.",
+     "ref": [
+      65,
+      66
+     ],
+     "group": [
+      "clarinet -1.3 -.2 25 stand",
+      "stand -.75 .35 45",
+      "stand -.35 .25 -45",
+      "trombone .1 -.45 0 stand",
+      "give .6 .15 50",
+      "stand 1 .35 -50",
+      "clarinet 1.35 -.25 -25 stand"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "People move more when the band is really there. In one hall, 49 people heard either a singer with his band or the same songs from his album. Heads moved about twice as fast at the live show: 15.6 against 7.6 millimeters per second. But there one also saw players and lights, so we do not know which part of being there did it.",
+     "strength": "mixed",
+     "ref": 67
+    },
+    {
+     "text": "In Zurich, 27 people lay in a scanner while a pianist played for them and could see how strongly a center for feelings in their brain reacted. This live playing moved the brain more than recordings did. The study shows what a player can do who reacts to you. It does not show that every concert beats every record.",
+     "strength": "weak",
+     "ref": 68
+    },
+    {
+     "text": "On Spotify, most of the users studied heard a wider range of music when they chose for themselves than when the program chose for them. The data came from all paying users in 2019. The company published the study itself, and the authors warn that it does not prove what causes what.",
+     "strength": "mixed",
+     "ref": 69
+    }
+   ],
+   "try": [
+    {
+     "do": "Be the editor: you have two takes of the same music. Cut them together and find out if anybody can hear it.",
+     "needs": "Instrument grand-piano. Bars 1 and 2 of score cello-suite: 43, 50, 59, 57, 59, 50, 59, 50, twice, then 43, 52, 60, 59, 60, 52, 60, 52, twice. Take one: 0.24 s for each note, force 0.4. Take two: 0.17 s for each note, force 0.9. Draw both as two bands of tape with a mark at every fourth note. The visitor sets one cut or two, and the page plays the result without any gap.",
+     "learn": "Between two groups of notes a cut can pass for an idea of the player. In the middle of a group it sounds like an accident. You have just made a performance that nobody ever played."
+    },
+    {
+     "do": "Send a violin a hundred years back and hear what the wax keeps.",
+     "needs": "The first violin of score emperor-quartet, bars 1 to 4. Two buttons, \"in the room\" and \"on wax\". For wax: a high-pass filter at 250 Hz, a low-pass filter at 2500 Hz, soft noise about 30 dB below the tune, 8 short clicks per second at random, and a pitch that sways by 15 cents 1.3 times per second. The numbers are ours.",
+     "learn": "The tone of the instrument is almost gone. The tune, the breath and the way of playing are still there, and that was enough for a singer to learn from it."
+    }
+   ],
+   "scene": "One singer or pianist on a small stage. View 1: a ring of listeners close by, and one lamp on the player. View 2: the stage is a parlor with an upright piano and a banjo, where all figures play or sing. View 3: a studio with a grand piano and a tape recorder, and two bands of tape hang in the air and join. View 4: a grand piano beside a plain machine with a horn, and from the horn grows the outline of a second singer. View 5: clarinets and a trombone in the corners of a gallery, and all visitors turn their backs. The machine with the horn is a simple shape without a plate, since the page has no phonograph yet.",
+   "links": {
+    "instruments": [
+     "tape-recorder",
+     "grand-piano",
+     "upright-piano",
+     "player-piano",
+     "turntable",
+     "tenor",
+     "audio-workstation",
+     "trombone"
+    ],
+    "stage": [
+     "new-york-1959",
+     "london-1969",
+     "dusseldorf-1977"
+    ],
+    "scores": [
+     "maple-leaf-rag",
+     "cello-suite"
+    ]
+   },
+   "more": [
+    {
+     "title": "The Menace of Mechanical Music",
+     "by": "John Philip Sousa",
+     "year": 1906,
+     "what": "Funny, angry and quick to read, best with the machines of today in mind.",
+     "ref": 62
+    },
+    {
+     "title": "Wolastoqiyik Lintuwakonawa",
+     "by": "Jeremy Dutcher",
+     "year": 2018,
+     "what": "The album with the old and the new voices.",
+     "ref": 63
+    }
+   ]
+  },
+  {
+   "id": "strange",
+   "question": "Can we learn to like music that sounds strange?",
+   "short": "Strange music",
+   "why": "New music and music from far away can sound like noise at first. Is that the fault of the music, of our ears, or only of our habits?",
+   "views": [
+    {
+     "name": "Hear it again",
+     "who": "Arnold Schoenberg and his circle",
+     "from": 1918,
+     "place": "Vienna",
+     "says": "New music needs good players and more than one hearing. So Schoenberg's society prepared each piece with great care and played it two to four times, without applause, without booing and without the press. First know it, then judge it.",
+     "does": "A small room, a weekly evening. Two pianists play a new work. Members listen without clapping. Next week it stands on the program again, and one listener now hums a corner of it.",
+     "critics": "Some pieces stay strange after many hearings. For Fred Lerdahl a part of the trouble lies in how the music is made, and not in lazy ears.",
+     "ref": [
+      70,
+      71
+     ],
+     "group": [
+      "upright-piano -1.4 -.05 90",
+      "upright-piano .85 -.05 -90",
+      "lap 1.35 .4 -60 sit"
+     ]
+    },
+    {
+     "name": "Music may be for specialists",
+     "who": "Milton Babbitt",
+     "from": 1958,
+     "place": "United States",
+     "says": "Nobody expects to follow advanced mathematics or physics without study, so why should the newest music please everybody at once? It needs a place, such as a university, where it can go on without the market. If it has none, music stops growing.",
+     "does": "A laboratory with a wall of electronic instruments. Three people discuss one minute of sound at a blackboard. Nobody has sold a ticket.",
+     "critics": "Many read this as contempt for the audience. The famous title came from the magazine and not from him, and he said later: \"Of course, I do care if you listen.\"",
+     "ref": [
+      72
+     ],
+     "group": [
+      "=tape-recorder -1.15 .25 20",
+      "rack -.5 -.3",
+      "point .05 .15 40",
+      "board .65 -.4",
+      "think 1.3 .1 -45"
+     ]
+    },
+    {
+     "name": "The ear has limits",
+     "who": "Fred Lerdahl",
+     "from": 1992,
+     "place": "United States",
+     "says": "Listeners sort sounds by patterns that they can grasp. If a composer hides the plan where no ear can find it, even skilled listeners do not hear it after many times. That alone does not make a piece bad: \"There is no obvious relationship between the comprehensibility of a piece and its value\".",
+     "does": "A composer draws a plan on a large sheet. A listener with closed eyes draws what she hears. Both sheets are laid side by side.",
+     "critics": "A plan need not be heard to do its work. And some listeners enjoy exactly what they cannot sort at once.",
+     "ref": [
+      71,
+      4
+     ],
+     "group": [
+      "desk -.8 .6",
+      "write -.8 -.15 0 sit",
+      "paper -.8 .6 0 y.75",
+      "wall -.05 0 30",
+      "desk .8 .6",
+      "write .8 -.15 0 sit phones",
+      "paper .8 .6 0 y.75"
+     ]
+    },
+    {
+     "name": "Finding your way is the pleasure",
+     "who": "Iris Mencke, Diana Omigie, Melanie Wald-Fuhrmann, Elvira Brattico",
+     "from": 2019,
+     "place": "Germany, Denmark",
+     "says": "In music without a home key and without a steady beat we can guess very little. Therefore each small pattern that we do find may feel like a reward. People who are open to new things can come to love the search itself.",
+     "does": "A dark garden with a hidden path. Notes light up here and there. A walker stops, hears a figure for the second time, and smiles.",
+     "critics": "So far this is a proposal with a small analysis of recorded pieces. The authors call it a hypothesis themselves.",
+     "ref": [
+      4
+     ],
+     "group": [
+      "tree -1.05 -.35",
+      "walk -.25 .1 65",
+      "candle .3 .4",
+      "candle .75 .15",
+      "candle 1.3 .35",
+      "tree 1.1 -.45"
+     ]
+    },
+    {
+     "name": "Go away and come back",
+     "who": "Tōru Takemitsu",
+     "from": 1967,
+     "place": "Japan",
+     "says": "Even the music of your own country can be strange to you: for Takemitsu it was tied to the bitter memory of the war, and he fled to Western music. Then he heard the shamisen of the puppet theater, and it opened his ears. Later he put two Japanese instruments in front of a Western orchestra.",
+     "does": "A young man sits in a puppet theater. The player strikes the strings, and he forgets the puppets. Years later two Japanese players stand in front of an orchestra, and neither side imitates the other.",
+     "critics": "He found it very hard to join instruments from two so different worlds in one work. Not every meeting becomes a friendship.",
+     "ref": [
+      46
+     ],
+     "group": [
+      "lap -1.1 .1 45 sit",
+      "square -.4 0 10 floor",
+      "desk .85 0",
+      "stand .65 0 -10 y.75 baby",
+      "dance 1.05 0 -20 y.75 baby"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Is the liking for sweet chords learned? Tsimane people in the lowlands of Bolivia rated smooth and rough chords as equally pleasant. Listeners in the United States and in Bolivian towns did not. The team says that culture makes the difference. Other researchers answer that the test left out the sweetest and the roughest sounds. How much is nature and how much is habit, is still open.",
+     "strength": "mixed",
+     "ref": 91
+    },
+    {
+     "text": "Hearing something again helps. In a small study, 15 adults heard 40 unknown excerpts 28 times in four weeks. Liking went up for simple and for complex pieces alike. The excerpts were pop and rock without words, so we cannot say the same of a piece without a key.",
+     "strength": "mixed",
+     "ref": 74
+    },
+    {
+     "text": "Music without a key is harder to guess, and one can measure it. In 100 excerpts for piano, 50 of each kind, a program found a much weaker home key and a weaker beat in the atonal ones. That tells us why it is hard. It does not tell us if it is good.",
+     "strength": "mixed",
+     "ref": 4
+    }
+   ],
+   "try": [
+    {
+     "do": "Meet a spiky little phrase six times and give it a mark each time.",
+     "needs": "Instrument grand-piano, MIDI 60, 71, 61, 66, 70, 63, with 0.35 s for each note and 1.2 s for the last one. Play it six times with 1.5 s between. After hearings 1, 3 and 6 a line from \"I do not like it\" to \"I like it\". After hearing 6 play it once with the last note changed to 64 and ask: was something different? Then show the three marks as a line.",
+     "learn": "Perhaps your mark did not rise. But you probably noticed the wrong note, so the phrase had become something that you know."
+    },
+    {
+     "do": "Rate two chords, and then compare with people in the rainforest of Bolivia.",
+     "needs": "Instrument choir or grand-piano. Chord A: MIDI 60, 64, 67. Chord B: 60, 61, 67. Each 2.0 s, three times in random order. A line from unpleasant to pleasant after each. Then show both averages, and beside them in words: Tsimane listeners in Bolivia rated smooth and rough chords as equally pleasant. No numbers for them, because we do not have the scale of the study.",
+     "learn": "What feels like nature may be a habit. Your ear grew up somewhere."
+    }
+   ],
+   "scene": "A listener with a lantern on a path. View 1: the path is a circle through a small room with two pianos, and the listener passes the same spot again and again, a little brighter each time. View 2: a glass laboratory with an rca-synthesizer, and the listener looks in from outside. View 3: two sheets on easels, a very dense plan and a simple drawing by ear. View 4: a dark garden where notes light up under the feet. View 5: a small puppet stage on the left and an orchestra with violins on the right, and the listener walks from right to left and back. The page has no shamisen, so the player there sits behind a screen.",
+   "links": {
+    "instruments": [
+     "grand-piano",
+     "rca-synthesizer",
+     "gong",
+     "sheng",
+     "prepared-piano"
+    ],
+    "stage": [
+     "paris-1913",
+     "princeton-2026"
+    ],
+    "scores": [
+     "faun",
+     "acid-bass"
+    ]
+   },
+   "more": [
+    {
+     "title": "Why we like the music we do",
+     "by": "MIT News",
+     "year": 2016,
+     "what": "The visit to the Tsimane, told in a few minutes.",
+     "ref": 73
+    },
+    {
+     "title": "Who Cares if You Listen",
+     "by": "Wikipedia",
+     "year": null,
+     "what": "The whole quarrel around one title, with voices from both sides.",
+     "ref": 72
+    }
+   ]
+  },
+  {
+   "id": "hearing",
+   "question": "Do we need ears to hear music?",
+   "short": "Hearing with the body",
+   "why": "One of the best known percussion players of the world is deaf. What deaf musicians tell us changes how everybody can listen.",
+   "views": [
+    {
+     "name": "The whole body hears",
+     "who": "Evelyn Glennie",
+     "from": 2015,
+     "place": "Scotland",
+     "says": "Sound is air that shakes, and the whole body feels it: \"Hearing is basically a specialized form of touch.\" As a pupil she laid her hands on the wall of the classroom while her teacher played the timpani. Low notes she feels mostly in her legs and feet, high ones perhaps in face, neck and chest.",
+     "does": "A player stands among marimba, timpani and drums. In the room next door a pupil holds both hands against the wall and nods when the note changes.",
+     "critics": "Not everybody can or wants to train this for years. And she does not want to be a wonder herself: people should enjoy the music and forget the rest.",
+     "ref": [
+      75
+     ],
+     "group": [
+      "marimba -.35 -.2 0",
+      "wall 1.05 0 30",
+      "give 1.4 .15 -90 teen"
+     ]
+    },
+    {
+     "name": "Sign is music too",
+     "who": "Christine Sun Kim, and song signers in many countries",
+     "from": 2015,
+     "place": "United States",
+     "says": "Sound does not have to come in through the ears: one can also see it, touch it and think it. Sign language shares much with music. A signer can show the height of a tune, the beat and the growing of a drum roll with hands, face and body.",
+     "does": "A signer stands in front of a band. Her hand climbs with the melody, her shoulders carry the beat, and at the loud place the whole figure grows.",
+     "critics": "A hand is not a violin, and those who love the sound itself will miss it. Signers do not all want to replace it: many songs in sign are new works of their own.",
+     "ref": [
+      76,
+      77,
+      78
+     ],
+     "group": [
+      "dance -1.1 .15 20",
+      "electric-guitar -.35 .05 10",
+      "electric-bass .55 .1 0",
+      "snare-drum 1.15 -.05 -20"
+     ]
+    },
+    {
+     "name": "Ask whose song it is",
+     "who": "Deaf critics of hearing song signers",
+     "from": 2012,
+     "place": "A web forum of Deaf people",
+     "says": "Songs in sign are an art of Deaf people. On the web many are made by hearing people for hearing viewers who find them pretty, and some only show off a partial skill. So first ask who made it, and who can follow it.",
+     "does": "Two stages. On one a hearing choir signs, and the hearing audience beams while a Deaf couple looks puzzled. On the other a Deaf signer performs, and the same couple laughs in the right place.",
+     "critics": "Others in the same web forum called signed songs awesome and beautiful. Interpreters and children of Deaf parents also perform, and they stand between the two worlds.",
+     "ref": [
+      78
+     ],
+     "group": [
+      "give -1.05 .25 15",
+      "hand -.8 -.45 5",
+      "give -.5 .1 -10",
+      "wall -.1 -.1 30",
+      "dance .5 -.05 0",
+      "lap .95 .35 -110 sit",
+      "lap 1.3 -.25 -70 sit"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "One can feel a beat without hearing it. Seven deaf adults and 14 with normal hearing stood on a shaking floor and bounced to dance music that they could not hear. In about nine of ten trials they kept time. Two more deaf people could not keep the beat and were left out, and the group was small.",
+     "strength": "mixed",
+     "ref": 79
+    },
+    {
+     "text": "The skin is a slow ear, but a real one. Fingertips and feet can feel notes from about C1, near the bottom of a piano, up to about G5. Above that it gets uncertain: at C6, 5 of 32 hearing people and 1 of 8 with severe hearing loss felt nothing in the fingertips.",
+     "strength": "strong",
+     "ref": 80
+    },
+    {
+     "text": "At a concert of electronic music, loudspeakers for very deep tones went on and off. The tones were too deep to notice, and still the crowd moved more while they were on. It was one concert.",
+     "strength": "weak",
+     "ref": 90
+    },
+    {
+     "text": "Does everybody have to love music? No. That is a matter of taste for deaf and hearing people alike, and no study can order it. What studies do show is that deafness alone does not shut the door.",
+     "strength": "none",
+     "ref": 79
+    }
+   ],
+   "try": [
+    {
+     "do": "Lay your fingertips on the loudspeaker or on your device and find the last note that you can feel.",
+     "needs": "Sine tones of 2.0 s with a fade of 0.05 s at both ends: MIDI 31, 43, 55, 67, 79, 84, 91. All as loud as the page allows without distortion, and a warning before the start. After each tone the buttons \"I feel it\" and \"I only hear it\". Mark the last felt note on a drawn keyboard and beside it the limit of the study, about G5, MIDI 79. A note on the page: small speakers cannot play the two lowest tones, and a larger one or a balloon held in front of it helps.",
+     "learn": "Somewhere on the way up the tone leaves your hand and lives only in your ear. Below that line your skin was listening all the time."
+    },
+    {
+     "do": "Keep the beat with your eyes: tap along with a drummer whom you cannot hear.",
+     "needs": "Score drum-machine without sound, all 8 bars, 20 s. Four lamps on the floor flash with bass drum, hand clap, hi-hat and cowbell, and a row of figures bends the knees on each beat. The visitor taps with a key or a finger. Then the same with sound. Show the average distance from the beat in milliseconds for both.",
+     "learn": "The dancers help more than the lamps. The body reads rhythm from other bodies, and that is a part of every concert."
+    }
+   ],
+   "scene": "A wooden floor that shows waves. View 1: a barefoot player at a marimba with timpani and a bass drum, and rings run through the floor into the legs of the listeners, low notes up to the knees and high ones to the cheeks. View 2: the floor is still, a signer stands in front of a drum kit and an electric bass, and her hands leave lines in the air with the height of the tune. View 3: two small stages side by side with the same audience between them, and the heads turn. The colors of the sound go through the wood and not through the air, so that one understands it at once.",
+   "links": {
+    "instruments": [
+     "marimba",
+     "timpani",
+     "snare-drum",
+     "bass-drum",
+     "pipe-organ",
+     "electric-bass"
+    ],
+    "stage": [
+     "vienna-1824"
+    ],
+    "scores": [
+     "bolero",
+     "drum-machine",
+     "ode-to-joy"
+    ]
+   },
+   "more": [
+    {
+     "title": "Hearing Essay",
+     "by": "Evelyn Glennie",
+     "year": 2015,
+     "what": "Two pages that change how one stands in front of a drum.",
+     "ref": 75
+    },
+    {
+     "title": "The enchanting music of sign language",
+     "by": "Christine Sun Kim",
+     "year": 2015,
+     "what": "A talk in sign language, with subtitles. Watch it once without sound.",
+     "ref": 76
+    }
+   ]
+  }
+ ]
+}
