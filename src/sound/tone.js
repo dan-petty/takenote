@@ -6,7 +6,9 @@ export const lin = d => 10 ** (d / 20);
 export const mix = (a, b, x) => a + (b - a) * x;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 /** Random numbers from 0 to 1 that are the same each time for the same seed: a note sounds the same when it comes again. */
-export function dice(seed) { let a = (seed * 2654435761) >>> 0 || 1; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+export function dice(seed) { let a = Math.imul(seed, 2654435761) || 1; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+/** One seed for dice() from some whole numbers: when only one of them is another one, the seed is another one too. */
+export const seedOf = (...numbers) => numbers.reduce((s, n) => { s = Math.imul(s ^ n, 2654435761); return s ^ (s >>> 15); }, 1);
 /** Random numbers around 0 with a spread of 1, nearly normal. */
 const fill = (a, f) => { for (let i = 0; i < a.length; i++) a[i] = f(i); return a; };
 const bell = r => () => 2 * (r() + r() + r()) - 3;

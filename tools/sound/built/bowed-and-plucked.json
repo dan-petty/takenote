@@ -65,10 +65,10 @@
    "match": 0.985,
    "file": "cello/36.mp3",
    "bytes": 52278,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-C2-ff-4c.wav#t=0,5.29&loop=1.646,5.175"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-C2-ff-4c.wav#t=0,5.29&loop=1.646,5.175&cents=11"
   },
   "40": {
-   "cents": -2,
+   "cents": 1,
    "loop": [
     1.294354,
     4.899932
@@ -87,10 +87,10 @@
    "match": 0.997,
    "file": "cello/43.mp3",
    "bytes": 45619,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G2-ff-4c.wav#t=0,5.10&loop=1.430,4.984"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G2-ff-4c.wav#t=0,5.10&loop=1.430,4.984&cents=-1"
   },
   "45": {
-   "cents": -2,
+   "cents": -3,
    "loop": [
     0.838662,
     5.260113
@@ -98,10 +98,10 @@
    "match": 0.985,
    "file": "cello/45.mp3",
    "bytes": 46183,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-A2-ff-4c.wav#t=0,5.37&loop=0.820,5.250"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-A2-ff-4c.wav#t=0,5.37&loop=0.820,5.250&cents=-3"
   },
   "48": {
-   "cents": 0,
+   "cents": 2,
    "loop": [
     1.577052,
     4.24288
@@ -112,7 +112,7 @@
    "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-C3-ff-3c.wav#t=0,4.35&loop=1.574,4.232"
   },
   "52": {
-   "cents": 0,
+   "cents": -1,
    "loop": [
     1.616395,
     5.437392
@@ -120,10 +120,10 @@
    "match": 0.969,
    "file": "cello/52.mp3",
    "bytes": 49044,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-E3-ff-2c.wav#t=0,5.54&loop=1.598,5.419"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-E3-ff-2c.wav#t=0,5.54&loop=1.598,5.419&cents=-1"
   },
   "55": {
-   "cents": -5,
+   "cents": -6,
    "loop": [
     0.939819,
     4.685986
@@ -131,10 +131,10 @@
    "match": 0.993,
    "file": "cello/55.mp3",
    "bytes": 41527,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G3-mf-2c.wav#t=0,4.81&loop=0.939,4.691"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G3-mf-2c.wav#t=0,4.81&loop=0.939,4.691&cents=-6"
   },
   "59": {
-   "cents": 3,
+   "cents": 2,
    "loop": [
     0.85,
     5.655646
@@ -142,10 +142,10 @@
    "match": 0.969,
    "file": "cello/59.mp3",
    "bytes": 51235,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-B3-ff-2c.wav#t=0,5.76&loop=0.844,5.641"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-B3-ff-2c.wav#t=0,5.76&loop=0.844,5.641&cents=2"
   },
   "62": {
-   "cents": 4,
+   "cents": 5,
    "loop": [
     0.78424,
     4.971383
@@ -153,7 +153,7 @@
    "match": 0.972,
    "file": "cello/62.mp3",
    "bytes": 46700,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-D4-ff-2c.wav#t=0,5.09&loop=0.784,4.971"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-D4-ff-2c.wav#t=0,5.09&loop=0.784,4.971&cents=5"
   },
   "64": {
    "cents": -4,
@@ -164,7 +164,7 @@
    "match": 0.974,
    "file": "cello/64.mp3",
    "bytes": 54413,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-E4-mf-1c.wav#t=0,6.50&loop=1.861,6.376"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-E4-mf-1c.wav#t=0,6.50&loop=1.861,6.376&cents=-4"
   },
   "67": {
    "cents": -2,
@@ -175,7 +175,7 @@
    "match": 0.98,
    "file": "cello/67.mp3",
    "bytes": 40326,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G4-ff-1c.wav#t=0,4.27&loop=1.335,4.146"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G4-ff-1c.wav#t=0,4.27&loop=1.335,4.146&cents=-2"
   },
   "71": {
    "cents": -3,
@@ -186,7 +186,7 @@
    "match": 0.973,
    "file": "cello/71.mp3",
    "bytes": 49322,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-B4-ff-1c.wav#t=0,5.65&loop=0.748,5.530"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-B4-ff-1c.wav#t=0,5.65&loop=0.748,5.530&cents=-3"
   },
   "74": {
    "cents": 2,
@@ -197,7 +197,7 @@
    "match": 0.969,
    "file": "cello/74.mp3",
    "bytes": 46020,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-D5-ff-1c.wav#t=0,4.97&loop=1.095,4.849"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-D5-ff-1c.wav#t=0,4.97&loop=1.095,4.849&cents=2"
   },
   "76": {
    "cents": -3,
@@ -208,10 +208,10 @@
    "match": 0.952,
    "file": "cello/76.mp3",
    "bytes": 50977,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-E5-ff-1c.wav#t=0,5.53&loop=0.844,5.414"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-E5-ff-1c.wav#t=0,5.53&loop=0.844,5.414&cents=-3"
   },
   "79": {
-   "cents": 2,
+   "cents": 3,
    "loop": [
     1.778549,
     5.990612
@@ -219,7 +219,7 @@
    "match": 0.924,
    "file": "cello/79.mp3",
    "bytes": 55311,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G5-mf-1c.wav#t=0,6.09&loop=1.766,5.973"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G5-mf-1c.wav#t=0,6.09&loop=1.766,5.973&cents=3"
   },
   "83": {
    "cents": 2,
@@ -230,7 +230,7 @@
    "match": 0.917,
    "file": "cello/83.mp3",
    "bytes": 51088,
-   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-B5-ff-1c.wav#t=0,5.47&loop=1.205,5.354"
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-B5-ff-1c.wav#t=0,5.47&loop=1.205,5.354&cents=2"
   }
  },
  "cello-pizzicato": {
@@ -308,7 +308,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_C1_v1_1.wav#t=0.52,3.52"
   },
   "40": {
-   "cents": -4,
+   "cents": -9,
    "loop": [
     1.208435,
     2.42873
@@ -319,7 +319,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_E1_v3_1.wav#t=0.123,3.723"
   },
   "47": {
-   "cents": 0,
+   "cents": 3,
    "loop": [
     0.81551,
     3.393333
@@ -330,7 +330,6 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_B1_v3_1.wav#t=0.0,3.6"
   },
   "50": {
-   "cents": 0,
    "loop": [
     0.913968,
     2.944422
@@ -341,7 +340,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_D2_v3_1.wav#t=0.0,3.6"
   },
   "57": {
-   "cents": -2,
+   "cents": 5,
    "loop": [
     1.114762,
     2.419683
@@ -352,7 +351,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_A2_v3_1.wav#t=0.003,3.603"
   },
   "64": {
-   "cents": -1,
+   "cents": 5,
    "loop": [
     0.912268,
     3.608367
@@ -363,7 +362,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_E3_v3_1.wav#t=0.12,4.42"
   },
   "71": {
-   "cents": 1,
+   "cents": 8,
    "loop": [
     1.121066,
     2.580952
@@ -374,7 +373,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_B3_v3_1.wav#t=0.0,3.6"
   },
   "74": {
-   "cents": 2,
+   "cents": 7,
    "loop": [
     0.811406,
     2.31517
@@ -385,7 +384,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_D4_v3_1.wav#t=0.04,3.64"
   },
   "77": {
-   "cents": -1,
+   "cents": 3,
    "loop": [
     0.816009,
     4.002721
@@ -458,7 +457,6 @@
  },
  "double-bass": {
   "30": {
-   "cents": 0,
    "loop": [
     0.820748,
     2.03127
@@ -469,7 +467,6 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_F%230_v3_rr1.wav#t=0.02,2.62"
   },
   "34": {
-   "cents": -1,
    "loop": [
     1.001633,
     2.357234
@@ -480,7 +477,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_A%230_v3_rr1.wav#t=0.0,2.6"
   },
   "38": {
-   "cents": 0,
+   "cents": -1,
    "loop": [
     1.216599,
     2.44127
@@ -491,7 +488,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_D1_v3_rr1.wav#t=0.0,2.6"
   },
   "42": {
-   "cents": 0,
+   "cents": -3,
    "loop": [
     0.817075,
     2.124807
@@ -502,7 +499,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_F%231_v3_rr1.wav#t=0.0,2.6"
   },
   "45": {
-   "cents": 1,
+   "cents": 3,
    "loop": [
     1.006916,
     2.215737
@@ -513,7 +510,6 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_A1_v3_rr1.wav#t=0.0,2.6"
   },
   "49": {
-   "cents": 0,
    "loop": [
     0.921882,
     2.126803
@@ -524,7 +520,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_C%232_v3_rr1.wav#t=0.0,2.6"
   },
   "52": {
-   "cents": 0,
+   "cents": 3,
    "loop": [
     1.006145,
     2.389433
@@ -535,7 +531,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_E2_v3_rr1.wav#t=0.006,2.606"
   },
   "56": {
-   "cents": 0,
+   "cents": -2,
    "loop": [
     0.811678,
     2.126553
@@ -546,7 +542,6 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_G%232_v3_rr1.wav#t=0.02,2.62"
   },
   "59": {
-   "cents": -1,
    "loop": [
     1.005873,
     2.320113
@@ -559,7 +554,7 @@
  },
  "double-basses": {
   "24": {
-   "cents": 2,
+   "cents": 3,
    "loop": [
     1.412857,
     2.665828
@@ -581,7 +576,7 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/arco/arco_g1_mf_up.wav#t=0.11,2.71"
   },
   "36": {
-   "cents": -5,
+   "cents": -4,
    "loop": [
     0.819524,
     2.031315
@@ -603,7 +598,7 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/arco/arco_f2_mf_up.wav#t=0.207,2.807"
   },
   "48": {
-   "cents": 2,
+   "cents": 3,
    "loop": [
     1.211451,
     2.417234
@@ -614,7 +609,7 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/arco/arco_c3_mf_up.wav#t=0.007,2.607"
   },
   "52": {
-   "cents": -4,
+   "cents": -2,
    "loop": [
     0.804059,
     2.008571
@@ -625,7 +620,7 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/arco/arco_e3_mf_up.wav#t=0.007,2.607"
   },
   "60": {
-   "cents": -5,
+   "cents": -8,
    "loop": [
     0.816848,
     2.019705
@@ -865,7 +860,7 @@
  },
  "viola": {
   "48": {
-   "cents": -1,
+   "cents": -3,
    "loop": [
     0.820658,
     2.027687
@@ -876,7 +871,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulC.C3.stereo.aif#t=0.077,2.227"
   },
   "53": {
-   "cents": -15,
+   "cents": -19,
    "loop": [
     0.814376,
     2.019705
@@ -887,7 +882,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulC.F3.stereo.aif#t=0.288,2.438"
   },
   "59": {
-   "cents": -18,
+   "cents": -17,
    "loop": [
     0.821474,
     2.022449
@@ -920,7 +915,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulD.Ab4.stereo.aif#t=0.512,2.662"
   },
   "70": {
-   "cents": 12,
+   "cents": 9,
    "loop": [
     0.904626,
     2.155646
@@ -931,7 +926,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Strings/Viola/Viola.arco.ff.sulD.Bb4.stereo.aif#t=0.487,3.087"
   },
   "74": {
-   "cents": 8,
+   "cents": 9,
    "loop": [
     0.913787,
     2.124422
@@ -942,7 +937,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.ff.C5B5.aiff#t=11.369,13.669"
   },
   "76": {
-   "cents": 4,
+   "cents": 7,
    "loop": [
     0.803832,
     2.07288
@@ -953,7 +948,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.ff.C5B5.aiff#t=22.549,24.699"
   },
   "80": {
-   "cents": 2,
+   "cents": 4,
    "loop": [
     0.809229,
     2.00966
@@ -964,7 +959,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.ff.C5B5.aiff#t=44.955,47.105"
   },
   "82": {
-   "cents": -10,
+   "cents": -13,
    "loop": [
     0.805986,
     2.006259
@@ -975,7 +970,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.ff.C5B5.aiff#t=55.509,57.659"
   },
   "85": {
-   "cents": 5,
+   "cents": 6,
    "loop": [
     0.807188,
     2.027075
@@ -988,7 +983,7 @@
  },
  "violas": {
   "48": {
-   "cents": 0,
+   "cents": -2,
    "loop": [
     0.905986,
     2.6322
@@ -999,7 +994,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_C2_v2_1.wav#t=0.012,3.612"
   },
   "52": {
-   "cents": 1,
+   "cents": 2,
    "loop": [
     0.907098,
     4.417234
@@ -1010,7 +1005,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_E2_v2_1.wav#t=0.04,5.24"
   },
   "59": {
-   "cents": 1,
+   "cents": 2,
    "loop": [
     0.806961,
     2.133243
@@ -1021,7 +1016,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_B2_v2_1.wav#t=0.04,3.64"
   },
   "62": {
-   "cents": -1,
+   "cents": -4,
    "loop": [
     0.903401,
     2.306689
@@ -1032,7 +1027,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_D3_v2_1.wav#t=0.094,3.694"
   },
   "69": {
-   "cents": 2,
+   "cents": 5,
    "loop": [
     0.811043,
     2.013175
@@ -1043,7 +1038,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_A3_v2_1.wav#t=0.005,3.605"
   },
   "72": {
-   "cents": -1,
+   "cents": -2,
    "loop": [
     1.104127,
     5.030068
@@ -1054,7 +1049,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_C4_v2_1.wav#t=0.08,5.28"
   },
   "79": {
-   "cents": 1,
+   "cents": 4,
    "loop": [
     0.820363,
     2.039161
@@ -1065,7 +1060,6 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Viola%20Section/susvib/ViolaEns_susvib_G4_v2_1.wav#t=0.043,3.643"
   },
   "86": {
-   "cents": 0,
    "loop": [
     1.302041,
     5.102902
@@ -1078,7 +1072,6 @@
  },
  "violin": {
   "55": {
-   "cents": -1,
    "loop": [
     1.116531,
     2.32093
@@ -1089,7 +1082,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G3_f.wav#t=0.0,2.6"
   },
   "60": {
-   "cents": 2,
+   "cents": 5,
    "loop": [
     1.104376,
     2.346848
@@ -1100,7 +1093,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C4_f.wav#t=0.02,2.62&cents=5"
   },
   "64": {
-   "cents": 3,
+   "cents": -3,
    "loop": [
     1.1122,
     2.589637
@@ -1122,7 +1115,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G4_f.wav#t=0.04,3.04&cents=2"
   },
   "69": {
-   "cents": 13,
+   "cents": 20,
    "loop": [
     1.116236,
     2.639615
@@ -1133,7 +1126,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A4_f.wav#t=0.054,3.054"
   },
   "72": {
-   "cents": 2,
+   "cents": 5,
    "loop": [
     1.403356,
     2.718617
@@ -1155,7 +1148,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E5_f.wav#t=0.04,2.64&cents=11"
   },
   "81": {
-   "cents": 4,
+   "cents": 3,
    "loop": [
     0.901587,
     2.205057
@@ -1166,7 +1159,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A5_f.wav#t=0.05,2.65&cents=3"
   },
   "84": {
-   "cents": -6,
+   "cents": -13,
    "loop": [
     1.401905,
     2.608345
@@ -1177,7 +1170,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C6_f.wav#t=0.048,3.048"
   },
   "88": {
-   "cents": 14,
+   "cents": 13,
    "loop": [
     1.307029,
     7.403265
@@ -1188,7 +1181,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E6_f.wav#t=0.08,8.08&cents=13"
   },
   "96": {
-   "cents": -1,
+   "cents": 1,
    "loop": [
     1.016848,
     3.112177
@@ -1256,7 +1249,6 @@
  },
  "violins": {
   "55": {
-   "cents": 0,
    "loop": [
     1.221315,
     2.494195
@@ -1267,7 +1259,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_G2_v2.wav#t=0.324,3.924"
   },
   "59": {
-   "cents": 0,
+   "cents": -3,
    "loop": [
     0.900658,
     2.233265
@@ -1278,7 +1270,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_B2_v2.wav#t=0.369,3.969"
   },
   "62": {
-   "cents": 0,
+   "cents": -3,
    "loop": [
     1.316508,
     2.783447
@@ -1289,7 +1281,6 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_D3_v2.wav#t=0.358,3.958"
   },
   "66": {
-   "cents": 0,
    "loop": [
     1.021179,
     3.019751
@@ -1300,7 +1291,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_F%233_v2.wav#t=0.393,3.993&cents=0"
   },
   "69": {
-   "cents": 1,
+   "cents": 3,
    "loop": [
     1.40585,
     3.361587
@@ -1311,7 +1302,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_A3_v2.wav#t=0.128,3.728"
   },
   "76": {
-   "cents": 0,
+   "cents": 1,
    "loop": [
     0.800635,
     5.588118
@@ -1322,7 +1313,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_E4_v2.wav#t=0.387,6.087"
   },
   "79": {
-   "cents": 0,
+   "cents": 1,
    "loop": [
     0.808753,
     2.700567
@@ -1333,7 +1324,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_G4_v2.wav#t=0.266,3.866"
   },
   "83": {
-   "cents": 0,
+   "cents": 1,
    "loop": [
     0.805578,
     2.77585
@@ -1344,7 +1335,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_B4_v2.wav#t=0.081,3.681"
   },
   "86": {
-   "cents": 0,
+   "cents": 4,
    "loop": [
     0.918073,
     3.270159

@@ -65,7 +65,8 @@ vec3 stuff(G g){
 }
 `;
 
-export const base = { aoRadius: .05, glow: 0, ss: 2 };
+/** reach: so many css pixels a thing changes what is beside it: its lines, its glow and the shadow that it throws on the paper. A moving part is drawn again with so much around it. */
+export const base = { aoRadius: .05, glow: 0, ss: 2, reach: 12 };
 /** The lines of a style. ink: contours and leaders. sound: what swings, in the color that nothing else has. other: a color for paths that carry something. edge: the color around the sounding line. */
 export const roles = (ink, sound, other, edge) => ({
   ink: { color: ink, width: 1.2 }, ghost: { color: ink, width: .9, alpha: .55, dash: [5, 3], hidden: .3 }, assembly: { color: ink, width: 1.2, dash: [8, 5], hidden: 0 },

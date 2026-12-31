@@ -1,7 +1,7 @@
 {
  "bass-baritone": {
   "48": {
-   "cents": -22,
+   "cents": -24,
    "loop": [
     0.481723,
     0.993379
@@ -12,7 +12,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male10/arpeggios/straight/m10_arpeggios_straight_a.wav#t=5.88,7.35&loop=0.478,0.99&cents=-24"
   },
   "52": {
-   "cents": -31,
+   "cents": -34,
    "loop": [
     0.290385,
     0.686349
@@ -23,7 +23,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male10/arpeggios/straight/m10_arpeggios_straight_a.wav#t=4.99,5.8&loop=0.286,0.682&cents=-34"
   },
   "55": {
-   "cents": -37,
+   "cents": -35,
    "loop": [
     0.202472,
     0.72839
@@ -34,7 +34,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male10/arpeggios/straight/m10_arpeggios_straight_a.wav#t=4.05,4.87&loop=0.184,0.71&cents=-35"
   },
   "60": {
-   "cents": -23,
+   "cents": -24,
    "loop": [
     0.119093,
     0.557029
@@ -45,7 +45,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male10/arpeggios/straight/m10_arpeggios_straight_a.wav#t=3.27,3.93&loop=0.118,0.552&cents=-24"
   },
   "65": {
-   "cents": 15,
+   "cents": 25,
    "loop": [
     0.230091,
     0.812336
@@ -96,7 +96,7 @@
  },
  "positive-organ": {
   "36": {
-   "cents": -1,
+   "cents": -3,
    "loop": [
     0.910385,
     2.872948
@@ -107,7 +107,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_C1_rr1.wav"
   },
   "42": {
-   "cents": -2,
+   "cents": -4,
    "loop": [
     1.403197,
     2.886122
@@ -140,7 +140,6 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_E2_rr1.wav"
   },
   "56": {
-   "cents": 0,
    "loop": [
     1.112268,
     3.198095
@@ -151,7 +150,6 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_G%232_rr1.wav"
   },
   "60": {
-   "cents": 0,
    "loop": [
     1.211474,
     2.706077
@@ -162,7 +160,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_C3_rr1.wav"
   },
   "64": {
-   "cents": 0,
+   "cents": -1,
    "loop": [
     1.418095,
     2.765442
@@ -173,7 +171,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_E3_rr1.wav"
   },
   "68": {
-   "cents": 0,
+   "cents": -1,
    "loop": [
     1.109138,
     3.404195
@@ -195,7 +193,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_C4_rr1.wav"
   },
   "76": {
-   "cents": 0,
+   "cents": -1,
    "loop": [
     0.820794,
     2.856463
@@ -206,7 +204,6 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_E4_rr1.wav"
   },
   "82": {
-   "cents": 0,
    "loop": [
     0.907528,
     2.466168

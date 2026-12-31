@@ -18,9 +18,9 @@ Each sound says what it is: **a recording**, with its source and license, or **c
 }
 ```
 
-- `notes`: the MIDI number that **sounds**, and the file. File names are often one octave wrong. The tool measures the pitch of each file and refuses a wrong one. It measures a held note once more when it is built, over the whole loop and the first second, and writes that into `cents`: a player moves after the first third of a second, in our recordings by up to 12 cents.
+- `notes`: the MIDI number that **sounds**, and the file. File names are often one octave wrong. The tool measures the pitch of each file and refuses a wrong one.
 - A note in a longer recording: `"C2B2.aiff#t=12.3,15.8"` cuts the piece from 12.3 to 15.8 seconds.
-- A sung note with vibrato: `"a.wav#t=5.62,7.35&loop=.42,.98&cents=-14"` also names the loop in the piece, over whole waves of the vibrato, and about the mean pitch. Say in `checked` how you measured it. `"a.wav#cents=12"` tells the tool where it must look for the pitch of any file.
+- A sung note with vibrato: `"a.wav#t=5.62,7.35&loop=.42,.98&cents=-14"` also names the loop in the piece, over whole waves of the vibrato, and the mean pitch. Say in `checked` how you measured it. `"a.wav#cents=12"` corrects the pitch of any file: the tool measures only a short part, and a note can move after that.
 - `&db=-1.5` makes one note softer. A tone with a high peak, such as that of a toy piano, cannot be as loud as the others, so its neighbors must come down. Play all keys one after the other: where the recording changes, a step of more than 2 dB is easy to hear.
 - `&after=.02` adds silence after the end of a `ring` or a `hit`, for a file where one hears the encoder there.
 - `&up=5` plays a file 5 half steps higher, for an instrument that has the same form and is smaller. The whole sound is faster, also its start and its breath. Say in `what` from which instrument it is borrowed.
@@ -33,7 +33,6 @@ Each sound says what it is: **a recording**, with its source and license, or **c
 - One note each 3 to 4 semitones, 6 to 12 for each instrument. A shift of more than 3 semitones changes the character of the sound.
 - `kind`: `hold` (a loop goes on while the key is down), `ring` (it dies away by itself; add `"damped": true` if it stops with the key, as on a piano), `hit` (no pitch, played as it is; the numbers are those of the pads).
 - `pads`, for `hit` with more than one recording: `[[36, "Long kick"], [46, "Open hi-hat"]]`. The page of the instrument shows a field with this name for each one, and "Hear it" plays them in this order. The usual stroke comes first. Without a field nobody can hear the recording.
-- `waves`, for a held sound that has a tone below its note, such as an organ with a stop one octave lower: 2. Only after two waves of the note is such a sound the same again, and the tool compares it with itself to find the pitch.
 - `what`: what one hears, in a few words: the instrument, how it is played, the player or the maker if the source tells.
 - `sec`, `fade` (the longest cross-fade in the loop, .25 s; the tool takes a shorter one when the pitch moves and the loudness gets a hole there), `even` (0 to 1, how much of a slow swell goes away), `gain` (1 is normal; it needs no new build, only `--merge`), `release` (seconds), `lufs` (loudness, normally -20), `pack` (0 to 1, normally .6: how hard the MP3 is packed; .45 for a low string, because at .6 one hears more noise between its partials), `checked`: why the pitch cannot be measured (bells, timpani), and how you made sure.
 - A recording is not always better. Compare it by ear with the sound that is there, and hide which is which. In such a comparison the calculated sound was better for the archtop guitar, combo organ, electric guitar, electric violin, English horn, flugelhorn, harmonium, roto-toms, sheng, thunder sheet, tin whistle and twelve-string guitar. Compare again before you give one of these a recording.
@@ -75,7 +74,7 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
@@ -85,6 +84,11 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 | `cut` | The phone has stopped the music, for a call or with a button | `end` comes |
 | `bars`, `free: true` | The players shape the music | All notes come as written |
 | `place` | `placesOf(voices, ensemble)`: the room and the seat of each voice | The instruments sit side by side |
+| `lead` | Seconds before the first note, for an upbeat. `time(true)` counts them too, and `time()` stands at the start until the first note | |
+| `until` | It does not end before this second | It ends with the last note |
+| `loud` | A gain for all notes, for players behind the visitor | 1 |
+| `strokes` | Clicks of the MetroGnome, `{ role, start }`, exact to the sample | |
+| `patience` | Milliseconds until the next recording must be there. While they arrive, the music waits for all of them | 6000, in the way for Firefox on Android 20000 |
 
 A game that counts the beat must not set `free`.
 
@@ -93,7 +97,6 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | File | What it does |
 | --- | --- |
 | `src/sound/express.js` | Small changes of time, length and force. Pure arithmetic |
-| `src/sound/intone.js` | How many cents each note bends, so that the players are in tune with each other |
 | `src/sound/places.js` | The room, and the place and the number of the players of each voice |
 | `src/sound/shape.js` | How each family begins, ends and binds its notes |
 | `src/sound/ahead.js` | Sends the notes to the worker, and plays its pieces of half a second one after the other. Up to 6 seconds are ready ahead |
@@ -115,7 +118,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 
 ### Clean
 
-- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. A held note that changes all the time has 73 dB there, and 81 dB up to 4 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 24 MB).
+- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. A held note that changes all the time has 73 dB there, and 81 dB up to 4 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 24 MB, and all of them when somebody conducts).
 - **Loudness.** The worker adds the power of all notes before it mixes, and sets one gain for the piece: -16.5 LUFS, as BS.1770 measures it. A stroke or a chord that is too high gets lower itself. So the limiter has work in few pieces. It sees .3 seconds ahead and moves slowly. No peak is above -1.2 dB, also between the samples.
 - **Keys.** Notes that the visitor plays together share the room below full scale, see `share()` in `player.js`. The compressor at the end is only a guard: its threshold is -1 dB.
 - **Loops.** `even()` takes a slow swell out of a loop, because a loop repeats it. A change of .5 dB stays. A loop at another pitch has a cross-fade of 10 ms at its end.
@@ -141,25 +144,17 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 
 One note moves at most 15 ms against the others. The curve of the tempo is the same for all players, and `back()` gives the time in the score, so the drawing does not drift. Machines, drums alone and the pieces for dancing stay on the beat.
 
-### Players that listen
+### Strings that answer and notes that change
 
-Three things happen. The first needs notes that sound together, and the second needs another instrument. They change pitch, strength and color, and never the time of a note. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once.
+Two things happen in a piece. The first needs another instrument. They change pitch, strength and color, and never the time of a note. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once. We also let the players bend their notes to pure intervals, but in a comparison by ear all three pairs were better without it.
 
-**1. They tune to each other** (`intone.js`).
-
-- *Fact.* A piano divides the octave into twelve equal steps. A pure interval is a ratio of small numbers. Then harmonics of both notes fall together and [stop beating](https://www.animations.physics.unsw.edu.au/jw/beats.htm). A pure major third has 386 cents and that of a piano 400, a minor third 316 and 300, a fifth 702 and 700, a major sixth 884 and 900 ([Devaney, Mandel and Fujinaga, 2012](https://archives.ismir.net/ismir2012/paper/000511.pdf)).
-- *Musicians differ.* In the same study four groups of three singers sang the major third 376, 397, 406 and 413 cents wide on average. So our way is one of many.
-- *Our choice.* Springs hold the notes: one between any two that sound together, which wants a pure interval, and a weak one that pulls each note back to the piano, so a piece does not drift. [Stange, Wick and Hinrichsen, 2017](https://arxiv.org/abs/1706.04338) describe the same idea. Voices, bowed strings without frets and trombones bend by at most 20 cents, other winds and the timpani by 12. Keyboards, harps, frets and bells stay, and the others tune to them. A note counts as long as it is written, and a roll as one long note. So a fast run of a harp holds nobody. The bass and the root move least. A note keeps one pitch from its beginning to its end.
-- *What comes out.* We measured the thirds and sixths of the Emperor quartet in the finished sound: they were 13.6 cents away from pure on average, and now they are 6.0. A recording has a small movement of its own, so it is never 0. In a choir one hears the least of it, because our singers move by 15 to 45 cents inside each tone.
-- A note of less than a second bends by whole steps of 4 cents. So the worker finds more sounds that it has converted already.
-
-**2. Free strings ring along** (`answer.js`).
+**1. Free strings ring along** (`answer.js`).
 
 - *Fact.* A string answers when the music has a tone at its pitch or at one of its partials, and it rings on when the tone stops ([sympathetic resonance](https://en.wikipedia.org/wiki/Sympathetic_resonance)). Harps have such strings, and lutes and guitars where no finger stops them. A sitar or a viola d'amore has extra wires for it. On a piano the strings of the keys that are down are free, and so are the highest ones, which have [no dampers](https://faq.yamaha.com/my/s/article/000012300). We count [71 dampers](https://patents.google.com/patent/US5374775A/en). Other pianos have 66 or 69.
 - *Tunings.* [Baryton](https://de.wikipedia.org/wiki/Baryton): A d e f sharp g a b c sharp' d'. [Nyckelharpa](http://earlharpas.com/tuning.html): twelve half steps from G up. [Hardanger fiddle](https://www.hfaa.org/about-the-hardanger-fiddle/articles-on-the-hardanger-fiddle/what-you-should-know-about-the-hardanger-fiddle): four wires. [Viola d'amore](https://en.wikipedia.org/wiki/Viola_d'amore): D major, and we tune its wires like the strings that the bow plays. A harp and the wires of a sitar get the seven notes that the piece uses most.
 - *Our choice.* The strings are at most 12 dB below a tone that stays exactly at their pitch, and in a piece about 20 to 30 dB below the music. One hears them best in a rest and after the end. The strings hear only the instruments that have none, because a recording of a harp has the answer of its own strings in it already. So a harp alone has none, and two harps neither. A piece with more than twelve kinds of instruments has none either, because the others cover them. Short notes hardly wake a string: under the singer of the hurdy-gurdy man one hears nothing of it, and at the end of Mantua 1607 one does. A piece with a synthesizer or a drone has none either: in the normal way these sound beside the tape, and the strings could not hear them. The snares of a drum also answer, but [drummers find that annoying](https://www.4barsrest.com/articles/2004/art366.asp), so they are silent here.
 
-**3. Held notes keep changing** (`alive.js`).
+**2. Held notes keep changing** (`alive.js`).
 
 - *Fact.* A recording of a long note is a loop of .3 to 6 seconds, and each turn is the same. Players change all the time: in twelve long notes of free recordings we measured slow changes of about 1.8 cents and .8 dB. And a bow has an end: in whole notes of 4 seconds violinists draw it at about 15 cm/s, in half notes at 30 cm/s ([E. Schoonderwaldt, Mechanics and acoustics of violin bowing, 2009](https://www.speech.kth.se/publications/pdfs/schoonderwaldt_e.pdf)).
 - *Our choice.* In a note of a second or more the pitch wanders by 1 to 2 cents and the strength by about .5 dB. The strength also goes up by .7 dB to the middle of each bow or breath, and a stronger tone is brighter. Nothing of it is regular, so it is no vibrato, and each player has other changes. A loud bow lasts about 2.6 seconds and a soft one 5.5. A longer note has as many equal bows as come nearest to that, with a dip of 3 dB where the bow turns. Lips, reeds and voices start up to 5 cents off and settle at once. The sound goes back in its loop by another length each time, where the wave fits. In a section two players change like this. Organs and machines stay steady.
@@ -168,12 +163,12 @@ All of it costs the mixer time: nearly nothing in a piece of short notes, and up
 
 ### A phone keeps up
 
-A phone is 4 to 6 times slower than a computer. If the mixer is slower than the music, the tape has a gap. If the page works for long without a pause, it does not draw and does not answer. On a computer the largest pieces take the mixer about .1 seconds for each second of music. In Chromium, slowed down 4 times, no work of the page after a press on Play takes more than 50 ms without a pause.
+A phone is 4 to 6 times slower than a computer. If the mixer is slower than the music, the tape has a gap. If the page works for long without a pause, it does not draw and does not answer. On a computer the largest pieces take the mixer about .1 seconds for each second of music. In Chromium, slowed down 4 times, no work of the sound after a press on Play takes more than 50 ms without a pause. Other work of the page takes longer. A score needs about .1 seconds for the printed notes, and as much again for the next drawing. The stage needs .3 seconds, because it reads the score only at the first press.
 
 - **Four products at once.** Most of the time goes into the sum of 14 samples and 14 weights. `simd.js` does it with WebAssembly and needs a fifth of the time in Chromium and an eighth in Firefox. A browser without it (Chromium and Firefox before 2021, Safari before 2023) uses the loop in `sinc.js`. Both give the same sound: the largest difference in a piece is 118 dB below full scale.
 - **One loop for the room.** The eight delays and the six echoes are read in one loop, and a third of the time is left.
 - **A short look first.** For the doors in a loop (see `alive.js`) a quick look at every 20th sample says where a full one is worth it. The doors are the same.
-- **Small steps in the page.** To tune, shape and sort the notes of an opera takes a phone a third of a second. A `function*` says `yield` after each small part of this work, and `gently()` in `steps.js` gives the page a turn after 8 ms. Without a page, `atOnce()` does the same work without a pause. The notes of a large piece go to the worker in parts of 800, because the browser packs a message without a pause.
+- **Small steps in the page.** To shape and sort the notes of an opera and to copy its recordings takes a phone up to a quarter of a second. A `function*` says `yield` after each small part of this work, and `gently()` in `steps.js` gives the page a turn after 8 ms. Without a page, `atOnce()` does the same work without a pause. The notes of a large piece go to the worker in parts of 800, because the browser packs a message without a pause.
 
 ### The room
 
@@ -194,7 +189,56 @@ The room has six early echoes for each ear and a net of eight delays (a feedback
 A light must come when the ear hears its note. The sound card is late by 10 to 50 ms, and wireless headphones by 100 to 300 ms. The picture is late too: a drawing is on the screen about one and a half pictures after it began. `Ear` in `clock.js` asks the browser for the time that leaves the loudspeaker. `perform()` tells `on()` and `off()` from `requestAnimationFrame`, in the picture that is nearest to the note.
 
 - A drawing with its own loop calls `look()` at the start of each picture. Then the light is in the same picture. `time()` is the time in the score for this picture.
+- What has no notes asks the `Ear` itself: `seen()` is the moment that one hears with the picture that is drawn now, and `near()` is the same for a light that comes on. `at(stamp)` is what one heard at the time of an event. `perform()` has it as `heard(stamp)`.
 - Never use a timer or a count of pictures for what one sees. The timer of 40 ms only hands over the live notes.
+
+## A piece that someone conducts
+
+Nobody knows the tempo of such a piece before. `led(score, sound, { group, groups, entries, free, place, on, off, end })` in `src/sound/led.js` plays it in parts of .08 seconds:
+
+| File | What it does |
+| --- | --- |
+| `src/sound/led.js` | Asks `Players` in `src/core/following.js` what they do in the next .08 seconds, and says which notes begin and end there and how loud each group is |
+| `src/sound/ahead.js` | `flowing()` prepares the piece once. Then it gives each order to the worker and plays the answer |
+| `src/sound/flow.js` | Puts the notes of a part on the tape while it runs. Each group has a loudness of its own, and it can change while its notes sound |
+
+- It is the same tape as for `perform()`: the same recordings, seats, players and room. Only the limiter is missing, because it needs to know the next third of a second. So one gain for the whole piece keeps its loudest moment below full scale, also when the hand asks for more (`highest()` in `flow.js`).
+- Its long notes stay as they are, and no free strings answer. Nobody knows there how long a note will last, and the bows of a note that lives need that. And in a large piece the living notes would double the work of the worker, which has no time to spare there.
+- All sounds are ready before they are needed: before the first beat those of the first 8 seconds, and the others in the pauses of the worker. At most about 40 voices sound at the same time. A phone must mix a part faster than it plays.
+- In Web Audio a part is ordered .25 seconds before it sounds. When one comes too late, the next ones are ordered earlier, up to .45 seconds. Each part begins with the last 240 samples of the one before, and both fade into each other there. The samples are the same, so nobody hears it. When a part is late, the music fades out and in, and there is no click.
+- In an `<audio>` element the parts join without a seam. There a part is ordered .6 seconds before it sounds, and up to 1.2 seconds when fewer than .45 seconds are ready: see [Firefox on Android](#firefox-on-android).
+- `beat(stamp)` takes the time of the event (`event.timeStamp`), and the `Ear` says what the visitor heard at that moment. So the beat counts when the hand made it, and not when the page heard of it.
+- `performance()` gives the notes with the times that they had. `perform()` plays them again.
+
+## A metronome
+
+`metronome(sound, setup, { ended })` in `src/sound/metronome.js` clicks: `start()`, `stop()`, `change({ bpm })`, and `pose()` for the baton. The setup is that of `SETUP` in `src/core/beat.js`.
+
+- It hands over the clicks .45 seconds ahead, so a page that stands still for a third of a second makes no click late. A new tempo counts at once, also in the middle of a beat, and the baton does not jump. In an `<audio>` element it counts half a second later, because what is in the element stays there.
+- `clicks(sound, id)` in `src/sound/click.js` gets the three clicks of a kind ready. The woodblock and the drum are the recordings of the page, cut so that one knows the sample of the stroke. The soft click is calculated. Each click begins on a whole sample, so that all sound the same.
+- Clicks that belong to a piece are `strokes` of `perform()`. They go onto its tape, each with the height that `click.js` gives it. Do not give a click to `perform()` as a note of the woodblock: its loudness would follow that of the piece.
+
+`way(sound)` in `src/sound/live.js` gives both players the same four things: `tone`, `clip`, `ticker` for the clicks and `flow` for the conductor. Use them for a new game, and it works in both ways.
+
+## The printed notes
+
+`src/core/sheet.js` shows the score below the drawing, and a light goes along with the music. The score page and the stage use it:
+
+```js
+const sheet = new Sheet({ score, parts: [{ name, voices }], lib, toggle, seek, changed }); // score: from parse()
+sheet.show(); sheet.run(perform(events, sound, { from }), from); sheet.choose(2); sheet.run(null); sheet.close();
+```
+
+| File | What it does |
+| --- | --- |
+| `src/core/printed.js` | Finds the bars, the lines, what a player reads, and which sign has light at which time. Plain arithmetic, tested in Node |
+| `src/core/engraver.js` | The worker. It draws one line of notes with the engraver of abcjs |
+| `src/core/sheet.js` | Orders the lines ahead of time, puts them on the page, turns them, and moves the light |
+
+- Each event of `parse()` has a `sign`: its place in the text. The engraver writes the same number on the printed note. `ties` names the other signs of a tied note, and `grace` counts the small notes before a note.
+- The light does not use `on()` and `off()` of `perform()`: a sign and a note are not the same thing, for example at a tie. It reads `time()` once in each picture.
+- Between two changes the light does nothing. At a change only the signs that begin or end get another color. Nothing is measured or engraved then.
+- Where only one line has room, the start of the next line shows when the last bar begins, as when a player turns half a page.
 
 ## Firefox on Android
 
@@ -210,11 +254,18 @@ Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms,
 
 - A piece is one element, with the same samples as in the normal way. A synthesizer is calculated before the start in an `OfflineAudioContext`: that opens no sound card.
 - Up to 45 seconds of a piece are ready ahead. A device that mixes slower than it plays begins later, so that the element does not run dry.
-- Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once.
+- Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once. `expect(id, notes, { dur, force })` does the same for a note that the page will play as an answer.
 - A key that goes up pauses the element. Android fades a paused sound out in about 20 ms; a desktop cuts it. A note that dies away slowly gets its real end, up to half a second later.
 - Never set `volume` in a fade of a few steps: Firefox changes it with a jump between two blocks. `Reel.volume` goes there in many small steps.
+- The clicks of a metronome, the tone of the page Sound and a piece that somebody conducts are written into an element that already plays. Half a second must be ready in it. With .4 seconds the element stopped now and then in Firefox 159, with .25 seconds many times. So a conductor hears the players answer after half a second.
 - `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last quarter of a second, as for the sound card.
 - `sound.wake().createGain()` and its like do not work there. The page then shows one line with a link to the bug.
+
+## A report of a sound
+
+A visitor can report a sound with a form on GitHub or by email. `src/core/report.js` writes both, with the same lines: the page, the sounds that it has asked for (at most 8, the newest one first), the way of the sound, and the browser. To hear what the visitor heard, put the way into the address of the page before the `#`: `?sound=file` for “by file” and `?sound=live` for “live”. A sound that is new on the page needs no work for this, because `about()` of the player remembers it.
+
+When a recording does not load, the player calls `failed()`, and the line under the title says it with the same links. MetroGnome and Conduct say it in their own line. A sound that is no instrument, such as the soft click, tells its name with `remember()`.
 
 ## The pace
 

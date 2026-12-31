@@ -13,7 +13,6 @@
    "what": "A tonewheel organ with the three lowest drawbars, through a speaker that turns slowly. The source marks it as a B3. The notes below G3 are the sound of G3, moved down",
    "kind": "hold",
    "checked": "The drawbars add tones at half and at 1.5 times the note, so the common test does not fit. Each file repeats with the tone of 16 feet, one octave below its key, and the tool measured the cents there.",
-   "waves": 2,
    "rise": 0.03,
    "fade": 0.1,
    "even": 0.4,

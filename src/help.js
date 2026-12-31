@@ -1,9 +1,9 @@
 // The help box: how to move around, and the keys. A test compares the keys with those that app.js knows.
-import { letters } from './keys.js';
+import { tellUs } from './core/notes.js'; import { letters } from './keys.js';
 const el = (t, text, o, ...kids) => { const e = Object.assign(document.createElement(t), text != null && { textContent: text }, o); e.append(...kids); return e; };
 /** Each row: the keys as app.js reads them, how they look on a keyboard, and what they do. */
 export const KEYS = [
-  [['/'], '/', 'Search'], [['t'], 'T', 'Guided tours'], [['s'], 'S', 'Share this drawing'], [['p'], 'P', 'Save the drawing as a PNG picture'], [['m'], 'M', 'Sound on or off'], [['1', '6'], '1 to 6', 'Change the scene'], [['[', ']'], '[ and ]', 'Change the style'],
+  [['/'], '/', 'Search'], [['t'], 'T', 'Guided tours'], [['s'], 'S', 'Share this drawing'], [['p'], 'P', 'Save the drawing as a PNG picture'], [['m'], 'M', 'Sound on or off'], [['1', '7'], '1 to 7', 'Change the scene'], [['[', ']'], '[ and ]', 'Change the style'],
   [['c'], 'C', 'Compare all styles'], [['l'], 'L', 'Show or hide the labels'], [['q', 'e'], 'Q and E', 'Turn to the left or right'], [['v'], 'V', 'View from above, or in perspective'], [['arrow'], 'Arrow keys', 'Turn in small steps'], [['+', '=', '-'], '+ and \u2212', 'Come closer or go away'], [['h'], 'H', 'Reset the view'], [['escape'], 'Esc', 'Close what is open, or go back one page'], [['?'], '?', 'This help'],
 ];
 /** With a keyboard on the screen, the letters play. The commands above then need Shift. */
@@ -15,7 +15,7 @@ export function help() {
   if (!dialog) {
     const table = (name, rows, key) => { const t = el('table', null, {}, el('caption', name), el('tbody', null, {}, ...rows.map(([a, b]) => el('tr', null, {}, el('th', key ? null : a, { scope: 'row' }, ...(key ? [el('kbd', a)] : [])), el('td', b))))); return t; };
     const mouse = table('Mouse and trackpad', MOUSE), touch = table('Touch', TOUCH), keys = table('Keys', KEYS.map(k => k.slice(1)), true), play = table('Play an instrument', PLAY), finger = matchMedia('(pointer:coarse)').matches, box = el('input', null, { type: 'checkbox', checked: letters.on, onchange: () => { letters.on = box.checked; } }); const choice = el('label', null, {}, box, ' Letters, numbers and signs start commands and play notes');
-    dialog = document.body.appendChild(el('dialog', null, { id: 'help', onclick: e => { if (e.target === dialog) dialog.close(); }, onkeydown: e => { e.stopPropagation(); if (e.key === '?') dialog.close(); } /* the keys of the drawing rest */ }, el('div', null, {}, el('h2', 'Help'), el('button', 'Close', { type: 'button', onclick: () => dialog.close() })), el('section', null, { tabIndex: 0 }, ...(finger ? [touch, mouse, play, keys, choice] : [mouse, play, keys, choice, touch])))); dialog.setAttribute('aria-label', 'Help');
+    dialog = document.body.appendChild(el('dialog', null, { id: 'help', onclick: e => { if (e.target === dialog) dialog.close(); }, onkeydown: e => { e.stopPropagation(); if (e.key === '?') dialog.close(); } /* the keys of the drawing rest */ }, el('div', null, {}, el('h2', 'Help'), el('button', 'Close', { type: 'button', onclick: () => dialog.close() })), el('section', null, { tabIndex: 0 }, el('p', 'Something sounds wrong? ', {}, ...tellUs('sound')), ...(finger ? [touch, mouse, play, keys, choice] : [mouse, play, keys, choice, touch])))); dialog.setAttribute('aria-label', 'Help');
   }
   dialog.showModal();
 }

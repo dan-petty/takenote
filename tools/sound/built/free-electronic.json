@@ -34,7 +34,7 @@
    "url": "https://cdn.freesound.org/previews/333/333764_3222989-hq.mp3#loop=0.242,1.924&cents=0"
   },
   "65": {
-   "cents": 1,
+   "cents": 3,
    "loop": [
     0.47585,
     1.379683
@@ -45,7 +45,7 @@
    "url": "https://cdn.freesound.org/previews/333/333766_3222989-hq.mp3#loop=0.474,1.389&cents=3"
   },
   "69": {
-   "cents": 0,
+   "cents": -2,
    "loop": [
     0.463537,
     1.949592
@@ -56,7 +56,7 @@
    "url": "https://cdn.freesound.org/previews/333/333750_3222989-hq.mp3#loop=0.45,1.936&cents=-2"
   },
   "72": {
-   "cents": 1,
+   "cents": 3,
    "loop": [
     0.388685,
     1.950748
@@ -67,7 +67,7 @@
    "url": "https://cdn.freesound.org/previews/333/333756_3222989-hq.mp3#loop=0.378,1.94&cents=3"
   },
   "76": {
-   "cents": 0,
+   "cents": 1,
    "loop": [
     0.353537,
     1.557687
@@ -78,7 +78,7 @@
    "url": "https://cdn.freesound.org/previews/333/333768_3222989-hq.mp3#loop=0.334,1.538&cents=1"
   },
   "79": {
-   "cents": 0,
+   "cents": -2,
    "loop": [
     0.183719,
     1.307868
@@ -100,7 +100,7 @@
    "url": "https://cdn.freesound.org/previews/333/333753_3222989-hq.mp3#loop=0.252,1.253&cents=-3"
   },
   "89": {
-   "cents": 2,
+   "cents": 3,
    "loop": [
     0.172494,
     1.251156
@@ -122,7 +122,7 @@
    "url": "https://cdn.freesound.org/previews/333/333748_3222989-hq.mp3#loop=0.152,0.943&cents=1"
   },
   "95": {
-   "cents": -2,
+   "cents": -3,
    "loop": [
     0.103379,
     0.94839

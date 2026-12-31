@@ -7,6 +7,8 @@ import { between, HALF, kernel, PHASES, stretch, TAPS } from './sinc.js';
 /** The tape is made in blocks of this size, whatever the page asks for: so each size of its pieces gives the same tape. */
 export const BLOCK = 256;
 const SEAM = 480, EASE = 1024;
+/** In place of the limiter, where nobody knows the next third of a second: a key can go up at any time, and a conductor can wait. */
+export const OPEN = { ahead: 0, see() {}, gains: () => [1, 1] };
 
 /** A gain that begins and ends without a corner, from 0 to 1. Its square and the square of its mirror give 1 together: two notes that cross keep their strength. */
 const ease = Float32Array.from({ length: EASE + 2 }, (_, i) => { const u = Math.min(1, i / EASE); return Math.sin(Math.PI / 2 * u * u * (3 - 2 * u)); });
@@ -30,21 +32,24 @@ export class Pitched {
 }
 
 export class Tape {
-  /** room: a name of ROOMS in room.js, or null for none. gain: how loud the whole tape is. free: strings that answer, from answer.js. */
-  constructor(rate, { room = null, gain = 1, free = null } = {}) {
-    Object.assign(this, { rate, gain, free, mixed: 0, waiting: [], voices: [], room: room && new Room(rate, room), limiter: new Limiter(BLOCK, rate), out: [], used: 0, one: new Float32Array(BLOCK), sides: [0, 1, 2].map(() => new Float64Array(BLOCK)) /* left, right and what goes to the room: adding is faster without a change of the numbers */, still: 0 });
+  /** room: a name of ROOMS in room.js, or null for none. gain: how loud the whole tape is. free: strings that answer, from answer.js. limiter: OPEN for a tape that must not look ahead. */
+  constructor(rate, { room = null, gain = 1, free = null, limiter = new Limiter(BLOCK, rate) } = {}) {
+    Object.assign(this, { rate, gain, free, mixed: 0, waiting: [], voices: [], room: room && new Room(rate, room), limiter, out: [], used: 0, one: new Float32Array(BLOCK), sides: [0, 1, 2].map(() => new Float64Array(BLOCK)) /* left, right and what goes to the room: adding is faster without a change of the numbers */, still: 0 });
   }
   /**
    * A note. at: its first sample on the tape. sound: a Pitched. from: where in the sound it begins. gain. pan: -1 is left, 1 is right. wet: how much of it goes to the room. tone: Hz of a lowpass, or 0.
    * rise: samples from silence to full, 0 for a stroke. end: the sample at which the key goes up, and fall: the samples until it is quiet then; without end it rings until the sound is over. bound: the next note takes over while this one falls, so both cross with the same strength. swell: how much louder the middle is than the ends, .1 is 10 %.
    * slide: { n, by }: over the first n samples the pitch comes from below (by < 0) or above, by so many parts of the frequency.
-   * life: from alive.js. It reads the recording by itself, also the slide. own: an instrument with free strings, and they do not hear it.
+   * life: from alive.js. It reads the recording by itself, also the slide. own: the free strings do not hear it, because the instrument has them itself, or because it is a click.
+   * by: { from, to }, the gain of its group at the beginning and at the end of a block, see flow.js. Returns the voice, for lift().
    */
-  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, slide = null, life = null, own = false }) {
+  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, slide = null, life = null, own = false, by = null }) {
     [at, end, from, rise, fall] = [at, end, from, rise, fall].map(Math.round); const f = lowpass(tone, this.rate), a = (pan + 1) * Math.PI / 4, o = slide ? Math.round(slide.by * slide.n / 2) : 0, n = o && from > TAPS && from + slide.n + Math.abs(o) + TAPS < sound.end ? Math.round(slide.n) : 0, off = n && o;
-    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0, life, own, on: true };
-    if (!life) sound.want = Math.max(sound.want, from + off + v.stop - at); let i = this.waiting.length; this.waiting.push(v); while (i > 0 && this.waiting[i - 1].at > at) { this.waiting[i] = this.waiting[i - 1]; i--; } this.waiting[i] = v;
+    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, by, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0, life, own, on: true };
+    if (!life) sound.want = Math.max(sound.want, from + off + v.stop - at); let i = this.waiting.length; this.waiting.push(v); while (i > 0 && this.waiting[i - 1].at > at) { this.waiting[i] = this.waiting[i - 1]; i--; } this.waiting[i] = v; return v;
   }
+  /** The key of a voice goes up at this sample: for a note whose end nobody knew when it began. */
+  lift(v, end) { v.end = Math.round(end); v.stop = Math.min(v.stop, v.end + v.fall); }
   /** Up to which sample the notes must be known before next(n): the limiter looks ahead. */
   reach(n) { return (Math.ceil((this.used + n) / BLOCK) + this.limiter.ahead) * BLOCK; }
   /** All has gone out, and nothing sounds any more, also not in the room. The mixing is ahead of the way out. */
@@ -59,12 +64,12 @@ export class Tape {
   /** Mixes one more block. */
   block() {
     const from = this.mixed * BLOCK, { sides: [l, r, wet], waiting, voices, gain, free } = this, left = new Float32Array(BLOCK), right = new Float32Array(BLOCK); l.fill(0); r.fill(0); wet.fill(0); let n = 0; while (n < waiting.length && waiting[n].at < from + BLOCK) n++; if (n) voices.push(...waiting.splice(0, n));
-    const some = own => { for (const v of voices) if (v.own === own) v.on = this.play(v, from, l, r, wet); }; some(false); if (free) { free.hear(l, r); some(true); free.play(l, r, wet); }
+    const some = own => { for (const v of voices) if (v.own === own) v.on = this.play(v, from, l, r, wet); }; some(false); free?.hear(l, r); some(true); free?.play(l, r, wet);
     let k = 0; for (const v of voices) if (v.on) voices[k++] = v; voices.length = k; this.room?.play(wet, l, r); let top = 0; for (let i = 0; i < BLOCK; i++) { const p = Math.abs(left[i] = l[i] * gain), q = Math.abs(right[i] = r[i] * gain); if (p > top) top = p; if (q > top) top = q; } this.still = top < 1e-4 ? this.still + BLOCK : 0; this.limiter.see(left, right, top); this.out.push([left, right]); this.mixed++;
   }
   /** Adds a voice to a block. Returns true when it goes on after that. */
   play(v, from, l, r, wet) {
-    const { sound: s, at, end, rise, fall, n, off, swell } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, shaped = up || down || begun < n || v.life, last = Math.max(1, Math.min(end, v.stop) - at), loud = i => { const u = Math.min(1, (begun + i) / last); return 1 + swell * 4 * u * (1 - u); };
+    const { sound: s, at, end, rise, fall, n, off, swell, by } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, shaped = up || down || begun < n || v.life, last = Math.max(1, Math.min(end, v.stop) - at), loud = i => { const u = Math.min(1, (begun + i) / last); return (1 + swell * 4 * u * (1 - u)) * (by ? by.from + (by.to - by.from) * i / BLOCK : 1); };
     if (v.life) v.life.read(one, a, b, (v.from + begun + a) * s.step); else for (let i = a; i < b;) {
       if (begun + i < n) { // the pitch still slides: read between the samples
         const t = kernel(1), to = Math.min(b, n - begun); s.fill(v.from + begun + to + off + TAPS); for (; i < to; i++) { const p = (begun + i) / n; one[i] = between(s.y, Math.round((v.from + begun + i + off * (p + Math.sin(Math.PI * p) / Math.PI)) * PHASES), t); } continue;

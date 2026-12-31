@@ -3,10 +3,8 @@
 import { makes, parts } from './acoustic.js';
 import { piece } from './flac.js';
 import { padded, TAPS } from './sinc.js';
-import { Pitched, Tape } from './tape.js';
+import { OPEN, Pitched, Tape } from './tape.js';
 
-/** The tape of a piece knows the next third of a second and keeps it below full scale. A take may not wait for that, because a key can go up at any time. */
-const OPEN = { ahead: 0, see() {}, gains: () => [1, 1] };
 /** The highest sample of the first two seconds, near enough. */
 const peak = (x, rate) => { let top = 0; for (let i = 0, n = Math.min(x.length, 2 * rate); i < n; i += 3) { const v = x[i]; if (v > top) top = v; else if (-v > top) top = -v; } return top; };
 /** What a note consists of, for the tape. A note is { at, end, gain, tone, rise, fall } in samples, and either { data, loop, step, side }, with data from padded(), or { make, more }: a voice of acoustic.js. The live way does the same with parts of the browser. */
@@ -14,7 +12,7 @@ const voices = (n, rate) => (n.make ? parts(makes[n.make], rate, n.more).map(p =
   .map(p => ({ at: n.at, sound: new Pitched(p.data, p.step, p.loop), gain: n.gain * p.gain * (p.side ? Math.SQRT1_2 : 1), pan: p.side ?? 0, tone: n.tone ?? 0, rise: p.rise, end: p.free || n.end == null ? Infinity : n.end, fall: p.fall }));
 /** The tape of a take. Several notes together can be higher than full scale: then all of them are softer, by the same measure as fits() in player.js. */
 function begin({ rate, notes }) {
-  const all = notes.map(n => voices(n, rate)), high = notes[1] ? 1.35 * Math.hypot(...all.flat().map(v => v.gain * peak(v.sound.data, rate))) : 0, tape = Object.assign(new Tape(rate, { gain: Math.min(1, .95 / Math.max(high, .1)) }), { limiter: OPEN }); for (const v of all.flat()) tape.add(v); return tape;
+  const all = notes.map(n => voices(n, rate)), high = notes[1] ? 1.35 * Math.hypot(...all.flat().map(v => v.gain * peak(v.sound.data, rate))) : 0, tape = new Tape(rate, { gain: Math.min(1, .95 / Math.max(high, .1)), limiter: OPEN }); for (const v of all.flat()) tape.add(v); return tape;
 }
 
 /** reply(answer, what goes over to the page with it). Returns the function that takes the messages. */
