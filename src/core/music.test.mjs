@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BAR, HEAD, firstKey, head, hz, midi, name, near, pipe, pipeLength, stretch, stop, wave, C_AIR, partial, mode } from './music.js';
+import { BAR, HEAD, head, hz, keyboard, midi, name, near, octaves, pipe, pipeLength, shifted, stretch, stop, wave, C_AIR, partial, mode } from './music.js'; import { lib } from '../../tools/data.mjs';
 
 const close = (a, b, by) => assert.ok(Math.abs(a - b) <= by, `${a} is not within ${by} of ${b}`);
 
@@ -52,7 +52,31 @@ test('a drum head: still at its edge, with the known ratios of an ideal membrane
   close(HEAD['1,1'] / HEAD['0,1'], 1.593, .001); close(HEAD['2,1'] / HEAD['0,1'], 2.136, .001); close(HEAD['0,2'] / HEAD['0,1'], 2.295, .001);
 });
 
-test('the keyboard opens where the letters A to K play', () => {
-  const first = (low, high, middle, keys = 25) => name(firstKey([midi(low), midi(high), midi(middle)], keys));
-  assert.equal(first('A0', 'C8', 'C4'), 'C3'); assert.equal(first('C4', 'C7', 'G4'), 'C4', 'a flute has nothing below its C'); assert.equal(first('G3', 'E7', 'A4'), 'C4', 'on a violin the C below has only its upper part'); assert.equal(first('C4', 'C7', 'G4', 13), 'C4'); assert.equal(first('Bb1', 'F2', 'C2'), 'C2', 'a small range'); assert.equal(first('D4', 'G6', 'D5'), 'C4', 'only the C is missing');
+// ---- the keyboard below the drawing ----
+const show = (low, high, middle, room = 3) => { const { first, keys, home } = keyboard([midi(low), midi(high), midi(middle)], room); return `${name(first)} to ${name(first + keys - 1)}, A on ${name(home)}`; };
+const real = [...lib.values()].filter(x => x.range).map(({ id, range }) => { const a = midi(range.low), b = midi(range.high); return { id, range: [a, b, Math.round(a + .42 * (b - a))] }; });
+/** Do the letters A to K have their keys on the screen, as far as there are notes? */
+const within = ({ first, keys, home }, [a, b]) => Math.max(a, home) >= first && Math.min(b, home + 12) < first + keys;
+test('three octaves where their keys are wide enough, two in a narrow window, one on a phone held upright', () => {
+  // the rows of windows of 1440, 1000, 915, 768, 667, 486 and 360 pixels
+  assert.deepEqual([860, 768, 683, 582, 557, 376, 250].map(octaves), [3, 3, 3, 3, 2, 1, 1]); for (let w = 390; w < 1000; w++) assert.ok(w / (7 * octaves(w) + 1) >= 24, `${w}: a finger needs 24 pixels`);
+});
+test('the keyboard opens at the usual notes, with the letters in the middle', () => {
+  assert.equal(show('A0', 'C8', 'C4'), 'C2 to C5, A on C3', 'piano'); assert.equal(show('G3', 'A7', 'A4'), 'C3 to C6, A on C4', 'violin: the C below has only its upper part, but the open G is there'); assert.equal(show('E1', 'G4', 'G2'), 'C1 to C4, A on C2', 'double bass');
+  assert.equal(show('Bb1', 'D5', 'Bb2'), 'C2 to C5, A on C2', 'bass clarinet: two notes are not worth an octave'); assert.equal(show('A0', 'C8', 'C4', 2), 'C3 to C5, A on C3'); assert.equal(show('A0', 'C8', 'C4', 1), 'C3 to C4, A on C3');
+});
+test('a range that fits is there as a whole, with no useless octave, and a short one has wider keys', () => {
+  assert.equal(show('E3', 'Bb5', 'Bb4'), 'C3 to C6, A on C4', 'trumpet'); assert.equal(show('C4', 'C7', 'A4'), 'C4 to C7, A on C4', 'flute'); assert.equal(show('Bb3', 'G6', 'C5'), 'A3 to A6, A on C4', 'oboe: from C to C it does not fit');
+  assert.equal(show('Bb3', 'F5', 'G4'), 'A3 to A5, A on C4', 'bugle'); assert.equal(show('C4', 'C6', 'G4'), 'C4 to C6, A on C4', 'soprano'); assert.equal(show('C5', 'C6', 'C5'), 'C5 to C7, A on C5', 'one octave alone would have keys like a toy'); assert.equal(show('C5', 'C6', 'C5', 1), 'C5 to C6, A on C5', 'but not on a phone');
+  for (const { id, range } of real) for (const room of [2, 3]) { const [a, b] = range, { first, keys } = keyboard(range, room), on = c => c + 12 >= a && c <= b; if (b - a <= 12 * room - 1) assert.ok(first <= a && first + keys > b, `${id}: a note is missing`); if (keys > 25) for (let c = first; c < first + keys - 1; c += 12) assert.ok(on(c), `${id}: no note from ${name(c)} on`); }
+});
+test('a letter plays the same note on each width, and its key is on the screen', () => {
+  for (const { id, range } of real) { const all = [1, 2, 3].map(room => keyboard(range, room)); assert.equal(new Set(all.map(k => k.home)).size, 1, id); for (const k of all) assert.ok(within(k, range), `${id}, ${k.keys} keys: ${name(k.home)}`); }
+});
+test('Z and X bring each note under the letters, and each key on the screen, and stop at the ends', () => {
+  for (const { id, range } of real) for (const room of [1, 2, 3]) {
+    const [a, b] = range, typed = new Set(), seen = new Set(), look = k => { for (let i = 0; i < 18; i++) typed.add(k.home + i); for (let i = 0; i < k.keys; i++) seen.add(k.first + i); assert.ok(within(k, range), `${id}, room for ${room}: ${name(k.home)}`); };
+    for (const by of [-12, 12]) { let k = keyboard(range, room), steps = 0; for (look(k); ; steps++) { const to = shifted(k, range, by); if (to.first === k.first && to.home === k.home) break; assert.equal(to.home - k.home, by, `${id}: each step moves the letters by an octave`); k = to; look(k); } assert.ok(steps < 10); }
+    for (let n = a; n <= b; n++) assert.ok(typed.has(n) && seen.has(n), `${id}, room for ${room}: ${name(n)}`);
+  }
 });
