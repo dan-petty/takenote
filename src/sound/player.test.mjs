@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { homes } from './gate.js'; import { lasts, Player } from './player.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { clicks } from './click.js'; import { homes } from './gate.js'; import { lasts, Player } from './player.js';
 /** A sound card that only counts: it knows which parts are connected. */
 function card(t) {
   const param = () => ({ value: 1, fades: [], get now() { return this.value + this.fades.filter(s => s.to === this && !(c.currentTime >= s.over) /* a fade that is over holds the gain no longer */).reduce((sum, s) => sum + s.buffer.last, 0); }, setValueAtTime(v) { this.value = v; }, linearRampToValueAtTime(v) { this.value = v; }, setTargetAtTime(v) { this.value = v; }, cancelScheduledValues() {} }), node = more => ({ to: null, connect(n) { this.to = n; return n; }, disconnect() { this.to = null; }, ...more });
@@ -19,8 +19,9 @@ test('a note can come in and go away slowly, and its recording lasts until then'
   const c = card(t), p = new Player(list), v = p.play('horn', 60, { rise: .4, fall: .9 }); await rest(); assert.ok(heard(c, c.sources[0]) > 0); v.stop(1); assert.equal(heard(c, c.sources[0]), 0); assert.ok(c.sources[0].over > 1.9); t.mock.timers.tick(1800); assert.equal(p.voices.size, 1); t.mock.timers.tick(2000); assert.equal(p.voices.size, 0);
 });
 test('a list that did not load the first time is asked for again with the next note', async t => {
-  const c = card(t); t.mock.method(console, 'warn', () => {}); let down = true; const p = new Player(async () => { if (down) throw new Error('no network'); return list(); }); p.play('horn', 60); await rest(); assert.equal(c.sources.length, 0); down = false; p.play('horn', 60); await rest(); assert.equal(c.sources.length, 1);
+  const c = card(t); t.mock.method(console, 'warn', () => {}); let down = true; const p = new Player(async () => { if (down) throw new Error('no network'); return list(); }); let told = 0; p.failed = () => told++; p.play('horn', 60); await rest(); assert.equal(c.sources.length, 0); assert.equal(told, 1, 'the page can say it'); down = false; p.play('horn', 60); await rest(); assert.equal(c.sources.length, 1); assert.equal(told, 1); p.known = null; down = true; p.play('horn', 60); p.silence(); await rest(); assert.equal(told, 1, 'the visitor has left this page');
 });
+test('the player knows what each sound of the page is, for a report, and the newest one is the last', async () => { const p = new Player(async () => ({ items: { horn: { files: {} }, bell: { recipe: 'bell' } } })); for (const id of ['horn', 'bell', 'kazoo', 'horn']) await p.about(id); assert.deepEqual([...p.asked], [['bell', 'calculated'], ['horn', 'recording']]); p.context = { sampleRate: 48000 }; await clicks(p, 'soft'); assert.deepEqual([...p.asked].at(-1), ['soft-click', 'calculated'], 'a click of the MetroGnome too'); });
 test('a page that nobody sees starts no note', async t => {
   const c = card(t), p = new Player(list); globalThis.document = { hidden: true }; t.after(() => { delete globalThis.document; }); p.play('horn', 60).stop(); p.play('horn', 60, { dur: 1 }); await rest(); assert.equal(c.sources.length, 0); document.hidden = false; p.play('horn', 60); await rest(); assert.equal(c.sources.length, 1);
 });

@@ -16,7 +16,7 @@ export default {
 | --- | --- |
 | `kit` | The model kit, `src/core/kit.js`. `kit.T` is three.js. Units are meters or any unit that suits the drawing |
 | `data(name)` | The promise of `data/<name>.json`. `library(data)` from `src/core/library.js` gives all instruments as a Map |
-| `side` | The element for the text panel at the right. Fill it with `el()`, `tag()`, `button()`, `cite()` from `src/core/notes.js`. Boxes with text need the id `part-panel` for their look; lists that open one row at a time come from `src/core/rows.js` |
+| `side` | The element for the text panel at the right. Fill it with `el()`, `tag()`, `button()`, `cite()` from `src/core/notes.js`. Where a text says where a sound comes from, `tellUs('sound')` adds the links for a report. Boxes with text need the id `part-panel` for their look; lists that open one row at a time come from `src/core/rows.js` |
 | `arg`, `setArg(a)` | What the scene shows, from the address `#scene-style-arg`. `setArg` changes the address without a new page. Use only small letters, digits, hyphens and points in it. A visitor can type anything there: look `arg` up in a list or a Map, and show something else if it is not there |
 | `open({ scene, arg })` | Goes to another page. The way back stays |
 | `rebuild(content)` | Shows a new drawing in place of this one. `refresh()`: the labels of this one changed |

@@ -64,8 +64,12 @@ export default {
     const play = button('Play', () => s.now?.toggle(), 'go'), speed = el('input', { type: 'range', min: 50, max: 150, step: 5, value: 100, id: 'speed', oninput: () => { s.speed = speed.value / 100; speed.setAttribute('aria-valuetext', `${speed.value} percent`); clearTimeout(speed.due); speed.due = setTimeout(() => s.now?.again(), 150); /* each change starts the notes again: once, when the hand rests */ } });
     // The text of the score. Behind it lies a copy that nobody sees, except for the lines under the notes that sound: color never stands behind a letter.
     const area = el('textarea', { id: 'abc', rows: 9, spellcheck: false, autocapitalize: 'off', autocomplete: 'off', 'aria-describedby': 'abc-says' }), copy = el('pre', { 'aria-hidden': 'true' }), sheet = el('div', { className: 'sheet' }, copy, area); says.id = 'abc-says'; area.setAttribute('wrap', 'soft');
-    /** Underlines places of the text: [[from, to]]. show: brings the first one into view. */
-    const under = (list, show) => { const t = area.value, out = []; let n = 0; for (const [a, b] of [...list].sort((p, q) => p[0] - q[0])) { if (a < n) continue; out.push(t.slice(n, a), el('u', {}, t.slice(a, b))); n = b; } copy.replaceChildren(...out, `${t.slice(n)}\n`); if (show && list.length) { const u = copy.querySelector('u'); area.scrollTop = clamp(area.scrollTop, u.offsetTop - area.clientHeight * .7, u.offsetTop - area.clientHeight * .25); } copy.scrollTop = area.scrollTop; };
+    /** Underlines places of the text: [[from, to]]. show: brings the first one into view. A closed editor has no marks and costs nothing. The browser marks the places, and the text stays one piece: to make it again for each note took half of the time of a phone. A browser that cannot do it shows no lines. Some have the object and not the look, so it is the look that is asked for. */
+    const marks = globalThis.CSS?.supports?.('selector(::highlight(x))') ? CSS.highlights : null, under = (list, show) => {
+      if (!editor.open) { marks?.delete('sounds'); return; } const t = `${area.value}\n`, fresh = copy.firstChild?.data !== t; if (fresh) copy.textContent = t;
+      const [text] = copy.childNodes, range = ([a, b]) => { const r = document.createRange(); r.setStart(text, Math.min(a, t.length)); r.setEnd(text, Math.min(b, t.length)); return r; }; marks?.set('sounds', new Highlight(...list.map(range)));
+      if (show && list.length) { const y = range(list[0]).getBoundingClientRect().top - copy.getBoundingClientRect().top + copy.scrollTop; area.scrollTop = clamp(area.scrollTop, y - area.clientHeight * .7, y - area.clientHeight * .25); } if (show || fresh) copy.scrollTop = area.scrollTop;
+    };
     area.onscroll = () => { copy.scrollTop = area.scrollTop; };
     const editor = el('details', { className: 'editor' }, el('summary', {}, el('span', {}, 'Change the notes')), el('p', {}, 'This text is the score. Change a letter, and you hear the new note.'), sheet, says,
       el('p', { className: 'howto' }, el('b', {}, 'C D E'), ' are notes, ', el('b', {}, 'c d e'), ' the same ones higher. ', el('b', {}, 'C,'), ' goes down an octave, and ', el('b', {}, "c'"), ' goes up. ', el('b', {}, 'C2'), ' lasts twice as long, ', el('b', {}, 'z'), ' is a rest, ', el('b', {}, '^F'), ' is F sharp and ', el('b', {}, '_B'), ' is B flat. ', el('b', {}, '[CEG]'), ' is a chord and ', el('b', {}, '|'), ' ends a bar. The name behind ', el('b', {}, 'V:'), ' chooses the instrument. ', cite(ABC)));
@@ -138,7 +142,7 @@ export default {
       function glow() {
         if (!live()) return; const loud = [...heard()], notes = chosen(), out = notes.map(e => [idOf(e), idOf(e) + 1]), who = new Set(); if (st.hover?.player != null) who.add(groups[st.hover.player]); if (st.hover?.reads) who.add(st.hover.reads);
         eng.sounds([...loud.map(e => { const { t, i } = slot.get(e); return { mesh: t.bodies, at: i, n: 1 }; }), ...new Set(loud.map(e => groupOf(e.voice).model))]);
-        for (const g of who) for (const [a, z] of eng.idsOf(g.model)) out.push([a + 1, z + 1]); eng.glow(out.sort((a, b) => a[0] - b[0])); under([...new Set([...loud, ...notes])].map(e => e.text), !st.on.size && notes.length > 0); sheet.ring([...st.rung.keys()]);
+        for (const g of who) for (const [a, z] of eng.idsOf(g.model)) out.push([a + 1, z + 1]); eng.glow(out.sort((a, b) => a[0] - b[0])); under(area.value === abc ? [...new Set([...notes, ...loud])].map(e => e.text) : [] /* a letter is new, and the places are of the old text */, !st.on.size && notes.length > 0); sheet.ring([...st.rung.keys()]);
       }
       const hears = g => s.solo == null || s.solo === g.index, name = (e, t = slot.get(e).t) => (t.v.drums ? cap(drumName(e.note)) : pretty(spell(e.note, e.step))), about = e => { const { t } = slot.get(e), w = t.wr?.shift && !t.v.drums ? ` The player reads ${pretty(spell(e.note - t.wr.shift, e.step - t.wr.steps))}.` : ''; return `${cap(lengthName(e.whole))}, ${loud(e.force)}. ${t.g.name}.${w}`; };
       const tell = e => { const b = bars.findLast(b => b.at <= e.start + .001); said.textContent = `${name(e)}: ${about(e)}${b ? ` ${barName(b)}.` : ''}`; };
@@ -147,9 +151,10 @@ export default {
       /** One note alone, because the visitor clicked it. */
       const ring = e => { s.mark = e; const { t } = slot.get(e), dur = Math.max(.25, Math.min(3, e.dur)); sound.play(e.id, e.note, { dur, force: e.force }); clearTimeout(st.rung.get(e)); st.rung.set(e, setTimeout(() => { st.rung.delete(e); glow(); }, Math.max(.4, dur) * 1000)); t.g.hop = 1; tell(e); glow(); };
       const sounding = () => { const text = st.show?.waiting ? 'The instruments load\u2026' : wordsAt(st.words, st.show?.time() ?? st.at); if (text !== st.said) said.textContent = st.said = text; /* what the visitor asked about a note stays until the next words */ };
+      const seats = placesOf(voices, piece && bands.find(b => b.piece?.score === piece.id)); // before the press on Play, which must be quick
       function start(from = 0, same) { // same: it goes on where it is, only the speed or the players are new, so a picture that the visitor turned stays
         st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; if (from >= length - .05) from = 0; st.at = from; if (!same) eng.hand = false; said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Stop'; st.said = null; st.words = told(bars, length, (a, b) => { const on = during(events, a, b); return listed(groups.filter(g => hears(g) && g.voices.some(v => on.has(v))).map(g => g.name)) || 'silence'; }, s.speed);
-        boss.node.visible = beats.on && !still && st.above == null; const up = boss.lead(score, from, s.speed), seats = placesOf(voices, piece && bands.find(b => b.piece?.score === piece.id));
+        boss.node.visible = beats.on && !still && st.above == null; const up = boss.lead(score, from, s.speed);
         st.show = perform(events, sound, { bars, place: seats, free: !piece?.own && !seats.steady, from, speed: s.speed, lead: same ? 0 : up /* the seconds of his upbeat */, hears: e => hears(groupOf(e.voice)), on: e => { const g = groupOf(e.voice); if (!hears(g)) return; st.on.add(e); g.hop = Math.max(g.hop, e.force); }, off: e => st.on.delete(e), change: () => { glow(); sounding(); }, end: () => stop(true), cut: () => stop() });
         boss.follow(st.show); if (wanted.on) sheet.show(); if (sheet.shown && !same) fold(true); /* on a phone the text makes room */ sheet.run(st.show, from); if (!was) refresh(); sounding(); eng.touch();
       }
@@ -231,11 +236,11 @@ export default {
         view: { target: f.target, height: f.height, aspect: f.aspect, az: az0, pol: ISO }, radius: Math.max(f.height, f.height * f.aspect) * 1.3, aim: az => framed(START, az).target, size: az => framed(START, az),
         main: () => [...groups.flatMap(g => [V(g.word - g.wide, 0, g.z + .7), V(g.word - g.wide, 0, g.z - .9), V(g.x0, g.size.y * g.k, g.z)]), ...[back, front].flatMap(z => [V(0, 0, z), V(Math.min(end, 4), tall, z)])], /* a phone comes closer: the names, the players and the beginning stay in view */ explode: t => { st.t = t; place(); }, callouts, signs, find, point, tick, get rests() { return !st.show; }, /* only the light of the music moves by itself */ hint: d => (d.event ? `${press} to hear it.` : ' ') /* the other notes say themselves what a click does */,
         plan: (on, az = 0) => { st.above = on ? az : null; place(); }, // from above an instrument lies on its back
-        end() { stop(); gone = true; sheet.close(); for (const t of st.rung.values()) clearTimeout(t); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', away); if (s.now === me) s.now = null; },
+        end() { stop(); gone = true; sheet.close(); for (const t of st.rung.values()) clearTimeout(t); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', away); if (s.now === me) { s.now = null; under([]); /* the marks belong to the page, and would keep the text of a scene that is gone */ } },
       };
       const at_ = i => (i == null ? null : events.find(e => i >= e.text[0] && i <= e.text[1] && (i < e.text[1] || !events.some(q => q.text[0] === i))) || null); // the note at a place of the text
       const me = {
-        content: c, toggle, stop, again, lead, read: () => { explain(); refresh(); sheet.asRead(s.reads); },
+        content: c, toggle, stop, again, lead, glow, read: () => { explain(); refresh(); sheet.asRead(s.reads); },
         print: on => { if (on) { wanted.on = true; sheet.show(); } else sheet.away(); },
         /** The visitor changed this note: it sounds. */
         hear(i) { const e = at_(i); if (e) ring(e); },
@@ -252,16 +257,16 @@ export default {
     }
 
     /** The notes begin below the names and the clefs: the open text shows them. */
-    const toNotes = () => { const k = /^K:.*\n/m.exec(area.value); if (editor.open && k && k.index + k[0].length < area.value.length) { under([[k.index + k[0].length, k.index + k[0].length + 1]], true); under([]); } }; editor.addEventListener('toggle', toNotes);
+    const toNotes = () => { const k = /^K:.*\n/m.exec(area.value); if (k && k.index + k[0].length < area.value.length) under([[k.index + k[0].length, k.index + k[0].length + 1]], true); under([]); }; editor.addEventListener('toggle', () => { toNotes(); s.now?.glow(); /* what sounds, or the note that the visitor chose */ });
     /** Reads the text and makes its drawing, or says what is wrong and returns null. */
     function make(abc, piece) {
       let score; try { score = parse(abc, { lib }); } catch (e) { console.warn(e); says.textContent = 'I cannot read this text.'; return null; }
       if (!score.events.length) { says.textContent = score.warnings[0] || 'There are no notes yet. Write some letters below the line K:.'; return null; }
       s.solo = null; s.mark = null; const d = draw(abc, score, piece); s.now?.stop(); s.now = d; d.words(); if (s.notes) d.print(true); return d.content;
     }
-    const fill = t => { area.value = t; under([]); toNotes(); };
+    const fill = t => { area.value = t; toNotes(); };
     sel.onchange = async () => {
-      const id = sel.value; clearTimeout(typing); try { const abc = id === OWN ? s.mine ?? STARTER : await load(id); if (sel.value !== id || !sel.isConnected) return; fill(abc); const c = make(abc, byId.get(id)); if (c) { rebuild(c); if (id === OWN) { editor.open = true; share(abc); } else setArg(id); } } catch (e) { says.textContent = e.message; editor.open = true; }
+      const id = sel.value; clearTimeout(typing); try { const abc = id === OWN ? s.mine ?? STARTER : await load(id); if (sel.value !== id || !sel.isConnected) return; fill(abc); if (id === OWN) editor.open = true; /* what is wrong in it stands there too */ const c = make(abc, byId.get(id)); if (c) { rebuild(c); if (id === OWN) share(abc); else setArg(id); } } catch (e) { says.textContent = e.message; editor.open = true; }
     };
     let typing = 0, sent = 0;
     /** The text goes into the address, so that a link brings the same score. A long one has no link. */

@@ -28,7 +28,7 @@ test('a finger that is late in wireless headphones gives the value, and the exer
 });
 test('he can begin to tap after the first clicks, and what he taps before that does not count', async t => { for (const [name, habit] of Object.entries({ later: i => (i < 4 ? null : .05), wild: i => (i < 3 ? .3 * (i % 2) : .05) })) await t.test(name, async t => { const v = visit(t, { habit }); v.tap(); await v.run(9.5); near(v.own.by, .05, .004); }); });
 test('uneven taps bring kind words, another try, and a way to go on without it', async t => {
-  const v = visit(t, { habit: uneven }); v.tap(); await v.run(9.2); assert.match(v.says.text, /do not come together yet\. That is quite common/); assert.deepEqual([v.own.known, v.log.done, v.view.first.text], [false, 0, 'Once more']);
+  const v = visit(t, { habit: uneven }); v.tap(); await v.run(9.5); assert.match(v.says.text, /do not come together yet\. That is quite common/); assert.deepEqual([v.own.known, v.log.done, v.view.first.text], [false, 0, 'Once more']);
   v.tap(); assert.equal(v.view.first.text, 'Once more', 'a finger that taps on starts nothing'); await v.run(1.5); v.named('Go on without it').onclick(); assert.deepEqual([v.log.done, v.own.asks, v.own.known, v.own.late], [1, false, false, 0]);
 });
 test('the second try counts as the first one', async t => { let bad = true; const v = visit(t, { habit: i => (bad ? uneven(i) : .08) }); v.tap(); await v.run(11); assert.equal(v.own.known, false); bad = false; v.again(); assert.equal(v.named('Go on without it'), undefined); await v.run(9.5); near(v.own.by, .08, .004); });

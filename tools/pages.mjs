@@ -1,6 +1,6 @@
 // The text pages of the site, one for each instrument, model, ensemble, piece of music and tour, and a list of all pages. tools/site.mjs calls it when it makes the site folder.
 // A search engine, a shared link and a browser without 3D see one address for each thing. Each page has the words, the numbers, the sound and the sources of its drawing, and a link to the drawing.
-import { FOLDER, REPO, mistake, pageOf } from '../src/core/pages.js'; import { go, slug } from '../src/core/doors.js'; import { SECTIONS, span } from '../src/core/library.js'; import { hz, midi, pretty } from '../src/core/music.js'; import { modelOf } from '../src/instruments/index.js'; import { scenes } from '../src/scenes/index.js';
+import { FOLDER, REPO, pageOf } from '../src/core/pages.js'; import { MAIL, report } from '../src/core/report.js'; import { go, slug } from '../src/core/doors.js'; import { SECTIONS, span } from '../src/core/library.js'; import { hz, midi, pretty } from '../src/core/music.js'; import { modelOf } from '../src/instruments/index.js'; import { scenes } from '../src/scenes/index.js';
 import { ensembles, lib, licensePage, models, others, pieces, read, sounds, there, tours } from './data.mjs';
 /** The address of the site. */
 export const HOME = read('index.html').match(/rel="canonical" href="([^"]+)"/)?.[1] || 'https://takenote.danielpetty.com/';
@@ -64,7 +64,7 @@ export function things() {
   for (const t of tours) { const seen = t.stops.map(([d]) => page.get(pageOf(...Object.values(go(d))))); put('tour', t.id, t.name, t.what, part(`Its ${t.stops.length} stops`, `<ol>\n${t.stops.map(([d, says], i) => `<li>${p(says)}<p><a href="${up}${esc(drawing('tour', `${t.id}.${i + 1}`))}">Open stop ${i + 1}</a>${seen[i] ? ` \u00b7 ${link(d, `Read about it: ${seen[i].name}`)}` : ''}</p></li>`).join('\n')}\n</ol>`), { '@type': 'Thing', name: t.name }); }
   return out;
 }
-const frame = ({ title, about, address, image, up: to, body, thing }) => `<!DOCTYPE html>
+const frame = ({ title, about, address, image, up: to, body, thing, wrong = report('fact', { page: HOME + address, name: title.replace(/ \u00b7 TakeNote$/, '') }) }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -90,7 +90,7 @@ const frame = ({ title, about, address, image, up: to, body, thing }) => `<!DOCT
 <main>
 ${body}
 </main>
-<footer>TakeNote is an independent project. Names of makers and products belong to their owners, who have no part in it and do not endorse it. The recordings keep the licenses of their <a href="${REPO}/blob/main/SOURCES.md">sources</a>. <a href="${esc(mistake(HOME + address, {}))}" rel="noopener">Found a mistake? Tell us</a> on GitHub.</footer>
+<footer>TakeNote is an independent project. Names of makers and products belong to their owners, who have no part in it and do not endorse it. The recordings keep the licenses of their <a href="${REPO}/blob/main/SOURCES.md">sources</a>. <a href="${esc(wrong.form)}" rel="noopener">${wrong.text}</a> (public, on GitHub) or write an email to <a href="${esc(wrong.mail)}">${MAIL}</a>.</footer>
 </body>
 </html>
 `;
