@@ -1,6 +1,6 @@
 // The calculated voices of the electric and electronic instruments. Each one is built like its circuit: what the player of the real thing can turn, plug or press has its own number here or in tools/sound/electric.json.
 // The first half is plain arithmetic, so that node can test it. The second half joins the nodes of the browser. See docs/SOUND.md for the form of a recipe.
-import { Gate, opening } from './gate.js';
+import { Gate, homes, opening } from './gate.js';
 const TAU = 2 * Math.PI, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), db = v => 10 ** (v / 20);
 /** Noise that is the same each time: a function that gives numbers from -1 to 1. */
 export const dice = (seed = 1) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 2147483648 - 1; };
@@ -227,8 +227,11 @@ class Bench {
   ring(hz, dies, loud = 1, from = this.at) { const w = Math.min(.001, .16 / hz), f = this.filter('bandpass', hz, Math.PI * hz * dies); this.tick(loud * dies / (2 * w), w, from).connect(f); this.awake(from, from + dies * 7).connect(f); return f; }
   /** Noise that dies away. */
   hiss(loud, dies, from = this.at, more = {}) { const g = this.gain(0); g.gain.setValueAtTime(loud, from); g.gain.setTargetAtTime(0, from + (more.stay || 0), dies); this.noise(from, from + (more.stay || 0) + dies * 8).connect(g); return g; }
-  /** Sends the note also into a tank of steel springs or a room. All notes share it, because a new one needs much time to start. */
-  space(kind, wet) { const all = state(this.c), id = `space ${kind}`; if (all[id]?.to !== this.to) { const v = this.c.createConvolver(); v.buffer = keep(this.c, kind, () => tape(this.c, SPACES[kind](this.c.sampleRate))); v.connect(this.to); all[id] = { to: this.to, v }; } this.chain(this.gate, this.gain(wet * this.out.gain.value), all[id].v); }
+  /** Sends the note also into a tank of steel springs or a room. All notes share it, because a new one needs much time to start. The room hears the note as it comes out: a note that fades away also fades there. */
+  space(kind, wet) {
+    const all = state(this.c), id = `space ${kind}`, { from, to } = homes.get(this.to) ?? { from: this.last.out, to: this.to };
+    if (all[id]?.to !== to) { const v = this.c.createConvolver(); v.buffer = keep(this.c, kind, () => tape(this.c, SPACES[kind](this.c.sampleRate))); v.connect(to); all[id] = { to, v }; } this.chain(from, this.gain(wet), all[id].v);
+  }
 }
 const SPACES = {
   /** Two springs. High tones need longer for the way than low ones, so each echo becomes a chirp. */

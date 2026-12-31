@@ -69,9 +69,9 @@ const STRUCK = /^(plucked|guitar|steel|amplifier|fuzz|wah|echoes|talkbox|clavine
 export const dies = s => !!s && (s.files ? !s.loops : STRUCK.test(s.recipe));
 /** The beats after which a note is played again: never when it goes on by itself. alone: nothing else sounds. A recording of more than 3 seconds, such as a cymbal, rings long enough for a bar, and a tape of the Mellotron ends after 8 seconds. */
 const again = (s, alone) => (s?.recipe === 'mellotron' ? 8 : !dies(s) ? Infinity : alone && !(s.files?.list?.[0].buffer.duration > 3) ? 2 : 4);
-/** The same player, but each note goes away slowly, so the old sound fades under the new one. release: for the notes that it mixes ahead of time. */
+/** The same player, but each note goes away slowly, so the old sound fades under the new one. release: for the notes that it mixes ahead of time, and soft: also a bow and a breath end so slowly there. */
 export const gentle = (sound, fall = FADE) => {
-  const more = { play: (id, note, o) => sound.play(id, note, { fall, ...o }), about: async id => { const s = await sound.about(id); return s && { ...s, release: fall, ...(s.recipe && { with: { ...s.with, release: fall } }) }; } };
+  const more = { play: (id, note, o) => sound.play(id, note, { fall, ...o }), about: async id => { const s = await sound.about(id); return s && { ...s, release: fall, soft: true, ...(s.recipe && { with: { ...s.with, release: fall } }) }; } };
   return new Proxy(sound, { get: (o, k) => (Object.hasOwn(more, k) ? more[k] : Reflect.get(o, k)) });
 };
 /**

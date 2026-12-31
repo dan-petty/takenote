@@ -12,8 +12,11 @@ export class Reel {
     media.addEventListener('sourceopen', () => { URL.revokeObjectURL(url); media.duration = 0; /* it grows with the pieces. Else it has no end, and the phone shows each key that is pressed as music in its notifications */ const b = media.addSourceBuffer(TYPE); b.addEventListener('updateend', () => this.next()); this.buffer = b; this.next(); }, { once: true });
   }
   static get can() { try { return MediaSource.isTypeSupported(TYPE); } catch { return false; } }
-  /** The browser takes one piece at a time. */
-  next() { const { buffer, line, media } = this; if (!buffer || buffer.updating || media.readyState !== 'open') return; if (line.length) buffer.appendBuffer(line.shift()); else if (this.over) media.endOfStream(); }
+  /** The browser takes one piece at a time, and none while its store is full (12 MB in Chromium, 42 seconds): then it gets the piece a little later, when it has played some. */
+  next() {
+    const { buffer, line, media } = this; if (!buffer || buffer.updating || media.readyState !== 'open') return; if (!line.length) { if (this.over) media.endOfStream(); return; }
+    try { buffer.appendBuffer(line[0]); line.shift(); } catch (e) { if (e.name !== 'QuotaExceededError') throw e; this.full ??= setTimeout(() => { this.full = null; this.next(); }, 500); }
+  }
   /** out: a piece from flac.js that begins at this.end, or the two sides as samples. n: how many samples it has. */
   add(out, n) { if (this.quiet) return; this.line.push(out.length === 2 && !this.whole ? piece(...out, this.end, this.frame) : this.whole ? out : out[0]); this.end += n; this.next(); }
   /** Nothing comes after this. */

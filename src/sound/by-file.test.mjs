@@ -1,5 +1,6 @@
 // node --test src/sound/by-file.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
+const wait = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => { const t = wait(f, ms, ...a); if (ms > 5000) t.unref(); return t; }; // the mixer stays for a minute without work, but the test does not have to
 /** Elements whose clock runs with the page, and that keep the pieces they get. There is no AudioContext at all: a player that asks for one fails here. */
 const made = []; globalThis.Audio = class extends EventTarget {
   constructor() { super(); Object.assign(this, { paused: true, ended: false, volume: 1, got: 0, src: '' }); made.push(this); }
@@ -8,7 +9,7 @@ const made = []; globalThis.Audio = class extends EventTarget {
 };
 globalThis.MediaSource = class extends EventTarget {
   static isTypeSupported() { return true; } constructor() { super(); this.readyState = 'open'; setTimeout(() => this.dispatchEvent(new Event('sourceopen'))); }
-  addSourceBuffer() { const b = new EventTarget(); return Object.assign(b, { updating: false, appendBuffer: () => { assert.ok(!b.updating, 'one piece at a time'); b.updating = true; setTimeout(() => { b.updating = false; b.dispatchEvent(new Event('updateend')); }); } }); } endOfStream() { this.readyState = 'ended'; }
+  addSourceBuffer() { const b = new EventTarget(); return Object.assign(b, { updating: false, appendBuffer: () => { assert.ok(!b.updating, 'one piece at a time'); if (MediaSource.full) throw new DOMException('full', 'QuotaExceededError'); b.updating = true; setTimeout(() => { b.updating = false; b.dispatchEvent(new Event('updateend')); }); } }); } endOfStream() { this.readyState = 'ended'; }
 }; globalThis.OfflineAudioContext = class { sampleRate = 48000; }; URL.createObjectURL = () => 'blob:x'; URL.revokeObjectURL = () => {};
 const { FilePlayer } = await import('./by-file.js'), { Reel } = await import('./reel.js'), { metronome } = await import('./metronome.js'), { clicks } = await import('./click.js'), sleep = s => new Promise(r => setTimeout(r, 1000 * s)), until = async (ok, what) => { for (let i = 0; i < 2000 && !ok(); i++) await sleep(.01); assert.ok(ok(), what); };
 const items = { lute: { recipe: 'plucked', with: { open: [43, 48, 53, 57, 62, 67], mm: 690, made: 'gut', place: 105 } }, cornett: { recipe: 'lips', with: { fall: [17, 11.5], flat: [450, 950] } } }, studio = () => { made.length = 0; return new FilePlayer(async () => ({ items })); }, sounding = () => made.filter(e => !e.paused);
@@ -42,5 +43,21 @@ test('a metronome in an element: each click is the same wave at its exact sample
 });
 test('somebody conducts through an element: it runs before the first beat, each part goes on where the last one ended, and one hears of a part that is late', async () => {
   const p = studio(), late = [], flow = p.flow({ late: s => late.push(s), gone() {} }), part = [new Float32Array(3840), new Float32Array(3840)]; await flow.ready; const at = flow.begin(); assert.ok(at > flow.clock.currentTime && at - flow.clock.currentTime <= flow.lead[0] + .03); assert.equal(Math.round(at * 48000) % flow.frame, 0);
-  const [reel] = p.tones; for (let i = 0; i < 4; i++) flow.add(part, 0, 3840); assert.equal(reel.end, Math.round(at * 48000) + 4 * 3840); assert.equal(late.length, 0); await sleep(.7); flow.add(part, 0, 3840); flow.stop(); assert.equal(late.length, 1); assert.ok(late[0] > 0 && late[0] < flow.lead[0] / 2); assert.equal(sounding().length, 0); assert.ok(!p.tones.size);
+  const [reel] = p.tones; for (let i = 0; i < 4; i++) flow.add(part, 0, 3840); assert.equal(reel.end, Math.round(at * 48000) + 4 * 3840); assert.equal(late.length, 0); await until(() => reel.left < .2, 'the next part is late'); flow.add(part, 0, 3840); flow.stop(); assert.equal(late.length, 1); assert.ok(late[0] > .04 && late[0] < .25); assert.equal(sounding().length, 0); assert.ok(!p.tones.size);
+});
+test('a phrase that was planned ends at once, and what comes too late leaves nothing behind', async () => {
+  const p = studio(), l = [0, 1, 2].map(at => p.play('cornett', 60, { at, dur: .9 })); await until(() => l[0].of, 'the phrase sounds'); for (const v of l) v.stop(); assert.equal(sounding().length, 0); assert.ok(l.every(v => v.ended));
+  const { mix } = p; p.mix = async (...a) => { const take = await mix.apply(p, a); await sleep(.5); return take; }; const v = p.play('cornett', 62); await sleep(.05); v.stop(); await until(() => p.count > 1 && !p.takes.size, 'the take is gone'); assert.equal(sounding().length, 0);
+});
+test('a slow end does not wait for a mixer whose answer nobody takes', async () => {
+  const p = studio(), v = p.play('cornett', 60, { fall: .9 }); await until(() => v.of, 'it begins'); const take = v.of; take.asked = true; v.until = .1; const end = take.let().then(() => true); take.reel.halt(); assert.ok(await Promise.race([end, sleep(.3)]));
+});
+test('a recording that comes later than the piece is left for the player', async () => {
+  const p = studio(), late = { id: 'cello', note: 48, at: 0, dur: 1, force: .5 }, here = { ...late, id: 'viol' }, rest = [late, here], reel = await p.reel({ rest, notes: [], used: new Map(), others: [] }, new Map([['cello', { files: { 48: 'c.mp3' } }], ['viol', { files: { list: [] } }]])); assert.deepEqual(rest, [late]); reel.halt();
+});
+test('a browser whose store is full gets the rest later, and nothing is lost', async () => {
+  const reel = new Reel(48000), side = new Float32Array(480); await sleep(.05); MediaSource.full = true; for (let i = 0; i < 3; i++) reel.add([side, side], 480); reel.finish(); await sleep(.1); assert.equal(reel.line.length, 3); assert.equal(reel.media.readyState, 'open'); MediaSource.full = false; await until(() => reel.media.readyState === 'ended', 'all of it is handed over'); assert.equal(reel.line.length, 0);
+});
+test('a page that is too busy to fill an element in time keeps more ready from then on', async () => {
+  const p = studio(), clicks = p.ticker(() => {}); clicks.go(); const [reel] = p.tones; await until(() => reel.time > 0, 'it runs'); for (const end = performance.now() + 1000 * (reel.left - .05); performance.now() < end;); await sleep(.1); assert.ok(reel.left > .85, `${reel.left} s`); clicks.stop();
 });

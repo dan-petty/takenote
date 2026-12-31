@@ -14,6 +14,9 @@ function slide(c, to, shape, seconds, at) {
 /** A gain that opens in so many seconds: { node, s }. s: the source that opens it, and holds it open until somebody stops it. */
 export function opening(c, at, seconds) { const node = c.createGain(); node.gain.value = 0; return { node, s: slide(c, node.gain, 'rise', seconds, at) }; }
 
+/** What the notes share, such as a room: for the way in of a note { from, to }. from: where the note comes out, with its own rise, fall and loudness. to: where all notes go. */
+export const homes = new WeakMap();
+
 export class Gate {
   /** The sound goes into `in` and comes out of `out`, and goes on to `to`. rise: the seconds from `at` on in which it opens. Without it the gate is open: a stroke must not get softer, and samples that begin in silence need no more. */
   constructor(c, to = null, { at = 0, rise = 0 } = {}) { this.c = c; this.in = this.out = c.createGain(); if (to) this.out.connect(to); this.first = null; if (rise) { const o = opening(c, at, rise); o.node.connect(this.out); this.in = o.node; this.first = o.s; } this.last = null; this.due = Infinity; }
