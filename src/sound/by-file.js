@@ -5,7 +5,7 @@ import { makes } from './acoustic.js';
 import { sorted } from './ahead.js';
 import { after, offline, RATE } from './nodes.js';
 import { Partials } from './partials.js';
-import { fits, heard, Player } from './player.js';
+import { fits, heard, LATE, Player } from './player.js';
 import { Reel } from './reel.js';
 import { padded } from './sinc.js';
 import { lin } from './tone.js';
@@ -82,7 +82,7 @@ export class FilePlayer extends Player {
     if (hand[1]) for (const v of [...hand]) { const s = v.dur == null && await this.about(v.id); if (s?.recipe && !Object.hasOwn(makes, s.recipe)) { hand.splice(hand.indexOf(v), 1); this.sing([v]).catch(e => this.fail(e, v.turn)); } } if (!hand[0]) return; // a held note that is made only for some seconds needs its own element
     const [v] = hand, { turn } = v, from = performance.now(), key = keyOf(v), alone = hand.length === 1 && !v.at && !v.bend && v.gain === 1 && !v.rise && !v.fall, one = alone && v.dur == null; let take = alone && (one ? color(v.force) === PLAIN : v.force === this.near?.force) ? this.first.get(key) : null;
     if (take) this.first.delete(key); else take = await this.mix(hand, one);
-    if (!take) return; if (one) take.loud = loud(v.force); /* several notes together are softer in the file: the volume gives that back, as far as there is room */ if (turn !== this.turn || (hand.every(v => v.until != null) && performance.now() - from > 400)) return this.drop(take); /* its recording came too late: the next note has it */ take.voices = hand; for (const v of hand) { v.of = take; if (take.rings) v.until = null; v.rings = take.rings; }
+    if (!take) return; if (one) take.loud = loud(v.force); /* several notes together are softer in the file: the volume gives that back, as far as there is room */ if (turn !== this.turn || (hand.every(v => v.until != null) && performance.now() - from > LATE)) return this.drop(take); take.voices = hand; for (const v of hand) { v.of = take; if (take.rings) v.until = null; v.rings = take.rings; }
     take.reel.done = () => { clearInterval(take.timer); this.sounding.delete(take); this.takes.delete(take.id); this.send({ id: take.id, end: true }); for (const v of hand) v.ended = true; this.share(); }; const old = [...this.sounding].filter(t => !t.reel.fall); if (old.length >= MOST) old[0].reel.close(old[0].fall);
     this.sounding.add(take); this.share(); take.play(); take.let(); if (alone) { await sleep(300); const { near } = this; if (near?.id === v.id && near.dur === v.dur && (one || near.notes.includes(v.note))) this.keep(near, v.note).catch(() => {}); }
   }
