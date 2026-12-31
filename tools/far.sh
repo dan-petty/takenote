@@ -6,12 +6,12 @@
 set -euo pipefail
 [ $# -gt 0 ] || { sed -n '2,5s/^# //p' "$0"; exit 2; }
 browser=${SHOT_BROWSER:-browser-gpu/browser} space=${browser%/*} deploy=deploy/${browser#*/}
-locks=${TMPDIR:-/tmp}/takenote-cam started=$locks/far-started log=$(mktemp) job='' door='' way=''; mkdir -p "$locks"
+locks=${TMPDIR:-/tmp}/takenote-cam mark=$locks/far-${browser/\//-} started=$mark-started log=$(mktemp) job='' door='' way=''; mkdir -p "$locks"
 # In the background, because a signal ends only a wait at once. No program keeps the lock: the file server of cam.mjs stays when the job ends.
 run() { local code=0; "$@" <&0 9>&- & job=$!; wait "$job" || code=$?; job=''; return "$code"; }
 # Ends a program, after 10 seconds by force: nothing may keep the browser from its stop.
 end() { [ -z "$1" ] || { kill "$1" 2>/dev/null; for _ in $(seq 100); do kill -0 "$1" 2>/dev/null || return 0; sleep .1; done; kill -9 "$1"; } || true; }
-# Each job holds a shared lock while it uses the browser. The one that gets the lock alone at its end is the last one. A browser that a person started stays.
+# Each job holds a shared lock of its browser while it uses it. The one that gets the lock alone at its end is the last one. A browser that a person started stays.
 finish() {
   code=$?; trap '' INT TERM HUP; end "$job"; end "$door"; rm -f "$log"
   if ! flock -n -x 9; then echo 'Another job still uses the far browser, and stops it.' >&2
@@ -20,7 +20,7 @@ finish() {
   else echo "THE FAR BROWSER STILL RUNS. Stop it: kubectl -n $space scale $deploy --replicas=0" >&2; code=1; fi
   exit "$code"
 }
-exec 9>"$locks/far.lock"; flock -s 9; trap finish EXIT; trap 'exit 130' INT; trap 'exit 143' TERM HUP
+exec 9>"$mark.lock"; flock -s 9; trap finish EXIT; trap 'exit 130' INT; trap 'exit 143' TERM HUP
 count=$(kubectl -n "$space" get "$deploy" -o jsonpath='{.spec.replicas}')
 if [ "$count" = 0 ]; then touch "$started"; kubectl -n "$space" scale "$deploy" --replicas=1 >/dev/null; fi
 run kubectl -n "$space" rollout status "$deploy" --timeout=5m >&2

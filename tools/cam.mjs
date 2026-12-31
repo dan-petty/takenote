@@ -20,7 +20,7 @@ async function place() {
   const from = Date.now(); ticket = `wait-${from}-${process.pid}-${home ?? 'any'}`; fs.writeFileSync(path.join(locks, ticket), ''); ended = () => { console.log(`NO PICTURE: after ${Math.round((Date.now() - from) / 1000)} s this job still waits for a place in the browser, with ${line().indexOf(ticket)} jobs before it. Give it more time, or run it again later.`); process.exit(1); };
   for (;;) {
     const all = line(), first = all.slice(0, all.indexOf(ticket)).map(f => f.split('-')[3] ?? '0'); // the jobs before this one, and the browser that each of them needs
-    for (const i of (home === null ? [0, 2, 1, 3] : PLACES[home]).filter(i => !first.includes('any') && !first.includes(FAR ? 'far' : String(Math.floor(i / MOST))))) { const f = `slot-${i}`; try { fs.writeFileSync(path.join(locks, f), String(process.pid), { flag: 'wx' }); drop(ticket); ticket = null; slot = f; home ??= Math.floor(i / MOST); DOOR = [9377, 9379][home]; return; } catch { let who = ''; try { who = fs.readFileSync(path.join(locks, f), 'utf8'); } catch {} if (who && !alive(who)) drop(f); }
+    for (const i of (home === null ? [0, 2, 1, 3] : PLACES[home]).filter(i => !first.includes('any') && !first.includes(FAR ? 'far' : String(Math.floor(i / MOST))))) { const f = `slot-${i}`; try { fs.writeFileSync(path.join(locks, f), String(process.pid), { flag: 'wx' }); drop(ticket); ticket = null; slot = f; home ??= Math.floor(i / MOST); DOOR = [9377, 9379][home]; ended = () => { console.log('NO PICTURE: this job was ended before its page was open.'); process.exit(1); }; return; } catch { let who = ''; try { who = fs.readFileSync(path.join(locks, f), 'utf8'); } catch {} if (who && !alive(who)) drop(f); }
     }
     await sleep(250);
   }
@@ -54,13 +54,12 @@ const [w, h] = (process.env.SIZE || '1100x720').split('x').map(Number), out = pa
 const say = s => { if (!/favicon|GPU stall|ReadPixels/.test(s)) console.log(s.slice(0, 700)); }, limit = (p, sec) => Promise.race([p, sleep(sec * 1000).then(() => null)]), none = why => { console.log(`NO PICTURE: ${why}`); process.exit(1); };
 /** The messages of the page. */
 const tell = (method, p) => { if (method === 'Runtime.consoleAPICalled' && /error|warn|log/.test(p.type)) say(`[${p.type}] ${p.args.map(a => a.value ?? a.description).join(' ')}`); else if (method === 'Runtime.exceptionThrown') say(`[exception] ${p.exceptionDetails.exception?.description || p.exceptionDetails.text}`); else if (method === 'Log.entryAdded' && p.entry.level === 'error' && !/404/.test(p.entry.text)) say(`[log] ${p.entry.text} ${p.entry.url || ''}`); };
-/** A page in a browser of this machine. */
+/** A page in a browser of this machine. It belongs to the connection of this job: the browser closes it when the job ends, also when the job was killed. */
 async function near() {
-  const tab = await (await fetch(`http://127.0.0.1:${DOOR}/json/new?about:blank`, { method: 'PUT' })).json(), ws = new WebSocket(tab.webSocketDebuggerUrl), wait = {}; let n = 0; await new Promise(r => (ws.onopen = r));
+  const { webSocketDebuggerUrl } = await (await fetch(`http://127.0.0.1:${DOOR}/json/version`)).json(), ws = new WebSocket(webSocketDebuggerUrl), wait = {}; let n = 0, sessionId; await new Promise(r => (ws.onopen = r));
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) wait[m.id]?.(m.result || m.error); else tell(m.method, m.params); };
-  const close = id => fetch(`http://127.0.0.1:${DOOR}/json/close/${id}`, { signal: AbortSignal.timeout(5000) }).catch(() => {}), mine = `tab-${process.pid}-${tab.id}`; fs.writeFileSync(path.join(locks, mine), '');
-  for (const f of fs.readdirSync(locks).filter(f => f.startsWith('tab-'))) { const [, pid, id] = f.split('-'); if (!alive(pid)) { await close(id); drop(f); } } // a job that was killed could not close its page
-  return { send: (method, params = {}) => new Promise(r => { wait[++n] = r; ws.send(JSON.stringify({ id: n, method, params })); }), close: async () => { await close(tab.id); drop(mine); } };
+  const send = (method, params = {}) => new Promise(r => { wait[++n] = r; ws.send(JSON.stringify({ id: n, sessionId, method, params })); }), { browserContextId } = await send('Target.createBrowserContext', { disposeOnDetach: true }), { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
+  ({ sessionId } = await send('Target.attachToTarget', { targetId, flatten: true })); return { send, close: () => ws.close() };
 }
 const { send, close } = FAR ? await limit(far(FAR, client, `http://127.0.0.1:${PAGE}`, tell, () => none('the far browser ended.')).catch(e => none(hidden(e.message, FAR))), 60) || none('the far browser gave no page in 60 s. Run it again.') : await near();
 const js = async x => { const r = await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) say(`[eval] ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`); return r.result?.value; };
