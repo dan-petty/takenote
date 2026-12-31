@@ -19,6 +19,8 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 | Sound | Why things make tones, and why a flute does not sound like a clarinet. Large strings, tubes, bars and skins swing in slow motion, and you change them |
 | Score | Short pieces as a score that you can play. You can change the text of the score, or write your own |
 | Practice | The MetroGnome beats the time like a conductor. You choose the tempo, the meter and what clicks between the beats. He can get faster step by step, or be silent for some bars while you keep the time. In another game you stand in front of nine ensembles, from Mantua in 1607 to Munich in 1910, and the players follow your hand. A third one teaches you to read notes, from the first landmark to a line of a real piece in time |
+| Ideas | 42 questions on which people do not agree, for example how a child should begin, or if music can heal. Three to five views stand side by side, each with its critics and its sources. The page does not say who is right |
+| Take part | 32 ways to make music, at any age and any level. You complete a sentence about yourself, and the page shows what fits, with a first step. It also tells what comes near and what is in the way |
 
 | | | |
 | --- | --- | --- |
@@ -27,7 +29,7 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 
 ![Seven steps with small instruments. Each step is one period, in the drawing technique of that time](assets/periods.jpg)
 
-The guided tours go from drawing to drawing with a short text for each. The search also knows the German, French and Italian names of the instruments. Each instrument, model, ensemble, piece and tour also has a plain text page, which works without JavaScript: see [all pages](https://takenote.danielpetty.com/contents/).
+The guided tours go from drawing to drawing with a short text for each. The search also knows the German, French and Italian names of the instruments. Each instrument, model, ensemble, piece, tour, question and way to take part also has a plain text page, which works without JavaScript: see [all pages](https://takenote.danielpetty.com/contents/).
 
 ## Recorded or calculated
 
@@ -75,6 +77,7 @@ The button "Help", or the key `?`, shows all keys on the page.
 
 - The page has no account, no cookies, no advertisements and no statistics.
 - Your browser keeps the loudness that you choose, and whether letters start commands and play notes. Until you close the tab, it also keeps whether the text is folded. The page Practice keeps your settings of the metronome, what you have learned in the note-reading game and which levels of the conducting game you have done, and the page also keeps whether you want to see the MetroGnome beside a piece. These values stay in your browser.
+- What you say about yourself on the page Take part stays there until you close the page. It is in no address, in no storage and in no report.
 - When you write your own score, the address holds its text after the `#`. The browser does not send that part to a server. Each person who has the link can read it.
 - The page asks for your MIDI keyboard only after you press "MIDI". It does not use the microphone.
 - The page loads three.js, abcjs and the letters of the drawings from jsDelivr, and its fonts from Google Fonts. The site itself is on GitHub Pages. As with each page on the web, these servers see your address.
@@ -90,7 +93,7 @@ The page is plain JavaScript modules, with three.js for the drawing.
 | `src/scenes/` | One file for each scene. See [docs/SCENES.md](docs/SCENES.md) |
 | `src/instruments/` | The models. Code makes each one from real dimensions. See [docs/MODELS.md](docs/MODELS.md) |
 | `src/sound/` | The player of the recordings, and the calculated sounds. See [docs/SOUND.md](docs/SOUND.md) |
-| `data/` | The facts with their sources, the scores and the tours. See [docs/DATA.md](docs/DATA.md) |
+| `data/` | The facts with their sources, the questions, the scores and the tours. See [docs/DATA.md](docs/DATA.md) |
 | `assets/` | The recordings, the pictures for links, and the icon |
 | `tools/` | The local server, the checks, the scripts that write the search list, the text pages and the site, and the tools for pictures, sounds and scores |
 
@@ -104,11 +107,12 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 
 The tests need no browser and no packages. The first run loads abcjs and three.js from jsDelivr, and after that they need no internet. `node tools/check.mjs` tests only the data files.
 
-Three files are made from others. A test fails when one of them is old:
+Some files are made from others. A test fails when one of them is old:
 
 | Command | Writes | Run it after a change of |
 | --- | --- | --- |
-| `node tools/search.mjs` | `data/search.json`, the names that the search finds | An instrument, model, ensemble, piece or tour |
+| `node tools/search.mjs` | `data/search.json`, the names that the search finds | An instrument, model, ensemble, piece, tour, question or way to take part |
+| `node tools/ideas.mjs` | `data/ideas/index.json`, the list of all questions. It also names each fault in `data/ideas/` | A question or a way to take part |
 | `node tools/phrases.mjs` | `data/phrases.json`, the passages for the note-reading game | A piece |
 | `node tools/sources.mjs` | `SOURCES.md` | A source |
 | `node tools/preload.mjs` | The list in `index.html` of the files that the browser gets at once | An `import`, a style or a small model |
@@ -131,8 +135,9 @@ If the site gets another address, change the `canonical` link, `og:url` and `og:
 - The first year of an instrument is often an estimate. The page then says "about".
 - A range is the usual one. Good players go further.
 - We seldom know exactly where each player sat. If a source tells it, the page of the ensemble says so.
+- Ideas shows the views that we found, and not all that exist. Ideas and Take part give general information. They do not replace a doctor or a therapist.
 - TakeNote is an independent project. The makers of the instruments have no part in it and do not endorse it. Their names and trademarks belong to them.
 
 ## License
 
-The code, the texts and the drawings have the [MIT license](LICENSE). The recordings do not: each one keeps the license of its source. [SOURCES.md](SOURCES.md) lists each recording and each score with its license. The facts are written in our own words, and each one names its source.
+The code, the texts and the drawings have the [MIT license](LICENSE). The recordings do not: each one keeps the license of its source. [SOURCES.md](SOURCES.md) lists each recording and each score with its license. The facts are written in our own words, with a few short quotes in quotation marks, and each one names its source.

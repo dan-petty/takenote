@@ -1,0 +1,14 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { faults, fields, index, part, people, questions, tries } from './ideas.mjs'; import { lists } from './search.mjs'; import { find, prepare } from '../src/core/search.js';
+test('the names of people are found in a view, and a school or a story is no name', () => {
+  assert.deepEqual(people({ who: 'Carl Orff, Gunild Keetman' }), ['Carl Orff', 'Gunild Keetman']); assert.deepEqual(people({ who: 'J. H. Kwabena Nketia' }), ['J. H. Kwabena Nketia']); assert.deepEqual(people({ who: 'the griots of Mali' }), []);
+});
+test('the index has each question once, with the ways that ask it and the people who speak elsewhere too', () => {
+  const { items, fields: f } = index(), by = new Map(items.map(i => [i.id, i])); assert.equal(items.length, questions.length); assert.deepEqual(f.map(x => x.id), fields.map(x => x.id)); assert.ok(f.every(x => x.group.length));
+  for (const w of part.ways) for (const q of w.asks) assert.ok(by.get(q).ways.includes(w.id), `${w.id}: ${q}`); for (const i of items) { const of = id => new Set(questions.find(q => q.id === id).views.flatMap(people)), mine = of(i.id); for (const id of i.also || []) assert.ok(id !== i.id && !of(id).isDisjointFrom(mine), `${i.id}: ${id}`); }
+});
+test('a fault in the files is told with its place', () => { const { ways } = part, keep = ways[0].first; ways[0].first = 'Sing \u2013 now, and sing again tomorrow with your child.'; assert.ok(faults().some(f => f.startsWith(`${ways[0].id}, first: a dash`))); ways[0].first = keep; assert.deepEqual(faults(), []); assert.ok(faults(d => d !== 'field:ocarina').some(f => f.endsWith('no page field:ocarina'))); });
+test('the search finds a way by what somebody has, and a question by who speaks there', () => {
+  const all = prepare(lists()), first = words => { const x = find(all, words)[0]; return `${x?.scene}:${x?.arg}`; }; for (const [words, door] of [['deaf', 'join:touch-and-sign'], ['blind', 'join:braille'], ['wheelchair', 'join:dance'], ['paralysis', 'join:eyes-and-breath'], ['dementia', 'join:dementia-songs'], ['lullaby', 'join:lullaby'], ['volunteer', 'join:help'], ['too old', 'ideas:too-late'], ['music therapy', 'ideas:healing'], ['abuse', 'ideas:close-and-strict']]) assert.equal(first(words), door, words);
+  assert.ok(find(all, 'Suzuki').filter(x => x.scene === 'ideas').length >= 3); assert.ok(find(all, 'Parkinson').some(x => x.arg === 'dance')); for (const [words, door] of [['violin', 'field:violin'], ['piano', 'field:grand-piano'], ['tuning', 'ideas:tuning'], ['choir', 'field:choir']]) assert.equal(first(words), door, words);
+});
+test('each experiment that the page has is one of its question', () => { for (const t of tries) assert.ok(questions.find(q => q.id === t.ask)?.try[t.n - 1], `${t.ask} ${t.n}`); });

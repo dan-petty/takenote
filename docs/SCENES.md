@@ -37,6 +37,9 @@ export default {
 | `explode(t)`, `start`, `slide` | What the slider does, from 0 to 1, and its first value. Leave `explode` out if there is nothing to pull apart. `slide` is its name, if it is not "Take apart" |
 | `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`, or `eng.tune()` when only colors are new. Without a change do not call it: a still page must cost nothing. For a small thing that moves in every picture call `eng.stir(...objects)`: only the part of the picture around them is drawn again. Such objects need `cast: false`, because their shadow would stay |
 | `rests` | `true` for a drawing in which nothing moves by itself, also no line. A scene in which only the music moves something gives a getter, such as the score: it rests while nothing plays. The page then draws only after `eng.touch()`, `eng.tune()` or a move of the camera. `tick` still runs, and after `eng.stir()` the page draws the small part without the labels |
+| `reads` | `true` for a page that one reads: [Ideas and Take part](#pages-that-one-reads). The camera then stands still, and a wheel or a finger over the drawing moves nothing in it |
+| `room()` | What covers the stage, for a page that lays itself out: `[right, bottom, top, margin]` in pixels. Leave it out, and the page measures the text beside the drawing |
+| `print()` | What a saved picture shows besides the drawing: `{ texts: [element], bottom }`. `bottom` is the height that the picture leaves out below |
 | `keys` | `{ id, range: [low, high, middle], pads, shift }`: shows the keyboard for the instrument `id`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
 | `point(d)`, `hint(d)`, `choose(d)`, `click()` | The pointer is on a thing; a word for it; a click on it; Escape. `rowsOf()` makes them for a list |
@@ -61,6 +64,24 @@ An object with `userData.part = { name, note, enter }` or `userData.label = { na
 - Logic without three.js goes into `src/core/<name>.js` with a test beside it, `<name>.test.mjs`, for `node --test`.
 - On a phone the panel at the side shows only `#part-panel`: put buttons and sliders of the scene into one box with it.
 - CSS of a scene goes into `src/scenes/<id>.css`. Use the variables of the page: `--paper`, `--ink`, `--soft`, `--signal`, `--font`, `--label`.
+
+## Pages that one reads
+
+Ideas and Take part show small groups of figures, and under each group the text that belongs to it. `reading(app, { ... })` of `src/core/reading.js` makes such a page and returns the content of the scene. Its look is in `src/scenes/ideas.css`.
+
+| Name | Meaning |
+| --- | --- |
+| `lead` | Elements above the drawing: the heading, what the page is about, and who speaks |
+| `groups` | One object for each text, from `await groups(kit, [lines, lines, ...])` of `src/instruments/build/groups.js` |
+| `heads` | `[{ name, sub }]`: a button for each group. Without heads the page is a list |
+| `texts` | One element for each group. All have the same number of children: line 3 of each text begins at the same height |
+| `after` | What stands below all texts |
+| `now`, `chosen(i)` | The chosen group from 0, or -1; and what happens when somebody chooses one |
+
+- On a wide screen the drawing is a band, and each group stands exactly over its column. With less room the names keep one row, and the texts stand below each other. The names stay at the top while one reads the texts and leave with them, so that nothing that comes after seems to belong to one of them. On a phone the band shows one group: the one that the visitor reads. A finger or a wheel on the drawing moves the text, and on a phone a stroke to the side brings the next group. When a phone turns or the letters of a style arrive, the visitor stays at the same place of the same text.
+- The views of a question stand by their year. All have the same room and the same parts, and the page does not say who is right. `src/core/ideas.js` has the order, the words that each page says about itself, and the line of care.
+- `src/core/groups.js` describes the lines of a group: `violin -.95 0 40 child` is a child with a violin, 95 cm to the left, turned by 40 degrees to the right. It has all words for poses, things and marks. The lines stand in `data/ideas/`.
+- After a change of a group run `node tools/groups.mjs start` with the id of the page. It says who goes through whom, who is hidden, and which group is too wide for its text.
 
 ## Rooms of the page Practice
 

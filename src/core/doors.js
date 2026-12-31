@@ -9,8 +9,11 @@ export const says = ({ scene, arg }, title) => {
     field: arg ? `Click to read about it${it ? `: ${it}` : ''}.` : 'Click to see all instruments.',
     workshop: it ? `Click to take apart and play: ${it}.` : 'Click to take it apart and play it.',
     stage: 'Click to go to the stage.', range: 'Click to see it on the great keyboard.', sound: 'Click to see how the sound is made.', score: 'Click to open the score.', practice: 'Click to practice.',
+    ideas: 'Click to read the views.', join: 'Click to see this way.',
   }[scene];
 };
+/** The questions on the page of an instrument: three at most, and first those that name it early in a short list, because they say the most about it. items: from data/ideas/index.json. */
+export const asking = (items, id) => items.filter(q => q.instruments.includes(id)).sort((a, b) => a.instruments.indexOf(id) - b.instruments.indexOf(id) || a.instruments.length - b.instruments.length).slice(0, 3);
 /** The name of a part in an address: workshop:violin-sound-post. */
 export const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 

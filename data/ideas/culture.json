@@ -1,5 +1,10 @@
 {
  "asOf": "2026-12-30",
+ "group": [
+  "djembe -.85 .1 28",
+  "arms 0 -.35",
+  "steelpan .95 0 -26"
+ ],
  "refs": [
   {
    "title": "Universals: Absolute, Statistical, and Non-Universal Aspects of Music Beyond the \"Universal Language\" Metaphor (Patrick E. Savage, 2026)",
@@ -482,12 +487,6 @@
    "read": "2026-12-31"
   },
   {
-   "title": "Song and dance celebrations during the era of Soviet occupation",
-   "publisher": "Estonian Song and Dance Celebration Foundation",
-   "url": "https://2023.laulupidu.ee/en/history/song-and-dance-celebrations-during-the-era-of-soviet-occupation/",
-   "read": "2026-12-31"
-  },
-  {
    "title": "Following Beethoven's Ninth (2015)",
    "publisher": "Al Jazeera",
    "url": "https://www.aljazeera.com/amp/video/witness/2015/5/6/following-beethovens-ninth",
@@ -539,12 +538,6 @@
    "title": "Questions and Answers: Musical Instruments",
    "publisher": "Orthodox Church in America",
    "url": "https://www.oca.org/questions/parishlife/musical-instruments",
-   "read": "2026-12-31"
-  },
-  {
-   "title": "About us",
-   "publisher": "Afghanistan National Institute of Music",
-   "url": "https://www.anim-music.org/about-us",
    "read": "2026-12-31"
   },
   {
@@ -631,6 +624,14 @@
      "critics": "If you call one music the language of all, you can easily make the rules of one tradition the rules for everybody. A song that is merry in one place can sound sad in another.",
      "ref": [
       1
+     ],
+     "group": [
+      "djembe -1.15 0 40",
+      "classical-guitar -.55 -.35 15",
+      "clap 0 -.55 0",
+      "clap .4 -.2 -15",
+      "sing .95 -.3 -40",
+      "clap 1.25 .25 -60"
      ]
     },
     {
@@ -645,6 +646,13 @@
       64,
       2,
       1
+     ],
+     "group": [
+      "=turntable -1.1 0 25",
+      "hand -.35 .15 -40 sit",
+      "hand .1 -.15 -40 sit",
+      "think .6 .15 -45 sit",
+      "hand 1.05 -.1 -50 sit"
      ]
     },
     {
@@ -659,6 +667,14 @@
       66,
       3,
       4
+     ],
+     "group": [
+      "mat .1 .1",
+      "gongs -.6 .45",
+      "reach -.6 0 0 floor teen",
+      "=gong .35 -.35",
+      "lap .3 .15 -20 floor teen",
+      "clap 1.1 .1 -50 floor"
      ]
     }
    ],
@@ -747,6 +763,17 @@
       7,
       8,
       9
+     ],
+     "group": [
+      "hand -1.1 .1 45 child",
+      "desk 0 .35",
+      "think -.45 -.05 5 child",
+      "book -.3 .35 0 y.75",
+      "=cowbell .05 .35 0 y.75",
+      "stand .15 -.05 0 child",
+      "paper .38 .35 0 y.75",
+      "hand .65 -.05 -20 child",
+      "stand 1.2 0 -50"
      ]
     },
     {
@@ -760,6 +787,14 @@
      "ref": [
       10,
       8
+     ],
+     "group": [
+      "electric-guitar -1.2 -.1 30",
+      "speak -.5 -.1 15",
+      "lap .1 .35 -60 sit",
+      "lap .45 0 -55 sit",
+      "reach .9 .3 30",
+      "stand 1.3 -.1 -40"
      ]
     },
     {
@@ -774,6 +809,14 @@
       11,
       12,
       13
+     ],
+     "group": [
+      "cowbell -1.2 0 45",
+      "djembe -.7 -.25 20",
+      "sing -.15 -.35 0",
+      "dance .25 .05 -20",
+      "dance .85 -.05 -45",
+      "clap 1.3 .2 -60"
      ]
     },
     {
@@ -787,6 +830,11 @@
      "ref": [
       14,
       8
+     ],
+     "group": [
+      "upright-piano -.95 0 90 rest",
+      "clock .6 -.2",
+      "chair 1.1 0 -30"
      ]
     }
    ],
@@ -857,6 +905,16 @@
       16,
       17,
       18
+     ],
+     "group": [
+      "sing -1.3 .2 35",
+      "sing -.95 -.4 25",
+      "sing -.45 -.2 10",
+      "mic -.75 .5 -160",
+      "desk .8 .4",
+      "paper .8 .4 0 y.75",
+      "stand .45 -.05 15",
+      "stand 1.2 -.05 -20"
      ]
     },
     {
@@ -871,6 +929,14 @@
       19,
       18,
       20
+     ],
+     "group": [
+      "classical-guitar -1 .05 35",
+      "sing -.35 -.4 15 sit",
+      "table -.2 .4",
+      "cup -.28 .45 0 y.75",
+      "sing .35 -.2 -15 sit",
+      "clap 1 .05 -45 sit"
      ]
     },
     {
@@ -886,6 +952,14 @@
       67,
       22,
       23
+     ],
+     "group": [
+      "sing -1.35 .15 75",
+      "sing -.85 -.35 70",
+      "hand -.55 .15 80",
+      "point .6 .1 -80",
+      "stand .95 -.25 -70",
+      "stand 1.3 .1 -75"
      ]
     },
     {
@@ -899,6 +973,12 @@
      "ref": [
       24,
       25
+     ],
+     "group": [
+      "=turntable -.9 .25 20",
+      "reach -.2 -.05 0",
+      "=mpc60 .45 .25 -15",
+      "speak 1.2 .05 -40"
      ]
     }
    ],
@@ -979,6 +1059,16 @@
       26,
       69,
       27
+     ],
+     "group": [
+      "steelpan -1.1 -.05 25",
+      "reach -.3 0 10 teen",
+      "low -.25 .4",
+      "pan -.4 .4 0 y.3",
+      "pot .05 .4 0 y.3",
+      "dance .4 -.2 -20",
+      "clap .85 .15 -45 child",
+      "clap 1.2 -.1 -50"
      ]
     },
     {
@@ -993,6 +1083,13 @@
       28,
       29,
       70
+     ],
+     "group": [
+      "lap -1.35 .05 50 sit",
+      "=tape-recorder -.65 .25 -10",
+      "sing .15 0 -30 floor",
+      "kalimba .6 -.15 -30 sit",
+      "sing 1.2 .1 -50 sit"
      ]
     },
     {
@@ -1006,6 +1103,14 @@
      "ref": [
       30,
       72
+     ],
+     "group": [
+      "sing -1.25 0 35",
+      "=tape-recorder -.7 .2 0",
+      "chair 0 .1 0",
+      "dance .65 .1 30",
+      "dance 1 -.25 -30",
+      "arms 1.25 .3 -40"
      ]
     },
     {
@@ -1020,6 +1125,14 @@
       73,
       74,
       75
+     ],
+     "group": [
+      "electric-guitar -1.35 .1 35",
+      "electric-guitar -.8 -.4 20",
+      "electric-bass -.15 .05 5",
+      "speak .45 .35 -20",
+      "sing .75 -.4 -25",
+      "sing 1.35 .05 -45"
      ]
     }
    ],
@@ -1106,6 +1219,13 @@
       28,
       36,
       70
+     ],
+     "group": [
+      "sing -.95 .05 60",
+      "table -.2 .05",
+      "horn -.2 .05 -60 y.75",
+      "hand .4 0 -60",
+      "shelf 1.1 -.25"
      ]
     },
     {
@@ -1120,6 +1240,15 @@
       34,
       37,
       70
+     ],
+     "group": [
+      "table -1.15 0",
+      "radio -1.15 0 20 y.75",
+      "sing -.5 -.05 25",
+      "sing .15 .1 -35 child",
+      "sing .45 -.2 -35 child",
+      "sing .85 .1 -45 child",
+      "sing 1.2 -.15 -45 child"
      ]
     },
     {
@@ -1135,6 +1264,13 @@
       67,
       38,
       34
+     ],
+     "group": [
+      "shelf -.95 -.25",
+      "sign -.2 -.2 -10",
+      "sign .3 -.3 -10",
+      "read .75 .1 -45",
+      "box 1.2 .3 -15"
      ]
     },
     {
@@ -1151,6 +1287,12 @@
       39,
       40,
       41
+     ],
+     "group": [
+      "mat .05 .05",
+      "square -.85 0 35 floor",
+      "square .35 -.05 -25 floor",
+      "lap 1.1 .1 -45 floor"
      ]
     }
    ],
@@ -1215,12 +1357,20 @@
      "place": "China",
      "says": "Music shapes how people feel and act, and it reaches them more deeply than a command. So a wise state takes care of its music. Xunzi writes: \"When music is centered and balanced, the people are harmonious and not dissipated.\"",
      "does": "A court with hanging bells, a large drum and a choir. All bow on the same slow beat. The ruler decides which pieces may sound.",
-     "critics": "The same thought gives rulers a reason to forbid music. In 1948 the party in Moscow attacked Shostakovich, Prokofiev and Khachaturian. After the coup of 1973 in Chile, a colonel is said to have told folk musicians to give up quena and charango. A written ban has not been found. In Soviet Estonia the old national anthem was forbidden.",
+     "critics": "The same thought gives rulers a reason to forbid music. In 1948 the party in Moscow attacked Shostakovich, Prokofiev and Khachaturian. After the coup of 1973 in Chile, a colonel is said to have told folk musicians to give up quena and charango. A written ban has not been found. Since 2021 the Taliban have forbidden most music in Afghanistan and burned instruments.",
      "ref": [
       42,
       78,
       79,
-      80
+      89
+     ],
+     "group": [
+      "bells -.9 -.35",
+      "reach -1.25 .25 30",
+      "drum .2 -.35",
+      "sing .55 .3 -25 bow",
+      "sing 1.15 -.35 -30 bow",
+      "sing 1.4 .2 -40 bow"
      ]
     },
     {
@@ -1234,6 +1384,16 @@
      "ref": [
       43,
       42
+     ],
+     "group": [
+      "bells -.8 -.45",
+      "dance -1.2 .2 20",
+      "think -.15 .25 20",
+      "desk .9 .15",
+      "cup .65 .15 0 y.75",
+      "cup .85 .2 0 y.75",
+      "cup 1.05 .15 0 y.75",
+      "stand .9 -.35 0 child"
      ]
     },
     {
@@ -1247,10 +1407,18 @@
      "ref": [
       44,
       45,
+      80,
       81,
       82,
-      83,
-      84
+      83
+     ],
+     "group": [
+      "door -1.05 -.35",
+      "write -.65 .15 35",
+      "sing .05 -.15 -10",
+      "lap .5 .35 -30 sit",
+      "sing .85 -.25 -25",
+      "lap 1.3 .2 -40 sit"
      ]
     }
    ],
@@ -1263,12 +1431,12 @@
     {
      "text": "The notes do not carry the politics. The Council of Europe took the tune of the \"Ode to Joy\" as its anthem in 1972. Two years later Rhodesia, a state ruled by its white minority, took the same tune for its own anthem and kept it for some years. The notes were the same, and the meaning was not.",
      "strength": "strong",
-     "ref": 85
+     "ref": 84
     },
     {
      "text": "Can a song be a crime? In 2008 the court of the United Nations for Rwanda said that it can be one. It found that the singer Simon Bikindi had written two songs to stir up hatred against the Tutsi. It sent him to prison for 15 years for a speech, and not for his songs, because it saw no proof that he had spread the songs during the genocide of 1994.",
      "strength": "strong",
-     "ref": 84
+     "ref": 83
     }
    ],
    "try": [
@@ -1335,8 +1503,16 @@
      "ref": [
       47,
       48,
-      86,
+      85,
       41
+     ],
+     "group": [
+      "blow -1.3 .15 40 floor",
+      "lap -.7 .3 25 floor",
+      "tabla -.65 .75 20",
+      "dance .1 -.2 40 light",
+      "arms .7 .1 -30 light",
+      "dance 1.15 -.05 130 light"
      ]
     },
     {
@@ -1349,7 +1525,14 @@
      "critics": "Many churches said no at first. They heard the bar in it, and some pastors called it \"devil's music\". Others said that the music was louder than the sermon.",
      "ref": [
       49,
-      87
+      86
+     ],
+     "group": [
+      "upright-piano -1.4 -.1 90",
+      "speak -.05 .35 -20",
+      "arms .35 -.3 -15",
+      "clap .75 .25 -30",
+      "arms 1.2 -.15 -30"
      ]
     },
     {
@@ -1359,15 +1542,22 @@
      "place": "Zürich, Greece, the United States",
      "says": "God did not ask for instruments, said Zwingli, and they pull the mind away from prayer. He knew the pull, because he played the violin, the harp and the flute himself. At his new service in 1525 there was not even singing. The New Testament does not speak of instruments in the first churches. In Islam people recite the Quran as beautifully as they can, but they do not call this music.",
      "does": "A plain room without an organ. All sing, from the child to the oldest, in four parts or in one, and no one stands in front.",
-     "critics": "Others answer that the New Testament nowhere condemns them. These are rules for prayer. It is another thing when rulers force silence on a whole country. After the Taliban took Kabul in 2021, they seized its music school and forbade most music. In 2024 their own officials reported more than 21,000 destroyed instruments.",
+     "critics": "Others answer that the New Testament nowhere condemns instruments, and that Psalm 150 calls on people to praise God with strings. All of these are rules for prayer, and not for all music.",
      "ref": [
       50,
-      88,
+      87,
       51,
-      89,
-      86,
-      90,
-      91
+      88,
+      85
+     ],
+     "group": [
+      "sing -1.25 .15 35",
+      "sing -.9 -.2 25 teen",
+      "sing -.5 .1 15 child",
+      "sing -.1 -.2 0",
+      "sing .35 .1 -10 child",
+      "sing .7 -.45 -25",
+      "sing 1.15 .1 -40"
      ]
     },
     {
@@ -1382,6 +1572,15 @@
       53,
       54,
       55
+     ],
+     "group": [
+      "sing -1.15 .2 15 floor",
+      "sing -.4 .15 5 floor",
+      "sing .3 .3 -5 floor",
+      "sing 1 .2 -15 floor",
+      "sing -.75 -.35 10 floor",
+      "sing 0 -.25 0 floor",
+      "sing .7 -.35 -10 floor"
      ]
     }
    ],
@@ -1460,11 +1659,18 @@
      "critics": "Such rules differ from place to place more than people say. The researcher Linda Barwick says that where the didgeridoo comes from, no rule forbids it to women outside of ceremonies. In 1966 a Mara woman was recorded who played it very well.",
      "ref": [
       58,
-      92,
-      93,
+      90,
+      91,
       59,
-      94,
-      95
+      92,
+      93
+     ],
+     "group": [
+      "lapdrum -1.2 -.05 20 sit",
+      "lapdrum -.45 -.4 5 sit",
+      "lapdrum .35 -.1 -10 sit",
+      "dance .95 .2 -50",
+      "sing 1.3 -.1 -50"
      ]
     },
     {
@@ -1477,10 +1683,17 @@
      "critics": "A room of your own can stay a side room. In Venice the players of the Pietà were famous, but the audience saw them only behind a grille, and most of them stayed in the house for life.",
      "ref": [
       60,
-      92,
-      93,
-      101,
+      90,
+      91,
+      99,
       52
+     ],
+     "group": [
+      "hand -1.25 .1 50",
+      "snare-drum -.6 -.05 25",
+      "snare-drum .1 -.1 15",
+      "snare-drum .8 -.05 5",
+      "step 1.3 .3 -60 child"
      ]
     },
     {
@@ -1493,10 +1706,17 @@
      "critics": "The screen helps only at the last door. Who learns the trumpet is decided at school, years before. Others fear for the group: in 1996 a player of the Vienna Philharmonic said that women could put its unity of feeling at risk. One year later the orchestra took its first woman as a member, a harpist who had played with it for more than 20 years.",
      "ref": [
       62,
-      95,
-      99,
-      96,
-      97
+      93,
+      97,
+      94,
+      95
+     ],
+     "group": [
+      "violin -1.2 -.1 20 stand",
+      "curtain -.4 0 50",
+      "write .35 .15 -60 sit",
+      "write .8 -.25 -60 sit",
+      "write 1.3 .1 -65 sit"
      ]
     }
    ],
@@ -1504,17 +1724,17 @@
     {
      "text": "Did the screen help? A famous study of orchestras in the United States says that it raised the chance of a woman to go on to the next round and to be hired. The authors themselves warn that some of their numbers are very uncertain, and that one result points the other way. Before 1970, less than 10 percent of the newly hired players in the top orchestras were women. From the early 1980s on it was 35 percent or more, for several reasons.",
      "strength": "mixed",
-     "ref": 98
+     "ref": 96
     },
     {
      "text": "Children still choose along old lines. A comparison of studies from 1978, 1993 and 2007, with 2,001 school children, shows hardly any change: flute, violin and clarinet for girls, drums, trumpet and trombone for boys.",
      "strength": "strong",
-     "ref": 100
+     "ref": 98
     },
     {
      "text": "England shows the same. Data from 150 music services find mostly girls on harp, flute, voice and violin, and mostly boys on electric guitar, bass guitar, tuba, drum kit and tabla. African drums, cornet, French horn, saxophone and tenor horn were the most even ones.",
      "strength": "strong",
-     "ref": 99
+     "ref": 97
     }
    ],
    "try": [

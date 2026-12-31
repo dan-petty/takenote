@@ -1,0 +1,71 @@
+{"tries":[
+{"ask":"feeling","n":1,"mix":true,"marks":["Glad","Sad","Calm","Scared","No feeling"],"tunes":[
+{"was":"Major, slow","play":[{"on":"clarinet","notes":[60,62,64,67,64,62,60],"each":0.9,"last":1.8}]},
+{"was":"Major, fast","play":[{"on":"clarinet","notes":[60,62,64,67,64,62,60],"each":0.25,"last":0.5}]},
+{"was":"Minor, slow","play":[{"on":"clarinet","notes":[60,62,63,67,63,62,60],"each":0.9,"last":1.8}]},
+{"was":"Minor, fast","play":[{"on":"clarinet","notes":[60,62,63,67,63,62,60],"each":0.25,"last":0.5}]}]},
+{"ask":"feeling","n":2,"tunes":[
+{"name":"The second step high","play":[{"on":"sitar","notes":[60,62,64,62,60],"each":[1,1,0.5,0.5,2]},{"on":"sitar","notes":[[48,55],[48,55],[48,55]],"each":2,"force":0.35}]},
+{"name":"The second step low","play":[{"on":"sitar","notes":[60,61,64,61,60],"each":[1,1,0.5,0.5,2]},{"on":"sitar","notes":[[48,55],[48,55],[48,55]],"each":2,"force":0.35}]}]},
+{"ask":"old-sound","n":1,"mix":true,"pick":"I like this one","tunes":[
+{"was":"A harpsichord, the oldest kind of the three","play":[{"on":"harpsichord","notes":[43,50,59,57,59,50,59,50,43,50,59,57,59,50,59,50],"each":0.21,"last":1}]},
+{"was":"A fortepiano, an early piano","play":[{"on":"fortepiano","notes":[43,50,59,57,59,50,59,50,43,50,59,57,59,50,59,50],"each":0.21,"last":1}]},
+{"was":"A modern grand piano","play":[{"on":"grand-piano","notes":[43,50,59,57,59,50,59,50,43,50,59,57,59,50,59,50],"each":0.21,"last":1}]},
+{"name":"The harpsichord again, with the low pitch of many old instruments (A at 415 Hz)","later":true,"play":[{"on":"harpsichord","notes":[43,50,59,57,59,50,59,50,43,50,59,57,59,50,59,50],"each":0.21,"last":1,"bend":-1.01}]}]},
+{"ask":"strange","n":2,"mix":true,"marks":["Unpleasant","In between","Pleasant"],"tell":"Tsimane listeners in the rainforest of Bolivia rated smooth and rough chords as equally pleasant.","tunes":[
+{"was":"The smooth chord: C, E and G","play":[{"on":"grand-piano","notes":[[60,64,67]],"each":2}]},
+{"was":"The rough chord: C, C sharp and G","play":[{"on":"grand-piano","notes":[[60,61,67]],"each":2}]}]},
+{"ask":"universal","n":2,"marks":["For a baby","For a dance"],"tunes":[
+{"name":"Tune 1","play":[{"on":"alto","notes":[67,64,65,62,64,60,62,60],"each":[0.9,0.45,0.9,0.45,0.9,0.45,0.9,1.35],"force":0.4}]},
+{"name":"Tune 2","play":[{"on":"voice","notes":[57,57,60,57,62,60,57,55,57,57,60,62,60,57,55,57],"each":0.2},{"on":"djembe","notes":[62,62,62,62,62,62,62,62],"each":0.4}]},
+{"name":"Tune 1, fast and with a drum","play":[{"on":"alto","notes":[67,64,65,62,64,60,62,60],"each":[0.36,0.18,0.36,0.18,0.36,0.18,0.36,0.54],"force":0.8},{"on":"djembe","notes":[62,62,62,62,62,62],"each":0.4}]},
+{"name":"Tune 2, slow and without a drum","play":[{"on":"voice","notes":[57,57,60,57,62,60,57,55,57,57,60,62,60,57,55,57],"each":0.52,"force":0.4}]}]},
+{"ask":"power","n":1,"do":"One tune, three flags. Read a line, then hear the tune of the “Ode to Joy”. The sound is the same each time. Only the line changes.","tunes":[
+{"name":"Vienna, 1824. A new symphony.","play":[{"on":"choir","notes":[64,64,65,67,67,65,64,62,60,60,62,64,64,62,62],"each":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.75,0.25,1.2]}]},
+{"name":"Rhodesia, 1974. The anthem of a state that keeps most of its people from power.","as":0},
+{"name":"Chile, in the years of the dictator. Women sing to the prisoners behind this wall.","as":0}]},
+{"ask":"faith","n":1,"do":"The same drum with other words. Read a line, close your eyes, and hear 40 seconds of even drumming. Then do the same with the other line. What was different?","tunes":[
+{"name":"Rest. Nothing has to happen.","play":[{"on":"frame-drum","notes":[60],"times":170,"each":0.235,"force":0.4}]},
+{"name":"You walk down a path. At its end is an opening in the rock. Go in.","as":0}]},
+{"ask":"faith","n":2,"tunes":[
+{"name":"On one note","play":[{"on":"choir","notes":[57,55,57],"each":[7,1,2],"force":0.4}]},
+{"name":"With turns and decorations","play":[{"on":"voice","notes":[57,59,60,59,57,55,57,60,62,60,59,60,59,57,55,57],"each":[0.8,0.3,0.3,0.3,0.8,0.3,0.8,0.3,1.2,0.3,0.3,0.3,0.3,0.6,0.4,2]},{"on":"choir","notes":[45],"each":10,"force":0.25}]}]},
+{"ask":"gender","n":1,"mix":true,"pick":"I would like to learn this","tunes":[
+{"was":"Harp. In England mostly girls learn it.","play":[{"on":"harp","notes":[60,64,67,72],"each":0.5,"last":1.4,"force":0.6}]},
+{"was":"Flute. In England mostly girls learn it.","play":[{"on":"flute","notes":[72,76,79,84],"each":0.5,"last":1.4,"force":0.6}]},
+{"was":"Violin. In England mostly girls learn it.","play":[{"on":"violin","notes":[67,71,74,79],"each":0.5,"last":1.4,"force":0.6}]},
+{"was":"Electric guitar. In England mostly boys learn it.","play":[{"on":"electric-guitar","notes":[52,56,59,64],"each":0.5,"last":1.4,"force":0.6}]},
+{"was":"Tuba. In England mostly boys learn it.","play":[{"on":"tuba","notes":[36,40,43,48],"each":0.5,"last":1.4,"force":0.6}]},
+{"was":"French horn. In England girls and boys learn it almost equally often.","play":[{"on":"french-horn","notes":[53,57,60,65],"each":0.5,"last":1.4,"force":0.6}]}]},
+{"ask":"tuning","n":2,"tunes":[
+{"name":"The tuning of the gamelan Manisrenga, on a vibraphone","play":[{"on":"vibraphone","notes":[60,62.195,64.86,67.13,64.86,62.195,67.13,69.465,72.05,69.465,67.13,64.86,62.195,60],"each":0.4,"last":1.5}]},
+{"name":"The tuning of the gamelan Surak, on a vibraphone","play":[{"on":"vibraphone","notes":[60,62.06,64.375,66.76,64.375,62.06,66.76,69.41,72.055,69.41,66.76,64.375,62.06,60],"each":0.4,"last":1.5}]},
+{"name":"The nearest keys of a piano","play":[{"on":"grand-piano","notes":[60,62,65,67,65,62,67,69,72,69,67,65,62,60],"each":0.4,"last":1.5}]}]},
+{"ask":"perfect-pitch","n":1,"mix":true,"pick":"This is the right height","tunes":[
+{"was":"Two half steps too low","play":[{"on":"violin","notes":[65,65,65,61],"each":0.14,"last":1.8},{"on":"viola","notes":[53,53,53,49],"each":0.14,"last":1.8},{"on":"cello","notes":[41,41,41,37],"each":0.14,"last":1.8}]},
+{"was":"One half step too low","play":[{"on":"violin","notes":[66,66,66,62],"each":0.14,"last":1.8},{"on":"viola","notes":[54,54,54,50],"each":0.14,"last":1.8},{"on":"cello","notes":[42,42,42,38],"each":0.14,"last":1.8}]},
+{"was":"The height of the score","right":true,"play":[{"on":"violin","notes":[67,67,67,63],"each":0.14,"last":1.8},{"on":"viola","notes":[55,55,55,51],"each":0.14,"last":1.8},{"on":"cello","notes":[43,43,43,39],"each":0.14,"last":1.8}]},
+{"was":"One half step too high","play":[{"on":"violin","notes":[68,68,68,64],"each":0.14,"last":1.8},{"on":"viola","notes":[56,56,56,52],"each":0.14,"last":1.8},{"on":"cello","notes":[44,44,44,40],"each":0.14,"last":1.8}]},
+{"was":"Two half steps too high","play":[{"on":"violin","notes":[69,69,69,65],"each":0.14,"last":1.8},{"on":"viola","notes":[57,57,57,53],"each":0.14,"last":1.8},{"on":"cello","notes":[45,45,45,41],"each":0.14,"last":1.8}]}]},
+{"ask":"perfect-pitch","n":2,"marks":["The same","Not the same"],"tunes":[
+{"name":"Round 1","right":"The same","was":"The same tune, six half steps higher","play":[{"on":"grand-piano","notes":[60,64,62,67,65,64,null,66,70,68,73,71,70],"each":[0.4,0.4,0.4,0.4,0.4,0.5,1,0.4,0.4,0.4,0.4,0.4,0.8]}]},
+{"name":"Round 2","right":"Not the same","was":"One note is changed, the fifth","play":[{"on":"grand-piano","notes":[60,64,62,67,65,64,null,66,70,68,73,72,70],"each":[0.4,0.4,0.4,0.4,0.4,0.5,1,0.4,0.4,0.4,0.4,0.4,0.8]}]},
+{"name":"Round 3","right":"The same","was":"The same tune, four half steps higher","play":[{"on":"grand-piano","notes":[60,64,62,67,65,64,null,64,68,66,71,69,68],"each":[0.4,0.4,0.4,0.4,0.4,0.5,1,0.4,0.4,0.4,0.4,0.4,0.8]}]}]},
+{"ask":"old-violins","n":1,"mix":true,"pick":"This is the violin","tunes":[
+{"was":"The violin","right":true,"play":[{"on":"violin","notes":[62,66,69,74],"each":0.6,"last":1}]},
+{"was":"A viola","play":[{"on":"viola","notes":[62,66,69,74],"each":0.6,"last":1}]},
+{"was":"A Hardanger fiddle from Norway","play":[{"on":"hardanger-fiddle","notes":[62,66,69,74],"each":0.6,"last":1}]}]},
+{"ask":"old-violins","n":2,"marks":["Warm","Bright","Dark","Thin","Rich"],"tell":"Both buttons played the same recording.","tunes":[
+{"name":"The violin with the sign “300 years old”","play":[{"on":"violin","notes":[67,71,74,79,78,74],"each":0.45,"last":1.2}]},
+{"name":"The violin with the sign “made last year”","as":0}]},
+{"ask":"whose-music","n":2,"pick":"I go in here","tunes":[
+{"name":"Room 1","was":"A choir","play":[{"on":"choir","notes":[55,57,59,62,59,57,55],"each":0.6,"last":1.2}]},
+{"name":"Room 2","was":"A band with an electric guitar","play":[{"on":"electric-guitar","notes":[67,69,71,74,71,69,67],"each":0.6,"last":1.2},{"on":"drum-kit","notes":[[36,42],42,[38,42],42],"times":2,"each":[0.3,0.3,0.3,0.3],"force":0.6},{"on":"drum-kit","notes":[[36,42],42,[38,42],42],"times":2,"each":[0.3,0.3,0.3,0.3],"force":0.6,"at":2.4}]},
+{"name":"Room 3","was":"A ring with a thumb piano, a drum and voices that answer","play":[{"on":"kalimba","notes":[67,69,71,74],"each":0.6},{"on":"choir","notes":[59,57,55],"each":0.6,"last":1.2,"at":2.4},{"on":"djembe","notes":[62,63,64],"times":2,"each":[0.9,0.3,1.2],"force":0.6}]}]},
+{"ask":"who-gets-lessons","n":2,"tunes":[
+{"name":"One beginner alone","play":[{"on":"recorder","notes":[83,81,79,null,83,81,79],"each":0.6,"bend":-0.05,"force":0.6}]},
+{"name":"Many beginners together","crowd":12,"play":[{"on":"recorder","notes":[83,81,79,null,83,81,79],"each":0.6,"force":0.25}]}]},
+{"ask":"phone-or-teacher","n":2,"tunes":[
+{"name":"Player 1: 5 of 5 notes right","play":[{"on":"violin","notes":[72,74,76,77,79],"each":0.4,"force":0.6}]},
+{"name":"Player 2: 5 of 5 notes right","play":[{"on":"violin","notes":[72,74,76,77,79],"each":[0.42,0.4,0.38,0.45,0.8],"force":[0.4,0.5,0.7,0.85,0.5]}]}]}
+]}

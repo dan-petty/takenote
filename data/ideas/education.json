@@ -1,5 +1,11 @@
 {
  "asOf": "2026-12-30",
+ "group": [
+  "hand -.95 -.1 50",
+  "ukulele -.1 .1 -20 child",
+  "recorder .42 .2 -23 child",
+  "tambourine .95 .05 -28 child"
+ ],
  "refs": [
   {
    "title": "Toward a Framework for a New Philosophy of Music Education (a dissertation with a close reading of Reimer and Elliott)",
@@ -499,6 +505,15 @@
      "critics": "David Elliott says that this turns music into an object to look at, cut off from the people who make it and from the reason why they make it.",
      "ref": [
       0
+     ],
+     "group": [
+      "cello 0 -.35 0",
+      "lap -1.2 .1 55 floor child",
+      "ear -.6 .4 110 floor child",
+      "hand .65 .4 -110 floor child",
+      "lap 1.2 .1 -55 floor child",
+      "lap -.85 -.3 30 floor child",
+      "lap .9 -.3 -30 floor child"
      ]
     },
     {
@@ -512,6 +527,13 @@
      "ref": [
       0,
       1
+     ],
+     "group": [
+      "electric-bass -1.2 0 35",
+      "djembe -.5 -.15 15 teen",
+      "djembe 0 .1 0 teen",
+      "speak .75 .15 -10 teen",
+      "sing 1.1 -.15 -25 teen"
      ]
     },
     {
@@ -525,6 +547,14 @@
      "ref": [
       2,
       3
+     ],
+     "group": [
+      "mat .1 .1",
+      "give -1.1 .05 50 floor",
+      "qin 0 .4",
+      "reach 0 .05 0 floor teen",
+      "lap .65 0 -35 floor teen",
+      "think 1.2 .2 -45 floor teen"
      ]
     },
     {
@@ -538,6 +568,15 @@
      "ref": [
       4,
       5
+     ],
+     "group": [
+      "djembe -1.2 .1 50 child",
+      "djembe -.75 -.3 30 child",
+      "dance .1 .2 0 child",
+      "djembe -.2 -.5 5 child",
+      "clap .4 -.45 -15 child",
+      "djembe .85 -.3 -30 child",
+      "djembe 1.25 .1 -50 child"
      ]
     },
     {
@@ -551,6 +590,13 @@
      "ref": [
       6,
       7
+     ],
+     "group": [
+      "clarinet -1.25 0 25 teen stand",
+      "snare-drum -.7 .05 15 teen",
+      "door -.1 -.35",
+      "walk .4 .3 70 teen",
+      "board 1 -.4"
      ]
     }
    ],
@@ -634,6 +680,15 @@
      "ref": [
       10,
       11
+     ],
+     "group": [
+      "hand -1.2 .1 50",
+      "sing -.45 .15 -20 child",
+      "sing -.1 -.2 -20 child",
+      "sing .25 .15 -30 child",
+      "sing .6 -.2 -30 child",
+      "sing .95 .15 -40 child",
+      "sing 1.3 -.15 -40 child"
      ]
     },
     {
@@ -647,6 +702,13 @@
      "ref": [
       12,
       13
+     ],
+     "group": [
+      "electric-guitar -1.3 .1 35 teen",
+      "electric-bass -.8 -.45 20 teen",
+      "drum-kit .1 -.7 0 teen",
+      "phone .9 .3 -40 teen",
+      "stand 1.35 0 -50"
      ]
     },
     {
@@ -660,6 +722,14 @@
      "ref": [
       14,
       15
+     ],
+     "group": [
+      "clap -1.4 .1 80 child",
+      "clap -.85 .1 -80 child",
+      "djembe -.2 -.2 5",
+      "clap .3 .15 80 child",
+      "clap .85 .15 -80 child",
+      "clap 1.3 -.15 -50"
      ]
     },
     {
@@ -673,6 +743,15 @@
      "ref": [
       16,
       17
+     ],
+     "group": [
+      "violin -1.15 -.05 15 teen stand",
+      "wall -.6 -.1 30",
+      "alto-saxophone 0 -.05 0 teen",
+      "wall .5 -.1 30",
+      "djembe .95 .1 5 teen",
+      "sing 1.35 -.15 -25 teen",
+      "stand -.35 .7 170 child"
      ]
     }
    ],
@@ -774,6 +853,15 @@
       19,
       20,
       34
+     ],
+     "group": [
+      "recorder -1.25 0 40",
+      "recorder -.7 .15 10 child",
+      "recorder -.35 -.2 5 child",
+      "recorder 0 .15 0 child",
+      "recorder .35 -.2 -5 child",
+      "recorder .7 .15 -10 child",
+      "stand 1.25 0 -45"
      ]
     },
     {
@@ -786,6 +874,13 @@
      "critics": "Not all who knock get in. One school near Helsinki had a place for only about one in ten piano applicants in 2018, and many schools chose by an audition or an interview.",
      "ref": [
       21
+     ],
+     "group": [
+      "upright-piano -1.45 -.1 90",
+      "wall -.15 -.1 30",
+      "cello .3 .05 15 teen",
+      "cello .95 .05 -10 teen",
+      "wall 1.35 -.2 30"
      ]
     },
     {
@@ -800,6 +895,13 @@
       22,
       23,
       24
+     ],
+     "group": [
+      "steelpan -1.05 -.1 15",
+      "steelpan -.25 -.3 5",
+      "steelpan .55 -.05 -10",
+      "clap 1.05 .3 -60 child",
+      "clap 1.35 0 -60 child"
      ]
     },
     {
@@ -814,6 +916,13 @@
       25,
       76,
       77
+     ],
+     "group": [
+      "lead -1.25 .05 60",
+      "violin -.6 0 5 teen stand",
+      "cello 0 .05 0 teen",
+      "trumpet .4 -.2 -15 teen stand",
+      "flute 1 .05 -25 teen stand"
      ]
     }
    ],
@@ -895,6 +1004,15 @@
      "ref": [
       28,
       29
+     ],
+     "group": [
+      "lead -1.3 .05 60",
+      "violin -.75 .15 5 child stand",
+      "violin -.3 -.2 0 child stand",
+      "cello .1 .15 -5 child",
+      "clarinet .5 -.2 -10 child stand",
+      "trumpet .85 .15 -20 child stand",
+      "viola 1.2 -.15 -25 teen stand"
      ]
     },
     {
@@ -909,6 +1027,14 @@
       30,
       31,
       32
+     ],
+     "group": [
+      "point -1.3 .05 60",
+      "violin -.75 .15 10 child stand",
+      "violin -.35 -.2 0 child stand",
+      "cello .05 .15 -5 child",
+      "clarinet .45 -.2 -10 child stand",
+      "lap 1.25 .1 -50 sit child"
      ]
     },
     {
@@ -922,6 +1048,14 @@
      "ref": [
       30,
       31
+     ],
+     "group": [
+      "congas -1.1 -.1 30 teen",
+      "clap -.5 -.45 15 child sit",
+      "classical-guitar .05 -.35 0 teen",
+      "hand .65 -.35 -20 child sit",
+      "write 1.15 -.05 -50 teen sit",
+      "lap .5 .5 -160 child sit"
      ]
     },
     {
@@ -934,6 +1068,15 @@
      "critics": "The group in the report was small, and the children came because they or their families wanted to. The help with letters may count as much as the violin.",
      "ref": [
       33
+     ],
+     "group": [
+      "violin -1.3 0 30 stand",
+      "violin -.75 .2 0 child stand",
+      "wall -.2 -.1 30",
+      "desk .8 .4",
+      "write .45 -.25 5 sit teen",
+      "point 1.05 -.1 -25 sit",
+      "paper .5 .4 0 y.75"
      ]
     }
    ],
@@ -1021,6 +1164,14 @@
       35,
       36,
       37
+     ],
+     "group": [
+      "violin -1.05 0 25 teen stand",
+      "music -.55 .3 -140",
+      "desk .6 .7",
+      "write .6 0 -10 sit",
+      "paper .6 .7 0 y.75",
+      "clock 1.25 -.3"
      ]
     },
     {
@@ -1037,6 +1188,14 @@
       39,
       40,
       41
+     ],
+     "group": [
+      "steelpan -.85 -.15 15",
+      "steelpan -.05 -.35 0",
+      "steelpan .65 -.05 -10",
+      "sign -1.35 .1 10",
+      "arms 1.15 .25 -60",
+      "arms 1.4 -.15 -60"
      ]
     },
     {
@@ -1050,6 +1209,15 @@
      "ref": [
       37,
       42
+     ],
+     "group": [
+      "upright-piano -1.4 -.1 90",
+      "violin .0 -.05 -30 stand",
+      "table .4 .45",
+      "cake .4 .45 0 y.75",
+      "lap .55 -.35 -30 sit",
+      "clap .9 .05 -45 sit",
+      "lap 1.35 .2 -55 sit"
      ]
     }
    ],
@@ -1138,6 +1306,15 @@
       46,
       47,
       48
+     ],
+     "group": [
+      "recorder -1.25 .1 25 child",
+      "recorder -.8 -.2 15 child",
+      "recorder -.35 .1 5 child",
+      "recorder .1 -.2 0 child",
+      "recorder .55 .1 -10 child",
+      "recorder 1 -.2 -20 child",
+      "hand 1.35 .15 -50"
      ]
     },
     {
@@ -1150,6 +1327,9 @@
      "critics": "Few people can order a concerto. And he changed what he did not like in the works, and left some of them unplayed.",
      "ref": [
       49
+     ],
+     "group": [
+      "grand-piano -1.45 -.05 90 left"
      ]
     },
     {
@@ -1163,6 +1343,11 @@
      "ref": [
       50,
       51
+     ],
+     "group": [
+      "timpani -.45 -.35 0",
+      "wall 1.2 -.3 30",
+      "give 1.35 .3 -90 teen"
      ]
     },
     {
@@ -1175,6 +1360,12 @@
      "critics": "The price was high. A broken rule could cost years of training that counted for the rank, and a relationship with a man could cost the place in the group. For many there was hardly another choice.",
      "ref": [
       52
+     ],
+     "group": [
+      "walk -1.15 .05 80",
+      "step -.45 .05 80",
+      "walk .25 .05 80",
+      "step .95 .05 80"
      ]
     },
     {
@@ -1188,6 +1379,13 @@
      "ref": [
       53,
       54
+     ],
+     "group": [
+      "lap -1.1 .05 55 wheels",
+      "table -.3 .15",
+      "screen -.3 .15 -70 y.75",
+      "violin .4 .1 0",
+      "flute 1.15 0 -20"
      ]
     }
    ],
@@ -1254,6 +1452,7 @@
    "question": "Is it ever too late to begin?",
    "short": "Too late to begin?",
    "why": "Many people say \"I am too old for it\" and stop before they start. What is true about that, and what is only a story?",
+   "care": true,
    "views": [
     {
      "name": "Begin as early as you speak",
@@ -1262,10 +1461,17 @@
      "place": "Japan",
      "says": "Every child learns its mother tongue, even a hard dialect, because it hears it all day and is loved while it tries. Music can come in the same way. Talent is not something you are born with. It grows.",
      "does": "A girl of three with a very small violin. The mother plays too. A record of the piece ran at breakfast. Twenty children stand in the hall and play one tune together, without paper.",
-     "critics": "The psychologist Howard Gardner was afraid of one wrong lesson. A child may learn that \"the important thing in music is to imitate a sound as it had been heard.\" Others fear that reading comes too late.",
+     "critics": "The psychologist Howard Gardner was afraid of one wrong lesson. A child may learn that \"the important thing in music is to imitate a sound as it had been heard.\"",
      "ref": [
       55,
       78
+     ],
+     "group": [
+      "violin -1.15 .05 25 child",
+      "violin -.65 -.15 10 stand",
+      "violin .1 .15 0 child stand",
+      "violin .55 -.15 -5 child stand",
+      "violin 1 .15 -15 child stand"
      ]
     },
     {
@@ -1278,6 +1484,13 @@
      "critics": "The aim is joy and company, not the concert stage. Who wants to become a soloist at seventy will find the road very long.",
      "ref": [
       56
+     ],
+     "group": [
+      "clarinet -1.2 .05 30",
+      "trumpet -.65 -.1 10",
+      "euphonium -.05 .05 0",
+      "snare-drum .55 -.25 -10",
+      "flute 1.3 .05 -30"
      ]
     },
     {
@@ -1291,6 +1504,11 @@
      "ref": [
       57,
       73
+     ],
+     "group": [
+      "point -.95 .1 20 child",
+      "point 0 .1 0",
+      "point .95 .1 -15 bow"
      ]
     }
    ],
@@ -1387,6 +1605,10 @@
      "ref": [
       63,
       27
+     ],
+     "group": [
+      "cello -.75 0 30",
+      "cello .75 0 -30"
      ]
     },
     {
@@ -1401,6 +1623,13 @@
       27,
       63,
       74
+     ],
+     "group": [
+      "bed -.65 -.2",
+      "ukulele .45 .3 25 sit teen",
+      "table 1.2 0",
+      "books 1.2 0 0 y.75",
+      "screen 1.2 0 -40 y.94 baby"
      ]
     },
     {
@@ -1414,6 +1643,14 @@
      "ref": [
       64,
       65
+     ],
+     "group": [
+      "violin -1.15 0 25 teen stand",
+      "table -.6 .35",
+      "screen -.6 .35 -60 y.75 baby",
+      "wall -.15 -.1 30",
+      "violin .4 0 25 stand",
+      "violin 1.1 .05 -15 teen stand"
      ]
     },
     {
@@ -1428,6 +1665,16 @@
       66,
       67,
       63
+     ],
+     "group": [
+      "low -1.05 .6",
+      "laptop -1.05 .6 180 y.3",
+      "lap -1.05 0 0 floor",
+      "low 0 .6",
+      "laptop 0 .6 180 y.3",
+      "lap 0 0 0 floor",
+      "phone .65 0 -20",
+      "phone 1.25 -.1 -40"
      ]
     }
    ],
@@ -1506,6 +1753,10 @@
    "question": "How close, and how strict, may a teacher be?",
    "short": "Close and strict?",
    "why": "A music lesson is often one grown-up and one pupil in one room, for years. That can be a great gift. It also needs clear rules, and each pupil may know them.",
+   "care": {
+    "text": "If somebody harms you, tell an adult you trust, or find help in your country:",
+    "ref": 79
+   },
    "views": [
     {
      "name": "A hand can show it fastest",
@@ -1517,6 +1768,10 @@
      "critics": "The authors warn too: pupils feel each touch strongly, there are limits, and studies are scarce.",
      "ref": [
       63
+     ],
+     "group": [
+      "give -.75 .05 65",
+      "viola -.1 0 10 teen stand"
      ]
     },
     {
@@ -1530,6 +1785,10 @@
      "ref": [
       68,
       69
+     ],
+     "group": [
+      "viola -.65 0 25 teen stand",
+      "give .65 .05 -50"
      ]
     },
     {
@@ -1542,6 +1801,11 @@
      "critics": "The education minister answered in 2011 that such advice \"plays to a culture of fear among both adults and children.\"",
      "ref": [
       70
+     ],
+     "group": [
+      "violin -1 0 35 stand",
+      "violin -.25 .1 30 teen stand",
+      "mirror .7 -.15 -35"
      ]
     },
     {
@@ -1554,6 +1818,12 @@
      "critics": "Strict must not mean without rights. In those houses a broken rule could cost years of the training that counted for a rank, or the place in the group.",
      "ref": [
       52
+     ],
+     "group": [
+      "mat .05 .05",
+      "sing -.9 0 45 floor",
+      "sing .35 .1 -35 floor child",
+      "sing .85 -.05 -40 floor child"
      ]
     },
     {
@@ -1566,6 +1836,13 @@
      "critics": "Must the whole old way go? Krishna wants to take the structure down. Venugopalan says that the handing down of art from person to person deserves respect and need not be broken.",
      "ref": [
       71
+     ],
+     "group": [
+      "armchair -1.05 -.35 15",
+      "mat .3 .15",
+      "lap -.4 .2 40 floor",
+      "longlute .4 .3",
+      "hand 1.05 .15 -45 floor"
      ]
     }
    ],

@@ -1189,8 +1189,16 @@
     "alone": true,
     "cost": "free",
     "noise": "quiet",
-    "hours": "1 to 3"
+    "hours": "0.5 to 3"
    },
+   "at": "home",
+   "ease": 1,
+   "easy": "You need only your voice, and a soft one is enough.",
+   "together": true,
+   "only": [
+    "child"
+   ],
+   "care": true,
    "adapt": [
     {
      "who": "low mood after the birth",
@@ -1199,6 +1207,9 @@
     },
     {
      "who": "deaf parents or babies",
+     "for": [
+      "ears"
+     ],
      "how": "Sing with your hands. Shape the words as signs, slowly and in the rhythm of the song, where the baby can see them. A choir in Japan makes whole concerts in this way.",
      "ref": 12
     }
@@ -1242,6 +1253,16 @@
    "ref": [
     0,
     11
+   ],
+   "asks": [
+    "origin",
+    "start"
+   ],
+   "group": [
+    "lamp -1.15 -.3",
+    "hold -.5 0 15 sit",
+    "sing .35 -.1 -20",
+    "clap .95 .2 -45 child"
    ]
   },
   {
@@ -1266,14 +1287,26 @@
     "noise": "quiet",
     "hours": "0.5 to 1"
    },
+   "at": "room",
+   "ease": 1,
+   "easy": "The grown-ups sing with the children, so nobody sings alone.",
+   "only": [
+    "child"
+   ],
    "adapt": [
     {
      "who": "you cannot get to the library",
+     "for": [
+      "home"
+     ],
      "how": "Ask if somebody can come to you. The program in Scotland has special help for songs and rhymes in the home of the family.",
      "ref": 17
     },
     {
      "who": "low vision",
+     "for": [
+      "eyes"
+     ],
      "how": "Ask for books to touch. In Scotland a child who needs them gets them together with the free bag of books.",
      "ref": 17
     },
@@ -1315,6 +1348,19 @@
    "ref": [
     17,
     19
+   ],
+   "asks": [
+    "start",
+    "smarter"
+   ],
+   "group": [
+    "shelf 0 -.6",
+    "arms -1.1 -.1 40",
+    "arms -.6 .3 40 child",
+    "arms -.1 0 5",
+    "arms .3 .4 -10 child",
+    "tambourine .8 .3 -30 child",
+    "arms 1.15 -.15 -40"
    ]
   },
   {
@@ -1342,14 +1388,27 @@
     "noise": "loud",
     "hours": "1.5 to 3"
    },
+   "at": "room",
+   "ease": 1,
+   "easy": "You stand between two people who know the song.",
+   "suits": [
+    "pain",
+    "memory"
+   ],
    "adapt": [
     {
      "who": "hearing aids",
+     "for": [
+      "ears"
+     ],
      "how": "Ask the person who fits your aids for a program for music. The usual one is made for speech. A research project has free leaflets for you and for that person.",
      "ref": 21
     },
     {
      "who": "blind or low vision",
+     "for": [
+      "eyes"
+     ],
      "how": "Ask for the words before the first evening, and get the notes in braille or large print from a library for blind people.",
      "ref": 22
     },
@@ -1398,6 +1457,19 @@
    "ref": [
     27,
     24
+   ],
+   "asks": [
+    "talent",
+    "ear-or-page"
+   ],
+   "group": [
+    "lead -1.25 .25 95",
+    "sing -.72 -.05 5 light",
+    "sing -.35 -.45 0 dark",
+    "sing .3 -.2 -5",
+    "sing .8 -.25 -15 teen dark",
+    "sing .1 .35 0 child light",
+    "sing 1.2 .15 -30 wheels light"
    ]
   },
   {
@@ -1423,14 +1495,27 @@
     "noise": "loud",
     "hours": "1 to 2"
    },
+   "at": "room",
+   "ease": 1,
+   "easy": "You can sit while you sing.",
+   "only": [
+    "breath"
+   ],
+   "care": true,
    "adapt": [
     {
      "who": "little breath",
+     "for": [
+      "breath"
+     ],
      "how": "Come as you are, and sit while you sing. The lung choirs in Denmark are open to all, whatever the voice or the state of the lungs.",
      "ref": 28
     },
     {
      "who": "you cannot leave home",
+     "for": [
+      "breath"
+     ],
      "how": "Sing with a choir online. You see the leader on the screen, and nobody hears your breaks.",
      "ref": 28
     }
@@ -1468,6 +1553,17 @@
    "ref": [
     31,
     32
+   ],
+   "asks": [
+    "healing"
+   ],
+   "group": [
+    "lead -1.25 .15 80",
+    "sing -.7 -.05 10 sit",
+    "sing -.3 -.4 0 sit light",
+    "sing .45 -.35 -5 sit dark",
+    "sing .75 .15 -15 sit",
+    "sing 1.25 .1 -30 sit light"
    ]
   },
   {
@@ -1493,14 +1589,27 @@
     "noise": "quiet",
     "hours": "1 to 2"
    },
+   "at": "room",
+   "ease": 1,
+   "easy": "You need no experience, and somebody from your family can come along.",
+   "only": [
+    "stroke"
+   ],
+   "care": true,
    "adapt": [
     {
      "who": "aphasia",
+     "for": [
+      "stroke"
+     ],
      "how": "Choose songs that you know well, and sing slowly together with others. In a trial with 50 people in Finland they sang in a group each week and at home with a tablet. After four months they could use speech better in daily life, and they took part in more social life.",
      "ref": 33
     },
     {
      "who": "Parkinson's",
+     "for": [
+      "stroke"
+     ],
      "how": "Look for a group that warms up the voice and lets partners take part. New Zealand has a list of such choirs, and no experience is needed.",
      "ref": 34
     }
@@ -1544,6 +1653,15 @@
    "ref": [
     33,
     34
+   ],
+   "asks": [
+    "healing"
+   ],
+   "group": [
+    "upright-piano -1 .1 86",
+    "read .42 -.15 -20",
+    "sing .85 .25 -25 wheels light",
+    "sing 1.3 -.15 -35 dark"
    ]
   },
   {
@@ -1571,14 +1689,28 @@
     "noise": "quiet",
     "hours": "0.5 to 2"
    },
+   "at": "home",
+   "ease": 1,
+   "easy": "It begins with one song.",
+   "together": true,
+   "only": [
+    "memory"
+   ],
+   "care": true,
    "adapt": [
     {
      "who": "dementia",
+     "for": [
+      "memory"
+     ],
      "how": "Look for the tunes that bring back a time, a person or a place. Write them on paper, so that each carer can use the list. It can be short. If there is no machine, sing them.",
      "ref": 38
     },
     {
      "who": "carers",
+     "for": [
+      "memory"
+     ],
      "how": "Come together. In some choirs people with dementia, their partners, friends and pupils of a school sing side by side.",
      "ref": 39
     }
@@ -1622,6 +1754,16 @@
    "ref": [
     42,
     38
+   ],
+   "asks": [
+    "healing",
+    "feeling"
+   ],
+   "group": [
+    "=turntable -.95 .1 25",
+    "clap -.15 0 15 sit light",
+    "read .5 .05 -20 sit dark",
+    "sing 1.1 0 -40 teen"
    ]
   },
   {
@@ -1649,16 +1791,29 @@
     "alone": true,
     "cost": "free",
     "noise": "quiet",
-    "hours": "1 to 3"
+    "hours": "0.5 to 3"
    },
+   "at": "home",
+   "ease": 1,
+   "easy": "It begins with two hands on a drum or a loudspeaker.",
+   "together": true,
+   "only": [
+    "ears"
+   ],
    "adapt": [
     {
      "who": "deaf",
+     "for": [
+      "ears"
+     ],
      "how": "Touch the wall, the floor or the instrument, and look for the place in your body where each note sits. Evelyn Glennie, a profoundly deaf percussionist, learned this with her hands on the wall of the class room while her teacher played the timpani. She feels low notes mainly in the legs and feet, and high ones on the face, neck and chest.",
      "ref": 43
     },
     {
      "who": "you learn at home",
+     "for": [
+      "ears"
+     ],
      "how": "Let a deaf musician teach you. Music and the Deaf has free films with deaf music leaders, for children and for everybody else.",
      "ref": 44
     }
@@ -1695,13 +1850,23 @@
    "ref": [
     47,
     43
+   ],
+   "asks": [
+    "hearing"
+   ],
+   "group": [
+    "=bass-drum -.6 -.1 20",
+    "reach -1.3 .1 80 light",
+    "reach -.05 .25 -80 child dark",
+    "arms .5 -.2 -5",
+    "dance 1.1 0 -20 light"
    ]
   },
   {
    "id": "body-music",
    "name": "Music with hands and feet",
    "what": "You clap, snap, stamp, and slap your chest and thighs. No instrument, no cost, no notes. In Aceh rows of dancers do it in rhythms that change all the time. In South Africa gold miners danced in rubber boots in their free hours, and the boots were their drums.",
-   "first": "Stamp left, stamp right, clap. Repeat it for two minutes without a break. Then ask a friend to clap in the gaps. With thin walls, tap with two fingers on your chest and knees.",
+   "first": "Stamp left, stamp right, clap. Repeat it for two minutes without a break. Then ask a friend to clap in the gaps.",
    "for": {
     "ages": [
      "before-school",
@@ -1723,14 +1888,28 @@
     "noise": "loud",
     "hours": "0.5 to 2"
    },
+   "at": "home",
+   "ease": 1,
+   "easy": "You have the instrument with you.",
+   "together": true,
+   "suits": [
+    "stroke"
+   ],
+   "soft": "With thin walls, tap with two fingers on your chest and knees.",
    "adapt": [
     {
      "who": "you sit",
+     "for": [
+      "strength"
+     ],
      "how": "Sit in a row, close to your neighbors. The dancers of the saman kneel or sit, too, and play with hands, chest and thighs. A chair or a wheelchair is as good as the floor.",
      "ref": 48
     },
     {
      "who": "deaf",
+     "for": [
+      "ears"
+     ],
      "how": "Sit shoulder to shoulder or hold the same table, so that the beat goes through the skin. In a study deaf people tapped to a felt beat more steadily than hearing people.",
      "ref": 47
     }
@@ -1774,6 +1953,19 @@
    "ref": [
     48,
     49
+   ],
+   "asks": [
+    "universal",
+    "what-is-music"
+   ],
+   "group": [
+    "clap -1.05 .3 10 floor",
+    "clap -.35 .35 5 floor light",
+    "clap .35 .35 0 floor dark",
+    "clap 1.05 .3 -10 floor",
+    "step -.75 -.4 10",
+    "step 0 -.4 0 light",
+    "step .7 -.4 -10"
    ]
   },
   {
@@ -1801,16 +1993,30 @@
     "alone": true,
     "cost": "free",
     "noise": "quiet",
-    "hours": "1 to 4"
+    "hours": "0.5 to 4"
    },
+   "at": "home",
+   "ease": 1,
+   "easy": "You need no steps to begin.",
+   "together": true,
+   "suits": [
+    "stroke",
+    "memory"
+   ],
    "adapt": [
     {
      "who": "Parkinson's",
+     "for": [
+      "strength"
+     ],
      "how": "Sit on a firm kitchen chair, begin with about 15 minutes, and stop the film to work out a move. Change each move as you need it.",
      "ref": 52
     },
     {
      "who": "no internet",
+     "for": [
+      "home"
+     ],
      "how": "Dance by telephone. The teacher tells the moves with words, and you follow at home. The calls are free in North America.",
      "ref": 53
     }
@@ -1847,6 +2053,17 @@
    "ref": [
     52,
     54
+   ],
+   "asks": [
+    "what-is-music",
+    "feeling"
+   ],
+   "group": [
+    "bandoneon -1.15 -.1 35",
+    "dance -.4 0 60",
+    "dance .05 .2 -115 light",
+    "give .6 .05 35 wheels",
+    "give 1.2 0 -60"
    ]
   },
   {
@@ -1876,6 +2093,19 @@
     "noise": "silent",
     "hours": "0.5 to 5"
    },
+   "at": "home",
+   "ease": 1,
+   "easy": "You need no talent and no tools, only a little time.",
+   "together": true,
+   "suits": [
+    "pain",
+    "breath",
+    "stroke",
+    "memory"
+   ],
+   "not": [
+    "ears"
+   ],
    "adapt": [
     {
      "who": "autistic",
@@ -1884,6 +2114,10 @@
     },
     {
      "who": "wheelchair user",
+     "for": [
+      "strength",
+      "little"
+     ],
      "how": "Ask the hall for a wheelchair place with a seat for your companion beside it. The Sydney Opera House has them in all its theaters.",
      "ref": 57
     }
@@ -1928,6 +2162,18 @@
     58,
     5,
     0
+   ],
+   "asks": [
+    "understanding",
+    "silence",
+    "strange"
+   ],
+   "group": [
+    "tree -.95 -.25",
+    "bird -.53 -.19 -30 y1.34",
+    "ear -.25 .15 5 sit",
+    "think .6 .05 -15 phones sit light",
+    "stand 1.15 .1 -30 child"
    ]
   },
   {
@@ -1954,14 +2200,26 @@
     "noise": "quiet",
     "hours": "1 to 3"
    },
+   "at": "home",
+   "ease": 1,
+   "easy": "You can try before you spend money.",
+   "suits": [
+    "breath"
+   ],
    "adapt": [
     {
      "who": "one hand",
+     "for": [
+      "hand"
+     ],
      "how": "Try an ocarina with four holes. School classes play the same one, and one hand is enough for it, left or right.",
      "ref": 62
     },
     {
      "who": "one hand for the strings",
+     "for": [
+      "hand"
+     ],
      "how": "Hold the chords of a ukulele with one hand and let a foot or a knee move the pick. A small device does this.",
      "ref": 63
     },
@@ -2008,6 +2266,16 @@
    "ref": [
     65,
     64
+   ],
+   "asks": [
+    "no-teacher",
+    "who-gets-lessons"
+   ],
+   "group": [
+    "shelf -1 -.3 10",
+    "give -.2 -.2 20",
+    "ukulele .35 .3 -25 child",
+    "violin 1 0 -30 light"
    ]
   },
   {
@@ -2036,14 +2304,26 @@
     "noise": "loud",
     "hours": "1 to 2"
    },
+   "at": "room",
+   "ease": 1,
+   "easy": "There is no wrong note.",
+   "suits": [
+    "stroke"
+   ],
    "adapt": [
     {
      "who": "little strength in the legs",
+     "for": [
+      "strength"
+     ],
      "how": "Put the djembe on a stand. Then you need not hold it between your legs.",
      "ref": 67
     },
     {
      "who": "deaf",
+     "for": [
+      "ears"
+     ],
      "how": "Take the lowest drum, sit close and watch the leader. In Toyonaka in Japan deaf people have their own taiko club, and it plays at the national festival of disabled taiko players.",
      "ref": 68
     },
@@ -2092,6 +2372,17 @@
    "ref": [
     72,
     71
+   ],
+   "asks": [
+    "ear-or-page",
+    "healing"
+   ],
+   "group": [
+    "djembe -1.3 .2 45",
+    "congas -.45 -.3 10",
+    "maracas .4 -.35 -5 light",
+    "frame-drum 1.1 0 -45 wheels",
+    "free .4 .5 165"
    ]
   },
   {
@@ -2119,14 +2410,24 @@
     "noise": "loud",
     "hours": "2 to 5"
    },
+   "at": "room",
+   "ease": 2,
+   "easy": "One simple beat is enough to begin.",
    "adapt": [
     {
      "who": "disabled people",
+     "for": [
+      "strength",
+      "little"
+     ],
      "how": "Choose the part that fits you: drums, dance, song, wagon or costume. A school in Rio was founded for this, and 280 of its people play the drums.",
      "ref": 73
     },
     {
      "who": "new and shy",
+     "for": [
+      "shy"
+     ],
      "how": "Take a shaker first. Stand in the last row and watch the hands of your neighbor. At a samba club in Helsinki the first class is free.",
      "ref": 74
     }
@@ -2164,6 +2465,16 @@
    "ref": [
     73,
     75
+   ],
+   "asks": [
+    "no-teacher",
+    "who-gets-lessons"
+   ],
+   "group": [
+    "bass-drum -1.3 -.25 10",
+    "snare-drum .1 .25 0 light",
+    "arms .62 -.15 -10",
+    "speak 1.15 .1 -25 wheels light"
    ]
   },
   {
@@ -2191,6 +2502,9 @@
     "noise": "loud",
     "hours": "2 to 3"
    },
+   "at": "room",
+   "ease": 2,
+   "easy": "You learn it by watching and listening.",
    "adapt": [
     {
      "who": "you do not read notes",
@@ -2199,6 +2513,9 @@
     },
     {
      "who": "children and families",
+     "for": [
+      "child"
+     ],
      "how": "Come together. In Indonesia men, women and children of all ages play, and they learn it by watching, at school and in clubs.",
      "ref": 77
     }
@@ -2242,6 +2559,17 @@
    "ref": [
     77,
     76
+   ],
+   "asks": [
+    "tuning",
+    "ear-or-page"
+   ],
+   "group": [
+    "mat -.35 .2",
+    "comb -1.1 .1 25 floor",
+    "comb -.6 .35 10 floor light",
+    "comb .1 .25 -5 floor",
+    "gong 1 -.1 -20 teen"
    ]
   },
   {
@@ -2269,9 +2597,16 @@
     "noise": "loud",
     "hours": "2 to 4"
    },
+   "at": "room",
+   "ease": 2,
+   "easy": "Some bands lend an instrument and teach beginners.",
    "adapt": [
     {
      "who": "one hand or little strength",
+     "for": [
+      "hand",
+      "strength"
+     ],
      "how": "Put the trumpet on a stand on the floor. Then any three fingers can play it.",
      "ref": 80
     },
@@ -2326,6 +2661,17 @@
     84,
     83,
     180
+   ],
+   "asks": [
+    "contests",
+    "who-gets-lessons"
+   ],
+   "group": [
+    "bass-drum -1.4 -.25 10",
+    "cornet .05 .15 10 light",
+    "euphonium .45 -.35 0",
+    "tuba 1 -.05 -15",
+    "triangle 1.3 .35 -30 child light"
    ]
   },
   {
@@ -2349,14 +2695,23 @@
     "noise": "loud",
     "hours": "2 to 4"
    },
+   "at": "room",
+   "ease": 1,
+   "easy": "The others begin, too, or begin again.",
    "adapt": [
     {
      "who": "stiff fingers",
+     "for": [
+      "hand"
+     ],
      "how": "Try the instrument before you rent it. A trumpet needs three fingers of one hand. A stand on the floor can carry its weight.",
      "ref": 80
     },
     {
      "who": "new hearing aids",
+     "for": [
+      "ears"
+     ],
      "how": "Go for your hearing test before the first lesson, take the aids to the rehearsal, and ask for a program for music.",
      "ref": 21
     }
@@ -2401,6 +2756,17 @@
    "ref": [
     87,
     88
+   ],
+   "asks": [
+    "too-late",
+    "practice"
+   ],
+   "group": [
+    "clarinet -1.15 .05 20 sit",
+    "trumpet -.55 -.15 10 sit light",
+    "euphonium .1 .05 0 sit",
+    "alto-saxophone .7 -.05 -15 sit",
+    "free 1.25 .2 -35"
    ]
   },
   {
@@ -2427,19 +2793,31 @@
     "noise": "loud",
     "hours": "3 to 6"
    },
+   "at": "room",
+   "ease": 2,
+   "easy": "The others have a job or a school, too.",
    "adapt": [
     {
      "who": "blind",
+     "for": [
+      "eyes"
+     ],
      "how": "Get the part before the others, in braille, large print or as a recording, and learn it by heart. In Cairo there is a whole orchestra of blind women. It has played in 31 countries.",
      "ref": 91
     },
     {
      "who": "back after many years",
+     "for": [
+      "back"
+     ],
      "how": "Ask for the second part and play only the first note of each bar for a week. Add the others later. Trouble in the neck, the shoulders and the arms is common in players, so stop for a break before it hurts.",
      "ref": 92
     },
     {
      "who": "pain while you play",
+     "for": [
+      "pain"
+     ],
      "how": "Stop, rest, and ask a doctor or physical therapist who knows players. The society for the health of artists in Australia has a list.",
      "ref": 93
     }
@@ -2483,6 +2861,17 @@
    "ref": [
     94,
     95
+   ],
+   "asks": [
+    "practice",
+    "body"
+   ],
+   "group": [
+    "violin -1.35 .1 30",
+    "viola -.65 -.15 15",
+    "oboe 0 -.5 5 sit light",
+    "french-horn .47 -.15 -10 sit",
+    "cello 1.15 .1 -30"
    ]
   },
   {
@@ -2506,6 +2895,9 @@
     "noise": "loud",
     "hours": "3 to 10"
    },
+   "at": "room",
+   "ease": 1,
+   "easy": "The older ones help the younger ones.",
    "adapt": [
     {
      "who": "learning disability",
@@ -2580,6 +2972,17 @@
    "ref": [
     3,
     100
+   ],
+   "asks": [
+    "el-sistema",
+    "close-and-strict"
+   ],
+   "group": [
+    "give -1.15 0 55",
+    "violin -.55 .25 20 child",
+    "cello .05 0 0 child",
+    "flute .55 .3 -15 child",
+    "trumpet 1.1 0 -30 child light"
    ]
   },
   {
@@ -2606,14 +3009,23 @@
     "noise": "loud",
     "hours": "1 to 4"
    },
+   "at": "room",
+   "ease": 2,
+   "easy": "The first time you can come without your instrument.",
    "adapt": [
     {
      "who": "blind",
+     "for": [
+      "eyes"
+     ],
      "how": "Learn a tune at home from a recorded lesson, which libraries for blind people lend. In the session all play by heart, so nobody has an advantage. Ask your neighbor to say the name of each tune.",
      "ref": 22
     },
     {
      "who": "one hand",
+     "for": [
+      "hand"
+     ],
      "how": "Take a tin whistle with keys that let one hand reach all the notes. There are models for the left hand and for the right hand.",
      "ref": 107
     }
@@ -2650,6 +3062,20 @@
    "ref": [
     108,
     109
+   ],
+   "asks": [
+    "ear-or-page",
+    "owner"
+   ],
+   "group": [
+    "hardanger-fiddle -1.05 .15 50",
+    "banjo -.45 -.4 12",
+    "concertina .35 -.4 -12",
+    "tin-whistle 1 0 -50 light",
+    "table 0 .3",
+    "cup -.15 .4 40 y.75",
+    "cup .18 .2 -60 y.75",
+    "free .62 .6 -140"
    ]
   },
   {
@@ -2675,14 +3101,27 @@
     "noise": "quiet",
     "hours": "1 to 3"
    },
+   "at": "home",
+   "ease": 3,
+   "easy": "You play from your own room.",
+   "together": true,
+   "suits": [
+    "far"
+   ],
    "adapt": [
     {
      "who": "you cannot leave the house",
+     "for": [
+      "home"
+     ],
      "how": "Meet the band in the evening from your bed or chair. Each player has a slider on your screen. Move it up, and you hear this player louder. The others do not notice it.",
      "ref": 110
     },
     {
      "who": "neighbors",
+     "for": [
+      "walls"
+     ],
      "how": "Use an instrument with a cable and headphones. Wireless ones add a delay, so take a cable.",
      "ref": 110
     }
@@ -2712,6 +3151,17 @@
    "ref": [
     111,
     110
+   ],
+   "asks": [
+    "phone-or-teacher",
+    "recording"
+   ],
+   "group": [
+    "room -.1 -.3",
+    "electric-guitar -1.28 -.05 12 sit",
+    "midi-keyboard -.36 0 0",
+    "violin .36 0 6",
+    "clarinet 1.08 0 0"
    ]
   },
   {
@@ -2739,9 +3189,15 @@
     "noise": "loud",
     "hours": "1 to 4"
    },
+   "at": "room",
+   "ease": 2,
+   "easy": "You can begin as a guest who listens.",
    "adapt": [
     {
      "who": "low vision",
+     "for": [
+      "eyes"
+     ],
      "how": "Ask for the words in large print, or learn them by ear. Libraries for blind people lend scores in braille and large print.",
      "ref": 22
     },
@@ -2757,6 +3213,9 @@
     },
     {
      "who": "no stairs",
+     "for": [
+      "strength"
+     ],
      "how": "Ring handbells. The changes are the same as in the tower. You hold two bells, and a room without steps is enough.",
      "ref": 114
     }
@@ -2808,6 +3267,16 @@
    "ref": [
     113,
     116
+   ],
+   "asks": [
+    "faith"
+   ],
+   "group": [
+    "positive-organ -.85 0 25",
+    "read .25 -.1 0 light",
+    "sing .72 -.35 -10",
+    "sing .75 .35 -10 child",
+    "frame-drum 1.2 0 -30 light"
    ]
   },
   {
@@ -2833,9 +3302,16 @@
     "noise": "loud",
     "hours": "1 to 6"
    },
+   "at": "out",
+   "ease": 3,
+   "easy": "Three songs are enough for the first time.",
+   "together": true,
    "adapt": [
     {
      "who": "wheelchair user",
+     "for": [
+      "strength"
+     ],
      "how": "Fix the instruments to the chair and move while you play. Steve Varden, a musician in England, had the idea for a wheelchair that is a one-man band with power from the sun. A team helped him to make a first model.",
      "ref": 118
     },
@@ -2882,6 +3358,18 @@
    "ref": [
     120,
     121
+   ],
+   "asks": [
+    "applause",
+    "owner"
+   ],
+   "group": [
+    "accordion -1.1 0 25",
+    "ukulele -.4 -.1 10 wheels",
+    "case .25 .5 -10",
+    "clap .85 .15 -45 child",
+    "stand 1.15 -.25 -45 light",
+    "clap .5 -.4 -30"
    ]
   },
   {
@@ -2910,24 +3398,44 @@
     "noise": "quiet",
     "hours": "1 to 7"
    },
+   "at": "home",
+   "ease": 2,
+   "easy": "A whole tune needs only one hand.",
+   "only": [
+    "hand",
+    "stroke"
+   ],
    "adapt": [
     {
      "who": "one hand",
+     "for": [
+      "hand"
+     ],
      "how": "Play a recorder with keys for one hand. They exist in wood and in plastic, in three sizes.",
      "ref": 123
     },
     {
      "who": "one hand, before you buy",
+     "for": [
+      "hand"
+     ],
      "how": "Hire it first. A trust in the UK has 241 adapted instruments, for the left hand and for the right hand, for a fee per year.",
      "ref": 124
     },
     {
      "who": "one hand, piano",
+     "for": [
+      "hand"
+     ],
      "how": "Play pieces for one hand. An examination board has a whole set of them, from grade 1 to grade 8.",
      "ref": 125
     },
     {
      "who": "a stroke, you played before",
+     "for": [
+      "hand",
+      "stroke"
+     ],
      "how": "Look for your own instrument with other keys. The saxophonist David Nabb had a stroke in 2000. He teaches and plays again on a saxophone for one hand, and his university leases such instruments.",
      "ref": 126
     }
@@ -2965,6 +3473,16 @@
    "ref": [
     126,
     128
+   ],
+   "asks": [
+    "fit-the-instrument",
+    "body"
+   ],
+   "group": [
+    "=midi-keyboard -.7 .2 0",
+    "reach -.65 -.35 0",
+    "ocarina .4 0 -10 sit light",
+    "recorder 1.1 0 -25"
    ]
   },
   {
@@ -2993,24 +3511,43 @@
     "noise": "quiet",
     "hours": "1 to 7"
    },
+   "at": "home",
+   "ease": 2,
+   "easy": "One small movement is enough for a note.",
+   "only": [
+    "little"
+   ],
+   "care": true,
    "adapt": [
     {
      "who": "you move your eyes",
+     "for": [
+      "little"
+     ],
      "how": "Play the EyeHarp: look at a field and it sounds. It needs an eye tracker, a small camera below the screen. You can try the program for 30 days without a fee.",
      "ref": 129
     },
     {
      "who": "any small movement",
+     "for": [
+      "little"
+     ],
      "how": "Use AUMI. Set the lines on the camera picture where your body moves, so that a very small movement is enough.",
      "ref": 130
     },
     {
      "who": "breath and head",
+     "for": [
+      "little"
+     ],
      "how": "Play the Magic Flute. You blow into it, without much air and without hands, and move your head up or down for a higher or lower note.",
      "ref": 131
     },
     {
      "who": "little strength",
+     "for": [
+      "little"
+     ],
      "how": "Try an electronic saxophone of 300 grams on a stand, or a guitar that plays three chords with two switches. A foundation in the Netherlands lends them for 75 euros a year, or 125 euros from the age of 26.",
      "ref": 132
     }
@@ -3054,6 +3591,16 @@
    "ref": [
     133,
     135
+   ],
+   "asks": [
+    "fit-the-instrument"
+   ],
+   "group": [
+    "stand -1.1 .05 50 wheels",
+    "table -.45 .2",
+    "screen -.45 .2 -40 y.75",
+    "wind-controller .35 -.05 -5 sit light",
+    "theremin 1.05 0 -20"
    ]
   },
   {
@@ -3081,14 +3628,26 @@
     "noise": "silent",
     "hours": "1 to 7"
    },
+   "at": "home",
+   "ease": 2,
+   "easy": "You read with your fingers, or you learn by ear.",
+   "only": [
+    "eyes"
+   ],
    "adapt": [
     {
      "who": "blind",
+     "for": [
+      "eyes"
+     ],
      "how": "Order scores in braille and lessons on audio by mail. The national library service in the US has more than 25,000 titles and sends them without postage to its readers.",
      "ref": 22
     },
     {
      "who": "no braille scores in your country",
+     "for": [
+      "eyes"
+     ],
      "how": "Make them. A free program from Vietnam turns scores into braille.",
      "ref": 136
     }
@@ -3132,6 +3691,17 @@
    "ref": [
     22,
     138
+   ],
+   "asks": [
+    "ear-or-page",
+    "perfect-pitch"
+   ],
+   "group": [
+    "upright-piano -1.05 .1 86",
+    "desk .55 .45 -10",
+    "book .55 .45 -10 y.75",
+    "comb .6 -.25 -10 sit light",
+    "violin 1.15 -.15 -35 dark"
    ]
   },
   {
@@ -3160,6 +3730,10 @@
     "noise": "loud",
     "hours": "1 to 10"
    },
+   "at": "home",
+   "ease": 2,
+   "easy": "The first instrument is a drinking straw.",
+   "together": true,
    "adapt": [
     {
      "who": "children",
@@ -3168,6 +3742,10 @@
     },
     {
      "who": "you cannot do it alone",
+     "for": [
+      "hand",
+      "strength"
+     ],
      "how": "Take the broken thing to a repair café. You hold and ask, a volunteer does the fine work, and it costs nothing.",
      "ref": 140
     }
@@ -3218,6 +3796,18 @@
    "ref": [
     139,
     141
+   ],
+   "asks": [
+    "old-violins",
+    "tuning"
+   ],
+   "group": [
+    "lamp -1.3 -.3",
+    "desk -.55 .3",
+    "plate -.6 .3 80 y.75",
+    "comb -.65 -.15 5",
+    "think .35 .15 -10 child",
+    "write 1 0 -30 light"
    ]
   },
   {
@@ -3245,14 +3835,26 @@
     "noise": "silent",
     "hours": "1 to 10"
    },
+   "at": "home",
+   "ease": 2,
+   "easy": "The first five sounds are in your kitchen.",
+   "suits": [
+    "breath"
+   ],
    "adapt": [
     {
      "who": "neighbors and night hours",
+     "for": [
+      "walls"
+     ],
      "how": "Work with headphones at no more than 60 percent of the volume, and give your ears many short breaks.",
      "ref": 5
     },
     {
      "who": "no room and no money",
+     "for": [
+      "money"
+     ],
      "how": "Use the studio of a library. In Helsinki it is free and has microphones, a drum set and synthesizers.",
      "ref": 64
     }
@@ -3296,6 +3898,17 @@
    "ref": [
     143,
     145
+   ],
+   "asks": [
+    "recording",
+    "owner"
+   ],
+   "group": [
+    "desk -.45 .5 10",
+    "laptop -.35 .5 10 y.75",
+    "comb -.5 -.2 10 phones sit",
+    "speaker .3 -.35",
+    "midi-keyboard 1 0 -25 phones light"
    ]
   },
   {
@@ -3323,6 +3936,14 @@
     "noise": "quiet",
     "hours": "1 to 4"
    },
+   "at": "home",
+   "ease": 2,
+   "easy": "It begins with one sentence.",
+   "together": true,
+   "suits": [
+    "pain",
+    "little"
+   ],
    "adapt": [
     {
      "who": "you have words but no music",
@@ -3379,6 +4000,17 @@
    "ref": [
     147,
     150
+   ],
+   "asks": [
+    "owner",
+    "power"
+   ],
+   "group": [
+    "steel-string-guitar -.85 0 25",
+    "table .1 .35",
+    "paper .1 .4 10 y.75",
+    "write .2 -.25 0",
+    "sing .9 .05 -30 light"
    ]
   },
   {
@@ -3406,14 +4038,28 @@
     "noise": "silent",
     "hours": "1 to 6"
    },
+   "at": "home",
+   "ease": 2,
+   "easy": "The drum machine of this page can be your first program.",
+   "suits": [
+    "breath"
+   ],
    "adapt": [
     {
      "who": "slow or few movements",
+     "for": [
+      "hand",
+      "strength",
+      "little"
+     ],
      "how": "Type at your own speed, with the keyboard, switch or voice control that you use each day. You write a pattern, and the computer keeps the time.",
      "ref": 152
     },
     {
      "who": "no money",
+     "for": [
+      "money"
+     ],
      "how": "You need no instrument and no license, only a computer. The programs are free for Windows, Mac and Linux.",
      "ref": 153
     }
@@ -3450,6 +4096,18 @@
    "ref": [
     152,
     155
+   ],
+   "asks": [
+    "machines"
+   ],
+   "group": [
+    "board .1 -.55",
+    "table -.85 .4 0",
+    "laptop -.85 .4 30 y.75",
+    "comb -1 -.15 5",
+    "dance .1 .25 0 light",
+    "arms .65 .1 -15",
+    "dance 1.2 .15 -30 teen"
    ]
   },
   {
@@ -3477,9 +4135,21 @@
     "noise": "silent",
     "hours": "1 to 5"
    },
+   "at": "home",
+   "ease": 2,
+   "easy": "It begins with one question to an older person.",
+   "together": true,
+   "suits": [
+    "breath"
+   ],
    "adapt": [
     {
      "who": "you work from your bed",
+     "for": [
+      "home",
+      "strength",
+      "little"
+     ],
      "how": "Add missing data to MusicBrainz, a line at a time, whenever you have strength. You can also check what others wrote, or translate.",
      "ref": 156
     },
@@ -3529,6 +4199,16 @@
    "ref": [
     157,
     156
+   ],
+   "asks": [
+    "archives",
+    "owner"
+   ],
+   "group": [
+    "kalimba -.95 0 30 sit",
+    "speak -.15 .05 -40",
+    "=tape-recorder .35 .35 -10",
+    "write 1 0 -35 light"
    ]
   },
   {
@@ -3555,9 +4235,16 @@
     "noise": "quiet",
     "hours": "1 to 5"
    },
+   "at": "room",
+   "ease": 1,
+   "easy": "You need not play a note.",
    "adapt": [
     {
      "who": "disabled volunteers",
+     "for": [
+      "strength",
+      "little"
+     ],
      "how": "Tell the team in advance what you need: a seat, a ramp, a quiet break. A charity in the UK helps halls and festivals to plan for this.",
      "ref": 61
     },
@@ -3606,6 +4293,18 @@
    "ref": [
     159,
     160
+   ],
+   "asks": [
+    "why-teach",
+    "teacher"
+   ],
+   "group": [
+    "curtain -.9 -.4",
+    "give -.55 0 45",
+    "stand .05 .15 -60 wheels light",
+    "table 1 .4",
+    "pot 1 .4 0 y.75",
+    "reach .95 -.2 0"
    ]
   },
   {
@@ -3631,6 +4330,10 @@
     "noise": "quiet",
     "hours": "1 to 4"
    },
+   "at": "out",
+   "ease": 2,
+   "easy": "It begins with one neighbor and three songs.",
+   "care": true,
    "adapt": [
     {
      "who": "people who are ill",
@@ -3639,6 +4342,9 @@
     },
     {
      "who": "dementia",
+     "for": [
+      "memory"
+     ],
      "how": "Ask the family for the list of personal songs and play from it, one song at a time.",
      "ref": 38
     }
@@ -3683,6 +4389,16 @@
    "ref": [
     163,
     166
+   ],
+   "asks": [
+    "healing",
+    "feeling"
+   ],
+   "group": [
+    "celtic-harp -1 .1 35",
+    "bed .5 .1",
+    "stand .42 .1 -90 lie light y.4",
+    "sing -.05 -.6 15 dark"
    ]
   }
  ],
@@ -3694,41 +4410,49 @@
   },
   {
    "when": "A baby is born",
+   "for": "child",
    "do": "Take the baby with you: to a singing group for parents, to a choir that allows a blanket on the floor. At home, sing what you want to practice. The baby has no opinion on wrong notes.",
    "ref": 14
   },
   {
    "when": "Work eats the week",
+   "for": "time",
    "do": "Keep one fixed evening instead of a plan for each day. In a British study one singing class a week was enough to feel close to the group after a month. On other days, five minutes with the instrument out of its case are a success.",
    "ref": 6
   },
   {
    "when": "It hurts when you play",
+   "for": "pain",
    "do": "Stop at the first pain. Rest, look at chair, stand, strap and hands with a teacher, and begin again with short times. If it stays, go to a doctor or therapist who knows players. The Performing Arts Medicine Association has a list to search.",
    "ref": 167
   },
   {
    "when": "There is no group near you",
+   "for": "far",
    "do": "Begin one. Call a meeting, find a room in a church, a school or a senior center, and ask one music teacher. The New Horizons association gives advice on how to start. Three people are a group.",
    "ref": 168
   },
   {
    "when": "You are afraid to play for others",
+   "for": "shy",
    "do": "You are in good company. In studies between 16.5 and 60 percent of professional musicians had this fear. Therapy that works with thoughts and behavior helped in several studies, although better trials are needed. Begin small: one friend, then two, then a room.",
    "ref": 169
   },
   {
    "when": "Your hearing gets worse",
+   "for": "ears",
    "do": "Have it tested early, and say to the specialist that you make music. In a small trial with people who wear hearing aids, 14 weeks in a choir helped them to understand speech in noise, but only when they took the aids out. Listening classes did as well. So singing is worth it, and it does not replace the aids.",
    "ref": 170
   },
   {
    "when": "There is no money",
+   "for": "money",
    "do": "Sing, clap and listen: this costs nothing. Borrow an instrument from a library. Look for free schools and free concerts. Ask a group openly if it has a lower fee.",
    "ref": 66
   },
   {
    "when": "A hand or an arm no longer works",
+   "for": "hand",
    "do": "The music is still yours. Paul Wittgenstein lost his right arm in the First World War and went on as a concert pianist with the left hand. Today there are instruments and stands for one hand. You can also change to singing, to writing, or to a program on a computer.",
    "ref": 128
   },

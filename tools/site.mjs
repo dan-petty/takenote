@@ -1,7 +1,7 @@
 // Makes the folder of the public site: node tools/site.mjs [folder]. The default folder is dist.
 // It copies the files that the page reads, and it writes the text pages (tools/pages.mjs).
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'; import { realpathSync } from 'node:fs';
-import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { pages, TOPS } from './pages.mjs';
+import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { tries } from './ideas.mjs'; import { pages, TOPS } from './pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), files = ['index.html', 'src', 'data', 'assets', 'LICENSE', 'SOURCES.md'], skip = /\.test\.mjs$/, sign = ['index.html', 'src/app.js', 'data/ensembles.json'];
 
@@ -17,8 +17,10 @@ export async function site(out) {
   if (have.length) await rm(out, { recursive: true, force: true });
   for (const [f, text] of pages()) { const to = path.join(out, f); await mkdir(path.dirname(to), { recursive: true }); await writeFile(to, text); }
   for (const f of files) await cp(path.join(root, f), path.join(out, f), { recursive: true, filter: from => !skip.test(from) });
-  // "look" is written for the person who builds a model. No page reads it, so the visitors do not load it.
-  const dir = path.join(out, 'data/instruments'); for (const f of await readdir(dir)) { const file = path.join(dir, f), d = JSON.parse(await readFile(file, 'utf8')); d.items = d.items.map(({ look, ...i }) => i); await writeFile(file, JSON.stringify(d)); }
+  // Some lines are written for the person who builds a model, a group of figures or an experiment. No page reads them, so the visitors do not load them.
+  const lean = async (dir, change) => { for (const f of await readdir(path.join(out, dir))) { const file = path.join(out, dir, f); await writeFile(file, JSON.stringify(change(JSON.parse(await readFile(file, 'utf8')), f))); } };
+  await lean('data/instruments', d => ({ ...d, items: d.items.map(({ look, ...i }) => i) }));
+  await lean('data/ideas', d => ({ ...d, ...(d.topics && { topics: d.topics.map(({ scene, ...q }) => ({ ...q, try: q.try?.map((t, i) => (tries.some(x => x.ask === q.id && x.n === i + 1) ? { do: t.do, learn: t.learn } : null)) })) }), ...(d.ways && { ways: d.ways.map(({ scene, ...w }) => w) }) }));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) { const out = path.resolve(process.argv[2] || 'dist'); await site(out); console.log(`The site is in ${out}`); }

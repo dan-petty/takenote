@@ -1,4 +1,4 @@
-# Instrument data
+# Data
 
 Each file in `data/instruments/` holds one group of instruments. `node tools/check.mjs` tests all files, and `node tools/check.mjs data/instruments/bowed.json` tests one.
 
@@ -66,3 +66,61 @@ Each file in `data/instruments/` holds one group of instruments. `node tools/che
 - If sources differ, say so in the text, or use `about`.
 - Write in your own words, in short sentences and simple American English. Do not copy a sentence from a source.
 - A superlative such as "first", "only" or "largest" needs a source that says it.
+
+## Questions about music
+
+The five files `learning`, `appreciating`, `culture`, `science` and `education` in `data/ideas/` hold the questions of the page Ideas. `node tools/ideas.mjs` tests them and writes `data/ideas/index.json`, the list of all questions.
+
+| Field of a question | Rule |
+| --- | --- |
+| `id` | Small letters and hyphens. It never changes, because addresses use it |
+| `question`, `short`, `why` | The question, two or three words for a small place, and why people care about it |
+| `views` | Three to five. The page puts them in the order of their years |
+| `found` | What has been tested, in one text for each finding. `strength` is `strong`, `mixed`, `weak` or `none` |
+| `try` | Experiments. The page shows only those that `tries.json` has |
+| `more` | One to three books, films or pages to go on with |
+| `links` | The `id`s of instruments, ensembles (`stage`) and pieces (`scores`). An instrument that says the most about the question stands first |
+| `care` | `true` if the views give advice about health. The page then says that it gives no medical advice. Where a reader may need help, it is `{ text, ref }`: one sentence, and the source with the help |
+
+| Field of a view | Rule |
+| --- | --- |
+| `who`, `place`, `from` | The person or the school, the place, and the year of the text or of the event. No year known: leave out `from` |
+| `says`, `does`, `critics` | What the view says, a picture of it in daily life, and what others say against it. The critics of each view get the same care |
+| `group` | The figures in the drawing, one line for each: `violin 0 .35 -17 child`. The words are in `src/core/groups.js` |
+
+- Do not say who is right, also not between the lines. Give each view its best form.
+- A quote stands in quotation marks, and it is in the source with the same words.
+- A statement about health says how it was tested, how many people took part, and what is not certain.
+- No dash as a sign between two thoughts. Write two sentences.
+
+## Ways to take part
+
+`data/ideas/take-part.json` holds the ways, seven parts of a life (`ages`), twelve moments at which people stop (`stay`), and eight sentences that keep people away (`myths`). `src/core/join.js` chooses the ways for one person.
+
+| Field of a way | Rule |
+| --- | --- |
+| `what`, `first`, `easy`, `tries` | What it is, the first step for this week, one line why it is easy, and what one can try on this page |
+| `for` | `ages`, `levels`, `alone`, `cost` (`free`, `low`, `some`), `noise` (`silent`, `quiet`, `loud`) and `hours` a week, from the least to the most |
+| `at` | `home`, `room` (with others) or `out` |
+| `together` | `true` for a way that works alone and with others |
+| `ease` | 1: come as you are. 2: some practice helps. 3: you need to know how to play |
+| `only` | The needs that it was made for. Nobody else gets it, except the people around a small child |
+| `suits`, `not` | Needs that it suits without special advice, and needs for which it is wrong |
+| `soft` | How to do a loud way at home without trouble with the neighbors |
+| `adapt` | Advice for some people. `for` holds the needs that it answers |
+| `examples`, `doors`, `asks` | Places and groups with their address, pages of TakeNote, and the `id`s of questions |
+| `care` | `true` if it has to do with an illness. The page then says that it does not replace a doctor or a therapist |
+
+A need is one of the choices in `MENUS` of `src/core/join.js`, for example `eyes`, `hand` or `money`, and also `walls` (the neighbors hear everything) and `back` (somebody who used to play). A test asks for the answer to each sentence that one can say: at least three ways must fit.
+
+## Experiments
+
+`data/ideas/tries.json` holds the tunes of the experiments that the page can play. `ask` and `n` name the question and the place in its list `try`, where the words stand.
+
+| Field | Meaning |
+| --- | --- |
+| `tunes` | One button for each. `name` stands beside it from the beginning, and `was` comes at the end. `as: 0` plays the first tune again |
+| `play` | Lines that sound together: `on` is the instrument, `notes` are MIDI numbers, `each` is the length in seconds. A list inside `notes` is a chord, and `null` is a rest. `62.2` lies between two keys. `last`, `at`, `times`, `force` and `bend` can be left out |
+| `mix` | `true` puts the tunes in a new order each time |
+| `pick`, `marks` | The words of the choice: one tune of all, or one word for each tune. Without them the lesson comes when all has been heard |
+| `right` | The tune or the word that is right, if there is one |

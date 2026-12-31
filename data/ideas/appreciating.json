@@ -1,5 +1,10 @@
 {
  "asOf": "2026-12-30",
+ "group": [
+  "=turntable -.7 .1 28",
+  "ear .1 .05 -28 sit",
+  "think .85 .2 -34 sit"
+ ],
  "refs": [
   {
    "title": "Eduard Hanslick, The Beautiful in Music (1854), an excerpt in the translation of Gustav Cohen, 1891",
@@ -362,12 +367,6 @@
    "read": "2026-12-30"
   },
   {
-   "title": "Fritz and others, Listener evaluations of new and Old Italian violins (2017)",
-   "publisher": "PNAS, at PubMed Central",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5448217/",
-   "read": "2026-12-30"
-  },
-  {
    "title": "Concert pitch",
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Concert_pitch",
@@ -591,6 +590,14 @@
       0,
       1,
       2
+     ],
+     "group": [
+      "violin -1.25 .15 45",
+      "violin -.75 -.35 20",
+      "viola 0 -.55 0",
+      "cello .35 -.05 -30",
+      "lap .95 .3 -60 sit",
+      "hand 1.3 -.1 -60 sit"
      ]
     },
     {
@@ -605,6 +612,13 @@
       3,
       2,
       0
+     ],
+     "group": [
+      "clarinet -1.1 0 30",
+      "board -.3 -.45 0",
+      "read .35 .25 -50",
+      "read .65 -.2 -50",
+      "read 1.15 .25 -55"
      ]
     },
     {
@@ -619,6 +633,14 @@
       1,
       4,
       5
+     ],
+     "group": [
+      "violin -1.3 .1 45",
+      "viola -.7 -.35 25",
+      "cello -.1 -.05 5",
+      "hand .65 .15 -50",
+      "hand 1 -.2 -50",
+      "think 1.3 .2 -60"
      ]
     },
     {
@@ -632,6 +654,13 @@
      "ref": [
       6,
       7
+     ],
+     "group": [
+      "=turntable -1.05 0 25",
+      "ear -.3 .15 -40 sit",
+      "think .2 -.1 -40 sit",
+      "hand .7 .15 -50 sit",
+      "hand 1.15 -.1 -50 sit"
      ]
     },
     {
@@ -646,6 +675,12 @@
      "ref": [
       8,
       9
+     ],
+     "group": [
+      "qin -.4 .4",
+      "reach -.4 0 0 floor",
+      "ear .55 .15 -40 floor",
+      "tree 1.1 -.35"
      ]
     }
    ],
@@ -740,6 +775,14 @@
       14,
       15,
       16
+     ],
+     "group": [
+      "read -1.1 .1 45",
+      "tree -.45 -.45 0",
+      "sing .1 -.05 -25",
+      "reach .75 .15 -40 bow",
+      "pot .5 .6",
+      "sing 1.3 -.1 -45"
      ]
     },
     {
@@ -754,6 +797,15 @@
      "ref": [
       16,
       17
+     ],
+     "group": [
+      "think -1.1 .15 55 floor",
+      "qin 0 .4",
+      "reach 0 0 0 floor",
+      "lap .8 -.15 -40 floor",
+      "point 1.3 .25 -20 floor",
+      "cup -.75 .5",
+      "cup .85 .4"
      ]
     },
     {
@@ -769,6 +821,13 @@
       18,
       19,
       20
+     ],
+     "group": [
+      "mat 0 .05",
+      "sitar -.75 0 20 floor",
+      "drone .05 -.25 0 floor",
+      "ear .6 .2 -40 floor",
+      "hand 1.05 0 -50 floor"
      ]
     },
     {
@@ -784,6 +843,12 @@
       21,
       22,
       23
+     ],
+     "group": [
+      "oud -.95 .05 40",
+      "lamp -.5 -.35",
+      "bed .6 -.05",
+      "stand .6 -.05 -90 lie y.52 teen"
      ]
     },
     {
@@ -796,13 +861,20 @@
      "critics": "Likeness is cheap: many things look a little like many other things. Jerrold Levinson asks why we hear sadness in the funeral march, and not in a cup of coffee.",
      "ref": [
       57,
-      82
+      81
+     ],
+     "group": [
+      "cello -1.15 -.05 30",
+      "walk -.4 .15 65 bow",
+      "step .2 -.15 65 bow",
+      "walk .6 .2 65 bow",
+      "arms 1.15 -.15 40"
      ]
     }
    ],
    "found": [
     {
-     "text": "Some feelings cross borders. In Cameroon, 21 Mafa people who had never heard Western music pointed to a happy, a sad or a scared face while Western pieces played. They chose the expected face more often than by chance, and 2 of the 21 did not. Western listeners did much better. So a part is shared, and a large part is learned.",
+     "text": "Some feelings cross borders. In Cameroon, 21 Mafa people who had never heard Western music pointed to a happy, a sad or a scared face while Western pieces played. They chose the expected face more often than by chance, and 2 of the 21 did not. Western listeners did much better. So a part seems to be shared, and a part learned.",
      "strength": "mixed",
      "ref": 24
     },
@@ -829,12 +901,12 @@
     {
      "text": "Dopamine, a messenger of the brain, really has a part in it. 27 people listened three times: once after a drug that raises dopamine, once after a drug that blocks it, once after an empty pill. With more dopamine they enjoyed the music more and wanted it more. With less, both fell. This is a true test of cause, but with a small group.",
      "strength": "mixed",
-     "ref": 89
+     "ref": 88
     },
     {
      "text": "Some healthy people feel almost nothing with music, although they enjoy winning money as others do. So one can lack the love of music and lack nothing else. If you know such a person, he or she is not cold.",
      "strength": "mixed",
-     "ref": 90
+     "ref": 89
     }
    ],
    "try": [
@@ -901,6 +973,15 @@
      "ref": [
       29,
       30
+     ],
+     "group": [
+      "desk -.55 .55",
+      "think -.95 0 10 sit",
+      "read -.25 -.1 0 sit",
+      "books -.85 .55 0 y.75",
+      "paper -.5 .55 0 y.75",
+      "stand .3 0 40",
+      "shelf 1.05 -.25"
      ]
     },
     {
@@ -914,6 +995,15 @@
      "ref": [
       1,
       31
+     ],
+     "group": [
+      "table -1.2 .1",
+      "radio -1.2 .1 25 y.75",
+      "stand -.6 .2 -45",
+      "stand -.3 -.3 -45",
+      "wall .1 -.1 30",
+      "violin .6 .1 20",
+      "cello 1.2 -.05 -25"
      ]
     },
     {
@@ -927,6 +1017,13 @@
      "ref": [
       32,
       33
+     ],
+     "group": [
+      "shelf -1.1 -.35",
+      "=turntable -.35 .25 10",
+      "reach .1 -.3 -20",
+      "door .8 -.35",
+      "hand 1.35 .1 -60"
      ]
     },
     {
@@ -940,6 +1037,15 @@
      "ref": [
       30,
       29
+     ],
+     "group": [
+      "bust -1.25 -.2",
+      "bust -.85 -.3",
+      "bust -.45 -.4",
+      "give 0 0 25",
+      "books .15 .32 25 y1.13",
+      "violin .65 .1 15",
+      "cello 1.2 -.1 -25"
      ]
     },
     {
@@ -952,6 +1058,14 @@
      "critics": "If every society is its own judge, it becomes hard to say anything about a song from next door. It also becomes hard to find fault with the music of your own people.",
      "ref": [
       34
+     ],
+     "group": [
+      "djembe -1.25 .1 40",
+      "dance -.75 -.25 20",
+      "clap -.45 .3 -40 child",
+      "stand .1 .45 180",
+      "violin .45 -.2 20",
+      "cello 1.2 0 -25"
      ]
     }
    ],
@@ -1028,8 +1142,16 @@
      "critics": "The pianist Arthur Rubinstein said: \"It's barbaric to tell people it is uncivilized to applaud something you like.\" The rule can also make newcomers feel stupid.",
      "ref": [
       37,
-      86,
-      84
+      85,
+      83
+     ],
+     "group": [
+      "cello -1.25 -.05 40",
+      "lead -.5 .25 -60",
+      "lap .1 .25 -50 sit",
+      "lap .4 -.3 -50 sit",
+      "lap .8 .25 -55 sit",
+      "lap 1.15 -.15 -55 sit"
      ]
     },
     {
@@ -1042,9 +1164,17 @@
      "critics": "Some composers asked for the opposite. Schumann and Mendelssohn seem to have disliked such breaks, and at Parsifal in 1882 Wagner asked people not to call the singers out after the second act.",
      "ref": [
       37,
+      83,
       84,
-      85,
-      87
+      86
+     ],
+     "group": [
+      "stand -1 -.1 45 bow",
+      "music -1.15 .5 30",
+      "arms .05 .25 -45",
+      "clap .4 -.2 -45",
+      "arms .85 .25 -50",
+      "clap 1.25 -.15 -55"
      ]
     },
     {
@@ -1060,6 +1190,13 @@
       38,
       39,
       40
+     ],
+     "group": [
+      "oud -1.3 -.05 35",
+      "frame-drum -.65 -.35 20 sit",
+      "sing -.1 .05 15",
+      "hand .65 .2 -50 sit",
+      "arms 1.15 0 -60 sit"
      ]
     },
     {
@@ -1074,6 +1211,15 @@
       7,
       41,
       42
+     ],
+     "group": [
+      "clap -1.2 .3 60",
+      "dance -.8 -.25 35",
+      "djembe -.2 -.1 10",
+      "cowbell .25 .1 -10",
+      "clap .75 -.25 -35",
+      "clap .95 .35 -70 child",
+      "clap 1.3 .1 -65"
      ]
     }
    ],
@@ -1081,7 +1227,7 @@
     {
      "text": "The rule of silence is a custom with a date. Before 1900 people often clapped between movements, and at times during them. The silence that we know came later.",
      "strength": "strong",
-     "ref": 83
+     "ref": 82
     },
     {
      "text": "Clapping is catching. Researchers watched 107 students in six small groups after short talks. The more people clapped already, the sooner the others joined, and they stopped in the same way. So by the model of the researchers the length of the applause can differ widely even if the talks are equally good. One university, and talks, not concerts.",
@@ -1096,7 +1242,7 @@
     {
      "text": "Does clapping between movements spoil or lift a concert? For this page we found no experiment that compares the two. It stays a matter of taste and of good manners toward your neighbors.",
      "strength": "none",
-     "ref": 85
+     "ref": 84
     }
    ],
    "try": [
@@ -1165,6 +1311,12 @@
      "critics": "Many of the first listeners took it for a joke or an insult. The critic Kyle Gann defends it as a thought experiment and says that few pieces have been so badly understood.",
      "ref": [
       45
+     ],
+     "group": [
+      "upright-piano -1.4 0 90 rest",
+      "lap .35 .2 -50 sit",
+      "ear .65 -.2 -50 sit",
+      "lap 1.2 .15 -55 sit"
      ]
     },
     {
@@ -1178,6 +1330,10 @@
      "ref": [
       46,
       47
+     ],
+     "group": [
+      "pluck -1.05 0 25 floor",
+      "blow 1.05 0 -30 floor"
      ]
     },
     {
@@ -1194,6 +1350,12 @@
       49,
       50,
       51
+     ],
+     "group": [
+      "qin -.45 .4",
+      "reach -.45 0 0 floor",
+      "candle .3 .4",
+      "ear .75 .1 -40 floor"
      ]
     },
     {
@@ -1207,6 +1369,12 @@
      "ref": [
       52,
       0
+     ],
+     "group": [
+      "sing -1.1 -.1 30 floor",
+      "stand .05 .4 -90 lie teen",
+      "ear 1.15 0 -35 floor",
+      "lap 0 -.45 0 floor"
      ]
     }
    ],
@@ -1214,7 +1382,7 @@
     {
      "text": "We really hear silence, and do not only notice that sound is missing. In seven experiments of 2023, known tricks of the ear that make sounds seem longer or shorter worked in the same way with silences. One team, and well tested against other explanations.",
      "strength": "mixed",
-     "ref": 88
+     "ref": 87
     },
     {
      "text": "A pause works on the body. When 24 adults heard six kinds of music in a laboratory, a pause of two minutes that came by surprise calmed heart, blood pressure and breath more than any of the music, and more than five minutes of rest before it. A small study.",
@@ -1290,6 +1458,11 @@
       55,
       56,
       57
+     ],
+     "group": [
+      "harpsichord -1.4 -.35 90",
+      "recorder .3 .6 -10",
+      "viola-da-gamba 1.1 .5 -25"
      ]
     },
     {
@@ -1304,6 +1477,14 @@
       56,
       58,
       57
+     ],
+     "group": [
+      "violin -1.4 -.1 30 light",
+      "cello -.65 -.1 -5 light",
+      "wall -.05 -.3 30",
+      "violin .4 -.1 25 dark",
+      "cello 1.15 0 -15 dark",
+      "ear 0 .6 180 sit"
      ]
     },
     {
@@ -1316,6 +1497,11 @@
      "critics": "Many composers wrote for the breath of a real flute or the bite of a real string. Then the instrument is a part of the work, and not only its dress.",
      "ref": [
       57
+     ],
+     "group": [
+      "harpsichord -1.4 -.4 90",
+      "sheet .1 .7",
+      "midi-keyboard 1.05 .3 -30"
      ]
     },
     {
@@ -1328,20 +1514,21 @@
      "critics": "When the chain of teachers is broken, nobody can be sure how it all once sounded. A part of this is new art and not a copy.",
      "ref": [
       59,
-      93
+      92
+     ],
+     "group": [
+      "low -.85 .6",
+      "reach -.85 0 0 floor",
+      "blow .05 0 5 floor",
+      "lap .85 .1 -40 floor"
      ]
     }
    ],
    "found": [
     {
-     "text": "Do old instruments simply sound better? For the famous old violins of Italy, blind tests say no: players and listeners could not tell them from new ones better than by chance, and most liked new ones more. Each test used only a few violins, and it says nothing about whole orchestras.",
-     "strength": "strong",
-     "ref": 60
-    },
-    {
      "text": "There was never one old pitch. Tuning forks of the 18th century give an A of 409 Hz and of 422.5 Hz, and between cities the pitch could differ by several semitones. The 415 Hz of many early music groups is an agreement of today, close to one semitone below 440.",
      "strength": "strong",
-     "ref": 61
+     "ref": 60
     }
    ],
    "try": [
@@ -1407,7 +1594,14 @@
      "does": "A singer stands before two hundred people. Somebody coughs, the singer waits, and the next note is for this evening only. Tomorrow it cannot be had at any price.",
      "critics": "Benjamin himself saw a gain too. The record comes to meet the listener, and what was for few is now for many.",
      "ref": [
-      62
+      61
+     ],
+     "group": [
+      "tenor -1.1 0 40",
+      "lap 0 .3 -50 sit",
+      "lap .35 -.2 -50 sit",
+      "lap .8 .3 -55 sit",
+      "lap 1.2 -.2 -55 sit"
      ]
     },
     {
@@ -1419,9 +1613,18 @@
      "does": "Two houses side by side. In one a family stands around an upright piano with a banjo and sings, not quite in tune. In the other a family sits silent before a machine with a horn.",
      "critics": "A record can also be a teacher. A century later a young singer learned old songs of his people from wax cylinders of that very time.",
      "ref": [
+      62,
       63,
-      64,
-      94
+      93
+     ],
+     "group": [
+      "upright-piano -1.5 -.1 90",
+      "banjo -.05 .1 -35 stand",
+      "sing .25 -.35 -40 child",
+      "wall .5 -.35 30",
+      "table .95 .4",
+      "horn .95 .4 40 y.75",
+      "lap 1.35 -.25 -40 sit"
      ]
     },
     {
@@ -1433,7 +1636,17 @@
      "does": "A pianist, a microphone, a tape recorder and a pair of scissors. He plays a fugue twice, once strict and once dancing, and joins the two. Far away a person at home turns a knob.",
      "critics": "Critics called the cut dishonest. And he foretold in the 1960s that the public concert would be gone in a hundred years, which does not look likely now.",
      "ref": [
-      65
+      64
+     ],
+     "group": [
+      "upright-piano -1.4 -.1 90",
+      "mic -.15 .45 -90",
+      "=tape-recorder .3 .15 -10",
+      "reach .3 -.4 0",
+      "wall .8 -.3 30",
+      "table 1.15 .5",
+      "radio 1.15 .5 -5 y.75",
+      "lap 1.3 -.25 -20 sit"
      ]
     },
     {
@@ -1445,8 +1658,13 @@
      "does": "A tenor sits at a grand piano. Beside him stands an old machine with a horn. The thin old voice begins, he listens, and then he joins in.",
      "critics": "For a long time the wax kept the voices in a museum and not with their people. A record alone does not carry a song on: somebody must sing it.",
      "ref": [
-      64,
-      94
+      63,
+      93
+     ],
+     "group": [
+      "grand-piano -1.45 -.3 90",
+      "table .95 .65",
+      "horn .95 .65 -40 y.75"
      ]
     },
     {
@@ -1458,8 +1676,17 @@
      "does": "A gallery during an intermission. Clarinets stand in three corners, a piano in the fourth and a trombone up in a box. They repeat short pieces while people drink and talk.",
      "critics": "The first test failed. By the report of Darius Milhaud, Satie called out: \"Talk, for heaven's sake! Move around! Don't listen!\", but the people fell silent and listened.",
      "ref": [
-      66,
-      67
+      65,
+      66
+     ],
+     "group": [
+      "clarinet -1.3 -.2 25 stand",
+      "stand -.75 .35 45",
+      "stand -.35 .25 -45",
+      "trombone .1 -.45 0 stand",
+      "give .6 .15 50",
+      "stand 1 .35 -50",
+      "clarinet 1.35 -.25 -25 stand"
      ]
     }
    ],
@@ -1467,17 +1694,17 @@
     {
      "text": "People move more when the band is really there. In one hall, 49 people heard either a singer with his band or the same songs from his album. Heads moved about twice as fast at the live show: 15.6 against 7.6 millimeters per second. But there one also saw players and lights, so we do not know which part of being there did it.",
      "strength": "mixed",
-     "ref": 68
+     "ref": 67
     },
     {
      "text": "In Zurich, 27 people lay in a scanner while a pianist played for them and could see how strongly a center for feelings in their brain reacted. This live playing moved the brain more than recordings did. The study shows what a player can do who reacts to you. It does not show that every concert beats every record.",
      "strength": "weak",
-     "ref": 69
+     "ref": 68
     },
     {
      "text": "On Spotify, most of the users studied heard a wider range of music when they chose for themselves than when the program chose for them. The data came from all paying users in 2019. The company published the study itself, and the authors warn that it does not prove what causes what.",
      "strength": "mixed",
-     "ref": 70
+     "ref": 69
     }
    ],
    "try": [
@@ -1520,14 +1747,14 @@
      "by": "John Philip Sousa",
      "year": 1906,
      "what": "Funny, angry and quick to read, best with the machines of today in mind.",
-     "ref": 63
+     "ref": 62
     },
     {
      "title": "Wolastoqiyik Lintuwakonawa",
      "by": "Jeremy Dutcher",
      "year": 2018,
      "what": "The album with the old and the new voices.",
-     "ref": 64
+     "ref": 63
     }
    ]
   },
@@ -1546,8 +1773,13 @@
      "does": "A small room, a weekly evening. Two pianists play a new work. Members listen without clapping. Next week it stands on the program again, and one listener now hums a corner of it.",
      "critics": "Some pieces stay strange after many hearings. For Fred Lerdahl a part of the trouble lies in how the music is made, and not in lazy ears.",
      "ref": [
-      71,
-      72
+      70,
+      71
+     ],
+     "group": [
+      "upright-piano -1.4 -.05 90",
+      "upright-piano .85 -.05 -90",
+      "lap 1.35 .4 -60 sit"
      ]
     },
     {
@@ -1559,7 +1791,14 @@
      "does": "A laboratory with a wall of electronic instruments. Three people discuss one minute of sound at a blackboard. Nobody has sold a ticket.",
      "critics": "Many read this as contempt for the audience. The famous title came from the magazine and not from him, and he said later: \"Of course, I do care if you listen.\"",
      "ref": [
-      73
+      72
+     ],
+     "group": [
+      "=tape-recorder -1.15 .25 20",
+      "rack -.5 -.3",
+      "point .05 .15 40",
+      "board .65 -.4",
+      "think 1.3 .1 -45"
      ]
     },
     {
@@ -1571,8 +1810,17 @@
      "does": "A composer draws a plan on a large sheet. A listener with closed eyes draws what she hears. Both sheets are laid side by side.",
      "critics": "A plan need not be heard to do its work. And some listeners enjoy exactly what they cannot sort at once.",
      "ref": [
-      72,
+      71,
       4
+     ],
+     "group": [
+      "desk -.8 .6",
+      "write -.8 -.15 0 sit",
+      "paper -.8 .6 0 y.75",
+      "wall -.05 0 30",
+      "desk .8 .6",
+      "write .8 -.15 0 sit phones",
+      "paper .8 .6 0 y.75"
      ]
     },
     {
@@ -1585,6 +1833,14 @@
      "critics": "So far this is a proposal with a small analysis of recorded pieces. The authors call it a hypothesis themselves.",
      "ref": [
       4
+     ],
+     "group": [
+      "tree -1.05 -.35",
+      "walk -.25 .1 65",
+      "candle .3 .4",
+      "candle .75 .15",
+      "candle 1.3 .35",
+      "tree 1.1 -.45"
      ]
     },
     {
@@ -1597,6 +1853,13 @@
      "critics": "He found it very hard to join instruments from two so different worlds in one work. Not every meeting becomes a friendship.",
      "ref": [
       46
+     ],
+     "group": [
+      "lap -1.1 .1 45 sit",
+      "square -.4 0 10 floor",
+      "desk .85 0",
+      "stand .65 0 -10 y.75 baby",
+      "dance 1.05 0 -20 y.75 baby"
      ]
     }
    ],
@@ -1604,12 +1867,12 @@
     {
      "text": "Is the liking for sweet chords learned? Tsimane people in the lowlands of Bolivia rated smooth and rough chords as equally pleasant. Listeners in the United States and in Bolivian towns did not. The team says that culture makes the difference. Other researchers answer that the test left out the sweetest and the roughest sounds. How much is nature and how much is habit, is still open.",
      "strength": "mixed",
-     "ref": 92
+     "ref": 91
     },
     {
      "text": "Hearing something again helps. In a small study, 15 adults heard 40 unknown excerpts 28 times in four weeks. Liking went up for simple and for complex pieces alike. The excerpts were pop and rock without words, so we cannot say the same of a piece without a key.",
      "strength": "mixed",
-     "ref": 75
+     "ref": 74
     },
     {
      "text": "Music without a key is harder to guess, and one can measure it. In 100 excerpts for piano, 50 of each kind, a program found a much weaker home key and a weaker beat in the atonal ones. That tells us why it is hard. It does not tell us if it is good.",
@@ -1653,14 +1916,14 @@
      "by": "MIT News",
      "year": 2016,
      "what": "The visit to the Tsimane, told in a few minutes.",
-     "ref": 74
+     "ref": 73
     },
     {
      "title": "Who Cares if You Listen",
      "by": "Wikipedia",
      "year": null,
      "what": "The whole quarrel around one title, with voices from both sides.",
-     "ref": 73
+     "ref": 72
     }
    ]
   },
@@ -1679,7 +1942,12 @@
      "does": "A player stands among marimba, timpani and drums. In the room next door a pupil holds both hands against the wall and nods when the note changes.",
      "critics": "Not everybody can or wants to train this for years. And she does not want to be a wonder herself: people should enjoy the music and forget the rest.",
      "ref": [
-      76
+      75
+     ],
+     "group": [
+      "marimba -.35 -.2 0",
+      "wall 1.05 0 30",
+      "give 1.4 .15 -90 teen"
      ]
     },
     {
@@ -1691,9 +1959,15 @@
      "does": "A signer stands in front of a band. Her hand climbs with the melody, her shoulders carry the beat, and at the loud place the whole figure grows.",
      "critics": "A hand is not a violin, and those who love the sound itself will miss it. Signers do not all want to replace it: many songs in sign are new works of their own.",
      "ref": [
+      76,
       77,
-      78,
-      79
+      78
+     ],
+     "group": [
+      "dance -1.1 .15 20",
+      "electric-guitar -.35 .05 10",
+      "electric-bass .55 .1 0",
+      "snare-drum 1.15 -.05 -20"
      ]
     },
     {
@@ -1705,7 +1979,16 @@
      "does": "Two stages. On one a hearing choir signs, and the hearing audience beams while a Deaf couple looks puzzled. On the other a Deaf signer performs, and the same couple laughs in the right place.",
      "critics": "Others in the same web forum called signed songs awesome and beautiful. Interpreters and children of Deaf parents also perform, and they stand between the two worlds.",
      "ref": [
-      79
+      78
+     ],
+     "group": [
+      "give -1.05 .25 15",
+      "hand -.8 -.45 5",
+      "give -.5 .1 -10",
+      "wall -.1 -.1 30",
+      "dance .5 -.05 0",
+      "lap .95 .35 -110 sit",
+      "lap 1.3 -.25 -70 sit"
      ]
     }
    ],
@@ -1713,22 +1996,22 @@
     {
      "text": "One can feel a beat without hearing it. Seven deaf adults and 14 with normal hearing stood on a shaking floor and bounced to dance music that they could not hear. In about nine of ten trials they kept time. Two more deaf people could not keep the beat and were left out, and the group was small.",
      "strength": "mixed",
-     "ref": 80
+     "ref": 79
     },
     {
      "text": "The skin is a slow ear, but a real one. Fingertips and feet can feel notes from about C1, near the bottom of a piano, up to about G5. Above that it gets uncertain: at C6, 5 of 32 hearing people and 1 of 8 with severe hearing loss felt nothing in the fingertips.",
      "strength": "strong",
-     "ref": 81
+     "ref": 80
     },
     {
      "text": "At a concert of electronic music, loudspeakers for very deep tones went on and off. The tones were too deep to notice, and still the crowd moved more while they were on. It was one concert.",
      "strength": "weak",
-     "ref": 91
+     "ref": 90
     },
     {
      "text": "Does everybody have to love music? No. That is a matter of taste for deaf and hearing people alike, and no study can order it. What studies do show is that deafness alone does not shut the door.",
      "strength": "none",
-     "ref": 80
+     "ref": 79
     }
    ],
    "try": [
@@ -1768,14 +2051,14 @@
      "by": "Evelyn Glennie",
      "year": 2015,
      "what": "Two pages that change how one stands in front of a drum.",
-     "ref": 76
+     "ref": 75
     },
     {
      "title": "The enchanting music of sign language",
      "by": "Christine Sun Kim",
      "year": 2015,
      "what": "A talk in sign language, with subtitles. Watch it once without sound.",
-     "ref": 77
+     "ref": 76
     }
    ]
   }

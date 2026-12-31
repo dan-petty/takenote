@@ -154,11 +154,13 @@ The composers died more than 70 years ago. The notes come from these sources and
 
 ## Facts
 
-The texts were written for this project. Each fact has a link to its source, on the page and in the file. No sentence and no picture of a source is copied.
+The texts were written for this project. Each fact has a link to its source, on the page and in the file. No picture of a source is copied, and no sentence, but for short quotes in quotation marks.
 
 - Instruments: 271 instruments with 1747 sources, in `data/instruments/`.
 - Parts of the models: 72 models with 542 sources, in `data/parts/`.
 - Ensembles: 24 ensembles with 94 sources, in `data/ensembles.json`.
+- Ideas: 42 questions with 418 sources, in `data/ideas/`.
+- Take part: 32 ways with 181 sources, in `data/ideas/take-part.json`.
 - The pages Sound, Range and Score name their sources on the page.
 
 The 3D models were made for this project from measures. No photo and no model of another project is copied.

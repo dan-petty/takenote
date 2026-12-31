@@ -298,7 +298,7 @@ export class Engine {
   }
   /** The wheel and the trackpad. Two fingers that slide move a drawing with `slides`; sideways they turn any other drawing. A pinch or a mouse wheel comes closer: the controls do that. */
   wheel(e) {
-    if (e.timeStamp - (this.rolled ?? -1e9) > 200) this.from = source(e); this.rolled = e.timeStamp; const from = e.deltaMode ? 'mouse' : e.ctrlKey || e.metaKey ? 'pinch' : this.from === 'pinch' ? source(e) : this.from, [dx, dy] = step(e), slide = from === 'pad' || (e.shiftKey && from !== 'pinch'), side = Math.abs(dx) > Math.abs(dy) || e.shiftKey;
+    if (!this.ctl.enabled) return; if (e.timeStamp - (this.rolled ?? -1e9) > 200) this.from = source(e); this.rolled = e.timeStamp; const from = e.deltaMode ? 'mouse' : e.ctrlKey || e.metaKey ? 'pinch' : this.from === 'pinch' ? source(e) : this.from, [dx, dy] = step(e), slide = from === 'pad' || (e.shiftKey && from !== 'pinch'), side = Math.abs(dx) > Math.abs(dy) || e.shiftKey;
     const moves = slide && this.content?.slides; if (!moves && !(slide && side)) return; e.preventDefault(); e.stopImmediatePropagation();
     if (!this.rolling) this.ctl.dispatchEvent({ type: 'start' }); clearTimeout(this.rolling); this.rolling = setTimeout(() => { this.rolling = 0; this.ctl.dispatchEvent({ type: 'end', wheel: true }); }, 180);
     if (moves) this.slip(...(e.shiftKey && !dx ? [dy, 0] : [dx, dy])); else this.tilt((dx || dy) * .005, 0);

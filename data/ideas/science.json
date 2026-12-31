@@ -1,5 +1,10 @@
 {
  "asOf": "2026-12-30",
+ "group": [
+  "glass-harp -.6 0 17",
+  "point .5 .15 -46",
+  "triangle 1 -.15 -28 child"
+ ],
  "refs": [
   {
    "title": "Pythagoras",
@@ -523,6 +528,13 @@
      "critics": "The numbers describe strings well, but they do not tell why an ear should care. The famous story that Pythagoras found them with hammers in a smithy cannot be true, because the pitch of a hammer does not follow its weight.",
      "ref": [
       0
+     ],
+     "group": [
+      "string -.65 .45",
+      "reach -.65 -.1 0 sit",
+      "ear .35 -.05 -35 sit",
+      "reach .95 .15 20 floor",
+      "sheet 1.15 .6 10"
      ]
     },
     {
@@ -537,6 +549,14 @@
       1,
       2,
       3
+     ],
+     "group": [
+      "reach -.85 0 55",
+      "table -.15 .15",
+      "pipe -.3 .15 0 y.75",
+      "pipe 0 .15 0 y.75",
+      "hand .7 .05 -50",
+      "chair 1.2 -.2 -30"
      ]
     },
     {
@@ -550,6 +570,12 @@
      "ref": [
       2,
       4
+     ],
+     "group": [
+      "sing -.95 .2 30",
+      "sing -.6 -.2 10",
+      "sing -.15 .1 -20",
+      "ear .95 .05 110"
      ]
     },
     {
@@ -564,6 +590,14 @@
       4,
       5,
       6
+     ],
+     "group": [
+      "sing -1.2 .2 45",
+      "sing -.75 -.1 -35",
+      "wall -.25 -.1 30",
+      "sing .3 0 0",
+      "wall .65 -.15 30",
+      "write 1.25 .05 -40 phones"
      ]
     },
     {
@@ -577,6 +611,13 @@
      "ref": [
       7,
       8
+     ],
+     "group": [
+      "harp -1.05 -.1 25",
+      "gongs .1 .55",
+      "reach .15 -.05 0 floor",
+      "ball .85 .6 child",
+      "reach 1.25 .1 -50 bow"
      ]
     }
    ],
@@ -669,6 +710,12 @@
       11,
       12,
       80
+     ],
+     "group": [
+      "grand-piano -1.45 -.35 90",
+      "sing .45 .65 -30",
+      "sing .7 .3 -35",
+      "sing 1.35 .65 -45"
      ]
     },
     {
@@ -683,6 +730,11 @@
       13,
       12,
       14
+     ],
+     "group": [
+      "harmonium -.85 -.1 15",
+      "=kithara .25 .35 0",
+      "=xylophone .85 -.15 -10"
      ]
     },
     {
@@ -698,6 +750,13 @@
       16,
       81,
       75
+     ],
+     "group": [
+      "gongs -.75 .6",
+      "reach -.75 0 0 floor",
+      "=gong -.05 -.35 0",
+      "kalimba .6 .1 25 sit",
+      "kalimba 1.25 .05 -30 sit"
      ]
     },
     {
@@ -711,6 +770,11 @@
      "ref": [
       17,
       18
+     ],
+     "group": [
+      "mat 0 .05",
+      "oud -.7 0 40 floor",
+      "sing .7 .05 -45 floor teen"
      ]
     },
     {
@@ -723,6 +787,12 @@
      "critics": "Most instruments and most songs count on the octave. So this music stays a world of its own, and few people can join in.",
      "ref": [
       19
+     ],
+     "group": [
+      "moog-modular .1 -.1 0",
+      "tower .75 -.1 0 baby",
+      "tower 1.05 -.1 0 child",
+      "tower 1.35 -.1 0 teen"
      ]
     }
    ],
@@ -828,6 +898,15 @@
       20,
       21,
       78
+     ],
+     "group": [
+      "desk -.8 .45",
+      "think -.8 -.1 0 sit phones",
+      "paper -.8 .45 0 y.75",
+      "wall -.05 0 30",
+      "desk .8 .45",
+      "think .8 -.1 0 sit",
+      "paper .8 .45 0 y.75"
      ]
     },
     {
@@ -842,6 +921,14 @@
       22,
       23,
       24
+     ],
+     "group": [
+      "midi-keyboard -1.15 .15 20 child",
+      "reach -.6 -.2 -20",
+      "wall -.05 -.05 30",
+      "arms .45 .1 20 child",
+      "dance .85 -.3 -20 child",
+      "point 1.3 .1 -50 child"
      ]
     },
     {
@@ -855,6 +942,14 @@
      "ref": [
       25,
       79
+     ],
+     "group": [
+      "mat 0 .1",
+      "ukulele -.9 0 35 floor",
+      "clap -.3 -.1 15 floor child",
+      "pan -.1 .35 -20",
+      "tambourine .35 0 -20 floor child",
+      "sing 1 .1 -45 floor"
      ]
     }
    ],
@@ -936,6 +1031,17 @@
      "critics": "Families share the piano in the living room too, and not only the genes. The study itself found no single gene, and the authors say that early training also counts.",
      "ref": [
       28
+     ],
+     "group": [
+      "desk -.6 .5",
+      "desk .55 .5",
+      "hand -1.05 -.1 10 sit",
+      "lap -.55 -.1 5 sit",
+      "reach .1 -.3 0 sit",
+      "cup -.3 .5 0 y.75",
+      "cup .35 .55 0 y.75",
+      "lap .55 -.1 -5 sit",
+      "hand 1.1 -.15 -10 sit teen"
      ]
     },
     {
@@ -949,6 +1055,12 @@
      "ref": [
       29,
       30
+     ],
+     "group": [
+      "hand -1.35 .35 80 child",
+      "upright-piano -.85 -.1 90",
+      "cards .75 .45",
+      "ball 1.2 .2"
      ]
     },
     {
@@ -962,6 +1074,13 @@
      "ref": [
       31,
       32
+     ],
+     "group": [
+      "reach -.65 .05 90 sit phones",
+      "desk .05 .05 90",
+      "screen .1 .05 -90 y.75",
+      "lamp .7 -.4",
+      "sign 1.15 -.25 -10"
      ]
     },
     {
@@ -974,6 +1093,12 @@
      "critics": "Many who have it love it and use it, to tune, to write down music, to sing a first note out of silence. It need not be one or the other: a musician can train both ears.",
      "ref": [
       33
+     ],
+     "group": [
+      "sing -1.25 .15 30",
+      "sing -.65 -.25 15",
+      "sing -.15 .05 0",
+      "think .95 .15 -20"
      ]
     }
    ],
@@ -1060,6 +1185,15 @@
      "critics": "The authors tested a handful of samples, and they did not measure any sound. They write themselves that the effect on the tone still has to be studied.",
      "ref": [
       35
+     ],
+     "group": [
+      "point -1.05 0 35 light",
+      "table -.4 .2",
+      "candle -.4 .2 0 y.75",
+      "desk .8 .4",
+      "ear .8 0 0",
+      "plate .55 .4 0 y.75",
+      "plate 1.05 .4 0 y.75"
      ]
     },
     {
@@ -1073,6 +1207,14 @@
      "ref": [
       36,
       37
+     ],
+     "group": [
+      "give -1.3 .05 55",
+      "case -.95 .5 20",
+      "violin -.7 -.15 20 stand",
+      "curtain .1 0 50",
+      "write .8 .2 -60 sit",
+      "write 1.25 -.2 -60 sit"
      ]
     },
     {
@@ -1085,6 +1227,16 @@
      "critics": "Good makers reached fine results by hand and ear long before that. And a family of eight new sizes needs new music and new players, so most orchestras still use the old four.",
      "ref": [
       38
+     ],
+     "group": [
+      "desk -.95 .35",
+      "reach -.95 -.1 0",
+      "plate -.95 .35 90 y.75",
+      "=violin -.1 -.1 0 child",
+      "=violin .2 -.2",
+      "=viola .6 -.1",
+      "=cello .95 -.45",
+      "=double-bass 1.25 -.15"
      ]
     },
     {
@@ -1099,6 +1251,12 @@
       39,
       82,
       83
+     ],
+     "group": [
+      "qin -.35 .45",
+      "lap -.35 0 0 floor",
+      "lap .5 .1 -50 floor bow",
+      "lap 1.05 0 -50 floor bow"
      ]
     }
    ],
@@ -1169,7 +1327,8 @@
    "id": "healing",
    "question": "Can music heal?",
    "short": "Music as medicine",
-   "why": "In many places people sing and drum for the sick. Today doctors test it. Some hopes stand the test, some do not. This page is no medical advice: ask a doctor or a trained music therapist.",
+   "why": "In many places people sing and drum for the sick. Today doctors test it. Some hopes stand the test, some do not. If you are ill, ask a doctor or a trained music therapist.",
+   "care": true,
    "views": [
     {
      "name": "The beat is a tool",
@@ -1182,6 +1341,13 @@
      "ref": [
       41,
       42
+     ],
+     "group": [
+      "speaker -1.15 -.15 30",
+      "walk -.35 .15 85",
+      "step .15 -.25 85",
+      "clock .85 -.35",
+      "chair 1.25 0 -40"
      ]
     },
     {
@@ -1195,6 +1361,10 @@
      "ref": [
       43,
       44
+     ],
+     "group": [
+      "djembe -.85 0 35 child",
+      "upright-piano 1.35 -.05 -90"
      ]
     },
     {
@@ -1207,6 +1377,14 @@
      "critics": "Christian churches and modern medicine have spoken against it. Others answer that healing with a community is worth keeping beside the hospital. UNESCO names it a heritage. That is an honor for a culture, and not a test of its effect.",
      "ref": [
       45
+     ],
+     "group": [
+      "sing -1.35 .15 60",
+      "djembe -.9 -.25 25",
+      "djembe -.2 -.45 5",
+      "dance .2 .35 20",
+      "djembe .75 -.25 -20",
+      "sing 1.3 .15 -50"
      ]
     },
     {
@@ -1219,6 +1397,13 @@
      "critics": "We found no comparison from that time of patients with and without music. We know that the hospital worked for about four centuries. We do not know how many people it cured, or why.",
      "ref": [
       46
+     ],
+     "group": [
+      "oud -1.25 -.05 35",
+      "frame-drum -.6 -.3 20 sit",
+      "fountain -.05 .2",
+      "lap .7 .1 -40 floor",
+      "stand 1.25 0 -50"
      ]
     }
    ],
@@ -1321,6 +1506,13 @@
      "critics": "The dice compose nothing. A person wrote every bar and made sure that all of them fit. And nobody has proved that the game with the name of Mozart is his, although he did leave a draft of a dice game.",
      "ref": [
       52
+     ],
+     "group": [
+      "harpsichord -1.4 -.4 90",
+      "table .55 .35",
+      "candle .5 .3 0 y.75",
+      "reach 0 .55 80 sit",
+      "hand 1.1 .5 -80 sit"
      ]
     },
     {
@@ -1335,6 +1527,14 @@
       53,
       54,
       55
+     ],
+     "group": [
+      "rack -1.2 -.3 10",
+      "read -.55 .25 -30",
+      "violin -.15 -.25 20",
+      "violin .35 .1 5",
+      "viola .7 -.45 -10",
+      "cello 1.25 .15 -30"
      ]
     },
     {
@@ -1347,6 +1547,13 @@
      "critics": "Is it a talk if only one of the two can be bored, proud or tired? The listener hears two voices, but only one of them has a life behind it.",
      "ref": [
       56
+     ],
+     "group": [
+      "trombone -1.05 -.1 40 stand",
+      "speaker -.15 -.2 10",
+      "speaker .35 -.2 0",
+      "speaker .85 -.2 -10",
+      "speaker 1.35 -.05 -20"
      ]
     },
     {
@@ -1361,6 +1568,16 @@
       57,
       58,
       59
+     ],
+     "group": [
+      "desk -.85 .6",
+      "laptop -.85 .6 180 y.75",
+      "sing -.85 0 0 sit",
+      "speaker .05 -.05",
+      "speaker .55 -.1 -5",
+      "books 1 .15",
+      "books 1.35 .1 30",
+      "tower 1.2 -.25 0 baby"
      ]
     },
     {
@@ -1374,6 +1591,14 @@
      "ref": [
       53,
       60
+     ],
+     "group": [
+      "stand -1.25 .15 60",
+      "speaker -.7 -.2 25",
+      "chair -.05 0 0",
+      "lap .6 .3 -60 sit",
+      "lap .9 -.25 -60 sit",
+      "lap 1.35 .25 -65 sit"
      ]
     }
    ],
@@ -1473,6 +1698,12 @@
      "ref": [
       63,
       64
+     ],
+     "group": [
+      "tree -.95 -.15",
+      "bird -.55 -.1 60 y1.31",
+      "sing -.25 .15 30",
+      "think .8 .05 -40"
      ]
     },
     {
@@ -1486,6 +1717,13 @@
      "ref": [
       65,
       66
+     ],
+     "group": [
+      "armchair 0 -.1",
+      "lap 0 -.05 0 floor phones y.4",
+      "lamp -.8 -.25",
+      "table .85 .2",
+      "cake .85 .2 0 y.75"
      ]
     },
     {
@@ -1498,6 +1736,11 @@
      "critics": "This may tell where the feeling for music starts. It does not tell so easily why hundreds of people drum together all night, with nobody small in the room.",
      "ref": [
       67
+     ],
+     "group": [
+      "hold -.25 .1 10 sit",
+      "lamp -.9 -.2",
+      "chair .6 -.05 -25"
      ]
     },
     {
@@ -1510,6 +1753,15 @@
      "critics": "Samuel Mehr and colleagues answer that music does not make the bond, it shows it. A group that sings well together tells its rivals: we are many and we are one. A lullaby tells the baby: I am here. Both papers came out side by side, with 60 comments.",
      "ref": [
       66
+     ],
+     "group": [
+      "comb -1.4 .25 85 sit",
+      "lap -.9 -.05 85 sit",
+      "clap -.2 .2 40",
+      "clap .1 -.25 10",
+      "step .55 -.35 -10",
+      "clap .95 .15 -45",
+      "dance 1.3 -.15 -60"
      ]
     },
     {
@@ -1522,6 +1774,11 @@
      "critics": "This is a teaching about how to live with songs, and not a claim that one can test like the others. It asks another question: not what music is good for, but what we owe to it. It reached this page through a scholar from outside.",
      "ref": [
       68
+     ],
+     "group": [
+      "ear -.75 .05 45 floor",
+      "animal .55 0 -60",
+      "tree 1.15 -.45"
      ]
     }
    ],

@@ -1,6 +1,6 @@
 // Writes SOURCES.md from the sources inside the data files: node tools/sources.mjs. The data files are the only place to edit a source.   (a test fails when the file is old)
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { GROUPS } from '../src/core/library.js'; import { ensembles, json, lib, licensePage, models, names, pieces, read, root, sounds, there } from './data.mjs';
+import { GROUPS } from '../src/core/library.js'; import { ensembles, json, lib, licensePage, models, names, pieces, read, root, sounds, there } from './data.mjs'; import { fields, part as join, questions } from './ideas.mjs';
 const cell = s => String(s ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim(), link = (t, u) => (/^https?:/.test(u || '') ? `[${cell(t).replace(/[[\]]/g, '\\$&')}](${u.replaceAll('(', '%28').replaceAll(')', '%29')})` : cell(t)), title = id => lib.get(id)?.name || models.find(m => m.id === id)?.name;
 /** The sources of the scores. OpenScore gives the license CC0 to all its scores. In Mutopia each piece has its own license, so only the pieces stand here whose file says CC0. */
 const SCORES = { 'MarkGotham/Hauptstimme': 'OpenScore Orchestra', 'OpenScore/Lieder': 'OpenScore Lieder Corpus', 'OpenScore/StringQuartets': 'OpenScore String Quartets', 'MutopiaProject/MutopiaProject/master/ftp/JoplinS/maple': 'Mutopia', 'MutopiaProject/MutopiaProject/master/ftp/DowlandJ/ALS17/ComeAgain': 'Mutopia' };
@@ -26,11 +26,13 @@ The code, the texts and the drawings have the [MIT license](LICENSE). That licen
 
 ${part('Recordings', 'These recordings were changed for this project: cut into single notes, set to the same loudness, and saved as MP3. Some have a loop, so that a note can go on. A changed recording keeps the license of its source.', ['Instruments', 'Source', 'License'], heard)}${part('Calculated sounds', 'The page calculates these sounds. They are not recordings. The models follow these sources.', ['Instruments', 'Source of the model', 'License of the source'], made)}${part('Scores', 'The composers died more than 70 years ago. The notes come from these sources and are written as text. The licenses here are those of the notes. Where a link shows a picture of an old print, the picture belongs to the library and is not used.', ['Piece', 'Source', 'License'], scores)}## Facts
 
-The texts were written for this project. Each fact has a link to its source, on the page and in the file. No sentence and no picture of a source is copied.
+The texts were written for this project. Each fact has a link to its source, on the page and in the file. No picture of a source is copied, and no sentence, but for short quotes in quotation marks.
 
 - Instruments: ${lib.size} instruments with ${refs(facts)} sources, in \`data/instruments/\`.
 - Parts of the models: ${parts.length} models with ${refs(parts)} sources, in \`data/parts/\`.
 - Ensembles: ${ensembles.items.length} ensembles with ${refs([ensembles])} sources, in \`data/ensembles.json\`.
+- Ideas: ${questions.length} questions with ${refs(fields)} sources, in \`data/ideas/\`.
+- Take part: ${join.ways.length} ways with ${refs([join])} sources, in \`data/ideas/take-part.json\`.
 - The pages Sound, Range and Score name their sources on the page.
 
 The 3D models were made for this project from measures. No photo and no model of another project is copied.
