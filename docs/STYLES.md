@@ -54,7 +54,7 @@ A floor or a sheet needs `kind: KIND.ground`. Only then a style can lay its pape
 
 ## Sound
 
-`eng.sounds(nodes, level = 1)` marks all parts under these nodes as sounding, and nothing else. `eng.sounds(null)` is silence. `{ mesh, at, n }` marks some copies of an instanced mesh. By hand: `mesh.userData.sound`, from 0 to 1, or a list with a number for each copy, and then `eng.touch()`. A part with the hint `M.sound` (a fingertip, the wave of a synthesizer, a lamp) is only there while something sounds, so it always counts as sounding.
+`eng.sounds(nodes, level = 1)` marks all parts under these nodes as sounding, and nothing else. `eng.sounds(null)` is silence. `{ mesh, at, n }` marks some copies of an instanced mesh. By hand: `mesh.userData.sound`, from 0 to 1, or a list with a number for each copy, and then `eng.tune()`. A part with the hint `M.sound` (a fingertip, the wave of a synthesizer, a lamp) is only there while something sounds, so it always counts as sounding.
 
 - **The color of sound is used for nothing else.** A reader learns it once for each style. So `signal` and `fibre` lines, the marks and the pointer have other colors.
 - **Color is never the only sign.** A part that sounds also has a gap or a heavy contour around it: `beside()`.

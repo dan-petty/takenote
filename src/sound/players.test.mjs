@@ -1,0 +1,28 @@
+// node --test src/sound/players.test.mjs   how players shape their notes: shape.js, express.js and places.js
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import { express, MOST, tempo } from './express.js'; import { placesOf } from './places.js'; import { familyOf, joint, shape } from './shape.js';
+const read = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}.json`, import.meta.url), 'utf8')), S = read('sounds').items, bands = read('ensembles').items, near = (a, b, d) => assert.ok(Math.abs(a - b) <= d, `${a} is not ${b}`);
+const bars = n => Array.from({ length: n }, (_, i) => ({ n: i + 1, at: 2 * i })), line = (n, long = .5, more = () => ({})) => Array.from({ length: n }, (_, i) => ({ voice: 0, id: 'violin', note: 60 + [0, 2, 4, 5, 7, 5, 4, 2][i % 8], start: i * long, dur: long - .02, force: .6, ...more(i) }));
+
+test('each held sound of the list starts within 10 to 60 ms and ends within 120 to 400 ms, and a short note still speaks', () => {
+  for (const id of Object.keys(S)) for (const force of [.1, .6, 1]) for (const dur of [.05, .1, .3, 1, 4]) { const { rise, fall } = shape(id, force, dur, S[id].release); assert.ok(rise >= .01 - 1e-9 && rise <= .06 + 1e-9 && rise <= Math.max(.01, dur / 4), `${id} ${force} ${dur}: ${rise}`); assert.ok(fall >= .12 && fall <= .4, `${id}: ${fall}`); }
+  assert.ok(shape('violin', .9, 1).rise < shape('violin', .2, 1).rise); assert.ok(shape('violin', .5, .1).rise < shape('violin', .5, 1).rise); for (const d of [.05, .2, 2]) for (const s of [true, false]) assert.ok(joint(s, d) >= .03 && joint(s, d) <= .07);
+});
+test('who can bind and slide', () => { for (const id of ['violin', 'tenor', 'trombone']) assert.ok(familyOf(id).slides, id); for (const id of ['flute', 'oboe', 'french-horn']) assert.ok(familyOf(id).binds && !familyOf(id).slides, id); for (const id of ['pipe-organ', 'grand-piano', 'harp']) assert.ok(!familyOf(id).binds, id); });
+
+test('the tempo moves in phrases and slows down at the end, and the way back to the score is exact', () => {
+  const { at, back } = tempo(32, bars(16), 31.5); for (let s = 0; s <= 32; s += .37) near(back(at(s)), s, 1e-9); const speed = s => .1 / (at(s + .1) - at(s)); for (let s = 0; s < 28; s += .5) near(speed(s), 1, .02); assert.ok(speed(4) > speed(.2)); assert.ok(speed(31.4) < .85 && speed(31.4) > .7); for (let s = 0; s < 32; s += .1) assert.ok(at(s + .1) > at(s));
+});
+test('a single note moves at most 15 ms against the curve of all, so nothing drifts', () => { const e = line(64), { notes, at, back } = express(e, { bars: bars(16) }); notes.forEach((n, i) => { assert.equal(n.e, e[i]); near(n.start, at(e[i].start), MOST + 1e-9); near(back(n.start), e[i].start, .02); }); assert.ok(new Set(notes.map(n => (n.start - at(n.e.start)).toFixed(5))).size > 40); });
+test('the same piece is played the same each time, and a machine as it is written', () => { const e = line(40); assert.deepEqual(express(e, { bars: bars(10) }).notes, express(e, { bars: bars(10) }).notes); const { notes, at } = express(e, { bars: bars(10), free: false }); for (const [i, n] of notes.entries()) assert.deepEqual([n.start, n.dur, n.force, n.swell], [e[i].start, e[i].dur, e[i].force, 0]); assert.equal(at(7), 7); });
+test('higher is a little louder, a repeated note leaves a gap, and only a long note swells', () => {
+  const up = express(line(24, .5, i => ({ note: 48 + i })), { bars: bars(6) }).notes, mean = l => l.reduce((s, n) => s + 28 * Math.log10(n.force / n.e.force), 0) / l.length, high = mean(up.slice(16)) - mean(up.slice(0, 8)); assert.ok(high > .8 && high < 3, `${high} dB`); for (const n of up) assert.ok(Math.abs(28 * Math.log10(n.force / n.e.force)) < 3.5);
+  const same = express(line(8, .5, () => ({ note: 60, dur: .5 })), { bars: bars(2) }).notes, step = express(line(8, .5, () => ({ dur: .5 })), { bars: bars(2) }).notes, gap = l => l[3].start - l[2].start - l[2].dur; assert.ok(gap(same) > .015); near(gap(step), 0, 1e-9);
+  const [long, short] = [2, .4].map(d => express(line(3, d), { bars: bars(3) }).notes[1].swell); assert.ok(long > 1 && long <= 2); assert.equal(short, 0);
+});
+
+test('the players sit as on the stage: the first violins at the left, the basses at the right, the drums at the back', () => {
+  const e = bands.find(b => b.kind === 'orchestra' && b.players.some(p => p.inst === 'double-bass') && b.players.some(p => p.inst === 'timpani')), ids = ['violin', 'violin', 'double-bass', 'timpani'], { room, of } = placesOf(ids.map(id => ({ id })), e); assert.equal(room, 'hall'); assert.ok(of(0).pan < of(2).pan); assert.ok(of(3).far > of(0).far); assert.ok(of(0).players > 3); assert.equal(of(3).players, 1); assert.ok(of(0).spread > 0);
+});
+test('every ensemble of the stage has places for all its players', () => { for (const e of bands) { const { of } = placesOf(e.players.map(p => ({ id: p.inst })), e); e.players.forEach((_, i) => { const p = of(i); assert.ok(Math.abs(p.pan) <= .9 && p.far >= 0 && p.far <= 1 && p.players >= 1 && p.spread >= 0, `${e.id} ${JSON.stringify(p)}`); }); } });
+test('one player is in the middle, two hands are one player, and drums alone keep the beat', () => { assert.equal(placesOf([{ id: 'cello' }]).of(0).pan, 0); const { of } = placesOf([{ id: 'grand-piano', hand: 'right' }, { id: 'grand-piano', hand: 'left' }]); assert.deepEqual(of(0), of(1)); assert.ok(placesOf([{ id: 'snare-drum' }]).steady); assert.ok(placesOf([{ id: 'electric-guitar' }, { id: 'violin' }]).steady); assert.ok(!placesOf([{ id: 'cello' }]).steady); });

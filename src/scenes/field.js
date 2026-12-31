@@ -112,7 +112,7 @@ export default {
         };
         go();
       };
-      let type = null; const c = { root, plan: down, thing: 1.4, title: 'Instruments', get caption() { return words(); }, radius: 60, get view() { return close < 0 ? whole : alone(close); }, get clear() { return close >= 0; }, home() { close = -1; az = Math.PI / 4; changed(); refresh(); }, tick() { if (type === eng.style) return; const first = !type; type = eng.style; if (!first) tellAll(); /* the page has said it already, perhaps with a word about a wrong address */ }, shown: () => years_.lit(), keys: { id: 'violin', range: [21, 108, 60] },
+      let type = null; const c = { root, plan: down, rests: true, thing: 1.4, title: 'Instruments', get caption() { return words(); }, radius: 60, get view() { return close < 0 ? whole : alone(close); }, get clear() { return close >= 0; }, home() { close = -1; az = Math.PI / 4; changed(); refresh(); }, tick() { if (type === eng.style) return; const first = !type; type = eng.style; if (!first) tellAll(); /* the page has said it already, perhaps with a word about a wrong address */ }, shown: () => years_.lit(), keys: { id: 'violin', range: [21, 108, 60] },
         note(n, on, force) { if (on) { years_.stop(); walk(n, force); } else halt(n); }, end() { years_.stop(); for (const n of [...walks.keys()]) halt(n); },
         act(o) { const era = o.userData.label?.age; return era == null ? undefined : () => focus(ages.findIndex(q => q.a.era === era + 1)); },
         /** A name on the ground belongs to the instrument behind it. */

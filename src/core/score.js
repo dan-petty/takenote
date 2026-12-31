@@ -99,7 +99,7 @@ export function lengthName(w) {
 
 /**
  * Reads a score. Returns { events, voices, bars, length, beat, title, composer, warnings }. Times are seconds.
- * events: [{ voice, id, note, step, start, dur, long, whole, force, text: [from, to] }] in the order of time. note: the MIDI number that sounds, with a part of a semitone for quarter tones. step: its place in the scale, 0 is the middle C. dur: as long as it sounds; long: as long as it is written, and whole the same in whole notes. force: 0 to 1. text: its place in abc.
+ * events: [{ voice, id, note, step, start, dur, long, whole, force, text: [from, to], slur }] in the order of time. slur: true when a slur binds it to the next note. note: the MIDI number that sounds, with a part of a semitone for quarter tones. step: its place in the scale, 0 is the middle C. dur: as long as it sounds; long: as long as it is written, and whole the same in whole notes. force: 0 to 1. text: its place in abc.
  * voices: [{ index, id, name, known, hand, clef, drums, low, high, count }] from the top of the score to its end. known: false for a name that is no instrument; then a piano plays it.
  * bars: [{ at, n }]: when each bar begins, and its number in the text.
  * lib: the library of instruments. With it, more names are known, and a note that the instrument does not have gives a warning.
@@ -134,7 +134,7 @@ export function parse(abc, { lib, hold = HOLD } = {}) {
       const step = order >= 0 && drums ? el.pitches[order].pitch : stepOf(note, (el?.pitches || []).map(p => p.pitch), order); // the letter of the text. A trill has notes that the text does not name
       if (drums && !mapped) { const [plain, sharp] = DRUM[step] || [38]; note = note > natural(step) && sharp ? sharp : plain; }
       const start = at(c.start), long = at(c.start + c.duration) - start, [p, q] = c.startChar >= 0 ? [c.startChar, c.endChar] : last || (n => [n.startChar, n.endChar])(notes.find(n => n.startChar >= 0) || { startChar: 0, endChar: 0 }), own = abc.slice(p, q), a = p + own.length - own.trimStart().length, end = Math.max(a, p + own.trimEnd().length); last = [p, q]; // the extra notes of an ornament have no place of their own
-      events.push({ voice: index, id: null, note, step, start, dur: Math.max(.03, long - c.gap * sec), long, whole: c.duration, force: Math.min(1, c.volume / 127), text: [a, end] });
+      events.push({ voice: index, id: null, note, step, start, dur: Math.max(.03, long - c.gap * sec), long, whole: c.duration, force: Math.min(1, c.volume / 127), text: [a, end], ...(c.gap < 0 && { slur: true }) }); // abcjs lets a note under a slur last a moment longer than its place
     }
     const all = events.filter(e => e.voice === index).map(e => e.note); return { index, id, name: name || `Voice ${index + 1}`, known: !!id, hand: handOf(name || ''), clef: CLEFS[clef] === undefined ? (/^bass/.test(clef) ? 'bass' : 'treble') : clef, drums, low: Math.min(...all), high: Math.max(...all), count: all.length };
   });
@@ -172,29 +172,6 @@ function measures(written, voices, at, abc, when) {
     list.slice(0, -1).forEach((b, i) => { const m = b.meter ? b.meter.num / b.meter.den : usual, has = list[i + 1].t - b.t; if (!m || uneven.length > 2 || Math.abs(has - m) < .002 || (i === 0 && has < m)) return; const line = abc.slice(0, b.el.startChar).split('\n').length; uneven.push(`Line ${line}: bar ${b.n + shift} of ${voices[k].name} has ${count(has)} quarter note${Math.abs(has - .25) < .002 ? '' : 's'}, and ${count(m)} fit into it.`); });
   });
   return { bars: [...bars].sort((a, b) => a[0] - b[0]).map(([w, n]) => ({ at: at(w), n: n + shift })), uneven };
-}
-
-// ---- the clock ----
-/**
- * Plays events: { id, note, start, dur, force }, times in seconds. The clock of the sound card says what time it is, so that the notes stay exact when the page is slow.
- * A note is handed to the player only shortly before its time, never more than a second ahead: so the music stops at once and does not fill the memory.
- * from: where to begin. speed: 2 is twice as fast. on(event), off(event): the visitor hears the note begin and end now. end(): the last note is over. hears(event): false for a note that is silent and still seen.
- * Returns { stop(), time(), going }. The recordings load first; until then time() stands at the start.
- */
-export function perform(events, sound, { from = 0, speed = 1, on, off, end, hears = () => true, ahead = .5, step = 40, patience = 6000 } = {}) {
-  const ctx = sound.wake(), list = events.filter(e => e.start + (e.dur || 0) > from + .02).sort((a, b) => a.start - b.start), last = Math.max(from, ...list.map(e => e.start + (e.dur || 0))), playing = new Set(), voices = new Set();
-  let t0 = null, sent = 0, begun = 0, timer = null, over = false; const heard = () => ctx.currentTime - (ctx.outputLatency || 0), raw = clock => (t0 === null ? from : from + (clock - t0) * speed), at = clock => Math.max(from, raw(clock)); // wireless headphones are late: the drawing waits for them
-  const beat = () => {
-    if (over) return; const now = raw(ctx.currentTime), seen = at(heard());
-    for (; sent < list.length && list[sent].start < now + Math.min(.95, ahead) * speed; sent++) { const e = list[sent], begins = Math.max(from, e.start), late = Math.max(0, Math.max(now, begins) - e.start), left = (e.dur ?? 0) - late; if (!hears(e) || (late > .05 && left < .08)) continue; const v = sound.play(e.id, e.note, { at: Math.max(0, begins - now) / speed, dur: e.dur == null ? null : left / speed, force: e.force }); voices.add(v); if (v && 'ended' in v) for (const o of voices) if (o.ended) voices.delete(o); }
-    for (const e of playing) if (e.start + (e.dur || 0) <= seen) { playing.delete(e); off?.(e); }
-    for (; begun < list.length && list[begun].start <= seen; begun++) { const e = list[begun]; if (e.start + (e.dur || 0) > seen || !e.dur) { playing.add(e); on?.(e); } }
-    if (seen >= last) { halt(); end?.(); }
-  };
-  const halt = () => { over = true; clearInterval(timer); for (const e of playing) off?.(e); playing.clear(); };
-  const all = Promise.allSettled([...new Set(list.map(e => e.id))].map(id => sound.ready?.(id))), wait = new Promise(r => { all.wait = setTimeout(r, patience); }); // a recording that does not come must not hold up the others
-  Promise.race([all, wait]).then(() => { clearTimeout(all.wait); if (over) return; t0 = ctx.currentTime + .08; timer = setInterval(beat, step); beat(); });
-  return { stop() { if (over) return; halt(); for (const v of voices) v?.stop?.(); sound.silence?.(); /* a note that was handed over with its length has no end before its time: only this ends a long one at once */ }, time: () => at(heard()), get going() { return !over; }, get waiting() { return !over && t0 === null; } };
 }
 
 // ---- the text in an address ----
