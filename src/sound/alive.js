@@ -2,7 +2,7 @@
 // The sizes are our own choice, a little smaller than what we measured in twelve long notes of free recordings: 1.8 cents and .8 dB in the middle. We measured no voice. The same roll gives the same note. No browser code, so that node can test it.
 import { hz } from '../core/music.js';
 import { familyOf } from './shape.js';
-import { HALF, kernel, PHASES, TAPS } from './sinc.js';
+import { HALF, kernel, read, TAPS } from './sinc.js';
 import { clamp, dice, lin, mix } from './tone.js';
 
 /**
@@ -19,16 +19,23 @@ export const kindOf = id => (/bagpipe|regal|clavioline|^tape/.test(id) ? undefin
 const LEAST = 1 /* seconds: in a shorter note nothing has the time to change */, EACH = .9 /* seconds between two turning points of a slow change */, ARCH = .7 /* dB from the ends of a bow or a breath to its middle */, DEEP = .3, DOWN = .06, UP = .09 /* what the turn of a bow takes from the strength, and its seconds */, HIGH = 1800 /* Hz: above it is what makes a sound bright, but for a high note it is above three times its pitch */;
 const FADE = .05, LOOK = .1 /* seconds of a cross-fade, and of the sound that must fit */, FIT = .92 /* how well: 1 is the same wave, and the loops of the recordings have .9 to 1 */, WAYS = 3 /* at each of two places */, EARLY = .37 /* of a loop: how long before its end the other place is */;
 const known = new WeakMap(), ease = u => u * u * (3 - 2 * u);
-/** How well n samples from a on fit to those from b on, -1 to 1. A place that is much louder or softer does not fit. */
-const fit = (d, a, b, n) => { let x = 0, y = 0, z = 0; for (let i = 0; i < n; i += 5) { const p = d[a + i], q = d[b + i]; x += p * q; y += p * p; z += q * q; } return 2 * x / (y + z + 1e-20); };
+/** How well n samples from a on fit to those from b on, -1 to 1. A place that is much louder or softer does not fit. each: one of so many samples is enough. */
+const fit = (d, a, b, n, each = 5) => { let x = 0, y = 0, z = 0; for (let i = 0; i < n; i += each) { const p = d[a + i], q = d[b + i]; x += p * q; y += p * p; z += q * q; } return 2 * x / (y + z + 1e-20); };
 
+const S = 6, GRID = 15; // samples between two lags of the first look, and how many of them lie between two of the places that it compares
+/** The first look: how much n samples from o on are like those some lags before, for each sixth lag. All its numbers stand on one grid, so they go into a short list first: a phone reads that much faster than the whole recording. Returns { lags: the first one, sums }. */
+function alike(d, o, n, lags, most) {
+  const count = Math.max(0, Math.floor((most - lags) / S) + 1), here = new Float32Array(Math.ceil(n / S / GRID)), there = new Float32Array(count + 3 + here.length * GRID), sums = new Float64Array(count + 3), last = o - lags - (count + 2) * S;
+  for (let i = 0; i < here.length; i++) here[i] = d[o + i * S * GRID]; for (let i = Math.max(0, Math.ceil(-last / S)); i < there.length; i++) there[i] = d[last + i * S];
+  for (let k = 0; k < count; k += 4) { let p = 0, q = 0, r = 0, s = 0; for (let i = 0, j = count + 2 - k; i < here.length; i++, j += GRID) { const v = here[i]; p += v * there[j]; q += v * there[j - 1]; r += v * there[j - 2]; s += v * there[j - 3]; } sums[k] = p; sums[k + 1] = q; sums[k + 2] = r; sums[k + 3] = s; } return { lags, sums: sums.subarray(0, count) }; // four at once, because each sum has to wait for the one before it
+}
 /** The ways back in a loop: at its end and at one more place the sound can go back by several lengths where the wave fits, and not only by the whole loop. data: from padded(). loop: in samples. Returns [{ at, out, lag, x }]: the cross-fade x from `at` to `out`, and then the sound goes on `lag` samples earlier. */
 export function doors(data, [from, to], rate) {
-  const old = known.get(data); if (old) return old; const a = Math.round(from), b = Math.round(to), L = b - a, F = Math.min(Math.round(FADE * rate), L >> 3, a), W = Math.min(Math.round(LOOK * rate), a), S = 6, list = [];
+  const old = known.get(data); if (old) return old; const a = Math.round(from), b = Math.round(to), L = b - a, F = Math.min(Math.round(FADE * rate), L >> 3, a), W = Math.min(Math.round(LOOK * rate), a), list = [];
   const add = (out, lag, r) => { const at = out - F, x = new Float32Array(F + TAPS); for (let i = 0; i < x.length; i++) { const w = ease(clamp((i - HALF) / F)), g = 1 / Math.sqrt(1 - 2 * w * (1 - w) * (1 - r)); /* the strength of two waves that are not quite the same */ x[i] = g * ((1 - w) * data[at + i] + w * data[at + i - lag]); } list.push({ at, out, lag, x }); };
   add(b, L, clamp(fit(data, b + HALF - F, a + HALF - F, F))); for (const out of [b, b - Math.round(EARLY * L)]) {
-    const o = out + HALF - W, tops = [], tried = [L]; let p = 0, q = 0, ways = WAYS; for (let lag = Math.max(2 * F, Math.round(.15 * L)); lag <= Math.min(out - a, 1.5 * rate); lag += S) { let v = 0; for (let i = o; i < o + W; i += 90) v += data[i] * data[i - lag]; if (q > p && q >= v) tops.push([q, lag - S]); p = q; q = v; }
-    for (const [, l] of tops.sort((x, y) => y[0] - x[0])) { if (!ways) break; if (tried.some(t => Math.abs(t - l) < .07 * L)) continue; tried.push(l); let r = 0, lag = l; for (let k = l - S; k <= l + S; k++) { const v = fit(data, o, o - k, W); if (v > r) { r = v; lag = k; } } if (r > FIT) { ways--; add(out, lag, r); } }
+    const o = out + HALF - W, tops = [], tried = [L]; let p = 0, q = 0, ways = WAYS; const { lags, sums } = alike(data, o, W, Math.max(2 * F, Math.round(.15 * L)), Math.min(out - a, 1.5 * rate)); sums.forEach((v, i) => { if (q > p && q >= v) tops.push([q, lags + (i - 1) * S]); p = q; q = v; });
+    for (const [, l] of tops.sort((x, y) => y[0] - x[0])) { if (!ways) break; if (tried.some(t => Math.abs(t - l) < .07 * L)) continue; tried.push(l); let r = 0, lag = l; const near = Array.from({ length: 2 * S + 1 }, (_, i) => fit(data, o, o - (l - S + i), W, 20)), best = Math.max(...near) /* a quarter of the work says where it cannot be */; if (best > FIT - .1) near.forEach((u, i) => { const k = l - S + i, v = u > best - .05 ? fit(data, o, o - k, W) : 0; if (v > r) { r = v; lag = k; } }); if (r > FIT) { ways--; add(out, lag, r); } }
   }
   known.set(data, list); return list;
 }
@@ -50,6 +57,10 @@ export function curves({ kind: k, dur, force, roll, bound = false, swell = 0 }) 
   };
 }
 
+/** How far n steps go, when each one is longer than the last one by `more`, and how many of them reach a place that is so far away: `most`, when they do not. */
+const NEAR = 1e-6, far = (n, step, more) => n * step + more * n * (n - 1) / 2;
+function steps(way, step, more, most) { const there = n => far(n, step, more) >= way - NEAR; if (way <= NEAR) return 0; if (!there(most)) return most; let n = clamp(Math.ceil(way / step), 1, most); while (!there(n)) n++; while (n > 1 && there(n - 1)) n--; return n; }
+
 /** A held note that lives: it reads the recording itself, at a pitch that moves. */
 export class Alive {
   /** sound: { data: from padded(), loop: in samples }. step: samples of the data for each one of the tape. curve: from curves(). high: Hz of the brightness. slide: as in Tape.add(). */
@@ -63,13 +74,10 @@ export class Alive {
     if (this.p < 0) { const [a, b] = this.loop, near = b - EARLY * (b - a) - FADE * rate; this.p = place; this.door = { at: near, out: near, lag: 0 }; }
     let { p, z, now: [s, g, h] } = this; this.n += m; this.now = this.look(); const ds = (this.now[0] - s) / m, dg = (this.now[1] - g) / m, dh = (this.now[2] - h) / m;
     for (let i = from; i < to;) {
-      const { door } = this, over = p >= door.at, x = over ? door.x : data, whole = Math.floor(p), base = whole + 1 - (over ? door.at : 0), stop = (over ? door.out : door.at) - whole; let f = p - whole;
-      for (; i < to && f < stop; i++) { // each sample from 14 old ones, as stretch() does
-        const q = (f * PHASES) | 0 /* not rounded up: behind the last sample there is nothing */, k = base + (q >> 11), a = (q & 2047) * TAPS, y = x[k] * t[a] + x[k + 1] * t[a + 1] + x[k + 2] * t[a + 2] + x[k + 3] * t[a + 3] + x[k + 4] * t[a + 4] + x[k + 5] * t[a + 5] + x[k + 6] * t[a + 6] + x[k + 7] * t[a + 7] + x[k + 8] * t[a + 8] + x[k + 9] * t[a + 9] + x[k + 10] * t[a + 10] + x[k + 11] * t[a + 11] + x[k + 12] * t[a + 12] + x[k + 13] * t[a + 13];
-        z += c * (y - z); out[i] = g * y + h * (y - z); f += s; s += ds; g += dg; h += dh;
-      }
-      p = whole + f; if (over && f >= stop) { this.p = p - door.lag; this.next(); p = this.p; }
-    } this.p = p; this.z = z;
+      const { door } = this, over = p >= door.at - NEAR, end = over ? door.out : door.at, whole = Math.floor(p), n = steps(end - p, s, ds, to - i); read(over ? door.x : data, whole + 1 - (over ? door.at : 0), p - whole, s, ds, out, i, n, t);
+      p += far(n, s, ds); s += n * ds; i += n; if (over && p >= end - NEAR) { this.p = p - door.lag; this.next(); p = this.p; }
+    }
+    for (let i = from; i < to; i++) { const y = out[i]; z += c * (y - z); out[i] = g * y + h * (y - z); g += dg; h += dh; } this.p = p; this.z = z;
   }
 }
 

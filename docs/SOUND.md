@@ -98,6 +98,8 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | `src/sound/mixer.js` | The worker. It has the recordings, calculates the calculated notes, and chooses the sound of each player |
 | `src/sound/tape.js` | Mixes notes into two lines of samples, left and right |
 | `src/sound/sinc.js` | Reads a sound between its samples |
+| `src/sound/simd.js` | The same sum in WebAssembly, for browsers that have it |
+| `src/sound/steps.js` | Cuts long work into small steps, so that the page does not stand |
 | `src/sound/alive.js` | Held notes that keep changing |
 | `src/sound/answer.js` | Strings that nobody plays: they answer and ring on |
 | `src/sound/room.js` | The room |
@@ -160,7 +162,16 @@ Three things happen. The first needs notes that sound together, and the second n
 - *Fact.* A recording of a long note is a loop of .3 to 6 seconds, and each turn is the same. Players change all the time: in twelve long notes of free recordings we measured slow changes of about 1.8 cents and .8 dB. And a bow has an end: in whole notes of 4 seconds violinists draw it at about 15 cm/s, in half notes at 30 cm/s ([E. Schoonderwaldt, Mechanics and acoustics of violin bowing, 2009](https://www.speech.kth.se/publications/pdfs/schoonderwaldt_e.pdf)).
 - *Our choice.* In a note of a second or more the pitch wanders by 1 to 2 cents and the strength by about .5 dB. The strength also goes up by .7 dB to the middle of each bow or breath, and a stronger tone is brighter. Nothing of it is regular, so it is no vibrato, and each player has other changes. A loud bow lasts about 2.6 seconds and a soft one 5.5. A longer note has as many equal bows as come nearest to that, with a dip of 3 dB where the bow turns. Lips, reeds and voices start up to 5 cents off and settle at once. The sound goes back in its loop by another length each time, where the wave fits. In a section two players change like this. Organs and machines stay steady.
 
-All of it costs the mixer time: nearly nothing in a piece of short notes, and up to half as much again in a small piece of long ones.
+All of it costs the mixer time: nearly nothing in a piece of short notes, and up to half as much again in a small piece of long ones. The next part says how the mixer saves that much elsewhere.
+
+### A phone keeps up
+
+A phone is 4 to 6 times slower than a computer. If the mixer is slower than the music, the tape has a gap. If the page works for long without a pause, it does not draw and does not answer. On a computer the largest pieces take the mixer about .1 seconds for each second of music. In Chromium, slowed down 4 times, no work of the page after a press on Play takes more than 50 ms without a pause.
+
+- **Four products at once.** Most of the time goes into the sum of 14 samples and 14 weights. `simd.js` does it with WebAssembly and needs a fifth of the time in Chromium and an eighth in Firefox. A browser without it (Chromium and Firefox before 2021, Safari before 2023) uses the loop in `sinc.js`. Both give the same sound: the largest difference in a piece is 118 dB below full scale.
+- **One loop for the room.** The eight delays and the six echoes are read in one loop, and a third of the time is left.
+- **A short look first.** For the doors in a loop (see `alive.js`) a quick look at every 20th sample says where a full one is worth it. The doors are the same.
+- **Small steps in the page.** To tune, shape and sort the notes of an opera takes a phone a third of a second. A `function*` says `yield` after each small part of this work, and `gently()` in `steps.js` gives the page a turn after 8 ms. Without a page, `atOnce()` does the same work without a pause. The notes of a large piece go to the worker in parts of 800, because the browser packs a message without a pause.
 
 ### The room
 

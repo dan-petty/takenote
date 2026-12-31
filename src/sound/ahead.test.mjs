@@ -19,3 +19,8 @@ test('both ways give the same samples to the loudspeaker: tuned players, notes t
   const same = (a, b) => a.every((p, i) => p.every((x, j) => x.every((v, k) => v === b[i][j][k]))) /* deepEqual needs minutes to say what differs */, plain = 'a plucked thing without free strings', a = await play(live, 'ukulele'); assert.ok(same(await play(file, 'ukulele'), a)); assert.ok(a[2][0].some(v => Math.abs(v) > .01)); assert.ok(!same(await play(live, plain), a));
   const synth = [['minimoog', 48, 9]]; assert.ok(same(await play(live, 'ukulele', synth), await play(live, plain, synth)), 'the strings could not hear the synthesizer in both ways, so they are silent');
 });
+test('a visitor who presses twice hears only the second piece, and the page has its turn while the notes are sorted', async t => {
+  const now = performance.now.bind(performance); t.mock.method(performance, 'now', () => now() * 1000) /* a slow phone */; let turns = 0, over = false; const page = () => { turns++; if (!over) setTimeout(page); }; setTimeout(page);
+  const node = () => ({ gain: {}, connect: x => x, disconnect() {}, start() { began++; }, stop() {} }), player = { ctx: { sampleRate: 8000, currentTime: 0, createGain: node, createBufferSource: node, createBuffer: () => ({ copyToChannel() {} }) }, way: null, about: async () => ({ recipe: 'reed', with: {} }) }, list = Array.from({ length: 60 }, (_, i) => ({ id: 'oboe', note: 60 + i % 9, force: .6, at: i / 9, dur: .1, voice: 0 })); let began = 0;
+  const [a, b] = await Promise.all([ahead(player, list), ahead(player, list)]), seen = turns; over = true; assert.ok(seen > 60, `${seen} turns`); began = 0; a.start(.1); assert.equal(began, 0); b.start(.1); assert.ok(began >= 3); b.stop();
+});

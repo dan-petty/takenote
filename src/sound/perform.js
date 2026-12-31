@@ -1,7 +1,8 @@
 // Plays a list of notes by the clock of the sound card, for the scores and for the stage.
 import { Ear, Pace, picture } from './clock.js';
-import { express } from './express.js';
+import { playing as shaped } from './express.js';
 import { placesOf } from './places.js';
+import { gently, pause } from './steps.js';
 
 const SHOWN = .09; // seconds: a stroke without a length is seen at least so long
 
@@ -14,9 +15,8 @@ const SHOWN = .09; // seconds: a stroke without a length is seen at least so lon
  * time() and on() are about the picture that the page draws now: it comes to the screen a little later, and then the ear is there too. A drawing with its own loop calls look() at its beginning, and gets them before it draws; else they can come after it, and then the light is one picture late.
  */
 export function perform(events, sound, { from = 0, speed = 1, on, off, change, end, cut, hears = () => true, ahead = .5, step = 40, patience = 6000, bars = [], free = false, place = placesOf(side(events)) } = {}) {
-  const ctx = sound.wake(), ear = new Ear(ctx, sound.delay), pace = new Pace(), frames = globalThis.requestAnimationFrame, { notes, at, back } = express(events, { bars, free }), p0 = at(from), overAt = n => n.start + (n.dur || 0);
-  const list = notes.filter(n => n.e.start + (n.e.dur || 0) > from + .02).sort((a, b) => a.start - b.start), last = Math.max(p0, ...list.map(overAt)), playing = new Set(), voices = new Set();
-  let t0 = null, live = list.filter(n => hears(n.e)), tape = null, sent = 0, begun = 0, timer = null, ask = 0, over = false, looked = 0; const players = clock => (t0 === null ? p0 : p0 + (clock - t0) * speed); // the time of the players: score time with their small freedom
+  const ctx = sound.wake(), ear = new Ear(ctx, sound.delay), pace = new Pace(), frames = globalThis.requestAnimationFrame, overAt = n => n.start + (n.dur || 0), playing = new Set(), voices = new Set();
+  let back, p0, last, list, live; /* these come with the notes of the players, in shaped() */ let t0 = null, tape = null, sent = 0, begun = 0, timer = null, ask = 0, over = false, looked = 0; const players = clock => (t0 === null ? p0 : p0 + (clock - t0) * speed); // the time of the players: score time with their small freedom
   /** What the ear hears when the picture that is drawn now is on the screen: one picture and a half later. */
   const seen = now => players(ear.at(now) + (frames ? 1.5 * pace.of : 0));
   const look = (now = picture()) => {
@@ -36,11 +36,17 @@ export function perform(events, sound, { from = 0, speed = 1, on, off, change, e
   const halt = () => { over = true; clearInterval(timer); if (ask) cancelAnimationFrame(ask); for (const n of playing) off?.(n.e); playing.clear(); };
   /** Gives the player what it can mix, and keeps the rest for beat(). A note that has sounded already before `from` is only as long as what is left of it. */
   const mix = async () => {
-    const all = list.map(n => { const begins = Math.max(p0, n.start), { e } = n; return { n, id: e.id, note: e.note, force: n.force, tone: e.force, at: (begins - p0) / speed, dur: n.dur == null ? null : (overAt(n) - begins) / speed, voice: e.voice, slur: e.slur, swell: n.swell, place: place.of(e.voice) }; }).filter(m => m.at > 0 || m.dur == null || m.dur * speed >= .08 || m.n.start >= p0 - .05), mine = new Set(live);
+    const mine = new Set(live), all = await gently(function* () {
+      const l = []; for (const n of list) { yield; const begins = Math.max(p0, n.start), { e } = n, m = { n, id: e.id, note: e.note, force: n.force, tone: e.force, at: (begins - p0) / speed, dur: n.dur == null ? null : (overAt(n) - begins) / speed, voice: e.voice, slur: e.slur, swell: n.swell, place: place.of(e.voice) }; if (m.at > 0 || m.dur == null || m.dur * speed >= .08 || n.start >= p0 - .05) l.push(m); } return l;
+    }()); if (over) return;
     const t = await sound.ahead(all.filter(m => mine.has(m.n)), { room: place.room, silent: all.filter(m => !mine.has(m.n)) }); if (over) return t.stop(); tape = t; live = t.rest.map(m => m.n); if (t.reel) t.reel.cut = () => { if (!over) { halt(); (cut ?? end)?.(); } };
   };
-  const all = Promise.allSettled([...new Set(list.map(n => n.e.id))].map(id => sound.ready?.(id))), wait = new Promise(r => { all.wait = setTimeout(r, patience); }); // a recording that does not come must not hold up the others
-  Promise.race([all, wait]).then(() => { clearTimeout(all.wait); if (!over && sound.ahead) return mix().catch(e => console.warn(e.message)); }).then(() => { if (over) return; t0 = ctx.currentTime + .08; tape?.start(t0); timer = setInterval(beat, step); beat(); if (frames && !over) ask = frames(frame); });
+  /** What must be there before the first note: how the players shape the piece, and their recordings. A press on Play must not stop the page, so all of it comes in small steps. A recording that does not come must not hold up the others. */
+  const ready = async () => {
+    await pause(); const { notes, at, back: score } = await gently(shaped(events, { bars, free })); await pause(); if (over) return; back = score; p0 = at(from); list = notes.filter(n => n.e.start + (n.e.dur || 0) > from + .02).sort((a, b) => a.start - b.start); last = list.reduce((t, n) => Math.max(t, overAt(n)), p0); live = list.filter(n => hears(n.e)); await pause();
+    const all = [], load = function* () { for (const id of new Set(list.map(n => n.e.id))) { all.push(sound.ready?.(id)); yield Promise.allSettled([sound.about?.(id)]); /* only then ready() has asked for its files */ } }; await gently(load()); let late; await Promise.race([Promise.allSettled(all), new Promise(r => { late = setTimeout(r, patience); })]); clearTimeout(late);
+  };
+  ready().then(() => { if (!over && sound.ahead) return mix().catch(e => console.warn(e.message)); }).then(() => { if (over) return; t0 = ctx.currentTime + .08; tape?.start(t0); timer = setInterval(beat, step); beat(); if (frames && !over) ask = frames(frame); });
   return { stop() { if (over) return; halt(); tape?.stop(); for (const v of voices) v?.stop?.(); sound.silence?.(); /* a note that was handed over with its length has no end before its time: only this ends a long one at once */ }, look, time: () => (t0 === null ? from : Math.max(from, back(seen(picture())))), get going() { return !over; }, get waiting() { return !over && t0 === null; } };
 }
 /** The instruments of a list of events; two parts of one instrument are one player. */

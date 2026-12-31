@@ -32,7 +32,7 @@ export class Pitched {
 export class Tape {
   /** room: a name of ROOMS in room.js, or null for none. gain: how loud the whole tape is. free: strings that answer, from answer.js. */
   constructor(rate, { room = null, gain = 1, free = null } = {}) {
-    Object.assign(this, { rate, gain, free, mixed: 0, waiting: [], voices: [], room: room && new Room(rate, room), limiter: new Limiter(BLOCK, rate), out: [], used: 0, one: new Float32Array(BLOCK), wet: new Float32Array(BLOCK), still: 0 });
+    Object.assign(this, { rate, gain, free, mixed: 0, waiting: [], voices: [], room: room && new Room(rate, room), limiter: new Limiter(BLOCK, rate), out: [], used: 0, one: new Float32Array(BLOCK), sides: [0, 1, 2].map(() => new Float64Array(BLOCK)) /* left, right and what goes to the room: adding is faster without a change of the numbers */, still: 0 });
   }
   /**
    * A note. at: its first sample on the tape. sound: a Pitched. from: where in the sound it begins. gain. pan: -1 is left, 1 is right. wet: how much of it goes to the room. tone: Hz of a lowpass, or 0.
@@ -58,9 +58,9 @@ export class Tape {
   }
   /** Mixes one more block. */
   block() {
-    const from = this.mixed * BLOCK, l = new Float32Array(BLOCK), r = new Float32Array(BLOCK), { wet, waiting, voices, gain, free } = this; wet.fill(0); let n = 0; while (n < waiting.length && waiting[n].at < from + BLOCK) n++; if (n) voices.push(...waiting.splice(0, n));
+    const from = this.mixed * BLOCK, { sides: [l, r, wet], waiting, voices, gain, free } = this, left = new Float32Array(BLOCK), right = new Float32Array(BLOCK); l.fill(0); r.fill(0); wet.fill(0); let n = 0; while (n < waiting.length && waiting[n].at < from + BLOCK) n++; if (n) voices.push(...waiting.splice(0, n));
     const some = own => { for (const v of voices) if (v.own === own) v.on = this.play(v, from, l, r, wet); }; some(false); if (free) { free.hear(l, r); some(true); free.play(l, r, wet); }
-    let k = 0; for (const v of voices) if (v.on) voices[k++] = v; voices.length = k; this.room?.play(wet, l, r); let top = 0; for (let i = 0; i < BLOCK; i++) { top = Math.max(top, Math.abs(l[i] *= gain), Math.abs(r[i] *= gain)); } this.still = top < 1e-4 ? this.still + BLOCK : 0; this.limiter.see(l, r, top); this.out.push([l, r]); this.mixed++;
+    let k = 0; for (const v of voices) if (v.on) voices[k++] = v; voices.length = k; this.room?.play(wet, l, r); let top = 0; for (let i = 0; i < BLOCK; i++) { const p = Math.abs(left[i] = l[i] * gain), q = Math.abs(right[i] = r[i] * gain); if (p > top) top = p; if (q > top) top = q; } this.still = top < 1e-4 ? this.still + BLOCK : 0; this.limiter.see(left, right, top); this.out.push([left, right]); this.mixed++;
   }
   /** Adds a voice to a block. Returns true when it goes on after that. */
   play(v, from, l, r, wet) {
@@ -80,6 +80,6 @@ export class Tape {
   /** Adds m samples of x, from k on, to the block at i, through the tone of the voice. Its gain goes from g to h. */
   mix(v, x, k, i, m, g, h, l, r, wet) {
     const { l: gl, r: gr, w: gw, b, a1, a2 } = v, d = (h - g) / m, end = i + m; if (!b) { for (; i < end; i++, k++, g += d) { const y = x[k] * g; l[i] += y * gl; r[i] += y * gr; wet[i] += y * gw; } return; } let { z1, z2 } = v;
-    for (; i < end; i++, k++, g += d) { const u = b * x[k], y = u + z1, z = y * g; z1 = 2 * u - a1 * y + z2; z2 = u - a2 * y; l[i] += z * gl; r[i] += z * gr; wet[i] += z * gw; } v.z1 = z1; v.z2 = z2;
+    for (; i < end; i++, k++, g += d) { const u = b * x[k], y = u + z1, z = y * g; z1 = 2 * u + z2 - a1 * y; /* in this order the processor waits least */ z2 = u - a2 * y; l[i] += z * gl; r[i] += z * gr; wet[i] += z * gw; } v.z1 = z1; v.z2 = z2;
   }
 }

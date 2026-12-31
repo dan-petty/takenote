@@ -1,4 +1,4 @@
-// The worker that mixes a piece. ahead.js talks to it: { turn, rate, room, notes, others, samples, strings, keys } begins a piece, { next } asks for that many samples more of it, and the answer is { turn, out: [left, right], gain, over }. With { at, frame } too, out is [a piece from flac.js] that begins at that sample of its stream.
+// The worker that mixes a piece. ahead.js talks to it: { turn, rate, room, notes, others, samples, strings, keys } begins a piece, { turn, some } brings its first notes before that when there are many, { next } asks for that many samples more of it, and the answer is { turn, out: [left, right], gain, over }. With { at, frame } too, out is [a piece from flac.js] that begins at that sample of its stream.
 import { makes, parts } from './acoustic.js';
 import { alive } from './alive.js';
 import { Answer } from './answer.js';
@@ -17,7 +17,7 @@ const inside = data => data.subarray(HALF, data.length - HALF);
 
 /** reply(answer, what goes over to the page with it). Returns the function that takes the messages. */
 export function mixer(reply) {
-  const samples = new Map(), own = new WeakMap(), sounds = new Map(); let tape = null, notes = [], turn = 0, wetness = 0, asked = 0, strung = null /* the instruments with free strings */;
+  const samples = new Map(), own = new WeakMap(), sounds = new Map(); let tape = null, notes = [], some = {} /* the first notes of a large piece */, turn = 0, wetness = 0, asked = 0, strung = null /* the instruments with free strings */;
   /** What the tape needs to know about some samples: { data, loop, speaks, p }. The first note that needs a recording evens it out: a phone has other work before the music begins. */
   const known = (data, loop) => ({ ...profile(data, tape.rate), hit: hit(data, tape.rate), data: new Float32Array(data.buffer) /* with its padding */, loop }), sample = key => { const s = samples.get(key); if (!s.ready) { if (s.g) even(inside(s.data), tape.rate, s); tail(s.data, s.loop); s.ready = true; } return s; };
   /** The parts of a calculated note, ready for the tape. The same samples come again and again. */
@@ -54,9 +54,10 @@ export function mixer(reply) {
     const now = [...add(notes), ...rest(others.filter(o => !o.mute))], solo = gainFor(now); return others.some(o => o.mute) ? Math.min(solo, 2 * gainFor([...now, ...rest(others)])) : solo; // one player alone is not blown up to an orchestra
   };
   return m => {
+    if (m.some) { if (some.turn !== m.turn) some = { turn: m.turn, notes: [] }; some.notes.push(...m.some); return; }
     if (m.notes) {
       turn = m.turn; strung = new Set(m.strings?.map(s => s.id)); tape = new Tape(m.rate, { room: m.room, free: m.strings && new Answer(m.rate, m.strings) }); wetness = m.room ? 1 + 10 ** (ROOMS[m.room].wet / 10) : 1; for (const [key, s] of samples) if (!m.keys.includes(key)) { samples.delete(key); sounds.delete(s.data); } for (const { key, data, loop } of m.samples) samples.set(key, { data, loop, ...profile(inside(data), m.rate, loop), hit: hit(inside(data), m.rate) });
-      notes = m.notes.sort((a, b) => a.at - b.at); tape.gain = level(m.others ?? []);
+      notes = [...(some.turn === turn ? some.notes : []), ...m.notes].sort((a, b) => a.at - b.at); some = {}; tape.gain = level(m.others ?? []);
     }
     if (m.next) { const to = tape.reach(m.next) + .06 * tape.rate; while (notes.length && notes[0].at < to) chord(); let out = tape.next(m.next); if (m.frame) out = [piece(...out, m.at, m.frame)]; tidy(); reply({ turn, out, gain: tape.gain, over: !notes.length && tape.quiet }, out.map(o => o.buffer)); }
   };

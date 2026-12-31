@@ -1,5 +1,6 @@
 // Small changes of time, length and force, as players make them, so that a score does not sound like a machine. Each change follows a published rule of music performance, see docs/SOUND.md.
 // The amounts are our own, and small: one can feel them, and nobody should notice them. The same piece gives the same result each time. No browser code, so that node can test it.
+import { atOnce } from './steps.js';
 import { clamp, dice } from './tone.js';
 
 /** Seconds: the most that a single note moves against the beat. */
@@ -22,11 +23,13 @@ export function tempo(length, bars, last) {
  * events: from parse(), in any order. bars: from parse(). free: false keeps everything as it is written: dances, drum machines and all that a sequencer plays.
  * Returns { notes, at, back }. notes: [{ e, start, dur, force, swell }], one for each event in the same order, in the time of the players. swell: how much louder the middle of a long note is, in dB.
  */
-export function express(events, { bars = [], free = true } = {}) {
+export const express = (events, how) => atOnce(playing(events, how));
+/** The same in small steps, for gently(). */
+export function* playing(events, { bars = [], free = true } = {}) {
   if (!free || !events.length) return { notes: events.map(e => ({ e, start: e.start, dur: e.dur, force: e.force, swell: 0 })), at: s => s, back: s => s };
   const { at, back } = tempo(Math.max(...events.map(e => e.start + (e.dur || 0))), bars, Math.max(...events.map(e => e.start))), parts = new Map(), out = new Map(); for (const e of events) (parts.get(e.voice) ?? parts.set(e.voice, []).get(e.voice)).push(e);
   for (const [voice, own] of parts) {
-    const roll = dice((Number(voice) || 0) * 7919 + 17), chords = []; for (const e of own.sort((a, b) => a.start - b.start || a.note - b.note)) { const c = chords.at(-1); if (c && e.start - c.start < .005) c.list.push(e); else chords.push({ start: e.start, list: [e] }); }
+    yield; const roll = dice((Number(voice) || 0) * 7919 + 17), chords = []; for (const e of own.sort((a, b) => a.start - b.start || a.note - b.note)) { const c = chords.at(-1); if (c && e.start - c.start < .005) c.list.push(e); else chords.push({ start: e.start, list: [e] }); }
     const usual = own.reduce((s, e) => s + e.note, 0) / own.length, gap = i => chords[i + 1] ? chords[i + 1].start - chords[i].start : Math.max(...chords[i].list.map(e => e.dur || 0)), gaps = chords.map((_, i) => gap(i)), ends = chords.map((c, i) => { const next = chords[i + 1]; if (!next) return true; if (c.list.some(e => e.slur)) return false; const over = Math.max(...c.list.map(e => e.start + (e.dur || 0))), near = [gaps[i - 2], gaps[i - 1], gaps[i + 1], gaps[i + 2]].filter(v => v > 0); return next.start - over > .12 || gaps[i] > LONGER * middle(near); });
     for (let i = 0, from = 0, to = -1; i < chords.length; i++) {
       if (i > to) { from = i; to = i; while (to < chords.length - 1 && !(ends[to] && to - from > 1)) to++; } // a phrase has at least three notes
