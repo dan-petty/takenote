@@ -93,20 +93,20 @@ const darbuka = () => { const side = [[.0745, 0], [.0825, .012], [.079, .032], [
 /** It lies on its side, so that one sees the thin stick in the open drum: the hand rubs it with a wet cloth. */
 function cuica(R, L, own) {
   const h = .24, r = .125, m = M.nickel; return group(at(turn(turn(group(revolve([[.118, 0], [r, h - .02], [r - .003, h - .02], [.115, 0]], {}, M.silver, 30), hoop(.1185, .003, .002, m, { seg: 26, sides: 4 }), at(disc(r + .001, M.skin, 28), 0, h + .001, 0), at(disc(r - .004, HIDE, 28, true), 0, h - .022, 0), band(r + .009, r - .001, .016, h - .014, m, 28), band(r + .007, r - .001, .01, h - .035, m, 28), one(m, ...around(8, a => group(bar(polar(r + .0125, a, h + .002), polar(r + .008, a, .05), .0028, m, 5), at(turn(box(.015, .026, .015, m), 0, a, 0), ...polar(r + .003, a, .05)), at(ball(.005, m, 6), ...polar(r + .0125, a, h + .002))), PI / 8)),
-    one(M.boxwood, bar([0, h, 0], [0, .015, 0], .003, M.boxwood, 6), at(cyl(.011, .008, .005, M.boxwood, 10), 0, h + .001, 0)), one(m, ...[-1, 1].map(s => at(mesh(new T.TorusGeometry(.012, .0025, 4, 8), m), s * .05, h - .025, .135)))), -PI / 2, 0, 0), 0, .5, 0), .05, .1345, .09), sling(own, [[.17, 1.23, .31], [.14, 1.33, .15], [.1, 1.405, .03], [.1, 1.365, -.08], [.15, 1.22, -.125], [.215, 1.14, .02], [.2, 1.17, .27]], .025, M.black, 18));
+    one(M.boxwood, bar([0, h, 0], [0, .015, 0], .003, M.boxwood, 6), at(cyl(.011, .008, .005, M.boxwood, 10), 0, h + .001, 0)), one(m, ...[-1, 1].map(s => at(mesh(new T.TorusGeometry(.012, .0025, 4, 8), m), s * .05, h - .025, .135)))), -PI / 2, 0, 0), 0, .5, 0), .05, .1345, .09), sling(own, [[.17, 1.23, .31], [.14, 1.33, .15], [.1, 1.416, .03], [.1, 1.38, -.08], [.15, 1.22, -.125], [.215, 1.14, .02], [.2, 1.17, .27]], .025, M.black, 18));
 }
 /** Tall and slim, with a foot that opens again. The skin hangs over the edge, cords hold it, and seven pegs lean out. */
 function sabar(R, L, own) {
   const side = [[.112, 0], [.105, .06], [.09, .16], [.083, .25], [.089, .34], [.112, .46], [.132, .56], [.139, .64], [.136, .72], [.126, .785]], on = widthOf(side), m = { ...M.varnish, tone: .4 }, n = 7, peg = .625, foot = a => polar(on(peg) + .034, a, peg + .012);
   return group(open(side, m, .014, .16), lathe([[.1405, .672], [.1385, .73], [.129, .786], [.12, .79]], M.skin, 26), hoop(.142, .006, .672, LACE, { bumps: 1, sides: 4 }), hoop(.1405, .0045, .655, LACE, { seg: 18, sides: 4 }), one(M.pear, ...around(n, a => rod(polar(on(peg) - .01, a, peg - .008), polar(.18, a, peg + .03), .012, M.pear, { to: .015, sides: 7 }))), one(LACE, ...around(n, a => group(...[-1, 1].map(s => line([foot(a), polar(.143, a + s * PI / n * .55, .69), polar(.137, a + s * PI / n, .752)], .0035, LACE, 3, false))))), one(LACE, ...[.24, .262].map(y => hoop(on(y) + .003, .004, y, LACE, { seg: 16, sides: 3 }))),
-    sling(own, [[.13, 1.0, .3], [.12, 1.2, .16], [.1, 1.385, .07], [.1, 1.41, -.01], [.12, 1.33, -.1], [.17, 1.15, -.12], [.215, .98, -.02], [.2, .93, .2]], .045, M.paint), stick(R, [-.02, .803, -.01], { r: .0055, to: .004, wood: M.boxwood, back: .06 }));
+    sling(own, [[.13, 1.0, .3], [.12, 1.2, .16], [.1, 1.391, .07], [.1, 1.416, -.01], [.12, 1.336, -.1], [.17, 1.15, -.12], [.215, .98, -.02], [.2, .93, .2]], .045, M.paint), stick(R, [-.02, .803, -.01], { r: .0055, to: .004, wood: M.boxwood, back: .06 }));
 }
-/** Each is one log: a round belly, a narrow foot, a collar with pegs under its edge. Both lean toward the player on a rail. */
+/** Each is one log: a round belly, a narrow foot, a collar with pegs under its edge. Both lean toward the player on a rail. A stick is a seven, and its short part lies flat on the skin. */
 function atumpan(R, L) {
   const tilt = .3, m = { ...M.walnut, tone: .26 }, u = [0, Math.cos(tilt), -Math.sin(tilt)], goblet = (s, x) => {
     const side = [[.082, 0], [.076, .02], [.076, .15], [.1, .165], [.17, .192], [.217, .235], [.238, .31], [.24, .575], [.232, .59], [.212, .592], [.19, .79]].map(([r, y]) => [r * s, y * s]), n = 7, root = a => polar(.236 * s, a, .655 * s), g = group(open(side, m, .012, .1, 20), lathe([[.194, .772], [.193, .806], [.186, .813]].map(([r, y]) => [r * s, y * s]), M.skin, 22), hoop(.2405 * s, .006, .455 * s, shade(m, -.12), { seg: 22, sides: 3 }), one(M.pear, ...around(n, a => rod(polar(.2 * s, a, .615 * s), polar(.262 * s, a, .69 * s), .014, M.pear, { to: .018, sides: 5 }), PI / n)), one(LACE, ...around(n, a => group(...[-1, 1].map(k => line([root(a), polar(.198 * s, a + k * PI / n * .62, .785 * s)], .003, LACE, 3, false))), PI / n)));
     return at(turn(g, -tilt, 0, 0), x, .085 * s * Math.sin(tilt), .21);
-  }, spot = (s, x, h) => [x, u[1] * h * s, .21 + u[2] * h * s], hook = (h, x, s) => { const t = V(spot(s, x, .83)), c = V(h), corner = t.clone().add(V([(h[0] - x) * .1, .062, -.045])), back = c.clone().add(c.clone().sub(corner).setLength(.06)); return inHand(line([back.toArray(), corner.toArray(), t.clone().add(V([0, .003, .006])).toArray()], .0085, M.boxwood, 7)); }, wood = M.varnish, z = -.155, top = .47;
+  }, spot = (s, x, h) => [x, u[1] * h * s + .085 * s * Math.sin(tilt), .21 + u[2] * h * s], hook = (h, x, s) => { const [tip, corner] = [-.045, .035].map(q => V(spot(s, x, .825)).add(V([0, u[1] * .009 - u[2] * q, u[2] * .009 + u[1] * q]))), c = V(h), back = c.clone().add(c.clone().sub(corner).setLength(.06)); return inHand(line([back.toArray(), corner.toArray(), tip.toArray()], .0085, M.boxwood, 7)); }, wood = M.varnish, z = -.155, top = .47;
   return group(goblet(1, -.27), goblet(.844, .25), one(wood, bar([-.56, top, z], [.52, top, z], .021, wood, 7), ...[-.55, .51].map(x => group(bar([x, 0, z - .02], [x, top + .06, z], .024, wood, 7), at(box(.05, .035, .46, wood), x, 0, .01))), bar([-.55, .1, z], [.51, .1, z], .015, wood, 6)), hook(R, -.27, 1), hook(L, .25, .844));
 }
 /** One tree trunk: a wide cylinder on a small foot. The hide keeps its hair, and a ring of wooden pegs holds it. */
@@ -121,7 +121,7 @@ function ingoma(R, L) {
 function bombo(R, L, own) {
   const h = .46, r = .182, wood = M.boxwood, tight = 1.09, y1 = h - .025; return group(at(cyl(r, r, h - .03, wood, 28), 0, .015, 0), one(M.varnish, band(r + .021, r + .002, .052, 0, M.varnish, 30), band(r + .021, r + .002, .052, h - .052, M.varnish, 30)), one(M.hair, at(disc(r + .004, M.hair, 28), 0, h - .008, 0), at(cyl(r + .006, r + .006, .022, M.hair, 28), 0, h - .072, 0), at(cyl(r + .006, r + .006, .022, M.hair, 28), 0, .05, 0)),
     one({ ...M.leather, tone: .7 }, ...[[.07, 1.1, .06, .035], [.12, 3.6, .045, .05], [.13, 5.2, .03, .03]].map(([q, a, w, d]) => { const o = disc(1, M.leather, 9); o.scale.set(w, 1, d); return at(turn(o, 0, a, 0), ...polar(q, a, h - .0072)); })), lacing({ n: 7, y0: .03, y1, on: () => r + .0235, slide: .16, cord: .0042, steps: 1 }, ROPE), blocks(7, [.026, .034, .013], r + .0245, .16, M.leather),
-    sling(own, [[.1, 1.0, .19], [.1, 1.22, .155], [.095, 1.385, .07], [.095, 1.41, -.01], [.12, 1.3, -.12], [.18, 1.05, -.12], [.27, .8, .06], [.27, .66, .17]], .045, M.leather), stick(R, [-.015, h + .024, -.02], { r: .009, head: .029, felt: M.hair }), stick(L, [r + .008, h + .012, .02], { r: .009, wood: M.maple }));
+    sling(own, [[.1, 1.0, .19], [.1, 1.22, .155], [.095, 1.397, .07], [.095, 1.424, -.01], [.12, 1.314, -.12], [.18, 1.05, -.12], [.27, .8, .06], [.27, .66, .17]], .045, M.leather), stick(R, [-.015, h + .024, -.02], { r: .009, head: .029, felt: M.hair }), stick(L, [r + .008, h + .012, .02], { r: .009, wood: M.maple }));
 }
 /** The largest of the three, for concerts: a wide head at the right hand, a small one at the left, and the waist near the small one. */
 function bata() {
@@ -149,14 +149,14 @@ const madalBand = own => sling(own, [[-.215, .97, .24], [-.225, 1.0, .1], [-.16,
 /** A straight cylinder between two wide wooden rings that carry the skins, like a reel for rope. */
 function chenda(R, L, own) {
   const h = .5, r = .108, ring = { ...M.walnut, tone: .16 }, out = .131; return group(at(cyl(r, r, h - .08, M.varnish, 24), 0, .04, 0), one(ring, band(out, r - .002, .055, 0, ring, 28), band(out, r - .002, .055, h - .055, ring, 28)), at(disc(r + .008, M.skin, 26), 0, h + .001, 0), at(disc(r + .008, M.skin, 20, true), 0, -.001, 0), lacing({ n: 12, y0: .004, y1: h - .004, on: () => out + .0045, slide: .15, cord: .0045, steps: 1 }, ROPE), blocks(12, [.026, .02, .016], out + .005, .15, ROPE, 0), one(ROPE, ...around(12, a => bar(polar(out - .016, a, h + .003), polar(out + .005, a, h - .004), .0045, ROPE, 4), PI / 12)),
-    sling(own, [[.12, .945, .195], [.11, 1.05, .175], [.1, 1.22, .155], [.098, 1.387, .07], [.098, 1.414, -.01], [.12, 1.31, -.115], [.18, 1.12, -.11], [.235, 1.01, .02], [.262, .96, .16], [.268, .94, .3]], .055, M.white), ...[[R, [-.05, h + .006, -.02]], [L, [.04, h + .006, .02]]].map(([a, b]) => { const c = V(a).lerp(V(b), .5).add(V([0, .014, 0])), back = V(a).add(V(a).sub(V(b)).setLength(.03)); return inHand(pipe(smooth([back.toArray(), a, c.toArray(), b], 8), t => .0055 + .0035 * t, M.boxwood, { sides: 6 })); }));
+    sling(own, [[.12, .945, .195], [.11, 1.05, .175], [.1, 1.22, .155], [.098, 1.393, .07], [.098, 1.42, -.01], [.12, 1.318, -.115], [.18, 1.12, -.11], [.235, 1.01, .02], [.262, .96, .16], [.268, .94, .3]], .055, M.white), ...[[R, [-.05, h + .006, -.02]], [L, [.04, h + .006, .02]]].map(([a, b]) => { const c = V(a).lerp(V(b), .5).add(V([0, .014, 0])), back = V(a).add(V(a).sub(V(b)).setLength(.03)); return inHand(pipe(smooth([back.toArray(), a, c.toArray(), b], 8), t => .0055 + .0035 * t, M.boxwood, { sides: 6 })); }));
 }
 /** Cords run from head to head around a narrow waist, and the arm presses them. Bells hang from the rim in front. */
 function talking(R, L, own) {
   const h = .476, r = .1425, out = .137, waist = t => out - .046 * Math.sin(t * PI) ** 1.3, on = y => waist(Math.min(1, Math.max(0, (y - .03) / (h - .06)))), rim = M.leather, c = r + .0035, tip = V([-h / 2 - .004, c + .02, -.02]), bend = tip.clone().add(V([-.085, .006, 0])), hand = V(R), to = (a, b, t) => a.clone().lerp(b, t).toArray(); // the stick is a long handle, a corner and a short neck with a flat button
   return group(lying(group(lathe([[.115, .012], [.11, .06], [.07, .14], [.042, .2], [.042, .276], [.07, .336], [.11, .416], [.115, .464]], M.varnish, 16), ...[1, -1].flatMap(s => [at(disc(r - .004, M.skin, 28, s < 0), 0, s > 0 ? h : 0, 0), hoop(r - .005, .0075, s > 0 ? h - .006 : .006, rim, { seg: 26, sides: 5 })]), lacing({ n: 34, y0: .01, y1: h - .01, on, cord: .0024, steps: 5, straight: true }, LACE), hoop(on(h / 2) + .001, .005, h / 2, rim, { seg: 22, sides: 4 }),
     one(M.brass, ...around(9, a => rod(polar(r - .002, a, h - .012), polar(r, a, h - .04), .004, M.brass, { to: .0115, sides: 6 }), .2))), h, c), inHand(line([to(hand, bend, -.16), to(hand, bend, .5), to(hand, bend, .88), to(bend, tip, .12), to(bend, tip, .5), tip.toArray()], .0075, M.walnut, 7)), inHand(at(turn(cyl(.02, .017, .008, M.walnut, 12), 0, 0, PI / 2), tip.x + .004, tip.y, tip.z)),
-    sling(own, [[.3, 1.135, .2], [.2, 1.29, .13], [.105, 1.395, .04], [.11, 1.385, -.05], [.2, 1.25, -.13], [.3, 1.135, -.17]], .055, M.felt, 18));
+    sling(own, [[.3, 1.135, .2], [.2, 1.295, .13], [.105, 1.411, .04], [.11, 1.4, -.05], [.2, 1.255, -.13], [.3, 1.135, -.17]], .055, M.felt, 18));
 }
 /** Two skins on iron rings, much wider than the lacquered body, and orange cords. The hand squeezes the cords. */
 function kotsuzumi() {
@@ -207,7 +207,7 @@ const both = (x, y, z) => [[-x, y, z], [x, y, z]];
 export default {
   manguare: item(manguare, { how: 'stand', at: [0, 0, 0], turn: [0, PI / 2, 0], hands: [[-.36, 1.13, .22], [.34, 1.13, .22]], elbows: [[-1, -.4, -.3], [1, -.4, -.3]] }),
   'bombo-leguero': item(bombo, { how: 'stand', at: [.27, .56, .375], turn: [0, 0, .45], hands: [[-.13, 1.13, .34], [.33, 1.16, .3]], elbows: [[-.7, -.7, -.2], [1, .1, -.1]] }),
-  cuica: item(cuica, { how: 'stand', at: [.10, 1.0, .33], turn: [0, -2.71, 0], hands: [[.02, 1.13, .29], [.2, 1.14, .41]] }),
+  cuica: item(cuica, { how: 'stand', at: [.10, 1.0, .33], turn: [0, -2.71, 0], hands: [[.02, 1.13, .29], [.25, 1.13, .41]], elbows: [[-.7, -1, -.2], [1, .1, 0]] }),
   bata: item(bata, { how: 'sit', at: [0, .47, .33], hands: [[-.435, .71, .33], [.44, .67, .32]], elbows: [[-1, .1, -.2], [1, -.2, -.3]] }),
   'ipu-heke': item(ipuHeke, { how: 'floor', at: [0, 0, .46], hands: [[-.17, .27, .37], [.11, .36, .43]] }),
   kundu: item(kundu, { how: 'stand', at: [.02, .84, .3], turn: [0, 0, -.12], hands: [[-.32, .99, .3], [.02, 1.03, .3]] }),
@@ -228,13 +228,13 @@ export default {
   'calabash-water-drum': item(calabash, { how: 'sit', at: [0, 0, .54], hands: [[-.17, .82, .33], [.1, .722, .46]] }),
   atumpan: item(atumpan, { how: 'stand', at: [0, 0, .4], hands: [[-.28, 1.0, .22], [.27, .93, .22]] }),
   lokole: item(lokole, { how: 'stand', at: [0, 0, .42], hands: [[-.15, 1.06, .22], [.15, 1.06, .22]] }),
-  daf: item(daf, { how: 'stand', at: [.17, .98, .33], turn: [0, PI, 0], hands: [[-.09, 1.18, .39], [.23, 1.0, .35]] }),
-  darbuka: item(darbuka, { how: 'sit', at: [.28, .7, -.02], turn: [PI / 2, 0, .5], hands: [[.045, .68, .355], [.12, .85, .325]] }),
-  kotsuzumi: item(kotsuzumi, { how: 'floor', at: [-.235, .75, -.08], turn: [1.25, 0, 0], hands: [[-.24, .76, .24], [-.13, .76, .08]] }),
+  daf: item(daf, { how: 'stand', at: [.17, .98, .33], turn: [0, PI, 0], hands: [[-.09, 1.18, .39], [.21, .952, .325]], elbows: [[-.7, -1, -.2], [.4, -1.2, -.5]] }),
+  darbuka: item(darbuka, { how: 'sit', at: [.28, .7, -.02], turn: [PI / 2, 0, .5], hands: [[.045, .7, .345], [.12, .85, .325]], elbows: [[-.7, -1, -.2], [1, -.8, 0]] }),
+  kotsuzumi: item(kotsuzumi, { how: 'floor', at: [-.235, .75, -.08], turn: [1.25, 0, 0], hands: [[-.24, .76, .24], [-.13, .76, .08]], elbows: [[-.7, -1, -.2], [.4, -.4, 1]] }),
   'nagado-daiko': item(nagado, { how: 'stand', at: [0, 0, .56], hands: [[-.17, 1.08, .28], [.3, 1.68, .16]], elbows: [[-.7, -1, -.2], [1, .2, .1]] }),
   janggu: item(janggu, { how: 'floor', at: [0, 0, .44], hands: [[-.36, .47, .36], [.4, .47, .36]], elbows: [[-1, -.9, -.5], [1, -.9, -.5]] }),
-  kayamb: item(kayamb, { how: 'stand', at: [0, .93, .575], turn: [-1.22, 0, 0], hands: both(.262, 1.005, .385) }),
+  kayamb: item(kayamb, { how: 'stand', at: [0, .93, .575], turn: [-1.22, 0, 0], hands: both(.262, 1.005, .385), elbows: [[-1, -.5, -.4], [1, -.5, -.4]] }),
   ingoma: item(ingoma, { how: 'stand', at: [0, 0, .62], hands: [[-.15, 1.07, .32], [.3, 1.68, .16]], elbows: [[-.7, -1, -.2], [1, .2, .1]] }),
   'gong-ageng': item(gong, { how: 'floor', at: [-.78, 0, -.1], turn: [0, .5, 0], hands: [[-.52, .67, .24]] }),
-  kendang: item(kendang, { how: 'floor', at: [0, 0, .47], hands: [[-.4, .37, .42], [.4, .37, .42]] }),
+  kendang: item(kendang, { how: 'floor', at: [0, 0, .47], hands: [[-.4, .37, .42], [.4, .37, .42]], elbows: [[-1, -.8, -.4], [1, -.8, -.4]] }),
 };

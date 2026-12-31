@@ -7,8 +7,8 @@ const OTHER = { earlier: 'later', later: 'earlier', relatives: 'relatives' };
 const same = (a, b) => a?.toLowerCase() === b.toLowerCase(), own = x => (x.own || []).map(o => (same(o.say, o.text) ? { ...o, say: null } : o)).filter(o => o.say || !same(o.text, x.name));
 /** "about 1530 to now" or "1817 to about 1900, again since 1965". */
 export const span = x => `${x.about ? 'about ' : ''}${yearText(x.from)} to ${x.to ? yearText(x.to) : 'now'}${x.back ? `, again since ${x.back}` : ''}`;
-/** The name of its period, or nothing: the first three are times of the music of Europe, and a gong of Java was never Baroque. */
-export const period = x => (x.era > 3 || /europe|north-america/.test(x.home?.region) ? `${AGES[x.era - 1].name}. ` : '');
+/** The name of its period, or nothing: the first three are times of the music of Europe, and neither a gong of Java nor a water drum of the Haudenosaunee was ever Baroque. */
+export const period = x => (x.era > 3 || /europe/.test(x.home?.region) ? `${AGES[x.era - 1].name}. ` : '');
 /** The instruments that have no sound, as a Set. sound: the player. */
 export const mutes = async (all, sound) => new Set((await Promise.all(all.map(async x => !await sound.about(x.id) && x))).filter(Boolean));
 /** What a page says about an instrument that has no sound. */

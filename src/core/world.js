@@ -14,7 +14,7 @@ export const REGIONS = [
   { id: 'east-asia', name: 'East Asia', heart: [13.7, -6.9], stand: [16.7, -8], tell: ['koto', 'pipa', 'erhu', 'guqin', 'sheng', 'shamisen'] },
   { id: 'oceania', name: 'Oceania', heart: [20.1, 2.4], stand: [23.6, 2.4], tell: ['didgeridoo', 'kundu', 'ukulele', 'putorino'] },
   { id: 'north-america', name: 'North America', heart: [-14.7, -7.7], stand: [-14.6, -8.3], tell: ['electric-guitar', 'drum-kit', 'native-american-flute', 'appalachian-dulcimer'] },
-  { id: 'central-america-and-caribbean', name: 'Central America and the Caribbean', short: 'Caribbean, Central America', wide: 6.3 /* a long name */, heart: [-14, -3.4], stand: [-19.3, -2.4], tell: ['steelpan', 'congas', 'marimba', 'banjo'] },
+  { id: 'central-america-and-caribbean', name: 'Mexico, Central America and the Caribbean', short: 'Mexico, Caribbean, Central America', wide: 7 /* a long name */, heart: [-14, -3.4], stand: [-19.1, -2.4], tell: ['steelpan', 'congas', 'marimba', 'banjo'] },
   { id: 'south-america', name: 'South America', heart: [-11.4, 2.8], stand: [-11.2, 4], tell: ['charango', 'panpipes', 'cajon', 'berimbau'] },
   { id: 'western-europe', name: 'Western Europe', heart: [-1.9, -9.3], stand: [-4, -11], tell: ['alto-saxophone', 'grand-piano', 'recorder', 'sackbut'] },
   { id: 'central-europe', name: 'Central Europe', heart: [-.2, -9.4], stand: [1.3, -10], tell: ['clarinet', 'harp', 'natural-trumpet', 'gothic-harp'] },
@@ -22,6 +22,8 @@ export const REGIONS = [
   { id: 'eastern-europe', name: 'Eastern Europe', heart: [2.5, -10], stand: [7.2, -13.6], tell: ['balalaika', 'theremin', 'bandura'] },
   { id: 'northern-europe', name: 'Northern Europe', heart: [0, -11.1], stand: [.6, -15], tell: ['nyckelharpa', 'hardanger-fiddle', 'kantele', 'lur'] },
 ];
+/** A line for each page of the map, until it is no longer true. */
+export const UNREAD = 'No member of the communities behind these instruments has read our texts yet.';
 export const regionOf = id => REGIONS.find(r => r.id === id);
 /** So many pieces that stand for a region: first the ones that it names, then those with the most links to others. use(x): is it there in the chosen year? */
 export const telling = (r, list, n, use = () => true) => { const at = x => { const i = r.tell.indexOf(x.id); return i < 0 ? 99 : i; }, kin = x => Object.values(x.rel).reduce((s, l) => s + l.length, 0); return list.filter(use).sort((a, b) => at(a) - at(b) || kin(b) - kin(a) || a.from - b.from).slice(0, n); };

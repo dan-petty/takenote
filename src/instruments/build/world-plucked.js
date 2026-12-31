@@ -31,8 +31,8 @@ export function chest(k, s, front, back, wood, top, rim) {
   const line = outline(s.map(([w, y]) => [w, y])), z = typeof back === 'function' ? back : () => back;
   return k.group(skin([line.map(([x, y]) => [x, y, front]), line.map(([x, y]) => [x, y, z(y)])], wood, { around: true }), skin(s.map(([w, y]) => [[-w, y, z(y)], [w, y, z(y)]]), wood), face(s, front, rim || top), rim && face(s, front + .7, top, 4));
 }
-/** The figure eight of a guitar. square: 0 for sloping shoulders. */
-export const eight = (body, upper, waist, lower, n = 20) => side([[0, 0], [lower * .24, body * .013], [lower * .41, body * .075], [lower * .5, body * .23], [lower * .455, body * .39], [waist * .5, body * .58], [upper * .485, body * .74], [upper * .5, body * .85], [upper * .42, body * .945], [upper * .24, body * .99], [0, body]], n);
+/** The figure eight of a guitar, from its length and its three widths: round shoulders, a waist a little above the middle, and the widest place low. */
+export const eight = (body, upper, waist, lower, n = 20) => side([[0, 0], [lower * .2, body * .012], [lower * .36, body * .06], [lower * .465, body * .15], [lower * .5, body * .245], [lower * .46, body * .37], [waist * .5, body * .57], [upper * .475, body * .72], [upper * .5, body * .81], [upper * .455, body * .905], [upper * .32, body * .97], [upper * .16, body * .994], [0, body]], n);
 
 /** A neck with a flat face and a round back. rows: [y, width, depth, middle, front], front counts from z. */
 export const beam = (z, rows, hint, n = 6) => skin(rows.map(([y, w, d, x = 0, f = 0]) => range(n + 1, i => [x + Math.cos(i / n * PI) * w / 2, y, z + f - Math.sin(i / n * PI) * d])), hint, { around: true, ends: true, flip: true });

@@ -1,7 +1,7 @@
 // Small models of regional flutes, oboes, trumpets and horns of the world, see docs/MODELS.md. All measures here are millimeters, from the sources in data/instruments.
 // A pipe stands upright on y = 0 with the mouth end on top and its front, the side of the finger holes, to +z. The right side of the player is -x. Each function returns { make, hold }, so that the lips meet the same mouthpiece that is drawn.
 import { M, shade } from '../../core/materials.js';
-import { inHand } from '../build/player.js';
+import { inHand, person } from '../build/player.js';
 import { arc, pipe, skin, smooth } from '../build/shapes.js';
 import { NOSE, RAD, aim, band, down, held, holes, knots, lathe, mm, mouth, moved, oval, reed, rim, rings, rods, squared, studs, table } from '../build/world-winds.js';
 
@@ -95,7 +95,7 @@ function fujara() {
   return {
     make: k => k.group(lathe(k, body, wood, { deep: 40, wall: 7 }), mouth(k, 38, 28), k.at(lathe(k, [[low, 20], [low + 4, 25], [1790, 26], [1800, 22]], wood, { sides: 10 }), mm(x), 0, mm(z)), k.weld(k.group([1150, 1430, 1710].map(belt)), M.leather), k.bar([mm(x), mm(low + 35), mm(z - 9)], [mm(x), mm(low + 35), mm(z - 36)], .0052, M.bone, 8), k.at(k.box(.018, .017, .005, M.hollow), 0, mm(1738), mm(21.4)), k.at(k.turn(k.box(.017, .02, .005, shade(wood, -.18)), .2, 0, 0), 0, mm(1716), mm(20.8)), holes(k, wide, [610, 480, 350].map(y => [y, 11])),
       rings(k, [[40, 46, 5], [52, 46, 3], [250, 46, 3], [258, 46, 5], [700, 46.4, 5], [712, 46.4, 3], [1680, 48, 3], [1770, 48, 5]], dark), k.tube(stem.map(p => p.map(mm)), .0011, dark, 60, 3), studs(k, wide, stem.slice(2, -2).filter((_, i) => i % 2 === 0).map(([x, y, q], i) => [y + (i % 2 ? 9 : -9), 7, Math.atan2(x, q) / RAD * .55, 15]), dark, .3, 2, 6)),
-    hold: held('stand', { tip: [x, low + 35, z - 36], up: [.05, 1, .02], front: [0, 0, 1], right: [-16, 402, -50], left: [16, 610, -50], elbows: [[-1, -.3, -.4], [1, -.3, -.4]] }),
+    hold: held('stand', { tip: [x, low + 35, z - 36], up: [.05, 1, -.1], front: [0, .1, 1], right: [-22, 402, -44], left: [22, 610, -44], elbows: [[-1, -.3, 0], [1, -.3, 0]] }),
   };
 }
 
@@ -233,7 +233,7 @@ function kakaki() {
   const long = 2464, low = [[0, 100], [3, 102], [8, 99], [40, 82], [90, 73], [160, 69], [700, 49], [1232, 33]], tin = M.nickel;
   return {
     make: k => k.group(lathe(k, low, tin, { deep: 150, wall: 1.5, sides: 18 }), mouth(k, 148, 62), lathe(k, [[1190, 27], [2450, 27]], shade(tin, -.05)), rings(k, [[1214, 37, 26]], M.brass), lathe(k, [[1178, 36], [1184, 40], [1192, 36]], shade(tin, -.12)), rings(k, [[1700, 29, 8], [2150, 29, 8], [150, 72, 6], [560, 56, 6]], shade(tin, -.14)), rods(k, [[[0, 92, -36.6], [0, 1180, -17.6]]], .8, shade(tin, -.3)), plate(k, long, 46, 27, M.brass, 26), mouth(k, long - 1, 24)),
-    hold: held('stand', { tip: [0, long - 1, 0], ...down(1.1), right: [-6, 2380, -46], left: [6, 2080, -48], elbows: [[-1, -.5, 0], [.5, -1, 0]] }),
+    hold: held('stand', { tip: [0, long - 1, 0], off: [0, 0, 5], ...down(1.1), right: [-6, 2380, -44], left: [6, 2095, -48], elbows: [[-1, -.5, 0], [.5, -1, 0]] }),
   };
 }
 /** The trumpet of weddings: three pieces of brass that plug together with a ball at each joint. It stands on its bell, because its mouthpiece must not lie on the ground. */
@@ -241,7 +241,7 @@ function karnay() {
   const long = 1900, bell = [[0, 226], [4, 234], [10, 230], [40, 176], [90, 128], [170, 90], [280, 62], [420, 43], [500, 36]], ball = (k, y) => lathe(k, [[y - 26, 33], [y - 14, 50], [y, 56], [y + 14, 50], [y + 26, 33]], M.gold, { sides: 14, crease: .4 });
   return {
     make: k => k.group(lathe(k, bell, M.brass, { deep: 270, wall: 1.5, sides: 24 }), mouth(k, 268, 58), lathe(k, [[498, 33], [1868, 33]], M.brass), ...[526, 1090, 1650].map(y => ball(k, y)), rings(k, [[568, 36, 5], [580, 36, 3], [1050, 36, 5], [1130, 36, 5], [1610, 36, 5], [1690, 36, 5], [420, 46, 6], [280, 65, 4]], shade(M.brass, -.18)), rings(k, [[1200, 38, 42]], RED), rings(k, [[1194, 40, 6], [1242, 40, 6]], M.gold), plate(k, long, 58, 30, M.gold, 34), mouth(k, long - 2, 30)),
-    hold: held('stand', { tip: [0, long - 1, 0], ...down(1.4), right: [-6, 1812, -48], left: [6, 1565, -50], elbows: [[-1, -.6, .1], [.6, -1, 0]] }),
+    hold: held('stand', { tip: [0, long - 1, 0], off: [0, -5, 15], ...down(1.4), right: [-6, 1812, -48], left: [6, 1585, -48], elbows: [[-1, -.6, .1], [.6, -1, 0]] }),
   };
 }
 /** One bright piece of plastic. One arm is enough, so the other one is in the air. */
@@ -249,7 +249,7 @@ function vuvuzela() {
   const long = 650, red = { ...M.felt, tone: .62 }, bell = [[0, 108], [5, 116], [14, 119], [24, 116], [55, 92], [90, 73], [165, 50], [305, 32]];
   return {
     make: k => k.group(lathe(k, bell.concat([[430, 23], [433, 27], [437, 23.5], [460, 23.5], [464, 27], [467, 19], [612, 17], [615, 21], [620, 21], [623, 17], [632, 20], [644, 29], [648, 29], [650, 26]]), red, { deep: 170, wall: 2, sides: 22 }), mouth(k, 168, 40), mouth(k, long, 22), k.weld(k.group(...[-1, 1].map(s => k.tube([...bell.slice(4), [425, 23.5]].map(([y, d]) => [mm(s * d / 2), mm(y), 0]), .0012, red, 8, 4))), shade(red, -.2))),
-    hold: held('stand', { tip: [0, long - 2, 0], ...down(1.22), right: [-8, 560, -42], left: [0, 0, 0], free: [null, [430, 300, -10]], elbows: [[-1, -.8, 0], [1, .2, 0]] }),
+    hold: held('stand', { tip: [0, long - 2, 0], off: [0, 0, 5], ...down(1.22), right: [-8, 560, -42], left: [0, 0, 0], free: [null, [430, 300, -10]], elbows: [[-1, -.8, 0], [1, .2, 0]] }),
   };
 }
 
@@ -287,16 +287,17 @@ function uilleannPipes() {
   };
 }
 
-/** Two horns of the same size side by side, as monks play them. They are longer than a car, so they rest on a stand near the bell and on a second one near the lips. The player is at the first horn. */
+/** Two horns of the same size side by side, as monks play them. They are longer than a car, so they rest on a stand near the bell and on a second one near the lips. The player is at the first horn. A second one belongs to it like a stick to a drum, so nobody stands there when nobody plays. */
 function dungchen() {
-  const long = 4500, dip = .252, flat = Math.sqrt(1 - dip * dip), lips = [0, 1555, 127], next = 440, on = s => [lips[1] - dip * s, lips[2] + flat * s], up = [0, dip, -flat], red = { ...M.felt, tone: .5 };
+  const arms = { hands: [[-.004, 1.424, .47], [.006, 1.484, .234]], elbows: [[-.5, -1, 0], [.5, -1, 0]] };
+  const long = 4500, dip = .252, flat = Math.sqrt(1 - dip * dip), lips = [0, 1555, 127], next = 580, on = s => [lips[1] - dip * s, lips[2] + flat * s], up = [0, dip, -flat], red = { ...M.felt, tone: .5 };
   const rolled = (y, d, l) => [[y, d], [y + 9, d + 34], [y + 22, d + 34], [y + 34, d + 6], [y + l - 8, d + 3], [y + l, d - 4]];
   const horn = k => k.group(lathe(k, [[0, 292], [4, 302], [14, 298], [50, 246], [120, 196], [230, 160], [420, 138], [1430, 104]], M.copper, { deep: 235, wall: 2, sides: 12 }), mouth(k, 232, 150), lathe(k, [[1420, 88], [2930, 64]], M.copper, { sides: 10 }), lathe(k, [[2920, 52], [4478, 27]], M.copper, { sides: 8 }), ...[rolled(250, 164, 70), rolled(1390, 116, 110), rolled(2890, 76, 90)].map(p => lathe(k, p, M.brass, { sides: 8, crease: .5 })), lathe(k, [[4430, 32], [4487, 32], [4490, 76], [4500, 76]], M.brass, { sides: 10, crease: .4 }), mouth(k, 4500, 22));
   /** A stand under both horns at a distance from the lips: two posts with feet, a rail, and pegs that keep the horns apart. thick: the horn there. */
   const stand = (k, s, thick) => { const [y, z] = on(s), top = y - thick / 2 / flat - 3, ends = [-170, next + 170], box = (w, h, d, x, y0, hint) => k.at(k.box(mm(w), mm(h), mm(d), hint), mm(x), mm(y0), mm(z)); return [k.weld(k.group(box(next + 410, 46, 60, next / 2, top - 46), ...ends.flatMap(x => [box(52, top + 20, 52, x, 0), box(70, 44, 380, x, 0)]), box(next + 300, 36, 30, next / 2, top * .4)), red), k.weld(k.group(...ends.map(x => k.at(k.ball(.038, M.gold, 8), mm(x), mm(top + 42), mm(z))), ...[0, next].flatMap(x => [-1, 1].map(q => box(18, 74, 40, x + q * (thick / 2 + 14), top)))), M.gold)]; };
   return {
-    make: k => k.group(...[0, next].map(x => { const [y, z] = on(long); return aim(horn(k), [x, y, z], up); }), ...stand(k, 4180, 176), ...stand(k, 1130, 48)),
-    hold: { how: 'stand', turn: [0, 0, 0], at: [0, 0, 0], hands: [[-.004, 1.424, .47], [.006, 1.484, .234]], elbows: [[-1, -.7, 0], [1, -.7, 0]] },
+    make: k => k.group(...[0, next].map(x => { const [y, z] = on(long); return aim(horn(k), [x, y, z], up); }), ...stand(k, 4180, 176), ...stand(k, 1130, 48), inHand(k.at(person('stand', arms), mm(next), 0, 0))),
+    hold: { how: 'stand', turn: [0, 0, 0], at: [0, 0, 0], ...arms },
   };
 }
 /** Ten of the seventy meters of steps at the shore, cut open: a wide tube begins in the water, gets narrow below the stone and leads to a pipe of steel. Nobody plays it but the sea. All measures here are meters. */
@@ -317,6 +318,6 @@ const list = {
   quena: quena(), siku: siku(), tarka: tarka(), 'gaita-colombiana': gaita(), putorino: putorino(), 'ohe-hano-ihu': oheHanoIhu(), 'are-are-panpipes': areArePanpipes(), 'native-american-flute': nativeAmericanFlute(),
   'uilleann-pipes': moved([20, -489, -90], uilleannPipes()), fujara: fujara(), 'sea-organ': seaOrgan(),
   bansuri: bansuri(), nadaswaram: nadaswaram(), algaita: algaita(), tambin: tambin(), ney: ney(), duduk: duduk(), dizi: dizi(), suona: suona(), shakuhachi: shakuhachi(), hichiriki: hichiriki(), tongali: tongali(),
-  trutruka: trutruka(), vaksin: vaksin(), didgeridoo: yidaki(), dungchen: moved([-220, 0, -2300], dungchen()), kakaki: kakaki(), karnay: karnay(), vuvuzela: vuvuzela(),
+  trutruka: trutruka(), vaksin: vaksin(), didgeridoo: yidaki(), dungchen: moved([-290, 0, -2300], dungchen()), kakaki: kakaki(), karnay: karnay(), vuvuzela: vuvuzela(),
 };
 export default list;

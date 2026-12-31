@@ -135,9 +135,9 @@ function chonta(k, hands) {
 
 /** The bass box: a player sits on it and plucks the steel tongues at its front. It is a large one, as in Veracruz, with the lowest tongue in the middle. */
 function marimbula(k) {
-  const w = .9, h = .46, d = .3, f = d / 2, n = 11, y = .265, x = i => (i - 5) * .031, t = i => 1 - Math.abs(i - 5) / 5, tongue = k.box(1, 1, .0016).geometry;
+  const w = .9, h = .46, d = .3, f = d / 2, n = 11, y = .3, x = i => (i - 5) * .031, t = i => 1 - Math.abs(i - 5) / 5, tongue = k.box(1, 1, .0016).geometry;
   return k.group(k.at(k.box(w, h - .02, d, M.maple), 0, .02, 0), boxes(k, both(s => [[.06, .02, d - .03, s * .36, 0, 0]]), M.walnut), boxes(k, [[w + .008, .018, d + .008, 0, h - .018, 0], ...both(s => both(e => [[.022, h - .038, .022, s * (w / 2 - .008), .02, e * (f - .008)]]))], shade(M.maple, -.22)),
-    k.at(k.turn(k.cyl(.07, .07, .003, M.hollow, 20), PI / 2), 0, y + .095, f + .0005), k.at(k.mesh(new k.T.RingGeometry(.07, .079, 20), shade(M.maple, -.3)), 0, y + .095, f + .003),
+    k.at(k.turn(k.cyl(.07, .07, .003, M.hollow, 20), PI / 2), 0, y + .068, f + .0005), k.at(k.mesh(new k.T.RingGeometry(.07, .079, 20), shade(M.maple, -.3)), 0, y + .068, f + .003),
     set(k, tongue, row(n, i => [[x(i), y - .02, f + .02], [-.17, 0, 0], [mix(.017, .024, t(i)), mix(.085, .165, t(i)), 1]]).map(([p, r, q]) => [p, [.17, 0, 0], q]), shade(M.iron, .12)), set(k, tongue, row(n, i => { const l = mix(.03, .07, t(i)); return [[x(i), y - .02 - l, f + .02], [0, 0, 0], [mix(.017, .024, t(i)), l + .002, 1]]; }), shade(M.iron, .05)),
     beams(k, [-.03, .03].map(v => [[-.19, y + v - .01, f + .008], [.19, y + v - .01, f + .008], .008]), M.walnut, 6), k.at(k.box(.4, .026, .01, M.steel), 0, y - .023, f + .021), k.many(k.cyl(.006, .006, .012, {}, 6).geometry.rotateX(PI / 2), row(6, i => [-.1395 - .031 + i * .062 + .0155, y - .01, f + .03]), M.iron));
 }
@@ -345,24 +345,24 @@ function khaen(k) {
 export default {
   berimbau: { make: berimbau, hold: BERIMBAU },
   uhadi: { make: uhadi, hold: UHADI },
-  lesiba: { make: lesiba, hold: play('stand', [-PI / 2 + .06, 0, .3], [[0, 1.11, .0155], lips('stand', .022)], [[-.03, 1.115, .02], [.03, 1.05, -.012]], { elbows: [[-1, -.5, .1], [1, -.5, .1]] }) },
+  lesiba: { make: lesiba, hold: play('stand', [-PI / 2 + .06, 0, .3], [[0, 1.124, .0155], lips('stand', .036)], [[-.03, 1.115, .02], [.03, 1.05, -.012]], { elbows: [[-1, -.5, .1], [1, -.5, .1]] }) },
   launeddas: { make: launeddas, hold: play('stand', [-.87, 0, 0], [[0, .765, 0], lips('stand')], [[-.085, .57, .025], [.025, .545, .028]], { elbows: [[-1, -.6, 0], [1, -.6, 0]] }) },
   pungi: { make: pungi, hold: play('floor', [-.7, 0, 0], [[.012, .44, 0], lips('floor')], [[-.034, .13, .012], [.034, .09, .012]], { elbows: [[-1, -.6, 0], [1, -.6, 0]] }) },
   hulusi: { make: hulusi, hold: play('stand', [-.3, 0, 0], [[0, .655, 0], lips('stand')], [[-.038, .16, .012], [.04, .31, .012]]) },
   sho: { make: sho, hold: play('floor', [.04, 0, 0], [[0, .027, -.057], lips('floor')], [[-.052, .035, .012], [.052, .035, .012]], { elbows: [[-1, -.35, .1], [1, -.35, .1]] }) },
   arghul: { make: arghul, hold: play('stand', [-.5, 0, 0], [[0, .965, 0], lips('stand')], [[-.03, .765, .012], [.036, .66, .012]], { elbows: [[-1, -.6, 0], [1, -.6, 0]] }) },
-  khaen: { make: khaen, hold: play('stand', [.17, -PI / 2, 0], [[-.0945, .335, 0], lips('stand', .002)], [[.01, .335, -.052], [.01, .335, .052]], { elbows: [[-1, -.6, .1], [1, -.6, .1]] }) },
+  khaen: { make: khaen, hold: play('stand', [.05, -PI / 2, 0], [[-.0945, .335, 0], lips('stand', .002)], [[.01, .335, -.058], [.01, .335, .058]], { elbows: [[-1, -.3, -.1], [1, -.3, -.1]] }) },
   bianzhong: on('stand', 2.1, [[-.75, 1.5, -1.88], [-.31, 1.5, -1.88]], bianzhong, { x: .53 }),
   pyeongyeong: on('sit', .46, [[-.13, .72, -.3], [.24, .62, -.36]], pyeongyeong),
   mbira: { make: mbira, hold: { how: 'sit', turn: [1.2, PI, 0], at: [0, .7, .2], hands: [[-.092, .735, .285], [.092, .735, .285]], elbows: [[-1, -.8, -.2], [1, -.8, -.2]] } },
   'dan-da': on('stand', .62, [[-.2, 1.05, -.28], [.2, 1.05, -.3]], danDa),
   'k-long-put': { make: klongPut, hold: { how: 'stand', at: [0, 0, .86], hands: [[-.045, .87, .25], [.045, .87, .25]], elbows: [[-1, -.2, -.3], [1, -.2, -.3]] } },
-  'pat-waing': { make: patWaing, hold: { how: 'floor', hands: [[-.27, .6, .4], [.31, .6, .38]] } },
+  'pat-waing': { make: patWaing, hold: { how: 'floor', hands: [[-.27, .597, .4], [.31, .597, .38]], elbows: [[-1, -.3, -.2], [1, 0, -.8]] } },
   angklung: { make: angklung, hold: { how: 'stand', at: [-.02, .93, .3], hands: [[-.165, .952, .3], [.03, 1.23, .285]] } },
   'marimba-de-chonta': on('stand', .46, [[-.2, 1.11, -.2], [.2, 1.11, -.22]], chonta),
-  marimbula: { make: marimbula, hold: { how: 'sit', bench: true, hands: [[-.075, .47, .235], [.075, .47, .235]], elbows: [[-1, -.2, .1], [1, -.2, .1]] } },
-  handpan: { make: handpan, hold: { how: 'floor', at: [0, .075, .41], hands: [[-.15, .297, .36], [.13, .31, .44]] } },
-  'cristal-baschet': { make: cristal, hold: { how: 'sit', at: [0, 0, .74], hands: [[-.2, .84, .36], [.17, .84, .34]] } },
+  marimbula: { make: marimbula, hold: { how: 'sit', bench: true, hands: [[-.062, .476, .2], [.062, .476, .2]], elbows: [[-1, -.2, .1], [1, -.2, .1]] } },
+  handpan: { make: handpan, hold: { how: 'floor', at: [0, .075, .42], hands: [[-.15, .297, .37], [.13, .31, .45]] } },
+  'cristal-baschet': { make: cristal, hold: { how: 'sit', at: [0, 0, .74], hands: [[-.2, .836, .36], [.17, .836, .34]], elbows: [[-1, -.4, 0], [1, -.4, 0]] } },
   'jal-tarang': on('floor', .3, [[-.23, .27, -.02], [.24, .29, -.02]], jalTarang),
   santur: on('sit', .37, [[-.17, .8, -.16], [.14, .8, -.18]], santur),
   balafon: on('floor', .52, [[-.17, .33, -.24], [.17, .33, -.24]], balafon),

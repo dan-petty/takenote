@@ -39,12 +39,12 @@
       "id": "east-africa",
       "story": [
         {
-          "text": "In Burundi the great drums are sacred, and they stood for the king.",
+          "text": "In Burundi the great drums are sacred, and they stood for the king. Fathers teach their sons to play them.",
           "ref": 2
         },
         {
-          "text": "Fathers teach their sons to play them, and they sound at births, at funerals and when a king is crowned.",
-          "ref": 2
+          "text": "The kings are gone, but the drums still sound at national and local feasts and for important guests.",
+          "ref": 48
         },
         {
           "text": "In Kenya, the electric guitars of a benga band play in the manner of the nyatiti, the lyre of the Luo.",
@@ -73,7 +73,7 @@
       "id": "north-africa",
       "story": [
         {
-          "text": "The Gnawa music of Morocco comes from West Africans who were brought there as slaves.",
+          "text": "The Gnawa music of Morocco comes from West Africans who were brought there into slavery.",
           "ref": 5
         },
         {
@@ -192,7 +192,7 @@
       "id": "north-america",
       "story": [
         {
-          "text": "The banjo comes from instruments that enslaved people from West and Central Africa made here, of split gourds with skins.",
+          "text": "The banjo comes from instruments that enslaved people from West and Central Africa made here and in the Caribbean, of split gourds with skins.",
           "ref": 17
         },
         {
@@ -209,12 +209,16 @@
       "id": "central-america-and-caribbean",
       "story": [
         {
-          "text": "Steelpans were born in Trinidad in the 1930s and 1940s, and they are played at Carnival.",
+          "text": "Steelpans were born in Trinidad in the 1930s and 1940s, after bands that beat sticks of bamboo on the ground, and they are played at Carnival.",
           "ref": 19
         },
         {
-          "text": "Before them came the tamboo bamboo bands, who beat sticks of bamboo on the ground.",
-          "ref": 19
+          "text": "The marimba has its roots in Africa, and in 1978 Guatemala made it its national instrument.",
+          "ref": 49
+        },
+        {
+          "text": "On the Plaza Garibaldi in Mexico City, mariachi bands play by day and by night.",
+          "ref": 50
         }
       ]
     },
@@ -608,6 +612,24 @@
       "title": "Nyckelharpa",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Nyckelharpa",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Ritual dance of the royal drum",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/ritual-dance-of-the-royal-drum-00989",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Marimba",
+      "publisher": "Musical Instruments Museum, Brussels",
+      "url": "https://www.mim.be/en/collection-piece/marimba",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Plaza Garibaldi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Plaza_Garibaldi",
       "read": "2026-12-31"
     }
   ]

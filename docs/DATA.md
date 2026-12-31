@@ -66,7 +66,7 @@ Each file in `data/instruments/` holds one group of instruments. `node tools/che
 
 ## Regions of the world
 
-`data/regions.json` has a story of two or three sentences for each region of the page World, each with its source. One of them is about music of today. The names and the places of the signs are in `src/core/world.js`.
+`data/regions.json` has a story of two or three sentences for each region of the page World, each with its source. One of them is about music of today. The names and the places of the signs are in `src/core/world.js`. `UNREAD` there is the line which says that no member of the communities has read the texts yet. Take it away when it is no longer true.
 
 `data/land.json` has the shapes of the land in the Equal Earth projection. `tools/land.mjs` makes it from two files of Natural Earth, and its first lines say which.
 

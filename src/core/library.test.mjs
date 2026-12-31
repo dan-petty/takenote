@@ -20,5 +20,5 @@ test('a page knows who has no sound, and says the reason where there is one', as
 });
 
 test('a period of the music of Europe names nothing from elsewhere', () => {
-  const x = (era, region) => ({ era, home: { region } }); assert.equal(period(x(3, 'southeast-asia')), ''); assert.equal(period(x(3, 'western-europe')), 'Romantic. '); assert.equal(period(x(5, 'west-africa')), 'Record age. ');
+  const x = (era, region) => ({ era, home: { region } }); for (const r of ['southeast-asia', 'north-america']) assert.equal(period(x(3, r)), ''); assert.equal(period(x(3, 'western-europe')), 'Romantic. '); assert.equal(period(x(5, 'west-africa')), 'Record age. ');
 });

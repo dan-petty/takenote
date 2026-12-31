@@ -13,7 +13,7 @@ const BUTTON = [16, 11, 13, 7], onLap = [[-.4, 0, 1], [.6, -1, .1]], high = [[-1
 
 /** A body like a round-backed guitar for a child, five pairs with wide gaps, and a long head with ten pegs. After a charango of today, 66 cm long. */
 function charango(k) {
-  const z = 42, foot = 66, S = 370, nut = foot + S, lean = .16, s = side([[0, 0], [30, 3], [58, 15], [79, 42], [86, 78], [74, 122], [57, 158], [58, 188], [63, 212], [52, 240], [24, 254]], 26), y = fretsAt(foot, S, range(16, i => i + 1));
+  const z = 42, foot = 66, S = 370, nut = foot + S, lean = .16, s = side([[0, 0], [30, 3], [58, 15], [79, 42], [86, 74], [76, 114], [56, 144], [50, 162], [56, 182], [66, 206], [62, 230], [44, 248], [24, 254]], 26), y = fretsAt(foot, S, range(16, i => i + 1));
   return all(k, hull(k, s, z, [[0, 0], [46, 4], [78, 32], [86, 80], [70, 140], [46, 200], [30, 240], [26, 256]], M.darkVarnish), face(s, z, M.ivory), face(s, z + .8, DARK, 3), face(s, z + 1.6, M.spruce, 6), beam(z, [[250, 52, 30], [nut, 46, 20]], M.varnish), strip(k, 190, 56, nut, 46, z + 1, 4, DARK), k.at(k.box(46, 4, 7, M.bone), 0, nut, z + 2),
     ridges(k, y.map(v => [v, 46 + 10 * (nut - v) / 246]), z + 5), hole(k, 0, 168, z + 2.4, [[37, M.ivory], [33, DARK], [29, M.pearl], [25, HOLE]]), k.at(k.box(94, 7, 5, DARK), 0, foot - 4, z + 4), dots(k, 5, both(d => [[d * 48, foot]]), z + 7, DARK, 8),
     head(k, nut + 3, z + 4, lean, board(k, [[0, 0], [23, 0], [31, 22], [33, 190], [24, 218], [0, 226]], 15, M.varnish), grips(k, BUTTON, both(d => range(5, i => [d * 32, 42 + 33 * i, -7, d < 0 ? LEFT : 0])), M.nickel), dots(k, 4, both(d => range(5, i => [d * 19, 42 + 33 * i])), 1.2, M.nickel, 6)),
@@ -21,7 +21,7 @@ function charango(k) {
 }
 /** A small deep guitar with a neck as broad as a hand: 21 strings in five bundles, 21 pegs on a long head, and four short strings that end at the ears on its shoulders. After the measures of an instrument of 45 cm body length. */
 function guitarronChileno(k) {
-  const z = 57, foot = 108, nut = 825, S = nut - foot, lean = .13, s = eight(450, 235, 222, 293, 26), y = fretsAt(foot, S, range(8, i => i + 1)), count = [6, 5, 4, 3, 3], place = w => count.flatMap((n, q) => range(n, i => (q - 2) * w / 4.6 + (i - (n - 1) / 2) * w / 46)), xs = place(82), xn = place(58);
+  const z = 57, foot = 108, nut = 825, S = nut - foot, lean = .13, s = eight(450, 235, 196, 293, 28), y = fretsAt(foot, S, range(8, i => i + 1)), count = [6, 5, 4, 3, 3], place = w => count.flatMap((n, q) => range(n, i => (q - 2) * w / 4.6 + (i - (n - 1) / 2) * w / 46)), xs = place(82), xn = place(58);
   const columns = range(21, i => [[-1, 0, 1][i % 3], 46 + 34 * Math.floor(i / 3)]), dagger = [[-7, 0], [7, 0], [11, 30], [5, 52], [0, 96], [-5, 52], [-11, 30]];
   return all(k, chest(k, s, z, -z, M.walnut, M.spruce, DARK), beam(z, [[438, 78, 46], [470, 76, 26], [nut, 65, 24]], M.walnut), strip(k, 360, 80, nut, 65, z + 1, 5, DARK), k.at(k.box(65, 5, 9, M.bone), 0, nut, z + 2), ridges(k, y.map(v => [v, 65 + 14 * (nut - v) / 400]), z + 6, M.bronze, 1.8, 3.4), dots(k, 5, y.slice(2, 7).map(v => [0, v + 24]), z + 6.8, M.pearl, 8),
     hole(k, 0, 300, z + 1.4, [[60, DARK], [56, M.varnish], [44, DARK], [40, HOLE]]), k.at(k.box(150, 15, 7, DARK), 0, foot - 12, z + 4), flats(k, dagger, [[-60, foot + 2, 1], [60, foot + 2, 1]], z + 1.4, DARK), dots(k, 4, both(d => [[d * 60, foot + 42], [d * 96, 330], [d * 104, 150]]), z + 2, M.pearl, 8),
@@ -29,9 +29,9 @@ function guitarronChileno(k) {
     head(k, nut + 5, z + 4, lean, board(k, [[0, 0], [34, 0], [46, 24], [50, 268], [36, 290], [0, 296]], 18, M.walnut), dots(k, 4, columns.map(([c, h]) => [c * 28, h]), 1.2, M.nickel, 6), grips(k, BUTTON, columns.map(([c, h]) => (c ? [c * 48, h, -9, c < 0 ? LEFT : 0] : [0, h, -18, BACK])), M.nickel)),
     strings(k, course({ xs, xn, foot: [foot, z + 12], nut: [nut + 2, z + 11], on: (i, x) => [x * .9, nut + 60 + 11 * i, z + 7 - (60 + 11 * i) * lean] }), .6, M.steel), strings(k, both(d => [0, 9].map(o => [[d * (55 + o), foot, z + 12], [d * (60 + o * 1.4), 452, z + 6]])), .5, M.steel));
 }
-/** The swollen one: a wide front without much waist, and a back that rises to a ridge like the keel of a boat. No frets, six strings like cords. After an instrument of 110.5 cm. */
+/** The swollen one: a wide front with a waist, and a back that rises to a ridge like the keel of a boat. No frets, six strings like cords. After an instrument of 110.5 cm. */
 function guitarronMexicano(k) {
-  const z = 150, foot = 208, nut = 883, s = eight(622, 352, 340, 476, 28), wall = y => z - 118 + y * .03, L = 200, lean = .2, xs = spread(6, 88), xn = spread(6, 44);
+  const z = 150, foot = 208, nut = 883, s = eight(622, 358, 308, 476, 28), wall = y => z - 118 + y * .03, L = 200, lean = .2, xs = spread(6, 88), xn = spread(6, 44);
   const ridge = y => z - 236 - 69 * Math.sin(PI * Math.min(1, y / 420) ** .8 / 2) + 108 * Math.max(0, (y - 300) / 322) ** 1.4, keel = d => skin(s.map(([w, y]) => [[d * w, y, wall(y)], [d * w * .5, y, (wall(y) + ridge(y)) / 2 - 8], [0, y, ridge(y)]]), CEDAR, { flip: d > 0 }), line = s.flatMap(([w, y]) => [[w, y]]);
   const edge = [...line, ...line.slice(1, -1).reverse().map(([x, y]) => [-x, y])];
   return all(k, skin([edge.map(([x, y]) => [x, y, z]), edge.map(([x, y]) => [x, y, wall(y)])], CEDAR, { around: true }), keel(1), keel(-1), face(s, z, M.ivory), face(s, z + .8, DARK, 5), face(s, z + 1.6, PALE, 9),
@@ -42,7 +42,7 @@ function guitarronMexicano(k) {
 }
 /** A guitar a little too small, with three pairs far from each other. After a factory model with strings of 58.4 cm. */
 function tres(k) {
-  const z = 46, foot = 142, S = 584, nut = foot + S, joint = foot + S * 2 ** (-14 / 12), lean = .2, s = eight(joint, 246, 232, 322, 26), y = fretsAt(foot, S, range(20, i => i + 1));
+  const z = 46, foot = 142, S = 584, nut = foot + S, joint = foot + S * 2 ** (-14 / 12), lean = .2, s = eight(joint, 240, 220, 322, 26), y = fretsAt(foot, S, range(20, i => i + 1));
   return all(k, chest(k, s, z, -z, M.varnish, PALE, DARK), beam(z, [[joint - 8, 54, 60], [joint + 34, 52, 22], [nut, 43, 20]], M.varnish), strip(k, y.at(-1) - 6, 57, nut, 43, z + 1.5, 5, BLACK), ridges(k, y.map(v => [v, 43 + 13 * (nut - v) / (nut - y.at(-1))]), z + 6.5), k.at(k.box(43, 5, 9, M.bone), 0, nut, z + 2), dots(k, 3.4, [5, 7, 10, 12].map(n => [0, foot + S * 2 ** ((.5 - n) / 12)]), z + 7.4, M.pearl, 6),
     hole(k, 0, 272, z + 1.4, [[56, DARK], [53, M.varnish], [47, M.ivory], [43, HOLE]]), k.at(k.box(172, 26, 8, DARK), 0, foot - 20, z + 5), k.at(k.box(78, 3, 5, M.bone), 0, foot - 1, z + 10), dots(k, 3.4, spread(3, 58, 8).map(x => [x, foot - 13]), z + 9.8, M.ivory, 6),
     head(k, nut + 5, z + 4, lean, board(k, [[0, 0], [22, 0], [35, 24], [37, 156], [24, 176], [10, 168], [0, 178]], 15, M.varnish), grips(k, BUTTON, both(d => range(3, i => [d * 36, 44 + 44 * i, -7, d < 0 ? LEFT : 0])), M.nickel), dots(k, 4, both(d => range(3, i => [d * 22, 44 + 44 * i])), 1.2, M.nickel, 6)),
@@ -258,7 +258,7 @@ function tonkori(k) {
 const made = f => k => toMeters(f(k));
 export default {
   charango: { make: made(charango), hold: held('stand', neckUp(16), [0, 150, -40], [-.05, 1.15, .135], [4, 205, 78], [26, 395, 25], { elbows: high }) },
-  'guitarron-chileno': { make: made(guitarronChileno), hold: held('sit', neckUp(30), [118, 262, -57], [-.12, .6, .14], [0, 250, 88], [42, 770, 40], { elbows: onLap }) },
+  'guitarron-chileno': { make: made(guitarronChileno), hold: held('sit', neckUp(30), [98, 262, -57], [-.12, .6, .14], [0, 250, 88], [42, 770, 40], { elbows: onLap }) },
   'guitarron-mexicano': { make: made(guitarronMexicano), hold: held('stand', neckUp(28, -.42), [0, 300, -150], [-.05, .98, .14], [-30, 290, 185], [40, 790, 130], { elbows: [[-.6, .8, 1], [1, -1, .1]] }) },
   tres: { make: made(tres), hold: held('stand', neckUp(20), [0, 250, -46], [-.06, 1.13, .14], [0, 215, 80], [34, 640, 30], { elbows: [[-1, .6, .4], [1, -1, .1]] }) },
   ukeke: { make: made(ukeke), hold: held('sit', neckUp(4, 0), [0, 12, 5], [0, 1.215, .128], [30, 122, 34], [-4, 290, -30], { elbows: [[-1, .2, .2], [1, -1, .2]] }) },

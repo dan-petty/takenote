@@ -5835,7 +5835,6 @@
         }
       ],
       "tones": null,
-      "respect_proposal": "Let visitors play thump and slap freely, use new rhythms, and do not set them to a chant for a god or a chief.",
       "refs": [
         259,
         260,
@@ -5959,7 +5958,6 @@
         }
       ],
       "tones": null,
-      "respect_proposal": "Use the drum of the public dance, make a plain pattern instead of a copied ancestor face, and tell the story of the bird with the name of the Bosavi people.",
       "refs": [
         263,
         264,
@@ -6086,7 +6084,6 @@
         }
       ],
       "tones": null,
-      "respect_proposal": "Show the dance drums of Manus, which people bring on stage themselves, and do not use a real death signal or a real personal call.",
       "refs": [
         269,
         270,
@@ -6212,7 +6209,6 @@
         }
       ],
       "tones": null,
-      "respect_proposal": "Show only the social drum and the horn rattle, use a new simple beat, and link to the page of the Onondaga Nation.",
       "refs": [
         279,
         280,
@@ -6311,7 +6307,6 @@
         }
       ],
       "tones": null,
-      "respect_proposal": "Keep it next to the water drum, because the two belong together, and use a new beat.",
       "refs": [
         281,
         282,
@@ -6432,7 +6427,6 @@
         }
       ],
       "tones": null,
-      "respect_proposal": "Show it without a sound of our own, because no measured pitch and no free recording was found, link to the page of UNESCO, and say that the tradition is alive.",
       "refs": [
         286,
         287,
@@ -6948,9 +6942,9 @@
           "say": "mridanga"
         },
         {
-          "text": "मृदंगं",
+          "text": "मृदङ्गः",
           "lang": "sa",
-          "say": "mridangam"
+          "say": "mridangah"
         }
       ],
       "tones": null,
@@ -7388,7 +7382,7 @@
       ],
       "quirks": [
         {
-          "text": "A drummer can greet you by name on the street. In the 1950s one drummed at a visitor: White man, did you wake well? People who like their praise give the drummer a tip.",
+          "text": "A drummer can greet you by name on the street. People who like their praise give the drummer a tip.",
           "ref": 337
         },
         {
