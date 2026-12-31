@@ -2,10 +2,11 @@
 // A drum is built upright around y. lying() puts it on its side, with its top at the right hand of the player.
 import { T, at, ball, bar, box, cyl, extrude, group, mesh, revolve, turn } from '../../core/kit.js';
 import { M, shade } from '../../core/materials.js';
-import { PI, V, around, band, blocks, disc, face, held, hoop, item, lacing, lathe, line, log, lying, one, open, polar, rod, sling, stick, tacks } from '../build/world-drums.js';
+import { PI, V, around, band, blocks, disc, face, hoop, item, lacing, lathe, line, log, lying, one, open, polar, rod, sling, stick, tacks } from '../build/world-drums.js';
+import { inHand } from '../build/player.js';
 import { arc, pipe, skin, smooth, spot, widthOf } from '../build/shapes.js';
 
-const LACE = shade(M.gut, -.12), ROPE = shade(M.gut, .06), CLAY = M.varnish, GOURD = { ...M.boxwood, tone: .58 }, HIDE = shade(M.skin, -.1), TAN = shade(M.gut, -.12), DARKWOOD = shade(M.walnut, -.1), ORANGE = { ...M.varnish, tone: 1 }, LIZARD = { ...M.skin, tone: .42 };
+const LACE = shade(M.gut, -.12), ROPE = shade(M.gut, .06), CLAY = M.varnish, GOURD = { ...M.boxwood, tone: .58 }, HIDE = shade(M.skin, -.1), TAN = shade(M.gut, -.12), ORANGE = { ...M.varnish, tone: 1 }, LIZARD = { ...M.skin, tone: .42 };
 
 /* Drums with a slit, and planks. No skin: the wood itself sounds. */
 
@@ -62,7 +63,7 @@ function calabash(R) {
 function waterDrum(R) {
   const h = .105, r = .08, wave = i => Math.sin(i * 1.7) * .5 + Math.sin(i * .9 + 1) * .5, n = 40, edge = Array.from({ length: n }, (_, i) => i / n * 2 * PI); return group(lathe([[.066, 0], [.07, .004], [r, h - .004], [r, h]], { ...M.varnish, tone: .55 }, 26), at(disc(r + .001, TAN, 26), 0, h + .001, 0),
     skin([[r + .001, h + .001, 0], [r + .013, h - .02, 0], [r + .006, h - .038, .006], [r + .012, h - .058, .011]].map(([q, y, k]) => [...edge, 0].map((a, i) => polar(q + k * .55 * wave(i % n), a, y + k * wave(i % n + 2)))), shade(TAN, -.1)), hoop(r + .0085, .0075, h - .006, M.felt, { seg: 28, sides: 6, bumps: 1 }),
-    held(line([[R[0] - .012, R[1] + .012, R[2] - .03], R, [R[0] * .25 + .01, h + .032, R[2] * .25 - .01], [.012, h + .021, 0], [.016, h + .008, .005]], .0055, M.maple, 7)));
+    inHand(line([[R[0] - .012, R[1] + .012, R[2] - .03], R, [R[0] * .25 + .01, h + .032, R[2] * .25 - .01], [.012, h + .021, 0], [.016, h + .008, .005]], .0055, M.maple, 7)));
 }
 /** A piece of cow horn between two lids. The handle goes through both, and a pin locks it. */
 const hornRattle = () => { const y = .135, wood = M.boxwood; return group(lathe([[.014, 0], [.0165, .012], [.013, .026], [.0095, .036], [.0105, y], [.0105, .24], [.007, .2535]], wood, 12), lathe([[.033, y], [.0318, y + .02], [.0285, y + .06], [.0275, y + .095]], { ...M.bone, tone: .72 }, 20), skin([0, 1].map(t => Array.from({ length: 21 }, (_, i) => { const a = i / 20 * 2 * PI, v = t * (.03 + .013 * Math.sin(3 * a) + .012 * Math.sin(2 * a + 1) + .006 * Math.sin(7 * a)); return polar(.0334 - .06 * v, a, y + v); })), { ...M.bone, tone: .12 }, { flip: true }), one(M.pear, at(cyl(.0345, .034, .004, M.pear, 20), 0, y - .002, 0), at(cyl(.0286, .0282, .004, M.pear, 20), 0, y + .093, 0)), bar([-.016, .2445, 0], [.016, .2445, 0], .0022, M.pear, 5), line(smooth([[0, .01, .013], [.018, -.0, .02], [.03, .014, .024], [.018, .024, .02], [0, .018, .015]], 12), .0018, M.leather, 4)); };
@@ -78,7 +79,7 @@ function kundu() {
 function qilaat(R, L, own) {
   const y = .4, m = M.pear, n = 40, wall = (k, z) => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * 2 * PI; return [Math.sin(a) * (.262 + .014 * Math.cos(a) - k), y - Math.cos(a) * (.285 - k), z]; }), ring = (a, b) => skin([a, b], m, { flip: true }), s = own([-.09, .965, .365]), tip = own([.18, 1.072, .325]);
   return group(one(m, ring(wall(.009, -.015), wall(0, -.015)), ring(wall(0, -.015), wall(0, -.003)), ring(wall(0, .004), wall(0, .015)), ring(wall(0, .015), wall(.009, .015)), ring(wall(.009, .015), wall(.009, -.015))), skin([wall(.0005, -.003), wall(.0005, .004)], M.leather, { flip: true }), line(wall(-.0005, 0), .0022, M.gut, 4, false), skin([wall(.002, .0155), Array.from({ length: n + 1 }, () => [0, y, .0155])], shade(M.skin, .04), { flip: true }), skin([wall(-.0015, .008), wall(.005, .0165)], HIDE, { flip: true }),
-    one(M.bone, rod([0, 0, 0], [0, .115, 0], .014, M.bone, { to: .011, sides: 8 }), at(box(.03, .02, .034, M.bone), 0, .1, 0)), held(aim(box(.022, .3, .009, M.bone), s, tip)));
+    one(M.bone, rod([0, 0, 0], [0, .115, 0], .014, M.bone, { to: .011, sides: 8 }), at(box(.03, .02, .034, M.bone), 0, .1, 0)), inHand(aim(box(.022, .3, .009, M.bone), s, tip)));
 }
 /** A piece that stood on y goes from a through b. */
 const aim = (o, a, b) => { const g = group(o); g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), V(b).sub(V(a)).normalize()); return at(g, ...a); };
@@ -105,7 +106,7 @@ function atumpan(R, L) {
   const tilt = .3, m = { ...M.walnut, tone: .26 }, u = [0, Math.cos(tilt), -Math.sin(tilt)], goblet = (s, x) => {
     const side = [[.082, 0], [.076, .02], [.076, .15], [.1, .165], [.17, .192], [.217, .235], [.238, .31], [.24, .575], [.232, .59], [.212, .592], [.19, .79]].map(([r, y]) => [r * s, y * s]), n = 7, root = a => polar(.236 * s, a, .655 * s), g = group(open(side, m, .012, .1, 20), lathe([[.194, .772], [.193, .806], [.186, .813]].map(([r, y]) => [r * s, y * s]), M.skin, 22), hoop(.2405 * s, .006, .455 * s, shade(m, -.12), { seg: 22, sides: 3 }), one(M.pear, ...around(n, a => rod(polar(.2 * s, a, .615 * s), polar(.262 * s, a, .69 * s), .014, M.pear, { to: .018, sides: 5 }), PI / n)), one(LACE, ...around(n, a => group(...[-1, 1].map(k => line([root(a), polar(.198 * s, a + k * PI / n * .62, .785 * s)], .003, LACE, 3, false))), PI / n)));
     return at(turn(g, -tilt, 0, 0), x, .085 * s * Math.sin(tilt), .21);
-  }, spot = (s, x, h) => [x, u[1] * h * s, .21 + u[2] * h * s], hook = (h, x, s) => { const t = V(spot(s, x, .83)), c = V(h), corner = t.clone().add(V([(h[0] - x) * .1, .062, -.045])), back = c.clone().add(c.clone().sub(corner).setLength(.06)); return held(line([back.toArray(), corner.toArray(), t.clone().add(V([0, .003, .006])).toArray()], .0085, M.boxwood, 7)); }, wood = M.varnish, z = -.155, top = .47;
+  }, spot = (s, x, h) => [x, u[1] * h * s, .21 + u[2] * h * s], hook = (h, x, s) => { const t = V(spot(s, x, .83)), c = V(h), corner = t.clone().add(V([(h[0] - x) * .1, .062, -.045])), back = c.clone().add(c.clone().sub(corner).setLength(.06)); return inHand(line([back.toArray(), corner.toArray(), t.clone().add(V([0, .003, .006])).toArray()], .0085, M.boxwood, 7)); }, wood = M.varnish, z = -.155, top = .47;
   return group(goblet(1, -.27), goblet(.844, .25), one(wood, bar([-.56, top, z], [.52, top, z], .021, wood, 7), ...[-.55, .51].map(x => group(bar([x, 0, z - .02], [x, top + .06, z], .024, wood, 7), at(box(.05, .035, .46, wood), x, 0, .01))), bar([-.55, .1, z], [.51, .1, z], .015, wood, 6)), hook(R, -.27, 1), hook(L, .25, .844));
 }
 /** One tree trunk: a wide cylinder on a small foot. The hide keeps its hair, and a ring of wooden pegs holds it. */
@@ -148,13 +149,13 @@ const madalBand = own => sling(own, [[-.215, .97, .24], [-.225, 1.0, .1], [-.16,
 /** A straight cylinder between two wide wooden rings that carry the skins, like a reel for rope. */
 function chenda(R, L, own) {
   const h = .5, r = .108, ring = { ...M.walnut, tone: .16 }, out = .131; return group(at(cyl(r, r, h - .08, M.varnish, 24), 0, .04, 0), one(ring, band(out, r - .002, .055, 0, ring, 28), band(out, r - .002, .055, h - .055, ring, 28)), at(disc(r + .008, M.skin, 26), 0, h + .001, 0), at(disc(r + .008, M.skin, 20, true), 0, -.001, 0), lacing({ n: 12, y0: .004, y1: h - .004, on: () => out + .0045, slide: .15, cord: .0045, steps: 1 }, ROPE), blocks(12, [.026, .02, .016], out + .005, .15, ROPE, 0), one(ROPE, ...around(12, a => bar(polar(out - .016, a, h + .003), polar(out + .005, a, h - .004), .0045, ROPE, 4), PI / 12)),
-    sling(own, [[.12, .945, .195], [.11, 1.05, .175], [.1, 1.22, .155], [.098, 1.387, .07], [.098, 1.414, -.01], [.12, 1.31, -.115], [.18, 1.12, -.11], [.235, 1.01, .02], [.262, .96, .16], [.268, .94, .3]], .055, M.white), ...[[R, [-.05, h + .006, -.02]], [L, [.04, h + .006, .02]]].map(([a, b]) => { const c = V(a).lerp(V(b), .5).add(V([0, .014, 0])), back = V(a).add(V(a).sub(V(b)).setLength(.03)); return held(pipe(smooth([back.toArray(), a, c.toArray(), b], 8), t => .0055 + .0035 * t, M.boxwood, { sides: 6 })); }));
+    sling(own, [[.12, .945, .195], [.11, 1.05, .175], [.1, 1.22, .155], [.098, 1.387, .07], [.098, 1.414, -.01], [.12, 1.31, -.115], [.18, 1.12, -.11], [.235, 1.01, .02], [.262, .96, .16], [.268, .94, .3]], .055, M.white), ...[[R, [-.05, h + .006, -.02]], [L, [.04, h + .006, .02]]].map(([a, b]) => { const c = V(a).lerp(V(b), .5).add(V([0, .014, 0])), back = V(a).add(V(a).sub(V(b)).setLength(.03)); return inHand(pipe(smooth([back.toArray(), a, c.toArray(), b], 8), t => .0055 + .0035 * t, M.boxwood, { sides: 6 })); }));
 }
 /** Cords run from head to head around a narrow waist, and the arm presses them. Bells hang from the rim in front. */
 function talking(R, L, own) {
   const h = .476, r = .1425, out = .137, waist = t => out - .046 * Math.sin(t * PI) ** 1.3, on = y => waist(Math.min(1, Math.max(0, (y - .03) / (h - .06)))), rim = M.leather, c = r + .0035, tip = V([-h / 2 - .004, c + .02, -.02]), bend = tip.clone().add(V([-.085, .006, 0])), hand = V(R), to = (a, b, t) => a.clone().lerp(b, t).toArray(); // the stick is a long handle, a corner and a short neck with a flat button
   return group(lying(group(lathe([[.115, .012], [.11, .06], [.07, .14], [.042, .2], [.042, .276], [.07, .336], [.11, .416], [.115, .464]], M.varnish, 16), ...[1, -1].flatMap(s => [at(disc(r - .004, M.skin, 28, s < 0), 0, s > 0 ? h : 0, 0), hoop(r - .005, .0075, s > 0 ? h - .006 : .006, rim, { seg: 26, sides: 5 })]), lacing({ n: 34, y0: .01, y1: h - .01, on, cord: .0024, steps: 5, straight: true }, LACE), hoop(on(h / 2) + .001, .005, h / 2, rim, { seg: 22, sides: 4 }),
-    one(M.brass, ...around(9, a => rod(polar(r - .002, a, h - .012), polar(r, a, h - .04), .004, M.brass, { to: .0115, sides: 6 }), .2))), h, c), held(line([to(hand, bend, -.16), to(hand, bend, .5), to(hand, bend, .88), to(bend, tip, .12), to(bend, tip, .5), tip.toArray()], .0075, M.walnut, 7)), held(at(turn(cyl(.02, .017, .008, M.walnut, 12), 0, 0, PI / 2), tip.x + .004, tip.y, tip.z)),
+    one(M.brass, ...around(9, a => rod(polar(r - .002, a, h - .012), polar(r, a, h - .04), .004, M.brass, { to: .0115, sides: 6 }), .2))), h, c), inHand(line([to(hand, bend, -.16), to(hand, bend, .5), to(hand, bend, .88), to(bend, tip, .12), to(bend, tip, .5), tip.toArray()], .0075, M.walnut, 7)), inHand(at(turn(cyl(.02, .017, .008, M.walnut, 12), 0, 0, PI / 2), tip.x + .004, tip.y, tip.z)),
     sling(own, [[.3, 1.135, .2], [.2, 1.29, .13], [.105, 1.395, .04], [.11, 1.385, -.05], [.2, 1.25, -.13], [.3, 1.135, -.17]], .055, M.felt, 18));
 }
 /** Two skins on iron rings, much wider than the lacquered body, and orange cords. The hand squeezes the cords. */
@@ -172,8 +173,8 @@ function nagado(R, L) {
 /** Two wide skins on iron rings, a red brown hourglass between them, white cords and dark sliders. */
 function janggu(R, L) {
   const h = .585, m = { ...M.rosewood, tone: .4 }, side = [[.1455, .004], [.144, .07], [.13, .14], [.095, .2], [.052, .24], [.041, .285], [.05, .33], [.09, .375], [.122, .44], [.135, .51], [.137, .581]], on = y => .226 - .004 * y / h - .012 * Math.sin(y / h * PI), head = (r, y, c, s) => group(at(disc(r - .004, c, 32, s < 0), 0, y + s * .006, 0), hoop(r - .004, .0065, y, shade(HIDE, -.15), { seg: 32, sides: 6 }));
-  return group(lying(group(lathe(side, m, 26), head(.2325, 0, shade(M.gut, -.05), -1), head(.225, h, M.skin, 1), lacing({ n: 8, y0: .004, y1: h - .004, on, slide: .13, cord: .0036, steps: 2, sides: 4 }, M.white), blocks(8, [.034, .062, .01], on(.13) + .001, .14, { ...M.leather, tone: .25 })), h, .2325), held(aim(box(.011, .434, .0035, M.cane), [R[0] - .004, R[1] + .061, R[2] - .016], [-h / 2 - .0095, .12, .03])),
-    ...(b => [held(line([[L[0] - .012, L[1] - .045, L[2] + .01], L, ...b.slice(0, 1), b[1]], .006, M.boxwood, 6)), held(at(ball(.024, M.boxwood, 10), ...b[1]))])([[h / 2 + .07, .3, .05], [h / 2 + .032, .25, .03]]));
+  return group(lying(group(lathe(side, m, 26), head(.2325, 0, shade(M.gut, -.05), -1), head(.225, h, M.skin, 1), lacing({ n: 8, y0: .004, y1: h - .004, on, slide: .13, cord: .0036, steps: 2, sides: 4 }, M.white), blocks(8, [.034, .062, .01], on(.13) + .001, .14, { ...M.leather, tone: .25 })), h, .2325), inHand(aim(box(.011, .434, .0035, M.cane), [R[0] - .004, R[1] + .061, R[2] - .016], [-h / 2 - .0095, .12, .03])),
+    ...(b => [inHand(line([[L[0] - .012, L[1] - .045, L[2] + .01], L, ...b.slice(0, 1), b[1]], .006, M.boxwood, 6)), inHand(at(ball(.024, M.boxwood, 10), ...b[1]))])([[h / 2 + .07, .3, .05], [h / 2 + .032, .25, .03]]));
 }
 /** A long barrel on a low stand, fattest near the large skin. Leather rings pull the laces together to a row of Y. */
 function kendang() {
@@ -198,7 +199,7 @@ function gong(R) {
 /** A pan of steel with a little water in it, a neck as its handle, and a crown of bronze rods that climb like a spiral stair. */
 function waterphone(R) {
   const n = 36, r = .089, m = M.steel, turnAt = 1.9; return group(lathe([[.062, 0], [.078, .006], [r, .021], [.087, .026], [.055, .037], [.02, .05], [.0135, .058]], m, 30), hoop(r + .001, .0024, .0225, M.copper, { seg: 30, sides: 4 }), one(M.bronze, ...around(n, (a, i) => bar(polar(r + .001, a, .022), polar(r + .012, a, .082 + .115 * i / (n - 1)), .0017, M.bronze, 4), turnAt)), revolve([[.0125, .05], [.0125, .275], [.0105, .275], [.0105, .24], [0, .24], [0, .05]], {}, m, 14), at(disc(.0107, M.hollow, 10), 0, .2405, 0), at(cyl(.0145, .0145, .1, M.paint, 14), 0, .155, 0), line(smooth([[.012, .262, 0], [.045, .285, 0], [.055, .245, 0], [.035, .215, .01], [.014, .235, .004]], 10), .002, M.gut, 4),
-    ...(([x, y, z]) => { const c = [x, y - .06, z]; return [held(line([c, [x - .037, y + .25, z], [x - .062, y + .5, z], [x - .067, y + .665, z]], .0042, M.varnish, 5)), held(bar([x + .014, y - .045, z], [x - .055, y + .66, z], .0035, M.hair, 4)), held(one(M.ebony, at(box(.024, .05, .012, M.ebony), x + .004, y - .06, z), at(box(.018, .022, .008, M.ebony), x - .06, y + .65, z)))]; })(R));
+    ...(([x, y, z]) => { const c = [x, y - .06, z]; return [inHand(line([c, [x - .037, y + .25, z], [x - .062, y + .5, z], [x - .067, y + .665, z]], .0042, M.varnish, 5)), inHand(bar([x + .014, y - .045, z], [x - .055, y + .66, z], .0035, M.hair, 4)), inHand(one(M.ebony, at(box(.024, .05, .012, M.ebony), x + .004, y - .06, z), at(box(.018, .022, .008, M.ebony), x - .06, y + .65, z)))]; })(R));
 }
 
 const both = (x, y, z) => [[-x, y, z], [x, y, z]];

@@ -4,6 +4,7 @@ import { T } from '../../core/kit.js';
 import { M, shade } from '../../core/materials.js';
 import { lay, strap, toMeters, turned } from '../build/crank-and-harp.js';
 import { BACK, FRONT, LEFT, arcs, beam, belly, bend, board, chest, course, dot, dots, eight, face, flats, fretsAt, grips, head, held, hole, hull, knobs, lying, neckUp, pegs, range, ridges, side, spread, strings, strip, studs } from '../build/world-plucked.js';
+import { inHand } from '../build/player.js';
 import { outline, pipe, skin } from '../build/shapes.js';
 
 const PI = Math.PI, DARK = shade(M.rosewood, -.1), CEDAR = shade(M.varnish, .12), PALE = shade(M.spruce, .08), BLACK = M.ebony, HOLE = M.hollow, NYLON = M.gut;
@@ -55,11 +56,11 @@ function ukeke(k) {
     pick(k, [16, 88, 18], [30, 122, 30]));
 }
 /** A small flat pick in the hand. from: the tip at the string, to: in the fingers. */
-function pick(k, from, to, wide = 10, hint = M.bone) { const m = skin([[from, .15], [to, 1]].map(([p, q]) => [-1, 1].flatMap(s => [[p[0], p[1] + s * wide * q / 2, p[2] - s * .6], [p[0], p[1] + s * wide * q / 2, p[2] + s * .6]])), hint, { around: true, ends: true }); m.userData.held = true; return m; }
+function pick(k, from, to, wide = 10, hint = M.bone) { return inHand(skin([[from, .15], [to, 1]].map(([p, q]) => [-1, 1].flatMap(s => [[p[0], p[1] + s * wide * q / 2, p[2] - s * .6], [p[0], p[1] + s * wide * q / 2, p[2] + s * .6]])), hint, { around: true, ends: true })); }
 /** A long hourglass with a raised bar for the frets from end to end, four hearts, and a box with four pegs and a scroll. It lies on the lap, the double string next to the player. */
 function dulcimer(k) {
   const z = 28, foot = 42, nut = 696, S = nut - foot, s = side([[0, 0], [26, 1], [40, 24], [74, 104], [88, 190], [78, 282], [60, 372], [62, 446], [74, 528], [64, 602], [40, 668], [22, 692]], 24), y = fretsAt(foot, S, [2, 4, 5, 7, 9, 10, 11, 12, 14, 16, 17, 19, 21, 22, 24]), heart = [[0, -11], [9, 0], [11, 6], [8, 11], [3, 11], [0, 7], [-3, 11], [-8, 11], [-11, 6], [-9, 0]], up = z + 13;
-  const noter = k.bar([-40, 520, up + 10], [30, 560, up + 11], 5, M.cane, 8), quill = k.bar([-20, 146, up + 4], [24, 132, up + 100], 2, M.ivory, 5); noter.userData.held = quill.userData.held = true;
+  const noter = k.bar([-40, 520, up + 10], [30, 560, up + 11], 5, M.cane, 8), quill = k.bar([-20, 146, up + 4], [24, 132, up + 100], 2, M.ivory, 5); [noter, quill].map(inHand);
   return all(k, chest(k, s, z, -z, M.walnut, M.varnish, DARK), strip(k, 0, 36, 92, 36, z + 1, 12.5, M.walnut), strip(k, 92, 36, 184, 36, z + 1, 4, M.walnut), strip(k, 184, 36, nut + 6, 36, z + 1, 12.5, M.walnut), ridges(k, y.map(v => [v, 34]), up + .7), [foot, nut].map(v => k.at(k.box(36, 4, 5, M.bone), 0, v, up + 2.5)),
     flats(k, heart, both(d => [[d * 54, 206, 1.1], [d * 46, 528, 1]]), z + 1.6, HOLE), k.at(k.box(38, 96, 34, M.walnut), 0, nut + 6, z - 8), k.at(k.box(24, 76, 1, HOLE), 0, nut + 14, z + 9.6), pipe(range(15, i => { const a = -PI / 2 + i / 14 * 2.9 * PI, q = 27 - i * 1.3; return [0, nut + 128 + Math.sin(a) * q, z - 22 + Math.cos(a) * q]; }), t => 13 - 4 * t, M.walnut, { sides: 6 }), k.at(k.box(34, 34, 26, M.walnut), 0, nut + 96, z - 34),
     pegs(k, [[3.6, 0], [3.2, 16], [9, 20], [8, 32]], [[19, nut + 32, z - 4, 0], [19, nut + 74, z - 4, 0], [-19, nut + 32, z - 4, LEFT], [-19, nut + 74, z - 4, LEFT]], M.boxwood), strings(k, course({ xs: [-13, -8.5, 1, 12], xn: [-12, -8, 1, 11], foot: [foot + 2, up + 6], nut: [nut + 2, up + 5], tail: [2, z + 8], on: (i, x) => [x, nut + [74, 32, 32, 74][i], z + 4] }), .5, M.steel), noter, quill);
@@ -242,7 +243,7 @@ function koto(k) {
 /** A flat box with softly bulging sides and tight white skin, a thin dark neck without frets, three long pegs and a head that bends back. The broad pick is in the right hand. After a shamisen of 97.4 cm from 1891. */
 function shamisen(k) {
   const z = 43, foot = 90, nut = 852, wood = shade(M.rosewood, .04), s = side([[0, 18], [72, 18.5], [93, 26], [99, 70], [101.5, 128], [99, 188], [93, 231], [72, 238.5], [0, 239]], 30), neck = shade(M.rosewood, -.12), xs = [-13, 0, 13], xn = [-8, 0, 8], at = [[-1, 906], [1, 936], [1, 878]], back = y => -30 * Math.max(0, (y - nut) / 122) ** 1.6;
-  const fan = lay(k.extrude([[-11, 0], [11, 0], [9, 92], [47, 190], [-47, 190], [-9, 92]], 8, M.boxwood), [-147, 77, z + 100], [.808, .385, -.442], [-.479, 0, -.876]); fan.userData.held = true;
+  const fan = inHand(lay(k.extrude([[-11, 0], [11, 0], [9, 92], [47, 190], [-47, 190], [-9, 92]], 8, M.boxwood), [-147, 77, z + 100], [.808, .385, -.442], [-.479, 0, -.876]));
   return all(k, chest(k, s, z, -z, wood, M.skin), k.at(k.turn(face(s, 0, M.skin, 5), 0, PI, 0), 0, 0, -z - .8), face(s, z + .7, shade(M.skin, .03), 6), beam(z + 9, [[226, 34, 34], [262, 26, 27], [nut, 24, 24]], neck, 8), k.bar([0, 26, z - 16], [0, 0, z - 16], 8, neck, 8), beam(z + 9, [[nut - 2, 32, 26], [nut + 22, 26, 27, 0, back(nut + 22)], [908, 26, 26, 0, back(908)], [944, 30, 22, 0, back(944)], [962, 60, 16, 0, back(962)], [974, 50, 10, 0, back(974)]], neck),
     skin([868, 890, 912, 938].map(y => [[-5, y, z + 9.8 + back(y)], [5, y, z + 9.8 + back(y)]]), HOLE, { flip: true }), pegs(k, [[4.4, 0], [5, 26], [7.4, 40], [9, 92], [6, 97]], at.map(([d, y]) => [d * 12, y, z - 3 + back(y), d < 0 ? LEFT : 0]), BLACK, 6), k.at(k.box(27, 5, 6, M.ivory), 0, nut - 2, z + 11), k.at(k.box(62, 6, 11, M.boxwood), 0, foot - 3, z + 6), k.at(k.extrude([[0, 0], [40, 0], [58, 18], [58, 62], [44, 78], [0, 78]], 1.4, M.leather), 4, 152, z + 2),
     k.at(k.box(30, 26, 14, M.felt), 0, 6, z + 1), strings(k, course({ xs, xn, foot: [foot, z + 13], nut: [nut, z + 14.6], tail: [30, z + 8, .6], on: (i, x) => [x * .4, at[[0, 1, 2][i]][1], z + 8 + back(at[i][1])] }), .8, NYLON), fan);

@@ -1,15 +1,14 @@
 // What the small models of the regional drums share: the hands of the player as points of the model, sticks, turned bodies, skins, logs with a slit, and the lacing from head to head. Units are meters.
 import { T, at, ball, box, group, mesh, revolve, turn, weld } from '../../core/kit.js';
 import { M } from '../../core/materials.js';
+import { beside, inHand } from './player.js';
 import { frames, pipe, skin, smooth } from './shapes.js';
 
 export const PI = Math.PI, V = p => new T.Vector3(...p), polar = (r, a, y = 0) => [Math.sin(a) * r, y, Math.cos(a) * r];
 /** A model with its hold. build(right hand, left hand, own): the hands of the hold as points of the model. own turns any point beside the player into one of the model. The outer group is for the scene, which sets its position. */
-export const item = (build, hold) => { const own = p => p && V(p).sub(V(hold.at)).applyQuaternion(new T.Quaternion().setFromEuler(new T.Euler(...(hold.turn || [0, 0, 0]))).invert()).toArray(); return { make: () => group(build(own(hold.hands?.[0]), own(hold.hands?.[1]), own)), hold }; };
+export const item = (build, hold) => { const own = beside(hold); return { make: () => group(build(own(hold.hands?.[0]), own(hold.hands?.[1]), own)), hold }; };
 /** Pieces of one material as one mesh. */
 export const one = (m, ...parts) => weld(group(...parts), m);
-/** What belongs to the player, such as a stick or a strap over the shoulder. smallOf() leaves it out when nobody plays. */
-export const held = o => { o.userData.held = true; return o; };
 /** n pieces around y: piece(angle, i). The angle 0 is the front. */
 export const around = (n, piece, from = 0) => Array.from({ length: n }, (_, i) => piece(from + i / n * 2 * PI, i));
 /** A turned body from [[radius, y], ...], from the foot to the top, closed at both ends. */
@@ -30,13 +29,13 @@ export const lying = (o, long, r) => at(turn(o, 0, 0, PI / 2), long / 2, r, 0);
 
 /** A drum stick from behind the hand to the tip. back: how far it goes behind the hand. */
 export function stick(hand, tip, { r = .007, to = r, wood = M.maple, head = 0, felt = wood, back = .04, seg = 8, sides = 7 } = {}) {
-  const end = V(hand).add(V(hand).sub(V(tip)).setLength(back)).toArray(), shaft = rod(end, tip, r, wood, { to, sides }); if (!head) return held(shaft);
-  const top = at(ball(head, felt, seg), ...tip); return held(felt === wood ? one(wood, shaft, top) : group(shaft, top));
+  const end = V(hand).add(V(hand).sub(V(tip)).setLength(back)).toArray(), shaft = rod(end, tip, r, wood, { to, sides }); if (!head) return inHand(shaft);
+  const top = at(ball(head, felt, seg), ...tip); return inHand(felt === wood ? one(wood, shaft, top) : group(shaft, top));
 }
 /** A flat strap along points of space. c: a point below it, so that it lies flat on what it goes around. */
 const strap = (pts, w, c, m) => skin(frames(pts).map(({ p, t }) => { const side = t.clone().cross(p.clone().sub(V(c))).setLength(w / 2); return [1, -1].map(s => p.clone().addScaledVector(side, s).toArray()); }), m);
 /** A strap over the shoulder: through points beside the player. */
-export const sling = (own, pts, w, m, n = 24) => held(strap(smooth(pts.map(own), n), w, own([.02, 1.05, .03]), m));
+export const sling = (own, pts, w, m, n = 24) => inHand(strap(smooth(pts.map(own), n), w, own([.02, 1.05, .03]), m));
 
 /**
  * The lacing of a drum around y, as one mesh. n pairs of lines go up in zigzag from y0 to y1. on(y): how far from the axis they run.

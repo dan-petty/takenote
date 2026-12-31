@@ -26,5 +26,17 @@ export function person(how = 'sit', { hands = [], elbows = [[-.7, -1, -.2], [.7,
   const arms = [-1, 1].map((s, i) => { const H = hands[i] || [s * B.hand[0], B.hand[1], B.hand[2]], E = elbow([s * B.shoulder, up - .03, 0], H, elbows[i]); return [pipe(smooth([[s * .12, up - .06, 0], E, H], 10), t => .04 - .013 * t, wear, { sides: 8 }), at(ball(.036, bare, 10), ...H)]; });
   return group(trunk, at(ball(HEAD, bare, 20), 0, B.mouth[1] + .05, .025), dress === 'doublet' ? disc(.135, .028) : dress ? disc(.07, .03) : null, ...arms.flat());
 }
+/**
+ * The hold of a small model from what one can see: its point `here` comes to `there` beside the player. turn: its rotation, or up and front: where its head and its front look. hands: [right, left], points on the instrument, so that each hand stays on its string when the instrument moves; without a point the hand hangs down.
+ * unit: how many meters a unit of the model has. more: the elbows and the bench, as person() knows them.
+ */
+export function holding(how, { turn, up, front, here = [0, 0, 0], there, hands, unit = .001, ...more }) {
+  const V = p => new T.Vector3(...p), e = new T.Euler(); if (turn) e.set(...turn); else { const y = V(up).normalize(), x = y.clone().cross(V(front)).normalize(); e.setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, x.clone().cross(y))); }
+  const go = p => V(p).multiplyScalar(unit).applyEuler(e), at = V(there).sub(go(here)); return { how, turn: [e.x, e.y, e.z], at: at.toArray(), hands: hands.map(p => p && go(p).add(at).toArray()), ...more };
+}
+/** The other way: a point beside the player as a point of the model in meters, for a stick that begins in the hand. */
+export const beside = ({ turn = [0, 0, 0], at }) => p => p && new T.Vector3(...p).sub(new T.Vector3(...at)).applyQuaternion(new T.Quaternion().setFromEuler(new T.Euler(...turn)).invert()).toArray();
+/** Marks what belongs to the hands, such as a stick or a bow: smallOf() leaves it out when nobody plays. */
+export const inHand = o => { o.userData.held = true; return o; };
 /** A music stand with an open part. */
 export function stand(high = 1.02) { const dark = { tone: .12 }; return group(cyl(.008, .008, high, dark, 6), ...[0, 1, 2].map(i => bar([0, .12, 0], [Math.sin(i * 2.094) * .22, 0, Math.cos(i * 2.094) * .22], .006, dark, 5)), at(turn(group(box(.46, .3, .006, { tone: .97 }), at(box(.47, .02, .04, dark), 0, -.01, .015)), -.42, 0, 0), 0, high, .02)); }

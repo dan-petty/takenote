@@ -18,8 +18,8 @@ export const inTurn = lasts => { let next = 0; return lasts.map(s => { const at 
 
 /** Joins neighbors of a list, so that a walk has at most `most` steps and does not last for ever. It joins first where cost(step, next step) is the smallest. */
 export function joined(list, most, cost = (a, b) => a.length + b.length) {
-  const steps = list.map(x => [x]);
-  while (steps.length > Math.max(1, most)) { let at = 1, low = Infinity; for (let i = 1; i < steps.length; i++) { const c = cost(steps[i - 1], steps[i]); if (c < low) { low = c; at = i; } } steps[at - 1].push(...steps.splice(at, 1)[0]); }
+  const steps = list.map(x => [x]), price = i => (i && steps[i] ? cost(steps[i - 1], steps[i]) : Infinity), prices = steps.map((_, i) => price(i)); // each is asked once, and again only when a neighbor has grown
+  while (steps.length > Math.max(1, most)) { const at = Math.max(1, prices.indexOf(Math.min(...prices))); steps[at - 1].push(...steps.splice(at, 1)[0]); prices.splice(at, 1); for (const i of [at - 1, at]) if (steps[i]) prices[i] = price(i); }
   return steps;
 }
 

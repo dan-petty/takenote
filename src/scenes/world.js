@@ -11,7 +11,7 @@ import { plays, tone, typical } from '../core/tuning.js';
 import { DEEP, REGIONS, family, regionOf, shelves, spread, telling, travellers, way, ways } from '../core/world.js';
 import { near, readYear, stage, turns, yearArg } from '../core/years.js';
 import { letter } from '../graph/letters.js';
-import { smallOf, smalls } from '../instruments/small/index.js';
+import { smalls, solidOf } from '../instruments/small/index.js';
 import { inkOf, sized } from './field.js';
 
 const LEAN = .62 /* steeper than the other pages: a tall piece hides less of the names behind it */, PLATE = [5, 3.3], TOP = .1, FIRST = 'oud';
@@ -34,7 +34,7 @@ export default {
     const thick = h => Math.min(.24, h * .011); let seen = 0; const suit = h => { seen = h; plates.scale.y = thick(h); table.position.y = -thick(h); eng.radius = Math.max(c.radius, h * 1.3); eng.place(...eng.looks()); eng.touch(); };
 
     /** Each instrument is made once, in one mesh of the size 1, and all looks share it. */
-    const made = new Map(), flat = new Set(), figure = x => { if (!made.has(x)) { const g = kit.paint(smallOf(list, kit, x.id)); g.computeBoundingBox(); const s = g.boundingBox.getSize(V()), m = g.boundingBox.getCenter(V()), real = Math.max(s.x, s.y, s.z); g.translate(-m.x, -g.boundingBox.min.y, -m.z).scale(1 / real, 1 / real, 1 / real); made.set(x, { g, s: s.divideScalar(real), real }); } return made.get(x); };
+    const made = new Map(), flat = new Set(), figure = x => { if (!made.has(x)) { const { g, size: s } = solidOf(list, kit, x.id), real = Math.max(s.x, s.y, s.z); g.scale(1 / real, 1 / real, 1 / real); made.set(x, { g, s: s.divideScalar(real), real }); } return made.get(x); };
     /** A small thing stays a little smaller than a large one, but a piccolo must not vanish beside an organ. */
     const piece = (x, wide, high, y) => { const { g, s, real } = figure(x), m = at(mesh(g, { tone: 0, era: x.era }), 0, y, 0); m.scale.setScalar(Math.min(wide / Math.max(s.x, s.z), high / s.y) * Math.min(1, Math.max(.75, .88 + .12 * Math.log10(real)))); m.rotation.y = .32; m.userData.room = wide; flat.add(m); if (eng.flat) kit.lie(m, true, wide, eng.looks()[0]); return m; };
 

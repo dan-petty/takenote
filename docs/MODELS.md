@@ -3,7 +3,7 @@
 TakeNote has two models of an instrument:
 
 - **The full model**, `src/instruments/<id>.js`. It comes apart, it moves when it plays, and the Workshop shows it. `violin.js` is the example.
-- **The small model**, in `src/instruments/small/<group>.js`. It has real dimensions and few details. The Stage, the field and the range use it.
+- **The small model**, in `src/instruments/small/<group>.js`. It has real dimensions and few details. The Stage, the field, the range and the World use it. The instruments of the regions stand in `small/world-<kind>.js`, and the Stage does not load these files while no ensemble needs them: `smalls(ids)`.
 
 A mechanism, such as `piano-action`, is a full model of one small thing.
 
@@ -14,7 +14,7 @@ A mechanism, such as `piano-action`, is a full model of one small thing.
 - **Each mesh has a material** from `M` in `src/core/materials.js`. The styles turn it into tone, hatching and color. `shade(M.brass, -.1)` makes it a little darker.
 - **Line drawing decides.** The page draws a line where the piece, the normal or the depth changes. Two pieces that touch need different meshes to get a line between them. A smooth surface needs smooth normals: `skin`, `pipe` and `revolve` make them. Avoid faces that lie in the same plane and z-fight: lift one by 0.3 mm or more.
 - **Never put text or a logo on a model**, and no name of a maker.
-- Import only from `src/core/` and `src/instruments/build/`. Helpers: `src/core/kit.js` (box, cyl, ball, ring, slab, extrude, washer, revolve, tube, bar, helix, many, weld, group, at, turn), `src/instruments/build/shapes.js` (skin, plate, ribbon, spot, pipe with a changing bore and a wall, frames, smooth, arc, curve, long).
+- Import only from `src/core/` and `src/instruments/build/`. Helpers: `src/core/kit.js` (box, cyl, ball, ring, slab, extrude, washer, revolve, tube, bar, helix, many, weld, group, at, turn), `src/instruments/build/shapes.js` (skin, plate, ribbon, spot, pipe with a changing bore and a wall, frames, smooth, arc, curve, long, facets for flat faces with sharp edges, beams for many straight pieces in one mesh).
 - Many equal pieces (keys, screws, tuning pins, tines) go into one `many()` when they do not move alone.
 
 ## The full model
@@ -89,7 +89,7 @@ export default {
 - `make(k)` returns the instrument in its real size. It stands upright on `y = 0`, over the middle of `x = 0, z = 0`, and shows its front to `+z`. Aim at 2,500 triangles, in 3 to 25 meshes. `tools/look.mjs` refuses more than 4,000. Leave out what one cannot see from five meters.
 - `hold` places it in the hands of the player. `how`: `sit`, `stand`, `floor` (on the ground with crossed legs) or `none` (nobody plays it there, such as a church bell). `turn` is applied first, then `at`. `hands` are the points where the hands are, and a missing hand hangs down. `elbows`: where each elbow points. The mouthpiece must meet the mouth. A device on a table gets a simple table in `make`.
 - `bench: true` in `hold`: the instrument has its own bench, and the body of the player begins on it.
-- Sticks and mallets belong to the hands. Give their object `userData.held = true`: then `smallOf()` leaves them out when nobody plays.
+- Sticks and mallets belong to the hands. Mark their object with `inHand()`: then `smallOf()` leaves them out when nobody plays.
 
 ### The player
 
@@ -98,6 +98,7 @@ export default {
 - It looks to `+z`, so its right hand is at `-x`. `BODY` has the mouth, the shoulders and the hands at rest. A player who sits is a lower piece that also begins on the floor.
 - An arm reaches 0.59 m from the shoulder. Let no part of the instrument go through the head, the body or an arm, and let no hand hang in the air. A mouthpiece may go into the head by about 1 cm.
 - The Stage gives each player the one sign of the year, from `dressOf()`: a ruff, a wide coat with a collar, or only a collar. Do not put clothes in a model.
+- `holding()` finds `turn`, `at` and the hands from points of the instrument: say which point is where in the room, and which points the hands touch. `beside()` gives the place of a stick or a stool that stands in the room.
 - A voice has no body of its own, so its model is the singer, and `how` is `none`. The singers in `small/voice.js` are pieces of one set. A high voice is light and a low voice is dark. The height, the foot and one ring show the rest.
 
 ## Look at it

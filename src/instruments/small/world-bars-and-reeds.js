@@ -2,12 +2,10 @@
 // A row of bars stands between the player, at -z, and the audience, at +z, so the low notes on the player's left are at +x. The sizes are those of the data.
 import { T } from '../../core/kit.js';
 import { M, shade } from '../../core/materials.js';
-import { BODY } from '../build/player.js';
-import { arc, pipe, skin, smooth } from '../build/shapes.js';
+import { BODY, beside, holding, inHand } from '../build/player.js';
+import { arc, beams, pipe, skin, smooth } from '../build/shapes.js';
 
 const PI = Math.PI, mix = (a, b, t) => a + (b - a) * t, row = (n, f) => Array.from({ length: n }, (_, i) => f(i)), both = f => [-1, 1].flatMap(s => f(s));
-/** Straight pieces [from, to, radius] in one mesh. Four sides are enough for a thing that is thin. */
-const beams = (k, list, hint, sides = 4) => k.weld(k.group(list.map(([a, b, r]) => k.bar(a, b, r, {}, sides))), hint);
 /** Boxes [w, h, d, x, y, z] in one mesh. y is the lower face. */
 const boxes = (k, list, hint) => k.weld(k.group(list.map(([w, h, d, x = 0, y = 0, z = 0]) => k.at(k.box(w, h, d, {}), x, y, z))), hint);
 /** A plank on its edge between two points of the floor plan [x, z]. */
@@ -28,7 +26,7 @@ function rank(n, long, wide, gap) { const all = n * (wide[0] + wide[1]) / 2 + (n
 function sticks(k, hands, tips, { r = .004, wood = M.maple, head, mat = M.rubber, back = .04 }) {
   const list = tips.map((t, i) => { const h = hands[i], l = Math.hypot(...t.map((v, j) => v - h[j])), d = t.map((v, j) => (v - h[j]) / l); return { t, d, h: h.map((v, j) => v - d[j] * back) }; }), out = [beams(k, list.map(({ h, t }) => [h, t, r]), wood, 5)];
   if (Array.isArray(head)) out.push(beams(k, list.map(({ t, d }) => [t.map((v, j) => v - d[j] * head[1] / 2), t.map((v, j) => v + d[j] * head[1] / 2), head[0]]), mat, 10)); else if (head) out.push(k.many(k.ball(1, {}, 8), tips.map(t => [...t, 0, head]), mat));
-  for (const m of out) m.userData.held = true; return out;
+  return out.map(inHand);
 }
 /** An instrument on the floor and its player. z: the way from the middle of the player to the middle of the instrument. hands: points of the instrument, because the sticks begin there. */
 const on = (how, z, hands, make, { x = 0, ...more } = {}) => ({ make: k => make(k, hands), hold: { how, at: [x, 0, z], hands: hands.map(([a, y, b]) => [a + x, y, b + z]), ...more } });
@@ -87,13 +85,13 @@ function bonang(k, hands) {
     boxes(k, [...both(s => [[long, .11, .024, 0, h - .115, s * Z], [.024, .11, deep - .02, s * X, h - .115, 0], ...both(e => [[.07, h - .1, .07, s * (X - .03), 0, e * (Z - .03)]])]), [long - .04, .05, .02, 0, h - .1, 0], ...at.slice(1).map(([a, r]) => [.016, .04, deep - .04, a + r + gap / 2, h - .1, 0])], dark),
     boxes(k, both(s => [[long - .16, .05, .005, 0, h - .09, s * (Z + .0125)], [.005, .05, deep - .16, s * (X + .0125), h - .09, 0]]), M.gold),
     beams(k, both(s => [.06, -.06].map(q => [[X, bed + .002, s * .128 + q], [-X, bed + .002, s * .128 + q], .004])), M.paint),
-    ...[[M.varnish, .011, 0, 1], [M.felt, .018, .36, 1.04]].map(([m, r, a, b]) => { const s = beams(k, hands.map((q, i) => { const t = [[at[3][0], .385, .19], [at[1][0], .352, -.08]][i], l = f => q.map((v, j) => mix(v, t[j], f)); return [l(a - .06 * (a === 0)), l(b), r]; }), m, 8); s.userData.held = true; return s; }));
+    ...[[M.varnish, .011, 0, 1], [M.felt, .018, .36, 1.04]].map(([m, r, a, b]) => { const s = beams(k, hands.map((q, i) => { const t = [[at[3][0], .385, .19], [at[1][0], .352, -.08]][i], l = f => q.map((v, j) => mix(v, t[j], f)); return [l(a - .06 * (a === 0)), l(b), r]; }), m, 8); return inHand(s); }));
 }
 
 /** Seven thick bronze bars over one hollowed block of wood with scrolls at its ends. The left hand stops a bar while the mallet falls on the next one. */
 function saron(k, hands) {
   const bars = rank(7, [.24, .2], [.069, .056], .008), y = .172, half = [[.3, 0], [.315, .012], [.3, .032], [.265, .045], [.285, .085], [.33, .1], ...arc([.381, .134, 0], .035, -PI * .55, PI * .62, 8).map(p => [p[0], p[1]]), [.345, .176], [.27, .182], [.262, .16]], [hx, hy, hz] = hands[0], tx = bars[4].x;
-  const mallet = [k.bar([hx, hy, hz - .05], [tx, .262, 0], .008, M.maple, 6), k.at(k.turn(lathe(k, [[.001, 0], [.019, 0], [.026, .04], [.019, .08], [.001, .08]], 10, M.maple), .16), tx, .2, 0)]; for (const m of mallet) m.traverse(o => { o.userData.held = true; });
+  const mallet = [k.bar([hx, hy, hz - .05], [tx, .262, 0], .008, M.maple, 6), k.at(k.turn(lathe(k, [[.001, 0], [.019, 0], [.026, .04], [.019, .08], [.001, .08]], 10, M.maple), .16), tx, .2, 0)].map(inHand);
   return k.group(k.extrude([...half, ...half.slice().reverse().map(([a, b]) => [-a, b])], .2, shade(M.rosewood, .12)), k.many(loaf(.84, .5), bars.map(q => [q.x, y, 0, 0, q.w, mix(.022, .027, q.t), q.l]), M.gold),
     boxes(k, both(s => [[.5, .012, .016, 0, .16, s * .085]]), M.felt), k.many(k.cyl(.003, .003, .05, {}, 5), bars.flatMap(q => both(s => [[q.x, .16, s * q.l * .39]])), M.iron), boxes(k, both(s => [[.46, .045, .006, 0, .095, s * .1]]), M.gold), k.many(disc(k, 10, true), both(s => both(e => [[e * .381, .134, s * .1008, 0, .02]])), M.gold), boxes(k, [[.68, .012, .25, 0, 0, 0]], shade(M.rosewood, 0)), ...mallet);
 }
@@ -105,7 +103,7 @@ function gender(k, hands) {
     boxes(k, [...both(s => [[.05, .5, .17, s * X, .03, 0], [.075, .035, .2, s * X, 0, 0], [.96, .1, .016, 0, .05, s * .07], [.96, .035, .014, 0, .42, s * .062]])], wood), boxes(k, [...both(s => [[.84, .05, .005, 0, .075, s * .08], ...both(e => [[.005, .33, .1, e * (X + .0265), .1, 0]])])], M.gold),
     beams(k, both(s => [[[s * X, .545, -.115], [s * X, .545, .115], .016]]), shade(wood, .1), 8), beams(k, both(s => { const p = [[X, .53], ...bars.map(q => [q.x, y(q) + .0075]), [-X, .53]]; return p.slice(1).map((b, i) => [[...p[i], s * .05], [...b, s * .05], .0022]); }), M.felt, 3),
     k.many(k.box(.006, .055, .012), mid.flatMap(([a, b]) => both(s => [[a, b - .045, s * .05]])), M.bone),
-    ...[[M.maple, .0065, 0, 1], [M.felt, .042, .955, 1.045], [M.maple, .031, .94, 1.06]].map(([m, r, a, b]) => { const s = beams(k, hands.map((q, i) => { const t = [[bars[9].x, .568, -.01], [bars[4].x, .57, -.03]][i], l = f => q.map((v, j) => mix(v, t[j], f)); return [l(a), l(b), r]; }), m, 12); s.userData.held = true; return s; }));
+    ...[[M.maple, .0065, 0, 1], [M.felt, .042, .955, 1.045], [M.maple, .031, .94, 1.06]].map(([m, r, a, b]) => { const s = beams(k, hands.map((q, i) => { const t = [[bars[9].x, .568, -.01], [bars[4].x, .57, -.03]][i], l = f => q.map((v, j) => mix(v, t[j], f)); return [l(a), l(b), r]; }), m, 12); return inHand(s); }));
 }
 
 /** The Thai xylophone: a boat on one foot, and bars that hang in it like a smile. */
@@ -180,7 +178,7 @@ function jalTarang(k, hands) {
 function santur(k, hands) {
   const near = .905, far = .348, deep = .272, thick = .064, y = .64, top = y + thick, half = z => mix(near, far, z / deep + .5) / 2, z = i => mix(-deep / 2 + .018, deep / 2 - .016, i / 17), right = v => -half(v) + mix(.15, .09, v / deep + .5), left = v => half(v) - mix(.3, .12, v / deep + .5), foot = lathe(k, [[.009, 0], [.005, .006], [.004, .012], [.009, .021]], 6, {});
   const course = (i, s) => row(4, j => { const v = z(i) + (j - 1.5) * .0021, over = s < 0 ? right(v) : left(v); return [[-half(v) + .022, top + .006, v], [over, top + .0245, v], [half(v) - .014, top + .006, v]]; }), cut = (inset, h, hint) => k.turn(k.extrude([[-half(-deep / 2) + inset * 1.6, -deep / 2 + inset], [half(-deep / 2) - inset * 1.6, -deep / 2 + inset], [half(deep / 2) - inset * .8, deep / 2 - inset], [-half(deep / 2) + inset * .8, deep / 2 - inset]], h, hint), PI / 2);
-  const odd = row(9, i => 2 * i), even = row(9, i => 2 * i + 1), hammer = i => { const [a, t] = [hands[i], [[-.16, top + .034, -.02], [.1, top + .034, .01]][i]], v = f => a.map((q, j) => mix(q, t[j], f)); return [[v(-.15), v(.78), .003], [v(.78), v(.9).map((q, j) => q - (j === 1 ? .012 : 0)), .003], [v(.9).map((q, j) => q - (j === 1 ? .012 : 0)), t.map((q, j) => q - (j === 1 ? .006 : 0)), .0035]]; }, sticksOf = beams(k, [...hammer(0), ...hammer(1)], M.boxwood, 5); sticksOf.userData.held = true;
+  const odd = row(9, i => 2 * i), even = row(9, i => 2 * i + 1), hammer = i => { const [a, t] = [hands[i], [[-.16, top + .034, -.02], [.1, top + .034, .01]][i]], v = f => a.map((q, j) => mix(q, t[j], f)); return [[v(-.15), v(.78), .003], [v(.78), v(.9).map((q, j) => q - (j === 1 ? .012 : 0)), .003], [v(.9).map((q, j) => q - (j === 1 ? .012 : 0)), t.map((q, j) => q - (j === 1 ? .006 : 0)), .0035]]; }, sticksOf = inHand(beams(k, [...hammer(0), ...hammer(1)], M.boxwood, 5));
   return k.group(k.at(cut(0, thick, M.walnut), 0, y + thick / 2, 0), k.at(cut(.012, .003, shade(M.walnut, .14)), 0, top + .0008, 0), strips(k, odd.flatMap(i => course(i, -1)), .0009, M.brass), strips(k, even.flatMap(i => course(i, 1)), .0009, M.steel),
     k.many(foot, [...odd.map(i => [right(z(i)), top + .002, z(i)]), ...even.map(i => [left(z(i)), top + .002, z(i)])], M.ebony), k.many(k.mesh(k.mergeGeometries(row(6, i => new k.T.CircleGeometry(.0075, 6).rotateX(-PI / 2).translate(.016 * Math.sin(i * PI / 3), 0, .016 * Math.cos(i * PI / 3))))), [[-.12, top + .0032, -.055], [.1, top + .0032, .035]], M.hollow), // two flowers of small holes
     k.many(new k.T.CylinderGeometry(.0026, .0026, .017, 4, 1).translate(0, .0085, 0), row(18, i => row(4, j => { const v = z(i) + (j - 1.5) * .0021; return [-half(v) + .006 + j * .0055, top, v]; })).flat(), M.steel),
@@ -216,7 +214,7 @@ function pyeongyeong(k, hands) {
     k.weld(k.group(both(s => { const h = k.mesh(head.geometry); h.scale.x = s; return [k.at(k.group(h), s * (X + .03), 1.39, 0)]; })), shade(M.varnish, .06)), k.many(bird, row(5, i => [(i - 2) * .27, 1.514, 0]), shade(M.paint, .06)),
     beams(k, both(s => [[[s * (X + .255), 1.35, 0], [s * (X + .255), .62, 0], .003]]), red), k.many(k.mesh(new k.T.CylinderGeometry(.007, .025, .06, 5, 1, true)), both(s => row(7, i => [s * (X + .255), 1.27 - i * .095, 0])), shade(M.walnut, .1)),
     boxes(k, both(s => [[.22, .03, .4, s * X, 0, 0], [.17, .1, .34, s * X, .03, 0], [.21, .025, .39, s * X, .13, 0]]), shade(M.varnish, -.1)), k.many(goose, both(s => [[s * X, .155, -.01, 0, 1, 1, 1.45]]), M.white), k.weld(k.group(both(s => [k.at(k.ball(.052, {}, 10), s * X, .3, .135), k.bar([s * X, .25, .1], [s * X, .3, .135], .045, {}, 8)])), M.white), k.many(new k.T.ConeGeometry(.024, .06, 6).rotateX(PI / 2), both(s => [[s * X, .292, .205]]), M.felt),
-    ...(() => { const h = hands[0], t = [at[3][0] - .03, .665, -.17], g = [k.bar([h[0], h[1], h[2] - .05], t, .0055, M.maple, 5), k.at(k.turn(k.at(k.cyl(.007, .014, .075, M.black, 8), 0, -.0375, 0), 0, 0, PI / 2), ...t)]; for (const o of g) o.traverse(m => { m.userData.held = true; }); return g; })());
+    ...(() => { const h = hands[0], t = [at[3][0] - .03, .665, -.17], g = [k.bar([h[0], h[1], h[2] - .05], t, .0055, M.maple, 5), k.at(k.turn(k.at(k.cyl(.007, .014, .075, M.black, 8), 0, -.0375, 0), 0, 0, PI / 2), ...t)]; return g.map(inHand); })());
 }
 
 /** The big mbira of the Shona, upright with the free ends of its keys down: two rows on the left, one on the right, the longest near the middle, and a hole for the little finger. */
@@ -264,12 +262,9 @@ function angklung(k) {
 }
 
 /** Where an instrument is in the hands of its player. turn: first. meet: a point of the instrument, and where it is then. hands: points of the instrument. */
-function play(how, turn, [meet, to], hands, more) { const q = new T.Quaternion().setFromEuler(new T.Euler(...turn)), go = p => new T.Vector3(...p).applyQuaternion(q), at = new T.Vector3(...to).sub(go(meet)); return { how, turn, at: at.toArray(), hands: hands.map(p => go(p).add(at).toArray()), ...more }; }
-/** The other way: a point beside the player as a point of the instrument, for a stick that begins in the hand. */
-const own = ({ turn, at }) => p => new T.Vector3(...p).sub(new T.Vector3(...at)).applyQuaternion(new T.Quaternion().setFromEuler(new T.Euler(...turn)).invert()).toArray();
+const play = (how, turn, [here, there], hands, more) => holding(how, { turn, here, there, hands, unit: 1, ...more });
 /** The mouth, a little before the face. */
 const lips = (how, out = .008) => { const [x, y, z] = BODY[how].mouth; return [x, y, z + out]; };
-const held = list => { for (const o of list) o.traverse(m => { m.userData.held = true; }); return list; };
 
 /** A bow with one wire and a gourd on its outer side, at +x, with the opening away from the wood. long: the wire. sag: how far the wood bends away. g: the gourd as { y, r, deep, open }. pinch: how far a loop pulls the wire to the wood there. The wire is at x = -mid, so that the whole stands over the middle. */
 function bow(k, { long, sag, r, wood, wire, g, pinch = 0, gourd, mid }) {
@@ -277,17 +272,17 @@ function bow(k, { long, sag, r, wood, wire, g, pinch = 0, gourd, mid }) {
   return { x, out, stave, body, wire: beams(k, [[[-mid - r * .6, .012, 0], [pinch - mid, g.y, 0], .0014], [[pinch - mid, g.y, 0], [-mid - r * .5, long - .004, 0], .0014]], wire, 5) };
 }
 /** The berimbau: a loop of cord holds the gourd and pulls the wire to the wood. The right hand has the stick and the rattle, the left hand the coin. */
-const BERIMBAU = play('stand', [0, PI / 2 + .25, 0], [[-.1, .23, .05], [.11, 1.06, .385]], [], { hands: [[-.16, 1.15, .4], [.1, 1.12, .335]] }), berimbau = k => {
-  const L = 1.36, m = .1, b = bow(k, { long: L, mid: m, sag: .14, r: .0125, wood: M.boxwood, wire: M.steel, g: { y: .21, r: .073, deep: .125, open: .042 }, pinch: .035, gourd: M.varnish }), to = p => { const [x, y, z] = own(BERIMBAU)(p); return [x, y, z - .05]; }, h = to(BERIMBAU.hands[0]), tip = [-m, .42, 0], v = f => h.map((q, i) => mix(q, tip[i], f)), rattle = to([-.185, 1.07, .4]);
+const BERIMBAU = { ...play('stand', [0, PI / 2 + .25, 0], [[-.1, .23, .05], [.11, 1.06, .385]], []), hands: [[-.16, 1.15, .4], [.1, 1.12, .335]] }, berimbau = k => {
+  const L = 1.36, m = .1, b = bow(k, { long: L, mid: m, sag: .14, r: .0125, wood: M.boxwood, wire: M.steel, g: { y: .21, r: .073, deep: .125, open: .042 }, pinch: .035, gourd: M.varnish }), to = p => { const [x, y, z] = beside(BERIMBAU)(p); return [x, y, z - .05]; }, h = to(BERIMBAU.hands[0]), tip = [-m, .42, 0], v = f => h.map((q, i) => mix(q, tip[i], f)), rattle = to([-.185, 1.07, .4]);
   return k.at(k.group(b.stave, b.body, b.wire, k.weld(k.group([.62, .67, .95, 1, 1.05].map(y => { const e = .004; return pipe([[b.x(y - e * 2), y - e * 2, 0], [b.x(y + e * 2), y + e * 2, 0]], .0128, {}, { sides: 7 }); })), M.felt), k.at(k.cyl(.0135, .0135, .007, M.leather, 10), -m, L - .004, 0), beams(k, [[[-m - .01, .004, 0], [-m - .008, .03, 0], .0045], ...row(4, i => [[b.x(.05 + i * .008) - .014, .05 + i * .008, 0], [b.x(.05 + i * .008) + .014, .052 + i * .008, 0], .0135])], M.gut, 6),
     k.weld(k.group(both(s => [k.tube([[b.out + .018, .21, 0], [b.x(.21), .214 + s * .004, s * .016], [.035 - m, .214 + s * .004, s * .006], [.03 - m, .214, 0]], .0025, {}, 10, 5)])), M.gut),
-    ...held([k.bar(v(-.12), v(1.12), .0035, M.maple, 6), k.at(k.turn(k.cyl(.016, .016, .003, M.brass, 12), 0, 0, PI / 2), .016 - m, .345, .004), k.at(lathe(k, [[.001, 0], [.034, 0], [.036, .02], [.03, .055], [.014, .1], [.001, .106]], 12, M.cane), rattle[0], rattle[1] - .075, rattle[2]), k.at(k.turn(k.mesh(new k.T.TorusGeometry(.016, .003, 5, 10), M.cane), 0, .6, 0), rattle[0], rattle[1] + .04, rattle[2])])), 0, 0, .05); // the whole with the stick stands over the middle
+    ...[k.bar(v(-.12), v(1.12), .0035, M.maple, 6), k.at(k.turn(k.cyl(.016, .016, .003, M.brass, 12), 0, 0, PI / 2), .016 - m, .345, .004), k.at(lathe(k, [[.001, 0], [.034, 0], [.036, .02], [.03, .055], [.014, .1], [.001, .106]], 12, M.cane), rattle[0], rattle[1] - .075, rattle[2]), k.at(k.turn(k.mesh(new k.T.TorusGeometry(.016, .003, 5, 10), M.cane), 0, .6, 0), rattle[0], rattle[1] + .04, rattle[2])].map(inHand)), 0, 0, .05); // the whole with the stick stands over the middle
 };
 /** The uhadi of the Xhosa: a large gourd near the lower end, a ring of cloth between it and the wood, and nothing between the wire and the wood. */
-const UHADI = play('stand', [0, PI / 2 + .3, 0], [[-.13, .28, 0], [.12, 1.2, .43]], [], { hands: [[-.13, 1.02, .46], [.115, .985, .4]] }), uhadi = k => {
-  const L = 1.25, m = .13, b = bow(k, { long: L, mid: m, sag: .12, r: .011, wood: M.varnish, wire: M.brass, g: { y: .28, r: .1, deep: .175, open: .052 }, gourd: M.pear }), to = own(UHADI), h = to(UHADI.hands[0]), tip = [-m, .2, 0], v = f => h.map((q, i) => mix(q, tip[i], f));
+const UHADI = { ...play('stand', [0, PI / 2 + .3, 0], [[-.13, .28, 0], [.12, 1.2, .43]], []), hands: [[-.13, 1.02, .46], [.115, .985, .4]] }, uhadi = k => {
+  const L = 1.25, m = .13, b = bow(k, { long: L, mid: m, sag: .12, r: .011, wood: M.varnish, wire: M.brass, g: { y: .28, r: .1, deep: .175, open: .052 }, gourd: M.pear }), to = beside(UHADI), h = to(UHADI.hands[0]), tip = [-m, .2, 0], v = f => h.map((q, i) => mix(q, tip[i], f));
   return k.group(b.stave, k.at(b.body, b.body.position.x + .016, .28, 0), b.wire, k.at(k.turn(k.at(k.cyl(.026, .026, .022, M.hammer, 12), 0, -.002, 0), 0, 0, -PI / 2), b.out - .002, .28, 0), beams(k, [.02, L - .03].flatMap(y => row(3, i => [[b.x(y) - .011, y + i * .005, 0], [b.x(y) + .011, y + i * .005, 0], .0118])), M.brass, 6),
-    k.weld(k.group(both(s => [k.tube([[b.out + .03, .28, s * .02], [b.x(.28), .28 + s * .01, s * .014], [b.x(.28) - .013, .28, 0]], .0025, {}, 8, 5)])), M.gut), ...held([k.bar(v(-.1), v(1.25), .0022, M.cane, 5)]));
+    k.weld(k.group(both(s => [k.tube([[b.out + .03, .28, s * .02], [b.x(.28), .28 + s * .01, s * .014], [b.x(.28) - .013, .28, 0]], .0025, {}, 8, 5)])), M.gut), inHand(k.bar(v(-.1), v(1.25), .0022, M.cane, 5)));
 };
 /** The lesiba: a straight stick, a wire along it, and at the end near the mouth a flat leaf of quill in line with the wire. */
 const lesiba = k => { const L = 1.17, r = .0095, q = L - .035; return k.group(k.cyl(r * .8, r, L, M.pear, 9), k.bar([0, .035, r * .95], [0, q - .05, r + .006], .0011, M.copper, 4), k.many(k.cyl(r * 1.08, r * 1.08, .0035, {}, 9), row(5, i => [0, .028 + i * .005, 0]), M.copper), k.many(k.cyl(r * 1.1, r * 1.1, .012, {}, 9), [.4, .78].map(y => [0, y, 0]), M.brass),

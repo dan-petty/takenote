@@ -1,6 +1,7 @@
 // Small models of regional flutes, oboes, trumpets and horns of the world, see docs/MODELS.md. All measures here are millimeters, from the sources in data/instruments.
 // A pipe stands upright on y = 0 with the mouth end on top and its front, the side of the finger holes, to +z. The right side of the player is -x. Each function returns { make, hold }, so that the lips meet the same mouthpiece that is drawn.
 import { M, shade } from '../../core/materials.js';
+import { inHand } from '../build/player.js';
 import { arc, pipe, skin, smooth } from '../build/shapes.js';
 import { NOSE, RAD, aim, band, down, held, holes, knots, lathe, mm, mouth, moved, oval, reed, rim, rings, rods, squared, studs, table } from '../build/world-winds.js';
 
@@ -221,7 +222,7 @@ function yidaki() {
 function vaksin() {
   const long = 1000, d = 62, wide = even(d), green = shade(M.boxwood, .02), stickEnd = [-d / 2 - 4, 560, 6];
   return {
-    make: k => { const stick = k.bar([-150, 470, 44].map(mm), stickEnd.map(mm), .0045, M.maple, 7); stick.userData.held = true; return k.group(lathe(k, [[0, d], [980, d], [986, d + 5], [992, d + 3], [1000, d - 4]], green, { deep: 70, wall: 6, sides: 18 }), mouth(k, 68, d - 14), mouth(k, long, 21), rings(k, [[944, d + 3, 36]], shade(M.leather, -.1), 18), ...[300, 640].map(y => lathe(k, [[y - 7, d], [y - 2, d + 6], [y + 2, d + 6], [y + 6, d]], shade(green, -.12), { sides: 18 })), rings(k, [[180, d + 1.6, 26]], RED, 18), rings(k, [[210, d + 1.6, 26]], M.paint, 18), studs(k, wide, [[566, 9, -88, 26], [545, 7, -74, 16], [592, 7, -98, 14]], shade(green, -.3), .3), stick); },
+    make: k => { const stick = inHand(k.bar([-150, 470, 44].map(mm), stickEnd.map(mm), .0045, M.maple, 7)); return k.group(lathe(k, [[0, d], [980, d], [986, d + 5], [992, d + 3], [1000, d - 4]], green, { deep: 70, wall: 6, sides: 18 }), mouth(k, 68, d - 14), mouth(k, long, 21), rings(k, [[944, d + 3, 36]], shade(M.leather, -.1), 18), ...[300, 640].map(y => lathe(k, [[y - 7, d], [y - 2, d + 6], [y + 2, d + 6], [y + 6, d]], shade(green, -.12), { sides: 18 })), rings(k, [[180, d + 1.6, 26]], RED, 18), rings(k, [[210, d + 1.6, 26]], M.paint, 18), studs(k, wide, [[566, 9, -88, 26], [545, 7, -74, 16], [592, 7, -98, 14]], shade(green, -.3), .3), stick); },
     hold: held('stand', { tip: [0, long, -8], ...down(.52, .22), right: [-150, 470, 44], left: [14, 850, -62], elbows: [[-1, -.7, -.2], [1, -.7, 0]] }),
   };
 }

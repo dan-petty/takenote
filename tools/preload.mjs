@@ -12,9 +12,9 @@ export function needs(from) {
   }; for (const f of [from].flat()) walk(f); return [...seen];
 }
 /** The styles of the menu and the small models are loaded by name, and the first scene of the menu is the first page. A file of a style that left the menu is not asked for. */
-const START = scenes[0].id, dir = d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).sort().map(f => `${d}/${f}`),
+const START = scenes[0].id,
   menu = () => fs.readFileSync(path.join(root, 'src/styles/index.js'), 'utf8').match(/const ids = \[(.*?)\]/s)[1].match(/[\w-]+/g).map(i => `src/styles/${i}.js`).filter(f => fs.existsSync(path.join(root, f)));
-export const first = () => needs(['src/app.js', ...menu()]), start = () => { const have = new Set(first()); return needs([`src/scenes/${START}.js`, ...dir('src/instruments/small')]).filter(f => !have.has(f)); };
+export const first = () => needs(['src/app.js', ...menu()]), start = () => { const have = new Set(first()); return needs([`src/scenes/${START}.js`, ...GROUPS.map(g => `src/instruments/small/${g}.js`)]).filter(f => !have.has(f)); };
 /** The data of the first page, without data/ and .json, as app.data() asks for it. */
 export const data = () => ['ensembles', ...GROUPS.map(g => `instruments/${g}`)];
 export const block = () => `<!-- preload: made by tools/preload.mjs -->\n${first().map(f => `<link rel="modulepreload" href="${f}">`).join('\n')}\n<script>/* the first page is the scene ${START}: ask for its files too */

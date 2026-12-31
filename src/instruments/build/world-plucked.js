@@ -4,6 +4,7 @@ import * as T from 'three';
 import { mesh } from '../../core/kit.js';
 import { M } from '../../core/materials.js';
 import { turned } from './crank-and-harp.js';
+import { holding } from './player.js';
 import { outline, pipe, skin, smooth, widthOf } from './shapes.js';
 
 const PI = Math.PI;
@@ -42,7 +43,7 @@ export const fretsAt = (foot, S, steps) => steps.map(n => foot + S * 2 ** (-n / 
 /** Low ridges across a neck, for frets of metal and of gut. where: [[y, width], ...]. */
 export const ridges = (k, where, z, hint = M.steel, high = 1.2, t = 1.6) => k.many(skin([[-t / 2, 0], [0, high], [t / 2, 0]].map(([y, h]) => [[-.5, y, h], [.5, y, h]]), hint, { flip: true }), where.map(([y, w, x = 0]) => [x, y, z, 0, w, 1, 1]), hint);
 /** Strings as one mesh, each with three sides. lines: [[point, point, ...], ...]. */
-export const strings = (k, lines, r, hint = M.gut) => k.weld(k.group(lines.flatMap(l => l.slice(1).map((p, i) => pipe([l[i], p], r, hint, { sides: 3, ends: false })))), hint);
+export const strings = (k, lines, r, hint = M.gut) => k.weld(k.group(lines.map(l => pipe(l, r, hint, { sides: 3, ends: false }))), hint);
 /** A straight course over the bridge at foot and the nut: [y, z] each. xs, xn: the places at both. tail: [y, z, share of the width], where the strings end below the bridge. on(i): where string i goes behind the nut. */
 export const course = ({ xs, xn, foot, nut, tail, on }) => xs.map((x, i) => [...(tail ? [[x * (tail[2] ?? 1), tail[0], tail[1]]] : []), [x, ...foot], [xn[i], ...nut], ...(on ? [on(i, xn[i])] : [])]);
 
@@ -73,13 +74,7 @@ export const board = (k, s, thick, hint, z = 0) => k.at(k.extrude(outline(s.map(
 /** Turns an instrument that was built upright into the position in which it lies, over the middle of the floor. */
 export function lying(node, turn) { const g = new T.Group(); g.add(node); node.rotation.set(...turn); const b = new T.Box3().setFromObject(g, true), c = b.getCenter(new T.Vector3()); node.position.set(-c.x, -b.min.y, -c.z); return g; }
 
-/**
- * Lays the instrument into the hands. own: a point of the instrument in millimeters. room: the place in meters where it lies. right, left: the hands on the instrument, in its own space. A hand that is null hangs down.
- * So each hand stays on its string when the instrument moves.
- */
-export function held(how, turn, own, room, right, left, more) {
-  const e = new T.Euler(...turn), go = p => new T.Vector3(...p).multiplyScalar(.001).applyEuler(e), at = new T.Vector3(...room).sub(go(own));
-  return { how, turn, at: at.toArray(), hands: [right, left].map(p => p && go(p).add(at).toArray()), ...more };
-}
+/** Lays the instrument into the hands. own: its point in millimeters that comes to the place room beside the player, in meters. right, left: the hands on the instrument, in its own space. */
+export const held = (how, turn, own, room, right, left, more) => holding(how, { turn, here: own, there: room, hands: [right, left], ...more });
 /** The neck points to the left hand and up by so many degrees. back: how far the front looks up. yaw: how far the neck goes to the front. */
 export const neckUp = (degrees, back = -.08, yaw = 0) => [back, yaw, -(90 - degrees) * PI / 180];
