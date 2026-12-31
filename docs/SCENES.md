@@ -66,3 +66,11 @@ SIZE=390x780 PX=3e5 node tools/cam.mjs .local/shots phone 'scene=range&style=cop
 ```
 
 `EVAL='...'` runs code in the page first, for example `app.content.note(69, true)`. `JS_ONLY=1` prints the result and takes no picture. `LIVE=1` runs the page with movement. More pictures in one call are faster: the page stays open, and only the first one loads it. This tool needs Podman. Without it, look at the page in your browser.
+
+A graphics card draws a picture in seconds, also when your computer is busy. If you have a Kubernetes cluster with one, put `tools/far.sh` before the command. It starts a browser there, gives its address to the command, and stops it after the last job:
+
+```sh
+tools/far.sh node tools/cam.mjs .local/shots one 'scene=stage&arg=bayreuth-1876&style=panel' two 'scene=field&style=chromo'
+```
+
+The cluster needs a deployment that runs `playwright launch-server` with Chromium on port 3000. `SHOT_BROWSER=<namespace>/<deployment>` names it. Your files stay on your computer: the tool answers each request of the page. Some labels can stand in other places than in a picture of the local browser, so make the two pictures of a comparison in the same way.
