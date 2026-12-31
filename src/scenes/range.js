@@ -1,11 +1,12 @@
 // One keyboard from the lowest to the highest note of music, and behind it what each instrument can play: a beam over its keys. All families together are seven mountains:
 // in each one its beams lie on a pile, and its height over a key is the number of instruments that can play it. One family alone has a row with a name for each instrument.
 // The slider stands the beams up. Then each one is as tall as its instrument is long, beside the wave of its lowest note.
-import { library } from '../core/library.js';
+import { library, unheard } from '../core/library.js';
 import { modelOf } from '../instruments/index.js';
 import { M } from '../core/materials.js';
 import { C_AIR, hz, pretty } from '../core/music.js';
 import { button, cite, credits, el } from '../core/notes.js';
+import { BEAT, gentle, hold, joined, listed, share, stroll, together } from '../core/pace.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
 import { person } from '../instruments/build/player.js';
 import { tone } from '../core/tuning.js';
@@ -25,6 +26,7 @@ const UNSW = (title, page) => ({ publisher: 'University of New South Wales', tit
 const wiki = title => ({ publisher: 'Wikipedia', title, url: `https://en.wikipedia.org/wiki/${title.replace(/ /g, '_')}` }), KEYS = wiki('Musical keyboard'), HEARING = wiki('Hearing range'), PLAYERS = wiki('Orchestra'), FOLDS = wiki('Vocal cords'), REEDS = wiki('Free reed aerophone');
 const ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), some = v => Math.max(1e-4, v); // a size of zero has no normals
 const painted = m => m.tone + 2 * (m.accent || 0); // the tone and the accent of a material in one number, see paint() in kit.js
+const TURNS = 80; // the most steps in which all who have a note play it: of a larger number a few play together
 const MANY = 46; // so many can stand beside each other in the drawing of the sizes. Of a larger choice only FEW of the known ones come
 let last = null; // the note that was lit stays lit from one visit to the next
 
@@ -35,7 +37,7 @@ export default {
     // s: what the page shows. filter: a family or 'all' or 'orchestra'. one: the chosen instrument. note: the lit key. own: the visitor has pressed it. hover: what the pointer is on. t: the slider. tour: who plays by itself.
     const from = R.parse(arg, lib), first = index.get(from.one) ?? null, s = { filter: from.filter || (first == null ? 'all' : R.homeOf(rows[first])), one: first, note: null, own: false, hover: null, t: from.size ? 1 : 0, tour: null }; if (arg && !from.filter && !from.size && !from.one) setArg(''); // an address must name what the page shows
     if (first != null && !R.chosen(rows[first], s.filter)) s.filter = R.homeOf(rows[first]);
-    const shown = () => rows.map((_, i) => i).filter(i => R.chosen(rows[i], s.filter)), family = f => R.FAMILIES.find(([k]) => k === f)?.[1], live = () => eng.content === c, can = (n, i) => R.reaches(rows[i], n);
+    const shown = () => rows.map((_, i) => i).filter(i => R.chosen(rows[i], s.filter)), family = f => R.FAMILIES.find(([k]) => k === f)?.[1], live = () => eng.content === c, can = (n, i) => R.reaches(rows[i], n), sings = i => !!sounds.items[rows[i].id];
     /** How many of the choice have no range in the data: they are not counted, because nobody knows if they have a note. */
     const without = () => all.filter(x => R.chosen({ x, section: x.section }, s.filter)).length - lay.list.length;
     /** Many equal boxes in one mesh, each with its own number and its own material. */
@@ -133,9 +135,9 @@ export default {
     /** Marks what belongs together. The color of sound: the lit key and all that can play it. The mark of the pointer: a beam with all its keys, or a key with all its beams. */
     function light() {
       const i = solo() ?? (s.note == null && s.hover?.key == null ? s.one : null), n = s.tour?.note ?? s.note, part = (mesh, at, n = 1) => ({ mesh, at, n }), marks = [], loud = heard() || i != null || s.hover?.key != null ? [] : marks /* a silent note is only marked, and what is under the pointer comes before it */, own = (k, n) => (rows[k].only ? part(beads, tones.findIndex(q => q.i === k && q.n === n)) : part(beams, k)); // of a rod only the bead of this note
-      if (i != null) { const r = rows[i], a = Math.max(R.LOW, r.low); if (!piles || s.t > .5) (s.tour ? loud : marks).push(part(beams, i)); if (!s.tour && r.only && (!piles || s.t > .5)) for (const n of r.only) marks.push(own(i, n)); if (!s.tour) marks.push(...(r.only ? [...r.only].map(n => part(keys, n - R.LOW)) : [part(keys, a - R.LOW, Math.min(R.HIGH, r.high) - a + 1)])); }
+      if (i != null) { const r = rows[i], a = Math.max(R.LOW, r.low); if (!piles || s.t > .5) (s.tour ? loud : marks).push(...(s.tour?.rows ?? [i]).map(j => part(beams, j))); if (!s.tour && r.only && (!piles || s.t > .5)) for (const n of r.only) marks.push(own(i, n)); if (!s.tour) marks.push(...(r.only ? [...r.only].map(n => part(keys, n - R.LOW)) : [part(keys, a - R.LOW, Math.min(R.HIGH, r.high) - a + 1)])); }
       else { if (n != null && s.t < .02) { if (piles) loud.push(lamps); for (const k of reached()) loud.push(own(k, n)); } if (s.hover?.key != null) { marks.push(part(keys, s.hover.key - R.LOW)); if (s.t < .02 && !piles) for (const k of lay.list.filter(k => can(s.hover.key, k))) marks.push(own(k, s.hover.key)); } }
-      if (s.tour && i != null && n != null && rows[i].only && can(n, i)) loud.push(own(i, n)); if (n != null && n >= R.LOW && n <= R.HIGH) loud.push(part(keys, n - R.LOW)); eng.highlight(marks.length ? marks : null); eng.sounds(lit && loud.length ? loud : null);
+      if (s.tour && i != null && n != null) for (const j of s.tour.rows ?? [i]) if (rows[j].only && can(n, j)) loud.push(own(j, n)); if (n != null && n >= R.LOW && n <= R.HIGH) loud.push(part(keys, n - R.LOW)); eng.highlight(marks.length ? marks : null); eng.sounds(lit && loud.length ? loud : null);
     }
     const show = () => { lines(); light(); eng.touch(); };
     /** The light starts at the key and runs to the back. */
@@ -207,8 +209,8 @@ export default {
       const n = sweep ? HOME : s.note, r = rows[s.one], list = n == null ? [] : lay.list.filter(i => can(n, i)), size = s.t > .5; const kin = R.kinOf(s.filter), parts = R.HALVES.filter(h => h[1] === kin); halves.hidden = !parts.length; halves.replaceChildren(...[[kin, 'All of them'], ...parts.map(([id, , text]) => [id, text])].map(([id, text]) => el('button', { type: 'button', 'data-id': id, onclick: () => { choose(id); halves.querySelector(`[data-id="${id}"]`)?.focus({ preventScroll: true }); } }, text)));
       for (const [box, id] of [[chips, kin], [halves, s.filter], [modes, size ? '1' : '0']]) for (const b of box.children) { const on = b.dataset.id === id; b.setAttribute('aria-pressed', on); if (on) box.scrollLeft = b.offsetLeft - box.offsetLeft - (box.clientWidth - b.offsetWidth) / 2; /* on a phone the row slides */ }
       now.replaceChildren(...(size && n != null ? [el('b', {}, `${R.tell(n)}. `), ofWave(n)] : size && !r ? ['Each beam is as tall as its instrument is long. An open tube must hold half a wave, and a tube with one closed end a quarter. Strings and voices know other tricks: they stay far below the curves. ', cite(PIPES)] : n == null ? ['Press a key of the great keyboard.'] : [el('b', {}, `${R.tell(n)}. `), R.reach(list.length, lay.list.length, R.NOUN[s.filter])])); now.hidden = n == null && !!r; more.textContent = size ? !names || lay.list.length > MANY ? 'These are only the best known ones. Choose a family to see more.' : '' : (n != null && R.about(n)) || ''; more.hidden = !more.textContent;
-      hear.hidden = !list.length || size; hear.textContent = s.tour?.all ? 'Stop' : `Hear this note on ${list.length === 1 ? 'it' : `all ${list.length}`}`; const each = n == null || size ? lay.list.filter(i => !size || next[0][i].v) : list; which.hidden = !each.length; which.replaceChildren(el('summary', {}, each === list ? 'Which ones?' : `${each.length} names`), el('ul', {}, ...[...each].reverse().map(i => el('li', {}, button(rows[i].name, () => pick(i, true))))), ...(without() > 0 && !size ? [el('p', { className: 'when' }, `${without()} more are not counted, because they have no fixed range: many drums, and machines that can play any note.`)] : []));
-      card.hidden = !r; if (r) card.replaceChildren(button('Close', () => pick(null), 'close'), el('h2', {}, r.name), el('p', { className: 'when' }, `${say(r)}. ${r.x.range.note ? `${r.x.range.note.replace(/\.?$/, '.')} ` : ''}`, cite(r.x.range.ref)), el('div', { className: 'three', role: 'group', 'aria-label': 'Play' }, ...R.three(r).map(k => button(pretty(k === r.low ? r.x.range.low : k === r.high ? r.x.range.high : k), () => { quiet(); sing(r, [k]); }))), el('p', {}, ...(size ? why(r) : [r.x.what])), ...(modelOf(r.id)?.id === r.id ? [button('Take it apart', () => open({ scene: 'workshop', arg: r.id }))] : []), button('Read about it', () => open({ scene: 'field', arg: r.id })));
+      const able = list.filter(sings).length; hear.hidden = !able || size; hear.textContent = s.tour?.all ? 'Stop' : `Hear this note on ${able < list.length ? `${able} of them` : able === 1 ? 'it' : `all ${able}`}`; const each = n == null || size ? lay.list.filter(i => !size || next[0][i].v) : list; which.hidden = !each.length; which.replaceChildren(el('summary', {}, each === list ? 'Which ones?' : `${each.length} names`), el('ul', {}, ...[...each].reverse().map(i => el('li', {}, button(rows[i].name, () => pick(i, true))))), ...(without() > 0 && !size ? [el('p', { className: 'when' }, `${without()} more are not counted, because they have no fixed range: many drums, and machines that can play any note.`)] : []));
+      card.hidden = !r; if (r) card.replaceChildren(button('Close', () => pick(null), 'close'), el('h2', {}, r.name), el('p', { className: 'when' }, `${say(r)}. ${r.x.range.note ? `${r.x.range.note.replace(/\.?$/, '.')} ` : ''}`, cite(r.x.range.ref)), !sings(s.one) ? el('p', { className: 'when' }, unheard(r.x)) : el('div', { className: 'three', role: 'group', 'aria-label': 'Play' }, ...R.three(r).map(k => button(pretty(k === r.low ? r.x.range.low : k === r.high ? r.x.range.high : k), () => { quiet(); sing(r, [k]); }))), el('p', {}, ...(size ? why(r) : [r.x.what])), ...(modelOf(r.id)?.id === r.id ? [button('Take it apart', () => open({ scene: 'workshop', arg: r.id }))] : []), button('Read about it', () => open({ scene: 'field', arg: r.id })));
     }
     const words = () => (s.t > .5 ? 'Low notes are long waves, so large instruments sound low. Touch an instrument to see its name and its wave.' : piles ? 'Play the long keyboard. The higher a mountain, the more instruments can play that key.' : 'Each beam covers the keys that an instrument can play. Press a key, or a beam.');
     const tellAll = () => { c.caption = words(); const cap = document.getElementById('cap'); if (live() && cap) cap.textContent = c.caption; }, mark = () => setArg(R.address({ filter: s.filter, size: s.t > .5, one: rows[s.one]?.id }, s.one != null && R.homeOf(rows[s.one])));
@@ -218,7 +220,7 @@ export default {
     /** The choice has changed: new places, a new view, new words. */
     function settle() { plan(); s.hover = null; front = goal = back(); go(); fill(); measures(); travel(); refresh(); write(); tellAll(); mark(); show(); }
     /** An instrument is chosen. loud: it also plays. From the mountains the way goes to the rows of its family. */
-    function pick(i, loud) { quiet(); s.one = i; s.hover = null; if (i != null) s.note = null; if (i != null && (piles || !lay.list.includes(i))) { s.filter = R.homeOf(rows[i]); settle(); } else { if (names) label(); if (s.t > .98) fill(); else guest(null); refresh(); write(); mark(); show(); } if (loud && i != null) sing(rows[i]); }
+    function pick(i, loud) { quiet(); s.one = i; s.hover = null; if (i != null) s.note = null; if (i != null && (piles || !lay.list.includes(i))) { s.filter = R.homeOf(rows[i]); settle(); } else { if (names) label(); if (s.t > .98) fill(); else guest(null); refresh(); write(); mark(); show(); } if (loud && i != null && sings(i)) sing(rows[i]); }
     let timers = []; const after = (ms, f) => timers.push(setTimeout(f, ms)), voices = new Map();
     function quiet() { timers.forEach(clearTimeout); timers = []; const t = s.tour; if (!t) return; s.tour = null; t.voice?.stop(); for (const n of [...down]) if (!voices.has(n)) press(n, false); front = goal = back(); if (t.all) { guest(null); write(); } show(); }
     const strike = (id, n, o) => { const t = tone(lib.get(id), n); return sound.play(id, t.note, { ...o, bend: t.bend }); }; // a scale of its own has other steps than the keys
@@ -228,16 +230,19 @@ export default {
     function sing(r, list = R.three(r)) {
       const i = index.get(r.id), mine = (s.tour = { row: i, note: null, voice: null }), step = k => {
         if (s.tour !== mine) return; const n = list[k]; if (n == null) { s.tour = s.note = null; front = goal = back(); return show(); }
-        mine.voice = strike(r.id, n); mine.note = s.note = n; front = goal = body[i].z; press(n, true); show(); after(740, () => { mine.voice.stop(); press(n, false); show(); }); after(850, () => step(k + 1));
+        mine.voice = strike(r.id, n); mine.note = s.note = n; front = goal = body[i].z; press(n, true); show(); after(2000 * BEAT - 110, () => { mine.voice.stop(); press(n, false); show(); }); after(2000 * BEAT, () => step(k + 1));
       }; sound.wake?.(); show(); load(r.id).then(() => step(0));
     }
-    /** All instruments that have the note play it, one after the other. */
+    /** All instruments that have the note play it. When they are many, a few neighbors play together. Each step stays until one has read who they are. */
     function tour() {
-      const n = s.note, go = lay.list.filter(i => can(n, i)), mine = (s.tour = { all: true, row: go[0], note: n, voice: null }); sound.wake?.(); press(n, true); write();
-      const step = async k => {
-        if (s.tour !== mine) return; const i = go[k]; if (i == null) return quiet(); for (const j of go.slice(k + 1, k + 4)) sound.ready(rows[j].id).catch(() => {}); await load(rows[i].id); if (s.tour !== mine) return;
-        mine.row = i; mine.voice = strike(rows[i].id, n); front = goal = body[i].z; now.replaceChildren(el('b', {}, `${rows[i].name}. `), `${k + 1} of ${go.length}`); guest(i); show(); after(640, () => mine.voice.stop()); after(720, () => step(k + 1));
-      }; step(0);
+      const n = s.note, go = lay.list.filter(i => can(n, i) && sings(i)), who = l => listed(l.map(i => rows[i].name), 9), way = joined(go, TURNS, (a, b) => who([...a, ...b]).length + ([...a, ...b].some(i => rows[i].x.tones) ? 1e3 /* a scale of its own is out of tune beside others */ : 0)); let hush = null, seen = 0;
+      const mine = (s.tour = { all: true, row: go[0], note: n, voice: { stop: () => walk.stop() } }), walk = stroll({
+        ready: k => Promise.all((way[k] || []).map(i => sound.ready(rows[i].id))), changed: on => { if (on) return; hush?.(); if (s.tour === mine) quiet(); },
+        step(k) {
+          const l = way[k], old = hush; if (s.tour !== mine || !l) return 0; const long = hold(who(l)); mine.rows = l; mine.row = l.at(-1); front = goal = body[mine.row].z; now.replaceChildren(el('b', {}, `${who(l)}. `), `${seen += l.length} of ${go.length}`); guest(mine.row); show();
+          hush = together(gentle(sound), l.map(i => ({ id: rows[i].id, ...tone(rows[i].x, n), force: share(l.length) })), long); old?.(.2); return long;
+        },
+      }); sound.wake?.(); press(n, true); write(); walk.start();
     }
     /** Who sounds when a key is pressed: the chosen instrument if it can, the piano, or below and above it the pipe organ. */
     const voice = n => (s.one != null && can(n, s.one) ? rows[s.one].id : inPiano(n) ? 'grand-piano' : 'pipe-organ');
@@ -324,8 +329,8 @@ export default {
         const now = performance.now(), dt = frame && Math.max(frame, Math.min(.35, (now - clock) / 1000)); clock = now; // a slow machine shows fewer steps, and not a slower move
         if (type !== eng.style) { type = eng.style; if (names && moving === 1) { plan(); pose(1); } if (names || s.t > .98) refresh(); } if (still || !dt) return; let busy = false; if (moving < 1) { moving = Math.min(1, moving + dt / .7); pose(moving); busy = true; if (moving === 1) { fill(); refresh(); } }
         if (sweep) { sweep.t += dt / RUN; const n = Math.round(mix(R.LOW, HOME, 1 - (1 - Math.min(1, sweep.t)) ** 2)); if (n !== s.note) { s.note = n; busy = true; } if (sweep.t >= 1) { sweep = null; write(); } }
-        if (front > goal) { front = Math.max(goal, front - dt * Math.max(60, lay.deep * 2.4)); busy = true; } const h = s.t < .02 ? s.hover?.row ?? s.tour?.row ?? s.one : null;
-        for (const i of new Set([...lifted.keys(), h])) if (i != null) { const v = lifted.get(i) || 0, to = i === h ? 1 : 0, q = Math.abs(to - v) < .02 ? to : v + (to - v) * Math.min(1, dt * 14); if (q !== v) busy = true; if (q) lifted.set(i, q); else lifted.delete(i); }
+        if (front > goal) { front = Math.max(goal, front - dt * Math.max(60, lay.deep * 2.4)); busy = true; } const h = s.t < .02 ? s.hover?.row ?? s.tour?.row ?? s.one : null, up = h != null && h === s.tour?.row ? s.tour.rows ?? [h] : [h];
+        for (const i of new Set([...lifted.keys(), ...up])) if (i != null) { const v = lifted.get(i) || 0, to = up.includes(i) ? 1 : 0, q = Math.abs(to - v) < .02 ? to : v + (to - v) * Math.min(1, dt * 14); if (q !== v) busy = true; if (q) lifted.set(i, q); else lifted.delete(i); }
         if (s.t > .98 && (s.hover?.row != null || s.tour || down.size)) { beat += dt; lines(); eng.touch(); } if (busy) { place(); light(); }
       },
       end() { last = s.own ? s.note : null; quiet(); stop.abort(); clearTimeout(wait); for (const v of voices.values()) v.stop(); for (const { m } of made.values()) m.traverse(o => o.geometry?.dispose()); for (const m of [keys, floors, lamps, beams, beads]) m.dispose(); }, // the engine frees only what stands in the drawing now, and a model that was shown before does not

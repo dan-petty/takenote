@@ -2,12 +2,12 @@
 import { yearText } from '../core/ages.js';
 import { KIND } from '../core/engine.js';
 import { place, beside as edge, rings, within } from '../core/globe.js';
-import { SECTIONS, library, span } from '../core/library.js';
+import { SECTIONS, library, mutes, span, unheard } from '../core/library.js';
 import { ACCENT, M } from '../core/materials.js';
-import { midi, pretty } from '../core/music.js';
+import { pretty } from '../core/music.js';
 import { button, cite, credits, el } from '../core/notes.js';
 import { close as almost, find as search, prepare } from '../core/search.js';
-import { tone, typical } from '../core/tuning.js';
+import { plays, tone, typical } from '../core/tuning.js';
 import { DEEP, REGIONS, family, regionOf, shelves, spread, telling, travellers, way, ways } from '../core/world.js';
 import { near, readYear, stage, turns, yearArg } from '../core/years.js';
 import { letter } from '../graph/letters.js';
@@ -85,15 +85,15 @@ export default {
     const region = r => set({ region: r, x: null, travel: false }), world = () => set({ region: null, x: null, travel: false }), travel = x => set({ travel: true, root: x, x: null, region: null });
 
     // Sound: only after a click or a key. What sounds stands in its color.
-    let timer = 0; const mute = new Set() /* no sound was found or made for them yet */, voices = new Map(), ring = x => { const p = x && shown?.pieces[shown.xs.indexOf(x)]; eng.sounds(p || (x && stands.find(s => s.r.id === x.home.region)?.on) || null); }, hear = x => { if (mute.has(x)) return; const n = tone(x, typical(x)); sound.play(x.id, n.note, { bend: n.bend, dur: 1.3, force: .75 }); ring(x); clearTimeout(timer); timer = setTimeout(() => ring(null), 1400); };
-    Promise.all(all.map(async x => { if (!await sound.about(x.id)) mute.add(x); })).then(() => { if (state.x && mute.has(state.x)) write(); else tell(); }).catch(() => {}); // it does not hold up the picture
+    let timer = 0; let mute = new Set() /* who has no sound */; const voices = new Map(), ring = x => { const p = x && shown?.pieces[shown.xs.indexOf(x)]; eng.sounds(p || (x && stands.find(s => s.r.id === x.home.region)?.on) || null); }, hear = x => { if (mute.has(x)) return; const { note, bend } = tone(x, typical(x)); sound.play(x.id, note, { bend, dur: 1.3, force: .75 }); ring(x); clearTimeout(timer); timer = setTimeout(() => ring(null), 1400); };
+    mutes(all, sound).then(s => { mute = s; if (state.x && mute.has(state.x)) write(); else tell(); }).catch(() => {}); // it does not hold up the picture
     /** The first click plays a note and tells more, the next one opens the page of the instrument. */
     const pick = x => { if (state.x === x) return open({ scene: 'field', arg: x.id }); state.x = x; hear(x); lit(); setArg(name()); write(); eng.touch(); };
 
     // The text.
     const head = el('div'), body = el('div'), slide = el('input', { type: 'range', min: 0, max: stops.length, step: 1, 'aria-label': 'Year of the instruments' }), out = el('output'), quick = el('div', { className: 'row', role: 'group', 'aria-label': 'A year' }, [1200, 1600, 1900, null].map(y => Object.assign(button(y == null ? 'All' : String(y), () => when(y), ''), { year: y }))), modes = el('div', { className: 'row', role: 'group', 'aria-label': 'What the map shows' }, button('At home', () => (state.travel ? world() : null), ''), button('How they traveled', () => (state.travel ? null : travel(state.x || lib.get(FIRST) || all[0])), ''));
     const panel = el('section', { id: 'part-panel', className: 'world' }, head, modes, el('div', { className: 'time' }, el('label', {}, slide, out), quick), body), when = y => { state.year = y == null ? null : near(stops, y); show(true); }; let ask = 0; slide.oninput = () => { cancelAnimationFrame(ask); ask = requestAnimationFrame(() => when(stops[+slide.value] ?? null)); }; side.append(panel);
-    const link = (x, f = () => { const come = eng.view.zoom > 1 && state.x !== x; pick(x); if (come) go(); }) => button(x.name, f, ''), h3 = t => el('h3', {}, t), told_ = x => el('div', { className: 'chosen' }, el('h3', {}, x.name, ...(x.own || []).map(o => el('span', { lang: o.lang }, ` ${o.text}`))), el('p', {}, `${x.home.place}${x.home.people ? `. ${x.home.people}` : ''}. ${span(x).replace(/^a/, 'A')}.`), mute.has(x) ? el('p', {}, 'We have no sound of it yet.') : null, el('p', { className: 'doors' }, mute.has(x) ? null : button('Hear it', () => hear(x), 'line'), button('Read about it', () => open({ scene: 'field', arg: x.id }), ''), state.travel && state.root === x ? null : (x.rel.earlier.length > 0 || x.rel.later.length > 0) && button('Its family', () => travel(x), ''), state.travel && button(regionOf(x.home.region).name, () => region(regionOf(x.home.region)), '')));
+    const link = (x, f = () => { const come = eng.view.zoom > 1 && state.x !== x; pick(x); if (come) go(); }) => button(x.name, f, ''), h3 = t => el('h3', {}, t), told_ = x => el('div', { className: 'chosen' }, el('h3', {}, x.name, ...(x.own || []).map(o => el('span', { lang: o.lang }, ` ${o.text}`))), el('p', {}, `${x.home.place}${x.home.people ? `. ${x.home.people}` : ''}. ${span(x).replace(/^a/, 'A')}.`), mute.has(x) ? el('p', {}, unheard(x)) : null, el('p', { className: 'doors' }, mute.has(x) ? null : button('Hear it', () => hear(x), 'line'), button('Read about it', () => open({ scene: 'field', arg: x.id }), ''), state.travel && state.root === x ? null : (x.rel.earlier.length > 0 || x.rel.later.length > 0) && button('Its family', () => travel(x), ''), state.travel && button(regionOf(x.home.region).name, () => region(regionOf(x.home.region)), '')));
     /** The families that went far, for a visitor who does not know what to choose. */
     let far; const field = el('input', { type: 'search', placeholder: 'Find an instrument', 'aria-label': 'Find an instrument and its family', id: 'find-family' }), none = el('p', { role: 'status' }), index = () => prepare([{ name: 'Instrument', items: all.map(x => [x.id, x.name]) }]); field.onchange = () => { const v = field.value.trim(); if (!v) return; const l = index(), [q] = [...search(l, v, 1), ...almost(l, v, 1)], x = q && lib.get(q.arg); none.textContent = x ? '' : `Nothing found for \u201c${v}\u201d.`; if (x) travel(x); };
     const write = () => {
@@ -125,7 +125,7 @@ export default {
       click() { if (state.x) { state.x = null; lit(); setArg(name()); write(); eng.touch(); } else if (state.region || state.travel) world(); else return false; return true; },
       keys: small ? null : { id: 'violin', range: [21, 108, 60] },
       /** A key plays the chosen instrument, or one after the other of those that one sees. */
-      note(n, on, force) { voices.get(n)?.stop(); voices.delete(n); if (!on) return void (voices.size || ring(null)); const l = (shown ? shown.xs : all).filter(x => use(x) && !mute.has(x) && x.range && n >= midi(x.range.low) && n <= midi(x.range.high)), x = l.includes(state.x) ? state.x : l[Math.floor(Math.random() * l.length)], cap = document.getElementById('cap'); if (!x) { if (cap) cap.textContent = `${pretty(n)}: nobody here has this note.`; return; } const q = tone(x, n); clearTimeout(timer); voices.set(n, sound.play(x.id, q.note, { bend: q.bend, force })); ring(x); if (cap) cap.textContent = `${pretty(n)}: ${x.name}, ${x.home.place}.`; },
+      note(n, on, force) { voices.get(n)?.stop(); voices.delete(n); if (!on) return void (voices.size || ring(null)); const those = (shown ? shown.xs : all).filter(x => use(x) && plays(x, n)), l = those.filter(x => !mute.has(x)), x = l.includes(state.x) ? state.x : l[Math.floor(Math.random() * l.length)], cap = document.getElementById('cap'); if (!x) { if (cap) cap.textContent = `${pretty(n)}: ${those.length ? 'we have no sound yet of those who have this note' : 'nobody here has this note'}.`; return; } const { note, bend } = tone(x, n); clearTimeout(timer); voices.set(n, sound.play(x.id, note, { bend, force })); ring(x); if (cap) cap.textContent = `${pretty(n)}: ${x.name}, ${x.home.place}.`; },
       end() { job++; clearTimeout(timer); for (const v of voices.values()) v.stop(); }, credits: [LAND, MAP, ...credits(tales.refs)],
     };
     if (state.travel) Object.assign(state, { root: state.x, x: null }); show(false); framed = around(); write(); if (name() !== arg) setArg(name()); return c;

@@ -1104,9 +1104,9 @@
         49,
         50,
         51,
+        77,
         113,
-        118,
-        77
+        118
       ]
     },
     {
@@ -1138,7 +1138,7 @@
         "ref": 77
       },
       "what": "The most common saxophone and the usual first one for beginners. It sings in jazz, in school bands and in most classical saxophone solos.",
-      "how": "The reed opens and closes on the mouthpiece and shakes the air in a cone of thin brass. Keys close the big holes, because fingers are far too small for them. When all holes are shut, the whole tube sounds. A small hole near the neck opens for the upper octave. The brass itself hardly matters for the tone: the reed and the cone do the work.",
+      "how": "The reed opens and closes on the mouthpiece and shakes the air in a cone of thin brass. Keys close the big holes, because fingers are far too small for them. When all holes are shut, the whole tube sounds. A small hole near the neck opens for the upper octave. Many players say that the metal changes the tone. Scientists doubt it for woodwinds and look at the shape: the reed and the cone do the work.",
       "range": {
         "low": "Db3",
         "high": "A5",
@@ -1268,8 +1268,10 @@
         60,
         61,
         62,
+        77,
         96,
-        77
+        185,
+        186
       ]
     },
     {
@@ -1404,10 +1406,10 @@
         50,
         63,
         64,
+        77,
         119,
         120,
-        121,
-        77
+        121
       ]
     },
     {
@@ -2716,14 +2718,14 @@
         "ref": 137
       },
       "refs": [
-        137,
         135,
+        136,
+        137,
         138,
         139,
         140,
         141,
-        142,
-        136
+        142
       ],
       "respect": "A law of 1972 protects the wild animals of India, and the Kalbelia people lost their work with snakes. Many of them are musicians and dancers today."
     },
@@ -2896,11 +2898,11 @@
         "ref": 143
       },
       "refs": [
-        146,
-        147,
         143,
         144,
-        145
+        145,
+        146,
+        147
       ],
       "respect": "It comes from the villages of the Dai, Achang, De’ang and Wa peoples, where it went with dances and with courting. Today people play it in all of China."
     },
@@ -3099,15 +3101,15 @@
         "ref": 150
       },
       "refs": [
-        156,
         148,
+        149,
+        150,
         151,
         152,
         153,
         154,
-        149,
         155,
-        150,
+        156,
         157,
         179
       ],
@@ -3254,11 +3256,11 @@
       "respectRef": 60,
       "fromRef": 60,
       "refs": [
-        160,
         158,
         159,
-        181,
-        161
+        160,
+        161,
+        181
       ],
       "respect": "It is the work and the joy of the herders of Lesotho. Boys must go to school today, so few of them learn it. Players call the pieces birds, not songs."
     },
@@ -3419,10 +3421,10 @@
         162,
         163,
         164,
-        183,
-        182,
         165,
         166,
+        182,
+        183,
         184
       ],
       "respect": null
@@ -3630,18 +3632,18 @@
         "ref": 169
       },
       "refs": [
-        175,
-        168,
         167,
+        168,
         169,
-        176,
-        177,
-        171,
         170,
+        171,
         172,
         173,
-        178,
         174,
+        175,
+        176,
+        177,
+        178,
         180
       ],
       "respect": "It is the national instrument of Laos. UNESCO says that it brings families and villages together, and anyone may join in."
@@ -4757,6 +4759,18 @@
       "publisher": "Palestinian National Information Center, WAFA",
       "url": "https://web.archive.org/web/20210227005647/https://info.wafa.ps/ar_page.aspx?id=8793",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Music acoustics FAQ: how important are the materials?",
+      "publisher": "Joe Wolfe, UNSW Sydney",
+      "url": "https://newt.phys.unsw.edu.au/jw/musFAQ.html",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Does material affect tone quality in woodwind instruments?",
+      "publisher": "Bret Pimentel",
+      "url": "https://bretpimentel.com/does-material-affect-tone-quality-in-woodwind-instruments-why-scientists-and-musicians-just-cant-seem-to-agree/",
+      "read": "2026-12-31"
     }
   ]
 }

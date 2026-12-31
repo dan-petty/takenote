@@ -290,7 +290,7 @@
       "section": "percussion",
       "group": "tuned-percussion",
       "hs": "111.212",
-      "from": 1892,
+      "from": 1896,
       "about": true,
       "to": null,
       "back": null,
@@ -304,7 +304,7 @@
         ],
         "ref": 12
       },
-      "what": "The big, warm sister of the xylophone. Wide rosewood bars over long tubes give deep, round notes, and one player with four mallets can fill a hall. The form with two rows of bars comes from Chiapas in Mexico, from about 1892.",
+      "what": "The big, warm sister of the xylophone. Wide rosewood bars over long tubes give deep, round notes, and one player with four mallets can fill a hall. Its idea came from Africa with enslaved people. The form with two rows of bars grew in the 1890s in Chiapas in Mexico and in Guatemala.",
       "how": "The bars work like those of a xylophone, but they are wider and cut much thinner in the middle. The thin middle lowers the main tone until the second tone is about four times as fast, two octaves above. That makes the sound mellow. Under each bar hangs a closed tube. Its air column is tuned to the same note and makes it much stronger. Soft yarn heads keep the attack gentle.",
       "range": {
         "low": "C2",
@@ -426,7 +426,8 @@
         12,
         13,
         14,
-        116
+        116,
+        264
       ]
     },
     {
@@ -1204,8 +1205,9 @@
       ],
       "quirks": [
         {
-          "text": "Big Ben is cracked. The foundry said that the first hammer was more than twice as heavy as allowed. The bell cracked within three months of its first strike in 1859. Workers turned it by an eighth so that the hammer hits another place, and it still rings with the crack.",
-          "ref": 38
+          "text": "Big Ben is cracked. It happened within three months of its first strike in 1859. The foundry blamed the heavy hammer, and the designer blamed the foundry. Workers turned the bell and put in a lighter hammer, and it still rings with the crack.",
+          "ref": 265,
+          "more": 38
         },
         {
           "text": "The Tsar Bell in Moscow, the heaviest one, has never rung. In a fire in 1737 people threw cold water on it, it cracked, and a piece of more than ten tons broke off. The rest later served as a chapel.",
@@ -1260,7 +1262,8 @@
         43,
         44,
         45,
-        122
+        122,
+        265
       ]
     },
     {
@@ -1634,8 +1637,9 @@
       ],
       "quirks": [
         {
-          "text": "The rulers of colonial Trinidad banned drums. People then made music with bamboo, later with biscuit tins, and at last with empty oil drums.",
-          "ref": 59
+          "text": "After riots in the 1880s the British rulers of Trinidad banned the skin drums of the African people, or allowed them only with a license. People then made music with bamboo, later with biscuit tins, and at last with empty oil drums.",
+          "ref": 266,
+          "more": 267
         },
         {
           "text": "The steel becomes hard and brittle from all the hammer blows. In the old way the maker softens it over a bonfire with worn car tires in it.",
@@ -1646,8 +1650,9 @@
           "ref": 57
         },
         {
-          "text": "In 1951 a band from Trinidad sailed to the Festival of Britain. It was the first steelband with instruments made only from oil drums, and it showed the pan to the world.",
-          "ref": 61
+          "text": "In 1951 a steelband from Trinidad came to the Festival of Britain. Its pans were rusty and had no paint. One player said later that people did not know what to expect, but they liked it.",
+          "ref": 267,
+          "more": 63
         }
       ],
       "hear": [
@@ -1689,7 +1694,11 @@
         61,
         62,
         63,
-        64
+        64,
+        266,
+        267,
+        268,
+        269
       ]
     },
     {
@@ -1981,7 +1990,7 @@
         ],
         "ref": 80
       },
-      "what": "A little box with metal tongues that you play with your thumbs. Its family is more than a thousand years old in Africa, and in 1954 Hugh Tracey made this form of it for the whole world.",
+      "what": "A little box with metal tongues that you play with your thumbs. Its family is more than a thousand years old in Africa. In 1954 Hugh Tracey built this form of it after African instruments and sold it around the world.",
       "how": "Each tongue is a strip of spring steel, held firmly near one end by a bar. The thumb pushes the free end down and lets it snap up. A long tongue shakes slowly and sounds low, a short one sounds high. Each tongue can slide under the bar, and this tunes it. The high extra tones die in a moment and leave an almost pure note. The wooden box makes it louder.",
       "range": {
         "low": "B3",
@@ -2046,8 +2055,9 @@
           "ref": 80
         },
         {
-          "text": "Among the Shona of Zimbabwe a buzz belongs to the sound. Bottle caps or shells rattle on the instrument and help to call the spirits of the ancestors.",
-          "ref": 82
+          "text": "Among the Shona of Zimbabwe a buzz belongs to the sound. Bottle caps or shells rattle on the instrument, and many people believe that the sound draws the spirits of their ancestors closer.",
+          "ref": 271,
+          "more": 270
         }
       ],
       "hear": [
@@ -2088,7 +2098,9 @@
         80,
         81,
         82,
-        83
+        83,
+        270,
+        271
       ]
     },
     {
@@ -2397,8 +2409,9 @@
           "ref": 98
         },
         {
-          "text": "In the late 1840s American minstrel troupes already played tunes on cowbells. They made fun of the popular handbell choirs and called themselves Cowbellogians.",
-          "ref": 98
+          "text": "In the late 1840s American minstrel troupes already played tunes on cowbells. In these racist shows white performers painted their faces dark and made fun of Black people. They mocked the popular handbell choirs, too, and called themselves Cowbellogians.",
+          "ref": 98,
+          "more": 272
         },
         {
           "text": "Cows do not seem to like them. In a Swiss study cows with a bell of 5.5 kg around the neck chewed the cud for more than two hours less a day, even if the bell made no sound.",
@@ -2456,7 +2469,8 @@
         100,
         101,
         102,
-        103
+        103,
+        272
       ]
     },
     {
@@ -2695,8 +2709,8 @@
       ],
       "tones": null,
       "refs": [
-        124,
         123,
+        124,
         125
       ],
       "respect": null
@@ -2899,11 +2913,11 @@
       },
       "refs": [
         126,
+        127,
         128,
         129,
         130,
         131,
-        127,
         253
       ],
       "respect": "This is music of the Black communities of the Pacific coast. The marimba plays for dances and for the saints, but most songs for the dead do without it."
@@ -3011,10 +3025,10 @@
       ],
       "tones": null,
       "refs": [
-        133,
-        134,
+        12,
         132,
-        12
+        133,
+        134
       ],
       "respect": "It plays at rites and feasts of Maya communities and brotherhoods. Few people still play this form."
     },
@@ -3183,9 +3197,9 @@
         "ref": 137
       },
       "refs": [
+        135,
         136,
         137,
-        135,
         138
       ],
       "respect": null
@@ -3346,8 +3360,8 @@
         145,
         146,
         147,
-        256,
-        255
+        255,
+        256
       ],
       "respect": "The Hang grew out of the steelpan of Trinidad and Tobago. Its makers say so themselves: they had built and tuned steelpans for about 25 years."
     },
@@ -3469,10 +3483,10 @@
       "tones": null,
       "refs": [
         148,
+        149,
         150,
         151,
         152,
-        149,
         153,
         154
       ],
@@ -3799,13 +3813,13 @@
         }
       ],
       "refs": [
-        165,
-        164,
-        163,
+        161,
         162,
+        163,
+        164,
+        165,
         166,
         167,
-        161,
         168,
         169
       ],
@@ -4080,10 +4094,10 @@
       },
       "refs": [
         170,
+        171,
         172,
         173,
         174,
-        171,
         254
       ],
       "respect": null
@@ -4307,11 +4321,11 @@
       },
       "refs": [
         175,
+        176,
         177,
         178,
         179,
         180,
-        176,
         181
       ],
       "respect": "The bells come from the grave of a marquis. Twenty-one women were buried there with him."
@@ -4656,11 +4670,11 @@
       "respectRef": 58,
       "fromRef": 61,
       "refs": [
-        259,
-        260,
         187,
         188,
         189,
+        259,
+        260,
         261
       ],
       "respect": "This is an art of Xhosa women. Players do not change the ritual songs, out of respect, and those songs are not on this page."
@@ -4873,14 +4887,14 @@
       "respectRef": 83,
       "fromRef": 82,
       "refs": [
+        82,
+        161,
         190,
         191,
         192,
         193,
-        262,
-        82,
-        161,
-        194
+        194,
+        262
       ],
       "respect": "At a bira, a night of ceremony, this mbira calls the spirits of the ancestors. Such a night is not on this page. Masters also teach its pieces to people of all countries."
     },
@@ -5050,12 +5064,12 @@
       "respectRef": 88,
       "fromRef": 91,
       "refs": [
-        197,
         195,
+        196,
+        197,
         198,
         199,
         200,
-        196,
         263
       ],
       "respect": "Whole villages of the Chopi own this art. Its songs mock and praise things that really happened there. The size called dole belongs above all to the time when boys become men."
@@ -5227,8 +5241,8 @@
       },
       "refs": [
         201,
-        203,
         202,
+        203,
         204,
         205
       ],
@@ -5363,8 +5377,8 @@
       ],
       "tones": null,
       "refs": [
-        207,
         206,
+        207,
         208,
         257,
         258
@@ -5601,9 +5615,9 @@
         "ref": 209
       },
       "refs": [
+        209,
         210,
         211,
-        209,
         212,
         213,
         214
@@ -5836,13 +5850,13 @@
         "ref": 215
       },
       "refs": [
+        215,
         216,
+        217,
+        218,
         219,
         220,
-        221,
-        217,
-        215,
-        218
+        221
       ],
       "respect": "The same orchestra plays for concerts, for the theater and at the ceremonies for the spirits, the nat."
     },
@@ -6012,15 +6026,15 @@
         "ref": 230
       },
       "refs": [
-        228,
         223,
-        226,
-        252,
         224,
         225,
+        226,
         227,
+        228,
         229,
-        230
+        230,
+        252
       ],
       "respect": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes."
     },
@@ -6165,13 +6179,13 @@
         "ref": 230
       },
       "refs": [
-        231,
         223,
-        233,
-        232,
-        234,
         227,
-        230
+        230,
+        231,
+        232,
+        233,
+        234
       ],
       "respect": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes."
     },
@@ -6349,16 +6363,16 @@
         "ref": 222
       },
       "refs": [
-        239,
-        240,
-        223,
-        236,
-        226,
-        235,
-        229,
         222,
+        223,
+        226,
+        229,
+        235,
+        236,
         237,
-        238
+        238,
+        239,
+        240
       ],
       "respect": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes."
     },
@@ -6495,10 +6509,10 @@
       ],
       "tones": null,
       "refs": [
-        242,
         241,
-        244,
+        242,
         243,
+        244,
         245,
         246
       ],
@@ -6660,8 +6674,8 @@
         "ref": 247
       },
       "refs": [
-        248,
         247,
+        248,
         249,
         250,
         251
@@ -8253,6 +8267,60 @@
       "publisher": "Internet Archive",
       "url": "https://archive.org/stream/recordsofsouthea02theaiala/recordsofsouthea02theaiala_djvu.txt",
       "read": "2026-12-30"
+    },
+    {
+      "title": "The Marimba in Mexico and Guatemala, José Israel Moreno Vázquez",
+      "publisher": "University of Music and Performing Arts Graz",
+      "url": "https://phaidra.kug.ac.at/api/object//o:43204/download",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Stainbank v. Beckett (1881), by Arthur Whiting",
+      "publisher": "The Whiting Society of Ringers",
+      "url": "https://www.whitingsociety.org.uk/articles/yorks-stuff/stainbank-v-beckett.html",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "From bamboo to steel to Genesis",
+      "publisher": "Trinidad and Tobago Guardian",
+      "url": "https://www.guardian.co.tt/article-6.2.446940.033cdd2a87",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "A brief history of the steel pan",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.com/news/magazine-18903131",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The story of the steel drum in Trinidad and Tobago",
+      "publisher": "Oxford Business Group",
+      "url": "https://oxfordbusinessgroup.com/reports/trinidad-tobago/2015-report/economy/the-story-of-the-steel-drum-in-trinidad-and-tobago",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The National Musical Instrument Bill, 2024",
+      "publisher": "Parliament of Trinidad and Tobago",
+      "url": "https://www.ttparliament.org/publication/the-national-musical-instrument-bill-2024/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Art of crafting and playing Mbira/Sansi",
+      "publisher": "UNESCO, Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/art-of-crafting-and-playing-mbira-sansi-the-finger-plucking-traditional-musical-instrument-in-malawi-and-zimbabwe-01541",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Archiving the cultural legacy of mbira dzavadzimu, Perminus Matiure",
+      "publisher": "University of KwaZulu-Natal",
+      "url": "https://researchspace.ukzn.ac.za/server/api/core/bitstreams/41d05d21-4cde-48af-abb9-9df6297779cc/content",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Blackface Minstrelsy",
+      "publisher": "American Experience, PBS",
+      "url": "https://www.pbs.org/wgbh/americanexperience/features/foster-blackface-minstrelsy/",
+      "read": "2026-12-31"
     }
   ]
 }

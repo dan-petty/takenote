@@ -7,6 +7,7 @@ import { head, hz as pitch, near, pretty, wave } from '../core/music.js';
 import * as P from '../core/tones.js';
 import { modelOf } from '../instruments/index.js';
 import { smallOf, smalls } from '../instruments/small/index.js';
+import { way } from '../sound/live.js';
 import { recipes } from '../sound/recipes.js';
 const { THINGS } = P;
 
@@ -41,34 +42,35 @@ const FLESH = shade(M.boxwood, -.08);
 const TOPICS = {};
 const kept = {}; // the settings of each thing stay from one visit to the next
 
-/** The tone of this page: one oscillator for each partial, so that each bar can change while it sounds. It starts and ends softly. */
+/** What plays a tone and a piece of a recording: the player itself, when it takes the way of by-file.js. */
+
+/** The tone of this page: it sounds as long as the picture moves, and each bar can change while it sounds. */
 class Tone {
   /** done: called when it has ended by itself. */
-  constructor(sound, done) { this.sound = sound; this.done = done; this.state = 'off'; this.list = []; }
+  constructor(sound, done) { this.sound = sound; this.done = done; this.state = 'off'; this.list = []; this.voice = { stop: () => { this.end(); this.done?.(); }, high: () => 0 }; }
   get on() { return this.state !== 'off'; }
   /** list: [{ hz, a, fade }]: fade: the seconds in which it falls to a third, for things that are struck or plucked. mute: only the picture moves. */
   begin(list, { hold = false, mute = false, last = 2.4 } = {}) {
-    this.end(); this.state = hold ? 'hold' : 'free'; this.list = list; this.t0 = performance.now(); this.last = last; if (mute) { this.free(); return; }
-    const c = this.sound.wake(), t = c.currentTime + .01, out = (this.out = c.createGain()); this.c = c; out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(1, t + (list[0].fade ? .012 : .07)); out.connect(this.sound.out); this.sure = this.loud(list);
-    this.osc = list.map(p => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = Math.min(p.hz, 18000); g.gain.value = Math.abs(p.a) * this.sure; o.connect(g).connect(out); o.start(t); return { o, g }; });
-    this.voice = { stop: () => { this.end(); this.done?.(); } }; this.sound.voices.add(this.voice); if (!hold) this.free();
+    this.end(); this.state = hold ? 'hold' : 'free'; this.list = list; this.t0 = performance.now(); this.last = last; this.sure = this.loud(list);
+    if (!mute) { this.out = way(this.sound).tone(list.map(p => ({ hz: p.hz, a: p.a * this.sure })), { rise: list[0].fade ? .012 : .07 }); this.sound.voices.add(this.voice); } if (!hold) this.free();
   }
   /** The same loudness for each recipe, whether it has one strong partial or many. */
   loud(list) { return .15 / Math.sqrt(list.reduce((s, p) => s + p.a * p.a / 2, 0) || 1); }
-  /** Other pitches or strengths while it sounds. */
-  change(list) {
-    if (this.state === 'off') return; const same = list.length === this.list.length; this.list = list; if (!this.osc || !same) return; const t = this.c.currentTime, k = this.state === 'hold' ? this.loud(list) * .5 + this.sure * .5 : this.sure;
-    list.forEach((p, i) => { const { o, g } = this.osc[i]; o.frequency.setTargetAtTime(Math.min(p.hz, 18000), t, .012); if (this.state === 'hold') g.gain.setTargetAtTime(Math.abs(p.a) * k, t, .02); });
+  /** Tells the sound where all partials go from now on: to their strength, or into silence. */
+  aim(tau) {
+    const free = this.state === 'free', rings = !!this.list[0].fade, k = free ? 0 : this.loud(this.list) * .5 + this.sure * .5;
+    this.out?.change(this.list.map(p => ({ hz: p.hz, a: p.a * k, tau: free && rings ? p.fade : undefined })), free && !rings ? { after: Math.max(0, this.rest - (performance.now() - this.t1) / 1000), tau: .09 } : { tau });
   }
+  /** Other pitches or strengths while it sounds. */
+  change(list) { if (this.state === 'off') return; const same = list.length === this.list.length; this.list = list; if (same) this.aim(.02); }
   /** Let it go: a string rings on, a pipe gets a last breath. */
   free(last = this.last) {
-    if (this.state === 'off') return; this.state = 'free'; this.t1 = performance.now(); const rings = !!this.list[0].fade, long = rings ? Math.max(...this.list.map(p => p.fade)) * 4.5 : last + .5; this.till = this.t1 + long * 1000; this.rest = rings ? 0 : last;
-    if (this.osc) { const t = this.c.currentTime + .02; if (rings) this.osc.forEach(({ g }, i) => g.gain.setTargetAtTime(0, t, this.list[i].fade)); else this.out.gain.setTargetAtTime(0, t + last, .09); }
-    clearTimeout(this.timer); this.timer = setTimeout(() => { this.end(); this.done?.(); }, long * 1000);
+    if (this.state === 'off') return; this.state = 'free'; this.t1 = performance.now(); const rings = !!this.list[0].fade, long = rings ? Math.max(...this.list.map(p => p.fade)) * 4.5 : last + .5; this.rest = rings ? 0 : last; this.aim();
+    clearTimeout(this.timer); this.timer = setTimeout(this.voice.stop, long * 1000);
   }
   /** Take a string or a pipe that sounds in the hand: it goes on until free(). */
-  take() { if (this.state !== 'free' || !this.osc) return false; clearTimeout(this.timer); this.state = 'hold'; const t = this.c.currentTime; this.out.gain.cancelScheduledValues(t); this.out.gain.setTargetAtTime(1, t, .02); this.osc.forEach(({ g }, i) => { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(Math.abs(this.list[i].a) * this.sure, t, .03); }); return true; }
-  end() { clearTimeout(this.timer); this.state = 'off'; if (!this.osc) return; const { osc, out, c } = this, t = c.currentTime; this.osc = null; this.sound.voices.delete(this.voice); out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(0, t, .025); for (const { o } of osc) o.stop(t + .2); setTimeout(() => out.disconnect(), 400); }
+  take() { if (this.state !== 'free' || !this.out) return false; clearTimeout(this.timer); this.state = 'hold'; this.aim(.03); return true; }
+  end() { clearTimeout(this.timer); this.state = 'off'; this.sound.voices.delete(this.voice); this.out?.stop(); this.out = null; }
   /** How far partial i still swings, 0 to 1, for the picture. */
   gain(i, now) { if (this.state === 'off') return 0; if (this.state === 'hold') return Math.min(1, (now - this.t0) / 60); const t = (now - this.t1) / 1000, p = this.list[i]; return p.fade ? Math.exp(-t / p.fade) : t < this.rest ? 1 : Math.exp(-(t - this.rest) / .12); }
 }
@@ -305,10 +307,7 @@ async function measure(sound, id, wish) {
   return { id, note: n, recorded: !!s.files, from: s.from, buffer, loud: s.files ? (s.gain ?? 1) * .73 : 1 /* as loud as the player makes it */, parts, frames: all.map(r => r.map(v => v / best)), times, lasts: Math.min(3, data.length / rate) };
 }
 /** Plays the very piece that was measured, so the bars fit what one hears. It ends whenever the visitor wants, also a bell. Returns the function that ends it. */
-function replay(sound, { buffer, loud, lasts }) {
-  const c = sound.wake(), t = c.currentTime + .01, src = c.createBufferSource(), g = c.createGain(), voice = { stop() { const now = c.currentTime; g.gain.cancelScheduledValues(now); g.gain.setTargetAtTime(0, now, .03); src.stop(now + .2); } }; src.buffer = buffer; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(loud, t + .002); g.gain.setTargetAtTime(0, t + lasts - .3, .07);
-  src.connect(g).connect(sound.out); src.start(t); src.stop(t + lasts + .1); src.onended = () => { sound.voices.delete(voice); g.disconnect(); }; sound.voices.add(voice); return voice.stop;
-}
+function replay(sound, { buffer, loud, lasts }) { const v = way(sound).clip(buffer, { gain: loud, lasts }), voice = { stop() { sound.voices.delete(voice); v.stop(); }, high: () => 0 }; sound.voices.add(voice); return voice.stop; }
 /** What only this instrument teaches, when its recording shows it. at(r): how strong a partial near r is. */
 const OWN = {
   'church-bell': at => at(1.2) > .1 && ['The partial at 1.2 is a minor third above the tone. Nearly all church bells have it, and no string and no pipe has a partial there: that is the color of a bell. ', 18],
@@ -374,7 +373,7 @@ export default {
       const tick = () => {
         if (still || now !== content) return; /* the tone belongs to the next topic already, while this drawing fades away */ const at = performance.now(), dt = last ? Math.min(.1, (at - last) / 1000) : 0; last = at; if (preview) { preview = false; if (!tone.on) tone.begin(sounding(), { mute: true }); } // a topic that opens with a sound needs no silent swing
         if (tone.on) { turns += dt * SLOW * (topic.pace || 1) / (t.step || 1); idle = 0; draw(at); if (body.field || body.solid || !was) eng.touch(); } else if (idle < 1) { idle = Math.min(1, idle + dt * 1.6); turns = 0; draw(at); eng.touch(); } was = tone.on; // lines alone cost little: only a part that moves needs a new picture
-        if (rec && recAt) { const s = (at - recAt) / 1000; back(s); if (s > rec.lasts + .4) { recAt = 0; back(null); state(); } eng.touch(); }
+        if (rec && recAt) { const s = (at - recAt) / 1000; back(s); if (s > rec.lasts + .4) { hush(); state(); } eng.touch(); }
       };
 
       /** The color of sound stands only on what one hears. The same lines and bars are ink and gray at rest, and also in the silent swing at the opening. */
@@ -384,10 +383,10 @@ export default {
       // ---- What the visitor does ----
       const play = ({ hold = held } = {}) => { hush(); turns = 0; tone.begin(sounding(), { hold }); state(); }, hush = () => { if (recAt) { quiet?.(); recAt = 0; back(null); } }, stop = () => { hush(); tone.end(); state(); };
       const pick = i => { if (topic.choose) { mine = null; topic.choose(v, i); update(); } else { solo = solo === i || i == null ? null : i; update(); refresh(); } play(); };
-      const state = () => { const on = tone.on && !!tone.osc; light(on); go1.classList.toggle('going', on); go1.textContent = on ? 'Stop' : 'Play the tone'; };
-      const go1 = button('Play the tone', () => (tone.on && tone.osc ? stop() : play()), 'line main'), go2 = button('Keep it sounding', () => { held = !held; go2.setAttribute('aria-pressed', held); if (held) { if (!tone.take()) play(); } else tone.free(.1); state(); }, 'line'), says = el('p', { className: 'now', role: 'status' }), back0 = button('Back to the recipe of the physics', () => { mine = null; update(); play(); }, 'line quiet'); go1.setAttribute('aria-pressed', false); go2.setAttribute('aria-pressed', false);
+      const state = () => { const on = tone.on && !!tone.out; light(on); go1.classList.toggle('going', on); go1.textContent = on ? 'Stop' : 'Play the tone'; };
+      const go1 = button('Play the tone', () => (tone.on && tone.out ? stop() : play()), 'line main'), go2 = button('Keep it sounding', () => { held = !held; go2.setAttribute('aria-pressed', held); if (held) { if (!tone.take()) play(); } else tone.free(.1); state(); }, 'line'), says = el('p', { className: 'now', role: 'status' }), back0 = button('Back to the recipe of the physics', () => { mine = null; update(); play(); }, 'line quiet'); go1.setAttribute('aria-pressed', false); go2.setAttribute('aria-pressed', false);
       const knobs = topic.knobs.map(q => { const out = el('output', {}), r = el('input', { type: 'range', min: q.min, max: q.max, step: q.step }), box = el('label', {}, el('span', {}, q.name), r, out); r.oninput = () => { v[q.key] = +r.value; own(q.key); update(); hold(); }; r.onchange = () => { let_(); calls.replan(); }; return { q, r, out, box }; }), /** The tone while the visitor changes something. A string or a pipe goes on in the hand. What is struck is struck again and again, and once more at the end. */
-        hit = () => { turns = 0; tone.begin(sounding()); }, hold = () => { hush(); if (topic.strikes && !held) { if (!tone.osc || performance.now() - tone.t0 > 420) hit(); } else if ((tone.state !== 'hold' || !tone.osc) && !tone.take()) tone.begin(sounding(), { hold: true }); state(); }, let_ = () => { if (topic.strikes && !held) hit(); else if (!held) tone.free(.7); state(); };
+        hit = () => { turns = 0; tone.begin(sounding()); }, hold = () => { hush(); if (topic.strikes && !held) { if (!tone.out || performance.now() - tone.t0 > 420) hit(); } else if ((tone.state !== 'hold' || !tone.out) && !tone.take()) tone.begin(sounding(), { hold: true }); state(); }, let_ = () => { if (topic.strikes && !held) hit(); else if (!held) tone.free(.7); state(); };
       const rows = Array.from({ length: most }, (_, i) => { const b = button('', () => pick(i), 'line'), r = el('input', { type: 'range', min: 0, max: 100, step: 1 }), li = el('li', {}, b, r); r.oninput = () => { mine ??= heights(); mine[i] = r.value / 100; update(); hold(); }; r.onchange = let_; return { b, r, li }; }), table = el('details', { className: 'each' }, el('summary', {}, el('span', {}, 'The bars as a list')), el('ul', {}, rows.map(r => r.li)));
       const pads = topic.panel?.(v, ctx) || [], write = el('section', { className: 'why' }), truth = el('p', { className: 'when' });
       const knobBox = el('section', { className: 'knobs2' }, ...pads, ...knobs.map(q => q.box), back0);

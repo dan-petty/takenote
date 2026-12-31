@@ -691,8 +691,8 @@
           "ref": 28
         },
         {
-          "text": "Old whistles can be bad for you. Many had a plug of lead in the mouthpiece, and the brand Generation used lead too before it changed to plastic.",
-          "ref": 28
+          "text": "Old whistles can be bad for you. Many had a plug of lead in the mouthpiece, and lead is poisonous, above all for children. Look at an old one, but do not blow it.",
+          "ref": 322
         },
         {
           "text": "An inventor from Pennsylvania made a whistle in 1921 with a spring lever that bends each note down by a half step. Popular Mechanics printed an article about it.",
@@ -725,11 +725,12 @@
       "look": "A thin straight pipe, about 30 cm long for the usual size and as thick as a finger. Two types. The Clarke type is a sheet of tin rolled into a cone, wider at the top, with a seam along the back and a block of wood in the flat mouth end. The common type is a plain brass or nickel tube of the same width everywhere, with a molded plastic mouthpiece, often green, blue or red, pushed over the top. The mouthpiece is a flat beak with a small window. Six round finger holes in one line on the front. Nothing on the back.",
       "refs": [
         7,
+        14,
         28,
         29,
         30,
         155,
-        14
+        322
       ]
     },
     {
@@ -1110,8 +1111,8 @@
         46,
         47,
         48,
-        118,
         117,
+        118,
         119
       ]
     },
@@ -1364,9 +1365,9 @@
         57,
         58,
         59,
+        119,
         157,
-        158,
-        119
+        158
       ]
     },
     {
@@ -1473,9 +1474,9 @@
         58,
         60,
         122,
+        133,
         159,
-        166,
-        133
+        166
       ]
     },
     {
@@ -3931,10 +3932,10 @@
       "tones": null,
       "refs": [
         183,
+        184,
         185,
         186,
         187,
-        184,
         188
       ],
       "respect": "The siku is living music of Aymara and Quechua communities, at their own feasts. Two people share the notes of one scale."
@@ -4094,8 +4095,8 @@
       "refs": [
         182,
         189,
-        191,
         190,
+        191,
         314
       ],
       "respect": "Many communities play the tarka only from All Saints to Carnival, the time of rain. It is the sound of a group and not of one player."
@@ -4216,9 +4217,9 @@
       ],
       "tones": null,
       "refs": [
+        192,
         193,
-        194,
-        192
+        194
       ],
       "respect": "The older form, the kuisi, belongs to the Kogi and Ika peoples of the Sierra Nevada de Santa Marta and to their rites. This page shows the form of San Jacinto, which is for dance."
     },
@@ -4368,10 +4369,10 @@
       },
       "respect_proposal": "Name Māori makers and players first, tell the story as a Māori tradition, link to the Haumanu Collective, where players show the real sound, and design a plain mask for the model instead of a copy of a museum face.",
       "refs": [
+        195,
         196,
         197,
         198,
-        195,
         199,
         200,
         317
@@ -4512,9 +4513,9 @@
       "respect_proposal": "Let everybody play it, keep it quiet, and use the Hawaiian name next to the English one.",
       "refs": [
         201,
+        202,
         203,
         204,
-        202,
         205,
         206
       ],
@@ -4679,11 +4680,11 @@
       "respect_proposal": "Name the people and the four players, play the seven equal steps and never move them to piano notes.",
       "refs": [
         207,
+        208,
         209,
         210,
         211,
-        212,
-        208
+        212
       ],
       "respect": "People call this music the ornament of the feast. Many of these feasts are held for the dead. The Council of Chiefs agreed to the film of 1977 so that schools at home and people abroad can learn from it."
     },
@@ -4860,8 +4861,8 @@
       "respect_proposal": "Give the names in three languages, let everybody play free notes, and use a new tune instead of a courting song of a real person.",
       "refs": [
         213,
-        215,
-        214
+        214,
+        215
       ],
       "respect": "There is not one Native American flute but a flute of many nations, each with its own name and songs. In the United States, a law of 1990 says who may sell a flute as Native American: members of a recognized nation, and artisans whom such a nation certifies."
     },
@@ -4989,9 +4990,9 @@
       "tones": null,
       "refs": [
         216,
+        217,
         218,
         219,
-        217,
         220,
         221,
         222,
@@ -5212,10 +5213,10 @@
       "refs": [
         225,
         226,
+        227,
         228,
         229,
         230,
-        227,
         231,
         232,
         233
@@ -5501,10 +5502,10 @@
       ],
       "tones": null,
       "refs": [
-        240,
         237,
         238,
         239,
+        240,
         241,
         242,
         243,
@@ -5646,12 +5647,12 @@
       "tones": null,
       "refs": [
         245,
+        246,
         247,
         248,
         249,
         250,
         251,
-        246,
         252
       ],
       "respect": "In South India its sound belongs to temples and weddings, because people say that it brings good fortune. Players also bring it to the concert stage."
@@ -5778,8 +5779,8 @@
         }
       ],
       "refs": [
-        254,
         253,
+        254,
         255,
         256,
         319
@@ -5945,10 +5946,10 @@
       ],
       "refs": [
         257,
-        259,
-        261,
-        260,
         258,
+        259,
+        260,
+        261,
         320,
         321
       ],
@@ -6084,11 +6085,11 @@
       "tones": null,
       "refs": [
         262,
+        263,
         264,
         265,
         266,
         267,
-        263,
         268,
         315,
         316
@@ -6227,12 +6228,12 @@
       "refs": [
         267,
         269,
+        270,
         271,
         272,
         273,
         274,
         275,
-        270,
         276
       ],
       "respect": "Armenians play the duduk at weddings, feasts and funerals. For many it also carries the memory of the genocide."
@@ -6348,13 +6349,13 @@
       ],
       "tones": null,
       "refs": [
-        281,
         277,
-        283,
-        279,
         278,
+        279,
         280,
-        282
+        281,
+        282,
+        283
       ],
       "respect": null
     },
@@ -6493,12 +6494,12 @@
       ],
       "tones": null,
       "refs": [
-        288,
-        289,
         284,
-        286,
         285,
-        287
+        286,
+        287,
+        288,
+        289
       ],
       "respect": "In the north of China the suona plays at weddings, and it also says goodbye to the dead."
     },
@@ -6635,17 +6636,17 @@
       ],
       "tones": null,
       "refs": [
-        296,
-        298,
-        299,
-        300,
         290,
+        291,
         292,
         293,
         294,
         295,
+        296,
         297,
-        291,
+        298,
+        299,
+        300,
         301,
         313
       ],
@@ -6771,13 +6772,13 @@
       ],
       "tones": null,
       "refs": [
-        308,
-        304,
-        307,
         302,
+        303,
+        304,
         305,
         306,
-        303
+        307,
+        308
       ],
       "respect": null
     },
@@ -6945,9 +6946,9 @@
         "ref": 310
       },
       "refs": [
+        309,
         310,
         311,
-        309,
         312,
         318
       ],
@@ -8886,6 +8887,12 @@
       "publisher": "fulaflute.net, Sylvain Leroux",
       "url": "https://www.fulaflute.net/tambin.html",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Lead poisoning",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health",
+      "read": "2026-12-31"
     }
   ]
 }

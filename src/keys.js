@@ -13,9 +13,9 @@ const place = e => e.code || e.key?.toLowerCase();
 const KEPT = 'takenote-keys'; let keys_ = true; try { keys_ = localStorage.getItem(KEPT) !== 'off'; } catch { /* a private window can refuse it */ }
 export const letters = { get on() { return keys_; }, set on(v) { keys_ = !!v; try { localStorage.setItem(KEPT, v ? 'on' : 'off'); } catch { /* it holds until the page closes */ } } };
 export class Keys {
-  /** down(note, force), up(note): what the page does with them. sound: the player, for its loudness. */
-  constructor(box, { down, up, sound }) {
-    this.box = box; this.on = new Map(); this.down = down; this.up = up; this.low = 48; this.range = null;
+  /** down(note, force), up(note): what the page does with them. sound: the player, for its loudness. moved(): other keys are in reach now, see `notes`. */
+  constructor(box, { down, up, sound, moved = () => {} }) {
+    this.box = box; this.moved = moved; this.on = new Map(); this.down = down; this.up = up; this.low = 48; this.range = null;
     this.row = el('div', { className: 'keyrow', role: 'group' }); this.less = el('button', { type: 'button', className: 'move', title: 'One octave lower (key Z)', onclick: () => this.shift(-12) }, '\u2039'); this.more = el('button', { type: 'button', className: 'move', title: 'One octave higher (key X)', onclick: () => this.shift(12) }, '\u203a');
     this.less.setAttribute('aria-label', 'One octave lower'); this.more.setAttribute('aria-label', 'One octave higher'); box.replaceChildren(this.less, this.row, this.more, this.knobs(sound));
     const at = e => { const k = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-note]'); return k && this.row.contains(k) && !k.disabled ? +k.dataset.note : null; };
@@ -25,7 +25,7 @@ export class Keys {
     for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { const n = hold.get(e.pointerId); hold.delete(e.pointerId); if (n != null) this.stop(n, `p${e.pointerId}`); });
     this.row.addEventListener('keydown', e => { const to = { ArrowLeft: -1, ArrowRight: 1 }[e.key], all = to && [...this.row.querySelectorAll('button:enabled')]; if (to) { e.preventDefault(); e.stopPropagation(); /* the drawing does not turn */ return all[all.indexOf(e.target) + to]?.focus(); } if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const n = +e.target.dataset.note; if (!e.repeat && n) this.start(n, 'enter', .8); }); this.row.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.stop(+e.target.dataset.note, 'enter'); } });
     this.row.addEventListener('click', e => { const n = e.detail ? 0 : +e.target.closest('[data-note]')?.dataset.note; if (n) { this.start(n, 'click'); setTimeout(() => this.stop(n, 'click'), 600); } }); // a click without a pointer, as a screen reader or a voice sends it
-    new ResizeObserver(() => { if (this.range && !this.pads && this.row.clientWidth && span(this.row) !== this.span) this.set(this.range); }).observe(this.row); // a phone that turns
+    new ResizeObserver(() => { if (this.range && !this.pads && this.row.clientWidth && span(this.row) !== this.span) this.set(this.range, null, this.tone); }).observe(this.row); // a phone that turns
     addEventListener('keyup', e => { const k = place(e), n = this.typed?.get(k); if (n != null) { this.typed.delete(k); this.stop(n, `k${k}`); } }); addEventListener('blur', () => this.release());
   }
   /** The buttons at the end of the keyboard: sound on or off, its loudness, and MIDI. */
@@ -37,20 +37,23 @@ export class Keys {
     midi.onclick = async () => { said.textContent = await this.midi(); setTimeout(() => { said.textContent = ''; }, 6000); }; return el('div', { className: 'knobs' }, mute, loud, midi, said);
   }
   /** Shows the keyboard for an instrument with this range, or hides it with null. pads: [{ note, name }] for an instrument without a scale, such as a drum kit: each sound gets a field with its name. */
-  /** near: for an instrument with a scale of its own, the key that sounds for a key. The other keys are pale. */
-  set(range, pads = null, near = null) {
-    this.release(); this.near = near; this.range = range; this.pads = pads; this.box.hidden = !range; this.box.classList.toggle('pads', !!pads); this.less.hidden = this.more.hidden = !!pads; if (!range) return; if (pads) return this.draw(); this.span = span(this.row); this.low = firstKey(range, this.span); this.draw();
+  /** tone: for an instrument with a scale of its own, how it plays a key: { note, bend }, see tuning.js. The keys that it does not have are pale, and the nearest one sounds for them. */
+  set(range, pads = null, tone = null) {
+    this.release(); this.tone = tone; this.range = range; this.pads = pads; this.box.hidden = !range; this.box.classList.toggle('pads', !!pads); this.less.hidden = this.more.hidden = !!pads; if (!range) return; if (pads) return this.draw(); this.span = span(this.row); this.low = firstKey(range, this.span); this.draw();
   }
-  shift(by) { const [a, b] = this.range; const to = this.low + by; if (to + this.span <= a || to > b) return; this.release(); this.low = to; this.draw(); }
+  near(n) { return this.tone?.(n).note ?? n; }
+  shift(by) { const [a, b] = this.range; const to = this.low + by; if (to + this.span <= a || to > b) return; this.release(); this.low = to; this.draw(); this.moved(); }
+  /** The notes that a hand can reach now, from the middle to the ends. */
+  get notes() { const [a, b] = this.range ?? [1, 0], mid = this.low + this.span / 2; return this.pads ? this.pads.map(p => p.note) : Array.from({ length: a > b ? 0 : this.span }, (_, i) => this.low + i).filter(n => n >= a && n <= b && this.near(n) === n).sort((p, q) => Math.abs(p - mid) - Math.abs(q - mid)); }
   draw() {
     const had = this.row.contains(document.activeElement), SPAN = this.span, n = this.pads?.length; this.row.setAttribute('aria-label', n ? 'Sounds. The letters on the fields play them.' : 'Keyboard. The letters A to K play notes, Z and X move by an octave.'); this.row.style.setProperty('--row', n > 7 ? Math.ceil(n / 2) : n || 1); /* two full rows and not one and a rest */ if (n) return void this.row.replaceChildren(...this.pads.map(({ note, name: text }, i) => { const k = el('button', { type: 'button', className: 'pad', title: text }, el('span', {}, text)); k.dataset.note = note; if (PADS[i]) k.append(el('i', { 'aria-hidden': 'true' }, PADS[i].toUpperCase())); return k; }));
     const [a, b] = this.range, whites = Array.from({ length: SPAN }, (_, i) => this.low + i).filter(n => !isBlack(n)); let w = 0;
-    this.row.replaceChildren(...Array.from({ length: SPAN }, (_, i) => { const n = this.low + i, black = isBlack(n), out = n < a || n > b, k = el('button', { type: 'button', className: `${black ? 'black' : 'white'}${!out && this.near && this.near(n) !== n ? ' none' : ''}`, disabled: out, tabIndex: n === this.low || (n === Math.ceil(a) && a > this.low) ? 0 : -1, title: pretty(n) }), hint = LETTERS[i]; k.dataset.note = n; k.setAttribute('aria-label', pretty(n)); k.style.left = `${(black ? w - .32 : w) / whites.length * 100}%`; k.style.width = `${(black ? .64 : 1) / whites.length * 100}%`; if (!black) { w++; if (n % 12 === 0) k.append(el('b', {}, name(n))); } if (hint) k.append(el('i', { 'aria-hidden': 'true' }, hint.toUpperCase())); return k; }));
+    this.row.replaceChildren(...Array.from({ length: SPAN }, (_, i) => { const n = this.low + i, black = isBlack(n), out = n < a || n > b, k = el('button', { type: 'button', className: `${black ? 'black' : 'white'}${!out && this.near(n) !== n ? ' none' : ''}`, disabled: out, tabIndex: n === this.low || (n === Math.ceil(a) && a > this.low) ? 0 : -1, title: pretty(n) }), hint = LETTERS[i]; k.dataset.note = n; k.setAttribute('aria-label', pretty(n)); k.style.left = `${(black ? w - .32 : w) / whites.length * 100}%`; k.style.width = `${(black ? .64 : 1) / whites.length * 100}%`; if (!black) { w++; if (n % 12 === 0) k.append(el('b', {}, name(n))); } if (hint) k.append(el('i', { 'aria-hidden': 'true' }, hint.toUpperCase())); return k; }));
     this.less.disabled = this.low <= a; this.more.disabled = this.low + SPAN > b; for (const n of this.on.keys()) this.key(n)?.classList.add('on'); if (had) this.row.querySelector('button:enabled[tabindex="0"]')?.focus({ preventScroll: true });
   }
   key(n) { return this.row.querySelector(`[data-note="${n}"]`); }
-  start(n, by, force = .8) { n = this.near?.(n) ?? n; if (!this.range || n < this.range[0] || n > this.range[1] || (this.pads && !this.pads.some(p => p.note === n))) return; const s = this.on.get(n) || new Set(), first = !s.size; s.add(by); this.on.set(n, s); if (first) { this.key(n)?.classList.add('on'); this.down(n, force); } }
-  stop(n, by) { n = this.near?.(n) ?? n; const s = this.on.get(n); if (!s) return; s.delete(by); if (s.size) return; this.on.delete(n); this.key(n)?.classList.remove('on'); this.up(n); }
+  start(n, by, force = .8) { n = this.near(n); if (!this.range || n < this.range[0] || n > this.range[1] || (this.pads && !this.pads.some(p => p.note === n))) return; const s = this.on.get(n) || new Set(), first = !s.size; s.add(by); this.on.set(n, s); if (first) { this.key(n)?.classList.add('on'); this.down(n, force); } }
+  stop(n, by) { n = this.near(n); const s = this.on.get(n); if (!s) return; s.delete(by); if (s.size) return; this.on.delete(n); this.key(n)?.classList.remove('on'); this.up(n); }
   release() { for (const n of [...this.on.keys()]) { this.on.delete(n); this.key(n)?.classList.remove('on'); this.up(n); } this.typed?.clear(); }
   /** A key of the computer. Returns true when it played or moved the keyboard. */
   type(e) {

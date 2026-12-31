@@ -159,7 +159,7 @@
       "quirks": [
         {
           "text": "It is made of keratin, the same stuff as your fingernails. A crack or a hole that changes the sound makes it unfit for worship, and it may be carved but not painted in colors.",
-          "ref": 8
+          "ref": 190
         },
         {
           "text": "The horn calls of the Ewoks in Return of the Jedi are said to be a real shofar that Elmer Bernstein had recorded for The Ten Commandments.",
@@ -167,11 +167,13 @@
         },
         {
           "text": "An echo does not count. Old rules say that you must hear the horn itself, so most modern authorities hold that a shofar on the radio or online does not fulfill the duty.",
-          "ref": 8
+          "ref": 8,
+          "more": 239
         },
         {
-          "text": "By custom the congregation hears 100 or 101 blasts on each day of the new year feast. Only 30 of them are the strict duty.",
-          "ref": 8
+          "text": "By custom the congregation hears 100 or 101 blasts on each day of the new year feast. Only 30 of them are the strict duty. Many congregations do not blow the horn on a Sabbath.",
+          "ref": 8,
+          "more": 190
         }
       ],
       "hear": [
@@ -202,7 +204,8 @@
         8,
         9,
         10,
-        190
+        190,
+        239
       ]
     },
     {
@@ -827,12 +830,13 @@
       ],
       "quirks": [
         {
-          "text": "Trumpet playing was once a contest at the ancient Olympic Games. From 396 BC the prize went to the loudest player, not to the most musical one.",
-          "ref": 37
+          "text": "Trumpet playing was once a contest at the ancient Olympic Games, from 396 BC on. Nobody knows for sure how the judges chose the winner, but beautiful music was not the goal.",
+          "ref": 240,
+          "more": 241
         },
         {
-          "text": "Two trumpets from the tomb of Tutankhamun were blown live on BBC radio in 1939, after 3,000 silent years. The presenter later claimed that the silver one had shattered in rehearsal.",
-          "ref": 38
+          "text": "Two trumpets from the tomb of Tutankhamun were blown live on BBC radio in 1939, after 3,000 silent years. The presenter later told a story that the silver one had shattered at an earlier try.",
+          "ref": 242
         },
         {
           "text": "Three valves give eight combinations, but only seven different lengths of tube. One pair of valves makes the same length as the third valve alone.",
@@ -898,8 +902,11 @@
         37,
         38,
         39,
+        119,
         177,
-        119
+        240,
+        241,
+        242
       ]
     },
     {
@@ -1265,8 +1272,8 @@
           "ref": 54
         },
         {
-          "text": "Gustave Besson was only 18 when he got a patent for a better cornet in 1837. It beat every other model of its time.",
-          "ref": 53
+          "text": "Gustave Besson was only about 18 when he brought out a new cornet, around 1838. It had great success, and an old music dictionary calls it better than all earlier models.",
+          "ref": 244
         },
         {
           "text": "Louis Armstrong began on the cornet. His change to the trumpet is often named as the moment when jazz left the cornet behind.",
@@ -1318,7 +1325,8 @@
         54,
         55,
         56,
-        181
+        181,
+        244
       ]
     },
     {
@@ -1528,7 +1536,7 @@
       ],
       "quirks": [
         {
-          "text": "At President Kennedy's funeral in 1963 the bugler Keith Clark cracked the sixth note of Taps before the whole world. People heard it as a sob. For weeks other buglers at Arlington missed the same note.",
+          "text": "At President Kennedy's funeral in 1963 the bugler Keith Clark cracked the sixth note of Taps before the whole world. People heard it as a sob. He said later that for weeks other buglers at Arlington missed the same note.",
           "ref": 63
         },
         {
@@ -1974,8 +1982,8 @@
         79,
         80,
         81,
-        169,
-        84
+        84,
+        169
       ]
     },
     {
@@ -2143,10 +2151,10 @@
         86,
         87,
         88,
+        119,
         165,
         166,
-        173,
-        119
+        173
       ]
     },
     {
@@ -2669,8 +2677,8 @@
           "ref": 111
         },
         {
-          "text": "It got into the King James Bible by mistake. The word there really meant a kind of harp.",
-          "ref": 111
+          "text": "The King James Bible names a sackbut in the Book of Daniel. Scholars say that the old word there meant a small harp, a very different instrument.",
+          "ref": 243
         }
       ],
       "hear": [
@@ -2727,7 +2735,8 @@
         117,
         168,
         176,
-        187
+        187,
+        243
       ]
     },
     {
@@ -4344,9 +4353,9 @@
         "ref": 199
       },
       "refs": [
-        201,
         199,
-        200
+        200,
+        201
       ],
       "respect": "The trutruka has its place in the ngillatun, a large prayer of a Mapuche community. The instruments for that prayer are kept apart, and some players say that one has to be Mapuche to play it well."
     },
@@ -4455,8 +4464,8 @@
       ],
       "tones": null,
       "refs": [
-        203,
         202,
+        203,
         204
       ],
       "respect": "Rara is joy and also religion. A band can walk to keep a promise to the spirits of Vodou, and some of its salutes belong only there."
@@ -4593,10 +4602,10 @@
       "respect_proposal": "Put the name Yolŋu first, let everybody hear the short sounds, say next to the sound that it is a didgeridoo whose player and maker are not named and not a yidaki of the Yolŋu, use no ceremony recording, no clan design and no photo, and show this note before the visitor plays. Yolŋu custom also keeps back the names and voices of people who died, so the page names only the band.",
       "refs": [
         205,
+        206,
         207,
         208,
         209,
-        206,
         210,
         211
       ],
@@ -4727,11 +4736,11 @@
       ],
       "tones": null,
       "refs": [
+        212,
         213,
         214,
         215,
         216,
-        212,
         217,
         218
       ],
@@ -4878,12 +4887,12 @@
         }
       ],
       "refs": [
-        220,
-        224,
         219,
+        220,
         221,
         222,
-        223
+        223,
+        224
       ],
       "respectRef": 68,
       "respect": "The kakaki belongs to the emir. Only his musicians play it, or others with his permission."
@@ -5017,13 +5026,13 @@
       "tones": null,
       "refs": [
         225,
-        236,
         226,
         227,
         228,
         229,
         230,
         231,
+        236,
         237,
         238
       ],
@@ -5143,9 +5152,9 @@
       "fromRef": 74,
       "refs": [
         232,
+        233,
         234,
-        235,
-        233
+        235
       ],
       "respect": "For football fans in South Africa it is a sign of pride. The Nazareth Baptist Church says that the horn goes back to its own customs."
     }
@@ -6584,6 +6593,42 @@
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Shahnameh",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Mishnah Rosh Hashanah, chapter 3",
+      "publisher": "Sefaria",
+      "url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah.3",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Heralds and trumpeters",
+      "publisher": "Ancient Olympics, KU Leuven",
+      "url": "http://ancientolympics.arts.kuleuven.be/eng/TC014EN.html",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The War Trumpet Myth",
+      "publisher": "Horn and Trumpet, vol. V",
+      "url": "https://www.hornandtrumpet.com/journal/vol-v/2023-05-the-war-trumpet/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Recreating the sound of Tutankhamun's trumpets",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.co.uk/news/world-middle-east-13092827",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Book of Daniel, chapter 3",
+      "publisher": "Cambridge Bible for Schools and Colleges, on Bible Hub",
+      "url": "https://biblehub.com/commentaries/cambridge/daniel/3.htm",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "A Dictionary of Music and Musicians: Besson, Gustave",
+      "publisher": "George Grove (editor), Wikisource",
+      "url": "https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Besson,_Gustave",
+      "read": "2026-12-31"
     }
   ]
 }

@@ -30,7 +30,7 @@
         ],
         "ref": 22
       },
-      "what": "The highest type of voice, and the most common voice of women. Composers often give it the leading role in an opera and the melody in a choir.",
+      "what": "The highest type of voice, and the usual high voice of women. Composers often give it the leading role in an opera and the melody in a choir.",
       "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. The throat, mouth and lips make some parts of that sound louder. High in the range, a soprano opens her mouth wider and so tunes this space to the note itself. That makes the note loud without a microphone.",
       "range": {
         "low": "C4",
@@ -101,10 +101,10 @@
         1,
         2,
         3,
-        40,
-        62,
-        42,
         22,
+        40,
+        42,
+        62,
         70
       ]
     },
@@ -171,8 +171,9 @@
           "ref": 4
         },
         {
-          "text": "Bizet did not invent this famous tune for a mezzo. The Habanera in \"Carmen\" is based on \"El arreglito\", a song by the Spanish composer Sebastián Yradier.",
-          "ref": 5
+          "text": "Bizet did not invent this famous tune for a mezzo. He took it for a folk song. The Habanera in \"Carmen\" is based on \"El arreglito\", a song by the Spanish composer Sebastián Yradier.",
+          "ref": 5,
+          "more": 72
         }
       ],
       "hear": [
@@ -207,7 +208,8 @@
         40,
         41,
         62,
-        71
+        71,
+        72
       ]
     },
     {
@@ -273,8 +275,9 @@
           "ref": 6
         },
         {
-          "text": "On Easter Sunday 1939 the contralto Marian Anderson sang on the steps of the Lincoln Memorial for 75,000 people. It was a protest: the owners of Constitution Hall in Washington restricted the access of Black artists to their stage.",
-          "ref": 7
+          "text": "On Easter Sunday 1939 the contralto Marian Anderson sang on the steps of the Lincoln Memorial for 75,000 people. It was a protest. The owners of Constitution Hall in Washington, the Daughters of the American Revolution, let only white artists on their stage at that time.",
+          "ref": 7,
+          "more": 73
         },
         {
           "text": "Contraltos joke that opera gives them only witches, villains and men in trousers. A real contralto is so rare that a mezzo-soprano with a dark voice often gets the part.",
@@ -324,7 +327,9 @@
         8,
         9,
         40,
-        62
+        62,
+        73,
+        74
       ]
     },
     {
@@ -335,8 +340,7 @@
         "fr": "contre-ténor",
         "it": "controtenore",
         "other": [
-          "male alto",
-          "haute-contre"
+          "male alto"
         ]
       },
       "section": "voice",
@@ -511,8 +515,9 @@
           "ref": 12
         },
         {
-          "text": "Before Gilbert Duprez (1806 to 1896), tenors sang the high C on stage with a light head sound. He was the first to sing it there with full chest voice.",
-          "ref": 12
+          "text": "Before Gilbert Duprez (1806 to 1896), tenors sang the high C on stage with a light head sound. He became famous as the first to sing it there with full chest voice.",
+          "ref": 12,
+          "more": 75
         },
         {
           "text": "Bellini wrote an F5 for the tenor in \"I puritani\". It is so high that very few tenors sing the role without moving the music down.",
@@ -562,7 +567,8 @@
         14,
         40,
         64,
-        70
+        70,
+        75
       ]
     },
     {
@@ -666,8 +672,8 @@
       ],
       "look": "A man with an open chest and a relaxed, low jaw. The mouth is a medium oval. The larynx sits low in the front of the neck. In a cut through the head: thick pale folds in a V, a bent tube of about 17 cm behind the tongue, then the lips. For a costume, take Figaro the barber: short jacket, sash, a comb and a razor in the belt, arms wide.",
       "refs": [
-        15,
         1,
+        15,
         16,
         17,
         40,
@@ -779,14 +785,14 @@
       "refs": [
         0,
         1,
+        6,
+        14,
         18,
         19,
         20,
         21,
-        14,
         40,
-        42,
-        6
+        42
       ]
     },
     {
@@ -883,13 +889,14 @@
       ],
       "look": "A boy of nine to 13 years in the clothes of a church choir: a long red or black gown to the ankles, over it a loose white shirt to the knees with wide sleeves, and often a white pleated collar. He holds an open music folder at chest height. The mouth is a clear round O. He stands in a row with other boys in wooden choir stalls, under candle lamps.",
       "refs": [
+        21,
         22,
         23,
         24,
-        21,
         25,
         40,
-        42
+        42,
+        76
       ]
     },
     {
@@ -955,7 +962,7 @@
           "ref": 28
         },
         {
-          "text": "The word comes from the Latin \"chorus\", a dance in a circle. The oldest choir music that we can still read is Greek. The hymns of Delphi are from the second century before our era.",
+          "text": "The word comes from the Latin \"chorus\", a dance in a circle. The oldest choir music that we can still read is Greek. The hymns of Delphi, from the second century before our era, are among the most complete.",
           "ref": 29
         }
       ],
@@ -1104,8 +1111,8 @@
       ],
       "look": "A singer who sits or stands with a straight back, often in a long silk robe with a sash and a pointed hat, as in Tuva and Mongolia. The lips are pushed forward into a small, slightly crooked opening. The face hardly moves. In a cut through the head the tongue rises like a wall and almost touches the roof of the mouth just behind the teeth. A second narrow place is at the back of the throat. Draw the drone as one thick line and the whistle as a thin bright line high above it.",
       "refs": [
-        32,
         1,
+        32,
         33,
         34,
         35,
@@ -1270,19 +1277,21 @@
       "quirks": [
         {
           "text": "Most boys who were cut never became stars. Only a few of them had a career in opera. Others sang in church choirs, and some children did not survive the operation.",
-          "ref": 45
+          "ref": 80,
+          "more": 81
         },
         {
-          "text": "In the 18th century the English writer Charles Burney asked all over Italy where it was done. Milan named Venice, Venice named Bologna, and so on down to Naples. It was against the law in each of these places, and everyone was ashamed.",
-          "ref": 45
+          "text": "In the 18th century the English writer Charles Burney asked all over Italy where it was done. Milan named Venice, Venice named Bologna, and so on down to Naples. He wrote that it was against the law in all these places, and that the Italians were ashamed of it.",
+          "ref": 77
         },
         {
           "text": "In 1737 Farinelli, the most famous of them, came to Madrid. The queen hoped that his voice would help her husband, who suffered from a deep depression. Farinelli sang for the king every night for nine years.",
           "ref": 48
         },
         {
-          "text": "The last castrato died in the 1920s. In 2006 a professor in York built such a voice in a computer. He joined the voices of choir boys, one of them his own son, with the mouths and noses of grown men.",
-          "ref": 50
+          "text": "The last known castrato singer died in 1922. In 2006 a professor in York built such a voice in a computer. He joined the voices of choir boys, one of them his own son, with the mouths and noses of grown men.",
+          "ref": 50,
+          "more": 10
         }
       ],
       "hear": [
@@ -1326,16 +1335,21 @@
       ],
       "look": "A very tall, slim man with long arms and legs and a broad chest, in the costume of a hero in an opera of about 1730. On his head is a helmet with three high ostrich feathers, over a white wig with curls and a tail at the back. He wears a tight, embroidered coat like a Roman breastplate, a stiff wide skirt that ends above the knee and stands out at the sides like a bell, tight breeches, white stockings and shoes with a buckle. A long cloak falls from the shoulders to the floor behind him. One arm reaches out to the side with an open hand, and the other hand rests on the hip. The mouth is small and round.",
       "refs": [
+        1,
+        10,
         45,
         46,
         47,
-        10,
         48,
-        1,
         49,
         50,
         51,
-        52
+        52,
+        77,
+        78,
+        79,
+        80,
+        81
       ]
     },
     {
@@ -1451,10 +1465,10 @@
       ],
       "look": "A big man with a full beard, as Wotan, the king of the gods, on his way through the world. He wears a hat with a very wide, floppy brim that hides one eye, and a patch covers this eye. A long, heavy cloak of blue gray falls from the shoulders to the ground in deep folds. In one hand he holds a spear that is taller than he is, with a leaf-shaped blade. The other hand is a little raised with an open palm. The mouth is a wide oval and the chin is low. In a cut through the neck the folds are long and rather thick.",
       "refs": [
+        1,
         53,
         54,
         55,
-        1,
         56,
         57,
         58,
@@ -1896,6 +1910,66 @@
       "publisher": "Oxford University Press blog",
       "url": "https://blog.oup.com/2018/03/voice-classification-system-singing/",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Habanera (aria)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Habanera_(aria)",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Marian Anderson",
+      "publisher": "Daughters of the American Revolution",
+      "url": "https://www.dar.org/national-society/marian-anderson",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "DAR Commemorates Marian Anderson Anniversary by Launching Archival Project",
+      "publisher": "Daughters of the American Revolution",
+      "url": "https://blog.dar.org/2019/04/09/dar-commemorates-marian-anderson-anniversary-launching-archival-project",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Understanding the operatic tenor's legitimate head voice, by Arthur Swan, 2021",
+      "publisher": "University of Cape Town",
+      "url": "https://open.uct.ac.za/server/api/core/bitstreams/68ebd0b5-5ec5-4ee5-8833-1ef4e9b826d8/content",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Tra le sollecitudini, 1903, no. 13",
+      "publisher": "The Holy See",
+      "url": "https://www.vatican.va/content/pius-x/it/motu_proprio/documents/hf_p-x_motu-proprio_19031122_sollecitudini.html",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Burney: France and Italy",
+      "publisher": "Society for Eighteenth-Century Music",
+      "url": "https://www.secm.org/texts/secmtexts.php?tid=1&pid=312",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Occupational markers and pathology of the castrato singer Gaspare Pacchierotti (1740 to 1821)",
+      "publisher": "Scientific Reports",
+      "url": "https://www.nature.com/articles/srep28463",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Hyperostosis frontalis interna and castration: the case of the famous singer Farinelli",
+      "publisher": "Journal of Anatomy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3222842",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The castrati: a physician's perspective, part 2",
+      "publisher": "Hektoen International",
+      "url": "https://hekint.org/2017/01/30/the-castrati-a-physicians-perspective-part-2/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The castrati: a physician's perspective, part 1",
+      "publisher": "Hektoen International",
+      "url": "https://hekint.org/2017/01/30/the-castrati-a-physicians-perspective-part-1/",
+      "read": "2026-12-31"
     }
   ]
 }

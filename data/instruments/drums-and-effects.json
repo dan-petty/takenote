@@ -738,7 +738,7 @@
           "ref": 16
         },
         {
-          "text": "The old name trap set comes from contraption. Drummers had a tray of tricks above the bass drum with whistles, car horns and cowbells for shows and silent films.",
+          "text": "Many people say that the old name trap set comes from contraption. Drummers had a tray of tricks above the bass drum with whistles, car horns and cowbells for shows and silent films.",
           "ref": 7
         },
         {
@@ -830,7 +830,7 @@
         ],
         "ref": 25
       },
-      "what": "Tall, narrow Cuban hand drums, usually two or three for one player. They are the warm, speaking voice of rumba, salsa and Latin jazz.",
+      "what": "Tall, narrow hand drums, usually two or three for one player. Cubans of African descent created them. They are the warm, speaking voice of rumba, salsa and Latin jazz.",
       "how": "The flat hands and fingers strike one thick skin at the top of a long barrel that is open at the bottom. An open tone near the edge lets the skin and the air in the barrel ring. A stroke with the palm in the middle gives a deep bass. A slap cracks, because the hand stops the low tone and leaves the high ones. The players change strokes all the time, so the drum seems to talk.",
       "range": null,
       "written": null,
@@ -871,8 +871,9 @@
           "ref": 27
         },
         {
-          "text": "In 1925 the mayor of Santiago de Cuba banned congas from street carnivals. His name was Desiderio Arnaz, and his son Desi Arnaz later made the same drums famous in the United States.",
-          "ref": 28
+          "text": "In 1925 the mayor of Santiago de Cuba banned congas from street carnivals, one of several rules against the music of Black Cubans. His name was Desiderio Arnaz, and his son Desi Arnaz later made the same drums famous in the United States.",
+          "ref": 442,
+          "more": 443
         },
         {
           "text": "The heads were once nailed to the shell. To tune the drum, the player warmed the skin with care. Tuning screws came only in the early 1950s.",
@@ -923,7 +924,9 @@
         27,
         28,
         29,
-        30
+        30,
+        442,
+        443
       ]
     },
     {
@@ -986,8 +989,8 @@
           "ref": 28
         },
         {
-          "text": "In 1929 the government of Cuba banned bongos. Two years later the poet Nicolás Guillén answered with a poem, the Song of the Bongo.",
-          "ref": 28
+          "text": "In the late 1920s the government of Cuba tried to silence bongos and other drums of Black Cubans. In 1931 the poet Nicolás Guillén wrote a poem for the drum, the Song of the Bongo.",
+          "ref": 442
         },
         {
           "text": "A bongo can howl. The player rubs a finger over the skin, wet with sweat or coated with beeswax, and the skin gives a sliding howl called bramido.",
@@ -1039,7 +1042,8 @@
         28,
         31,
         32,
-        184
+        184,
+        442
       ]
     },
     {
@@ -1245,12 +1249,12 @@
           "ref": 35
         },
         {
-          "text": "The djembe goes back to blacksmiths. Yet anybody may play it, while harps and xylophones such as the kora and the balafon belong to families of hereditary musicians.",
-          "ref": 35
+          "text": "Most accounts tie the djembe to families of blacksmiths. Yet no family has the sole right to play it, while the kora, a harp, and the balafon, a xylophone, belong to families of hereditary musicians.",
+          "ref": 441
         },
         {
-          "text": "Almost nobody outside West Africa knew it before 1952. Then a dance company from Guinea, Les Ballets Africains, took it around the world.",
-          "ref": 35
+          "text": "Few people outside West Africa knew it before the 1950s. Then Les Ballets Africains, the dance company of Fodeba Keita from Guinea, took it around the world.",
+          "ref": 441
         },
         {
           "text": "In the Bambara language people explain the name with a saying about coming together in peace.",
@@ -1292,7 +1296,8 @@
         2,
         26,
         35,
-        36
+        36,
+        441
       ]
     },
     {
@@ -1359,7 +1364,8 @@
       "quirks": [
         {
           "text": "The first ones were probably real shipping crates. One theory says that enslaved Africans in Peru played on boxes because the Spanish rulers had banned their music. One story names the fruit carriers in the ports.",
-          "ref": 37
+          "ref": 37,
+          "more": 449
         },
         {
           "text": "It looks like an old part of flamenco, but it is a newcomer. The guitarist Paco de Lucía heard it at a party in Lima in 1977 and took one home to Spain.",
@@ -1367,7 +1373,7 @@
         },
         {
           "text": "Peru made this box a part of its national heritage in 2001.",
-          "ref": 37
+          "ref": 448
         }
       ],
       "hear": [
@@ -1398,7 +1404,9 @@
         26,
         37,
         38,
-        39
+        39,
+        448,
+        449
       ]
     },
     {
@@ -1476,8 +1484,8 @@
           "ref": 41
         },
         {
-          "text": "In many cultures the size decides who plays. Mostly men play the large ones in spiritual ceremonies, and mostly women play the middle sizes.",
-          "ref": 40
+          "text": "In the old lands around the Mediterranean many pictures show women with frame drums. The drummer Layne Redmond wrote that the first drummers there were mostly women, and often priestesses.",
+          "ref": 440
         },
         {
           "text": "The Irish bodhrán may come from the farm. One expert says that people took the wire out of a grain sieve, put a skin on the frame and had a drum.",
@@ -1515,7 +1523,8 @@
         40,
         41,
         42,
-        238
+        238,
+        440
       ]
     },
     {
@@ -2021,7 +2030,7 @@
           "ref": 60
         },
         {
-          "text": "A good triangle should not sound like a bell. Makers say to hang it on thin fishing line and to add a second line, in case the first one breaks in the concert.",
+          "text": "For some makers a good triangle should not sound like a bell. They say to hang it on thin fishing line and to add a second line, in case the first one breaks in the concert.",
           "ref": 55
         }
       ],
@@ -2228,7 +2237,7 @@
         ],
         "ref": 63
       },
-      "what": "A thick bronze disc with a raised knob in the middle and a deep rim. Unlike the tam-tam it sings one clear, soft note. It comes from Southeast Asia.",
+      "what": "A thick bronze disc with a raised knob in the middle and a deep rim. Unlike the tam-tam it sings one clear, soft note. It probably comes from Southeast Asia.",
       "how": "The heavy knob and the deep rim make the disc stiff in the right places. A soft beater on the knob then wakes mainly one low tone, and its partner tones fit to it, so we hear a pitch. The rim holds the edge, so the disc does not splash like a cymbal. In some Javanese gongs two tones lie very close together, and the sound pulses slowly like breathing.",
       "range": {
         "low": "C2",
@@ -3332,12 +3341,12 @@
       "look": "One plain rectangular sheet of thin bare steel that hangs upright like a towel. The large size is 1 m wide and 2 m high, a middle one is 80 by 120 cm. The metal is no thicker than card, so it is never quite flat: it has soft waves and small dents that throw wavy reflections. The color is silver gray. Two holes near the top corners hold strong cords from a high steel frame, or a wooden bar clamps the whole top edge. The lower edge hangs free, sometimes with a grip or a wooden strip for the hands. The frame is a simple black gate, taller than a person.",
       "refs": [
         38,
+        110,
         112,
         113,
         114,
         115,
-        116,
-        110
+        116
       ]
     },
     {
@@ -3687,8 +3696,8 @@
       ],
       "quirks": [
         {
-          "text": "A sleigh on snow makes almost no sound and cannot stop fast, so the bells were a safety device. A law in Massachusetts still requires them on horse sleighs.",
-          "ref": 130
+          "text": "A sleigh on snow makes almost no sound and cannot stop fast, so the bells were a safety device. A law in Massachusetts still asks for at least three of them on every horse sleigh.",
+          "ref": 452
         },
         {
           "text": "Leroy Anderson had the idea for Sleigh Ride in a heat wave, in July 1946.",
@@ -3758,7 +3767,8 @@
         139,
         172,
         234,
-        235
+        235,
+        452
       ]
     },
     {
@@ -3825,8 +3835,9 @@
       ],
       "quirks": [
         {
-          "text": "For the Tupinambá of Brazil a maraca was an oracle. It had a mouth cut into it, human hair and red ibis feathers, and the shaman let it answer questions.",
-          "ref": 140
+          "text": "Travelers of the 1500s wrote that maracas were sacred to the Tupinambá of Brazil. A shaman called a spirit into the rattle, and then it gave its owner advice. The Tupinambá live in Brazil today, too.",
+          "ref": 444,
+          "more": 445
         },
         {
           "text": "The two are not twins. A pair has a low male maraca and a high female one.",
@@ -3882,7 +3893,9 @@
         141,
         142,
         143,
-        144
+        144,
+        444,
+        445
       ]
     },
     {
@@ -3944,16 +3957,17 @@
       ],
       "quirks": [
         {
-          "text": "The Aztecs made an early cousin out of a small bone with notches. It has a wonderful name: omitzicahuastli.",
-          "ref": 145
+          "text": "The Aztecs made an early cousin out of a bone with notches, from an animal or a human. It was called omichicahuaztli, and people played it above all at funerals.",
+          "ref": 446
         },
         {
           "text": "Stravinsky put this dance instrument into The Rite of Spring in 1913, far from any dance hall.",
           "ref": 147
         },
         {
-          "text": "The Taíno did not need two words. Güiro was the fruit of the güira tree, and it was also the instrument that they made from it.",
-          "ref": 145
+          "text": "In the language family of the Taíno, one word named the gourd and the instrument made from it: güiro. Who made the first one is an open question. Many people name the Taíno, and some look to Africa.",
+          "ref": 145,
+          "more": 447
         }
       ],
       "hear": [
@@ -4002,7 +4016,9 @@
         145,
         146,
         147,
-        148
+        148,
+        446,
+        447
       ]
     },
     {
@@ -4489,8 +4505,9 @@
       ],
       "quirks": [
         {
-          "text": "The British in colonial Ceylon and India complained loudly about the noise of the tom-toms, the drums of the people who lived there. The word outlived the complaint.",
-          "ref": 175
+          "text": "To the British rulers of Ceylon, now Sri Lanka, the drums of the people were noise. A law of 1865 forbade drums and tom-toms in the towns without a license. Even the head monk of a Buddhist temple was taken to court.",
+          "ref": 450,
+          "more": 451
         },
         {
           "text": "The first toms of American drummers were called Chinese and had pigskin heads that were tacked on. Gene Krupa wanted to tune them, and in 1936 the Slingerland company built toms with screws on both heads.",
@@ -4553,7 +4570,9 @@
         178,
         179,
         180,
-        236
+        236,
+        450,
+        451
       ]
     },
     {
@@ -5446,9 +5465,9 @@
       ],
       "tones": null,
       "refs": [
-        249,
         247,
         248,
+        249,
         250
       ],
       "respect": null
@@ -5565,10 +5584,10 @@
       ],
       "tones": null,
       "refs": [
+        251,
         252,
         253,
         254,
-        251,
         427
       ],
       "respect": null
@@ -5710,9 +5729,9 @@
       ],
       "tones": null,
       "refs": [
+        255,
         256,
         257,
-        255,
         258
       ],
       "respect": "Batá drums with the consecration of Añá are sacred. Only men who are sworn to them may touch and play them, and what is inside is secret. The drums here are of the other kind, aberikulá, for concerts and classes."
@@ -5818,9 +5837,9 @@
       "tones": null,
       "respect_proposal": "Let visitors play thump and slap freely, use new rhythms, and do not set them to a chant for a god or a chief.",
       "refs": [
-        261,
-        260,
         259,
+        260,
+        261,
         262
       ],
       "respect": "The ipu heke belongs to the chant of the hula, and people learn it from a teacher of hula. The pahu, a drum with a skin of shark, is sacred, and it is not shown here."
@@ -5942,12 +5961,12 @@
       "tones": null,
       "respect_proposal": "Use the drum of the public dance, make a plain pattern instead of a copied ancestor face, and tell the story of the bird with the name of the Bosavi people.",
       "refs": [
+        263,
         264,
         265,
         266,
         267,
         268,
-        263,
         269
       ],
       "respect": "The kundu belongs to the singsing, the big feast with dance, all over the country. In some places its sound is also the voice of a spirit, or of a child who died."
@@ -6070,6 +6089,7 @@
       "respect_proposal": "Show the dance drums of Manus, which people bring on stage themselves, and do not use a real death signal or a real personal call.",
       "refs": [
         269,
+        270,
         271,
         272,
         273,
@@ -6077,7 +6097,6 @@
         275,
         276,
         277,
-        270,
         278
       ],
       "respect": "Rules differ from place to place. On some islands only men play. In the Sepik, some of these drums are sacred and stay in the house of the men. On the atolls south of Manus, women have their own way to play it."
@@ -6195,11 +6214,11 @@
       "tones": null,
       "respect_proposal": "Show only the social drum and the horn rattle, use a new simple beat, and link to the page of the Onondaga Nation.",
       "refs": [
+        279,
         280,
         281,
         282,
-        283,
-        279
+        283
       ],
       "respect": "Social songs can be sung anywhere. Ceremonial songs stay in the longhouse, and nobody records there."
     },
@@ -6297,8 +6316,8 @@
         281,
         282,
         283,
-        285,
-        284
+        284,
+        285
       ],
       "respect": "This is the rattle of the social dances, and guests may see and hear it. The turtle rattle is sacred, and it is not shown here."
     },
@@ -6415,10 +6434,10 @@
       "tones": null,
       "respect_proposal": "Show it without a sound of our own, because no measured pitch and no free recording was found, link to the page of UNESCO, and say that the tradition is alive.",
       "refs": [
+        286,
         287,
         288,
         289,
-        286,
         290,
         291,
         433
@@ -6644,11 +6663,11 @@
       },
       "tones": null,
       "refs": [
+        297,
         298,
         299,
         300,
         301,
-        297,
         302,
         303,
         304
@@ -6936,12 +6955,12 @@
       ],
       "tones": null,
       "refs": [
+        312,
         313,
         314,
         315,
         316,
         317,
-        312,
         318,
         319,
         320,
@@ -7071,9 +7090,9 @@
       ],
       "tones": null,
       "refs": [
-        323,
         310,
         322,
+        323,
         324,
         325,
         326,
@@ -7195,9 +7214,9 @@
       ],
       "tones": null,
       "refs": [
+        328,
         329,
         330,
-        328,
         331,
         332
       ],
@@ -7435,12 +7454,12 @@
         }
       ],
       "refs": [
-        340,
+        337,
         338,
         339,
+        340,
         341,
         342,
-        337,
         343
       ],
       "respectRef": 28,
@@ -7558,8 +7577,8 @@
       "refs": [
         344,
         345,
-        347,
         346,
+        347,
         348,
         349,
         350,
@@ -7814,9 +7833,9 @@
       ],
       "refs": [
         356,
-        359,
+        357,
         358,
-        357
+        359
       ],
       "respectRef": 43,
       "respect": "Women play it. The Akan of Ghana have whole bands of women around it, and the Bambara of Mali also play it at weddings and when an old woman has died."
@@ -7948,12 +7967,12 @@
         }
       ],
       "refs": [
-        361,
+        356,
         360,
+        361,
         362,
         363,
         364,
-        356,
         365,
         437
       ],
@@ -8084,8 +8103,8 @@
         365,
         366,
         367,
-        369,
         368,
+        369,
         370
       ],
       "respectRef": 53,
@@ -8210,11 +8229,11 @@
       ],
       "tones": null,
       "refs": [
-        375,
+        371,
         372,
         373,
         374,
-        371,
+        375,
         376,
         428
       ],
@@ -8358,14 +8377,14 @@
       ],
       "tones": null,
       "refs": [
-        429,
         377,
         378,
         379,
         380,
         381,
-        431,
+        429,
         430,
+        431,
         432
       ],
       "respect": null
@@ -8479,10 +8498,10 @@
       ],
       "tones": null,
       "refs": [
-        385,
-        383,
         382,
+        383,
         384,
+        385,
         386,
         387,
         424
@@ -8609,9 +8628,9 @@
       ],
       "tones": null,
       "refs": [
-        390,
         388,
         389,
+        390,
         425
       ],
       "respect": "Many makers of these drums belong to the Burakumin, people who were treated as outcasts and still meet prejudice. A street in Osaka, the Taiko Road of Human Rights, honors their work."
@@ -8734,11 +8753,11 @@
       ],
       "tones": null,
       "refs": [
-        395,
-        392,
         391,
+        392,
         393,
         394,
+        395,
         396,
         426
       ],
@@ -8854,8 +8873,8 @@
       "respectRef": 93,
       "fromRef": 93,
       "refs": [
-        398,
         397,
+        398,
         399,
         400,
         401,
@@ -8998,15 +9017,15 @@
       "respectRef": 42,
       "fromRef": 99,
       "refs": [
-        407,
+        403,
         404,
         405,
         406,
-        439,
-        403,
+        407,
         408,
         409,
-        410
+        410,
+        439
       ],
       "respect": "Families of drummers hand this art down. Some drums were sacred. They stood for the king, and Karyenda, the greatest of Burundi, left its sanctuary only on rare days. The drum on this page is one for the stage."
     },
@@ -9146,13 +9165,13 @@
         "ref": 411
       },
       "refs": [
-        412,
-        417,
-        414,
-        413,
-        415,
         411,
-        416
+        412,
+        413,
+        414,
+        415,
+        416,
+        417
       ],
       "respect": "For many Javanese the spirit of the gamelan lives in this gong. It gets offerings, and nobody steps over it."
     },
@@ -9284,12 +9303,12 @@
       ],
       "tones": null,
       "refs": [
-        418,
-        417,
-        419,
-        421,
-        420,
         411,
+        417,
+        418,
+        419,
+        420,
+        421,
         422,
         423
       ],
@@ -11936,6 +11955,84 @@
       "publisher": "Wikipedia, the free encyclopedia",
       "url": "https://en.wikipedia.org/wiki/The_Jungle_Line",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Frame Drums and History, by Layne Redmond",
+      "publisher": "Percussive Notes, Percussive Arts Society",
+      "url": "https://pas.org/wp-content/uploads/2024/02/1201.06-15.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "A Guide to the Jembe, by Eric Charry",
+      "publisher": "Wesleyan University",
+      "url": "http://echarry.web.wesleyan.edu/jembearticle/article.html",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Bongo Explosion",
+      "publisher": "Los Angeles Review of Books",
+      "url": "https://lareviewofbooks.org/article/bongo-explosion-the-rebellious-dimension-of-latin-music/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Zero Tolerance and Central Park Rumba Cabildo Politics, by Berta Jottar",
+      "publisher": "Liminalities, vol. 5, no. 4",
+      "url": "https://liminalities.net/5-4/rumba.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Tupinamba, by Alfred Métraux",
+      "publisher": "Handbook of South American Indians, Smithsonian Institution",
+      "url": "https://etnolinguistica.wdfiles.com/local--files/hsai:vol3p95-133/vol3p95-133_tupinamba.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Tidy up the house, I'm on my way, by Glicéria Tupinambá",
+      "publisher": "Selvagem",
+      "url": "https://selvagemciclo.org.br/wp-content/uploads/2025/12/NOTEBOOK108_Gliceria_tupinamba_EN.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "An Aztec omichicahuaztli from Tenochtitlan made out of a spider monkey bone",
+      "publisher": "Anthropological Science, vol. 133, no. 1",
+      "url": "https://www.jstage.jst.go.jp/article/ase/133/1/133_241018/_html/-char/en",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Güiro, Güira, and Güícharo: A Shared Caribbean Heritage",
+      "publisher": "Latino Music Cafe",
+      "url": "https://latinomusiccafe.com/2019/03/14/guiro-guira-guicharo-introduction/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Patrimonio cultural inmaterial afroperuano",
+      "publisher": "Ministry of Culture of Peru",
+      "url": "https://centroderecursos.cultura.pe/sites/default/files/rb/pdf/PATRIMONIO%20CULTURAL%20INMATERIAL%20AFROPERUANO%20MINCU.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Afro-Peruvian cajón: Reclaiming a humble percussion crate",
+      "publisher": "Garland Magazine",
+      "url": "https://garlandmag.com/article/cajon/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Police Ordinance, No. 16 of 1865, section 96",
+      "publisher": "Laws of Sri Lanka",
+      "url": "https://www.srilankalaw.lk/police-ordinance/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Lessons Derived from the Anti-Muslim Riots of 1915, with the historian Shamara Wettimuny",
+      "publisher": "Thuppahi",
+      "url": "https://thuppahis.com/2021/07/02/lessons-derived-from-the-anti-muslim-riots-of-1915-for-today/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "General Laws, chapter 89, section 3: Sleigh or sled; bells",
+      "publisher": "The General Court of Massachusetts",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter89/Section3",
+      "read": "2026-12-31"
     }
   ]
 }

@@ -597,8 +597,9 @@
           "ref": 21
         },
         {
-          "text": "A listening test hid the players behind screens in a Chicago chapel. Fifteen students and fifteen experts had to tell the Hammond from the pipe organ, and they were wrong ten times out of thirty.",
-          "ref": 21
+          "text": "In 1937 a test in a Chicago chapel hid the players behind screens. Students and musicians had to tell the Hammond from the pipe organ, and they were often wrong. In 1938 the company still had to stop claiming that the two sound equal.",
+          "ref": 146,
+          "more": 147
         },
         {
           "text": "Keith Emerson stabbed knives into the keys of his Hammond on stage. It also has a metal foot plate on the side, so that he could leap on top of it.",
@@ -646,7 +647,9 @@
         19,
         20,
         21,
-        22
+        22,
+        146,
+        147
       ]
     },
     {
@@ -717,12 +720,13 @@
       ],
       "quirks": [
         {
-          "text": "Don Leslie built his whole company on a speaker for Hammond organs. He bought such an organ in 1937, and its sound at home let him down. He once said: \"I hate those damn things.\"",
+          "text": "Don Leslie built his whole company on a speaker for Hammond organs. He bought such an organ in 1937, and its sound at home let him down.",
           "ref": 24
         },
         {
           "text": "Hammond did not want the speaker. The company even changed the plug on its organs to lock Leslie out. He quickly found a way around it.",
-          "ref": 24
+          "ref": 24,
+          "more": 148
         },
         {
           "text": "Only one of the two spinning horns makes sound. The other one is closed inside and is there just as a counterweight.",
@@ -766,7 +770,9 @@
       "refs": [
         23,
         24,
-        25
+        25,
+        148,
+        149
       ]
     },
     {
@@ -966,8 +972,9 @@
           "ref": 32
         },
         {
-          "text": "The Patent Office did not know what to do with the first electric guitar. Is it an electrical device or a musical instrument? No class of patents covered both.",
-          "ref": 32
+          "text": "The Patent Office did not know what to do with one of the first electric guitars. Is it an electrical device or a musical instrument? No class of patents covered both.",
+          "ref": 32,
+          "more": 150
         },
         {
           "text": "Les Paul built a guitar from a plain wooden post in 1940. He then fixed the two halves of a normal guitar body to its sides, only for the looks.",
@@ -1026,7 +1033,8 @@
         32,
         33,
         34,
-        35
+        35,
+        150
       ]
     },
     {
@@ -1113,7 +1121,7 @@
       ],
       "quirks": [
         {
-          "text": "The first one was born from pity. Paul Tutmarc of Seattle felt sorry for bass players: with the big bass in the car, there was room only for the driver, and he missed all the fun with the band.",
+          "text": "The first known one was born from pity. Paul Tutmarc of Seattle felt sorry for bass players: with the big bass in the car, there was room only for the driver, and he missed all the fun with the band.",
           "ref": 36
         },
         {
@@ -1125,8 +1133,9 @@
           "ref": 37
         },
         {
-          "text": "James Jamerson was apparently too drunk to sit when he recorded \"What's Going On\". He lay down on the studio floor and played one of the most admired bass lines of all time.",
-          "ref": 38
+          "text": "The story goes that James Jamerson lay flat on the studio floor when he recorded \"What's Going On\". It is one of the most admired bass lines of all time.",
+          "ref": 38,
+          "more": 151
         }
       ],
       "hear": [
@@ -1166,7 +1175,8 @@
         29,
         36,
         37,
-        38
+        38,
+        151
       ]
     },
     {
@@ -1195,7 +1205,7 @@
         ],
         "ref": 128
       },
-      "what": "A guitar that lies flat on the knees. The player slides a steel bar over the strings, and the notes glide like a voice. It came from Hawaii about 1885. The electric model of 1932 was the first electric guitar that sold.",
+      "what": "A guitar that lies flat on the knees. The player slides a steel bar over the strings, and the notes glide like a voice. The Hawaiian Joseph Kekuku, a schoolboy in the 1880s, is most often named as its inventor. The electric model of 1932 was the first electric guitar that sold well.",
       "how": "The strings sit so high that they never touch the neck. A smooth metal bar in the left hand rests on them, and its place sets the pitch. When the bar moves, all notes slide together. The frets are only marks for the eye. The strings are tuned to a chord, since a straight bar can only make copies of the chord of the open strings. The right hand plucks with picks. A magnet with a coil turns the shaking of the steel strings into a current for the amplifier.",
       "range": {
         "low": "C3",
@@ -1254,12 +1264,12 @@
           "ref": 40
         },
         {
-          "text": "In 1916, records of Hawaiian music sold more in the United States than any other kind of music.",
-          "ref": 40
+          "text": "In 1916, records with this guitar from Hawaii sold more in the United States than any other kind of music.",
+          "ref": 152
         },
         {
-          "text": "Old Hawaiian tunings were family secrets. Players loosened their strings after they had played, so that nobody could find out how the guitar was tuned.",
-          "ref": 40
+          "text": "Old Hawaiian tunings were often family secrets. The guitarist Keola Beamer says that the elders had lost so much, and did not want to lose their music too. Today players share more of them.",
+          "ref": 153
         }
       ],
       "hear": [
@@ -1301,7 +1311,10 @@
         39,
         40,
         121,
-        128
+        128,
+        150,
+        152,
+        153
       ]
     },
     {
@@ -1653,7 +1666,7 @@
       ],
       "quirks": [
         {
-          "text": "Fuzz began as a broken machine. A fault in a mixing desk in Nashville spoiled a guitar solo. Other musicians asked for that sound, so the engineer Glenn Snoddy built a box that did it on purpose.",
+          "text": "The fuzz box began with a broken machine. A fault in a mixing desk in Nashville spoiled a guitar solo. Other musicians asked for that sound, so the engineer Glenn Snoddy built a box that did it on purpose.",
           "ref": 57
         },
         {
@@ -1939,7 +1952,8 @@
         },
         {
           "text": "Another company bought his name and put it on a digital piano. He said: \"When I heard it, I just felt sick!\" He planned to call his next piano Sedohr, which is Rhodes backward.",
-          "ref": 72
+          "ref": 72,
+          "more": 154
         }
       ],
       "hear": [
@@ -1991,7 +2005,8 @@
         73,
         74,
         126,
-        130
+        130,
+        154
       ]
     },
     {
@@ -2100,7 +2115,7 @@
           "ref": 77
         },
         {
-          "text": "When the factory in Mississippi closed in 1988, the new owner demanded that all its records be destroyed, and with them the designs of these pianos.",
+          "text": "About 120,000 of them were made, the last ones in the early 1980s. The factory in Mississippi closed in 1988.",
           "ref": 77
         }
       ],
@@ -2370,8 +2385,9 @@
           "ref": 89
         },
         {
-          "text": "It began as a toy for rich homes. At 1,000 pounds it cost a third of a house or more. Princess Margaret of Britain owned one and loved it. Her husband hated it.",
-          "ref": 88
+          "text": "The idea came from an American keyboard with tapes, the Chamberlin. At first the Mellotron was a toy for rich homes. At 1,000 pounds it cost a third of a house or more. Princess Margaret of Britain owned one and loved it. Her husband hated it.",
+          "ref": 88,
+          "more": 155
         },
         {
           "text": "Robert Fripp of King Crimson said it in four words: \"Tuning a Mellotron doesn't.\" With too many keys down, the motor slows and everything goes flat.",
@@ -2419,7 +2435,8 @@
         88,
         89,
         90,
-        91
+        91,
+        155
       ]
     },
     {
@@ -2913,11 +2930,11 @@
       "tones": null,
       "refs": [
         131,
+        132,
         133,
         134,
         135,
         136,
-        132,
         137,
         144
       ],
@@ -3069,10 +3086,10 @@
       ],
       "refs": [
         138,
+        139,
+        140,
         141,
         142,
-        140,
-        139,
         143,
         145
       ],
@@ -3956,6 +3973,66 @@
       "publisher": "Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:KononoN%C2%B01.jpg",
       "read": "2026-12-30"
+    },
+    {
+      "title": "\"Hearing\" the Hammond Organ, by Kelly Hiser",
+      "publisher": "New Music USA",
+      "url": "https://newmusicusa.org/nmbx/hearing-the-hammond-organ/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Chapter XV, And How it Grew",
+      "publisher": "thehammondorganstory.com",
+      "url": "http://thehammondorganstory.com/chapterxv.asp",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Hammond B3 Organ Trios and Soul Jazz 1955-1965, thesis by Nelsen Hutchison, 2017",
+      "publisher": "University of California, Santa Cruz, eScholarship",
+      "url": "https://escholarship.org/content/qt9n81m479/qt9n81m479.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Hammond Organ: Beauty in the B, book review",
+      "publisher": "All About Jazz",
+      "url": "https://www.allaboutjazz.com/the-hammond-organ-beauty-in-the-b-by-victor-verney",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Electric Guitar, by Monica M. Smith",
+      "publisher": "Invention & Technology",
+      "url": "https://www.inventionandtech.com/content/electric-guitar-0",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Marvin Gaye's What's Going On and James Jamerson",
+      "publisher": "Guitar World",
+      "url": "https://www.guitarworld.com/features/marvin-gaye-whats-going-on",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "How the Hawaiian Steel Guitar Changed American Music",
+      "publisher": "Smithsonian Magazine",
+      "url": "https://www.smithsonianmag.com/smithsonian-institution/how-hawaiian-steel-guitar-changed-american-music-180972028/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Hawaiian Slack Key Information Booklet, section I",
+      "publisher": "Dancing Cat Records, George Winston",
+      "url": "https://www.georgewinston.com/userfiles/files/HSKBook1.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Rhodes is back and could have a new piano on the way",
+      "publisher": "Gearnews",
+      "url": "https://www.gearnews.com/rhodes-is-back-and-could-have-a-new-piano-on-the-way/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "An Orchestra at your Fingertips: The New Sound",
+      "publisher": "National Music Centre, Canada",
+      "url": "https://amplify.nmc.ca/an-orchestra-at-your-fingertips-pt-2-the-new-sound/",
+      "read": "2026-12-31"
     }
   ]
 }

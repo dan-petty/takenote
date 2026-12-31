@@ -10,4 +10,5 @@ export const scenes = [
   { id: 'range', name: 'Range', suits: 'sleeve', load: () => import('./range.js') },
   { id: 'sound', name: 'Sound', suits: 'chromo', look: arg => of(arg === 'circuit' ? 6 : 3), load: () => import('./sound.js') }, // Helmholtz explained the partials of a tone in 1863, so the scene looks like a book of his time. Only the circuit is younger
   { id: 'score', name: 'Score', suits: 'chromo', look: arg => of(eraOfPiece(arg)), load: () => import('./score.js') },
+  { id: 'practice', name: 'Practice', suits: 'chromo', load: () => import('./practice.js') },
 ];

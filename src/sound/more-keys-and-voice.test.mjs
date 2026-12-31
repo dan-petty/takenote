@@ -15,6 +15,6 @@ test('all notes are clean, end in silence, and rubber makes them short', () => {
   for (const note of [21, 36, 50, 60, 64, 67, 72, 89, 105, 108]) { const x = prepared({ rate: RATE, note, hz: hz(note), ...w }).data; assert.ok(x.every(v => Math.abs(v) < 1), `${note}`); assert.ok(Math.abs(x[0]) < .02 && Math.abs(x.at(-1)) < 1e-3, `${note}: a click`); if (/rubber/.test(w.things[note])) assert.ok(at(x, .25) < at(x, .01) - 24, `${note} rings on`); }
 });
 test('the recipe starts and ends a note', () => {
-  const calls = [], node = () => ({ gain: { value: 0, setTargetAtTime: (...a) => calls.push(a) }, connect: o => o, start: t => calls.push(['start', t]), stop: t => calls.push(['stop', t]) }), c = { sampleRate: RATE, createBuffer: () => ({ copyToChannel() {} }), createBufferSource: node, createGain: node };
-  const end = moreKeysAndVoice.prepared(c, {}, { note: 60, hz: hz(60), at: 1, force: .8, release, ...w }); assert.ok(end(2) > 0); assert.deepEqual(calls[0], ['start', 1]); assert.equal(calls.at(-1)[0], 'stop');
+  const calls = [], node = () => { let heard = false; /* else it is a fade, see gate.js */ return { gain: { value: 0 }, connect: o => { heard = !!o.connect; return o; }, start: t => heard && calls.push(['start', t]), stop: t => heard && calls.push(['stop', t]) }; }, c = { sampleRate: RATE, createBuffer: () => ({ copyToChannel() {} }), createBufferSource: node, createGain: node };
+  const end = moreKeysAndVoice.prepared(c, {}, { note: 60, hz: hz(60), at: 1, force: .8, release, ...w }); assert.ok(end(2) > 0); assert.deepEqual(calls[0], ['start', 1]); assert.equal(calls.at(-1)[0], 'stop'); assert.ok(calls.at(-1)[1] > 2);
 });

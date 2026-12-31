@@ -1,0 +1,190 @@
+{
+ "sources": {
+  "nikerk-toy-piano": {
+   "title": "Schoenhut Toy Piano",
+   "publisher": "nikerk on Freesound",
+   "url": "https://freesound.org/people/nikerk/packs/42113/",
+   "license": "CC0 1.0"
+  },
+  "beskhu-beatbox": {
+   "title": "Human beat box",
+   "publisher": "beskhu on Freesound",
+   "url": "https://freesound.org/people/beskhu/packs/4562/",
+   "license": "CC BY 4.0"
+  },
+  "yle-wind-machine": {
+   "title": "Old wind machine",
+   "publisher": "YleArkisto, the sound archive of the Finnish radio, on Freesound",
+   "url": "https://freesound.org/people/YleArkisto/sounds/455592/",
+   "license": "CC BY 4.0"
+  },
+  "freepats-player-piano": {
+   "title": "Piano FB: a Francis Bacon player piano",
+   "publisher": "Piotr Barcz and FreePats",
+   "url": "https://github.com/freepats/old-piano-FB",
+   "license": "CC0 1.0"
+  },
+  "lurie-carillon": {
+   "title": "Lurie Carillon samples",
+   "publisher": "University of Michigan, recorded by Isaac Levine",
+   "url": "https://gobluebells.wordpress.com/2016/09/21/lurie-carillon-samples/",
+   "license": "CC BY 4.0"
+  },
+  "edinburgh-clavichord": {
+   "title": "Unfretted Clavichord, ca. 1740. Sound Library",
+   "publisher": "Martin Parker and Jenny Nex, University of Edinburgh",
+   "url": "https://doi.org/10.7488/ds/8090",
+   "license": "CC BY 4.0"
+  },
+  "kaiser-viola-da-gamba": {
+   "title": "Bass viola da gamba by Matthias and Augustinus Kaiser: Adagio from Sonata VI of L'Echo du Danube by Johannes Schenck",
+   "publisher": "University of Edinburgh, St Cecilia's Hall, played by Lucia Capellaro (Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm",
+   "license": "CC BY-SA 4.0, also for the notes made from it"
+  }
+ },
+ "items": {
+  "toy-piano": {
+   "source": "nikerk-toy-piano",
+   "what": "A toy piano from Schoenhut: small hammers on thin steel rods. The lowest and the highest keys are C4 and C6, moved down and up",
+   "kind": "ring",
+   "sec": 4,
+   "base": "https://cdn.freesound.org/previews/",
+   "checked": "The rods have overtones near 3, 6 and 10 times the lowest tone, and these are often louder than it. So the common test does not fit. The cents come from the lowest tone and from the tone near 3 times of it.",
+   "notes": {
+    "60": "764/764692_2039537-hq.ogg#cents=30",
+    "63": "764/764701_2039537-hq.ogg#cents=2",
+    "66": "764/764705_2039537-hq.ogg#cents=26",
+    "69": "764/764687_2039537-hq.ogg#cents=25&db=-1",
+    "72": "764/764696_2039537-hq.ogg#cents=8&db=-1.5",
+    "75": "764/764703_2039537-hq.ogg#cents=20&db=-3.5",
+    "78": "764/764709_2039537-hq.ogg#cents=-11",
+    "81": "764/764690_2039537-hq.ogg#cents=20&db=-1.5",
+    "84": "764/764699_2039537-hq.ogg#cents=18"
+   }
+  },
+  "beatboxing": {
+   "source": "beskhu-beatbox",
+   "what": "A person makes drum sounds with the mouth: two kick drums, a rim shot, two snares, and closed and open hi-hats",
+   "pads": [[36, "Long kick"], [35, "Short kick"], [37, "Rim shot"], [38, "First snare"], [40, "Second snare"], [44, "Short closed hi-hat"], [42, "Long closed hi-hat"], [46, "Open hi-hat"]],
+   "kind": "hit",
+   "gain": 1.2,
+   "sec": 1,
+   "fade": 0.03,
+   "base": "https://cdn.freesound.org/previews/",
+   "notes": {
+    "35": "70/70631_1031833-hq.ogg",
+    "36": "70/70628_1031833-hq.ogg",
+    "37": "70/70632_1031833-hq.ogg",
+    "38": "70/70635_1031833-hq.ogg",
+    "40": "70/70636_1031833-hq.ogg",
+    "42": "70/70624_1031833-hq.ogg",
+    "44": "70/70622_1031833-hq.ogg",
+    "46": "70/70626_1031833-hq.ogg#after=.02"
+   }
+  },
+  "wind-machine": {
+   "source": "yle-wind-machine",
+   "what": "The old wind machine of the Finnish radio: a hand turns wooden slats under a cloth. A short gust, a long one and a strong one. The wooden frame knocks a little",
+   "pads": [[60, "Short gust"], [62, "Long gust"], [64, "Strong gust"]],
+   "kind": "hit",
+   "sec": 6.5,
+   "fade": 0.7,
+   "rise": 0.25,
+   "base": "https://cdn.freesound.org/previews/",
+   "notes": {
+    "60": "455/455592_4415905-hq.ogg#t=.1,5.2",
+    "62": "455/455592_4415905-hq.ogg#t=5.6,13",
+    "64": "455/455592_4415905-hq.ogg#t=17.4,23.6"
+   }
+  },
+  "player-piano": {
+   "source": "freepats-player-piano",
+   "what": "An old player piano from Francis Bacon, played by hand on its keys. It is a little out of tune, as many of these pianos are. The lowest and the highest keys are E1 and D7, moved down and up",
+   "kind": "ring",
+   "damped": true,
+   "sec": 4,
+   "base": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/",
+   "notes": {
+    "28": "E1.flac",
+    "38": "D2.flac#cents=7",
+    "45": "A2.flac",
+    "52": "E3.flac",
+    "57": "A3.flac",
+    "62": "D4.flac",
+    "67": "G4.flac",
+    "72": "C5.flac#db=-3",
+    "77": "F5.flac",
+    "83": "B5.flac#db=-1.5",
+    "90": "F%236.flac",
+    "98": "D7.flac#db=-2"
+   }
+  },
+  "carillon": {
+   "source": "lurie-carillon",
+   "what": "Bells of the Lurie Carillon in Ann Arbor, a tower with 60 bells from the Netherlands, each one struck alone",
+   "kind": "ring",
+   "gain": 0.9,
+   "sec": 4.6,
+   "fade": 1.5,
+   "base": "https://drive.google.com/",
+   "checked": "A bell has a tone one octave below its note, and in the small bells this tone is the loudest. So the common test does not fit. The cents come from the tones at 1, 1.2 and 2 times the note.",
+   "notes": {
+    "61": "uc?export=download&id=0B7FOukXfHyl2NUttYmJJVjhWVGM&resourcekey=0-gYe0BY0KyxObij5wA7O5vQ#t=.079,6&cents=-5",
+    "65": "uc?export=download&id=0B7FOukXfHyl2bzFVYm5vaTE0Ukk&resourcekey=0-6lwEpPd7GTNjLQNutm0TsQ#cents=-5",
+    "69": "uc?export=download&id=0B7FOukXfHyl2SXB2V3hVczA3ZFE&resourcekey=0-Afxs4ii07uL_oVK5nZxdVA#cents=-2&db=-.8",
+    "73": "uc?export=download&id=0B7FOukXfHyl2Sk9Cd1M3LW03V0E&resourcekey=0-2VwkImntcMvJ19cWnWrK5Q#cents=-4&db=-1.5",
+    "77": "uc?export=download&id=0B7FOukXfHyl2OUlVUkJkck5oaWs&resourcekey=0-CUezeMO7_VN92QQI2RtQyQ#cents=-2",
+    "81": "uc?export=download&id=0B7FOukXfHyl2VERmdlBrV2lFdHc&resourcekey=0-4QcQAJmvpVw5sQBtfEH2lw#cents=0&db=-1.5",
+    "85": "uc?export=download&id=0B7FOukXfHyl2VHhNb05raTQ1U1k&resourcekey=0-mhcYsU7Flav9p5a0saU8VA#cents=-2&db=-1",
+    "90": "uc?export=download&id=0B7FOukXfHyl2M3ZCUzY2MHp2ekU&resourcekey=0-WxQkRhQN8pxEbR5n0J8WCA#cents=-1",
+    "95": "uc?export=download&id=0B7FOukXfHyl2dHdaejV6VFdlZWc&resourcekey=0-XDY6MeiPMYzZxSvnKbrKNg#cents=1",
+    "100": "uc?export=download&id=0B7FOukXfHyl2ZG04eUNTVVhrSVk&resourcekey=0-oN3MEKpvyfwbqFJb2ATZiQ#cents=2",
+    "105": "uc?export=download&id=0B7FOukXfHyl2bE5qRzZwQlkwYlE&resourcekey=0-cMoQ7z2w76dv2zI-YZ2EVg#cents=1"
+   }
+  },
+  "clavichord": {
+   "source": "edinburgh-clavichord",
+   "what": "A clavichord of about 1740 in St Cecilia's Hall in Edinburgh, one key at a time. The museum took away some of the noise of the room. The lowest and the highest keys are B1 and C6 sharp, moved down and up",
+   "kind": "ring",
+   "damped": true,
+   "release": 0.1,
+   "sec": 4,
+   "base": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/",
+   "notes": {
+    "35": "C2_036_C2_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg001.wav",
+    "42": "G2_043_G2_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg006.wav",
+    "46": "B2_047_B2_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg010.wav",
+    "51": "E3_049_C3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg014.wav",
+    "56": "A3_057_A3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg017.wav",
+    "61": "D4_050_D3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg021.wav#db=-1.5",
+    "66": "G4_067_G4_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg025.wav",
+    "72": "Cs5_045_A2_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg031.wav",
+    "76": "F5_077_F5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg035.wav#db=-1.2",
+    "80": "A5_081_A5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg039.wav",
+    "85": "D6_086_D6_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg044.wav"
+   }
+  },
+  "viola-da-gamba": {
+   "source": "kaiser-viola-da-gamba",
+   "what": "A bass viola da gamba from Düsseldorf, made about 1700. The notes were cut out of a slow piece for this instrument alone. The ring of other strings was made softer, and each note was made longer out of parts of itself",
+   "kind": "hold",
+   "sec": 3.2,
+   "rise": 0.05,
+   "even": 0.7,
+   "clean": 0.25,
+   "base": "https://upload.wikimedia.org/wikipedia/commons/d/dd/",
+   "notes": {
+    "39": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=150.78,151.26;151.01,151.26",
+    "46": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=162.25,162.64;162.48,162.64",
+    "49": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=199.12,199.6;199.41,199.6",
+    "53": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=146.83,147.13;146.97,147.13",
+    "58": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=167.41,167.68;167.52,167.68",
+    "63": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=178.02,178.41;178.25,178.41",
+    "68": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=118.78,119.95;118.92,119.95",
+    "70": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=117.48,117.75;117.59,117.75",
+    "73": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=127.46,127.76;127.6,127.76"
+   }
+  }
+ }
+}

@@ -1,10 +1,11 @@
 // The data as a whole: each file keeps the rules, each door leads somewhere, and the files that tools write are fresh.
 import test from 'node:test'; import assert from 'node:assert/strict'; import path from 'node:path';
 import { faults, load, partFaults, regionFaults } from './check.mjs'; import { ensembles, lib, models, names, pieces, read, sounds, there, tours } from './data.mjs'; import { lists, text, topics } from './search.mjs'; import { text as sources } from './sources.mjs';
-import { GROUPS } from '../src/core/library.js'; import { go, slug } from '../src/core/doors.js'; import { address, parse } from '../src/core/ranges.js'; import { readYear } from '../src/core/years.js'; import { regionOf } from '../src/core/world.js'; import { AGES } from '../src/core/ages.js'; import { catalogue, modelOf } from '../src/instruments/index.js'; import { recipes } from '../src/sound/recipes.js';
+import { GROUPS } from '../src/core/library.js'; import { go, slug } from '../src/core/doors.js'; import { address, parse } from '../src/core/ranges.js'; import { readYear } from '../src/core/years.js'; import { regionOf } from '../src/core/world.js'; import { beside, place, rings, within } from '../src/core/globe.js'; import { AGES } from '../src/core/ages.js'; import { catalogue, modelOf } from '../src/instruments/index.js'; import { recipes } from '../src/sound/recipes.js'; import { ROOMS } from '../src/scenes/practice.js';
 const none = (list, why) => assert.deepEqual(list, [], why);
 
 test('each file of instruments keeps the rules of docs/DATA.md', () => { const files = load(), ids = new Set(files.flatMap(f => f.file.items.map(x => x.id))); assert.deepEqual(files.map(f => f.name.slice(0, -5)).sort(), [...GROUPS].sort(), 'the page loads the groups of src/core/library.js'); none(files.flatMap(({ name, file }) => faults(file, ids).map(f => `${name}: ${f}`))); });
+test('no instrument has its home in the sea of the map', () => { const { land } = rings(JSON.parse(read('data/land.json'))); none([...lib.values()].filter(x => { const p = place(x.home.at); return !land.some(r => within(r, p) || beside(r, p) < .02) && x.id !== 'garamut' /* Baluan is too small for the file: the page draws a round plate for it */; }).map(x => `${x.id}: ${x.home.at}. Run tools/land.mjs again`)); });
 test('each region has its story with sources', () => none(regionFaults(JSON.parse(read('data/regions.json')), new Map([...lib.values()].map(x => [x.id, x.home.region])))));
 test('no instrument is there twice', () => { const ids = load().flatMap(f => f.file.items.map(x => x.id)); none(ids.filter((x, i) => ids.indexOf(x) !== i)); });
 /** All words in quotes in the file of a model and in the shared files that it imports, in the form of an address; a name with a value in it, such as `${inch} inch drum`, fits each value. A model needs three.js, so its list of parts cannot be read here. */
@@ -22,10 +23,10 @@ test('each model has a line for its title', () => none(models.filter(m => m.capt
 
 /** Does the page of a door exist? */
 function exists(door) {
-  const { scene, arg } = go(door); if (!arg) return ['field', 'range', 'stage', 'sound', 'score', 'workshop', 'world'].includes(scene);
+  const { scene, arg } = go(door); if (!arg) return ['field', 'range', 'stage', 'sound', 'score', 'practice', 'workshop', 'world'].includes(scene);
   if (scene === 'workshop') { const m = models.find(m => m.id === modelOf(arg)?.id), part = m && arg.slice(m.id.length + 1); return !!m && (!part || Object.keys(m.parts).some(k => slug(k) === part)); }
   if (scene === 'range') { const q = parse(arg, lib); return !!(q.one || q.filter || q.size) && parse(address(q), lib).one === q.one; }
-  return { field: () => lib.has(arg) || readYear(arg) != null || AGES.some(a => arg === `period-${a.era}`), stage: () => ensembles.items.some(e => e.id === arg), score: () => pieces.some(p => p.id === arg), sound: () => topics().includes(arg), world: () => arg === 'travel' || !!regionOf(arg) || !!lib.get(arg.replace(/^travel-/, ''))?.home, tour: () => tours.some(t => t.id === arg) }[scene]?.() || false;
+  return { field: () => lib.has(arg) || readYear(arg) != null || AGES.some(a => arg === `period-${a.era}`), stage: () => ensembles.items.some(e => e.id === arg), score: () => pieces.some(p => p.id === arg), sound: () => topics().includes(arg), practice: () => ROOMS.some(r => r.id === arg), world: () => arg === 'travel' || !!regionOf(arg) || !!lib.get(arg.replace(/^travel-/, ''))?.home, tour: () => tours.some(t => t.id === arg) }[scene]?.() || false;
 }
 test('each door of the search leads to a page that is there', () => none(lists().flatMap(k => k.items.flatMap(([arg, , , , inner = []]) => [`${k.scene}:${arg}`, ...(k.part ? inner.map(t => `${k.scene}:${arg}-${slug(t)}`) : [])])).filter(d => !exists(d))));
 test('each player of an ensemble has an instrument, and each number a source', () => { none(ensembles.items.flatMap(e => e.players.filter(p => !lib.has(p.inst)).map(p => `${e.id}: ${p.inst}`))); none(ensembles.items.flatMap(e => [...e.players, ...(e.quirks || [])].filter(p => !ensembles.refs[p.ref]).map(p => `${e.id}: ${p.inst || p.text}`))); assert.equal(new Set(ensembles.items.map(e => e.id)).size, ensembles.items.length); for (const e of ensembles.items) assert.match(e.id, /^[a-z0-9]+(-[a-z0-9]+)*$/); });
@@ -33,6 +34,12 @@ test('each instrument that a page of the scene Sound names is there', () => none
 test('each sound has its files or its recipe, each recording a license, and each file a use', () => {
   none(Object.entries(sounds.items).flatMap(([id, s]) => (s.files ? Object.values(s.files).filter(f => !there(`assets/sound/${f}`)).map(f => `${id}: no file ${f}`) : recipes[s.recipe] ? [] : [`${id}: no recipe ${s.recipe}`])));
   none(Object.entries(sounds.items).filter(([, s]) => s.files && !sounds.sources[s.source]?.license).map(([id]) => id)); const used = new Set(Object.values(sounds.items).flatMap(s => Object.values(s.files || {}))); none(names('assets/sound').flatMap(d => names(`assets/sound/${d}`).map(f => `${d}/${f}`)).filter(f => f.endsWith('.mp3') && !used.has(f)), 'nobody plays these files');
+});
+test('each recording of an instrument without a scale has a field with its name on the page, so that a visitor can hear it', () => {
+  const more = { 'drum-kit': 'its other strokes are for the scores' }; for (const [id, s] of Object.entries(sounds.items)) {
+    const files = Object.keys(s.files ?? {}), pads = s.pads ?? []; if (!s.unpitched) { assert.deepEqual(pads, [], id); continue; } if (files.length > 1 && !more[id]) assert.deepEqual(pads.map(p => `${p[0]}`).sort(), files.sort(), `${id}: put pads into its manifest`);
+    none(pads.filter(([n, name]) => !s.files[n] || !name), id); assert.equal(new Set(pads.map(p => p[1])).size, pads.length, `${id}: two fields with one name`);
+  }
 });
 test('each model that one can play has a sound, and its words for the visitor hold no note numbers', async () => {
   none(models.filter(m => /\bplay\b/.test(m.code) && !sounds.items[m.id]).map(m => m.id)); none(Object.entries(sounds.items).filter(([, s]) => /\(\d\d\b/.test(s.what)).map(([id, s]) => `${id}: ${s.what}`));

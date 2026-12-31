@@ -1,0 +1,2 @@
+/** What a room keeps on this device, as one object: { get(), set(object) }. A private window can refuse it, and another version of this page can have written it: who reads it checks each value. */
+export const kept = name => ({ get() { try { return JSON.parse(localStorage.getItem(name)) || {}; } catch { return {}; } }, set(all) { try { localStorage.setItem(name, JSON.stringify(all)); } catch { /* then it holds until the page closes */ } } });

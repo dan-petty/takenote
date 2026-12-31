@@ -34,6 +34,7 @@ export function lists() {
     { name: 'Period', scene: 'field', items: AGES.map((a, i) => row(`period-${a.era}`, a.name, `${a.years}${i ? AGES[i + 1] ? '' : ', the newest instruments' : ', the oldest instruments'}`)) },
     { name: 'Region', scene: 'world', items: REGIONS.map(r => row(r.id, r.name, [...lib.values()].filter(x => x.home?.region === r.id).map(x => x.home.people).filter(Boolean).filter((p, i, l) => l.indexOf(p) === i).join(', '))) },
     { name: 'Map', scene: 'world', items: [row('', 'World: where the instruments come from', 'map, home, country, region, origin'), row('travel', 'How instruments traveled', 'map, family tree, migration, routes')] },
+    { name: 'Practice', scene: 'practice', items: [row('metrognome', 'MetroGnome: a metronome that you can see', 'tempo, beat, click, meter, baton, tap the tempo, practice, count', ['Metronome', 'Conductor']), row('conduct', 'Conduct: the players follow your hand', 'conductor, baton, beat, downbeat, upbeat, cue, fermata, hold, dynamics, tempo, rubato, orchestra, game', ['Conducting', 'Dirigent', 'Dirigieren']), row('read', 'Read music: a game that teaches notes', 'sight-reading, note names, staff, clef, rhythm, interval, chord, key signature, learn', ['Sight-reading', 'Note reading', 'Solf\u00e8ge'])] },
     { name: 'Page', scene: 'range', items: [row('', 'Range: the lowest and the highest note', 'compass, pitch, great keyboard, size and pitch'), ...FAMILIES.map(([id, name]) => row(id, `Range: ${name.toLowerCase()}`, 'compass, pitch', FAMILY[id]))] },
   ].filter(k => k.items.length);
 }

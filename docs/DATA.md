@@ -53,7 +53,7 @@ Each file in `data/instruments/` holds one group of instruments. `node tools/che
 | `written` | `shift` is the number of semitones from the written note to the sounding one: a B-flat clarinet has `-2`, a piccolo `12`. `null` if it has no staff notation with pitch |
 | `tuning` | The open strings from low to high, only for instruments with a few strings. Otherwise leave it out |
 | `sizes` | Real dimensions in `mm`, `cm`, `m`, `kg` or `g`, each with its source. The first one is the total length or height |
-| `quirks` | Two to four. A reader should want to tell somebody else |
+| `quirks` | Two to four. A reader should want to tell somebody else. `more` is a second source. Give one when people do not agree about the fact |
 | `hear` | One to three pieces or recordings where this instrument is easy to hear. A real solo is best |
 | `links` | `id`s of any group. `earlier`: it grew out of these. `relatives`: brothers and sisters, made or sounding alike. Instruments that only play together are no relatives. One direction is enough |
 | `scene` | One or more of `orchestra`, `chamber`, `early`, `opera`, `band`, `church`, `folk`, `jazz`, `rock`, `studio`, `electronic`, `solo`, `court`, `ceremony`, `dance`, `story`, `street` |
@@ -61,6 +61,7 @@ Each file in `data/instruments/` holds one group of instruments. `node tools/che
 | `own` | The names in the language and the writing of the players: `[{ "text": "عود", "lang": "ar", "say": "ood" }]`. `say` helps an English reader. Leave it out if there is none |
 | `tones` | `null`, or the notes of an instrument that has only some notes or other steps than a piano: `{ "what", "notes": [[62, 0], [64, -14]], "ref" }`. Each note is a key and its cents, from -50 to 50. The first sentence of `what` says to a visitor what the scale is. The keyboard, the strip and the sound of the page then have only these notes |
 | `respect` | `null`, or one or two sentences that the page shows to a visitor about an instrument that is sacred, or that has a painful history |
+| `silent` | `null`, or the reason why the page has no sound of it and will get none. Without it an instrument that is not in `data/sounds.json` says that the sound is not there yet |
 | `ref`, `refs` | Positions in the list `refs` of this file. The first one is 0 |
 
 ## Regions of the world

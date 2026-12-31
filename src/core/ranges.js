@@ -67,8 +67,8 @@ export function about(n) {
 }
 /** "A4, 440 Hz" */
 export const tell = n => { const f = hz(n); return `${pretty(n)}, ${f < 100 ? f.toFixed(1) : Math.round(f).toLocaleString('en-US')} Hz`; };
-/** The low, the middle and the high note of a range. */
-export const three = ({ low, high, only }) => { const mid = Math.round((low + high) / 2); return high - low < 2 ? [low] : [low, only ? [...only].reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a)) : mid, high]; };
+/** The low, the middle and the high note of a range, or of the few notes that the instrument has. */
+export const three = ({ low, high, only }) => { if (only) [low, high] = [Math.min(...only), Math.max(...only)]; const mid = Math.round((low + high) / 2); return high - low < 2 ? [low] : [low, only ? [...only].reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a)) : mid, high]; };
 
 /** The address of what the page shows: a family, "size", and an instrument, in this order and each one optional. ids: a Set or Map of the instruments. */
 export function parse(arg = '', ids = new Map()) {

@@ -8,7 +8,7 @@ export const says = ({ scene, arg }, title) => {
   return {
     field: arg ? `Click to read about it${it ? `: ${it}` : ''}.` : 'Click to see all instruments.',
     workshop: it ? `Click to take apart and play: ${it}.` : 'Click to take it apart and play it.',
-    stage: 'Click to go to the stage.', world: arg ? `Click to see it on the map${it ? `: ${it}` : ''}.` : 'Click to see the map of the world.', range: 'Click to see it on the great keyboard.', sound: 'Click to see how the sound is made.', score: 'Click to open the score.',
+    stage: 'Click to go to the stage.', world: arg ? `Click to see it on the map${it ? `: ${it}` : ''}.` : 'Click to see the map of the world.', range: 'Click to see it on the great keyboard.', sound: 'Click to see how the sound is made.', score: 'Click to open the score.', practice: 'Click to practice.',
   }[scene];
 };
 /** The name of a part in an address: workshop:violin-sound-post. */
