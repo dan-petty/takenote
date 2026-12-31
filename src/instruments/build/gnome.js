@@ -1,13 +1,14 @@
 // The MetroGnome: a garden gnome of turned wood who beats the time, on the box of a metronome. The same language as the players of build/player.js: one body, a round head, no more detail than a piece of a board game has.
 // Units are meters for a gnome of about one meter with his hat. He looks to +z and stands on y = 0. Only his arm, the baton, the hat and the lamp move, and no shape is built again for that.
 import { M } from '../../core/materials.js';
+import { calm } from '../../core/calm.js';
 import { BATON, BODY, FORE, SHOULDER, UPPER, armAt } from '../../core/arm.js';
 import { pipe, smooth } from './shapes.js';
 /** How high the box is, how high he is on it, and how wide both are with the way of the baton, also to the front. */
 export const SIZE = { box: .3, high: 1.38, left: -.86, right: .3, front: .66 };
 /**
  * box: false when he stands on the ground or on a podium. Returns { node, put(place), light(level, sounds), moves, lamp }.
- * put(place): the place of the baton as pose() of core/beat.js gives it. light(level): how bright the lamp of the box is, 0 to 1; sounds: true when a click sounds, for then it has the color of sound. moves: what eng.stir() needs.
+ * put(place): the place of the baton as pose() of core/beat.js gives it. light(level): how bright the lamp of the box is, 0 to 1, and it rests while the visitor wants no flashing; sounds: true when a click sounds, for then it has the color of sound. moves: what eng.stir() needs.
  */
 export function gnome(kit, { box = true } = {}) {
   const { T, at, group, turn } = kit, up = new T.Vector3(0, 1, 0), wear = M.paint, skin = M.skin, white = M.hair, still = { cast: false }; // what moves casts no shadow, see eng.stir()
@@ -26,6 +27,6 @@ export function gnome(kit, { box = true } = {}) {
       const { elbow, hand, tip } = armAt(place); fore.position.set(...elbow); stick.position.set(...hand); point(arm, down, SHOULDER, elbow); point(fore, up, elbow, hand); point(stick, up, hand, tip);
       hat.rotation.set(-.1 - .09 * (place[1] - .4), 0, .05 * place[0]);
     },
-    light(level, sounds) { lamp.traverse(m => Object.assign(m.userData, { tone: .12 + .88 * level, sound: sounds ? level : 0 })); },
+    light(level, sounds) { if (calm.on) level = 0; lamp.traverse(m => Object.assign(m.userData, { tone: .12 + .88 * level, sound: sounds ? level : 0 })); },
   };
 }
