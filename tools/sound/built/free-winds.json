@@ -1,7 +1,7 @@
 {
  "baroque-flute": {
   "64": {
-   "cents": -19,
+   "cents": -16,
    "loop": [
     1.150227,
     1.769116
@@ -12,7 +12,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=4.45,6.4&loop=1.15,1.769&cents=-16"
   },
   "68": {
-   "cents": -35,
+   "cents": -33,
    "loop": [
     1.103946,
     1.832063
@@ -23,7 +23,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=192.35,197.3&loop=1.1,1.828"
   },
   "71": {
-   "cents": -25,
+   "cents": -24,
    "loop": [
     0.564059,
     1.554082
@@ -34,7 +34,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=97.38,100.2&loop=.55,1.54&cents=-24"
   },
   "75": {
-   "cents": -34,
+   "cents": -36,
    "loop": [
     1.257778,
     1.908163
@@ -45,7 +45,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=104.76,106.8&loop=1.25,1.9&cents=-36"
   },
   "76": {
-   "cents": -29,
+   "cents": -28,
    "loop": [
     0.61542,
     1.197256
@@ -56,7 +56,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=159.8,161.05&loop=.6,1.173&cents=-28"
   },
   "80": {
-   "cents": -22,
+   "cents": -24,
    "loop": [
     0.163175,
     0.51424
@@ -67,7 +67,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=128.14,128.8&loop=.16,.517&cents=-24"
   },
   "82": {
-   "cents": -32,
+   "cents": -38,
    "loop": [
     0.259977,
     0.558594
@@ -78,7 +78,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=168.32,169.08&loop=.24,.546&cents=-38"
   },
   "85": {
-   "cents": -26,
+   "cents": -27,
    "loop": [
     0.121905,
     0.289456
@@ -89,7 +89,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=186.435,186.78&loop=.1,.26&cents=-27"
   },
   "92": {
-   "cents": -5,
+   "cents": -3,
    "loop": [
     0.287075,
     0.621474
@@ -102,7 +102,7 @@
  },
  "basset-clarinet": {
   "50": {
-   "cents": -8,
+   "cents": -7,
    "loop": [
     0.82195,
     1.671111
@@ -113,7 +113,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.D3B3.aiff#t=2.2,4.2"
   },
   "54": {
-   "cents": -5,
+   "cents": -6,
    "loop": [
     0.82034,
     1.622562
@@ -124,7 +124,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.D3B3.aiff#t=22,24.05"
   },
   "58": {
-   "cents": -11,
+   "cents": -13,
    "loop": [
     0.917868,
     1.772517
@@ -146,7 +146,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C4B4.aiff#t=12.12,14.32"
   },
   "66": {
-   "cents": -11,
+   "cents": -10,
    "loop": [
     0.802336,
     1.626054
@@ -157,7 +157,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C4B4.aiff#t=32.06,34"
   },
   "70": {
-   "cents": -4,
+   "cents": -5,
    "loop": [
     0.919138,
     1.727687
@@ -168,7 +168,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C4B4.aiff#t=51.84,53.94"
   },
   "74": {
-   "cents": -8,
+   "cents": -5,
    "loop": [
     0.90263,
     1.77898
@@ -179,7 +179,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C5B5.aiff#t=12.14,14.18"
   },
   "78": {
-   "cents": -13,
+   "cents": -15,
    "loop": [
     0.800907,
     1.63229
@@ -190,7 +190,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C5B5.aiff#t=31.9,33.94"
   },
   "82": {
-   "cents": -1,
+   "cents": -3,
    "loop": [
     0.801927,
     1.608503
@@ -236,7 +236,7 @@
  },
  "crumhorn": {
   "54": {
-   "cents": -20,
+   "cents": -23,
    "loop": [
     1.097755,
     1.715692
@@ -247,7 +247,7 @@
    "url": "https://cdn.freesound.org/previews/83/83981_649468-hq.mp3#loop=1.08,1.698"
   },
   "63": {
-   "cents": -48,
+   "cents": -47,
    "loop": [
     0.570272,
     1.042721
@@ -271,7 +271,7 @@
  },
  "euphonium": {
   "40": {
-   "cents": 29,
+   "cents": 25,
    "loop": [
     0.91839,
     2.125556
@@ -293,7 +293,7 @@
    "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Anonymous_AusMeinesHerzensGrunde/tracks/04_bar.wav#t=52.99,56.9&cents=16"
   },
   "48": {
-   "cents": 7,
+   "cents": 14,
    "loop": [
     1.020771,
     2.601156
@@ -304,7 +304,7 @@
    "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Crueger_AufAufMeinHerzMitFreuden/tracks/04_bar.wav#t=44.95,48.05&cents=14&db=-1.5"
   },
   "53": {
-   "cents": 26,
+   "cents": 21,
    "loop": [
     0.903878,
     2.104739
@@ -315,7 +315,7 @@
    "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Gesius_BefiehlDuDeineWege/tracks/03_bar.wav#t=42.35,45.55"
   },
   "57": {
-   "cents": 11,
+   "cents": 7,
    "loop": [
     0.916054,
     2.18288
@@ -326,7 +326,7 @@
    "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Vulpius_ChristusDerIstMeinLeben/tracks/02_bar.wav#t=23,26.0"
   },
   "59": {
-   "cents": 12,
+   "cents": 11,
    "loop": [
     1.002653,
     2.247846
@@ -337,7 +337,7 @@
    "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Anonymous_AusMeinesHerzensGrunde/tracks/03_bar.wav#t=52.98,56.7"
   },
   "64": {
-   "cents": 4,
+   "cents": 6,
    "loop": [
     0.810567,
     2.019274
@@ -361,7 +361,7 @@
    "url": "https://cdn.freesound.org/previews/473/473628_6057040-hq.mp3#t=2.5,7"
   },
   "60": {
-   "cents": 5,
+   "cents": 7,
    "loop": [
     1.407619,
     3.204785
@@ -383,7 +383,7 @@
    "url": "https://cdn.freesound.org/previews/23/23036_113153-hq.mp3"
   },
   "67": {
-   "cents": -1,
+   "cents": -3,
    "loop": [
     0.920045,
     2.188277
@@ -394,7 +394,7 @@
    "url": "https://cdn.freesound.org/previews/23/23038_113153-hq.mp3"
   },
   "70": {
-   "cents": 1,
+   "cents": -1,
    "loop": [
     1.312268,
     2.514218
@@ -405,7 +405,6 @@
    "url": "https://cdn.freesound.org/previews/23/23031_113153-hq.mp3"
   },
   "72": {
-   "cents": 1,
    "loop": [
     1.303152,
     2.588481
@@ -416,7 +415,6 @@
    "url": "https://cdn.freesound.org/previews/23/23034_113153-hq.mp3"
   },
   "76": {
-   "cents": 0,
    "loop": [
     1.405034,
     2.656304
@@ -427,7 +425,7 @@
    "url": "https://cdn.freesound.org/previews/23/23037_113153-hq.mp3"
   },
   "79": {
-   "cents": 0,
+   "cents": -1,
    "loop": [
     1.100068,
     2.701859
@@ -451,7 +449,7 @@
  },
  "ophicleide": {
   "49": {
-   "cents": -31,
+   "cents": -37,
    "loop": [
     1.078299,
     1.519388
@@ -462,7 +460,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ophicleide_by_Charles_Pace_%28excerpt%29.opus#t=12.62,14.95&loop=1.06,1.501"
   },
   "53": {
-   "cents": -37,
+   "cents": -36,
    "loop": [
     0.381701,
     0.721383
@@ -473,7 +471,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ophicleide_by_Charles_Pace_%28excerpt%29.opus#t=8.86,10.72&loop=.36,.7&cents=-36"
   },
   "56": {
-   "cents": -37,
+   "cents": -36,
    "loop": [
     1.169116,
     1.620952
@@ -484,7 +482,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ophicleide_by_Charles_Pace_%28excerpt%29.opus#t=5.02,6.92&loop=1.15,1.607&cents=-36"
   },
   "61": {
-   "cents": -35,
+   "cents": -38,
    "loop": [
     0.492154,
     1.080408
@@ -497,7 +495,7 @@
  },
  "panpipes": {
   "67": {
-   "cents": -5,
+   "cents": -4,
    "loop": [
     1.417392,
     2.753469
@@ -508,7 +506,7 @@
    "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/G4.wav"
   },
   "71": {
-   "cents": -5,
+   "cents": -6,
    "loop": [
     0.9122,
     2.147143
@@ -530,7 +528,7 @@
    "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/D5.wav#cents=-8"
   },
   "78": {
-   "cents": -6,
+   "cents": -5,
    "loop": [
     1.005147,
     2.582585
@@ -541,7 +539,7 @@
    "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/F%235.wav"
   },
   "81": {
-   "cents": -5,
+   "cents": -2,
    "loop": [
     1.007324,
     2.703673
@@ -552,7 +550,7 @@
    "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/A5.wav"
   },
   "84": {
-   "cents": 7,
+   "cents": 11,
    "loop": [
     1.209819,
     2.585193
@@ -563,7 +561,7 @@
    "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/C6.wav"
   },
   "88": {
-   "cents": 18,
+   "cents": 21,
    "loop": [
     1.120658,
     2.344376
@@ -576,7 +574,6 @@
  },
  "sopranino-recorder": {
   "77": {
-   "cents": 0,
    "loop": [
     0.918367,
     2.125034
@@ -600,7 +597,6 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/TBSopranino.ogg#t=4.655,4.9;.93,1.15;7.14,7.33;1.6,1.82;9.47,9.63;13.16,13.36;2.87,3.05"
   },
   "84": {
-   "cents": 0,
    "loop": [
     0.8122,
     2.923651
@@ -636,7 +632,6 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/TBSopranino.ogg#t=5.725,5.92;8,8.18;5.76,5.9"
   },
   "96": {
-   "cents": 0,
    "loop": [
     1.212902,
     3.020612
@@ -662,7 +657,7 @@
  },
  "sousaphone": {
   "29": {
-   "cents": -2,
+   "cents": -3,
    "loop": [
     1.106077,
     2.344649
@@ -684,7 +679,7 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/a0_sus_cnd.wav"
   },
   "36": {
-   "cents": 1,
+   "cents": -2,
    "loop": [
     1.00288,
     2.440068
@@ -695,7 +690,7 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/c1_sus_cnd.wav"
   },
   "39": {
-   "cents": 1,
+   "cents": -3,
    "loop": [
     1.006077,
     3.152993
@@ -706,7 +701,6 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/eb1_sus_cnd.wav"
   },
   "42": {
-   "cents": 1,
    "loop": [
     1.420454,
     3.225737
@@ -717,7 +711,7 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/gb1_sus_cnd.wav"
   },
   "45": {
-   "cents": 0,
+   "cents": -1,
    "loop": [
     1.106077,
     3.288027
@@ -728,7 +722,7 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/a1_sus_cnd.wav"
   },
   "48": {
-   "cents": 0,
+   "cents": 1,
    "loop": [
     1.418027,
     3.13805
@@ -739,7 +733,6 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/c2_sus_cnd.wav"
   },
   "51": {
-   "cents": 0,
    "loop": [
     1.102562,
     2.426735
@@ -750,7 +743,7 @@
    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/eb2_sus_cnd.wav"
   },
   "55": {
-   "cents": 0,
+   "cents": 1,
    "loop": [
     1.300839,
     2.709229

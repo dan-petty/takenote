@@ -11,7 +11,7 @@ const sound = (f, n, loop) => ({ data: padded(Float32Array.from({ length: n }, (
 const line = (a, hz) => { let s = 0, c = 0, sum = 0; a.forEach((v, i) => { const x = 2 * Math.PI * i / a.length, w = .35875 - .48829 * Math.cos(x) + .14128 * Math.cos(2 * x) - .01168 * Math.cos(3 * x); s += w * v * Math.sin(2 * Math.PI * hz * i / R); c += w * v * Math.cos(2 * Math.PI * hz * i / R); sum += w; }); return db(2 * Math.hypot(s, c) / sum + 1e-12); };
 
 test('bows, breaths and voices live; organs, bags, keys and machines are steady', () => {
-  for (const id of ['violin', 'viola-da-gamba', 'soprano', 'choir', 'flute', 'oboe', 'trumpet', 'trombone', 'cornett']) assert.ok(kindOf(id), id); assert.ok(kindOf('cello').bow && !kindOf('flute').bow);
+  for (const id of ['violin', 'viola-da-gamba', 'soprano', 'choir', 'flute', 'oboe', 'trumpet', 'mellophone', 'trombone', 'cornett']) assert.ok(kindOf(id), id); assert.ok(kindOf('cello').bow && !kindOf('flute').bow);
   for (const id of ['pipe-organ', 'harmonium', 'accordion', 'bagpipe', 'regal', 'hurdy-gurdy', 'glass-armonica']) assert.equal(kindOf(id), undefined, id); for (const f of ['keyboards', 'plucked', 'tuned-percussion', 'electronic', 'drums-and-effects']) for (const { id } of json(`instruments/${f}.json`).items) assert.equal(kindOf(id), undefined, id);
 });
 test('the changes are small, start from nothing, and have the size that the table says', () => {

@@ -18,9 +18,9 @@ Each sound says what it is: **a recording**, with its source and license, or **c
 }
 ```
 
-- `notes`: the MIDI number that **sounds**, and the file. File names are often one octave wrong. The tool measures the pitch of each file and refuses a wrong one. It measures a held note once more when it is built, over the whole loop and the first second, and writes that into `cents`: a player moves after the first third of a second, in our recordings by up to 12 cents.
+- `notes`: the MIDI number that **sounds**, and the file. File names are often one octave wrong. The tool measures the pitch of each file and refuses a wrong one.
 - A note in a longer recording: `"C2B2.aiff#t=12.3,15.8"` cuts the piece from 12.3 to 15.8 seconds.
-- A sung note with vibrato: `"a.wav#t=5.62,7.35&loop=.42,.98&cents=-14"` also names the loop in the piece, over whole waves of the vibrato, and about the mean pitch. Say in `checked` how you measured it. `"a.wav#cents=12"` tells the tool where it must look for the pitch of any file.
+- A sung note with vibrato: `"a.wav#t=5.62,7.35&loop=.42,.98&cents=-14"` also names the loop in the piece, over whole waves of the vibrato, and the mean pitch. Say in `checked` how you measured it. `"a.wav#cents=12"` corrects the pitch of any file: the tool measures only a short part, and a note can move after that.
 - `&db=-1.5` makes one note softer. A tone with a high peak, such as that of a toy piano, cannot be as loud as the others, so its neighbors must come down. Play all keys one after the other: where the recording changes, a step of more than 2 dB is easy to hear.
 - `&after=.02` adds silence after the end of a `ring` or a `hit`, for a file where one hears the encoder there.
 - A note that is too short for a loop: `"a.ogg#t=.47,.8;13.6,14.2;1.3,1.5"` with the key `clean`. The first piece has the start of the note. The others are steady parts of the same note, from other places or from the first piece itself. The tool tunes them all to the key, and lays the steady parts behind each other until the note is long enough. Take steady parts of .15 seconds or more, without vibrato. The match of the worst joint should be above .9. Say in `what` that the note was made longer.
@@ -31,7 +31,6 @@ Each sound says what it is: **a recording**, with its source and license, or **c
 - One note each 3 to 4 semitones, 6 to 12 for each instrument. A shift of more than 3 semitones changes the character of the sound.
 - `kind`: `hold` (a loop goes on while the key is down), `ring` (it dies away by itself; add `"damped": true` if it stops with the key, as on a piano), `hit` (no pitch, played as it is; the numbers are those of the pads).
 - `pads`, for `hit` with more than one recording: `[[36, "Long kick"], [46, "Open hi-hat"]]`. The page of the instrument shows a field with this name for each one, and "Hear it" plays them in this order. The usual stroke comes first. Without a field nobody can hear the recording.
-- `waves`, for a held sound that has a tone below its note, such as an organ with a stop one octave lower: 2. Only after two waves of the note is such a sound the same again, and the tool compares it with itself to find the pitch.
 - `what`: what one hears, in a few words: the instrument, how it is played, the player or the maker if the source tells.
 - `sec`, `fade` (the longest cross-fade in the loop, .25 s; the tool takes a shorter one when the pitch moves and the loudness gets a hole there), `even` (0 to 1, how much of a slow swell goes away), `gain` (1 is normal; it needs no new build, only `--merge`), `release` (seconds), `lufs` (loudness, normally -20), `checked`: why the pitch cannot be measured (bells, timpani), and how you made sure.
 - A recording is not always better. Compare it by ear with the sound that is there, and hide which is which. In such a comparison the calculated sound was better for the archtop guitar, combo organ, electric guitar, electric violin, English horn, flugelhorn, harmonium, roto-toms, sheng, thunder sheet, tin whistle and twelve-string guitar. Compare again before you give one of these a recording.
@@ -91,7 +90,6 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | File | What it does |
 | --- | --- |
 | `src/sound/express.js` | Small changes of time, length and force. Pure arithmetic |
-| `src/sound/intone.js` | How many cents each note bends, so that the players are in tune with each other |
 | `src/sound/places.js` | The room, and the place and the number of the players of each voice |
 | `src/sound/shape.js` | How each family begins, ends and binds its notes |
 | `src/sound/ahead.js` | Sends the notes to the worker, and plays its pieces of half a second one after the other. Up to 6 seconds are ready ahead |
@@ -139,25 +137,17 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 
 One note moves at most 15 ms against the others. The curve of the tempo is the same for all players, and `back()` gives the time in the score, so the drawing does not drift. Machines, drums alone and the pieces for dancing stay on the beat.
 
-### Players that listen
+### Strings that answer and notes that change
 
-Three things happen. The first needs notes that sound together, and the second needs another instrument. They change pitch, strength and color, and never the time of a note. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once.
+Two things happen in a piece. The first needs another instrument. They change pitch, strength and color, and never the time of a note. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once. We also let the players bend their notes to pure intervals, but in a comparison by ear all three pairs were better without it.
 
-**1. They tune to each other** (`intone.js`).
-
-- *Fact.* A piano divides the octave into twelve equal steps. A pure interval is a ratio of small numbers. Then harmonics of both notes fall together and [stop beating](https://www.animations.physics.unsw.edu.au/jw/beats.htm). A pure major third has 386 cents and that of a piano 400, a minor third 316 and 300, a fifth 702 and 700, a major sixth 884 and 900 ([Devaney, Mandel and Fujinaga, 2012](https://archives.ismir.net/ismir2012/paper/000511.pdf)).
-- *Musicians differ.* In the same study four groups of three singers sang the major third 376, 397, 406 and 413 cents wide on average. So our way is one of many.
-- *Our choice.* Springs hold the notes: one between any two that sound together, which wants a pure interval, and a weak one that pulls each note back to the piano, so a piece does not drift. [Stange, Wick and Hinrichsen, 2017](https://arxiv.org/abs/1706.04338) describe the same idea. Voices, bowed strings without frets and trombones bend by at most 20 cents, other winds and the timpani by 12. Keyboards, harps, frets and bells stay, and the others tune to them. A note counts as long as it is written, and a roll as one long note. So a fast run of a harp holds nobody. The bass and the root move least. A note keeps one pitch from its beginning to its end.
-- *What comes out.* We measured the thirds and sixths of the Emperor quartet in the finished sound: they were 13.6 cents away from pure on average, and now they are 6.0. A recording has a small movement of its own, so it is never 0. In a choir one hears the least of it, because our singers move by 15 to 45 cents inside each tone.
-- A note of less than a second bends by whole steps of 4 cents. So the worker finds more sounds that it has converted already.
-
-**2. Free strings ring along** (`answer.js`).
+**1. Free strings ring along** (`answer.js`).
 
 - *Fact.* A string answers when the music has a tone at its pitch or at one of its partials, and it rings on when the tone stops ([sympathetic resonance](https://en.wikipedia.org/wiki/Sympathetic_resonance)). Harps have such strings, and lutes and guitars where no finger stops them. A sitar or a viola d'amore has extra wires for it. On a piano the strings of the keys that are down are free, and so are the highest ones, which have [no dampers](https://faq.yamaha.com/my/s/article/000012300). We count [71 dampers](https://patents.google.com/patent/US5374775A/en). Other pianos have 66 or 69.
 - *Tunings.* [Baryton](https://de.wikipedia.org/wiki/Baryton): A d e f sharp g a b c sharp' d'. [Nyckelharpa](http://earlharpas.com/tuning.html): twelve half steps from G up. [Hardanger fiddle](https://www.hfaa.org/about-the-hardanger-fiddle/articles-on-the-hardanger-fiddle/what-you-should-know-about-the-hardanger-fiddle): four wires. [Viola d'amore](https://en.wikipedia.org/wiki/Viola_d'amore): D major, and we tune its wires like the strings that the bow plays. A harp and the wires of a sitar get the seven notes that the piece uses most.
 - *Our choice.* The strings are at most 12 dB below a tone that stays exactly at their pitch, and in a piece about 20 to 30 dB below the music. One hears them best in a rest and after the end. The strings hear only the instruments that have none, because a recording of a harp has the answer of its own strings in it already. So a harp alone has none, and two harps neither. A piece with more than twelve kinds of instruments has none either, because the others cover them. Short notes hardly wake a string: under the singer of the hurdy-gurdy man one hears nothing of it, and at the end of Mantua 1607 one does. A piece with a synthesizer or a drone has none either: in the normal way these sound beside the tape, and the strings could not hear them. The snares of a drum also answer, but [drummers find that annoying](https://www.4barsrest.com/articles/2004/art366.asp), so they are silent here.
 
-**3. Held notes keep changing** (`alive.js`).
+**2. Held notes keep changing** (`alive.js`).
 
 - *Fact.* A recording of a long note is a loop of .3 to 6 seconds, and each turn is the same. Players change all the time: in twelve long notes of free recordings we measured slow changes of about 1.8 cents and .8 dB. And a bow has an end: in whole notes of 4 seconds violinists draw it at about 15 cm/s, in half notes at 30 cm/s ([E. Schoonderwaldt, Mechanics and acoustics of violin bowing, 2009](https://www.speech.kth.se/publications/pdfs/schoonderwaldt_e.pdf)).
 - *Our choice.* In a note of a second or more the pitch wanders by 1 to 2 cents and the strength by about .5 dB. The strength also goes up by .7 dB to the middle of each bow or breath, and a stronger tone is brighter. Nothing of it is regular, so it is no vibrato, and each player has other changes. A loud bow lasts about 2.6 seconds and a soft one 5.5. A longer note has as many equal bows as come nearest to that, with a dip of 3 dB where the bow turns. Lips, reeds and voices start up to 5 cents off and settle at once. The sound goes back in its loop by another length each time, where the wave fits. In a section two players change like this. Organs and machines stay steady.
@@ -171,7 +161,7 @@ A phone is 4 to 6 times slower than a computer. If the mixer is slower than the 
 - **Four products at once.** Most of the time goes into the sum of 14 samples and 14 weights. `simd.js` does it with WebAssembly and needs a fifth of the time in Chromium and an eighth in Firefox. A browser without it (Chromium and Firefox before 2021, Safari before 2023) uses the loop in `sinc.js`. Both give the same sound: the largest difference in a piece is 118 dB below full scale.
 - **One loop for the room.** The eight delays and the six echoes are read in one loop, and a third of the time is left.
 - **A short look first.** For the doors in a loop (see `alive.js`) a quick look at every 20th sample says where a full one is worth it. The doors are the same.
-- **Small steps in the page.** To tune, shape and sort the notes of an opera takes a phone a third of a second. A `function*` says `yield` after each small part of this work, and `gently()` in `steps.js` gives the page a turn after 8 ms. Without a page, `atOnce()` does the same work without a pause. The notes of a large piece go to the worker in parts of 800, because the browser packs a message without a pause.
+- **Small steps in the page.** To shape and sort the notes of an opera takes a phone a third of a second. A `function*` says `yield` after each small part of this work, and `gently()` in `steps.js` gives the page a turn after 8 ms. Without a page, `atOnce()` does the same work without a pause. The notes of a large piece go to the worker in parts of 800, because the browser packs a message without a pause.
 
 ### The room
 

@@ -3,7 +3,6 @@ import { hz } from '../core/music.js';
 import { makes } from './acoustic.js';
 import { stringsOf } from './answer.js';
 import { Gate } from './gate.js';
-import { tuning } from './intone.js';
 import { gainFor, USUAL } from './level.js';
 import { heard } from './player.js';
 import { familyOf, joint, shape } from './shape.js';
@@ -32,7 +31,7 @@ const leave = to => { clearTimeout(idle); idle = setTimeout(() => { line = null;
 export const sorted = (list, about, rate) => atOnce(sorting(list, about, rate));
 /** The same in small steps, for gently(). */
 export function* sorting(list, about, rate) {
-  const rest = [], notes = [], used = new Map(), others = [], groups = new Map(), parts = new Map(), moment = e => Math.round(e.at * 2000), low = Math.min, tuned = yield* tuning(list.filter(e => !about.get(e.id)?.unpitched)) /* the players hear each other, also those that are silent now */; let slurs = false;
+  const rest = [], notes = [], used = new Map(), others = [], groups = new Map(), parts = new Map(), moment = e => Math.round(e.at * 2000), low = Math.min; let slurs = false;
   // A part is a voice of the score on one instrument, with what it has to remember from note to note. All parts of an instrument are its group.
   const part = e => { const k = `${e.voice} ${e.id}`; let p = parts.get(k); if (!p) { const g = groups.get(e.id) ?? { all: [], next: new Map(), family: familyOf(e.id), drum: /timpani|drum/.test(e.id) }; groups.set(e.id, g); parts.set(k, (p = { g, who: parts.size, first: g.all.length, players: 1, chords: new Map(), old: new Map(), last: null, slurs: false })); g.all.push(p); } return p; };
   for (const e of list) { yield; const p = part(e), t = moment(e); p.chords.set(t, (p.chords.get(t) || 0) + 1); p.players = Math.max(p.players, e.place?.players ?? 1); if (e.slur) slurs = p.slurs = true; }
@@ -42,12 +41,11 @@ export function* sorting(list, about, rate) {
     const p = part(e), { g, last } = p, place = e.place ?? ALONE, held = h ? !!h.near.loop && !rings : HELD.test(s.recipe) && !s.with?.free, several = g.all.length > 1 || p.players > 1, dur = e.dur == null ? null : Math.max(.03, e.dur), release = s.release ?? s.with?.release, sh = held ? shape(e.id, e.force, dur, release) : null, was = p.old.get(e.note), turn = was ? was.turn + 1 : 0; // the same note once more: the mixer varies it
     const n = { id: e.id, note: e.note, force: e.force, at: e.at * rate, end: dur == null || rings ? Infinity : (e.at + dur) * rate, dur: dur ?? 0, held, pan: place.pan, far: place.far, spread: place.spread, players: held ? place.players : 1, rise: held ? sh.rise * rate : 0, fall: (held && !s.soft ? sh.fall : 1.3 * (release ?? .18)) * rate, enter: 0, bound: false, slide: null, swell: held ? 10 ** ((e.swell ?? 0) / 20) - 1 : 0, first: p.first, who: p.who, turn, sounds: null, gain: 0, tone: 0, make: null, more: null };
     if (rings && was) { was.end = n.at; was.fall = (s.unpitched || g.drum ? .3 : .08) * rate; } p.old.set(e.note, n); // a string or a skin that is struck again leaves its old sound
-    // Two sounds for each note: the nearest recording and the next one. They are 6 cents apart in a section, 1.8 for single players on the same instrument, because their chord must stay in tune, and 2 for one player alone. The players of a section and the notes that come again take turns.
-    const grain = dur < 1 ? 4 : 1 /* cents: a short note does not show the difference, and so it finds a sound that is converted already */, bend = Math.round((tuned.get(e) ?? 0) / grain) * grain, steps = (p.players > 1 ? [2.5, -3.5] : several ? [.75, -1.05] : [0, -2]).map(c => 2 ** ((c + bend) / 1200));
+    // Two sounds for each note of a group: the nearest recording and the next one, 6 cents apart. The players of a section and the notes that come again take turns.
     if (h) {
-      const two = held && (several || turn > 0), sound = (f, k) => { const key = s.files[f.note]; used.set(key, f); return { key, step: (s.unpitched ? 1 : 2 ** ((e.note - f.note - f.cents / 100) / 12)) * steps[k] }; }; n.gain = h.loud; n.tone = h.hz; n.sounds = [sound(h.near, 0)];
-      if (two) { let next = g.next.get(e.note); if (!next) { next = h.near; let far = 4.001; for (const f of s.files.list) { const d = Math.abs(f.note - e.note); if (f !== h.near && d < far) { far = d; next = f; } } g.next.set(e.note, next); } n.sounds.push(sound(next, 1)); }
-    } else { const force = e.tone ?? e.force; n.make = s.recipe; n.more = { ...s.with, note: e.note, hz: hz(e.note), force }; n.sounds = steps.slice(0, held && (several || turn) ? 2 : 1).map(step => ({ step })); n.gain = (e.force / force) ** 1.4; }
+      const two = held && (several || turn > 0), sound = (f, cents) => { const key = s.files[f.note]; used.set(key, f); return { key, step: (s.unpitched ? 1 : 2 ** ((e.note - f.note - f.cents / 100) / 12)) * 2 ** (cents / 1200) }; }; n.gain = h.loud; n.tone = h.hz; n.sounds = [sound(h.near, several ? 2.5 : 0)];
+      if (two) { let next = g.next.get(e.note); if (!next) { next = h.near; let far = 4.001; for (const f of s.files.list) { const d = Math.abs(f.note - e.note); if (f !== h.near && d < far) { far = d; next = f; } } g.next.set(e.note, next); } n.sounds.push(sound(next, several ? -3.5 : -2)); }
+    } else { const force = e.tone ?? e.force; n.make = s.recipe; n.more = { ...s.with, note: e.note, hz: hz(e.note), force }; n.sounds = held && (several || turn) ? [{ step: several ? 1.0014 : 1 }, { step: .998 }] : [{ step: 1 }]; n.gain = (e.force / force) ** 1.4; }
     // Does the last note of this part bind to this one? The slurs of the score say so. A score without them says nothing, and then the notes that touch each other bind a little; singers always do.
     const f = g.family, alone = e.voice !== undefined && p.chords.get(moment(e)) === 1; if (held && f.binds && alone && last?.alone && Math.abs(last.note - e.note) > .01 && Math.abs(e.at - last.over) <= .04 && dur > .06 && (last.slur || !slurs || (f.sings && !p.slurs))) {
       const { slur } = last, x = low(joint(slur, low(dur, last.dur)), .4 * dur, .4 * last.dur) * rate, by = e.note - last.note; n.enter = slur ? 2 : 1; n.rise = x; n.at -= x / 2; last.n.end = n.at; last.n.fall = x; last.n.bound = true; if (slur && f.slides && Math.abs(by) < 8 && dur > .14) n.slide = { by: -Math.sign(by) * (2 ** (low(38, 16 * Math.abs(by)) / 1200) - 1), n: .055 * rate };
