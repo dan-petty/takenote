@@ -6,6 +6,7 @@ export const scenes = [
   { id: 'stage', name: 'Stage', suits: 'copper', look: arg => { const year = +/(\d{4})$/.exec(arg)?.[1]; return year && of(eraOf(year)); }, load: () => import('./stage.js') },
   { id: 'field', name: 'Instruments', suits: 'ages', load: () => import('./field.js') },
   { id: 'workshop', name: 'Workshop', suits: 'copper', look: arg => of((modelOf(arg) || catalogue[0]).era), load: () => import('./workshop.js') },
+  { id: 'play', name: 'How to play', suits: 'poster', load: () => import('./play.js') },
   { id: 'range', name: 'Range', suits: 'sleeve', load: () => import('./range.js') },
   { id: 'sound', name: 'Sound', suits: 'chromo', look: arg => of(arg === 'circuit' ? 6 : 3), load: () => import('./sound.js') }, // Helmholtz explained the partials of a tone in 1863, so the scene looks like a book of his time. Only the circuit is younger
   { id: 'score', name: 'Score', suits: 'chromo', look: arg => of(eraOfPiece(arg)), load: () => import('./score.js') },
