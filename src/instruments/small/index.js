@@ -7,8 +7,8 @@ export const smalls = () => (all ??= Promise.all(GROUPS.map(g => import(`./${g}.
 const made = (list, k, id, more) => { try { if (list[id]) return list[id].make(k, more); } catch (e) { console.error(`${id}: ${e.message}`); } return k.box(.3, .4, .3, M.grey); };
 /** One small model without a player, or a plain block where there is none yet. Sticks and mallets (userData.held) belong to the hands, so they are not there. */
 export function smallOf(list, k, id) { const o = made(list, k, id), gone = []; o.traverse(m => m.userData.held && gone.push(m)); gone.forEach(m => m.removeFromParent()); return o; }
-/** The instrument in the hands of its player, on the floor y = 0. how: 'sit' or 'stand', for an instrument at the mouth, which moves with the player. more: options of person(), such as the clothes, or chair: false. */
+/** The instrument in the hands of its player, on the floor y = 0. how: 'sit' or 'stand', for an instrument at the mouth, which moves with the player. more: options of person(), such as dress or cloth. */
 export function played(list, k, id, { how, ...more } = {}) {
-  let h = list[id]?.hold || { how: 'none' }; if (how && BODY[h.how] && how !== h.how) { const up = ([x, y, z]) => [x, y + BODY[how].mouth[1] - BODY[h.how].mouth[1], z + BODY[how].mouth[2] - BODY[h.how].mouth[2]]; h = { ...h, how, at: up(h.at || [0, 0, 0]), hands: h.hands?.map(up) }; }
+  let h = list[id]?.hold || { how: 'none' }; if (how && BODY[h.how] && how !== h.how) { const up = ([x, y, z]) => [x, y + BODY[how].shoulderY - BODY[h.how].shoulderY, z]; h = { ...h, how, at: up(h.at || [0, 0, 0]), hands: h.hands?.map(up) }; }
   const o = k.at(k.turn(made(list, k, id, more), ...(h.turn || [0, 0, 0])), ...(h.at || [0, 0, 0])); return h.how === 'none' ? k.group(o) : k.group(o, person(h.how, { ...h, ...more }));
 }

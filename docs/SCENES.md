@@ -66,3 +66,5 @@ SIZE=390x780 PX=3e5 node tools/cam.mjs .local/shots phone 'scene=range&style=cop
 ```
 
 `EVAL='...'` runs code in the page first, for example `app.content.note(69, true)`. `JS_ONLY=1` prints the result and takes no picture. `LIVE=1` runs the page with movement. More pictures in one call are faster: the page stays open, and only the first one loads it. This tool needs Podman. Without it, look at the page in your browser.
+
+`node tools/crowd.mjs vienna-1781` measures the Stage without a browser: who goes through whom, and how much of each instrument one can see. Without a name it measures all ensembles. Use it after a change of `src/core/seating.js`, of `src/core/bandstand.js` or of a small model.
