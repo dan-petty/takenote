@@ -76,3 +76,26 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 - What needs nodes of the browser (synthesizers) and drones that go on from note to note stay live: the player gets them one by one.
 - Fill an `AudioBuffer` before you give it to a source. Firefox takes the samples at that moment, and what comes later is silent.
 - Without a worker the page mixes by itself. When the first seconds take more than 9 seconds, all notes are played one by one.
+
+## The pace
+
+A visitor listens and reads at the same time. So what plays by itself never hurries him. `src/core/pace.js` has the rule, and each player takes it from there:
+
+- One pulse: a beat of 0.8 seconds, and a bar of four beats. Another instrument takes over after a whole bar at the earliest. Instruments of one step begin together, as a chord.
+- A step stays until its new words are read, in whole bars (`hold(text, was)`): 13 letters in a second, and one second to see that the words are new. Words change only with a step.
+- The new sound comes in while the old one fades away under it: `rise` and `fall` of `play()`, in seconds. `together()` and `gentle(sound)` set them, so no sound ends dry, also a calculated one. A stroke keeps its own start. A chord is as loud as one instrument alone (`share(n)`), and a stroke in it is softer than a tone, because at first it is much louder.
+- The chords take their notes from C D E G A, so each one goes with the next. `voiced(ranges, chord)` gives each instrument a note in the good part of its range.
+- What dies away, such as a harp, sounds again softly once in a bar (`together(sound, notes, long)`), or at every second beat when nobody holds a tone.
+- A walk does not last for ever: `joined(list, most, cost)` makes one step of near neighbors.
+- `stroll({ step, ready, changed })` goes from step to step. It loads the next recordings ahead and waits for them. What the visitor does comes first: Pause rests at once, Play goes on from there, and the slider, a bar or a key ends the walk. It also rests when nobody sees the page, because the page is silent then.
+- A piece of music keeps its own tempo, and the light follows each note. Only the words are calm: `told(bars, length, who, speed)` gives words for some bars together, and they change at a bar line.
+
+| Player | A step |
+| --- | --- |
+| Instruments, Play the years | The new instruments of some years. Up to four of them hold a chord |
+| Instruments, a key that is held down | One instrument, then the next one that has this note. A tune with short notes stays on one instrument |
+| Stage, Play the years | One ensemble, without a sound |
+| Stage, Let them come in | A few related groups (`src/core/entrance.js`). At the end all play one chord. A player is lit while one hears him |
+| Range, Hear this note on all | One instrument, or a few neighbors when there are many |
+
+Test a new player with the ear and with a watch: note when each sound begins, who plays it, and how long each text stands.

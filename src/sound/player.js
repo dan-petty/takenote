@@ -33,24 +33,25 @@ export class Player {
     this.buffers.set(key, all); all.catch(() => this.buffers.delete(key)); await all; return s;
   }
   /**
-   * Starts a note and returns its voice: { stop(at) }. at: seconds from now. dur: seconds, or null until stop(). force: 0 to 1.
+   * Starts a note and returns its voice: { stop(at) }. at: seconds from now. dur: seconds, or null until stop(). force: 0 to 1. rise, fall: seconds in which the sound comes in and goes away, whatever instrument it is; without them the instrument begins and ends as it does.
    * An instrument whose recordings are not here yet is silent, and the next note has them.
    */
-  play(id, note, { at = 0, dur = null, force = .8, bend = 0 } = {}) {
+  play(id, note, { at = 0, dur = null, force = .8, bend = 0, rise = 0, fall = 0 } = {}) {
     const c = this.wake(), t = c.currentTime + Math.max(0, at) + .004, voice = { id, note, ended: false }, turn = this.turn; let over = false, finish = null, due = Infinity, timer = 0;
     voice.stop = (later = 0) => { over = true; const at = c.currentTime + later; if (at < due) finish?.(at); }; if (globalThis.document?.hidden) return voice; // a page that nobody sees is silent, also when it plays by itself
     this.ready(id).then(s => {
-      if (!s || over || turn !== this.turn) return; /* an instrument without a sound stays silent: another sound in its place would be wrong */ const from = Math.max(t, c.currentTime + .002), end = s.files?.list ? this.sample(s, note, from, force, bend) : recipes[s.recipe](c, this.way, { note, hz: hz(note + bend), at: from, force, ...s.with });
-      this.voices.add(voice); finish = at => { due = Math.max(at, from + .03); const left = end(due) ?? .5; clearTimeout(timer); timer = setTimeout(() => { voice.ended = true; this.voices.delete(voice); }, (due - c.currentTime + left) * 1000 + 60); }; if (dur != null) finish(from + dur);
+      if (!s || over || turn !== this.turn) return; /* an instrument without a sound stays silent: another sound in its place would be wrong */ const from = Math.max(t, c.currentTime + .002), hand = rise || fall ? c.createGain() : null, out = hand ?? this.way; hand?.connect(this.way); if (rise) { hand.gain.setValueAtTime(0, from); hand.gain.setTargetAtTime(1, from, rise / 3); }
+      const end = s.files?.list ? this.sample(s, note, from, force, bend, out) : recipes[s.recipe](c, out, { note, hz: hz(note + bend), at: from, force, ...s.with });
+      this.voices.add(voice); finish = at => { due = Math.max(at, from + .03); if (fall) { hand.gain.cancelScheduledValues(due); hand.gain.setTargetAtTime(0, due, fall / 4); } const left = fall + (end(due + fall) ?? .5); clearTimeout(timer); timer = setTimeout(() => { voice.ended = true; this.voices.delete(voice); }, (due - c.currentTime + left) * 1000 + 60); }; if (dur != null) finish(from + dur);
     }).catch(e => console.warn(e.message));
     return voice;
   }
   /** A recording at the pitch that is nearest, moved to the note. Returns the function that ends it. */
-  sample(s, note, at, force, bend) {
+  sample(s, note, at, force, bend, out = this.way) {
     const c = this.context, src = c.createBufferSource(), g = c.createGain(), { near, step, loud, fade, hz } = heard(s, note, force, bend);
     src.buffer = near.buffer; src.playbackRate.value = step; if (near.loop) { src.loop = true; [src.loopStart, src.loopEnd] = near.loop; }
     const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = hz;
-    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + .001); /* the files start in silence: a longer fade cuts the stroke of a drum, a bar or a string */ src.connect(tone).connect(g).connect(this.way); src.start(at);
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + .001); /* the files start in silence: a longer fade cuts the stroke of a drum, a bar or a string */ src.connect(tone).connect(g).connect(out); src.start(at);
     return when => { if (s.rings) return near.buffer.duration; g.gain.cancelScheduledValues(when); g.gain.setValueAtTime(loud, when); g.gain.setTargetAtTime(0, when, fade / 3); src.stop(when + fade * 2.5); return fade * 2.5; };
   }
   /** Mixes the notes of a piece ahead of time: see ahead.js. */

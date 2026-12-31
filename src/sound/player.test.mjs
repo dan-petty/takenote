@@ -15,6 +15,9 @@ test('a note with a length ends at its time, or before it when somebody stops it
   const c = card(t), p = new Player(list), a = p.play('horn', 60, { dur: 5 }), b = p.play('horn', 60, { dur: 5 }); await rest(); assert.ok(c.sources[0].over > 5); a.stop(1); assert.ok(c.sources[0].over < 2); b.stop(9); assert.ok(c.sources[1].over < 6);
   t.mock.timers.tick(3000); assert.deepEqual([...p.voices], [b], 'a voice counts until its sound is over'); t.mock.timers.tick(9000); assert.equal(p.voices.size, 0);
 });
+test('a note can come in and go away slowly, and its recording lasts until then', async t => {
+  const c = card(t), p = new Player(list), v = p.play('horn', 60, { rise: .4, fall: .9 }); await rest(); const hand = c.sources[0].to.to.to; assert.equal(hand.gain.value, 1); assert.ok(heard(c, c.sources[0]) > 0); v.stop(1); assert.equal(hand.gain.value, 0); assert.ok(c.sources[0].over > 1.9); t.mock.timers.tick(1800); assert.equal(p.voices.size, 1); t.mock.timers.tick(2000); assert.equal(p.voices.size, 0);
+});
 test('a list that did not load the first time is asked for again with the next note', async t => {
   const c = card(t); t.mock.method(console, 'warn', () => {}); let down = true; const p = new Player(async () => { if (down) throw new Error('no network'); return list(); }); p.play('horn', 60); await rest(); assert.equal(c.sources.length, 0); down = false; p.play('horn', 60); await rest(); assert.equal(c.sources.length, 1);
 });

@@ -6,6 +6,7 @@ import { pretty } from '../core/music.js';
 import { eraOfPiece } from '../core/ages.js';
 import { M } from '../core/materials.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
+import { during, listed, told, wordsAt } from '../core/pace.js';
 import { CLEFS, drumName, lengthName, LETTERS, pack, packed, parse, reading, spell, unpack, wayName } from '../core/score.js';
 import { perform } from '../sound/perform.js';
 
@@ -138,10 +139,10 @@ export default {
 
       /** One note alone, because the visitor clicked it. */
       const ring = e => { s.mark = e; const { t } = slot.get(e), dur = Math.max(.25, Math.min(3, e.dur)); sound.play(e.id, e.note, { dur, force: e.force }); clearTimeout(st.rung.get(e)); st.rung.set(e, setTimeout(() => { st.rung.delete(e); glow(); }, Math.max(.4, dur) * 1000)); t.g.hop = 1; tell(e); glow(); };
-      const sounding = () => { const now = st.show?.time() ?? st.at, bar = bars.findLast(b => b.at <= now + .02), who = groups.filter(g => [...st.on].some(e => g.voices.includes(e.voice))); said.textContent = st.show?.waiting ? 'The instruments load\u2026' : `${barName(bar)}: ${who.length > 4 ? `${who.length} players` : who.map(g => g.name).join(', ') || 'silence'}.`; };
+      const sounding = () => { const text = st.show?.waiting ? 'The instruments load\u2026' : wordsAt(st.words, st.show?.time() ?? st.at); if (text !== st.said) said.textContent = st.said = text; /* what the visitor asked about a note stays until the next words */ };
       let ask = 0; const soon = () => { ask ||= requestAnimationFrame(() => { ask = 0; if (st.show) { glow(); sounding(); } }); };
       function start(from = 0, same) { // same: it goes on where it is, only the speed or the players are new, so a picture that the visitor turned stays
-        st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; if (from >= length - .05) from = 0; st.at = from; if (!same) eng.hand = false; said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Stop';
+        st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; if (from >= length - .05) from = 0; st.at = from; if (!same) eng.hand = false; said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Stop'; st.said = null; st.words = told(bars, length, (a, b) => { const on = during(events, a, b); return listed(groups.filter(g => hears(g) && g.voices.some(v => on.has(v))).map(g => g.name)) || 'silence'; }, s.speed);
         st.show = perform(events, sound, { from, speed: s.speed, hears: e => hears(groupOf(e.voice)), on: e => { const g = groupOf(e.voice); if (!hears(g)) return; st.on.add(e); g.hop = Math.max(g.hop, e.force); soon(); }, off: e => { if (st.on.delete(e)) soon(); }, end: () => stop(true) }); if (!was) refresh(); sounding(); eng.touch();
       }
       function stop(done) { if (!st.show) return; const now = st.show.time(); st.show.stop(); st.show = null; st.on.clear(); st.at = done ? 0 : Math.min(now, length); play.textContent = 'Play'; said.setAttribute('aria-live', 'polite'); if (live()) { light(); glow(); idle(); if (done && !eng.hand) home(); refresh(); } }
