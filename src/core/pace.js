@@ -13,6 +13,9 @@ export const reading = (text, was = '') => { const old = new Set(words(was)); re
 /** Seconds that a step stays: whole bars, and long enough for its text. */
 export const hold = (text = '', was = '') => Math.max(1, Math.ceil(reading(text, was) / BAR)) * BAR;
 
+/** When each one of some strokes begins, in seconds after the first one: one after the other, on the beat. lasts: seconds until each one is nearly silent. One that rings for long gets two bars at most. */
+export const inTurn = lasts => { let next = 0; return lasts.map(s => { const at = next; next += Math.min(2 * BAR, Math.max(1, Math.ceil(s / BEAT)) * BEAT); return at; }); };
+
 /** Joins neighbors of a list, so that a walk has at most `most` steps and does not last for ever. It joins first where cost(step, next step) is the smallest. */
 export function joined(list, most, cost = (a, b) => a.length + b.length) {
   const steps = list.map(x => [x]);
@@ -69,9 +72,9 @@ const STRUCK = /^(plucked|guitar|steel|amplifier|fuzz|wah|echoes|talkbox|clavine
 export const dies = s => !!s && (s.files ? !s.loops : STRUCK.test(s.recipe));
 /** The beats after which a note is played again: never when it goes on by itself. alone: nothing else sounds. A recording of more than 3 seconds, such as a cymbal, rings long enough for a bar, and a tape of the Mellotron ends after 8 seconds. */
 const again = (s, alone) => (s?.recipe === 'mellotron' ? 8 : !dies(s) ? Infinity : alone && !(s.files?.list?.[0].buffer.duration > 3) ? 2 : 4);
-/** The same player, but each note goes away slowly, so the old sound fades under the new one. release: for the notes that it mixes ahead of time. */
+/** The same player, but each note goes away slowly, so the old sound fades under the new one. release: for the notes that it mixes ahead of time, and soft: also a bow and a breath end so slowly there. */
 export const gentle = (sound, fall = FADE) => {
-  const more = { play: (id, note, o) => sound.play(id, note, { fall, ...o }), about: async id => { const s = await sound.about(id); return s && { ...s, release: fall, ...(s.recipe && { with: { ...s.with, release: fall } }) }; } };
+  const more = { play: (id, note, o) => sound.play(id, note, { fall, ...o }), about: async id => { const s = await sound.about(id); return s && { ...s, release: fall, soft: true, ...(s.recipe && { with: { ...s.with, release: fall } }) }; } };
   return new Proxy(sound, { get: (o, k) => (Object.hasOwn(more, k) ? more[k] : Reflect.get(o, k)) });
 };
 /**

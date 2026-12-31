@@ -47,6 +47,7 @@
     "tom-toms": {
       "source": "vcsl",
       "what": "Two tom-toms: the high one with a stick and a mallet, the low one with a stick and a mallet, and a roll on the low one",
+      "pads": [[50, "High tom, stick"], [48, "High tom, mallet"], [45, "Low tom, stick"], [43, "Low tom, mallet"], [41, "Low tom, roll"]],
       "kind": "hit",
       "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/",
       "notes": {
@@ -60,6 +61,7 @@
     "siren": {
       "source": "vsco",
       "what": "A small siren that a player blows like a whistle, with the same kind of wheel as in the siren with a crank: a long rise, a slow wail up and down, and a fast howl",
+      "pads": [[60, "Long rise"], [62, "Slow wail"], [64, "Fast howl"]],
       "kind": "hit",
       "sec": 8,
       "fade": 0.4,
@@ -73,6 +75,7 @@
     "turkish-crescent": {
       "source": "vcsl",
       "what": "Sleigh bells, a near relative: a bunch of small round bells that one shakes. A Turkish crescent has more of them, of many sizes. Two shakes and one hard stroke",
+      "pads": [[81, "Shake"], [83, "Another shake"], [82, "Hard stroke"]],
       "kind": "hit",
       "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Sleigh%20Bells/",
       "notes": {
@@ -84,6 +87,7 @@
     "typewriter": {
       "source": "wws-typewriter",
       "what": "An Erika 5 from 1940, a German typewriter: one key, fast typing, the bell, and the way back of the carriage",
+      "pads": [[60, "One key"], [62, "Fast typing"], [64, "Bell"], [65, "Way back of the carriage"]],
       "kind": "hit",
       "sec": 3.5,
       "fade": 0.03,

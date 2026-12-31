@@ -21,12 +21,19 @@ Each sound says what it is: **a recording**, with its source and license, or **c
 - `notes`: the MIDI number that **sounds**, and the file. File names are often one octave wrong. The tool measures the pitch of each file and refuses a wrong one. It measures a held note once more when it is built, over the whole loop and the first second, and writes that into `cents`: a player moves after the first third of a second, in our recordings by up to 12 cents.
 - A note in a longer recording: `"C2B2.aiff#t=12.3,15.8"` cuts the piece from 12.3 to 15.8 seconds.
 - A sung note with vibrato: `"a.wav#t=5.62,7.35&loop=.42,.98&cents=-14"` also names the loop in the piece, over whole waves of the vibrato, and about the mean pitch. Say in `checked` how you measured it. `"a.wav#cents=12"` tells the tool where it must look for the pitch of any file.
+- `&db=-1.5` makes one note softer. A tone with a high peak, such as that of a toy piano, cannot be as loud as the others, so its neighbors must come down. Play all keys one after the other: where the recording changes, a step of more than 2 dB is easy to hear.
+- `&after=.02` adds silence after the end of a `ring` or a `hit`, for a file where one hears the encoder there.
+- A note that is too short for a loop: `"a.ogg#t=.47,.8;13.6,14.2;1.3,1.5"` with the key `clean`. The first piece has the start of the note. The others are steady parts of the same note, from other places or from the first piece itself. The tool tunes them all to the key, and lays the steady parts behind each other until the note is long enough. Take steady parts of .15 seconds or more, without vibrato. The match of the worst joint should be above .9. Say in `what` that the note was made longer.
+- `clean` (0 to 1) also turns down what lies between the partials of a note: other strings that still ring, the room, breath. It is the share that stays, for example .25.
+- The sound of a video (`.webm`) needs `ffmpeg`. Nothing else does.
 - One file in a large zip: `"https://.../archive.zip!/folder/a.wav"`. The server must send pieces (HTTP range).
 - Voices together: `["bass 60", "tenor 60"]` mixes notes that are already built. The match of the loop is low there, because the voices do not move together: check the loudness over the cross-fade instead.
 - One note each 3 to 4 semitones, 6 to 12 for each instrument. A shift of more than 3 semitones changes the character of the sound.
 - `kind`: `hold` (a loop goes on while the key is down), `ring` (it dies away by itself; add `"damped": true` if it stops with the key, as on a piano), `hit` (no pitch, played as it is; the numbers are those of the pads).
+- `pads`, for `hit` with more than one recording: `[[36, "Long kick"], [46, "Open hi-hat"]]`. The page of the instrument shows a field with this name for each one, and "Hear it" plays them in this order. The usual stroke comes first. Without a field nobody can hear the recording.
 - `what`: what one hears, in a few words: the instrument, how it is played, the player or the maker if the source tells.
 - `sec`, `fade` (the longest cross-fade in the loop, .25 s; the tool takes a shorter one when the pitch moves and the loudness gets a hole there), `even` (0 to 1, how much of a slow swell goes away), `gain` (1 is normal; it needs no new build, only `--merge`), `release` (seconds), `lufs` (loudness, normally -20), `checked`: why the pitch cannot be measured (bells, timpani), and how you made sure.
+- A recording is not always better. Compare it by ear with the sound that is there, and hide which is which. In such a comparison the calculated sound was better for the archtop guitar, combo organ, electric guitar, electric violin, English horn, flugelhorn, harmonium, roto-toms, sheng, thunder sheet, tin whistle and twelve-string guitar. Compare again before you give one of these a recording.
 - License: CC0 or public domain first, then CC BY with the credit in `sources`, then a clear written permission. Never a source that forbids samples. A piece cut from a CC BY-SA file stays under CC BY-SA: `sources` must name that license, and the MIT license of the code does not cover it.
 
 ```sh
@@ -63,13 +70,14 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, hears, bars, free, place })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
 | `on`, `off` | The visitor hears the note begin and end now | |
 | `change` | Comes once in a picture, after all `on` and `off` | |
 | `end` | The last note is over. The room still rings | |
+| `cut` | The phone has stopped the music, for a call or with a button | `end` comes |
 | `bars`, `free: true` | The players shape the music | All notes come as written |
 | `place` | `placesOf(voices, ensemble)`: the room and the seat of each voice | The instruments sit side by side |
 
@@ -95,12 +103,12 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 
 - What needs nodes of the browser (synthesizers) and drones that go on from note to note stay live: the player gets them one by one, at an exact time and with the gain of the tape.
 - Fill an `AudioBuffer` before you give it to a source. Firefox takes the samples at that moment, and what comes later is silent.
-- Without a worker the page mixes by itself. When the worker gives no answer for 9 seconds, all notes are played one by one.
+- Without a worker the page mixes by itself. When the worker gives no answer for 9 seconds (36 in the way for Firefox on Android), all notes are played one by one.
 - The tape is made in blocks of 256 samples. So each size of its pieces gives the same tape.
 
 ### Clean
 
-- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. A held note that changes all the time has 73 dB there, and 81 dB up to 4 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 48 MB).
+- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. A held note that changes all the time has 73 dB there, and 81 dB up to 4 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 24 MB).
 - **Loudness.** The worker adds the power of all notes before it mixes, and sets one gain for the piece: -16.5 LUFS, as BS.1770 measures it. A stroke or a chord that is too high gets lower itself. So the limiter has work in few pieces. It sees .3 seconds ahead and moves slowly. No peak is above -1.2 dB, also between the samples.
 - **Keys.** Notes that the visitor plays together share the room below full scale, see `share()` in `player.js`. The compressor at the end is only a guard: its threshold is -1 dB.
 - **Loops.** `even()` takes a slow swell out of a loop, because a loop repeats it. A change of .5 dB stays. A loop at another pitch has a cross-fade of 10 ms at its end.
@@ -189,7 +197,7 @@ Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms,
 - Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once.
 - A key that goes up pauses the element. Android fades a paused sound out in about 20 ms; a desktop cuts it. A note that dies away slowly gets its real end, up to half a second later.
 - Never set `volume` in a fade of a few steps: Firefox changes it with a jump between two blocks. `Reel.volume` goes there in many small steps.
-- `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last half second, as for the sound card.
+- `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last quarter of a second, as for the sound card.
 - `sound.wake().createGain()` and its like do not work there. The page then shows one line with a link to the bug.
 
 ## The pace
@@ -198,7 +206,7 @@ A visitor listens and reads at the same time. So what plays by itself never hurr
 
 - One pulse: a beat of 0.8 seconds, and a bar of four beats. Another instrument takes over after a whole bar at the earliest. Instruments of one step begin together, as a chord.
 - A step stays until its new words are read, in whole bars (`hold(text, was)`): 13 letters in a second, and one second to see that the words are new. Words change only with a step.
-- The new sound comes in while the old one fades away under it: `rise` and `fall` of `play()`, in seconds. `together()` and `gentle(sound)` set them, so no sound ends dry, also a calculated one. A stroke keeps its own start. A chord is as loud as one instrument alone (`share(n)`), and a stroke in it is softer than a tone, because at first it is much louder.
+- The new sound comes in while the old one fades away under it: `rise` and `fall` of `play()`, in seconds. `together()` and `gentle(sound)` set them, so no sound ends dry, also a calculated one. On the tape of a piece only the end is slow: a note begins there as its instrument does. A stroke keeps its own start. A chord is as loud as one instrument alone (`share(n)`), and a stroke in it is softer than a tone, because at first it is much louder.
 - The chords take their notes from C D E G A, so each one goes with the next. `voiced(ranges, chord)` gives each instrument a note in the good part of its range.
 - What dies away, such as a harp, sounds again softly once in a bar (`together(sound, notes, long)`), or at every second beat when nobody holds a tone.
 - A walk does not last for ever: `joined(list, most, cost)` makes one step of near neighbors.

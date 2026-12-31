@@ -8,9 +8,9 @@ const made = []; globalThis.Audio = class extends EventTarget {
 };
 globalThis.MediaSource = class extends EventTarget {
   static isTypeSupported() { return true; } constructor() { super(); this.readyState = 'open'; setTimeout(() => this.dispatchEvent(new Event('sourceopen'))); }
-  addSourceBuffer() { const b = new EventTarget(); return Object.assign(b, { updating: false, appendBuffer: () => { assert.ok(!b.updating, 'one piece at a time'); b.updating = true; setTimeout(() => { b.updating = false; b.dispatchEvent(new Event('updateend')); }); } }); } endOfStream() { this.readyState = 'ended'; }
+  addSourceBuffer() { const b = new EventTarget(); return Object.assign(b, { updating: false, appendBuffer: () => { assert.ok(!b.updating, 'one piece at a time'); if (MediaSource.full) throw new DOMException('full', 'QuotaExceededError'); b.updating = true; setTimeout(() => { b.updating = false; b.dispatchEvent(new Event('updateend')); }); } }); } endOfStream() { this.readyState = 'ended'; }
 }; globalThis.OfflineAudioContext = class { sampleRate = 48000; }; URL.createObjectURL = () => 'blob:x'; URL.revokeObjectURL = () => {};
-const { FilePlayer } = await import('./by-file.js'), sleep = s => new Promise(r => setTimeout(r, 1000 * s)), until = async (ok, what) => { for (let i = 0; i < 2000 && !ok(); i++) await sleep(.01); assert.ok(ok(), what); };
+const { FilePlayer } = await import('./by-file.js'), { Reel } = await import('./reel.js'), sleep = s => new Promise(r => setTimeout(r, 1000 * s)), until = async (ok, what) => { for (let i = 0; i < 2000 && !ok(); i++) await sleep(.01); assert.ok(ok(), what); };
 const items = { lute: { recipe: 'plucked', with: { open: [43, 48, 53, 57, 62, 67], mm: 690, made: 'gut', place: 105 } }, cornett: { recipe: 'lips', with: { fall: [17, 11.5], flat: [450, 950] } } }, studio = () => { made.length = 0; return new FilePlayer(async () => ({ items })); }, sounding = () => made.filter(e => !e.paused);
 
 test('notes that begin together are one element, and a key that goes up ends only its own', async () => {
@@ -32,4 +32,17 @@ test('a held note of a synthesizer is made only for a second, and it goes on as 
 });
 test('a note that should go away slowly fades in its element, also a lute that would ring on', async () => {
   const p = studio(); for (const id of ['cornett', 'lute']) { const v = p.play(id, 60, { rise: .1, fall: .9 }); await until(() => v.of, 'it begins'); const el = v.of.reel.el; await sleep(.4); v.stop(); await sleep(.2); assert.ok(!el.paused, `${id} still fades`); await until(() => v.ended || v.of.reel.over, `${id} ends`); assert.ok(v.of.reel.end < 2.2 * 48000, `${id}: ${v.of.reel.end}`); } p.silence();
+});
+test('a phrase that was planned ends at once, and what comes too late leaves nothing behind', async () => {
+  const p = studio(), l = [0, 1, 2].map(at => p.play('cornett', 60, { at, dur: .9 })); await until(() => l[0].of, 'the phrase sounds'); for (const v of l) v.stop(); assert.equal(sounding().length, 0); assert.ok(l.every(v => v.ended));
+  const { mix } = p; p.mix = async (...a) => { const take = await mix.apply(p, a); await sleep(.5); return take; }; const v = p.play('cornett', 62); await sleep(.05); v.stop(); await until(() => p.count > 1 && !p.takes.size, 'the take is gone'); assert.equal(sounding().length, 0);
+});
+test('a slow end does not wait for a mixer whose answer nobody takes', async () => {
+  const p = studio(), v = p.play('cornett', 60, { fall: .9 }); await until(() => v.of, 'it begins'); const take = v.of; take.asked = true; v.until = .1; const end = take.let().then(() => true); take.reel.halt(); assert.ok(await Promise.race([end, sleep(.3)]));
+});
+test('a recording that comes later than the piece is left for the player', async () => {
+  const p = studio(), late = { id: 'cello', note: 48, at: 0, dur: 1, force: .5 }, here = { ...late, id: 'viol' }, rest = [late, here], reel = await p.reel({ rest, notes: [], used: new Map(), others: [] }, new Map([['cello', { files: { 48: 'c.mp3' } }], ['viol', { files: { list: [] } }]])); assert.deepEqual(rest, [late]); reel.halt();
+});
+test('a browser whose store is full gets the rest later, and nothing is lost', async () => {
+  const reel = new Reel(48000), side = new Float32Array(480); await sleep(.05); MediaSource.full = true; for (let i = 0; i < 3; i++) reel.add([side, side], 480); reel.finish(); await sleep(.1); assert.equal(reel.line.length, 3); assert.equal(reel.media.readyState, 'open'); MediaSource.full = false; await until(() => reel.media.readyState === 'ended', 'all of it is handed over'); assert.equal(reel.line.length, 0);
 });

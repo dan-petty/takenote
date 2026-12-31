@@ -27,10 +27,6 @@
   "tonewheel": {
    "as": "hammond-organ",
    "what": "You hear a Hammond organ, which adds the tones of several such wheels for each key"
-  },
-  "pickup": {
-   "as": "electric-guitar",
-   "what": "You hear the string of an electric guitar above one pickup"
   }
  }
 }

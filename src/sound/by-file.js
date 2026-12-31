@@ -30,9 +30,9 @@ class Take {
   constructor(player, id, notes, alone) {
     const [n] = notes, free = notes.filter(n => n.free).length; Object.assign(this, { player, id, notes, rings: free === notes.length /* it goes on after the key, as a drum does */, soft: notes.some(n => n.soft), slow: alone ? !!n.slow : notes.some(n => n.soft && n.slow) || (free > 0 && notes.some(n => !n.free && n.end == null)), other: (alone && n.other) || null, has: n.data?.length, reel: new Reel(RATE), tops: [], loud: 1, voices: [], asked: false });
   }
-  play() { const { reel } = this; reel.el.addEventListener('waiting', () => { if (reel.runs) AHEAD[1] = 1; /* this device is busy */ }); reel.play(); this.timer = setInterval(() => this.ask(), 100); this.ask(); }
+  play() { const { reel } = this; reel.el.addEventListener('waiting', () => { if (reel.time >= 0) AHEAD[1] = 1; /* this device is busy */ }); reel.play(); this.timer = setInterval(() => this.ask(), 100); this.ask(); }
   /** The mixer hears of a note only when more of it is needed than its beginning, and it goes through that beginning again. */
-  send(m) { const { id, reel, notes, begun } = this; this.begun = true; this.player.send({ id, frame: reel.frame, ...(!begun && { rate: RATE, notes: notes.map(({ other, slow, free, ...n }) => (n.data ? { ...n, data: padded(n.data, n.loop) } : n)), skip: reel.end }), ...m }); }
+  send(m) { const { id, reel, notes, begun } = this; if (reel.quiet) return; this.begun = true; this.player.send({ id, frame: reel.frame, ...(!begun && { rate: RATE, notes: notes.map(({ other, slow, free, ...n }) => (n.data ? { ...n, data: padded(n.data, n.loop) } : n)), skip: reel.end }), ...m }); }
   /** Asks the mixer for more, when less is ready than should be. */
   async ask(n = (this.slow ? 2 : this.reel.left < .5 ? 5 : 10) * TENTH) {
     const { reel } = this; if (this.asked || reel.over || reel.quiet || (!reel.whole && reel.left > AHEAD[+this.slow])) return; this.asked = true;
@@ -46,15 +46,15 @@ class Take {
   get top() { let top = 0; for (let i = Math.max(0, Math.floor(this.reel.time * 10)); i < this.tops.length; i++) top = Math.max(top, this.tops[i]); return this.loud * top; }
   /** Ends when all its notes are let go. The element began some moments after the key went down: so the note is as long as the key was down, and not cut short. */
   async let() {
-    if (this.gone || !this.voices.every(v => v.until != null)) return; this.gone = true; const { reel } = this, until = Math.max(...this.voices.map(v => v.until));
+    if (this.gone || !this.voices.every(v => v.until != null)) return; this.gone = true; const { reel } = this; if (this.voices.some(v => v.at > 0)) return reel.halt(); /* a phrase that was planned stops at once */ const until = Math.max(...this.voices.map(v => v.until));
     if (!this.slow || reel.whole) { const wait = () => { const left = until - Math.max(0, reel.time); if (reel.quiet) return; if (left < .005) reel.halt(); else setTimeout(wait, left * 1000); }; return wait(); }
-    while (this.asked) await sleep(5); this.asked = this.over = true; const stop = Math.max(reel.end, Math.round(until * RATE));
+    while (this.asked && !reel.quiet) await sleep(5); this.asked = this.over = true; const stop = Math.max(reel.end, Math.round(until * RATE));
     const end = this.other && !this.soft && await Promise.race([this.other(null, stop / RATE), sleep(1000 * Math.max(0, reel.left - .25))]); /* its real end, or a plain fade when this device needs too long for that */ this.send(end ? { longer: end.map(x => padded(x)) } : { stop }); this.asked = false; this.ask();
   }
 }
 
 export class FilePlayer extends Player {
-  constructor(...a) { super(...a); Object.assign(this, { takes: new Map(), sounding: new Set(), first: new Map(), starts: new Map(), ends: new Map(), count: 0, hand: null, film: null }); }
+  constructor(...a) { super(...a); Object.assign(this, { takes: new Map(), sounding: new Set(), first: new Map(), starts: new Map(), ends: new WeakMap(), count: 0, hand: null, film: null }); }
   /** Only to read the recordings. */
   get ctx() { return (this.reads ??= new OfflineAudioContext(1, 1, RATE)); }
   get way() { return null; }
@@ -77,7 +77,7 @@ export class FilePlayer extends Player {
     if (hand[1]) for (const v of [...hand]) { const s = v.dur == null && await this.about(v.id); if (s?.recipe && !Object.hasOwn(makes, s.recipe)) { hand.splice(hand.indexOf(v), 1); this.sing([v]).catch(e => console.warn(e.message)); } } if (!hand[0]) return; // a held note that is made only for some seconds needs its own element
     const [v] = hand, { turn } = v, from = performance.now(), key = `${v.id} ${v.note}`, one = hand.length === 1 && v.dur == null && !v.at && !v.bend && v.gain === 1 && !v.rise && !v.fall; let take = one && color(v.force) === PLAIN ? this.first.get(key) : null;
     if (take) this.first.delete(key); else take = await this.mix(hand, one);
-    if (!take) return; if (one) take.loud = loud(v.force); /* several notes together are softer in the file: the volume gives that back, as far as there is room */ if (turn !== this.turn || (hand.every(v => v.until != null) && performance.now() - from > 400)) return take.reel.halt(); /* its recording came too late: the next note has it */ take.voices = hand; for (const v of hand) { v.of = take; if (take.rings) v.until = null; v.rings = take.rings; }
+    if (!take) return; if (one) take.loud = loud(v.force); /* several notes together are softer in the file: the volume gives that back, as far as there is room */ if (turn !== this.turn || (hand.every(v => v.until != null) && performance.now() - from > 400)) return this.drop(take); /* its recording came too late: the next note has it */ take.voices = hand; for (const v of hand) { v.of = take; if (take.rings) v.until = null; v.rings = take.rings; }
     take.reel.done = () => { clearInterval(take.timer); this.sounding.delete(take); this.takes.delete(take.id); this.send({ id: take.id, end: true }); for (const v of hand) v.ended = true; this.share(); }; if (this.sounding.size >= MOST) this.sounding.values().next().value.reel.halt();
     this.sounding.add(take); this.share(); take.play(); take.let(); if (one) { await sleep(300); if (this.near?.id === v.id) this.keep(v.id, v.note).catch(() => {}); }
   }
@@ -122,7 +122,7 @@ export class FilePlayer extends Player {
   drop(take) { take.reel.halt(); this.takes.delete(take.id); this.send({ id: take.id, end: true }); }
 
   // ---- A piece ----
-  /** For ahead.js: the element of a piece. What it cannot mix, such as a synthesizer, comes to it as samples, and a drone as one long note. music: from sorted(); its notes and recordings get more, and rest becomes empty. */
+  /** For ahead.js: the element of a piece. What it cannot mix, such as a synthesizer, comes to it as samples, and a drone as one long note. music: from sorted(); its notes and recordings get more, and rest keeps only the notes whose recordings are still on their way: they are played one by one. */
   async reel(music, about) {
     const { rest, notes, used, others } = music, plain = new Map([...about].map(([id, s]) => [id, s?.with?.hum ? { ...s, with: { ...s.with, hum: undefined } } : s])), hums = rest.filter(e => about.get(e.id).with?.hum), extra = [];
     for (const id of new Set(hums.map(e => e.id))) {
@@ -134,7 +134,7 @@ export class FilePlayer extends Player {
     const name = e => [e.id, e.note, e.force.toFixed(3), (e.dur ?? 1).toFixed(3)].join(' '), old = this.made ?? new Map(), made = (this.made = new Map()), own = rest.filter(e => { const s = about.get(e.id); return s.recipe && !s.with?.hum; }), jobs = [...new Map(own.map(e => [name(e), e]))];
     await Promise.all([0, 1, 2, 3].map(async () => { for (let job; (job = jobs.pop());) { const [key, e] = job; made.set(key, old.get(key) ?? await this.sides(about.get(e.id), { ...e, dur: e.dur ?? 1 })); } }));
     for (const e of own) made.get(name(e)).forEach((x, i, all) => { const two = !!all[1], key = `${name(e)} ${i}`; used.set(key, { buffer: { getChannelData: () => x }, loop: null }); notes.push({ at: Math.max(0, Math.round(e.at * RATE)), end: Infinity, dur: e.dur ?? 1, held: false, exact: true /* both sides begin together, with the silence before them */, pan: two ? 2 * i - 1 : e.place?.pan ?? 0, far: e.place?.far ?? .2, spread: 0, players: 1, rise: 0, fall: 1, enter: 0, swell: 0, first: 0, turn: 0, gain: two ? Math.SQRT1_2 : 1, tone: 0, sounds: [{ key, step: 1 }] }); });
-    rest.length = 0; others.splice(0, others.length, ...others.filter(o => o.mute)); const reel = new Reel(RATE), { el } = reel, quiet = [0, 1].map(() => new Float32Array(SILENCE)); reel.add(quiet, SILENCE); el.addEventListener('timeupdate', () => reel.heard?.(el.currentTime - SILENCE / RATE));
+    rest.splice(0, rest.length, ...rest.filter(e => { const s = about.get(e.id); return s.files && !s.files.list; })); others.splice(0, others.length, ...others.filter(o => o.mute)); const reel = new Reel(RATE), { el } = reel, quiet = [0, 1].map(() => new Float32Array(SILENCE)); reel.add(quiet, SILENCE); el.addEventListener('timeupdate', () => reel.heard?.(el.currentTime - SILENCE / RATE));
     /** at: when the music should begin on the clock of wake(). */
     reel.start = at => { this.film?.halt(); this.film = reel; reel.from = at - SILENCE / RATE; this.share(); reel.play(); }; return reel;
   }

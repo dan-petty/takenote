@@ -19,16 +19,16 @@ export function box({ air = 100, wood = 200, soft = 3000, hill = 4, seed = 1, ho
 
 /**
  * A string that is plucked or struck: { data } or null.
- * place: where, in mm from the bridge, or a share of the string if it is below 1, or { note: mm }. end: the blade of a clavichord, which hits the end of the string. struck: a hammer with the time of contact in ms, else a pluck. courses: cents of the strings that sound together, one list for all or one for each course. octave: the first string of the pair sounds an octave higher.
+ * place: where, in mm from the bridge, or a share of the string if it is below 1, or { note: mm }. struck: a hammer with the time of contact in ms, else a pluck. courses: cents of the strings that sound together, one list for all or one for each course. octave: the first string of the pair sounds an octave higher.
  * bray: a hook that rattles against the string. knock: dB of the box and the finger. double: seconds between the strings of a pair.
  */
-export function plucked({ rate, note, hz, force = .8, open = [40], mm = 650, lengths = null, made = 'gut', place = 110, struck = 0, end = false, courses = [0], stagger = .003, body = {}, knock = -16, click = -30, bray = 0, longest = 5, seconds = null, seed = 1, fade = 1, octave = false, lufs = -20 }) {
+export function plucked({ rate, note, hz, force = .8, open = [40], mm = 650, lengths = null, made = 'gut', place = 110, struck = 0, courses = [0], stagger = .003, body = {}, knock = -16, click = -30, bray = 0, longest = 5, seconds = null, seed = 1, fade = 1, octave = false, lufs = -20 }) {
   const { string, mm: len } = finger({ note, open, mm, lengths }), m = MADE[[made].flat()[Math.min(string, [made].flat().length - 1)]], at = clamp(typeof place === 'object' ? lengthOf(place, note) / len : place < 1 ? place : place / len, .02, .5), stiff = m.stiff * (650 / len) ** 2 * (hz < 130 ? 1.4 : 1), touch = .55 + .56 * force, b = box({ seed, ...body, soft: (body.soft ?? 3000) * touch }), loss = f => 1 / ((m.loss[0] + m.loss[1] * f / 1000) * fade), list = [], K = Math.min(90, Math.floor(rate * .42 / hz)), first = Math.sqrt(1 + stiff), roll = dice(note + 1000 * seed);
   const long = seconds ?? clamp(loss(hz) * .8, .7, longest), own = Array.isArray(courses[0]) ? courses[Math.min(string, courses.length - 1)] : courses, sounding = octave && string < octave ? [0, 1200] : own;
   sounding.forEach((cents, i) => {
     const f0 = hz * 2 ** (cents / 1200); for (let k = 1; k <= K; k++) {
       if (i > 1 && k > 9) break; const f = f0 * k * Math.sqrt(1 + stiff * k * k) / first; if (f > Math.min(15000, rate * .42)) break; // the third and fourth string only add to the low partials
-      const shape = end ? 1 : Math.abs(Math.sin(Math.PI * k * at)) + .03, way = struck ? 1 / (1 + (f * struck / 1000 / touch) ** 2) : 1 / k, db = 20 * Math.log10(shape * way) + b(f) - (i ? 1.5 : 0) - (cents === 1200 ? 3 : 0), t = loss(f), from = i * stagger;
+      const shape = Math.abs(Math.sin(Math.PI * k * at)) + .03, way = struck ? 1 / (1 + (f * struck / 1000 / touch) ** 2) : 1 / k, db = 20 * Math.log10(shape * way) + b(f) - (i ? 1.5 : 0) - (cents === 1200 ? 3 : 0), t = loss(f), from = i * stagger;
       list.push({ hz: f, db, t60: t, at: from, phase: roll() * 6.28 }); if (k < 8 && !i) list.push({ hz: f * 1.0004, db: db - 13, t60: t * 2.1, at: from, phase: 1.4 }); // the string also swings along the wood, where it loses less
       if (bray && k > 3 && k < 46 && !i) list.push({ hz: f * (1 + .0008 * Math.sin(k * 7)), db: 20 * Math.log10(shape + .3) + bray - 6 * Math.log2(Math.max(1, f / 2600)) - 6 * Math.log2(Math.max(1, 900 / f)) + 3 * Math.sin(k * 3.1), t60: .55 + .9 / (1 + f / 2500), at: .004, phase: k });
     }
@@ -41,7 +41,7 @@ export function plucked({ rate, note, hz, force = .8, open = [40], mm = 650, len
 /** How the body of a violin passes on a string, in dB, without the 1/k of the string itself. Measured on eight notes of a free recording. */
 const VIOLIN = curve({ 160: -30, 200: -20, 252: -9, 317: -6, 400: -5, 504: -2, 635: -3, 800: -4, 1008: -4, 1270: -7, 1600: -7, 2016: -4, 2540: -3, 3200: -2, 4032: -1, 5080: -4, 6400: -10, 8063: -17, 10159: -22 }, 14, -14);
 /** The same for a body of another length in mm: its low swings move with the size of the box, and those of the bridge much less. */
-export function wooden({ body = 355, soft = 0, nasal = 0, hill = 5, seed = 1 }) { const s = (355 / body) ** 1.25, t = (355 / body) ** .45, h = hills(seed, hill, 14); return f => { const x = clamp(Math.log2(f / (300 * s)) / 3), g = f / Math.exp(mix(Math.log(s), Math.log(t), x)); return VIOLIN(g) + h(f) - soft * Math.max(0, Math.log2(g / 1800)) + nasal * Math.exp(-(Math.log2(f / 1500) ** 2) / .5); }; }
+function wooden({ body = 355, soft = 0, nasal = 0, hill = 5, seed = 1 }) { const s = (355 / body) ** 1.25, t = (355 / body) ** .45, h = hills(seed, hill, 14); return f => { const x = clamp(Math.log2(f / (300 * s)) / 3), g = f / Math.exp(mix(Math.log(s), Math.log(t), x)); return VIOLIN(g) + h(f) - soft * Math.max(0, Math.log2(g / 1800)) + nasal * Math.exp(-(Math.log2(f / 1500) ** 2) / .5); }; }
 
 /**
  * A bowed string: { data, loop }. body: length of the box in mm. bow: mm between bow and bridge. soft: dB for each octave that gut or a light bow takes from the high partials. rasp: dB of the noise of the hair. wheel: a wheel in place of a bow, which never turns back. flat: 0 to 1, a pickup in place of the wooden body.

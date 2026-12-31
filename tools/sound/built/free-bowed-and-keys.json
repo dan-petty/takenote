@@ -1,0 +1,428 @@
+{
+ "beatboxing": {
+  "35": {
+   "file": "beatboxing/35.mp3",
+   "bytes": 2708,
+   "url": "https://cdn.freesound.org/previews/70/70631_1031833-hq.ogg"
+  },
+  "36": {
+   "file": "beatboxing/36.mp3",
+   "bytes": 4242,
+   "url": "https://cdn.freesound.org/previews/70/70628_1031833-hq.ogg"
+  },
+  "37": {
+   "file": "beatboxing/37.mp3",
+   "bytes": 1669,
+   "url": "https://cdn.freesound.org/previews/70/70632_1031833-hq.ogg"
+  },
+  "38": {
+   "file": "beatboxing/38.mp3",
+   "bytes": 2007,
+   "url": "https://cdn.freesound.org/previews/70/70635_1031833-hq.ogg"
+  },
+  "40": {
+   "file": "beatboxing/40.mp3",
+   "bytes": 2006,
+   "url": "https://cdn.freesound.org/previews/70/70636_1031833-hq.ogg"
+  },
+  "42": {
+   "file": "beatboxing/42.mp3",
+   "bytes": 2869,
+   "url": "https://cdn.freesound.org/previews/70/70624_1031833-hq.ogg"
+  },
+  "44": {
+   "file": "beatboxing/44.mp3",
+   "bytes": 1721,
+   "url": "https://cdn.freesound.org/previews/70/70622_1031833-hq.ogg"
+  },
+  "46": {
+   "file": "beatboxing/46.mp3",
+   "bytes": 10688,
+   "url": "https://cdn.freesound.org/previews/70/70626_1031833-hq.ogg#after=.02"
+  }
+ },
+ "carillon": {
+  "61": {
+   "cents": -5,
+   "file": "carillon/61.mp3",
+   "bytes": 22884,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2NUttYmJJVjhWVGM&resourcekey=0-gYe0BY0KyxObij5wA7O5vQ#t=.079,6&cents=-5"
+  },
+  "65": {
+   "cents": -5,
+   "file": "carillon/65.mp3",
+   "bytes": 24678,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2bzFVYm5vaTE0Ukk&resourcekey=0-6lwEpPd7GTNjLQNutm0TsQ#cents=-5"
+  },
+  "69": {
+   "cents": -2,
+   "file": "carillon/69.mp3",
+   "bytes": 23405,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2SXB2V3hVczA3ZFE&resourcekey=0-Afxs4ii07uL_oVK5nZxdVA#cents=-2&db=-.8"
+  },
+  "73": {
+   "cents": -4,
+   "file": "carillon/73.mp3",
+   "bytes": 22078,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2Sk9Cd1M3LW03V0E&resourcekey=0-2VwkImntcMvJ19cWnWrK5Q#cents=-4&db=-1.5"
+  },
+  "77": {
+   "cents": -2,
+   "file": "carillon/77.mp3",
+   "bytes": 23821,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2OUlVUkJkck5oaWs&resourcekey=0-CUezeMO7_VN92QQI2RtQyQ#cents=-2"
+  },
+  "81": {
+   "cents": 0,
+   "file": "carillon/81.mp3",
+   "bytes": 22624,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2VERmdlBrV2lFdHc&resourcekey=0-4QcQAJmvpVw5sQBtfEH2lw#cents=0&db=-1.5"
+  },
+  "85": {
+   "cents": -2,
+   "file": "carillon/85.mp3",
+   "bytes": 23691,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2VHhNb05raTQ1U1k&resourcekey=0-mhcYsU7Flav9p5a0saU8VA#cents=-2&db=-1"
+  },
+  "90": {
+   "cents": -1,
+   "file": "carillon/90.mp3",
+   "bytes": 21247,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2M3ZCUzY2MHp2ekU&resourcekey=0-WxQkRhQN8pxEbR5n0J8WCA#cents=-1"
+  },
+  "95": {
+   "cents": 1,
+   "file": "carillon/95.mp3",
+   "bytes": 22235,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2dHdaejV6VFdlZWc&resourcekey=0-XDY6MeiPMYzZxSvnKbrKNg#cents=1"
+  },
+  "100": {
+   "cents": 2,
+   "file": "carillon/100.mp3",
+   "bytes": 20961,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2ZG04eUNTVVhrSVk&resourcekey=0-oN3MEKpvyfwbqFJb2ATZiQ#cents=2"
+  },
+  "105": {
+   "cents": 1,
+   "file": "carillon/105.mp3",
+   "bytes": 20597,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2bE5qRzZwQlkwYlE&resourcekey=0-cMoQ7z2w76dv2zI-YZ2EVg#cents=1"
+  }
+ },
+ "clavichord": {
+  "35": {
+   "cents": 6,
+   "file": "clavichord/35.mp3",
+   "bytes": 18412,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/C2_036_C2_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg001.wav"
+  },
+  "42": {
+   "cents": 4,
+   "file": "clavichord/42.mp3",
+   "bytes": 19530,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/G2_043_G2_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg006.wav"
+  },
+  "46": {
+   "file": "clavichord/46.mp3",
+   "bytes": 21558,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/B2_047_B2_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg010.wav"
+  },
+  "51": {
+   "cents": 2,
+   "file": "clavichord/51.mp3",
+   "bytes": 16358,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/E3_049_C3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg014.wav"
+  },
+  "56": {
+   "cents": -4,
+   "file": "clavichord/56.mp3",
+   "bytes": 20258,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/A3_057_A3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg017.wav"
+  },
+  "61": {
+   "cents": 4,
+   "file": "clavichord/61.mp3",
+   "bytes": 14356,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/D4_050_D3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg021.wav#db=-1.5"
+  },
+  "66": {
+   "cents": 7,
+   "file": "clavichord/66.mp3",
+   "bytes": 18438,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/G4_067_G4_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg025.wav"
+  },
+  "72": {
+   "cents": 7,
+   "file": "clavichord/72.mp3",
+   "bytes": 16801,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/Cs5_045_A2_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg031.wav"
+  },
+  "76": {
+   "cents": 8,
+   "file": "clavichord/76.mp3",
+   "bytes": 18854,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/F5_077_F5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg035.wav#db=-1.2"
+  },
+  "80": {
+   "cents": 1,
+   "file": "clavichord/80.mp3",
+   "bytes": 14070,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/A5_081_A5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg039.wav"
+  },
+  "85": {
+   "cents": 1,
+   "file": "clavichord/85.mp3",
+   "bytes": 14460,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/D6_086_D6_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg044.wav"
+  }
+ },
+ "player-piano": {
+  "28": {
+   "cents": 2,
+   "file": "player-piano/28.mp3",
+   "bytes": 21167,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/E1.flac"
+  },
+  "38": {
+   "cents": 7,
+   "file": "player-piano/38.mp3",
+   "bytes": 20257,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D2.flac#cents=7"
+  },
+  "45": {
+   "cents": 22,
+   "file": "player-piano/45.mp3",
+   "bytes": 20205,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/A2.flac"
+  },
+  "52": {
+   "cents": 10,
+   "file": "player-piano/52.mp3",
+   "bytes": 19530,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/E3.flac"
+  },
+  "57": {
+   "cents": 16,
+   "file": "player-piano/57.mp3",
+   "bytes": 18958,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/A3.flac"
+  },
+  "62": {
+   "cents": 6,
+   "file": "player-piano/62.mp3",
+   "bytes": 19296,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D4.flac"
+  },
+  "67": {
+   "cents": 4,
+   "file": "player-piano/67.mp3",
+   "bytes": 21090,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/G4.flac"
+  },
+  "72": {
+   "cents": -2,
+   "file": "player-piano/72.mp3",
+   "bytes": 19114,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/C5.flac#db=-3"
+  },
+  "77": {
+   "cents": -7,
+   "file": "player-piano/77.mp3",
+   "bytes": 20076,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/F5.flac"
+  },
+  "83": {
+   "cents": 5,
+   "file": "player-piano/83.mp3",
+   "bytes": 18153,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/B5.flac#db=-1.5"
+  },
+  "90": {
+   "cents": -1,
+   "file": "player-piano/90.mp3",
+   "bytes": 14721,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/F%236.flac"
+  },
+  "98": {
+   "cents": -5,
+   "file": "player-piano/98.mp3",
+   "bytes": 10092,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D7.flac#db=-2"
+  }
+ },
+ "toy-piano": {
+  "60": {
+   "cents": 30,
+   "file": "toy-piano/60.mp3",
+   "bytes": 23384,
+   "url": "https://cdn.freesound.org/previews/764/764692_2039537-hq.ogg#cents=30"
+  },
+  "63": {
+   "cents": 2,
+   "file": "toy-piano/63.mp3",
+   "bytes": 21612,
+   "url": "https://cdn.freesound.org/previews/764/764701_2039537-hq.ogg#cents=2"
+  },
+  "66": {
+   "cents": 26,
+   "file": "toy-piano/66.mp3",
+   "bytes": 20469,
+   "url": "https://cdn.freesound.org/previews/764/764705_2039537-hq.ogg#cents=26"
+  },
+  "69": {
+   "cents": 25,
+   "file": "toy-piano/69.mp3",
+   "bytes": 21978,
+   "url": "https://cdn.freesound.org/previews/764/764687_2039537-hq.ogg#cents=25&db=-1"
+  },
+  "72": {
+   "cents": 8,
+   "file": "toy-piano/72.mp3",
+   "bytes": 22445,
+   "url": "https://cdn.freesound.org/previews/764/764696_2039537-hq.ogg#cents=8&db=-1.5"
+  },
+  "75": {
+   "cents": 20,
+   "file": "toy-piano/75.mp3",
+   "bytes": 18179,
+   "url": "https://cdn.freesound.org/previews/764/764703_2039537-hq.ogg#cents=20&db=-3.5"
+  },
+  "78": {
+   "cents": -11,
+   "file": "toy-piano/78.mp3",
+   "bytes": 16593,
+   "url": "https://cdn.freesound.org/previews/764/764709_2039537-hq.ogg#cents=-11"
+  },
+  "81": {
+   "cents": 20,
+   "file": "toy-piano/81.mp3",
+   "bytes": 20468,
+   "url": "https://cdn.freesound.org/previews/764/764690_2039537-hq.ogg#cents=20&db=-1.5"
+  },
+  "84": {
+   "cents": 18,
+   "file": "toy-piano/84.mp3",
+   "bytes": 20468,
+   "url": "https://cdn.freesound.org/previews/764/764699_2039537-hq.ogg#cents=18"
+  }
+ },
+ "viola-da-gamba": {
+  "39": {
+   "cents": 1,
+   "loop": [
+    1.320068,
+    2.939184
+   ],
+   "match": 1.0,
+   "joints": 0.956,
+   "file": "viola-da-gamba/39.mp3",
+   "bytes": 20803,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=150.78,151.26;151.01,151.26"
+  },
+  "46": {
+   "loop": [
+    0.906259,
+    2.965578
+   ],
+   "match": 1.0,
+   "joints": 0.975,
+   "file": "viola-da-gamba/46.mp3",
+   "bytes": 17919,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=162.25,162.64;162.48,162.64"
+  },
+  "49": {
+   "loop": [
+    0.815986,
+    2.981179
+   ],
+   "match": 1.0,
+   "joints": 0.977,
+   "file": "viola-da-gamba/49.mp3",
+   "bytes": 19425,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=199.12,199.6;199.41,199.6"
+  },
+  "53": {
+   "loop": [
+    1.014535,
+    2.43458
+   ],
+   "match": 1.0,
+   "joints": 0.983,
+   "file": "viola-da-gamba/53.mp3",
+   "bytes": 16333,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=146.83,147.13;146.97,147.13"
+  },
+  "58": {
+   "loop": [
+    0.821519,
+    2.537279
+   ],
+   "match": 1.0,
+   "joints": 0.987,
+   "file": "viola-da-gamba/58.mp3",
+   "bytes": 15864,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=167.41,167.68;167.52,167.68"
+  },
+  "63": {
+   "loop": [
+    1.103311,
+    2.838912
+   ],
+   "match": 1.0,
+   "joints": 0.957,
+   "file": "viola-da-gamba/63.mp3",
+   "bytes": 18983,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=178.02,178.41;178.25,178.41"
+  },
+  "68": {
+   "loop": [
+    1.411587,
+    3.005601
+   ],
+   "match": 1.0,
+   "joints": 0.963,
+   "file": "viola-da-gamba/68.mp3",
+   "bytes": 20492,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=118.78,119.95;118.92,119.95"
+  },
+  "70": {
+   "loop": [
+    1.0022,
+    2.761043
+   ],
+   "match": 1.0,
+   "joints": 0.975,
+   "file": "viola-da-gamba/70.mp3",
+   "bytes": 19347,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=117.48,117.75;117.59,117.75"
+  },
+  "73": {
+   "loop": [
+    0.807914,
+    2.250816
+   ],
+   "match": 1.0,
+   "joints": 0.933,
+   "file": "viola-da-gamba/73.mp3",
+   "bytes": 16151,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=127.46,127.76;127.6,127.76"
+  }
+ },
+ "wind-machine": {
+  "60": {
+   "file": "wind-machine/60.mp3",
+   "bytes": 36248,
+   "url": "https://cdn.freesound.org/previews/455/455592_4415905-hq.ogg#t=.1,5.2"
+  },
+  "62": {
+   "file": "wind-machine/62.mp3",
+   "bytes": 48416,
+   "url": "https://cdn.freesound.org/previews/455/455592_4415905-hq.ogg#t=5.6,13"
+  },
+  "64": {
+   "file": "wind-machine/64.mp3",
+   "bytes": 46414,
+   "url": "https://cdn.freesound.org/previews/455/455592_4415905-hq.ogg#t=17.4,23.6"
+  }
+ }
+}

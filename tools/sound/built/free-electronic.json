@@ -1,0 +1,136 @@
+{
+ "hammond-organ": {
+  "55": {
+   "cents": -1,
+   "loop": [
+    0.294943,
+    1.958299
+   ],
+   "match": 0.998,
+   "file": "hammond-organ/55.mp3",
+   "bytes": 10794,
+   "url": "https://cdn.freesound.org/previews/333/333769_3222989-hq.mp3#loop=0.278,1.941&cents=-1"
+  },
+  "59": {
+   "cents": 0,
+   "loop": [
+    0.463129,
+    2.114376
+   ],
+   "match": 1.0,
+   "file": "hammond-organ/59.mp3",
+   "bytes": 11287,
+   "url": "https://cdn.freesound.org/previews/333/333747_3222989-hq.mp3#loop=0.454,2.105&cents=0"
+  },
+  "62": {
+   "cents": 0,
+   "loop": [
+    0.252971,
+    1.934898
+   ],
+   "match": 1.0,
+   "file": "hammond-organ/62.mp3",
+   "bytes": 10247,
+   "url": "https://cdn.freesound.org/previews/333/333764_3222989-hq.mp3#loop=0.242,1.924&cents=0"
+  },
+  "65": {
+   "cents": 3,
+   "loop": [
+    0.47585,
+    1.379683
+   ],
+   "match": 0.983,
+   "file": "hammond-organ/65.mp3",
+   "bytes": 7855,
+   "url": "https://cdn.freesound.org/previews/333/333766_3222989-hq.mp3#loop=0.474,1.389&cents=3"
+  },
+  "69": {
+   "cents": -2,
+   "loop": [
+    0.463537,
+    1.949592
+   ],
+   "match": 0.999,
+   "file": "hammond-organ/69.mp3",
+   "bytes": 10664,
+   "url": "https://cdn.freesound.org/previews/333/333750_3222989-hq.mp3#loop=0.45,1.936&cents=-2"
+  },
+  "72": {
+   "cents": 3,
+   "loop": [
+    0.388685,
+    1.950748
+   ],
+   "match": 0.997,
+   "file": "hammond-organ/72.mp3",
+   "bytes": 10507,
+   "url": "https://cdn.freesound.org/previews/333/333756_3222989-hq.mp3#loop=0.378,1.94&cents=3"
+  },
+  "76": {
+   "cents": 1,
+   "loop": [
+    0.353537,
+    1.557687
+   ],
+   "match": 0.999,
+   "file": "hammond-organ/76.mp3",
+   "bytes": 9442,
+   "url": "https://cdn.freesound.org/previews/333/333768_3222989-hq.mp3#loop=0.334,1.538&cents=1"
+  },
+  "79": {
+   "cents": -2,
+   "loop": [
+    0.183719,
+    1.307868
+   ],
+   "match": 0.999,
+   "file": "hammond-organ/79.mp3",
+   "bytes": 8245,
+   "url": "https://cdn.freesound.org/previews/333/333760_3222989-hq.mp3#loop=0.168,1.292&cents=-2"
+  },
+  "83": {
+   "cents": -3,
+   "loop": [
+    0.26322,
+    1.272472
+   ],
+   "match": 1.0,
+   "file": "hammond-organ/83.mp3",
+   "bytes": 7725,
+   "url": "https://cdn.freesound.org/previews/333/333753_3222989-hq.mp3#loop=0.252,1.253&cents=-3"
+  },
+  "89": {
+   "cents": 3,
+   "loop": [
+    0.172494,
+    1.251156
+   ],
+   "match": 0.994,
+   "file": "hammond-organ/89.mp3",
+   "bytes": 7881,
+   "url": "https://cdn.freesound.org/previews/333/333770_3222989-hq.mp3#loop=0.164,1.24&cents=3"
+  },
+  "93": {
+   "cents": 1,
+   "loop": [
+    0.168027,
+    0.957823
+   ],
+   "match": 0.998,
+   "file": "hammond-organ/93.mp3",
+   "bytes": 6322,
+   "url": "https://cdn.freesound.org/previews/333/333748_3222989-hq.mp3#loop=0.152,0.943&cents=1"
+  },
+  "95": {
+   "cents": -3,
+   "loop": [
+    0.103379,
+    0.94839
+   ],
+   "match": 1.0,
+   "file": "hammond-organ/95.mp3",
+   "bytes": 7179,
+   "url": "https://cdn.freesound.org/previews/333/333752_3222989-hq.mp3#loop=0.1,0.936&cents=-3"
+  }
+ }
+}
