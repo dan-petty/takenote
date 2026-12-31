@@ -37,7 +37,7 @@ test('a crescendo that falls back to p grows on its way, and one that leads to f
 });
 test('loud= can change from a bar on, when the tune goes to another voice', () => {
   const at = more => parse(`${head(`V:1 name="Violin I"\nV:2 name="Cello" clef=bass${more}\n`).replace('M:', '%%setbarnb 140\nM:')}V:1\nc4 | c4 | c4 |]\nV:2\n!f!C,4 | C,4 | C,4 |]\n`, { lib }), a = at(''), b = at(' loud="-1 141:-4 142:0"'); assert.deepEqual(b.warnings, []);
-  const by = [0, 1, 2].map(n => { const of = s => s.events.filter(e => e.voice === 1)[n].force; return 28 * Math.log10(of(b) / of(a)); }); by.forEach((dB, i) => near(dB, [-1, -4, 0][i], .01)); assert.deepEqual(a.events.filter(e => !e.voice), b.events.filter(e => !e.voice).map((e, i) => ({ ...e, text: a.events.filter(e => !e.voice)[i].text, sign: a.events.filter(e => !e.voice)[i].sign })));
+  const by = [0, 1, 2].map(n => { const of = s => s.events.filter(e => e.voice === 1)[n].force; return 28 * Math.log10(of(b) / of(a)); }); by.forEach((dB, i) => near(dB, [-1, -4, 0][i], .01)); near(at(' loud="9 141:0"').events.filter(e => e.voice === 1)[1].force, a.events.filter(e => e.voice === 1)[1].force); /* also after a bar that has reached the full force */ assert.deepEqual(a.events.filter(e => !e.voice), b.events.filter(e => !e.voice).map((e, i) => ({ ...e, text: a.events.filter(e => !e.voice)[i].text, sign: a.events.filter(e => !e.voice)[i].sign })));
 });
 test('a hairpin that ends at the bar line leads to the last note before it, and a held note falls back to p there', () => {
   const v = parse(`${head()}!p!c4 | !<(!(d e A) f-!<)! | !p!f g2 a |]`).events; assert.deepEqual(v.map(e => Math.round(e.force * 127)), [60, 60, 60, 70, 80, 50, 50]); near(v[4].grow.at(-1)[1], 50 / 80);
@@ -47,8 +47,13 @@ test('loud= changes at its bar also within a held note', () => {
   const [e] = parse(`${head(`V:1 name="Horn" loud="0 2:-6"\n`)}V:1\n!f!C4- | !f!C4 |]\n`, { lib }).events; near(28 * Math.log10(e.grow.at(-1)[1]), -6, .01); near(e.grow[1][1], 1); near(e.force, 105 / 127);
 });
 test('a held note goes on in the strength of a new sign, at once or along a hairpin', () => {
-  const [e] = parse(`${head()}!f!!>(!C4-!>)! | !p!C4- | C4 |]`).events; near(e.long, 12); assert.equal(e.grow.length, 3); near(e.grow[2][0], 4); near(e.grow[2][1], 60 / 105); assert.deepEqual(e.grow.slice(0, 2), [[0, 1], [0, 1]]);
+  const [e] = parse(`${head()}!f!!>(!C4-!>)! | !p!C4- | C4 |]`).events; near(e.long, 12); assert.deepEqual(e.grow, [[0, 1], [4, 60 / 105]]);
   const [s] = parse(`${head()}!p!C4- | !f!C4 |]`).events; assert.deepEqual(s.grow.map(([t, by]) => [+t.toFixed(2), +by.toFixed(2)]), [[0, 1], [4, 1], [4.08, 1.75]]); assert.equal(parse(`${head()}!p!C4- | C4 | !f!C4 |]`).events[0].grow, undefined);
+});
+test('a held note in a longer hairpin grows as far as the note after it, also when loud= changes on the way', () => {
+  for (const [from, sign, to, way] of [['p', '<', 'ff', 1], ['f', '>', 'pp', -1]]) for (const loud of ['', ' loud="-3 3:-9"']) {
+    const [e, next] = parse(`${head(`V:1 name="Horn"${loud}\n`)}V:1\n!${from}!!${sign}(!C4- | C4- | C4 | D4 | E4!${sign})! | !${to}!E4 |]\n`, { lib }).events, end = e.grow.at(-1); near(end[0], e.long); near(e.force * end[1], next.force); if (!loud) e.grow.forEach(([, g], i) => assert.ok(!i || way * (g - e.grow[i - 1][1]) > 0));
+  }
 });
 test('the notes of a natural trumpet go down with its key', () => {
   const says = name => parse(`${head(`V:1 name="${name}"\n`)}V:1\nG,4 |]`, { lib }).warnings.join(); assert.equal(says('Natural trumpet in C'), ''); assert.match(says('Natural trumpet in D'), /too low.*A3/); assert.match(says('Natural trumpet'), /too low/);

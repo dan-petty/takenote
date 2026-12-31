@@ -76,7 +76,7 @@ export function mixer(reply) {
     if (m.some) { if (some.turn !== m.turn) some = { turn: m.turn, notes: [] }; some.notes.push(...m.some); return; }
     if (m.notes) {
       turn = m.turn; flow = null; line = []; strung = new Set(m.strings?.map(s => s.id)); tape = new Tape(m.rate, { room: m.room, free: m.strings && new Answer(m.rate, m.strings), ...(m.flow && { limiter: OPEN }) }); wetness = m.room ? 1 + 10 ** (ROOMS[m.room].wet / 10) : 1; for (const [key, s] of samples) if (!m.keys.includes(key)) { samples.delete(key); sounds.delete(s.data); } for (const { key, data, loop } of m.samples) samples.set(key, { data, loop, ...profile(inside(data), m.rate, loop), hit: hit(inside(data), m.rate) });
-      notes = [...(some.turn === turn ? some.notes : []), ...m.notes].sort((a, b) => a.at - b.at); some = {}; tape.gain = level(m.others ?? []) * (m.loud ?? 1); if (m.flow) conducted(m.flow, m.room);
+      notes = [...(some.turn === turn ? some.notes : []), ...m.notes].sort((a, b) => a.at - b.at); some = {}; tape.gain = level(m.others ?? []) * (m.loud ?? 1); notes = notes.filter(n => !n.past); if (m.flow) conducted(m.flow, m.room);
     }
     if (m.next) { const to = tape.reach(m.next) + .06 * tape.rate; while (notes.length && notes[0].at < to) for (const n of chord()) put(n); let out = flow ? flow.next(m) : tape.next(m.next); if (m.frame) out = [piece(...out, m.at, m.frame)]; if (!flow) tidy(); /* a conductor can need each sound again, and then there is no time */ reply({ turn, out, gain: tape.gain, over: !notes.length && (flow ?? tape).quiet }, out.map(o => o.buffer)); for (const end = performance.now() + FREE; line.length && performance.now() < end;) if (fill(line[0], 16384)) line.shift(); }
   };

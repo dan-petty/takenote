@@ -53,7 +53,7 @@ export function curves({ kind: k, dur, force, roll, bound = false, swell = 0, gr
   return t => {
     while (now < bows - 1 && t > turns[now + 1]) now++; const u = clamp((t - turns[now]) / (turns[now + 1] - turns[now])), level = loud(t) + arch * (4 * u * (1 - u) - 2 / 3);
     let hole = 0; for (let i = 1; i < bows; i++) { const x = t - turns[i]; hole = Math.max(hole, ease(clamp(1 - (x < 0 ? -x / DOWN : x / UP)))); }
-    return { cents: pitch(t) + off * Math.exp(-t / .15), bright: color(t) + k.bright * clamp(level + 20 * Math.log10(strength(t, dur, swell, grow)), -SHINE, SHINE) - 1.5 * hole, gain: lin(level) * (1 - DEEP * hole) };
+    return { cents: pitch(t) + off * Math.exp(-t / .15), bright: color(t) + k.bright * (level + clamp(20 * Math.log10(strength(t, dur, swell, grow)), -SHINE, SHINE)) - 1.5 * hole, gain: lin(level) * (1 - DEEP * hole) };
   };
 }
 

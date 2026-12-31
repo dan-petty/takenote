@@ -31,12 +31,12 @@ export function even(data, rate, { g, turn: [first, m] }) {
   const H = Math.round(SLICE * rate), at = k => 10 ** (g[k < m ? Math.max(0, k) : first + (k - m) % (m - first)] / 20); for (let i = 0, k = -1; i < data.length; k++) { const c = at(k), d = (at(k + 1) - c) / H, from = Math.round((k + .5) * H); for (const to = Math.min(data.length, from + H); i < to; i++) data[i] *= c + d * (i - from); } return data;
 }
 /**
- * The gain that brings a piece to LOUD. notes: [{ at, long, power, p, loop, into }], times in seconds. power: the square of the gain of the note. p: from profile(), or a number for a note that nobody has measured. loop: the slices that come again and again, [from, to]. into: the seconds of the sound that the note leaves out.
+ * The gain that brings a piece to LOUD. notes: [{ at, long, power, p, loop, into }], times in seconds, below 0 for what sounded before the start of the tape. power: the square of the gain of the note. p: from profile(), or a number for a note that nobody has measured. loop: the slices that come again and again, [from, to]. into: the seconds of the sound that the note leaves out.
  * Voices with different waves add their power. What is far below the rest does not count, as in the standard.
  */
 export function gainFor(notes) {
-  const all = Math.ceil(Math.max(0, ...notes.map(n => n.at + n.long)) / SLICE) + 1, sum = new Float64Array(all + 16); if (!notes.length || !(all < 1e6)) return 1;
-  for (const { at, long, power, p, loop, into = 0 } of notes) { const from = Math.round(at / SLICE), n = Math.max(1, Math.round(long / SLICE)), skip = Math.round(into / SLICE); for (let k = 0; k < n; k++) { let i = k + skip; if (loop && i >= loop[1]) i = loop[0] + (i - loop[0]) % Math.max(1, loop[1] - loop[0]); const v = typeof p === 'number' ? p : p[i]; if (v === undefined) break; sum[from + k] += power * v; } }
+  const first = Math.min(0, ...notes.map(n => n.at)), all = Math.ceil((Math.max(0, ...notes.map(n => n.at + n.long)) - first) / SLICE) + 1, sum = new Float64Array(all + 16); if (!notes.length || !(all < 1e6)) return 1;
+  for (const { at, long, power, p, loop, into = 0 } of notes) { const from = Math.round((at - first) / SLICE), n = Math.max(1, Math.round(long / SLICE)), skip = Math.round(into / SLICE); for (let k = 0; k < n; k++) { let i = k + skip; if (loop && i >= loop[1]) i = loop[0] + (i - loop[0]) % Math.max(1, loop[1] - loop[0]); const v = typeof p === 'number' ? p : p[i]; if (v === undefined) break; sum[from + k] += power * v; } }
   const loud = []; for (let i = 0; i < all; i += 4) { let v = 0; for (let k = 0; k < 16; k++) v += sum[i + k] / 16; loud.push(2 * v); } // both sides
   const mean = l => l.reduce((a, b) => a + b, 0) / l.length, db = v => 10 * Math.log10(v) - .691, heard = loud.filter(v => db(v) > -70); if (!heard.length) return 1; const gate = mean(heard) / 10; return 10 ** ((LOUD - db(mean(heard.filter(v => v > gate)))) / 20);
 }

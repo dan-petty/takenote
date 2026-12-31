@@ -5,7 +5,7 @@ C:Ludwig van Beethoven
 % Compared note by note with a second encoding, MuseData, https://bitbucket.org/musedata/beethoven, and in each place where the two differ with the print of Breitkopf & Härtel, Leipzig 1862: https://archive.org/details/gb-lam_13147-2001
 % The file has no clarinets here. Their notes are typed from that print. After the print are also: the bassoon in bars 147, 155 and 163, the second horn and trumpet in bars 172, 173, 180 and 181, violin II in bars 152 and 160, the basses in bar 135, and the sforzando in bar 168.
 % Bar 187 stops at its third beat, where the verse ends, and the chord is held there. In the piece the violins and violas run on at once.
-% The numbers after loud are how many dB softer a group plays than its signs say, and from which bar on, so that one hears the tune. The print does not have them.
+% The numbers after loud are how many dB louder or softer a group plays than its signs say, and from which bar on. The print does not have them. Part of them lets one hear the tune. The rest is our choice for small loudspeakers, where basses at p are nearly silent: in bars 92, 116 and 140 all players begin 4, 3 and 2.5 dB louder. Each verse is still louder than the one before.
 %%setbarnb 92
 M:4/4
 L:1/4
@@ -13,16 +13,16 @@ Q:"Allegro assai" 1/2=80
 V:Fl name="Flutes" clef=treble
 V:Ob name="Oboes" clef=treble
 V:Cl name="Clarinets in A" clef=treble
-V:Fg name="Bassoons" clef=bass loud="0 140:-1 164:0"
+V:Fg name="Bassoons" clef=bass loud="3 140:1.5 164:0"
 V:Cf name="Contrabassoon" clef=bass
 V:Hn name="Natural horns in D" clef=treble
 V:Tr name="Natural trumpets in D" clef=treble loud=-1
 V:Ti name="Timpani" clef=bass loud=-2
-V:V1 name="Violin I" clef=treble loud="0 140:3 164:-3"
-V:V2 name="Violin II" clef=treble loud="-2 164:-3"
-V:Va name="Viola" clef=alto loud="0 140:-2 164:-3"
-V:Vc name="Cello" clef=bass loud="0 140:-2 164:0"
-V:Cb name="Double bass" clef=bass loud="0 116:-1 140:-2 164:0"
+V:V1 name="Violin I" clef=treble loud="5.5 164:-3"
+V:V2 name="Violin II" clef=treble loud="0.5 164:-3"
+V:Va name="Viola" clef=alto loud="3 140:0.5 164:-3"
+V:Vc name="Cello" clef=bass loud="4 116:3 140:0.5 164:0"
+V:Cb name="Double bass" clef=bass loud="4 116:2 140:0.5 164:0"
 K:D
 V:Fl
 z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |

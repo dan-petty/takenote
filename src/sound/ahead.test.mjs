@@ -5,6 +5,7 @@ import { ahead, flowing, sorted } from './ahead.js';
 import { PEAK, struck } from './click.js';
 import { SEAM } from './flow.js';
 import { mixer } from './mixer.js';
+import { perform } from './perform.js';
 import { padded } from './sinc.js';
 import { BLOCK } from './tape.js';
 
@@ -30,6 +31,16 @@ test('a visitor who presses twice hears only the second piece, and the page has 
   const now = performance.now.bind(performance); t.mock.method(performance, 'now', () => now() * 1000) /* a slow phone */; let turns = 0, over = false; const page = () => { turns++; if (!over) setTimeout(page); }; setTimeout(page);
   const node = () => ({ gain: {}, connect: x => x, disconnect() {}, start() { began++; }, stop() {} }), player = { ctx: { sampleRate: 8000, currentTime: 0, createGain: node, createBufferSource: node, createBuffer: () => ({ copyToChannel() {} }) }, way: null, about: async () => ({ recipe: 'reed', with: {} }) }, list = Array.from({ length: 60 }, (_, i) => ({ id: 'oboe', note: 60 + i % 9, force: .6, at: i / 9, dur: .1, voice: 0 })); let began = 0;
   const [a, b] = await Promise.all([ahead(player, list), ahead(player, list)]), seen = turns; over = true; assert.ok(seen > 60, `${seen} turns`); began = 0; a.start(.1); assert.equal(began, 0); b.start(.1); assert.ok(began >= 3); b.stop();
+});
+test('a piece is as loud from its middle as from its start, and nobody hears what was before', async () => {
+  const about = new Map(Object.entries({ oboe: 'reed', minimoog: 'only live' }).map(([id, recipe]) => [id, { recipe, gain: 1, with: {} }])), rate = 8000, db = v => 20 * Math.log10(v), tune = [['oboe', 0], ['minimoog', 1]].flatMap(([id, voice]) => Array.from({ length: 14 }, (_, i) => ({ id, voice, note: 60 + 5 * voice + i % 3, start: i < 8 ? i : i + 1, dur: .9, force: i < 8 ? .25 : .9 })));
+  const from = (from, hears, all = () => true) => new Promise(done => { const p = perform(tune, { wake: () => ({ currentTime: 0 }), about: async id => about.get(id), ready: async id => about.get(id), async ahead(list, { silent }) { let got; const { rest, ...m } = sorted([...list, ...silent.map(n => ({ ...n, mute: true }))].filter(all), about, rate), mix = mixer(a => { got = a; }); mix({ turn: 1, rate, room: null, samples: [], keys: [], ...m }); mix({ next: rate }); setTimeout(() => p.stop()); done({ gain: db(got.gain), rest, sound: got.out[0] }); return { rest: [], start() {}, stop() {} }; } }, { from, hears }); });
+  const all = await from(0), one = e => e.voice === 0, alone = await from(0, one); for (const t of [3.4, 8, 9, 11]) { const a = await from(t), b = await from(t, one); assert.ok(Math.abs(a.gain - all.gain) < .1, `from ${t}: ${a.gain} is not ${all.gain}`); assert.ok(Math.abs(b.gain - alone.gain) < .1, `alone from ${t}: ${b.gain} is not ${alone.gain}`); }
+  assert.ok((await from(9, undefined, n => !n.past)).gain < all.gain - 1, 'this is what the past notes are for'); const { rest, sound } = await from(8); assert.equal(rest.length, 6, 'the player gets only what comes'); assert.ok(sound.slice(0, .9 * rate).every(v => Math.abs(v) < 1e-9)); assert.ok(all.sound.some(v => Math.abs(v) > .01));
+});
+test('the first note after a jump has its own beginning, and a section has as many players as from the start', () => {
+  const about = new Map([['oboe', { recipe: 'reed', gain: 1, with: {} }]]), list = Array.from({ length: 40 }, (_, i) => Array.from({ length: 30 }, (_, voice) => ({ id: 'oboe', voice, note: 50 + voice + i % 2, force: .5, at: i, dur: 1, slur: true, place: { pan: 0, far: .2, players: i < 20 && voice > 4 ? 1 : 12, spread: 0 } }))).flat(), whole = sorted(list, about, 8000).notes, late = sorted(list.map(n => ({ ...n, at: n.at - 20, past: n.at < 20 })), about, 8000).notes.filter(n => !n.past), at = k => whole.filter(n => Math.round(n.at / 8000) === 20 + k), now = k => late.filter(n => Math.round(n.at / 8000) === k);
+  assert.ok(at(0).every(n => n.enter === 2) && now(0).every(n => n.enter === 0) && now(1).every(n => n.enter === 2)); assert.deepEqual(now(5).map(n => [n.players, n.turn]), at(5).map(n => [n.players, n.turn])); assert.equal(at(5)[0].players, 3, 'fewer than four, so the test can see it');
 });
 /** A sound card that writes down what it plays. A source that goes into a gain is a fade, see gate.js. */
 const card = () => { const c = { sampleRate: 48000, currentTime: 5, played: [], createBuffer: () => ({ copyToChannel(d) { this.data ??= d; } }), createGain: () => ({ gain: { value: 1 }, connect: x => x, disconnect() {} }), createBufferSource: () => ({ connect(x) { this.to = x; }, disconnect() {}, start(when, from = 0) { if (this.to.connect) c.played.push({ when, from, to: this.to, data: this.buffer.data }); }, stop() {} }) }; return c; };

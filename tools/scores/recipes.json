@@ -523,7 +523,7 @@
       "Compared note by note with a second encoding, MuseData, https://bitbucket.org/musedata/beethoven, and in each place where the two differ with the print of Breitkopf & Härtel, Leipzig 1862: https://archive.org/details/gb-lam_13147-2001",
       "The file has no clarinets here. Their notes are typed from that print. After the print are also: the bassoon in bars 147, 155 and 163, the second horn and trumpet in bars 172, 173, 180 and 181, violin II in bars 152 and 160, the basses in bar 135, and the sforzando in bar 168.",
       "Bar 187 stops at its third beat, where the verse ends, and the chord is held there. In the piece the violins and violas run on at once.",
-      "The numbers after loud are how many dB softer a group plays than its signs say, and from which bar on, so that one hears the tune. The print does not have them."
+      "The numbers after loud are how many dB louder or softer a group plays than its signs say, and from which bar on. The print does not have them. Part of them lets one hear the tune. The rest is our choice for small loudspeakers, where basses at p are nearly silent: in bars 92, 116 and 140 all players begin 4, 3 and 2.5 dB louder. Each verse is still louder than the one before."
     ],
     "bars": [93, 188],
     "first": 92,
@@ -537,16 +537,16 @@
       {"part": ["P2", "P3"], "id": "Fl", "name": "Flutes", "clef": "treble"},
       {"part": ["P4", "P5"], "id": "Ob", "name": "Oboes", "clef": "treble"},
       {"part": ["P6", "P7"], "id": "Cl", "name": "Clarinets in A", "clef": "treble"},
-      {"part": ["P8", "P9"], "id": "Fg", "name": "Bassoons", "clef": "bass", "loud": "0 140:-1 164:0"},
+      {"part": ["P8", "P9"], "id": "Fg", "name": "Bassoons", "clef": "bass", "loud": "3 140:1.5 164:0"},
       {"part": "P10", "id": "Cf", "name": "Contrabassoon", "clef": "bass"},
       {"part": ["P11", "P12"], "id": "Hn", "name": "Natural horns in D", "clef": "treble"},
       {"part": ["P15", "P16"], "id": "Tr", "name": "Natural trumpets in D", "clef": "treble", "loud": -1},
       {"part": "P20", "id": "Ti", "name": "Timpani", "clef": "bass", "loud": -2},
-      {"part": "P32", "id": "V1", "name": "Violin I", "clef": "treble", "loud": "0 140:3 164:-3"},
-      {"part": "P33", "id": "V2", "name": "Violin II", "clef": "treble", "loud": "-2 164:-3"},
-      {"part": "P34", "id": "Va", "name": "Viola", "clef": "alto", "loud": "0 140:-2 164:-3"},
-      {"part": "P35", "id": "Vc", "name": "Cello", "clef": "bass", "loud": "0 140:-2 164:0"},
-      {"part": "P36", "id": "Cb", "name": "Double bass", "clef": "bass", "loud": "0 116:-1 140:-2 164:0"}
+      {"part": "P32", "id": "V1", "name": "Violin I", "clef": "treble", "loud": "5.5 164:-3"},
+      {"part": "P33", "id": "V2", "name": "Violin II", "clef": "treble", "loud": "0.5 164:-3"},
+      {"part": "P34", "id": "Va", "name": "Viola", "clef": "alto", "loud": "3 140:0.5 164:-3"},
+      {"part": "P35", "id": "Vc", "name": "Cello", "clef": "bass", "loud": "4 116:3 140:0.5 164:0"},
+      {"part": "P36", "id": "Cb", "name": "Double bass", "clef": "bass", "loud": "4 116:2 140:0.5 164:0"}
     ],
     "changes": [
       {"parts": ["P6", "P7"], "bar": 92, "reads": [-1, -2, -3], "why": "The print has here: Clarinetto in A. The file goes on with clarinets in B flat, which rest."},
