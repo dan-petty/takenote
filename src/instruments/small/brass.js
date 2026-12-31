@@ -139,7 +139,7 @@ function sousaphone(k) {
     tube(points([[0, 1549, 164], [6, 1530, 225], [28, 1430, 262], [50, 1250, 250], [48, 1110, 232], [16, 1080, 218]], 8), 8.5, M.brass, 6), ...pistons(k, v, 960, 1100, { r: 15 }), loop([-74, 1060, 232], [-96, 52, 20], [0, -36, 0], 8.5, STEEL), loop([22, 1030, 222], [120, 42, 34], [0, -36, 0], 8.5, STEEL));
   return [k.turn(o, 0, ASIDE, 0)];
 }
-/** The bell looks over the left shoulder, the valves are in a tall frame of tubes between the knees. */
+/** The bell looks over the left shoulder, the valves are in a tall frame of tubes in front of the player. */
 function cimbasso(k) {
   const at = [0, 1, 2, 3, 4].map(i => [148, -216 - 45 * i, 0]);
   return [cup(k, [0, 0, 0], [1, -.05, 0], DEEP), tube(way([54, -3, 0], [78, -4, 0, 20], [78, -216, 0, 26], [140, -216, 0]), 8, M.brass, 6), ...rotors(k, at, 20, 42, at.map(([x, y]) => [[x, y, 26], [x + 44, y + 20, 62]])), tube(wayIn(4, [140, -396, 0], [78, -396, 0, 30], [78, -960, 0, 70], [220, -960, 0, 70], [220, -145, 0, 40], [-190, -145, -250, 38], [-190, -69, -255, 38], [-60, -69, -255]), [[0, 8.5], [.6, 10], [1, 14]]), bell([-62, -69, -255], [1, 0, 0], [420, 14, 135]),
@@ -202,11 +202,9 @@ function alphorn(k) {
     k.turn(k.many(k.cyl(1, 1, 1, wrap, 10), [170, 460, 750, 1350, 1640, 2360, 2640].map(x => [mm(y(x)), mm(-x), 0, 0, mm(r(x) + 2.5), mm(34), mm(r(x) + 2.5)]), wrap), 0, 0, Math.PI / 2), k.at(k.box(mm(60), mm(26), mm(150), M.walnut), mm(3060), 0, 0)];
 }
 
-/** Where the face of the figure is at the height of the mouth. There a mouthpiece touches it, and does not sink into it. */
-const FACE = .123;
 /** The hold: the mouthpiece meets the mouth. turn: first about the long axis x, then up or down, then about the upright axis. lips, hands: points of the model. */
 function held(at, { how = 'sit', turn = [0, 0, 0], lips, hands = [], ...more }) {
-  const e = new T.Euler(...turn, 'YZX').reorder('XYZ'), to = p => new T.Vector3(...plus(p, at).map(mm)).applyEuler(e), o = new T.Vector3(0, BODY[how].mouth[1], FACE).sub(to(lips));
+  const e = new T.Euler(...turn, 'YZX').reorder('XYZ'), to = p => new T.Vector3(...plus(p, at).map(mm)).applyEuler(e), o = new T.Vector3(...BODY[how].mouth).sub(to(lips));
   return { how, turn: [e.x, e.y, e.z], at: o.toArray(), hands: hands.map(h => h && to(h).add(o).toArray()), ...more };
 }
 /** at: how the model moves, so that it stands on the floor over the middle. */
@@ -214,6 +212,8 @@ const item = (make, at, hold) => ({ make: k => k.group(k.at(k.group(make(k)), ..
 /** The flat ones point to the front, and a little down. roll: about their own axis. FLAT: with the front of the model up, as one holds the ones with levers. */
 const ahead = (down, roll = 0) => [roll, -Math.PI / 2, -down], FLAT = -1.15;
 
+/** The bell and the bow behind it pass the head on the left. */
+const SLIDE = { turn: [UP, -Math.PI / 2 - .1, -.12], lips: [0, 0, 12] };
 /** The bell looks back over the right thigh with the right hand in it. The left hand is at the levers, or at the hoop. */
 const HORN = { turn: [.433, 2.72, -.975], lips: LIPS, hands: [[326, 60, 0], [-150, -60, 10]], elbows: [[-1, -.4, -.3], [.8, -1, .1]] };
 
@@ -221,7 +221,7 @@ export default {
   lur: item(lur, [-221, 380, -109], { how: 'stand', lips: [0, 0, -16], hands: [[60, -240, 230], [395, -180, 110]] }),
   shofar: item(shofar, [-224, -6, 0], { how: 'stand', turn: ahead(-.5), lips: [0, 150, 0], hands: [[215, 34, 0]] }),
   cornett: item(cornett, [31, 8, 0], { how: 'stand', turn: [-.95, 0, 0], lips: [-84, 584, 0], hands: [[2, 230, 20], [-8, 366, 20]] }),
-  serpent: item(serpent, [-10, 7, 70], { how: 'stand', lips: [-118, 784, -190], hands: [[-98, 368, 40], [196, 474, 34]] }),
+  serpent: item(serpent, [-10, 7, 70], { how: 'stand', lips: [-118, 784, -190], hands: [[-98, 368, 40], [196, 474, 34]], elbows: [[-.9, -.4, .3], [.6, -.8, -.2]] }),
   ophicleide: item(ophicleide, [-69, -15, 0], { turn: [-.07, 1.12, .12], lips: [236, 800, 0], hands: [[34, 330, 50], [34, 600, 50]] }),
   'natural-trumpet': item(naturalTrumpet, [-382, 135, 10], { how: 'stand', turn: ahead(0), lips: [0, 0, 9], hands: [[240, -50, 0]] }),
   trumpet: item(trumpet, [-268, 102, 8], { turn: ahead(.12), lips: [0, 0, 16], hands: [[245, 50, 14], [245, -60, -30]] }),
@@ -237,15 +237,15 @@ export default {
   'wagner-tuba': item(wagnerTuba, [27, -1, 0], { turn: [0, .15, .12], lips: [84, 566, -104], hands: [[-125, 200, 10], [138, 286, 30]] }),
   mellophone: item(mellophone, [-244, 112, 28], { how: 'stand', turn: ahead(.05), lips: [0, 0, 18], hands: [[220, 54, 14], [220, -60, -30]] }),
   alphorn: item(alphorn, [-1678, 7, 0], { how: 'stand', turn: ahead(.49), lips: [-34, 14, 0], hands: [[330, 20, 0]] }),
-  sackbut: item(k => trombone(k, { slide: 775, gap: 72, back: 330, w: 92, front: 300, rim: 53, neck: 7.5, r: 6, old: true, inner: M.brass, outer: M.brass }), [-277, 65, 76], { how: 'stand', turn: ahead(.12, UP), lips: [0, 0, 0], hands: [place(200, 36), place(46, 40)] }),
-  'alto-trombone': item(k => trombone(k, { slide: 545, gap: 72, back: 245, w: 88, front: 270, rim: 91, r: 6.2, out: 90 }), [-199, 96, 92], { turn: ahead(.12, UP), lips: [0, 0, 0], hands: [place(182, 36), place(54, 40)] }),
-  trombone: item(k => trombone(k, { slide: 800, gap: 84, back: 345, w: 118, front: 330, rim: 110, weight: true, outer: M.brass }), [-286, 106, 117], { turn: ahead(.12, UP), lips: [0, 0, 0], hands: [place(202, 42), place(54, 46)] }),
-  'bass-trombone': item(k => trombone(k, { slide: 815, gap: 92, back: 360, w: 132, front: 330, rim: 120.5, neck: 12, r: 7.8, valves: 2 }), [-286, 115, 130], { turn: ahead(.12, UP), lips: [0, 0, 0], hands: [place(202, 46), place(54, 50)] }),
-  'contrabass-trombone': item(k => trombone(k, { slide: 935, gap: 100, back: 460, w: 168, front: 330, rim: 127, neck: 14, r: 8.8, out: 60, valves: 2, long: true, mouthpiece: DEEP }), [-271, 106, 148], { turn: ahead(.12, UP), lips: [0, 0, 0], hands: [place(152, 50), place(44, 54)] }),
+  sackbut: item(k => trombone(k, { slide: 775, gap: 72, back: 330, w: 92, front: 300, rim: 53, neck: 7.5, r: 6, old: true, inner: M.brass, outer: M.brass }), [-277, 65, 76], { how: 'stand', ...SLIDE, hands: [place(200, 36), place(46, 40)] }),
+  'alto-trombone': item(k => trombone(k, { slide: 545, gap: 72, back: 245, w: 88, front: 270, rim: 91, r: 6.2, out: 90 }), [-199, 96, 92], { ...SLIDE, hands: [place(182, 36), place(54, 40)] }),
+  trombone: item(k => trombone(k, { slide: 800, gap: 84, back: 345, w: 118, front: 330, rim: 110, weight: true, outer: M.brass }), [-286, 106, 117], { ...SLIDE, hands: [place(202, 42), place(54, 46)] }),
+  'bass-trombone': item(k => trombone(k, { slide: 815, gap: 92, back: 360, w: 132, front: 330, rim: 120.5, neck: 12, r: 7.8, valves: 2 }), [-286, 115, 130], { ...SLIDE, hands: [place(202, 46), place(54, 50)] }),
+  'contrabass-trombone': item(k => trombone(k, { slide: 935, gap: 100, back: 460, w: 168, front: 330, rim: 127, neck: 14, r: 8.8, out: 60, valves: 2, long: true, mouthpiece: DEEP }), [-271, 106, 148], { ...SLIDE, hands: [place(152, 50), place(44, 54)] }),
   cimbasso: item(cimbasso, [-78, 1215, 155], { turn: ahead(0), lips: [0, 0, 0], hands: [[190, -290, 84], [220, -450, -16]] }),
   'tenor-horn': item(k => saxhorn(k, { h: 521, rim: 105, w: 138, top: 330, caps: 338, long: 120, fat: [28, 19, 12], lips: [100, 330, -105] }), [17, -1, 3], { turn: [0, .2, .5], lips: [100, 330, -105], hands: [[-82, 378, 32], [-60, 60, 20]] }),
-  'baritone-horn': item(k => saxhorn(k, { h: 592, rim: 105.5, w: 172, top: 486, caps: 392, long: 135, fat: [25, 18, 11.5], lips: [100, 400, -108] }), [35, 0, 4], { turn: [0, .2, .5], lips: [100, 400, -108], hands: [[-102, 432, 32], [-80, 90, 20]] }),
-  euphonium: item(k => saxhorn(k, { h: 664, rim: 150, w: 214, top: 570, caps: 455, long: 165, fat: [43, 33, 18], lips: [105, 455, -125], four: true }), [51, 1, 0], { turn: [0, .2, .45], lips: [105, 455, -125], hands: [[-128, 492, 32], [-200, 230, 30]] }),
+  'baritone-horn': item(k => saxhorn(k, { h: 592, rim: 105.5, w: 172, top: 486, caps: 392, long: 135, fat: [25, 18, 11.5], lips: [100, 400, -108] }), [35, 0, 4], { turn: [0, .2, .5], lips: [100, 400, -108], hands: [[-102, 432, 32], [-80, 90, 20]], elbows: [[-.8, -.4, -.5], [.6, -.8, -.2]] }),
+  euphonium: item(k => saxhorn(k, { h: 664, rim: 150, w: 214, top: 570, caps: 455, long: 165, fat: [43, 33, 18], lips: [105, 455, -125], four: true }), [51, 1, 0], { turn: [0, .2, .45], lips: [105, 455, -125], hands: [[-128, 492, 32], [-200, 230, 30]], elbows: [[-.7, 0, -.7], [.9, 0, .4]] }),
   tuba: item(tuba, [-35, -3, 0], { turn: [0, 0, -.36], lips: [8, 690, -120], hands: [[-104, 526, 100], [150, 420, 50]], elbows: [[-1, -.1, .9], [.7, -1, -.2]] }),
   sousaphone: item(sousaphone, [3, -819, -11], { how: 'stand', turn: [0, -ASIDE, 0], lips: aside([0, 1555, 105]), hands: [[-26, 1136, 218], [150, 1180, 290]].map(aside) }),
 };

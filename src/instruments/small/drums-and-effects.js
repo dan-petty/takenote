@@ -46,7 +46,7 @@ const onStand = ({ y, lever = false, tip = {}, ...o }) => (R, L) => { const Y = 
 /** The rope goes up and down between the wooden hoops, and leather ears pull each pair of lines together. */
 function field(R, L, own) {
   const r = .2, H = .4, y = .008, n = 10, rope = i => { const a = i / n * PI, b = (i + 1) / n * PI, q = r + .016; return bar([Math.sin(a) * q, i % 2 ? .03 : H - .01, Math.cos(a) * q], [Math.sin(b) * q, i % 2 ? H - .01 : .03, Math.cos(b) * q], .0035, M.gut, 4); };
-  const hoop = v => at(washer(r + .014, r - .004, .042, M.varnish, 28), 0, v, 0), sling = smooth([[.115, .88, .56], [.09, 1.1, .32], [-.02, 1.3, .15], [-.09, 1.415, .06], [-.09, 1.41, -.03], [-.02, 1.3, -.13], [.09, 1.08, -.14], [.105, .96, -.02], [.115, .88, .12]].map(own), 24);
+  const hoop = v => at(washer(r + .014, r - .004, .042, M.varnish, 28), 0, v, 0), sling = smooth([[.115, .88, .61], [.09, 1.1, .34], [-.02, 1.3, .15], [-.09, 1.415, .06], [-.09, 1.41, -.03], [-.02, 1.3, -.13], [.09, 1.08, -.15], [.2, .96, .02], [.115, .88, .17]].map(own), 24);
   return group(at(wall(r, H, M.paint), 0, y, 0), one(M.varnish, hoop(0), hoop(H - .026)), at(disc(r - .005, M.skin), 0, H + .011, 0), one(M.gut, ...Array.from({ length: 2 * n }, (_, i) => rope(i))), one(M.leather, ...around(n, r + .018, (x, z, a) => at(turn(box(.026, .05, .008), 0, a, 0), x, .085, z), PI / n)), strap(sling, .05, own([0, 1.2, 0]), M.gut), stick(R, [-.03, H + .02, -.02]), stick(L, [.04, H + .02, 0]));
 }
 function bass(R, L) {
@@ -205,7 +205,7 @@ function typewriter() {
 }
 /** The pipe is at the mouth in the left hand, the long drum hangs from the left arm, and the right hand has the only stick. */
 function piper(R, L, own) {
-  const r = .165, H = .66, n = 8, q = r + .012, rope = i => { const a = i / n * PI, b = (i + 1) / n * PI; return bar([Math.sin(a) * q, i % 2 ? .035 : H - .03, Math.cos(a) * q], [Math.sin(b) * q, i % 2 ? H - .03 : .035, Math.cos(b) * q], .003, M.gut, 3); }, hoop = v => at(washer(r + .012, r - .004, .032, M.varnish, 24), 0, v, 0), a = own([0, 1.552, .112]), b = own([.1, 1.315, .31]), P = V(a), D = V(b).sub(P), along = t => P.clone().addScaledVector(D, t), arm = own([.142, 1.303, .27]);
+  const r = .165, H = .66, n = 8, q = r + .012, rope = i => { const a = i / n * PI, b = (i + 1) / n * PI; return bar([Math.sin(a) * q, i % 2 ? .035 : H - .03, Math.cos(a) * q], [Math.sin(b) * q, i % 2 ? H - .03 : .035, Math.cos(b) * q], .003, M.gut, 3); }, hoop = v => at(washer(r + .012, r - .004, .032, M.varnish, 24), 0, v, 0), a = own([0, 1.552, .122]), b = own([.1, 1.315, .31]), P = V(a), D = V(b).sub(P), along = t => P.clone().addScaledVector(D, t), arm = own([.142, 1.303, .27]);
   const side = V([1, 0, 0]).cross(D.clone().normalize()).normalize(), hole = t => { const c = along(t); return bar(c.toArray(), c.clone().addScaledVector(side, -.0128).toArray(), .0042, M.hollow, 6); }, loop = smooth([[-r - .006, H - .05, 0], [-r * .75, H + .12, 0], [arm[0] - .035, arm[1] + .035, arm[2]], [arm[0], arm[1] + .052, arm[2]], [arm[0] + .035, arm[1] + .035, arm[2]], [r * .75, H + .12, 0], [r + .006, H - .05, 0]], 22);
   return group(at(wall(r, H, M.walnut, 24), 0, .006, 0), one(M.varnish, hoop(0), hoop(H - .024)), at(disc(r - .002, M.skin, 24), 0, H + .003, 0), one(M.gut, ...Array.from({ length: 2 * n }, (_, i) => rope(i)), bar([0, H + .006, -r], [0, H + .006, r], .002, M.gut, 3)), strap(loop, .028, [arm[0], arm[1] - .1, arm[2]], M.leather),
     pipe([a, along(.06).toArray(), along(.08).toArray(), along(.94).toArray(), along(.95).toArray(), b], t => (t < .05 ? .009 : t > .93 ? .0145 : .0115), M.boxwood, { sides: 12 }), one(M.hollow, hole(.14), hole(.74), hole(.84)), stick(R, [-.04, H + .016, .03], { r: .0055, head: .009, wood: M.boxwood }));
@@ -214,28 +214,28 @@ function piper(R, L, own) {
 /** The holds: the places in front of the figure of build/player.js. */
 export default {
   'snare-drum': item(onStand({ d: 356, h: 140, y: 740, lever: true }), { how: 'stand', at: [0, 0, .5], hands: [[-.17, .92, .22], [.17, .92, .22]] }),
-  'field-drum': item(field, { how: 'stand', at: [.23, .5, .34], turn: [0, 0, .28], hands: [[-.06, 1.0, .2], [.3, 1.05, .1]] }),
+  'field-drum': item(field, { how: 'stand', at: [.23, .5, .39], turn: [0, 0, .28], hands: [[-.06, 1.0, .25], [.3, 1.05, .15]] }),
   'tenor-drum': item(onStand({ d: 430, h: 370, y: 500, shell: M.rosewood, band: 30, tip: { head: .02, felt: M.hair } }), { how: 'stand', at: [0, 0, .5], hands: [[-.18, .96, .24], [.18, .96, .24]] }),
-  'bass-drum': item(bass, { how: 'stand', at: [.74, 0, .12], turn: [0, -.6, 0], hands: [[.17, 1.1, .38], [.47, 1.33, -.05]] }),
-  tambourine: item(tambourine, { how: 'stand', at: [.28, 1.22, .3], hands: [[.09, 1.36, .37], [.36, 1.26, .28]] }),
-  'drum-kit': item(kit, { how: 'sit', at: [-.17, 0, .55], hands: [[-.08, .74, .33], [.27, .74, .34]], chair: false }),
+  'bass-drum': item(bass, { how: 'stand', at: [.8, 0, .14], turn: [0, -.6, 0], hands: [[.19, 1.12, .38], [.53, 1.33, -.03]], elbows: [[-.7, -.7, 0], [.9, .4, 0]] }),
+  tambourine: item(tambourine, { how: 'stand', at: [.28, 1.22, .3], hands: [[.1, 1.36, .345], [.36, 1.26, .28]] }),
+  'drum-kit': item(kit, { how: 'sit', at: [-.17, 0, .55], hands: [[-.08, .74, .33], [.27, .74, .34]], bench: true }),
   congas: item(congas, { how: 'stand', at: [0, 0, .46], hands: [[-.09, .972, .4], [.1, .972, .4]] }),
   bongos: item(bongos, { how: 'sit', at: [0, .555, .42], hands: [[-.11, .77, .36], [.11, .77, .36]] }),
   timbales: item(timbales, { how: 'stand', at: [0, 0, .52], hands: [[-.18, 1.02, .22], [.18, 1.02, .22]] }),
   djembe: item(djembe, { how: 'sit', at: [0, .02, .55], turn: [.06, 0, 0], hands: [[-.09, .675, .465], [.09, .675, .465]] }),
-  cajon: item(cajon, { how: 'sit', at: [0, 0, .045], hands: [[0, .525, .235], [.09, .63, .3]], chair: false }),
+  cajon: item(cajon, { how: 'sit', at: [0, 0, .045], hands: [[-.1, .49, .215], [.1, .49, .215]], bench: true }),
   'frame-drum': item(frameDrum({ d: 500, h: 64 }), { how: 'stand', at: [.14, 1.0, .34], turn: [0, PI, 0], hands: [[-.04, 1.2, .42], [.33, 1.07, .33]] }),
   cymbals: item(pair(460), { how: 'stand', at: [0, .98, .4], hands: [[-.22, 1.158, .4], [.22, 1.158, .4]], elbows: [[-1, -.6, -.2], [1, -.6, -.2]] }),
   'suspended-cymbal': item(suspended(460), { how: 'stand', at: [0, 0, .52], hands: [[-.2, 1.06, .24], [.2, 1.06, .26]] }),
-  'hi-hat': item(hihat(356), { how: 'sit', at: [.15, 0, .7], hands: [[-.2, .97, .52], [.13, .57, .34]] }),
-  triangle: item(triangle, { how: 'stand', at: [.5, 1.37, .17], hands: [[.23, 1.52, .26], [.5, 1.65, .15]], elbows: [[-.7, -1, -.2], [0, -.2, -1]] }),
-  'tam-tam': item(tamtam, { how: 'stand', at: [-.78, 0, .05], turn: [0, .45, 0], hands: [[-.36, 1.1, .3]] }),
-  gong: item(gong, { how: 'stand', at: [-.67, 0, .2], turn: [0, .4, 0], hands: [[-.34, 1.0, .42]] }),
+  'hi-hat': item(hihat(356), { how: 'sit', at: [.15, 0, .7], hands: [[-.2, .97, .52]] }),
+  triangle: item(triangle, { how: 'stand', at: [.5, 1.37, .17], hands: [[.24, 1.5, .31], [.5, 1.65, .15]], elbows: [[-.7, -.7, 0], [0, -.2, -1]] }),
+  'tam-tam': item(tamtam, { how: 'stand', at: [-.88, 0, .06], turn: [0, .45, 0], hands: [[-.42, 1.1, .3]] }),
+  gong: item(gong, { how: 'stand', at: [-.67, 0, .2], turn: [0, .4, 0], hands: [[-.34, 1.0, .42]], elbows: [[-.65, -.4, .65], [.7, -1, -.2]] }),
   castanets: item(castanets, { how: 'stand', at: [0, 1.795, .17], hands: [[-.09, 1.905, .14], [.09, 1.905, .14]], elbows: [[-1, 0, .1], [1, 0, .1]] }),
   woodblock: item(woodblock, { how: 'stand', at: [.08, 1.18, .4], hands: [[-.12, 1.36, .28], [.1, 1.15, .38]] }),
   'temple-blocks': item(temple, { how: 'stand', at: [0, 0, .5], hands: [[-.19, 1.2, .22], [.2, 1.17, .22]] }),
-  claves: item(claves, { how: 'stand', at: [.36, 1.5, .22], hands: [[.28, 1.51, .22], [.44, 1.51, .22]] }),
-  whip: item(whip, { how: 'stand', at: [.39, 1.3, .22], hands: [[.27, 1.55, .22], [.51, 1.55, .22]] }),
+  claves: item(claves, { how: 'stand', at: [.16, 1.32, .42], hands: [[.08, 1.33, .42], [.24, 1.33, .42]] }),
+  whip: item(whip, { how: 'stand', at: [.14, 1.02, .42], hands: [[.02, 1.27, .42], [.26, 1.27, .42]] }),
   ratchet: item(ratchet, { how: 'stand', at: [-.32, 1.45, .17], hands: [[-.38, 1.5, .17]] }),
   'wind-machine': item(wind, { how: 'stand', at: [-.85, 0, .25], hands: [[-.34, .9, .31]] }),
   'thunder-sheet': item(thunder, { how: 'stand', at: [.75, 0, -.2], hands: [null, [.31, 1.0, -.17]] }),
@@ -244,14 +244,14 @@ export default {
   'sleigh-bells': item(sleigh, { how: 'stand', at: [-.35, 1.4, .17], hands: [[-.35, 1.45, .17]] }),
   maracas: item(maracas, { how: 'stand', at: [0, 1.22, .32], hands: [[-.115, 1.27, .32], [.115, 1.27, .32]] }),
   guiro: item(guiro, { how: 'stand', at: [.12, 1.05, .3], hands: [[-.06, 1.28, .47], [.2, 1.2, .24]] }),
-  cabasa: item(cabasa, { how: 'stand', at: [.4, 1.38, .22], hands: [[.3, 1.545, .24], [.4, 1.42, .22]] }),
-  vibraslap: item(vibraslap, { how: 'stand', at: [.42, 1.15, .3], hands: [[.23, 1.41, .33], [.42, 1.16, .3]] }),
+  cabasa: item(cabasa, { how: 'stand', at: [.2, 1.2, .4], hands: [[.1, 1.365, .42], [.2, 1.24, .4]] }),
+  vibraslap: item(vibraslap, { how: 'stand', at: [.42, 1.15, .3], hands: [[.23, 1.41, .33], [.42, 1.16, .3]], elbows: [[-.7, -.7, 0], [.7, -1, -.2]] }),
   'mark-tree': item(markTree, { how: 'stand', at: [0, 0, .46], hands: [[-.2, 1.2, .43]] }),
   'lions-roar': item(lion, { how: 'stand', at: [-.24, 0, .42], hands: [[-.09, .97, .4], [.1, .97, .4]] }),
   'tom-toms': item(toms, { how: 'stand', at: [0, 0, .5], hands: [[-.3, 1.0, .24], [.17, 1.2, .24]] }),
   siren: item(siren, { how: 'stand', at: [0, 0, .44], hands: [[-.105, .95, .27], [0, 1.16, .43]] }),
-  'mahler-hammer': item(mahler, { how: 'stand', at: [0, 0, .78], hands: [[-.02, 1.1, .3], [.005, 1.15, .18]] }),
+  'mahler-hammer': item(mahler, { how: 'stand', at: [0, 0, .88], hands: [[-.02, 1.1, .4], [.005, 1.15, .28]] }),
   'turkish-crescent': item(crescent, { how: 'stand', at: [-.06, .6, .3], hands: [[-.06, 1.34, .3], [-.06, 1.05, .3]], elbows: [[-1, -.6, .2], [1, -.6, .3]] }),
-  typewriter: item(typewriter, { how: 'sit', at: [0, 0, .5], turn: [0, PI, 0], hands: [[-.07, .79, .33], [.07, .79, .33]] }),
+  typewriter: item(typewriter, { how: 'sit', at: [0, 0, .5], turn: [0, PI, 0], hands: [[-.07, .77, .345], [.07, .77, .345]] }),
   'pipe-and-tabor': item(piper, { how: 'stand', at: [.2, .4, .33], hands: [[-.03, 1.2, .43], [.09, 1.34, .3]], elbows: [[-1, -.6, .1], [1, -.5, .1]] }),
 };

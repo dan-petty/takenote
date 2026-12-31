@@ -1,6 +1,6 @@
 // Draws a model without a browser, in about a second: for the person who builds it. It also tests the model.
 // usage: node tools/look.mjs violin [out.png] [--note=E5] [--az=45] [--open=1] [--only="Bow,Bridge"]      a model that comes apart: closed, apart, from the front, from above
-//        node tools/look.mjs small/bowed [out.png] [--only=violin,cello]                                   the small models of a group, each with its player
+//        node tools/look.mjs small/bowed [out.png] [--only=violin,cello] [--dress=coat]                    the small models of a group, each with its player
 import { registerHooks } from 'node:module'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import zlib from 'node:zlib'; import { execFileSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), ver = /three@[0-9.]+/.exec(fs.readFileSync(path.join(root, 'index.html'), 'utf8'))[0], cache = path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache'), 'takenote', ver);
 if (!fs.existsSync(path.join(cache, 'build'))) { fs.mkdirSync(cache, { recursive: true }); execFileSync('sh', ['-c', `npm pack --silent ${ver} >/dev/null && tar xzf three-*.tgz --strip-components=1 && rm three-*.tgz`], { cwd: cache }); }
@@ -56,7 +56,7 @@ if (id.startsWith('small/')) {
     try {
       const o = s.make(k), b = boxOf(o), t = tris(o), first = data[n]?.sizes?.[0]; sound(o, n); if (!data[n] && Object.keys(data).length) bad(`${n}: not in the data`); if (Math.abs(b.min.y) > .003) bad(`${n}: it does not stand on y = 0 (lowest point ${mm(b.min.y)} mm)`); if (t > 4000) bad(`${n}: ${t} triangles, more than 4000`); const mid = b.getCenter(new T.Vector3()); if (Math.hypot(mid.x, mid.z) > .25 * Math.max(b.max.x - b.min.x, b.max.z - b.min.z) + .02) bad(`${n}: its middle is not over x = 0, z = 0`);
       const x = (i % cols) * cw * 2, y = Math.floor(i / cols) * ch; sheet.draw(o, [x, y, cw, ch], { az: +(opt.az || 30), pol: 72, color: material });
-      const h = s.hold; if (!h) bad(`${n}: no hold`); else { const who = h.how === 'none' ? null : person(h.how, h), it = k.at(k.turn(s.make(k), ...(h.turn || [0, 0, 0])), ...(h.at || [0, 0, 0])), all = k.group(it, who); if (boxOf(it).min.y < -.01) bad(`${n}: it goes ${-mm(boxOf(it).min.y)} mm into the floor when it is played`); sheet.draw(all, [x + cw, y, cw, ch], { az: +(opt.az || 30), pol: 76, color: material }); }
+      const h = s.hold; if (!h) bad(`${n}: no hold`); else { const who = h.how === 'none' ? null : person(h.how, { ...h, dress: opt.dress }), it = k.at(k.turn(s.make(k), ...(h.turn || [0, 0, 0])), ...(h.at || [0, 0, 0])), all = k.group(it, who); if (boxOf(it).min.y < -.01) bad(`${n}: it goes ${-mm(boxOf(it).min.y)} mm into the floor when it is played`); sheet.draw(all, [x + cw, y, cw, ch], { az: +(opt.az || 30), pol: 76, color: material }); }
       sheet.number(i + 1, x + 14, y + 14); console.log(`${i + 1}. ${n}: ${size(b)}, ${t} triangles${first ? `   (data: ${first.name} ${first.value} ${first.unit})` : ''}`);
     } catch (e) { bad(`${n}: ${e.stack.split('\n').slice(0, 3).join(' ')}`); }
   });

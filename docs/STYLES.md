@@ -5,10 +5,10 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 | Style | Technique | Period |
 | --- | --- | --- |
 | `ages` | Of its time: each part in the style of its period, on the sheet of `studio` | all |
-| `woodcut` | black lines around the form, a second block in red | until 1649 |
-| `copper` | fine lines along the form, never solid black | 1650 to 1799 |
-| `chromo` | four stones with dots set by hand | 1800 to 1899 |
-| `poster` | six flat inks, no outlines | 1900 to 1945 |
+| `woodcut` | one set of black strokes around the form, a second block in red | until 1649 |
+| `copper` | one set of fine lines along the form, never solid black | 1650 to 1799 |
+| `chromo` | a flat yellow under red, blue and brown dots | 1800 to 1899 |
+| `poster` | six flat inks with hard borders, no outlines | 1900 to 1945 |
 | `sleeve` | black halftone photograph and flat color | 1946 to 1967 |
 | `panel` | front of a synthesizer, true colors, red lights | 1968 to 1999 |
 | `studio` | photograph on a gray sweep, true colors | since 2000 |
@@ -19,18 +19,30 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 export default {
   id, name, note, scheme: 'light' /* or 'dark' */,
   css: { paper, ink, soft, signal, font, label, size, 'label-size', display, 'head-weight', 'key-white', 'key-black' },
-  light: [-.6, .7, .3], edge: { sil, part, crease, creaseCos, jump }, fine: .5, ss: 2, ao: 1, aoRadius: .05, glow: 0,
-  roles: roles(ink, sound, other, edge), uniforms: { uPaper: '#f3e6c8' }, paint: `vec3 paint(G g, E e, vec2 px){ ... }`,
+  light: [-.6, .7, .3], edge: { sil, part, crease, creaseCos, jump }, fine: .5, ss: 2, aoRadius: .05, glow: 0,
+  roles: roles(ink, sound, other, edge), uniforms: { uPaper: '#f3e6c8' }, paint: `vec3 paint(G g, vec2 px){ ... }`,
 };
 ```
 
-- `paint` returns the color of one pixel. `G` and `E` stand in `src/core/glsl.js`: `g.bg` (nothing here), `g.kind` (`SOLID`, `CUT`, `GROUND`), `g.mat`, `g.tone`, `g.ndl` and `g.sun` (light and shadow), `g.ao`, `g.n`, `g.w`, `g.grain`, `g.sound`; `e.sil`, `e.part`, `e.crease` (the lines). `ownEdges: true` if the style calls `edges()` itself or needs none.
-- `src/styles/lib.js` has what the styles share: `env()` (a studio reflected in polished metal), `rule()`, `draw()` and `slide()` (lines that belong to the object and keep their distance on the screen), `along()` (the axis of the form, also on a bent tube), `seeds()` (dots by hand), `beside()`, `pointed()`, and `stuff()`, the one table of true colors.
+- `paint` returns the color of one pixel. `G` and `E` stand in `src/core/glsl.js`: `g.bg` (nothing here), `g.kind` (`SOLID`, `CUT`, `GROUND`), `g.mat`, `g.tone`, `g.ndl` and `g.sun` (light and shadow), `g.ao`, `g.n`, `g.w`, `g.grain`, `g.sound`. `E e = edges(px, g)` finds the lines: `e.sil`, `e.part`, `e.crease`. A style without a contour on the paper calls it only for the parts.
+- `src/styles/lib.js` has what the styles share: `env()` (a studio reflected in polished metal), `rule()` and `slide()` (lines that belong to the object and keep their distance on the screen), `lattice()` and `dots()` (round dots that keep their places on the page), `calm()` (a pattern among tiny things becomes an even grey), `jet()` (a black thing: strokes on it are light, or it looks like dark wood), `beside()`, `pointed()`, and `stuff()`, the one table of true colors.
 - `g.turned` says that a body is round about its grain, like a bell: lines around it are true circles. `g.slim` marks a string, a wire or a thin rod, only some pixels wide. The engine makes it at least 1.1 css pixels wide (2.1 while it sounds), or it would break into dots. It has no contour, no light and no dark side: `string()` in `lib.js` says if it is a dark line, a light one over something dark, one that sounds, or the gap between two that sound.
 - `uMiddle` is the middle of the drawing on the page and its height, in pixels. `sleeve` puts its yellow disc there. `uFaint` is 1, and less among tiny things: a line cannot get finer than a pixel, so multiply the ink of contours by it, or a field of small instruments turns black.
 - Patterns stand in css pixels: `vec2 q = anchored(px)`. Then they do not slide when the view moves.
 - `finish(c, glow, px)` is optional and works on the whole picture, lines included. In the mixed style only the one of the base sheet runs.
 - Fonts: add the family to the list in `index.html` and end each stack with `type(name, rest)`: it adds Libertinus Serif for ♭, ♮ and ♯. The browser gets the file of a font only when a style uses it.
+
+## Light patterns
+
+`paint` runs for each pixel of a picture that has two pixels for each css pixel in each direction, about three million times on a usual screen. So a style stays simple:
+
+- Give each material one flat tone, and show light and shadow with one pattern: one set of strokes, or one screen of dots.
+- Use a hard step for the border of a pattern. Do not calculate noise for paper, fibers or a hand that trembles.
+- Return the color of the paper (`g.bg`) before all else that is slow. There `sampleG()` reads the buffers only once.
+- Read only the pixels around that you need. A loop over eight places costs more than all other work of a pixel.
+- Let lines belong to the object (`rule()`) or to the page (`lattice()`), and never make a soft edge narrower than one pixel of the buffer. Then nothing shimmers while the drawing turns. Give lines at least 3 css pixels from one to the next. Lines that are level on the page, such as a shadow on the ground, stand on whole css pixels (`hatch()`), or light and dark bands run through them.
+- One body has one grain. If a body is a row of tubes, give it the grain of a tube (`grain: [0, 1, 0]` in its hint), or the strokes run across all tubes.
+- While something sounds, `beside()` reads 8 places for each pixel. `alone()` lets `edges()` and `beside()` skip the paper that has nothing within 8 pixels: this is most of a picture. So let no strip or contour reach farther than 8 pixels of the buffer. Measure a style with sound and without sound.
 
 ## Materials
 
