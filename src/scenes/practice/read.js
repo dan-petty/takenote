@@ -54,7 +54,7 @@ export default {
     const put = p => { if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1e-4) return; man.put((last = p)); stir(...man.moves); }, late = () => sound.lag > DEAF;
     const frame = () => {
       if (!busy()) return; const now = performance.now(); for (const r of rings) if (!r.on && r.since() >= 0) { r.on = true; if (r.good && !still) hop = now; } rings = rings.filter(r => r.since() < r.dur && now < r.page);
-      if (show) { show.look(); const heard = show.time(true), p = pose(beats, heard); if (!still) put(p.at); onBeat?.(p, heard); } else if (sink) { const k = Math.min(1, (now - sink.at) / 600), e = k * k * (3 - 2 * k), rest = pose([], 0).at; put(rest.map((v, i) => sink.from[i] + (v - sink.from[i]) * e)); if (k === 1) sink = null; }
+      show?.look(); /* the last note ends it */ if (show) { const heard = show.time(true), p = pose(beats, heard); if (!still) put(p.at); onBeat?.(p, heard); } else if (sink) { const k = Math.min(1, (now - sink.at) / 600), e = k * k * (3 - 2 * k), rest = pose([], 0).at; put(rest.map((v, i) => sink.from[i] + (v - sink.from[i]) * e)); if (k === 1) sink = null; }
       board?.light([...new Set([...rings.filter(r => r.on && r.sign !== undefined).map(r => r.sign), ...lit])]);
       if (hop !== null) { const k = Math.min(1, (now - hop) / 340); hat.position.y = brim + .16 * 4 * k * (1 - k); if (k === 1) hop = null; stir(hat); }
       if (slides.length) { for (const x of slides) { const k = Math.min(1, (now - x.at) / 320); x.b.position.x = x.from + (x.to - x.from) * k * k * (3 - 2 * k); x.done = k === 1; stir(x.b); } slides = slides.filter(x => !x.done); }
