@@ -68,6 +68,7 @@ A whole section of a piece has named places. `Chapters` in `src/core/chapters.js
 - One sentence tells what to listen for. It stands beside Play, and on a phone in the bar of the folded text. `guided()` in `src/core/pace.js` says when it changes.
 - All sentences lie in one place of the bar, and only one of them shows. So the bar always has the height of the longest one, and nothing moves while the music plays.
 - After a pause in the middle there are no labels, so the drawing keeps its size.
+- A player alone may rest for more than a minute. So "Hear it alone" begins in the bar where this player comes in, and the words then name the bars and not the place.
 - On a small phone, and on a phone on its side, there is no room for the printed notes too. There they come only when the visitor asks for them.
 
 ## Rules

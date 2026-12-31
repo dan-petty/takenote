@@ -210,16 +210,20 @@ export default {
       const sounding = () => { const now = performance.now(); if (now < st.free || (st.show.waiting && now < st.since + 600)) return; const text = st.show.waiting ? 'The instruments load\u2026' : wordsAt(st.words, st.show.time()); if (text !== st.said) { said.textContent = st.said = text; chapters?.say(text); } };
       /** The screen stays on: a phone that goes dark stops the music. */
       let lock = null; const awake = async () => { try { const l = await navigator.wakeLock?.request('screen'); if (st.show && !lock) lock = l; else l?.release(); } catch { /* the screen may sleep then */ } };
+      /** The notes go from one second to another, for `st.move`. */
+      const glide = (a, b) => sec => { const k = Math.min(1, sec / EARLY); return k < 1 ? mix(a, b, ease(k)) : null; };
       const seats = placesOf(voices, piece && bands.find(b => b.piece?.score === piece.id)); // before the press on Play, which must be quick
       function start(from = 0, same) { // same: it goes on where it is, only the speed or the players are new, so a picture that the visitor turned stays
-        st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; if (from >= length - .05) from = 0; st.at = from; const x0 = st.x, x1 = held(from), t0 = performance.now(); said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Pause'; st.said = null; st.free = 0; chapters?.at(from); if (!lock) awake(); st.words = chapters ? guided(spots, from, s.speed) : told(bars, length, (a, b) => { const on = during(events, a, b); return listed(groups.filter(g => hears(g) && g.voices.some(v => on.has(v))).map(g => g.name)) || 'silence'; }, s.speed);
+        st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; if (from >= length - .05) from = 0; st.at = from; const x0 = st.x, x1 = held(from), t0 = performance.now(); said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Pause'; st.said = null; st.free = 0; chapters?.at(from); if (!lock) awake(); st.words = chapters && s.solo == null ? guided(spots, from, s.speed) : told(bars, length, (a, b) => { const on = during(events, a, b); return listed(groups.filter(g => hears(g) && g.voices.some(v => on.has(v))).map(g => g.name)) || 'silence'; }, s.speed);
         const up = same ? 0 : Math.max(EARLY, boss.lead(score, from, s.speed)) /* the seconds of his upbeat. The notes go to their places meanwhile */;
         st.show = perform(events, sound, { bars, place: seats, free: !piece?.own && !seats.steady, from, speed: s.speed, lead: up, hears: e => hears(groupOf(e.voice)), on: e => { const g = groupOf(e.voice); if (!hears(g)) return; st.on.add(e); g.hop = Math.max(g.hop, e.force); }, off: e => st.on.delete(e), change: glow, end: () => stop(true), cut: () => stop() });
-        st.move = same || still ? null : sec => { const k = Math.min(1, sec / EARLY); return k < 1 ? mix(x0, x1, ease(k)) : null; }; st.since = t0; boss.follow(st.show); light(); chapters?.go.show(true); if (wanted.on && roomy()) sheet.show(); if ((sheet.shown || chapters) && !same) fold(true); /* on a phone the text makes room */ sheet.run(st.show, from); if (!was) refresh(); eng.touch();
+        st.move = same || still ? null : glide(x0, x1); st.since = t0; boss.follow(st.show); light(); chapters?.go.show(true); if (wanted.on && roomy()) sheet.show(); if ((sheet.shown || chapters) && !same) fold(true); /* on a phone the text makes room */ sheet.run(st.show, from); if (!was) refresh(); eng.touch();
       }
-      function stop(done) { if (!st.show) return; const now = st.show.time(); st.show.stop(); st.show = null; lock?.release().catch(() => {}); lock = null; chapters?.go.show(false); boss.follow(null); st.on.clear(); st.at = done ? 0 : Math.min(now, length); chapters?.at(st.at); sheet.run(null, st.at); play.textContent = 'Play'; said.setAttribute('aria-live', 'polite'); if (live()) { st.move = null; if (done && still) go(held(0)); else if (done) { st.since = performance.now(); st.move = out(); } light(); glow(); idle(); refresh(); } }
+      function stop(done) { if (!st.show) return; const now = st.show.time(); st.show.stop(); st.show = null; lock?.release().catch(() => {}); lock = null; chapters?.go.show(false); boss.follow(null); st.on.clear(); st.at = done ? 0 : Math.min(now, length); chapters?.at(st.at); sheet.run(null, st.at); play.textContent = 'Play'; said.setAttribute('aria-live', 'polite'); if (live()) { st.move = null; if (done && still) go(held(0)); else if (done) { st.since = performance.now(); st.move = out(); } else if (still) page(); else if (Math.abs(st.x - held(st.at)) > .05) { st.since = performance.now(); st.move = glide(st.x, held(st.at)); } /* who stops while the instruments load finds the notes of the place that he chose */ light(); glow(); idle(); refresh(); } }
       /** Where the notes stand when no music plays: second t is at the gate, and the first note stands a little before it. */
       const held = t => (t > 0 ? t : -REST);
+      /** Without motion the pages turn: the one with the present second. */
+      const page = () => { const was = Math.max(0, st.x), x = turned(bars, was, st.at, (P.whole - P.gate) / P.pace); if (Math.abs(x - was) > .001) go(held(x)); };
       /** After the end the last notes run out, and then the beginning comes in from the right. */
       const out = () => { const rest = (P.gate - P.clef) / P.pace, wide = (P.end - P.gate) / P.pace, { speed } = s; return sec => { const x = length + sec * speed, k = (sec - rest / speed) / 1.1; return x < length + rest ? x : k < 1 ? -REST - wide * (1 - k) ** 3 : null; }; };
       /** The visitor pulls the notes along the tracks, to look ahead and back. Nothing plays then. The labels come back when he rests. */
@@ -233,6 +237,8 @@ export default {
       /** On a small phone the drawing would become too low beside the names of the places and the printed notes. There the notes wait until the visitor asks for them. */
       const roomy = () => !chapters || innerHeight >= (phone ? 700 : 480);
       const again = () => { if (st.show) start(st.show.time(), true); }, solo = i => { s.solo = s.solo === i ? null : i; sheet.hears(e => hears(groupOf(e.voice))); sheet.choose(s.solo ?? undefined); row(); again(); /* a long note of the others stops at once */ refresh(); eng.touch(); };
+      /** The visitor chose a player, and hears him at once. In a long piece the player may rest for more than a minute: then the music begins in the bar where he comes in again. */
+      const alone = i => { solo(i); if (st.show) return; const l = notes.filter(e => hears(groupOf(e.voice))), next = chapters && l.find(e => e.start + e.long > st.at + .05), bar = e => bars.findLast(b => b.at <= e.start + .001)?.at ?? 0; start(!chapters ? 0 : next ? Math.max(st.at, bar(next)) : bar(l[0])); };
 
       /** The MetroGnome stands on the page, below the words at its upper left corner. The engine calls this after each move of the camera. */
       const shows = () => (boss.node.visible = beats.on && !!him.high && !(phone && st.above != null) /* from above the names stand there */), pin = () => { if (shows()) boss.stand(him.x, him.y, him.high); };
@@ -244,7 +250,7 @@ export default {
         const way = st.move?.((performance.now() - st.since) / 1000); if (st.move && way == null) { st.move = null; if (!st.show) { go(held(st.at)); refresh(); } }
         if (st.show) {
           st.at = clamp(st.show.time(), 0, length); sounding(); chapters?.at(st.at);
-          if (still) { const x = turned(bars, Math.max(0, st.x), st.at, (P.whole - P.gate) / P.pace); if (Math.abs(x - Math.max(0, st.x)) > .001) go(held(x)); light(); } else go(way ?? Math.max(held(st.at), st.show.time(true)));
+          if (still) { page(); light(); } else go(way ?? Math.max(held(st.at), st.show.time(true)));
         } else if (way != null) go(way); boss.tick();
         for (const g of groups) { if (g.hop > .01) { g.hop = still ? 0 : g.hop * Math.exp(-dt * 7); g.holder.position.y = eng.flat ? 0 : .16 * g.hop; busy = true; } const to = hears(g) ? 0 : 1; if (g.mute !== to) { g.mute = still ? to : near(g.mute, to, 9); renew(); busy = true; } }
         const to = s.reads ? 1 : 0; if (st.r !== to) { st.r = still ? to : near(st.r, to, 4.5); renew(); keys(); busy = true; if (st.r === to) { place(); refresh(); } }
@@ -257,7 +263,7 @@ export default {
       function floor(x, y) { const p = eng.ground({ x, y }), way = eng.ctl.target.clone().sub(eng.cam.position); if (!p || Math.abs(way.y) < 1e-6) return null; p.addScaledVector(way, (TOP - p.y) / way.y); return p.x < 0 || p.x > P.end || p.z > front + .4 || p.z < back - .4 ? null : p; }
       function find(x, y) {
         const h = thingAt(x, y); if (h?.event) return { ...h, name: name(h.event), note: about(h.event), act: () => ring(h.event) };
-        if (h) { const g = groups[h.player]; return { ...h, name: g.name, note: groups.length < 2 ? `${press} to play.` : s.solo === g.index ? `${press} to hear all players again.` : `${press} to hear this player alone.`, act: () => (groups.length < 2 ? toggle() : (solo(g.index), st.show || start(0))) }; }
+        if (h) { const g = groups[h.player]; return { ...h, name: g.name, note: groups.length < 2 ? `${press} to play.` : s.solo === g.index ? `${press} to hear all players again.` : `${press} to hear this player alone.`, act: () => (groups.length < 2 ? toggle() : alone(g.index)) }; }
         const p = floor(x, y), t = p && st.x + (p.x - P.gate) / P.pace; if (!p || p.x < P.clef || t > length + .5) return null; const at = clamp(t, 0, length), b = bars.findLast(b => b.at <= at + .001); return { time: at, name: barName(b), note: `${press} to play from here.`, act: () => start(at) };
       }
       function point(d) { d = d?.item || d; st.hover = d && (d.event || d.player != null || d.reads) ? d : null; if (!st.show) { if (d?.event) tell(d.event); else if (!d) idle(); } glow(); }
@@ -287,13 +293,13 @@ export default {
             for (const [e, text, dir] of [[flat || !close(high, back) ? null : high /* from above nobody sees how tall it is */, 'Tall: a high note', -Math.PI / 2], [phone || !long || !(close(long, front) || at_(long) > .8) ? null : long, 'Long: a long note'], [phone || !close(strong, front) ? null : strong /* on a small picture a line to the middle crosses the music, so the words at the top say it */, 'Thick: a loud note', Math.PI * .4]]) if (e) out.push({ text, at: top(e, e === long ? .7 : 0), node: node(e), event: e, dir, act: () => ring(e) });
           }
           else { const n = events.filter(e => hears(groupOf(e.voice)) && near_(e)).reduce((a, b) => (!a || b.force - at_(b) > a.force - at_(a) ? b : a), null); if (n) out.push({ text: trackOf(n).v.drums ? 'Each body is one stroke' : 'Each body is one note', at: top(n), node: node(n), event: n, act: () => ring(n) }); } // drums alone, or a very short text
-          if (groups.length > 1) { const g = groups[s.solo ?? groups.length - 1]; out.push({ text: s.solo == null ? 'Hear it alone' : 'Hear all again', at: () => V(g.x0, g.size.y * g.k * .8, g.z), node: g.model, player: g.index, dir: Math.PI * .7, act: () => { solo(s.solo ?? g.index); st.show || start(0); } }); }
+          if (groups.length > 1) { const g = groups[s.solo ?? groups.length - 1]; out.push({ text: s.solo == null ? 'Hear it alone' : 'Hear all again', at: () => V(g.x0, g.size.y * g.k * .8, g.z), node: g.model, player: g.index, dir: Math.PI * .7, act: () => alone(s.solo ?? g.index) }); }
         }
         return out.map((q, i) => ({ n: i + 1, ...q }));
       }
 
       // The list of the players beside the drawing.
-      function row() { players.replaceChildren(...groups.map(g => { const one = groups.length < 2, b = button(g.name, () => { if (one) return toggle(); solo(g.index); if (!st.show) start(0); }, 'solo'); if (!one) b.setAttribute('aria-pressed', s.solo === g.index); b.title = one ? 'Play' : 'Hear this player alone'; b.onpointerenter = () => point({ player: g.index }); b.onpointerleave = () => point(null); const door = g.x && button('About it', () => open({ scene: 'field', arg: g.id }), 'door'); door?.setAttribute('aria-label', `About it: ${g.x.name}`); return el('li', {}, b, door); })); }
+      function row() { players.replaceChildren(...groups.map(g => { const one = groups.length < 2, b = button(g.name, () => { if (one) return toggle(); alone(g.index); }, 'solo'); if (!one) b.setAttribute('aria-pressed', s.solo === g.index); b.title = one ? 'Play' : 'Hear this player alone'; b.onpointerenter = () => point({ player: g.index }); b.onpointerleave = () => point(null); const door = g.x && button('About it', () => open({ scene: 'field', arg: g.id }), 'door'); door?.setAttribute('aria-label', `About it: ${g.x.name}`); return el('li', {}, b, door); })); }
       /** What the players read, and why. */
       function explain() {
         const list = tracks.filter(t => t.wr?.shift && t.g.voices[0] === t.v.index), sizes = t => t.wr.key !== 'C' || /horn/.test(t.v.id) /* a horn in C is one of many horns */, keyed = list.filter(sizes), octave = list.filter(t => !sizes(t)); why.hidden = !s.reads; if (why.hidden) return; const names = l => l.map(t => t.g.name).filter((n, i, a) => a.indexOf(n) === i).join(', ');
