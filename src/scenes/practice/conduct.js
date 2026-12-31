@@ -5,6 +5,7 @@ import { noFlashing } from '../../core/calm.js';
 import { delayOn } from '../../core/delay.js';
 import { written } from '../../core/following.js';
 import { kept } from '../../core/kept.js';
+import { before } from '../../core/leader.js';
 import { library } from '../../core/library.js';
 import { button, cite, credits, el, tellUs } from '../../core/notes.js';
 import { entries, passed, review, shown, wish } from '../../core/review.js';
@@ -39,7 +40,7 @@ export default {
 
     async function make(level, piece) {
       const e = all.find(x => x.id === piece), c = await hall(kit, lib, e, models), { groups, seats, chief } = c, V = (x, y, z) => new T.Vector3(x, y, z), free = level.id === 'free'; await breath();
-      const man = gnome(kit, { box: false }), boss = kit.group(man.node); boss.scale.setScalar(chief ? 1.5 : .9); boss.rotation.y = Math.PI; if (chief) boss.position.copy(chief.position); else boss.position.set(0, 0, 1.1) /* before Orfeo, who sings in the middle, and not in his coat */; boss.visible = false; c.root.add(boss);
+      const man = gnome(kit, { box: false }), boss = before(kit.group(man.node), chief); boss.scale.setScalar(chief ? 1.5 : .9); boss.visible = false; c.root.add(boss);
       let run = null, again = null, lock = null, score = null, last = null, trial = null; // run: what sounds now. again: the performance that can be heard once more. trial: the test of the delay
       const help = () => HELP.find(h => h.id === memory.help[level.id]) || HELP[free ? 2 : 0], shows = () => !still && help().part > 0, says = el('p', { className: 'now', role: 'status' }), go = button('Begin', () => (run ? stop() : begin()), 'line go'), result = el('section', { className: 'result', hidden: true }), notes = el('input', { type: 'checkbox', checked: true }); import('../../core/sheet.js').then(({ wanted }) => { notes.checked = wanted.on; notes.onchange = () => { wanted.on = notes.checked; }; });
 
