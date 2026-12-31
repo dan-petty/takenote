@@ -5,6 +5,7 @@ import { ahead, flowing, sorted } from './ahead.js';
 import { PEAK, struck } from './click.js';
 import { SEAM } from './flow.js';
 import { mixer } from './mixer.js';
+import { recipes } from './recipes.js';
 import { padded } from './sinc.js';
 import { BLOCK } from './tape.js';
 
@@ -25,6 +26,13 @@ test('both ways give the same samples to the loudspeaker, also notes that live a
   const play = async (player, id, beside = []) => { got = []; const own = got, tape = await ahead(player, [...beside, ['oboe', 60, 0], ['oboe', 64, 1], [id, 67, 2], ['oboe', 62, 0, 2.2], ['oboe', 65, 1, 2.2]].map(([id, note, voice, at = 0]) => ({ id, note, force: .6, at, dur: 2, voice }))); tape.start(.1); while (own.length < 9) await new Promise(r => setTimeout(r, 20)); tape.stop(); return own.slice(0, 9); };
   const same = (a, b) => a.every((p, i) => p.every((x, j) => x.every((v, k) => v === b[i][j][k]))) /* deepEqual needs minutes to say what differs */, plain = 'a plucked thing without free strings', a = await play(live, 'ukulele'); assert.ok(same(await play(file, 'ukulele'), a)); assert.ok(a[2][0].some(v => Math.abs(v) > .01)); assert.ok(!same(await play(live, plain), a));
   const synth = [['minimoog', 48, 9]]; assert.ok(same(await play(live, 'ukulele', synth), await play(live, plain, synth)), 'the strings could not hear the synthesizer in both ways, so they are silent');
+});
+test('a synthesizer counts as loud as one hears it: a strong drum more than a weak one, also after its key, and one that nobody can measure as usual', async t => {
+  t.mock.method(console, 'warn', () => {}); t.after(() => { delete recipes.beep; delete globalThis.OfflineAudioContext; }); let made = 0; globalThis.OfflineAudioContext = class { constructor(sides, n) { this.x = new Float32Array(n); } async startRendering() { made++; return { getChannelData: () => this.x }; } };
+  recipes.beep = (c, out, { note, at, ring = 0, fault }) => { if (fault) throw new Error('a fault'); let from = Math.round(at * 48000); const { x } = c, play = to => { for (let i = from; i < Math.min(x.length, to * 48000); i++) x[i] = note / 1000 * Math.sin(2 * Math.PI * 997 * i / 48000); }; play(Infinity); return when => { x.fill(0, Math.min(x.length, Math.round((when + ring) * 48000))); return ring + .001; }; };
+  const gain = async (list, more = {}) => (await ahead({ ctx: { sampleRate: 48000 }, about: async id => ({ recipe: id === 'nobody' ? 'no such recipe' : 'beep', with: more }) }, list.map(e => ({ at: 0, dur: 1.5, force: .8, voice: 0, ...e })))).gain, near = (a, b, db = .1) => assert.ok(Math.abs(20 * Math.log10(a / b)) < db, `${a} is not ${b}`);
+  const strong = await gain([{ id: 'one', note: 100 }]); near(strong * .1, 10 ** (-16.5 / 20), .5) /* a sine of 997 Hz with the height 1 on both sides has 0 LUFS */; near(await gain([{ id: 'one', note: 50 }]), 2 * strong); near(await gain([{ id: 'one', note: 100, dur: 8 }]), strong, .5); near(await gain([{ id: 'one', note: 100, force: .4 }]), strong * 2 ** 1.4); const before = made; await gain([{ id: 'one', note: 100 }]); assert.equal(made, before, 'each note is measured once');
+  const bell = Array.from({ length: 4 }, (_, i) => ({ note: 100, at: i, dur: .1 })), dry = await gain(bell.map(e => ({ ...e, id: 'dry' }))), rings = await gain(bell.map(e => ({ ...e, id: 'rings' })), { ring: .7 }); assert.ok(rings < .6 * dry, `${rings} and ${dry}`); const [fault, usual] = [await gain([{ id: 'broken', note: 60 }], { fault: true }), await gain([{ id: 'nobody', note: 60 }])]; assert.equal(fault, usual); assert.ok(usual > .5 && usual < 2);
 });
 test('a visitor who presses twice hears only the second piece, and the page has its turn while the notes are sorted', async t => {
   const now = performance.now.bind(performance); t.mock.method(performance, 'now', () => now() * 1000) /* a slow phone */; let turns = 0, over = false; const page = () => { turns++; if (!over) setTimeout(page); }; setTimeout(page);

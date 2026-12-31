@@ -3,15 +3,15 @@
 import { hz } from '../core/music.js';
 import { makes } from './acoustic.js';
 import { sorted } from './ahead.js';
+import { after, offline, RATE } from './nodes.js';
 import { Partials } from './partials.js';
 import { fits, heard, Player } from './player.js';
-import { recipes } from './recipes.js';
 import { Reel } from './reel.js';
 import { padded } from './sinc.js';
 import { lin } from './tone.js';
 
-const RATE = 48000 /* what Android itself has, so nobody has to convert it */, TENTH = RATE / 10, READY = [1.5, .5] /* seconds of a note that waits for its key. The second is for a note that dies away slowly after the key */, FIRST = .3 /* of a note that nobody waited for: it should sound at once */, AHEAD = [1.2, .2] /* that are ready later, the second beside those in the element */;
-const MOST = 12 /* elements that sound at the same time */, KEPT = 26 /* notes that wait for a key: two octaves and one, from the middle of the keyboard */, MANY = 32 /* beginnings of notes that stay, .4 to 1.6 MB each: a note that comes again needs no mixer */, SILENCE = .2 * RATE /* before a piece: the clock of the element needs some steps until it is exact */, LEAD = 480 /* samples: a recipe wants to know of its note some milliseconds before */;
+const TENTH = RATE / 10, READY = [1.5, .5] /* seconds of a note that waits for its key. The second is for a note that dies away slowly after the key */, FIRST = .3 /* of a note that nobody waited for: it should sound at once */, AHEAD = [1.2, .2] /* that are ready later, the second beside those in the element */;
+const MOST = 12 /* elements that sound at the same time */, KEPT = 26 /* notes that wait for a key: two octaves and one, from the middle of the keyboard */, MANY = 32 /* beginnings of notes that stay, .4 to 1.6 MB each: a note that comes again needs no mixer */, SILENCE = .2 * RATE /* before a piece: the clock of the element needs some steps until it is exact */;
 const PART = RATE / 50 /* samples that are made at once for an element that is filled while it plays */, MIX = .08 /* seconds that the mixer has for a part of a conducted piece */, EASE = .001 /* and so much less after each part that came in time */, PIECE = .7 /* more seconds in the element of a piece than in that of a note: nobody plays with it, and a slow phone that draws can stand still for half a second. A hole there is worse than an end that comes later */, OUT = .15 /* of the fade of a piece that is stopped */;
 const SLOW = .55; // with the shape of the tape a slow end is then as long as in player.js
 const PLAIN = .8, SOFT = .5; // the two forces that color a note of the hands. How loud it is follows the force exactly.
@@ -54,7 +54,7 @@ class Take {
 }
 
 export class FilePlayer extends Player {
-  constructor(...a) { super(...a); Object.assign(this, { takes: new Map(), sounding: new Set(), first: new Map(), starts: new Map(), ends: new WeakMap(), count: 0, hand: null, film: null, last: null }); }
+  constructor(...a) { super(...a); Object.assign(this, { takes: new Map(), sounding: new Set(), first: new Map(), starts: new Map(), count: 0, hand: null, film: null, last: null }); }
   /** Only to read the recordings. */
   get ctx() { return (this.reads ??= new OfflineAudioContext(1, 1, RATE)); }
   /** For perform(): a note that comes alone needs an element of its own here, so it waits longer for the recordings. */
@@ -105,18 +105,8 @@ export class FilePlayer extends Player {
       return [{ free: !!s.rings, slow: dur == null && fade > .35, at: from, end: s.rings ? null : end, data, loop, step, gain: loud * gain, tone: hz, rise: (near.loop && !s.rings ? .006 : .001) * RATE, fall }];
     }
     if (Object.hasOwn(makes, s.recipe)) { const { hum, ...o } = s.with ?? {}, { notes: low = [], ...more } = hum ?? {}; return [{ free: !!o.free, slow: dur == null && !!o.answers, at: from, end, gain, make: s.recipe, more: { ...o, note, hz: hz(note + bend), force } }, ...low.map(({ note, db = 0, ...own }) => ({ free: !!o.free, at: from, end, gain: gain * lin(db) * loud(.7) / loud(.8), make: s.recipe, more: { ...o, ...more, ...own, note, hz: hz(note), force: .8 } }))]; }
-    const n = { note, force, bend, dur }, { rings, left } = this.after(s, n), held = dur == null && !rings, sides = await this.sides(s, rings ? { ...n, dur: dur ?? .06 } : n); 
-    return sides.map((data, i) => ({ free: rings, slow: dur == null && left > .3, at: from, end: null, data, step: 1, gain, side: sides[1] ? i * 2 - 1 : 0, rise: 0, fall: rings ? 0 : left * RATE, other: held && ((secs, dur) => this.sides(s, { ...n, dur }, secs)) }));
-  }
-  /** What a recipe does after the key: { rings: it goes on until it is over, like a drum, left: seconds until it is quiet }. */
-  after(s, { note, force }) {
-    if (this.ends.has(s)) return this.ends.get(s); const [a, b] = [.06, 1].map(when => { const c = new OfflineAudioContext(2, 1, RATE), at = LEAD / RATE; return recipes[s.recipe](c, c.destination, { note, hz: hz(note), at, force, ...s.with })(at + when) || 0; }), r = { rings: a - b > .1, left: Math.max(.05, a - b > .1 ? a : b) }; this.ends.set(s, r); return r;
-  }
-  /** What only parts of the browser can make, as samples: [left, right], or one side when both are the same. secs: how much of a note that is still held. */
-  async sides(s, { note, force, bend = 0, dur = null }, secs = 1) {
-    const guess = this.after(s, { note, force }).left + .05, make = secs => { const c = new OfflineAudioContext(2, Math.ceil(secs * RATE) + LEAD, RATE), end = recipes[s.recipe](c, c.destination, { note, hz: hz(note + bend), at: LEAD / RATE, force, ...s.with }); return [c, when => end(when + LEAD / RATE)]; }; let [c, end] = make(dur == null ? secs : dur + guess);
-    if (dur == null) { if (secs > 40) end(secs - 1); /* nobody holds a key so long */ } else { const left = end(dur) || .5; if (left > guess) { [c, end] = make(dur + left + .05); end(dur); } }
-    const b = await c.startRendering(), [l, r] = [0, 1].map(i => b.getChannelData(i).subarray(LEAD)); let last = l.length; if (dur != null) while (last > 1 && !l[last - 1] && !r[last - 1]) last--; const same = l.every((v, i) => v === r[i]); return (same ? [l] : [l, r]).map(x => x.slice(0, last));
+    const n = { note, force, bend, dur }, { rings, left } = after(s, n), held = dur == null && !rings, sides = await offline(s, rings ? { ...n, dur: dur ?? .06 } : n); 
+    return sides.map((data, i) => ({ free: rings, slow: dur == null && left > .3, at: from, end: null, data, step: 1, gain, side: sides[1] ? i * 2 - 1 : 0, rise: 0, fall: rings ? 0 : left * RATE, other: held && ((secs, dur) => offline(s, { ...n, dur }, secs)) }));
   }
   /** An instrument has opened: the notes that the visitor can reach get their elements now, and then a key has its sound at once. notes: from the most likely one on. dur, force: as in play(), for notes that the page itself will play as an answer. */
   async expect(id, notes = [], { dur = null, force = PLAIN } = {}) {
@@ -137,7 +127,7 @@ export class FilePlayer extends Player {
     notes.push(...sorted([...hums, ...extra], plain, RATE).notes);
     // The notes of the synthesizers, four at a time. What the last piece had is still here: the visitor may only have moved in it.
     const name = e => [e.id, e.note, e.force.toFixed(3), (e.dur ?? 1).toFixed(3)].join(' '), old = this.made ?? new Map(), made = (this.made = new Map()), own = rest.filter(e => { const s = about.get(e.id); return s.recipe && !s.with?.hum; }), jobs = [...new Map(own.map(e => [name(e), e]))];
-    await Promise.all([0, 1, 2, 3].map(async () => { for (let job; (job = jobs.pop());) { const [key, e] = job; made.set(key, old.get(key) ?? await this.sides(about.get(e.id), { ...e, dur: e.dur ?? 1 })); } }));
+    await Promise.all([0, 1, 2, 3].map(async () => { for (let job; (job = jobs.pop());) { const [key, e] = job; made.set(key, old.get(key) ?? await offline(about.get(e.id), { ...e, dur: e.dur ?? 1 })); } }));
     for (const e of own) made.get(name(e)).forEach((x, i, all) => { const two = !!all[1], key = `${name(e)} ${i}`; used.set(key, { buffer: { getChannelData: () => x }, loop: null }); notes.push({ at: Math.max(0, Math.round(e.at * RATE)), end: Infinity, dur: e.dur ?? 1, held: false, exact: true /* both sides begin together, with the silence before them */, pan: two ? 2 * i - 1 : e.place?.pan ?? 0, far: e.place?.far ?? .2, spread: 0, players: 1, rise: 0, fall: 1, enter: 0, swell: 0, first: 0, turn: 0, gain: two ? Math.SQRT1_2 : 1, tone: 0, sounds: [{ key, step: 1 }] }); });
     rest.splice(0, rest.length, ...rest.filter(e => { const s = about.get(e.id); return s.files && !s.files.list; })); others.splice(0, others.length, ...others.filter(o => o.mute)); const reel = new Reel(RATE, { spare: PIECE }), { el } = reel; reel.volume = this.muted ? 0 : this.loudness; reel.add([0, 1].map(() => new Float32Array(SILENCE))); el.addEventListener('timeupdate', () => reel.heard?.(el.currentTime - SILENCE / RATE));
     /** at: when the music should begin on the clock of wake(). */

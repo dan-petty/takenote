@@ -74,7 +74,7 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores, the stage and the range use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
@@ -110,6 +110,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | `src/sound/answer.js` | Strings that nobody plays: they answer and ring on |
 | `src/sound/room.js` | The room |
 | `src/sound/level.js` | The loudness of a piece, and the limiter |
+| `src/sound/nodes.js` | Makes a note of a synthesizer in the background, as samples |
 | `src/sound/clock.js` | When one hears what the page plays |
 
 - What needs nodes of the browser (synthesizers) and drones that go on from note to note stay live: the player gets them one by one, at an exact time and with the gain of the tape.
@@ -120,7 +121,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 ### Clean
 
 - **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. A held note that changes all the time has 73 dB there, and 81 dB up to 4 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 24 MB, and all of them when somebody conducts).
-- **Loudness.** The worker adds the power of all notes before it mixes, and sets one gain for the piece: -16.5 LUFS, as BS.1770 measures it. A stroke or a chord that is too high gets lower itself. So the limiter has work in few pieces. It sees .3 seconds ahead and moves slowly. No peak is above -1.2 dB, also between the samples.
+- **Loudness.** The worker adds the power of all notes before it mixes, and sets one gain for the piece: -16.5 LUFS, as BS.1770 measures it. A stroke or a chord that is too high gets lower itself. So the limiter has work in few pieces. It sees .3 seconds ahead and moves slowly. No peak is above -1.2 dB, also between the samples. A synthesizer plays beside the tape, and its notes differ: a bass drum of the TR-808 has thirty times the power of the closed hi-hat. So `weigh()` in `ahead.js` makes each different note once in the background and measures it. For our scores this takes .1 to .4 seconds.
 - **Keys.** Notes that the visitor plays together share the room below full scale, see `share()` in `player.js`. The compressor at the end is only a guard: its threshold is -1 dB.
 - **Loops.** `even()` takes a slow swell out of a loop, because a loop repeats it. A change of .5 dB stays. A loop at another pitch has a cross-fade of 10 ms at its end.
 - **Time.** The music counts from the stroke of a recording and not from its first sample: `hit()` finds it.
@@ -292,6 +293,12 @@ A visitor listens and reads at the same time. So what plays by itself never hurr
 | Instruments, a key that is held down | One instrument, then the next one that has this note. A tune with short notes stays on one instrument |
 | Stage, Play the years | One ensemble, without a sound |
 | Stage, Let them come in | A few related groups (`src/core/entrance.js`). At the end all play one chord. A player is lit while one hears him |
-| Range, Hear this note on all | One instrument, or a few neighbors when there are many |
+| Range, Hear this note, by section | Up to six players of one section (`turns()` in `src/core/entrance.js`). A section that does not have the note joins in the nearest octave (`octave()` in `src/core/ranges.js`) |
+| Range, Hear this note, by instrument | One instrument |
+
+In the Range the visitor chooses what comes after a step. "One at a time": the sound ends with its step. "Keep playing": it goes on, until all play once more together.
+
+- Up to 24 instruments sound at once, and up to 3 synthesizers of them. Then the first ones make room: their light goes out, and the words say so. We measured the mixer on a busy computer: 24 held tones need 7 % of the time that they sound, 48 need 15 %, and a slow phone is about ten times slower.
+- `spare(sound, noteOf)` in `pace.js` loads one recording of each instrument, the nearest one to the note. For A4 on 150 instruments these are 1.2 MB of 11.5 MB.
 
 Test a new player with the ear and with a watch: note when each sound begins, who plays it, and how long each text stands.
