@@ -8,6 +8,7 @@ import { C_AIR, hz, pretty } from '../core/music.js';
 import { button, cite, credits, el } from '../core/notes.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
 import { person } from '../instruments/build/player.js';
+import { tone } from '../core/tuning.js';
 import * as R from '../core/ranges.js';
 
 // One unit is the width of a white key, 23.5 mm on a piano. LONG, TALL: a white key. RISE: how far a black one stands above it. DIP: how far a key goes down.
@@ -220,13 +221,14 @@ export default {
     function pick(i, loud) { quiet(); s.one = i; s.hover = null; if (i != null) s.note = null; if (i != null && (piles || !lay.list.includes(i))) { s.filter = R.homeOf(rows[i]); settle(); } else { if (names) label(); if (s.t > .98) fill(); else guest(null); refresh(); write(); mark(); show(); } if (loud && i != null) sing(rows[i]); }
     let timers = []; const after = (ms, f) => timers.push(setTimeout(f, ms)), voices = new Map();
     function quiet() { timers.forEach(clearTimeout); timers = []; const t = s.tour; if (!t) return; s.tour = null; t.voice?.stop(); for (const n of [...down]) if (!voices.has(n)) press(n, false); front = goal = back(); if (t.all) { guest(null); write(); } show(); }
+    const strike = (id, n, o) => { const t = tone(lib.get(id), n); return sound.play(id, t.note, { ...o, bend: t.bend }); }; // a scale of its own has other steps than the keys
     /** Waits for the recordings of an instrument, but not for long: then the light on the key and its sound come together. The click that asks for it wakes the sound, because a browser listens to a click only. */
     const load = id => Promise.race([sound.ready(id).catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
     /** An instrument plays notes with its own sound, one after the other: normally its lowest, its middle and its highest one. Each note starts when its time has come, and not before: a note that is planned ahead cannot be called back. */
     function sing(r, list = R.three(r)) {
       const i = index.get(r.id), mine = (s.tour = { row: i, note: null, voice: null }), step = k => {
         if (s.tour !== mine) return; const n = list[k]; if (n == null) { s.tour = s.note = null; front = goal = back(); return show(); }
-        mine.voice = sound.play(r.id, n); mine.note = s.note = n; front = goal = body[i].z; press(n, true); show(); after(740, () => { mine.voice.stop(); press(n, false); show(); }); after(850, () => step(k + 1));
+        mine.voice = strike(r.id, n); mine.note = s.note = n; front = goal = body[i].z; press(n, true); show(); after(740, () => { mine.voice.stop(); press(n, false); show(); }); after(850, () => step(k + 1));
       }; sound.wake?.(); show(); load(r.id).then(() => step(0));
     }
     /** All instruments that have the note play it, one after the other. */
@@ -234,12 +236,12 @@ export default {
       const n = s.note, go = lay.list.filter(i => can(n, i)), mine = (s.tour = { all: true, row: go[0], note: n, voice: null }); sound.wake?.(); press(n, true); write();
       const step = async k => {
         if (s.tour !== mine) return; const i = go[k]; if (i == null) return quiet(); for (const j of go.slice(k + 1, k + 4)) sound.ready(rows[j].id).catch(() => {}); await load(rows[i].id); if (s.tour !== mine) return;
-        mine.row = i; mine.voice = sound.play(rows[i].id, n); front = goal = body[i].z; now.replaceChildren(el('b', {}, `${rows[i].name}. `), `${k + 1} of ${go.length}`); guest(i); show(); after(640, () => mine.voice.stop()); after(720, () => step(k + 1));
+        mine.row = i; mine.voice = strike(rows[i].id, n); front = goal = body[i].z; now.replaceChildren(el('b', {}, `${rows[i].name}. `), `${k + 1} of ${go.length}`); guest(i); show(); after(640, () => mine.voice.stop()); after(720, () => step(k + 1));
       }; step(0);
     }
     /** Who sounds when a key is pressed: the chosen instrument if it can, the piano, or below and above it the pipe organ. */
     const voice = n => (s.one != null && can(n, s.one) ? rows[s.one].id : inPiano(n) ? 'grand-piano' : 'pipe-organ');
-    function note(n, on, force = .8) { if (on) { sweep = null; quiet(); voices.get(n)?.stop(); voices.set(n, sound.play(voice(n), n, { force })); s.hover = null; s.own = true; press(n, true); shine(n); write(); } else { voices.get(n)?.stop(); voices.delete(n); press(n, false); show(); } }
+    function note(n, on, force = .8) { if (on) { sweep = null; quiet(); voices.get(n)?.stop(); voices.set(n, strike(voice(n), n, { force })); s.hover = null; s.own = true; press(n, true); shine(n); write(); } else { voices.get(n)?.stop(); voices.delete(n); press(n, false); show(); } }
 
     // A finger or the mouse on the great keyboard plays it. Whoever slides on plays the next keys, and the drawing stays where it is.
     const stage = eng.canvas.parentElement, spot = e => { const r = stage.getBoundingClientRect(), k = eng.w / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; }, under = e => { const h = eng.pick(...spot(e)); return h?.mesh === keys ? R.LOW + h.index : null; }, hands = new Map(), stop = new AbortController(), { signal } = stop;

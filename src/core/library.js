@@ -3,13 +3,15 @@ import { eraOf, yearText } from './ages.js';
 export const GROUPS = ['bowed', 'plucked', 'keyboards', 'flutes-and-oboes', 'clarinets-and-saxophones', 'brass', 'tuned-percussion', 'drums-and-effects', 'electric', 'electronic', 'voice'];
 export const SECTIONS = [['strings', 'Strings'], ['keyboards', 'Keyboards'], ['winds', 'Woodwinds'], ['brass', 'Brass'], ['percussion', 'Percussion'], ['electronic', 'Electric'], ['voice', 'Voices']];
 const OTHER = { earlier: 'later', later: 'earlier', relatives: 'relatives' };
+/** The names in the language of the players, without what an English reader knows already: "mvet (say mvet)" beside the name Mvet. */
+const same = (a, b) => a?.toLowerCase() === b.toLowerCase(), own = x => (x.own || []).map(o => (same(o.say, o.text) ? { ...o, say: null } : o)).filter(o => o.say || !same(o.text, x.name));
 /** "about 1530 to now" or "1817 to about 1900, again since 1965". */
 export const span = x => `${x.about ? 'about ' : ''}${yearText(x.from)} to ${x.to ? yearText(x.to) : 'now'}${x.back ? `, again since ${x.back}` : ''}`;
 
 /** Joins the files. files: [{ group, items, refs }]. Returns a Map id -> item with era, refs as objects, and rel: { earlier, later, relatives }. */
 export function join(files) {
   const all = new Map(), source = (d, o) => ({ ...o, ref: d.refs[o.ref] });
-  for (const d of files) for (const x of d.items) all.set(x.id, { ...x, era: eraOf(x.from), range: x.range && source(d, x.range), sizes: (x.sizes || []).map(s => source(d, s)), quirks: x.quirks.map(q => source(d, q)), hear: (x.hear || []).map(h => source(d, h)), refs: x.refs.map(i => d.refs[i]).filter(Boolean), rel: { earlier: new Set(), later: new Set(), relatives: new Set() } });
+  for (const d of files) for (const x of d.items) all.set(x.id, { ...x, era: eraOf(x.from), range: x.range && source(d, x.range), own: own(x), home: x.home && source(d, x.home), tones: x.tones && source(d, x.tones), sizes: (x.sizes || []).map(s => source(d, s)), quirks: x.quirks.map(q => source(d, q)), hear: (x.hear || []).map(h => source(d, h)), refs: x.refs.map(i => d.refs[i]).filter(Boolean), rel: { earlier: new Set(), later: new Set(), relatives: new Set() } });
   const links = [...all.values()].flatMap(x => Object.entries(x.links).flatMap(([k, list]) => list.map(i => [x, k, all.get(i)]))).filter(([x, k, y]) => y && y !== x && OTHER[k]);
   for (const [x, k, y] of links) x.rel[k].add(y); for (const [x, k, y] of links) y.rel[OTHER[k]].add(x); // what the item says itself comes first
   for (const { rel } of all.values()) for (const y of [...rel.earlier, ...rel.later]) rel.relatives.delete(y); // each instrument stands in one row only

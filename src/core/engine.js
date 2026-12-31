@@ -164,7 +164,7 @@ export class Engine {
     Object.assign(this.ctl, { enableDamping: true, dampingFactor: .12, zoomToCursor: true, maxPolarAngle: Math.PI * .495, minPolarAngle: .05 });
     this.ctl.mouseButtons = { LEFT: T.MOUSE.PAN, MIDDLE: T.MOUSE.DOLLY, RIGHT: T.MOUSE.ROTATE };
     this.ctl.touches = { ONE: null, TWO: null }; touch(this, canvas, matchMedia('(prefers-reduced-motion: reduce)').matches); // the controls follow a finger late, and each pinch of theirs also turns the drawing
-    this.ctl.addEventListener('change', () => this.touch());
+    this.ctl.addEventListener('change', () => { this.dirty = true; });
     canvas.addEventListener('wheel', e => this.wheel(e), { passive: false, capture: true }); // before the controls see it
     if (!navigator.maxTouchPoints) for (const n of ['gesturestart', 'gesturechange']) canvas.addEventListener(n, e => { e.preventDefault(); if (n === 'gesturechange') this.closer(e.scale / this.pinched); this.pinched = e.scale || 1; }); // Safari on a Mac has its own events for a pinch
     this.light = V(-.45, .8, .35).normalize();
@@ -261,9 +261,9 @@ export class Engine {
     const v = { az: Math.PI / 4, pol: this.style?.pol ?? ISO, target: [0, 0, 0], height: 10, ...this.content.view, ...(this.flat && this.above()) };
     this.view = { ...v, target: V(...v.target) }; this.radius = this.content.radius || v.height * 1.5; this.ctl.target.copy(this.view.target); this.cam.zoom = v.zoom || 1; this.place(v.az, v.pol); this.fit(); this.ctl.update(); this.touch();
   }
-  /** The view straight from above, with the sides of the drawing parallel to the screen: { az, pol, target, height, aspect, plan: [width, depth] }. */
+  /** The view straight from above, with the sides of the drawing parallel to the screen: { az, pol, target, height, aspect, plan: [width, depth] }. A drawing that shows only a part of a large board says which: seen() gives its box. */
   above() {
-    const b = new T.Box3(), one = new T.Box3(); this.root.updateMatrixWorld(true); this.root.traverseVisible(o => { if (o.isMesh && !o.isLinks && !b.containsBox(one.setFromObject(o))) b.union(one); }); if (b.isEmpty()) return {};
+    const own = this.content.seen?.(), b = own || new T.Box3(), one = new T.Box3(); this.root.updateMatrixWorld(true); if (!own) this.root.traverseVisible(o => { if (o.isMesh && !o.isLinks && !b.containsBox(one.setFromObject(o))) b.union(one); }); if (b.isEmpty()) return {};
     const s = b.getSize(V(0, 0, 0)), w = s.x * 1.06 + .4, d = s.z * 1.06 + .4; return { az: d > 2.5 * w ? Math.PI / 2 : 0 /* a long row runs from left to right */, pol: TOP, target: b.getCenter(V(0, 0, 0)).toArray(), height: d, aspect: w / d, zoom: 1, plan: [w, d] };
   }
   /** From above a turned drawing needs another width and height. */
@@ -277,9 +277,9 @@ export class Engine {
   /** Arrow keys: a small step to the 'left', 'right', 'up' or 'down'. */
   nudge(way) { const v = way === 'up' || way === 'left' ? -.12 : .12; if (/up|down/.test(way)) this.tilt(0, v); else this.tilt(v, 0); }
   /** Come closer by a factor. */
-  closer(f) { if (this.anim?.flight) return; const c = this.cam; c.zoom = Math.min(this.ctl.maxZoom, Math.max(this.ctl.minZoom, c.zoom * f)); this.anim = null; this.touch(); }
+  closer(f) { if (this.anim?.flight) return; const c = this.cam; c.zoom = Math.min(this.ctl.maxZoom, Math.max(this.ctl.minZoom, c.zoom * f)); this.anim = null; this.dirty = true; }
   /** Move the view over the drawing by css pixels, to the right and down. */
-  slip(dx, dy) { if (this.anim?.flight) return; const k = 1 / this.scale(), m = this.cam.matrixWorld.elements, v = V(m[0], m[1], m[2]).multiplyScalar(dx * k).add(V(m[4], m[5], m[6]).multiplyScalar(-dy * k)); this.anim = null; this.ctl.target.add(v); this.cam.position.add(v); this.touch(); }
+  slip(dx, dy) { if (this.anim?.flight) return; const k = 1 / this.scale(), m = this.cam.matrixWorld.elements, v = V(m[0], m[1], m[2]).multiplyScalar(dx * k).add(V(m[4], m[5], m[6]).multiplyScalar(-dy * k)); this.anim = null; this.ctl.target.add(v); this.cam.position.add(v); this.dirty = true; }
   /** The same for a finger. The drawing cannot get lost: the view stays near it. */
   carry(dx, dy) { this.slip(dx, dy); if (!this.view || this.anim?.flight) return; const t = this.ctl.target, off = t.clone().sub(this.view.target), far = off.length() / this.radius; if (far > 1) { off.multiplyScalar(1 - 1 / far); t.sub(off); this.cam.position.sub(off); } }
   /** The place of the ground under x, y of the stage, or of the plane that faces the reader when the ground is seen from the side. */
@@ -300,13 +300,13 @@ export class Engine {
     if (!this.rolling) this.ctl.dispatchEvent({ type: 'start' }); clearTimeout(this.rolling); this.rolling = setTimeout(() => { this.rolling = 0; this.ctl.dispatchEvent({ type: 'end', wheel: true }); }, 180);
     if (moves) this.slip(...(e.shiftKey && !dx ? [dy, 0] : [dx, dy])); else this.tilt((dx || dy) * .005, 0);
   }
-  place(az, pol) { const d = this.radius * 3, s = Math.sin(pol); this.cam.position.set(Math.sin(az) * s, Math.cos(pol), Math.cos(az) * s).multiplyScalar(d).add(this.ctl.target); this.cam.near = d - this.radius * 2.6; this.cam.far = d + this.radius * 2.6; this.touch(); }
+  place(az, pol) { const d = this.radius * 3, s = Math.sin(pol); this.cam.position.set(Math.sin(az) * s, Math.cos(pol), Math.cos(az) * s).multiplyScalar(d).add(this.ctl.target); this.cam.near = d - this.radius * 2.6; this.cam.far = d + this.radius * 2.6; this.dirty = true; }
   /** Turn the view to an azimuth, animated. */
   turn(delta) { if (this.anim?.flight) return; const from = this.ctl.getAzimuthalAngle(), az = this.view.az, to = Math.round((from + delta - az) / (Math.PI / 2)) * (Math.PI / 2) + az, pol = this.ctl.getPolarAngle(), end = this.flat ? TOP : this.style?.pol ?? ISO, t0 = performance.now(); this.anim = t => { const k = Math.min(1, (t - t0) / 420), e = 1 - (1 - k) ** 3; this.place(from + (to - from) * e, pol + (end - pol) * e); return k < 1; }; this.touch(); }
   /** Move the view: any of { az, pol, zoom, target } in ms. Resolves when it has arrived. */
   fly({ az, pol, zoom, target }, ms = 900) {
     const a0 = this.ctl.getAzimuthalAngle(), p0 = this.ctl.getPolarAngle(), z0 = this.cam.zoom, t0 = this.ctl.target.clone(), t1 = target || t0, turn = az == null ? 0 : Math.atan2(Math.sin(az - a0), Math.cos(az - a0)), at = performance.now();
-    return new Promise(done => { this.anim = t => { const k = ms ? Math.min(1, (t - at) / ms) : 1, e = k * k * (3 - 2 * k); this.ctl.target.lerpVectors(t0, t1, e); if (zoom) this.cam.zoom = z0 * (zoom / z0) ** e; this.place(a0 + turn * e, p0 + ((pol ?? p0) - p0) * e); if (k >= 1) done(); return k < 1; }; this.anim.flight = true; this.touch(); });
+    return new Promise(done => { this.anim = t => { const k = ms ? Math.min(1, (t - at) / ms) : 1, e = k * k * (3 - 2 * k); this.ctl.target.lerpVectors(t0, t1, e); if (zoom) this.cam.zoom = z0 * (zoom / z0) ** e; this.place(a0 + turn * e, p0 + ((pol ?? p0) - p0) * e); if (k >= 1) done(); return k < 1; }; this.anim.flight = true; this.dirty = true; });
   }
   /** Move the view over the drawing by css pixels, in ms. */
   pan(dx, dy, ms) { return this.fly({ target: this.over(dx, dy) }, ms); }
@@ -324,7 +324,8 @@ export class Engine {
     if (!this.view) return; const { w, h, inset: [r, b, t] = [0, 0, 0] } = this, hh = this.need(this.view) * h / 2; Object.assign(this.cam, { top: hh, bottom: -hh, left: -hh * w / h, right: hh * w / h });
     if (r || b || t) this.cam.setViewOffset(w, h, r / 2, (b - t) / 2, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
   }
-  touch() { this.dirty = true; }
+  /** Something moved, or has another color: draw again. A turn of the camera alone needs no call, and it keeps the shadows. */
+  touch() { this.dirty = this.moved = true; }
   /** What sounds now: a style paints it in its color of sound, and marks it in a second way. o: an object, a list, or null for silence. level: how strong, 0 to 1. { mesh, at, n } is a part of an instanced mesh: n copies from `at` on. By hand: mesh.userData.sound, a number or a list with a number for each copy, and then touch(). */
   sounds(o, level = 1) {
     for (const d of this.loud) d.sound = 0; this.loud = new Set(); // only its own marks: a model that marks by hand also ends it
@@ -336,7 +337,7 @@ export class Engine {
   /** Lines and dots of a style get finer when the things are small on the screen, or a trumpet becomes a black blot. In steps, and only when the view is at rest: patterns that change while one zooms flicker. */
   refine() {
     const thing = this.pxW * (this.content.thing ?? this.view.height * .6); if (thing === this.was) return; this.was = thing; clearTimeout(this.due);
-    const want = 2 ** (Math.round(Math.log2(thing / 420) * 3) / 3), set = () => { this.line = want; this.touch(); }; if (!this.line) set(); else if (want !== this.line) this.due = setTimeout(set, 240);
+    const want = 2 ** (Math.round(Math.log2(thing / 420) * 3) / 3), set = () => { this.line = want; this.dirty = true; }; if (!this.line) set(); else if (want !== this.line) this.due = setTimeout(set, 240);
   }
   render(dt = 0) {
     if (!this.root || !this.style) return; const r = this.r, u = this.u, c = this.cam;
@@ -348,7 +349,7 @@ export class Engine {
       this.dirty = false; this.hear(); const R = this.radius, L = this.light, tgt = this.view.target;
       Object.assign(this.sun, { left: -R, right: R, top: R, bottom: -R, near: 0, far: R * 6 }); this.sun.position.copy(L).multiplyScalar(R * 3).add(tgt); this.sun.up.set(0, 1, .01); this.sun.lookAt(tgt); this.sun.updateMatrixWorld(); this.sun.updateProjectionMatrix();
       this.gMat.uniforms.uShadowM.value.multiplyMatrices(this.sun.projectionMatrix, this.sun.matrixWorldInverse); this.gMat.uniforms.uShadowBias.value = R / 700;
-      this.scene.overrideMaterial = this.shadowMat; r.setRenderTarget(this.shadow); r.clear(); r.render(this.scene, this.sun); this.scene.overrideMaterial = null;
+      const sun = [R, ...L, ...tgt].join(); if (this.moved || sun !== this.lit) { this.moved = false; this.lit = sun; this.scene.overrideMaterial = this.shadowMat; r.setRenderTarget(this.shadow); r.clear(); r.render(this.scene, this.sun); this.scene.overrideMaterial = null; }
       c.layers.set(LAYER.solid); r.setRenderTarget(this.gb); r.setClearColor(0, 0); r.clear(); r.render(this.scene, c);
       [u.t0.value, u.t1.value, u.t2.value, u.t3.value] = this.gb.textures; u.tDepth.value = this.gb.depthTexture; u.uRes.value.set(this.W, this.H); u.uPx.value = px; u.uPxW.value = pxW;
       u.uInvVP.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse).invert(); u.uNearFar.value.set(c.near, c.far);

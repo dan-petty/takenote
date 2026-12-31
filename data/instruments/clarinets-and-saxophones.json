@@ -19,6 +19,16 @@
       "about": true,
       "to": 1800,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Nuremberg, Germany, for the oldest ones that are left",
+        "people": "Johann Christoph Denner",
+        "at": [
+          11.08,
+          49.45
+        ],
+        "ref": 2
+      },
       "what": "A small single reed pipe of the Baroque that looks like a recorder with a clarinet mouthpiece. It is the parent of the clarinet, and the low notes of the clarinet still carry its name.",
       "how": "The player blows, and a cane reed opens and closes against the mouthpiece. The tube is a cylinder that is shut at the reed end, so it sounds much lower than its short length suggests. Two keys sit right across from each other near the top. In that place they do not help the player jump to the higher register, so one pipe stays with its low, warm notes.",
       "range": {
@@ -133,6 +143,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Nuremberg, Germany",
+        "people": "Johann Christoph Denner",
+        "at": [
+          11.08,
+          49.45
+        ],
+        "ref": 0
+      },
       "what": "The standard clarinet in B flat, with a twin in A. It has one of the widest ranges of all the woodwinds and is at home in orchestras, bands, jazz and folk music.",
       "how": "A single cane reed beats against the mouthpiece and lets the air through in puffs. The tube is almost a plain cylinder, shut at the reed and open at the bell. Such a tube favors the odd harmonics, which gives the hollow low notes. It also sounds about an octave lower than an open tube of the same length. The register key makes it jump up a twelfth, not an octave, so the fingers must cover more notes than on a flute. That is why it has so many keys.",
       "range": {
@@ -278,6 +298,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Germany, in military bands from about 1805",
+        "people": null,
+        "at": [
+          10.45,
+          51.16
+        ],
+        "ref": 126
+      },
       "what": "The small, bright, sharp member of the clarinet family. One player can cut through a whole orchestra or band with it.",
       "how": "It works like the big clarinet: a single reed on a cylinder that is shut at one end. The tube is only 49 cm long, so every fingering sounds a fourth higher than on the B flat clarinet. The mouthpiece, the reed and the space between the keys are all smaller. The high notes are strong and piercing.",
       "range": {
@@ -389,7 +419,8 @@
         19,
         20,
         21,
-        115
+        115,
+        126
       ]
     },
     {
@@ -405,6 +436,16 @@
       "about": true,
       "to": 1800,
       "back": 1950,
+      "home": {
+        "region": "central-europe",
+        "place": "Vienna, Austria",
+        "people": "Theodor Lotz, for the player Anton Stadler",
+        "at": [
+          16.37,
+          48.21
+        ],
+        "ref": 22
+      },
       "what": "A clarinet in A with a longer tube and four extra low notes. Mozart wrote his Clarinet Concerto and Clarinet Quintet for it.",
       "how": "It is a normal clarinet with a longer lower end. Extra keys, mostly for the right thumb, close the added holes, so the scale goes on down to a written low C. The reed and the cylinder work as on every clarinet. On copies of the one that Mozart's friend Stadler played, the player can even get one more note by covering an open hole near the bell with the leg.",
       "range": {
@@ -524,6 +565,16 @@
       "about": true,
       "to": 1850,
       "back": 1909,
+      "home": {
+        "region": "central-europe",
+        "place": "Passau, Germany",
+        "people": "Anton and Michael Mayrhofer",
+        "at": [
+          13.45,
+          48.57
+        ],
+        "ref": 32
+      },
       "what": "A long, dark clarinet in F with extra low notes. It is not a horn at all. Mozart loved its soft and serious sound and put two of them in his Requiem.",
       "how": "A single reed drives the air in a narrow cylinder, as in a clarinet. The tube is much longer, so it sounds a fifth lower than written. The bore is only a little wider than that of a clarinet, and this mix of long and thin gives a veiled, quiet tone. Extra keys for the thumb, or on French models for the little finger, take the scale down to a written low C.",
       "range": {
@@ -654,6 +705,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Brussels, Belgium, for the modern form. Paris had an earlier one in 1772",
+        "people": "Adolphe Sax",
+        "at": [
+          4.35,
+          50.85
+        ],
+        "ref": 127
+      },
       "what": "A clarinet an octave below the normal one, with a silver neck and an upturned bell. Its soft, inky low notes can whisper more quietly than a bassoon.",
       "how": "A wide single reed beats against a big mouthpiece and shakes the air in a long, narrow cylinder. The tube acts like a stopped pipe, so it goes very deep for its length. A metal neck brings the mouthpiece to the player, and a peg carries the weight. Two register keys at the top help the notes jump up a twelfth.",
       "range": {
@@ -762,7 +823,8 @@
         38,
         39,
         94,
-        117
+        117,
+        127
       ]
     },
     {
@@ -783,6 +845,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France, for the modern kind",
+        "people": "the Fontaine-Besson company",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 40
+      },
       "what": "The giant of the clarinet family, two octaves below the normal clarinet. Its lowest note is as deep as the bottom B flat of a piano, and you feel it as much as you hear it.",
       "how": "A very large single reed sets the air in a tube of more than two and a half meters in motion. The tube is a cylinder that is shut at the reed, so it sounds as deep as an open tube of twice that length. To make it easy to hold, some makers fold the tube, and then it looks like a paper clip. Others build it straight, like a giant bass clarinet.",
       "range": {
@@ -906,6 +978,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax, a maker from Belgium",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 77
+      },
       "what": "The smallest of the four common saxophones, usually straight like a golden clarinet. It leads the saxophone quartet and has a sweet, piercing voice in jazz.",
       "how": "A single cane reed beats against the mouthpiece. The tube is a cone that grows wider all the way down. A cone lets all the harmonics sound, so the instrument jumps up a plain octave, and the fingers stay the same in both registers. The tube is brass, but the reed makes the tone, so it belongs to the woodwinds.",
       "range": {
@@ -1023,7 +1105,8 @@
         50,
         51,
         113,
-        118
+        118,
+        77
       ]
     },
     {
@@ -1044,6 +1127,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax, a maker from Belgium",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 77
+      },
       "what": "The most common saxophone and the usual first one for beginners. It sings in jazz, in school bands and in most classical saxophone solos.",
       "how": "The reed opens and closes on the mouthpiece and shakes the air in a cone of thin brass. Keys close the big holes, because fingers are far too small for them. When all holes are shut, the whole tube sounds. A small hole near the neck opens for the upper octave. The brass itself hardly matters for the tone: the reed and the cone do the work.",
       "range": {
@@ -1175,7 +1268,8 @@
         60,
         61,
         62,
-        96
+        96,
+        77
       ]
     },
     {
@@ -1196,6 +1290,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax, a maker from Belgium",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 77
+      },
       "what": "The big, breathy voice of jazz, rhythm and blues and rock. It sounds an octave below the soprano saxophone.",
       "how": "A broad reed drives the air in a cone of almost one and a half meters. The cone starts narrow in the neck and opens to a wide bell, so the instrument is loud and rich in harmonics. The notes above the normal range are hard, because the tube no longer helps enough. For those notes players shape the mouth and throat so that this space resonates too.",
       "range": {
@@ -1302,7 +1406,8 @@
         64,
         119,
         120,
-        121
+        121,
+        77
       ]
     },
     {
@@ -1323,6 +1428,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax, a maker from Belgium",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 77
+      },
       "what": "The deepest saxophone that is in everyday use. It is the bass of the saxophone quartet and gives big bands and funk bands their growl.",
       "how": "It plays an octave below the alto. The reed is large, and the cone is so long that the maker coils it once at the top like the tail of a pig. Without this loop it would be too tall to handle. The wide end of the cone sends a lot of sound into the room, so it is much louder than a bass clarinet of the same depth.",
       "range": {
@@ -1441,7 +1556,8 @@
         67,
         68,
         69,
-        70
+        70,
+        77
       ]
     },
     {
@@ -1462,6 +1578,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax, who came there from Brussels in 1842",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 77
+      },
       "what": "A huge saxophone, an octave below the tenor, and probably the first one that Adolphe Sax made. In the 1920s it was the bass and even a star soloist of jazz bands.",
       "how": "A very big reed and a wide brass cone move a lot of air. The cone must be about twice as long as that of the tenor to sound an octave lower. The keys need long levers, because the holes are far apart and the largest key cups are as wide as a hand. The low notes sound like thunder, and the instrument is very heavy to hold.",
       "range": {
@@ -1543,7 +1669,8 @@
       "links": {
         "earlier": [
           "clarinet",
-          "ophicleide"
+          "ophicleide",
+          "bass-clarinet"
         ],
         "relatives": [
           "baritone-saxophone",
@@ -1589,6 +1716,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Pierre-Louis Gautrot. The name honors the bandmaster Sarrus",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 128
+      },
       "what": "A brass tube with a double reed, a cross between a bassoon and a saxophone. The French maker Gautrot built it for military bands, and only the contrabass became popular.",
       "how": "Two blades of cane beat against each other, as on a bassoon. They drive the air in a metal cone. The cone is narrower than that of a saxophone and has nearly the same fingering. The double reed gives it a strong buzz. It sounds rougher and less clear than a saxophone, but it was built to carry in the open air.",
       "range": {
@@ -1694,7 +1831,8 @@
         79,
         80,
         81,
-        112
+        112,
+        128
       ]
     },
     {
@@ -1717,6 +1855,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Vienna, Austria, or a town in Germany. Nobody can prove who was first",
+        "people": null,
+        "at": [
+          16.37,
+          48.21
+        ],
+        "ref": 82
+      },
       "what": "A mouth organ with free reeds that fits in a pocket. It is the voice of the blues and folk music, and it also has concertos with orchestra.",
       "how": "Each hole leads to a small chamber with thin brass tongues. A tongue is fixed at one end over a slot that fits it closely. Breath makes it swing through the slot and cut the air into pulses. This is a free reed, because it does not hit anything. One reed sounds when you blow and another when you draw, so you play while you breathe in, too.",
       "range": {
@@ -1794,7 +1942,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "sheng"
+        ],
         "relatives": [
           "melodica",
           "accordion",
@@ -1823,7 +1973,8 @@
         87,
         88,
         122,
-        123
+        123,
+        129
       ]
     },
     {
@@ -1845,6 +1996,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Trossingen, Germany",
+        "people": "the Hohner company",
+        "at": [
+          8.64,
+          48.07
+        ],
+        "ref": 130
+      },
       "what": "A small piano keyboard that you blow into. It works with free reeds, like a harmonica. Many children learn on it in school, and reggae made it famous.",
       "how": "The player blows into a mouthpiece or a tube, and the air fills a box behind the keys. Each key opens a valve to one metal reed. The reed swings freely through its slot and cuts the air into pulses. It can play chords, as long as the breath lasts. More breath makes it louder, so it can swell like a voice.",
       "range": {
@@ -1949,7 +2110,8 @@
         92,
         93,
         124,
-        125
+        125,
+        130
       ]
     },
     {
@@ -1967,6 +2129,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Dresden, Germany",
+        "people": "Heinrich Grenser, and perhaps Iwan Müller",
+        "at": [
+          13.74,
+          51.05
+        ],
+        "ref": 131
+      },
       "what": "The clarinet between the normal one and the bass, in E flat. The composer Charles Koechlin gave it the job of the viola: the warm voice in the middle of a clarinet quartet.",
       "how": "A single reed beats against a mouthpiece and drives the air in a straight tube of even width. The tube is about half as long again as that of the B flat clarinet, so it sounds a fifth lower. A bent metal neck brings the mouthpiece to the lips, and a metal bell turns the last notes up and forward. The bore is wider than that of a basset horn, and that makes it louder. The fingers do the same as on every clarinet.",
       "range": {
@@ -2066,7 +2238,8 @@
         100,
         101,
         102,
-        103
+        103,
+        131
       ]
     },
     {
@@ -2084,6 +2257,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "China. Very old ones lay in a tomb in Hubei",
+        "people": null,
+        "at": [
+          113.37,
+          31.69
+        ],
+        "ref": 109
+      },
       "what": "The Chinese mouth organ: a small bowl with a ring of bamboo pipes. It plays chords, it needs no pause for breath, and pictures of its kind are 3,000 years old.",
       "how": "Each pipe that sounds has a small bronze tongue near its foot, inside the bowl. This free reed swings through a slot that fits it closely. You blow into the bowl or draw air out of it, and both give the same note. A pipe is silent until you close the small hole in its side with a finger. Then its air can swing together with the reed. Players like to add the fifth and the octave to a tune.",
       "range": {
@@ -2187,6 +2370,1281 @@
         109,
         110
       ]
+    },
+    {
+      "id": "launeddas",
+      "name": "Launeddas",
+      "also": {},
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.211.2",
+      "from": -850,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Three cane pipes of Sardinia that one person plays at once: a long drone and two melody pipes, one for each hand. The sound never stops, because the player breathes in while he blows.",
+      "how": "Each pipe has a tongue cut in the cane, a single reed that beats. All three go deep into the mouth. The left hand holds the drone, called tumbu, together with the melody pipe tied to it. The right hand has the other melody pipe. So two tunes and a drone sound together. The cheeks store air and press it out while the nose breathes in. When all holes of a pipe are closed, its note melts into the drone and seems to be a rest. Small bits of wax on the reeds bring the pipes in tune.",
+      "range": {
+        "low": "Bb2",
+        "high": "Eb5",
+        "note": "One set in B flat, the type called fiorassiu. There are eight types in many keys.",
+        "ref": 132
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Drone (tumbu), cane",
+          "value": 72.2,
+          "unit": "cm",
+          "ref": 132
+        },
+        {
+          "name": "Left melody pipe, cane",
+          "value": 32,
+          "unit": "cm",
+          "ref": 132
+        },
+        {
+          "name": "Right melody pipe, cane",
+          "value": 30.5,
+          "unit": "cm",
+          "ref": 132
+        },
+        {
+          "name": "Bore of the drone, up to",
+          "value": 13,
+          "unit": "mm",
+          "ref": 132
+        },
+        {
+          "name": "Longest drones, up to",
+          "value": 120,
+          "unit": "cm",
+          "ref": 132
+        }
+      ],
+      "materials": [
+        "river cane",
+        "beeswax",
+        "waxed thread"
+      ],
+      "quirks": [
+        {
+          "text": "A bronze figure in the museum of Cagliari shows a man with these three pipes in his mouth. It is from about the ninth century BC, and people in Sardinia still play them.",
+          "ref": 133
+        },
+        {
+          "text": "The young people of a village hired a player for a whole year. The young unmarried men collected the grain that paid him. In return he played for the dance.",
+          "ref": 132
+        },
+        {
+          "text": "Players did not teach their tunes gladly. Apprentices learned them in secret, by listening to a rival. A legend says that devils, dressed as fine gentlemen, carried one player off and dropped him in a vineyard at least two kilometers away.",
+          "ref": 132
+        },
+        {
+          "text": "In contests of breath, two players played until one of them had to take the pipes out of his mouth.",
+          "ref": 132
+        }
+      ],
+      "hear": [
+        {
+          "work": "Ballu, mediana a pipia",
+          "by": "Antonio Lara",
+          "year": 1962,
+          "what": "The player was 76 years old. Listen for the two melody pipes that answer each other, and for the breath that you never hear.",
+          "ref": 133
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "aulos",
+          "bagpipe",
+          "chalumeau"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "dance",
+        "church"
+      ],
+      "look": "Three thin yellow brown canes, like long straws, held in a fan from the mouth. The longest, 72 cm and up to 120 cm in low sets, is a plain tube of two or three joined pieces with no finger holes. It is about 2 cm thick. A shorter pipe of 32 cm and about 12 mm thick is tied to its side with dark waxed thread, near the top. A third pipe of about 30 cm, 10 mm thick, is loose. Each of the two short pipes has four small rectangular holes in a row for the fingers, and one long slot lower down. The top end of each pipe is a thinner cane piece of 5 to 6 cm with a cut tongue, and a drop of dark wax sits on it. The knots of the cane show as rings. No metal, no paint. The set travels in a long tube-like case.",
+      "home": {
+        "region": "southern-europe",
+        "place": "Southern Sardinia, Italy",
+        "people": "Sardinians",
+        "at": [
+          9.45,
+          39.45
+        ],
+        "ref": 133
+      },
+      "own": [
+        {
+          "text": "launeddas",
+          "lang": "sc",
+          "say": "low-NED-das"
+        }
+      ],
+      "tones": {
+        "what": "Measured on another real set, a fiorassiu in B flat that Pasquale Erriu owned. All of it stood about half a semitone above concert pitch, and the cents count from there. F and B flat are there twice, because each melody pipe has its own. The drone is the first note. Bentzon found that tunings differ by up to half a semitone.",
+        "notes": [
+          [
+            46,
+            -24
+          ],
+          [
+            62,
+            -10
+          ],
+          [
+            65,
+            -1
+          ],
+          [
+            65,
+            8
+          ],
+          [
+            67,
+            -9
+          ],
+          [
+            69,
+            -31
+          ],
+          [
+            70,
+            -11
+          ],
+          [
+            70,
+            1
+          ],
+          [
+            72,
+            -7
+          ],
+          [
+            74,
+            0
+          ],
+          [
+            75,
+            30
+          ]
+        ],
+        "ref": 132
+      },
+      "refs": [
+        132,
+        133,
+        134
+      ],
+      "respect": null
+    },
+    {
+      "id": "pungi",
+      "name": "Pungi",
+      "also": {
+        "de": "Pungi",
+        "fr": "pungi",
+        "it": "pungi",
+        "other": [
+          "been",
+          "bin",
+          "magudi"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": null,
+      "from": 1650,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A dried gourd full of air with two thin pipes in wax. One pipe sings the melody, and the other holds one note below it. In films it calls the cobra. In life the cobra cannot follow the tune. In the 1600s it held the long low note in Yakshagana, the dance theater of Karnataka.",
+      "how": "Each pipe has a small tongue cut into its own wall. The two tongues sit inside the gourd, so the lips never touch them. The breath fills the gourd and makes both tongues beat. The right pipe has the finger holes. The left pipe holds a long note. The player breathes in through the nose while the cheeks keep the gourd full, so the sound never stops. All notes lie within one octave.",
+      "range": {
+        "low": "C4",
+        "high": "C5",
+        "note": "The sources say one octave and give no real pitch. C is only our place to write it.",
+        "ref": 135
+      },
+      "written": null,
+      "tuning": null,
+      "sizes": [
+        {
+          "name": "Length, small ones, about",
+          "value": 30,
+          "unit": "cm",
+          "ref": 138
+        },
+        {
+          "name": "Length, large ones, about",
+          "value": 60,
+          "unit": "cm",
+          "ref": 138
+        },
+        {
+          "name": "Length, one from the late 1800s",
+          "value": 44.5,
+          "unit": "cm",
+          "ref": 139
+        },
+        {
+          "name": "Width of the gourd, same one",
+          "value": 9.5,
+          "unit": "cm",
+          "ref": 139
+        }
+      ],
+      "materials": [
+        "bottle gourd, seldom coconut shell",
+        "cane or bamboo pipes",
+        "beeswax",
+        "bright paint"
+      ],
+      "quirks": [
+        {
+          "text": "The snake watches, it does not listen to the tune. \"He sways, the snake sways,\" says the snake expert Robert Drewes about the player.",
+          "ref": 140
+        },
+        {
+          "text": "The most famous pungi tune of Indian film, in Nagin from 1954, has no pungi. Kalyanji played it on a clavioline, an early electronic keyboard, and Ravi played a harmonium.",
+          "ref": 141
+        },
+        {
+          "text": "The low pipe has a hole closed with wax. Open it, and the long note goes up one step.",
+          "ref": 142
+        },
+        {
+          "text": "The Kalbelia of Rajasthan worked with snakes for generations. A law of 1972 pushed them out of this work. Today music and dance bring them a large part of their income.",
+          "ref": 136
+        }
+      ],
+      "hear": [
+        {
+          "work": "Man Dole Mera Tan Dole, from the film Nagin",
+          "by": "Hemant Kumar, sung by Lata Mangeshkar",
+          "year": 1954,
+          "what": "The snake tune of a hit film. Listen for the keyboard that acts as a pungi.",
+          "ref": 141
+        },
+        {
+          "work": "Authentic Music of the Snake Charmers of India",
+          "by": "Iqbal Jogi and Party",
+          "year": 1994,
+          "what": "The real instrument, played by Iqbal Jogi and his group.",
+          "ref": 142
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "bagpipe",
+          "chalumeau",
+          "clavioline"
+        ]
+      },
+      "scene": [
+        "street",
+        "folk",
+        "dance",
+        "story"
+      ],
+      "look": "It has three parts in one line, 30 to 60 cm long. On top is a long, thin neck, the natural neck of a bottle gourd, with a small opening for the mouth. In the middle is the round belly of the same gourd, about 10 cm wide, as big as an orange or a small melon. Below, two thin pipes of cane stand close together, side by side and parallel. They are as thick as a pencil or a finger and about half of the full length. A thick lump of dark beeswax holds them in the belly and holds them together. The right pipe has a row of six to nine small, round holes on the front. The left pipe has none on the front and one or two holes behind, closed with wax. The gourd is often painted bright orange, red or yellow. It may have rings, dots, small mirrors, colored thread, shells or tassels. The two tongues, thin slits in the pipe walls, are hidden in the gourd.",
+      "home": {
+        "region": "south-asia",
+        "place": "Rajasthan (India), Sindh (Pakistan), South India",
+        "people": "Kalbelia, Jogi",
+        "at": [
+          73.32,
+          25.77
+        ],
+        "ref": 136
+      },
+      "own": [
+        {
+          "text": "बीन",
+          "lang": "hi",
+          "say": "been"
+        },
+        {
+          "text": "மகுடி",
+          "lang": "ta",
+          "say": "magudi"
+        }
+      ],
+      "tones": {
+        "what": "The scale of the raga Hanumatodi, written from home note C. C. R. Day wrote in 1891 that the pungi is always built in this scale. It is not the measured tuning of one pipe.",
+        "notes": [
+          [
+            60,
+            0
+          ],
+          [
+            61,
+            0
+          ],
+          [
+            63,
+            0
+          ],
+          [
+            65,
+            0
+          ],
+          [
+            67,
+            0
+          ],
+          [
+            68,
+            0
+          ],
+          [
+            70,
+            0
+          ],
+          [
+            72,
+            0
+          ]
+        ],
+        "ref": 137
+      },
+      "refs": [
+        137,
+        135,
+        138,
+        139,
+        140,
+        141,
+        142,
+        136
+      ],
+      "respect": "A law of 1972 protects the wild animals of India, and the Kalbelia people lost their work with snakes. Many of them are musicians and dancers today."
+    },
+    {
+      "id": "hulusi",
+      "name": "Hulusi",
+      "also": {
+        "de": "Hulusi",
+        "other": [
+          "gourd flute",
+          "bilangdao",
+          "pi lamtao"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": null,
+      "from": 1950,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A gourd with three bamboo pipes: one for the tune and two for a steady hum. It is the voice of the Dai and their neighbors in Yunnan. How old the village forms are is not known. After 1949 it was changed for the stage.",
+      "how": "You blow into the neck of the gourd. Inside, a thin copper tongue at the top of each pipe swings through its slot. The length of the pipe sets the note, not the tongue, so you play the middle pipe with seven finger holes like a recorder. The two outer pipes give one note each and hum along. Plugs at their ends turn them off. The tone is soft and round, and players love to slide from note to note.",
+      "range": {
+        "low": "C4",
+        "high": "A5",
+        "note": "Nine measured ones together. Each plays only nine notes: one in F starts at C4, one in C ends at A5.",
+        "ref": 143
+      },
+      "written": null,
+      "tuning": [],
+      "sizes": [
+        {
+          "name": "Length of the main pipe, Achang type",
+          "value": 50,
+          "unit": "cm",
+          "ref": 144
+        },
+        {
+          "name": "Length of its longer drone pipe",
+          "value": 33,
+          "unit": "cm",
+          "ref": 144
+        },
+        {
+          "name": "Length of its shorter drone pipe",
+          "value": 17,
+          "unit": "cm",
+          "ref": 144
+        },
+        {
+          "name": "Length of its blowpipe",
+          "value": 6,
+          "unit": "cm",
+          "ref": 144
+        }
+      ],
+      "materials": [
+        "bottle gourd",
+        "bamboo",
+        "copper reeds",
+        "beeswax"
+      ],
+      "quirks": [
+        {
+          "text": "Its name means gourd and silk, because the tone is as smooth as silk. The Dai name, pi lamtao, simply says gourd pipe.",
+          "ref": 145
+        },
+        {
+          "text": "In one Achang village the glue between the gourd and the pipes contains resin that comes from ants.",
+          "ref": 145
+        },
+        {
+          "text": "A legend from Lianghe tells of a Dai boy who saved the girl he loved from a flood with a large gourd. The Buddha was moved and put bamboo pipes into a golden gourd for him. When the boy played, the wind and the waves became calm.",
+          "ref": 144
+        },
+        {
+          "text": "Achang makers cut the tongue of the reed from brass or silver. Silver is softer, so such a hulusi cannot be played as loudly.",
+          "ref": 145
+        }
+      ],
+      "hear": [
+        {
+          "work": "Phoenix Tail Bamboo Under the Moonlight",
+          "by": "Shi Guangnan",
+          "year": 1979,
+          "what": "The song that everybody links with the Dai people. The range of one hulusi is too small for it, so one player changes between two.",
+          "ref": 145
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "sheng",
+          "sho",
+          "khaen",
+          "bagpipe",
+          "accordion"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "dance",
+        "street"
+      ],
+      "look": "A pale yellow bottle gourd, as large as two fists, with a round belly and a narrow neck that points up and ends in a short mouthpiece. Three bamboo pipes come straight down out of the belly, close side by side. The middle one is the longest and thickest, up to 50 cm (20 in), with six finger holes in a row on the front and one at the back near the top. The two outer pipes are thinner and shorter, one longer than the other, without finger holes. A small plug on a thread closes their lower ends. Brown or black bands of thread or cane hold the three pipes together. The gourd is shiny with lacquer, sometimes with a burned drawing of a peacock. A red knot and a tassel hang from the middle pipe.",
+      "home": {
+        "place": "Lianghe, Yunnan, China",
+        "people": "Dai, Achang, De'ang and Wa people, also in the Shan State of Myanmar",
+        "at": [
+          98.3,
+          24.75
+        ],
+        "region": "east-asia",
+        "ref": 143
+      },
+      "own": [
+        {
+          "text": "葫芦丝",
+          "lang": "zh",
+          "say": "húlúsī"
+        },
+        {
+          "text": "pi lamtao",
+          "lang": "tai-Latn",
+          "say": "pi lamtao"
+        }
+      ],
+      "tones": {
+        "what": "The nine notes of one hulusi in C, measured by Zhejiang Normal University and the University of Hamburg. Each value is the mean of ten recorded tones.",
+        "notes": [
+          [
+            67,
+            26
+          ],
+          [
+            69,
+            0
+          ],
+          [
+            71,
+            -17
+          ],
+          [
+            72,
+            -11
+          ],
+          [
+            74,
+            -19
+          ],
+          [
+            76,
+            -19
+          ],
+          [
+            77,
+            11
+          ],
+          [
+            79,
+            -20
+          ],
+          [
+            81,
+            -18
+          ]
+        ],
+        "ref": 143
+      },
+      "refs": [
+        146,
+        147,
+        143,
+        144,
+        145
+      ],
+      "respect": "It comes from the villages of the Dai, Achang, De’ang and Wa peoples, where it went with dances and with courting. Today people play it in all of China."
+    },
+    {
+      "id": "sho",
+      "name": "Sho",
+      "also": {
+        "de": "Sho",
+        "fr": "sho",
+        "it": "sho",
+        "other": [
+          "Japanese mouth organ",
+          "hosho"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "412.132",
+      "from": 750,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A mouth organ of 17 thin bamboo pipes in a circle, made for the music of the Japanese court. It holds soft, shining chords of five or six notes that seem to have no beginning and no end. People say that it is light from heaven.",
+      "how": "The player blows into the small cup and also draws air back through it. Metal reeds at the feet of the pipes swing in both directions of the breath, so a chord never has to stop. A pipe sounds when a finger closes its small hole. Each chord grows and fades with one breath and flows into the next. In court music there are 11 usual chords. The other instruments take their pitch from the sho.",
+      "range": {
+        "low": "A4",
+        "high": "F#6",
+        "note": "Fifteen notes, not all half steps. Court music sets A to 430 Hz.",
+        "ref": 148
+      },
+      "written": null,
+      "tuning": [],
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 50,
+          "unit": "cm",
+          "ref": 151
+        },
+        {
+          "name": "Longest pipe, one from the 19th century",
+          "value": 45.4,
+          "unit": "cm",
+          "ref": 152
+        },
+        {
+          "name": "Shortest pipe of the same one",
+          "value": 18.1,
+          "unit": "cm",
+          "ref": 152
+        },
+        {
+          "name": "Width of the cup",
+          "value": 7,
+          "unit": "cm",
+          "ref": 151
+        }
+      ],
+      "materials": [
+        "bamboo, best smoked for many years",
+        "copper alloy reeds",
+        "wood and lacquer",
+        "silver bands",
+        "beeswax and pine resin"
+      ],
+      "quirks": [
+        {
+          "text": "Two of the 17 pipes have no reed and make no sound. They stay so that the sho looks like a phoenix with folded wings.",
+          "ref": 153
+        },
+        {
+          "text": "Breath is wet, and a wet reed goes silent. So the players turn the sho over a small heater before, during and after a concert.",
+          "ref": 154
+        },
+        {
+          "text": "The reeds are painted with a green mineral, malachite, rubbed on an ink stone. Drops of beeswax and pine resin tune them.",
+          "ref": 148
+        },
+        {
+          "text": "In May 2014 the astronaut Koichi Wakata played a sho in the International Space Station, together with a violin on the ground in Houston. He said that the sho needed no special tuning up there.",
+          "ref": 179
+        }
+      ],
+      "hear": [
+        {
+          "work": "Senshuraku",
+          "by": "Musicians of the Imperial Household, Tokyo",
+          "year": 2023,
+          "what": "Court music from an open concert. The sho lies above everything like thin light.",
+          "ref": 149
+        },
+        {
+          "work": "Drawing Restraint 9",
+          "by": "Björk, with Mayumi Miyata on the sho",
+          "year": 2005,
+          "what": "Music for a film by Matthew Barney. Some of its tracks belong almost alone to the sho.",
+          "ref": 155
+        }
+      ],
+      "links": {
+        "earlier": [
+          "sheng"
+        ],
+        "relatives": [
+          "harmonica",
+          "harmonium",
+          "accordion"
+        ]
+      },
+      "scene": [
+        "court",
+        "chamber"
+      ],
+      "look": "A bundle of 17 thin upright bamboo pipes in a circle on a small round cup, about 50 cm high and 7 cm wide (20 x 3 in). The pipes are straight, slim as a pencil and honey brown to dark brown. They have different lengths: the longest stand on two opposite sides and the shorter ones step down between them, so the outline is that of a bird with two raised wings. One shining silver band with engraving holds the pipes in the middle. The cup is black lacquer, round like a small bowl and pointed below, often with gold pictures. On one side sticks out a short flat mouthpiece with a silver plate. Each pipe has one tiny finger hole just above the cup. Between the two wings there is a gap for the right index finger. The feet of the pipes with their metal reeds are hidden in the cup.",
+      "home": {
+        "place": "Tokyo, Japan, with the musicians of the Imperial Household",
+        "people": "Japanese court and temple musicians",
+        "at": [
+          139.75,
+          35.68
+        ],
+        "region": "east-asia",
+        "ref": 149
+      },
+      "own": [
+        {
+          "text": "笙",
+          "lang": "ja",
+          "say": "shō"
+        }
+      ],
+      "tones": {
+        "what": "The 15 notes of the pipes, with A at 430 Hz as in court music. The names and the A come from the sources. The cents are a calculation with pure fifths from this A. No measured set of a whole sho was found.",
+        "notes": [
+          [
+            69,
+            -40
+          ],
+          [
+            71,
+            -36
+          ],
+          [
+            73,
+            -32
+          ],
+          [
+            74,
+            -42
+          ],
+          [
+            76,
+            -38
+          ],
+          [
+            78,
+            -34
+          ],
+          [
+            79,
+            -44
+          ],
+          [
+            80,
+            -30
+          ],
+          [
+            81,
+            -40
+          ],
+          [
+            83,
+            -36
+          ],
+          [
+            84,
+            -46
+          ],
+          [
+            85,
+            -32
+          ],
+          [
+            86,
+            -42
+          ],
+          [
+            88,
+            -38
+          ],
+          [
+            90,
+            -34
+          ]
+        ],
+        "ref": 150
+      },
+      "refs": [
+        156,
+        148,
+        151,
+        152,
+        153,
+        154,
+        149,
+        155,
+        150,
+        157,
+        179
+      ],
+      "respect": null
+    },
+    {
+      "id": "lesiba",
+      "name": "Lesiba",
+      "also": {
+        "other": [
+          "Gora",
+          "goura"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "311.121.222",
+      "from": 1668,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A string that you play with your breath. It is the national instrument of the Basotho in Lesotho. A flat piece of quill joins the string to the bow and trembles between the lips. A report from 1668 already describes the same thing at the Cape, among the Khoikhoi.",
+      "how": "The herder holds the end with the quill in both hands in front of the mouth. His lips almost touch it. He breathes in sharply, the quill flutters, and the string sings. When he breathes out, a grunt from the throat often comes with it. The throat and the mouth choose which overtone gets loud. So the tune jumps over the high steps of one single string.",
+      "range": {
+        "low": "G4",
+        "high": "Bb5",
+        "note": "The partials 5 to 12 of a string that would sound E flat 2. The pitch is an example from one notation of 1934.",
+        "ref": 158
+      },
+      "written": null,
+      "tones": {
+        "what": "The overtones 5, 6, 7, 8, 9, 10 and 12 of one string. The pitch follows a melody that Percival Kirby wrote down in 1934. The low tones are never heard alone. The third tone, overtone 7, is about a third of a half step lower than on a piano.",
+        "notes": [
+          [
+            67,
+            -14
+          ],
+          [
+            70,
+            2
+          ],
+          [
+            73,
+            -31
+          ],
+          [
+            75,
+            0
+          ],
+          [
+            77,
+            4
+          ],
+          [
+            79,
+            -14
+          ],
+          [
+            82,
+            2
+          ]
+        ],
+        "ref": 158
+      },
+      "sizes": [
+        {
+          "name": "Total length, a gora given to a museum in 1827",
+          "value": 117,
+          "unit": "cm",
+          "ref": 159
+        },
+        {
+          "name": "Length of the quill",
+          "value": 5,
+          "unit": "cm",
+          "ref": 160
+        }
+      ],
+      "materials": [
+        "stick of wood or bamboo",
+        "copper wire, once sinew",
+        "quill of a large bird",
+        "wooden peg"
+      ],
+      "quirks": [
+        {
+          "text": "Cows know their herder by his tune. When he plays, they come and stand close around him.",
+          "ref": 158
+        },
+        {
+          "text": "The news on Radio Lesotho begins with it. The rough, birdlike call is the signal of the station.",
+          "ref": 158
+        },
+        {
+          "text": "You need teeth to play. For herders who have lost them, a player named Molefi Khoele found help: the mouth guard of a boxer.",
+          "ref": 160
+        },
+        {
+          "text": "About 1811 an old man played for the traveler William Burchell. He sat on a rock with one finger in his ear and one in his nostril, and played the same 70 seconds again and again.",
+          "ref": 159
+        }
+      ],
+      "hear": [
+        {
+          "work": "Lesotho Calling",
+          "by": "Players of lesiba and sekhankula in Lesotho, recorded by Michael Baird",
+          "year": 2007,
+          "what": "Recorded in Lesotho in 2006. The breath in gives the clear tone, and the breath out often brings a grunt.",
+          "ref": 181
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "umrhubhe",
+          "uhadi",
+          "jews-harp",
+          "harmonica"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "story"
+      ],
+      "look": "A straight, thin stick of wood or bamboo, about 1 m long and as thick as a finger, with almost no bend. One thin copper wire runs along it, close to the wood, from end to end. At the far end the wire is wound around the stick or tied to a small peg. At the near end sits the special part. A small wooden peg with a slit is stuck in the stick, and a flat, white to grey piece of quill, 5 cm long and shaped like a narrow leaf, is held in it. The other end of the quill is tied to the wire, so the quill lies in line with the string and is a part of it. The quill is scraped so thin that light shines through. Nothing else is there: no gourd, no holes, no pegs to tune. Some sticks have rings of wire or a grip worn dark by the hands.",
+      "home": {
+        "region": "southern-africa",
+        "place": "Lesotho",
+        "people": "Basotho herders; the older gora belongs to the Khoikhoi and the San",
+        "at": [
+          29.07,
+          -29.29
+        ],
+        "ref": 158
+      },
+      "own": [
+        {
+          "text": "lesiba",
+          "lang": "st",
+          "say": "lesiba"
+        }
+      ],
+      "respectRef": 60,
+      "fromRef": 60,
+      "refs": [
+        160,
+        158,
+        159,
+        181,
+        161
+      ],
+      "respect": "It is the work and the joy of the herders of Lesotho. Boys must go to school today, so few of them learn it. Players call the pieces birds, not songs."
+    },
+    {
+      "id": "arghul",
+      "name": "Arghul",
+      "also": {
+        "fr": "Arghoul",
+        "other": [
+          "Yarghul"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": "422.211.2",
+      "from": 1823,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Two pipes of reed, tied side by side and played with one breath. The short pipe has the tune. The very long one holds a single deep note. People in Egypt and Palestine play it at weddings. A big French book on Egypt describes it in 1823, and its family of double pipes is more than 4,000 years old.",
+      "how": "Each pipe has its own small tongue, cut into the wall of the reed. Both mouthpieces go into the mouth together. All fingers work on the six holes of the short pipe, and the long pipe has no holes. The player breathes in through the nose while the cheeks press the air out, so the sound never stops. With one, two or three extra pieces the long pipe gets longer, and its note goes down to fit the next song.",
+      "range": {
+        "low": "F2",
+        "high": "G#4",
+        "note": "An arghul in Brussels. The short pipe has seven notes from G#3 to G#4. The long pipe gives E flat 3 alone, or C3, A2 or F2 with its extra pieces. These are the nearest piano notes.",
+        "ref": 162
+      },
+      "written": null,
+      "tones": {
+        "what": "The seven tones of the short pipe of an arghul in Brussels, as Victor Mahillon wrote them down in 1880. He gives notes and no finer values, so the real tones may lie a little beside them.",
+        "notes": [
+          [
+            56,
+            0
+          ],
+          [
+            59,
+            0
+          ],
+          [
+            61,
+            0
+          ],
+          [
+            63,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            66,
+            0
+          ],
+          [
+            68,
+            0
+          ]
+        ],
+        "ref": 162
+      },
+      "sizes": [
+        {
+          "name": "Total length, one that Edward Lane drew",
+          "value": 98,
+          "unit": "cm",
+          "ref": 163
+        },
+        {
+          "name": "Short pipe, instrument in Brussels",
+          "value": 43.5,
+          "unit": "cm",
+          "ref": 162
+        },
+        {
+          "name": "Long pipe without extra pieces",
+          "value": 55.5,
+          "unit": "cm",
+          "ref": 162
+        }
+      ],
+      "materials": [
+        "reed",
+        "thread with wax"
+      ],
+      "quirks": [
+        {
+          "text": "The names of the pipes tell their jobs. The short one is the body, badan. The long one is the ground, and the tune stands on it.",
+          "ref": 163
+        },
+        {
+          "text": "With all its pieces the drone of a large arghul can be 2.5 m long. That is longer than a tall person.",
+          "ref": 164
+        },
+        {
+          "text": "It is a thing for feasts. People say that its bright, nasal voice carries for kilometers.",
+          "ref": 164
+        },
+        {
+          "text": "A ruler of Egypt gave one to a museum in London. It is more than 1.4 m long.",
+          "ref": 162
+        }
+      ],
+      "hear": [
+        {
+          "work": "Arghul",
+          "by": "Mustafa Abdelazez Mohamed Amer",
+          "year": 2003,
+          "what": "The master from Egypt plays with a fiddle and a drum, recorded on one free day of a tour in Moscow. Try to find the moment when he breathes in. You will not hear it.",
+          "ref": 183
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "launeddas",
+          "aulos",
+          "clarinet",
+          "chalumeau",
+          "bagpipe"
+        ]
+      },
+      "scene": [
+        "folk",
+        "dance",
+        "street",
+        "solo"
+      ],
+      "look": "Two straight tubes of natural yellow reed lie side by side like two pencils of different length. Many tight rings of dark waxed thread tie them together. The short tube is about 43 cm long and has six round finger holes in one row. The long one has no holes and goes on far beyond the short one, for a whole length of about 1 m in many instruments. Its lower half is made of two or three separate pieces of reed, pushed into each other. Loose threads join the pieces, so that none gets lost. At the top each tube ends in a thinner little reed as long as a finger, with a slit that cuts free a flat tongue. The knots of the plant show as rings. The tubes are as thick as a thumb. Some have a small cone at the end of the long tube. There is no metal and no key.",
+      "home": {
+        "region": "north-africa",
+        "place": "Egypt, also Palestine and its neighbors",
+        "people": "Village and wedding musicians of Egypt and Palestine",
+        "at": [
+          30.75,
+          28.1
+        ],
+        "ref": 182
+      },
+      "own": [
+        {
+          "text": "أرغول",
+          "lang": "ar",
+          "say": "arghul",
+          "ref": 67
+        },
+        {
+          "text": "يرغول",
+          "lang": "ar",
+          "say": "yarghul",
+          "ref": 67
+        }
+      ],
+      "respectRef": null,
+      "fromRef": 66,
+      "refs": [
+        162,
+        163,
+        164,
+        183,
+        182,
+        165,
+        166,
+        184
+      ],
+      "respect": null
+    },
+    {
+      "id": "khaen",
+      "name": "Khaen",
+      "also": {
+        "other": [
+          "khene",
+          "kaen",
+          "Lao mouth organ"
+        ]
+      },
+      "section": "winds",
+      "group": "clarinets-and-saxophones",
+      "hs": null,
+      "from": 1855,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The bamboo mouth organ of the Lao people. Sixteen long pipes go through a small wooden wind box. It breathes in and out, plays chords, and hardly ever stops.",
+      "how": "Each pipe has a tiny tongue of metal inside the wind box and a small finger hole above it. If the hole is open, the pipe stays silent. When a finger closes the hole, the air in the pipe and the metal tongue swing together and the note sounds. It sounds the same when the player blows and when the player draws. So the music goes on with the breath, without a gap. A bit of putty on a hole holds one pipe as a drone while the other fingers play.",
+      "range": {
+        "low": "A3",
+        "high": "A5",
+        "note": "Two octaves of a natural minor scale. Each instrument has its own pitch, so A is only an example.",
+        "ref": 167
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Longest pipe of a khaen in New York (listed as Thai or Burmese)",
+          "value": 102.9,
+          "unit": "cm",
+          "ref": 170
+        },
+        {
+          "name": "Shortest pipe of that one",
+          "value": 73.7,
+          "unit": "cm",
+          "ref": 170
+        },
+        {
+          "name": "A very long one from about 1900, length",
+          "value": 216,
+          "unit": "cm",
+          "ref": 171
+        },
+        {
+          "name": "Width of the very long one",
+          "value": 14.5,
+          "unit": "cm",
+          "ref": 171
+        }
+      ],
+      "materials": [
+        "thin bamboo pipes",
+        "hardwood wind box",
+        "small metal reeds, often brass, bronze or silver",
+        "black wax",
+        "straw or cord for the ties"
+      ],
+      "quirks": [
+        {
+          "text": "The khaen gives the same note on the breath out and on the breath in. So a good player can go on for many minutes without a break.",
+          "ref": 167
+        },
+        {
+          "text": "In 1855 the second king of Siam played a bamboo instrument of nearly eight feet for a visitor, John Bowring, and then gave it to him. It had been a gift of the prince of Laos. It is the first dated khaen that we found.",
+          "ref": 180
+        },
+        {
+          "text": "King Mongkut of Siam later banned public shows of this Lao music. He feared for Thai culture, and he also named a drought as a reason.",
+          "ref": 172
+        },
+        {
+          "text": "It has been on a hard rock record. On the album Pump of Aerosmith, from 1989, Randy Raine-Reusch plays the khaen on Hoodoo.",
+          "ref": 173
+        }
+      ],
+      "hear": [
+        {
+          "work": "Hoodoo, on the album Pump",
+          "by": "Aerosmith, with Randy Raine-Reusch on khaen",
+          "year": 1989,
+          "what": "A short piece for the mouth organ that leads into the song Voodoo Medicine Man.",
+          "ref": 173
+        },
+        {
+          "work": "Suksanaen, on Music of Thailand",
+          "by": "A khaen player of Northeast Thailand, recorded by Howard K. Kaufman",
+          "year": 1960,
+          "what": "A piece that people often heard in the evening, by the river or under a tree. Listen for chords, drone and tune at once.",
+          "ref": 174
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "sheng",
+          "harmonica"
+        ]
+      },
+      "scene": [
+        "solo",
+        "folk",
+        "dance",
+        "story",
+        "rock"
+      ],
+      "look": "A narrow raft of sixteen thin bamboo pipes: two flat rows of eight, left and right, back to back. Each pipe is as thick as a finger, smooth and pale straw yellow. The pipes nearest to the face of the player are the longest, about 100 cm. Toward the far side they get shorter, step by step, to about 74 cm. So the top is a steep slope, and the lower ends are nearly level. About one third up from the lower end all pipes go through a wind box of polished, dark red wood, as large as a fist, long and round like a small barrel. The end at the mouth has a round blow hole, and the far end has a small knob. A thick belt of black wax closes the joints above and below the box. Just above the wax each pipe has a tiny round finger hole on its outer side. Two or three thin bands of straw go around all pipes, one near the lower end, others higher up. A small bright cloth may hang from the tip.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "Laos, and Isan in the northeast of Thailand",
+        "people": "Lao people, and Lao speaking people of Isan",
+        "at": [
+          102.6,
+          17.97
+        ],
+        "ref": 168
+      },
+      "own": [
+        {
+          "text": "ແຄນ",
+          "lang": "lo",
+          "say": "khaen"
+        },
+        {
+          "text": "แคน",
+          "lang": "th",
+          "say": "khaen"
+        }
+      ],
+      "tones": {
+        "what": "Fifteen different notes of a real sixteen pipe khaen, a natural minor scale with small shifts. T. E. Miller measured the steps in 1985. The source gives no pitch for the lowest note, so it is put on A here.",
+        "notes": [
+          [
+            57,
+            0
+          ],
+          [
+            59,
+            -10
+          ],
+          [
+            60,
+            -13
+          ],
+          [
+            62,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            65,
+            -13
+          ],
+          [
+            67,
+            0
+          ],
+          [
+            69,
+            5
+          ],
+          [
+            71,
+            -12
+          ],
+          [
+            72,
+            -12
+          ],
+          [
+            74,
+            5
+          ],
+          [
+            76,
+            11
+          ],
+          [
+            77,
+            -4
+          ],
+          [
+            79,
+            -12
+          ],
+          [
+            81,
+            5
+          ]
+        ],
+        "ref": 169
+      },
+      "refs": [
+        175,
+        168,
+        167,
+        169,
+        176,
+        177,
+        171,
+        170,
+        172,
+        173,
+        178,
+        174,
+        180
+      ],
+      "respect": "It is the national instrument of Laos. UNESCO says that it brings families and villages together, and anyone may join in."
     }
   ],
   "refs": [
@@ -2944,6 +4402,360 @@
       "title": "Pablo, Augustus",
       "publisher": "Encyclopedia.com",
       "url": "https://www.encyclopedia.com/education/news-wires-white-papers-and-books/pablo-augustus",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet choir",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clarinet_choir",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassklarinette",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Bassklarinette",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pierre-Louis Gautrot",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Pierre-Louis_Gautrot",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Khaen",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Khaen",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hohner",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hohner",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Altklarinette",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Altklarinette",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Launeddas, volume 1, by A. F. Weis Bentzon",
+      "publisher": "Iscandula",
+      "url": "https://www.launeddas.it/iscandula/downloads/pdf/libro_bentzon_vol1_italiano.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Is Launeddas, by A. F. Weis Bentzon",
+      "publisher": "Iscandula",
+      "url": "https://www.launeddas.it/iscandula/downloads/pdf/IS%20LAUNEDDAS%20BOOK%20web%202.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Launeddas",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Launeddas",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pungi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pungi",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kalbelia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kalbelia",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "C. R. Day, The Music and Musical Instruments of Southern India and the Deccan, 1891",
+      "publisher": "Internet Archive",
+      "url": "https://archive.org/details/musicmusicalinst00dayc",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pungi or Bin",
+      "publisher": "chandrakantha.com (David Courtney)",
+      "url": "https://chandrakantha.com/music-and-dance/instrumental-music/indian-instruments/pungi/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pungi, late 1800s",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/505231",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Can snakes really be charmed by music?",
+      "publisher": "Popular Science",
+      "url": "https://www.popsci.com/science/article/2011-11/fyi-can-snakes-really-be-charmed-music/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nagin (1954 film)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nagin_(1954_film)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pungi",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Pungi",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Timbre Analysis of the Hulusi, a Southwestern Chinese Free-Reed Instrument",
+      "publisher": "Zhejiang Normal University and University of Hamburg, arXiv",
+      "url": "https://arxiv.org/pdf/2609.17612",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "葫芦丝 (Hulusi)",
+      "publisher": "Wikipedia (Chinese)",
+      "url": "https://zh.wikipedia.org/wiki/%E8%91%AB%E8%8A%A6%E4%B8%9D",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hulusi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hulusi",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chinese flute Hulusi.wav (sound or video file)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Chinese_flute_Hulusi.wav",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sound 194910 by Zabuhailo",
+      "publisher": "Freesound",
+      "url": "https://freesound.org/people/Zabuhailo/sounds/194910/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "笙 (Sho)",
+      "publisher": "Wikipedia (Japanese)",
+      "url": "https://ja.wikipedia.org/wiki/%E7%AC%99",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Autumn gagaku concert, 22 October 2023",
+      "publisher": "Imperial Household Agency of Japan",
+      "url": "https://www.kunaicho.go.jp/about/gokomu/odemashi/activity/gagakuensoukai.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Composing for sho",
+      "publisher": "Chatori Shimizu, composer and sho player",
+      "url": "https://www.chatorishimizu.com/composingforsho",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "雅楽: the wind instruments, kinds",
+      "publisher": "Japan Arts Council, Cultural Digital Library",
+      "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc22/naritachi/gakki/ka1.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sho, Japanese, 19th century (object 503052)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503052",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sho (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sh%C5%8D_%28instrument%29",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "雅楽: how to play the sho, and its part",
+      "publisher": "Japan Arts Council, Cultural Digital Library",
+      "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc22/naritachi/gakki/ka3.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Drawing Restraint 9 (album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Drawing_Restraint_9_%28album%29",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "宮内庁楽部秋季雅楽演奏会 千秋楽.webm (sound or video file)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%AE%AE%E5%86%85%E5%BA%81%E6%A5%BD%E9%83%A8%E7%A7%8B%E5%AD%A3%E9%9B%85%E6%A5%BD%E6%BC%94%E5%A5%8F%E4%BC%9A_%E5%8D%83%E7%A7%8B%E6%A5%BD.webm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "篳篥 (Hichiriki)",
+      "publisher": "Wikipedia (Japanese)",
+      "url": "https://ja.wikipedia.org/wiki/%E7%AF%B3%E7%AF%A5",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lesiba",
+      "publisher": "Wikipedia, the free encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Lesiba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Henry Balfour: The Goura, 1902",
+      "publisher": "Zenodo",
+      "url": "https://zenodo.org/record/1449604",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pusetso Nyabela: Re-appropriating Seven of Lesotho’s Musical Instruments, 2022",
+      "publisher": "Morija Museum & Archives, Lesotho",
+      "url": "https://www.morijamuseum.org/_files/ugd/eedfa1_dd243f2a08bf4fe7a6ef58f6e3b78e6f.pdf?index=true",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "File: Lesiba skilful melody Kirby 1934, 190.mid",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lesiba_skilful_melody_Kirby_1934,_190.mid",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kathleen Schlesinger: Arghoul, Encyclopædia Britannica, 1911",
+      "publisher": "Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Arghoul",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Arghul",
+      "publisher": "Wikipedia, die freie Enzyklopädie",
+      "url": "https://de.wikipedia.org/wiki/Arghul",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Arghoul",
+      "publisher": "Wikipédia, l’encyclopédie libre",
+      "url": "https://fr.wikipedia.org/wiki/Arghoul",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "أرغول",
+      "publisher": "ويكيبيديا، الموسوعة الحرة",
+      "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B1%D8%BA%D9%88%D9%84",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "File: Arghul Egypt.jpg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Arghul_Egypt.jpg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Khaen, the bamboo free-reed mouth organ of Laos and Northeast Thailand: Notes for Composers",
+      "publisher": "Christopher Adler",
+      "url": "https://christopheradler.com/wp-content/uploads/2024/08/khaen-for-composers.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Khaen music of the Lao people",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/khaen-music-of-the-lao-people-01296",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Thailand Kaen baet 01, after T. E. Miller 1985",
+      "publisher": "DaMuSc, Scale Library",
+      "url": "https://scalelibrary.org/scales/damusc/Thailand_Kaen_baet_01/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Khaen, 19th century",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/500812",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Khaen, about 1900",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/505700",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mor lam",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mor_lam",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pump (album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pump_(album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music of Thailand, booklet of FE 4463, notes by Howard K. Kaufman, 1960",
+      "publisher": "Smithsonian Folkways Recordings",
+      "url": "https://folkways-media.si.edu/docs/folkways/artwork/FW04463.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Khene",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Khene",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "J. Cottingham: The khaen as a miniature pipe organ, ISMA 2019",
+      "publisher": "Deutsche Gesellschaft für Akustik",
+      "url": "https://pub.dega-akustik.de/ISMA2019/data/articles/000069.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Asian free reed instruments: khaen",
+      "publisher": "Henry Doktorski",
+      "url": "https://henrydoktorski.com/free-reed/essays/khaen.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Randy Raine-Reusch",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Randy_Raine-Reusch",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "若田光一さん、宇宙で雅楽器「笙」を演奏 (Wakata plays the sho in space)",
+      "publisher": "Sekai Nippo, 4 May 2014",
+      "url": "https://sub.worldtimes.co.jp/photonews/16840.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "J. Bowring: The Kingdom and People of Siam, vol. 1, 1857, pages 88 and 89",
+      "publisher": "Internet Archive",
+      "url": "https://archive.org/details/b29352447_0001",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lesotho Calling, lesiba and sekhankula music, recorded by Michael Baird",
+      "publisher": "SWP Records",
+      "url": "https://swp-records.com/music/033/lesotho-calling",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mustapha Abdel Aziz",
+      "publisher": "tanz raum",
+      "url": "https://www.tanz-raum.com/about-us/collaborating-artists/Mustapha-Abdel-Aziz/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mustafa Abdelazez Mohamed Amer: Arghul",
+      "publisher": "Cultural Center DOM, Moscow",
+      "url": "https://dom.com.ru/item/521/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "الآلات الموسيقية الشعبية الفلسطينية",
+      "publisher": "Palestinian National Information Center, WAFA",
+      "url": "https://web.archive.org/web/20210227005647/https://info.wafa.ps/ar_page.aspx?id=8793",
       "read": "2026-12-30"
     }
   ]

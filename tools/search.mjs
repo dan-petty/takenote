@@ -1,6 +1,6 @@
 // Writes data/search.json: the names that the search box finds, with their addresses: node tools/search.mjs   (a test fails when the file is old)
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { AGES } from '../src/core/ages.js'; import { SECTIONS } from '../src/core/library.js'; import { FAMILIES } from '../src/core/ranges.js'; import { plain } from '../src/core/search.js'; import { ensembles, lib, models, others, pieces, read, root, there, tours } from './data.mjs';
+import { AGES } from '../src/core/ages.js'; import { SECTIONS } from '../src/core/library.js'; import { FAMILIES } from '../src/core/ranges.js'; import { plain } from '../src/core/search.js'; import { REGIONS } from '../src/core/world.js'; import { ensembles, lib, models, others, pieces, read, root, there, tours } from './data.mjs';
 /** Short names that people type and that no data file has. */
 export const ALSO = {
   'field:violin': ['Geige'], 'field:alto': ['Alto'], 'field:double-bass': ['Bassgeige', 'Double base'], 'field:grand-piano': ['Piano', 'Pianoforte', 'Klavier', 'Fl\u00fcgel'], 'field:pipe-organ': ['Organ', 'Church organ', 'Orgel'], 'field:drum-kit': ['Drums', 'Drum set'], 'field:alto-saxophone': ['Saxophone', 'Sax'], 'field:french-horn': ['Horn'], 'field:classical-guitar': ['Guitar', 'Guitarra'], 'field:flute': ['Flauta'], 'field:harmonica': ['Mouth organ', 'Blues harp'], 'field:church-bell': ['Bell', 'Glocke', 'Campana', 'Cloche'], 'field:soprano': ['Singer', 'Voice of a woman'], 'field:tenor': ['Singer', 'Voice of a man'], 'field:minimoog': ['Synthesizer', 'Synth'],
@@ -32,6 +32,8 @@ export function lists() {
     { name: 'Tour', scene: 'tour', items: tours.map(t => row(t.id, t.name, t.what)) },
     { name: 'Sound', scene: 'sound', items: Object.entries(TOPICS).filter(([id]) => known.has(id)).map(([id, [name, more, short]]) => row(id, name, more, [short])) },
     { name: 'Period', scene: 'field', items: AGES.map((a, i) => row(`period-${a.era}`, a.name, `${a.years}${i ? AGES[i + 1] ? '' : ', the newest instruments' : ', the oldest instruments'}`)) },
+    { name: 'Region', scene: 'world', items: REGIONS.map(r => row(r.id, r.name, [...lib.values()].filter(x => x.home?.region === r.id).map(x => x.home.people).filter(Boolean).filter((p, i, l) => l.indexOf(p) === i).join(', '))) },
+    { name: 'Map', scene: 'world', items: [row('', 'World: where the instruments come from', 'map, home, country, region, origin'), row('travel', 'How instruments traveled', 'map, family tree, migration, routes')] },
     { name: 'Page', scene: 'range', items: [row('', 'Range: the lowest and the highest note', 'compass, pitch, great keyboard, size and pitch'), ...FAMILIES.map(([id, name]) => row(id, `Range: ${name.toLowerCase()}`, 'compass, pitch', FAMILY[id]))] },
   ].filter(k => k.items.length);
 }

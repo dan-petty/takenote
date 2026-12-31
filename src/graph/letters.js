@@ -10,7 +10,7 @@ for (const line of atob(data).split('\n')) {
   for (let i = 10; i + 1 < c.length; i += 2) if (line[i] === ' ') strokes.push([]); else strokes.at(-1).push([c[i], 9 - c[i + 1]]);
   glyphs.set(parseInt(line.slice(0, 5)), { left: c[8], right: c[9], strokes });
 }
-const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, '\'').replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/\u00df/g, 'ss');
+const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019\u02bb\u02bc]/g, '\'').replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/\u00df/g, 'ss').replace(/\u0111/g, 'd').replace(/\u0110/g, 'D');
 
 /** Can this text be lettered? Scripts outside ASCII are not in the font. */
 export const letterable = text => [...clean(text)].every(c => glyphs.has(number[c]) || /\s/.test(c));

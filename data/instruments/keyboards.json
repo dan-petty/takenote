@@ -20,6 +20,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-africa",
+        "place": "Alexandria, Egypt",
+        "people": "The Greek engineer Ctesibius",
+        "at": [
+          29.92,
+          31.16
+        ],
+        "ref": 0
+      },
       "what": "The king of instruments. Wind blows through hundreds or thousands of pipes, and one player with two hands and two feet can fill a cathedral. The idea is more than 2,000 years old.",
       "how": "A blower or bellows fills a box with air under light pressure. A key opens a valve under a pipe, and the pipe sounds as long as you hold the key. Most pipes work like a recorder: air hits a sharp edge and the column of air in the pipe vibrates. Reed pipes have a metal tongue that buzzes, like a clarinet. Each pipe gives only one note. The player pulls knobs, the stops, to choose which rows of pipes join in.",
       "range": {
@@ -112,14 +122,13 @@
         }
       ],
       "links": {
-        "earlier": [
-          "panpipes"
-        ],
+        "earlier": [],
         "relatives": [
           "portative-organ",
           "regal",
           "harmonium",
-          "hammond-organ"
+          "hammond-organ",
+          "panpipes"
         ]
       },
       "scene": [
@@ -156,6 +165,16 @@
       "about": true,
       "to": 1600,
       "back": 1958,
+      "home": {
+        "region": "southern-europe",
+        "place": "Spain has early pictures of it. Italy loved it",
+        "people": null,
+        "at": [
+          -4.02,
+          39.86
+        ],
+        "ref": 8
+      },
       "what": "A tiny pipe organ that you carry on a strap or hold on your knee. One hand plays the keys and the other works the bellows. You see it in the arms of angels in many old paintings.",
       "how": "A small bellows at the back pushes air into a flat box, the windchest. Each key or button opens the way to one pipe, and the pipe speaks like a recorder. There is no air tank. So the sound stops when the bellows stops, and the player shapes each phrase with the left hand, as a singer does with the breath.",
       "range": {
@@ -231,12 +250,12 @@
       ],
       "links": {
         "earlier": [
-          "panpipes",
           "pipe-organ"
         ],
         "relatives": [
           "regal",
-          "recorder"
+          "recorder",
+          "panpipes"
         ]
       },
       "scene": [
@@ -272,6 +291,16 @@
       "about": true,
       "to": 1750,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Southern Germany, perhaps Nuremberg",
+        "people": null,
+        "at": [
+          11.08,
+          49.45
+        ],
+        "ref": 16
+      },
       "what": "A small table organ with buzzing metal reeds in place of real pipes. It is loud, nasal and rude, and opera composers of the 1600s used it for the world of the dead.",
       "how": "Bellows push air past thin brass tongues. Each tongue beats against a small metal tube many times a second and makes a buzz, a little like the reed of a clarinet. A wire presses on the tongue and sets how much of it can move, and that sets the pitch. In a big organ a long pipe makes such a buzz round. Here the tube is only a few centimeters long, so the sound stays raw.",
       "range": {
@@ -385,6 +414,16 @@
       "about": true,
       "to": 1850,
       "back": 1897,
+      "home": {
+        "region": "central-europe",
+        "place": "Germany. A German poem names it first, in 1404",
+        "people": null,
+        "at": [
+          8.92,
+          52.29
+        ],
+        "ref": 19
+      },
       "what": "A small, very quiet keyboard for the home. For more than 400 years people practiced, composed and learned on it, and C. P. E. Bach liked it best of all keyboards.",
       "how": "At the far end of each key stands a small brass blade, the tangent. It strikes a pair of strings and stays there as long as you hold the key. So the tangent starts the sound and also marks the end of the vibrating string, like a finger on a guitar neck. Press harder and the note gets louder. Rock the key and the pitch wavers. Strips of cloth stop the string when the key goes up.",
       "range": {
@@ -513,6 +552,16 @@
       "about": true,
       "to": 1700,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Prague is the first to name it, about 1460. Italy and Flanders built many",
+        "people": "Paulus Paulirinus of Prague, who wrote about it",
+        "at": [
+          14.42,
+          50.09
+        ],
+        "ref": 23
+      },
       "what": "The small, box-shaped sister of the harpsichord, with one string for each key. It was the home keyboard of the time of Elizabeth I, and people put it on a table to play.",
       "how": "Each key lifts a thin slip of wood, the jack. A small quill in the jack plucks the string as it goes up. On the way down the quill swings aside and a piece of cloth stops the string. The strings run from left to right, almost parallel to the keyboard. In the Flemish type called muselar the quill plucks nearer to the middle of the string, so the tone is round and dark like a flute.",
       "range": {
@@ -649,6 +698,16 @@
       "about": true,
       "to": 1800,
       "back": 1900,
+      "home": {
+        "region": "southern-europe",
+        "place": "Padua, Italy, in 1397",
+        "people": "Hermann Poll, who said that he invented it",
+        "at": [
+          11.88,
+          45.41
+        ],
+        "ref": 31
+      },
       "what": "The big plucked keyboard of the Baroque. It played solos, and it held almost every orchestra and opera together with its chords.",
       "how": "A key lifts a thin slip of wood, the jack. A small pick in it, made of quill or plastic, plucks the string. When the key goes up, the pick swings past the string and a piece of felt stops the sound. A harder touch does not make the note louder. To change the volume or the color, the player pulls stops that add more sets of strings, some an octave higher, or moves to the second keyboard.",
       "range": {
@@ -790,6 +849,16 @@
       "about": true,
       "to": 1840,
       "back": 1950,
+      "home": {
+        "region": "southern-europe",
+        "place": "Florence, Italy",
+        "people": "The maker Bartolomeo Cristofori",
+        "at": [
+          11.26,
+          43.77
+        ],
+        "ref": 41
+      },
       "what": "The early piano, from its invention in Florence to the time of Beethoven. It is light, made of wood, and has a clear, quick voice. Haydn and Mozart wrote for this sound.",
       "how": "A key throws a small hammer with a leather skin against two or three thin strings and falls back at once, so the strings are free to ring. A harder touch gives a louder note. A harpsichord could not do that, so Italians called the new instrument soft and loud, piano e forte. The tone dies away faster than on a modern piano. On many, knee levers under the keyboard lift the dampers or slide a strip of cloth between hammers and strings.",
       "range": {
@@ -914,6 +983,16 @@
       "about": true,
       "to": 1900,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "London, England",
+        "people": "The maker Johannes Zumpe, who came from Germany",
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 47
+      },
       "what": "A piano in the shape of a table. It was cheap and small, and it brought the piano into thousands of homes before the upright took its place.",
       "how": "Small hammers strike strings that lie almost across the player, from left to right, as in a clavichord. This lets the case be a simple box. The first English ones had a very plain and cheap action. Later ones got a part that lets the hammer go just before it hits, as on every piano today.",
       "range": {
@@ -1023,6 +1102,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "London, England",
+        "people": "The maker Americus Backers, and then John Broadwood and Robert Stodart",
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 164
+      },
       "what": "The big horizontal piano of the concert hall. An iron frame holds more than 20 tons of string pull, so one player can stand up to a whole orchestra.",
       "how": "A key throws a felt hammer up against the strings, two or three for most notes. The hammer flies free for the last few millimeters and touches the string for 4 thousandths of a second in the bass, and for less than one at the top. The strings are too thin to move much air, so a wooden bridge carries the vibration to a large thin plate of spruce, the soundboard. The right pedal lifts all dampers. The left one moves the hammers to the side, so that they hit fewer strings.",
       "range": {
@@ -1148,7 +1237,8 @@
         153,
         159,
         160,
-        161
+        161,
+        164
       ]
     },
     {
@@ -1166,6 +1256,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Philadelphia, Pennsylvania, United States",
+        "people": "The inventor John Isaac Hawkins",
+        "at": [
+          -75.18,
+          39.95
+        ],
+        "ref": 61
+      },
       "what": "The piano that stands against the wall. The strings go up and down, so a full keyboard fits in a small room. It is the piano of homes, schools, bars and many famous records.",
       "how": "The strings and the soundboard stand upright behind the keys. The hammers move forward against the strings, not up, so gravity cannot bring them back. Small springs do it. In many uprights the middle pedal lowers a strip of felt between hammers and strings, for quiet practice.",
       "range": {
@@ -1288,6 +1388,16 @@
       "about": true,
       "to": 1932,
       "back": 1960,
+      "home": {
+        "region": "north-america",
+        "place": "Detroit, Michigan, United States",
+        "people": "The inventor Edwin Votey",
+        "at": [
+          -83.05,
+          42.33
+        ],
+        "ref": 63
+      },
       "what": "A piano that plays from a roll of paper with holes. Before radio and good records, it was the way to have a real piano play at home without lessons.",
       "how": "You press two pedals in turn, and they pump air out of the instrument, so that there is suction inside. A paper roll moves over a metal bar with one small hole for each note. When a hole in the paper meets a hole in the bar, air rushes in. This tiny breath opens a valve, a small bellows folds up at once, and it pushes the hammer of that note. Levers let you change speed and loudness. So you still make the music, and the roll only finds the notes.",
       "range": {
@@ -1418,6 +1528,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "The maker Alexandre Debain",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 165
+      },
       "what": "A small organ without pipes. Air makes thin metal tongues sing. It stood in thousands of homes, village churches and chapels, and a folding type can go anywhere.",
       "how": "Two pedals pump air past thin brass tongues. Each tongue swings through a slot in a metal frame without touching it, so its pitch hardly changes when you pump harder. Only the loudness changes. A stop called Expression cuts out the air tank. Then the pressure of your feet shapes every note, like breath. American organs work the other way around and suck the air in through the reeds.",
       "range": {
@@ -1505,7 +1625,8 @@
       "links": {
         "earlier": [
           "pipe-organ",
-          "regal"
+          "regal",
+          "sheng"
         ],
         "relatives": [
           "accordion",
@@ -1530,7 +1651,8 @@
         75,
         76,
         77,
-        78
+        78,
+        165
       ]
     },
     {
@@ -1551,6 +1673,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "The Mustel family of makers",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 79
+      },
       "what": "A keyboard that looks like a small upright piano and sounds like tiny soft bells. It has no strings. Felt hammers strike steel plates.",
       "how": "A key throws a felt hammer onto a steel plate from above. Under each plate sits a hollow wooden box, the resonator, that is tuned to the note. It makes the low part of the tone stronger and keeps the metal from sounding sharp. The felt and the wooden boxes make it softer than a glockenspiel. A pedal lifts the dampers so that the notes ring on.",
       "range": {
@@ -1688,6 +1820,16 @@
       "about": false,
       "to": 1830,
       "back": 1982,
+      "home": {
+        "region": "western-europe",
+        "place": "London, England",
+        "people": "Benjamin Franklin, who heard wine glasses played in Cambridge",
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 86
+      },
       "what": "Benjamin Franklin invented it in 1761. Glass bowls turn on a rod and sing when wet fingers touch their rims.",
       "how": "The bowls sit one inside the other on an iron rod, and a foot treadle or a motor turns them all. A wet finger on a rim sticks and slips many times each second, like a bow on a string. This makes the whole bowl ring. Big bowls give low notes and small bowls high ones. More pressure makes the tone louder, and it can last as long as you like. You can play up to ten notes at once.",
       "range": {
@@ -1813,6 +1955,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Germany, and from 1872 Philadelphia in the United States",
+        "people": "German toy makers. One of them, Albert Schoenhut, moved to Philadelphia",
+        "at": [
+          9.65,
+          48.7
+        ],
+        "ref": 166
+      },
       "what": "A child-size piano that sounds like a music box. It was made as a toy, but composers have written serious music for it since 1948.",
       "how": "There are no strings. Each key throws a small hammer against a thin metal rod that is fixed at one end. The rod rings like a tiny bell with a hard, bright tone. Its overtones do not fit the note well, so it often sounds a little out of tune.",
       "range": {
@@ -1926,7 +2078,8 @@
         92,
         93,
         150,
-        155
+        155,
+        166
       ]
     },
     {
@@ -1947,6 +2100,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Vienna, Austria",
+        "people": "The maker Cyrill Demian. Others built such instruments before him",
+        "at": [
+          16.37,
+          48.21
+        ],
+        "ref": 99
+      },
       "what": "A reed organ that you wear on your chest. The right hand plays the tune, the left hand plays bass and whole chords with single buttons, and the arms make the breath.",
       "how": "Between the two halves is a folded bellows. When you pull or push it, air flows through the slots of small metal plates. On each slot sits a thin steel tongue that swings freely in and out and chops the air into sound. A key only opens the way to its tongue. The bellows make the loudness, like the bow of a violin. Two or three tongues with slightly different tuning can sound together, and this gives the trembling tone of French cafés.",
       "range": {
@@ -2080,6 +2243,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "London, England",
+        "people": "The scientist Charles Wheatstone",
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 104
+      },
       "what": "A small six-sided squeezebox with buttons at both ends. It works with free reeds, like the accordion, but each button gives one single note and no ready-made chords.",
       "how": "You push and pull a folded bellows between your hands. A button opens a small hole, and the air passes a thin metal tongue in a frame. The tongue swings through its frame and back many times a second, and this chops the air into sound. Its length and weight set the pitch. In the English type a button gives the same note both ways. In the Anglo type it gives one note on the push and another on the pull.",
       "range": {
@@ -2139,7 +2312,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "sheng"
+        ],
         "relatives": [
           "bandoneon",
           "accordion",
@@ -2178,6 +2353,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Krefeld and Saxony, Germany",
+        "people": "The music dealer Heinrich Band and the maker Carl Friedrich Uhlig",
+        "at": [
+          6.56,
+          51.33
+        ],
+        "ref": 167
+      },
       "what": "A square German squeezebox that became the soul of the tango. It has a dark, breathing voice, and it is one of the hardest instruments to learn.",
       "how": "You hold it on your knee and open and close a long bellows. Each button lets air pass two steel tongues that are tuned an octave apart, so every note has a bright shadow. On the classic model most buttons give one note when you open the bellows and another when you close it. So 71 buttons make 142 tones. The player has to learn four different button maps, two for each hand.",
       "range": {
@@ -2287,7 +2472,8 @@
         113,
         114,
         115,
-        122
+        122,
+        167
       ]
     },
     {
@@ -2306,6 +2492,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Oudenaarde, Belgium, and the Low Countries",
+        "people": null,
+        "at": [
+          3.6,
+          50.84
+        ],
+        "ref": 118
+      },
       "what": "A tower full of tuned bells with a keyboard. One player can fill a whole city with music, and nobody down in the street sees who plays.",
       "how": "The player sits in a cabin in the tower and presses wooden levers down with closed fists. The heavy bells also have pedals. Each lever pulls a wire that swings an iron clapper against the inside of a bell. The bell itself does not move. A harder stroke makes a louder note. The bells have no dampers, so the low ones ring on under the tune.",
       "range": {
@@ -2438,6 +2634,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "west-asia",
+        "place": "Constantinople, now Istanbul in Türkiye",
+        "people": null,
+        "at": [
+          28.8,
+          41.1
+        ],
+        "ref": 125
+      },
       "what": "A real pipe organ that you can carry through a door. Today most of them are wooden chests with a keyboard on top. In early music such a chest plays the soft chords under the singers.",
       "how": "A blower, or in old times a helper at the bellows, fills a box with air. A key opens a valve, and air streams into a pipe. The main row has wooden pipes with a stopper at the top. A closed pipe sounds an octave lower than an open one of the same length, so deep notes fit into a low chest. Knobs add rows that sound one or two octaves higher.",
       "range": {
@@ -2558,6 +2764,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Seattle, Washington, United States",
+        "people": "The composer John Cage",
+        "at": [
+          -122.33,
+          47.61
+        ],
+        "ref": 135
+      },
       "what": "A normal piano with screws, bolts and bits of rubber between its strings. One pianist now sounds like a whole group of drums, gongs and bells.",
       "how": "Most notes of a piano have three strings. The player pushes an object between two of them, often at a place that the composer measured. A bolt makes the string heavier at this spot. The string can no longer swing in even parts, so its overtones go out of tune with each other, as in a bell or a gong. Rubber swallows the sound and leaves a short, dull thud. The hammers and the keys work as always.",
       "range": {
@@ -2690,6 +2906,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "London, England",
+        "people": "George Frideric Handel, who used one in Saul",
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 141
+      },
       "what": "A glockenspiel with the keys of a piano. It is the magic bells of Papageno, the bird catcher in Mozart's opera The Magic Flute.",
       "how": "Each key throws a small hammer with a hard head of metal against a steel bar. The bar rings with a clear, sharp sound. A celesta has soft hammers of felt and sounds much rounder. When the key comes up, a damper stops the bar. A pedal holds the dampers away, so that the notes ring on. With ten fingers you can play chords that two mallets cannot reach.",
       "range": {
@@ -3789,6 +4015,30 @@
       "title": "Organo positivo",
       "publisher": "Wikipedia (Italian)",
       "url": "https://it.wikipedia.org/wiki/Organo_positivo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Americus Backers",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Americus_Backers",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alexandre Debain",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alexandre_Debain",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The History and Purpose of Toy Pianos",
+      "publisher": "CMUSE",
+      "url": "https://www.cmuse.org/the-history-and-purpose-of-toy-pianos/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bandoneon",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Bandoneon",
       "read": "2026-12-30"
     }
   ]

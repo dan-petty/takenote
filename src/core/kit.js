@@ -57,11 +57,11 @@ export function weld(o, hint = {}) { o.updateMatrixWorld(true); const inv = o.ma
 /** Merge the meshes of an object into one geometry that keeps the tone, the accent and the grain of each, for many small copies in more than one color. Repeated pieces of many() count one by one. The mesh that shows it needs the tone 0 and no accent. */
 export function paint(o) {
   o.updateMatrixWorld(true); const gs = [], at = new T.Matrix4(), one = new T.Matrix4();
-  o.traverse(m => { if (!m.isMesh || m.isLinks) return; const own = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry, { tone = .5, accent = 0 } = m.userData;
+  o.traverse(m => { if (!m.isMesh || m.isLinks) return; const { index, attributes: { position, normal } } = m.geometry, n = position.count, { tone = .5, accent = 0 } = m.userData, corners = index ? index.array : [...Array(n).keys()]; // neighbors share their points: hundreds of models then need much less memory and time
     for (let i = 0; i < (m.isInstancedMesh ? m.count : 1); i++) {
-      at.copy(m.matrixWorld); if (m.isInstancedMesh) { m.getMatrixAt(i, one); at.multiply(one); } const g = own.clone().applyMatrix4(at); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
-      if (at.determinant() < 0) for (const { array: a } of Object.values(g.attributes)) for (let t = 0; t < a.length; t += 9) for (let q = 3; q < 6; q++) [a[t + q], a[t + q + 3]] = [a[t + q + 3], a[t + q]]; // a mirrored piece must not turn inside out
-      const n = g.attributes.position.count, grain = longAxis(g.attributes.position.array); gs.push(g.setAttribute('aTone', new T.BufferAttribute(new Float32Array(n).fill(Math.min(1, tone) + 2 * accent), 1)).setAttribute('aGrain', new T.BufferAttribute(Int8Array.from({ length: 4 * n }, (_, i) => 127 * (grain[i & 3] || 0)), 4, true)));
+      at.copy(m.matrixWorld); if (m.isInstancedMesh) { m.getMatrixAt(i, one); at.multiply(one); } const g = new T.BufferGeometry().setAttribute('position', position.clone()).setAttribute('normal', normal.clone()).applyMatrix4(at), ix = Uint32Array.from(corners);
+      if (at.determinant() < 0) for (let t = 1; t < ix.length; t += 3) [ix[t], ix[t + 1]] = [ix[t + 1], ix[t]]; // a mirrored piece must not turn inside out
+      const grain = Int8Array.from([...longAxis(g.attributes.position.array), 0], v => 127 * v), grains = new Int32Array(n).fill(new Int32Array(grain.buffer)[0]); /* four bytes at once */ gs.push(g.setIndex(new T.BufferAttribute(ix, 1)).setAttribute('aTone', new T.BufferAttribute(new Float32Array(n).fill(Math.min(1, tone) + 2 * accent), 1)).setAttribute('aGrain', new T.BufferAttribute(new Int8Array(grains.buffer), 4, true)));
     } });
   return mergeGeometries(gs);
 }

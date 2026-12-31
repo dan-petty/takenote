@@ -3,11 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { REGIONS } from '../src/core/world.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FOLDER = path.join(ROOT, 'data/instruments');
 export const SECTIONS = ['strings', 'keyboards', 'winds', 'brass', 'percussion', 'electronic', 'voice'];
-export const PLACES = ['orchestra', 'chamber', 'early', 'opera', 'band', 'church', 'folk', 'jazz', 'rock', 'studio', 'electronic', 'solo'];
+export const PLACES = ['orchestra', 'chamber', 'early', 'opera', 'band', 'church', 'folk', 'jazz', 'rock', 'studio', 'electronic', 'solo', 'court', 'ceremony', 'dance', 'story', 'street'];
 /** What kind of ensemble. The bands of the last four play to the front. */
 export const KINDS = ['orchestra', 'opera', 'church', 'band', 'chamber', 'jazz', 'rock', 'electronic', 'studio'];
 const UNITS = ['mm', 'cm', 'm', 'kg', 'g'];
@@ -28,7 +29,7 @@ export function faults(file, ids) {
   refs.forEach((r, i) => { if (!r.title || !r.publisher || !/^https?:\/\/\S+$/.test(r.url || '')) out.push(`refs[${i}]: needs title, publisher and url`); });
   for (const x of file.items) {
     const cite = (n, where) => { if (!Number.isInteger(n) || !refs[n]) say(x, `${where} has no source`); else { used.add(n); if (!x.refs?.includes(n)) say(x, `source ${n} of ${where} is not in its "refs"`); } };
-    const text = (key, least, most) => { const v = x[key]; if (typeof v !== 'string' || v.length < least || v.length > most) say(x, `"${key}" needs ${least} to ${most} letters, it has ${v?.length ?? 0}`); };
+    const text = (key, least, most, of = x, where = '') => { const v = of[key]; if (typeof v !== 'string' || v.length < least || v.length > most) say(x, `${where}"${key}" needs ${least} to ${most} letters, it has ${v?.length ?? 0}`); };
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.id || '')) say(x, 'the id may have only small letters, digits and hyphens');
     if (seen.has(x.id)) say(x, 'the id is there twice'); seen.add(x.id);
     text('name', 2, 40); text('what', 40, 320); text('how', 80, 700); text('look', 80, 900);
@@ -51,8 +52,16 @@ export function faults(file, ids) {
     for (const h of x.hear || []) { if (!h.work || !h.by || !Number.isInteger(h.year)) say(x, `hear ${h.work}: needs work, by and year`); cite(h.ref, `hear ${h.work}`); }
     for (const k of ['earlier', 'relatives']) { if (!Array.isArray(x.links?.[k])) say(x, `links.${k} must be a list`); for (const i of x.links?.[k] || []) { if (i === x.id) say(x, 'it has a link to itself'); if (ids && !ids.has(i)) say(x, `links.${k}: there is no ${i}`); } }
     if (!x.scene?.length || x.scene.some(s => !PLACES.includes(s))) say(x, `"scene" needs one or more of ${PLACES.join(', ')}`);
+    for (const [k, v] of Object.entries(x.also || {})) if (k === 'other' ? !Array.isArray(v) || v.some(n => typeof n !== 'string') : typeof v !== 'string') say(x, `also: "${k}" needs ${k === 'other' ? 'a list of names' : 'one name'}`);
+    const h = x.home; if (!h) say(x, 'it has no "home"'); else {
+      if (!REGIONS.some(r => r.id === h.region)) say(x, `unknown region ${h.region}`); if (!(h.place?.length >= 2 && h.place.length <= 90)) say(x, 'home: "place" needs 2 to 90 letters'); if (h.people != null && !(h.people.length >= 2 && h.people.length <= 160)) say(x, 'home: "people" needs 2 to 160 letters, or null');
+      if (!(h.at?.length === 2 && Math.abs(h.at[0]) <= 180 && Math.abs(h.at[1]) <= 84)) say(x, 'home: "at" needs [longitude, latitude]'); cite(h.ref, 'home');
+    }
+    for (const o of x.own || []) { if (!o.text || !/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(o.lang || '')) say(x, `own: ${o.text} needs a text and a language such as "ar"`); if (o.say != null && !(o.say.length >= 1 && o.say.length <= 80)) say(x, `own: "say" of ${o.text} needs 1 to 80 letters`); }
+    if (x.tones) { const l = x.tones.notes; text('what', 20, 400, x.tones, 'tones: '); cite(x.tones.ref, 'tones'); if (!(l?.length >= 2 && l.length <= 60) || l.some(n => !(Number.isInteger(n[0]) && n[0] >= 0 && n[0] < 128 && Math.abs(n[1]) <= 50))) say(x, 'tones: "notes" needs 2 to 60 pairs of a key and its cents, -50 to 50'); else if (x.range && l.some(([n, c]) => n + c / 100 < midi(x.range.low) - 1 || n + c / 100 > midi(x.range.high) + 1)) say(x, 'tones: a note is outside of the range'); }
+    if (x.respect != null) text('respect', 20, 320);
     for (const r of x.refs || []) { if (!refs[r]) say(x, `refs: there is no source ${r}`); used.add(r); }
-    for (const k of ['what', 'how', 'look']) if (/[\u2014\u2013]/.test(x[k] || '')) say(x, `"${k}" has a dash: write two sentences`);
+    for (const [k, v] of [...['what', 'how', 'look', 'respect'].map(k => [k, x[k]]), ['tones', x.tones?.what], ['home', x.home?.place]]) if (/[\u2014\u2013]/.test(v || '')) say(x, `"${k}" has a dash: write two sentences`);
   }
   refs.forEach((r, i) => { if (!used.has(i)) out.push(`refs[${i}] ${r.url}: nobody uses it`); });
   return out;
@@ -83,6 +92,14 @@ export function ensembleFaults(file, ids, scores) {
   refs.forEach((r, i) => { if (!used.has(i)) out.push(`refs[${i}] ${r.url}: nobody uses it`); }); return out;
 }
 
+/** All faults of data/regions.json: each region of the map has a short story with sources, and its sign shows pieces from there. homes: Map of instrument to region. */
+export function regionFaults(file, homes) {
+  const out = [], refs = file.refs || [], used = new Set(); refs.forEach((r, i) => { if (!r.title || !r.publisher || !/^https?:\/\/\S+$/.test(r.url || '')) out.push(`refs[${i}]: needs title, publisher and url`); });
+  for (const r of REGIONS) { const q = (file.items || []).filter(i => i.id === r.id); if (q.length !== 1) { out.push(`${r.id}: it is there ${q.length} times`); continue; } if (![2, 3].includes(q[0].story?.length)) out.push(`${r.id}: the story needs two or three sentences`); for (const s of q[0].story || []) { if (!(s.text?.length >= 30 && s.text.length <= 220)) out.push(`${r.id}: a sentence needs 30 to 220 letters`); if (/[\u2014\u2013]/.test(s.text || '')) out.push(`${r.id}: the story has a dash: write two sentences`); if (!refs[s.ref]) out.push(`${r.id}: a sentence has no source`); used.add(s.ref); } }
+  for (const r of REGIONS) for (const t of r.tell) if (homes.get(t) !== r.id) out.push(`${r.id}: its sign shows ${t}, which has its home in ${homes.get(t)}`);
+  refs.forEach((r, i) => { if (!used.has(i)) out.push(`refs[${i}] ${r.url}: nobody uses it`); }); return out;
+}
+
 /** All files of the folder: [{ name, file }]. */
 export const load = (names = fs.existsSync(FOLDER) ? fs.readdirSync(FOLDER).filter(f => f.endsWith('.json')).map(f => path.join(FOLDER, f)) : []) => names.map(n => ({ name: path.basename(n), file: JSON.parse(fs.readFileSync(n, 'utf8')) }));
 
@@ -90,6 +107,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const PARTS = path.join(ROOT, 'data/parts'), named = process.argv.slice(2), isPart = f => path.basename(path.dirname(path.resolve(f))) === 'parts', texts = named.length ? named.filter(isPart) : fs.existsSync(PARTS) ? fs.readdirSync(PARTS).filter(f => f.endsWith('.json')).map(f => path.join(PARTS, f)) : [];
   let m = 0; for (const f of texts) for (const x of partFaults(JSON.parse(fs.readFileSync(f, 'utf8')))) { console.log(`parts/${path.basename(f)}: ${x}`); m++; } if (texts.length) console.log(m ? `${m} faults in the texts of the parts` : `${texts.length} texts of parts, no faults`);
   const BANDS = path.join(ROOT, 'data/ensembles.json'), isBands = f => path.resolve(f) === BANDS; if (fs.existsSync(BANDS) && (!named.length || named.some(isBands))) { const all = new Set(load().flatMap(f => f.file.items.map(i => i.id))), notes = path.join(ROOT, 'data/scores'), bad = ensembleFaults(JSON.parse(fs.readFileSync(BANDS, 'utf8')), all, new Set(fs.existsSync(notes) ? fs.readdirSync(notes).filter(f => f.endsWith('.abc')).map(f => f.slice(0, -4)) : [])); for (const x of bad) console.log(`ensembles: ${x}`); m += bad.length; if (!bad.length) console.log('ensembles, no faults'); } if (named.length && named.every(f => isPart(f) || isBands(f))) process.exit(m ? 1 : 0);
+  const LANDS = path.join(ROOT, 'data/regions.json'); if (!named.length) { const bad = regionFaults(JSON.parse(fs.readFileSync(LANDS, 'utf8')), new Map(load().flatMap(f => f.file.items.map(i => [i.id, i.home?.region])))); for (const x of bad) console.log(`regions: ${x}`); m += bad.length; if (!bad.length) console.log('regions, no faults'); }
   const own = named.filter(f => !isPart(f) && !isBands(f)), files = load(own.length ? own : undefined), ids = new Set([...files, ...(own.length ? load() : [])].flatMap(f => f.file.items.map(i => i.id)));
   let n = 0; for (const { name, file } of files) for (const f of faults(file, ids)) { console.log(`${name}: ${f}`); n++; }
   console.log(n ? `${n} faults` : `${files.reduce((k, f) => k + f.file.items.length, 0)} instruments, no faults`); process.exit(n || m ? 1 : 0);

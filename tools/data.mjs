@@ -27,6 +27,6 @@ function instrument(voice) {
   const name = voice.replace(/\(.*?\)|,.*$|\bin [A-H]\b.*$|\b(I{1,3}|IV|V|\d+)\b|\b[Ss]olo\b/g, ' ').trim(), x = name && find(instrument.list, name)[0]; return x?.a.includes(` ${plain(name)}`) ? lib.get(x.arg) : undefined;
 }
 /** All other names of an instrument, in all languages. */
-export function others(x) { return [...new Set(Object.values(x.also || {}).flat().filter(Boolean))]; }
+export function others(x) { return [...new Set([...Object.values(x.also || {}).flat(), ...(x.own || []).map(o => o.text)].filter(Boolean))]; }
 /** The page of a license that begins with its short name, such as "CC BY 4.0", or null. A credit must lead to it. */
 export function licensePage(text) { const m = /^CC(0|( BY(?:-SA)?)) (\d\.\d)/.exec(text || ''); return m && `https://creativecommons.org/${m[2] ? `licenses/${m[2].trim().toLowerCase()}` : 'publicdomain/zero'}/${m[3]}/`; }

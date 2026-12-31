@@ -35,7 +35,9 @@ export default {
 | `signs()` | Names that lie on the ground: `{ text, at, right, down, w, h, big, enter, align }`. `align` is `start` or `end`; without it the text stands in the middle |
 | `explode(t)`, `start`, `slide` | What the slider does, from 0 to 1, and its first value. Leave `explode` out if there is nothing to pull apart. `slide` is its name, if it is not "Take apart" |
 | `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`. Without a change do not call it: a still page must cost nothing |
-| `keys` | `{ id, range: [low, high, middle], pads }`: shows the keyboard for the instrument `id`. Then `note(n, on, force)` is called for each key |
+| `keys` | `{ id, range: [low, high, middle], pads }`: shows the keyboard for the instrument `id`. Then `note(n, on, force)` is called for each key. `near(n)`: for an instrument with a scale of its own, the key that sounds for the key `n` |
+| `full` | The drawing goes on behind the title and the buttons below, so the view leaves them their room |
+| `seen()` | A `Box3`: what the view from above shows, when the scene shows only a part of a large drawing |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
 | `point(d)`, `hint(d)`, `choose(d)`, `click()` | The pointer is on a thing; a word for it; a click on it; Escape. `rowsOf()` makes them for a list |
 | `end()` | The page closes: stop sounds and timers. The app itself ends all notes of `app.sound` when a new page opens |

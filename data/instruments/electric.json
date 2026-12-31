@@ -17,6 +17,16 @@
       "about": true,
       "to": 1914,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Washington, D.C., for the first one",
+        "people": "Thaddeus Cahill",
+        "at": [
+          -77.04,
+          38.91
+        ],
+        "ref": 3
+      },
       "what": "A power station that made music. In New York in 1906 its 200 tons of dynamos sent live concerts down telephone wires to hotels and restaurants, years before there were radio stations.",
       "how": "Every note starts as a spinning steel rotor with teeth. Its teeth pass a magnet and make an alternating current. The speed and the number of teeth set the pitch. The players mix several pure tones to build one sound color, as organ stops do. There were no amplifiers yet, so the machine had to make all the power itself. A telephone receiver with a paper horn turned the current into sound.",
       "range": {
@@ -109,6 +119,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "eastern-europe",
+        "place": "Saint Petersburg, Russia, then called Petrograd",
+        "people": "Leon Theremin",
+        "at": [
+          30.34,
+          59.94
+        ],
+        "ref": 127
+      },
       "what": "An electronic instrument that nobody touches. The player moves both hands in the air near two antennas. The RCA company sold it in shops from 1929.",
       "how": "Two circuits hum far above human hearing, at almost the same frequency. We hear only the difference between them. Your hand and the upright rod together store a tiny electric charge. This changes one of the circuits, and the pitch goes up as you come closer. The other hand works the volume at the loop: near the loop is silent, far from it is loud. There are no frets and no keys, so the ear must find every note.",
       "range": {
@@ -224,7 +244,8 @@
         6,
         7,
         97,
-        123
+        123,
+        127
       ]
     },
     {
@@ -244,6 +265,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Maurice Martenot",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 8
+      },
       "what": "A French electronic keyboard that sings like a voice or a cello. It is one of the very few electronic instruments that classical composers made their own, with more than 1,000 works.",
       "how": "Two circuits run at about 80,000 cycles per second, too high to hear. The audible note is the difference between them. The right hand plays keys, or slides a ring along a ribbon to glide between notes. The sound starts only when the left hand presses a soft key in a small drawer. That key does the work of a violin bow: a light touch whispers and a deep one roars. Special loudspeakers with a gong or with strings color the tone.",
       "range": {
@@ -379,6 +410,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Berlin, Germany",
+        "people": "Friedrich Trautwein and Oskar Sala",
+        "at": [
+          13.4,
+          52.52
+        ],
+        "ref": 18
+      },
       "what": "A German electronic instrument with a wire in place of keys. One man, Oskar Sala, played and rebuilt it for more than 70 years and made the bird screams in a Hitchcock film with it.",
       "how": "A wire with a coat of fine resistance wire hangs above a metal rail. Press it down anywhere and it closes a circuit, and the place sets the pitch. A finger can slide, shake or land between two notes, as on a violin. A gas-filled tube makes a buzzing wave that is rich in overtones. Filters then cut out parts of it, so the sound can be like an oboe, a violin or even a vowel. Finger pressure and a pedal set the volume.",
       "range": null,
@@ -492,6 +533,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Chicago, Illinois",
+        "people": "Laurens Hammond",
+        "at": [
+          -87.65,
+          41.88
+        ],
+        "ref": 19
+      },
       "what": "An electric organ from a clock maker in Chicago. It was built as a cheap replacement for the church pipe organ. Jazz, gospel and rock players then made it their own.",
       "how": "Inside, 91 metal wheels as big as a silver dollar spin all the time. Each has bumps on its edge that pass a magnet with a coil and make one pure tone. A key closes nine switches at once: the note itself and eight related tones, higher and lower. The player pulls out sliders called drawbars to mix these nine, so each sound is built from simple parts. An amplifier and a speaker make it loud.",
       "range": {
@@ -611,6 +662,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Pasadena, California",
+        "people": "Don Leslie",
+        "at": [
+          -118.14,
+          34.15
+        ],
+        "ref": 25
+      },
       "what": "A sound tool and not an instrument of its own: a loudspeaker in a wooden cabinet in which the sound itself spins. It gives the Hammond organ its famous swirl.",
       "how": "A motor turns a horn for the high tones and a drum for the low ones. When the horn comes toward you, the pitch rises a little. When it moves away, the pitch falls, like the siren of a passing car. That is the Doppler effect. The loudness goes up and down too, and the sound bounces around in the room. The player has two speeds: slow is like a choir, fast is a strong shake. The change between them is the best part.",
       "range": null,
@@ -686,7 +747,8 @@
       ],
       "links": {
         "earlier": [
-          "pipe-organ"
+          "pipe-organ",
+          "hammond-organ"
         ],
         "relatives": [
           "hammond-organ",
@@ -717,6 +779,16 @@
       "about": false,
       "to": 1969,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Versailles, France",
+        "people": "Constant Martin",
+        "at": [
+          2.13,
+          48.8
+        ],
+        "ref": 28
+      },
       "what": "A small electronic keyboard from France that plays one note at a time. People screwed it under the keys of a piano, so that one player could add a trumpet, a violin or a sound from outer space.",
       "how": "One electronic tube makes a very high tone. Simple circuits cut its speed in half again and again, and each half is an octave lower. The raw wave is almost square, so it buzzes with overtones. White switches turn filters on, and each filter takes away some of the overtones. A lever at the knee works like the breath of a player: at rest there is silence, and the harder you push, the louder it gets. If you press two keys, only the higher one sounds.",
       "range": null,
@@ -815,6 +887,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Los Angeles, California",
+        "people": "George Beauchamp and Adolph Rickenbacker",
+        "at": [
+          -118.24,
+          34.05
+        ],
+        "ref": 32
+      },
       "what": "A guitar that needs no hollow body, because magnets and an amplifier do the work. It is quiet without a plug and can fill a stadium with one. Rock music grew around it.",
       "how": "Under the steel strings sit pickups: magnets with thousands of turns of thin copper wire around them. A string that shakes above a magnet disturbs its field, and this makes a small current in the coil. An amplifier turns it into sound. A pickup near the bridge sounds thin and sharp, and one near the neck sounds round. The body hardly has to ring, so it can be a solid plank, and a note can last very long.",
       "range": {
@@ -965,6 +1047,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Seattle, Washington",
+        "people": "Paul Tutmarc",
+        "at": [
+          -122.33,
+          47.61
+        ],
+        "ref": 36
+      },
       "what": "The electric guitar's deeper relative. It took over from the bulky double bass in dance halls and in pop music, because it fits in a car and can be as loud as the amplifier allows.",
       "how": "Four thick, wound strings are tuned like those of a double bass, one octave below the low strings of a guitar. Low notes need long and heavy strings, so the neck is longer than on a guitar. Magnets with coils turn the shaking of the steel into a current, and an amplifier makes it loud. The body does not have to push air, so it can be small and solid. Metal frets give the exact pitch.",
       "range": {
@@ -1093,6 +1185,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "oceania",
+        "place": "Laie, Hawaii. The first electric one came from Los Angeles",
+        "people": "players of Hawaii, above all Joseph Kekuku",
+        "at": [
+          -157.93,
+          21.64
+        ],
+        "ref": 128
+      },
       "what": "A guitar that lies flat on the knees. The player slides a steel bar over the strings, and the notes glide like a voice. It came from Hawaii about 1885. The electric model of 1932 was the first electric guitar that sold.",
       "how": "The strings sit so high that they never touch the neck. A smooth metal bar in the left hand rests on them, and its place sets the pitch. When the bar moves, all notes slide together. The frets are only marks for the eye. The strings are tuned to a chord, since a straight bar can only make copies of the chord of the open strings. The right hand plucks with picks. A magnet with a coil turns the shaking of the steel strings into a current for the amplifier.",
       "range": {
@@ -1198,7 +1300,8 @@
         35,
         39,
         40,
-        121
+        121,
+        128
       ]
     },
     {
@@ -1211,6 +1314,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Kalamazoo, Michigan, and later southern California",
+        "people": "Alvino Rey with the Gibson company, and Paul Bigsby",
+        "at": [
+          -85.59,
+          42.29
+        ],
+        "ref": 45
+      },
       "what": "A steel guitar on legs, with pedals and knee levers that bend single strings while the others stay still. It makes the crying sound of country music.",
       "how": "The player plucks with one hand and slides a heavy steel bar over the strings with the other. Rods run from each pedal and knee lever to small turning fingers at the end of the strings. Press one and it makes one or two strings tighter or looser by an exact amount, while the rest of the chord rings on. So one note can melt into the next inside a chord. With a volume pedal the player can hide the sharp start of a note and keep it sounding longer. Magnets with coils send the sound to an amplifier.",
       "range": null,
@@ -1332,6 +1445,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Chicago, Illinois",
+        "people": "the Stromberg-Voisinet company",
+        "at": [
+          -87.65,
+          41.88
+        ],
+        "ref": 51
+      },
       "what": "A sound tool and not an instrument of its own: the box that makes an electric guitar loud. Players treat it as half of the instrument, because its faults are the sound of rock.",
       "how": "The current from a guitar pickup is tiny. Electronic tubes make it many thousands of times stronger, until it can push the paper cones of big speakers. If the guitar asks for more than the tubes can give, they cut off the tops of the waves. That is distortion: new overtones appear, the sound gets rough and thick, and notes hold on longer. Engineers fought this fault, and guitar players fell in love with it.",
       "range": null,
@@ -1475,6 +1598,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Nashville, Tennessee",
+        "people": "Glenn Snoddy, a sound engineer",
+        "at": [
+          -86.78,
+          36.16
+        ],
+        "ref": 57
+      },
       "what": "A sound tool and not an instrument of its own: a small box between the guitar and the amplifier. One step on the switch and a clean guitar buzzes like a giant bee.",
       "how": "The box makes the small guitar signal so strong that its few transistors cannot follow. They cut the top and the bottom off every wave, and a round wave turns into an almost square one. A square wave is full of overtones, and the ear hears them as buzz. Quiet and loud notes come out nearly the same, so a note seems to last forever. One knob sets how much is cut and the other sets the volume.",
       "range": null,
@@ -1602,6 +1735,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Sepulveda, now a part of Los Angeles, California",
+        "people": "Brad Plunkett of the Thomas Organ Company",
+        "at": [
+          -118.47,
+          34.24
+        ],
+        "ref": 129
+      },
       "what": "A sound tool and not an instrument of its own: a pedal that lets an electric guitar say \"wah\". The foot does what the mouth does when it opens and closes.",
       "how": "Say \"oo\" and slide to \"ah\". Your mouth lets first the low and then the high overtones through. The pedal does the same with a filter: a circuit that lifts one narrow band of tones above the rest. When the toe goes down, a small gear turns a control inside and the band moves up. When the heel goes down, the band moves back. The notes stay the same, but the color sweeps, and the ear hears vowels.",
       "range": null,
@@ -1674,7 +1817,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "guitar-amplifier"
+        ],
         "relatives": [
           "fuzz-pedal",
           "talk-box",
@@ -1694,7 +1839,8 @@
         65,
         66,
         67,
-        68
+        68,
+        129
       ]
     },
     {
@@ -1712,6 +1858,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Fullerton, California",
+        "people": "Harold Rhodes and the Fender company",
+        "at": [
+          -117.92,
+          33.87
+        ],
+        "ref": 130
+      },
       "what": "An electric piano without strings that sounds like soft bells. Harold Rhodes began with small pianos for wounded soldiers. In the 1970s his piano was all over jazz, soul and pop.",
       "how": "A small hammer strikes a thin steel rod, called a tine. Above the tine is a heavier metal bar. The tine makes this bar swing along at the same speed. The two work like a tuning fork with one thin and one thick arm, so the note rings for a long time. A magnet with a coil sits at the tip of each tine and turns its movement into a current. Play softly and it is round and dark. Play hard and it barks. A little spring on the tine tunes the note: slide it along and the pitch changes.",
       "range": {
@@ -1834,7 +1990,8 @@
         72,
         73,
         74,
-        126
+        126,
+        130
       ]
     },
     {
@@ -1852,6 +2009,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "DeKalb, Illinois",
+        "people": "the Wurlitzer company, after an idea of Benjamin Miessner",
+        "at": [
+          -88.75,
+          41.93
+        ],
+        "ref": 77
+      },
       "what": "An electric piano with thin steel reeds where a piano has strings. Played softly it is sweet like a small bell, and played hard it barks. Schools bought it for whole classes with headphones.",
       "how": "A felt hammer, as in a real piano, hits a flat steel reed that is fixed at one end. The free end swings up and down in the gap of a metal plate. The plate carries an electric charge, and each swing changes its voltage a little. An amplifier turns the change into sound. A soft touch gives an almost pure tone. A hard touch bends the reed so far that the wave gets sharp corners, and the note growls. Short reeds are high and long reeds are low.",
       "range": {
@@ -2001,6 +2168,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Trossingen, Germany",
+        "people": "Ernst Zacharias of the Hohner company",
+        "at": [
+          8.64,
+          48.07
+        ],
+        "ref": 85
+      },
       "what": "An electric clavichord with 60 strings under the keys. It was made to play Bach at home. Then funk players found it, and it became the sharp, chopping sound of \"Superstition\".",
       "how": "Each key has a small rubber tip below it. Press the key and the tip pushes a steel string down on a metal block. That one move does two jobs: it starts the string and it sets its length, just as when a guitar player hammers a finger on a fret. Two magnetic pickups, one above and one below the strings, turn the motion into current. Yarn is woven through the far end of the strings. As soon as you let go, the yarn stops the sound, so the notes are short and dry.",
       "range": {
@@ -2118,6 +2295,16 @@
       "about": false,
       "to": 1986,
       "back": 1999,
+      "home": {
+        "region": "western-europe",
+        "place": "Birmingham, England, after a machine from California",
+        "people": "the Bradley brothers",
+        "at": [
+          -1.9,
+          52.48
+        ],
+        "ref": 88
+      },
       "what": "A keyboard full of tapes. Each key plays a recording of a real violin, flute or choir. It is the grandfather of the digital sampler, and the ghostly orchestra of 1970s rock.",
       "how": "Under every key lies its own strip of magnetic tape. Press the key and the tape is pushed on a turning metal rod, which pulls it past a playback head. You hear a real player who held that one note in a studio. After a few seconds the strip ends and the sound stops. Let go and a spring pulls the tape back to the start. The motor is never quite steady, so the pitch trembles a little and no note is the same twice.",
       "range": {
@@ -2245,6 +2432,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Nashville, Tennessee",
+        "people": "Pete Drake, a player of the pedal steel guitar",
+        "at": [
+          -86.78,
+          36.16
+        ],
+        "ref": 94
+      },
       "what": "A sound tool and not an instrument of its own: a loudspeaker in a box that sends the sound of a guitar through a plastic tube into the mouth of the player. The lips shape the sound, and the guitar talks.",
       "how": "When you speak, your vocal cords make a buzz and your mouth turns it into vowels. The talk box puts the buzz of a guitar in the place of the vocal cords. A small, strong speaker is closed so tightly that its sound can only leave through the tube. The tube ends between the teeth. The player moves tongue and lips without using the voice, as if to whisper a word. The mouth makes some overtones louder and others softer, and a normal singing microphone picks up the result.",
       "range": null,
@@ -2349,6 +2546,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Cairo, Illinois",
+        "people": "Ray Butts",
+        "at": [
+          -89.18,
+          37.01
+        ],
+        "ref": 103
+      },
       "what": "A sound tool and not an instrument of its own: a box with a loop of tape inside that says everything again. Rockabilly guitars and dub reggae would be flat without it.",
       "how": "One magnetic head writes the sound on a moving loop of tape. A moment later the same bit of tape runs past one, two or three heads that read it, and each gives an echo. A slower tape, or a head farther away, makes a longer wait. A knob sends some of the echo back to the first head, so the echo gets an echo of its own. The tape wears out, and then the player puts in a new loop.",
       "range": null,
@@ -2468,6 +2675,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Dartford, England",
+        "people": "the Jennings company, with the name Vox",
+        "at": [
+          0.21,
+          51.44
+        ],
+        "ref": 108
+      },
       "what": "A small, light organ with transistors, made for bands with a van. Its thin, bright, cheeky tone cuts through any guitar, and it is the organ sound of 1960s garage rock.",
       "how": "Twelve small circuits each make one high note of the scale. Other circuits halve that note again and again, and so make the same note for all the lower octaves. A key switches on several octaves at one time. On the Vox Continental, sliders called drawbars set how loud each octave is. Two more sliders choose between a round flute tone and a sharp reed tone. The sound goes to an amplifier, like a guitar.",
       "range": {
@@ -2581,6 +2798,286 @@
         116,
         118
       ]
+    },
+    {
+      "id": "chapman-stick",
+      "name": "Chapman Stick",
+      "also": {
+        "de": "Chapman Stick",
+        "other": [
+          "the Stick"
+        ]
+      },
+      "section": "strings",
+      "group": "electric",
+      "hs": "321.322",
+      "from": 1974,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A long fretboard with ten strings and almost no body. Both hands tap the strings, as on a piano. One player can be the bass, the chords and the tune at the same time.",
+      "how": "Nobody plucks. A finger taps a string down on a fret, and that tap itself starts the note. The strings lie very low and need little force. A magnet pickup turns their motion into a current for an amplifier. Five strings are for the bass and five for the melody. The left hand plays the bass side and the right hand the melody side, with all fingers across the neck. Each side has its own output, so the two can go to two amplifiers.",
+      "range": {
+        "low": "C1",
+        "high": "C6",
+        "note": "With ten strings and the tuning called Matched Reciprocal. Other tunings move it a little.",
+        "ref": 131
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Sounding string",
+          "value": 91.4,
+          "unit": "cm",
+          "ref": 133
+        },
+        {
+          "name": "Distance between two strings",
+          "value": 8,
+          "unit": "mm",
+          "ref": 131
+        },
+        {
+          "name": "Weight, about",
+          "value": 3.17,
+          "unit": "kg",
+          "ref": 133
+        }
+      ],
+      "materials": [
+        "hardwood or bamboo",
+        "steel strings",
+        "steel frets",
+        "magnetic pickups"
+      ],
+      "quirks": [
+        {
+          "text": "It hangs from the belt. A hook at its back goes over the belt of the player, and a strap holds it upright, so that both hands are free.",
+          "ref": 131
+        },
+        {
+          "text": "The bass strings are in an odd order. The lowest one is in the middle, and they get higher toward the edge.",
+          "ref": 134
+        },
+        {
+          "text": "In 1969 Emmett Chapman began to tap his guitar with the fingers of both hands. He called this way of playing Free Hands. Then he built an instrument for it.",
+          "ref": 135
+        },
+        {
+          "text": "In 1974 its inventor showed it on American television, in the guessing game What's My Line?",
+          "ref": 131
+        }
+      ],
+      "hear": [
+        {
+          "work": "Elephant Talk",
+          "by": "King Crimson",
+          "year": 1981,
+          "what": "Tony Levin plays the Stick on this album. Listen for quick, rolling low notes below the voice, which talks more than it sings.",
+          "ref": 136
+        }
+      ],
+      "links": {
+        "earlier": [
+          "electric-guitar"
+        ],
+        "relatives": [
+          "electric-bass",
+          "lap-steel"
+        ]
+      },
+      "scene": [
+        "rock",
+        "jazz",
+        "solo",
+        "studio"
+      ],
+      "look": "A plank, not a guitar: one straight, flat, narrow board of hardwood or bamboo, a little longer than a meter and about as wide as a hand, the same width from end to end. Its whole front is the fretboard. Ten thin steel strings run along it in two groups of five, with a slightly wider gap in the middle. Metal frets, thin round rods, cross it at right angles from the top to near the lower end. Near the lower end there is one flat dark box over the strings, the pickup, with two or four small knobs beside it. Below it is the metal bridge. The top end has no head like a guitar, only a short part with small tuners on both sides. On the back is a bent metal hook for the belt, and a strap goes from the upper part. Warm brown wood or striped bamboo, small inlaid lines or dots as marks, black and silver metal.",
+      "home": {
+        "region": "north-america",
+        "place": "Los Angeles, California, United States",
+        "people": null,
+        "at": [
+          -118.37,
+          34.12
+        ],
+        "ref": 132
+      },
+      "tones": null,
+      "refs": [
+        131,
+        133,
+        134,
+        135,
+        136,
+        132,
+        137,
+        144
+      ],
+      "respect": null
+    },
+    {
+      "id": "electric-likembe",
+      "name": "Electric likembe",
+      "also": {
+        "other": [
+          "likembé"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": "122.1",
+      "from": 1966,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A small box with metal tongues, played with the thumbs, through a homemade pickup and big horn speakers. Mingiedi Mawangu, a truck driver in Kinshasa, could not find the sound that he wanted, so he built it. His band Konono No 1 began in 1966.",
+      "how": "The thumbs push down thin metal tongues and let them snap up. A pickup with a magnet from an old car catches the sound, and an amplifier drives it far too hard. So the soft plink becomes a hot, buzzing tone that hangs on. The player must stop each note with a finger when it has to end. Three sizes play together: bass, middle and high.",
+      "range": null,
+      "written": null,
+      "tones": {
+        "what": "One tuning of a likembe player from Angola, Kufuna Kandonga, measured by Gerhard Kubik. The Zombo tuning of Konono No 1 is different, and we found no measurement of it. The first note is our choice",
+        "notes": [
+          [
+            60,
+            0
+          ],
+          [
+            62,
+            -24
+          ],
+          [
+            64,
+            -26
+          ],
+          [
+            65,
+            9
+          ],
+          [
+            67,
+            -22
+          ],
+          [
+            69,
+            -30
+          ],
+          [
+            72,
+            23
+          ]
+        ],
+        "ref": 139
+      },
+      "sizes": [
+        {
+          "name": "Length, a likembe without pickup, Tabwa, DR Congo",
+          "value": 216,
+          "unit": "mm",
+          "ref": 140
+        },
+        {
+          "name": "Side of the square bass likembe of Masanka Sankayi",
+          "value": 508,
+          "unit": "mm",
+          "ref": 141
+        }
+      ],
+      "materials": [
+        "wooden box",
+        "metal tongues",
+        "magnets from cars",
+        "wire",
+        "amplifier",
+        "horn speakers"
+      ],
+      "quirks": [
+        {
+          "text": "The microphone is a piece of carved wood with a magnet from the alternator of a car.",
+          "ref": 138
+        },
+        {
+          "text": "The music is older than the wires. It is said that it began as ritual music of the Zombo people for horns made of elephant tusks.",
+          "ref": 138
+        },
+        {
+          "text": "A French radio man recorded the band on the street in the late 1970s. The producer Vincent Kenis heard it on the radio, and later he crossed the Congo to find the band.",
+          "ref": 142
+        },
+        {
+          "text": "The son of the founder tuned his likembe a little differently from his father. Each player has a taste of his own.",
+          "ref": 142
+        }
+      ],
+      "hear": [
+        {
+          "work": "Congotronics",
+          "by": "Konono No 1",
+          "year": 2004,
+          "what": "Three electric likembes over drums made of scrap. The rough edge on each note is the amplifier.",
+          "ref": 141
+        },
+        {
+          "work": "Mungua-Muanga",
+          "by": "Konono No 1",
+          "year": 1978,
+          "what": "An early recording of the band, made in November 1978. It came out on a record in 1987.",
+          "ref": 138
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "electric-guitar",
+          "guitar-amplifier",
+          "fuzz-pedal",
+          "mbira",
+          "kalimba"
+        ]
+      },
+      "scene": [
+        "street",
+        "dance",
+        "electronic",
+        "studio",
+        "rock"
+      ],
+      "look": "A plain hand-made wooden box, about as large as a thick book, 22 cm long, a little wider at one end. The wood is raw or painted, with scratches. Across the top a metal bar holds a row of flat iron tongues, side by side. Their free ends point to the player, some long and some short, and shine where the thumbs rub them. Under or beside the tongues sits the pickup: a rough little block of wood with a dark magnet and copper wire, fixed with tape. A black cable leaves the box at the far end and goes to an old amplifier. Behind the player stand very large gray metal horn speakers, like the ones that call out in a stadium.",
+      "home": {
+        "region": "central-africa",
+        "place": "Kinshasa, DR Congo",
+        "people": "Zombo and other Kongo people",
+        "at": [
+          15.31,
+          -4.33
+        ],
+        "ref": 138
+      },
+      "own": [
+        {
+          "text": "likembé",
+          "lang": "ln",
+          "say": "likembe"
+        }
+      ],
+      "refs": [
+        138,
+        141,
+        142,
+        140,
+        139,
+        143,
+        145
+      ],
+      "respectRef": 87,
+      "respect": "This is the invention of Mingiedi Mawangu, from the music of the Zombo people. He died in 2015, and his family leads the band on."
     }
   ],
   "refs": [
@@ -3344,6 +3841,120 @@
       "title": "Non-linear behaviour in sound production of the Rhodes piano, by M. Muenster and F. Pfeifle",
       "publisher": "ISMA 2014, copy at the Internet Archive",
       "url": "https://web.archive.org/web/2016/http://www.conforg.fr/isma2014/cdrom/data/articles/000062.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Leon Theremin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leon_Theremin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Joseph Kekuku",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Joseph_Kekuku",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Thomas Organ Company",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Organ_Company",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fender (company)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fender_(company)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chapman Stick",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chapman_Stick",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "US patent 3833751, Guitar-like instrument with magnetic pickup",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US3833751A/en",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Stick",
+      "publisher": "Stick Enterprises",
+      "url": "https://stick.com/instruments/the-stick/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Stick tunings",
+      "publisher": "Stick Enterprises",
+      "url": "https://stick.com/tunings-and-tech/stick-tunings/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Emmett Chapman",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Emmett_Chapman",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Discipline (King Crimson album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Discipline_(King_Crimson_album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The history of Stick Enterprises",
+      "publisher": "Stick Enterprises",
+      "url": "https://stick.com/about/the-history-of-stick-enterprises/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Konono Nº1",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Konono_N%C2%BA1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mupeku, likembe of Kufuna Kandonga, Angola, measured by Gerhard Kubik (1980)",
+      "publisher": "Scale Library, Database of Musical Scales (DaMuSc)",
+      "url": "https://scalelibrary.org/scales/damusc/Angola_Mupeku_10497/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tabwa 'Likembe'",
+      "publisher": "Hartenberger World Musical Instrument Collection",
+      "url": "https://wmic.net/tabwa-likembe/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Congotronics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Congotronics",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Interview with Vincent Kenis on Konono No 1 and Congotronics",
+      "publisher": "The Quietus",
+      "url": "https://thequietus.com/articles/04393-konono-no-1-vincent-kenis-congotronics-interview",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mbira",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mbira",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "There Will Be Violence, Geert Bevin",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Geert_Bevin_-_There_Will_Be_Violence_(original_on_Chapman_Stick).webm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Konono No 1 on stage in New York, photograph, 2007",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:KononoN%C2%B01.jpg",
       "read": "2026-12-30"
     }
   ]

@@ -18,6 +18,16 @@
       "about": false,
       "to": 1976,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Princeton, New Jersey",
+        "people": "Harry Olson and Herbert Belar of RCA",
+        "at": [
+          -74.66,
+          40.35
+        ],
+        "ref": 174
+      },
       "what": "A machine as big as a wall that played music from holes in a paper roll. RCA showed the first one in 1955. The larger Mark II went to a studio at Columbia University in New York.",
       "how": "The composer typed each note as a code, and the keys punched holes in a roll of paper. The holes set the pitch, the loudness, the color and the length of the note. As the roll moved, it switched circuits with vacuum tubes on and off. Oscillators made the tones, filters shaped them, and a lathe cut the result into a record.",
       "range": null,
@@ -99,7 +109,8 @@
         2,
         3,
         4,
-        136
+        136,
+        174
       ]
     },
     {
@@ -117,6 +128,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Trumansburg, New York",
+        "people": "Robert Moog, with the composer Herb Deutsch",
+        "at": [
+          -76.66,
+          42.54
+        ],
+        "ref": 6
+      },
       "what": "A cabinet full of small electronic boxes that the player joins with cords to build a sound. It was the first synthesizer on sale, and it made electronic sound famous.",
       "how": "Oscillators make plain, buzzing waves. A filter takes away the high parts of the wave, and an amplifier opens and closes to shape each note. The secret is voltage: one volt more makes the pitch jump one octave. One box can thus control another, and a cord decides which box controls which.",
       "range": null,
@@ -229,6 +250,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "San Francisco, California",
+        "people": "Don Buchla and the San Francisco Tape Music Center",
+        "at": [
+          -122.43,
+          37.77
+        ],
+        "ref": 12
+      },
       "what": "A modular synthesizer from California without a piano keyboard. Don Buchla wanted sounds that no old instrument could make, so he left out the old keys.",
       "how": "Each module does one job: it makes a tone, shapes it, mixes it or sends out timing pulses. The player joins them with cords. In place of keys there are flat metal plates that feel the touch of a finger and send out a voltage. A sequencer steps through a row of knobs, so a pattern can play alone, again and again.",
       "range": null,
@@ -346,6 +377,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Trumansburg, New York",
+        "people": "Bill Hemsath and other engineers of Robert Moog",
+        "at": [
+          -76.66,
+          42.54
+        ],
+        "ref": 175
+      },
       "what": "A small synthesizer with the keys, the knobs and all circuits in one wooden case. It needs no cords, and a player can carry it on stage. It was the first synthesizer sold in music stores.",
       "how": "Three oscillators make buzzing waves that are never perfectly in step, so the sound is thick and warm. A filter cuts the high part of the wave, and an envelope opens the filter at the start of each note. It plays one note at a time. A wheel at the left bends the pitch, as a guitar player bends a string.",
       "range": {
@@ -449,7 +490,8 @@
         0,
         15,
         16,
-        17
+        17,
+        175
       ]
     },
     {
@@ -468,6 +510,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Newton, Massachusetts",
+        "people": "Alan Pearlman and the ARP company",
+        "at": [
+          -71.21,
+          42.32
+        ],
+        "ref": 19
+      },
       "what": "A synthesizer in a suitcase, made to teach. Lines and words on the panel show how the sound flows. It works without cords, but cords can change most paths.",
       "how": "Three oscillators and a noise source feed a filter and an amplifier, and hidden wires already join them. A slider sets how much of each signal passes. A cord in a socket breaks the hidden wire and makes a new path. It also has an input for a microphone, so a voice can control the sound.",
       "range": null,
@@ -591,6 +643,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Putney, a part of London, England",
+        "people": "Peter Zinovieff, David Cockerell and Tristram Cary",
+        "at": [
+          -0.22,
+          51.46
+        ],
+        "ref": 23
+      },
       "what": "A small British synthesizer in a wooden case. It joins its parts with pins in a board and not with cords. It is weak at tunes and very strong at strange sounds.",
       "how": "Three oscillators, a noise source, a filter and a spring reverb sit in one box. A board with 16 rows and 16 columns joins them: each row is a source and each column a place to send it. A pin in a hole makes the link. A joystick moves two settings at once.",
       "range": null,
@@ -688,6 +750,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "New York City",
+        "people": "Homer Dudley of Bell Labs",
+        "at": [
+          -73.94,
+          40.85
+        ],
+        "ref": 176
+      },
       "what": "An electronic box that makes an instrument talk. It takes the shape of a voice and puts it on another sound, so a synthesizer seems to sing words like a robot.",
       "how": "A set of filters splits the voice into about 8 to 20 bands, from low to high. The box measures how loud each band is, moment by moment. A second set of filters splits the sound of a synthesizer in the same way. The loudness of each voice band then opens or closes the same band of the synthesizer. Many vocoders also add hiss for letters such as s and f.",
       "range": null,
@@ -780,7 +852,8 @@
         30,
         31,
         135,
-        167
+        167,
+        176
       ]
     },
     {
@@ -798,6 +871,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Sunnyvale, near San Jose, California",
+        "people": "Dave Smith and John Bowen",
+        "at": [
+          -122.04,
+          37.37
+        ],
+        "ref": 177
+      },
       "what": "The first synthesizer that plays several notes at once and remembers every sound. One press of a button brings back a sound that took an hour to find.",
       "how": "It holds five small synthesizers, one for each note of a chord. Each has two oscillators, a filter and an amplifier. A computer chip reads the knobs many times per second and stores their positions as numbers. When the player picks a program, the chip sends the same numbers back to all five voices.",
       "range": null,
@@ -884,7 +967,8 @@
       "refs": [
         32,
         33,
-        34
+        34,
+        177
       ]
     },
     {
@@ -903,6 +987,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "Osaka, Japan",
+        "people": "the Roland company of Ikutaro Kakehashi",
+        "at": [
+          135.5,
+          34.69
+        ],
+        "ref": 178
+      },
       "what": "The big Roland synthesizer of the early 1980s, with eight voices and rainbow buttons. Its wide, clean chords are all over the pop music of that time.",
       "how": "Each of the eight voices has two oscillators, two filters and two envelopes, so 16 oscillators can sound at once. The left half of the keys can play one sound and the right half another. A circuit called an arpeggiator takes a held chord and plays its notes one after the other, in time with a clock.",
       "range": null,
@@ -988,7 +1082,8 @@
         35,
         36,
         37,
-        137
+        137,
+        178
       ]
     },
     {
@@ -1006,6 +1101,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "oceania",
+        "place": "Sydney, Australia",
+        "people": "Peter Vogel and Kim Ryrie",
+        "at": [
+          151.16,
+          -33.85
+        ],
+        "ref": 40
+      },
       "what": "An Australian computer with a piano keyboard, a screen and a light pen. It could record any sound and play it as notes, and its makers gave this trick the name sampling.",
       "how": "A microphone picks up a sound. The computer measures it thousands of times a second and keeps the list of numbers in memory. A key makes the computer read the list aloud: slowly for a low note, fast for a high one. The player can also draw a wave on the screen with a light pen and hear it. In the first models memory was so small that a sound usually lasted one second or less.",
       "range": null,
@@ -1135,6 +1240,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Dartmouth College in Hanover, New Hampshire",
+        "people": "Jon Appleton, Sydney Alonso and Cameron Jones",
+        "at": [
+          -72.29,
+          43.7
+        ],
+        "ref": 48
+      },
       "what": "An American computer that became a synthesizer, a sampler and in the end a whole recording studio. It cost as much as a house, so mostly rich studios and stars owned one.",
       "how": "A computer adds many pure tones together, one for each part of a sound, and changes the loudness of each part over time. It can also shake one tone very fast with another one, which makes bright new tones. Later models record real sounds to a hard disk as numbers and play them from the keys. A press on the lit buttons picks a value, and the big knob changes it.",
       "range": null,
@@ -1241,6 +1356,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Tarzana, a part of Los Angeles, California",
+        "people": "Roger Linn",
+        "at": [
+          -118.55,
+          34.17
+        ],
+        "ref": 179
+      },
       "what": "A drum machine that plays recordings of real drums. It is the cheaper younger brother of the Linn LM-1 of 1980, the first drum machine with such recordings.",
       "how": "Each drum was recorded once and stored as numbers in a memory chip. When a button is pressed or the pattern reaches a note, the machine turns the numbers back into sound. It plays them faster for a higher drum and slower for a deeper one. The player taps a rhythm on the buttons, and the machine can move every hit to the nearest exact step.",
       "range": null,
@@ -1334,7 +1459,8 @@
         51,
         52,
         53,
-        54
+        54,
+        179
       ]
     },
     {
@@ -1353,6 +1479,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "Osaka, Japan",
+        "people": "the Roland company of Ikutaro Kakehashi",
+        "at": [
+          135.5,
+          34.69
+        ],
+        "ref": 178
+      },
       "what": "A Japanese drum machine that makes every drum with electric circuits and not with recordings. Its deep, long bass drum became the floor of hip hop and of dance music.",
       "how": "The bass drum is a circuit that rings like a struck bell and dies away slowly. The snare adds hiss to short tones, and the claps are short bursts of hiss alone. Hi-hats and cymbal mix several buzzing tones and keep only the high part. A row of 16 buttons shows the 16 steps of a bar. A lit button means that the drum plays on that step.",
       "range": null,
@@ -1445,7 +1581,8 @@
         57,
         58,
         59,
-        169
+        169,
+        178
       ]
     },
     {
@@ -1464,6 +1601,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "Osaka, Japan",
+        "people": "Tadao Kikumoto and the Roland company",
+        "at": [
+          135.5,
+          34.69
+        ],
+        "ref": 178
+      },
       "what": "The drum machine that followed the TR-808. It mixes electric drums with recorded cymbals, and its hard, dry bass drum is the heartbeat of house and techno.",
       "how": "The bass drum is a tone that starts high and falls very fast, so it hits like a punch. Snare, toms and claps are also made by circuits. Hi-hats and cymbals are recordings of real ones, stored in chips. A button called shuffle delays every second step a little, and this makes the beat swing.",
       "range": null,
@@ -1546,7 +1693,8 @@
       "refs": [
         60,
         61,
-        170
+        170,
+        178
       ]
     },
     {
@@ -1565,6 +1713,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "Osaka, Japan",
+        "people": "Tadao Kikumoto and the Roland company",
+        "at": [
+          135.5,
+          34.69
+        ],
+        "ref": 178
+      },
       "what": "A small silver box that was meant to replace a bass guitar player. It failed at that. In the hands of young DJs its rubbery, chirping sound started acid house.",
       "how": "One oscillator makes a buzzing wave. A filter cuts off the high part and adds a sharp whistle at the edge of the cut. When a hand turns the filter knob, the sound opens from a dull thump to a wet scream. The notes come from a short pattern that repeats. Some notes slide into the next one, and some are louder.",
       "range": null,
@@ -1660,7 +1818,8 @@
         62,
         63,
         64,
-        65
+        65,
+        178
       ]
     },
     {
@@ -1678,6 +1837,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "Hamamatsu, Japan",
+        "people": "the Yamaha company, with an idea of John Chowning from California",
+        "at": [
+          137.73,
+          34.71
+        ],
+        "ref": 180
+      },
       "what": "The first digital synthesizer that sold in large numbers. Its glassy bells and electric pianos are the sound of the pop music of the 1980s.",
       "how": "It has no filter and no buzzing waves. It uses pure tones, called operators, and lets one shake the pitch of another hundreds of times per second. The ear does not hear a shaking tone any more: it hears new, bright tones on top. Six operators play for each note, joined in one of 32 ways. A harder touch shakes more, and the sound gets brighter.",
       "range": {
@@ -1779,7 +1948,8 @@
         70,
         71,
         72,
-        139
+        139,
+        180
       ]
     },
     {
@@ -1798,6 +1968,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Hatfield, England",
+        "people": "Dave Simmons and Richard James Burgess",
+        "at": [
+          -0.23,
+          51.76
+        ],
+        "ref": 75
+      },
       "what": "An electronic drum kit with flat pads that have six sides. It took the place of a real drum kit on stage, and its falling boom is one of the best known sounds of the 1980s.",
       "how": "Under the hard plate of each pad sits a small pickup. A hit makes a short electric kick, and a harder hit makes a bigger one. The kick starts a module in a box: a tone that drops in pitch, a burst of hiss and a click. The player sets the mix of the three with knobs. Without the box and a loudspeaker the pads only click.",
       "range": null,
@@ -1911,6 +2091,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Scotts Valley, California",
+        "people": "Dave Rossum and the E-mu company",
+        "at": [
+          -122.01,
+          37.05
+        ],
+        "ref": 181
+      },
       "what": "A drum machine that lets the player record short pieces of any sound, mostly from old records. Its rough, dusty tone shaped the hip hop of New York around 1990.",
       "how": "It measures a sound 26,040 times per second and stores each value with 12 bits. That is less than a compact disc, so the high part turns grainy. To play a sound lower, it repeats some of the values, and this adds more grit. Eight sliders set the pitch or the loudness of eight sounds, and eight buttons below them play the sounds.",
       "range": null,
@@ -1985,7 +2175,8 @@
       "refs": [
         77,
         78,
-        79
+        79,
+        181
       ]
     },
     {
@@ -2004,6 +2195,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "Tokyo, Japan",
+        "people": "the Akai company, with Roger Linn from California",
+        "at": [
+          139.69,
+          35.69
+        ],
+        "ref": 182
+      },
       "what": "A sampler and drum machine with 16 soft rubber pads. The player records any sound, puts it on a pad and taps out a beat. It became the standard tool of hip hop.",
       "how": "A sound goes in through a cable and is stored as numbers, 40,000 for each second. The player cuts it into pieces and gives each piece to a pad. The pads feel how hard a finger hits. A clock in the machine remembers every hit, moves it to the nearest beat if asked, and plays the pattern again and again.",
       "range": null,
@@ -2096,7 +2297,8 @@
         81,
         82,
         83,
-        171
+        171,
+        182
       ]
     },
     {
@@ -2115,6 +2317,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "Tokyo, Japan",
+        "people": "the Korg company",
+        "at": [
+          139.69,
+          35.69
+        ],
+        "ref": 183
+      },
       "what": "A keyboard with recorded sounds, effects, drums and an eight track recorder for notes, all in one case. A single player could make a complete song on it.",
       "how": "Its memory holds short recordings of real instruments, only four megabytes in all. It plays the start of a real sound, which tells the ear what the instrument is. Then it repeats a tiny piece of the rest as long as the key is down. Echo and room effects make the short recordings sound large. The recorder stores which keys were pressed, not the sound.",
       "range": {
@@ -2207,7 +2419,8 @@
         84,
         85,
         86,
-        87
+        87,
+        183
       ]
     },
     {
@@ -2228,6 +2441,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "The Bronx, New York City, where it became an instrument",
+        "people": "young DJs such as Kool Herc, Grand Wizzard Theodore and Grandmaster Flash",
+        "at": [
+          -73.89,
+          40.87
+        ],
+        "ref": 184
+      },
       "what": "A record player that DJs turned into an instrument. They push the record back and forth under the needle, stop it and jump between two copies of it. The year is that of the most used model, the Technics SL-1200.",
       "how": "A record has a groove with tiny waves in it. The needle shakes as it follows them, and a small magnet and coil turn the shaking into electricity. When the hand moves the record, the needle runs faster, slower or backward, and the sound bends into a scratch. The motor sits right under the plate and keeps its speed while the record slips on a mat.",
       "range": null,
@@ -2330,7 +2553,8 @@
         88,
         89,
         90,
-        91
+        91,
+        184
       ]
     },
     {
@@ -2349,6 +2573,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Germany",
+        "people": "Karsten Obarski",
+        "at": [
+          10.45,
+          51.16
+        ],
+        "ref": 185
+      },
       "what": "A way to write music on a home computer. Notes are typed as letters and numbers into a list that rolls down the screen. It is a program and not an instrument of its own, but it plays the finished song too.",
       "how": "The screen shows columns and rows. Each column is one voice, and each row is one short step in time. The musician types a note, the number of a recorded sound and a code for an effect such as a slide. The computer reads one row after the other from top to bottom and plays each sound faster or slower to get the right pitch.",
       "range": null,
@@ -2433,7 +2667,8 @@
         93,
         94,
         95,
-        168
+        168,
+        185
       ]
     },
     {
@@ -2452,6 +2687,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Anaheim, California, where two companies first showed MIDI in 1983",
+        "people": "Sequential from California and Roland from Japan",
+        "at": [
+          -117.92,
+          33.8
+        ],
+        "ref": 97
+      },
       "what": "A piano keyboard that makes no sound of its own. It tells a computer or a synthesizer which key was pressed, when and how hard. The year is that of the first public show of MIDI, the language that it speaks.",
       "how": "Each key closes two switches, one after the other. The time between them tells how fast the key went down, and so how loud the note should be. The keyboard sends this as a short message of numbers: note on, which key, how hard. A computer receives it and plays a piano, a choir or a drum. The same key can be any instrument.",
       "range": null,
@@ -2556,6 +2801,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Gräfelfing, near Munich, Germany",
+        "people": "Dieter Doepfer",
+        "at": [
+          11.43,
+          48.12
+        ],
+        "ref": 186
+      },
       "what": "A modular synthesizer of small metal modules that all fit the same frame. Hundreds of makers build for it, so each player can put together an instrument of their own.",
       "how": "Each module does one small job: it makes a wave, filters it, opens and closes it, or counts beats. Short cords with small plugs carry a voltage from one to the next. One volt more means one octave higher. The sound and the controls are the same kind of electricity, so any output may go into any input, even a wrong one.",
       "range": null,
@@ -2642,7 +2897,8 @@
         102,
         103,
         104,
-        140
+        140,
+        186
       ]
     },
     {
@@ -2661,6 +2917,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Dallas, Texas, for the Boomerang of 1995",
+        "people": "the company Boomerang Musical Products",
+        "at": [
+          -96.8,
+          32.78
+        ],
+        "ref": 187
+      },
       "what": "A box on the floor that records a few bars and repeats them at once, so one person can play a whole band. It is a sound tool and not an instrument of its own: it only repeats what another instrument gives it.",
       "how": "One step on the pedal starts the recording, and the next step closes the circle. The pedal stores the sound as numbers in memory and plays them again and again without a gap. Each new layer is added to the numbers that are already there. The hard part is the foot: a late step makes a loop that limps.",
       "range": null,
@@ -2756,7 +3022,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "tape-recorder"
+        ],
         "relatives": [
           "fuzz-pedal",
           "wah-pedal",
@@ -2778,7 +3046,8 @@
         108,
         109,
         172,
-        173
+        173,
+        187
       ]
     },
     {
@@ -2798,6 +3067,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Hanover, Massachusetts",
+        "people": "Bill Bernardi and the Computone company",
+        "at": [
+          -70.81,
+          42.11
+        ],
+        "ref": 188
+      },
       "what": "An electronic instrument that is blown and fingered like a clarinet or a saxophone. The breath makes no tone in the tube. It steers a synthesizer, so the player can sound like anything.",
       "how": "A sensor in the mouthpiece measures how hard the player blows, and that sets the loudness. On many models another one feels the lip or the bite and makes the pitch bend or shake. On the Akai EWI the keys are metal contacts that feel the skin and do not move, and the thumb slides over small rollers to change the octave. All of this becomes electric signals for a synthesizer.",
       "range": null,
@@ -2891,7 +3170,8 @@
         112,
         113,
         114,
-        98
+        98,
+        188
       ]
     },
     {
@@ -2909,6 +3189,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "London, England",
+        "people": "Roland Lamb and the ROLI company",
+        "at": [
+          -0.07,
+          51.55
+        ],
+        "ref": 117
+      },
       "what": "A keyboard of soft rubber in one piece, with waves in place of keys. A finger can press, slide and wobble on it, so each note of a chord can bend like a note on a violin.",
       "how": "Sensors under the soft skin feel where each finger is and how hard it presses. A move to the side bends the pitch. More pressure makes the note louder or changes its color. Each finger sends its own signals, so one note of a chord can slide while the others stay still. A synthesizer, in the box or in a computer, makes the sound.",
       "range": null,
@@ -3020,6 +3310,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Philadelphia, Pennsylvania",
+        "people": "Brian Crabtree and Kelli Cain, with the name monome",
+        "at": [
+          -75.17,
+          39.95
+        ],
+        "ref": 189
+      },
       "what": "A flat board of square buttons that light up. Alone it is silent. A computer decides what each button does: start a loop, hit a drum or play a note.",
       "how": "Each button sends its row and its column to the computer. The computer sends back which buttons should glow. So the board is a keyboard and a picture at once: the player sees the beat run across it and presses into the gaps. On some boards each pad also feels how hard the finger presses.",
       "range": null,
@@ -3113,7 +3413,8 @@
         120,
         121,
         122,
-        123
+        123,
+        189
       ]
     },
     {
@@ -3132,6 +3433,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Salt Lake City, Utah",
+        "people": "Thomas Stockham and the Soundstream company",
+        "at": [
+          -111.89,
+          40.76
+        ],
+        "ref": 190
+      },
       "what": "A computer program that takes the place of a recording studio. It records, cuts, mixes and plays many tracks at once. It is a sound tool and not an instrument of its own, but whole songs are made in it with nothing else.",
       "how": "A box turns the signal of a microphone into numbers, many thousands for each second, and the computer stores them. The screen shows each track as a strip with the shape of the sound, and time runs from left to right. The program can move, copy, stretch or color a piece without touching the first recording. In the end it adds up all tracks to one.",
       "range": null,
@@ -3203,7 +3514,8 @@
       ],
       "links": {
         "earlier": [
-          "synclavier"
+          "synclavier",
+          "tape-recorder"
         ],
         "relatives": [
           "auto-tune",
@@ -3223,7 +3535,8 @@
         125,
         126,
         127,
-        128
+        128,
+        190
       ]
     },
     {
@@ -3242,6 +3555,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "The area of Santa Cruz, California",
+        "people": "Andy Hildebrand",
+        "at": [
+          -122.01,
+          37.05
+        ],
+        "ref": 191
+      },
       "what": "A computer program that moves a sung note to the nearest right note. It was made to hide mistakes. Singers then used it as an effect that makes the voice jump like a robot. It is a sound tool and not an instrument of its own.",
       "how": "A sung tone repeats the same wave hundreds of times per second. The program compares the wave with itself to find how long one repeat is, and that gives the pitch. Then it squeezes or stretches the waves to the pitch of the nearest note, and repeats or drops single waves to keep the time. When the change is slow, it is hard to hear. When it is instant, the voice snaps from note to note.",
       "range": null,
@@ -3325,7 +3648,8 @@
         131,
         132,
         133,
-        134
+        134,
+        191
       ]
     },
     {
@@ -3348,6 +3672,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Berlin, Germany",
+        "people": "engineers of the companies AEG and BASF",
+        "at": [
+          13.4,
+          52.52
+        ],
+        "ref": 145
+      },
       "what": "A studio machine that writes sound on a long brown ribbon. Cut the ribbon, glue it, turn it around or tie it in a loop, and the recorder is an instrument itself.",
       "how": "A motor pulls the tape from one reel to the other. On the way it passes three small heads: one wipes it, one writes the sound as magnetism, and one reads it. Now the player can work like a film cutter. A cut and a piece of sticky tape put sounds side by side. A tape at double speed sounds one octave higher and lasts half as long. A tape that runs backward plays the end first. A loop plays one bit forever.",
       "range": null,
@@ -3473,6 +3807,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "San Francisco, California. Machines in New York came earlier",
+        "people": "Don Buchla",
+        "at": [
+          -122.43,
+          37.77
+        ],
+        "ref": 152
+      },
       "what": "A machine that makes no sound of its own. It tells a synthesizer which note comes next, again and again, in perfect time. The pulse of Tangerine Dream, Kraftwerk and electronic disco comes from it.",
       "how": "A clock inside steps along a row of knobs, for example 8, 12 or 16 of them, and then starts again. Each knob sends out an electric voltage, and a lamp shows which one has its turn. The first row often sets the pitch of each note. A second row can open the filter, and a third row can set the loudness or the length. The player turns the knobs while the pattern runs. A key on a keyboard can lift the whole pattern higher or lower.",
       "range": null,
@@ -3597,6 +3941,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "Hamamatsu, Japan",
+        "people": "the Yamaha company",
+        "at": [
+          137.73,
+          34.71
+        ],
+        "ref": 180
+      },
       "what": "A giant of a synthesizer from Yamaha, and the voice of the film Blade Runner. Every key feels the finger, so a chord can swell and shake like a section of brass players.",
       "how": "Each of the eight notes that can sound together has two complete voices of its own, with their own filters. The keys feel how fast you strike them, and also how hard you lean on them later. One finger in a chord can make its own note louder, brighter or shaky, while the other notes stay calm. A long soft ribbon above the keys bends the pitch: the finger lands on it and slides.",
       "range": {
@@ -3698,8 +4052,128 @@
         163,
         164,
         165,
-        166
+        166,
+        180
       ]
+    },
+    {
+      "id": "otamatone",
+      "name": "Otamatone",
+      "also": {},
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 2009,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A small electronic singer in the shape of an eighth note with a face. One hand slides along the tail for the pitch, and the other hand squeezes the cheeks. The art group Maywa Denki from Tokyo invented it together with the toy company CUBE.",
+      "how": "The black strip on the tail is one long switch. Where a finger pinches it, a circuit makes a buzzing tone. At the top it is low, and at the bottom, near the head, it is high. There are no marks for the notes, and the high ones are closer together, so the ear must find them. The tone comes out of a speaker in the round head. When the other hand squeezes the cheeks, the mouth opens and the dark sound gets bright, like a person who says wah. A shake of the tail makes a vibrato.",
+      "range": {
+        "low": "F#1",
+        "high": "F#8",
+        "note": "One Deluxe model, measured from a recording. Its switch gives three ranges: low, middle and high.",
+        "ref": 198
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length, about",
+          "value": 27,
+          "unit": "cm",
+          "ref": 199
+        },
+        {
+          "name": "Width, about",
+          "value": 67,
+          "unit": "mm",
+          "ref": 193
+        },
+        {
+          "name": "Depth, about",
+          "value": 133,
+          "unit": "mm",
+          "ref": 193
+        },
+        {
+          "name": "Total length, Deluxe model, about",
+          "value": 44,
+          "unit": "cm",
+          "ref": 199
+        }
+      ],
+      "materials": [
+        "plastic case",
+        "soft silicone head",
+        "ribbon switch",
+        "three batteries"
+      ],
+      "quirks": [
+        {
+          "text": "In 2021 a man played the opera song Nessun dorma on this toy in the Spanish talent show. Two judges came to try it themselves, and then he got the golden buzzer.",
+          "ref": 195
+        },
+        {
+          "text": "It is a toy and an instrument at once. It won a grand prize at the Japan Toy Award in 2010, and it was the first electronic instrument of its makers.",
+          "ref": 192
+        },
+        {
+          "text": "It looks like an eighth note, and it looks like a tadpole. The Japanese word for a tadpole is otamajakushi.",
+          "ref": 195
+        }
+      ],
+      "hear": [
+        {
+          "work": "Nessun dorma, at Got Talent España",
+          "by": "Juanjo Monserrat",
+          "year": 2021,
+          "what": "The song is by Puccini. Watch the hand at the mouth: it sings the vowels, while the other hand makes all the notes.",
+          "ref": 195
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "theremin",
+          "ondes-martenot",
+          "talk-box"
+        ]
+      },
+      "scene": [
+        "solo",
+        "electronic",
+        "street"
+      ],
+      "look": "An eighth note that became a person. A soft round head, about as large as a tennis ball, sits at the bottom. It has a simple face of its own: two small dots as eyes and a wide mouth, which is only a straight cut in the silicone. Squeezed at both sides, the cut opens into an oval black mouth. From the top of the head a straight flat stem goes up, 27 cm in all, about 2 cm wide, with a matte black strip along its whole front. At the top the stem bends to the right in a curved flag, like the flag of an eighth note. A small switch for the volume and one for high, middle and low sit on the back of the head. The head is white, black, yellow, blue or pink, the stem has the same color, and only the strip is always black. The Deluxe model has the same shape and is 44 cm long.",
+      "home": {
+        "region": "east-asia",
+        "place": "Tokyo, Japan",
+        "people": null,
+        "at": [
+          139.7,
+          35.65
+        ],
+        "ref": 192
+      },
+      "own": [
+        {
+          "text": "オタマトーン",
+          "lang": "ja",
+          "say": "otamatone"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "respect": null
     }
   ],
   "refs": [
@@ -4745,6 +5219,162 @@
       "title": "(No Pussyfooting)",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/(No_Pussyfooting)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Harry F. Olson",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harry_F._Olson",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Moog Music",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Moog_Music",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bell Labs",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bell_Labs",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Prophet-5",
+      "publisher": "The Weather Report Annotated Discography",
+      "url": "https://www.weatherreportdiscography.org/tag/prophet-5/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roland Corporation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Roland_Corporation",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Linn Electronics, Tarzana, California, a LinnDrum LM-2",
+      "publisher": "Christie's",
+      "url": "https://www.christies.com.cn/en/lot/lot-6520032",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yamaha Corporation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yamaha_Corporation",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "E-mu Systems",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/E-mu_Systems",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Akai",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Akai",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Korg",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Korg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Grand Wizzard Theodore",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Grand_Wizzard_Theodore",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ultimate Soundtracker",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ultimate_Soundtracker",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Doepfer",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Doepfer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Boomerang Musical Products, home page in 2000",
+      "publisher": "Internet Archive",
+      "url": "http://web.archive.org/web/2000/http://www.boomerangmusic.com/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Search For Expression (Sound on Sound, September 1987)",
+      "publisher": "muzines",
+      "url": "https://www.muzines.co.uk/articles/the-search-for-expression/2505",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Monome 64",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/reviews/monome-64",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Soundstream",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Soundstream",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Auto-Tune (by Antares Audio Technologies)",
+      "publisher": "University of Illinois Urbana-Champaign",
+      "url": "https://entrepreneurship.illinois.edu/node/10491",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Otamatone",
+      "publisher": "Maywa Denki",
+      "url": "https://www.maywadenki.com/products/goods/otamatone%E3%80%80/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Otamatone",
+      "publisher": "Piano Plaza",
+      "url": "https://www.pianoplazawebshop.com/maker/otamatone/otamatone.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Otamatone Deluxe",
+      "publisher": "Piano Plaza",
+      "url": "https://pianoplazawebshop.com/maker/otamatone/otamatone_dx.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Otamatone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Otamatone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A test of the Otamatone",
+      "publisher": "Kaden Watch",
+      "url": "https://kaden.watch.impress.co.jp/docs/column_review/yajreview/382395.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About the Otamatone",
+      "publisher": "Otamatone, official page",
+      "url": "https://otamatone.jp/about/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "OtamatoneDeluxe.wav",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:OtamatoneDeluxe.wav",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lineup",
+      "publisher": "Otamatone, official page",
+      "url": "https://otamatone.jp/lineup/",
       "read": "2026-12-30"
     }
   ]

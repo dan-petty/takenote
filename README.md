@@ -13,7 +13,8 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 | Scene | What it shows |
 | --- | --- |
 | Stage | Who played together in a year, from a duke's court in 1568 to an orchestra of today. Each player has the instrument and the clothes of that time, and for nine of them you can hear and read a piece that they played |
-| Instruments | A walk through seven periods with more than 200 instruments. Each period is drawn in the technique of its own time. Click an instrument to see its story, its player, what it grew out of and what came after it |
+| Instruments | A walk through seven periods with more than 400 instruments from all parts of the world. Each period is drawn in the technique of its own time. Click an instrument to see its story, its player, what it grew out of and what came after it |
+| World | A map like a board game, with each instrument at its home. Choose a region to come closer, move a slider through the years, or follow a family of instruments from land to land |
 | Workshop | Instruments and mechanisms that you can take apart, with a list of their parts. Play a note, and the drawing shows what moves and what swings |
 | Range | One keyboard from the lowest to the highest note of music, and above it the notes that each instrument can play |
 | Sound | Why things make tones, and why a flute does not sound like a clarinet. Large strings, tubes, bars and skins swing in slow motion, and you change them |
@@ -26,7 +27,7 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 
 ![Seven steps with small instruments. Each step is one period, in the drawing technique of that time](assets/periods.jpg)
 
-The guided tours go from drawing to drawing with a short text for each. The search also knows the German, French and Italian names of the instruments. Each instrument, model, ensemble, piece and tour also has a plain text page, which works without JavaScript: see [all pages](https://takenote.danielpetty.com/contents/).
+The guided tours go from drawing to drawing with a short text for each. The search also knows the German, French and Italian names of the instruments, and the names in the language of their players. Each instrument, model, ensemble, piece, region and tour also has a plain text page, which works without JavaScript: see [all pages](https://takenote.danielpetty.com/contents/).
 
 ## Recorded or calculated
 

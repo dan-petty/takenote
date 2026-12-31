@@ -6,6 +6,7 @@ import { SECTIONS, library, span } from '../core/library.js';
 import { midi, pretty } from '../core/music.js';
 import { button, cite, credits, el, origin } from '../core/notes.js';
 import { close as almost, find as search, prepare } from '../core/search.js';
+import { beside as aside, key, keys, phrase, scale, tone, typical } from '../core/tuning.js';
 import { GAP, PX, alive, near, plan, readYear, spans, stage, turns, yearArg } from '../core/years.js';
 import { letter, letterable, wrap } from '../graph/letters.js';
 import { person } from '../instruments/build/player.js';
@@ -16,23 +17,24 @@ const PZ = 3 /* a table in the next row hides the name behind it when the rows s
 const SIDES = [['earlier', 'Grew out of'], ['later', 'Led to'], ['relatives', 'Relatives']];
 const note = x => `${span(x).replace(/^a/, 'A')}. ${x.quirks[0]?.text || x.what}`;
 const range = x => x.range && [midi(x.range.low), midi(x.range.high)];
-/** A note in the comfortable part of the range, on the five-note scale: whatever sounds together then sounds well. */
-export const typical = x => { const r = range(x); if (!r) return 60; const mid = r[0] + (r[1] - r[0]) * .42; return [0, 1, -1, 2, -2, 3].map(d => Math.round(mid) + d).find(n => [0, 2, 4, 7, 9].includes(n % 12) && n >= r[0] && n <= r[1]) ?? Math.round(mid); };
+/** Plays the key n as the instrument has it. */
+const strike = (sound, x, n, o) => { const t = tone(x, n); return sound.play(x.id, t.note, { ...o, bend: t.bend }); };
 
 /** Strokes of a name on the ground in front of a plinth, as large as the space allows. y: ground, z: front edge of the plinth. */
-const shapes = new Map(), sized = text => { if (!shapes.has(text)) { let best; for (const max of [30, 18, 14, 11, 8]) { const t = wrap(text, max), a = letter(t, 1), k = Math.min(.19, (PX - .12) / a.width, .82 / a.height); if (!best || k > best.k * 1.05) best = { k, t }; } shapes.set(text, letter(best.t, best.k)); } return shapes.get(text); };
+/** On the ground "Talking drum (dùndún)" is only "Talking drum". */
+export const shapes = new Map(), sized = (full, more = '') => { const text = full.replace(/(,| \().*/, '') + more; if (!shapes.has(text)) { let best; for (const max of [30, 18, 14, 11, 8]) { const t = wrap(text, max), a = letter(t, 1), k = Math.min(.19, (PX - .12) / a.width, .82 / a.height); if (!best || k > best.k * 1.05) best = { k, t }; } shapes.set(text, letter(best.t, best.k)); } return shapes.get(text); };
 const name = (x, cx, y, z) => { if (!letterable(x.name)) return []; const t = sized(x.name); return t.strokes.map(s => s.map(([a, b]) => [cx - t.width / 2 + a, y, z + .12 + t.height - b])); };
 /** Lettering takes the ink of the style that paints the ground under it. */
-const inkOf = (eng, era) => { const s = eng.style?.ages?.[era] || eng.style; return s?.letters || s?.css.ink || '#000'; };
+export const inkOf = (eng, era) => { const s = eng.style?.ages?.[era] || eng.style; return s?.letters || s?.css.ink || '#000'; };
 
 /** The page beside a deep drawing. */
 function panel(x, { all, bands, open, close, sound, about, hear }) {
   const box = el('section', { id: 'part-panel' }), add = (...n) => box.append(...n.filter(Boolean)), go = (t, scene, arg) => button(t, () => open({ scene, arg }), ''), fact = (k, v, r) => el('li', {}, `${k}: `, el('b', {}, v), r && ' ', r && cite(r)), h = t => el('h3', {}, t);
-  add(el('button', { type: 'button', className: 'close', onclick: close }, 'All'), el('h2', {}, x.name), el('p', { className: 'when' }, `${AGES[x.era - 1].name}. ${span(x).replace(/^a/, 'A')}.`), el('p', {}, x.what));
-  const r = range(x), doors = [about && button('Hear it', hear, 'line'), modelOf(x.id) && button('Take it apart', () => open({ scene: 'workshop', arg: x.id })), r && button('Its range', () => open({ scene: 'range', arg: x.id })), about && button('Its sound', () => open({ scene: 'sound', arg: x.id }))]; add(el('p', { className: 'doors' }, ...doors.filter(Boolean)));
+  add(el('button', { type: 'button', className: 'close', onclick: close }, 'All'), el('h2', {}, x.name), x.own?.length && el('p', { className: 'own' }, x.own.flatMap((o, i) => [i ? ', ' : '', el('span', { lang: o.lang, dir: 'auto' }, o.text), o.say && ` (say ${o.say})`])), el('p', { className: 'when' }, `${AGES[x.era - 1].name}. ${span(x).replace(/^a/, 'A')}.`), el('p', {}, x.what), x.home && el('p', {}, `Home: ${x.home.place}. `, x.home.people && `Players: ${x.home.people}. `, cite(x.home.ref)), x.respect && el('p', { className: 'proof' }, x.respect));
+  const r = range(x), doors = [about && button('Hear it', hear, 'line'), modelOf(x.id) && button('Take it apart', () => open({ scene: 'workshop', arg: x.id })), r && button('Its range', () => open({ scene: 'range', arg: x.id })), about && button('Its sound', () => open({ scene: 'sound', arg: x.id })), x.home && button('On the map', () => open({ scene: 'world', arg: x.id }))]; add(el('p', { className: 'doors' }, ...doors.filter(Boolean)));
   if (about) add(el('p', { className: 'when' }, ...origin(about)));
   add(h('How it works'), el('p', {}, x.how)); if (x.quirks.length) add(h('Good to know'), el('ul', { className: 'quirks' }, x.quirks.map(q => el('li', {}, `${q.text} `, cite(q.ref)))));
-  if (r) { const open_ = (x.tuning || []).map(midi); add(h('What it can play'), strip({ low: r[0], high: r[1], strings: open_, play: n => sound.play(x.id, n, { dur: 1.4 }) }), el('p', {}, x.range.note ? `${x.range.note} ` : '', cite(x.range.ref))); if (open_.length) add(el('p', {}, `Open strings: ${x.tuning.map(pretty).join(', ')}.`)); const s = x.written?.shift; if (s) add(el('p', {}, `The player reads C and one hears ${pretty(60 + s)}.`)); }
+  if (r) { const open_ = (x.tuning || []).map(midi); add(h('What it can play'), strip({ low: r[0], high: r[1], strings: open_, own: keys(x), play: n => strike(sound, x, n, { dur: 1.4 }) }), x.tones && el('p', {}, `${scale(x)} ${aside(x)} `, cite(x.tones.ref)), el('p', {}, x.range.note ? `${x.range.note} ` : '', cite(x.range.ref))); if (open_.length) add(el('p', {}, `Open strings: ${x.tuning.map(pretty).join(', ')}.`)); const s = x.written?.shift; if (s) add(el('p', {}, `The player reads C and one hears ${pretty(60 + s)}.`)); }
   if (x.sizes.length) add(h('Real size'), el('ul', {}, x.sizes.map(s => fact(s.name, `${s.value} ${s.unit}`, s.ref))), x.materials?.length && el('p', {}, `Made of ${x.materials.join(', ')}.`));
   if (x.hear.length) add(h('Listen to'), el('ul', { className: 'quirks' }, x.hear.map(q => el('li', {}, el('b', {}, q.work), `, ${q.by}, ${q.year}. ${q.what} `, cite(q.ref)))));
   const on = bands.filter(e => e.players.some(p => p.inst === x.id)); if (on.length) add(h('On the stage'), el('ul', {}, on.map(e => el('li', {}, go(e.short, 'stage', e.id)))));
@@ -52,7 +54,7 @@ function overYears({ all, ages, eng, refresh, open, changed, start, sound, small
     news.replaceChildren(...(y != null ? [...some('New', all.filter(x => x.from === y)), ...some('Back again', all.filter(x => x.back === y)), ...some('Goes out of use', all.filter(x => x.to === y)), `${all.filter(x => stage(x, y) === 'use').length} in use.`] : ['Block: played today. Flat sheet: nobody plays it any more. Wide rim: you can take it apart.'])); if (quiet) return; changed(); lit(); refresh(); eng.touch();
   };
   const lit = () => eng.highlight(fresh.length ? fresh.map(o => o.t) : null), stop = () => { clearTimeout(timer); timer = 0; play.textContent = PLAY; };
-  const next = () => { timer = 0; if (!slot.isConnected) return; const i = year != null ? stops.indexOf(year) + 1 : 0; if (i >= END) { stop(); return show(null); } show(stops[i]); fresh.slice(0, 3).forEach((o, k) => sound.play(o.x.id, typical(o.x), { at: k * .12, dur: .8, force: .6 })); timer = setTimeout(next, 900); };
+  const next = () => { timer = 0; if (!slot.isConnected) return; const i = year != null ? stops.indexOf(year) + 1 : 0; if (i >= END) { stop(); return show(null); } show(stops[i]); fresh.slice(0, 3).forEach((o, k) => strike(sound, o.x, typical(o.x), { at: k * .12, dur: .8, force: .6 })); timer = setTimeout(next, 900); };
   play.onclick = () => { if (timer) return stop(); play.textContent = 'Pause'; next(); }; let ask = 0; slide.oninput = () => { stop(); const y = stops[+slide.value]; out.textContent = y != null ? yearText(y) : 'All'; cancelAnimationFrame(ask); ask = requestAnimationFrame(() => show(y ?? null)); };
   show(start != null ? near(stops, start) : null, true); return { slot, news, lit, stop, get on() { return year != null; }, get year() { return year; }, there: o => o.t.visible && o.model.visible };
 }
@@ -101,12 +103,12 @@ export default {
       const words = () => { const s = eng.content === c ? eng.style : app.style; return years_.on ? `${ages.flatMap(a => a.own).filter(years_.there).length} of ${all.length} instruments were in use in ${yearText(years_.year)}.` : close >= 0 ? `${ages[close].a.name}: ${ages[close].own.length} instruments. ${phone ? 'Tap' : 'Point at'} one to see ${phone ? 'more' : 'its name'}.` : `${all.length} instruments in seven periods.${phone ? '' : s?.ages ? ' Each period is drawn in the technique of its own time.' : ' Choose the style \u201cOf its time\u201d to see each period in its own technique.'}`; };
       const tellAll = () => { const cap = document.getElementById('cap'); if (eng.content === c && cap) cap.textContent = c.caption; }, changed = () => { setArg(years_.on ? yearArg(years_.year) : close >= 0 ? `period-${ages[close].a.era}` : ''); tellAll(); };
       // A key that is held down: the note walks from one instrument to the next, among all that have it.
-      const count = el('span', {}, phone ? 'Hold a key to hear them.' : 'Hold a key: the note walks from instrument to instrument.'), now = el('span', { role: 'status' }), says = el('p', { className: 'now news' }, count, ' ', now), walks = new Map(), spotsOf = n => ages.flatMap(a => a.own).filter(o => { const r = range(o.x); return r && n >= r[0] && n <= r[1] && years_.there(o); }), light = () => { const on = [...walks.values()].map(w => w.o?.t).filter(Boolean); if (on.length) eng.highlight(on); else years_.lit(); eng.sounds?.(on.length ? on : null); eng.touch(); };
+      const count = el('span', {}, phone ? 'Hold a key to hear them.' : 'Hold a key: the note walks from instrument to instrument.'), now = el('span', { role: 'status' }), says = el('p', { className: 'now news' }, count, ' ', now), walks = new Map(), spotsOf = n => ages.flatMap(a => a.own).filter(o => { const r = range(o.x); return r && (keys(o.x)?.has(n) ?? (n >= r[0] && n <= r[1])) && years_.there(o); }), light = () => { const on = [...walks.values()].map(w => w.o?.t).filter(Boolean); if (on.length) eng.highlight(on); else years_.lit(); eng.sounds?.(on.length ? on : null); eng.touch(); };
       const halt = n => { const w = walks.get(n); if (!w) return; clearTimeout(w.timer); w.voice?.stop(); walks.delete(n); light(); }, walk = (n, force) => {
         halt(n); const w = { left: [], timer: 0 }; walks.set(n, w);
         const go = () => {
           const can = spotsOf(n); /* each time: the year can change while the key is down */ if (!can.length) { halt(n); count.textContent = ''; now.textContent = `${pretty(n)}: nobody here has this note.`; return; }
-          w.left = w.left.filter(o => can.includes(o)); if (!w.left.length) w.left = [...can].sort(() => Math.random() - .5); w.voice?.stop(.12); w.o = w.left.pop(); w.voice = sound.play(w.o.x.id, n, { force }); count.textContent = `${pretty(n)}: ${can.length} of ${ages.flatMap(a => a.own).filter(years_.there).length} instruments have this note. Now:`; now.textContent = `${w.o.x.name}, ${yearText(w.o.x.from, w.o.x.about)}.`; light(); w.timer = setTimeout(go, 1100);
+          w.left = w.left.filter(o => can.includes(o)); if (!w.left.length) w.left = [...can].sort(() => Math.random() - .5); w.voice?.stop(.12); w.o = w.left.pop(); w.voice = strike(sound, w.o.x, n, { force }); count.textContent = `${pretty(n)}: ${can.length} of ${ages.flatMap(a => a.own).filter(years_.there).length} instruments have this note. Now:`; now.textContent = `${w.o.x.name}, ${yearText(w.o.x.from, w.o.x.about)}.`; light(); w.timer = setTimeout(go, 1100);
         };
         go();
       };
@@ -134,11 +136,10 @@ export default {
       }
       const { earlier: a, later: b, relatives: o } = parts, rows = Object.values(parts), voices = new Map(), size = x.sizes[0], timers = [];
       const ring = on => { eng.sounds?.(on ? hero : null); eng.touch(); }, hush = () => { timers.splice(0).forEach(clearTimeout); for (const v of voices.values()) v.stop(); voices.clear(); ring(false); };
-      /** A short phrase in the comfortable part of the range: a chord up and down. */
-      const hear = () => { hush(); const steps = r && r[1] - r[0] >= 12 ? [0, 4, 7, 12, 7, 4, 0] : r ? [0] : [0, 0], base = r ? Math.max(r[0], Math.min(r[1] - 12, typical(x) - 5)) : 60, t = .42; steps.forEach((s, i) => sound.play(x.id, base + s, { at: i * t, dur: i === steps.length - 1 ? 1.4 : t * .96, force: .75 })); ring(true); timers.push(setTimeout(() => ring(false), (steps.length * t + 1.2) * 1000)); };
+      const hear = () => { hush(); const steps = phrase(x), t = .42; steps.forEach((p, i) => { const note = Math.round(p); sound.play(x.id, note, { at: i * t, dur: i === steps.length - 1 ? 1.4 : t * .96, force: .75, bend: p - note }); }); ring(true); timers.push(setTimeout(() => ring(false), (steps.length * t + 1.2) * 1000)); };
       const c = {
-        root, plan: down, thing: Math.max(...f.size.toArray()), title: x.name, caption: apart(x) ? 'Choose a neighbor to go there, or the instrument to take it apart.' : 'Every neighbor is a door: choose one to go there.', start: .5, radius: 40, clear: true, view: { target: [0, .6, 0], height: 12, aspect: 1.15 }, keys: about && (r ? { id: x.id, range: [...r, typical(x)] } : { id: x.id, range: [60, 60], pads: [{ note: 60, name: x.name }] }),
-        note(n, on, force) { if (on) voices.set(n, sound.play(x.id, n, { force })); else { voices.get(n)?.stop(); voices.delete(n); } ring(voices.size > 0); }, end: hush,
+        root, plan: down, thing: Math.max(...f.size.toArray()), title: x.name, caption: apart(x) ? 'Choose a neighbor to go there, or the instrument to take it apart.' : 'Every neighbor is a door: choose one to go there.', start: .5, radius: 40, clear: true, view: { target: [0, .6, 0], height: 12, aspect: 1.15 }, keys: about && (r ? { id: x.id, range: [...r, typical(x)], near: keys(x) && (n => key(x, n)) } : { id: x.id, range: [60, 60], pads: [{ note: 60, name: x.name }] }),
+        note(n, on, force) { if (on) voices.set(n, strike(sound, x, n, { force })); else { voices.get(n)?.stop(); voices.delete(n); } ring(voices.size > 0); }, end: hush,
         explode(t) { const gap = .5 + 1.9 * t, lines = [], back = HZ + gap + D / 2, flat = !!eng.flat; // the rows are parallel; these distances keep them apart on the picture
           a?.g.position.set(-HX - gap - a.w / 2, 0, 0); b?.g.position.set(HX + gap + b.w / 2, 0, 0); o?.g.position.set(Math.max(1, o.w / 2 - 2.1), 0, -back - (flat ? 0 : Math.max(0, (body.max.y - 2.2) * .55))); /* far enough behind a tall instrument that the first name stays clear of it */ const now = p => p.size.clone().translate(p.g.position), ends = o && o.g.position.z + D / 2;
           if (a) lines.push([[-HX - gap, -.08, 0], [-HX, -.08, 0]]); if (b) lines.push([[HX, -.08, 0], [HX + gap, -.08, 0]]); flow.set(lines); dash.set(o ? [[[1, -.08, -HZ], [1, -.08, ends]]] : []);
