@@ -137,7 +137,7 @@ export function follow({ events, bars, tune, at, clock }) {
   bars.forEach(({ w, n }, i) => {
     const m = meters.findLast(m => m.w <= w + E), full = m.num / m.den, end = bars[i + 1]?.w ?? w + full, has = end - w, rate = (clock(end) - clock(w)) / has; if (!(has > E)) return;
     const beats = split(m.num, m.den, unit, l => l * rate < .3), missing = full - has, from = missing > E ? (!i ? missing : Math.abs(gone - missing) < E ? gone : 0) : 0; gone = missing > E && !from ? has : 0; // an upbeat, or the second half of a bar that a repeat has cut
-    for (let p = -from, k = 0; p < has - E && (i < bars.length - 1 || time(w + p) < over - .02); p += beats[k], k = (k + 1) % beats.length) {
+    for (let p = -from, k = 0; p < has - E && (i < bars.length - 1 || p < E /* also a bar that is silent */ || time(w + p) < over - .02); p += beats[k], k = (k + 1) % beats.length) {
       const s = w + p; if (p + beats[k] <= E || (p < -E && i)) continue; const t = time(s), stop = time(s + Math.min(beats[k], has - p)), usual = Math.max(.05, beats[k] * rate), last = out.at(-1);
       if (last?.held && stands(s) && stands(s - 3 * E) && !new_.has(t.toFixed(3))) { last.end = stop; continue; } // the same hold goes on
       out.push({ t, end: stop, w: s, usual, k, of: beats.length, bar: n, held: stop - t > usual * 1.25 });

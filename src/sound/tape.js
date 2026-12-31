@@ -15,6 +15,9 @@ const ease = Float32Array.from({ length: EASE + 2 }, (_, i) => { const u = Math.
 /** The lowpass of a BiquadFilterNode: [b, a1, a2], where b counts once, twice and once, or null when it lets everything through. */
 function lowpass(hz, rate) { if (!hz || hz >= rate * .45) return null; const w = 2 * Math.PI * hz / rate, c = Math.cos(w), a = Math.sin(w) / (2 * 10 ** .05), n = 1 + a; return [(1 - c) / 2 / n, -2 * c / n, (1 - a) / n]; }
 
+/** The height at x of a line through these points: [[x, height], ...]. */
+export function along(points, x) { const k = points.findIndex(p => p[0] > x); if (k < 1) return points.at(k)[1]; const [a, g] = points[k - 1], [b, h] = points[k]; return g + (h - g) * (x - a) / (b - a); }
+
 /** A recording at one pitch. It is converted once, as far as the notes need it, and then each note only adds it: a piece has thousands of notes and some hundred different sounds. */
 export class Pitched {
   /** data: from padded(). step: samples of the data for each one of the tape, so 2 is an octave higher; pace is the same in parts of a sample. loop: [from, to] in samples of the data, or null. */
@@ -38,13 +41,13 @@ export class Tape {
   }
   /**
    * A note. at: its first sample on the tape. sound: a Pitched. from: where in the sound it begins. gain. pan: -1 is left, 1 is right. wet: how much of it goes to the room. tone: Hz of a lowpass, or 0.
-   * rise: samples from silence to full, 0 for a stroke. end: the sample at which the key goes up, and fall: the samples until it is quiet then; without end it rings until the sound is over. bound: the next note takes over while this one falls, so both cross with the same strength. swell: how much louder the middle is than the ends, .1 is 10 %.
+   * rise: samples from silence to full, 0 for a stroke. end: the sample at which the key goes up, and fall: the samples until it is quiet then; without end it rings until the sound is over. bound: the next note takes over while this one falls, so both cross with the same strength. swell: how much louder the middle is than the ends, .1 is 10 %. grow: [[sample after at, gain]], in this order: the gain goes in a line from point to point, for a note that the score makes louder or softer.
    * slide: { n, by }: over the first n samples the pitch comes from below (by < 0) or above, by so many parts of the frequency.
    * by: { from, to }, the gain of its group at the beginning and at the end of a block, see flow.js. Returns the voice, for lift().
    */
-  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, slide = null, by = null }) {
+  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, grow = null, slide = null, by = null }) {
     [at, end, from, rise, fall] = [at, end, from, rise, fall].map(Math.round); const f = lowpass(tone, this.rate), a = (pan + 1) * Math.PI / 4, o = slide ? Math.round(slide.by * slide.n / 2) : 0, n = o && from > TAPS && from + slide.n + Math.abs(o) + TAPS < sound.end ? Math.round(slide.n) : 0, off = n && o;
-    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, by, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0 };
+    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, grow, by, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0 };
     sound.want = Math.max(sound.want, from + off + v.stop - at); let i = this.waiting.length; this.waiting.push(v); while (i > 0 && this.waiting[i - 1].at > at) { this.waiting[i] = this.waiting[i - 1]; i--; } this.waiting[i] = v; return v;
   }
   /** The key of a voice goes up at this sample: for a note whose end nobody knew when it began. */
@@ -68,7 +71,7 @@ export class Tape {
   }
   /** Adds a voice to a block. Returns true when it goes on after that. */
   play(v, from, l, r, wet) {
-    const { sound: s, at, end, rise, fall, n, off, swell, by } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, shaped = up || down || begun < n, last = Math.min(end, v.stop) - at, loud = i => { const u = Math.min(1, (begun + i) / last); return (1 + swell * 4 * u * (1 - u)) * (by ? by.from + (by.to - by.from) * i / BLOCK : 1); };
+    const { sound: s, at, end, rise, fall, n, off, swell, grow, by } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, shaped = up || down || begun < n, last = Math.min(end, v.stop) - at, loud = i => { const u = Math.min(1, (begun + i) / last); return (1 + swell * 4 * u * (1 - u)) * (grow ? along(grow, begun + i) : 1) * (by ? by.from + (by.to - by.from) * i / BLOCK : 1); };
     for (let i = a; i < b;) {
       if (begun + i < n) { // the pitch still slides: read between the samples
         const t = kernel(1), to = Math.min(b, n - begun); s.fill(v.from + begun + to + off + TAPS); for (; i < to; i++) { const p = (begun + i) / n; one[i] = between(s.y, Math.round((v.from + begun + i + off * (p + Math.sin(Math.PI * p) / Math.PI)) * PHASES), t); } continue;
