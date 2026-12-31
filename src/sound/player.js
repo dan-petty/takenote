@@ -20,6 +20,8 @@ export function heard(s, note, force, bend = 0) {
 
 /** Bytes of recordings that the page keeps, and the milliseconds in which it lets none of them go. The largest piece needs 99 MB, and all instruments together about six times as much. */
 const MOST = 106e6, FRESH = 30000;
+/** Milliseconds from a key to its recording. A key that is up again then still sounds, as short as it was down: the first touch of an instrument is often so short. After that nobody waits for it, and the next note has the recording. */
+export const LATE = 400;
 /** The gain that makes room for notes that sound together, from the peak of each: six strings that are struck together are higher than the sound card can show. Measured: the peak of a chord is 1.2 to 1.4 times this sum. */
 export const fits = (highs, loudness) => Math.min(1, .88 / Math.max(.5, loudness) / (Math.min(1.3, .9 + .15 * highs.length) * Math.hypot(...highs)));
 
@@ -66,13 +68,13 @@ export class Player {
   }
   /**
    * Starts a note and returns its voice: { stop(at), since }. since: the seconds of it that one has heard with the picture that is drawn now, below 0 before it begins. at: seconds from now, or when: a time on the clock of the sound card. dur: seconds, or null until stop(). force: 0 to 1. gain: how loud beside the other notes. rise, fall: seconds in which the sound comes in and goes away, whatever instrument it is; without them the instrument begins and ends as it does.
-   * An instrument whose recordings are not here yet is silent, and the next note has them.
+   * A note waits for its recordings, and when it is stopped before they are here: see LATE.
    */
   play(id, note, { at = 0, when = null, dur = null, force = .8, bend = 0, gain = 1, rise = 0, fall = 0 } = {}) {
-    const c = this.wake(), t = when ?? c.currentTime + Math.max(0, at) + .004, ear = (this.ear ??= new Ear(c, this.delay)), voice = { id, note, ended: false, high: () => 0, get since() { return begins === null ? -1 : ear.seen() - begins; } }, turn = this.turn; let over = false, begins = null, finish = null, due = Infinity, timer = 0;
-    voice.stop = (later = 0) => { over = true; const at = c.currentTime + later; if (at < due) finish?.(at); }; if (globalThis.document?.hidden) return voice; // a page that nobody sees is silent, also when it plays by itself
+    const c = this.wake(), asked = performance.now(), t = when ?? c.currentTime + Math.max(0, at) + .004, ear = (this.ear ??= new Ear(c, this.delay)), voice = { id, note, ended: false, high: () => 0, get since() { return begins === null ? -1 : ear.seen() - begins; } }, turn = this.turn; let held = null /* seconds, when it is stopped before it begins */, begins = null, finish = null, due = Infinity, timer = 0;
+    voice.stop = (later = 0) => { const end = c.currentTime + later; if (!finish) held ??= (performance.now() - asked) / 1000 + later; else if (end < due) finish(end); }; if (globalThis.document?.hidden) return voice; // a page that nobody sees is silent, also when it plays by itself
     this.ready(id).then(s => {
-      if (!s || over || turn !== this.turn) return; /* an instrument without a sound stays silent: another sound in its place would be wrong */ const from = Math.max(t, c.currentTime + .002), hand = new Gate(c, this.open.hands, { at: from, rise }), out = hand.in; homes.set(out, { from: hand.out, to: this.open.hands });
+      if (!s || turn !== this.turn) return; /* an instrument without a sound stays silent: another sound in its place would be wrong */ if (held != null && (held <= at || dur != null || when != null || performance.now() - asked > LATE)) return; const from = Math.max(t, c.currentTime + .002), hand = new Gate(c, this.open.hands, { at: from, rise }), out = hand.in; homes.set(out, { from: hand.out, to: this.open.hands });
       const end = s.files?.list ? this.sample(s, note, from, force, bend, gain, voice, out) : this.recipe(s, note, from, force, bend, gain, voice, out);
       begins = from; let quiet = 0; const { high } = voice; voice.high = t => (t < from - .05 || t > due + quiet ? 0 : high(t)); this.voices.add(voice); this.share(from);
       finish = at => {
@@ -80,7 +82,7 @@ export class Player {
         due = Math.max(at, from + .03); if (fall) hand.close(due, 1.9 * fall); /* down by 35 dB when the instrument itself ends */ const left = fall + (end(due + fall) ?? .5); quiet = fall ? Math.min(left, 1.9 * fall) : left;
         (fall ? hand.last : hand.first)?.stop(Math.max(hand.over ?? 0, due + left) + 2); // a bell sounds on behind its closed gate, so the gate must not open before the bell is over
         clearTimeout(timer); timer = setTimeout(() => { voice.ended = true; this.voices.delete(voice); this.share(c.currentTime); }, (due - c.currentTime + quiet) * 1000 + 60);
-      }; if (dur != null) finish(from + dur);
+      }; if (dur != null) finish(from + dur); else if (held != null) finish(from + held - Math.max(0, at));
     }).catch(e => this.fail(e, turn));
     return voice;
   }
