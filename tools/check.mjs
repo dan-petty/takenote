@@ -46,7 +46,7 @@ export function faults(file, ids) {
     if (!x.sizes?.length && x.section !== 'voice') say(x, 'needs one size at least');
     for (const s of x.sizes || []) { if (!s.name || !(typeof s.value === 'number' && s.value > 0) || !UNITS.includes(s.unit)) say(x, `size ${s.name}: needs a name, a number and one of ${UNITS.join(', ')}`); cite(s.ref, `size ${s.name}`); }
     if (!(x.quirks?.length >= 2 && x.quirks.length <= 4)) say(x, 'needs two to four quirks');
-    for (const q of x.quirks || []) { if (!(q.text?.length >= 30 && q.text.length <= 320)) say(x, `a quirk needs 30 to 320 letters: ${q.text?.slice(0, 40)}`); cite(q.ref, 'a quirk'); }
+    for (const q of x.quirks || []) { if (!(q.text?.length >= 30 && q.text.length <= 320)) say(x, `a quirk needs 30 to 320 letters: ${q.text?.slice(0, 40)}`); cite(q.ref, 'a quirk'); if (q.more != null) cite(q.more, 'a quirk'); }
     if (!(x.hear?.length >= 1 && x.hear.length <= 3)) say(x, 'needs one to three pieces in "hear"');
     for (const h of x.hear || []) { if (!h.work || !h.by || !Number.isInteger(h.year)) say(x, `hear ${h.work}: needs work, by and year`); cite(h.ref, `hear ${h.work}`); }
     for (const k of ['earlier', 'relatives']) { if (!Array.isArray(x.links?.[k])) say(x, `links.${k} must be a list`); for (const i of x.links?.[k] || []) { if (i === x.id) say(x, 'it has a link to itself'); if (ids && !ids.has(i)) say(x, `links.${k}: there is no ${i}`); } }
@@ -76,7 +76,7 @@ export function ensembleFaults(file, ids, scores) {
     const say = t => out.push(`${e.id || '?'}: ${t}`), cite = (n, where) => { if (!Number.isInteger(n) || !refs[n]) say(`${where} has no source`); else { used.add(n); if (!e.refs?.includes(n)) say(`source ${n} of ${where} is not in its "refs"`); } }, text = (v, least, most, where) => { if (!(v?.length >= least && v.length <= most)) say(`${where} needs ${least} to ${most} letters, it has ${v?.length ?? 0}`); if (/[\u2014\u2013]/.test(v || '')) say(`${where} has a dash: write two sentences`); };
     if (!/^[a-z-]+-\d{4}$/.test(e.id || '') || !e.id.endsWith(String(e.year))) say('the id is a place and the year, such as paris-1830'); if (seen.has(e.id)) say('the id is there twice'); seen.add(e.id); if (!KINDS.includes(e.kind)) say(`unknown kind ${e.kind}`);
     text(e.name, 4, 60, 'name'); text(e.short, 4, 40, 'short'); text(e.what, 40, 320, 'what'); text(e.led, 15, 160, 'led'); cite(e.ledRef, 'led'); if (typeof e.podium !== 'boolean') say('"podium" must be true or false');
-    if (!(e.quirks?.length >= 1 && e.quirks.length <= 4)) say('needs one to four quirks'); for (const q of e.quirks || []) { text(q.text, 30, 320, 'a quirk'); cite(q.ref, 'a quirk'); }
+    if (!(e.quirks?.length >= 1 && e.quirks.length <= 4)) say('needs one to four quirks'); for (const q of e.quirks || []) { text(q.text, 30, 320, 'a quirk'); cite(q.ref, 'a quirk'); if (q.more != null) cite(q.more, 'a quirk'); }
     if (!e.players?.length) say('it has no players'); for (const p of e.players || []) { if (!ids.has(p.inst)) say(`there is no ${p.inst}`); if (!(Number.isInteger(p.n) && p.n > 0)) say(`${p.inst}: how many?`); if (p.ref != null) cite(p.ref, p.as || p.inst); }
     if (e.piece && !(e.piece.work && e.piece.by && Number.isInteger(e.piece.year))) say('the piece needs work, by and year'); if (e.piece?.score && scores && !scores.has(e.piece.score)) say(`there is no data/scores/${e.piece.score}.abc`); for (const r of e.refs || []) { if (!refs[r]) say(`refs: there is no source ${r}`); used.add(r); }
   }

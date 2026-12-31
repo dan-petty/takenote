@@ -8,7 +8,7 @@ export const span = x => `${x.about ? 'about ' : ''}${yearText(x.from)} to ${x.t
 
 /** Joins the files. files: [{ group, items, refs }]. Returns a Map id -> item with era, refs as objects, and rel: { earlier, later, relatives }. */
 export function join(files) {
-  const all = new Map(), source = (d, o) => ({ ...o, ref: d.refs[o.ref] });
+  const all = new Map(), source = (d, o) => ({ ...o, ref: d.refs[o.ref], ...(o.more != null && { more: d.refs[o.more] }) });
   for (const d of files) for (const x of d.items) all.set(x.id, { ...x, era: eraOf(x.from), range: x.range && source(d, x.range), sizes: (x.sizes || []).map(s => source(d, s)), quirks: x.quirks.map(q => source(d, q)), hear: (x.hear || []).map(h => source(d, h)), refs: x.refs.map(i => d.refs[i]).filter(Boolean), rel: { earlier: new Set(), later: new Set(), relatives: new Set() } });
   const links = [...all.values()].flatMap(x => Object.entries(x.links).flatMap(([k, list]) => list.map(i => [x, k, all.get(i)]))).filter(([x, k, y]) => y && y !== x && OTHER[k]);
   for (const [x, k, y] of links) x.rel[k].add(y); for (const [x, k, y] of links) y.rel[OTHER[k]].add(x); // what the item says itself comes first

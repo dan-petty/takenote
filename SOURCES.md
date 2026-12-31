@@ -142,9 +142,9 @@ The composers died more than 70 years ago. The notes come from these sources and
 
 The texts were written for this project. Each fact has a link to its source, on the page and in the file. No sentence and no picture of a source is copied.
 
-- Instruments: 271 instruments with 1650 sources, in `data/instruments/`.
+- Instruments: 271 instruments with 1747 sources, in `data/instruments/`.
 - Parts of the models: 72 models with 542 sources, in `data/parts/`.
-- Ensembles: 24 ensembles with 91 sources, in `data/ensembles.json`.
+- Ensembles: 24 ensembles with 94 sources, in `data/ensembles.json`.
 - The pages Sound, Range and Score name their sources on the page.
 
 The 3D models were made for this project from measures. No photo and no model of another project is copied.
