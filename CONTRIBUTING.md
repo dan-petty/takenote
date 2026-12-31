@@ -1,6 +1,14 @@
 # Contribute to TakeNote
 
-You can help without code: [report a wrong fact](https://github.com/dan-petty/takenote/issues/new?template=wrong-fact.yml) or [suggest an instrument](https://github.com/dan-petty/takenote/issues/new?template=instrument.yml).
+You can help without code:
+
+- [Report a sound problem](https://github.com/dan-petty/takenote/issues/new?template=sound-problem.yml). If you play the instrument, tell us what a real one does. That helps most.
+- [Report a wrong fact](https://github.com/dan-petty/takenote/issues/new?template=wrong-fact.yml).
+- [Suggest an instrument](https://github.com/dan-petty/takenote/issues/new?template=instrument.yml).
+
+These forms need a free GitHub account, and everybody can read what you write there. You can also write an email to [contact@danielpetty.com](mailto:contact@danielpetty.com). An email is not public.
+
+It is easiest to start on the site. “Report a sound problem” is in “Help” and in “Sources” of each drawing, and beside each instrument. These links fill in the page, the sound and your browser. GitHub gets this when its form opens, and it becomes public when you send the form. You can delete it before.
 
 For a large change, such as a new scene, open an issue first. Then we can agree on the idea before you do the work.
 

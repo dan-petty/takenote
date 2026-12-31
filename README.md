@@ -115,7 +115,7 @@ Three files are made from others. A test fails when one of them is old:
 
 ## Help with it
 
-[CONTRIBUTING.md](CONTRIBUTING.md) tells how to report a wrong fact, and how to add an instrument, a sound, a score or a tour.
+[CONTRIBUTING.md](CONTRIBUTING.md) tells how to report a sound problem or a wrong fact, and how to add an instrument, a sound, a score or a tour.
 
 ## Publish it
 
