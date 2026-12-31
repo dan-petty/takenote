@@ -36,11 +36,11 @@
    "url": "https://doi.org/10.7488/ds/8090",
    "license": "CC BY 4.0"
   },
-  "serna-viola-da-gamba": {
-   "title": "Allegro from 27 Pieces for Solo Viola da Gamba by Carl Friedrich Abel",
-   "publisher": "Phillip W. Serna on Wikimedia Commons",
-   "url": "https://commons.wikimedia.org/wiki/File:Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg",
-   "license": "CC BY-SA 4.0"
+  "kaiser-viola-da-gamba": {
+   "title": "Bass viola da gamba by Matthias and Augustinus Kaiser: Adagio from Sonata VI of L'Echo du Danube by Johannes Schenck",
+   "publisher": "University of Edinburgh, St Cecilia's Hall, played by Lucia Capellaro (Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm",
+   "license": "CC BY-SA 4.0, also for the notes made from it"
   }
  },
  "items": {
@@ -164,20 +164,25 @@
    }
   },
   "viola-da-gamba": {
-   "source": "serna-viola-da-gamba",
-   "what": "A bass viola da gamba. The notes were cut out of a piece for the instrument alone, so the strings also ring a little from the note before",
+   "source": "kaiser-viola-da-gamba",
+   "what": "A bass viola da gamba from Düsseldorf, made about 1700. The notes were cut out of a slow piece for this instrument alone. The ring of other strings was made softer, and each note was made longer out of parts of itself",
    "kind": "hold",
-   "fade": 0.08,
-   "base": "https://upload.wikimedia.org/wikipedia/commons/1/1b/",
+   "sec": 3.2,
+   "rise": 0.05,
+   "even": 0.7,
+   "clean": 0.25,
+   "base": "https://upload.wikimedia.org/wikipedia/commons/d/dd/",
    "notes": {
-    "37": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=258.33,259.75&loop=.34,.7413",
-    "44": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=148.55,149.3&loop=.14,.4476",
-    "47": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=69.72,70.85&loop=.3,.6549",
-    "51": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=225.05,226.45&loop=.14,.9464",
-    "56": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=300.68,302.2&loop=.52,1.0271",
-    "60": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=212.04,213.2&loop=.28,.691"
-   },
-   "even": 0.5
+    "39": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=150.78,151.26;151.01,151.26",
+    "46": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=162.25,162.64;162.48,162.64",
+    "49": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=199.12,199.6;199.41,199.6",
+    "53": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=146.83,147.13;146.97,147.13",
+    "58": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=167.41,167.68;167.52,167.68",
+    "63": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=178.02,178.41;178.25,178.41",
+    "68": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=118.78,119.95;118.92,119.95",
+    "70": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=117.48,117.75;117.59,117.75",
+    "73": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=127.46,127.76;127.6,127.76"
+   }
   }
  }
 }

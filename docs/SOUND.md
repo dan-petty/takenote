@@ -21,6 +21,9 @@ Each sound says what it is: **a recording**, with its source and license, or **c
 - `notes`: the MIDI number that **sounds**, and the file. File names are often one octave wrong. The tool measures the pitch of each file and refuses a wrong one.
 - A note in a longer recording: `"C2B2.aiff#t=12.3,15.8"` cuts the piece from 12.3 to 15.8 seconds.
 - A sung note with vibrato: `"a.wav#t=5.62,7.35&loop=.42,.98&cents=-14"` also names the loop in the piece, over whole waves of the vibrato, and the mean pitch. Say in `checked` how you measured it. `"a.wav#cents=12"` corrects the pitch of any file: the tool measures only a short part, and a note can move after that.
+- A note that is too short for a loop: `"a.ogg#t=.47,.8;13.6,14.2;1.3,1.5"` with the key `clean`. The first piece has the start of the note. The others are steady parts of the same note, from other places or from the first piece itself. The tool tunes them all to the key, and lays the steady parts behind each other until the note is long enough. Take steady parts of .15 seconds or more, without vibrato. The match of the worst joint should be above .9. Say in `what` that the note was made longer.
+- `clean` (0 to 1) also turns down what lies between the partials of a note: other strings that still ring, the room, breath. It is the share that stays, for example .25.
+- The sound of a video (`.webm`) needs `ffmpeg`. Nothing else does.
 - One file in a large zip: `"https://.../archive.zip!/folder/a.wav"`. The server must send pieces (HTTP range).
 - Voices together: `["bass 60", "tenor 60"]` mixes notes that are already built. The match of the loop is low there, because the voices do not move together: check the loudness over the cross-fade instead.
 - One note each 3 to 4 semitones, 6 to 12 for each instrument. A shift of more than 3 semitones changes the character of the sound.

@@ -562,69 +562,86 @@
   }
  },
  "sopranino-recorder": {
-  "78": {
-   "cents": -2,
+  "77": {
    "loop": [
-    1.110272,
-    2.620907
+    0.918367,
+    2.125034
    ],
    "match": 1.0,
-   "file": "sopranino-recorder/78.mp3",
-   "bytes": 18542,
-   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_F%234_rr1_Main.wav#t=7.2,10.6"
+   "joints": 0.955,
+   "file": "sopranino-recorder/77.mp3",
+   "bytes": 17191,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/TBSopranino.ogg#t=.475,.8;13.62,14.24;1.3,1.48;.56,.79"
   },
-  "82": {
+  "81": {
    "cents": 1,
    "loop": [
-    1.118707,
-    2.380748
+    1.001837,
+    2.750068
    ],
    "match": 1.0,
-   "file": "sopranino-recorder/82.mp3",
-   "bytes": 17658,
-   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_A%234_rr1_Main.wav#t=3.7,7.1"
+   "joints": 0.963,
+   "file": "sopranino-recorder/81.mp3",
+   "bytes": 17684,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/TBSopranino.ogg#t=4.655,4.9;.93,1.15;7.14,7.33;1.6,1.82;9.47,9.63;13.16,13.36;2.87,3.05"
   },
-  "86": {
-   "cents": 3,
+  "84": {
    "loop": [
-    1.217959,
-    2.694444
+    0.8122,
+    2.923651
    ],
    "match": 1.0,
-   "file": "sopranino-recorder/86.mp3",
-   "bytes": 17840,
-   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_D5_rr1_Main.wav#t=6.2,9.6"
+   "joints": 0.964,
+   "file": "sopranino-recorder/84.mp3",
+   "bytes": 22753,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/TBSopranino.ogg#t=1.9,2.16;4.97,5.19;9.17,9.32;3.13,3.36;7.41,7.58;3.82,3.98;12.86,13.05"
   },
-  "90": {
-   "loop": [
-    1.015624,
-    2.380249
-   ],
-   "match": 0.999,
-   "file": "sopranino-recorder/90.mp3",
-   "bytes": 16565,
-   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_F%235_rr1_Main.wav#t=10,13.4"
-  },
-  "94": {
+  "89": {
    "cents": 1,
    "loop": [
-    0.81898,
-    2.22966
+    0.800771,
+    2.650567
    ],
-   "match": 0.994,
-   "file": "sopranino-recorder/94.mp3",
-   "bytes": 17944,
-   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_A%235_rr1_Main.wav#t=4,7.2"
+   "match": 1.0,
+   "joints": 0.92,
+   "file": "sopranino-recorder/89.mp3",
+   "bytes": 20647,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/TBSopranino.ogg#t=3.455,3.7;5.33,5.54;6.06,6.23;7.71,7.86;3.5,3.67"
+  },
+  "93": {
+   "cents": 1,
+   "loop": [
+    1.006871,
+    2.609138
+   ],
+   "match": 1.0,
+   "joints": 0.944,
+   "file": "sopranino-recorder/93.mp3",
+   "bytes": 22906,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/TBSopranino.ogg#t=5.725,5.92;8,8.18;5.76,5.9"
   },
   "96": {
    "loop": [
-    1.106893,
-    2.41102
+    1.212902,
+    3.020612
    ],
-   "match": 0.993,
+   "match": 1.0,
+   "joints": 0.972,
    "file": "sopranino-recorder/96.mp3",
-   "bytes": 20888,
-   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_C6_rr1_Main.wav#t=5.25,8.4"
+   "bytes": 17762,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/TBSopranino.ogg#t=8.3,8.53;11.86,12.1;8.33,8.52;11.1,11.3"
+  },
+  "101": {
+   "cents": -3,
+   "loop": [
+    0.918231,
+    2.762585
+   ],
+   "match": 1.0,
+   "joints": 0.95,
+   "file": "sopranino-recorder/101.mp3",
+   "bytes": 14929,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/TBSopranino.ogg#t=11.425,11.72;11.47,11.69"
   }
  },
  "sousaphone": {

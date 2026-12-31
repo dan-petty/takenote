@@ -37,7 +37,7 @@
   },
   "46": {
    "file": "beatboxing/46.mp3",
-   "bytes": 10584,
+   "bytes": 10688,
    "url": "https://cdn.freesound.org/previews/70/70626_1031833-hq.ogg"
   }
  },
@@ -307,71 +307,105 @@
   }
  },
  "viola-da-gamba": {
-  "37": {
-   "cents": -6,
+  "39": {
+   "cents": 1,
    "loop": [
-    0.341565,
-    0.74288
+    1.320068,
+    2.939184
    ],
-   "match": 0.982,
-   "file": "viola-da-gamba/37.mp3",
-   "bytes": 5749,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=258.33,259.75&loop=.34,.7413"
+   "match": 1.0,
+   "joints": 0.956,
+   "file": "viola-da-gamba/39.mp3",
+   "bytes": 20803,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=150.78,151.26;151.01,151.26"
   },
-  "44": {
-   "cents": 5,
+  "46": {
    "loop": [
-    0.142358,
-    0.440227
+    0.906259,
+    2.965578
    ],
-   "match": 0.953,
-   "file": "viola-da-gamba/44.mp3",
-   "bytes": 3773,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=148.55,149.3&loop=.14,.4476"
+   "match": 1.0,
+   "joints": 0.975,
+   "file": "viola-da-gamba/46.mp3",
+   "bytes": 17919,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=162.25,162.64;162.48,162.64"
   },
-  "47": {
-   "cents": 8,
+  "49": {
    "loop": [
-    0.31034,
-    0.66517
+    0.815986,
+    2.981179
    ],
-   "match": 0.98,
-   "file": "viola-da-gamba/47.mp3",
-   "bytes": 5855,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=69.72,70.85&loop=.3,.6549"
+   "match": 1.0,
+   "joints": 0.977,
+   "file": "viola-da-gamba/49.mp3",
+   "bytes": 19425,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=199.12,199.6;199.41,199.6"
   },
-  "51": {
-   "cents": -4,
+  "53": {
    "loop": [
-    0.159002,
-    0.971882
+    1.014535,
+    2.43458
    ],
-   "match": 0.952,
-   "file": "viola-da-gamba/51.mp3",
-   "bytes": 7440,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=225.05,226.45&loop=.14,.9464"
+   "match": 1.0,
+   "joints": 0.983,
+   "file": "viola-da-gamba/53.mp3",
+   "bytes": 16333,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=146.83,147.13;146.97,147.13"
   },
-  "56": {
-   "cents": -5,
+  "58": {
    "loop": [
-    0.520771,
-    1.037528
+    0.821519,
+    2.537279
    ],
-   "match": 0.996,
-   "file": "viola-da-gamba/56.mp3",
-   "bytes": 7986,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=300.68,302.2&loop=.52,1.0271"
+   "match": 1.0,
+   "joints": 0.987,
+   "file": "viola-da-gamba/58.mp3",
+   "bytes": 15864,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=167.41,167.68;167.52,167.68"
   },
-  "60": {
-   "cents": -8,
+  "63": {
    "loop": [
-    0.292993,
-    0.703946
+    1.103311,
+    2.838912
    ],
-   "match": 0.97,
-   "file": "viola-da-gamba/60.mp3",
-   "bytes": 6427,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=212.04,213.2&loop=.28,.691"
+   "match": 1.0,
+   "joints": 0.957,
+   "file": "viola-da-gamba/63.mp3",
+   "bytes": 18983,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=178.02,178.41;178.25,178.41"
+  },
+  "68": {
+   "loop": [
+    1.411587,
+    3.005601
+   ],
+   "match": 1.0,
+   "joints": 0.963,
+   "file": "viola-da-gamba/68.mp3",
+   "bytes": 20492,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=118.78,119.95;118.92,119.95"
+  },
+  "70": {
+   "loop": [
+    1.0022,
+    2.761043
+   ],
+   "match": 1.0,
+   "joints": 0.975,
+   "file": "viola-da-gamba/70.mp3",
+   "bytes": 19347,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=117.48,117.75;117.59,117.75"
+  },
+  "73": {
+   "loop": [
+    0.807914,
+    2.250816
+   ],
+   "match": 1.0,
+   "joints": 0.933,
+   "file": "viola-da-gamba/73.mp3",
+   "bytes": 16151,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=127.46,127.76;127.6,127.76"
   }
  },
  "wind-machine": {
