@@ -1,0 +1,321 @@
+{
+ "archtop-guitar": {
+  "40": {
+   "file": "archtop-guitar/40.mp3",
+   "bytes": 18620,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/e2_vl3_rr1_1.wav"
+  },
+  "45": {
+   "cents": 4,
+   "file": "archtop-guitar/45.mp3",
+   "bytes": 19505,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/a2_vl3_rr1_1.wav"
+  },
+  "51": {
+   "file": "archtop-guitar/51.mp3",
+   "bytes": 19764,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/eb3_vl3_rr1_1.wav"
+  },
+  "57": {
+   "cents": -2,
+   "file": "archtop-guitar/57.mp3",
+   "bytes": 19634,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/a3_vl3_rr1_1.wav"
+  },
+  "63": {
+   "cents": 1,
+   "file": "archtop-guitar/63.mp3",
+   "bytes": 20233,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/eb4_vl3_rr1_1.wav"
+  },
+  "69": {
+   "cents": -1,
+   "file": "archtop-guitar/69.mp3",
+   "bytes": 20857,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/a4_vl3_rr1_1.wav"
+  },
+  "75": {
+   "cents": 5,
+   "file": "archtop-guitar/75.mp3",
+   "bytes": 20675,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/eb5_vl3_rr1_1.wav"
+  },
+  "78": {
+   "cents": 3,
+   "file": "archtop-guitar/78.mp3",
+   "bytes": 20597,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/gb5_vl3_rr1_1.wav"
+  },
+  "84": {
+   "cents": -2,
+   "file": "archtop-guitar/84.mp3",
+   "bytes": 18648,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/c6_vl3_rr1_1.wav"
+  }
+ },
+ "electric-bass": {
+  "29": {
+   "cents": -4,
+   "file": "electric-bass/29.mp3",
+   "bytes": 22181,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.fashionbass/HEAD/notes/f1_mf_rr1.wav#cents=-4"
+  },
+  "35": {
+   "cents": 10,
+   "file": "electric-bass/35.mp3",
+   "bytes": 22130,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.fashionbass/HEAD/notes/b1_mf_rr1.wav"
+  },
+  "38": {
+   "cents": 10,
+   "file": "electric-bass/38.mp3",
+   "bytes": 22468,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.fashionbass/HEAD/notes/d2_mf_rr1.wav"
+  },
+  "44": {
+   "cents": 5,
+   "file": "electric-bass/44.mp3",
+   "bytes": 22442,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.fashionbass/HEAD/notes/ab2_mf_rr1.wav"
+  },
+  "50": {
+   "cents": -2,
+   "file": "electric-bass/50.mp3",
+   "bytes": 22389,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.fashionbass/HEAD/notes/d3_mf_rr1.wav"
+  },
+  "56": {
+   "cents": -2,
+   "file": "electric-bass/56.mp3",
+   "bytes": 22494,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.fashionbass/HEAD/notes/ab3_mf_rr1.wav"
+  },
+  "62": {
+   "file": "electric-bass/62.mp3",
+   "bytes": 22104,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.fashionbass/HEAD/notes/d4_mf_rr1.wav"
+  },
+  "65": {
+   "file": "electric-bass/65.mp3",
+   "bytes": 21505,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.fashionbass/HEAD/notes/f4_mf_rr1.wav"
+  }
+ },
+ "electric-guitar": {
+  "40": {
+   "cents": 2,
+   "file": "electric-guitar/40.mp3",
+   "bytes": 20205,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/E2_s1_01.flac"
+  },
+  "45": {
+   "cents": 6,
+   "file": "electric-guitar/45.mp3",
+   "bytes": 20595,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/A2_s2_01.flac"
+  },
+  "50": {
+   "cents": -1,
+   "file": "electric-guitar/50.mp3",
+   "bytes": 20622,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/D3_s3_01.flac"
+  },
+  "55": {
+   "cents": -6,
+   "file": "electric-guitar/55.mp3",
+   "bytes": 22806,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/G3_s4_01.flac"
+  },
+  "61": {
+   "file": "electric-guitar/61.mp3",
+   "bytes": 21245,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/C%234_s5_01.flac"
+  },
+  "67": {
+   "file": "electric-guitar/67.mp3",
+   "bytes": 22311,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/G4_s6_01.flac"
+  },
+  "71": {
+   "cents": 1,
+   "file": "electric-guitar/71.mp3",
+   "bytes": 21947,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/B4_s6_01.flac"
+  },
+  "77": {
+   "cents": 2,
+   "file": "electric-guitar/77.mp3",
+   "bytes": 21194,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/F5_s6_01.flac"
+  },
+  "82": {
+   "cents": 4,
+   "file": "electric-guitar/82.mp3",
+   "bytes": 20595,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/A%235_s6_01.flac"
+  },
+  "85": {
+   "cents": -1,
+   "file": "electric-guitar/85.mp3",
+   "bytes": 20127,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/C%236_s6_01.flac"
+  }
+ },
+ "pickup": {
+  "40": {
+   "cents": 3,
+   "file": "pickup/40.mp3",
+   "bytes": 19998,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-direct/main/samples/bridge/E2_s1_01.wav"
+  },
+  "45": {
+   "cents": 5,
+   "file": "pickup/45.mp3",
+   "bytes": 20518,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-direct/main/samples/bridge/A2_s2_01.wav"
+  },
+  "50": {
+   "cents": -1,
+   "file": "pickup/50.mp3",
+   "bytes": 20648,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-direct/main/samples/bridge/D3_s3_01.wav"
+  },
+  "55": {
+   "cents": -4,
+   "file": "pickup/55.mp3",
+   "bytes": 22520,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-direct/main/samples/bridge/G3_s4_01.wav"
+  },
+  "61": {
+   "file": "pickup/61.mp3",
+   "bytes": 21636,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-direct/main/samples/bridge/C%234_s5_01.wav"
+  },
+  "67": {
+   "file": "pickup/67.mp3",
+   "bytes": 21609,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-direct/main/samples/bridge/G4_s6_01.wav"
+  },
+  "71": {
+   "cents": 1,
+   "file": "pickup/71.mp3",
+   "bytes": 21896,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-direct/main/samples/bridge/B4_s6_01.wav"
+  },
+  "77": {
+   "cents": 2,
+   "file": "pickup/77.mp3",
+   "bytes": 21766,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-direct/main/samples/bridge/F5_s6_01.wav"
+  },
+  "82": {
+   "cents": 3,
+   "file": "pickup/82.mp3",
+   "bytes": 20492,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-direct/main/samples/bridge/A%235_s6_01.wav"
+  },
+  "85": {
+   "cents": -2,
+   "file": "pickup/85.mp3",
+   "bytes": 19660,
+   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-direct/main/samples/bridge/C%236_s6_01.wav"
+  }
+ },
+ "triple-harp": {
+  "36": {
+   "cents": 34,
+   "file": "triple-harp/36.mp3",
+   "bytes": 22130,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C1_v3_RR1.wav"
+  },
+  "42": {
+   "cents": 11,
+   "file": "triple-harp/42.mp3",
+   "bytes": 21740,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_F%231_v3_RR1.wav"
+  },
+  "46": {
+   "cents": 2,
+   "file": "triple-harp/46.mp3",
+   "bytes": 21635,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_A%231_v3_RR1.wav"
+  },
+  "52": {
+   "cents": 3,
+   "file": "triple-harp/52.mp3",
+   "bytes": 22676,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_E2_v3_RR1.wav"
+  },
+  "58": {
+   "cents": 1,
+   "file": "triple-harp/58.mp3",
+   "bytes": 21740,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_A%232_v3_RR1.wav"
+  },
+  "62": {
+   "cents": 1,
+   "file": "triple-harp/62.mp3",
+   "bytes": 21844,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_D3_v3_RR1.wav"
+  },
+  "66": {
+   "cents": -8,
+   "file": "triple-harp/66.mp3",
+   "bytes": 21610,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_F%233_v3_RR1.wav"
+  },
+  "72": {
+   "cents": -3,
+   "file": "triple-harp/72.mp3",
+   "bytes": 21922,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C4_v3_RR1.wav"
+  },
+  "78": {
+   "cents": 4,
+   "file": "triple-harp/78.mp3",
+   "bytes": 21714,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_F%234_v3_RR1.wav"
+  },
+  "84": {
+   "file": "triple-harp/84.mp3",
+   "bytes": 14174,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C5_v3_RR1.wav"
+  }
+ },
+ "twelve-string-guitar": {
+  "39": {
+   "file": "twelve-string-guitar/39.mp3",
+   "bytes": 22052,
+   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=0.1,7.4"
+  },
+  "46": {
+   "file": "twelve-string-guitar/46.mp3",
+   "bytes": 21765,
+   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=7.46,14.85"
+  },
+  "51": {
+   "cents": 1,
+   "file": "twelve-string-guitar/51.mp3",
+   "bytes": 23040,
+   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=14.87,22.15"
+  },
+  "55": {
+   "cents": 7,
+   "file": "twelve-string-guitar/55.mp3",
+   "bytes": 23118,
+   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=22.21,26.95"
+  },
+  "58": {
+   "cents": 13,
+   "file": "twelve-string-guitar/58.mp3",
+   "bytes": 23585,
+   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=27,33.9"
+  },
+  "63": {
+   "cents": 2,
+   "file": "twelve-string-guitar/63.mp3",
+   "bytes": 27200,
+   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=33.98,39.4"
+  }
+ }
+}

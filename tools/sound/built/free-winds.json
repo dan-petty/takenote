@@ -1,0 +1,1001 @@
+{
+ "baroque-flute": {
+  "64": {
+   "cents": -16,
+   "loop": [
+    1.150227,
+    1.769116
+   ],
+   "match": 0.976,
+   "file": "baroque-flute/64.mp3",
+   "bytes": 15266,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=4.45,6.4&loop=1.15,1.769&cents=-16"
+  },
+  "68": {
+   "cents": -33,
+   "loop": [
+    1.103946,
+    1.832063
+   ],
+   "match": 0.995,
+   "file": "baroque-flute/68.mp3",
+   "bytes": 14799,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=192.35,197.3&loop=1.1,1.828"
+  },
+  "71": {
+   "cents": -24,
+   "loop": [
+    0.564059,
+    1.554082
+   ],
+   "match": 0.993,
+   "file": "baroque-flute/71.mp3",
+   "bytes": 13239,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=97.38,100.2&loop=.55,1.54&cents=-24"
+  },
+  "75": {
+   "cents": -36,
+   "loop": [
+    1.257778,
+    1.908163
+   ],
+   "match": 0.985,
+   "file": "baroque-flute/75.mp3",
+   "bytes": 16861,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=104.76,106.8&loop=1.25,1.9&cents=-36"
+  },
+  "76": {
+   "cents": -28,
+   "loop": [
+    0.61542,
+    1.197256
+   ],
+   "match": 0.992,
+   "file": "baroque-flute/76.mp3",
+   "bytes": 10379,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=159.8,161.05&loop=.6,1.173&cents=-28"
+  },
+  "80": {
+   "cents": -24,
+   "loop": [
+    0.163175,
+    0.51424
+   ],
+   "match": 0.988,
+   "file": "baroque-flute/80.mp3",
+   "bytes": 5439,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=128.14,128.8&loop=.16,.517&cents=-24"
+  },
+  "82": {
+   "cents": -38,
+   "loop": [
+    0.259977,
+    0.558594
+   ],
+   "match": 0.981,
+   "file": "baroque-flute/82.mp3",
+   "bytes": 6201,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg#t=168.32,169.08&loop=.24,.546&cents=-38"
+  },
+  "92": {
+   "cents": -3,
+   "loop": [
+    1.631905,
+    2.118685
+   ],
+   "match": 0.99,
+   "file": "baroque-flute/92.mp3",
+   "bytes": 19502,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Bach_-_Partita_For_Solo_Flute_-_Traverso_-_1._Allemande.ogg#t=243.34,245.8&loop=1.62,2.115&cents=-3"
+  }
+ },
+ "basset-clarinet": {
+  "50": {
+   "cents": -7,
+   "loop": [
+    0.82195,
+    1.671111
+   ],
+   "match": 0.999,
+   "file": "basset-clarinet/50.mp3",
+   "bytes": 10741,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.D3B3.aiff#t=2.2,4.2"
+  },
+  "54": {
+   "cents": -6,
+   "loop": [
+    0.82034,
+    1.622562
+   ],
+   "match": 0.998,
+   "file": "basset-clarinet/54.mp3",
+   "bytes": 11444,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.D3B3.aiff#t=22,24.05"
+  },
+  "58": {
+   "cents": -13,
+   "loop": [
+    0.917868,
+    1.772517
+   ],
+   "match": 0.997,
+   "file": "basset-clarinet/58.mp3",
+   "bytes": 13238,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.D3B3.aiff#t=41.92,44"
+  },
+  "62": {
+   "cents": -13,
+   "loop": [
+    0.918073,
+    1.731723
+   ],
+   "match": 0.999,
+   "file": "basset-clarinet/62.mp3",
+   "bytes": 12926,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C4B4.aiff#t=12.12,14.32"
+  },
+  "66": {
+   "cents": -10,
+   "loop": [
+    0.802336,
+    1.626054
+   ],
+   "match": 0.997,
+   "file": "basset-clarinet/66.mp3",
+   "bytes": 13472,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C4B4.aiff#t=32.06,34"
+  },
+  "70": {
+   "cents": -5,
+   "loop": [
+    0.919138,
+    1.727687
+   ],
+   "match": 0.999,
+   "file": "basset-clarinet/70.mp3",
+   "bytes": 14460,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C4B4.aiff#t=51.84,53.94"
+  },
+  "74": {
+   "cents": -5,
+   "loop": [
+    0.90263,
+    1.77898
+   ],
+   "match": 0.998,
+   "file": "basset-clarinet/74.mp3",
+   "bytes": 14361,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C5B5.aiff#t=12.14,14.18"
+  },
+  "78": {
+   "cents": -15,
+   "loop": [
+    0.800907,
+    1.63229
+   ],
+   "match": 0.987,
+   "file": "basset-clarinet/78.mp3",
+   "bytes": 13419,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C5B5.aiff#t=31.9,33.94"
+  },
+  "82": {
+   "cents": -3,
+   "loop": [
+    0.801927,
+    1.608503
+   ],
+   "match": 0.999,
+   "file": "basset-clarinet/82.mp3",
+   "bytes": 14023,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C5B5.aiff#t=51.84,53.78"
+  },
+  "85": {
+   "cents": -11,
+   "loop": [
+    0.818254,
+    1.618912
+   ],
+   "match": 0.998,
+   "file": "basset-clarinet/85.mp3",
+   "bytes": 13629,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C6B6.aiff#t=7.4,9.36"
+  },
+  "89": {
+   "cents": -32,
+   "loop": [
+    0.915261,
+    1.787619
+   ],
+   "match": 0.993,
+   "file": "basset-clarinet/89.mp3",
+   "bytes": 18515,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C6B6.aiff#t=27.3,29.28"
+  },
+  "93": {
+   "cents": -8,
+   "loop": [
+    0.900635,
+    1.701746
+   ],
+   "match": 0.986,
+   "file": "basset-clarinet/93.mp3",
+   "bytes": 16150,
+   "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.C6B6.aiff#t=47.22,49.1"
+  }
+ },
+ "cor-anglais": {
+  "55": {
+   "cents": -14,
+   "loop": [
+    0.91907,
+    2.132109
+   ],
+   "match": 1.0,
+   "file": "cor-anglais/55.mp3",
+   "bytes": 13472,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Jan_DuGrosserSchmerzensmann/tracks/02_eh.wav#t=37.36,39.95"
+  },
+  "59": {
+   "cents": 21,
+   "loop": [
+    0.819728,
+    2.290816
+   ],
+   "match": 0.998,
+   "file": "cor-anglais/59.mp3",
+   "bytes": 14277,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Drese_JesuGehVoran/tracks/02_eh.wav#t=28.26,31.45"
+  },
+  "62": {
+   "cents": 25,
+   "loop": [
+    1.415714,
+    2.778798
+   ],
+   "match": 0.986,
+   "file": "cor-anglais/62.mp3",
+   "bytes": 18047,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Anonymous_AusMeinesHerzensGrunde/tracks/02_eh.wav#t=52.91,56.7"
+  },
+  "67": {
+   "cents": 10,
+   "loop": [
+    0.804172,
+    2.314694
+   ],
+   "match": 0.999,
+   "file": "cor-anglais/67.mp3",
+   "bytes": 15448,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Crueger_AufAufMeinHerzMitFreuden/tracks/02_eh.wav#t=44.94,48.0"
+  },
+  "69": {
+   "cents": 24,
+   "loop": [
+    0.304172,
+    0.725215
+   ],
+   "match": 0.999,
+   "file": "cor-anglais/69.mp3",
+   "bytes": 6165,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Anonymous_AusMeinesHerzensGrunde/tracks/02_eh.wav#t=42.54,43.4&loop=.3,.721"
+  }
+ },
+ "crumhorn": {
+  "54": {
+   "cents": -23,
+   "loop": [
+    1.097755,
+    1.715692
+   ],
+   "match": 0.968,
+   "file": "crumhorn/54.mp3",
+   "bytes": 12301,
+   "url": "https://cdn.freesound.org/previews/83/83981_649468-hq.mp3#loop=1.08,1.698"
+  },
+  "63": {
+   "cents": -47,
+   "loop": [
+    0.570272,
+    1.042721
+   ],
+   "match": 0.994,
+   "file": "crumhorn/63.mp3",
+   "bytes": 8298,
+   "url": "https://cdn.freesound.org/previews/83/83983_649468-hq.mp3#loop=.55,1.022"
+  },
+  "66": {
+   "cents": 41,
+   "loop": [
+    0.30102,
+    0.807755
+   ],
+   "match": 0.995,
+   "file": "crumhorn/66.mp3",
+   "bytes": 7155,
+   "url": "https://cdn.freesound.org/previews/83/83984_649468-hq.mp3#loop=.3,.807"
+  }
+ },
+ "euphonium": {
+  "40": {
+   "cents": 25,
+   "loop": [
+    0.91839,
+    2.125556
+   ],
+   "match": 0.993,
+   "file": "euphonium/40.mp3",
+   "bytes": 11781,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Jan_DuGrosserSchmerzensmann/tracks/04_bar.wav#t=37.4,39.9"
+  },
+  "43": {
+   "cents": 16,
+   "loop": [
+    0.811701,
+    2.083469
+   ],
+   "match": 0.997,
+   "file": "euphonium/43.mp3",
+   "bytes": 11547,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Anonymous_AusMeinesHerzensGrunde/tracks/04_bar.wav#t=52.99,56.9&cents=16"
+  },
+  "48": {
+   "cents": 14,
+   "loop": [
+    1.002585,
+    2.582971
+   ],
+   "match": 0.993,
+   "file": "euphonium/48.mp3",
+   "bytes": 14459,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Crueger_AufAufMeinHerzMitFreuden/tracks/04_bar.wav#t=44.95,48.05&cents=14"
+  },
+  "53": {
+   "cents": 21,
+   "loop": [
+    0.903878,
+    2.104739
+   ],
+   "match": 0.999,
+   "file": "euphonium/53.mp3",
+   "bytes": 10273,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Gesius_BefiehlDuDeineWege/tracks/03_bar.wav#t=42.35,45.55"
+  },
+  "57": {
+   "cents": 7,
+   "loop": [
+    0.916054,
+    2.18288
+   ],
+   "match": 0.997,
+   "file": "euphonium/57.mp3",
+   "bytes": 11730,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Vulpius_ChristusDerIstMeinLeben/tracks/02_bar.wav#t=23,26.0"
+  },
+  "59": {
+   "cents": 11,
+   "loop": [
+    1.002653,
+    2.247846
+   ],
+   "match": 0.992,
+   "file": "euphonium/59.mp3",
+   "bytes": 10716,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Anonymous_AusMeinesHerzensGrunde/tracks/03_bar.wav#t=52.98,56.7"
+  },
+  "64": {
+   "cents": 6,
+   "loop": [
+    0.810567,
+    2.019274
+   ],
+   "match": 0.996,
+   "file": "euphonium/64.mp3",
+   "bytes": 10741,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Crueger_AufAufMeinHerzMitFreuden/tracks/03_bar.wav#t=44.93,48.05"
+  }
+ },
+ "flugelhorn": {
+  "55": {
+   "cents": 2,
+   "loop": [
+    0.555692,
+    1.715374
+   ],
+   "match": 0.988,
+   "file": "flugelhorn/55.mp3",
+   "bytes": 10768,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Jan_DuGrosserSchmerzensmann/tracks/02_fh.wav#t=37.29,39.8&loop=.55,1.71"
+  },
+  "59": {
+   "cents": 20,
+   "loop": [
+    0.818617,
+    2.09966
+   ],
+   "match": 0.999,
+   "file": "flugelhorn/59.mp3",
+   "bytes": 12535,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Drese_JesuGehVoran/tracks/02_fh.wav#t=28.34,31.4"
+  },
+  "62": {
+   "cents": 21,
+   "loop": [
+    1.31542,
+    2.888503
+   ],
+   "match": 0.999,
+   "file": "flugelhorn/62.mp3",
+   "bytes": 16176,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Anonymous_AusMeinesHerzensGrunde/tracks/02_fh.wav#t=52.94,56.7"
+  },
+  "65": {
+   "cents": 7,
+   "loop": [
+    1.116236,
+    2.395306
+   ],
+   "match": 0.991,
+   "file": "flugelhorn/65.mp3",
+   "bytes": 15266,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Gesius_DuFriedensfuerstHerrJesuChrist/tracks/01_fh.wav#t=31.13,33.8"
+  },
+  "69": {
+   "cents": 15,
+   "loop": [
+    0.916757,
+    2.119841
+   ],
+   "match": 0.985,
+   "file": "flugelhorn/69.mp3",
+   "bytes": 14017,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Drese_JesuGehVoran/tracks/01_fh.wav#t=2.57,4.83"
+  },
+  "72": {
+   "cents": -5,
+   "loop": [
+    0.902109,
+    2.501179
+   ],
+   "match": 0.998,
+   "file": "flugelhorn/72.mp3",
+   "bytes": 17813,
+   "url": "https://zenodo.org/records/20849469/files/01_AudioAndAnnotations.zip!/01_AudioAndAnnotations/Crueger_AufAufMeinHerzMitFreuden/tracks/01_fh.wav#t=44.93,48.0"
+  }
+ },
+ "melodica": {
+  "53": {
+   "cents": 1,
+   "loop": [
+    0.916667,
+    2.742698
+   ],
+   "match": 0.999,
+   "file": "melodica/53.mp3",
+   "bytes": 20189,
+   "url": "https://cdn.freesound.org/previews/473/473628_6057040-hq.mp3#t=2.5,7"
+  },
+  "60": {
+   "cents": 7,
+   "loop": [
+    1.407619,
+    3.204785
+   ],
+   "match": 0.989,
+   "file": "melodica/60.mp3",
+   "bytes": 21688,
+   "url": "https://cdn.freesound.org/previews/23/23033_113153-hq.mp3#t=3.4,7.6&cents=7"
+  },
+  "64": {
+   "cents": 12,
+   "loop": [
+    0.916553,
+    2.169705
+   ],
+   "match": 0.997,
+   "file": "melodica/64.mp3",
+   "bytes": 15551,
+   "url": "https://cdn.freesound.org/previews/23/23036_113153-hq.mp3"
+  },
+  "67": {
+   "cents": -3,
+   "loop": [
+    0.920045,
+    2.188277
+   ],
+   "match": 0.995,
+   "file": "melodica/67.mp3",
+   "bytes": 15136,
+   "url": "https://cdn.freesound.org/previews/23/23038_113153-hq.mp3"
+  },
+  "70": {
+   "cents": -1,
+   "loop": [
+    1.312268,
+    2.514218
+   ],
+   "match": 0.98,
+   "file": "melodica/70.mp3",
+   "bytes": 17399,
+   "url": "https://cdn.freesound.org/previews/23/23031_113153-hq.mp3"
+  },
+  "72": {
+   "loop": [
+    1.303152,
+    2.588481
+   ],
+   "match": 0.996,
+   "file": "melodica/72.mp3",
+   "bytes": 18545,
+   "url": "https://cdn.freesound.org/previews/23/23034_113153-hq.mp3"
+  },
+  "76": {
+   "loop": [
+    1.405034,
+    2.656304
+   ],
+   "match": 0.998,
+   "file": "melodica/76.mp3",
+   "bytes": 19374,
+   "url": "https://cdn.freesound.org/previews/23/23037_113153-hq.mp3"
+  },
+  "79": {
+   "cents": -1,
+   "loop": [
+    1.100068,
+    2.701859
+   ],
+   "match": 0.998,
+   "file": "melodica/79.mp3",
+   "bytes": 18723,
+   "url": "https://cdn.freesound.org/previews/23/23039_113153-hq.mp3"
+  },
+  "82": {
+   "cents": 8,
+   "loop": [
+    0.917324,
+    2.165102
+   ],
+   "match": 0.999,
+   "file": "melodica/82.mp3",
+   "bytes": 15787,
+   "url": "https://cdn.freesound.org/previews/23/23032_113153-hq.mp3"
+  }
+ },
+ "ophicleide": {
+  "49": {
+   "cents": -37,
+   "loop": [
+    1.078299,
+    1.519388
+   ],
+   "match": 0.966,
+   "file": "ophicleide/49.mp3",
+   "bytes": 10040,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ophicleide_by_Charles_Pace_%28excerpt%29.opus#t=12.62,14.95&loop=1.06,1.501"
+  },
+  "53": {
+   "cents": -36,
+   "loop": [
+    0.381701,
+    0.721383
+   ],
+   "match": 0.966,
+   "file": "ophicleide/53.mp3",
+   "bytes": 5178,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ophicleide_by_Charles_Pace_%28excerpt%29.opus#t=8.86,10.72&loop=.36,.7&cents=-36"
+  },
+  "56": {
+   "cents": -36,
+   "loop": [
+    1.169116,
+    1.620952
+   ],
+   "match": 0.986,
+   "file": "ophicleide/56.mp3",
+   "bytes": 10456,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ophicleide_by_Charles_Pace_%28excerpt%29.opus#t=5.02,6.92&loop=1.15,1.607&cents=-36"
+  },
+  "61": {
+   "cents": -38,
+   "loop": [
+    0.492154,
+    1.080408
+   ],
+   "match": 0.986,
+   "file": "ophicleide/61.mp3",
+   "bytes": 8012,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ophicleide_by_Charles_Pace_%28excerpt%29.opus#t=1.56,3.25&loop=.48,1.076&cents=-38"
+  }
+ },
+ "panpipes": {
+  "67": {
+   "cents": -4,
+   "loop": [
+    1.417392,
+    2.753469
+   ],
+   "match": 0.991,
+   "file": "panpipes/67.mp3",
+   "bytes": 22495,
+   "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/G4.wav"
+  },
+  "71": {
+   "cents": -6,
+   "loop": [
+    0.9122,
+    2.147143
+   ],
+   "match": 0.997,
+   "file": "panpipes/71.mp3",
+   "bytes": 16385,
+   "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/B4.wav#cents=-6"
+  },
+  "74": {
+   "cents": -8,
+   "loop": [
+    0.809887,
+    2.437755
+   ],
+   "match": 0.977,
+   "file": "panpipes/74.mp3",
+   "bytes": 18438,
+   "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/D5.wav#cents=-8"
+  },
+  "78": {
+   "cents": -5,
+   "loop": [
+    1.005147,
+    2.582585
+   ],
+   "match": 0.998,
+   "file": "panpipes/78.mp3",
+   "bytes": 20492,
+   "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/F%235.wav"
+  },
+  "81": {
+   "cents": -2,
+   "loop": [
+    1.007324,
+    2.703673
+   ],
+   "match": 0.999,
+   "file": "panpipes/81.mp3",
+   "bytes": 21741,
+   "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/A5.wav"
+  },
+  "84": {
+   "cents": 11,
+   "loop": [
+    1.209819,
+    2.585193
+   ],
+   "match": 0.991,
+   "file": "panpipes/84.mp3",
+   "bytes": 21849,
+   "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/C6.wav"
+  },
+  "88": {
+   "cents": 21,
+   "loop": [
+    1.120658,
+    2.344376
+   ],
+   "match": 0.998,
+   "file": "panpipes/88.mp3",
+   "bytes": 19088,
+   "url": "https://raw.githubusercontent.com/SamsterBirdies/panflute/HEAD/samples/E6.wav"
+  }
+ },
+ "sheng": {
+  "60": {
+   "cents": 7,
+   "loop": [
+    0.144898,
+    0.308571
+   ],
+   "match": 0.993,
+   "file": "sheng/60.mp3",
+   "bytes": 3045,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Soprano_Sheng_Chromatic_Scale.ogg#t=3.85,4.27&loop=.13,.301"
+  },
+  "64": {
+   "cents": 5,
+   "loop": [
+    0.149751,
+    0.328254
+   ],
+   "match": 0.998,
+   "file": "sheng/64.mp3",
+   "bytes": 3175,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Soprano_Sheng_Chromatic_Scale.ogg#t=5.52,5.96&loop=.13,.309"
+  },
+  "67": {
+   "cents": 3,
+   "loop": [
+    0.086644,
+    0.290385
+   ],
+   "match": 0.997,
+   "file": "sheng/67.mp3",
+   "bytes": 3071,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Soprano_Sheng_Chromatic_Scale.ogg#t=6.84,7.25&loop=.08,.284"
+  },
+  "71": {
+   "cents": -1,
+   "loop": [
+    0.095669,
+    0.280045
+   ],
+   "match": 0.992,
+   "file": "sheng/71.mp3",
+   "bytes": 3020,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Soprano_Sheng_Chromatic_Scale.ogg#t=8.58,8.97&loop=.08,.264"
+  },
+  "72": {
+   "cents": 5,
+   "loop": [
+    0.14839,
+    0.308458
+   ],
+   "match": 0.997,
+   "file": "sheng/72.mp3",
+   "bytes": 3019,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Soprano_Sheng_Chromatic_Scale.ogg#t=8.98,9.43&loop=.13,.301"
+  },
+  "75": {
+   "cents": 1,
+   "loop": [
+    0.095805,
+    0.293401
+   ],
+   "match": 0.995,
+   "file": "sheng/75.mp3",
+   "bytes": 3045,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Soprano_Sheng_Chromatic_Scale.ogg#t=10.28,10.7&loop=.08,.278"
+  },
+  "79": {
+   "cents": 6,
+   "loop": [
+    0.08585,
+    0.270159
+   ],
+   "match": 0.997,
+   "file": "sheng/79.mp3",
+   "bytes": 3202,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Soprano_Sheng_Chromatic_Scale.ogg#t=12.02,12.41&loop=.08,.264"
+  }
+ },
+ "sopranino-recorder": {
+  "78": {
+   "cents": -2,
+   "loop": [
+    1.110272,
+    2.620907
+   ],
+   "match": 1.0,
+   "file": "sopranino-recorder/78.mp3",
+   "bytes": 18542,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_F%234_rr1_Main.wav#t=7.2,10.6"
+  },
+  "82": {
+   "cents": 1,
+   "loop": [
+    1.118707,
+    2.380748
+   ],
+   "match": 1.0,
+   "file": "sopranino-recorder/82.mp3",
+   "bytes": 17658,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_A%234_rr1_Main.wav#t=3.7,7.1"
+  },
+  "86": {
+   "cents": 3,
+   "loop": [
+    1.217959,
+    2.694444
+   ],
+   "match": 1.0,
+   "file": "sopranino-recorder/86.mp3",
+   "bytes": 17840,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_D5_rr1_Main.wav#t=6.2,9.6"
+  },
+  "90": {
+   "loop": [
+    1.015624,
+    2.380249
+   ],
+   "match": 0.999,
+   "file": "sopranino-recorder/90.mp3",
+   "bytes": 16565,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_F%235_rr1_Main.wav#t=10,13.4"
+  },
+  "94": {
+   "cents": 1,
+   "loop": [
+    0.81898,
+    2.22966
+   ],
+   "match": 0.994,
+   "file": "sopranino-recorder/94.mp3",
+   "bytes": 17944,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_A%235_rr1_Main.wav#t=4,7.2"
+  },
+  "96": {
+   "loop": [
+    1.106893,
+    2.41102
+   ],
+   "match": 0.993,
+   "file": "sopranino-recorder/96.mp3",
+   "bytes": 20888,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Sustain/SopRecorder_Sus_C6_rr1_Main.wav#t=5.25,8.4"
+  }
+ },
+ "sousaphone": {
+  "29": {
+   "cents": -3,
+   "loop": [
+    1.106077,
+    2.344649
+   ],
+   "match": 0.995,
+   "file": "sousaphone/29.mp3",
+   "bytes": 18782,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/f0_sus_cnd.wav"
+  },
+  "33": {
+   "cents": -2,
+   "loop": [
+    1.20195,
+    2.765918
+   ],
+   "match": 0.997,
+   "file": "sousaphone/33.mp3",
+   "bytes": 22294,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/a0_sus_cnd.wav"
+  },
+  "36": {
+   "cents": -2,
+   "loop": [
+    1.00288,
+    2.440068
+   ],
+   "match": 0.998,
+   "file": "sousaphone/36.mp3",
+   "bytes": 21128,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/c1_sus_cnd.wav"
+  },
+  "39": {
+   "cents": -3,
+   "loop": [
+    1.006077,
+    3.152993
+   ],
+   "match": 0.996,
+   "file": "sousaphone/39.mp3",
+   "bytes": 27933,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/eb1_sus_cnd.wav"
+  },
+  "42": {
+   "loop": [
+    1.420454,
+    3.225737
+   ],
+   "match": 0.998,
+   "file": "sousaphone/42.mp3",
+   "bytes": 25198,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/gb1_sus_cnd.wav"
+  },
+  "45": {
+   "cents": -1,
+   "loop": [
+    1.106077,
+    3.288027
+   ],
+   "match": 0.999,
+   "file": "sousaphone/45.mp3",
+   "bytes": 26133,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/a1_sus_cnd.wav"
+  },
+  "48": {
+   "cents": 1,
+   "loop": [
+    1.418027,
+    3.13805
+   ],
+   "match": 0.993,
+   "file": "sousaphone/48.mp3",
+   "bytes": 21319,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/c2_sus_cnd.wav"
+  },
+  "51": {
+   "loop": [
+    1.102562,
+    2.426735
+   ],
+   "match": 0.997,
+   "file": "sousaphone/51.mp3",
+   "bytes": 22274,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/eb2_sus_cnd.wav"
+  },
+  "55": {
+   "cents": 1,
+   "loop": [
+    1.300839,
+    2.709229
+   ],
+   "match": 0.992,
+   "file": "sousaphone/55.mp3",
+   "bytes": 16880,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.war-tuba/HEAD/Samples/g2_sus_cnd.wav"
+  }
+ },
+ "tin-whistle": {
+  "74": {
+   "cents": 10,
+   "loop": [
+    0.354921,
+    0.829864
+   ],
+   "match": 0.956,
+   "file": "tin-whistle/74.mp3",
+   "bytes": 6842,
+   "url": "https://cdn.freesound.org/previews/394/394740_6676530-hq.mp3#t=0,1.12&loop=.35,.825"
+  },
+  "76": {
+   "cents": 10,
+   "loop": [
+    0.321701,
+    0.908254
+   ],
+   "match": 0.977,
+   "file": "tin-whistle/76.mp3",
+   "bytes": 7883,
+   "url": "https://cdn.freesound.org/previews/394/394738_6676530-hq.mp3#t=0,1.15&loop=.3,.887"
+  },
+  "79": {
+   "cents": 5,
+   "loop": [
+    0.401111,
+    0.839932
+   ],
+   "match": 0.986,
+   "file": "tin-whistle/79.mp3",
+   "bytes": 7467,
+   "url": "https://cdn.freesound.org/previews/394/394741_6676530-hq.mp3#t=0,1.12&loop=.4,.85"
+  },
+  "81": {
+   "cents": -30,
+   "loop": [
+    0.419637,
+    0.914853
+   ],
+   "match": 0.971,
+   "file": "tin-whistle/81.mp3",
+   "bytes": 8299,
+   "url": "https://cdn.freesound.org/previews/394/394736_6676530-hq.mp3#t=0,1.05&loop=.4,.895&cents=-30"
+  },
+  "83": {
+   "cents": -5,
+   "loop": [
+    0.367506,
+    0.874059
+   ],
+   "match": 0.995,
+   "file": "tin-whistle/83.mp3",
+   "bytes": 7597,
+   "url": "https://cdn.freesound.org/previews/394/394735_6676530-hq.mp3#t=0,1.05&loop=.35,.857"
+  },
+  "85": {
+   "cents": -11,
+   "loop": [
+    0.367551,
+    0.884558
+   ],
+   "match": 0.993,
+   "file": "tin-whistle/85.mp3",
+   "bytes": 7831,
+   "url": "https://cdn.freesound.org/previews/394/394734_6676530-hq.mp3#t=0,1.05&loop=.35,.867"
+  }
+ }
+}

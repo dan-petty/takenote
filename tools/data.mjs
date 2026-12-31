@@ -28,5 +28,5 @@ function instrument(voice) {
 }
 /** All other names of an instrument, in all languages. */
 export function others(x) { return [...new Set(Object.values(x.also || {}).flat().filter(Boolean))]; }
-/** The page of a license that begins with its short name, such as "CC BY 4.0", or null. A credit must lead to it. */
-export function licensePage(text) { const m = /^CC(0|( BY(?:-SA)?)) (\d\.\d)/.exec(text || ''); return m && `https://creativecommons.org/${m[2] ? `licenses/${m[2].trim().toLowerCase()}` : 'publicdomain/zero'}/${m[3]}/`; }
+/** The page of a license that begins with its short name, such as "CC BY 4.0" or "CC BY-SA 3.0 DE", or null. A credit must lead to it. */
+export function licensePage(text) { const m = /^CC(0|( BY(?:-SA)?)) (\d\.\d)(?: ([A-Z]{2})\b)?/.exec(text || ''); return m && `https://creativecommons.org/${m[2] ? `licenses/${m[2].trim().toLowerCase()}` : 'publicdomain/zero'}/${m[3]}/${m[4] ? `${m[4].toLowerCase()}/` : ''}`; }

@@ -1,0 +1,62 @@
+{
+ "sources": {
+  "hammondman-organ": {
+   "title": "tonewheel organ sound samples",
+   "publisher": "hammondman on Freesound",
+   "url": "https://freesound.org/people/hammondman/packs/18844/",
+   "license": "CC0 1.0"
+  },
+  "cabled-mess-combo": {
+   "title": "Transistor Organ Violin Samples",
+   "publisher": "cabled_mess on Freesound",
+   "url": "https://freesound.org/people/cabled_mess/packs/22529/",
+   "license": "CC0 1.0"
+  }
+ },
+ "items": {
+  "hammond-organ": {
+   "source": "hammondman-organ",
+   "what": "A tonewheel organ with the three lowest drawbars, through a speaker that turns slowly. The source marks it as a B3. The notes below G3 are the sound of G3, moved down",
+   "kind": "hold",
+   "checked": "The drawbars add tones at half and at 1.5 times the note, so the common test does not fit. Each file repeats with the tone of 16 feet, one octave below its key, and the tool measured the cents there.",
+   "fade": 0.1,
+   "even": 0.4,
+   "base": "https://cdn.freesound.org/previews/333/",
+   "notes": {
+    "55": "333769_3222989-hq.mp3#loop=0.278,1.941&cents=-1",
+    "59": "333747_3222989-hq.mp3#loop=0.454,2.105&cents=0",
+    "62": "333764_3222989-hq.mp3#loop=0.242,1.924&cents=0",
+    "65": "333766_3222989-hq.mp3#loop=0.474,1.389&cents=3",
+    "69": "333750_3222989-hq.mp3#loop=0.45,1.936&cents=-2",
+    "72": "333756_3222989-hq.mp3#loop=0.378,1.94&cents=3",
+    "76": "333768_3222989-hq.mp3#loop=0.334,1.538&cents=1",
+    "79": "333760_3222989-hq.mp3#loop=0.168,1.292&cents=-2",
+    "83": "333753_3222989-hq.mp3#loop=0.252,1.253&cents=-3",
+    "89": "333770_3222989-hq.mp3#loop=0.164,1.24&cents=3",
+    "93": "333748_3222989-hq.mp3#loop=0.152,0.943&cents=1",
+    "95": "333752_3222989-hq.mp3#loop=0.1,0.936&cents=-3"
+   }
+  },
+  "combo-organ": {
+   "source": "cabled-mess-combo",
+   "what": "A transistor organ from the 1970s with its stop named Violin. The source does not name the maker",
+   "kind": "hold",
+   "sec": 1.9,
+   "least": 0.8,
+   "base": "https://cdn.freesound.org/previews/399/",
+   "notes": {
+    "45": "399692_5450487-hq.mp3",
+    "51": "399728_5450487-hq.mp3",
+    "57": "399693_5450487-hq.mp3",
+    "60": "399736_5450487-hq.mp3",
+    "63": "399730_5450487-hq.mp3",
+    "66": "399710_5450487-hq.mp3",
+    "69": "399687_5450487-hq.mp3",
+    "72": "399737_5450487-hq.mp3",
+    "75": "399729_5450487-hq.mp3",
+    "81": "399688_5450487-hq.mp3",
+    "84": "399771_5450487-hq.mp3"
+   }
+  }
+ }
+}

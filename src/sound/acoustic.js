@@ -3,7 +3,7 @@
 import { lin } from './tone.js';
 import { answer, bowed, dog, plucked } from './strings.js';
 import { jet, lips, reed } from './tubes.js';
-import { beatbox, overtones, sung } from './voices.js';
+import { overtones, sung } from './voices.js';
 
 const kept = new Map();
 /** The last notes stay in memory, so that a repeated note costs nothing. */
@@ -38,4 +38,4 @@ export const recipe = make => (c, out, { at, force, free = false, release = .14,
   if (buzz && force > .6) start(c, out, note(dog, { rate, hz: 440 * 2 ** ((buzz - 69) / 12), force: step(force) }), at, loud(force));
   return when => Math.max(...ends.map(end => end(when)));
 };
-export const acoustic = { plucked: recipe(plucked), bowed: recipe(bowed), reed: recipe(reed), lips: recipe(lips), jet: recipe(jet), sung: recipe(sung), overtones: recipe(overtones), beatbox: recipe(beatbox) };
+export const acoustic = { plucked: recipe(plucked), bowed: recipe(bowed), reed: recipe(reed), lips: recipe(lips), jet: recipe(jet), sung: recipe(sung), overtones: recipe(overtones) };
