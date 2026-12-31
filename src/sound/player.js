@@ -1,7 +1,7 @@
 // Plays notes. data/sounds.json says for each instrument where its sound comes from: a recording, with its source, or a recipe that calculates it.
 // Nothing sounds before the visitor asks for it: browsers allow sound only after a click or a key, and a page that starts to play by itself is rude.
 import { hz } from '../core/music.js';
-import { clean, Gate } from './gate.js';
+import { clean, Gate, homes } from './gate.js';
 import { hit } from './level.js';
 import { recipes } from './recipes.js';
 
@@ -21,7 +21,7 @@ export const fits = (highs, loudness) => Math.min(1, .88 / Math.max(.5, loudness
 
 export class Player {
   /** list: () => the promise of data/sounds.json. root: the folder of the recordings. */
-  constructor(list, root = 'assets/sound/') { this.list = list; this.root = root; this.buffers = new Map(); this.voices = new Set(); this.loudness = .8; this.muted = false; this.turn = 0; }
+  constructor(list, root = 'assets/sound/') { this.list = list; this.root = root; this.buffers = new Map(); this.used = new Map(); /* when each of them was asked for */ this.voices = new Set(); this.loudness = .8; this.muted = false; this.turn = 0; }
   /** The audio context. The first call must come from a click or a key. */
   get ctx() {
     if (this.context) return this.context;
@@ -45,9 +45,14 @@ export class Player {
   async about(id) { const d = await (this.known ??= this.list().catch(e => { this.known = null; /* the next note asks for the list again */ throw e; })); return d.items[id] ? { ...d.items[id], from: d.sources?.[d.items[id].source] } : null; }
   /** Loads the recordings of an instrument. Safe to call again. */
   async ready(id) {
-    const s = await this.about(id); if (!s?.files) return s; const key = s.files; if (this.buffers.has(key)) return this.buffers.get(key).then(() => s);
+    const s = await this.about(id); if (!s?.files) return s; const key = s.files; this.used.set(key, performance.now()); if (this.buffers.has(key)) return this.buffers.get(key).then(() => s);
     const c = this.ctx, all = Promise.all(Object.entries(s.files).map(async ([n, f]) => { const r = await fetch(this.root + f); if (!r.ok) throw new Error(`${f}: ${r.status}`); return { note: +n, cents: s.cents?.[n] || 0, buffer: await c.decodeAudioData(await r.arrayBuffer()), loop: s.loops?.[n] }; })).then(list => (key.list = list.sort((a, b) => a.note - b.note)));
-    this.buffers.set(key, all); all.catch(() => this.buffers.delete(key)); await all; return s;
+    this.buffers.set(key, all); all.catch(() => this.buffers.delete(key)); await all; this.used.set(key, performance.now()); this.tidy(); return s;
+  }
+  /** Lets the recordings go that nobody has used for the longest time, until the rest is small enough. */
+  tidy() {
+    const { used } = this, size = k => k.list.reduce((n, { buffer: b }) => n + 4 * b.length * b.numberOfChannels, 0), old = [...this.buffers.keys()].filter(k => k.list).sort((a, b) => used.get(a) - used.get(b)); let all = old.reduce((n, k) => n + size(k), 0);
+    for (const k of old) { if (all <= MOST || performance.now() - used.get(k) < FRESH) return; all -= size(k); this.buffers.delete(k); delete k.list; }
   }
   /**
    * Starts a note and returns its voice: { stop(at) }. at: seconds from now, or when: a time on the clock of the sound card. dur: seconds, or null until stop(). force: 0 to 1. gain: how loud beside the other notes. rise, fall: seconds in which the sound comes in and goes away, whatever instrument it is; without them the instrument begins and ends as it does.
@@ -57,15 +62,21 @@ export class Player {
     const c = this.wake(), t = when ?? c.currentTime + Math.max(0, at) + .004, voice = { id, note, ended: false, high: () => 0 }, turn = this.turn; let over = false, finish = null, due = Infinity, timer = 0;
     voice.stop = (later = 0) => { over = true; const at = c.currentTime + later; if (at < due) finish?.(at); }; if (globalThis.document?.hidden) return voice; // a page that nobody sees is silent, also when it plays by itself
     this.ready(id).then(s => {
-      if (!s || over || turn !== this.turn) return; /* an instrument without a sound stays silent: another sound in its place would be wrong */ const from = Math.max(t, c.currentTime + .002), hand = rise || fall ? new Gate(c, this.open.hands, { at: from, rise }) : null, out = hand?.in ?? this.open.hands;
+      if (!s || over || turn !== this.turn) return; /* an instrument without a sound stays silent: another sound in its place would be wrong */ const from = Math.max(t, c.currentTime + .002), hand = new Gate(c, this.open.hands, { at: from, rise }), out = hand.in; homes.set(out, { from: hand.out, to: this.open.hands });
       const end = s.files?.list ? this.sample(s, note, from, force, bend, gain, voice, out) : this.recipe(s, note, from, force, bend, gain, voice, out);
-      this.voices.add(voice); this.share(from); finish = at => { due = Math.max(at, from + .03); if (fall) hand.close(due, 1.9 * fall); /* down by 35 dB when the instrument itself ends */ const left = fall + (end(due + fall) ?? .5); if (!fall) hand?.first.stop(due + left + 1); clearTimeout(timer); timer = setTimeout(() => { voice.ended = true; this.voices.delete(voice); this.share(c.currentTime); }, (due - c.currentTime + left) * 1000 + 60); }; if (dur != null) finish(from + dur);
+      let quiet = 0; const { high } = voice; voice.high = t => (t < from - .05 || t > due + quiet ? 0 : high(t)); this.voices.add(voice); this.share(from);
+      finish = at => {
+        if (at < from - .02) { hand.out.disconnect(); voice.high = () => 0; } // it has not begun yet, so nobody hears it. A little later it is a short touch
+        due = Math.max(at, from + .03); if (fall) hand.close(due, 1.9 * fall); /* down by 35 dB when the instrument itself ends */ const left = fall + (end(due + fall) ?? .5); quiet = fall ? Math.min(left, 1.9 * fall) : left;
+        (fall ? hand.last : hand.first)?.stop(Math.max(hand.over ?? 0, due + left) + 2); // a bell sounds on behind its closed gate, so the gate must not open before the bell is over
+        clearTimeout(timer); timer = setTimeout(() => { voice.ended = true; this.voices.delete(voice); this.share(c.currentTime); }, (due - c.currentTime + quiet) * 1000 + 60);
+      }; if (dur != null) finish(from + dur);
     }).catch(e => console.warn(e.message));
     return voice;
   }
   /** A sound that is calculated. Returns the function that ends it. */
   recipe(s, note, at, force, bend, gain, voice, out) {
-    const c = this.context; let to = out; if (gain !== 1) { to = c.createGain(); to.gain.value = gain; to.connect(out); } voice.high = t => (t < at - .5 ? 0 : .5 * gain * force ** 1.4 * 2 ** -Math.max(0, t - at)); return recipes[s.recipe](c, to, { note, hz: hz(note + bend), at, force, ...s.with });
+    const c = this.context; let to = out; if (gain !== 1) { to = c.createGain(); to.gain.value = gain; to.connect(out); homes.set(to, homes.get(out)); } voice.high = t => .5 * gain * force ** 1.4 * 2 ** -Math.max(0, t - at); return recipes[s.recipe](c, to, { note, hz: hz(note + bend), at, force, ...s.with });
   }
   /** A recording at the pitch that is nearest, moved to the note. Returns the function that ends it. */
   sample(s, note, at, force, bend, gain, voice, out) {

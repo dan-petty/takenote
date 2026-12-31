@@ -63,13 +63,14 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, hears, bars, free, place })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
 | `on`, `off` | The visitor hears the note begin and end now | |
 | `change` | Comes once in a picture, after all `on` and `off` | |
 | `end` | The last note is over. The room still rings | |
+| `cut` | The phone has stopped the music, for a call or with a button | `end` comes |
 | `bars`, `free: true` | The players shape the music | All notes come as written |
 | `place` | `placesOf(voices, ensemble)`: the room and the seat of each voice | The instruments sit side by side |
 
@@ -92,12 +93,12 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 
 - What needs nodes of the browser (synthesizers) and drones that go on from note to note stay live: the player gets them one by one, at an exact time and with the gain of the tape.
 - Fill an `AudioBuffer` before you give it to a source. Firefox takes the samples at that moment, and what comes later is silent.
-- Without a worker the page mixes by itself. When the worker gives no answer for 9 seconds, all notes are played one by one.
+- Without a worker the page mixes by itself. When the worker gives no answer for 9 seconds (36 in the way for Firefox on Android), all notes are played one by one.
 - The tape is made in blocks of 256 samples. So each size of its pieces gives the same tape.
 
 ### Clean
 
-- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 48 MB).
+- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 24 MB).
 - **Loudness.** The worker adds the power of all notes before it mixes, and sets one gain for the piece: -16.5 LUFS, as BS.1770 measures it. A stroke or a chord that is too high gets lower itself. So the limiter has work in few pieces. It sees .3 seconds ahead and moves slowly. No peak is above -1.2 dB, also between the samples.
 - **Keys.** Notes that the visitor plays together share the room below full scale, see `share()` in `player.js`. The compressor at the end is only a guard: its threshold is -1 dB.
 - **Loops.** `even()` takes a slow swell out of a loop, because a loop repeats it. A change of .5 dB stays. A loop at another pitch has a cross-fade of 10 ms at its end.
@@ -161,7 +162,7 @@ Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms,
 - Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once.
 - A key that goes up pauses the element. Android fades a paused sound out in about 20 ms; a desktop cuts it. A note that dies away slowly gets its real end, up to half a second later.
 - Never set `volume` in a fade of a few steps: Firefox changes it with a jump between two blocks. `Reel.volume` goes there in many small steps.
-- `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last half second, as for the sound card.
+- `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last quarter of a second, as for the sound card.
 - `sound.wake().createGain()` and its like do not work there. The page then shows one line with a link to the bug.
 
 ## The pace
@@ -170,7 +171,7 @@ A visitor listens and reads at the same time. So what plays by itself never hurr
 
 - One pulse: a beat of 0.8 seconds, and a bar of four beats. Another instrument takes over after a whole bar at the earliest. Instruments of one step begin together, as a chord.
 - A step stays until its new words are read, in whole bars (`hold(text, was)`): 13 letters in a second, and one second to see that the words are new. Words change only with a step.
-- The new sound comes in while the old one fades away under it: `rise` and `fall` of `play()`, in seconds. `together()` and `gentle(sound)` set them, so no sound ends dry, also a calculated one. A stroke keeps its own start. A chord is as loud as one instrument alone (`share(n)`), and a stroke in it is softer than a tone, because at first it is much louder.
+- The new sound comes in while the old one fades away under it: `rise` and `fall` of `play()`, in seconds. `together()` and `gentle(sound)` set them, so no sound ends dry, also a calculated one. On the tape of a piece only the end is slow: a note begins there as its instrument does. A stroke keeps its own start. A chord is as loud as one instrument alone (`share(n)`), and a stroke in it is softer than a tone, because at first it is much louder.
 - The chords take their notes from C D E G A, so each one goes with the next. `voiced(ranges, chord)` gives each instrument a note in the good part of its range.
 - What dies away, such as a harp, sounds again softly once in a bar (`together(sound, notes, long)`), or at every second beat when nobody holds a tone.
 - A walk does not last for ever: `joined(list, most, cost)` makes one step of near neighbors.

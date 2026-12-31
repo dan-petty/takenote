@@ -29,6 +29,9 @@ test('pieces of any size make the same tape, with a room and with the limiter', 
 
 const S = JSON.parse(fs.readFileSync(new URL('../../data/sounds.json', import.meta.url), 'utf8')).items, ids = Object.keys(S), about = new Map(ids.map(id => [id, S[id].files ? { ...S[id], files: Object.assign({ ...S[id].files }, { list: Object.keys(S[id].files).map(n => ({ note: +n, cents: 0, loop: S[id].loops?.[n], buffer: { getChannelData: () => new Float32Array(9) } })) }) } : S[id]]));
 const sort = l => sorted(l.map(e => ({ force: .5, dur: 1, voice: 0, ...e })), about, RATE);
+test('a page that asks for slow ends gets them also from a bow and a breath', () => {
+  const soft = new Map([...about].map(([id, s]) => [id, { ...s, release: .9, soft: true }])), end = (id, about) => sorted([{ id, note: 60, at: 0, dur: 3, force: .5, voice: 0 }], about, RATE).notes[0].fall / RATE; for (const id of ['violin', 'french-horn', 'grand-piano']) { assert.ok(end(id, soft) > 1, id); assert.ok(end(id, about) < .5, id); }
+});
 test('only what the mixer cannot make stays for the player, and what is silent counts for the loudness', () => {
   const { rest, notes, used, others } = sort([{ id: 'violin', note: 60, at: 0 }, { id: 'violin', note: 60, at: 1, mute: true }, { id: 'minimoog', note: 60, at: 0 }, { id: 'nobody', note: 60, at: 0 }]); assert.equal(notes.length, 1); assert.deepEqual(rest.map(e => e.id), ['minimoog']); assert.ok(used.size > 0); assert.deepEqual(others.map(o => o.mute), [false, true]);
   for (const id of ids) if (sort([{ id, note: 60, at: 0 }]).rest.length) assert.ok(!S[id].files, id);
