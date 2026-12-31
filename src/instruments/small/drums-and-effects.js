@@ -238,7 +238,7 @@ export default {
   whip: item(whip, { how: 'stand', at: [.14, 1.02, .42], hands: [[.02, 1.27, .42], [.26, 1.27, .42]] }),
   ratchet: item(ratchet, { how: 'stand', at: [-.32, 1.45, .17], hands: [[-.38, 1.5, .17]] }),
   'wind-machine': item(wind, { how: 'stand', at: [-.85, 0, .25], hands: [[-.34, .9, .31]] }),
-  'thunder-sheet': item(thunder, { how: 'stand', at: [.75, 0, -.2], hands: [null, [.31, 1.0, -.17]] }),
+  'thunder-sheet': item(thunder, { how: 'stand', at: [-.82, 0, .22], hands: [[-.38, 1.0, .2]] }),
   cowbell: item(cowbell, { how: 'stand', at: [.18, 1.25, .36], hands: [[-.02, 1.42, .38], [.28, 1.23, .29]] }),
   anvil: item(anvil, { how: 'stand', at: [0, 0, .5], hands: [[-.12, .95, .3]] }),
   'sleigh-bells': item(sleigh, { how: 'stand', at: [-.35, 1.4, .17], hands: [[-.35, 1.45, .17]] }),
