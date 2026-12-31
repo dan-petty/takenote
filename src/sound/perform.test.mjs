@@ -19,6 +19,9 @@ test('it starts in the middle of a note, can be faster, and can leave out a play
   played.length = 0; perform(tune, sound, { hears: e => e.voice === 0 }); await run(6); assert.deepEqual(played.map(v => v.note), [60, 62, 64]);
 });
 test('a slow page skips what is over and does not play it late in a heap', async t => { const { ctx, sound, played, run } = studio(t); perform(tune, sound, {}); await run(.4); ctx.currentTime += 3; await run(1); assert.ok(!played.some(v => v.note === 61 || v.note === 62)); assert.ok(played.some(v => v.note === 64)); });
+test('while recordings still arrive, the music waits for all of them', async t => {
+  const { sound, played, run } = studio(t), three = ['a', 'b', 'c'].map((id, i) => ({ ...tune[0], id, start: i })), got = {}; sound.ready = id => new Promise(r => { got[id] = r; }); perform(three, sound, { patience: 2000 }); for (const id of ['a', 'b']) { await run(1.5); got[id](); await run(.1); assert.equal(played.length, 0); } await run(1.5); assert.equal(played.length, 0); got.c(); await run(.5); assert.ok(played.length > 0);
+});
 test('a recording that does not come does not hold up the music for ever', async t => { const { sound, played, run } = studio(t); sound.ready = () => new Promise(() => {}); perform(tune, sound, { patience: 2000 }); await run(1.5); assert.equal(played.length, 0); await run(1.5); assert.ok(played.length > 0); });
 /** A player that can mix: it takes the even notes and leaves the others. */
 const mixing = sound => { const seen = { list: null, from: null, stopped: 0 }; sound.ahead = async (list, more) => { Object.assign(seen, { list, more }); return { gain: .3, rest: list.filter(n => n.note % 2), start(t) { seen.from = t; }, stop() { seen.stopped++; } }; }; return seen; };
@@ -37,3 +40,12 @@ test('the player learns who is silent and in which room they play, and a live no
 test('free players leave the beat a little, and the drawing still follows the score', async t => {
   const { sound, run } = studio(t), seen = mixing(sound), bars = [0, 1, 2, 3, 4].map(i => ({ n: i + 1, at: i })), times = []; const p = perform(tune, sound, { bars, free: true, on: e => times.push(p.time() - e.start) }); await run(7); assert.ok(seen.list.some(n => Math.abs(n.at - n.n.e.start) > .001)); assert.equal(times.length, 5); for (const s of times) assert.ok(s >= -.02 && s < .06, `${s}`);
 });
+test('an upbeat for the one who conducts: the first note waits for it, nothing is lit in it, and only time(true) and heard() count it', async t => {
+  const { ctx, sound, played, run } = studio(t), seen = mixing(sound), on = [], begun = ctx.currentTime, p = perform(tune, sound, { from: 1, speed: 2, lead: .5, on: e => on.push([e.note, ctx.currentTime]) }); assert.equal(p.time(true), 0); await run(.32); assert.equal(p.time(), 1); const early = p.time(true); assert.ok(early > 0 && early < .6, `${early}`); near(p.heard(ctx.currentTime * 1000 - 100), early - .2, 1e-6); assert.equal(on.length, 0);
+  await run(2); near(seen.from, begun + .08); assert.deepEqual(seen.list.map(n => +n.at.toFixed(6)), [.5, 1, 1.5, 2]); near(played[0].when, begun + .58); near(on[0][1], begun + .6, .021); assert.equal(p.time(), p.time(true));
+});
+test('the strokes of the MetroGnome go onto the tape with the notes, each with its own height, and nobody sees them as notes', async t => {
+  const { sound, played, run } = studio(t), seen = mixing(sound), on = [], strokes = [0, .5, 2].map((start, i) => ({ role: ['first', 'beat', 'between'][i], start })); perform(tune, sound, { from: .5, strokes, lead: .5, hears: e => e.voice === 1, on: e => on.push(e.note) }); await run(6.5);
+  const clicks = seen.list.filter(n => n.peak); assert.deepEqual(clicks.map(n => n.at), [.5, 2]); assert.ok(clicks[0].peak > clicks[1].peak); assert.deepEqual(on, [60, 61, 62, 63, 64]); assert.ok(seen.list.every(n => n.peak || n.note % 2)); assert.ok(seen.more.silent.every(n => !n.peak)); assert.ok(played.length > 0);
+});
+test('until: a line that ends in a rest goes on to its last beat', async t => { const { sound, run } = studio(t); let ended = 0; perform(tune, sound, { until: 7, end: () => ended++ }); await run(6.5); assert.equal(ended, 0); await run(1); assert.equal(ended, 1); });

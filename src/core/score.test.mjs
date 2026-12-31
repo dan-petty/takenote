@@ -8,7 +8,7 @@ test('a scale becomes notes with times, steps and places in the text', () => {
   const abc = `${head()}C D ^F _B | c4 |`, { events, voices, bars, length, warnings } = parse(abc);
   assert.deepEqual(events.map(e => e.note), [60, 62, 66, 70, 72]); assert.deepEqual(events.map(e => e.step), [0, 1, 3, 6, 7]); assert.deepEqual(events.map(e => e.start), [0, 1, 2, 3, 4]);
   assert.deepEqual(events.map(e => abc.slice(...e.text)), ['C', 'D', '^F', '_B', 'c4']); assert.deepEqual(events.map(e => spell(e.note, e.step)), ['C4', 'D4', 'F\u266f4', 'B\u266d4', 'C5']);
-  assert.equal(voices[0].id, 'grand-piano'); assert.deepEqual(bars, [{ at: 0, n: 1 }, { at: 4, n: 2 }]); near(length, 8, .1); assert.deepEqual(warnings, []);
+  assert.equal(voices[0].id, 'grand-piano'); assert.deepEqual(bars, [{ at: 0, n: 1, w: 0 }, { at: 4, n: 2, w: 1 }]); near(length, 8, .1); assert.deepEqual(warnings, []);
 });
 test('tied notes are one note, and a louder mark gives more force', () => {
   const { events } = parse(`${head()}!pp!C2- C D | !ff!E4 |`); assert.equal(events.length, 3); near(events[0].long, 3); assert.ok(events[2].force > events[0].force + .3);

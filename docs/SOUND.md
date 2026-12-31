@@ -70,7 +70,7 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
@@ -80,6 +80,11 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 | `cut` | The phone has stopped the music, for a call or with a button | `end` comes |
 | `bars`, `free: true` | The players shape the music | All notes come as written |
 | `place` | `placesOf(voices, ensemble)`: the room and the seat of each voice | The instruments sit side by side |
+| `lead` | Seconds before the first note, for an upbeat. `time(true)` counts them too, and `time()` stands at the start until the first note | |
+| `until` | It does not end before this second | It ends with the last note |
+| `loud` | A gain for all notes, for players behind the visitor | 1 |
+| `strokes` | Clicks of the MetroGnome, `{ role, start }`, exact to the sample | |
+| `patience` | Milliseconds until the next recording must be there. While they arrive, the music waits for all of them | 6000, in the way for Firefox on Android 20000 |
 
 A game that counts the beat must not set `free`.
 
@@ -105,7 +110,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 
 ### Clean
 
-- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 24 MB).
+- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 24 MB, and all of them when somebody conducts).
 - **Loudness.** The worker adds the power of all notes before it mixes, and sets one gain for the piece: -16.5 LUFS, as BS.1770 measures it. A stroke or a chord that is too high gets lower itself. So the limiter has work in few pieces. It sees .3 seconds ahead and moves slowly. No peak is above -1.2 dB, also between the samples.
 - **Keys.** Notes that the visitor plays together share the room below full scale, see `share()` in `player.js`. The compressor at the end is only a guard: its threshold is -1 dB.
 - **Loops.** `even()` takes a slow swell out of a loop, because a loop repeats it. A change of .5 dB stays. A loop at another pitch has a cross-fade of 10 ms at its end.
@@ -150,7 +155,55 @@ The room has six early echoes for each ear and a net of eight delays (a feedback
 A light must come when the ear hears its note. The sound card is late by 10 to 50 ms, and wireless headphones by 100 to 300 ms. The picture is late too: a drawing is on the screen about one and a half pictures after it began. `Ear` in `clock.js` asks the browser for the time that leaves the loudspeaker. `perform()` tells `on()` and `off()` from `requestAnimationFrame`, in the picture that is nearest to the note.
 
 - A drawing with its own loop calls `look()` at the start of each picture. Then the light is in the same picture. `time()` is the time in the score for this picture.
+- What has no notes asks the `Ear` itself: `seen()` is the moment that one hears with the picture that is drawn now, and `near()` is the same for a light that comes on. `at(stamp)` is what one heard at the time of an event. `perform()` has it as `heard(stamp)`.
 - Never use a timer or a count of pictures for what one sees. The timer of 40 ms only hands over the live notes.
+
+## A piece that someone conducts
+
+Nobody knows the tempo of such a piece before. `led(score, sound, { group, groups, entries, free, place, on, off, end })` in `src/sound/led.js` plays it in parts of .08 seconds:
+
+| File | What it does |
+| --- | --- |
+| `src/sound/led.js` | Asks `Players` in `src/core/following.js` what they do in the next .08 seconds, and says which notes begin and end there and how loud each group is |
+| `src/sound/ahead.js` | `flowing()` prepares the piece once. Then it gives each order to the worker and plays the answer |
+| `src/sound/flow.js` | Puts the notes of a part on the tape while it runs. Each group has a loudness of its own, and it can change while its notes sound |
+
+- It is the same tape as for `perform()`: the same recordings, seats, players and room. Only the limiter is missing, because it needs to know the next third of a second. So one gain for the whole piece keeps its loudest moment below full scale, also when the hand asks for more (`highest()` in `flow.js`).
+- All sounds are ready before they are needed: before the first beat those of the first 8 seconds, and the others in the pauses of the worker. At most about 40 voices sound at the same time. A phone must mix a part faster than it plays.
+- In Web Audio a part is ordered .25 seconds before it sounds. When one comes too late, the next ones are ordered earlier, up to .45 seconds. Each part begins with the last 240 samples of the one before, and both fade into each other there. The samples are the same, so nobody hears it. When a part is late, the music fades out and in, and there is no click.
+- In an `<audio>` element the parts join without a seam. There a part is ordered .6 seconds before it sounds, and up to 1.2 seconds when fewer than .45 seconds are ready: see [Firefox on Android](#firefox-on-android).
+- `beat(stamp)` takes the time of the event (`event.timeStamp`), and the `Ear` says what the visitor heard at that moment. So the beat counts when the hand made it, and not when the page heard of it.
+- `performance()` gives the notes with the times that they had. `perform()` plays them again.
+
+## A metronome
+
+`metronome(sound, setup, { ended })` in `src/sound/metronome.js` clicks: `start()`, `stop()`, `change({ bpm })`, and `pose()` for the baton. The setup is that of `SETUP` in `src/core/beat.js`.
+
+- It hands over the clicks .45 seconds ahead, so a page that stands still for a third of a second makes no click late. A new tempo counts at once, also in the middle of a beat, and the baton does not jump. In an `<audio>` element it counts half a second later, because what is in the element stays there.
+- `clicks(sound, id)` in `src/sound/click.js` gets the three clicks of a kind ready. The woodblock and the drum are the recordings of the page, cut so that one knows the sample of the stroke. The soft click is calculated. Each click begins on a whole sample, so that all sound the same.
+- Clicks that belong to a piece are `strokes` of `perform()`. They go onto its tape, each with the height that `click.js` gives it. Do not give a click to `perform()` as a note of the woodblock: its loudness would follow that of the piece.
+
+`way(sound)` in `src/sound/live.js` gives both players the same four things: `tone`, `clip`, `ticker` for the clicks and `flow` for the conductor. Use them for a new game, and it works in both ways.
+
+## The printed notes
+
+`src/core/sheet.js` shows the score below the drawing, and a light goes along with the music. The score page and the stage use it:
+
+```js
+const sheet = new Sheet({ score, parts: [{ name, voices }], lib, toggle, seek, changed }); // score: from parse()
+sheet.show(); sheet.run(perform(events, sound, { from }), from); sheet.choose(2); sheet.run(null); sheet.close();
+```
+
+| File | What it does |
+| --- | --- |
+| `src/core/printed.js` | Finds the bars, the lines, what a player reads, and which sign has light at which time. Plain arithmetic, tested in Node |
+| `src/core/engraver.js` | The worker. It draws one line of notes with the engraver of abcjs |
+| `src/core/sheet.js` | Orders the lines ahead of time, puts them on the page, turns them, and moves the light |
+
+- Each event of `parse()` has a `sign`: its place in the text. The engraver writes the same number on the printed note. `ties` names the other signs of a tied note, and `grace` counts the small notes before a note.
+- The light does not use `on()` and `off()` of `perform()`: a sign and a note are not the same thing, for example at a tie. It reads `time()` once in each picture.
+- Between two changes the light does nothing. At a change only the signs that begin or end get another color. Nothing is measured or engraved then.
+- Where only one line has room, the start of the next line shows when the last bar begins, as when a player turns half a page.
 
 ## Firefox on Android
 
@@ -166,9 +219,10 @@ Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms,
 
 - A piece is one element, with the same samples as in the normal way. A synthesizer is calculated before the start in an `OfflineAudioContext`: that opens no sound card.
 - Up to 45 seconds of a piece are ready ahead. A device that mixes slower than it plays begins later, so that the element does not run dry.
-- Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once.
+- Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once. `expect(id, notes, { dur, force })` does the same for a note that the page will play as an answer.
 - A key that goes up pauses the element. Android fades a paused sound out in about 20 ms; a desktop cuts it. A note that dies away slowly gets its real end, up to half a second later.
 - Never set `volume` in a fade of a few steps: Firefox changes it with a jump between two blocks. `Reel.volume` goes there in many small steps.
+- The clicks of a metronome, the tone of the page Sound and a piece that somebody conducts are written into an element that already plays. Half a second must be ready in it. With .4 seconds the element stopped now and then in Firefox 159, with .25 seconds many times. So a conductor hears the players answer after half a second.
 - `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last quarter of a second, as for the sound card.
 - `sound.wake().createGain()` and its like do not work there. The page then shows one line with a link to the bug.
 

@@ -1,6 +1,7 @@
 // Plays notes. data/sounds.json says for each instrument where its sound comes from: a recording, with its source, or a recipe that calculates it.
 // Nothing sounds before the visitor asks for it: browsers allow sound only after a click or a key, and a page that starts to play by itself is rude.
 import { hz } from '../core/music.js';
+import { Ear } from './clock.js';
 import { clean, Gate, homes } from './gate.js';
 import { hit } from './level.js';
 import { recipes } from './recipes.js';
@@ -37,6 +38,8 @@ export class Player {
   get way() { return this.open.way; }
   /** Seconds that the guard keeps the sound back: it looks ahead so far, in each browser. */
   get delay() { return .006; }
+  /** Seconds from a key to its sound in the ear, as far as the device tells them: wireless headphones need some tenths. */
+  get lag() { return (this.context?.outputLatency || 0) + this.delay; }
   /** Six strings that are struck together are higher than the sound card can show. The player knows each note before it sounds, so the notes of the hands make room for each other: one smooth step, and no limiter that cuts into their waves. */
   share(at) {
     const l = [...this.voices].map(v => v.high(at)).filter(h => h > .02), to = fits(l, this.loudness), o = this.open; if (Math.abs(to - o.to) < .01) return; o.hands.gain.setTargetAtTime(to, Math.max(this.context.currentTime + .02, at - .008) /* Firefox reads a change late, and one that is over already is a step */, to < o.to ? .004 : .3); o.to = to;
@@ -58,16 +61,16 @@ export class Player {
     for (const k of old) { if (all <= MOST || performance.now() - used.get(k) < FRESH) return; all -= size(k); this.buffers.delete(k); delete k.list; }
   }
   /**
-   * Starts a note and returns its voice: { stop(at) }. at: seconds from now, or when: a time on the clock of the sound card. dur: seconds, or null until stop(). force: 0 to 1. gain: how loud beside the other notes. rise, fall: seconds in which the sound comes in and goes away, whatever instrument it is; without them the instrument begins and ends as it does.
+   * Starts a note and returns its voice: { stop(at), since }. since: the seconds of it that one has heard with the picture that is drawn now, below 0 before it begins. at: seconds from now, or when: a time on the clock of the sound card. dur: seconds, or null until stop(). force: 0 to 1. gain: how loud beside the other notes. rise, fall: seconds in which the sound comes in and goes away, whatever instrument it is; without them the instrument begins and ends as it does.
    * An instrument whose recordings are not here yet is silent, and the next note has them.
    */
   play(id, note, { at = 0, when = null, dur = null, force = .8, bend = 0, gain = 1, rise = 0, fall = 0 } = {}) {
-    const c = this.wake(), t = when ?? c.currentTime + Math.max(0, at) + .004, voice = { id, note, ended: false, high: () => 0 }, turn = this.turn; let over = false, finish = null, due = Infinity, timer = 0;
+    const c = this.wake(), t = when ?? c.currentTime + Math.max(0, at) + .004, ear = (this.ear ??= new Ear(c, this.delay)), voice = { id, note, ended: false, high: () => 0, get since() { return begins === null ? -1 : ear.seen() - begins; } }, turn = this.turn; let over = false, begins = null, finish = null, due = Infinity, timer = 0;
     voice.stop = (later = 0) => { over = true; const at = c.currentTime + later; if (at < due) finish?.(at); }; if (globalThis.document?.hidden) return voice; // a page that nobody sees is silent, also when it plays by itself
     this.ready(id).then(s => {
       if (!s || over || turn !== this.turn) return; /* an instrument without a sound stays silent: another sound in its place would be wrong */ const from = Math.max(t, c.currentTime + .002), hand = new Gate(c, this.open.hands, { at: from, rise }), out = hand.in; homes.set(out, { from: hand.out, to: this.open.hands });
       const end = s.files?.list ? this.sample(s, note, from, force, bend, gain, voice, out) : this.recipe(s, note, from, force, bend, gain, voice, out);
-      let quiet = 0; const { high } = voice; voice.high = t => (t < from - .05 || t > due + quiet ? 0 : high(t)); this.voices.add(voice); this.share(from);
+      begins = from; let quiet = 0; const { high } = voice; voice.high = t => (t < from - .05 || t > due + quiet ? 0 : high(t)); this.voices.add(voice); this.share(from);
       finish = at => {
         if (at < from - .02) { hand.out.disconnect(); voice.high = () => 0; } // it has not begun yet, so nobody hears it. A little later it is a short touch
         due = Math.max(at, from + .03); if (fall) hand.close(due, 1.9 * fall); /* down by 35 dB when the instrument itself ends */ const left = fall + (end(due + fall) ?? .5); quiet = fall ? Math.min(left, 1.9 * fall) : left;
@@ -90,6 +93,8 @@ export class Player {
   }
   /** Mixes the notes of a piece ahead of time: see ahead.js. */
   async ahead(list, more) { return (await import('./ahead.js')).ahead(this, list, more); }
+  /** The same for a piece that somebody conducts: nobody knows its tempo before. */
+  async flowing(list, groups, more) { return (await import('./ahead.js')).flowing(this, list, groups, more); }
   /** Ends all that sounds, also a bell that would ring on, and forgets the notes whose recordings are still on their way. */
   silence() { this.turn++; for (const v of this.voices) { v.stop(); v.high = () => 0; } const old = this.bus?.gate; this.bus = null; if (!old) return; old.close(this.context.currentTime, .15); setTimeout(() => old.out.disconnect(), 1000); }
 }
