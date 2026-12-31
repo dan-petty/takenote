@@ -3,7 +3,8 @@
 import './scores/cdn.mjs'; import { registerHooks } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), load = f => import(pathToFileURL(path.join(root, f)).href), { three, 'three/addons/': addons } = JSON.parse(/<script type="importmap">(.+?)<\/script>/.exec(fs.readFileSync(path.join(root, 'index.html'), 'utf8'))[1]).imports;
 registerHooks({ resolve: (s, c, next) => next(s === 'three' ? three : s === './three.core.js' ? three.replace('module', 'core') : s.startsWith('three/addons/') ? addons + s.slice(13) : s, c) }); // the same three.js as the page
-const kit = await load('src/core/kit.js'), { company, viewOf } = await load('src/scenes/stage.js'), { smalls } = await load('src/instruments/small/index.js'), { ISO } = await load('src/core/engine.js'), list = await smalls(), shapes = new Map(), CELL = .02;
+export const kit = await load('src/core/kit.js'), list = await (await load('src/instruments/small/index.js')).smalls();
+const { company, viewOf } = await load('src/scenes/stage.js'), { ISO } = await load('src/core/engine.js'), shapes = new Map(), CELL = .02;
 export const ensembles = JSON.parse(fs.readFileSync(path.join(root, 'data/ensembles.json'), 'utf8')).items.sort((a, b) => a.year - b.year);
 
 /** p: the corners of a painted model. own: how many of these numbers belong to the instrument. */

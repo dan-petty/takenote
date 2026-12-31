@@ -4,6 +4,7 @@ test('the names of people are found in a view, and a school or a story is no nam
 });
 test('the index has each question once, with the ways that ask it and the people who speak elsewhere too', () => {
   const { items, fields: f } = index(), by = new Map(items.map(i => [i.id, i])); assert.equal(items.length, questions.length); assert.deepEqual(f.map(x => x.id), fields.map(x => x.id)); assert.ok(f.every(x => x.group.length));
+  const { ways } = index(); assert.deepEqual(ways.find(w => w.id === 'borrow').plays, ['ukulele', 'kalimba']); assert.ok(!ways.some(w => w.id === 'dance'), 'who dances does not learn the bandoneon');
   for (const w of part.ways) for (const q of w.asks) assert.ok(by.get(q).ways.includes(w.id), `${w.id}: ${q}`); for (const i of items) { const of = id => new Set(questions.find(q => q.id === id).views.flatMap(people)), mine = of(i.id); for (const id of i.also || []) assert.ok(id !== i.id && !of(id).isDisjointFrom(mine), `${i.id}: ${id}`); }
 });
 test('a fault in the files is told with its place', () => { const { ways } = part, keep = ways[0].first; ways[0].first = 'Sing \u2013 now, and sing again tomorrow with your child.'; assert.ok(faults().some(f => f.startsWith(`${ways[0].id}, first: a dash`))); ways[0].first = keep; assert.deepEqual(faults(), []); assert.ok(faults(d => d !== 'field:ocarina').some(f => f.endsWith('no page field:ocarina'))); });

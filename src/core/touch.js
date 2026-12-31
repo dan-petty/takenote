@@ -15,7 +15,7 @@ export function speed(path, t, most = 3) { const p = path.filter(q => t - q.t < 
 export function touch(eng, canvas, still) {
   const on = new Map(); let was = null, start = null, mode = null, spun = 0, path = [], asked = 0, slide = 0, moved = false;
   const places = () => [...on.values()].map(p => ({ ...p })), rest = () => { was = start = places(); mode = null; spun = 0; path = []; }, tell = type => eng.ctl.dispatchEvent({ type });
-  const drag = (dx, dy) => eng.carry(-dx, -dy);
+  const drag = (dx, dy) => (eng.pulls ? eng.pulls(dx, dy) : eng.carry(-dx, -dy)); // pulls: see `grab` in docs/SCENES.md
   const work = () => { // once for each picture: both fingers have moved by then
     asked = 0; const now = places(); if (!was || now.length !== was.length) return;
     if (now.length === 1) { if (!moved && far(start[0], now[0]) <= 5) return; drag(now[0].x - was[0].x, now[0].y - was[0].y); }
@@ -28,8 +28,8 @@ export function touch(eng, canvas, still) {
   }, ask = () => { asked ||= requestAnimationFrame(work); };
   const spot = e => { const r = canvas.getBoundingClientRect(), k = eng.w / r.width; return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k }; };
   const fling = ([x, y]) => { let last = performance.now(); tell('start'); const step = t => { const ms = Math.min(50, Math.max(0, t - last)), k = Math.exp(-ms / 220); last = t; drag(x * ms, y * ms); x *= k; y *= k; if (Math.hypot(x, y) > .02 && !eng.anim) slide = requestAnimationFrame(step); else { slide = 0; tell('end'); } }; slide = requestAnimationFrame(step); };
-  canvas.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' || !eng.ctl.enabled) return; if (slide) { cancelAnimationFrame(slide); slide = 0; } if (!on.size) { moved = false; eng.fingers = 0; tell('start'); } on.set(e.pointerId, spot(e)); eng.fingers = Math.max(eng.fingers, on.size); rest(); });
-  canvas.addEventListener('pointermove', e => { if (!on.has(e.pointerId)) return; const p = spot(e); on.set(e.pointerId, p); if (start?.some((s, i) => far(s, places()[i]) > 5)) eng.hand = true; /* before the text folds */ if (path.push({ ...p, t: e.timeStamp }) > 12) path.shift(); ask(); });
+  canvas.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' || !eng.ctl.enabled) return; if (slide) { cancelAnimationFrame(slide); slide = 0; } if (!on.size) { moved = false; eng.fingers = 0; tell('start'); } on.set(e.pointerId, spot(e)); eng.fingers = Math.max(eng.fingers, on.size); eng.pulls = on.size === 1 ? eng.content?.grab?.(spot(e)) : null; rest(); });
+  canvas.addEventListener('pointermove', e => { if (!on.has(e.pointerId)) return; const p = spot(e); on.set(e.pointerId, p); if (!eng.pulls && start?.some((s, i) => far(s, places()[i]) > 5)) eng.hand = true; /* before the text folds */ if (path.push({ ...p, t: e.timeStamp }) > 12) path.shift(); ask(); });
   const up = e => { if (!on.has(e.pointerId)) return; if (asked) { cancelAnimationFrame(asked); work(); } const one = on.size === 1 && eng.fingers === 1 && moved && e.type === 'pointerup' ? speed(path, e.timeStamp) : [0, 0]; on.delete(e.pointerId); if (!on.size) eng.touch(); rest(); if (!still && Math.hypot(...one) > .15) requestAnimationFrame(() => { if (!on.size) fling(one); }); };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 }

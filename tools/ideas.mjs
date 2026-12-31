@@ -1,21 +1,22 @@
 // The questions about music and the ways to take part. It tests the six files of data/ideas/, and it writes data/ideas/index.json: node tools/ideas.mjs   (a test fails when the file is old)
-// The index has the names of all questions. So the list of them, the page of an instrument and the page of a way do not load the 140 KB of their texts.
+// The index has the names of all questions, and those of the ways to take part that teach an instrument. So the list of the questions, the page of an instrument, its guide to play and the page of a way do not load the 140 KB of their texts.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { faults as grouped } from '../src/core/groups.js'; import { FIELDS, ordered } from '../src/core/ideas.js'; import { MENUS } from '../src/core/join.js'; import { json, lib, root } from './data.mjs';
+import { faults as grouped } from '../src/core/groups.js'; import { FIELDS, ordered } from '../src/core/ideas.js'; import { MENUS } from '../src/core/join.js'; import { go } from '../src/core/doors.js'; import { json, lib, root } from './data.mjs';
 export const fields = FIELDS.map(f => ({ ...f, ...json(`ideas/${f.id}`, { refs: [], topics: [] }) })), part = json('ideas/take-part', { refs: [], ages: [], ways: [], stay: [], myths: [] }), { tries } = json('ideas/tries', { tries: [] });
 /** All questions, each with its field and the sources of its file. */
 export const questions = fields.flatMap(f => f.topics.map(q => ({ ...q, field: f.id, refs: f.refs })));
 /** The single people of a view: "K. Anders Ericsson, Ralf Krampe" are two. A school, a story or a whole people has no name of this form. */
 export const people = view => view.who.split(/, | and |; /).filter(n => /^[\p{Lu}][\p{L}.'-]*( [\p{L}.'-]+)+$/u.test(n));
 
+/** plays: the instruments of its doors, for a way that asks a question about learning or about school. Its page and the guides to play them lead to each other. */
 export function index() {
   const by = new Map(); for (const q of questions) for (const n of new Set(q.views.flatMap(people))) by.set(n, [...(by.get(n) || []), q.id]);
   return { fields: fields.map(({ id, name, group = [] }) => ({ id, name, group })), items: questions.map(q => {
     const also = [...new Set(ordered(q.views).flatMap(people).flatMap(n => by.get(n)))].filter(id => id !== q.id), ways = part.ways.filter(w => w.asks?.includes(q.id)).map(w => w.id);
     return { id: q.id, field: q.field, question: q.question, short: q.short, views: q.views.length, instruments: q.links.instruments, ...(ways.length && { ways }), ...(also.length && { also }) };
-  }) };
+  }), ways: part.ways.filter(w => w.asks?.some(a => /^(learning|education)$/.test(questions.find(q => q.id === a)?.field))).map(({ id, name, doors }) => ({ id, name, plays: [...new Set(doors.map(d => go(d).arg).filter(a => lib.has(a)))] })).filter(w => w.plays.length) };
 }
-export const text = ({ fields, items }) => `{"fields":[\n${fields.map(f => JSON.stringify(f)).join(',\n')}\n],"items":[\n${items.map(i => JSON.stringify(i)).join(',\n')}\n]}\n`;
+export const text = ({ fields, items, ways }) => `{"fields":[\n${fields.map(f => JSON.stringify(f)).join(',\n')}\n],"items":[\n${items.map(i => JSON.stringify(i)).join(',\n')}\n],"ways":[\n${ways.map(w => JSON.stringify(w)).join(',\n')}\n]}\n`;
 
 const AT = ['home', 'room', 'out'], COST = ['free', 'low', 'some'], NOISE = ['silent', 'quiet', 'loud'], NEEDS = new Set([...MENUS.need.map(([n]) => n), 'walls', 'back']);
 /** What is wrong with the files, as sentences. exists(door): is there a page? */
@@ -33,7 +34,7 @@ export function faults(exists = () => true) {
   }));
   const need = (at, l) => { for (const n of [l ?? []].flat()) if (!n || !NEEDS.has(n)) out.push(`${at}: the sentence has no choice "${n}"`); };
   file('take-part', part.refs, cite => {
-    for (const a of part.ages) { long(a.id, a.says, 80, 700); cite(a.id, a.ref); } for (const s of part.stay) { long(s.when, s.do, 60, 420); cite(s.when, s.ref); if (s.for !== 'time') need(s.when, s.for); } for (const m of part.myths) { long(m.says, m.truth, 60, 460); cite(m.says, m.ref); }
+    for (const a of part.ages) { long(a.id, a.says, 80, 700); cite(a.id, a.ref); } for (const s of part.stay) { long(s.when, s.do, 60, 420); cite(s.when, s.ref); if (s.for !== 'time') need(s.when, s.for); if (s.door && !exists(s.door)) out.push(`${s.when}: no page ${s.door}`); } for (const m of part.myths) { long(m.says, m.truth, 60, 460); cite(m.says, m.ref); }
     for (const w of part.ways) {
       long(w.id, w.name, 5, 40); long(`${w.id}, what`, w.what, 80, 480); long(`${w.id}, first`, w.first, 40, 300); long(`${w.id}, easy`, w.easy, 12, 90); long(`${w.id}, tries`, w.tries, 40, 300); if (!AT.includes(w.at) || !COST.includes(w.for.cost) || !NOISE.includes(w.for.noise) || !/^[\d.]+ to \d+$/.test(w.for.hours)) out.push(`${w.id}: at ${w.at}, cost ${w.for.cost}, noise ${w.for.noise}, hours ${w.for.hours}`);
       cite(w.id, w.ref); for (const a of w.adapt) { long(`${w.id}, ${a.who}`, a.how, 40, 480); cite(`${w.id}, ${a.who}`, a.ref); } for (const e of w.examples) { long(`${w.id}, ${e.name}`, e.what, 20, 300); if (!/^https?:/.test(e.url)) out.push(`${w.id}, ${e.name}: ${e.url}`); cite(`${w.id}, ${e.name}`, e.ref); }

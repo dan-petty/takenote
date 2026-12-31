@@ -4424,6 +4424,7 @@
    "when": "It hurts when you play",
    "for": "pain",
    "do": "Stop at the first pain. Rest, look at chair, stand, strap and hands with a teacher, and begin again with short times. If it stays, go to a doctor or therapist who knows players. The Performing Arts Medicine Association has a list to search.",
+   "door": "play:rest",
    "ref": 167
   },
   {
@@ -4442,6 +4443,7 @@
    "when": "Your hearing gets worse",
    "for": "ears",
    "do": "Have it tested early, and say to the specialist that you make music. In a small trial with people who wear hearing aids, 14 weeks in a choir helped them to understand speech in noise, but only when they took the aids out. Listening classes did as well. So singing is worth it, and it does not replace the aids.",
+   "door": "play:hearing",
    "ref": 170
   },
   {

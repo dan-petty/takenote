@@ -2,6 +2,7 @@
 // An address is the id of a question, and after a point the number of a view on the page: start.3.
 import { button, cite, credits, el } from '../core/notes.js';
 import { yearText } from '../core/ages.js';
+import { guided } from '../core/doors.js';
 import { reading } from '../core/reading.js';
 import { groups } from '../instruments/build/groups.js';
 import { tries } from '../core/tries.js';
@@ -30,7 +31,7 @@ async function one(app, q, at) {
     texts: views.map((v, i) => el('article', {}, el('header', {}, h(3, `${i + 1} ${v.name}`), el('p', { className: 'who' }, v.who), el('p', { className: 'when' }, `${v.place}, ${v.from == null ? 'no year known' : yearText(v.from, v.about)}`)), el('p', {}, v.says), el('div', {}, h(4, 'Picture this'), el('p', {}, v.does)), el('div', {}, h(4, 'What critics say'), el('p', {}, v.critics)), el('div', {}, h(4, 'Sources'), list(named(v.ref.map(r => refs[r])).map(cite))))),
     after: el('div', { className: 'after' }, listen || '',
       block('What has been tested', t.found.map(f => { const [n, words] = TESTED[f.strength]; return el('p', { className: 'found' }, el('b', {}, words, el('span', { className: 'boxes', 'aria-hidden': 'true' }, [1, 2, 3].map(i => el('i', { className: i <= n ? 'on' : '' })))), ` ${f.text} `, cite(refs[f.ref])); }), t.found.length > 0 && el('p', { className: 'when' }, 'A test can answer a part of the question. It does not say what music is for.')),
-      block('Go on', row('The same people also in:', (q.also || []).slice(0, 4).map(id => button(name(id), () => app.open({ scene: 'ideas', arg: id }), ''))), row('Take part:', to('join', q.ways)), row('Practice:', to('practice', t.practice)), row('Instruments:', to('field', links.instruments)), row('On the stage:', to('stage', links.stage)), row('Pieces:', to('score', links.scores)), el('p', { className: 'on' }, button(`Next: ${next.question}`, () => app.open({ scene: 'ideas', arg: next.id, swap: true })), button(`All ${items.length} questions`, () => app.open({ scene: 'ideas', arg: '' })))),
+      block('Go on', row('The same people also in:', (q.also || []).slice(0, 4).map(id => button(name(id), () => app.open({ scene: 'ideas', arg: id }), ''))), row('Take part:', to('join', q.ways)), row('Learn:', to('play', guided(q))), row('Practice:', to('practice', t.practice)), row('Instruments:', to('field', links.instruments)), row('On the stage:', to('stage', links.stage)), row('Pieces:', to('score', links.scores)), el('p', { className: 'on' }, button(`Next: ${next.question}`, () => app.open({ scene: 'ideas', arg: next.id, swap: true })), button(`All ${items.length} questions`, () => app.open({ scene: 'ideas', arg: '' })))),
       block('Read more', t.more?.length > 0 && list(t.more.map(m => [el('b', {}, m.title), `, ${m.by}${m.year == null ? '' : `, ${yearText(m.year)}`}. ${m.what} `, cite(refs[m.ref])]))),
       el('p', { className: 'when' }, 'The figures show what people do. They are no portraits.')),
   });

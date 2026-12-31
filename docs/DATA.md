@@ -69,7 +69,7 @@ Each file in `data/instruments/` holds one group of instruments. `node tools/che
 
 ## Questions about music
 
-The five files `learning`, `appreciating`, `culture`, `science` and `education` in `data/ideas/` hold the questions of the page Ideas. `node tools/ideas.mjs` tests them and writes `data/ideas/index.json`, the list of all questions.
+The five files `learning`, `appreciating`, `culture`, `science` and `education` in `data/ideas/` hold the questions of the page Ideas. `node tools/ideas.mjs` tests them and writes `data/ideas/index.json`, the list of all questions. The list also has the ways that lead to a guide of "How to play": those that ask a question about learning or education, with the instruments of their `doors`.
 
 | Field of a question | Rule |
 | --- | --- |
@@ -110,6 +110,8 @@ The five files `learning`, `appreciating`, `culture`, `science` and `education` 
 | `adapt` | Advice for some people. `for` holds the needs that it answers |
 | `examples`, `doors`, `asks` | Places and groups with their address, pages of TakeNote, and the `id`s of questions |
 | `care` | `true` if it has to do with an illness. The page then says that it does not replace a doctor or a therapist |
+
+A moment of `stay` says when it comes (`when`), and what helps. `door` is a page of TakeNote that tells more, for example `play:rest`.
 
 A need is one of the choices in `MENUS` of `src/core/join.js`, for example `eyes`, `hand` or `money`, and also `walls` (the neighbors hear everything) and `back` (somebody who used to play). A test asks for the answer to each sentence that one can say: at least three ways must fit.
 

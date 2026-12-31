@@ -1,7 +1,7 @@
 // The levels of the conducting game, and the address of each one. Plain data, tested in Node.
 /** The pieces go from Mantua in 1607 to Munich in 1910. tap: a tap is enough. loud: the size of the movement is the loudness. asks: what the review looks at beside the time, see core/review.js. pieces: the ids of data/ensembles.json that fit, the best one first. */
 export const LEVELS = [
-  { id: '1', name: 'Keep the time', tap: true, asks: [], pieces: ['mantua-1607', 'london-1749'], how: 'Tap the beat with a finger or with the space bar. After some taps the players begin, and then they follow you.' },
+  { id: '1', name: 'Keep the time', tap: true, asks: [], pieces: ['mantua-1607', 'london-1749'], how: 'Tap the beat with a finger or with the space bar. After some taps the players begin. Then go faster or slower when you like: they go with you.' },
   { id: '2', name: 'The way of the hand', asks: [], pieces: ['vienna-1824', 'bayreuth-1876', 'london-1749'], how: 'Draw the beat with a finger or the mouse. The beat is at the lowest point, where your hand turns up again.' },
   { id: '3', name: 'Loud and soft', loud: true, asks: ['loud'], pieces: ['mannheim-1758', 'paris-1830'], how: 'A large movement makes them loud, and a small one makes them soft. The wedge shows what the composer wants.' },
   { id: '4', name: 'Give the signs', asks: ['entries'], pieces: ['leipzig-1730', 'munich-1910', 'paris-1830'], how: 'Who has rested for a long time needs a sign. One beat before the entry, beat at the name that shows, tap it, or press Enter. Without a sign they come in softly.' },

@@ -1,10 +1,11 @@
 // Plays a piece from a tape that a worker mixes some seconds ahead. Forty voices that each change their pitch are too much for a phone, above all in Firefox: the sound crackles. The tape is one voice at its own pitch.
 import { hz } from '../core/music.js';
-import { makes } from './acoustic.js';
+import { makes, ofNodes } from './acoustic.js';
 import { stringsOf } from './answer.js';
 import { Gate } from './gate.js';
-import { gainFor, USUAL } from './level.js';
+import { gainFor, profile, SLICE, USUAL } from './level.js';
 import { way } from './live.js';
+import { offline, RATE } from './nodes.js';
 import { heard } from './player.js';
 import { familyOf, joint, shape } from './shape.js';
 import { padded } from './sinc.js';
@@ -25,8 +26,20 @@ const open = () => (line ??= new Promise((done, not) => {
 /** A mixer that gets no work for a minute goes, with all that it holds. */
 const leave = to => { clearTimeout(idle); idle = setTimeout(() => { line = null; to.end(); }, REST); };
 /** The way to the mixer, and what the list says about each instrument. */
-const known = async (player, list) => { const ids = [...new Set(list.map(e => e.id))], [to, ...all] = await Promise.all([open(), ...ids.map(id => player.about(id)), pause()]); return [to, new Map(ids.map((id, i) => [id, all[i]]))]; };
-/** The recordings that the mixer does not know yet, up to 90 MB for a piece: a copy of each one, because the page plays from its own. */
+const known = async (player, list) => { const ids = [...new Set(list.map(e => e.id))], [to, ...all] = await Promise.all([open(), ...ids.map(id => player.about(id)), pause()]), about = new Map(ids.map((id, i) => [id, all[i]])); if (!player.reel /* there they are notes of the tape */) await weigh(list, about); return [to, about]; };
+/** Seconds of a synthesizer that are measured, with this force, and how long the page waits for that. weighed: what it has measured, by the name of the note. */
+const SOME = 2, FIRM = .8, WAIT = 2000, weighed = new Map(), nameOf = ({ id, note, dur }) => `${id} ${note} ${Math.round(2 * Math.log2(Math.max(.05, dur ?? 1)))}` /* notes that are nearly as long as each other count as one */;
+/**
+ * How loud each note is that only parts of the browser can make. Nobody can guess it: the bass drum of a drum machine has thirty times the power of its closed hi-hat, and a guitar rings on after a short stroke. So each one sounds once in the background, and profile() measures it.
+ * What goes on for longer is like its last second. What is not measured in time, or has a fault, counts as usual.
+ */
+async function weigh(list, about) {
+  const jobs = [...new Map(list.filter(e => { const s = about.get(e.id); return s?.recipe && !Object.hasOwn(makes, s.recipe) && !weighed.has(nameOf(e)); }).map(e => [nameOf(e), e]))], till = performance.now() + WAIT;
+  await Promise.all([0, 1, 2, 3].map(async () => { for (let job; performance.now() < till && (job = jobs.pop());) { const [name, { id, note, dur }] = job, on = dur > SOME; try {
+    const all = (await offline(about.get(id), { note, force: FIRM, dur: on ? null : dur ?? 1 }, SOME)).map(x => profile(x, RATE).p), p = all[0].map((v, k) => all.reduce((sum, l) => sum + l[k], 0) / all.length); weighed.set(name, on ? { p, loop: [p.length >> 1, p.length] } : { p, long: p.length * SLICE });
+  } catch (e) { console.warn(`${id}: ${e.message}`); } } }));
+}
+/** The recordings that the mixer does not know yet, up to 100 MB for a piece: a copy of each one, because the page plays from its own. */
 function* recordings(used, has, rate) { const l = []; for (const [key, { buffer, loop }] of used) if (!has.has(key)) { yield; l.push({ key, data: padded(buffer.getChannelData(0)), loop: loop && loop.map(t => t * rate) }); } return l; }
 /** Begins a piece in the mixer, in small steps. m: its message without the recordings. over(): the piece has been stopped meanwhile, and the next one may talk to the mixer. */
 const begin = async (to, used, rate, m, over) => {
@@ -46,8 +59,8 @@ export function* sorting(list, about, rate, voices = MOST) {
   const part = e => { const k = `${e.voice} ${e.id}`; let p = parts.get(k); if (!p) { const g = groups.get(e.id) ?? { all: [], next: new Map(), family: familyOf(e.id), drum: /timpani|drum/.test(e.id) }; groups.set(e.id, g); parts.set(k, (p = { g, who: parts.size, first: g.all.length, players: 1, chords: new Map(), old: new Map(), last: null, slurs: false })); g.all.push(p); } return p; };
   for (const e of list) { yield; const p = part(e), t = moment(e); p.chords.set(t, (p.chords.get(t) || 0) + 1); p.players = Math.max(p.players, e.place?.players ?? 1); if (e.slur) slurs = p.slurs = true; }
   for (const e of [...list].sort((a, b) => a.at - b.at)) {
-    yield; const s = about.get(e.id); if (!s) continue; const h = s.files?.list && heard(s, e.note, e.force), rings = !!(h && s.rings), live = h ? e.dur == null && h.near.loop && !rings : !Object.hasOwn(makes, s.recipe) || s.with?.hum || e.dur == null;
-    if (live || e.mute) { others.push({ at: e.at, long: rings || e.dur == null ? .4 : e.dur, power: (s.gain ?? 1) ** 2 * (h || Object.hasOwn(makes, s.recipe) ? e.force ** 2.8 : 1) /* measured: a synthesizer is as loud with a soft key */, mute: !!e.mute }); if (!e.mute) rest.push(e); continue; }
+    yield; const s = about.get(e.id); if (!s) continue; const h = s.files?.list && heard(s, e.note, e.force), rings = !!(h && s.rings), live = h ? e.dur == null && h.near.loop && !rings : ofNodes(s) || e.dur == null;
+    if (live || e.mute) { others.push({ at: e.at, long: rings || e.dur == null ? .4 : e.dur, power: (s.gain ?? 1) ** 2 * (h || Object.hasOwn(makes, s.recipe) ? e.force : e.force / FIRM /* measured: with this force most synthesizers have the usual loudness */) ** 2.8, mute: !!e.mute, ...(!h && weighed.get(nameOf(e))) }); if (!e.mute) rest.push(e); continue; }
     const p = part(e), { g, last } = p, place = e.place ?? ALONE, held = h ? !!h.near.loop && !rings : HELD.test(s.recipe) && !s.with?.free, several = g.all.length > 1 || p.players > 1, dur = e.dur == null ? null : Math.max(.03, e.dur), release = s.release ?? s.with?.release, sh = held ? shape(e.id, e.force, dur, release) : null, was = p.old.get(e.note), turn = was && !e.peak ? was.turn + 1 : 0; // the same note once more: the mixer varies it
     const n = { id: e.id, note: e.note, force: e.force, at: e.at * rate, end: dur == null || rings ? Infinity : (e.at + dur) * rate, dur: dur ?? 0, held, pan: place.pan, far: place.far, spread: place.spread, players: held ? place.players : 1, rise: held ? sh.rise * rate : 0, fall: (held && !s.soft ? sh.fall : 1.3 * (release ?? .18)) * rate, enter: 0, bound: false, slide: null, swell: held ? 10 ** ((e.swell ?? 0) / 20) - 1 : 0, first: p.first, who: p.who, turn, peak: e.peak, i: e.i, rings, sounds: null, gain: 0, tone: 0, make: null, more: null };
     if (rings && was) { was.end = n.at; was.fall = (s.unpitched || g.drum ? .3 : .08) * rate; n.cuts = was.i; } p.old.set(e.note, n); // a string or a skin that is struck again leaves its old sound
@@ -72,34 +85,34 @@ const copies = n => (n < 2 ? 1 : n < 4 ? 2 : n < 12 ? 3 : 4);
  */
 export async function ahead(player, heard, { room = null, silent = [], loud = 1 } = {}) {
   now?.stop(); now = null; clearTimeout(idle); /* the room of the last piece */ const list = [...heard, ...silent.map(n => ({ ...n, mute: true }))], c = player.ctx, rate = c.sampleRate, mine = ++turn, [to, about] = await known(player, list), music = await gently(sorting(list, about, rate)), { rest, notes, used, others } = music, strings = rest.length ? null /* the way with an element would let them hear what is live here */ : stringsOf(heard.filter(n => !n.peak), about, rate), reel = await player.reel?.(music, about); /* an <audio> element instead of Web Audio, see by-file.js */
-  leave(to); if (!notes.length || mine !== turn) return reel?.halt(), { rest, gain: loud * gainFor(others.filter(o => !o.mute).map(o => ({ ...o, p: USUAL }))), lost: null, start() {}, stop() {} };
-  const far = reel ? 90 /* 13 MB; Firefox takes 20, and Chromium the last of it a little later */ : FAR, size = Math.round(PIECE * rate), ready = [], playing = new Set(), out = reel ? null : new Gate(c); let t0 = null, asked = 0, came = 0, gone = 0, since = 0 /* when the first piece came */, over = false, wait = 0, go, no; const first = new Promise((yes, not) => { go = yes; no = not; });
+  leave(to); if (!notes.length || mine !== turn) return reel?.halt(), { rest, gain: loud * gainFor(others.filter(o => !o.mute).map(o => ({ p: USUAL, ...o }))), lost: null, start() {}, stop() {} };
+  const far = reel ? 90 /* 17 MB, and they wait in the page */ : FAR, size = Math.round(PIECE * rate), ready = [], playing = new Set(), out = reel ? null : new Gate(c); let t0 = null, asked = 0, came = 0, gone = 0, since = 0 /* when the first piece came */, over = false, wait = 0, go, no; const first = new Promise((yes, not) => { go = yes; no = not; });
   /** Ends the sound at t. One time for all of it: between two looks at the clock a busy page can lose more than the fade is long. */
   const fade = t => { for (const s of playing) s.onended = null; out.close(t, .15, ...playing); playing.clear(); }, watch = () => { clearTimeout(wait); if (!over && asked > came) wait = setTimeout(() => to.fail?.(new Error('The mixer gives no answer.')), reel ? 4 * LATE : LATE); };
-  const ask = () => { while (!over && asked - came < 2 && (asked - gone < far || reel?.whole)) { to.send({ next: size, ...(reel && { at: reel.end + (asked - came) * size, frame: reel.frame }) }); asked++; } watch(); leave(to); };
+  const ask = () => { while (!over && asked - came < 2 && (asked - gone < far || reel?.whole)) { to.send({ next: size }); asked++; } watch(); leave(to); };
   /** Is there enough to begin? An element must not run dry in the middle. A slow phone mixes an orchestra slower than it plays: then the music begins later, so that the rest comes in time. */
   const long = notes.reduce((t, n) => Math.max(t, n.at / rate + n.dur), 0), enough = () => { if (!reel || came < FIRST) return came >= FIRST; const pace = .8 * (came - 1) * PIECE / (performance.now() - since) * 1000; return !reel.whole && came >= Math.min(far - 2, long * (1 - pace) / PIECE); };
   const play = (data, k) => {
     const when = t0 + k * size / rate, late = c.currentTime - when; if (late >= PIECE || globalThis.document?.hidden) return void (gone++, ask()); /* a page that nobody sees is silent */ const b = c.createBuffer(2, size, rate), s = c.createBufferSource();
     data.forEach((d, i) => b.copyToChannel(d, i)); s.buffer = b; /* in this order: Firefox takes the samples here, and what comes later stays silent */ s.connect(out.in); s.onended = () => { gone++; playing.delete(s); s.disconnect(); ask(); }; playing.add(s); if (late > 0) s.start(0, late); else s.start(when);
   };
-  const tape = (now = { rest, gain: 1, lost: null, reel, start(at) { t0 = Math.ceil(at * rate) / rate; if (reel) return reel.start(at); out.out.connect(player.way); for (const [d, k] of ready.splice(0)) play(d, k); ask(); }, stop() { over = true; clearTimeout(wait); go(); if (reel) return reel.halt(); fade(c.currentTime + .01); setTimeout(() => out.out.disconnect(), 1000); } });
-  to.take = m => { if (m.turn !== mine || over) return; const k = came++; since ||= performance.now(); over = m.over; tape.gain = m.gain; if (reel) { reel.add(m.out, size); if (over) reel.finish(); } else if (t0 === null) ready.push([m.out, k]); else play(m.out, k); if (over || enough()) go(); ask(); };
-  to.fail = e => { line = to.take = to.fail = null; to.end(); console.warn(e.message); if (over) return; over = true; clearTimeout(wait); tape.lost = came * PIECE; no(e); if (reel) { if (t0 === null) reel.halt(); else reel.finish(); } else if (t0 !== null) fade(Math.max(c.currentTime + .01, t0 + tape.lost - .2)); };
+  const tape = (now = { rest, gain: 1, lost: null, reel, start(at) { t0 = Math.ceil(at * rate) / rate; if (reel) return reel.start(at); out.out.connect(player.way); for (const [d, k] of ready.splice(0)) play(d, k); ask(); }, stop() { over = true; clearTimeout(wait); go(); if (reel) return reel.close(.15); fade(c.currentTime + .01); setTimeout(() => out.out.disconnect(), 1000); } });
+  to.take = m => { if (m.turn !== mine || over) return; const k = came++; since ||= performance.now(); over = m.over; tape.gain = m.gain; if (reel) { reel.add(m.out); if (over) reel.finish(); } else if (t0 === null) ready.push([m.out, k]); else play(m.out, k); if (over || enough()) go(); ask(); };
+  to.fail = e => { line = to.take = to.fail = null; to.end(); console.warn(e.message); if (over) return; over = true; clearTimeout(wait); tape.lost = came * PIECE; no(e); if (reel) reel.close(.2, Math.max(0, reel.end / rate - .2)); else if (t0 !== null) fade(Math.max(c.currentTime + .01, t0 + tape.lost - .2)); };
   if (reel) reel.heard = t => { gone = Math.floor(t * rate / size); ask(); };
   await Promise.all([first, begin(to, used, rate, { turn: mine, room, loud, notes, others, strings }, () => over).then(() => { if (!over) ask(); })]); return tape;
 }
 
 /**
  * The same for a piece that someone conducts: when its notes come is known only a moment before, see led.js. list: as for ahead(), with the times that they have in the score; group: whose loudness they follow, below `groups`; times: how many play it in unison.
- * most: the highest gain that a group can get in an order. made(part) hears how much is ready. late(seconds) hears that a piece came too late. gone() hears that the phone has ended the sound, and fail(error) that the mixer broke.
+ * most: the highest gain that a group can get in an order. made(part) hears how much is ready. late(seconds, when) hears that the piece of that moment came too late. When less than nothing is late, all is well. gone() hears that the phone has ended the sound, and fail(error) that the mixer broke.
  * Returns { rate, clock, lead, begin(lead), next(order, when), quiet, end(), stop() } when each note is ready. clock, lead and begin(): see flow() in live.js. next(): order is what Flow.next() needs, and when is the moment of its first sample. quiet: nothing sounds any more. end(): no order comes after this, and what is there still sounds.
  */
 export async function flowing(player, list, groups, { room = null, most = 1, made = () => {}, late = () => {}, gone = () => {}, fail = () => {} } = {}) {
   now?.stop(); now = null; clearTimeout(idle); const { sampleRate: rate } = player.ctx, mine = ++turn, [to, about] = await known(player, list), { notes, used, others } = await gently(sorting(list.map((e, i) => ({ ...e, i })), about, rate, LIVE)); leave(to); if (mine !== turn) throw new Error('Another piece has begun.'); if (!notes.length) throw new Error('None of these notes can be mixed.');
-  for (const n of notes) { const { group, times = 1 } = list[n.i]; n.group = group; n.gain *= Math.sqrt(times); } const out = way(player).flow({ late, gone }), waits = []; let over = false, go, no; const ready = new Promise((yes, not) => { go = yes; no = not; });
-  const flow = (now = { rate, clock: out.clock, lead: out.lead, quiet: true, begin: out.begin, next(order, when) { if (over) return; waits.push([when, order.next]); flow.quiet = false; to.send({ ...order, ...(out.frame && { at: Math.round(when * rate), frame: out.frame }) }); leave(to); }, end() { over = true; out.end(); }, stop() { over = true; go(); out.stop(); } });
-  to.take = m => { if (m.turn !== mine || over) return; if (m.out) { flow.quiet = m.over && !waits[1]; return out.add(m.out, ...waits.shift()); } made(m.made); if (m.made === 1) go(); };
+  for (const n of notes) { const { group, times = 1 } = list[n.i]; n.group = group; n.gain *= Math.sqrt(times); } const out = way(player).flow({ late: s => late(s, at), gone }), waits = []; let over = false, at = 0, go, no; const ready = new Promise((yes, not) => { go = yes; no = not; });
+  const flow = (now = { rate, clock: out.clock, lead: out.lead, quiet: true, begin: out.begin, next(order, when) { if (over) return; waits.push(when); flow.quiet = false; to.send(order); leave(to); }, end() { over = true; out.end(); }, stop() { over = true; go(); out.stop(); } });
+  to.take = m => { if (m.turn !== mine || (over && !out.rest)) return; if (m.out) { flow.quiet = m.over && !waits[1]; return out.add(m.out, (at = waits.shift())); } made(m.made); if (m.made === 1) go(); };
   to.fail = e => { line = to.take = to.fail = null; to.end(); if (over) return; over = true; no(e); out.stop(); fail(e); };
   await Promise.all([ready, out.ready, begin(to, used, rate, { turn: mine, room, notes, others, flow: { groups, most, seam: out.seam } }, () => over)]); return flow;
 }

@@ -15,23 +15,29 @@ const TOP = 1e-3; // straight from above; at zero a camera has no direction to t
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const LAYER = { solid: 0, cast: 1, line: 2 };
 
-const gVert = `
+/** The bodies of music that passes, see passing.js: userData.run = [clef, gate, end], places on the x axis of the world. Such a body has four cross-sections: position.x is the number of one, by three. Behind the gate it gets lower and thinner, slowly at first, so that one still sees what has just sounded. Nothing of it is left at the clef or beyond the end, so it needs no transparent ink, and its lines and its shadow go with it. */
+const RUN = `uniform vec3 uRun;
+vec4 run(mat4 m, vec3 p){ // xyz: the place, w: how much of the body is left, 1 to 0
+  float i = floor(p.x * 3. + .5), a = clamp(m[3].x, uRun.x, uRun.z), b = clamp(m[3].x + m[0].x, uRun.x, uRun.z), x = i < .5 ? a : i > 2.5 ? b : clamp(i < 1.5 ? mix(uRun.x, uRun.y, .5) : uRun.y, a, b), k = b > a ? min(1., (x - uRun.x) / (uRun.y - uRun.x)) : 0.;
+  k = min(1.4 * k, .4 + .6 * k); return vec4(x, m[3].y + p.y * m[1].y * k, m[3].z + p.z * m[2].z * k, k);
+}`;
+const gVert = `${RUN}
 in float aId; in float aTone;
 uniform float uId, uTone, uInst, uFat; uniform vec3 uGrain; in vec3 aGrain; // aGrain: the grain of each piece of a painted model, see kit.paint()
-out vec3 vN; out vec3 vW; flat out vec3 vGrain; flat out float vId; flat out float vTone;
+out vec3 vN; out vec3 vW; out float vGone; flat out vec3 vGrain; flat out float vId; flat out float vTone;
 void main(){
   float inst = 0.; mat4 m = modelMatrix;
   #ifdef USE_INSTANCING
   m = m * instanceMatrix; inst = float(gl_InstanceID) * uInst;
   #endif
-  vec4 w = m * vec4(position, 1.); vN = transpose(inverse(mat3(m))) * normal; w.xyz += normalize(vN) * uFat; vW = w.xyz; vGrain = mat3(m) * (uGrain + aGrain);
+  vec4 w = uRun.z > uRun.x ? run(m, position) : m * vec4(position, 1.); vGone = 1. - w.w; w.w = 1.; vN = transpose(inverse(mat3(m))) * normal; w.xyz += normalize(vN) * uFat; vW = w.xyz; vGrain = mat3(m) * (uGrain + aGrain);
   vId = uId + aId + inst; vTone = uTone + aTone; gl_Position = projectionMatrix * viewMatrix * w;
 }`;
 const gFrag = `
 precision highp float; precision highp sampler2D;
 layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2; layout(location=3) out vec4 o3;
 uniform float uKind, uAccent, uPlain, uEra, uForm, uShadowTexel, uShadowBias; uniform vec3 uLight; uniform mat4 uShadowM; uniform sampler2D tShadow;
-in vec3 vN; in vec3 vW; flat in vec3 vGrain; flat in float vId; flat in float vTone;
+in vec3 vN; in vec3 vW; in float vGone; flat in vec3 vGrain; flat in float vId; flat in float vTone;
 float lit(vec3 n){
   vec4 p = uShadowM * vec4(vW + n * uShadowBias, 1.); vec3 q = p.xyz * .5 + .5;
   if (q.x < 0. || q.y < 0. || q.x > 1. || q.y > 1.) return 1.;
@@ -42,16 +48,17 @@ float lit(vec3 n){
 void main(){
   vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; float ndl = dot(n, uLight), sun = ndl > 0. ? uPlain > .5 ? 1. : lit(n) : 0.;
   float own = floor(vTone / 2.); /* a painted model: its colors are in its tones, see paint() */ o0 = vec4(clamp(vTone - own * 2., 0., 1.), ndl * .5 + .5, sun, (uKind * 16. + uAccent + own) / 255.);
-  o1 = vec4(n, 0.); o3 = vec4(normalize(vGrain) * .5 + .5, uForm / 3.);
+  o1 = vec4(n, vGone); o3 = vec4(normalize(vGrain) * .5 + .5, uForm / 3.);
   float id = mod(vId, 65535.) + 1.;
-  o2 = vec4(floor(id / 256.) / 255., mod(id, 256.) / 255., (uPlain * 128. + uEra) / 255., 1.);
+  o2 = vec4(floor(id / 256.) / 255., mod(id, 256.) / 255., (max(uPlain, step(.01, vGone)) * 128. + uEra) / 255., 1.);
 }`;
 const quadVert = `out vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 const lineVert = `
 in vec3 aA; in vec3 aB; in vec2 aD;
 uniform vec2 uRes; uniform float uWidth;
-out float vD; out float vY; out float vHw;
+out float vD; out float vY; out float vHw; out float vX;
 void main(){
+  vX = mix((modelMatrix * vec4(aA, 1.)).x, (modelMatrix * vec4(aB, 1.)).x, position.x);
   vec4 a = projectionMatrix * modelViewMatrix * vec4(aA, 1.), b = projectionMatrix * modelViewMatrix * vec4(aB, 1.);
   vec2 pa = a.xy * uRes * .5, pb = b.xy * uRes * .5, d = pb - pa; float len = length(d);
   d = len > 1e-4 ? d / len : vec2(1., 0.);
@@ -63,12 +70,12 @@ void main(){
 const lineFrag = `
 precision highp float; precision highp int; precision highp sampler2D;
 layout(location=0) out vec4 o;
-uniform sampler2D tDepth; uniform vec2 uRes, uDash; uniform vec3 uColor, uPulseColor; uniform vec4 uPulse;
+uniform sampler2D tDepth; uniform vec2 uRes, uDash; uniform vec3 uColor, uPulseColor; uniform vec4 uPulse; uniform vec3 uRun;
 uniform float uAlpha, uHidden, uPxW, uTime, uBias, uRound, uEdgeW; uniform vec3 uEdgeColor;
-in float vD; in float vY; in float vHw;
+in float vD; in float vY; in float vHw; in float vX;
 void main(){
   float s = vD * uPxW, h = vHw, d = abs(vY) - h; // s: distance along the line in pixels
-  float a = clamp(.5 - d, 0., 1.) * uAlpha; vec3 c = uColor;
+  float a = clamp(.5 - d, 0., 1.) * uAlpha; vec3 c = uColor; if (uRun.z > uRun.x) a *= vX > uRun.z ? 0. : clamp((vX - uRun.x) / (uRun.y - uRun.x), 0., 1.);
   float z = texture(tDepth, gl_FragCoord.xy / uRes).r;
   bool hid = gl_FragCoord.z - uBias > z;
   vec2 dash = uDash; if (hid && dash.y <= 0.) dash = vec2(3., 4.) * min(vHw, 2.) * 2.;
@@ -104,7 +111,7 @@ function tiled(era, frag, uniforms) {
 }
 const cam0 = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-/** Lines with a pixel width. role: a key of style.roles, or 'guide': a construction line, weaker than everything that has a meaning of its own. Points are in the space of the parent object. */
+/** Lines with a pixel width. role: a key of style.roles, or 'guide': a construction line, weaker than everything that has a meaning of its own. Points are in the space of the parent object. opt.run: they pass with the music and get pale, see RUN above. */
 export class Links extends T.Mesh {
   constructor(paths = [], role = 'ink', opt = {}) {
     super(new T.InstancedBufferGeometry(), null);
@@ -113,7 +120,7 @@ export class Links extends T.Mesh {
     g.boundingBox = new T.Box3(); // lines have no body: they must not count when an object is measured
     this.role = role; this.opt = opt; this.isLinks = true; this.frustumCulled = false; this.layers.set(LAYER.line);
     this.material = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: lineVert, fragmentShader: lineFrag, transparent: true, depthTest: false, depthWrite: false, side: T.DoubleSide,
-      uniforms: { tDepth: { value: null }, uRes: { value: new T.Vector2() }, uDash: { value: new T.Vector2() }, uColor: { value: new T.Color() }, uPulseColor: { value: new T.Color() }, uPulse: { value: new T.Vector4() }, uWidth: { value: 1 }, uAlpha: { value: 1 }, uHidden: { value: 0 }, uPxW: { value: 1 }, uTime: { value: 0 }, uBias: { value: 0 }, uRound: { value: 0 }, uEdgeW: { value: 0 }, uEdgeColor: { value: new T.Color() } } });
+      uniforms: { tDepth: { value: null }, uRes: { value: new T.Vector2() }, uDash: { value: new T.Vector2() }, uColor: { value: new T.Color() }, uPulseColor: { value: new T.Color() }, uPulse: { value: new T.Vector4() }, uWidth: { value: 1 }, uAlpha: { value: 1 }, uRun: { value: new T.Vector3() }, uHidden: { value: 0 }, uPxW: { value: 1 }, uTime: { value: 0 }, uBias: { value: 0 }, uRound: { value: 0 }, uEdgeW: { value: 0 }, uEdgeColor: { value: new T.Color() } } });
     this.set(paths);
   }
   /** paths: array of polylines; a polyline is an array of Vector3 or [x,y,z]. Its `from` is the length at its start, for the dashes. */
@@ -168,17 +175,20 @@ export class Engine {
     this.ctl.touches = { ONE: null, TWO: null }; touch(this, canvas, matchMedia('(prefers-reduced-motion: reduce)').matches); // the controls follow a finger late, and each pinch of theirs also turns the drawing
     this.ctl.addEventListener('change', () => this.touch());
     canvas.addEventListener('wheel', e => this.wheel(e), { passive: false, capture: true }); // before the controls see it
+    // A scene can take a part of the drawing itself (content.grab), and then the controls do not move the view. A finger does the same in touch.js.
+    const spot = e => { const r = canvas.getBoundingClientRect(), k = this.w / r.width; return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k }; }, pull = e => { const p = spot(e); this.pulls(p.x - this.grip.x, p.y - this.grip.y); this.grip = p; }, drop = () => { this.pulls = null; this.ctl.enablePan = true; removeEventListener('pointermove', pull); };
+    canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.button || e.ctrlKey || e.metaKey || e.shiftKey || !(this.pulls = this.content?.grab?.((this.grip = spot(e))))) return; this.ctl.enablePan = false; addEventListener('pointermove', pull); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, drop, { once: true }); }, true);
     if (!navigator.maxTouchPoints) for (const n of ['gesturestart', 'gesturechange']) canvas.addEventListener(n, e => { e.preventDefault(); if (n === 'gesturechange') this.closer(e.scale / this.pinched); this.pinched = e.scale || 1; }); // Safari on a Mac has its own events for a pinch
     this.light = V(-.45, .8, .35).normalize();
     this.sun = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.sun.layers.set(LAYER.cast);
     this.shadow = new T.WebGLRenderTarget(2048, 2048, { depthTexture: new T.DepthTexture(2048, 2048, T.UnsignedIntType) });
-    this.shadowMat = new T.ShaderMaterial({ side: T.DoubleSide, glslVersion: T.GLSL3, vertexShader: `void main(){ mat4 m = modelMatrix;
+    this.shadowMat = new T.ShaderMaterial({ side: T.DoubleSide, glslVersion: T.GLSL3, uniforms: { uRun: { value: new T.Vector3() } }, vertexShader: `${RUN} void main(){ mat4 m = modelMatrix;
       #ifdef USE_INSTANCING
       m = m * instanceMatrix;
       #endif
-      gl_Position = projectionMatrix * viewMatrix * m * vec4(position,1.); }`, fragmentShader: `out vec4 o; void main(){ o = vec4(1.); }` });
+      gl_Position = projectionMatrix * viewMatrix * (uRun.z > uRun.x ? vec4(run(m, position).xyz, 1.) : m * vec4(position,1.)); }`, fragmentShader: `out vec4 o; void main(){ o = vec4(1.); }` });
     this.gMat = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: gVert, fragmentShader: gFrag, side: T.DoubleSide,
-      uniforms: { uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uGrain: { value: V() }, uFat: { value: 0 }, uForm: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
+      uniforms: { uRun: { value: new T.Vector3() }, uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uGrain: { value: V() }, uFat: { value: 0 }, uForm: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
     this.moved = new Set(); this.places = new WeakMap(); this.near = new T.OrthographicCamera(); this.near.matrixWorldAutoUpdate = false; // for stir()
     this.made = new Map(); this.time = 0; this.w = this.h = 1; this.hot = []; this.names = []; this.loud = new Set();
     this.u = { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, tDepth: { value: null }, tAO: { value: null }, uRes: { value: new T.Vector2() }, uFaint: { value: 1 }, uPx: { value: 1 }, uPxW: { value: 1 }, uInvVP: { value: new T.Matrix4() }, uNearFar: { value: new T.Vector2() }, uAnchor: { value: new T.Vector2() }, uMiddle: { value: V() }, uLight: { value: this.light }, uView: { value: V() }, uRight: { value: V() }, uUp: { value: V() }, tHot: { value: new T.DataTexture(new Uint8Array(131072), 256, 256, T.RGFormat) }, uTime: { value: 0 }, uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: .8 }, uJump: { value: 5 }, uAoR: { value: 1 }, uLoud: { value: 0 } };
@@ -253,7 +263,7 @@ export class Engine {
       d.id = id; this.names.push([id, id + span, o]); id += span; o.material = this.gMat; o.layers.set(LAYER.solid); if (d.cast !== false) o.layers.enable(LAYER.cast);
       let era = 0; for (let q = o; q && !era; q = q.parent) era = q.userData.era || 0; this.eras.add(era); // the period of a part can sit on any parent
       const form = o.geometry.attributes.aGrain ? { axis: [0, 0, 0] } : (o.geometry.userData.form ??= formOf(o.geometry)), grain = d.grain || form.axis;
-      o.onBeforeRender = (_r, _s, _c, _g, m) => { const u = m.uniforms; if (!u?.uId) return; u.uId.value = d.id; u.uTone.value = d.tone ?? .5; u.uKind.value = d.kind ?? 0; u.uAccent.value = d.accent ?? 0; u.uInst.value = d.eachId ? 1 : 0; u.uEra.value = era; u.uGrain.value.set(...grain);
+      o.onBeforeRender = (_r, _s, _c, _g, m) => { const u = m.uniforms; if (u?.uRun && (d.run || u.uRun.value.z)) { u.uRun.value.set(...(d.run || [0, 0, 0])); m.uniformsNeedUpdate = true; } if (!u?.uId) return; u.uId.value = d.id; u.uTone.value = d.tone ?? .5; u.uKind.value = d.kind ?? 0; u.uAccent.value = d.accent ?? 0; u.uInst.value = d.eachId ? 1 : 0; u.uEra.value = era; u.uGrain.value.set(...grain);
         // A string that is thinner than a pixel would break into dots. It gets one pixel, and more while it sounds; far away it may vanish.
         const wide = form.slim || (d.accent === ACCENT.sound && form.ribbon) /* a flat strip is often a printed sign, but a wave is a line */, r = wide && wide * o.matrixWorld.getMaxScaleOnAxis(), heard = [loud(d)].flat().some(s => s > .1), want = (heard ? 1.05 : .55) / this.pxW; u.uFat.value = form.slim ? Math.min(Math.max(want - r, 0), r * (heard ? 9 : 4)) : 0; u.uPlain.value = d.plain || (r && r < 1.5 / this.pxW) ? 1 : 0; u.uForm.value = (r && r < 1.5 / this.pxW ? 1 : 0) + (form.turned ? 2 : 0); m.uniformsNeedUpdate = true; };
     });
@@ -264,13 +274,13 @@ export class Engine {
     const v = { az: Math.PI / 4, pol: this.style?.pol ?? ISO, target: [0, 0, 0], height: 10, ...this.content.view, ...(this.flat && this.above()) };
     this.view = { ...v, target: V(...v.target) }; this.radius = this.content.radius || v.height * 1.5; this.ctl.target.copy(this.view.target); this.cam.zoom = v.zoom || 1; this.place(v.az, v.pol); this.fit(); this.ctl.update(); this.touch();
   }
-  /** The view straight from above, with the sides of the drawing parallel to the screen: { az, pol, target, height, aspect, plan: [width, depth] }. */
+  /** The view straight from above, with the sides of the drawing parallel to the screen: { az, pol, target, height, aspect, plan: [width, depth] }. What has the mark userData.loose does not count. */
   above() {
-    const b = new T.Box3(), one = new T.Box3(); this.root.updateMatrixWorld(true); this.root.traverseVisible(o => { if (o.isMesh && !o.isLinks && !b.containsBox(one.setFromObject(o))) b.union(one); }); if (b.isEmpty()) return {};
+    const b = new T.Box3(), one = new T.Box3(); this.root.updateMatrixWorld(true); this.root.traverseVisible(o => { if (o.isMesh && !o.isLinks && !o.userData.loose && !b.containsBox(one.setFromObject(o))) b.union(one); }); if (b.isEmpty()) return {};
     const s = b.getSize(V(0, 0, 0)), w = s.x * 1.06 + .4, d = s.z * 1.06 + .4; return { az: d > 2.5 * w ? Math.PI / 2 : 0 /* a long row runs from left to right */, pol: TOP, target: b.getCenter(V(0, 0, 0)).toArray(), height: d, aspect: w / d, zoom: 1, plan: [w, d] };
   }
   /** From above a turned drawing needs another width and height. */
-  frame() { const p = this.flat && this.view?.plan; if (!p) return; const az = this.looks()[0], c = Math.abs(Math.cos(az)), s = Math.abs(Math.sin(az)), h = p[1] * c + p[0] * s, w = p[0] * c + p[1] * s; if (Math.abs(h - this.view.height) < 1e-3) return; Object.assign(this.view, { height: h, aspect: w / h }); this.steady(() => this.fit()); }
+  frame() { const p = this.flat && this.view?.plan; if (!p) return; const az = this.looks()[0], c = Math.abs(Math.cos(az)), s = Math.abs(Math.sin(az)), h = p[1] * c + p[0] * s, w = p[0] * c + p[1] * s; if (Math.abs(h - this.view.height) < 1e-3) return; Object.assign(this.view, { height: h, aspect: w / h }); this.steady(() => this.fit(true)); }
   /** Css pixels of one unit of the world. */
   scale() { const c = this.cam; return this.h * c.zoom / (c.top - c.bottom); }
   /** The angles of the view now. The controls know them only after the next frame, and one frame can have many events. */
@@ -322,9 +332,11 @@ export class Engine {
   }
   /** World units per css pixel at which a drawing of this size fits into the free space. */
   need({ height, aspect = 1.35 }) { const { w, h, inset: [r, b, t, gap = 0] = [0, 0, 0] } = this; return Math.max(height / (h - b - t), height * aspect / (w - r - gap)); }
-  /** Fit the view. inset: css pixels [right, bottom, top] that text or a panel covers, and a margin; the picture stands in the middle of the rest, with half the margin on each side. */
-  fit() {
-    if (!this.view) return; const { w, h, inset: [r, b, t] = [0, 0, 0] } = this, hh = this.need(this.view) * h / 2; Object.assign(this.cam, { top: hh, bottom: -hh, left: -hh * w / h, right: hh * w / h });
+  /** Fit the view. A drawing with `fits` arranges itself for the free room, and a visitor who has moved it keeps his place. inset: css pixels [right, bottom, top] that text or a panel covers, and a margin; the picture stands in the middle of the rest, with half the margin on each side. same: the room is the same, and only the camera changes. */
+  fit(same) {
+    if (!this.view) return; const { w, h, inset: [r, b, t, gap = 0] = [0, 0, 0] } = this, own = !same && this.content.fits?.(w - r - gap, h - b - t);
+    if (own) { const v = this.view, at = this.looks(), here = this.ctl.target.distanceTo(v.target) < .01; Object.assign(v, own, { target: v.target.set(...own.target) }); /* a flight to it ends at the new place */ this.radius = this.content.radius; if (here) this.ctl.target.copy(v.target); this.place(...at); }
+    const hh = this.need(this.view) * h / 2; Object.assign(this.cam, { top: hh, bottom: -hh, left: -hh * w / h, right: hh * w / h });
     if (r || b || t) this.cam.setViewOffset(w, h, r / 2, (b - t) / 2, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
   }
   touch() { this.dirty = true; }
@@ -352,7 +364,7 @@ export class Engine {
   /** What sounds now: a style paints it in its color of sound, and marks it in a second way. o: an object, a list, or null for silence. level: how strong, 0 to 1. { mesh, at, n } is a part of an instanced mesh: n copies from `at` on. By hand: mesh.userData.sound, a number or a list with a number for each copy, and then tune(). */
   sounds(o, level = 1) {
     for (const d of this.loud) d.sound = 0; this.loud = new Set(); // only its own marks: a model that marks by hand also ends it
-    for (const x of [o || []].flat()) if (x.mesh) { const d = x.mesh.userData; this.loud.add(d); d.sound ||= Array(x.mesh.isInstancedMesh ? x.mesh.count : d.idSpan).fill(0); d.sound.fill?.(level, x.at, x.at + x.n); } else x.traverse(({ userData: d }) => { d.sound = level; this.loud.add(d); });
+    for (const x of [o || []].flat()) if (x.mesh) { const d = x.mesh.userData; this.loud.add(d); d.sound ||= Array(d.idSpan || x.mesh.count).fill(0); d.sound.fill?.(level, x.at, x.at + x.n); } else x.traverse(({ userData: d }) => { d.sound = level; this.loud.add(d); });
     this.tune();
   }
   /** The amplitudes stand beside what the pointer marks: one point for each id. A part with the hint M.sound is only there while something sounds, such as a fingertip or a wave, so it always counts. */
@@ -365,7 +377,7 @@ export class Engine {
   render(dt = 0) {
     if (!this.root || !this.style) return; const r = this.r, u = this.u, c = this.cam;
     this.time += dt * FLOW; if (this.anim && !this.anim(performance.now())) this.anim = null;
-    this.ctl.update(); c.updateMatrixWorld(); c.updateProjectionMatrix(); this.scene.updateMatrixWorld();
+    this.ctl.update(); c.updateMatrixWorld(); c.updateProjectionMatrix(); this.content.pin?.(); this.scene.updateMatrixWorld();
     const pxW = this.H * c.zoom / (c.top - c.bottom), px = this.ss * this.dpr; // buffer pixels per world unit, per css pixel
     this.pxW = pxW / px; this.refine();
     const moved = this.moved.size ? this.patch(pxW, px) : null, shapes = this.dirty, part = shapes || this.tuned ? null : moved; if (shapes || moved || this.tuned) this.hear();
@@ -377,7 +389,7 @@ export class Engine {
       c.layers.set(LAYER.solid); this.into(this.gb); r.setClearColor(0, 0); r.clear(); r.render(this.scene, c);
       [u.t0.value, u.t1.value, u.t2.value, u.t3.value] = this.gb.textures; u.tDepth.value = this.gb.depthTexture; u.uRes.value.set(this.W, this.H); u.uPx.value = px; u.uPxW.value = pxW;
       u.uInvVP.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse).invert(); u.uNearFar.value.set(c.near, c.far);
-      const o = V(0, 0, 0).project(c); const whole = v => Math.round(Math.round(v / px) * px); u.uAnchor.value.set(whole((o.x * .5 + .5) * this.W), whole((o.y * .5 + .5) * this.H)); /* whole css pixels, or the dots change their look while the view moves */ u.uFaint.value = Math.min(1, Math.max(.35, this.line * 19)); const t = V(...this.content.view.target).project(c); u.uMiddle.value.set((t.x * .5 + .5) * this.W, (t.y * .5 + .5) * this.H, this.content.view.height * pxW);
+      const o = V(0, 0, 0).project(c); const whole = v => Math.round(Math.round(v / px) * px); u.uAnchor.value.set(whole((o.x * .5 + .5) * this.W), whole((o.y * .5 + .5) * this.H)); /* whole css pixels, or the dots change their look while the view moves */ u.uFaint.value = Math.min(1, Math.max(.35, this.line * 19)); const v = this.content.fits ? this.view : this.content.view, t = V(...v.target).project(c); u.uMiddle.value.set((t.x * .5 + .5) * this.W, (t.y * .5 + .5) * this.H, v.height * pxW);
       const m = c.matrixWorld.elements; u.uRight.value.set(m[0], m[1], m[2]); u.uUp.value.set(m[4], m[5], m[6]); u.uView.value.set(m[8], m[9], m[10]);
       const e = this.edge, fine = this.uFine.value = this.fineOf(this.style.fine); u.uSil.value = e.sil * px * fine; u.uPart.value = e.part * px * fine; u.uCrease.value = e.crease * px * fine; u.uCreaseCos.value = e.creaseCos; u.uJump.value = e.jump;
       u.tAO.value = null; u.uAoR.value = (this.style.aoRadius || .06) * this.view.height;
@@ -385,7 +397,7 @@ export class Engine {
     } else if (moved) this.shapesIn(moved);
     if (shapes || moved || this.tuned) { this.tuned = false; this.into(this.ink, part); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px); }
     u.uTime.value = this.time; this.into(this.out, part); this.out.texture.mipmapsAutoUpdate = false; /* once is enough, after the lines */ this.copy.u.t.value = this.ink.texture; r.render(this.copy.s, cam0); this.out.texture.mipmapsAutoUpdate = true;
-    const lines = o => { if (!o.isLinks) return; const s = { color: '#888', width: 1, alpha: 1, dash: [0, 0], hidden: 0, ...(this.style.roles[o.role] || (o.role === 'guide' ? { ...this.style.roles.assembly, width: 1, dash: [1.5, 5], alpha: .55, hidden: 0 } : this.style.roles.ink)), ...o.opt }, q = o.material.uniforms, p = s.pulse || [0, 0, 0]; q.tDepth.value = this.gb.depthTexture; q.uRes.value.set(this.W, this.H); q.uDash.value.set(s.dash[0] * px, s.dash[1] * px); q.uColor.value.set(s.color); q.uPulseColor.value.set(s.pulseColor || s.color); const few = Math.min(1, Math.max(.5, Math.min(this.w, this.h) / 700)); /* a small picture has short lines */ q.uPulse.value.set(p[0] * px * few, p[1] * px * few, p[2] * px * few, p[3] || 0); const wide = s.width > 2 ? Math.max(2, s.width * few) : s.width; q.uRound.value = s.round ? 1 : 0; q.uEdgeW.value = (s.width < 4 ? 0 : (s.edgeWidth || 0) * wide / s.width) * px; if (s.edge) q.uEdgeColor.value.set(s.edge); q.uWidth.value = Math.max(1, wide * px); q.uAlpha.value = s.alpha; q.uHidden.value = s.hidden; q.uPxW.value = pxW; q.uTime.value = this.time; q.uBias.value = this.radius * .0012 / (c.far - c.near); }; this.root.traverseVisible(lines);
+    const lines = o => { if (!o.isLinks) return; const s = { color: '#888', width: 1, alpha: 1, dash: [0, 0], hidden: 0, ...(this.style.roles[o.role] || (o.role === 'guide' ? { ...this.style.roles.assembly, width: 1, dash: [1.5, 5], alpha: .55, hidden: 0 } : this.style.roles.ink)), ...o.opt }, q = o.material.uniforms, p = s.pulse || [0, 0, 0]; q.tDepth.value = this.gb.depthTexture; q.uRes.value.set(this.W, this.H); q.uDash.value.set(s.dash[0] * px, s.dash[1] * px); q.uColor.value.set(s.color); q.uPulseColor.value.set(s.pulseColor || s.color); const few = Math.min(1, Math.max(.5, Math.min(this.w, this.h) / 700)); /* a small picture has short lines */ q.uPulse.value.set(p[0] * px * few, p[1] * px * few, p[2] * px * few, p[3] || 0); const wide = s.width > 2 ? Math.max(2, s.width * few) : s.width; q.uRound.value = s.round ? 1 : 0; q.uEdgeW.value = (s.width < 4 ? 0 : (s.edgeWidth || 0) * wide / s.width) * px; if (s.edge) q.uEdgeColor.value.set(s.edge); q.uWidth.value = Math.max(1, wide * px); q.uAlpha.value = s.alpha; q.uRun.value.set(...(s.run || [0, 0, 0])); q.uHidden.value = s.hidden; q.uPxW.value = pxW; q.uTime.value = this.time; q.uBias.value = this.radius * .0012 / (c.far - c.near); }; this.root.traverseVisible(lines);
     c.layers.set(LAYER.line); r.render(this.scene, c); c.layers.set(LAYER.solid);
     this.into(null, part); this.final.u.tInk.value = this.out.texture; r.render(this.final.s, cam0); if (part) r.setScissorTest(false);
   }

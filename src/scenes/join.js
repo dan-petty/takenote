@@ -1,6 +1,7 @@
 // Take part: a sentence that one completes, and the ways to make music that fit it, each with a first step. The address of a way is its id, and "stay" opens the first page at the moments of life at which people stop.
 // What somebody says about oneself stays in this file until the page closes: it is in no address, in no storage, in no shared link and in no report.
 import { button, cite, credits, el } from '../core/notes.js';
+import { TOPICS } from '../core/play.js';
 import { reading, WIDE } from '../core/reading.js';
 import { answer, clean, five, HEALTH, MENUS, more, small, terms, whom } from '../core/join.js';
 import { groups } from '../instruments/build/groups.js';
@@ -29,7 +30,7 @@ async function first(app, d, at) {
     after: el('div', { className: 'after three' },
       any && wide('These fit too', rest(fit), x => terms(x.way)), any && wide('One step away', rest(near), x => `It ${x.no}.`),
       part('At each age', soft('What is known about music in seven parts of a life.'), top(d.ages, age).map(a => fold('age', a.name, age(a), a.says, src(a.ref)))),
-      el('section', { id: 'stay' }, h(3, 'When life gets in the way'), soft('Twelve moments at which people stop, and how to stay.'), top(d.stay, need).map(s => fold('stay', s.when, need(s), s.do, src(s.ref)))),
+      el('section', { id: 'stay' }, h(3, 'When life gets in the way'), soft('Twelve moments at which people stop, and how to stay.'), top(d.stay, need).map(s => fold('stay', s.when, need(s), s.do, src(s.ref), s.door && [' ', button(`How to play: ${TOPICS.find(([id]) => s.door === `play:${id}`)[1]}`, () => app.open({ scene: 'play', arg: s.door.slice(5) }))]))),
       part('What people tell you', soft('Eight sentences that keep people away, and what is known.'), d.myths.map(m => fold('myth', `\u201c${m.says}\u201d`, false, m.truth, src(m.ref)))),
       wide(`All ${ways.length} ways`, ways.map(way => ({ way })), x => terms(x.way)),
       soft(`${any ? 'First stand the ways with advice for what you said, then those where you can come as you are. ' : ''}The order does not say which way is better. The figures show what people do. They are no portraits. What stands here about health is general information. ${HEALTH}`)),
@@ -47,7 +48,7 @@ async function first(app, d, at) {
 /** One way in full. The drawing keeps the ways of the answer, and the names above the text lead to them. */
 async function one(app, d, w) {
   const { ways, refs } = d, row = five(ways, said).map(x => x.way), l = row.includes(w) ? row : [w, ...row.slice(0, 4)], mine = Object.keys(clean(said)).length > 0 && answer(ways, said).fit.find(x => x.way === w), used = new Set(w.ref), src = r => { [r].flat().forEach(x => x != null && used.add(x)); return srcs(refs, r); };
-  const [{ items }, search] = await Promise.all([app.data('ideas/index'), app.data('search').catch(() => ({ kinds: [] }))]), names = new Map(search.kinds.flatMap(k => k.items.map(([arg, name]) => [`${k.scene}:${arg}`, name]))), DO = { workshop: 'Take apart: ', score: 'Score: ', range: 'Range: ' };
+  const [{ items, ways: guides }, search] = await Promise.all([app.data('ideas/index'), app.data('search').catch(() => ({ kinds: [] }))]), [learn] = guides.find(x => x.id === w.id)?.plays || [], names = new Map(search.kinds.flatMap(k => k.items.map(([arg, name]) => [`${k.scene}:${arg}`, name]))), DO = { workshop: 'Take apart: ', score: 'Score: ', range: 'Range: ' };
   const door = t => { const i = t.indexOf(':'), scene = t.slice(0, i), arg = t.slice(i + 1); return button(t === 'score:own' ? 'Write your own score' : `${DO[scene] || ''}${names.get(scene === 'range' ? `field:${arg}` : t) || cap(arg.replaceAll('-', ' '))}`, () => app.open({ scene, arg }), 'line'); };
   return reading(app, {
     title: w.name, label: 'Ways', groups: await groups(app.kit, l.map(x => x.group)), heads: l.map(x => ({ name: x.name })), now: l.indexOf(w), chosen: i => l[i] !== w && app.open({ scene: 'join', arg: l[i].id, swap: true }),
@@ -56,7 +57,7 @@ async function one(app, d, w) {
       el('section', {}, h(3, 'The first step'), el('p', { className: 'first' }, w.first), mine && el('div', {}, h(4, 'For you'), mine.why.map(y => el('p', {}, y.who && el('b', {}, `${cap(y.who)}. `), y.text, src(y.ref)))), w.soft && !(mine && said.quiet) && soft(w.soft), el('p', { className: 'on' }, button('All ways to take part', () => app.open({ scene: 'join', arg: '' }), 'line'))),
       part('Made to fit', w.adapt.map(a => el('div', {}, h(4, cap(a.who)), el('p', {}, a.how, src(a.ref))))),
       part('Places and groups', w.examples.map(e => el('div', {}, h(4, el('a', { href: e.url, target: '_blank', rel: 'noopener' }, e.name)), soft(e.place), el('p', {}, e.what, src(e.ref)))), soft('Examples from many countries, and no advertisement. Groups change, so ask before you go.')),
-      part('Try it here', el('p', {}, w.tries), el('p', { className: 'on' }, w.doors.map(door)), h(4, 'Questions about it'), el('div', {}, items.filter(q => w.asks.includes(q.id)).map(q => el('button', { type: 'button', className: 'ask', onclick: () => app.open({ scene: 'ideas', arg: q.id }) }, q.question))))),
+      part('Try it here', el('p', {}, w.tries), el('p', { className: 'on' }, [...w.doors, learn && `play:${learn}`].filter(Boolean).map(door)), h(4, 'Questions about it'), el('div', {}, items.filter(q => w.asks.includes(q.id)).map(q => el('button', { type: 'button', className: 'ask', onclick: () => app.open({ scene: 'ideas', arg: q.id }) }, q.question))))),
     credits: credits([...used].map(r => refs[r])),
   });
 }
