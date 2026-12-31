@@ -22,6 +22,7 @@ export default {
 | `rebuild(content)` | Shows a new drawing in place of this one. `refresh()`: the labels of this one changed |
 | `fold(on)` | On a phone the text at the bottom makes room for the drawing, or it comes back |
 | `sound` | `sound.play(id, note, { at, dur, force })` returns a voice with `stop()`. `sound.about(id)`, `sound.ready(id)` loads the recordings. Nothing sounds before a click or a key |
+| `taken()` | What the page has over the drawing: `{ text, foot }`, two lists of boxes `{ x, y, w, h }` in pixels. `text`: the title and the words below it. `foot`: the buttons at the bottom |
 | `still` | True for a picture and for a visitor who wants no motion: draw the final state, start no animation |
 | `eng` | The engine. `eng.touch()` draws again. `eng.highlight(node or list or null)` lights parts up. `eng.w`, `eng.h`: the size of the stage; below 620 it is a phone |
 
@@ -33,9 +34,12 @@ export default {
 | `title`, `caption` | The heading, and one or two short sentences that say what one can do here |
 | `view` | `{ target: [x, y, z], height, aspect }`: what must fit. Add `az` (radians, normally π/4) and `pol`. `kit.framing(boxes, az, pol, [side, over, under])` calculates it |
 | `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object |
-| `signs()` | Names that lie on the ground: `{ text, at, right, down, w, h, big, enter, align }`. `align` is `start` or `end`; without it the text stands in the middle |
+| `signs()` | Names that lie on the ground: `{ text, at, right, down, w, h, big, enter, align }`. `align` is `start` or `end`; without it the text stands in the middle. A sign that moves with the music has `say: () => text` for words that change and `dim: () => 0 to 1` for its strength. When `at()` returns null, the sign is not there |
 | `explode(t)`, `start`, `slide` | What the slider does, from 0 to 1, and its first value. Leave `explode` out if there is nothing to pull apart. `slide` is its name, if it is not "Take apart" |
 | `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`, or `eng.tune()` when only colors are new. Without a change do not call it: a still page must cost nothing. For a small thing that moves in every picture call `eng.stir(...objects)`: only the part of the picture around them is drawn again. Such objects need `cast: false`, because their shadow would stay |
+| `fits(w, h)` | For a drawing that adapts to the free room, in pixels. It sets its own sizes and returns `{ target, height, aspect }`. The page calls it at the start, when the room changes, and in a view from above. `largest()` in `src/core/passing.js` finds the largest size that covers no text |
+| `pin()` | After each move of the camera, for a thing that keeps its place on the screen. Give it `userData.loose = true`: then a view from above does not try to fit it |
+| `grab({ x, y })` | A finger or the left mouse button goes down there. Return a function `(dx, dy) => …` that takes the movement, or null, and then the drawing moves as always |
 | `rests` | `true` for a drawing in which nothing moves by itself, also no line. A scene in which only the music moves something gives a getter, such as the score: it rests while nothing plays. The page then draws only after `eng.touch()`, `eng.tune()` or a move of the camera. `tick` still runs, and after `eng.stir()` the page draws the small part without the labels |
 | `keys` | `{ id, range: [low, high, middle], pads, shift }`: shows the keyboard for the instrument `id`: three octaves, or two or one in a narrow window, around the usual note `middle`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
@@ -48,6 +52,14 @@ An object with `userData.part = { name, note, enter }` or `userData.label = { na
 ## Lines
 
 `new kit.Links(paths, role, options)` draws lines with a width in pixels. `paths` is a list of polylines. `links.set(paths)` changes them. Roles: `ink`, `ghost` (thin and dashed), `assembly`, `guide` (weaker than all others), `signal`, `fibre` (with pulses that run), `sound` (what swings, strong), `swing` (its limits, thin), `letter`. The roles take the ink of the style, which is light in a dark style: a line on a light floor needs its own color. A mesh with `tone` 0 to 1 and `accent` gets its look from the style: use `M` and `ACCENT` of `src/core/materials.js`.
+
+## Things that go by
+
+On the score page the notes go by, and the players, the clefs and the camera stand still. The bodies hang in one group, and each picture moves only this group. Three parts do the work:
+
+- `Passing` in `src/core/passing.js` gives a seat in one instanced mesh to each note near the gate, and gives the seat to another note later. So a piece of three minutes costs the same as a short one.
+- `userData.run = [clef, gate, end]` on the mesh: three places on the x axis of the world. Behind the gate a body gets thinner and lower, and at the clef nothing is left. The shader does it, so nothing is transparent, and the edges and the shadow go along. There the body has one thin outline, and the strip around a note that sounds gets narrower with it. The geometry needs four cross-sections, at x = 0, 1/3, 2/3 and 1.
+- `run` with the same list in the options of `Links`: lines get pale there.
 
 ## Rules
 
@@ -82,7 +94,8 @@ These parts are for each scene, for example for a game or for the studies of a g
 | `src/core/arm.js` | The arm that holds the baton: `armAt(place)` gives his elbow, his hand and the point of the baton for each place of `pose`. Plain arithmetic, tested in Node |
 | `src/instruments/build/gnome.js` | The figure: `gnome(kit, { box })` returns `{ node, put, light, moves, lamp }` |
 | `src/core/calm.js` | "No flashing", one choice for the whole page: `calm.on`, and the switch `noFlashing()` for each room in which he beats. With it his lamp rests, and a line under the number shows the beat (`:root[data-calm]` in `practice.css`). It is on from the start when the system asks for less motion. A new sign of the beat must obey it, and nothing may flash the whole picture |
-| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and the stage use it |
+| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and the stage use it. `stand(x, y, high)` puts him at a place of the screen, in pixels: call it in `pin()` |
+| `src/core/passing.js` | Music that goes by: which notes have a body (`Passing`), how fast it goes (`paceOf`), how large the drawing can be (`largest`), and the pages for a visitor who wants no motion (`turned`). Plain arithmetic, tested in Node |
 | `src/core/timing.js` | For a visitor who plays in time: the count before a line (`countIn`), the judge of each tap, who learns what is usual for the visitor (`judge`), and the delay of a device from taps with a click (`delayOf`). Plain arithmetic, tested in Node |
 | `src/core/delay.js`, `src/scenes/practice/measure.js` | The sound delay of this visitor: the value for the whole page (`delayOn`), and the short test that finds it (`measure`). See [The sound delay](#the-sound-delay) |
 | `src/core/board.js` | Printed notes that lie on a plane of the drawing, with a light and with signs at the notes |

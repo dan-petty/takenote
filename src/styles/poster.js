@@ -20,7 +20,7 @@ export default {
     if (g.sound > 0.) c = t > .75 - .42 * g.sound ? uSun : g.sound > .5 ? uSun * vec3(.88, .64, .4) : c; // a second, darker yellow keeps the form
     // A bridge of the stencil divides two parts. A black thing gets a light edge where it looks to the light.
     bool other = false, open = false, dark = distance(c, uBlack) < .02;
-    if (g.kind != GROUND) for (int i = 0; i < 8; i++) { ivec2 p = ivec2(px + RING[i] * 1.1 * uPx); float id = idAt(p); if (id == g.id) continue; if (id > .5 && id < g.id && kindAt(p) != GROUND) other = true; if (dark && dot(RING[i], vec2(-.6, .8)) > .5 && zAt(p) > g.z + 3. * css2w()) open = true; }
+    if (g.kind != GROUND) for (int i = 0; i < 8; i++) { ivec2 p = ivec2(px + RING[i] * 1.1 * uPx); float id = idAt(p); if (id == g.id) continue; if (id > .5 && id < g.id && kindAt(p) != GROUND && (g.sound < .15 || partOf(id).g > .15)) other = true; /* what sounds has its strip: a second border would hide a small thing */ if (dark && dot(RING[i], vec2(-.6, .8)) > .5 && zAt(p) > g.z + 3. * css2w()) open = true; }
     if (open && g.tone > .03) c = uBlue; else if (other) c = dark ? uBlue * .55 : uBlack; return pointed(c, uCream, px, g);
   }`,
 };
