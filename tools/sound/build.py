@@ -3,13 +3,13 @@
 usage: python tools/sound/build.py GROUP [instrument or instrument:note ...]   reads tools/sound/GROUP.json, writes assets/sound/<instrument>/<note>.mp3 and tools/sound/built/GROUP.json
        python tools/sound/build.py --merge                  writes data/sounds.json from all groups
 A manifest: { "sources": { "vsco": { "title", "publisher", "url", "license" } }, "items": { "violin": { "source": "vsco", "what": "Solo violin with vibrato", "kind": "hold", "base": "https://.../", "notes": { "55": "file.wav" } } } }
-notes: the MIDI number that SOUNDS (the A of 440 Hz is 69) and the file. The tool measures each note and stops when the file has another pitch: names of files are often one octave off. A piece of a longer recording: "file.wav#t=12.3,15.8" (seconds). After it can follow "&loop=.41,.98" (this loop in the piece, for a voice with vibrato: the tool only finds the best end within 12 ms) and "&cents=-12" (the mean pitch, measured by hand). "&db=-1.5" makes one note softer than the tool would, when it is louder than its neighbors; it cannot make a note louder, because the peaks have no room. "&after=.02": so many seconds of silence after the end, when one hears the encoder there. Several pieces of one note, for a note that is short: "file.ogg#t=.47,.8;13.6,14.2;1.3,1.5" (see grown; it needs the key clean). A file in a zip on a server that sends pieces: "https://.../archive.zip!/folder/file.wav". A list of notes that are built already, ["bass 60", "tenor 60"], gives these voices together: a choir.
-kind: hold (a loop goes on while the key is down), ring (it dies away by itself), hit (no pitch). More keys: sec, fade (the longest cross-fade at the end of the loop in seconds, normally .25; the tool takes a shorter one when the pitch moves a little and a long one makes a hole in the loudness), least (the shortest loop, normally 1.2 s; for short notes with a steady tone), even (0 to 1: how much of a slow swell the tool takes away, as a hand on the loudness knob would), rise (seconds until a piece is at full loudness, normally .003), clean (for notes out of a piece of music: the share that stays of what lies between the partials, see tuned), fade (seconds at the end; for a gong that rings longer than its file), gain, release, damped (a ring that stops with the key), checked (a reason why the pitch cannot be measured, for bells), waves (for a held sound with a tone below its note: after so many waves of the note it is the same again; 2 for an organ with a stop one octave lower), pads (for hit: [[36, "Long kick"], [46, "Open hi-hat"]], the recordings that a visitor can play, each with its name; the first one is the usual stroke).
+notes: the MIDI number that SOUNDS (the A of 440 Hz is 69) and the file. The tool measures each note and stops when the file has another pitch: names of files are often one octave off. A piece of a longer recording: "file.wav#t=12.3,15.8" (seconds). After it can follow "&loop=.41,.98" (this loop in the piece, for a voice with vibrato: the tool only finds the best end within 12 ms) and "&cents=-12" (the mean pitch, measured by hand). "&db=-1.5" makes one note softer than the tool would, when it is louder than its neighbors; it cannot make a note louder, because the peaks have no room. "&after=.02": so many seconds of silence after the end, when one hears the encoder there. Several pieces of one note, for a note that is short: "file.ogg#t=.47,.8;13.6,14.2;1.3,1.5" (see grown; it needs the key clean). "&low=30" takes away what is below so many Hz, such as the rumble of a room. A file in a zip on a server that sends pieces: "https://.../archive.zip!/folder/file.wav", with %23 for a # in its name. A list of notes that are built already, ["bass 60", "tenor 60"], gives these voices together: a choir.
+kind: hold (a loop goes on while the key is down), ring (it dies away by itself), hit (no pitch). More keys: sec, fade (the longest cross-fade at the end of the loop in seconds, normally .25; the tool takes a shorter one when the pitch moves a little and a long one makes a hole in the loudness), least (the shortest loop, normally 1.2 s; for short notes with a steady tone), even (0 to 1: how much of a slow swell the tool takes away, as a hand on the loudness knob would), rise (seconds until a piece is at full loudness, normally .003), low (Hz: takes away what is below, for all notes), clean (for notes out of a piece of music: the share that stays of what lies between the partials, see tuned), fade (seconds at the end; for a gong that rings longer than its file), gain, release, damped (a ring that stops with the key), checked (a reason why the pitch cannot be measured, for bells), waves (for a held sound with a tone below its note: after so many waves of the note it is the same again; 2 for an organ with a stop one octave lower), pads (for hit: [[36, "Long kick"], [46, "Open hi-hat"]], the recordings that a visitor can play, each with its name; the first one is the usual stroke. A calculated drum has them too).
 as: { "voice": { "as": "tenor", "what": "A tenor sings ..." } } gives a model that shows only one part of an instrument the sound of the whole one. Its text must say so.
 """
 import os
 for k in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS'): os.environ[k] = '1'  # many threads only wait for each other here
-import hashlib, io, json, subprocess, sys, tempfile, urllib.request, zipfile
+import hashlib, io, json, subprocess, sys, tempfile, urllib.parse, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import numpy as np, soundfile as sf
@@ -92,7 +92,7 @@ def fetch(url):
     url = url.split('#')[0]; keep = ROOT / '.local/sound-cache' / (hashlib.sha1(url.encode()).hexdigest() + Path(url).suffix)
     if keep.exists(): return keep, False
     req = urllib.request.Request(url, headers={'User-Agent': 'sample-build/1.0'})
-    if '.zip!/' in url: archive, name = url.split('!/'); data = zipfile.ZipFile(io.BufferedReader(Pieces(archive), 1 << 18)).read(name)
+    if '.zip!/' in url: archive, name = url.split('!/'); data = zipfile.ZipFile(io.BufferedReader(Pieces(archive), 1 << 18)).read(urllib.parse.unquote(name))
     else:
         with urllib.request.urlopen(req, timeout=50) as r: data = r.read(90_000_000)
     if os.environ.get('KEEP'): keep.parent.mkdir(parents=True, exist_ok=True); keep.write_bytes(data); return keep, False
@@ -156,6 +156,7 @@ def note(inst, item, key, name):
     elif cuts: a, b = cuts[0]; x = x[int(a * sr):int(b * sr)]
     e = np.convolve(x[:20 * sr] ** 2, np.ones(256) / 256, 'same'); first = max(0, int(np.argmax(e > 1e-3 * e.max())) - int(.05 * sr)); x = x[first:first + int((sec + .3) * sr)]
     x, sr = to_rate(x, sr), RATE
+    if 'low' in part or 'low' in item: k = np.tan(np.pi * float(part.get('low', item.get('low'))) / sr); d = 1 + k * 2 ** .5 + k * k; x = biquad(x - x[0], [1 / d, -2 / d, 1 / d], [2 * (k * k - 1) / d, (1 - k * 2 ** .5 + k * k) / d]) # rumble goes away, and so does a middle line that is not at zero
     e = np.convolve(x * x, np.ones(256) / 256, 'same'); on = max(0, int(np.argmax(e > 1e-3 * e.max())) - int(.005 * sr)); x = x[on:on + int(sec * sr)].copy(); n = int(item.get('rise', .003) * sr); x[:n] *= np.linspace(0, 1, n); out = {}
     if kind != 'hit':
         m = pitch(x, sr, int(key))
@@ -193,6 +194,7 @@ def merge():
             keep = {k: item[k] for k in ('source', 'what', 'gain', 'release', 'recipe', 'with', 'why', 'basis', 'pads') if k in item}
             if item.get('kind') == 'ring' and not item.get('damped'): keep['rings'] = True
             if item.get('kind') == 'hit': keep['unpitched'] = True; keep['rings'] = True
+            if 'recipe' in item and 'pads' in item: keep['unpitched'] = True
             if 'notes' in item:
                 notes = built.get(inst, {})
                 if not notes: print(f'{inst}: not built'); continue

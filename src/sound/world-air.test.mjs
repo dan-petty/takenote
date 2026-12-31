@@ -33,7 +33,7 @@ test('every voice starts from silence, stays below 1, is as loud as the others a
 
 test('every note has its pitch, also between the keys of a piano', () => {
   const bad = []; for (const [id, notes] of Object.entries(NOTES)) for (const n of notes) {
-    const f = pitchOf(n), s = sound(id, n); if (TOGETHER[id]) { const [k, ...each] = TOGETHER[id], long = Math.min(2 * RATE, Math.floor((s.loop[1] - s.loop[0]) * RATE)), quiet = Math.max(...each); for (const c of each) if (at(s, k * f * 2 ** (c / 1200), long) < 2.5 * at(s, k * f * 2 ** ((quiet + 60) / 1200), long)) bad.push(`${id} ${n}: nothing at ${c} cents`); continue; }
+    const f = pitchOf(n), s = sound(id, n, TOGETHER[id] && { wobble: null, wind: null }); if (TOGETHER[id]) { const [k, ...each] = TOGETHER[id], long = Math.min(2 * RATE, Math.floor((s.loop[1] - s.loop[0]) * RATE)), quiet = Math.max(...each); for (const c of each) if (at(s, k * f * 2 ** (c / 1200), long) < 2.5 * at(s, k * f * 2 ** ((quiet + 60) / 1200), long)) bad.push(`${id} ${n}: nothing at ${c} cents`); continue; }
     const k = [1, 2, 3].reduce((a, c) => (at(s, f * c) > at(s, f * a) ? c : a)), c = off(s, f * k); if (Math.abs(c) > 4) bad.push(`${id} ${n}: ${c.toFixed(1)} cents`);
   } assert.deepEqual(bad, []);
 });
@@ -47,7 +47,7 @@ test('more force makes a brighter tone', () => {
 });
 
 test('the models follow what was measured', () => {
-  const h = (id, n, k) => at(sound(id, n, { wobble: null }), k * pitchOf(n)), over = (id, n, a, b) => db(h(id, n, a), h(id, n, b));
+  const h = (id, n, k) => at(sound(id, n, { wobble: null, wind: null }), k * pitchOf(n)), over = (id, n, a, b) => db(h(id, n, a), h(id, n, b));
   assert.ok(over('siku', 62, 3, 2) > -4 && over('siku', 62, 3, 4) > 8, 'a closed tube has strong odd harmonics'); assert.ok(over('arghul', 56, 3, 2) > 1, 'a cylinder that is closed at the reed too');
   assert.ok(Math.abs(over('hulusi', 72, 3, 1) - 4) < 4 && over('hulusi', 72, 3, 2) > 20, 'the C5 of the hulusi as in the recording'); assert.ok(over('native-american-flute', 72, 3, 2) > 5, 'the third harmonic of the flute is above the second');
   const pipe = sound('khaen', 69), half = (pipe.loop[1] - pipe.loop[0]) / 2, draw = { data: pipe.data, loop: [half + .4, 0] }, blow = { data: pipe.data, loop: [.4, 0] }, f = pitchOf(69); assert.ok(db(at(blow, 2 * f), at(blow, 3 * f)) > 4 && db(at(draw, 3 * f), at(draw, 2 * f)) > -1.5 && db(at(draw, 3 * f), at(blow, 3 * f)) > 5, 'the khaen: the second harmonic when the player blows, the third when he draws');
@@ -55,16 +55,31 @@ test('the models follow what was measured', () => {
   const start = sound('hulusi', 74), alone = { data: start.data, loop: [0, 0] }; assert.ok(at(alone, 345, 2400) > 2 * at(alone, 560, 2400), 'the reed of the hulusi speaks before the pipe');
 });
 
-/** A stand-in for the audio context of a browser, which keeps a list of the sources. */
-const pretend = () => { const sources = [], param = () => { const p = { value: 0 }; for (const k of ['setTargetAtTime', 'setValueAtTime', 'linearRampToValueAtTime', 'cancelScheduledValues']) p[k] = () => {}; return p; }, node = more => ({ connect: n => n, ...more });
-  return { sampleRate: RATE, currentTime: 0, sources, createGain: () => node({ gain: param() }), createBuffer: (_, n, rate) => ({ duration: n / rate, copyToChannel() {} }), createBufferSource: () => { const s = node({ start: t => { s.from = t; }, stop: t => { s.to = t; } }); sources.push(s); return s; } }; };
+test('the breath runs through the tube: a closed one makes it loud near 3, 5 and 7 times its note, an open one near all harmonics', () => {
+  const noise = (id, n) => { const [a, b] = [sound(id, n, { wobble: null }), sound(id, n, { wobble: null, wind: null })], f = pitchOf(n), g = at(a, f) / at(b, f), d = { loop: a.loop, data: a.data.map((v, i) => v - g * b.data[i]) }; return x => { let sum = 0; for (let c = -24; c <= 24; c += 4) sum += at(d, f * x + c) ** 2; return Math.sqrt(sum); }; };
+  const closed = noise('siku', 69), open = noise('tambin', 72); for (const k of [2, 4, 6]) { const beside = (x, k) => db(Math.min(x(k - 1), x(k + 1)), x(k)); assert.ok(beside(closed, k) > 4, `closed: ${beside(closed, k).toFixed(1)} dB at ${k}`); assert.ok(db(open(k), Math.max(open(k - .5), open(k + .5))) > 3, `open, at ${k}`); }
+});
+
+test('no two waves of a vibrato are alike, and they leave the pitch where it is', () => {
+  const s = sound('hichiriki', 73.6, { drift: 0, alive: 0, breath: -200, hiss: null }), f = pitchOf(73.6), n = 960, tops = []; let low = 0, high = 0, sign = 0, sum = 0, count = 0, last = null;
+  for (let i = Math.round(s.loop[0] * RATE); i < s.loop[1] * RATE - n; i += 240) { let a = 0, b = 0; for (let j = 0; j < n; j++) { const d = (1 - Math.cos(2 * Math.PI * j / n)) * s.data[i + j], w = 2 * Math.PI * f / RATE * (i + j); a += d * Math.cos(w); b -= d * Math.sin(w); } const now = Math.atan2(b, a); if (last !== null) { const c = 1200 * Math.log2(1 + Math.atan2(Math.sin(now - last), Math.cos(now - last)) / 240 / (2 * Math.PI * f / RATE)); sum += c; count++; low = Math.min(low, c); high = Math.max(high, c); if (c * sign < 0 && Math.abs(c) > 2) { tops.push(sign > 0 ? high : -low); low = high = 0; } if (Math.abs(c) > 2) sign = Math.sign(c); } last = now; }
+  assert.ok(tops.length > 10, `${tops.length} half waves`); assert.ok(Math.max(...tops.slice(1)) > 1.25 * Math.min(...tops.slice(1)), tops.map(t => t.toFixed(0)).join(' ')); assert.ok(Math.abs(sum / count) < 1.5, `${(sum / count).toFixed(2)} cents`);
+});
+
+/** A stand-in for the audio context of a browser, which keeps a list of the sources that one hears: what goes into a gain is a fade, see gate.js. */
+const pretend = () => { const sources = [], node = more => ({ connect: n => n, disconnect() {}, ...more });
+  return { sampleRate: RATE, currentTime: 0, sources, createGain: () => node({ gain: { value: 0 } }), createBuffer: (_, n, rate) => ({ duration: n / rate, copyToChannel(x) { this.x = x; } }), createBufferSource: () => { const s = node({ connect: n => { if (n.connect) sources.push(s); return n; }, start: t => { s.from = t; }, stop: t => { s.to = t; } }); return s; } }; };
 
 test('the drones hum on under the tune, a low key gives the long pipe alone, and nothing sounds on after the end', () => {
   for (const [id, drones, low] of [['arghul', 1, 41], ['uilleann-pipes', 3, 38], ['launeddas', 1, 46], ['pungi', 1, null]]) {
     const c = pretend(), way = {}, { recipe, with: w } = items[id], play = (note, at) => worldAir[recipe](c, way, { note, hz: pitchOf(note), at, force: .5, ...w }); const first = play(65, 1), second = play(66, 1.4); first(1.5); const third = play(68, 1.9); second(2); third(3);
-    assert.equal(c.sources.length, 3 + drones, `${id}: the drones start once`); assert.ok(c.sources.every(s => s.to < 3.6), id); if (low) { const n = c.sources.length; play(low, 9)(9.5); assert.equal(c.sources.length, n + 1, `${id}: the long pipe alone`); }
+    assert.equal(c.sources.length, 3 + drones, `${id}: the drones start once`); assert.equal(c.sources.filter(s => s.from === 1 && s.to > 3.3 && s.to < 3.9).length, drones, `${id}: the drones end with the last note`); if (low) { play(low, 9)(9.5); assert.equal(c.sources.length, 4 + drones, `${id}: the long pipe alone`); }
   }
   for (const [id, { recipe, with: w }] of Object.entries(items)) { const c = pretend(), end = worldAir[recipe](c, {}, { note: 72, hz: pitchOf(72), at: 1, force: .8, ...w }), left = end(2); assert.ok(left > 0 && left < 2, id); for (const s of c.sources) assert.ok(s.loop && s.to <= 2 + left + .35, id); }
+});
+
+test('an instrument with a few notes plays the nearest one of them, whatever key goes down', () => {
+  for (const [id, key, own] of [['dungchen', 60, 28.34], ['kakaki', 60, 56.57], ['kakaki', 40, 48.07], ['putorino', 71, 69], ['lesiba', 72, 72.69]]) { const c = pretend(), { recipe, with: w } = items[id]; worldAir[recipe](c, {}, { note: key, hz: pitchOf(key), at: 1, force: .8, ...w }); const [v] = c.sources, s = { data: v.buffer.x, loop: [v.loopStart, v.loopEnd] }, f = pitchOf(own), k = [1, 2, 3].reduce((a, c) => (at(s, f * c) > at(s, f * a) ? c : a)), cents = id === 'dungchen' ? db(at(s, f * 4), at(s, f * 4.5)) > 12 ? 0 : 99 : off(s, f * k); assert.ok(Math.abs(cents) < 4, `${id} ${key}: ${cents.toFixed(1)} cents`); }
 });
 
 test('each sound says that it is calculated, from what, and has a source', () => { for (const [id, v] of Object.entries(items)) { assert.match(v.what, /^Calculated/, id); assert.ok(v.basis.length > 200 && sources[v.source]?.url && sources[v.source].license, id); assert.equal(typeof worldAir[v.recipe], 'function', id); } });

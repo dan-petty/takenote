@@ -5,6 +5,14 @@
 export const lin = d => 10 ** (d / 20);
 export const mix = (a, b, x) => a + (b - a) * x;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+/** From 0 to 1 without a corner at the ends. */
+export const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+/** The key of a pitch: 69 is the A of 440 Hz, and 69.5 lies between two keys. */
+export const keyOf = hz => 69 + 12 * Math.log2(hz / 440);
+/** The own note that lies nearest, for an instrument with a few notes only: { note, hz }. tones: [[key, cents], ...]. */
+export const nearest = (tones, hz) => { const n = keyOf(hz), far = ([k, c]) => Math.abs(k + c / 100 - n), [note, cents] = tones.reduce((a, b) => (far(b) < far(a) ? b : a)); return { note, hz: 440 * 2 ** ((note + cents / 100 - 69) / 12) }; };
+/** Starts a sound from zero and ends it in silence, in place, without a corner. rise, fall: seconds. */
+export function shut(data, rate, rise, fall = 0) { const a = Math.round(rise * rate), b = Math.round(fall * rate), n = data.length; for (let i = 0; i < a; i++) data[i] *= .5 - .5 * Math.cos(Math.PI * i / a); for (let i = 0; i < b; i++) data[n - 1 - i] *= Math.sin(i / b * Math.PI / 2) ** 2; return data; }
 /** Random numbers from 0 to 1 that are the same each time for the same seed: a note sounds the same when it comes again. */
 export function dice(seed) { let a = (seed * 2654435761) >>> 0 || 1; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 /** Random numbers around 0 with a spread of 1, nearly normal. */

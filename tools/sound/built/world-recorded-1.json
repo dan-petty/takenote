@@ -1,129 +1,797 @@
 {
+ "baglama": {
+  "50": {
+   "cents": -3,
+   "file": "baglama/50.mp3",
+   "bytes": 12615,
+   "url": "https://cdn.freesound.org/previews/719/719281_15530819-hq.mp3#cents=-3"
+  },
+  "52": {
+   "cents": 5,
+   "file": "baglama/52.mp3",
+   "bytes": 12407,
+   "url": "https://cdn.freesound.org/previews/717/717195_15530819-hq.mp3"
+  },
+  "54": {
+   "cents": 6,
+   "file": "baglama/54.mp3",
+   "bytes": 11913,
+   "url": "https://cdn.freesound.org/previews/717/717201_15530819-hq.mp3"
+  },
+  "55": {
+   "cents": -6,
+   "file": "baglama/55.mp3",
+   "bytes": 12407,
+   "url": "https://cdn.freesound.org/previews/717/717203_15530819-hq.mp3#cents=-6"
+  },
+  "57": {
+   "cents": 3,
+   "file": "baglama/57.mp3",
+   "bytes": 13602,
+   "url": "https://cdn.freesound.org/previews/717/717180_15530819-hq.mp3"
+  },
+  "59": {
+   "cents": 8,
+   "file": "baglama/59.mp3",
+   "bytes": 12927,
+   "url": "https://cdn.freesound.org/previews/717/717186_15530819-hq.mp3"
+  },
+  "60": {
+   "cents": 9,
+   "file": "baglama/60.mp3",
+   "bytes": 11262,
+   "url": "https://cdn.freesound.org/previews/717/717188_15530819-hq.mp3"
+  },
+  "61": {
+   "cents": 23,
+   "file": "baglama/61.mp3",
+   "bytes": 12380,
+   "url": "https://cdn.freesound.org/previews/717/717191_15530819-hq.mp3"
+  },
+  "62": {
+   "cents": 33,
+   "file": "baglama/62.mp3",
+   "bytes": 12953,
+   "url": "https://cdn.freesound.org/previews/717/717194_15530819-hq.mp3"
+  },
+  "63": {
+   "cents": 15,
+   "file": "baglama/63.mp3",
+   "bytes": 12744,
+   "url": "https://cdn.freesound.org/previews/717/717198_15530819-hq.mp3"
+  },
+  "64": {
+   "cents": 23,
+   "file": "baglama/64.mp3",
+   "bytes": 14928,
+   "url": "https://cdn.freesound.org/previews/717/717199_15530819-hq.mp3"
+  }
+ },
  "bansuri": {
   "64": {
-   "cents": 52,
+   "cents": 49,
    "loop": [
-    1.019819,
-    1.673628
+    1.799705,
+    3.442585
    ],
-   "match": 0.999,
+   "match": 0.989,
    "file": "bansuri/64.mp3",
-   "bytes": 10482,
-   "url": "https://cdn.freesound.org/previews/179/179694_1859932-hq.mp3#t=.3,4.45"
+   "bytes": 21169,
+   "url": "https://cdn.freesound.org/previews/179/179695_1859932-hq.mp3#t=.6,8&loop=1.798,3.447"
   },
   "76": {
-   "cents": 54,
+   "cents": 21,
    "loop": [
-    1.409116,
-    2.067687
+    2.730748,
+    4.969388
    ],
-   "match": 0.997,
+   "match": 0.993,
    "file": "bansuri/76.mp3",
-   "bytes": 15630,
-   "url": "https://cdn.freesound.org/previews/179/179694_1859932-hq.mp3#t=4.7,8.8"
+   "bytes": 34740,
+   "url": "https://cdn.freesound.org/previews/179/179696_1859932-hq.mp3#t=.75,8&loop=2.712,4.940"
   },
   "84": {
-   "cents": -19,
+   "cents": -31,
    "loop": [
-    1.206327,
-    3.929773
+    2.084082,
+    4.712404
    ],
-   "match": 0.998,
+   "match": 0.994,
    "file": "bansuri/84.mp3",
-   "bytes": 30086,
-   "url": "https://cdn.freesound.org/previews/179/179694_1859932-hq.mp3#t=9.5,14.7"
+   "bytes": 35937,
+   "url": "https://cdn.freesound.org/previews/179/179694_1859932-hq.mp3#t=9.62,14.7&loop=2.068,4.694"
+  }
+ },
+ "didgeridoo": {
+  "37": {
+   "cents": 2,
+   "loop": [
+    4.301746,
+    10.102336
+   ],
+   "match": 0.935,
+   "file": "didgeridoo/37.mp3",
+   "bytes": 63315,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Lip%20Aerophones/Didgeridoo/Didgeridoo1_Sus2_Main.wav#loop=4.286,10.086"
+  }
+ },
+ "dizi": {
+  "67": {
+   "cents": 6,
+   "loop": [
+    1.008095,
+    3.767891
+   ],
+   "match": 0.976,
+   "file": "dizi/67.mp3",
+   "bytes": 28605,
+   "url": "https://cdn.freesound.org/previews/384/384940_5093019-hq.mp3#loop=0.988,3.758"
+  },
+  "71": {
+   "cents": -1,
+   "loop": [
+    0.743356,
+    3.261678
+   ],
+   "match": 0.99,
+   "file": "dizi/71.mp3",
+   "bytes": 24965,
+   "url": "https://cdn.freesound.org/previews/384/384944_5093019-hq.mp3#loop=0.734,3.260"
+  },
+  "74": {
+   "cents": 6,
+   "loop": [
+    1.858934,
+    3.945283
+   ],
+   "match": 0.983,
+   "file": "dizi/74.mp3",
+   "bytes": 32016,
+   "url": "https://cdn.freesound.org/previews/384/384941_5093019-hq.mp3#loop=1.843,3.919"
+  },
+  "76": {
+   "cents": 13,
+   "loop": [
+    1.22941,
+    2.726372
+   ],
+   "match": 0.961,
+   "file": "dizi/76.mp3",
+   "bytes": 23701,
+   "url": "https://cdn.freesound.org/previews/384/384945_5093019-hq.mp3#loop=1.228,2.713"
+  },
+  "79": {
+   "cents": 5,
+   "loop": [
+    1.075896,
+    2.551542
+   ],
+   "match": 0.993,
+   "file": "dizi/79.mp3",
+   "bytes": 22379,
+   "url": "https://cdn.freesound.org/previews/384/384954_5093019-hq.mp3#loop=1.063,2.535"
+  },
+  "83": {
+   "cents": 5,
+   "loop": [
+    0.408458,
+    4.085215
+   ],
+   "match": 0.987,
+   "file": "dizi/83.mp3",
+   "bytes": 38069,
+   "url": "https://cdn.freesound.org/previews/384/384958_5093019-hq.mp3#loop=0.404,4.090"
+  },
+  "86": {
+   "cents": 4,
+   "loop": [
+    1.9039,
+    3.510181
+   ],
+   "match": 0.988,
+   "file": "dizi/86.mp3",
+   "bytes": 28999,
+   "url": "https://cdn.freesound.org/previews/384/384961_5093019-hq.mp3#loop=1.888,3.506"
+  },
+  "88": {
+   "cents": 24,
+   "loop": [
+    1.531519,
+    3.540091
+   ],
+   "match": 0.995,
+   "file": "dizi/88.mp3",
+   "bytes": 32774,
+   "url": "https://cdn.freesound.org/previews/384/384951_5093019-hq.mp3#loop=1.513,3.515"
+  },
+  "91": {
+   "cents": 10,
+   "loop": [
+    0.901565,
+    4.18
+   ],
+   "match": 0.996,
+   "file": "dizi/91.mp3",
+   "bytes": 32611,
+   "url": "https://cdn.freesound.org/previews/384/384952_5093019-hq.mp3#loop=0.884,4.168"
   }
  },
  "duduk": {
   "54": {
-   "cents": 46,
+   "cents": 49,
    "loop": [
-    1.409116,
-    2.658481
+    1.799138,
+    3.063311
    ],
-   "match": 0.966,
+   "match": 0.995,
    "file": "duduk/54.mp3",
-   "bytes": 19089,
-   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=0,4.35"
+   "bytes": 20960,
+   "url": "https://cdn.freesound.org/previews/380/380478_7030842-hq.ogg#t=.4,4.7&loop=1.783,3.058"
   },
   "56": {
-   "cents": 27,
+   "cents": 30,
    "loop": [
-    0.818526,
-    2.14483
+    2.693991,
+    3.88966
    ],
-   "match": 0.974,
+   "match": 0.994,
    "file": "duduk/56.mp3",
-   "bytes": 15135,
-   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=4.75,9.6"
+   "bytes": 27304,
+   "url": "https://cdn.freesound.org/previews/380/380478_7030842-hq.ogg#t=7.2,11.4&loop=2.682,3.882"
   },
   "58": {
-   "cents": -41,
+   "cents": -43,
    "loop": [
-    1.108571,
-    2.450295
+    1.04678,
+    2.247823
    ],
-   "match": 0.898,
+   "match": 0.993,
    "file": "duduk/58.mp3",
-   "bytes": 17996,
-   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=10.1,14.4"
+   "bytes": 16644,
+   "url": "https://cdn.freesound.org/previews/380/380478_7030842-hq.ogg#t=13.5,17.5&loop=1.033,2.243"
   },
-  "60": {
-   "cents": -66,
+  "59": {
+   "cents": 30,
    "loop": [
-    0.800204,
-    2.003469
+    0.711927,
+    2.174286
    ],
-   "match": 0.968,
-   "file": "duduk/60.mp3",
-   "bytes": 14459,
-   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=15.2,19.9"
+   "match": 0.989,
+   "file": "duduk/59.mp3",
+   "bytes": 15318,
+   "url": "https://cdn.freesound.org/previews/380/380478_7030842-hq.ogg#t=19.55,23.1&loop=0.704,2.162"
   },
-  "63": {
-   "cents": -63,
+  "61": {
+   "cents": 15,
    "loop": [
-    1.013946,
-    2.268231
+    0.566259,
+    1.975986
    ],
-   "match": 0.969,
-   "file": "duduk/63.mp3",
-   "bytes": 15708,
-   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=25.9,30.8"
+   "match": 0.995,
+   "file": "duduk/61.mp3",
+   "bytes": 14669,
+   "url": "https://cdn.freesound.org/previews/380/380478_7030842-hq.ogg#t=25.55,29.4&loop=0.554,1.956"
+  },
+  "62": {
+   "cents": 47,
+   "loop": [
+    0.507324,
+    2.038209
+   ],
+   "match": 0.999,
+   "file": "duduk/62.mp3",
+   "bytes": 14147,
+   "url": "https://cdn.freesound.org/previews/380/380478_7030842-hq.ogg#t=31,34.7&loop=0.494,2.035"
+  },
+  "64": {
+   "cents": 30,
+   "loop": [
+    1.561995,
+    2.752426
+   ],
+   "match": 0.987,
+   "file": "duduk/64.mp3",
+   "bytes": 19687,
+   "url": "https://cdn.freesound.org/previews/380/380478_7030842-hq.ogg#t=35.95,39&loop=1.558,2.760"
   },
   "66": {
-   "cents": 16,
+   "cents": 44,
    "loop": [
-    1.415624,
-    2.628413
+    1.501451,
+    2.692925
    ],
-   "match": 0.996,
+   "match": 0.966,
    "file": "duduk/66.mp3",
-   "bytes": 18516,
-   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=35.9,40"
+   "bytes": 19583,
+   "url": "https://cdn.freesound.org/previews/380/380478_7030842-hq.ogg#t=41.05,44.5&loop=1.498,2.701"
+  },
+  "68": {
+   "cents": 8,
+   "loop": [
+    0.420385,
+    2.44356
+   ],
+   "match": 0.999,
+   "file": "duduk/68.mp3",
+   "bytes": 18673,
+   "url": "https://cdn.freesound.org/previews/380/380478_7030842-hq.ogg#t=45.6,48.8&loop=0.404,2.439"
   },
   "69": {
-   "cents": -8,
+   "cents": 18,
    "loop": [
-    0.800272,
-    2.001338
+    1.912993,
+    3.172608
+   ],
+   "match": 0.99,
+   "file": "duduk/69.mp3",
+   "bytes": 25330,
+   "url": "https://cdn.freesound.org/previews/380/380478_7030842-hq.ogg#t=49.9,53.4&loop=1.903,3.165"
+  }
+ },
+ "guqin": {
+  "38": {
+   "cents": -3,
+   "file": "guqin/38.mp3",
+   "bytes": 25692,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=355.235,359.6&db=-.8"
+  },
+  "41": {
+   "cents": -7,
+   "file": "guqin/41.mp3",
+   "bytes": 13966,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=.643,3.25"
+  },
+  "43": {
+   "cents": -4,
+   "file": "guqin/43.mp3",
+   "bytes": 13498,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=3.297,5.77"
+  },
+  "45": {
+   "cents": 5,
+   "file": "guqin/45.mp3",
+   "bytes": 22131,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=25.56,29.2&db=-1.6"
+  },
+  "48": {
+   "file": "guqin/48.mp3",
+   "bytes": 9910,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=260.506,262.1"
+  },
+  "50": {
+   "cents": 2,
+   "file": "guqin/50.mp3",
+   "bytes": 12900,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=8.356,10.65"
+  },
+  "55": {
+   "cents": -4,
+   "file": "guqin/55.mp3",
+   "bytes": 15189,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=372.886,375.2"
+  },
+  "57": {
+   "cents": 4,
+   "file": "guqin/57.mp3",
+   "bytes": 11758,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=169.456,171.2"
+  },
+  "60": {
+   "file": "guqin/60.mp3",
+   "bytes": 15137,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=366.776,369.15"
+  },
+  "69": {
+   "cents": 4,
+   "file": "guqin/69.mp3",
+   "bytes": 12719,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=105.536,107.4"
+  },
+  "72": {
+   "file": "guqin/72.mp3",
+   "bytes": 11601,
+   "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=91.212,92.8"
+  }
+ },
+ "ney": {
+  "57": {
+   "cents": 2,
+   "loop": [
+    1.092154,
+    1.964785
+   ],
+   "match": 0.976,
+   "file": "ney/57.mp3",
+   "bytes": 17390,
+   "url": "https://cdn.freesound.org/previews/440/440815_9068944-hq.mp3#t=223.98,227.7&loop=1.08,1.953"
+  },
+  "60": {
+   "loop": [
+    0.201088,
+    1.243537
    ],
    "match": 0.974,
-   "file": "duduk/69.mp3",
-   "bytes": 15863,
-   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=44.4,47.6"
+   "cents": 1,
+   "file": "ney/60.mp3",
+   "bytes": 11137,
+   "url": "https://cdn.freesound.org/previews/440/440815_9068944-hq.mp3#t=221.49,223.3&loop=0.20,1.242"
+  },
+  "65": {
+   "cents": 0,
+   "loop": [
+    0.92517,
+    1.725986
+   ],
+   "match": 0.983,
+   "file": "ney/65.mp3",
+   "bytes": 14799,
+   "url": "https://cdn.freesound.org/previews/440/440817_9068944-hq.mp3#t=11.97,13.95&loop=0.92,1.721"
+  },
+  "69": {
+   "loop": [
+    0.299569,
+    1.336417
+   ],
+   "match": 0.979,
+   "cents": -1,
+   "file": "ney/69.mp3",
+   "bytes": 11418,
+   "url": "https://cdn.freesound.org/previews/440/440815_9068944-hq.mp3#t=101.15,103.1&loop=0.28,1.317"
+  },
+  "75": {
+   "loop": [
+    0.434785,
+    1.596576
+   ],
+   "match": 0.988,
+   "cents": 0,
+   "file": "ney/75.mp3",
+   "bytes": 13628,
+   "url": "https://cdn.freesound.org/previews/440/440816_9068944-hq.mp3#t=11.25,13.95&loop=0.429,1.602"
+  },
+  "79": {
+   "loop": [
+    0.777846,
+    1.638277
+   ],
+   "match": 0.984,
+   "cents": -2,
+   "file": "ney/79.mp3",
+   "bytes": 13993,
+   "url": "https://cdn.freesound.org/previews/440/440815_9068944-hq.mp3#t=177.92,180.05&loop=0.76,1.628"
+  }
+ },
+ "qanun": {
+  "55": {
+   "cents": -4,
+   "file": "qanun/55.mp3",
+   "bytes": 19400,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=109.435,113.25&cents=-4"
+  },
+  "57": {
+   "cents": 1,
+   "file": "qanun/57.mp3",
+   "bytes": 23197,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=100.357,105.2"
+  },
+  "61": {
+   "cents": -2,
+   "file": "qanun/61.mp3",
+   "bytes": 23119,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=81.029,85.9"
+  },
+  "63": {
+   "cents": -4,
+   "file": "qanun/63.mp3",
+   "bytes": 21714,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=71.323,75.8&cents=-4"
+  },
+  "65": {
+   "cents": -4,
+   "file": "qanun/65.mp3",
+   "bytes": 14122,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=63.7,66.4&cents=-4"
+  },
+  "67": {
+   "cents": 2,
+   "file": "qanun/67.mp3",
+   "bytes": 16566,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=56.297,59.7"
+  },
+  "69": {
+   "cents": 8,
+   "file": "qanun/69.mp3",
+   "bytes": 14773,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=49.961,52.88"
+  },
+  "71": {
+   "cents": 10,
+   "file": "qanun/71.mp3",
+   "bytes": 9469,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=43.705,45.22&cents=10"
+  },
+  "74": {
+   "cents": -4,
+   "file": "qanun/74.mp3",
+   "bytes": 11938,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=36.829,38.8"
+  },
+  "78": {
+   "cents": 23,
+   "file": "qanun/78.mp3",
+   "bytes": 11420,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=26.851,29.05"
+  },
+  "80": {
+   "cents": 18,
+   "file": "qanun/80.mp3",
+   "bytes": 6947,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=22.408,23.5"
+  },
+  "82": {
+   "cents": -9,
+   "file": "qanun/82.mp3",
+   "bytes": 11654,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=17.972,20.2"
+  },
+  "84": {
+   "cents": -2,
+   "file": "qanun/84.mp3",
+   "bytes": 10118,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=13.944,15.9"
+  },
+  "88": {
+   "cents": 11,
+   "file": "qanun/88.mp3",
+   "bytes": 11628,
+   "url": "https://cdn.freesound.org/previews/211/211133_2549676-hq.mp3#t=5.793,8.1"
+  }
+ },
+ "quena": {
+  "67": {
+   "cents": -11,
+   "loop": [
+    0.357732,
+    1.857891
+   ],
+   "match": 0.996,
+   "file": "quena/67.mp3",
+   "bytes": 14199,
+   "url": "https://cdn.freesound.org/previews/569/569392_929621-hq.mp3#t=.45,3.4&loop=0.349,1.839"
+  },
+  "69": {
+   "cents": -6,
+   "loop": [
+    0.25585,
+    1.409592
+   ],
+   "match": 0.982,
+   "file": "quena/69.mp3",
+   "bytes": 11730,
+   "url": "https://cdn.freesound.org/previews/569/569392_929621-hq.mp3#t=4.75,8.1&loop=0.244,1.407"
+  },
+  "74": {
+   "cents": 0,
+   "loop": [
+    0.934717,
+    1.713923
+   ],
+   "match": 0.995,
+   "file": "quena/74.mp3",
+   "bytes": 13473,
+   "url": "https://cdn.freesound.org/previews/569/569392_929621-hq.mp3#t=18.35,21.1&loop=0.92,1.711"
+  },
+  "76": {
+   "cents": 0,
+   "loop": [
+    0.619773,
+    1.440635
+   ],
+   "match": 0.996,
+   "file": "quena/76.mp3",
+   "bytes": 12668,
+   "url": "https://cdn.freesound.org/previews/569/569392_929621-hq.mp3#t=22.4,25.15&loop=0.60,1.412"
+  },
+  "79": {
+   "cents": -10,
+   "loop": [
+    0.217234,
+    1.111134
+   ],
+   "match": 0.97,
+   "file": "quena/79.mp3",
+   "bytes": 9910,
+   "url": "https://cdn.freesound.org/previews/569/569392_929621-hq.mp3#t=30.1,32.55&loop=0.20,1.09"
+  },
+  "83": {
+   "cents": -5,
+   "loop": [
+    0.484059,
+    1.295034
+   ],
+   "match": 0.973,
+   "file": "quena/83.mp3",
+   "bytes": 10482,
+   "url": "https://cdn.freesound.org/previews/569/569392_929621-hq.mp3#t=37.2,39.8&loop=0.469,1.290"
+  },
+  "86": {
+   "cents": 4,
+   "loop": [
+    0.209977,
+    0.991497
+   ],
+   "match": 0.966,
+   "file": "quena/86.mp3",
+   "bytes": 8766,
+   "url": "https://cdn.freesound.org/previews/569/569392_929621-hq.mp3#t=44.62,46.75&loop=0.20,0.989"
+  },
+  "90": {
+   "cents": 17,
+   "loop": [
+    0.282041,
+    1.059796
+   ],
+   "match": 0.979,
+   "file": "quena/90.mp3",
+   "bytes": 8766,
+   "url": "https://cdn.freesound.org/previews/569/569392_929621-hq.mp3#t=51.05,53.65&loop=0.28,1.069"
+  }
+ },
+ "setar": {
+  "51": {
+   "cents": -12,
+   "file": "setar/51.mp3",
+   "bytes": 17608,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Shur%2C_Afshari%2C_Abu%27ata_and_Dashti_tuning_for_Setar%2C_4th_string%2C_Persian_tone_F_%3D_Western_tone_D_sharp.ogg#t=1.294,4.7&db=-1.5"
+  },
+  "53": {
+   "cents": -4,
+   "file": "setar/53.mp3",
+   "bytes": 15969,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Shur%2C_Afshari%2C_Abu%27ata_and_Dashti_tuning_for_Setar%2C_2nd_string%2C_Persian_tone_G_%3D_Western_tone_F.ogg#t=1.228,4.3&db=-1.5"
+  },
+  "58": {
+   "cents": -8,
+   "file": "setar/58.mp3",
+   "bytes": 18387,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Setar_1st_string_tuned_to_C%2C_open_string_note.ogg#t=1.251,4.45&db=-1.5"
+  },
+  "61": {
+   "cents": -17,
+   "file": "setar/61.mp3",
+   "bytes": 14592,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Setar_1st_string_tuned_to_C%2C_3rd_fret_E_flat.ogg#t=1.244,3.98&db=-1.5"
+  },
+  "63": {
+   "file": "setar/63.mp3",
+   "bytes": 15916,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Setar_1st_string_tuned_to_C%2C_6th_fret_F.ogg#t=2.116,5.35&db=-1.5"
+  },
+  "65": {
+   "cents": 1,
+   "file": "setar/65.mp3",
+   "bytes": 15761,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Setar_1st_string_tuned_to_C%2C_9th_fret_G.ogg#t=.846,3.98&db=-1.5"
+  },
+  "67": {
+   "cents": 5,
+   "file": "setar/67.mp3",
+   "bytes": 10743,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Setar_1st_string_tuned_to_C%2C_12th_fret_A.ogg#t=.96,3"
+  },
+  "70": {
+   "cents": 1,
+   "file": "setar/70.mp3",
+   "bytes": 12901,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Setar_1st_string_tuned_to_C%2C_16th_fret_C.ogg#t=.902,3.4"
+  },
+  "73": {
+   "cents": -17,
+   "file": "setar/73.mp3",
+   "bytes": 11341,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Setar_1st_string_tuned_to_C%2C_19th_fret_E_flat.ogg#t=.938,3.2"
+  },
+  "75": {
+   "cents": 6,
+   "file": "setar/75.mp3",
+   "bytes": 9209,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Setar_1st_string_tuned_to_C%2C_22th_fret_F.ogg#t=.979,2.7&low=330"
+  },
+  "78": {
+   "cents": -21,
+   "file": "setar/78.mp3",
+   "bytes": 6843,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Setar_1st_string_tuned_to_C%2C_25th_fret_A_flat.ogg#t=.935,2.15&low=430"
+  }
+ },
+ "shakuhachi": {
+  "61": {
+   "cents": -13,
+   "loop": [
+    1.323855,
+    4.02356
+   ],
+   "match": 0.98,
+   "file": "shakuhachi/61.mp3",
+   "bytes": 28475,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Shakuhachi_played_by_Markus_Guhe.webm#t=185.5,190.9&loop=1.318,4.029"
+  },
+  "66": {
+   "cents": -18,
+   "loop": [
+    0.93102,
+    1.874195
+   ],
+   "match": 0.987,
+   "file": "shakuhachi/66.mp3",
+   "bytes": 14565,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Shakuhachi_played_by_Markus_Guhe.webm#t=40.45,44&loop=0.92,1.869"
+  },
+  "71": {
+   "cents": -45,
+   "loop": [
+    0.974671,
+    2.108435
+   ],
+   "match": 0.98,
+   "file": "shakuhachi/71.mp3",
+   "bytes": 16775,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Shakuhachi_played_by_Markus_Guhe.webm#t=50.9,54.9&loop=0.958,2.103"
+  },
+  "78": {
+   "cents": -15,
+   "loop": [
+    1.043583,
+    2.066984
+   ],
+   "match": 0.985,
+   "file": "shakuhachi/78.mp3",
+   "bytes": 16853,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Shakuhachi_played_by_Markus_Guhe.webm#t=121.65,126&loop=1.033,2.068"
+  }
+ },
+ "tanpura": {
+  "38": {
+   "cents": -5,
+   "file": "tanpura/38.mp3",
+   "bytes": 40850,
+   "url": "https://cdn.freesound.org/previews/535/535123_10486071-hq.ogg#t=.94,8.7"
+  },
+  "43": {
+   "cents": -3,
+   "file": "tanpura/43.mp3",
+   "bytes": 41946,
+   "url": "https://cdn.freesound.org/previews/535/535154_10486071-hq.ogg#t=.16,8.1"
+  },
+  "50": {
+   "cents": -5,
+   "file": "tanpura/50.mp3",
+   "bytes": 39966,
+   "url": "https://cdn.freesound.org/previews/535/535132_10486071-hq.ogg#t=.37,8.2"
   }
  },
  "vuvuzela": {
   "58": {
-   "cents": 11,
+   "cents": 40,
    "loop": [
-    0.910612,
-    3.184308
+    0.58619,
+    1.833787
    ],
-   "match": 0.999,
+   "match": 0.99,
    "file": "vuvuzela/58.mp3",
-   "bytes": 21791,
-   "url": "https://cdn.freesound.org/previews/102/102634_1179015-hq.mp3"
+   "bytes": 10975,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Vuvuzela_harmonics_1_to_3.ogg#t=.38,2.72&loop=0.579,1.835"
+  },
+  "71": {
+   "cents": 29,
+   "loop": [
+    0.73068,
+    2.454331
+   ],
+   "match": 0.99,
+   "file": "vuvuzela/71.mp3",
+   "bytes": 13914,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Vuvuzela_harmonics_1_to_3.ogg#t=3.46,6.1&loop=0.714,2.447"
   }
  }
 }

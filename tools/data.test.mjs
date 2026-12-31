@@ -33,10 +33,10 @@ test('each sound has its files or its recipe, each recording a license, and each
   none(Object.entries(sounds.items).flatMap(([id, s]) => (s.files ? Object.values(s.files).filter(f => !there(`assets/sound/${f}`)).map(f => `${id}: no file ${f}`) : recipes[s.recipe] ? [] : [`${id}: no recipe ${s.recipe}`])));
   none(Object.entries(sounds.items).filter(([, s]) => s.files && !sounds.sources[s.source]?.license).map(([id]) => id)); const used = new Set(Object.values(sounds.items).flatMap(s => Object.values(s.files || {}))); none(names('assets/sound').flatMap(d => names(`assets/sound/${d}`).map(f => `${d}/${f}`)).filter(f => f.endsWith('.mp3') && !used.has(f)), 'nobody plays these files');
 });
-test('each recording of an instrument without a scale has a field with its name on the page, so that a visitor can hear it', () => {
+test('each stroke of an instrument without a scale has a field with its name on the page, so that a visitor can hear it', () => {
   const more = { 'drum-kit': 'its other strokes are for the scores' }; for (const [id, s] of Object.entries(sounds.items)) {
-    const files = Object.keys(s.files ?? {}), pads = s.pads ?? []; if (!s.unpitched) { assert.deepEqual(pads, [], id); continue; } if (files.length > 1 && !more[id]) assert.deepEqual(pads.map(p => `${p[0]}`).sort(), files.sort(), `${id}: put pads into its manifest`);
-    none(pads.filter(([n, name]) => !s.files[n] || !name), id); assert.equal(new Set(pads.map(p => p[1])).size, pads.length, `${id}: two fields with one name`);
+    const own = s.files ?? s.with?.strokes ?? s.with?.waves /* of a calculated drum or rattle */, files = Object.keys(own ?? {}), pads = s.pads ?? []; if (!s.unpitched) { assert.deepEqual(pads, [], id); continue; } if (files.length > 1 && !more[id]) assert.deepEqual(pads.map(p => `${p[0]}`).sort(), files.sort(), `${id}: put pads into its manifest`);
+    none(pads.filter(([n, name]) => (own && !own[n]) || !name), id); assert.equal(new Set(pads.map(p => p[1])).size, pads.length, `${id}: two fields with one name`);
   }
 });
 test('each model that one can play has a sound, and its words for the visitor hold no note numbers', async () => {

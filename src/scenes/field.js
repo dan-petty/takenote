@@ -153,7 +153,7 @@ export default {
       /** A short phrase in the comfortable part of the range: a chord up and down. It begins when the recording is here, or its first notes would come together. An instrument without a scale plays each of its strokes. */
       const pads = (!r && about?.pads) || [[60, x.name]], hear = async () => {
         hush(); sound.wake?.(); const mine = asked, here = await sound.ready(x.id).catch(e => console.warn(e.message)); if (!here || mine !== asked) return;
-        if (pads[1]) { const soft = gentle(sound), own = pads.map(([n]) => heard(here, n, 1).near.buffer), long = own.map(lasts), at = inTurn(long); phrase.push(...pads.map(([n], i) => soft.play(x.id, n, { at: at[i], dur: own[i].duration, force: .7 }))); ring(true); timers.push(setTimeout(() => ring(false), (at.at(-1) + long.at(-1)) * 1000)); return; }
+        if (pads[1]) { const soft = gentle(sound), own = pads.map(([n]) => (here.files ? heard(here, n, 1).near.buffer : null)), long = own.map(b => (b ? lasts(b) : 1.5)) /* a calculated stroke is over by then */, at = inTurn(long); phrase.push(...pads.map(([n], i) => soft.play(x.id, n, { at: at[i], dur: own[i]?.duration ?? 1.5, force: .7 }))); ring(true); timers.push(setTimeout(() => ring(false), (at.at(-1) + long.at(-1)) * 1000)); return; }
         const steps = r && r[1] - r[0] >= 12 ? [0, 4, 7, 12, 7, 4, 0] : r ? [0] : [0, 0], base = r ? Math.max(r[0], Math.min(r[1] - 12, typical(x) - 5)) : 60, t = BEAT, last = steps.length - 1; phrase.push(...steps.map((s, i) => (i === last ? gentle(sound) : sound).play(x.id, base + s, { at: i * t, dur: i === last ? 2 * BEAT : t, force: .7 }))); ring(true); timers.push(setTimeout(() => ring(false), (steps.length + 1.5) * t * 1000));
       };
       const c = {

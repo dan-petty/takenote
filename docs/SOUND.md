@@ -26,11 +26,12 @@ Each sound says what it is: **a recording**, with its source and license, or **c
 - A note that is too short for a loop: `"a.ogg#t=.47,.8;13.6,14.2;1.3,1.5"` with the key `clean`. The first piece has the start of the note. The others are steady parts of the same note, from other places or from the first piece itself. The tool tunes them all to the key, and lays the steady parts behind each other until the note is long enough. Take steady parts of .15 seconds or more, without vibrato. The match of the worst joint should be above .9. Say in `what` that the note was made longer.
 - `clean` (0 to 1) also turns down what lies between the partials of a note: other strings that still ring, the room, breath. It is the share that stays, for example .25.
 - The sound of a video (`.webm`) needs `ffmpeg`. Nothing else does.
-- One file in a large zip: `"https://.../archive.zip!/folder/a.wav"`. The server must send pieces (HTTP range).
+- One file in a large zip: `"https://.../archive.zip!/folder/a.wav"`. The server must send pieces (HTTP range). Write a `#` in the name of a file as `%23`: after a `#` the tool reads the piece of the recording.
+- `low`: takes away rumble below this pitch in hertz, for example 30, and a middle line that is not at zero. For one note only: `"a.wav#t=1,3&low=30"`. Choose a value well below the note.
 - Voices together: `["bass 60", "tenor 60"]` mixes notes that are already built. The match of the loop is low there, because the voices do not move together: check the loudness over the cross-fade instead.
 - One note each 3 to 4 semitones, 6 to 12 for each instrument. A shift of more than 3 semitones changes the character of the sound.
 - `kind`: `hold` (a loop goes on while the key is down), `ring` (it dies away by itself; add `"damped": true` if it stops with the key, as on a piano), `hit` (no pitch, played as it is; the numbers are those of the pads).
-- `pads`, for `hit` with more than one recording: `[[36, "Long kick"], [46, "Open hi-hat"]]`. The page of the instrument shows a field with this name for each one, and "Hear it" plays them in this order. The usual stroke comes first. Without a field nobody can hear the recording.
+- `pads`, for `hit` with more than one recording, and for a calculated drum or rattle with more than one stroke: `[[36, "Long kick"], [46, "Open hi-hat"]]`. The page of the instrument shows a field with this name for each one, and "Hear it" plays them in this order. The usual stroke comes first. Without a field nobody can hear the recording.
 - `waves`, for a held sound that has a tone below its note, such as an organ with a stop one octave lower: 2. Only after two waves of the note is such a sound the same again, and the tool compares it with itself to find the pitch.
 - `what`: what one hears, in a few words: the instrument, how it is played, the player or the maker if the source tells.
 - `sec`, `fade` (the longest cross-fade in the loop, .25 s; the tool takes a shorter one when the pitch moves and the loudness gets a hole there), `even` (0 to 1, how much of a slow swell goes away), `gain` (1 is normal; it needs no new build, only `--merge`), `release` (seconds), `lufs` (loudness, normally -20), `checked`: why the pitch cannot be measured (bells, timpani), and how you made sure.
@@ -70,6 +71,24 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 - A converter of few bits makes a soft tail silent too early. In a drum machine such as the TR-909 the sound falls behind the converter: use `falling()`.
 - No random clicks, no note louder than a recording (about -20 LUFS), nothing that sounds on after `end`.
 - A filter that rings on after a short pulse needs `awake()` at its input: a browser may stop a filter whose input is silent, and only a live context shows it. Test such a sound with `app.sound.play`, not only in an `OfflineAudioContext`.
+
+### Instruments of the whole world
+
+An instrument of a living tradition gets single notes and single strokes only. No words on a talking drum, no signal, no melody and no ritual music. A near relative is never called the instrument itself: `what` names it. When there is no free recording, and no source gives the pitch, the instrument stays silent, and the page says why.
+
+| File | What it calculates |
+| --- | --- |
+| `world-air.js` | Flutes, reeds, mouth organs and long trumpets |
+| `world-strings-1.js` | Plucked strings on a skin or a thin board, from the size and the weight of both. Also a likembe with an amplifier, a Chapman Stick and an Otamatone |
+| `world-strings-2.js` | Fiddles, bows at the mouth, and lutes and zithers whose strings come in bundles, hum along, or bend |
+| `world-struck.js` | Drums, bars, gongs, rattles, tubes that are struck or shaken, and the uhadi, a bow that is struck |
+| `world-recorded-1.js` | Strings that touch the bridge while they swing, and a bow that wakes other strings |
+
+- A fiddle is a sawtooth that goes through a filter of its body. Where a free recording exists, the filter was measured there. No sound of the recording is in the result, and `basis` names the measure.
+- What two of these files need is in `tone.js`, `sinc.js` or `strings.js`. Look there first: `smooth`, `keyOf`, `nearest`, `shut`, `bent`, `MADE`.
+- `tones` in `with`: `[[69, 43], [71, 6]]` are the only notes that the instrument has, as key and cents. The recipe plays the nearest one. The recipes of `world-air.js`, `world-strings-1.js` and `world-recorded-1.js` know it. In `world-struck.js` the same name means the partials of a bar or a bowl.
+- `recipe()` in `acoustic.js` keeps these names in `with` for itself: `at`, `force`, `free`, `release`, `answers`, `hum`, `buzz`. A voice sees `force` only in a few steps, and the others not at all. So give a number of your own another name.
+- A new recipe that dies away belongs into `STRUCK` in `src/core/pace.js`. Otherwise the players hold it like a flute, and the instrument falls silent in the middle of a step. A test finds a recipe that was forgotten.
 
 ## A piece of music
 
