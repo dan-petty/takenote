@@ -29,14 +29,14 @@ const open = take => new Promise(done => {
  */
 class Take {
   constructor(player, id, notes, alone) {
-    const [n] = notes, free = notes.filter(n => n.free).length, fall = Math.max(...notes.map(n => n.fall ?? 0)) / RATE; Object.assign(this, { player, id, notes, rings: free === notes.length /* it goes on after the key, as a drum does */, soft: notes.some(n => n.soft), slow: alone ? !!n.slow : notes.some(n => n.soft && n.slow) || (free > 0 && notes.some(n => !n.free && n.end == null)), fall: Math.min(.1, Math.max(.04, fall)) /* the end of the instrument, but not longer: it comes late already */, other: (alone && n.other) || null, has: n.data?.length, reel: new Reel(RATE, { early: true }), tops: [], loud: 1, voices: [], asked: false }); this.ear = this.reel.ear;
+    const [n] = notes, free = notes.filter(n => n.free).length, fall = Math.max(...notes.map(n => n.fall ?? 0)) / RATE; Object.assign(this, { player, id, notes, rings: free === notes.length /* it goes on after the key, as a drum does */, soft: notes.some(n => n.soft), slow: alone ? !!n.slow : notes.some(n => n.soft && n.slow) || (free > 0 && notes.some(n => !n.free && n.end == null)), fall: Math.min(.1, Math.max(.04, fall)) /* the end of the instrument, but not longer: it comes late already */, other: (alone && n.other) || null, has: n.data?.length, reel: new Reel(RATE, { early: true }), tops: [], loud: 1, voices: [], asked: false, ends: false }); this.ear = this.reel.ear;
   }
   play() { const { reel } = this, from = performance.now(); reel.play(); this.timer = setInterval(() => { if (reel.time >= 0) this.player.lag = (performance.now() - from) / 1000 - this.ear.at(); this.ask(); }, 100); this.ask(); }
   /** The mixer hears of a note only when more of it is needed than its beginning, and it goes through that beginning again. */
   send(m) { const { id, reel, notes, begun } = this; if (reel.quiet) return; this.begun = true; this.player.send({ id, ...(!begun && { rate: RATE, notes: notes.map(({ other, slow, free, ...n }) => (n.data ? { ...n, data: padded(n.data, n.loop) } : n)), skip: reel.end }), ...m }); }
   /** Asks the mixer for more, when less is ready than should be. */
   async ask(n = (this.slow ? 2 : this.reel.left < .5 ? 5 : 10) * TENTH) {
-    const { reel } = this; if (this.asked || reel.over || reel.quiet || (!reel.whole && reel.left > (this.slow ? Reel.ready : 0) + AHEAD[+this.slow])) return; this.asked = true;
+    const { reel } = this; if (this.asked || this.ends || reel.over || reel.quiet || (!reel.whole && reel.left > (this.slow ? Reel.ready : 0) + AHEAD[+this.slow])) return; this.asked = true;
     if (this.other && !this.gone && reel.end + n > this.has / 2) { this.more ??= this.swap(2 * Math.max(this.has, reel.end + n) / RATE).then(() => { this.more = null; }); if (reel.end + n > this.has) await this.more; } this.send({ next: n });
   }
   /** The mixer has answered. */
@@ -48,8 +48,8 @@ class Take {
   /** Ends when all its notes are let go. A phrase that was planned ends then too. */
   async let() {
     if (this.gone || !this.voices.every(v => v.until != null)) return; this.gone = true; const { reel } = this, until = this.voices.some(v => v.at > 0) ? 0 : Math.max(...this.voices.map(v => v.until)); if (!this.slow || reel.whole) return reel.close(this.fall, until);
-    while (this.asked && !reel.quiet) await sleep(5); this.asked = this.over = true; const stop = Math.max(reel.end, Math.round(until * RATE));
-    const end = this.other && !this.soft && await Promise.race([this.other(null, stop / RATE), sleep(1000 * Math.max(0, reel.left - .25))]); /* its real end, or a plain fade when this device needs too long for that */ this.send(end ? { longer: end.map(x => padded(x)) } : { stop }); this.asked = false; this.ask();
+    this.ends = true; /* from now on nothing more is asked for: a slow device would ask again and again, and the note would never end */ while (this.asked && !reel.quiet) await sleep(5); this.asked = this.over = true; const stop = Math.max(reel.end, Math.round(until * RATE));
+    const end = this.other && !this.soft && await Promise.race([this.other(null, stop / RATE), sleep(1000 * Math.max(0, reel.left - .25))]); /* its real end, or a plain fade when this device needs too long for that */ this.send(end ? { longer: end.map(x => padded(x)) } : { stop }); this.asked = this.ends = false; this.ask();
   }
 }
 
