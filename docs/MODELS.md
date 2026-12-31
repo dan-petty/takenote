@@ -87,8 +87,9 @@ export default {
 ```
 
 - `make(k)` returns the instrument in its real size. It stands upright on `y = 0`, over the middle of `x = 0, z = 0`, and shows its front to `+z`. Aim at 2,500 triangles, in 3 to 25 meshes. `tools/look.mjs` refuses more than 4,000. Leave out what one cannot see from five meters.
-- `hold` places it in the hands of the figure of `src/instruments/build/player.js`. The figure looks to `+z`, so its right hand is at `-x`. `how`: `sit`, `stand` or `none` (nobody plays it there, such as a church bell). `turn` is applied first, then `at`. `hands` are the points where the hands are. `BODY` in that file has the mouth, the shoulders and the lap. The mouthpiece must meet the mouth, a violin lies between chin and left shoulder, and a cello stands between the knees. A device on a table gets a simple table in `make`.
+- `hold` places it in the hands of the figure of `src/instruments/build/player.js`. The figure looks to `+z`, so its right hand is at `-x`. `how`: `sit`, `stand` or `none` (nobody plays it there, such as a church bell). `turn` is applied first, then `at`. `hands` are the points where the hands are. `BODY` in that file has the mouth, the shoulders and the lap. The mouthpiece must meet the mouth, a violin lies between chin and left shoulder, and a cello stands between the knees. A device on a table gets a simple table in `make`. The wooden figure of the scene "How to play" takes its posture from the same `hold` (see [PLAY.md](PLAY.md)).
 - `knees` in `hold`: how far each knee is from the middle, for an instrument between the knees, such as a cello.
+- `foot` in `hold`: the height of a stool under the left foot, for a guitar on the left thigh.
 - Sticks and mallets belong to the hands. Give their object `userData.held = true`: then `smallOf()` leaves them out when nobody plays.
 - The Stage gives `person()` the clothes of the year (`dressOf()` in `player.js`). Do not put clothes in a model.
 - A thing without a body, such as a voice, shows the singer: `make` returns `person('stand')`, and `how` is `none`.

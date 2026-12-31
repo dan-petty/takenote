@@ -1,6 +1,6 @@
 // Writes data/search.json: the names that the search box finds, with their addresses: node tools/search.mjs   (a test fails when the file is old)
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { AGES } from '../src/core/ages.js'; import { SECTIONS } from '../src/core/library.js'; import { FAMILIES } from '../src/core/ranges.js'; import { plain } from '../src/core/search.js'; import { ensembles, lib, models, others, pieces, read, root, there, tours } from './data.mjs';
+import { AGES } from '../src/core/ages.js'; import { SECTIONS } from '../src/core/library.js'; import { FAMILIES } from '../src/core/ranges.js'; import { guide, verb } from '../src/core/play.js'; import { plain } from '../src/core/search.js'; import { ensembles, json, lib, models, names, others, pieces, read, root, there, tours } from './data.mjs';
 /** Short names that people type and that no data file has. */
 export const ALSO = {
   'field:violin': ['Geige'], 'field:alto': ['Alto'], 'field:double-bass': ['Bassgeige', 'Double base'], 'field:grand-piano': ['Piano', 'Pianoforte', 'Klavier', 'Fl\u00fcgel'], 'field:pipe-organ': ['Organ', 'Church organ', 'Orgel'], 'field:drum-kit': ['Drums', 'Drum set'], 'field:alto-saxophone': ['Saxophone', 'Sax'], 'field:french-horn': ['Horn'], 'field:classical-guitar': ['Guitar', 'Guitarra'], 'field:flute': ['Flauta'], 'field:harmonica': ['Mouth organ', 'Blues harp'], 'field:church-bell': ['Bell', 'Glocke', 'Campana', 'Cloche'], 'field:soprano': ['Singer', 'Voice of a woman'], 'field:tenor': ['Singer', 'Voice of a man'], 'field:minimoog': ['Synthesizer', 'Synth'],
@@ -16,6 +16,10 @@ export const TOPICS = {
 };
 /** The addresses of the scene Sound that are there now. */
 export const topics = () => (there('src/scenes/sound.js') ? [...read('src/scenes/sound.js').matchAll(/\bTOPICS(?:\.(\w+)|\['([\w-]+)'\])\s*=(?!=)/g)].map(m => m[1] || m[2]) : []);
+/** The pages of the scene How to play that are about no instrument. */
+const PLAY = { 'warm-up': ['Warm up before you play', 'warm-up, movement, cool down'], exercises: ['Exercises for players', 'posture, strength, stretching, neck, shoulder, back, hand, wrist, breath'], rest: ['Playing time and rest', 'practice, pause, break, pain, injury, signs, children, chair, sitting'], hearing: ['Hearing: how loud is safe', 'decibel, dBA, earplugs, ears, noise, tinnitus'] };
+/** The instruments with a guide of their own: one that is played like another one does not need a second line. */
+const guides = () => names('data/play').filter(f => f !== 'body.json').flatMap(f => { const file = json(`play/${f.slice(0, -5)}`); return Object.keys(file.items).filter(id => lib.has(id) && !file.items[id].as).map(id => [lib.get(id), guide(id, file)]); });
 /** [arg, name, more words, other names, inner names] without the empty ones at the end. */
 const row = (arg, name, more = '', also = [], inner = []) => { const r = [arg, name, more, also, inner]; while (r.length > 2 && !r.at(-1).length) r.pop(); return r; };
 /** "Ludwig van Beethoven" is also "Beethoven". */
@@ -31,6 +35,7 @@ export function lists() {
     { name: 'Ensemble', scene: 'stage', items: ensembles.items.map(e => row(e.id, e.name, [e.kind, e.piece && `${e.piece.work}, ${e.piece.by}`].filter(Boolean).join(', '), fresh(e.name, [e.short, ...(ALSO[`stage:${e.id}`] || [])].filter(Boolean)))) },
     { name: 'Tour', scene: 'tour', items: tours.map(t => row(t.id, t.name, t.what)) },
     { name: 'Sound', scene: 'sound', items: Object.entries(TOPICS).filter(([id]) => known.has(id)).map(([id, [name, more, short]]) => row(id, name, more, [short])) },
+    ...(there('data/play/body.json') ? [{ name: 'How to play', scene: 'play', items: [...Object.entries(PLAY).map(([id, [name, more]]) => row(id, name, more)), ...guides().map(([x, g]) => row(x.id, `How to ${verb(x)}: ${x.name}`, ['posture, technique, practice', ...g.technique.map(t => t.name)].join(', ')))] }, { name: 'Exercise', scene: 'play', items: json('play/body').exercises.map(e => row(`exercises.${e.id}`, e.name, `${e.part}, ${e.kind}`)) }] : []),
     { name: 'Period', scene: 'field', items: AGES.map((a, i) => row(`period-${a.era}`, a.name, `${a.years}${i ? AGES[i + 1] ? '' : ', the newest instruments' : ', the oldest instruments'}`)) },
     { name: 'Page', scene: 'range', items: [row('', 'Range: the lowest and the highest note', 'compass, pitch, great keyboard, size and pitch'), ...FAMILIES.map(([id, name]) => row(id, `Range: ${name.toLowerCase()}`, 'compass, pitch', FAMILY[id]))] },
   ].filter(k => k.items.length);

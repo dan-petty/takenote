@@ -1,0 +1,4775 @@
+{
+ "asOf": "2026-12-30",
+ "refs": [
+  {
+   "title": "Tips and Tricks for Playing the Siku or Zampoña Panpipes, Richard Ball",
+   "publisher": "National Flute Association",
+   "url": "https://www.nfaonline.org/docs/default-source/committees-documents/global-flutes-committee/siku.pdf?sfvrsn=e420d7ce_2",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "An Introduction to Writing for the Panflute, Matthijs Koene, 2011",
+   "publisher": "Atlas Ensemble",
+   "url": "https://www.atlasensemble.nl/assets/files/instruments/Additional%20instruments/Panflute%20by%20Matthijs%20Koene.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Andean Music: Teachers’ Guide and Idea Cards",
+   "publisher": "Ohio State University",
+   "url": "https://clas.osu.edu/sites/default/files/Andean%20Music%20Outreach%20Teachers'%20Guide%20and%20Idea%20Cards.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The European Music Archaeology Project Recreates Instruments of Old",
+   "publisher": "The New York Times, reprinted by Jazz Promo Services",
+   "url": "https://jazzpromoservices.com/jazz-news/the-european-music-archaeology-project-recreates-instruments-of-old-the-new-york-times/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tutti Reedi, Jeremy Montagu",
+   "publisher": "Jeremy Montagu",
+   "url": "https://jeremymontagu.co.uk/TuttiReedi.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Circular Breathing, Terry Ewell, Bassoon Digital Professor",
+   "publisher": "2reed.net",
+   "url": "https://www.2reed.net/bdp/Transcripts/CB_BDP76_transcript.htm",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Intraocular pressure fluctuations in professional brass and woodwind musicians, Schmidtmann and others, 2011",
+   "publisher": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21234587/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Posture, Lobke Sprenkeling, 2021",
+   "publisher": "American Recorder",
+   "url": "https://americanrecorder.org/docs/AR_Summer21_LearnLobkeSprenkeling_Posture.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How to Play the Recorder: Playing the Recorder",
+   "publisher": "Yamaha Musical Instrument Guide",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/recorder/play",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Principes de la flûte traversière, de la flûte à bec et du hautbois, Jacques Hotteterre, first edition 1707",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/details/principesdelaflu0000hott",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Technique: Breathing, Nicholas S. Lander",
+   "publisher": "Recorder Home Page",
+   "url": "https://recorderhomepage.net/technique/breathing-2/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Articles on breathing, Helen Hooker",
+   "publisher": "Helen Hooker",
+   "url": "https://www.helenhooker.co.uk/blog/tag/breathing",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Booklet on the care and the first weeks of a recorder",
+   "publisher": "Moeck",
+   "url": "https://www.moeck.com/fileadmin/user_upload/Moeck_KM_englisch_Ansicht.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tribute to the Flute: A Literature Review of Playing-Related Problems in Flautists, 2024",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10875341/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Articles on the bass recorder, Helen Hooker",
+   "publisher": "Helen Hooker",
+   "url": "https://www.helenhooker.co.uk/blog/tag/bass",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Bass recorder, first lesson",
+   "publisher": "Dolmetsch Online",
+   "url": "https://www.dolmetsch.com/blesson1.htm",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How to Play Tin Whistle for Beginners",
+   "publisher": "Tin Whistle Tab",
+   "url": "https://www.tinwhistletab.com/guides/how-to-play-tin-whistle-for-beginners",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tin Whistle Blowing, Breath Control and Creating Sound",
+   "publisher": "Learn Tin Whistle",
+   "url": "https://learntinwhistle.com/lessons/tin-whistle-breath-control/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How to Hold an Ocarina",
+   "publisher": "Pure Ocarinas",
+   "url": "https://pureocarinas.com/ocarina-tutorial/how-to-hold-an-ocarina",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How to Play Ocarina",
+   "publisher": "Pure Ocarinas",
+   "url": "https://pureocarinas.com/how-to-play-ocarina",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Ergonomics of Transverse Ocarinas",
+   "publisher": "Pure Ocarinas",
+   "url": "https://pureocarinas.com/ocarina-ergonomics",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Essai d’une méthode pour apprendre à jouer de la flûte traversière, Johann Joachim Quantz, 1752",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/details/bub_gb_Du05AAAAIAAJ",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "From Baroque to Modern: A Flute for Every Period, an interview with Wendy Rolfe, 2012",
+   "publisher": "The Instrumentalist",
+   "url": "https://theinstrumentalist.com/november-2012-flute-talk/from-baroque-to-modern-a-flute-for-every-period-an-interview-with-wendy-rolfe/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Quantz on the Embouchure, passages of 1752 in English",
+   "publisher": "Flute Beaudin",
+   "url": "https://www.flutebeaudin.com/assets/Quantz-on-the-Embouchure.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How to Play the Flute: Playing the Flute",
+   "publisher": "Yamaha Musical Instrument Guide",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/flute/play",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Foundation to Flute Playing, Ernest F. Wagner, 1918",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/details/foundationtoflu00wagn",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Flute and Flute-Playing, Theobald Boehm, translated by Dayton C. Miller, 1908",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/details/flutefluteplayi00bh",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How to Warm Up to Practice Flute, Jennifer Cluff",
+   "publisher": "Jen Cluff",
+   "url": "https://jencluff.substack.com/p/how-to-warm-up-to-practice-flute",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Burpees for Burgers: Getting Back into Flute Playing Shape, Rachel Taylor Geier, 2022",
+   "publisher": "Rachel Taylor Geier",
+   "url": "https://racheltaylorgeier.org/2022/02/12/burpees-for-burgers-getting-back-into-flute-playing-shape/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "A Sleight of Lung: Circular Breathing, Rachel Taylor Geier, 2022",
+   "publisher": "Rachel Taylor Geier",
+   "url": "https://racheltaylorgeier.org/2022/03/12/a-slight-of-lung-circular-breathing/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mechanics of circular breathing in wind musicians, Peng and others, 2015",
+   "publisher": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25234541/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Returning to Flute",
+   "publisher": "The Flute Collective",
+   "url": "https://theflutecollective.com/returning-to-flute/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Starting Piccolo, Jennifer Cluff",
+   "publisher": "Jen Cluff",
+   "url": "https://jencluff.substack.com/p/starting-piccolo",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sound exposure of professional orchestral musicians during solitary practice, O’Brien and others, 2013",
+   "publisher": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24116413/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "What 30 Minutes for 30 Days Can Do for Your Piccolo Playing, Cynthia Ellis, 2010",
+   "publisher": "The Instrumentalist",
+   "url": "https://theinstrumentalist.com/october-2010-flute-talk/what-30-minutes-for-30-days-can-do-for-your-piccolo-playing/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "On Playing Piccolo, an interview with Peter Verhoyen, 2013",
+   "publisher": "The Instrumentalist",
+   "url": "https://theinstrumentalist.com/december-2013-flute-talk/on-playing-piccolo/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Embouchure Tips for Flexibility and Endurance, Cynthia Ellis, 2014",
+   "publisher": "The Instrumentalist",
+   "url": "https://theinstrumentalist.com/april-2014-flute-talk/embouchure-tips-for-flexibility-and-endurance/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Getting Started Playing Alto, Bass and Contrabass Flutes, Phyllis Avidan Louke",
+   "publisher": "Phyllis Avidan Louke",
+   "url": "https://www.phyllislouke.com/resources/articles/getting-started-playing-alto-bass-and-contrabass-flutes/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Alto Fluteyness",
+   "publisher": "The Flute Examiner",
+   "url": "https://thefluteexaminer.com/alto-fluteyness/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Big Flute Basics, Phyllis Avidan Louke, 2015",
+   "publisher": "The Instrumentalist",
+   "url": "https://theinstrumentalist.com/july-august-2015-flute-talk/big-flute-basics/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Shawm (Renaissance)",
+   "publisher": "Case Western Reserve University",
+   "url": "https://caslabs.case.edu/medren/renaissance-instruments/shawm-renaissance/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Shawm",
+   "publisher": "Essential Vermeer",
+   "url": "https://www.essentialvermeer.com/folk_music/shawm_a.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Shawm",
+   "publisher": "Sackpfeyffer zu Linden",
+   "url": "http://www.sackpfeyffer-zu-linden.de/shawm.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Crumhorn",
+   "publisher": "Essential Vermeer",
+   "url": "https://www.essentialvermeer.com/folk_music/crumhorn.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Crumhorn: a Short History",
+   "publisher": "Early Music Muse",
+   "url": "https://earlymusicmuse.com/crumhorn-short-history/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Dulcian",
+   "publisher": "World Instruments",
+   "url": "https://worldinstruments.org/instruments/dulcian/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Teaching and Playing the Bassoon: Embouchure, Carol Lowe, 2024",
+   "publisher": "State University of New York",
+   "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/embouchure-hugging-the-reed-with-your-lips-teaching-and-playing-the-bassoon-a-modern-guide/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Grand Method for the Bassoon, Eugène Jancourt",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/details/grandmethodforba00janc",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Bassoon Studies, Opus 8, volume 1, Julius Weissenborn",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/details/imslp-studies-op8-weissenborn-julius",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Bassoonists’ medical problems, current state of knowledge, Dawson, 2012",
+   "publisher": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22739824/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Racketts",
+   "publisher": "Baltimore Recorders",
+   "url": "https://www.baltimorerecorders.org/html/instruments/racketts.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Rackett",
+   "publisher": "Kunsthistorisches Museum Vienna",
+   "url": "https://www.khm.at/en/artworks/rackett-84933",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Oboe Art and Method, Martin Schuring, first chapters",
+   "publisher": "Oxford University Press",
+   "url": "https://api.pageplace.de/preview/DT0400.9780199705580_A39997667/preview-9780199705580_A39997667.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "A Solid Foundation on the Oboe, Erin Hannigan, 2024",
+   "publisher": "The Instrumentalist",
+   "url": "https://theinstrumentalist.com/april-may-2024/a-solid-foundation-on-the-oboe/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The Oboe, part 1: Hand and Wrist Issues",
+   "publisher": "University of Iowa Health Care",
+   "url": "https://iowaprotocols.medicine.uiowa.edu/protocols/oboe-part-1-hand-and-wrist-issues-orthopedic-considerations-music-and-medicine-monday",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Complete Method for the Oboe, Apollon Marie-Rose Barret",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/details/completemethodfo01barr",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Oboe and bassoon, in Teaching Healthy Musicianship",
+   "publisher": "Ebrary",
+   "url": "https://ebrary.net/129366/education/oboe",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How to Play the Oboe: Playing the Oboe",
+   "publisher": "Yamaha Musical Instrument Guide",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/oboe/play",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Practical Tutor for the Oboe and the Cor Anglais, Otto Langey, 1911",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/details/practical-tutor-for-the-oboe-and-the-cor-anglais-mt-362.-l-28",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Oboe Warm-Up Regimen, M. Isaac Ripple, 2018",
+   "publisher": "M. Isaac Ripple",
+   "url": "https://s3-us-east-2.amazonaws.com/stagetime-production/project_files/454/Oboe_Warm-Up_Regimen.pdf?1687997829=",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Oboe and English Horn, part 2: The Instrument and the Physiology",
+   "publisher": "University of Iowa Health Care",
+   "url": "https://iowaprotocols.medicine.uiowa.edu/node/1526",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Beginner’s Toolkit: Oboe, Anna Mattix",
+   "publisher": "Buffalo Philharmonic Orchestra",
+   "url": "https://bpo.org/wp-content/uploads/2020/12/Mattix-BTK.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Changes in intraocular pressure before, during, and after playing Thai Traditional, Thai Folk, and Western wind instruments, Jatechayanon and others, 2025",
+   "publisher": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41129537/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Increased intraocular pressure and visual field defects in high resistance wind instrument players, Schuman and others, 2000",
+   "publisher": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10647731/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Medical Issues in Playing the Oboe: A Literature Review, Banzhoff and others, 2017",
+   "publisher": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29231958/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Velopharyngeal Incompetence in Musicians: A State-of-the-Art Review",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10608608/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Oboe d’amore",
+   "publisher": "World Instruments",
+   "url": "https://worldinstruments.org/instruments/oboe-damore/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Oboe da caccia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Oboe_da_caccia",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "English Horn 101 for Oboe Players, Martin Schuring",
+   "publisher": "Band Director Media Group",
+   "url": "https://banddirector.com/woodwinds/double-reeds/english-horn-101-for-oboe-players/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Cor anglais",
+   "publisher": "World Instruments",
+   "url": "https://worldinstruments.org/instruments/cor-anglais/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Heckelphone",
+   "publisher": "World Instruments",
+   "url": "https://worldinstruments.org/instruments/heckelphone/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Top Ten Tips for Happy Bassoonists, Jason Worzbyt",
+   "publisher": "Jason Worzbyt",
+   "url": "https://jasonworzbyt.com/top-ten-tips-for-happy-bassoonists/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Teaching and Playing the Bassoon: Posture, Carol Lowe, 2024",
+   "publisher": "State University of New York",
+   "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/bassoon-posture-teaching-and-playing-the-bassoon-a-modern-guide/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Teaching and Playing the Bassoon: Bocals and Seat Straps, Carol Lowe, 2024",
+   "publisher": "State University of New York",
+   "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/bocals-and-seat-straps-teaching-and-playing-the-bassoon-a-modern-guide/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How to Play the Bassoon: Playing the Bassoon",
+   "publisher": "Yamaha Musical Instrument Guide",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/bassoon/play",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Teaching and Playing the Bassoon: Hand Position, Carol Lowe, 2024",
+   "publisher": "State University of New York",
+   "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/hand-position-teaching-and-playing-the-bassoon-a-modern-guide/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Teaching and Playing the Bassoon: Breathing and Blowing, Carol Lowe, 2024",
+   "publisher": "State University of New York",
+   "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/breathing-its-a-wind-instrument-teaching-and-playing-the-bassoon-a-modern-guide/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Teaching and Playing the Bassoon: Articulation, Carol Lowe, 2024",
+   "publisher": "State University of New York",
+   "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/articulation-using-the-front-of-the-tongue-teaching-and-playing-the-bassoon-a-modern-guide/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Teaching and Playing the Bassoon: About Half-hole Technique, Carol Lowe, 2024",
+   "publisher": "State University of New York",
+   "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/about-half-hole-technique/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Teaching and Playing the Bassoon: Helpful Daily Habits, Carol Lowe, 2024",
+   "publisher": "State University of New York",
+   "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/helpful-daily-habits/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Teaching and Playing the Bassoon: A Bassoon for Small Hands, Carol Lowe, 2024",
+   "publisher": "State University of New York",
+   "url": "https://lowecc.pressbooks.sunycreate.cloud/chapter/hand-size/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The high prevalence of injury among female bassoonists, Brusky, 2010",
+   "publisher": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21120270/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Hypersensitivity pneumonitis among wind musicians, an overlooked disease?",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5553096/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Contrabassoon",
+   "publisher": "World Instruments",
+   "url": "https://worldinstruments.org/instruments/contrabassoon/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ultimate Piping Guide, Vincent Janoski, 2006",
+   "publisher": "School of Scottish Bagpiping",
+   "url": "http://www.sospb.com/uploads/6/3/3/7/6337854/ultimatepiping012306.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Checklist for a Comfortable Bagpipe",
+   "publisher": "J. Higgins",
+   "url": "https://www.jhiggins.net/blog/checklist-for-a-comfortable-bagpipe/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Etiology of Pneumoparotid: A Systematic Review",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9821654/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "The Number 1 Mistake Bagpipers Make with Their Blowpipe, Jori Chisholm, 2024",
+   "publisher": "BagpipeLessons.com",
+   "url": "https://bagpipelessons.com/learn/video/the-1-mistake-bagpipers-make-with-their-blowpipe-and-how-to-fix-it-for-stronger-and-pain-free-piping/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Henderson’s Bagpipe Tutor",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/details/hendersons-bagpipe-tutor-adj",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Frequently Asked Questions, Jori Chisholm",
+   "publisher": "BagpipeLessons.com",
+   "url": "https://bagpipelessons.com/frequently-asked-questions/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Music in a bag? Controlling the bag of Majorcan and Galician bagpipes, Ernoult and others, 2017",
+   "publisher": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28964060/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "When Are You Ready to Move from Practice Chanter to the Bagpipe?",
+   "publisher": "Highland Bagpipe",
+   "url": "https://www.highlandbagpipe.com/blog/when-are-you-ready-to-move-from-practice-chanter-to-the-bagpipe",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Doctors identify potential ‘bagpipe lung’ hazard for wind instrument players, 2016",
+   "publisher": "Medical Xpress",
+   "url": "https://medicalxpress.com/news/2016-08-doctors-potential-bagpipe-lung-hazard.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Playing the Bagpipes: A Risk Factor for Glaucoma Progression?, Schwarzer and others, 2024 (only the title is free to read)",
+   "publisher": "PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38653263/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Bass oboe",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bass_oboe",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "From Swiss Flutes to Consorts: the Transverse Flute, c. 1470 to 1640, PhD thesis, Nancy Hadden, 2010",
+   "publisher": "University of Leeds",
+   "url": "https://etheses.whiterose.ac.uk/id/eprint/2581/1/Hadden_N_Music_PhD_2010.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How to Play a Slide Whistle",
+   "publisher": "Our Pastimes",
+   "url": "https://ourpastimes.com/how-to-play-a-slide-whistle-12451980.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Glaucoma",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/conditions/glaucoma/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "A Guide to the Oboe and English Horn",
+   "publisher": "oboeguide.com",
+   "url": "https://www.oboeguide.com/oboe.pdf",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Intraocular Pressure Fluctuations and the Role of the Valsalva Maneuver in Young Professional Musicians (abstract)",
+   "publisher": "Ophthalmology",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42031135/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Noise-Induced Hearing Loss",
+   "publisher": "NIOSH",
+   "url": "https://www.cdc.gov/niosh/noise/about/noise.html",
+   "read": "2026-12-31"
+  }
+ ],
+ "items": {
+  "panpipes": {
+   "form": {
+    "how": "stand",
+    "ref": 0,
+    "also": [
+     1
+    ],
+    "text": "The head stays still and the hands move the pipes along the lips. For the siku of the Andes, the low pipes are at the right and the two rows stand one behind the other. The row farther from the face is a little higher, so that the lips can reach it.",
+    "points": [
+     {
+      "at": "head",
+      "text": "Keep it still. The pipes move.",
+      "ref": 0
+     },
+     {
+      "at": "mouth",
+      "text": "Blow across the pipe as across a bottle.",
+      "ref": 0
+     },
+     {
+      "at": "instrument",
+      "text": "Tilt the pipes about 45 degrees, so the air meets the far edge.",
+      "ref": 0
+     },
+     {
+      "at": "left-hand",
+      "text": "On the European pan flute it carries the pipes and can shake them gently.",
+      "ref": 1
+     },
+     {
+      "at": "breath",
+      "text": "Several notes on one breath. A breath for each note makes you dizzy.",
+      "ref": 2
+     }
+    ]
+   },
+   "first": [
+    "Take one middle pipe. Purse the lips and blow half of the air into it and half across it.",
+    "Tilt the pipe slowly until the tone is clear.",
+    "Move to the next pipe with the hands. Do not turn the head.",
+    "Play two or three notes on one breath. If you feel dizzy, stop and breathe normally.",
+    "Learn a short song. One player calls songs the best way to learn it."
+   ],
+   "technique": [
+    {
+     "name": "Two players, one tune",
+     "how": "In the Andes, the notes of the scale are shared between two rows. One player has one row and the other player the next. They take turns note by note, and only together do they play the melody.",
+     "try": "Find a partner. Play a scale in which each of you has every second note.",
+     "ref": 0,
+     "also": [
+      2
+     ]
+    },
+    {
+     "name": "Short strong start",
+     "how": "Say a quick “t” without voice at the start of a note. The more forward the tongue lies, the stronger the start.",
+     "try": "Play eight short notes on one pipe, and let each one ring in the same way.",
+     "ref": 0,
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Half steps by a tilt",
+     "how": "Tilt the lower end of the pipes away from you and relax the lips, and the note goes down by a half step. The larger the pipe, the larger the tilt. It works only downward.",
+     "try": "Slide one middle pipe down and up again on one breath, slowly.",
+     "ref": 1
+    },
+    {
+     "name": "Jumps",
+     "how": "A jump is hard when the direction changes and the next jump has another width. Practice the way of the hands without a tone first.",
+     "try": "Jump up three pipes and back again. Look straight ahead and let the hands learn the way.",
+     "ref": 1
+    },
+    {
+     "name": "A rolled r",
+     "how": "Roll the tongue as in the Spanish “rr” while you blow. The tone gets rough and strong.",
+     "try": "Do it on a low pipe for two beats.",
+     "ref": 0
+    }
+   ],
+   "faults": [
+    {
+     "sign": "You feel dizzy.",
+     "cause": "A new breath for each note, so you breathe too much.",
+     "fix": "Stop and sit down. Later take several notes on one breath.",
+     "ref": 2,
+     "evidence": "teachers"
+    },
+    {
+     "sign": "Only air is heard on the low pipes.",
+     "cause": "The air is too fast.",
+     "fix": "Low pipes want a lot of slow air. Give the note more time to start.",
+     "ref": 1
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "No source gives minutes. Stop at the first sign of dizziness.",
+     "work": "Single pipes, neighbors, and a song with a partner.",
+     "goal": "The next pipe speaks at once, without a search for the edge.",
+     "ref": 2,
+     "also": [
+      0
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "years 2 to 5",
+     "time": "I found no source with a time.",
+     "work": "Half steps by a tilt and jumps that change direction.",
+     "goal": "A jump of an octave and back sounds as sure as two neighbors.",
+     "ref": 1,
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "I found no source with a time. In the Andes players share the notes and dance while they blow. A teaching guide says that moving helps the body when you blow so much.",
+     "work": "Playing while you walk, with a partner and a drum.",
+     "goal": "The tune stays whole when you both move.",
+     "ref": 2,
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "march",
+     "why": "The siku is often played while people dance or march.",
+     "ref": 2,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "low-breath",
+     "why": "Players easily breathe too much. This brings the breath back to calm between the songs.",
+     "ref": 2,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "neck-nod",
+     "why": "The head stays still while the hands work. These small muscles hold it.",
+     "ref": 0,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "shoulder-rolls",
+     "why": "Both arms are up in front of the chest and move from side to side."
+    }
+   ],
+   "special": [
+    {
+     "name": "Notes shared by two",
+     "how": "Two players share a scale and then a song. Keep each tone until the partner starts the next one.",
+     "dose": "One song, a few times. The source gives no number.",
+     "care": "Rest as soon as one of you feels dizzy.",
+     "ref": 2,
+     "also": [
+      0
+     ],
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "Players easily breathe too much and get dizzy. This is the experience of teachers. I found no study of panpipe players.",
+     "prevent": "Share the notes with a partner and take several notes on one breath. When you feel light in the head, stop, sit down and breathe normally. If it does not go away soon, see a doctor.",
+     "ref": 2,
+     "evidence": "teachers"
+    }
+   ]
+  },
+  "aulos": {
+   "form": {
+    "how": "stand",
+    "ref": 3,
+    "also": [
+     4
+    ],
+    "text": "Nobody has played the aulos without a break since ancient times. Today a few specialists play copies. The two pipes stand apart like a V, each with its own reed in one corner of the mouth, and each hand plays one pipe.",
+    "points": [
+     {
+      "at": "mouth",
+      "text": "One reed in each corner. The cheeks may puff out.",
+      "ref": 3
+     },
+     {
+      "at": "head",
+      "text": "A leather strap around the head can support the cheeks.",
+      "ref": 4,
+      "also": [
+       3
+      ]
+     },
+     {
+      "at": "breath",
+      "text": "In through the nose while the cheeks go on blowing.",
+      "ref": 3,
+      "also": [
+       4
+      ]
+     },
+     {
+      "at": "left-hand",
+      "text": "Each hand holds and plays its own pipe.",
+      "ref": 3
+     }
+    ]
+   },
+   "first": [
+    "If you have glaucoma, an illness of the eye, ask your eye doctor before you begin.",
+    "No lesson book from ancient times tells us how to begin. This order is our own suggestion.",
+    "Begin with one pipe. Get a steady tone from its reed.",
+    "Then take the second pipe alone.",
+    "Put both reeds in the corners of the mouth and hold one long low note on each.",
+    "Keep one pipe on its note and move the fingers of the other."
+   ],
+   "technique": [
+    {
+     "name": "Breath in a circle",
+     "how": "The cheeks hold a small store of air. They push it out while the nose takes in new air, so the sound never stops.",
+     "try": "Practice it with a straw in a glass of water, half a breath at a time. Stop if you feel dizzy.",
+     "ref": 3,
+     "also": [
+      5
+     ]
+    },
+    {
+     "name": "The strap",
+     "how": "In Greek and Roman times players wore a leather strap across the cheeks, called phorbeia. A player of today says that with it they could go on all night.",
+     "try": "Puff out the cheeks a little without effort. Lay two flat hands on them and feel how the hands help.",
+     "ref": 3,
+     "also": [
+      4
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The cheeks and lips get tired at once.",
+     "cause": "The breath in a circle needs strong lips, and you have two reeds.",
+     "fix": "Play for a very short time and rest. In old times a strap helped to hold the cheeks.",
+     "ref": 3,
+     "also": [
+      4
+     ]
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "No tradition of teaching has survived. A player of today told a newspaper that his lips last for about six minutes.",
+     "work": "One pipe, then two, then the breath in a circle.",
+     "goal": "Two steady notes at the same time.",
+     "ref": 3,
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "jaw-rest",
+     "why": "Two reeds and the pressure of the air keep lips and jaw at work."
+    },
+    {
+     "exercise": "low-breath",
+     "why": "It calms the breath between two tries."
+    },
+    {
+     "exercise": "wrist-circles",
+     "why": "Each hand carries a pipe alone."
+    }
+   ],
+   "watch": [
+    {
+     "text": "I found no study of aulos players. High notes on the oboe and on other wind instruments raise the pressure in the eye for a short time.",
+     "prevent": "If you have glaucoma, a disease that harms the nerve of the eye, often with too much pressure, ask your eye doctor first. Stop when you feel dizzy or feel pressure in the head. Sudden strong pain in the eye or blurred sight needs medical help at once.",
+     "ref": 6,
+     "also": [
+      63,
+      97
+     ],
+     "evidence": "study"
+    },
+    {
+     "text": "Puffed cheeks can press air into the gland that makes saliva in front of the ear. The cheek then swells and can hurt. This is rare. A review collected 170 patients: 8.8 percent got it from a wind instrument, and 23.5 percent from habits such as blowing out the cheeks. In most cases it goes away by itself.",
+     "prevent": "If a cheek swells, hurts or crackles under the finger, stop playing and see a doctor before you puff the cheeks again.",
+     "ref": 86,
+     "evidence": "review"
+    }
+   ]
+  },
+  "recorder": {
+   "form": {
+    "how": "stand",
+    "ref": 7,
+    "also": [
+     8,
+     9
+    ],
+    "text": "Hold the recorder in front of the body at about 45 degrees. The left hand is on top and the right hand below. The lower lip, the right thumb and the left middle finger carry the tube, so the other fingers are free.",
+    "points": [
+     {
+      "at": "head",
+      "text": "Head over heart, heart over hips. The head weighs about 5 kilograms.",
+      "ref": 7
+     },
+     {
+      "at": "shoulders",
+      "text": "Low and loose. They like to climb when a player is nervous.",
+      "ref": 7
+     },
+     {
+      "at": "right-elbow",
+      "text": "Hanging down, with a little space to the ribs. Do not lift it.",
+      "ref": 7
+     },
+     {
+      "at": "left-hand",
+      "text": "The thumb closes the hole at the back. Do not press.",
+      "ref": 9,
+      "also": [
+       7
+      ]
+     },
+     {
+      "at": "right-hand",
+      "text": "The thumb stands behind the middle finger. Many beginners put it too high.",
+      "ref": 8
+     },
+     {
+      "at": "mouth",
+      "text": "Only the tip of the beak goes between the lips. The jaw stays loose.",
+      "ref": 9,
+      "also": [
+       7
+      ]
+     },
+     {
+      "at": "breath",
+      "text": "Let the air out steadily. Do not fill the lungs to the top.",
+      "ref": 8
+     },
+     {
+      "at": "feet",
+      "text": "As wide as the hips, with the weight on both. The knees stay loose.",
+      "ref": 7
+     }
+    ]
+   },
+   "first": [
+    "Rest the beak on the lower lip and close the upper lip over it. The teeth do not touch it.",
+    "Close the thumb hole and the first hole with the left hand, and breathe out softly with “too”. This note is B.",
+    "Add the next finger for A and one more for G. Put the flat pads on the holes, not the tips.",
+    "If it whistles, blow more gently, and look for a hole that is not closed.",
+    "When G, A and B are clean, add the right fingers one after the other. Each leak spoils the lowest note."
+   ],
+   "technique": [
+    {
+     "name": "One steady stream",
+     "how": "The recorder pushes back very little, so the player alone must keep the air even. Think of a lake without waves.",
+     "try": "Hiss out a slow “sss” for ten seconds. Then play G with the same even air.",
+     "ref": 10,
+     "also": [
+      7
+     ]
+    },
+    {
+     "name": "Clean tongue",
+     "how": "Start each note with the tip of the tongue as in “too” or “doo”. Only the tip moves. The air goes on behind it.",
+     "try": "Play eight equal notes on a middle note, and then eight on a low note with a softer “doo”.",
+     "ref": 9,
+     "also": [
+      7
+     ]
+    },
+    {
+     "name": "Small fast fingers",
+     "how": "Fingers stay round and near the holes and touch with the soft pads. When two or more fingers move, they must arrive together.",
+     "try": "Slur five notes up and down, one note on each beat at 72 beats in a minute, in front of a mirror.",
+     "ref": 11,
+     "also": [
+      7
+     ]
+    },
+    {
+     "name": "Slow air low, fast air high",
+     "how": "Low notes need slow air and high notes need fast air. Fast is not the same as hard. Each note has a center where it sounds best.",
+     "try": "Hold a low note, a middle note and a high note. Look for the place where each one rings.",
+     "ref": 7
+    },
+    {
+     "name": "The half open thumb",
+     "how": "For high notes the left thumb opens its hole a little. Bend the joint of the thumb for this and do not press the nail into the wood.",
+     "try": "Close the thumb hole and the five upper holes. This is E on the soprano and A on the alto. Change eight times to the same note an octave higher. Only the thumb moves.",
+     "ref": 7,
+     "also": [
+      8
+     ]
+    },
+    {
+     "name": "Vibrato with air or with a finger",
+     "how": "Vibrato is a small wave in the tone. The belly can make it with more and less air, or a finger can make it at the edge of a hole. It is an ornament and not a habit.",
+     "try": "Without the recorder, blow “fff” in slow waves. Then do the same on G.",
+     "ref": 7
+    }
+   ],
+   "faults": [
+    {
+     "sign": "A high whistle instead of the note.",
+     "cause": "You blow too hard, or a hole is not closed.",
+     "fix": "Blow more gently. Ask someone to look at your fingers, and first at the right ring finger.",
+     "ref": 8
+    },
+    {
+     "sign": "You feel short of air although the lungs are full.",
+     "cause": "You breathe in too much and too little goes out.",
+     "fix": "Take a smaller breath, and breathe out before you breathe in.",
+     "ref": 8,
+     "also": [
+      7
+     ]
+    },
+    {
+     "sign": "The left thumb hurts or feels stiff.",
+     "cause": "The thumb presses, or its joint is locked. It is the most sensitive finger of recorder players.",
+     "fix": "Stop and let the hand rest. Then hold the thumb loose and a little bent. If the pain comes back, see a doctor or a physiotherapist.",
+     "ref": 7,
+     "evidence": "teachers"
+    },
+    {
+     "sign": "The neck gets tired.",
+     "cause": "The recorder hangs down along the body, and the head follows it.",
+     "fix": "Lift the recorder to about 45 degrees and let the head float up.",
+     "ref": 7,
+     "evidence": "teachers"
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "A new recorder of wood sets the limit: about 5 minutes a day in the first week, 10 in the second and 15 in the third. From the fourth week it is about 30 minutes, and not more in the first six weeks. This is the rule of a maker, because the wood must get used to the damp air. A recorder of plastic does not have this limit.",
+     "work": "Long notes and slow steps in the low and middle register.",
+     "goal": "Five notes in a row without a whistle.",
+     "ref": 12,
+     "evidence": "teachers"
+    },
+    {
+     "when": "first year",
+     "time": "Three steps of five minutes each, every day for a month. This is the custom of a teacher.",
+     "work": "Slow scale with four beats on each note, then groups of five notes slurred, then the same groups faster.",
+     "goal": "A recording from the end of the month sounds clearly better than one from its start.",
+     "ref": 11,
+     "evidence": "teachers"
+    },
+    {
+     "when": "years 2 to 5",
+     "time": "About 30 minutes, well planned. A teacher says that this can do what once took her an hour or more.",
+     "work": "Long tones first, then whole scales, high notes with the half open thumb, and one hard place of a piece.",
+     "goal": "High notes start softly and without a crack.",
+     "ref": 11,
+     "also": [
+      7
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "Long tones at the start of every day. The sources give no minutes, and I found no study on the best time.",
+     "work": "A very slow scale in which each note finds its center, then the loud and soft side of each note.",
+     "goal": "You can play broad and thin tones without a change of pitch.",
+     "ref": 7,
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "neck-nod",
+     "why": "The head likes to fall forward to the beak. This wakes the small muscles that hold it up.",
+     "ref": 7,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "shoulder-rolls",
+     "why": "High shoulders are a common habit of recorder players. This makes you feel the difference.",
+     "ref": 7,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "tendon-glides",
+     "why": "The fingers stay round over the holes for a long time. This takes them through their whole way."
+    },
+    {
+     "exercise": "low-breath",
+     "why": "The recorder needs an even flow and not a large breath.",
+     "ref": 10,
+     "evidence": "teachers"
+    }
+   ],
+   "special": [
+    {
+     "name": "The lake",
+     "how": "Play a very slow scale. Hold each note until it has no wave and no hiss, and look for the place where it rings most.",
+     "dose": "Every day at the start. With little time, take one low, one middle and one high note.",
+     "care": "Keep the jaw still and the thumb loose.",
+     "ref": 7,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Even speed",
+     "how": "Slur five notes up and down with a metronome. Make them faster only while they stay equal. Then join the groups to a whole scale.",
+     "dose": "Five minutes a day, the custom of a teacher.",
+     "care": "Small moves. Slow down when the fingers begin to press.",
+     "ref": 11,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "In a survey, 63.2 percent of the recorder players had discomfort in the neck and 42.1 percent in the right arm. A survey shows how often, not why.",
+     "prevent": "Lift the recorder and not the elbows. For a large recorder use a strap. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 13,
+     "evidence": "survey"
+    },
+    {
+     "text": "A few people get a rash from the wood. One player of 69 years reacted to a recorder of cocobolo.",
+     "prevent": "If lips or skin itch, stop, show it to a doctor, and try a recorder of another wood or of plastic.",
+     "ref": 13,
+     "evidence": "clinical"
+    }
+   ]
+  },
+  "alto-recorder": {
+   "as": "recorder",
+   "form": {
+    "how": "stand",
+    "ref": 12,
+    "also": [
+     7
+    ],
+    "text": "It is held like the soprano, but the holes lie farther apart and the hands are lower. It is a recorder in F: the same fingers give other notes than on the soprano. If your hands are too small for the stretch, wait a little, or ask a maker for keys.",
+    "points": [
+     {
+      "at": "left-hand",
+      "text": "Close the holes with soft pads. Do not press on the wide stretch.",
+      "ref": 8
+     },
+     {
+      "at": "right-hand",
+      "text": "The thumb may stand a little lower than on the soprano. A thumb rest helps.",
+      "ref": 7,
+      "also": [
+       12
+      ]
+     },
+     {
+      "at": "breath",
+      "text": "A larger recorder wants a deeper breath, but not a harder one.",
+      "ref": 14
+     }
+    ]
+   },
+   "technique": [
+    {
+     "name": "Think in F",
+     "how": "All fingers closed give F here and not C. Learn the names again from the first notes, and do not count up from the soprano.",
+     "try": "Finger B, A and G of the soprano. Say the new names E, D and C aloud while you play them.",
+     "ref": 12
+    }
+   ],
+   "first": [
+    "Rest the beak on the lower lip and close the upper lip over it. The teeth do not touch it.",
+    "Close the thumb hole and the first hole with the left hand, and breathe out softly with “too”. On this recorder the note is E.",
+    "Add the next finger for D and one more for C. Put the flat pads on the holes, not the tips.",
+    "If it whistles, blow more gently, and look for a hole that is not closed.",
+    "When C, D and E are clean, add the right fingers one after the other. The lowest note is F."
+   ]
+  },
+  "bass-recorder": {
+   "as": "recorder",
+   "form": {
+    "how": "sit",
+    "ref": 14,
+    "also": [
+     15
+    ],
+    "text": "Sit upright. The bell stands between the calves or on a small spike, or the recorder hangs on a strap. You blow through a bent pipe, or the head of the recorder is bent toward you. Bring the bass to your mouth and never stretch the chin to the bass.",
+    "points": [
+     {
+      "at": "neck",
+      "text": "A strap across one shoulder and the back spares it.",
+      "ref": 14
+     },
+     {
+      "at": "head",
+      "text": "Do not push the chin forward. Change the height of the bass or of the seat.",
+      "ref": 14
+     },
+     {
+      "at": "knees",
+      "text": "The bell can rest between the calves.",
+      "ref": 14
+     },
+     {
+      "at": "breath",
+      "text": "Deeper breath, but not hard. Breathe at more places.",
+      "ref": 14
+     },
+     {
+      "at": "right-hand",
+      "text": "The thumb stands at the level of the fifth hole or lower.",
+      "ref": 7
+     },
+     {
+      "at": "mouth",
+      "text": "Blow into the pipe or the bent head. The jaw stays loose.",
+      "ref": 15
+     },
+     {
+      "at": "feet",
+      "text": "Flat on the floor. Sit at the front of the chair.",
+      "ref": 8
+     }
+    ]
+   },
+   "first": [
+    "Set the strap or the spike first, until the mouthpiece comes to your lips by itself.",
+    "Look into a mirror from the side. The neck must be long and the chin not in front.",
+    "Play a middle note with a very soft “doo” and slow, warm air.",
+    "Go down one note at a time. Set the lowest joint so that the little finger reaches its key without a stretch."
+   ],
+   "technique": [
+    {
+     "name": "Soft tongue",
+     "how": "A strong tongue makes a noise at the start of each note on a large recorder. Use a gentle “doo”, also for high notes.",
+     "try": "Start low G four times. Make each start softer until the noise is gone.",
+     "ref": 14
+    },
+    {
+     "name": "Plan the breath",
+     "how": "The bass takes a lot of air. Find extra places to breathe before the tone falls. In a group, two players of the same part breathe at different places.",
+     "try": "Mark each breath of a page with a pencil, and then keep to it.",
+     "ref": 14
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The neck gets tired.",
+     "cause": "The bass hangs or stands at the wrong height, and the chin goes out to it.",
+     "fix": "Stop and change the strap, the spike or the chair, until the bass comes to you. A strap across one shoulder spares the neck. If the pain stays, see a doctor.",
+     "ref": 14,
+     "also": [
+      15
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "sign": "Long notes sink at the end.",
+     "cause": "The air runs out before the phrase ends.",
+     "fix": "Breathe earlier, and keep the air moving until the last beat.",
+     "ref": 14
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "chin-back",
+     "why": "A bass that stands too low pulls the chin forward. This is the opposite move.",
+     "ref": 14,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "sit-stand",
+     "why": "You sit for the whole rehearsal. Get up in each pause."
+    }
+   ]
+  },
+  "tin-whistle": {
+   "form": {
+    "how": "sit",
+    "ref": 16,
+    "also": [
+     17
+    ],
+    "text": "Hold the whistle down and away from you at about 45 degrees. Left hand on top and right hand below, or the other way, but never change later. Both thumbs support the tube from below.",
+    "points": [
+     {
+      "at": "mouth",
+      "text": "The tip rests on the lower lip. The teeth do not touch it.",
+      "ref": 16,
+      "also": [
+       17
+      ]
+     },
+     {
+      "at": "breath",
+      "text": "Breathe into it as gently as you fog a mirror.",
+      "ref": 16
+     },
+     {
+      "at": "left-hand",
+      "text": "Flat pads on the holes, not the tips. Straight, soft fingers.",
+      "ref": 16
+     },
+     {
+      "at": "right-hand",
+      "text": "The ring finger is the one that leaks most often.",
+      "ref": 16
+     },
+     {
+      "at": "back",
+      "text": "Upright, sitting or standing, so that the air can flow.",
+      "ref": 17
+     }
+    ]
+   },
+   "first": [
+    "Take a whistle in D. Most tunes and lessons are for this size. A low whistle has a wide stretch, so leave it for later.",
+    "Close the three upper holes with the left hand and breathe out softly with “too”. This note is G.",
+    "Lift the ring finger for A, and then the middle finger for B. Many first tunes need only B, A and G.",
+    "Add the right fingers down to low D. It needs the softest breath.",
+    "If low D squeaks, lift and set the fingers one after the other until you find the leak."
+   ],
+   "technique": [
+    {
+     "name": "Air without a gap",
+     "how": "Do not stop the breath between notes. The air goes on, and the fingers and the tongue make the notes.",
+     "try": "Play the scale of D up and down on two breaths, with no hole in the sound.",
+     "ref": 17
+    },
+    {
+     "name": "Tongue first",
+     "how": "Begin each note with “too”. Players of Irish music later use quick touches of a finger for many of these starts.",
+     "try": "Play four equal notes on each step of the scale.",
+     "ref": 16
+    },
+    {
+     "name": "The second octave",
+     "how": "The same fingers with faster air give the higher octave. Only high D is different: lift the top finger.",
+     "try": "Jump from low E to high E and back, five times. Then do it with F sharp and G.",
+     "ref": 16,
+     "also": [
+      17
+     ]
+    },
+    {
+     "name": "Steady high notes",
+     "how": "Find the exact air for each high note. Too little and it falls down, too much and it squeaks.",
+     "try": "Hold each high note for two or three seconds.",
+     "ref": 17
+    }
+   ],
+   "faults": [
+    {
+     "sign": "Low notes squeal or jump up.",
+     "cause": "Too much air.",
+     "fix": "Think of breathing, not of blowing.",
+     "ref": 16,
+     "also": [
+      17
+     ]
+    },
+    {
+     "sign": "The tone is full of air.",
+     "cause": "A finger leaks at the edge of a hole.",
+     "fix": "Lay the flat pad over the middle of the hole. More pressure does not help.",
+     "ref": 16
+    },
+    {
+     "sign": "Fingers are slow and stiff.",
+     "cause": "The hands hold the whistle too tight.",
+     "fix": "Let the thumbs carry it, and move only the fingers.",
+     "ref": 16
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "10 to 15 minutes a day: 2 for long notes, 3 for the scale and the rest for a tune. It is a custom of teachers, who find this better than an hour on Sunday.",
+     "work": "Long D, G and A, the scale of D, and easy tunes that you can sing.",
+     "goal": "A phrase works three times in a row without a mistake. Then make it a little faster.",
+     "ref": 16,
+     "evidence": "teachers"
+    },
+    {
+     "when": "first year",
+     "time": "The same short daily time, with a metronome at 60 to 80. A custom of teachers.",
+     "work": "The second octave, more tunes, one phrase at a time.",
+     "goal": "You play several easy tunes without stopping.",
+     "ref": 16,
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "I found no source with a time for players of many years.",
+     "work": "Octave jumps, held high notes, and fast dance tunes with finger ornaments, which take years.",
+     "goal": "The high octave is steady even when it is quiet.",
+     "ref": 17,
+     "also": [
+      16
+     ],
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "fist-spread",
+     "why": "It loosens the fingers that lie flat on the tube."
+    },
+    {
+     "exercise": "wrist-circles",
+     "why": "The hands stand still in one place while the fingers work."
+    },
+    {
+     "exercise": "shoulder-rolls",
+     "why": "Sessions are long and players sit close together. Let the shoulders down between the tunes."
+    }
+   ],
+   "special": [
+    {
+     "name": "Octave jumps",
+     "how": "Play a low note, then the same note an octave higher, and come back. Take the next note of the scale.",
+     "dose": "A few jumps on each note, every day. The source names no number.",
+     "care": "High notes are sharp in the ear. Play them in a large room.",
+     "ref": 17,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "I found no study of the health of whistle players. In a survey of flute and recorder players, the neck was named most often.",
+     "prevent": "Bring the whistle up and not the head down. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 13,
+     "evidence": "survey"
+    }
+   ]
+  },
+  "ocarina": {
+   "form": {
+    "how": "sit",
+    "ref": 18,
+    "also": [
+     19
+    ],
+    "text": "Hold the ocarina level with the ground. The left palm looks at you and the right palm looks away. Most of the weight lies on the straight right thumb, and the right little finger balances it.",
+    "points": [
+     {
+      "at": "head",
+      "text": "Turn it a little to the left.",
+      "ref": 18
+     },
+     {
+      "at": "mouth",
+      "text": "Lips as in “boo”. The teeth never touch the mouthpiece.",
+      "ref": 19
+     },
+     {
+      "at": "left-wrist",
+      "text": "Straight, neither bent in nor out.",
+      "ref": 18
+     },
+     {
+      "at": "right-hand",
+      "text": "The thumb stays straight and level. It carries most of the weight.",
+      "ref": 18
+     },
+     {
+      "at": "left-hand",
+      "text": "Soft pads in the middle of each hole. Hold it as loosely as you can.",
+      "ref": 19
+     },
+     {
+      "at": "left-elbow",
+      "text": "Low and a little away from the body.",
+      "ref": 18
+     }
+    ]
+   },
+   "first": [
+    "Never cover the opening on the bottom next to the mouthpiece. The sound is made there.",
+    "Close the holes for G, a note in the middle. It needs fewer fingers than the low notes.",
+    "Blow from very soft to stronger, and listen how the note climbs. Stay where it is clear and in tune.",
+    "Add A and B, and look at a tuner. Each higher note needs a little more air.",
+    "Then go down to low C one finger at a time."
+   ],
+   "technique": [
+    {
+     "name": "The breath curve",
+     "how": "On the ocarina the air makes the pitch too. Each note has its own pressure, and it grows from low to high.",
+     "try": "Play the scale of C with a tuner. Hold each note until the needle stands still.",
+     "ref": 19
+    },
+    {
+     "name": "Loose hands",
+     "how": "Many players hold it too tight because they are afraid to drop it. It balances between the right thumb and the right little finger.",
+     "try": "Hold it very tight for a moment, and then let go until it is barely steady. Play with this grip.",
+     "ref": 19,
+     "also": [
+      18
+     ]
+    },
+    {
+     "name": "High notes with three supports",
+     "how": "For the highest notes almost all fingers are up. The right thumb, the right little finger and the left index finger hold the ocarina then. They rest beside their holes.",
+     "try": "Without blowing, change from high C to high F and watch in a mirror that nothing tips.",
+     "ref": 20,
+     "also": [
+      18
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": "You are out of tune although the fingers are right.",
+     "cause": "The air does not fit the note.",
+     "fix": "Learn the pressure of each note with a tuner.",
+     "ref": 19
+    },
+    {
+     "sign": "High notes screech.",
+     "cause": "Too much air, or an ocarina that is hard to play up there.",
+     "fix": "Come from the note below and add only a little air.",
+     "ref": 19,
+     "also": [
+      20
+     ]
+    },
+    {
+     "sign": "The right thumb hurts.",
+     "cause": "It bends backward under the weight.",
+     "fix": "Stop and rest it. Then play with the joint straight. If the pain comes back, see a doctor.",
+     "ref": 18,
+     "evidence": "teachers"
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "The sources give no minutes. Take short sessions and put it down when the thumb gets tired.",
+     "work": "Five notes in the middle and easy tunes, with a mirror for the hands.",
+     "goal": "The tuner shows the right note without a search.",
+     "ref": 19,
+     "also": [
+      18
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "years 2 to 5",
+     "time": "I found no source with a time.",
+     "work": "High notes with three supports, and jumps between low and high.",
+     "goal": "The ocarina does not move in the hands when all fingers are up.",
+     "ref": 20,
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "wrist-circles",
+     "why": "Both wrists stay turned in one place. Move them in each pause.",
+     "ref": 18,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "forearm-stretch",
+     "why": "The muscles that hold the thumb and the fingers lie in the forearm."
+    },
+    {
+     "exercise": "shoulder-rolls",
+     "why": "The arms are held in front of the chest."
+    }
+   ],
+   "special": [
+    {
+     "name": "Slow scale with a tuner",
+     "how": "Hold each note until it is clear and in tune, and feel how much air it takes. Then close the eyes and find the same air again.",
+     "dose": "One slow scale in each session. This is a simple pattern and not a tested dose.",
+     "care": "Stop if you feel dizzy.",
+     "ref": 19,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "A bent wrist or a thumb that bends backward can hurt. This is the experience of a maker and player. I found no study of ocarina players.",
+     "prevent": "Choose an ocarina whose holes fit your hands with straight wrists. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 20,
+     "also": [
+      18
+     ],
+     "evidence": "teachers"
+    }
+   ]
+  },
+  "baroque-flute": {
+   "form": {
+    "how": "stand",
+    "ref": 9,
+    "also": [
+     21,
+     22
+    ],
+    "text": "A flute of wood with six open holes and one key for the right little finger. Stand straight with the head a little to the left. Today it is played by specialists for old music, and the old tutors of Hotteterre and Quantz are still their first books.",
+    "points": [
+     {
+      "at": "head",
+      "text": "Upright, and turned a little toward the left shoulder.",
+      "ref": 9
+     },
+     {
+      "at": "mouth",
+      "text": "A smaller hole than today. The lips make a narrow stream.",
+      "ref": 22
+     },
+     {
+      "at": "left-hand",
+      "text": "The flute lies on the index finger near the knuckle. The thumb faces finger two.",
+      "ref": 21
+     },
+     {
+      "at": "right-hand",
+      "text": "The thumb stands below the index finger. Do not force a wide stretch.",
+      "ref": 21,
+      "also": [
+       22
+      ]
+     },
+     {
+      "at": "left-elbow",
+      "text": "Teachers disagree. Quantz holds it away from the body, Hotteterre keeps it near.",
+      "ref": 21,
+      "also": [
+       9
+      ]
+     },
+     {
+      "at": "breath",
+      "text": "Less air for the soft notes F and B flat, or they crack.",
+      "ref": 22
+     }
+    ]
+   },
+   "first": [
+    "Blow with no finger down until the tone comes at once. Turn the flute in and out in front of a mirror.",
+    "Put down the left fingers one after the other, and listen that each note stays clear.",
+    "Then add the right fingers down to D. Every hole must be closed fully.",
+    "Do not fight for the lowest note. It comes later."
+   ],
+   "technique": [
+    {
+     "name": "Cover half of the hole",
+     "how": "The lip closes about half of the hole. Too open is loud and rough, too closed is weak.",
+     "try": "Hold one note, and turn the flute slowly from too open to too closed. Stop where the tone is round.",
+     "ref": 21
+    },
+    {
+     "name": "Lips for high and low",
+     "how": "For higher notes push chin and lips a little forward and make the opening smaller. For low notes draw the lips back and let it grow longer.",
+     "try": "Slur from the low D to the D above it with the lips alone.",
+     "ref": 23
+    },
+    {
+     "name": "Each note has its color",
+     "how": "F sharp and B are strong. F and B flat are quiet, because their fingerings are weaker. Give each note the air that it wants and do not try to make them equal.",
+     "try": "Play the scale of D, then the scale of G minor, and listen to the change of color.",
+     "ref": 22
+    },
+    {
+     "name": "Strong and light tongue",
+     "how": "Quantz starts strong notes with “ti” and light ones with “di” or “ri”. Pairs of notes then swing a little.",
+     "try": "Speak “ti di ri di” four times, then play it on one note.",
+     "ref": 22
+    },
+    {
+     "name": "Vibrato with a finger",
+     "how": "Vibrato is a small wave in the tone. Here a finger makes it at the edge of an open hole. It is an ornament for single long notes.",
+     "try": "Hold a long G and let a finger beat lightly at the edge of the next open hole.",
+     "ref": 22
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The low notes do not speak.",
+     "cause": "One hole leaks a little.",
+     "fix": "Play down from the top one finger at a time. The note that fails shows you the finger.",
+     "ref": 9
+    },
+    {
+     "sign": "F or B flat cracks.",
+     "cause": "As much air as for the strong notes.",
+     "fix": "Take less air on these notes and let them be soft.",
+     "ref": 22
+    },
+    {
+     "sign": "The tone hisses.",
+     "cause": "The lips are pressed too tight.",
+     "fix": "Let the lips go until the hiss is gone.",
+     "ref": 23
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "A little at a time, so that the hands can get used to the wide holes. The source gives no minutes.",
+     "work": "Open notes, then the scale of D, slowly.",
+     "goal": "All six holes close without a look at them.",
+     "ref": 22,
+     "evidence": "teachers"
+    },
+    {
+     "when": "first year",
+     "time": "Quantz gives no fixed time for everyone. He warns about one hour a day, which is slow, and about the whole day, which harms the body.",
+     "work": "Easy keys such as D and G, long tones by half steps with a tuner.",
+     "goal": "You know by ear which notes are strong and which are quiet.",
+     "ref": 21,
+     "also": [
+      22
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "One hour a day keeps lips, tongue and fingers in order, wrote Quantz in 1752. It is experience, not a study.",
+     "work": "Long tones by half steps, daily exercises in all keys, and trills in small amounts.",
+     "goal": "A fresh tone and free fingers after the hour.",
+     "ref": 21,
+     "also": [
+      22
+     ],
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "head-turns",
+     "why": "The head is turned to the left for a long time.",
+     "ref": 9,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "finger-band",
+     "why": "Wide open holes ask the hand to stay open.",
+     "ref": 22,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "tendon-glides",
+     "why": "Move the fingers through their full way after slow music with stretched hands."
+    },
+    {
+     "exercise": "blade-set",
+     "why": "Both arms are held out from the body, as Quantz asks. The shoulder blades hold them.",
+     "ref": 21,
+     "evidence": "teachers"
+    }
+   ],
+   "special": [
+    {
+     "name": "Half steps with a tuner",
+     "how": "Slur slowly to the next lower half step and stay there until it is in tune. Then go on.",
+     "dose": "The first work of each session. The source gives no minutes.",
+     "care": "Stop when the lips lose the center of the tone.",
+     "ref": 22,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Few trills",
+     "how": "A trill is a fast change between two notes. Practice it lightly and only for a short time.",
+     "dose": "Quantz gives no number. He says that long trill practice makes the fingers stiff, like a knife that is sharpened all day.",
+     "care": "Shake the hand loose after each one.",
+     "ref": 21,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "Some baroque flutes have holes so far apart that they strain the hand. This is the experience of a professional player. I found no study.",
+     "prevent": "Choose a flute that fits your hand, or turn the head joint in so that the holes come closer. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 22,
+     "evidence": "teachers"
+    }
+   ]
+  },
+  "flute": {
+   "form": {
+    "how": "stand",
+    "ref": 9,
+    "also": [
+     21,
+     24,
+     25,
+     26
+    ],
+    "text": "Stand or sit tall. The flute lies to the right across the body, and its end points a little down. The base of the left index finger, the right thumb and the place below the lower lip carry it, so no finger has to grip.",
+    "points": [
+     {
+      "at": "head",
+      "text": "Turn it a little to the left and keep it upright. Do not bend it down.",
+      "ref": 9
+     },
+     {
+      "at": "shoulders",
+      "text": "Let them stay low when the hands come up.",
+      "ref": 9,
+      "also": [
+       24
+      ]
+     },
+     {
+      "at": "left-elbow",
+      "text": "Hold it away from the ribs, a little in front of you.",
+      "ref": 21,
+      "also": [
+       25
+      ]
+     },
+     {
+      "at": "left-hand",
+      "text": "The base of the index finger always touches the flute.",
+      "ref": 24
+     },
+     {
+      "at": "right-hand",
+      "text": "The thumb stands below the index finger. The other fingers stay near the keys.",
+      "ref": 21,
+      "also": [
+       26
+      ]
+     },
+     {
+      "at": "mouth",
+      "text": "The lower lip covers no more than half of the hole.",
+      "ref": 25,
+      "also": [
+       21
+      ]
+     },
+     {
+      "at": "breath",
+      "text": "Breathe in through the mouth, and only as much as the phrase needs.",
+      "ref": 25
+     },
+     {
+      "at": "feet",
+      "text": "Stand on both feet. A tutor from 1707 puts the left foot in front.",
+      "ref": 9
+     }
+    ]
+   },
+   "first": [
+    "Take only the head joint. This is the top part with the hole that you blow across.",
+    "Close the lips and put the edge of the hole below the lower lip. Then roll it out until the lip covers no more than half of the hole.",
+    "Smile a little, breathe out with a quiet “too”, and aim a narrow stream of air at the far edge of the hole.",
+    "Turn the head joint a little in and out until the tone is clear. A mirror shows you the small opening of the lips.",
+    "Put the flute together. Hold the C in the middle of the staff, which needs very few fingers. Play it softly and long.",
+    "Close one more key and slur to B, then go to B flat and A. Keep the lips and the air as they were."
+   ],
+   "technique": [
+    {
+     "name": "Aim the air",
+     "how": "The air stream hits the far edge of the hole, and this makes the tone. Each octave needs its own direction: lower into the hole for low notes, more across it for high notes. An octave is the distance from one note to the next note with the same name.",
+     "try": "Play low G, then the G above it with the same fingers. Change only the lips and the air. Do it five times.",
+     "ref": 26,
+     "also": [
+      23
+     ]
+    },
+    {
+     "name": "Long tones",
+     "how": "Hold one note and listen from its start to its end. Begin in the middle or low register, where the tone comes most easily. A register is a group of notes that need about the same lips and air.",
+     "try": "Slur slowly from low B to B flat. Rest, let go of every muscle, and then begin again.",
+     "ref": 27,
+     "also": [
+      26
+     ]
+    },
+    {
+     "name": "Start a note with the tongue",
+     "how": "Say “too”. The tongue opens the way for the air, and the air makes the note. A start with “foo” sounds less clear.",
+     "try": "Play one note eight times with “too”. Each start must sound like the first one.",
+     "ref": 24,
+     "also": [
+      25
+     ]
+    },
+    {
+     "name": "Quiet fingers",
+     "how": "Keep all fingers at the same small height above the keys. A high finger comes too late and claps on the key. No muscle of the hand or the arm needs to be tight.",
+     "try": "Play a slow scale in front of a mirror, all notes on one breath and slurred. Find the finger that jumps highest.",
+     "ref": 26
+    },
+    {
+     "name": "Practice only the hard notes",
+     "how": "Do not play the whole piece again for one bad place. Take the few notes that stop you, play them very slowly and slurred, and make them faster only when no wrong note sounds between them.",
+     "try": "Choose three notes from your piece. Play them slowly until they are clean, and then add one note before and one note after them.",
+     "ref": 26
+    },
+    {
+     "name": "Loud and soft at the same pitch",
+     "how": "A note that grows wants to go sharp, which means too high. A note that fades wants to go flat, too low. Correct this with the lips and do not blow too hard.",
+     "try": "Hold one note with a tuner. Begin softly, grow, and fade again. The needle must stay in its place.",
+     "ref": 25,
+     "also": [
+      26
+     ]
+    },
+    {
+     "name": "The high register",
+     "how": "High notes tire the lips more than low notes. First wait until the low notes are clear and full. Then go up in small steps over many months.",
+     "try": "Leave the high notes for your second session of the day. Work on them for no more than ten minutes.",
+     "ref": 27
+    },
+    {
+     "name": "Harmonics",
+     "how": "Keep the fingers of a low note and aim the air higher. The flute then gives higher notes, which are called harmonics. This teaches the lips each direction and makes the low register strong.",
+     "try": "Finger low C and look for the C one octave higher, and then for the G above it.",
+     "ref": 26,
+     "also": [
+      28
+     ]
+    },
+    {
+     "name": "Circular breathing",
+     "how": "The cheeks push out a small store of air while you breathe in through the nose. The tone does not stop. It takes months or years, and it is harder on the flute than on the oboe, because the flute gives little resistance.",
+     "try": "Blow bubbles through a thin straw into a glass of water. Keep them going with the cheeks alone for one second.",
+     "ref": 29,
+     "also": [
+      5,
+      30
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The tone has a loud rushing noise.",
+     "cause": "Too much air, or air that misses the edge.",
+     "fix": "Blow less, not more. Go back to the head joint and find the right direction again.",
+     "ref": 26,
+     "also": [
+      31
+     ]
+    },
+    {
+     "sign": "A low note jumps up to a higher one.",
+     "cause": "The air is too fast for the low note.",
+     "fix": "Slow the air and aim it lower. Then come down to the note one half step at a time.",
+     "ref": 24,
+     "also": [
+      26
+     ]
+    },
+    {
+     "sign": "The pitch goes down when you play softly.",
+     "cause": "The opening of the lips is too wide.",
+     "fix": "Make the opening smaller, and practice soft endings with a tuner.",
+     "ref": 25
+    },
+    {
+     "sign": "Fast passages are uneven and the keys clap.",
+     "cause": "The fingers rise too high, and not all to the same height.",
+     "fix": "Slur the passage slowly before a mirror with fingers that stay near the keys.",
+     "ref": 26
+    },
+    {
+     "sign": "The flute rolls in the hands, and the fingers hold it tight.",
+     "cause": "The right thumb does not stop the roll.",
+     "fix": "Put the thumb below the index finger. A thumb rest that stops the roll can take strain from the hand.",
+     "ref": 13,
+     "also": [
+      21
+     ]
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "5 to 10 minutes of simple single tones, with a rest for the whole body every few seconds. This is the custom of a teacher.",
+     "work": "Slow low notes, two at a time, and very easy tunes. No high notes yet.",
+     "goal": "The low notes sound clear and full, and the flute feels easy to hold.",
+     "ref": 27,
+     "evidence": "teachers"
+    },
+    {
+     "when": "first year",
+     "time": "Of each session, 10 to 15 minutes are for long tones. A method from 1918 says never an hour or more without a stop, and 15 careful minutes are worth more than hours without care.",
+     "work": "Long tones, slurred scales, “too” on every note, and short pieces.",
+     "goal": "You can hold the middle notes at the same strength and pitch until the breath ends.",
+     "ref": 25,
+     "evidence": "teachers"
+    },
+    {
+     "when": "years 2 to 5",
+     "time": "Two sessions of about 20 minutes, with the high register in the second one. This is the custom of a teacher.",
+     "work": "All scales, then thirds, fourths and larger steps, long tones that grow and fade, and first harmonics.",
+     "goal": "Large jumps speak at once, and the lips are not tired after the second session.",
+     "ref": 27,
+     "also": [
+      26
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "In 1752 Quantz gave a student two hours in the morning and two after lunch, with rests. For a trained player he found one hour a day enough. He warned that playing all day weakens the body. No study has tested these numbers.",
+     "work": "Long tones that grow and fade, the few hard places of your music, and scales played from memory.",
+     "goal": "The tone at the end of the day is as clear as in the morning.",
+     "ref": 21,
+     "evidence": "teachers"
+    },
+    {
+     "when": "after a break",
+     "time": "10 minutes at first, then 20, then 30. Stay at 30 minutes for a whole week, and only then try 45. This is the custom of a teacher. After pain, an injury or an illness, take the smaller steps on the page about time and rest, and ask a doctor or a physiotherapist first.",
+     "work": "Let someone service the flute. Then play head joint, middle long tones, harmonics, and low notes. High notes come last.",
+     "goal": "30 minutes feel comfortable on each day of one week.",
+     "ref": 28,
+     "also": [
+      31
+     ],
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "head-turns",
+     "why": "The head stays turned to the left while you play. Give it the way to the right too.",
+     "ref": 9,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "blade-set",
+     "why": "Both arms are up in front of the body for the whole piece, so the shoulder blades need a steady base."
+    },
+    {
+     "exercise": "band-open",
+     "why": "It opens the front of the body after the arms have worked on one side."
+    },
+    {
+     "exercise": "cross-arm",
+     "why": "The left arm reaches across the chest. Compare both sides and stretch only as far as it feels easy."
+    },
+    {
+     "exercise": "finger-band",
+     "why": "The fingers of the flute mostly lift and wait. This trains the muscles that open the hand."
+    },
+    {
+     "exercise": "low-breath",
+     "why": "The flute gives little resistance, so a calm breath and a slow release count for more than a large one.",
+     "ref": 29,
+     "evidence": "teachers"
+    }
+   ],
+   "special": [
+    {
+     "name": "Tones that grow and fade",
+     "how": "Hold a note of the middle register. Begin very softly, grow, and fade to nothing at the same pitch. Rest for one bar and take the next note.",
+     "dose": "15 to 20 minutes for a trained player, in a method from 1918. Beginners stay with even tones.",
+     "care": "Stop when the lips begin to tire. Lips that go on when they are tired get weaker, not stronger.",
+     "ref": 25,
+     "evidence": "teachers"
+    },
+    {
+     "name": "High long tones",
+     "how": "Play soft and slow tones in the high register after a good warm-up in the low one.",
+     "dose": "Up to 10 minutes for less trained players, in the second session of the day. This is a custom of teachers.",
+     "care": "The right ear is near the tone. Use an earplug, and end with low notes. High notes raise the pressure in the eye for a short time. If you have glaucoma, ask your eye doctor first.",
+     "ref": 27,
+     "also": [
+      13,
+      99
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "name": "Octaves upward",
+     "how": "Begin on low G. Slur to the middle G, then to the high G, and come back. Move the start up by a half step. The lips do the work, not more air.",
+     "dose": "A few octaves in each session. The source names no number.",
+     "care": "Leave the highest octave out when you come back after a break.",
+     "ref": 28,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Circular breathing in small steps",
+     "how": "Straw and water first, then the head joint, then one easy middle note.",
+     "dose": "5 to 10 minutes a day, a teacher’s advice.",
+     "care": "Take only half a breath. Stop if you feel dizzy.",
+     "ref": 29,
+     "also": [
+      5
+     ],
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "Pain of the neck, the back and the arms is common. In one survey, 49.7 percent of flute players had had pain that disturbed their playing, and 25.8 percent had to stop for a longer time. In another one, the neck was named most often.",
+     "prevent": "Bring the flute to the head, not the head to the flute, and put it down often. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 13,
+     "evidence": "survey"
+    },
+    {
+     "text": "The flute is loud at the right ear. In one study, players alone in a room got a mean of 99.5 dB(A) at the right ear and 92.1 at the left.",
+     "prevent": "Use an earplug at least on the right side for long high work, and a room with soft surfaces. If your ears ring or sounds are dull after you play, stop for the day. If it stays, see a doctor.",
+     "ref": 13,
+     "also": [
+      32,
+      33,
+      100
+     ],
+     "evidence": "study"
+    },
+    {
+     "text": "Rarely, the lips, the jaw or single fingers stop obeying while you play, without pain. This is called dystonia. Studies describe only small groups of flute players.",
+     "prevent": "I found no proven way to prevent it. Do not practice against it with more force. See a doctor for the nerves who knows musicians.",
+     "ref": 13,
+     "evidence": "review"
+    }
+   ]
+  },
+  "piccolo": {
+   "as": "flute",
+   "form": {
+    "how": "stand",
+    "ref": 34,
+    "also": [
+     32
+    ],
+    "text": "Stand as you do with the flute, but everything is smaller and closer. The piccolo rests between the base of the left index finger and the right thumb. The hands are near each other, so watch that they do not become tight.",
+    "points": [
+     {
+      "at": "shoulders",
+      "text": "The right one likes to climb on so small an instrument. Let it sink.",
+      "ref": 34
+     },
+     {
+      "at": "mouth",
+      "text": "It sits a little higher on the lower lip than the flute. The opening is smaller.",
+      "ref": 34,
+      "also": [
+       35
+      ]
+     },
+     {
+      "at": "left-hand",
+      "text": "Balance the tube at the knuckle of the index finger. Do not grip it.",
+      "ref": 34
+     },
+     {
+      "at": "right-hand",
+      "text": "Small moves only. The fingers stay as near to the keys as they can.",
+      "ref": 34
+     },
+     {
+      "at": "breath",
+      "text": "Fast air, but only a little of it.",
+      "ref": 34
+     }
+    ]
+   },
+   "first": [
+    "Get a clear and easy high G on the flute first. The piccolo uses the same fast air.",
+    "Put the piccolo a little higher on the lower lip than the flute.",
+    "Start in the low register with soft long tones and slow tunes.",
+    "Put in earplugs before you begin. High notes are the loudest."
+   ],
+   "technique": [
+    {
+     "name": "Little air, fast air",
+     "how": "A small tube needs a small stream that moves fast. Too much air makes the tone harsh and out of tune.",
+     "try": "Play one middle note as quietly as you can, and keep it clear to the end.",
+     "ref": 34
+    },
+    {
+     "name": "Learn it on the flute",
+     "how": "Learn notes, tongue and phrases on the flute first. Then play the passage only a few times on the piccolo. This saves the ears.",
+     "try": "Take eight bars. Play them ten times on the flute and twice on the piccolo.",
+     "ref": 32
+    },
+    {
+     "name": "Start without the tongue",
+     "how": "Open the lips with a soft “p” and follow with the air of a long “fff”. Soft entries become possible in this way.",
+     "try": "Start each half step from the C in the staff to the next C with “p”.",
+     "ref": 35
+    },
+    {
+     "name": "Keep the high notes up",
+     "how": "High notes of the piccolo easily go flat, because players are afraid of the loud sound and slow the air. Keep the air fast.",
+     "try": "With earplugs, hold one high note against a tuner for one breath.",
+     "ref": 32
+    },
+    {
+     "name": "Harmonics",
+     "how": "Keep the fingers of a low note and aim the air higher. The piccolo then gives higher notes, which are called harmonics. Most piccolos have no low C, so begin on D.",
+     "try": "Put in earplugs. Finger low D and look for the D one octave higher, and then for the A above it.",
+     "ref": 26
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The sound is harsh and loud.",
+     "cause": "Flute air in a piccolo.",
+     "fix": "Take less air and keep its speed. Work from the middle register.",
+     "ref": 34
+    },
+    {
+     "sign": "The lips pinch and the tone gets thin.",
+     "cause": "The player squeezes the opening to make it small.",
+     "fix": "Push the lips a little forward, as for a kiss. Firm is right, tight is wrong.",
+     "ref": 34
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "Pieces of 15 minutes for someone who is new to it. This is the custom of a professional player.",
+     "work": "Go no higher than the high E for two weeks. Then add a third at a time.",
+     "goal": "The low and middle notes sound round without force.",
+     "ref": 36,
+     "evidence": "teachers"
+    },
+    {
+     "when": "years 2 to 5",
+     "time": "About 30 minutes a day: 15 for long tones, 10 for scales or a study, and the rest for special fingerings. This is the custom of a professional player. Wear earplugs the whole time.",
+     "work": "Long tones in all registers, trills for small finger moves, scales.",
+     "goal": "The piccolo is ready on any day, without a week of preparation.",
+     "ref": 34,
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "Never more than 45 minutes without a short break, and stop at about 80 percent of what would tire you. This is the custom of a professional player.",
+     "work": "Arpeggios, which are chords played one note after the other, first over one octave and then over the whole range.",
+     "goal": "You finish with strength left.",
+     "ref": 36,
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "shoulder-rolls",
+     "why": "The right shoulder climbs toward the ear on the piccolo. This shows you the difference between high and low.",
+     "ref": 34,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "wrist-circles",
+     "why": "The hands stand close together and make very small moves. Loosen them in each pause.",
+     "ref": 34,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "fist-spread",
+     "why": "The fingers stay bent over small keys. Open them wide now and then."
+    }
+   ],
+   "special": [
+    {
+     "name": "Slurred arpeggios that grow",
+     "how": "Play three notes of a chord up and down on one breath. Begin with one octave and add notes at the top over the weeks.",
+     "dose": "The source gives no number. Stop at about 80 percent of what would tire you.",
+     "care": "Wear earplugs in the third octave.",
+     "ref": 36,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Open the lips again",
+     "how": "After the piccolo, play the alto flute or low long tones on the flute before you go on with other music.",
+     "dose": "A few minutes after each piccolo session, a custom of players.",
+     "care": "The low tones must feel wide and easy.",
+     "ref": 36,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "The piccolo is among the loudest things next to an ear. One study measured only three flute and piccolo players. Alone in a room, the piccolo gave a mean of 104.5 dB(A) at the right ear and 97.8 at the left. A health rule for work allows 85 dB(A) for eight hours, and half of the time for each 3 dB(A) more. At 104.5 dB(A) that is about five minutes a day.",
+     "prevent": "Wear earplugs whenever you practice the piccolo. Rest every five minutes when you work above the D of the third octave, and play in a large room with curtains or carpet. If your ears ring or sounds are dull after you play, stop for the day. If it stays, see a doctor.",
+     "ref": 13,
+     "also": [
+      32,
+      100
+     ],
+     "evidence": "study"
+    }
+   ]
+  },
+  "alto-flute": {
+   "as": "flute",
+   "form": {
+    "how": "stand",
+    "ref": 37,
+    "also": [
+     38
+    ],
+    "text": "It is held like the flute, but it is about 20 centimeters longer and heavier. A straight head joint needs long arms. A curved head joint brings the keys closer, and this helps small players.",
+    "points": [
+     {
+      "at": "mouth",
+      "text": "The hole sits lower on the face. Cover more of it and open the lips wider.",
+      "ref": 38
+     },
+     {
+      "at": "breath",
+      "text": "More air, but slower air. Breathe more often than on the flute.",
+      "ref": 38
+     },
+     {
+      "at": "right-hand",
+      "text": "The thumb helps to carry more weight than on the flute. Put it down in rests.",
+      "ref": 37
+     },
+     {
+      "at": "left-hand",
+      "text": "Leave free space for the index finger at the C key when the head is curved.",
+      "ref": 39
+     },
+     {
+      "at": "instrument",
+      "text": "A curved head that stands above the tube balances best, says one teacher.",
+      "ref": 39
+     }
+    ]
+   },
+   "first": [
+    "Turn the head joint in more than you would on the flute.",
+    "Play long tones on A, G and F of the low octave with slow and warm air.",
+    "Then play the same note one octave higher. Aim a little higher, and do not blow faster.",
+    "If the first note cracks, the air is too fast."
+   ],
+   "technique": [
+    {
+     "name": "Slow air",
+     "how": "The larger the flute, the slower the air. Fast air makes the note jump to a wrong one or go sharp.",
+     "try": "Play G in three octaves with the slowest air that still makes each note speak.",
+     "ref": 38
+    },
+    {
+     "name": "Firm lips for low notes",
+     "how": "The best tones are the low ones, and they need a firmer upper lip than you may expect.",
+     "try": "Go down from G to low C in half steps, softly, with the upper lip firm.",
+     "ref": 38
+    },
+    {
+     "name": "Clear tonguing",
+     "how": "Large flutes answer late. Use a crisp tongue near the lips, and make short notes really short.",
+     "try": "Play four short notes on low D. The space between them must be silent.",
+     "ref": 39
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The first note cracks, or a high note is much too sharp.",
+     "cause": "The air is as fast as on the flute.",
+     "fix": "Slow the air and let the note come to you.",
+     "ref": 38
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "The sources give no minutes. Take short sessions, because the weight tires you sooner than the flute does.",
+     "work": "Easy tunes from a beginner’s book, even if you play the flute well.",
+     "goal": "Low notes speak without a crack.",
+     "ref": 38,
+     "also": [
+      37
+     ],
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "side-raise",
+     "why": "The alto flute weighs more than the flute, and both arms stay up.",
+     "ref": 37,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "plank",
+     "why": "A long tube to one side pulls at the trunk. The trunk holds against it."
+    }
+   ],
+   "watch": [
+    {
+     "text": "The extra weight tires you sooner than the flute does. This comes from the experience of players. I found no study of the alto flute.",
+     "prevent": "On the alto, try the curved head joint if you have to stretch. Change to the small flute or rest before the arm gets heavy. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 37,
+     "evidence": "teachers"
+    }
+   ]
+  },
+  "bass-flute": {
+   "as": "alto-flute",
+   "form": {
+    "how": "stand",
+    "ref": 37,
+    "also": [
+     39
+    ],
+    "text": "Stand or sit. The tube is almost twice as long as that of the flute, so the head joint bends back toward the mouth. A small metal arm, called a crutch, sits between the left thumb and the left index finger and helps to balance it. Most of the weight still lands on the right thumb.",
+    "points": [
+     {
+      "at": "left-hand",
+      "text": "The crutch lies in the soft fold beside the thumb. Set its length to your hand.",
+      "ref": 37
+     },
+     {
+      "at": "right-hand",
+      "text": "The thumb takes most of the weight. Rest it as often as the music allows.",
+      "ref": 37
+     },
+     {
+      "at": "breath",
+      "text": "It needs far more air than the flute, and the air moves slowly.",
+      "ref": 37
+     },
+     {
+      "at": "mouth",
+      "text": "A wide opening of the lips, with a hole that you turn in a little.",
+      "ref": 37,
+      "also": [
+       38
+      ]
+     },
+     {
+      "at": "instrument",
+      "text": "The bent head joint brings the hole to your mouth. Do not lean to it.",
+      "ref": 37
+     }
+    ]
+   },
+   "first": [
+    "Set the crutch so that the left fingers reach all keys without a stretch.",
+    "Start with long tones on A, G and F of the low octave.",
+    "Then play each of them with the octave above it.",
+    "Breathe early and often, and prepare each breath as a part of the music."
+   ],
+   "technique": [
+    {
+     "name": "Warm the pads",
+     "how": "Blow warm air on the pads of the closed keys. A little moisture lets them close better, and low notes speak sooner.",
+     "try": "Play low D, warm the pads, and play it again.",
+     "ref": 39
+    },
+    {
+     "name": "Tongue at the front",
+     "how": "Put the tip of the tongue between the lips for the start of a note. The large tube then answers more clearly.",
+     "try": "Play four quarter notes on low F with this start.",
+     "ref": 39
+    }
+   ],
+   "watch": [
+    {
+     "text": "The right hand gets tired in long sessions. This comes from the experience of players. I found no study of the bass flute.",
+     "prevent": "Use the crutch, or a peg under the instrument if yours takes one, and put it on a stand in each rest. If the thumb or the wrist hurts, stop. If the pain comes back, see a doctor.",
+     "ref": 37,
+     "evidence": "teachers"
+    }
+   ]
+  },
+  "shawm": {
+   "form": {
+    "how": "stand",
+    "ref": 40,
+    "also": [
+     41,
+     4,
+     42
+    ],
+    "text": "The shawm is a loud ancestor of the oboe. The European copies have a small wooden cup below the reed, on which the lips can rest. In many countries of Asia and Africa players take the whole reed into the mouth. They breathe in a circle, so the sound never stops.",
+    "points": [
+     {
+      "at": "mouth",
+      "text": "Lips on the reed or against the cup. The ways of playing differ.",
+      "ref": 40,
+      "also": [
+       4
+      ]
+     },
+     {
+      "at": "breath",
+      "text": "Strong and steady. All shawms sound loud.",
+      "ref": 42
+     },
+     {
+      "at": "left-hand",
+      "text": "Above. On some shawms the thumb has a hole at the back.",
+      "ref": 42
+     },
+     {
+      "at": "instrument",
+      "text": "Loud. Point its open end away from the ears of others.",
+      "ref": 42
+     }
+    ]
+   },
+   "first": [
+    "If you have glaucoma, an illness of the eye, ask your eye doctor before you begin.",
+    "Wet the reed and sound it alone.",
+    "Set the lips on the reed so that they touch the wooden cup.",
+    "Give strong and even air. A shawm hardly plays softly.",
+    "Close the holes from the top, one after the other.",
+    "Put in earplugs, and practice in a large room or outside."
+   ],
+   "technique": [
+    {
+     "name": "Three ways to hold the reed",
+     "how": "The lips can hold the reed as on the oboe. The reed can stand free in the mouth. Or a cap covers it, and the lips do not touch it. Choose the way of the tradition that you learn.",
+     "try": "Sound the reed with the lips on it, and then with the lips on the cup. Hear the change.",
+     "ref": 42,
+     "also": [
+      4
+     ]
+    },
+    {
+     "name": "Take turns",
+     "how": "Old pictures of shawm bands show one player at rest while the others play. The lips need it.",
+     "try": "Play in pairs, four bars each.",
+     "ref": 41
+    },
+    {
+     "name": "Breath in a circle",
+     "how": "In most traditions outside Europe the cheeks go on blowing while the nose breathes in.",
+     "try": "Learn it with a thin straw and a glass of water first. Stop if you feel dizzy.",
+     "ref": 4,
+     "also": [
+      5
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The lips give up after a few minutes.",
+     "cause": "The lips hold the reed alone, and this is a strain.",
+     "fix": "Rest the lips on the cup, take a softer reed and make more pauses.",
+     "ref": 41
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "I found no source with minutes. Play a few minutes, then rest until the lips feel normal.",
+     "work": "Reed alone, long notes, five notes in a row.",
+     "goal": "A steady note without a wobble.",
+     "ref": 41,
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "I found no source with a time. Players in bands share the work.",
+     "work": "Dance tunes with a partner, and breath in a circle if your tradition uses it.",
+     "goal": "You can play a whole dance and still have a firm lip.",
+     "ref": 41,
+     "also": [
+      4
+     ],
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "jaw-rest",
+     "why": "A strong reed tempts the jaw to bite."
+    },
+    {
+     "exercise": "low-breath",
+     "why": "Let the breath get calm again after each tune."
+    },
+    {
+     "exercise": "shoulder-rolls",
+     "why": "High pressure pulls the shoulders up. Let them down in each pause."
+    }
+   ],
+   "special": [
+    {
+     "name": "Long notes in pairs",
+     "how": "Two players hold the same note in turn, so that the sound does not stop and the lips rest half of the time.",
+     "dose": "A simple pattern and not a tested dose. End it when the first lip gets tired.",
+     "care": "Earplugs for both. Stop if you feel dizzy or feel pressure in the head.",
+     "ref": 41,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "I found no study of shawm players. Two risks are known from related instruments: loud sound at the ear and a short rise of the pressure in the eye.",
+     "prevent": "Wear earplugs. If you have glaucoma, a disease that harms the nerve of the eye, often with too much pressure, ask your eye doctor first. Stop when you feel dizzy or feel pressure in the head. Sudden strong pain in the eye or blurred sight needs medical help at once.",
+     "ref": 6,
+     "also": [
+      63,
+      97,
+      100
+     ],
+     "evidence": "study"
+    },
+    {
+     "text": "Puffed cheeks can press air into the gland that makes saliva in front of the ear. The cheek then swells and can hurt. This is rare. A review collected 170 patients: 8.8 percent got it from a wind instrument, and 23.5 percent from habits such as blowing out the cheeks. In most cases it goes away by itself.",
+     "prevent": "Learn the breath in a circle from a teacher of your tradition and in short tries. If a cheek swells, hurts or crackles under the finger, stop playing and see a doctor before you puff the cheeks again.",
+     "ref": 86,
+     "evidence": "review"
+    }
+   ]
+  },
+  "crumhorn": {
+   "form": {
+    "how": "stand",
+    "ref": 43,
+    "also": [
+     44
+    ],
+    "text": "A wooden cap covers the reed, so the lips never touch it. You blow into a slit in the cap. The tube ends in a hook that points away from you. Today groups for old music play it, and most of them are recorder players.",
+    "points": [
+     {
+      "at": "mouth",
+      "text": "The lips close around the end of the cap. They have no other work.",
+      "ref": 44
+     },
+     {
+      "at": "breath",
+      "text": "Firm and even, much stronger than for a recorder.",
+      "ref": 43
+     },
+     {
+      "at": "left-hand",
+      "text": "The fingers are much like those of a recorder, for nine notes.",
+      "ref": 44
+     },
+     {
+      "at": "right-hand",
+      "text": "Close all holes fully. The tube is thin and a small leak is heard.",
+      "ref": 43
+     }
+    ]
+   },
+   "first": [
+    "If you have glaucoma, an illness of the eye, ask your eye doctor before you begin.",
+    "Close the lips around the slit in the cap.",
+    "Put the tongue at the teeth, build up the air behind it, and let go. The reed needs pressure at once.",
+    "Hold the note with the same pressure until the end.",
+    "Stop the note with the tongue and not with less air.",
+    "Add the fingers from the top."
+   ],
+   "technique": [
+    {
+     "name": "Firm start, firm end",
+     "how": "With too little air the note starts unclear and drops at the end. The tongue opens and closes each note while the pressure stays.",
+     "try": "Play eight notes of the same length, with a clear end to each one.",
+     "ref": 43
+    },
+    {
+     "name": "Tune with the breath",
+     "how": "More pressure makes the note higher and less makes it lower. Loud and soft hardly exist here.",
+     "try": "Play a note with a second player and blow until the beating stops.",
+     "ref": 43,
+     "also": [
+      44
+     ]
+    },
+    {
+     "name": "Long phrases",
+     "how": "The tube takes little air. A trained player can hold a note for 30 to 40 seconds. Do not force this.",
+     "try": "Play two short phrases on one breath, and stop long before you feel dizzy. Breathe out the rest before you breathe in.",
+     "ref": 43
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The note starts with a croak or sinks at its end.",
+     "cause": "Recorder air, which is too soft.",
+     "fix": "Blow firmly from the first moment and stop with the tongue.",
+     "ref": 43
+    },
+    {
+     "sign": "Air leaks at the corners of the lips.",
+     "cause": "The lips are tired from the pressure.",
+     "fix": "Rest. A few short sessions make them stronger.",
+     "ref": 43
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "I found no source with minutes. Stop when air leaks at the lips.",
+     "work": "Single notes with a clear start and end, and then five notes.",
+     "goal": "All notes keep their pitch from start to end.",
+     "ref": 43,
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "I found no source with a time.",
+     "work": "Music for three or four crumhorns, in tune with the others.",
+     "goal": "The chords stand still without a beat.",
+     "ref": 43,
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "low-breath",
+     "why": "The pressure must be steady and not large. A calm breath helps.",
+     "ref": 43,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "jaw-rest",
+     "why": "Lips and jaw hold firm pressure at the cap. Let them go in each pause."
+    },
+    {
+     "exercise": "shoulder-rolls",
+     "why": "Pressure pulls the shoulders up."
+    }
+   ],
+   "watch": [
+    {
+     "text": "I found no study of crumhorn players. High notes and firm blowing on other wind instruments raise the pressure in the eye for a short time.",
+     "prevent": "Stop when you feel dizzy or feel pressure in the head. If you have glaucoma, a disease that harms the nerve of the eye, often with too much pressure, ask your eye doctor first. Sudden strong pain in the eye or blurred sight needs medical help at once.",
+     "ref": 6,
+     "also": [
+      63,
+      97
+     ],
+     "evidence": "study"
+    }
+   ]
+  },
+  "dulcian": {
+   "form": {
+    "how": "stand",
+    "ref": 45,
+    "also": [
+     46
+    ],
+    "text": "The grandfather of the bassoon is made of one piece of wood. You hold it upright before you, and its opening is at the top. It was in use from about 1550 to 1700. Today groups for old music play copies.",
+    "points": [
+     {
+      "at": "instrument",
+      "text": "Upright before you, not across the body like a bassoon.",
+      "ref": 45
+     },
+     {
+      "at": "left-hand",
+      "text": "Upper hand. The two hands close six open holes in front.",
+      "ref": 45
+     },
+     {
+      "at": "right-hand",
+      "text": "Lower hand. One or two keys give the lowest notes.",
+      "ref": 45
+     },
+     {
+      "at": "mouth",
+      "text": "The lips lie on the reed and shape tone and pitch.",
+      "ref": 45
+     }
+    ]
+   },
+   "first": [
+    "Lay the reed in water and let it crow alone, as for the bassoon.",
+    "Make a loose O around the reed. There is space between the teeth.",
+    "Close the holes from the top. All six are open holes, so every finger must seal.",
+    "Bend each note with the lips until it is in tune."
+   ],
+   "technique": [
+    {
+     "name": "The soft hug",
+     "how": "The lips close around the reed from all sides with the same light pressure. A bite makes the tone small and sharp, as on the bassoon.",
+     "try": "Whistle a low note. Keep this shape, put the reed in and play.",
+     "ref": 46
+    },
+    {
+     "name": "Loud and soft with the lips",
+     "how": "Unlike the crumhorn, it has an open reed. Lips and air make loud and soft, and they also tune the note.",
+     "try": "Hold one note, grow and fade, and keep the pitch with the lips.",
+     "ref": 45
+    },
+    {
+     "name": "Play like a singer",
+     "how": "Dulcians of several sizes took the parts of a choir and held up the bass in church. Breathe where a singer breathes.",
+     "try": "Read the words of a hymn aloud, and then play its bass line with the same breaths.",
+     "ref": 45
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The tone is small and too high.",
+     "cause": "The jaw bites the reed.",
+     "fix": "Make space between the back teeth and think of an O.",
+     "ref": 46
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "I found no source with a time for the dulcian. Stop as soon as the lips and the breath get tired, as an old bassoon tutor says.",
+     "work": "Slow steps from C, long and quiet.",
+     "goal": "The notes start at once and stay in tune.",
+     "ref": 47,
+     "also": [
+      48
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "I found no source with a time.",
+     "work": "Bass lines of old choir music, alone and with others.",
+     "goal": "Your line carries the group and does not cover it.",
+     "ref": 45,
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "finger-band",
+     "why": "Open holes ask the hands to stay wide."
+    },
+    {
+     "exercise": "band-row",
+     "why": "The arms hang in front of the body around the instrument."
+    },
+    {
+     "exercise": "jaw-rest",
+     "why": "The jaw must not bite the reed.",
+     "ref": 46,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "A review of bassoon players also looks at related instruments. Problems from too much use are more common in the left arm. Young age, a small body and a large instrument raise the risk. I found no study of the dulcian alone.",
+     "prevent": "Choose a size that your hands reach without a stretch. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 49,
+     "evidence": "review"
+    }
+   ]
+  },
+  "rackett": {
+   "form": {
+    "how": "sit",
+    "ref": 50,
+    "also": [
+     51
+    ],
+    "text": "A small drum of wood with nine channels inside. You hold it upright in both hands before the chest. Its reed stands in a wooden cup, and the lips rest on this cup. Only a few specialists for old music play it today.",
+    "points": [
+     {
+      "at": "mouth",
+      "text": "The lips rest on the rim of the cup around the reed.",
+      "ref": 51
+     },
+     {
+      "at": "left-hand",
+      "text": "Four fingers close one row in front. The thumb closes a hole at the back.",
+      "ref": 50
+     },
+     {
+      "at": "right-hand",
+      "text": "The first finger closes two holes, with its tip and its middle part.",
+      "ref": 50
+     }
+    ]
+   },
+   "first": [
+    "Learn the order of the holes with a chart. It does not follow the order of the notes.",
+    "Close all holes. The right first finger closes two of them, with its tip and with its middle part.",
+    "Rest the lips on the cup and give a little slow air.",
+    "Open one hole at a time and write down which note comes."
+   ],
+   "technique": [
+    {
+     "name": "Two holes with one finger",
+     "how": "There are eleven or twelve holes, and only ten fingers. A finger closes a second hole with its middle part. On one rackett that a source describes, this is the first finger of the right hand.",
+     "try": "On a table, press the tip and then the middle part of the right first finger down.",
+     "ref": 50
+    },
+    {
+     "name": "Soft lips",
+     "how": "The lips rest on the cup. Find out how soft they can stay around the reed.",
+     "try": "Hold one low note and let the lips get softer until the tone is about to break.",
+     "ref": 51
+    }
+   ],
+   "faults": [
+    {
+     "sign": "A note is missing although the chart is right.",
+     "cause": "The second hole under a finger may leak.",
+     "fix": "Lay the finger flatter and move the whole hand a little.",
+     "ref": 50
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "I found no source with a time.",
+     "work": "The chart, single notes and slow tunes from the bassoon.",
+     "goal": "The fingers find the holes without the chart.",
+     "ref": 50,
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "fist-spread",
+     "why": "The fingers are bent around a small drum. Open them wide in each pause."
+    },
+    {
+     "exercise": "wrist-circles",
+     "why": "Both wrists stay in one place."
+    },
+    {
+     "exercise": "jaw-rest",
+     "why": "It frees the jaw after the reed."
+    }
+   ],
+   "watch": [
+    {
+     "text": "I found no study and no report about the health of rackett players. The fingers are bent and pressed for a long time.",
+     "prevent": "Put it down after each piece and move the hands. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 50,
+     "evidence": "teachers"
+    }
+   ]
+  },
+  "baroque-oboe": {
+   "as": "oboe",
+   "form": {
+    "how": "stand",
+    "ref": 9,
+    "also": [
+     21
+    ],
+    "text": "It has open holes and only two or three keys. Hold it in front of you like a recorder, but about twice as high. Today it is played by specialists for old music. The tutors of Hotteterre and Quantz still tell them how.",
+    "points": [
+     {
+      "at": "head",
+      "text": "Straight. Raise the oboe and do not bend the neck.",
+      "ref": 9,
+      "also": [
+       21
+      ]
+     },
+     {
+      "at": "mouth",
+      "text": "Only 4 to 7 millimeters of the reed go in, exactly in the middle.",
+      "ref": 9
+     },
+     {
+      "at": "left-elbow",
+      "text": "Away from the body and forward, so the head can stay up.",
+      "ref": 21
+     },
+     {
+      "at": "left-hand",
+      "text": "Soft pads close open holes. There is no cover to help.",
+      "ref": 9
+     },
+     {
+      "at": "instrument",
+      "text": "High, not below the music stand, or the sound is lost.",
+      "ref": 21
+     }
+    ]
+   },
+   "first": [
+    "Put the wet reed in the middle of the lips. The teeth must not touch it.",
+    "Leave the lips free enough to press more or less.",
+    "Start with the left hand notes, and add the right fingers one after the other.",
+    "Give more air and a little more lip as the notes climb."
+   ],
+   "technique": [
+    {
+     "name": "Tune with the lips",
+     "how": "With few keys, lips and air must bring many notes into tune. Not too tight and not too loose.",
+     "try": "Hold F with a tuner. Bend it up and down with the lips, and stop in the middle.",
+     "ref": 21,
+     "also": [
+      9
+     ]
+    },
+    {
+     "name": "Forked fingers",
+     "how": "Many half steps leave a hole open between two closed ones. These notes are softer and have another color. Use this in the music.",
+     "try": "Play the scale of F slowly and hear which notes are covered.",
+     "ref": 9
+    },
+    {
+     "name": "Slide for the half hole",
+     "how": "This is a move of the modern oboe, so leave it out here. On the baroque oboe the air and the lips bring the higher octave.",
+     "try": "Play a low G. Then press the reed a little more, blow a little more, and let the G an octave higher come.",
+     "ref": 9
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The high notes are flat.",
+     "cause": "The reed is too wide or too long.",
+     "fix": "Try a narrower or shorter reed before you press harder.",
+     "ref": 21
+    },
+    {
+     "sign": "The right thumb hurts.",
+     "cause": "It carries the oboe for a long time without a rest.",
+     "fix": "Stop and put the oboe down, and do this often from now on. Ask a maker if a thumb rest or a ring for a strap can be added. If the pain stays, see a doctor.",
+     "ref": 60,
+     "evidence": "clinical"
+    }
+   ]
+  },
+  "oboe": {
+   "form": {
+    "how": "stand",
+    "ref": 52,
+    "also": [
+     53,
+     54,
+     55
+    ],
+    "text": "Hold the oboe in front of the body at about 45 degrees. The right thumb carries it from below, and the reed goes into the middle of the mouth. First find a good posture, then bring the oboe to the mouth and never the head to the oboe.",
+    "points": [
+     {
+      "at": "head",
+      "text": "Upright. A head that hangs down makes the lips bite.",
+      "ref": 53,
+      "also": [
+       55
+      ]
+     },
+     {
+      "at": "left-elbow",
+      "text": "About 8 to 15 centimeters away from the side.",
+      "ref": 52
+     },
+     {
+      "at": "right-hand",
+      "text": "The thumb carries the whole weight. Thumb and first finger make a round C.",
+      "ref": 54,
+      "also": [
+       53
+      ]
+     },
+     {
+      "at": "right-wrist",
+      "text": "Straight. Do not bend it to reach the keys for the little finger.",
+      "ref": 56
+     },
+     {
+      "at": "left-hand",
+      "text": "Bent, soft fingers glide over the keys. They never squeeze.",
+      "ref": 53,
+      "also": [
+       55
+      ]
+     },
+     {
+      "at": "mouth",
+      "text": "Round lips over the teeth, like an O. Take only a little of the reed.",
+      "ref": 53,
+      "also": [
+       55
+      ]
+     },
+     {
+      "at": "breath",
+      "text": "First out with the old air, then in with the new.",
+      "ref": 52
+     },
+     {
+      "at": "feet",
+      "text": "As wide as the shoulders, one a little in front. Do not lock the knees.",
+      "ref": 52
+     }
+    ]
+   },
+   "first": [
+    "If you have glaucoma, an illness of the eye, ask your eye doctor before you begin. Lay the reed in water for a short time and not in your mouth. A reed is two thin blades of cane, bound together.",
+    "Put its tip on the lower lip, roll the lip in over the teeth, make an O and close the upper lip.",
+    "Say “too” with the tip of the tongue on the reed. The reed alone gives a crow, which is a rough sound of several notes.",
+    "Push the reed into the oboe all the way. Put the right thumb below its rest.",
+    "Play B, A and G with the left hand, on one long breath each.",
+    "Take the reed out of the mouth in each rest and breathe out first."
+   ],
+   "technique": [
+    {
+     "name": "Out first, then in",
+     "how": "The small reed lets only a little air through, so old air stays in the lungs and you feel full and out of breath together. Let the old air out before you breathe in. In a short pause do only one of the two.",
+     "try": "Play four bars, breathe out only, play two bars, and then breathe in.",
+     "ref": 52,
+     "also": [
+      57
+     ]
+    },
+    {
+     "name": "Hold the reed with air, not with the bite",
+     "how": "The lips lie around the reed like a cushion, and the muscles of the belly push the air. A bite closes the reed. The tone gets small and sharp.",
+     "try": "Start an A with the air alone. Blow a little more until the reed speaks, and then until the tone is full.",
+     "ref": 52,
+     "also": [
+      53
+     ]
+    },
+    {
+     "name": "Tongue on the reed",
+     "how": "The place just above the tip of the tongue touches the reed and lets it go. The air is already waiting behind it.",
+     "try": "Play four quarter notes on A. Let the air push on through all of them.",
+     "ref": 53,
+     "also": [
+      58
+     ]
+    },
+    {
+     "name": "Slide for the half hole",
+     "how": "For some notes the left first finger opens its hole only halfway. It slides down and does not roll.",
+     "try": "Change ten times slowly between C and D, and look at this finger in a mirror.",
+     "ref": 53
+    },
+    {
+     "name": "Long tones that grow and fade",
+     "how": "Begin out of nothing, grow to loud, and go back to nothing at the same pitch. This teaches the balance of lips and air.",
+     "try": "Count four beats up and four beats down on G with a metronome.",
+     "ref": 53
+    },
+    {
+     "name": "Roll in, roll out",
+     "how": "Low notes need the lips nearer to the tip of the reed. High notes need a little more of the reed. The lips roll, and the oboe stays where it is.",
+     "try": "Slur from low D to high D and back. Move only the lips.",
+     "ref": 53
+    },
+    {
+     "name": "Plan each breath",
+     "how": "Bad plans for the breath tire oboe players more than anything else. Breathe more often than you must. Write in the music whether you breathe in or out.",
+     "try": "Mark one page. Play it twice, and keep to the marks.",
+     "ref": 52
+    },
+    {
+     "name": "Vibrato on firm air",
+     "how": "Vibrato is a small wave in the tone. Learn it only when the plain tone stands firmly on the air.",
+     "try": "Hold a plain G. Then hold it with slow, even waves, and end it plain again.",
+     "ref": 53,
+     "also": [
+      59
+     ]
+    },
+    {
+     "name": "Circular breathing",
+     "how": "The cheeks push out a small store of air while the nose breathes in. The reed holds the air back, so this is easier on the oboe than on the flute. But the old air must still get out, so plan where.",
+     "try": "Learn it first with a thin straw and a glass of water. Stop if you feel dizzy.",
+     "ref": 29,
+     "also": [
+      5,
+      52
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": "You feel out of breath, but your lungs are full.",
+     "cause": "Old air has not left the lungs.",
+     "fix": "Breathe out first at the next rest, and only then breathe in.",
+     "ref": 52
+    },
+    {
+     "sign": "The tone is small and too sharp.",
+     "cause": "The jaw bites the reed, often because the reed is too open or too hard.",
+     "fix": "Lift the head, push with the belly and change the reed.",
+     "ref": 53
+    },
+    {
+     "sign": "The start of a soft note fails.",
+     "cause": "The reed is not right for you, or the air comes too late.",
+     "fix": "A good reed speaks by itself at a middle soft level when you blow without the tongue. Adjust it, or let a teacher do it.",
+     "ref": 52
+    },
+    {
+     "sign": "The right thumb hurts.",
+     "cause": "It carries the oboe for a long time without a rest.",
+     "fix": "Stop. Sit down and stand the bell on the chair for a moment. If this helps, try a neck strap or another thumb rest. If the pain stays, see a doctor.",
+     "ref": 60,
+     "evidence": "clinical"
+    },
+    {
+     "sign": "The tone hisses.",
+     "cause": "The reed stands at a slant in the mouth.",
+     "fix": "Put it straight and in the middle.",
+     "ref": 21,
+     "also": [
+      9
+     ]
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "The sources give no minutes. Take short sessions with a rest after every few notes, and stop when the lips let air out.",
+     "work": "The reed alone, three notes, and then five. A teacher and a good reed matter more here than on most instruments.",
+     "goal": "The note starts when you want it.",
+     "ref": 61,
+     "also": [
+      57,
+      53
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "first year",
+     "time": "The sources give no minutes for the first year. Three reeds in turn, because one lasts only for 10 to 20 hours of playing.",
+     "work": "Long tones, slurs of four notes, scales with few sharps and flats, marks for every breath.",
+     "goal": "Eight bars without a tired lip and without old air in the lungs.",
+     "ref": 61,
+     "also": [
+      55,
+      52
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "years 2 to 5",
+     "time": "I found no source with a time for these years. One trained player warms up for 30 to 45 minutes a day. Do less, and rest when the lips let air out.",
+     "work": "All scales, half steps from low G, first vibrato, first reeds of your own.",
+     "goal": "Loud and soft without a change of pitch.",
+     "ref": 59,
+     "also": [
+      53
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "A warm-up of 30 to 45 minutes: 15 for long tones, 8 to 10 for loud and soft arpeggios, 8 to 10 for a scale, and then a study. This is the routine of one player and not a tested dose.",
+     "work": "Half steps down from low G and up again, chords over the whole range, one slow piece at sight.",
+     "goal": "You know after the warm-up what the day needs.",
+     "ref": 59,
+     "evidence": "teachers"
+    },
+    {
+     "when": "after a break",
+     "time": "After one or two weeks without the oboe: 20 to 30 minutes a day for five to seven days. This is the routine of one player. After pain, an injury or an illness, take the smaller steps on the page about time and rest, and ask a doctor or a physiotherapist first.",
+     "work": "The reed alone for 30 seconds, five times, with a rest of the same length after each one. Then slow scales and long tones.",
+     "goal": "The lips hold the reed at the end as they did at the start.",
+     "ref": 59,
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "low-breath",
+     "why": "Oboe players keep too much air. Learn to let it go fully before you take more.",
+     "ref": 52,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "jaw-rest",
+     "why": "The jaw must not bite. This shows you how it feels when it hangs free.",
+     "ref": 53,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "wrist-lower",
+     "why": "The right hand holds the oboe up all the time, and the forearm works for it.",
+     "ref": 54,
+     "evidence": "clinical"
+    },
+    {
+     "exercise": "band-row",
+     "why": "Both arms are in front of the body. The back gives them a base."
+    },
+    {
+     "exercise": "neck-nod",
+     "why": "The head likes to drop to the reed. Train the muscles that hold it up.",
+     "ref": 56,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "fist-spread",
+     "why": "The right thumb stands under the weight. Open and close the hand in each pause.",
+     "ref": 54,
+     "evidence": "clinical"
+    }
+   ],
+   "special": [
+    {
+     "name": "Reed alone",
+     "how": "Hold the reed only with the lips and sound it against a steady note from a tuner. Do not bite.",
+     "dose": "30 seconds of sound and 30 seconds of rest, five times. This is the routine of one player.",
+     "care": "Stop when the corners of the mouth let air out.",
+     "ref": 59,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Half steps from low G",
+     "how": "Play G, a half step down, and G again. Then G, two half steps down, and G again. Go on down to the lowest note, and look into a mirror.",
+     "dose": "12 to 15 minutes, with breaks. This is the routine of one player.",
+     "care": "If the lips get tired or something hurts, stop and rest.",
+     "ref": 59,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Chords from soft to loud",
+     "how": "Play the three notes of a chord over the whole range. Grow on the way up and fade on the way down.",
+     "dose": "8 to 10 minutes for a trained player, the routine of one player.",
+     "care": "High notes raise the pressure in the eyes for a short time. Rest between them. Stop if you feel dizzy or feel pressure in the head.",
+     "ref": 59,
+     "also": [
+      6
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "name": "Blood back into the lips",
+     "how": "In each rest take the reed fully off the lower lip, let the lips hang and breathe out.",
+     "dose": "In every rest of the music.",
+     "care": "A lip that has gone numb needs a longer pause.",
+     "ref": 52,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "The right thumb pushes against the oboe with a force of 6 to 11 newtons. That is what 600 grams to 1.1 kilograms weigh. It is not much, but it lasts as long as you play.",
+     "prevent": "Try a neck strap or a wider thumb rest, for children from the start. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 54,
+     "also": [
+      56,
+      60
+     ],
+     "evidence": "clinical"
+    },
+    {
+     "text": "High notes raise the pressure in the eye for a short time. In one study of professional players, the oboe players went from 17 to 21 millimeters of mercury on average. In a study of 15 people it fell back within 30 seconds after they stopped. A small study linked many hours of such playing with small losses in the field of view. This does not prove that the playing causes them, but the authors of the first study see a higher risk of glaucoma for professional players. Glaucoma harms the nerve of the eye, often with too much pressure.",
+     "prevent": "Professional wind players need regular eye checks, say researchers. If you have glaucoma, ask your eye doctor before you play. If it runs in your family, tell the doctor that you play. Sudden strong pain in the eye, blurred sight or colored rings around lights is an emergency: get medical help at once.",
+     "ref": 6,
+     "also": [
+      62,
+      63,
+      64,
+      97,
+      99
+     ],
+     "evidence": "study"
+    },
+    {
+     "text": "Air can escape through the nose when the soft roof of the mouth gets tired. In the studies that a review from 2023 compares, 31 to 39 percent of the wind players had it. It is seen most in players of the oboe and the clarinet.",
+     "prevent": "Stop for the day when you hear air in the nose. If it comes back, see a throat doctor who knows musicians.",
+     "ref": 65,
+     "evidence": "review"
+    }
+   ]
+  },
+  "oboe-d-amore": {
+   "as": "oboe",
+   "form": {
+    "how": "stand",
+    "ref": 66,
+    "text": "It is played like the oboe, but it is a little longer and sounds a third lower. The reed sits on a short bent tube of metal. This tube lets you hold the instrument without bending the neck.",
+    "points": [
+     {
+      "at": "neck",
+      "text": "Turn the short metal tube until the neck can stay long.",
+      "ref": 66
+     },
+     {
+      "at": "mouth",
+      "text": "The reed is a little wider. Open the lips a little more.",
+      "ref": 66
+     },
+     {
+      "at": "right-hand",
+      "text": "More weight on the thumb than with the oboe. A strap helps.",
+      "ref": 60
+     }
+    ]
+   },
+   "technique": [
+    {
+     "name": "Change from the oboe",
+     "how": "The fingers are the same, but the written C sounds as A. The reed is a little larger, so the lips need some minutes to change over.",
+     "try": "Play five long tones on the oboe d’amore before you begin with the piece.",
+     "ref": 66
+    }
+   ],
+   "first": [
+    "Learn the oboe first. The fingers are the same here.",
+    "Push the reed onto the short bent tube, and turn the tube until the head stays straight.",
+    "Play long notes in the middle with a wide and soft O of the lips.",
+    "Then play slow tunes from your oboe books."
+   ]
+  },
+  "oboe-da-caccia": {
+   "as": "baroque-oboe",
+   "form": {
+    "how": "stand",
+    "ref": 67,
+    "text": "A curved oboe covered with leather, a fifth lower than the oboe. It was forgotten for a long time. Copies have been played again since the 1970s, mostly by specialists.",
+    "points": [
+     {
+      "at": "right-hand",
+      "text": "It follows the curve of the tube. Turn the instrument, not the wrist.",
+      "ref": 56
+     },
+     {
+      "at": "left-hand",
+      "text": "The same fingers as on the baroque oboe.",
+      "ref": 67
+     },
+     {
+      "at": "mouth",
+      "text": "A good reed speaks easily, low and high. Do not press.",
+      "ref": 67
+     },
+     {
+      "at": "instrument",
+      "text": "A curved tube. The high hold of the straight baroque oboe does not fit here.",
+      "ref": 67
+     }
+    ]
+   },
+   "first": [
+    "Learn the fingers on the baroque oboe first. They are the same here.",
+    "Turn the bent metal tube until the reed comes to you with a straight head.",
+    "Play long middle notes with a wide and soft O of the lips."
+   ]
+  },
+  "cor-anglais": {
+   "as": "oboe",
+   "form": {
+    "how": "sit",
+    "ref": 69,
+    "also": [
+     56,
+     58
+    ],
+    "text": "The English horn has the fingers of the oboe, but it sounds a fifth lower and it is longer and heavier. A bent metal tube brings the reed to the mouth, so the instrument stands closer to the body. A neck strap or a spike on the floor should carry the weight.",
+    "points": [
+     {
+      "at": "neck",
+      "text": "A strap or a spike is a must here, most of all for young players.",
+      "ref": 56
+     },
+     {
+      "at": "back",
+      "text": "Stay tall. Do not lean into the instrument.",
+      "ref": 56
+     },
+     {
+      "at": "left-hand",
+      "text": "The same fingers as on the oboe.",
+      "ref": 69
+     },
+     {
+      "at": "right-hand",
+      "text": "Another angle than on the oboe. Keep the wrist straight and do not reach.",
+      "ref": 56
+     },
+     {
+      "at": "mouth",
+      "text": "A wider reed and softer lips. Cover only a little of the reed.",
+      "ref": 69,
+      "also": [
+       68
+      ]
+     },
+     {
+      "at": "breath",
+      "text": "More air than for the oboe. Blow firmly.",
+      "ref": 68,
+      "also": [
+       98
+      ]
+     },
+     {
+      "at": "feet",
+      "text": "Flat on the floor when you sit. Do not cross the legs.",
+      "ref": 52
+     }
+    ]
+   },
+   "first": [
+    "Set the strap or the spike before you play, so that the thumb only guides.",
+    "Push the reed tightly onto the metal tube. A loose reed leaks air.",
+    "Play long tones in the middle with full air and soft lips.",
+    "Then play tunes from your oboe books."
+   ],
+   "technique": [
+    {
+     "name": "Fill the large tube",
+     "how": "The sound easily gets dull and does not carry. Blow firmly, and cover only a little of the reed.",
+     "try": "Play low G first at your oboe strength, and then with more air. Compare the sound across the room.",
+     "ref": 68,
+     "also": [
+      98
+     ]
+    },
+    {
+     "name": "The oboe first",
+     "how": "Play this instrument often, but spend more time on the oboe. Use the same scales and studies on both, and not only the easy solos of the orchestra.",
+     "try": "Plan the week: a little of this instrument on most days, and more of the oboe.",
+     "ref": 98,
+     "also": [
+      68
+     ]
+    },
+    {
+     "name": "Quick change",
+     "how": "In the orchestra you often change between the two. Practice the change itself.",
+     "try": "Play eight bars on the oboe and eight on this instrument, twice, with a rest after it.",
+     "ref": 69,
+     "also": [
+      68
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": "High notes are thin.",
+     "cause": "The bent tube does not fit the instrument, or there is too little air.",
+     "fix": "Blow firmly. If this does not help, try another bent tube.",
+     "ref": 68,
+     "also": [
+      98
+     ]
+    },
+    {
+     "sign": "The sound is dull and does not carry.",
+     "cause": "The lips cover too much of the reed, or the air is too weak.",
+     "fix": "Take less of the reed and blow firmly.",
+     "ref": 68
+    },
+    {
+     "sign": "The right thumb hurts.",
+     "cause": "It carries the weight, because the strap or the spike does not carry enough.",
+     "fix": "Stop. Shorten the strap or set the spike higher, until the thumb only guides. If the pain stays, see a doctor.",
+     "ref": 56,
+     "also": [
+      60
+     ],
+     "evidence": "clinical"
+    }
+   ],
+   "grow": [
+    {
+     "when": "years 2 to 5",
+     "time": "I found no source with minutes. Play it often, but spend more time on the oboe. The body needs more rests than with the oboe.",
+     "work": "The same scales and studies on both, with long tones.",
+     "goal": "You can change between them within a piece.",
+     "ref": 98,
+     "also": [
+      56
+     ],
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "side-raise",
+     "why": "This instrument is heavier than the oboe, and the arms hold a wider position.",
+     "ref": 56,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "chin-back",
+     "why": "Players like to lean forward into this instrument. This is the opposite move.",
+     "ref": 56,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "Oboe players get more pain when they play the English horn, because it is heavier and the hands stand in another way. This is the experience of teachers and not the result of a trial.",
+     "prevent": "Use a strap or a spike from the first day, and rest more often than with the oboe. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 56,
+     "evidence": "teachers"
+    }
+   ]
+  },
+  "heckelphone": {
+   "as": "bass-oboe",
+   "form": {
+    "how": "sit",
+    "ref": 70,
+    "text": "It is about 1.3 meters long and stands on the floor on a short peg. Sit like a bassoon player and hold it in front of you, a little to one side. Very few were made, and it is played by oboe players.",
+    "points": [
+     {
+      "at": "instrument",
+      "text": "The peg on the floor carries the weight.",
+      "ref": 70
+     },
+     {
+      "at": "neck",
+      "text": "Free. The floor carries this instrument, so no strap has to.",
+      "ref": 70
+     },
+     {
+      "at": "mouth",
+      "text": "The reed is nearly as large as that of a bassoon. Shape the lips again.",
+      "ref": 70
+     },
+     {
+      "at": "back",
+      "text": "Upright as for the bassoon. Do not hang over the bent tube.",
+      "ref": 70
+     }
+    ]
+   },
+   "first": [
+    "Set the peg so that the reed comes to the mouth while the back stays tall.",
+    "Try the reed alone with loose and round lips.",
+    "Play low long tones with a lot of slow air.",
+    "Use your oboe fingers. The sound comes an octave lower."
+   ],
+   "technique": [
+    {
+     "name": "From oboe lips to bassoon lips",
+     "how": "The reed is nearly as large as that of a bassoon. An oboe player has to shape the lips and the air again.",
+     "try": "Whistle a very low note and keep this shape for the first tone.",
+     "ref": 70,
+     "also": [
+      71
+     ]
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "wrist-lower",
+     "why": "The peg carries the weight, but both hands stay bent over the keys. The forearms work for this."
+    },
+    {
+     "exercise": "fist-spread",
+     "why": "The fingers lie on wide keys for a long time. Open the hand in each pause."
+    }
+   ]
+  },
+  "bassoon": {
+   "form": {
+    "how": "sit",
+    "ref": 72,
+    "also": [
+     73,
+     56,
+     71,
+     74
+    ],
+    "text": "Sit tall with both feet on the floor. The bassoon leans across the body: its lowest part rests at the right thigh and its top points to the left. A strap on the chair carries the weight. Pull the strap until the reed comes to your mouth, and do not go to the reed.",
+    "points": [
+     {
+      "at": "head",
+      "text": "Chin level, neck long. The reed comes straight to the lips.",
+      "ref": 72
+     },
+     {
+      "at": "back",
+      "text": "As tall as if you want to get up at once.",
+      "ref": 72
+     },
+     {
+      "at": "hips",
+      "text": "The strap lies on the front part of the seat, between hip and knee.",
+      "ref": 71,
+      "also": [
+       56
+      ]
+     },
+     {
+      "at": "left-hand",
+      "text": "The first finger feels the weight. Slouching makes it much worse.",
+      "ref": 74
+     },
+     {
+      "at": "right-hand",
+      "text": "The thumb rests near the low E key. The fingers stay soft and bent.",
+      "ref": 75
+     },
+     {
+      "at": "right-elbow",
+      "text": "Away from the body, with the shoulder low.",
+      "ref": 47,
+      "also": [
+       71
+      ]
+     },
+     {
+      "at": "mouth",
+      "text": "Round lips as for a straw, with the same light pressure on all sides.",
+      "ref": 46
+     },
+     {
+      "at": "feet",
+      "text": "Flat on the floor. Put a board below them if they do not reach it.",
+      "ref": 72
+     }
+    ]
+   },
+   "first": [
+    "If you have glaucoma, an illness of the eye, ask your eye doctor before you begin. Lay the reed in water. Then say “too” against its tip and let it crow, which is a rough sound of several notes.",
+    "Put the strap on the chair before you take the bassoon, with the hook at the right side.",
+    "Hang the bassoon in, put the reed on the thin metal tube, and pull the strap until the reed stands at the middle of your lips.",
+    "Make an O with the lips and give the reed a soft hug.",
+    "Play the F on the fourth line, then E, D and C. Each one is long and quiet.",
+    "If a note squeaks, look for a hole that is not closed."
+   ],
+   "technique": [
+    {
+     "name": "The soft hug",
+     "how": "The lips close around the reed like the string of a bag, from all sides. There is space between the teeth. A bite closes the reed and makes the tone small and sharp.",
+     "try": "Whistle a low note. Keep this shape, put the reed in and play.",
+     "ref": 46,
+     "also": [
+      71
+     ]
+    },
+    {
+     "name": "Breath that does not fall down",
+     "how": "Breathe out first. Then breathe in as with the word “how”, and let the belly and the sides grow. While you play, stay as tall as you were. Toward the end of the air the belly has to work more.",
+     "try": "Put the hands on your sides below the ribs. Breathe out fully and in again, and feel them move.",
+     "ref": 76
+    },
+    {
+     "name": "Tongue behind the tip",
+     "how": "The place just behind the tip of the tongue touches the front edge of the lower blade. Say “too”, or “doo” for a softer start.",
+     "try": "Play eight quarter notes on F. The air goes on between them.",
+     "ref": 77,
+     "also": [
+      71
+     ]
+    },
+    {
+     "name": "Fingers near, thumbs free",
+     "how": "The fingers wait about half a centimeter above the holes. The thumbs do a lot of work here and must stay bent and loose, because the left one alone serves eight or nine keys.",
+     "try": "Let the left thumb walk over its keys without blowing, ten times.",
+     "ref": 75
+    },
+    {
+     "name": "The half hole",
+     "how": "For F sharp, G and G sharp of the middle octave the left first finger opens its hole a little. Rock the finger down to open the hole. Do not slide it and do not lift it. If the note growls, open more. If it squeaks, open less.",
+     "try": "Play low G and the G above it, slowly, until both speak at once.",
+     "ref": 78
+    },
+    {
+     "name": "Scales without a fault",
+     "how": "Play one octave, all slurred, one note on each beat at 60 beats in a minute. Go on only when it works three times in a row.",
+     "try": "Do it with F major today.",
+     "ref": 79
+    },
+    {
+     "name": "Faster tongue",
+     "how": "First make the tongue faster on one single note, and only then add the fingers. Very little of the tongue touches the reed.",
+     "try": "Play quarter, eighth, triplet and sixteenth notes on one note at the same beat.",
+     "ref": 71
+    },
+    {
+     "name": "Find your bent tube",
+     "how": "The thin metal tube between reed and bassoon changes the tone, the pitch and the angle at the mouth. Players of some years try several. Never bend one yourself, because its seam breaks.",
+     "try": "Ask to try two tubes of another player. Play the same scale on each.",
+     "ref": 73
+    },
+    {
+     "name": "Circular breathing",
+     "how": "The cheeks push out a small store of air while the nose breathes in. Four steps: move the cheeks in and out, close the mouth with the back of the tongue, push with the cheeks and sniff, and open the way for the lungs again.",
+     "try": "Pinch a thin straw in a cup of water, take only half a breath and keep the bubbles going.",
+     "ref": 5
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The tone is small, tight and sharp.",
+     "cause": "The jaw bites the reed.",
+     "fix": "Make space between the back teeth and think of an O.",
+     "ref": 46
+    },
+    {
+     "sign": "Notes squeak.",
+     "cause": "A finger does not close its hole fully.",
+     "fix": "Look at the left ring finger first. It has the widest way.",
+     "ref": 75,
+     "also": [
+      80
+     ]
+    },
+    {
+     "sign": "The left hand gets a cramp.",
+     "cause": "The bassoon leans too far, or you slouch, so that the hand carries it.",
+     "fix": "Stop and let the hand rest. Then stand the bassoon more upright, sit up and move the strap until you almost do not need the hands. If the cramp comes back, see a doctor.",
+     "ref": 72,
+     "also": [
+      74,
+      56
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "sign": "Middle F sharp, G and G sharp growl.",
+     "cause": "The half hole is too small.",
+     "fix": "Open it a little more with the first finger.",
+     "ref": 78
+    },
+    {
+     "sign": "The reed hisses in the mouth.",
+     "cause": "It stands at a slant.",
+     "fix": "Turn it straight. Quantz saw this fault in many bassoon players in 1752.",
+     "ref": 21
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "No long sessions. Stop as soon as the lips and the breath get tired, says a tutor from the 1800s. The sources give no minutes.",
+     "work": "Five notes from C to G, long and slow, with the strap in the right place.",
+     "goal": "The notes start at once, and nothing in the hands is tight.",
+     "ref": 47,
+     "also": [
+      48
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "first year",
+     "time": "One clear aim for each session, and a few minutes for something you like. For the breath, 5 to 10 minutes a day. This is the custom of a teacher.",
+     "work": "Slurred scales of one octave, “too” on each note, and tunes with a range that grows slowly.",
+     "goal": "A scale of F works three times in a row without a fault at 60 beats in a minute.",
+     "ref": 79,
+     "also": [
+      76
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "years 2 to 5",
+     "time": "I found no source with a time for this step.",
+     "work": "All scales, half hole notes, the high register and a faster tongue.",
+     "goal": "The high notes speak without more bite.",
+     "ref": 71,
+     "also": [
+      78
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "I found no source with a tested time for bassoon players. A review of 2012 says that there is hardly any proof for the usual advice.",
+     "work": "Long tones over the whole range, reeds of your own, breath in a circle, and strength work away from the instrument.",
+     "goal": "You can play a long rehearsal and the left hand is still warm and loose.",
+     "ref": 49,
+     "also": [
+      5
+     ],
+     "evidence": "review"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "back-twist",
+     "why": "The bassoon lies across the body and turns you to one side. Turn to both sides in the pause.",
+     "ref": 72,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "finger-band",
+     "why": "The left hand is stretched wide and carries weight. This trains the muscles that open it.",
+     "ref": 49,
+     "evidence": "review"
+    },
+    {
+     "exercise": "wrist-lower",
+     "why": "In reviews, the left arm of bassoon players has more trouble than the right one.",
+     "ref": 49,
+     "evidence": "review"
+    },
+    {
+     "exercise": "band-row",
+     "why": "The shoulders like to fall forward around the instrument."
+    },
+    {
+     "exercise": "sit-stand",
+     "why": "You sit for the whole rehearsal. This wakes the legs and the back."
+    },
+    {
+     "exercise": "jaw-rest",
+     "why": "The jaw must not bite the reed. Learn how it feels when it hangs.",
+     "ref": 46,
+     "evidence": "teachers"
+    }
+   ],
+   "special": [
+    {
+     "name": "Slow full tones",
+     "how": "Begin each tone softly but clearly, and hold it for its full value. Play the first study of Weissenborn in this way, and later the same steps higher and lower.",
+     "dose": "One page of slow notes at the start of a session. This is a custom from the study books of the 1800s.",
+     "care": "Stop when the lips let air out.",
+     "ref": 48,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Crow in and out",
+     "how": "Let the reed crow alone and move it slowly in and out between the lips. The crow must go on. This shows if the lips hold it evenly.",
+     "dose": "A few breaths. The source gives no number.",
+     "care": "Do not bite. Rest after each breath.",
+     "ref": 71,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Tongue ladder",
+     "how": "One note at a fixed beat: first quarters, then eighths, triplets, sixteenths, groups of five and groups of six.",
+     "dose": "Once through and then a rest. The source gives no number of rounds.",
+     "care": "The jaw does not move. Go back a step when the tongue gets heavy.",
+     "ref": 71,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Circular breathing in small steps",
+     "how": "First straw and water. Then the bent metal tube alone. Close its large lower end with the thumb. A little air comes out of the small hole at its side. Then a steady note that takes little air, such as the C sharp just above the staff.",
+     "dose": "Short tries with half a breath. The source gives no minutes.",
+     "care": "Stop if you feel dizzy.",
+     "ref": 5,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "Pain is very common. A survey on the web asked 166 bassoon players. Of the men, 78 percent had had a problem of muscles or joints from playing, and of the women all. People with pain answer such surveys more readily. A review finds that problems from too much use are more common in the left arm. Young age, a small body and a large instrument raise the risk.",
+     "prevent": "Let the strap carry the bassoon and rest the left hand often. Children need a small model with a short reach, a strap from the first day and short sessions. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 81,
+     "also": [
+      49,
+      80,
+      56
+     ],
+     "evidence": "survey"
+    },
+    {
+     "text": "Mold can grow in a damp instrument. A professional bassoon player, a woman of 56 years, got an inflammation of the lungs from it. It got better in a pause of four weeks. The disease is rare, but the doctors think that it is found too seldom in wind players.",
+     "prevent": "Pull a dry cloth through after you play, dry the reeds and have the bassoon cleaned. If you cough or are short of breath for weeks, see a doctor and say that you play a wind instrument.",
+     "ref": 82,
+     "also": [
+      79
+     ],
+     "evidence": "clinical"
+    },
+    {
+     "text": "High notes raise the pressure in the eye for a short time. This was measured in players of several wind instruments. I found no number for the bassoon alone.",
+     "prevent": "If you have glaucoma, a disease that harms the nerve of the eye, often with too much pressure, ask your eye doctor before you play. Sudden strong pain in the eye or blurred sight needs medical help at once.",
+     "ref": 99,
+     "also": [
+      6,
+      97
+     ],
+     "evidence": "study"
+    }
+   ]
+  },
+  "contrabassoon": {
+   "as": "bassoon",
+   "form": {
+    "how": "sit",
+    "ref": 83,
+    "text": "It stands on the floor on a metal spike, and you sit behind it. No strap goes around the leg, so both hands are free for the wide keys. Some players add a strap around the neck.",
+    "points": [
+     {
+      "at": "instrument",
+      "text": "The spike carries the weight. Set its height first, and then sit.",
+      "ref": 83
+     },
+     {
+      "at": "hips",
+      "text": "No strap on the seat. The hands are free for the wide keys.",
+      "ref": 83
+     },
+     {
+      "at": "left-hand",
+      "text": "The keys lie wider apart than on the bassoon.",
+      "ref": 83
+     },
+     {
+      "at": "mouth",
+      "text": "A much larger reed. Open the lips a little more.",
+      "ref": 83
+     },
+     {
+      "at": "breath",
+      "text": "It takes more air than the bassoon. Breathe more often.",
+      "ref": 83
+     },
+     {
+      "at": "right-hand",
+      "text": "The keys lie wide apart here too. Move the whole hand.",
+      "ref": 83
+     }
+    ]
+   },
+   "first": [
+    "Learn the bassoon first. The low notes have almost the same fingers.",
+    "Set the spike so that the reed meets your mouth while you sit tall.",
+    "Blow slow and wide air on a middle note, and wait for the sound.",
+    "Let the water out at its key in the pauses."
+   ],
+   "technique": [
+    {
+     "name": "New fingers up high",
+     "how": "In the low register the fingers are those of the bassoon. From the second octave on they differ, and high up they are quite new.",
+     "try": "Write down three high notes with their fingers and compare them with the bassoon.",
+     "ref": 83
+    },
+    {
+     "name": "Clean slow notes",
+     "how": "Fast notes are hard to make clean on so long a tube. Give each note a clear start and room at its end.",
+     "try": "Play a bassoon tune at half speed with short, clear notes.",
+     "ref": 83
+    },
+    {
+     "name": "The half hole",
+     "how": "Keys with pads close the holes here, so a finger cannot open half of a hole as on the bassoon. Take the fingers for the middle notes from the chart of your model.",
+     "try": "Find F sharp, G and G sharp of the middle octave in the chart, and play them slowly.",
+     "ref": 83
+    },
+    {
+     "name": "Fingers near, thumbs free",
+     "how": "The fingers rest lightly on the keys. The keys lie wide apart, so move the whole hand and do not stretch one finger.",
+     "try": "Go through the keys without blowing, ten times, and watch that the wrists stay straight.",
+     "ref": 83,
+     "also": [
+      75
+     ]
+    }
+   ],
+   "watch": [
+    {
+     "text": "A review counts large instruments among the risks for bassoon players. I found no study of the contrabassoon alone.",
+     "prevent": "Set the spike so that the reed comes to you and you do not have to bend. Rest when the hands get tired from the wide keys. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 49,
+     "evidence": "review"
+    }
+   ],
+   "faults": [
+    {
+     "sign": "Notes squeak.",
+     "cause": "The keys have pads here. A key may not be pressed fully, or a pad may leak.",
+     "fix": "Press each key down all the way. If it still squeaks, let a repair person look at the pads.",
+     "ref": 83
+    },
+    {
+     "sign": "The left hand gets a cramp.",
+     "cause": "The keys lie wide apart, and the spike may stand at the wrong height.",
+     "fix": "Stop and let the hand rest. Then change the spike until both hands reach the keys without a stretch. If the cramp comes back, see a doctor.",
+     "ref": 83,
+     "also": [
+      49
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "sign": "Middle F sharp, G and G sharp growl.",
+     "cause": "The fingers of this register are not those of the bassoon.",
+     "fix": "Look at the chart of your model.",
+     "ref": 83
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "back-twist",
+     "why": "You sit behind a large instrument and hardly move. Turn to both sides in the pause."
+    },
+    {
+     "exercise": "finger-band",
+     "why": "The keys lie wide apart, so the hands stay stretched. This trains the muscles that open them.",
+     "ref": 83,
+     "evidence": "teachers"
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "I found no source with minutes for the contrabassoon. An old bassoon tutor says: stop as soon as the lips and the breath get tired.",
+     "work": "Low notes from C to G, long and slow, with the spike at the right height.",
+     "goal": "The notes speak without a wait, and nothing in the hands is tight.",
+     "ref": 47,
+     "also": [
+      83
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "years 2 to 5",
+     "time": "I found no source with a time for this step.",
+     "work": "The new fingers of the high register, and slow notes with a clear start.",
+     "goal": "You change between the bassoon and the contrabassoon without wrong fingers.",
+     "ref": 83,
+     "evidence": "teachers"
+    }
+   ],
+   "special": [
+    {
+     "name": "Circular breathing in small steps",
+     "how": "Learn it with straw and water, and then on the bassoon. Only then try one easy middle note here.",
+     "dose": "Short tries with half a breath. The source gives no minutes.",
+     "care": "The large reed takes more air, so the store in the cheeks is empty sooner. Stop if you feel dizzy.",
+     "ref": 5,
+     "also": [
+      83
+     ],
+     "evidence": "teachers"
+    }
+   ]
+  },
+  "bagpipe": {
+   "form": {
+    "how": "stand",
+    "ref": 84,
+    "also": [
+     85,
+     86,
+     87
+    ],
+    "text": "Stand tall. The bag lies under the left arm and three long pipes, the drones, lie over the left shoulder. The right arm hangs forward to the lower half of the chanter, which is the pipe that plays the tune. You blow into the bag, and the arm presses it while you breathe in.",
+    "points": [
+     {
+      "at": "head",
+      "text": "Up, over the shoulders and heels. Do not tilt it to the blowpipe.",
+      "ref": 85
+     },
+     {
+      "at": "neck",
+      "text": "If you reach or bend for the blowpipe, its length is wrong for you.",
+      "ref": 87
+     },
+     {
+      "at": "shoulders",
+      "text": "Level and loose. The left one likes to climb below the drones.",
+      "ref": 84
+     },
+     {
+      "at": "left-elbow",
+      "text": "It lies on the bag and presses evenly. It does not hit.",
+      "ref": 84
+     },
+     {
+      "at": "left-hand",
+      "text": "Thumb on the hole at the back, three flat fingers in front.",
+      "ref": 88
+     },
+     {
+      "at": "right-hand",
+      "text": "Flat fingers. Their middle parts close the holes. The little finger uses its tip.",
+      "ref": 88
+     },
+     {
+      "at": "mouth",
+      "text": "Lips seal the blowpipe. The teeth do not clench.",
+      "ref": 87
+     },
+     {
+      "at": "breath",
+      "text": "Blow, and press with the arm while you breathe in.",
+      "ref": 89,
+      "also": [
+       90
+      ]
+     }
+    ]
+   },
+   "first": [
+    "If you have glaucoma, an illness of the eye, ask your eye doctor before you begin. Begin on the practice chanter, a quiet pipe with the same fingers and without a bag.",
+    "Lay the fingers flat over the holes and learn the nine notes one after the other.",
+    "Learn a few tunes by heart before you take up the bag.",
+    "On the pipes, stop two drones and later let them join one after the other.",
+    "Fill the bag, strike it once with the open right hand, blow on at once, and push the bag up under the arm.",
+    "When the drones sound evenly, press a little more and play an E."
+   ],
+   "technique": [
+    {
+     "name": "No noise between the notes",
+     "how": "When fingers go up and others go down, an old tutor moves them all at the same time. A teacher of today lifts first and drops a moment later, because this error can hardly be heard. A finger that drops too early makes a wrong short note, a crossing noise.",
+     "try": "On the chanter, change ten times very slowly between low A and D.",
+     "ref": 88,
+     "also": [
+      89
+     ]
+    },
+    {
+     "name": "Grace notes",
+     "how": "The sound of the pipes never stops, so the tongue cannot part two equal notes. A very short higher note does it. Lift one finger high and quickly, and put it down again.",
+     "try": "Play eight low A with a short high G before each one.",
+     "ref": 88
+    },
+    {
+     "name": "Learn by heart",
+     "how": "Pipers play without music. A teacher wants four to six tunes by heart before you go on to the full pipes.",
+     "try": "Learn two bars today and play them with closed eyes.",
+     "ref": 89
+    },
+    {
+     "name": "Steady pressure",
+     "how": "The bag must keep the same pressure while you breathe. The arm gives in as you blow and presses as you stop. Researchers measured this in six players: the arm and the breath move together.",
+     "try": "Play only one drone for a minute and listen that it does not waver.",
+     "ref": 90,
+     "also": [
+      89,
+      84
+     ]
+    },
+    {
+     "name": "A clean start",
+     "how": "Five steps: fill, strike, blow, hold, and then the E. The drones must sound fully before the chanter begins. Tight hands make it squeak.",
+     "try": "Give ten minutes of your practice only to this start.",
+     "ref": 84
+    },
+    {
+     "name": "Fit the pipes to you",
+     "how": "Blowpipe length, bag size and the strength of the reeds decide how fast you tire. A hard reed is no proof of a good piper.",
+     "try": "Look in a mirror. Back of the head, shoulder blades, tailbone and heels must be in one line.",
+     "ref": 85,
+     "also": [
+      89
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The sound goes up and down with your breath.",
+     "cause": "The arm does not take over in time.",
+     "fix": "Practice with one drone and listen only to it.",
+     "ref": 89,
+     "also": [
+      90
+     ]
+    },
+    {
+     "sign": "A wrong short note sounds between two notes.",
+     "cause": "A finger goes down before the others are up.",
+     "fix": "Go back to the chanter and make the change very slowly. Record yourself and listen.",
+     "ref": 89,
+     "also": [
+      88
+     ]
+    },
+    {
+     "sign": "The drones howl at the start.",
+     "cause": "You blew before you struck the bag, or the bag was not full.",
+     "fix": "Fill it more, strike first and then blow.",
+     "ref": 84
+    },
+    {
+     "sign": "You are out of breath after one tune.",
+     "cause": "A leak in the bag or the joints, or a reed that is too hard.",
+     "fix": "Test the pipes for leaks and take an easier reed. Then train the breath.",
+     "ref": 85
+    },
+    {
+     "sign": "The jaw or the teeth hurt.",
+     "cause": "The teeth hold the blowpipe.",
+     "fix": "Find the right length and put a soft cover on the mouthpiece. If it goes on, see a dentist or a doctor.",
+     "ref": 87,
+     "evidence": "teachers"
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "20 to 30 minutes a day on the practice chanter. Five short sessions in a week are worth more than one long one, says a teacher.",
+     "work": "Nine notes, slow changes and the first grace notes.",
+     "goal": "The scale goes up and down without a noise.",
+     "ref": 89,
+     "also": [
+      91
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "first year",
+     "time": "3 to 12 months on the chanter alone. Teachers differ here. Then a few minutes a day on the pipes, with one drone at first.",
+     "work": "Four to six tunes by heart, and the first ornaments.",
+     "goal": "You play these tunes by heart and in time. Now add the second drone, and later the third.",
+     "ref": 91,
+     "also": [
+      89
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "years 2 to 5",
+     "time": "Play the full pipes a little every day, even if it is only for a few minutes. This is the custom of a teacher.",
+     "work": "Clean starts, steady pressure, marches while you walk.",
+     "goal": "The third tune is as steady as the first one.",
+     "ref": 89,
+     "also": [
+      84
+     ],
+     "evidence": "teachers"
+    },
+    {
+     "when": "long-term player",
+     "time": "I found no study and no source with minutes for pipers of many years. The best ones still use the practice chanter each day.",
+     "work": "New tunes on the chanter first. The pipes for tone, tuning and long sets of tunes.",
+     "goal": "Your sound is the same at the end of a parade.",
+     "ref": 89,
+     "evidence": "teachers"
+    },
+    {
+     "when": "after a break",
+     "time": "I found no source with a time. Begin with a few minutes and let the days in between be for the chanter.",
+     "work": "Check bag and joints for leaks and clean the pipes, then one drone, then all.",
+     "goal": "You can play three tunes and still have a firm lip.",
+     "ref": 85,
+     "also": [
+      89
+     ],
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "plank",
+     "why": "You carry the pipes on one side and walk with them. The trunk holds you upright."
+    },
+    {
+     "exercise": "shoulder-rolls",
+     "why": "The left shoulder climbs below the drones. A piping teacher had to relearn this himself.",
+     "ref": 84,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "side-bend",
+     "why": "The left arm presses against the ribs for a long time. Open this side again."
+    },
+    {
+     "exercise": "jaw-rest",
+     "why": "Many pipers hold the blowpipe with the teeth.",
+     "ref": 87,
+     "evidence": "teachers"
+    },
+    {
+     "exercise": "march",
+     "why": "Pipers walk while they play."
+    },
+    {
+     "exercise": "low-breath",
+     "why": "Let the breath get slow again after each set of tunes."
+    }
+   ],
+   "special": [
+    {
+     "name": "One drone, one minute",
+     "how": "Stop the chanter and two drones. Keep one drone on the same pitch while you blow and press in turn.",
+     "dose": "One minute, then a pause, as often as it stays steady. This is a simple pattern and not a tested dose.",
+     "care": "If you feel dizzy, stop and sit down.",
+     "ref": 84,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Add a drone",
+     "how": "Play your tunes with one drone. When you have the strength for it, open the second one, and later the third.",
+     "dose": "The source names no time. Stay at each step until the sound is steady.",
+     "care": "If you feel dizzy or feel pressure in the head, stop and sit down.",
+     "ref": 91,
+     "evidence": "teachers"
+    },
+    {
+     "name": "Start and stop",
+     "how": "Practice only the start: fill, strike, blow, hold, E. Then stop cleanly and begin again.",
+     "dose": "About ten minutes of a session, a teacher’s advice.",
+     "care": "Put in earplugs.",
+     "ref": 84,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "Damp bags and pipes can grow mold. In 2016 doctors described a man of 61 years with a lung disease that they linked to his pipes. He felt better in three months without them, and later he died of the disease. It is one single case, and the link is not proved.",
+     "prevent": "Open the pipes after you play, let all parts dry and clean them often. The doctors think that this could help, but it is not tested. If you cough or are short of breath for weeks, see a doctor and say that you play the pipes.",
+     "ref": 92,
+     "also": [
+      82,
+      89
+     ],
+     "evidence": "clinical"
+    },
+    {
+     "text": "Clenched teeth can bring pain of the jaw, headache and chipped teeth. This is the experience of teachers and of a dentist who plays. I found no study.",
+     "prevent": "Use a blowpipe of the right length and a soft cover on the mouthpiece. If the jaw or a tooth hurts, stop, and see a dentist or a doctor.",
+     "ref": 87,
+     "evidence": "teachers"
+    },
+    {
+     "text": "Blowing against pressure raises the pressure in the eye for a short time. This was measured in players of brass instruments and of the oboe. I found no measurement for pipers. Eye doctors asked in a paper of 2024 if the pipes can make glaucoma worse, but I could read only its title.",
+     "prevent": "If you have glaucoma, a disease that harms the nerve of the eye, often with too much pressure, ask your eye doctor before you play. Stop when you feel pressure in the head. Sudden strong pain in the eye or blurred sight needs medical help at once. The pipes are loud too, so wear earplugs.",
+     "ref": 6,
+     "also": [
+      93,
+      97
+     ],
+     "evidence": "study"
+    }
+   ]
+  },
+  "bass-oboe": {
+   "as": "cor-anglais",
+   "form": {
+    "how": "sit",
+    "ref": 94,
+    "text": "It is about twice as large as the oboe and sounds an octave lower. The bent tube of metal first goes away from you and then comes back to the mouth. I found no player’s guide only for it, so take the advice for the English horn: sit, and let a strap or a support carry it.",
+    "points": [
+     {
+      "at": "instrument",
+      "text": "Turn the bent tube until the reed comes to you with a level chin.",
+      "ref": 94
+     },
+     {
+      "at": "mouth",
+      "text": "It has its own reed, larger than that of the English horn.",
+      "ref": 94
+     },
+     {
+      "at": "neck",
+      "text": "A strap or a support takes the weight, as on the English horn.",
+      "ref": 56
+     }
+    ]
+   },
+   "technique": [
+    {
+     "name": "Slow start, large reed",
+     "how": "The notes sound an octave lower than written. The reed is larger than that of the English horn. I found no advice for the lips on it, so look for their shape slowly.",
+     "try": "Play a slow oboe tune, and breathe more often than usual.",
+     "ref": 94
+    }
+   ]
+  },
+  "renaissance-flute": {
+   "as": "baroque-flute",
+   "form": {
+    "how": "stand",
+    "ref": 95,
+    "text": "One plain tube with six holes and no key. In the 1500s it was played in groups of large and small flutes. Today only specialists play it. A book from 1556 sets the hole at the center of the lower lip.",
+    "points": [
+     {
+      "at": "mouth",
+      "text": "Set the hole at the center of the lower lip.",
+      "ref": 95
+     },
+     {
+      "at": "breath",
+      "text": "Soft and moderate for low notes, a little stronger for each higher one.",
+      "ref": 95
+     },
+     {
+      "at": "instrument",
+      "text": "No key helps. Half steps come from forked fingers and from the lips.",
+      "ref": 95
+     }
+    ]
+   },
+   "first": [
+    "Begin with soft and moderate air on a note in the middle.",
+    "Let the tongue lead every note.",
+    "Go up step by step and add a little breath each time. Take it away again on the way down.",
+    "Drink some water now and then. A writer of 1556 already told players to drink often."
+   ],
+   "technique": [
+    {
+     "name": "Air that grows with the note",
+     "how": "The first octave needs moderate breath, the next one faster breath. The top notes need an experienced player.",
+     "try": "Play the first octave upward in one breath, and let the air grow evenly.",
+     "ref": 95
+    },
+    {
+     "name": "Choose a kind key",
+     "how": "Tunes in a mode with a flat, such as G with B flat, lie best under the fingers.",
+     "try": "Play the scale from G to G with B flat and F.",
+     "ref": 95
+    },
+    {
+     "name": "Each note has its color",
+     "how": "On this flute F sharp is strong but low, and F is quiet and a little high. The lips and the air bring them into tune.",
+     "try": "Play F and F sharp in turn with a tuner, and correct each one with the lips.",
+     "ref": 95
+    },
+    {
+     "name": "Strong and light tongue",
+     "how": "A tutor of 1545 starts every note with the tongue. It says “de” for slow notes and “di ri di ri” for fast ones.",
+     "try": "Speak “di ri di ri de” four times, and then play it on one note.",
+     "ref": 95
+    },
+    {
+     "name": "Vibrato with a finger",
+     "how": "This belongs to the later baroque flute. The tutor of 1545 asks for a trembling breath instead.",
+     "try": "Hold a long note and let the air move in slow, small waves.",
+     "ref": 95
+    }
+   ],
+   "faults": [
+    {
+     "sign": "The highest notes sound rough.",
+     "cause": "They need a lot of air. In 1556 a writer already called them harsh.",
+     "fix": "Stay in the 15 or 16 good notes until the lips are trained.",
+     "ref": 95
+    }
+   ],
+   "watch": [
+    {
+     "text": "I found no study of players of this flute. The hands meet the same wide holes as on the baroque flute.",
+     "prevent": "Start with a small size if a tenor stretches your hand. Play for a short time and rest. If a place hurts, tingles or becomes weak, stop and ask a doctor or a physiotherapist who knows musicians.",
+     "ref": 22,
+     "evidence": "teachers"
+    }
+   ]
+  },
+  "sopranino-recorder": {
+   "as": "recorder",
+   "form": {
+    "how": "stand",
+    "ref": 12,
+    "text": "The smallest common recorder. The fingers are those of the alto, an octave higher. The holes lie so close together that thick fingers have little room. I found no player’s guide only for this size, so the guide of the recorder counts here.",
+    "points": [
+     {
+      "at": "left-hand",
+      "text": "Long fingers may close a hole with their middle part.",
+      "ref": 8
+     },
+     {
+      "at": "breath",
+      "text": "A small amount of air that moves fast.",
+      "ref": 7
+     },
+     {
+      "at": "mouth",
+      "text": "Only the tip of the beak. The tube is very light, so the lips need no force.",
+      "ref": 9
+     }
+    ]
+   },
+   "watch": [
+    {
+     "text": "It plays in the high range of the piccolo. I found no measurement for the sopranino. The piccolo is known to be loud next to the ear.",
+     "prevent": "Learn the piece on an alto first and use earplugs for long practice.",
+     "ref": 13,
+     "also": [
+      32
+     ],
+     "evidence": "study"
+    }
+   ],
+   "first": [
+    "Rest the beak on the lower lip and close the upper lip over it. The teeth do not touch it.",
+    "Close the thumb hole and the first hole with the left hand, and breathe out softly with “too”. The note is E, an octave higher than on the alto.",
+    "Add the next finger for D and one more for C. Put the flat pads on the holes, not the tips.",
+    "If it whistles, blow more gently, and look for a hole that is not closed.",
+    "When C, D and E are clean, add the right fingers one after the other. The lowest note is F."
+   ]
+  },
+  "slide-whistle": {
+   "form": {
+    "how": "stand",
+    "ref": 96,
+    "text": "One hand holds the tube at the mouth. The other hand moves the rod at its lower end. There are no holes for the fingers, so the ear finds each note.",
+    "points": [
+     {
+      "at": "left-hand",
+      "text": "It holds the tube still at the lips.",
+      "ref": 96
+     },
+     {
+      "at": "right-hand",
+      "text": "It moves the rod softly. Do not twist or tear at it.",
+      "ref": 96
+     },
+     {
+      "at": "breath",
+      "text": "Even and moderate. Too much air shrieks.",
+      "ref": 96
+     }
+    ]
+   },
+   "first": [
+    "Push the rod all the way in, blow gently and pull it out. The note falls.",
+    "Now begin with the rod out and push it in. The note climbs.",
+    "Pull the rod out about halfway. This is a good place to begin a tune.",
+    "Play a tune that you know well, such as “Twinkle, Twinkle, Little Star”. Your ear tells you where to stop."
+   ],
+   "technique": [
+    {
+     "name": "Smaller steps at the top",
+     "how": "The higher you are, the shorter the way to the next note.",
+     "try": "Sing three steps up. Play them low, and then the same three steps high. Compare how far the hand moves.",
+     "ref": 96
+    },
+    {
+     "name": "Start in the middle",
+     "how": "With the rod halfway out you have room in both directions. Push it in for higher notes and pull it out for lower ones. If you run out of notes, choose another start.",
+     "try": "Play the first line of a song from three different starts.",
+     "ref": 96
+    }
+   ],
+   "faults": [
+    {
+     "sign": "It shrieks.",
+     "cause": "Too much air.",
+     "fix": "Blow less.",
+     "ref": 96
+    },
+    {
+     "sign": "The tone is hollow and full of air.",
+     "cause": "Too little air.",
+     "fix": "Blow a little more, and keep it even.",
+     "ref": 96
+    }
+   ],
+   "grow": [
+    {
+     "when": "first weeks",
+     "time": "No source gives a time. A few minutes are enough for a toy or a sound effect.",
+     "work": "Easy songs that you know by heart.",
+     "goal": "Others recognize the tune.",
+     "ref": 96,
+     "evidence": "teachers"
+    }
+   ],
+   "strong": [
+    {
+     "exercise": "wrist-circles",
+     "why": "One wrist makes the same small move again and again."
+    },
+    {
+     "exercise": "shoulder-rolls",
+     "why": "One arm pulls and the other holds. Loosen both."
+    },
+    {
+     "exercise": "low-breath",
+     "why": "A calm breath gives the even stream that this whistle needs.",
+     "ref": 96,
+     "evidence": "teachers"
+    }
+   ],
+   "watch": [
+    {
+     "text": "I found no study of slide whistle players and no measurement of its sound. Loud sound can harm the ear, and a shriek of this whistle is loud.",
+     "prevent": "Blow softly, and do not blow it next to an ear.",
+     "ref": 100,
+     "also": [
+      96
+     ],
+     "evidence": "clinical"
+    }
+   ]
+  }
+ },
+ "studies": [
+  {
+   "id": "flute-sustained-tones",
+   "name": "Tones that grow and fade",
+   "for": [
+    "flute",
+    "alto-flute",
+    "baroque-flute",
+    "renaissance-flute"
+   ],
+   "level": "years 2 to 5",
+   "abc": "X:1\nT:Tones that grow and fade\nM:4/4\nL:1/8\nQ:1/4=60\nK:C\n!pp!!<(!c8-|!<)!!f!!>(!c8-|!>)!!pp!c8|z8|!pp!!<(!d8-|!<)!!f!!>(!d8-|!>)!!pp!d8|z8|!pp!!<(!e8-|!<)!!f!!>(!e8-|!>)!!pp!e8|z8|!pp!!<(!f8-|!<)!!f!!>(!f8-|!>)!!pp!f8|z8|\n!pp!!<(!g8-|!<)!!f!!>(!g8-|!>)!!pp!g8|z8|!pp!!<(!a8-|!<)!!f!!>(!a8-|!>)!!pp!a8|z8|!pp!!<(!b8-|!<)!!f!!>(!b8-|!>)!!pp!b8|z8|!pp!!<(!c'8-|!<)!!f!!>(!c'8-|!>)!!pp!c'8|z8|]",
+   "how": "Three bars for one tone, on one breath: grow to the middle, fade to the end, and rest for a bar. If your breath is too short, play faster at first, about 80 beats in a minute, and go down to 60 over the weeks. The pitch must not move. Stop when the lips begin to tire. The book goes on up from here and then down to low C, and it asks for this only when the lips are a little trained.",
+   "from": "Ernest F. Wagner, Foundation to Flute Playing, 1918, lesson 50, page 77, the first eight tones",
+   "ref": 25
+  },
+  {
+   "id": "flute-slur-and-tongue",
+   "name": "Two slurred, two short",
+   "for": [
+    "flute",
+    "alto-flute",
+    "baroque-flute",
+    "renaissance-flute"
+   ],
+   "level": "first year",
+   "abc": "X:1\nT:Two slurred, two short\nM:4/4\nL:1/8\nQ:1/4=66\nK:C\n(cB).A.G (AB).c.d|(ed).c.B (cd).e.f|(gf).e.d (ef).g.a|(ba).g.a (bg).c'.a|\n(ba).g.f (ag).f.e|(gf).e.d (fe).d.c|(ed).c.B (AG).A.B|(ce).g.c' c4|]",
+   "how": "Begin at 66 beats in a minute and add a few beats when it works three times in a row. Slur the first two notes and start the next two with a clear “too”. Listen that the short notes have the same tone as the long ones.",
+   "from": "Ernest F. Wagner, Foundation to Flute Playing, 1918, lesson 15, number 1, page 23",
+   "ref": 25
+  },
+  {
+   "id": "oboe-four-note-slurs",
+   "name": "Four notes on one stream of air",
+   "for": [
+    "oboe",
+    "baroque-oboe",
+    "shawm"
+   ],
+   "level": "first year",
+   "abc": "X:1\nT:Four notes on one stream of air\nM:4/4\nL:1/4\nQ:1/4=72\nK:G\n(GABc)|(defg)|(ABcd)|(efga)|(Bcde)|(fgab)|\n(cdef)|(gabc')|(bagf)|(edcB)|(agfe)|(dcBA)|\n(gfed)|(cBAG)|(fedc)|(BAGF)|(edcB)|(AGFE)|\n(dcBA)|(GFED)|(cBAG)|(FEDC)|(DEFA)|G2z2|]",
+   "how": "Play four bars, take the reed off the lip and breathe out, then in. Begin at 72 beats in a minute, and later go to 100. The air does not stop between the notes of a bar. Mark your breaths with a pencil before you start.",
+   "from": "Otto Langey, Practical Tutor for the Oboe and the Cor Anglais, 1911, number 25, page 15",
+   "ref": 58
+  },
+  {
+   "id": "half-steps-from-g",
+   "name": "Half steps down from G",
+   "for": [
+    "oboe",
+    "baroque-oboe",
+    "oboe-d-amore",
+    "oboe-da-caccia",
+    "cor-anglais",
+    "heckelphone",
+    "bass-oboe",
+    "alto-flute",
+    "bass-flute",
+    "bass-recorder"
+   ],
+   "level": "long-term player",
+   "abc": "X:1\nT:Half steps down from G\nM:4/4\nL:1/4\nQ:1/4=60\nK:C\n(G2^F2|G4)|(G2=F2|G4)|(G2E2|G4)|(G2_E2|G4)|\n(G2D2|G4)|(G2_D2|G4)|(G2C2|G4)|z4|]",
+   "how": "Slur each pair on one breath and rest when you like. The way back up must sound as calm as the way down. You may begin on any comfortable note and go down as far as the tone stays full. Oboe players begin with a plain tone and add a small wave to it later. Rest as soon as the lips let air out.",
+   "from": "A simple pattern that belongs to nobody. The order of the notes follows the daily warm-up of the oboe player M. Isaac Ripple.",
+   "ref": 59
+  },
+  {
+   "id": "bassoon-first-steps",
+   "name": "Slow steps from C",
+   "for": [
+    "bassoon",
+    "contrabassoon",
+    "dulcian",
+    "rackett"
+   ],
+   "level": "first weeks",
+   "abc": "X:1\nT:Slow steps from C\nM:4/4\nL:1/4\nQ:1/4=60\nK:C clef=bass\nC,2D,2|E,2z2|E,2D,2|C,2z2|D,2E,2|F,2z2|F,2E,2|D,2z2|E,D,C,B,,|\nC,D,E,z|D,C,B,,A,,|B,,C,D,z|C,B,,A,,z|D,C,B,,z|G,,2A,,B,,|C,2z2|]",
+   "how": "Begin each tone softly but clearly and hold it for its full value. Start at 60 beats in a minute and do not hurry later: this study wants a full tone and not speed. Take the reed off the lips in the rests. Listen that B, A and G at the end are as calm as the first C. On the contrabassoon it sounds an octave lower.",
+   "from": "Julius Weissenborn, Bassoon Studies, Opus 8, volume 1, number 1",
+   "ref": 48
+  },
+  {
+   "id": "bagpipe-scale",
+   "name": "The nine notes",
+   "for": [
+    "bagpipe"
+   ],
+   "level": "first weeks",
+   "abc": "X:1\nT:The nine notes\nM:4/4\nL:1/4\nQ:1/4=60\nK:Eb\nA2B2|c2d2|e2f2|g2a2|b4|\na2g2|f2e2|d2c2|B2A2|A4|]",
+   "how": "Play it on the practice chanter first. Begin at 60 beats in a minute. Between two notes you must hear nothing else. If you hear a short wrong note, stop and repeat only these two notes, slower. Written in the pitch that the pipes really sound. Pipers write these notes a half step lower and call them low G to high A.",
+   "from": "A simple scale that belongs to nobody",
+   "ref": 88
+  },
+  {
+   "id": "three-notes-then-five",
+   "name": "From three notes to five",
+   "for": [
+    "recorder",
+    "alto-recorder",
+    "sopranino-recorder",
+    "tin-whistle",
+    "ocarina",
+    "flute",
+    "piccolo",
+    "slide-whistle"
+   ],
+   "level": "first weeks",
+   "abc": "X:1\nT:From three notes to five\nM:4/4\nL:1/4\nQ:1/4=72\nK:G\nb2a2|g4|g2a2|b4|\n(gabc'|d'4)|(d'c'ba|g4)|\n(gabc'|d'4)|(d'c'ba|g4)|]",
+   "how": "First play only the three notes B, A and G, each start with a soft “too”. When they are clean, slur the groups of five on one breath. Begin at 72 beats in a minute and go to 100 later. Listen that no wrong note sounds between two notes. On the tin whistle the C is not in the scale of the first lessons, so stay with the first line until you know it. On the slide whistle, find the notes by ear.",
+   "from": "A simple pattern that belongs to nobody. The groups of five slurred notes at 72 beats in a minute follow the recorder teacher Helen Hooker.",
+   "ref": 11
+  },
+  {
+   "id": "siku-two-players",
+   "name": "One scale for two players",
+   "for": [
+    "panpipes"
+   ],
+   "level": "first weeks",
+   "abc": "X:1\nT:One scale for two players\nM:4/4\nL:1/4\nQ:1/4=66\nK:G\n\"^1\"g\"^2\"a\"^1\"b\"^2\"c'|\"^1\"d'\"^2\"e'\"^1\"f'\"^2\"g'|\"^2\"g'\"^1\"f'\"^2\"e'\"^1\"d'|\"^2\"c'\"^1\"b\"^2\"a\"^1\"g|]",
+   "how": "Two players share this line. One blows the notes with the number 1, the other the notes with the number 2. Keep your tone until your partner starts. Begin at 66 beats in a minute. The line must sound like one player. Take several notes on one breath and stop when one of you feels dizzy.",
+   "from": "A simple pattern that belongs to nobody. The turn from note to note between two players is the custom of the Andes, as Richard Ball describes it.",
+   "ref": 0
+  }
+ ]
+}

@@ -1,0 +1,2923 @@
+{
+  "asOf": "2026-12-30",
+  "refs": [
+    {
+      "title": "Fit to Play",
+      "publisher": "BAPAM, copy at Florida State University",
+      "url": "https://music.fsu.edu/wp-content/uploads/2022/06/FittoPlay_BAPAMfactsheet.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pins and needles",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/pins-and-needles/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Spine Conditioning Program",
+      "publisher": "American Academy of Orthopaedic Surgeons",
+      "url": "https://orthoinfo.aaos.org/globalassets/pdfs/2017-rehab_spine.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rotator Cuff and Shoulder Conditioning Program",
+      "publisher": "American Academy of Orthopaedic Surgeons",
+      "url": "https://orthoinfo.aaos.org/globalassets/pdfs/2017-rehab_shoulder.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hip Conditioning Program",
+      "publisher": "American Academy of Orthopaedic Surgeons",
+      "url": "https://orthoinfo.aaos.org/globalassets/pdfs/2017-rehab_hip.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Evidence-informed physical therapy management of performance-related musculoskeletal disorders in musicians",
+      "publisher": "Frontiers in Psychology, 2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4086404/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effect of a musicians' exercise intervention on performance-related musculoskeletal disorders",
+      "publisher": "Medical Problems of Performing Artists, 2014 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25433253/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Don't Cramp Your Style! Warm-up exercises for musicians",
+      "publisher": "British Association for Performing Arts Medicine (BAPAM), copy at the James music organization",
+      "url": "https://www.jamesonline.org.uk/resources/Wellbeing/DontCrampYourStyle.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musculoskeletal disorders in musicians: an overview of systematic reviews",
+      "publisher": "Occupational Medicine, 2026 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41691705/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musculoskeletal pain in musicians: prevalence and risk factors, a systematic review",
+      "publisher": "International Journal of Occupational Safety and Ergonomics, 2023 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35678565/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Playing-related musculoskeletal problems in children learning instrumental music",
+      "publisher": "Medical Problems of Performing Artists, 2011 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21987067/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effect of a rehabilitation program on performance-related musculoskeletal disorders in student and professional orchestral musicians: a randomized controlled trial",
+      "publisher": "Clinical Rehabilitation, 2018 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29954190/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Workplace Injury Prevention and Wellness Program for Orchestra Musicians: A Randomized Controlled Trial",
+      "publisher": "Journal of Orthopaedic and Sports Physical Therapy, 2024 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39180194/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Development of a specific exercise programme for professional orchestral musicians",
+      "publisher": "Injury Prevention, 2013 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23211353/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Exercise DVD effect on musculoskeletal disorders in professional orchestral musicians",
+      "publisher": "Occupational Medicine, 2014 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24213243/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Comparing the Impact of Specific Strength Training vs General Fitness Training on Professional Symphony Orchestra Musicians: A Feasibility Study",
+      "publisher": "Medical Problems of Performing Artists, 2017 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28599016/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effectiveness of a Core Stability Exercise Program on Pain and Function in Musicians with Chronic Low Back Pain: A Randomized Controlled Trial",
+      "publisher": "Medical Problems of Performing Artists, 2023 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38041185/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Resistance Training for Professional String Musicians: A Prospective Intervention Study",
+      "publisher": "Medical Problems of Performing Artists, 2018 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29868684/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Preventing musculoskeletal complaints in music students: a randomized controlled trial",
+      "publisher": "Occupational Medicine, 2018 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30085148/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Feasibility and impact of a musculoskeletal health for musicians (MHM) program for musician students: A randomized controlled pilot study",
+      "publisher": "Journal of Hand Therapy, 2021 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34011470/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Prevention of cervical and mandibular dysfunction in wind musicians: a randomized controlled trial",
+      "publisher": "International Journal of Occupational Safety and Ergonomics, 2026 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41108102/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How does the Execution of the Pilates Method and Therapeutic Exercise Influence Back Pain and Postural Alignment in Children Who Play String Instruments? A Randomized Controlled Pilot Study",
+      "publisher": "International Journal of Environmental Research and Public Health, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7650639/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musculoskeletal disorders and complaints in professional musicians: a systematic review of prevalence, risk factors, and clinical treatment effects",
+      "publisher": "International Archives of Occupational and Environmental Health, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007903/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Efficacy of Therapeutic Exercise in Reducing Pain in Instrumental Musicians: Systematic Review and Meta-Analysis",
+      "publisher": "Healthcare, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11241052/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Returning to an Instrument as an Adult: How to Start Again (reports the return to play schedule of BAPAM)",
+      "publisher": "Tissimo",
+      "url": "https://tissimo.co/articles/returning-to-an-instrument-as-an-adult-how-to-start-again",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Healthy Pianist",
+      "publisher": "BAPAM, copy at the James music organization",
+      "url": "https://www.jamesonline.org.uk/resources/Wellbeing/TheHealthyPianist.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Physical Activity, Sedentary Behavior, Anxiety, and Pain Among Musicians in the United Kingdom",
+      "publisher": "Frontiers in Psychology, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7793824/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fit to Sing",
+      "publisher": "BAPAM, copy at Florida State University",
+      "url": "https://music.fsu.edu/wp-content/uploads/2022/06/FittoSing_BAPAMfactsheet.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Influence of a Sudden Increase in Playing Time on Playing-Related Musculoskeletal Complaints in High-Level Amateur Musicians in a Longitudinal Cohort Study",
+      "publisher": "PLoS ONE, 2016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5033332/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Acute Warm-up Effects in Submaximal Athletes: An EMG Study of Skilled Violinists",
+      "publisher": "Medicine and Science in Sports and Exercise, 2016 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26312615/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musicians' playing-related musculoskeletal disorders: an examination of risk factors",
+      "publisher": "American Journal of Industrial Medicine, 1997 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9219660/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Return to play after injury: strategies to support a musician's recovery",
+      "publisher": "Work, 1996 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24441688/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Doors Are Opening! Are You Ready?",
+      "publisher": "The Flute Examiner, 2021",
+      "url": "https://thefluteexaminer.com/the-doors-are-opening-are-you-ready/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin: sizes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Violin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Physical activity guidelines for children and young people",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-children-and-young-people/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to improve your strength and flexibility",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The violinist as a musical athlete: a narrative review of upper extremity injury mechanisms and sports-derived prevention strategies",
+      "publisher": "Frontiers in Psychology, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875073/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Repetitive strain injury (RSI)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/repetitive-strain-injury-rsi/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Retrospective case review of time taken for 130 professional musicians to fully return to playing their instruments following hand surgery",
+      "publisher": "Butler and Winspur, Hand Therapy, 2009",
+      "url": "https://static1.squarespace.com/static/5fcf800f22ab263632650796/t/602ad807642c4f320c79867a/1613420553173/Retrospective+case+review+of+time+taken+for+130+professional+musicians+to+fully+return+to+playing+their+instruments+following+hand+surgery+.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Patterns of pain location in music students: a cluster analysis",
+      "publisher": "BMC Musculoskeletal Disorders, 2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7883446/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Neck pain",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Focal dystonia in musicians: phenomenology, pathophysiology and triggering factors",
+      "publisher": "European Journal of Neurology, 2010 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20590806/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dystonia",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/dystonia/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Laryngitis",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/laryngitis/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tinnitus",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/tinnitus/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "NIOSH provides hearing protection tips for musicians",
+      "publisher": "Safety+Health magazine, National Safety Council, 2015",
+      "url": "https://www.safetyandhealthmagazine.com/12495-niosh-provides-hearing-protection-tips-for-musicians/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hearing loss",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/hearing-loss/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Back pain",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/back-pain/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chest pain",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/chest-pain/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sitting exercises",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/exercise/sitting-exercises/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Efficacy of Deep Cervical Flexor Muscle Training on Neck Pain, Functional Disability, and Muscle Endurance in School Teachers: A Clinical Trial",
+      "publisher": "BioMed Research International, 2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7817289/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Temporomandibular Joint (TMJ) Pain: Physiotherapy Management",
+      "publisher": "Worcestershire Acute Hospitals NHS Trust",
+      "url": "https://www.worcsacute.nhs.uk/leaflets/temporomandibular-joint-tmj-pain-physiotherapy-management/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Temporomandibular Joint (TMJ) Pain: a guide for patients",
+      "publisher": "NHS Borders, Right Decisions, Scotland",
+      "url": "https://www.rightdecisions.scot.nhs.uk/patient-information-leaflets/primary-community-services/physiotherapy/temporomandibular-joint-tmj-pain-a-guide-for-patients/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Instrumental musicians' playing posture: a scoping review of its conceptualisation and application across interdisciplinary research",
+      "publisher": "Frontiers in Psychology, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13774846/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Immediate effect of exercises of scapular stabilization on shoulder and forearm muscle activation patterns while playing the violin (Part II)",
+      "publisher": "Frontiers in Psychology, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13371711/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Development of specific instrumentalist exercises to improve scapular stabilization, a proof of concept study (Part I)",
+      "publisher": "Frontiers in Psychology, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13341926/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effectiveness of small daily amounts of progressive resistance training for frequent neck/shoulder pain: randomised controlled trial",
+      "publisher": "Pain, 2011 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21177034/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effect of brief daily resistance training on rapid force development in painful neck and shoulder muscles: randomized controlled trial",
+      "publisher": "Clinical Physiology and Functional Imaging, 2013",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3799013/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mobilization-Based Exercise Frequency and Dynamic Postural Control in Orchestra Musicians: An Exploratory Controlled Intervention Study",
+      "publisher": "Healthcare, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13606296/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fit to Perform: A Profile of Higher Education Music Students' Physical Fitness",
+      "publisher": "Frontiers in Psychology, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7066496/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Therapeutic Exercise Program for Epicondylitis (Tennis Elbow, Golfer's Elbow)",
+      "publisher": "American Academy of Orthopaedic Surgeons",
+      "url": "https://orthoinfo.aaos.org/globalassets/pdfs/a00790_therapeutic-exercise-program-for-epicondylitis_final.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Feasibility and impact of an expanded upper extremity musculoskeletal health for musicians (MHM) program on arm and hand pain in musicians",
+      "publisher": "Journal of Hand Therapy, 2025 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40090772/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Therapeutic Exercise Program for Carpal Tunnel Syndrome",
+      "publisher": "American Academy of Orthopaedic Surgeons",
+      "url": "https://orthoinfo.aaos.org/globalassets/pdfs/a00789_therapeutic-exercise-program-for-carpal-tunnel_final.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Strength exercises",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Breathing exercises for stress",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pulmonary Function in Professional Ney Players",
+      "publisher": "Medical Problems of Performing Artists, 2026 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43239759/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Matter over mind: a randomised-controlled trial of single-session biofeedback training on performance anxiety and heart rate variability in musicians",
+      "publisher": "PLoS ONE, 2012",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3464298/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effects of Semi-occluded Vocal Tract Training in Adult Choir Singers: A Randomized Controlled Trial Comparing Tube Phonation in Water and Humming",
+      "publisher": "Journal of Voice, 2026 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41896048/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effects of Sustained Semi-Occluded Vocal Tract Exercises in Non-Disordered Populations",
+      "publisher": "Journal of Voice, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12353171/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effect and individual response to inspiratory muscle training program among instrumentalist musicians",
+      "publisher": "Frontiers in Physiology, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11688244/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Impact of Respiratory Training on Wind Instrumentalists and Vocalists: A Systematic Review and Meta-Analysis",
+      "publisher": "Journal of Voice, 2026 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42185121/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Immediate Effects of Semi-occluded Vocal Tract Exercises as a Vocal Warm-Up in Singers",
+      "publisher": "Journal of Voice, 2023 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34256979/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Impact of an Orofacial Muscle Strengthening Program on Temporomandibular Muscles and on the Performance of Wind Instrumentalists",
+      "publisher": "Journal of Oral Rehabilitation, 2025 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39789815/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Noise-Induced Hearing Loss",
+      "publisher": "National Institute on Deafness and Other Communication Disorders",
+      "url": "https://www.nidcd.nih.gov/health/noise-induced-hearing-loss",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sound exposure of symphony orchestra musicians",
+      "publisher": "Annals of Occupational Hygiene, 2011 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21841154/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tinnitus Severity Is Related to the Sound Exposure of Symphony Orchestra Musicians Independently of Hearing Impairment",
+      "publisher": "Ear and Hearing, 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319581/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Parametric method for the noise risk assessment of professional orchestral musicians",
+      "publisher": "Noise and Health, 2016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5227012/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Directive 2003/10/EC: noise",
+      "publisher": "European Agency for Safety and Health at Work",
+      "url": "https://osha.europa.eu/en/legislation/directives/82",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Noise: regulations",
+      "publisher": "Health and Safety Executive, Great Britain",
+      "url": "https://www.hse.gov.uk/noise/regulations.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Auditory Symptoms Among Musicians: A Systematic Review and Meta-analysis",
+      "publisher": "Otolaryngology, Head and Neck Surgery, 2026 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41474194/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hearing loss in relation to sound exposure of professional symphony orchestra musicians",
+      "publisher": "Ear and Hearing, 2014 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24603543/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musicians' hearing protection: a review (Research Report RR664)",
+      "publisher": "Health and Safety Laboratory for the Health and Safety Executive, 2008, copy at the James music organization",
+      "url": "https://jamesonline.org.uk/resources/Healthy-Hearing/comprehensive-guide-to-musicians-hearing-protection.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Distributed Practice and Procedural Memory Consolidation in Musicians' Skill Learning",
+      "publisher": "Journal of Research in Music Education, 2012 (abstract at ERIC)",
+      "url": "https://eric.ed.gov/?id=EJ951332",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effects of Sleep on Performance of a Keyboard Melody",
+      "publisher": "Journal of Research in Music Education, 2006 (abstract at ERIC)",
+      "url": "https://eric.ed.gov/?id=EJ763007",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "It's Not How Much; It's How: Characteristics of Practice Behavior and Retention of Performance Skills",
+      "publisher": "Journal of Research in Music Education, 2009 (abstract at ERIC)",
+      "url": "https://eric.ed.gov/?id=EJ824079",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mental practice promotes motor anticipation: evidence from skilled music performance",
+      "publisher": "Frontiers in Human Neuroscience, 2013",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3747442/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Effectiveness of Mental Practice in Improving the Performance of College Trombonists",
+      "publisher": "Journal of Research in Music Education, 1985 (abstract at ERIC)",
+      "url": "https://eric.ed.gov/?id=EJ332317",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Optimizing Music Learning: Exploring How Blocked and Interleaved Practice Schedules Affect Advanced Performance",
+      "publisher": "Frontiers in Psychology, 2016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4989027/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Comparison of chairs based on HDsEMG of back muscles, biomechanical and comfort indices, for violin and viola players: A short-term study",
+      "publisher": "Journal of Electromyography and Kinesiology, 2018 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30015135/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Spatial distribution of surface EMG on trapezius and lumbar muscles of violin and cello players in single note playing",
+      "publisher": "Journal of Electromyography and Kinesiology, 2016 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27835831/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Influence of ergonomic layout of musician chairs on posture and seat pressure in musicians of different playing levels",
+      "publisher": "PLoS ONE, 2018 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30533063/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The difference between standing and sitting in 3 different seat inclinations on abdominal muscle activity and chest and abdominal expansion in woodwind and brass musicians",
+      "publisher": "Frontiers in Psychology, 2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4142336/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symptoms of a stroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "DVT (deep vein thrombosis)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Safe listening devices and systems: a WHO-ITU standard",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/9789241515276",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Exercise in pregnancy",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Coughing up blood (blood in phlegm)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/coughing-up-blood/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Fainting",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/fainting/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Glaucoma",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/glaucoma/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Raynaud's",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/raynauds/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Blood in urine",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/blood-in-urine/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Acute kidney injury",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/acute-kidney-injury/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Cough",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/cough/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Low mood, sadness and depression",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Physical activity guidelines for older adults",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-older-adults/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Asthma",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/asthma/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Hoarseness",
+      "publisher": "National Institute on Deafness and Other Communication Disorders",
+      "url": "https://www.nidcd.nih.gov/health/hoarseness",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Instruments that one hand can play",
+      "publisher": "The OHMI Trust, Great Britain",
+      "url": "https://www.ohmi.org.uk/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Hypersensitivity pneumonitis among wind musicians, an overlooked disease?",
+      "publisher": "European Clinical Respiratory Journal, 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5553096/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Traumatic Neuropathy of the Trigeminal Nerve in a College Trumpet Player: A Case Report",
+      "publisher": "PM and R, 2018 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28736325/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "From embouchure problems to embouchure dystonia? A survey of 585 professional orchestra brass players",
+      "publisher": "International Archives of Occupational and Environmental Health, 2014 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24337629/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Intraocular pressure fluctuations in professional brass and woodwind musicians",
+      "publisher": "Graefe's Archive for Clinical and Experimental Ophthalmology, 2011 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21234587/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Rust Urine after Intense Hand Drumming Is Caused by Extracorpuscular Hemolysis",
+      "publisher": "Clinical Journal of the American Society of Nephrology, 2008",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2440284/",
+      "read": "2026-12-31"
+    }
+  ],
+  "labels": {
+    "trial": "People were put into groups, and one group did something else or nothing. This is the strongest kind here.",
+    "review": "Researchers collected and judged many studies.",
+    "study": "Researchers measured or observed, but no other group was there to compare, or no one was asked to change anything.",
+    "survey": "People answered questions.",
+    "clinical": "Doctors, therapists or health services teach it. No trial with players proves it.",
+    "teachers": "It is the experience of teachers and players."
+  },
+  "before": [
+    {
+      "text": "This is general information and no medical advice. It does not find an illness and it does not heal one. Pain, numbness or weakness is a sign to stop. Then ask a doctor or a physiotherapist (physical therapist) who knows musicians.",
+      "ref": 0,
+      "evidence": "clinical",
+      "also": [
+        1
+      ]
+    },
+    {
+      "text": "Ask a doctor before you begin with the exercises if you are pregnant or ill, or if you have high blood pressure, a disease of the heart or the lungs, or a stroke in the past. Do the same after an operation or an injury, and if you have not trained for a long time.",
+      "ref": 104,
+      "also": [
+        56,
+        95,
+        2
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "text": "The doses here are for adults. Young people use weights and strong bands only when a qualified adult teaches them and watches them.",
+      "ref": 34,
+      "evidence": "clinical"
+    },
+    {
+      "text": "If you are pregnant, ask your midwife or doctor which exercises are safe for you. Later in the pregnancy, do not lie flat on the back for more than a few minutes. It can make you dizzy, and it is not good for the baby.",
+      "ref": 95,
+      "evidence": "clinical"
+    },
+    {
+      "text": "Older people can train too. The British health service wants people of 65 years and more to be active each day, and to train strength, balance and movement on at least 2 days a week. Begin with the exercises on a chair. If you are not safe on your feet, hold on to something that cannot move.",
+      "ref": 104,
+      "also": [
+        49
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "text": "The pictures here show one body. Yours can need another way to sit, to hold or to blow. A physiotherapist or an occupational therapist can look for it with you and your teacher. There are instruments for people who play with one hand or one arm. They are made by hand in small numbers, so they cost much. The OHMI Trust, a British charity, sells some and rents some out.",
+      "ref": 107,
+      "evidence": "teachers"
+    },
+    {
+      "text": "If you have asthma or another disease of the lungs, ask your doctor before you begin a wind instrument or breathing exercises. If you have a reliever inhaler, keep it near you. When the chest gets tight, stop, sit up straight and follow the plan that you have from your doctor. If breathing gets hard and the inhaler does not help, or if you have none, call the emergency number.",
+      "ref": 105,
+      "evidence": "clinical"
+    },
+    {
+      "text": "If you have glaucoma, an illness that harms the nerve of the eye, ask your eye doctor before you play a brass instrument, an oboe or another instrument that needs much pressure. High notes on them raise the pressure in the eye for a short time.",
+      "ref": 111,
+      "also": [
+        98
+      ],
+      "evidence": "study"
+    },
+    {
+      "text": "Warm up for 5 to 10 minutes before you train your strength. A fast walk is enough. An exercise must not hurt.",
+      "ref": 2,
+      "evidence": "clinical"
+    },
+    {
+      "text": "Most of the strength programs here were made for people who get well again after an injury. Their authors want a doctor or a physiotherapist to look at the plan. If you have an old injury, do this before you begin.",
+      "ref": 2,
+      "evidence": "clinical",
+      "also": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": "You do not need all exercises. A guide for orchestra players gives 2 days of strength work a week for 8 to 10 large groups of muscles. The dose is 2 to 3 sets of 10 to 20 repeats, with 90 seconds of rest.",
+      "ref": 5,
+      "evidence": "clinical"
+    },
+    {
+      "text": "Continue the exercises also when you feel well. In the Australian orchestras the gain slowly became smaller in the 6 months after the program ended.",
+      "ref": 5,
+      "evidence": "trial",
+      "also": [
+        6
+      ]
+    },
+    {
+      "text": "Very flexible (hypermobile) people should ask a specialist before they stretch. People with high blood pressure or dizzy spells should ask a doctor first, and then go slowly and with care.",
+      "ref": 7,
+      "evidence": "clinical",
+      "also": [
+        104
+      ]
+    },
+    {
+      "text": "Almost no exercise was tested alone with players. The trials tested whole programs, and most of them do not show their lists to the public. So the doses here come from the few plans that are public, from health services and from orthopedic doctors.",
+      "ref": 8,
+      "evidence": "review",
+      "also": [
+        5
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "text": "Playing pain is common. A review of 48 studies with adult players found that 46 to 90 percent had it at some time in their life. At the time of the question, 9 to 63 percent had it. The neck was the most common place. Players of all families of instruments had pain.",
+      "ref": 9,
+      "evidence": "review"
+    },
+    {
+      "text": "A newer review of 18 reviews gives 39 to 93 percent. Women, players of strings and keyboards, and people who practice very much have more problems.",
+      "ref": 8,
+      "evidence": "review"
+    },
+    {
+      "text": "Children have it too. A survey in Perth, Australia, asked 731 children from 7 to 17 years old. Of these, 67 percent had felt playing pain or a similar problem at some time. In the last month, 30 percent could not play as usual.",
+      "ref": 10,
+      "evidence": "survey"
+    },
+    {
+      "text": "A controlled trial in Canada gave 30 orchestra musicians 11 weeks of exercises at home, a talk and 3 lessons, or nothing. With the exercises, the pain became weaker and disturbed the playing less. The number of people with a problem did not change.",
+      "ref": 11,
+      "evidence": "trial"
+    },
+    {
+      "text": "The next trial of the same group had 65 orchestra musicians and lasted 14 weeks. On a pain scale from 0 to 40, the exercise group went from 9.0 to 5.0. The other group stayed near 8. After 11 months a smaller gain was still there. The authors report no harm from the program.",
+      "ref": 12,
+      "evidence": "trial"
+    },
+    {
+      "text": "Eight Australian orchestras tried a program of 10 weeks with five series: neck, shoulders, belly, lower back and hips. The 30 players had less trouble than 23 others at the end, but not 6 months later. The players were not put into the groups by chance.",
+      "ref": 6,
+      "evidence": "trial",
+      "also": [
+        13
+      ]
+    },
+    {
+      "text": "The same program on a DVD also came with less trouble, but there was no other group to compare. Of 144 people who wanted to join, 50 finished.",
+      "ref": 14,
+      "evidence": "study"
+    },
+    {
+      "text": "In a small trial, 23 orchestra players trained 3 times 20 minutes a week for 9 weeks. One group trained the neck and the shoulders with weights, the other trained general fitness. The pain fell clearly only in the first group, but the trial was too small to say which one is better. About half of the people felt that it helped their playing. For 18 percent it disturbed the playing a little.",
+      "ref": 15,
+      "evidence": "trial"
+    },
+    {
+      "text": "In a trial with 41 university musicians who had low back pain, 12 weeks of exercises for the trunk worked better than a leaflet. The gain in pain was still there after 24 weeks.",
+      "ref": 16,
+      "evidence": "trial"
+    },
+    {
+      "text": "In three Swedish orchestras, 24 string players trained twice a week for 11 weeks. They became 11 to 19 percent stronger in the neck and the arms, and their backs could hold 25 percent longer. No group was there to compare, and the change in pain was not clear.",
+      "ref": 17,
+      "evidence": "study"
+    },
+    {
+      "text": "Not each program works. In a trial with 170 students at five conservatories, 11 lessons on posture did no better than 5 lessons that asked them to move more. Many people left the study.",
+      "ref": 18,
+      "evidence": "trial"
+    },
+    {
+      "text": "At a summer festival of 8 weeks, half of 57 students got one workshop of 90 minutes on how to prevent pain. At the end, fewer of them had pain, and more people in the other group had it. How strong the pain was did not clearly differ.",
+      "ref": 19,
+      "evidence": "trial"
+    },
+    {
+      "text": "Wind students trained the neck and the jaw for 12 weeks. They had less neck pain and moved the neck more freely than students who did nothing. The trial had 49 people.",
+      "ref": 20,
+      "evidence": "trial"
+    },
+    {
+      "text": "A small trial began with 25 children who played strings, and 16 finished. Both groups did exercises once a week for 4 weeks, and one group also did Pilates. Only that group had less back pain before and after they played. The pain while they played did not change, and the height of the shoulders and the hips did not change.",
+      "ref": 21,
+      "evidence": "trial"
+    },
+    {
+      "text": "All these trials are small. A review of 18 reviews says that exercise, lessons on posture and massage may help, but that the proof is not yet firm. No one can promise that exercise keeps you free of pain.",
+      "ref": 8,
+      "evidence": "review",
+      "also": [
+        22,
+        23
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "head-turns",
+      "name": "Head turns",
+      "part": "neck",
+      "kind": "warm-up",
+      "how": [
+        "Sit or stand tall. Let the shoulders hang.",
+        "Look straight ahead.",
+        "Turn the head slowly to the left, as far as it goes with ease. Wait there.",
+        "Come back to the middle. Then turn to the right."
+      ],
+      "dose": "Hold each end for 5 seconds. Do 3 turns to each side (NHS). The warm-up sheet for musicians of BAPAM, a British health charity for performers, gives 5 turns.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It takes the neck through its full turn before you hold it still to play. The neck is the most common place of pain in players. This is a common warm-up. No trial tests it alone.",
+      "care": "Stop if it hurts or if you feel dizzy. If a hand or an arm tingles, stop and ask a doctor.",
+      "figure": [
+        {
+          "pose": "Sit upright on a stool. Both feet flat, hands on the thighs, shoulders low. The face looks straight ahead.",
+          "hold": 2
+        },
+        {
+          "pose": "The same seat. The trunk stays still. The head is turned to the left, chin level.",
+          "hold": 5
+        },
+        {
+          "pose": "The same seat. The trunk stays still. The head is turned to the right, chin level.",
+          "hold": 5
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 49,
+      "also": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "neck-nod",
+      "name": "Small nod on the back",
+      "part": "neck",
+      "kind": "endurance",
+      "how": [
+        "Lie on your back. Bend the knees and put the feet flat.",
+        "Let the head rest on the floor. It stays there the whole time.",
+        "Nod very gently, as if you say a small yes. The chin comes a little nearer to the throat.",
+        "Hold the nod and continue to breathe. Then let go slowly."
+      ],
+      "dose": "The plan of the trial: 3 sets of 10 nods with 2 minutes of rest between the sets, 5 days a week for 6 weeks. The paper names a hold of 10 seconds for its test of the neck. Begin with a short hold and fewer nods, and build up.",
+      "harder": "In the trial the nod became a little stronger in small steps. A soft air cushion under the neck showed the pressure. Ask a physiotherapist (physical therapist) to set this up.",
+      "needs": "a mat",
+      "why": "The deep neck flexors are small muscles at the front of the neck bones. They nod the head and hold it steady. In a trial, 65 school teachers with neck pain did ordinary neck exercises. Half of them also did these nods, and they had less pain and more endurance at the end. We found no trial of this exact plan with players.",
+      "care": "Do not lift the head and do not press hard. If you have a neck injury, ask a doctor first. Stop if the nod brings pain, dizziness or tingling.",
+      "figure": [
+        {
+          "pose": "Lie on the back. Knees bent, feet flat, arms beside the trunk. The face looks straight up.",
+          "hold": 2
+        },
+        {
+          "pose": "The same position, head still on the floor. The chin is tipped a little toward the throat, a very small nod.",
+          "hold": 10
+        }
+      ],
+      "evidence": "trial",
+      "ref": 50
+    },
+    {
+      "id": "chin-back",
+      "name": "Slide the head back",
+      "part": "neck",
+      "kind": "mobility",
+      "how": [
+        "Sit with a straight back and look straight ahead.",
+        "Slide the head straight back, as if you want to make a double chin.",
+        "Do not drop the face. The eyes stay level.",
+        "Hold. Then let the head come forward again."
+      ],
+      "dose": "Hold for 3 to 5 seconds. Do it 8 to 10 times.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It is the opposite of the head that reaches toward the music stand. It comes from hospital sheets for people with a painful jaw. In a trial with wind students, a program for the neck and the jaw gave less neck pain. We could read only its summary, and that does not name each movement.",
+      "care": "The movement is small. Stop if it hurts or makes you dizzy.",
+      "figure": [
+        {
+          "pose": "Sit upright on a stool, seen from the side. The head is a little in front of the shoulders, eyes level.",
+          "hold": 2
+        },
+        {
+          "pose": "The same seat. The head has moved straight back over the shoulders, eyes still level, a small double chin.",
+          "hold": 5
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 51,
+      "also": [
+        52,
+        20,
+        53
+      ]
+    },
+    {
+      "id": "shoulder-rolls",
+      "name": "Shoulder lifts and rolls",
+      "part": "shoulders",
+      "kind": "warm-up",
+      "how": [
+        "Stand with the feet as wide as the hips. Keep the knees soft.",
+        "Lift both shoulders toward the ears. Then let them sink slowly.",
+        "Roll both shoulders forward in a circle.",
+        "Roll them backward."
+      ],
+      "dose": "5 times for each movement.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It warms the shoulders, and it shows you the difference between a high shoulder and a low one. It comes from the warm-up sheet of BAPAM, a British health charity for performers. No trial tests it alone.",
+      "care": "Stop if it hurts.",
+      "figure": [
+        {
+          "pose": "Stand, feet as wide as the hips, knees soft, arms hanging, shoulders low.",
+          "hold": 1
+        },
+        {
+          "pose": "The same stand. Both shoulders are lifted toward the ears, arms still hanging.",
+          "hold": 1
+        },
+        {
+          "pose": "The same stand. Both shoulders are rolled forward and down, arms still hanging.",
+          "hold": 1
+        },
+        {
+          "pose": "The same stand. Both shoulders are rolled back and down, chest open.",
+          "hold": 1
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 7
+    },
+    {
+      "id": "blade-set",
+      "name": "Set the shoulder blades",
+      "part": "shoulders",
+      "kind": "endurance",
+      "how": [
+        "Lie on your front with the arms beside you. Put a small pillow under the forehead if you like.",
+        "Draw the shoulder blades gently together and down the back, as far as they go with ease.",
+        "Now let go about half of the way.",
+        "Hold them there. Keep the neck soft and breathe."
+      ],
+      "dose": "Hold for 10 seconds, 10 times, 3 days a week.",
+      "harder": "Do it on your feet: stand relaxed, then bring the blades down and a little closer. Twelve violinists did this form in a laboratory. The muscles between the blades worked well in it. After a few repeats, most of the measured muscles worked as before when they played.",
+      "needs": "a mat, a small pillow",
+      "why": "It works muscles that hold the shoulder blade: the middle of the trapezius and the serratus. To let go halfway is part of the plan. It comes from an orthopedic program for the shoulder and not from a trial with players.",
+      "care": "Do not tense the neck. Stop if a shoulder hurts. After a shoulder operation or injury, ask a doctor or a physiotherapist first.",
+      "figure": [
+        {
+          "pose": "Lie on the front, forehead on a small pillow, arms beside the trunk, palms down. The shoulders are loose and fall forward.",
+          "hold": 2
+        },
+        {
+          "pose": "The same position. The shoulder blades are drawn about halfway together and down toward the hips. The arms stay beside the trunk, the forehead stays on the pillow.",
+          "hold": 10
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 3,
+      "also": [
+        54
+      ]
+    },
+    {
+      "id": "band-open",
+      "name": "Open the band with both arms",
+      "part": "shoulders",
+      "kind": "strength",
+      "how": [
+        "Stand tall. Bend the elbows and hold the forearms in front of you, palms down.",
+        "Put a light elastic band around both wrists.",
+        "Move the wrists apart. The hands stay at one height, as if they move over a keyboard.",
+        "Open the chest and feel the muscles between the shoulder blades. Come back slowly."
+      ],
+      "dose": "The studies used only 5 repeats, held for about 5 seconds, with a light band. That was a test and not a training plan. A guide for players gives 2 days a week, 2 to 3 sets of 10 to 20 repeats, with 90 seconds of rest between the sets.",
+      "harder": "Hold the arms as you do when you play, and open the band from there. In the study, violinists and guitarists did it like this.",
+      "needs": "a light elastic band",
+      "why": "It works the lower and middle part of the trapezius, the large muscle that holds the shoulder blade. It is built on a program that was tested with eight Australian orchestras. Researchers measured 4 players. One of them, a pianist, did this form. Later they measured 12 violinists, who held the arms as they do when they play. They measured the muscles. They did not test if it prevents pain.",
+      "care": "Pull only as far as the shoulders stay low. Check the band for cracks. Stop if the shoulder hurts.",
+      "figure": [
+        {
+          "pose": "Stand. Elbows bent to a right angle and near the ribs, forearms forward, palms down, hands as wide as the hips. A band runs around both wrists.",
+          "hold": 2
+        },
+        {
+          "pose": "The same stand. The hands have moved apart, a little wider than the shoulders, the band is tight, the elbows stay near the ribs, the chest is open.",
+          "hold": 5
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 55,
+      "also": [
+        54,
+        6,
+        5
+      ]
+    },
+    {
+      "id": "side-raise",
+      "name": "Two minutes with the band",
+      "part": "shoulders",
+      "kind": "strength",
+      "how": [
+        "Stand tall with one end of an elastic tube in each hand and the middle fixed low, for example under the feet.",
+        "Lift both arms out to the side and a little to the front. Take 2 seconds.",
+        "Stop at the height of the shoulders.",
+        "Lower the arms slowly. Take 2 seconds again."
+      ],
+      "dose": "The plan of the trial: one short set of 8 to 12 slow repeats a day, 5 days a week for 10 weeks. This takes less than 2 minutes. In the trial people went on until the arms could do no more. You can stop earlier: the NHS says to stop when one more would be hard.",
+      "harder": "Take a thicker tube when 12 repeats are easy. A second group did 5 to 6 sets, 12 minutes a day. Its pain fell by 1.9 points, a little more than with the short plan.",
+      "needs": "an elastic tube with handles",
+      "why": "It was tested in a controlled trial with 198 office workers who often had neck and shoulder pain. With 2 minutes a day, the pain fell 1.4 points more, on a scale of 10, than in a group that got only information. Orchestra players did a similar lift with small weights in a trial of 9 weeks. Their pain also fell. The trial was too small to say if this works better than general fitness.",
+      "care": "Stop if a shoulder, the neck or an arm hurts. Check the tube for cracks, because it can break and hit you. Ask a doctor first if you have high blood pressure, a disease of the heart, a stroke in the past or another long illness. Do the same if you are pregnant, or if you have a slipped disc or an injury of the neck. Do it also with a pinched shoulder or strong pain in a joint of the arm. The trial left these people out.",
+      "figure": [
+        {
+          "pose": "Stand on the middle of an elastic tube, feet as wide as the hips. Arms hang at the sides, one handle in each hand. The way up takes 2 seconds.",
+          "hold": 0
+        },
+        {
+          "pose": "The same stand. Both arms are lifted out to the side and a little to the front, hands at the height of the shoulders, elbows almost straight, shoulders low. The way down takes 2 seconds.",
+          "hold": 0
+        }
+      ],
+      "evidence": "trial",
+      "ref": 56,
+      "also": [
+        57,
+        35,
+        15,
+        23
+      ]
+    },
+    {
+      "id": "cross-arm",
+      "name": "One arm across the chest",
+      "part": "shoulders",
+      "kind": "release",
+      "how": [
+        "Relax the shoulders.",
+        "Bring one arm across the chest.",
+        "Hold it with the other hand above the elbow. Pull gently.",
+        "Let go, rest, and change the arm."
+      ],
+      "dose": "Hold for 30 seconds, then rest for 30 seconds. 4 times on each side, 5 to 6 days a week.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It stretches the back of the shoulder after a long time with the arms in front of you. It comes from an orthopedic program. No one has shown that stretching prevents injury in players.",
+      "care": "Stretch only when you are warm. Do not press on the elbow. Stop if the shoulder hurts. Very flexible (hypermobile) people should first ask a specialist.",
+      "figure": [
+        {
+          "pose": "Stand, arms hanging, shoulders low. This is the rest.",
+          "hold": 30
+        },
+        {
+          "pose": "The same stand. The left arm lies across the chest, almost straight. The right hand holds the left upper arm just above the elbow and pulls it closer. The shoulders stay low.",
+          "hold": 30
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 3,
+      "also": [
+        7,
+        36
+      ]
+    },
+    {
+      "id": "back-twist",
+      "name": "Turn the upper back",
+      "part": "back",
+      "kind": "warm-up",
+      "how": [
+        "Sit upright with both feet flat. Cross the arms over the chest.",
+        "Keep the hips still.",
+        "Turn the upper body to the left, as far as it goes with ease. Wait there.",
+        "Come back to the middle. Then turn to the right."
+      ],
+      "dose": "Hold for 5 seconds. 5 times on each side.",
+      "harder": null,
+      "needs": "a firm chair",
+      "why": "Many instruments keep the trunk turned to one side. This moves the upper back to both sides. Two health organizations use it. No trial tests it alone.",
+      "care": "Use a chair without wheels. Stop if it hurts.",
+      "figure": [
+        {
+          "pose": "Sit upright on a stool, both feet flat. Arms crossed, each hand on the opposite shoulder. The chest faces forward.",
+          "hold": 2
+        },
+        {
+          "pose": "The hips and knees still face forward. The chest and the head are turned to the left.",
+          "hold": 5
+        },
+        {
+          "pose": "The hips and knees still face forward. The chest and the head are turned to the right.",
+          "hold": 5
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 49,
+      "also": [
+        7
+      ]
+    },
+    {
+      "id": "rock-back",
+      "name": "Rock forward and back",
+      "part": "back",
+      "kind": "mobility",
+      "how": [
+        "Go on your hands and knees, hands under the shoulders.",
+        "Rock forward onto the arms and let the lower back sink a little. Go only as far as it feels easy. Hold.",
+        "Rock back and bring the hips toward the heels. The arms are long in front of you. Hold.",
+        "Look at the floor the whole time."
+      ],
+      "dose": "Hold each end for 5 seconds. 10 times a day.",
+      "harder": null,
+      "needs": "a mat",
+      "why": "It bends and opens the back after a long time in one position. In a small study, 16 orchestra students did a similar movement on hands and knees with other exercises for 4 weeks, and 7 did nothing. The students with two sessions a week began to shift their weight a little sooner. The authors say that this result is not certain.",
+      "care": "If a knee hurts, put a folded towel under it or leave this exercise out. Stop if the back hurts.",
+      "figure": [
+        {
+          "pose": "On hands and knees. Hands under the shoulders, back flat, face to the floor.",
+          "hold": 1
+        },
+        {
+          "pose": "On hands and knees, the weight has moved forward onto straight arms. The lower back sinks a little toward the floor, the face looks down.",
+          "hold": 5
+        },
+        {
+          "pose": "The hips are back near the heels. The arms are long on the floor in front of the head, the back is long, the face looks down.",
+          "hold": 5
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 2,
+      "also": [
+        58
+      ]
+    },
+    {
+      "id": "bird-dog",
+      "name": "One arm and the other leg",
+      "part": "back",
+      "kind": "endurance",
+      "how": [
+        "Go on your hands and knees, hands under the shoulders, knees under the hips.",
+        "Tighten the belly. Keep the back flat.",
+        "Lift one arm forward to the height of the shoulder. Wait until you are steady.",
+        "Lift the opposite leg straight back. Hold and breathe.",
+        "Come back slowly and change sides."
+      ],
+      "dose": "Hold for 15 seconds, 5 times. The program gives it every day for 4 to 6 weeks. After that, 2 to 3 days a week keep the strength.",
+      "harder": "A guide for players counts repeats and not long holds. For the lower back it gives 2 days a week, 2 to 3 sets of 10 to 20 repeats, with 90 seconds of rest.",
+      "needs": "a mat",
+      "why": "Playing holds the trunk in one position for a long time. In a study without a control group, 24 string players from three Swedish orchestras trained twice a week for 11 weeks. Their backs could hold 25 percent longer.",
+      "care": "Lift only the arm or only the leg if you lose your balance. Do not let the belly sink. Stop if the back hurts.",
+      "figure": [
+        {
+          "pose": "On hands and knees. Hands under the shoulders, knees under the hips, back flat, face to the floor.",
+          "hold": 2
+        },
+        {
+          "pose": "The same. The right arm is stretched forward at the height of the shoulder.",
+          "hold": 2
+        },
+        {
+          "pose": "The right arm is stretched forward and the left leg is stretched straight back, both level with the back. The hips stay level, the face looks down.",
+          "hold": 15
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 2,
+      "also": [
+        17,
+        5
+      ]
+    },
+    {
+      "id": "band-row",
+      "name": "Row with a band",
+      "part": "back",
+      "kind": "strength",
+      "how": [
+        "Fix an elastic band to something that cannot move. The handle of a closed door is good if the door opens away from you.",
+        "Stand in front of it and hold the band. The elbow is bent and at your side.",
+        "Pull the elbow straight back, close to the ribs.",
+        "Bring the shoulder blades together. Then go back slowly."
+      ],
+      "dose": "3 sets of 8, 3 days a week.",
+      "harder": "First go to 3 sets of 12. Then take a stronger band. After 4 to 6 weeks, 2 to 3 days a week keep the strength.",
+      "needs": "an elastic band",
+      "why": "It works the muscles between the shoulder blades. A guide for orchestra players asks for rows more often than for chest work, because playing often leaves the muscles at the front tight. Rowing was also in the strength program of a trial with 23 orchestra players. The dose here comes from an orthopedic program for the shoulder.",
+      "care": "Check that the door is shut, that no one can open it, and that the band has no cracks. Keep the neck long. Stop if the shoulder hurts.",
+      "figure": [
+        {
+          "pose": "Stand and face a door, one foot a little forward. Both elbows bent, forearms forward, a band runs from the hands to the handle.",
+          "hold": 1
+        },
+        {
+          "pose": "The same stand. Both elbows are pulled straight back beside the ribs, shoulder blades together, chest open, shoulders low.",
+          "hold": 2
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 3,
+      "also": [
+        5,
+        15,
+        23
+      ]
+    },
+    {
+      "id": "side-bend",
+      "name": "Bend to the side",
+      "part": "core",
+      "kind": "warm-up",
+      "how": [
+        "Stand with the feet as wide as the hips. Keep the knees soft.",
+        "Lift the left arm over the head.",
+        "Bend the body to the right. Do not lean forward.",
+        "Stand up again and change sides."
+      ],
+      "dose": "5 times on each side.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It moves the ribs and the sides of the trunk. It is in the warm-up sheet for musicians. No trial tests it alone.",
+      "care": "Move slowly. Stop if it hurts or if you feel dizzy.",
+      "figure": [
+        {
+          "pose": "Stand, feet as wide as the hips, knees soft, arms hanging.",
+          "hold": 1
+        },
+        {
+          "pose": "The left arm is over the head. The trunk is bent to the right, the right hand slides down the right thigh, the hips stay in the middle.",
+          "hold": 2
+        },
+        {
+          "pose": "The right arm is over the head. The trunk is bent to the left, the left hand slides down the left thigh, the hips stay in the middle.",
+          "hold": 2
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 7
+    },
+    {
+      "id": "plank",
+      "name": "Forearm plank",
+      "part": "core",
+      "kind": "endurance",
+      "how": [
+        "Lie on your front. Put the forearms on the floor, elbows under the shoulders.",
+        "Tighten the belly and lift the hips. The knees stay down. This is the easy form.",
+        "If this is easy, lift the knees too. The body is one straight line.",
+        "Continue to breathe. Do not hold the breath."
+      ],
+      "dose": "Hold for 30 seconds, then rest for 30 seconds. 5 times. The program gives it every day for 4 to 6 weeks, then 2 to 3 days a week.",
+      "harder": "Turn to one side: one forearm on the floor, elbow under the shoulder, lower knee bent, hips up. Hold for 15 seconds, 5 times on each side. Later make the lower leg straight.",
+      "needs": "a mat",
+      "why": "The trunk carries the arms and the instrument. In a trial, 41 university musicians with low back pain got 12 weeks of work for the trunk or only a leaflet. The first group had less pain after 12 and after 24 weeks. In fitness tests with 483 music students, nearly all in Great Britain, the plank was one of the weak points.",
+      "care": "Do not let the hips sink. Stop if the lower back hurts. After an operation or an injury, or with high blood pressure, ask a doctor first.",
+      "figure": [
+        {
+          "pose": "Lie on the front, propped on the forearms, elbows under the shoulders, hips on the floor, face to the floor. This is the rest.",
+          "hold": 30
+        },
+        {
+          "pose": "The easy form: forearms and knees on the floor, hips lifted, a straight line from the shoulders to the knees.",
+          "hold": 30
+        },
+        {
+          "pose": "The full form: forearms and toes on the floor, a straight line from the head to the heels, face to the floor.",
+          "hold": 30
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 2,
+      "also": [
+        16,
+        59
+      ]
+    },
+    {
+      "id": "wrist-circles",
+      "name": "Loose wrists and forearms",
+      "part": "forearms",
+      "kind": "warm-up",
+      "how": [
+        "Let the arms hang, palms toward the body. Bend the wrists forward and back.",
+        "Bend the elbows. Draw slow circles with the hands.",
+        "Turn the palms up, then turn them down."
+      ],
+      "dose": "10 to 15 times for each movement.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It moves the wrist in each direction before the fast work of the fingers. It is in the warm-up sheet for musicians. No trial tests it alone.",
+      "care": "Keep it soft. Stop if a wrist hurts or a finger tingles.",
+      "figure": [
+        {
+          "pose": "Stand. Both arms hang at the sides, palms toward the body, hands loose.",
+          "hold": 1
+        },
+        {
+          "pose": "The same stand, arms still hanging. Both hands are bent at the wrists toward the palms.",
+          "hold": 1
+        },
+        {
+          "pose": "The same stand, arms still hanging. Both hands are bent at the wrists the other way, toward the backs of the hands.",
+          "hold": 1
+        },
+        {
+          "pose": "The same stand. Elbows bent to a right angle and near the ribs, forearms forward and still. Both hands draw slow circles from the wrists.",
+          "hold": 2
+        },
+        {
+          "pose": "The same stand, elbows still bent. Both palms are turned up.",
+          "hold": 1
+        },
+        {
+          "pose": "The same stand, elbows still bent. Both palms are turned down.",
+          "hold": 1
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 7
+    },
+    {
+      "id": "wrist-lower",
+      "name": "Lower the hand slowly",
+      "part": "forearms",
+      "kind": "strength",
+      "how": [
+        "Sit at a table. Bend the elbow and lay the forearm on the table, palm down. The hand is over the edge.",
+        "Lift the hand as far as it goes.",
+        "Hold for 1 count.",
+        "Lower it slowly while you count to 3. Do not let it drop."
+      ],
+      "dose": "Begin without a weight. Work up to 30 repeats, once a day, 5 to 7 days a week.",
+      "harder": "When you can do 30 repeats on 2 days in a row without pain, take a weight of 1 pound (about 0.5 kg). Later take 2 pounds, then 3 pounds (about 1.4 kg). Do not take more. After that, do it with a straighter elbow, and begin again without a weight.",
+      "needs": "a table, later a very small weight",
+      "why": "It trains the muscles that lift the wrist. It is a program for tennis elbow, a pain at the outer side of the elbow. If it helps players is not known. One program for musicians added exercises for the hand and the arm, and the pain did not change. But only 17 people answered.",
+      "care": "Sources do not agree here. A health sheet for pianists advises against sports with weights and a tight grip. Keep the grip loose and the weight tiny. Stop if the elbow or the wrist hurts. If the arm already hurts, see a physiotherapist before you begin.",
+      "figure": [
+        {
+          "pose": "Sit beside a table. The right forearm lies on it, elbow bent to a right angle, palm down. The hand has sunk slowly, for 3 counts, and hangs over the edge.",
+          "hold": 0
+        },
+        {
+          "pose": "The same seat. The right hand is lifted at the wrist, knuckles up, the forearm stays on the table.",
+          "hold": 1
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 60,
+      "also": [
+        61,
+        25
+      ]
+    },
+    {
+      "id": "forearm-stretch",
+      "name": "Stretch the forearm",
+      "part": "forearms",
+      "kind": "release",
+      "how": [
+        "Hold one arm out in front. Do not lock the elbow.",
+        "Lift the hand as if you say stop. With the other hand, pull the palm gently toward you. Hold.",
+        "Now let the hand hang, fingers down. Pull it gently toward you. Hold.",
+        "Change the arm."
+      ],
+      "dose": "Hold for 15 seconds, 5 times for each arm. The program allows it up to 4 times a day, 5 to 7 days a week.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It gently lengthens the muscles that move the fingers. The two stretches come from orthopedic programs for the elbow and the wrist. No one has shown that stretching prevents injury in players.",
+      "care": "Stretch only when you are warm, and never into pain. Very flexible (hypermobile) people should first ask a specialist.",
+      "figure": [
+        {
+          "pose": "Stand. The left arm is stretched forward, elbow a little soft, the hand lifted with the palm to the front. The right hand pulls the left palm gently back.",
+          "hold": 15
+        },
+        {
+          "pose": "Stand. The left arm is stretched forward, elbow a little soft, the hand hangs with the fingers down. The right hand lies on the back of the left hand and pulls it gently toward the body.",
+          "hold": 15
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 60,
+      "also": [
+        62,
+        7,
+        36
+      ]
+    },
+    {
+      "id": "fist-spread",
+      "name": "Fist and wide hand",
+      "part": "hands",
+      "kind": "warm-up",
+      "how": [
+        "Make a soft fist.",
+        "Open the hand.",
+        "Spread the fingers. Then bring them together.",
+        "Do it with both hands at the same time."
+      ],
+      "dose": "10 to 15 times.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It moves the fingers before you play. It is in the warm-up sheet for musicians. No trial tests it alone.",
+      "care": "Do not squeeze. Stop if a joint hurts.",
+      "figure": [
+        {
+          "pose": "Stand or sit. Elbows bent, both hands in front of the chest, soft fists.",
+          "hold": 1
+        },
+        {
+          "pose": "The same position. Both hands are open, all fingers spread wide.",
+          "hold": 1
+        },
+        {
+          "pose": "The same position. Both hands are open, the fingers are together.",
+          "hold": 1
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 7
+    },
+    {
+      "id": "tendon-glides",
+      "name": "Hook, table and fist",
+      "part": "hands",
+      "kind": "mobility",
+      "how": [
+        "Hold one hand up with a straight wrist. Make all fingers straight.",
+        "Bend only the two outer joints of the fingers. This is the hook. Make the fingers straight again.",
+        "Close the hand to a fist with the thumb outside. Make the fingers straight again.",
+        "Second round: straight fingers, then a flat table (bend only at the knuckles), then bend the middle joints too, until the fingertips touch the palm."
+      ],
+      "dose": "Hold each shape for 3 seconds. 5 to 10 rounds, 2 to 3 times a day. The program for patients lasts 3 to 4 weeks. It warms the hand for 15 minutes before and cools it for 20 minutes after.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "A tendon is the cord that joins a muscle to a bone. These shapes make the tendons of the fingers slide through the wrist. Hand clinics use them for carpal tunnel syndrome, a pressed nerve in the wrist. We found no trial that shows that they protect healthy players.",
+      "care": "A soft pull is normal, but pain is not. Stop if the pain or a numb feeling grows. If the hand is numb, weak or clumsy, do not treat it yourself: see a doctor.",
+      "figure": [
+        {
+          "pose": "One forearm upright in front of the chest, wrist straight, palm to the side, all fingers straight up.",
+          "hold": 3
+        },
+        {
+          "pose": "The same forearm. The hook: the knuckles stay straight, the outer two joints of the fingers are bent.",
+          "hold": 3
+        },
+        {
+          "pose": "The same forearm. A full fist, the thumb lies over the fingers.",
+          "hold": 3
+        },
+        {
+          "pose": "The same forearm. All fingers are straight up again.",
+          "hold": 3
+        },
+        {
+          "pose": "The same forearm. The table: the fingers are straight and bent forward at the knuckles, flat like a roof.",
+          "hold": 3
+        },
+        {
+          "pose": "The same forearm. The knuckles and the middle joints are bent, the outer joints stay straight, the fingertips touch the palm.",
+          "hold": 3
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 62,
+      "also": [
+        25,
+        1
+      ]
+    },
+    {
+      "id": "finger-band",
+      "name": "Open the fingers against a rubber band",
+      "part": "hands",
+      "kind": "strength",
+      "how": [
+        "Rest the forearm on a table. Make the four fingers long.",
+        "Put a soft rubber band around the four fingers, near the middle joints. The thumb stays free.",
+        "Spread the fingers slowly against the band.",
+        "Let the fingers come together slowly."
+      ],
+      "dose": "10 times, once a day, 5 to 7 days a week.",
+      "harder": null,
+      "needs": "a soft rubber band",
+      "why": "It trains the muscles that spread the fingers. In the program for tennis elbow, it comes after the work for the wrist. The grip is not the weak point: in fitness tests, music students had a normal grip. If finger exercises help players is not proven. One small study found no change in pain.",
+      "care": "Use a soft band. Stop if a finger, the hand or the elbow hurts. If one finger curls or sticks out by itself when you play, do not train it. Ask a doctor. This can be a sign of dystonia, a fault in the control of a movement.",
+      "figure": [
+        {
+          "pose": "Sit at a table, one forearm on it. The four fingers are long and together, a rubber band runs around them near the middle joints. The thumb is free.",
+          "hold": 1
+        },
+        {
+          "pose": "The same seat. The four fingers are spread, the band is tight, the thumb stays free and loose.",
+          "hold": 2
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 60,
+      "also": [
+        59,
+        61,
+        42
+      ]
+    },
+    {
+      "id": "hip-march",
+      "name": "March on a chair",
+      "part": "hips",
+      "kind": "warm-up",
+      "how": [
+        "Sit upright on a firm chair. Do not lean back.",
+        "Hold the sides of the seat.",
+        "Lift one bent knee as far as it goes with ease.",
+        "Put the foot down with control. Change the leg."
+      ],
+      "dose": "5 lifts with each leg.",
+      "harder": null,
+      "needs": "a firm chair",
+      "why": "It wakes the hips and the thighs, and you can do it in the break of a rehearsal. It comes from exercises of the British health service. No trial tests it with players.",
+      "care": "Use a chair without wheels. Do not hold the breath. Stop if a hip, a knee or the back hurts.",
+      "figure": [
+        {
+          "pose": "Sit upright on a stool, both feet flat, hands on the sides of the seat.",
+          "hold": 1
+        },
+        {
+          "pose": "The same seat. The left knee is bent and lifted, the foot is off the floor. The trunk stays upright.",
+          "hold": 2
+        },
+        {
+          "pose": "The same seat. The right knee is bent and lifted, the foot is off the floor. The trunk stays upright.",
+          "hold": 2
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 49
+    },
+    {
+      "id": "bridge",
+      "name": "Lift the hips",
+      "part": "hips",
+      "kind": "endurance",
+      "how": [
+        "Lie on your back. Bend the knees and put the feet flat. The arms are at your sides.",
+        "Tighten the belly and the buttocks.",
+        "Lift the hips until the shoulders, the hips and the knees make one line.",
+        "Hold and breathe. Then go down slowly."
+      ],
+      "dose": "Hold for 15 seconds, 5 times. The program gives it every day for 4 to 6 weeks, then 2 to 3 days a week.",
+      "harder": "A guide for orchestra players names this exercise. It counts repeats and not long holds: 2 days a week, 2 to 3 sets of 10 to 20 repeats, with 90 seconds of rest.",
+      "needs": "a mat",
+      "why": "It works the lower back, the buttocks and the back of the thighs. The program for the Australian orchestras had a series for the hips and one for the lower back, next to the neck, the shoulders and the belly.",
+      "care": "Do not press the neck into the floor. Stop if the back hurts.",
+      "figure": [
+        {
+          "pose": "Lie on the back. Knees bent, feet flat, arms beside the trunk, hips on the floor.",
+          "hold": 2
+        },
+        {
+          "pose": "The same position with the hips lifted. A straight line from the shoulders to the knees, shoulders and feet on the floor.",
+          "hold": 15
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 2,
+      "also": [
+        5,
+        13
+      ]
+    },
+    {
+      "id": "side-leg-lift",
+      "name": "Lift the upper leg",
+      "part": "hips",
+      "kind": "strength",
+      "how": [
+        "Lie on one side with the head on your hand. Bend the lower leg to be steady.",
+        "Make the upper leg straight, but do not lock the knee.",
+        "Lift it slowly, about halfway to upright. The toes point forward and not to the ceiling.",
+        "Hold. Then lower it slowly."
+      ],
+      "dose": "Hold for 5 seconds, then rest for 2 seconds. 8 times on each side, 2 to 3 days a week.",
+      "harder": "First go to 12 repeats. Then add a weight of 1 pound (about 0.5 kg) at the ankle and begin again with 8.",
+      "needs": "a mat",
+      "why": "It trains the muscle at the side of the hip. The program for the Australian orchestras also had a series for the hips, but its exercises are not public. This one comes from an orthopedic program for the hip.",
+      "care": "Do not roll backward. Stop if the hip, the knee or the back hurts. After a hip operation or injury, ask a doctor first.",
+      "figure": [
+        {
+          "pose": "Lie on the right side. The right elbow is on the floor and the head is on the right hand. The lower leg is bent, the upper leg is straight and lies on it.",
+          "hold": 2
+        },
+        {
+          "pose": "The same position. The upper leg is lifted straight up to about 45 degrees, toes forward, hips still.",
+          "hold": 5
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 4,
+      "also": [
+        13
+      ]
+    },
+    {
+      "id": "march",
+      "name": "March on the spot",
+      "part": "legs",
+      "kind": "warm-up",
+      "how": [
+        "Stand tall.",
+        "March on the spot. Lift the knees only as high as it feels easy.",
+        "Swing the opposite arm with each step."
+      ],
+      "dose": "Begin with 1 minute. Add 30 seconds each week, up to 3 minutes.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It moves the blood and warms the whole body, so it comes before any stretch. In a trial with 55 violinists, a warm-up of 15 minutes for the heart made the playing after it feel easier. The muscles and the quality of the playing did not change.",
+      "care": "If you have a problem of the heart or the lungs, ask a doctor how fast you can go. Stop if you feel dizzy. Pain in the chest is an emergency.",
+      "figure": [
+        {
+          "pose": "Stand tall. The left foot is off the floor and the left knee is lifted a little, well below the hip. The right arm swings forward, the left arm back.",
+          "hold": 1
+        },
+        {
+          "pose": "Stand tall. The right foot is off the floor and the right knee is lifted a little, well below the hip. The left arm swings forward, the right arm back.",
+          "hold": 1
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 7,
+      "also": [
+        29,
+        48
+      ]
+    },
+    {
+      "id": "sit-stand",
+      "name": "Stand up without hands",
+      "part": "legs",
+      "kind": "strength",
+      "how": [
+        "Sit on the front edge of a firm chair, feet as wide as the hips.",
+        "Lean forward a little.",
+        "Stand up slowly with the legs and not with the arms. Look forward.",
+        "Sit down slowly."
+      ],
+      "dose": "5 times. Slower is better. At least 2 days a week.",
+      "harder": "A guide for orchestra players gives squats and lunges: 2 days a week, 2 to 3 sets of 10 to 20 repeats, with 90 seconds of rest.",
+      "needs": "a firm chair",
+      "why": "It trains the large muscles of the legs. It comes from exercises of the British health service. No trial tests it with players.",
+      "care": "Use a solid chair without wheels that cannot slip. Stop if a knee hurts.",
+      "figure": [
+        {
+          "pose": "Sit on the front edge of a stool, feet flat and as wide as the hips, trunk upright, arms loose.",
+          "hold": 1
+        },
+        {
+          "pose": "The hips have just left the stool. Knees bent, trunk leaned forward a little, face to the front.",
+          "hold": 2
+        },
+        {
+          "pose": "Stand upright, arms hanging, the stool behind the legs.",
+          "hold": 1
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 63,
+      "also": [
+        5
+      ]
+    },
+    {
+      "id": "low-breath",
+      "name": "Quiet low breath",
+      "part": "breath",
+      "kind": "warm-up",
+      "how": [
+        "Stand, sit or lie. Let the shoulders be heavy.",
+        "Breathe in gently through the nose. Let the breath go low, into the belly. Do not force it.",
+        "Let it flow out through the mouth.",
+        "Count slowly to 5 for each way. It is fine if you do not reach 5 at first."
+      ],
+      "dose": "At least 5 minutes.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It is a calm start before you play or sing. The British health service gives it against stress. Bigger lungs are not the aim: in a study, 22 players of the ney, a reed flute, had lungs like those of 22 other musicians.",
+      "care": "Do not hold the breath. If you feel dizzy, go back to your normal breath.",
+      "figure": [
+        {
+          "pose": "Lie on the back. Knees bent, feet flat, one hand on the chest, one hand on the belly. The belly is flat.",
+          "hold": 5
+        },
+        {
+          "pose": "The same position. The belly and the hand on it have risen, the chest and the shoulders are still.",
+          "hold": 5
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 64,
+      "also": [
+        65
+      ]
+    },
+    {
+      "id": "six-breaths",
+      "name": "Six breaths a minute",
+      "part": "breath",
+      "kind": "release",
+      "how": [
+        "Sit upright with both feet flat.",
+        "Breathe in low and slowly.",
+        "Breathe out a little longer than you breathe in.",
+        "Keep a pace of about 6 breaths in a minute. A clock with a second hand helps."
+      ],
+      "dose": "The trial used one session of 30 minutes before a performance.",
+      "harder": null,
+      "needs": "a clock",
+      "why": "It is for nerves. In a controlled trial with 46 musicians, one session made the body calmer before a performance. Only the players who began very anxious also felt less anxious. A screen that showed the heartbeat gave no extra help.",
+      "care": "Do not hold the breath between in and out. Stop if you feel dizzy. If you have a disease of the lungs or the heart, ask a doctor first.",
+      "figure": [
+        {
+          "pose": "Sit upright on a stool, both feet flat, hands on the thighs. Breath in: the belly and the lower ribs widen, the shoulders stay low.",
+          "hold": 4
+        },
+        {
+          "pose": "The same seat. Breath out: the belly and the ribs become small again, the trunk stays tall.",
+          "hold": 6
+        }
+      ],
+      "evidence": "trial",
+      "ref": 66
+    },
+    {
+      "id": "straw-voice",
+      "name": "Voice through a straw",
+      "part": "breath",
+      "kind": "endurance",
+      "how": [
+        "Take a drinking straw between the lips. Close the lips around it.",
+        "Hum a soft, easy note through the straw.",
+        "Keep the note for 5 seconds. Rest for 3 seconds.",
+        "You can also put the end of the straw into a glass of water and make bubbles while you hum."
+      ],
+      "dose": "The plan of one study: 10 notes of 5 seconds, then 30 seconds of rest. 8 rounds, about 15 minutes, 6 days a week for 4 weeks. Begin with one or two rounds.",
+      "harder": "In a trial with singers of a choir, the water form was trained with videos at home for 4 weeks. Ask a voice teacher or a speech therapist to show it to you.",
+      "needs": "a drinking straw, a glass of water",
+      "why": "The straw pushes a little pressure back to the vocal folds, so that the voice starts more easily. In a controlled trial with 45 amateur singers, the water form gave a clearer and less rough voice than humming or breathing alone did. In another study, without a control group, the effect was gone a week after the training ended.",
+      "care": "Sing softly. Stop if the throat hurts or the voice gets tired. If your voice is hoarse for more than 2 weeks, see a doctor.",
+      "figure": [
+        {
+          "pose": "Sit upright. One hand holds a straw between the closed lips, chin level, shoulders low.",
+          "hold": 5
+        },
+        {
+          "pose": "The same seat. One hand holds a glass of water in front of the chest, the straw goes from the lips into the water, chin level.",
+          "hold": 5
+        }
+      ],
+      "evidence": "trial",
+      "ref": 67,
+      "also": [
+        68,
+        43
+      ]
+    },
+    {
+      "id": "breath-trainer",
+      "name": "Breathe in against resistance",
+      "part": "breath",
+      "kind": "strength",
+      "how": [
+        "Use a breathing trainer: a small tube with a valve that makes it harder to breathe in.",
+        "Sit upright. Breathe out.",
+        "Breathe in fast and fully through the device.",
+        "Breathe out calmly without force. Do not hurry."
+      ],
+      "dose": "The plan of the study: 30 breaths, 2 times a day, at least 5 days a week for 12 weeks. It began at 30 percent of the greatest strength and went to 60 to 80 percent in the first 4 weeks.",
+      "harder": "Add about 10 percent when 30 breaths are easy. In the study, someone measured the strength of each player again after 4 and 8 weeks.",
+      "needs": "a breathing trainer",
+      "why": "In a study with 48 wind players, the muscles that breathe in became stronger than in the group without the device. The players were not put into the groups by chance. About a third of the players did not gain much. A review of 7 trials with wind players and singers also found stronger muscles. It says that the effect on the music is not certain.",
+      "care": "Not for you without a doctor if you have asthma or another lung disease, or if you are pregnant: the study left these people out. Stop if you feel dizzy or if the chest or an ear hurts. The study had only adults: this is not for children.",
+      "figure": [
+        {
+          "pose": "Sit upright on a stool, both feet flat. One hand holds a small tube at the lips, the other hand on the thigh, shoulders low.",
+          "hold": 2
+        },
+        {
+          "pose": "The same seat. A fast full breath in through the tube: the ribs are wide, the shoulders stay low.",
+          "hold": 2
+        },
+        {
+          "pose": "The same seat. A calm breath out, the ribs become small, the trunk stays tall.",
+          "hold": 4
+        }
+      ],
+      "evidence": "trial",
+      "ref": 69,
+      "also": [
+        70
+      ]
+    },
+    {
+      "id": "lip-trill",
+      "name": "Lip trill and hum",
+      "part": "face",
+      "kind": "warm-up",
+      "how": [
+        "Close the lips loosely.",
+        "Blow air through them so that they flutter, like a horse.",
+        "Add a soft voice. Slide up and down a little.",
+        "Then close the lips and hum softly."
+      ],
+      "dose": "In the study, 11 male singers did lip trills, hums and a straw for 20 minutes in all. A shorter time has not been studied there.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "The lips flutter in the air while the voice stays soft. After the 20 minutes, the muscles at the front of the neck, below the tongue bone, worked less in the voice test. The study was small and had no control group. We found no trial for the lips of brass players.",
+      "care": "Keep it soft. Stop if a lip hurts or becomes numb. If this does not go away, see a doctor.",
+      "figure": [
+        {
+          "pose": "Stand upright, arms loose, chin level. The lips are closed loosely and pushed forward a little, the cheeks are soft.",
+          "hold": 3
+        },
+        {
+          "pose": "The same stand. The lips are closed softly, the teeth are apart, the jaw is loose, as in a hum.",
+          "hold": 3
+        }
+      ],
+      "evidence": "study",
+      "ref": 71
+    },
+    {
+      "id": "jaw-rest",
+      "name": "Let the jaw rest",
+      "part": "face",
+      "kind": "release",
+      "how": [
+        "Sit upright.",
+        "Put the tongue lightly on the roof of the mouth.",
+        "Let the teeth come apart. Let the jaw hang.",
+        "Feel that the cheeks become soft."
+      ],
+      "dose": "Hold for 10 seconds, 5 times.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It shows the jaw its place of rest. It comes from a sheet of the Scottish health service for people with a painful jaw. The sheet also tells them not to press the teeth together. No trial tests it with players.",
+      "care": "If the jaw locks, clicks with pain or does not open well, see a dentist or a doctor.",
+      "figure": [
+        {
+          "pose": "Sit upright on a stool, hands on the thighs. The teeth are together, the jaw is tight.",
+          "hold": 2
+        },
+        {
+          "pose": "The same seat. The lips touch lightly, the teeth are apart, the jaw hangs loose, the face is calm.",
+          "hold": 10
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 52
+    },
+    {
+      "id": "jaw-press",
+      "name": "Press the jaw against the hand",
+      "part": "face",
+      "kind": "strength",
+      "how": [
+        "Sit upright. Let the teeth be a little apart.",
+        "Put a fist or two fingers under the chin.",
+        "Open the jaw gently against the hand. The hand does not let it move.",
+        "Then put the fingers on one side of the chin. Push the jaw gently against them. Change the side."
+      ],
+      "dose": "Hold for 5 seconds. 10 times down, and 10 times to each side.",
+      "harder": null,
+      "needs": "nothing",
+      "why": "It is quiet work for the muscles that hold the jaw. It comes from a sheet of the Scottish health service. In a trial with 49 wind students, 12 weeks of exercises for the neck and the jaw gave less neck pain. In another trial, 60 wind players trained to bite with force in 10 sessions, or they did not. The high notes of the brass players became better, but the endurance did not. Do not copy the bite training without a dentist or a therapist.",
+      "care": "Use very little force. If you have pain in the jaw, a tooth problem or braces, ask a dentist first. Stop if the jaw clicks with pain.",
+      "figure": [
+        {
+          "pose": "Sit upright on a stool. One fist is under the chin, elbow near the ribs. The mouth is open a little, the head stays still.",
+          "hold": 5
+        },
+        {
+          "pose": "The same seat. Two fingers of the left hand lie against the left side of the chin, the head stays still.",
+          "hold": 5
+        },
+        {
+          "pose": "The same seat. Two fingers of the right hand lie against the right side of the chin, the head stays still.",
+          "hold": 5
+        }
+      ],
+      "evidence": "clinical",
+      "ref": 52,
+      "also": [
+        51,
+        20,
+        72
+      ]
+    }
+  ],
+  "warm_up": {
+    "about": {
+      "text": "Move first, then play. The first part needs about 5 minutes. That is our own estimate for one round of each movement. The source gives repeats and not minutes.",
+      "ref": 7,
+      "evidence": "clinical"
+    },
+    "away": [
+      {
+        "exercise": "march",
+        "text": "March on the spot for 1 minute. This comes first, because you should stretch only warm muscles.",
+        "ref": 7
+      },
+      {
+        "exercise": "head-turns",
+        "text": "Turn the head to each side, 5 times.",
+        "ref": 7
+      },
+      {
+        "exercise": "shoulder-rolls",
+        "text": "Lift the shoulders and let them sink, 5 times. Then roll them forward and backward, 5 times.",
+        "ref": 7
+      },
+      {
+        "exercise": "side-bend",
+        "text": "Bend to each side, 5 times.",
+        "ref": 7
+      },
+      {
+        "exercise": "back-twist",
+        "text": "Turn the upper back to each side, 5 times.",
+        "ref": 7
+      },
+      {
+        "exercise": "wrist-circles",
+        "text": "Bend the wrists, circle them and turn the forearms, 10 to 15 times each.",
+        "ref": 7
+      },
+      {
+        "exercise": "fist-spread",
+        "text": "Close and spread the hands, 10 to 15 times.",
+        "ref": 7
+      }
+    ],
+    "at": [
+      {
+        "text": "Begin with something slow, simple and soft. Do not begin with the hardest place.",
+        "ref": 24,
+        "evidence": "clinical",
+        "also": [
+          25
+        ]
+      },
+      {
+        "text": "Wind, strings and keyboard: play long notes, slow scales or easy finger work. A survey of students in Great Britain meant this by a warm-up on the instrument.",
+        "ref": 26,
+        "evidence": "survey"
+      },
+      {
+        "text": "Singers: loosen the neck, the shoulders and the upper back first. Then warm the voice.",
+        "ref": 27,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Then play a little faster and a little louder. Go to the real work when it feels easy. We found no study that gives the right number of minutes. In two student orchestras in the Netherlands, 60 percent of the players warmed up, most of them for 5 to 10 minutes.",
+        "ref": 28,
+        "evidence": "survey",
+        "also": [
+          25
+        ]
+      }
+    ],
+    "after": [
+      {
+        "text": "Cool down for 3 to 5 minutes. Play something soft and slow.",
+        "ref": 7,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Sit or stand with the feet wide. Let the arms and the trunk hang forward for at least 1 minute. Come up slowly. Leave this out if you get dizzy, if you have high blood pressure or if bending hurts the back.",
+        "ref": 7,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Then sit or lie and breathe slowly. Let the ribs become wide at the sides.",
+        "ref": 7,
+        "evidence": "clinical"
+      }
+    ],
+    "evidence": [
+      {
+        "text": "In a controlled trial, 55 good violinists warmed up for 15 minutes with fitness, with exercises for the trunk or with music, or they rested. After each kind of warm-up the playing felt easier. The muscles worked as before, and listeners heard no difference.",
+        "ref": 29,
+        "evidence": "trial"
+      },
+      {
+        "text": "In a study of 281 musicians in Canada, the people who warmed up and took breaks had fewer playing problems. This does not prove that the warm-up was the cause.",
+        "ref": 30,
+        "evidence": "study"
+      },
+      {
+        "text": "In a British survey, 87 percent of the music students often warmed up on the instrument, but only 40 percent did so away from it.",
+        "ref": 26,
+        "evidence": "survey"
+      }
+    ]
+  },
+  "load": {
+    "about": {
+      "text": "Muscles and tendons need time to adapt. A tendon is the cord that joins a muscle to a bone. In a survey of professional orchestra players with pain, 76 percent named a sudden jump in playing time as a cause, and 82 percent named long sessions. Three things make the load: the minutes, the speed and the difficulty.",
+      "ref": 28,
+      "evidence": "survey",
+      "also": [
+        24,
+        31
+      ]
+    },
+    "first_weeks": [
+      {
+        "text": "Play short and often. Three times 20 minutes, or two times 30 minutes, is easier for the body than an hour in one block. This is the advice of a college flute teacher who came back to playing after a broken finger.",
+        "ref": 32,
+        "evidence": "teachers"
+      },
+      {
+        "text": "If you come back after an injury, an illness or some years, begin with a few minutes. A British clinic gives this first step: 5 minutes of music, one hour of rest, 5 minutes of music. After 3 to 7 good days, take the next step. The plan is not made for new players. But we think that they can begin with short times too.",
+        "ref": 24,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Stop when something hurts. If pain comes after you play, go back to the time of the week before.",
+        "ref": 32,
+        "evidence": "teachers"
+      },
+      {
+        "text": "Do not begin with the hardest place. Play it slowly and softly first, and then build it up.",
+        "ref": 25,
+        "evidence": "clinical"
+      },
+      {
+        "text": "We found no trial that tells an adult beginner how many minutes are right.",
+        "ref": 8,
+        "evidence": "review"
+      },
+      {
+        "text": "If you begin or come back at 65 years or later, the same small steps count. Do not sit for a long time: get up and move in each break. We found no study that gives minutes for older beginners.",
+        "ref": 104,
+        "evidence": "clinical"
+      }
+    ],
+    "children": [
+      {
+        "text": "Children need short times, breaks and an instrument that fits. Violins, for example, are made in small sizes for children whose fingers do not reach on a full one.",
+        "ref": 33,
+        "evidence": "teachers"
+      },
+      {
+        "text": "No study that we read gives a safe number of minutes for a child. Take the word \"it hurts\" seriously: in the survey in Perth, 3 of 10 children could not play as usual in the last month.",
+        "ref": 10,
+        "evidence": "survey"
+      },
+      {
+        "text": "Children should also move for about 60 minutes a day on average, away from the instrument.",
+        "ref": 34,
+        "evidence": "clinical"
+      }
+    ],
+    "normal_week": [
+      {
+        "text": "Divide the practice over the day. Put hard and tiring music into short blocks, with rests or easy music between them.",
+        "ref": 5,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Keep 2 days a week for strength, and move for at least 150 minutes a week so that you breathe faster.",
+        "ref": 35,
+        "evidence": "clinical",
+        "also": [
+          5
+        ]
+      },
+      {
+        "text": "Write a small diary. Give each session a number from 0 (no effort) to 10 (the most effort). Multiply it by the minutes: 3 hours at effort 3 are 540 points. Athletes use this. No one has tested if it protects players, but it shows a jump early.",
+        "ref": 36,
+        "evidence": "teachers"
+      }
+    ],
+    "before_concert": [
+      {
+        "text": "Learn new pieces early, so that the last weeks need less practice.",
+        "ref": 25,
+        "evidence": "clinical"
+      },
+      {
+        "text": "When rehearsals and concerts fill the week, play less at home. Use the head more: read the music, hear it inside and move the fingers without the instrument.",
+        "ref": 5,
+        "evidence": "clinical"
+      },
+      {
+        "text": "For singers, a sheet of a British clinic warns of a sudden jump before a concert or an audition. It calls this the greatest risk for the voice.",
+        "ref": 27,
+        "evidence": "clinical"
+      },
+      {
+        "text": "A course or a festival needs preparation. Two student orchestras in the Netherlands rehearsed about 9 hours a day. On the first day 28 percent had a playing problem, and after a week 80 percent had one. The group was small: 50 people. Too little sleep may have played a part too.",
+        "ref": 28,
+        "evidence": "study"
+      },
+      {
+        "text": "Begin to build up 2 to 3 months before such a festival. This is advice from a meeting on the health of performers and not the result of a trial.",
+        "ref": 32,
+        "evidence": "teachers"
+      }
+    ],
+    "after_holiday": [
+      {
+        "text": "After a time with little playing, first build up the time and the difficulty. Only then go back to the full work.",
+        "ref": 5,
+        "evidence": "clinical"
+      },
+      {
+        "text": "One plan has very small steps: 20 minutes a day in the first week, 22 minutes in the second week, and so on. Injured players get it. A flute teacher also gives it to people who come back after a break.",
+        "ref": 32,
+        "evidence": "teachers"
+      }
+    ],
+    "after_injury": {
+      "about": {
+        "text": "This is only an example of what clinics use. Do it with a doctor or a physiotherapist, who will change it for you. It is no proof that you are well again.",
+        "ref": 24,
+        "evidence": "clinical"
+      },
+      "steps": [
+        {
+          "level": 1,
+          "text": "5 minutes of music, 1 hour of rest, 5 minutes of music.",
+          "minutes_a_day": 10,
+          "ref": 24
+        },
+        {
+          "level": 2,
+          "text": "10 minutes of music, a rest, 10 minutes of music.",
+          "minutes_a_day": 20,
+          "ref": 24
+        },
+        {
+          "level": 3,
+          "text": "A third block comes in.",
+          "minutes_a_day": 35,
+          "ref": 24
+        },
+        {
+          "level": 10,
+          "text": "The last level is the day of a professional, divided into blocks.",
+          "minutes_a_day": 225,
+          "ref": 24
+        }
+      ],
+      "rules": [
+        {
+          "text": "Stay on a level for 3 to 7 days. Go up only if you have no pain and no other sign while you play and after it. If a sign comes back, go down one level.",
+          "ref": 24,
+          "evidence": "clinical"
+        },
+        {
+          "text": "Stay in the time, also when you feel that you could play more. An amateur can stop at the level that is enough.",
+          "ref": 24,
+          "evidence": "clinical"
+        },
+        {
+          "text": "A good plan counts three things: the time, the speed and the difficulty. Small steps back are normal.",
+          "ref": 31,
+          "evidence": "clinical"
+        },
+        {
+          "text": "After a fresh injury, a review for players gives 3 to 7 days of rest. Then come gentle movement and very short times: 5 minutes of music and 5 minutes of rest. Full work comes back slowly, from about week 6. It depends on the injury. The plan above has a longer rest of one hour. If you are not sure, take the longer rest.",
+          "ref": 5,
+          "evidence": "clinical"
+        },
+        {
+          "text": "Too much rest is not good either. The British health service says not to rest a strained arm for more than a few days.",
+          "ref": 37,
+          "evidence": "clinical"
+        },
+        {
+          "text": "After an operation on the hand, one clinic in London began with playing in the air. Then came light playing, then short sessions by the clock, and then longer and harder music. It treated 130 professionals in this way.",
+          "ref": 38,
+          "evidence": "clinical"
+        }
+      ]
+    },
+    "block_and_pause": [
+      {
+        "text": "A common rule for players is a break of 5 minutes after 25 minutes of music. For longer blocks: 10 to 15 minutes after 45 to 60 minutes. Take breaks more often when the music is hard.",
+        "ref": 5,
+        "evidence": "clinical"
+      },
+      {
+        "text": "The rule for all work that repeats the same movement is at least 5 minutes in each hour.",
+        "ref": 5,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Other sheets say it a little differently. Pianists: 10 minutes after 20 minutes. Singers: a break after about 20 minutes. Flute players: at most 50 minutes, then 10 minutes of rest.",
+        "ref": 25,
+        "evidence": "clinical",
+        "also": [
+          27,
+          32
+        ]
+      },
+      {
+        "text": "What players do: students in Great Britain played 44 minutes on average before a break, and the break was 12 minutes. In a survey of 340 students in Europe with pain, 4 of 10 took no breaks.",
+        "ref": 26,
+        "evidence": "survey",
+        "also": [
+          39
+        ]
+      },
+      {
+        "text": "People who take breaks have fewer problems, says a study of 281 musicians. We found no trial that compares one length of a block with another.",
+        "ref": 30,
+        "evidence": "study"
+      }
+    ],
+    "hours": [
+      {
+        "text": "Students in Great Britain: about 20 hours of practice alone in a week.",
+        "ref": 26,
+        "evidence": "survey"
+      },
+      {
+        "text": "Students in Europe who had pain: 3 hours of practice a day, as the middle value.",
+        "ref": 39,
+        "evidence": "survey"
+      },
+      {
+        "text": "Professional violinists: about 36 hours in a week.",
+        "ref": 36,
+        "evidence": "survey"
+      },
+      {
+        "text": "Students at an intensive summer festival: 39 hours in a week, as they said at its start.",
+        "ref": 19,
+        "evidence": "survey"
+      },
+      {
+        "text": "These numbers show what people do and not what is safe. A review says that people with a heavy load of practice have more problems.",
+        "ref": 8,
+        "evidence": "review"
+      }
+    ],
+    "long_term": [
+      {
+        "text": "Continue the exercises also when you feel strong. In the Australian orchestras the gain slowly became smaller in the 6 months after the program ended.",
+        "ref": 5,
+        "evidence": "trial",
+        "also": [
+          6
+        ]
+      },
+      {
+        "text": "After the first 4 to 6 weeks, 2 to 3 days a week are enough to keep the strength of the back and the shoulders.",
+        "ref": 2,
+        "evidence": "clinical",
+        "also": [
+          3
+        ]
+      },
+      {
+        "text": "Short sessions near the work are possible. In one trial, orchestra players trained 3 times 20 minutes a week in their own building.",
+        "ref": 15,
+        "evidence": "trial"
+      },
+      {
+        "text": "Train the muscles that hold you: the shoulder blades, the lower back, the hips and the legs. Do less for the chest and the front of the arms. Playing often leaves these tight and tired.",
+        "ref": 5,
+        "evidence": "clinical"
+      },
+      {
+        "text": "General fitness is good for you, but it does not seem to be enough alone to prevent playing problems.",
+        "ref": 5,
+        "evidence": "review"
+      }
+    ],
+    "increase": [
+      {
+        "text": "Injured players are told to add 2 to 10 percent a week: 20 minutes become 22. This is the custom of therapists and teachers. No trial with players tests it.",
+        "ref": 32,
+        "evidence": "teachers"
+      },
+      {
+        "text": "One study shows what a jump can do. The playing time went at once to 9 hours a day. The number of players with a problem almost tripled in a week.",
+        "ref": 28,
+        "evidence": "study"
+      }
+    ]
+  },
+  "signs": [
+    {
+      "sign": "You feel pain while you play.",
+      "do": "Stop at once. Do not play through it. If it comes back when you play again, or if it stays for days, ask a doctor or a physiotherapist who knows musicians.",
+      "when": "stop",
+      "ref": 0,
+      "also": [
+        25
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "sign": "You feel dizzy or faint when you blow, sing or train.",
+      "do": "Stop at once. Sit down or lie down, and breathe as usual. If you faint, see a doctor. Call the emergency number if a person does not wake up within one minute, has pain in the chest or a very fast or uneven heartbeat, or fainted during an exercise.",
+      "when": "stop",
+      "ref": 97,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "A finger, a hand or an arm tingles or is numb.",
+      "do": "Stop and rest. If it stays or comes back, see a doctor: a nerve may be pressed.",
+      "when": "soon",
+      "ref": 1,
+      "also": [
+        25
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "sign": "The hand is weak, clumsy or drops things. The wrist hurts when you stretch the thumb. An arm or a hand is swollen.",
+      "do": "Stop and see a doctor. Do not try to train it away. If the weakness comes suddenly, read the sign of a stroke in this list.",
+      "when": "soon",
+      "ref": 25,
+      "also": [
+        92
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "sign": "A shoulder hurts when you lift the arm. The neck or the back hurts for a long time.",
+      "do": "See a doctor or a physiotherapist. Also check the height of the chair, the stand and the instrument.",
+      "when": "soon",
+      "ref": 25,
+      "also": [
+        0
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "sign": "The neck hurts and you also have pins and needles or a cold arm.",
+      "do": "See a doctor soon. If only the neck is stiff, keep it moving, and see a doctor if it does not go away in a few weeks.",
+      "when": "soon",
+      "ref": 40,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "The fingers turn white or blue and get numb, from the cold or from the sticks of a drum.",
+      "do": "Stop and warm the hands. If it comes back, see a doctor and say what you play.",
+      "when": "soon",
+      "ref": 99,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "A trained movement no longer obeys you. For example, one finger curls or sticks out by itself when you play.",
+      "do": "Do not wait and do not fight it with more practice. Ask a doctor about dystonia, a fault in the control of a movement. About 1 of 100 professional musicians has it. A doctor for the nerves (neurologist) tests for it.",
+      "when": "soon",
+      "ref": 41,
+      "also": [
+        42,
+        25
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "sign": "A lip stays numb after you play, or the lips tremble, cramp or do not obey.",
+      "do": "Stop, and do not press harder. See a doctor who knows musicians before you go on.",
+      "when": "soon",
+      "ref": 109,
+      "also": [
+        110
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "sign": "Your voice is hoarse.",
+      "do": "Rest it. Do not whisper and do not shout. See a doctor if it is not better after 2 weeks. If it hurts very much or if it is hard to swallow, get help on the same day. If it is hard to breathe, call the emergency number.",
+      "when": "soon",
+      "ref": 43,
+      "also": [
+        27
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "sign": "You cough for more than 3 weeks, or you are short of breath again and again.",
+      "do": "See a doctor. If you play a wind instrument, say so: in rare cases the mold in a damp instrument makes the lungs ill. If you cannot get enough air, call the emergency number.",
+      "when": "soon",
+      "ref": 102,
+      "also": [
+        108
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "sign": "Your ears ring after you play.",
+      "do": "Give the ears a rest from loud sound. If the ringing stays or comes back often, see a doctor. If it beats like your pulse, see a doctor soon.",
+      "when": "soon",
+      "ref": 44,
+      "also": [
+        45
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "sign": "You feel sad, without hope or full of fear for 2 weeks or longer.",
+      "do": "Talk to a doctor. This is common, and there is help. If you think about harming yourself, do not stay alone with it. Call the emergency number or a crisis line now.",
+      "when": "soon",
+      "ref": 103,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "You suddenly hear much less, in one ear or in both.",
+      "do": "Get medical help on the same day.",
+      "when": "today",
+      "ref": 46,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "The voice goes away suddenly while you sing or shout.",
+      "do": "Stop, and do not speak or whisper. A small blood vessel in a vocal fold may be broken. See a doctor for ear, nose and throat on the same day if you can.",
+      "when": "today",
+      "ref": 106,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "You cough up blood, also if it is only a little.",
+      "do": "Get medical help on the same day. If it is more than a few spots, call the emergency number. Do the same if you also have short breath, a very fast heartbeat or pain in the chest or the upper back.",
+      "when": "today",
+      "ref": 96,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "The urine is dark, red or brown after hard drumming with the hands.",
+      "do": "Stop, and get medical help on the same day, also when nothing hurts. Hard hits can break red blood cells, and this can harm the kidneys. Do not wait if you feel sick or pass much less urine than normal.",
+      "when": "today",
+      "ref": 100,
+      "also": [
+        101,
+        112
+      ],
+      "evidence": "clinical"
+    },
+    {
+      "sign": "One arm swells and hurts. The skin may be red, blue or darker, or the veins are swollen.",
+      "do": "Get medical help on the same day, because this can be a blood clot. If you also have short breath or pain in the chest, call the emergency number.",
+      "when": "today",
+      "ref": 93,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "A ringing ear together with sudden loss of hearing, a weak face or a spinning feeling. A ringing ear after a hit on the head.",
+      "do": "This is an emergency. Call the emergency number.",
+      "when": "emergency",
+      "ref": 44,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "Back pain together with pain, weakness, tingling or a numb feeling in both legs, or with pain in the chest. Back pain with no feeling around the genitals or the anus, or with a change in how you use the toilet. Back pain after a serious accident.",
+      "do": "This is an emergency. Call the emergency number.",
+      "when": "emergency",
+      "ref": 47,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "Sudden pain or pressure in the chest that does not go away. Pain that spreads to an arm, the neck, the jaw, the stomach or the back. Pain in the chest with sweat, sickness, short breath or a light head.",
+      "do": "This is an emergency. Call the emergency number. If pain in the chest comes and goes, stop playing and see a doctor soon.",
+      "when": "emergency",
+      "ref": 48,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "One side of the face hangs, one arm is suddenly weak or numb, the words are not clear, or the sight goes away suddenly.",
+      "do": "This can be a stroke. Call the emergency number, also if it goes away after a short time.",
+      "when": "emergency",
+      "ref": 92,
+      "evidence": "clinical"
+    },
+    {
+      "sign": "Sudden strong pain in an eye, a red eye with blurred sight, or colored rings around lights.",
+      "do": "This is an emergency. Call the emergency number or go to a hospital, and let another person drive. It can be a sudden form of glaucoma, which harms the nerve of the eye.",
+      "when": "emergency",
+      "ref": 98,
+      "evidence": "clinical"
+    }
+  ],
+  "hearing": {
+    "words": {
+      "text": "Sound is measured in decibels, written dB. dBA is the same scale, set for the human ear. Up to about 70 dBA, sound is not likely to harm the ear, also over a long time. From 85 dBA, long or repeated sound can harm it.",
+      "ref": 73,
+      "evidence": "clinical"
+    },
+    "at_the_ear": [
+      {
+        "text": "Two Danish orchestras wore small microphones on both ears for 106 hours in all. Brass players had the most sound, 86 to 98 dB. Violins and violas had 82 to 98 dBA.",
+        "ref": 74,
+        "evidence": "study"
+      },
+      {
+        "text": "Violin and viola players had about 5 dB more at the left ear, because the instrument is on that side. Players get most of the sound from their own instrument.",
+        "ref": 74,
+        "evidence": "study"
+      },
+      {
+        "text": "The lowest average was 83 dBA, at the left ear of cello players and the right ear of double bass players. The highest was 93 dBA, at both ears of trumpet players and at the left ear of viola players.",
+        "ref": 75,
+        "evidence": "study"
+      },
+      {
+        "text": "Percussion is different: less sound over the whole time, but very high peaks above 115 dBC. This is a scale for short, strong sounds.",
+        "ref": 74,
+        "evidence": "study"
+      }
+    ],
+    "in_the_orchestra": {
+      "about": {
+        "text": "Italian researchers measured at the seats of an orchestra for 257 hours. They did not measure at the ear. This may be why the numbers for violin and viola are lower than the Danish ones. The list shows the mean of the rehearsals. Over a whole week, only horn and trumpet were above 85 dBA, and no one was above 87.",
+        "ref": 76,
+        "evidence": "study"
+      },
+      "mean": [
+        {
+          "name": "trombone",
+          "dBA": 88.1,
+          "ref": 76
+        },
+        {
+          "name": "flute",
+          "dBA": 86.5,
+          "ref": 76
+        },
+        {
+          "name": "horn",
+          "dBA": 86.5,
+          "ref": 76
+        },
+        {
+          "name": "trumpet",
+          "dBA": 85.7,
+          "ref": 76
+        },
+        {
+          "name": "oboe",
+          "dBA": 85.5,
+          "ref": 76
+        },
+        {
+          "name": "tuba",
+          "dBA": 85.4,
+          "ref": 76
+        },
+        {
+          "name": "cello",
+          "dBA": 84.7,
+          "ref": 76
+        },
+        {
+          "name": "clarinet",
+          "dBA": 84.5,
+          "ref": 76
+        },
+        {
+          "name": "bassoon",
+          "dBA": 84.1,
+          "ref": 76
+        },
+        {
+          "name": "harp",
+          "dBA": 84.0,
+          "ref": 76
+        },
+        {
+          "name": "violin",
+          "dBA": 83.0,
+          "ref": 76
+        },
+        {
+          "name": "percussion",
+          "dBA": 82.2,
+          "ref": 76
+        },
+        {
+          "name": "double bass",
+          "dBA": 80.8,
+          "ref": 76
+        },
+        {
+          "name": "viola",
+          "dBA": 79.1,
+          "ref": 76
+        }
+      ]
+    },
+    "limits": [
+      {
+        "text": "United States: NIOSH, the institute for safety at work, advises at most 85 dBA for 8 hours. For each 3 dB more, the time is cut in half. At 100 dBA only 15 minutes are left.",
+        "ref": 45,
+        "evidence": "clinical"
+      },
+      {
+        "text": "European Union: a worker may not get more than 87 dBA on average in a day, with the ear protection counted. From 80 dBA and from 85 dBA the employer must act. The rules are for orchestras too.",
+        "ref": 77,
+        "evidence": "clinical",
+        "also": [
+          78
+        ]
+      },
+      {
+        "text": "Free time and children: the World Health Organization gives a limit for listening devices, such as headphones. It is 80 dB for 40 hours a week for adults, and 75 dB for children. The numbers of NIOSH are for adults at work. Do not use them for a child.",
+        "ref": 94,
+        "evidence": "clinical"
+      }
+    ],
+    "time_table": {
+      "about": {
+        "text": "The time for one day, counted with the NIOSH rule.",
+        "ref": 45,
+        "evidence": "clinical"
+      },
+      "rows": [
+        {
+          "dBA": 85,
+          "minutes": 480
+        },
+        {
+          "dBA": 88,
+          "minutes": 240
+        },
+        {
+          "dBA": 91,
+          "minutes": 120
+        },
+        {
+          "dBA": 94,
+          "minutes": 60
+        },
+        {
+          "dBA": 97,
+          "minutes": 30
+        },
+        {
+          "dBA": 100,
+          "minutes": 15
+        }
+      ]
+    },
+    "harm": [
+      {
+        "text": "A review of 67 studies found ringing in the ears (tinnitus) in 43 percent of musicians and in 13 percent of other people. A loss of hearing was found in 26 percent and 12 percent. It made no difference if they played classical music or pop and rock.",
+        "ref": 79,
+        "evidence": "review"
+      },
+      {
+        "text": "There is good news too. In five Danish orchestras most players heard better than expected at their age. But the ears with the most sound over the years heard worse, above all in trumpet players and at the left ear of first violins.",
+        "ref": 80,
+        "evidence": "study"
+      }
+    ],
+    "care": [
+      {
+        "text": "Use earplugs made for musicians. They take away 9 to 25 dB and keep the sound natural. Cheap foam plugs can take away too much, and then you play too loud.",
+        "ref": 81,
+        "evidence": "clinical"
+      },
+      {
+        "text": "For low instruments and for wind and brass there are plugs with a small hole (vented plugs). With them your own sound booms less in the head. They take away high sound, but they let low sound through. So they do not protect you from loud low sound.",
+        "ref": 81,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Wear them at home first, then in rehearsals, then in concerts. It can take 2 to 3 months to get used to them. Many players do not like them in a solo.",
+        "ref": 81,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Make more space between the players, use steps for the back rows, and change places. Screens help one person, but they throw the sound back at another.",
+        "ref": 81,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Take breaks from loud sound and have your hearing tested once a year.",
+        "ref": 45,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Do not play a loud instrument next to the ear of another person, and never next to the ear of a child. The rule of NIOSH shows why: the time that is safe becomes short very fast.",
+        "ref": 45,
+        "evidence": "clinical"
+      }
+    ]
+  },
+  "mind": [
+    {
+      "text": "Come back tomorrow. 29 musicians who were not pianists learned a row of 9 notes on the piano in 3 sessions. The breaks were 5 minutes, 6 hours or 24 hours. Only the group with 24 hours was more exact in the second session.",
+      "ref": 82,
+      "evidence": "trial"
+    },
+    {
+      "text": "Sleep is part of practice. Players learned a melody of 12 notes on the piano. They were more exact after an interval with sleep. After an interval without sleep they were not.",
+      "ref": 83,
+      "evidence": "trial"
+    },
+    {
+      "text": "Count the good repeats and not the minutes. 17 pianists practiced three hard measures as long as they liked. The next day, the time and the number of tries made no difference. The best were those with a larger part of right tries.",
+      "ref": 84,
+      "evidence": "study"
+    },
+    {
+      "text": "Slow practice: teachers and a clinic sheet for pianists advise to begin slowly and quietly and then build up. We could not read a trial that tests it alone. We think that it fits the study with the 17 pianists: a slow try is more often a right one.",
+      "ref": 25,
+      "evidence": "teachers",
+      "also": [
+        84
+      ]
+    },
+    {
+      "text": "Practice in the head: hear the music and feel the movement, but do not play. Expert pianists became better in this way, but less than with real practice.",
+      "ref": 85,
+      "evidence": "trial"
+    },
+    {
+      "text": "Mix the two. In a trial with 30 college trombone players, real practice together with practice in the head was a good way to work. It also gives the lips, the hands and the back a rest.",
+      "ref": 86,
+      "evidence": "trial",
+      "also": [
+        5
+      ]
+    },
+    {
+      "text": "Change the task often. Ten clarinet players practiced some pieces in turns of 3 minutes and others in blocks of 12 minutes. Where the listeners saw a difference, the turns were better. The study is small, and the listeners did not always agree.",
+      "ref": 87,
+      "evidence": "trial"
+    },
+    {
+      "text": "Nerves before a concert: slow breath with a long breath out made the body calmer in a trial with 46 musicians. It helped the feeling only in people who were very anxious.",
+      "ref": 66,
+      "evidence": "trial"
+    }
+  ],
+  "sitting": {
+    "about": {
+      "text": "No one has shown one correct posture for all players. In a review of 135 texts on the posture of musicians, only 17 percent say what they mean by the word. Good advice is simple: be stable, stay free to move, and change your position often.",
+      "ref": 53,
+      "evidence": "review",
+      "also": [
+        40
+      ]
+    },
+    "chair": [
+      {
+        "text": "Put both feet flat on the floor. Let the weight rest evenly on both sitting bones, the two hard points at the bottom of the pelvis.",
+        "ref": 53,
+        "evidence": "teachers",
+        "also": [
+          25
+        ]
+      },
+      {
+        "text": "Try different seats. In a study with 21 violin and viola players, a saddle seat with a low back rest needed the least work from the muscles of the back. A saddle stool brought the spine closest to its form in standing. Most comfortable was a normal chair, used as the player liked, but the difference from the others was not clear.",
+        "ref": 88,
+        "evidence": "study"
+      },
+      {
+        "text": "A back rest gives the lower back less work, most of all in violin players. Use it in long breaks and long rests.",
+        "ref": 89,
+        "evidence": "study"
+      },
+      {
+        "text": "A soft seat took away about 30 percent of the pressure under the body in a test with 47 musicians and 6 chairs.",
+        "ref": 90,
+        "evidence": "study"
+      },
+      {
+        "text": "Pianists: set the bench so that the arms hang loose from the shoulders. Sit far enough away that the arms can cross in front of the chest. A child needs a firm support under the feet if they do not reach the floor.",
+        "ref": 25,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Wind players: a flat seat, a seat that slopes forward and a seat that slopes back made no difference for the muscles of the belly. But 67 percent liked the seat that slopes back least.",
+        "ref": 91,
+        "evidence": "study"
+      }
+    ],
+    "standing": [
+      {
+        "text": "Stand with the feet as wide as the hips and with soft knees.",
+        "ref": 7,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Of the wind players in one study, 65 percent liked to play on their feet best. The muscles of the belly work more there, but still softly: about 12 percent of their full strength against 8 percent on a seat.",
+        "ref": 91,
+        "evidence": "study"
+      },
+      {
+        "text": "Change between a seat and your feet when the music allows it. The review for orchestra players warns of one position held for a long time.",
+        "ref": 5,
+        "evidence": "clinical"
+      }
+    ],
+    "angle": {
+      "text": "We found no study that gives one best angle of the hips and the knees for players. The British health service uses a right angle at the knees with flat feet for exercises on a chair. Take this as a start and not as a law.",
+      "ref": 49,
+      "evidence": "clinical"
+    },
+    "stand": [
+      {
+        "text": "Set the height of the stand and of the chair each time. Another person may have changed them.",
+        "ref": 0,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Bring the stand to the eyes and not the head to the stand. Do not push the head forward to read or to see the conductor.",
+        "ref": 53,
+        "evidence": "teachers"
+      },
+      {
+        "text": "Singers: put the music on a stand if it is heavy, and check that you can see over it.",
+        "ref": 27,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Look into a mirror or make a video from time to time. You will see things that you do not feel.",
+        "ref": 0,
+        "evidence": "clinical"
+      }
+    ],
+    "light": {
+      "text": "We found no study about light on the music stand. A sheet for players says that weak eyes and ears can disturb the neck and the arms, so have both tested.",
+      "ref": 0,
+      "evidence": "clinical"
+    },
+    "guitar": {
+      "text": "A footstool for the guitar got the worst marks for the risk of the posture in one study. The players still liked it best. Comfort and risk are not the same thing.",
+      "ref": 53,
+      "evidence": "study"
+    }
+  }
+}

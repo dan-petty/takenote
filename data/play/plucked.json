@@ -1,0 +1,1274 @@
+{
+  "asOf": "2026-12-30",
+  "refs": [
+    {"title":"Method for the Renaissance Lute","publisher":"Stefan Lundgren, Tree Edition, 2011","url":"https://norvis.org.uk/wp-content/uploads/2022/11/renaissance-method_english.pdf","read":"2026-12-30"},
+    {"title":"Right-hand technique","publisher":"Luteshop, Martin Shepherd","url":"https://luteshop.co.uk/articles/rhtechnique/","read":"2026-12-30"},
+    {"title":"Beginners Lesson 1","publisher":"The Lute Society, Lynda Sayce","url":"https://www.lutesociety.org/pages/beginners-lesson-1","read":"2026-12-30"},
+    {"title":"Beginners Lesson 34","publisher":"The Lute Society","url":"https://www.lutesociety.org/pages/beginners-lesson-34","read":"2026-12-30"},
+    {"title":"Beginners Lesson 38","publisher":"The Lute Society","url":"https://www.lutesociety.org/pages/beginners-lesson-38","read":"2026-12-30"},
+    {"title":"Varietie of Lute-Lessons, 1610","publisher":"Robert Dowland, London, scan at the Internet Archive","url":"https://archive.org/details/bim_early-english-books-1475-1640_varietie-of-lute-lessons_dowland-robert_1610","read":"2026-12-30"},
+    {"title":"Thinking of Taking up the Lute","publisher":"The Lute Society","url":"https://www.lutesociety.org/pages/thinking-of-taking-up-the-lute","read":"2026-12-30"},
+    {"title":"Musick's Monument, 1676","publisher":"Thomas Mace, London, scan at the Internet Archive","url":"https://archive.org/details/bim_early-english-books-1641-1700_musicks-monument-_mace-thomas_1676","read":"2026-12-30"},
+    {"title":"Evidence-informed physical therapy management of performance-related musculoskeletal disorders in musicians","publisher":"Chan and Ackermann, Frontiers in Psychology, 2014","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4086404/","read":"2026-12-30"},
+    {"title":"Prevalence of Playing-related Musculoskeletal Disorders in String Players: A Systematic Review","publisher":"Journal of Manipulative and Physiological Therapeutics, 2018","url":"https://pubmed.ncbi.nlm.nih.gov/30077421/","read":"2026-12-30"},
+    {"title":"Lynda Sayce, for composers","publisher":"theorbo.com","url":"http://www.theorbo.com/theorboinformation/theorboinformation/composers.html","read":"2026-12-30"},
+    {"title":"Performing the Music of Alonso Mudarra","publisher":"Dissertation, copy at La Guitarra Blog","url":"https://www.laguitarra-blog.com/wp-content/uploads/2012/04/Performing-the-music-of-Alonso-Mudarra.pdf","read":"2026-12-30"},
+    {"title":"The Baroque Guitar: Late Spanish Style as Represented by Santiago de Murcia in the Saldivar Manuscript (1732)","publisher":"Dissertation, University of North Texas","url":"https://digital.library.unt.edu/ark:/67531/metadc278964/m2/1/high_res_d/1002720939-yates.pdf","read":"2026-12-30"},
+    {"title":"Canarios by Gaspar Sanz","publisher":"Douglas Niedt","url":"https://douglasniedt.com/Canarios-by-Gaspar-Sanz-Free-Guitar-Sheet-Music-Guitar-Tab.html","read":"2026-12-30"},
+    {"title":"Rasgueados, part 1","publisher":"Douglas Niedt","url":"https://douglasniedt.com/rasgueadospart1.html","read":"2026-12-30"},
+    {"title":"Injury Prevention for the Classical Guitarist","publisher":"Douglas Niedt","url":"https://douglasniedt.com/injuryprevention.html","read":"2026-12-30"},
+    {"title":"How to Practice Music and Classical Guitar","publisher":"This is Classical Guitar","url":"https://www.thisisclassicalguitar.com/lesson-how-to-practice-music-and-organize-your-practice-session/","read":"2026-12-30"},
+    {"title":"Classical Guitar Method, Volume 1, 2020 Edition","publisher":"Bradford Werner, This is Classical Guitar","url":"https://www.thisisclassicalguitar.com/wp-content/uploads/2024/11/Classical-Guitar-Method-Vol1-Werner.pdf","read":"2026-12-30"},
+    {"title":"Method for the Guitar","publisher":"Ferdinand Sor, edited by Frank Mott Harrison, scan at the Internet Archive","url":"https://archive.org/details/imslp-complte-pour-la-guitare-sor-fernando","read":"2026-12-30"},
+    {"title":"An Analytical and Comparative Study of Francisco Tárrega's Two Volumes of Guitar Studies","publisher":"Yi-Fang Ko, dissertation, copy at The Guitar Blog","url":"https://theguitar-blog.com/wp-content/uploads/2013/01/an-analitic-and-comparative-study-of-francisco-t%C3%A1rrega%C2%B4s-two-volumenes-of-guitar-studies.pdf","read":"2026-12-30"},
+    {"title":"Rest and Free Strokes on Classical Guitar","publisher":"This is Classical Guitar","url":"https://www.thisisclassicalguitar.com/rest-free-strokes-lesson/","read":"2026-12-30"},
+    {"title":"Beginner Guitar Wrist Pain: What to Check First","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/beginner-guitar-wrist-pain","read":"2026-12-30"},
+    {"title":"New and Improved Method for the Guitar, 1853","publisher":"Matteo Carcassi, Oliver Ditson, scan at the Internet Archive","url":"https://archive.org/details/newimprovedmetho00carc","read":"2026-12-30"},
+    {"title":"How can I improve my slurs on classical guitar?","publisher":"This is Classical Guitar","url":"https://www.thisisclassicalguitar.com/how-to-improve-slurs/","read":"2026-12-30"},
+    {"title":"Barre Lessons and Exercises for Guitar","publisher":"This is Classical Guitar","url":"https://www.thisisclassicalguitar.com/barre-lessons-and-exercises-for-guitar/","read":"2026-12-30"},
+    {"title":"Fingernail Lesson for Classical Guitar Nails","publisher":"This is Classical Guitar","url":"https://www.thisisclassicalguitar.com/fingernails-on-classical-guitar/","read":"2026-12-30"},
+    {"title":"The Development of Right Hand Guitar Technique with Reference to Sound Production","publisher":"Gerrit Lukas Roos, University of Pretoria","url":"https://repository.up.ac.za/server/api/core/bitstreams/cde4cf56-f666-4b98-bf41-5730dd3a0b54/content","read":"2026-12-30"},
+    {"title":"Giuliani's 120 Right Hand Studies","publisher":"Classical Guitar Corner","url":"https://www.classicalguitarcorner.com/120-right-hand-studies-by-mauro-giuliani/","read":"2026-12-30"},
+    {"title":"How can I improve my tremolo technique on classical guitar?","publisher":"This is Classical Guitar","url":"https://www.thisisclassicalguitar.com/how-can-i-improve-my-tremolo-technique/","read":"2026-12-30"},
+    {"title":"Best Guitar for Children Beginners: A Parent Guide","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/best-guitar-for-children-beginners","read":"2026-12-30"},
+    {"title":"Benefits of Practicing Barre Exercises Everyday","publisher":"This is Classical Guitar","url":"https://www.thisisclassicalguitar.com/benefits-barre-exercises-everyday/","read":"2026-12-30"},
+    {"title":"Occupational Health Problems of Classical Guitarists","publisher":"Medical Problems of Performing Artists, 2020","url":"https://pubmed.ncbi.nlm.nih.gov/32886734/","read":"2026-12-30"},
+    {"title":"Epidemiology of neuromuscular injuries in guitar players living in Portugal","publisher":"Work, 2024","url":"https://pubmed.ncbi.nlm.nih.gov/38701127/","read":"2026-12-30"},
+    {"title":"Analyzing working conditions for classical guitarists","publisher":"Work, 2020","url":"https://pubmed.ncbi.nlm.nih.gov/32310218/","read":"2026-12-30"},
+    {"title":"The Renaissance Cittern","publisher":"Aaron Drummond, class notes","url":"http://www.elkiss.com/classes/cittern.pdf","read":"2026-12-30"},
+    {"title":"Medieval plectrums, part 2: Medieval and early renaissance plectrum technique","publisher":"Early Music Muse","url":"https://earlymusicmuse.com/medievalplectrums2/","read":"2026-12-30"},
+    {"title":"Beginner guitar practice routine","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/beginner-guitar-practice-routine","read":"2026-12-30"},
+    {"title":"Method for the Mandolin, 1906","publisher":"Herbert Forrest Odell, scan at the Internet Archive","url":"https://archive.org/details/imslp-for-the-mandolin-odell-herbert-forrest","read":"2026-12-30"},
+    {"title":"The Bickford Mandolin Method, 1920","publisher":"Zarh Myron Bickford, scan at the Internet Archive","url":"https://archive.org/details/bickfordmandolin01bick","read":"2026-12-30"},
+    {"title":"Method for Mandolin, 1894","publisher":"F. de Cristofaro, Carl Fischer, scan at the Internet Archive","url":"https://archive.org/details/fdecristofaromet01cris","read":"2026-12-30"},
+    {"title":"Method for the Harp, 1929","publisher":"Lucile Lawrence and Carlos Salzedo, scan at the Internet Archive","url":"https://archive.org/details/methodforharpfun00lawr","read":"2026-12-30"},
+    {"title":"A Method for the Harp, 1924","publisher":"Kajetan Attl, Carl Fischer, scan at the Internet Archive","url":"https://archive.org/details/methodforharp00attl","read":"2026-12-30"},
+    {"title":"What you don't realize about your harp technique","publisher":"Learning the Harp","url":"https://www.learningtheharp.com/what-you-dont-realize-harp-technique/","read":"2026-12-30"},
+    {"title":"Tips for Beginners and Avoiding Music-Related Injuries","publisher":"The Celtic Harper","url":"http://www.celticharper.com/injury.html","read":"2026-12-30"},
+    {"title":"New and Improved Method of Instruction for the Harp","publisher":"Nicolas Charles Bochsa, Oliver Ditson, about 1840, scan at the Internet Archive","url":"https://archive.org/details/newimprovedmetho184boch","read":"2026-12-30"},
+    {"title":"First Lessons for the Harp, 1912","publisher":"Gertrude Ina Robinson, scan at the Internet Archive","url":"https://archive.org/details/firstlessonsforh00robi","read":"2026-12-30"},
+    {"title":"Forearm muscles activity of harp players","publisher":"Computer Methods in Biomechanics and Biomedical Engineering, 2024","url":"https://pubmed.ncbi.nlm.nih.gov/37715665/","read":"2026-12-30"},
+    {"title":"Harpist's finger: case report of a trauma-induced blister in a beginner harpist","publisher":"Cutis, 2008","url":"https://pubmed.ncbi.nlm.nih.gov/19090336/","read":"2026-12-30"},
+    {"title":"Approaches to the use of iconography in historical reconstruction, and the curious case of Renaissance Welsh harp technique","publisher":"Christopher Macklin, Early Music, 2007","url":"https://eprints.whiterose.ac.uk/id/eprint/3364/1/Macklinc1.pdf","read":"2026-12-30"},
+    {"title":"The Robert ap Huw ms: a Welsh tablature for harp","publisher":"Wire Branch","url":"https://wirebranch.wordpress.com/wp-content/uploads/2016/10/the-robert-ap-huw2016.pdf","read":"2026-12-30"},
+    {"title":"Welsh Triple Harp, in A Dictionary of Music and Musicians","publisher":"John Thomas, Wikisource","url":"https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Welsh_Triple_Harp","read":"2026-12-30"},
+    {"title":"Introduction to Italian Baroque harp","publisher":"Andrew Lawrence-King","url":"https://andrewlawrenceking.com/2014/09/13/in-memoriam-pat-obrien-introduction-to-italian-baroque-harp/","read":"2026-12-30"},
+    {"title":"Triple harp","publisher":"Wikipedia","url":"https://en.wikipedia.org/wiki/Triple_harp","read":"2026-12-30"},
+    {"title":"Greek Lyre","publisher":"P. Butler, a maker of copies, Rutgers University","url":"https://crab.rutgers.edu/users/pbutler/greeklyre.html","read":"2026-12-30"},
+    {"title":"Kithara","publisher":"Wikipedia","url":"https://en.wikipedia.org/wiki/Kithara","read":"2026-12-30"},
+    {"title":"The Psilvery Psound of the Psaltery: a brief history","publisher":"Early Music Muse","url":"https://earlymusicmuse.com/psaltery/","read":"2026-12-30"},
+    {"title":"Some advice for beginning zither players","publisher":"citera.cz","url":"http://www.citera.cz/en/some-advice-for-beginning-zither-players","read":"2026-12-30"},
+    {"title":"Zither-Schule, 1860 (in German)","publisher":"Ludwig Hammerl, scan at the Internet Archive","url":"https://archive.org/details/10527239bsb","read":"2026-12-30"},
+    {"title":"What type of Zither have I got? What is my Zither worth?","publisher":"Zither Australia","url":"https://www.zither.com.au/what-type-of-zither-have-I-got-what-is-my-zither-worth.html","read":"2026-12-30"},
+    {"title":"Balalaika: Instrument Care","publisher":"Mid-East, an instrument dealer","url":"https://3558507.app.netsuite.com/core/media/media.nl?id=330613&c=3558507&h=k5TY9lRWDyBmJW4mucW0GTCESM7rmk17F0RR7ZkzJltqgnq2&_xt=.pdf","read":"2026-12-30"},
+    {"title":"The Balalaika School","publisher":"Kai Kracht, 2003, copy at npcarey.wordpress.com","url":"https://npcarey.wordpress.com/wp-content/uploads/2017/07/the_balalaika_school.pdf","read":"2026-12-30"},
+    {"title":"Prima Balalaika","publisher":"STP Goods","url":"https://www.stpgoods.com/prima-balalaika.html","read":"2026-12-30"},
+    {"title":"Get set to play bluegrass banjo","publisher":"Dummies, Bill Evans","url":"https://www.dummies.com/article/academics-the-arts/music/instruments/banjo/get-set-to-play-bluegrass-banjo-155620/","read":"2026-12-30"},
+    {"title":"Analytical Banjo Method, 1887","publisher":"Frank B. Converse, scan at the Internet Archive","url":"https://archive.org/details/FrankB.ConversesAnalyticalBanjoMethod","read":"2026-12-30"},
+    {"title":"Learn to Play Bluegrass Banjo","publisher":"learnbluegrass.com","url":"https://www.learnbluegrass.com/banjo.html","read":"2026-12-30"},
+    {"title":"Banjo rolls to learn first for bluegrass","publisher":"Play Bluegrass","url":"https://playbluegrass.com/banjo-rolls-to-learn-first-for-bluegrass/","read":"2026-12-30"},
+    {"title":"Beginners Lesson 1","publisher":"bluegrassbanjo.org","url":"http://www.bluegrassbanjo.org/begin1.html","read":"2026-12-30"},
+    {"title":"The Kamiki Ukulele Method, 1921","publisher":"Wm. J. Smith Music Co., scan at the Internet Archive","url":"https://archive.org/details/kamikiukulelemet00newy","read":"2026-12-30"},
+    {"title":"Peterson Ukulele Method, 1924","publisher":"J. Kalani Peterson, Irving Berlin Inc., scan at the Internet Archive","url":"https://archive.org/details/petersonukulelem00pete","read":"2026-12-30"},
+    {"title":"How to Switch Chords Faster: A Practical Guide","publisher":"Breakthrough Guitar","url":"https://breakthroughguitar.com/how-to-switch-chords-faster/","read":"2026-12-30"},
+    {"title":"Fingerpicking for beginners","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/fingerpicking-for-beginners-guitar","read":"2026-12-30"},
+    {"title":"Guitar posture for beginners","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/guitar-posture-for-beginners","read":"2026-12-30"},
+    {"title":"How to hold a pick and strum properly","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/how-to-hold-a-pick-and-strum-properly","read":"2026-12-30"},
+    {"title":"How to Use a Guitar Pick: Grip, Angle, and Choosing One","publisher":"Breakthrough Guitar","url":"https://breakthroughguitar.com/how-to-use-a-guitar-pick/","read":"2026-12-30"},
+    {"title":"Barre chords for beginners","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/barre-chords-for-beginners","read":"2026-12-30"},
+    {"title":"How to Play Hammer-Ons and Pull-Offs on Guitar","publisher":"JG Music Lessons","url":"https://jgmusiclessons.com/how-to-play-hammer-ons-and-pull-offs-on-guitar/","read":"2026-12-30"},
+    {"title":"Palm muting for beginners","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/palm-muting-for-beginners","read":"2026-12-30"},
+    {"title":"An Intermediate Guitar Practice Routine That Fixes Real Weak Spots","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/intermediate-guitar-practice-routine","read":"2026-12-30"},
+    {"title":"Prevalence and Treatment of Guitar-Related Medical Problems: A Systematic Review of Clinical Studies","publisher":"Medical Problems of Performing Artists, 2026","url":"https://pubmed.ncbi.nlm.nih.gov/41762154/","read":"2026-12-30"},
+    {"title":"Correlations between body postures and musculoskeletal pain in guitar players","publisher":"PLoS One, 2022","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8726467/","read":"2026-12-30"},
+    {"title":"Slide guitar for beginners","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/slide-guitar-for-beginners","read":"2026-12-30"},
+    {"title":"Doug Wamble Couples Slide Guitar and D A D G A D Tuning for a Personal Sound","publisher":"Acoustic Guitar","url":"https://acousticguitar.com/doug-wamble-couples-slide-guitar-and-d-a-d-g-a-d-tuning-for-a-very-personal-sound/","read":"2026-12-30"},
+    {"title":"Slide Guitar Lesson From Acoustic Guitar Magazine","publisher":"Glenn Weiser","url":"https://www.celticguitarmusic.com/bluesbottleneck.htm","read":"2026-12-30"},
+    {"title":"How to start to learn the oud as an adult: a practical guide (in Arabic)","publisher":"Wael's Arabesque","url":"https://waelsarabesque.com/articles/how-to-start-learning-oud-as-an-adult/","read":"2026-12-30"},
+    {"title":"How To Hold An Oud Risha","publisher":"Sala Muzik","url":"https://salamuzik.com/blogs/news/how-to-hold-an-oud-risha","read":"2026-12-30"},
+    {"title":"Learn the oud from zero: first lesson and four basics (in Arabic)","publisher":"Oudline","url":"https://oudline.me/videos/oud-easiest-way/","read":"2026-12-30"},
+    {"title":"The Beginner's Guide to Holding the Oud and Risha","publisher":"Oud for Guitarists","url":"https://www.oudforguitarists.com/holding-oud-risha/","read":"2026-12-30"},
+    {"title":"A high prevalence of cumulative trauma disorders in Iranian instrumentalists","publisher":"BMC Musculoskeletal Disorders, 2004","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC529268/","read":"2026-12-30"},
+    {"title":"Playing Technique","publisher":"India Instruments","url":"https://www.india-instruments.com/spieltechnik.html","read":"2026-12-30"},
+    {"title":"Learn to Play Sitar: A Detailed Beginner's Guide","publisher":"ipassio","url":"https://www.ipassio.com/blog/beginners-guide-to-play-sitar","read":"2026-12-30"},
+    {"title":"Sitar Tuning and Maintenance","publisher":"SPK Academy","url":"https://www.spkacademy.org/blog/sitar-tuning-101","read":"2026-12-30"},
+    {"title":"12-String Guitar Tuning Chart and Best Strings","publisher":"S.I.T. Strings","url":"https://sitstrings.com/blogs/news/12-string-guitar-tuning","read":"2026-12-30"},
+    {"title":"Swing Lesson: Learn to Play Rhythm Guitar Like Freddie Green","publisher":"Acoustic Guitar","url":"https://acousticguitar.com/swing-lesson-learn-to-play-rhythm-guitar-like-freddie-green/","read":"2026-12-30"},
+    {"title":"Distilling Big Band Guitar: The Essence of Freddie Green","publisher":"freddiegreen.org, Michael Pettersen","url":"https://www.freddiegreen.org/technique/pettersen.html","read":"2026-12-30"},
+    {"title":"Assessing the Instrumentalist Interface: Modifications, Ergonomics and Maintenance of Play","publisher":"Seneca A. Storm, Michigan State University, copy at CPAE","url":"https://courses.cpae.net/wp-content/uploads/2022/08/9_ergonomics.pdf","read":"2026-12-30"},
+    {"title":"How to mute unwanted string noise on guitar","publisher":"MJP Guitar Tuition","url":"https://www.mjpguitartuition.co.uk/free-guitar-lessons/how-to-mute-unwanted-string-noise-on-guitar","read":"2026-12-30"},
+    {"title":"How to bend guitar strings correctly","publisher":"Guitar World","url":"https://www.guitarworld.com/lessons/techniques/how-to-bend-guitar-strings","read":"2026-12-30"},
+    {"title":"How to Bend Strings","publisher":"JG Music Lessons","url":"https://jgmusiclessons.com/guitar-string-bending/","read":"2026-12-30"},
+    {"title":"Holding the bass","publisher":"StudyBass","url":"https://www.studybass.com/lessons/bass-technique/holding-the-bass/","read":"2026-12-30"},
+    {"title":"Health and Fitness for The Working Bassist, Part 2: Posture, Posture, Posture","publisher":"No Treble, Randall Kertz","url":"https://www.notreble.com/buzz/2011/06/07/health-fitness-for-the-working-bassist-%E2%80%93-part-2-posture-posture-posture/","read":"2026-12-30"},
+    {"title":"Fretting","publisher":"StudyBass","url":"https://www.studybass.com/lessons/bass-technique/fretting/","read":"2026-12-30"},
+    {"title":"Plucking","publisher":"StudyBass","url":"https://www.studybass.com/lessons/bass-technique/plucking/","read":"2026-12-30"},
+    {"title":"Beginning Bass Technique Review","publisher":"StudyBass","url":"https://www.studybass.com/lessons/reviews/beginning-bass-technique-review/","read":"2026-12-30"},
+    {"title":"String-Crossing","publisher":"StudyBass","url":"https://www.studybass.com/lessons/bass-technique/string-crossing/","read":"2026-12-30"},
+    {"title":"No association between posture and musculoskeletal complaints in a professional bassist sample","publisher":"European Journal of Pain, 2016","url":"https://pubmed.ncbi.nlm.nih.gov/26332347/","read":"2026-12-30"},
+    {"title":"Variation in occupational exposure associated with musculoskeletal complaints: a cross-sectional study among professional bassists","publisher":"International Archives of Occupational and Environmental Health, 2018","url":"https://pubmed.ncbi.nlm.nih.gov/29052757/","read":"2026-12-30"},
+    {"title":"The Peterson System of Playing the Guitar with Steel in the Hawaiian Manner, 1916","publisher":"N. B. Bailey, scan at the Internet Archive","url":"https://archive.org/details/petersonsystemhawaiianguitar","read":"2026-12-30"},
+    {"title":"Technique Glossary for the Pedal Steel Guitar","publisher":"Steel Guitar Academy","url":"https://steelguitaracademy.com/instruction/techniques/","read":"2026-12-30"},
+    {"title":"How To Play Pedal Steel Guitar","publisher":"The Steel Guitar Forum, Barry Hyman and other players","url":"https://bb.steelguitarforum.com/viewtopic.php?t=289424","read":"2026-12-30"},
+    {"title":"Info for Beginner Steel Guitarists","publisher":"Steel Guitar Academy","url":"https://steelguitaracademy.com/instruction/beginners/","read":"2026-12-30"},
+    {"title":"Palm blocking made easy for beginners","publisher":"The Steel Guitar Forum","url":"https://bb.steelguitarforum.com/viewtopic.php?t=200502","read":"2026-12-30"},
+    {"title":"Studio per la chitarra, Op. 1, 1812","publisher":"Mauro Giuliani, scan at the Internet Archive","url":"https://archive.org/details/imslp-per-la-chitarra-op1-giuliani-mauro","read":"2026-12-30"},
+    {"title":"Blisters","publisher":"NHS","url":"https://www.nhs.uk/conditions/blisters/","read":"2026-12-31"},
+    {"title":"Resonator guitar","publisher":"Wikipedia","url":"https://en.wikipedia.org/wiki/Resonator_guitar","read":"2026-12-31"},
+    {"title":"Noise-Induced Hearing Loss","publisher":"National Institute on Deafness and Other Communication Disorders","url":"https://www.nidcd.nih.gov/health/noise-induced-hearing-loss","read":"2026-12-31"},
+    {"title":"Tinnitus","publisher":"NHS","url":"https://www.nhs.uk/conditions/tinnitus/","read":"2026-12-31"}
+  ],
+  "items": {
+    "lute": {
+      "form": { "how": "sit", "text": "You sit near the front of a chair, and the round back of the lute leans on your body. A strap with a piece of foam, the edge of a table or a raised left leg holds it, so that the left hand is free. One teacher warns that a footstool or crossed legs bend you over the lute. The neck points a little up, and the top of the lute tilts back by only 2 or 3 degrees.", "points": [
+        {"at":"back","text":"Sit at the front of the chair and keep the back long and straight.","ref":0},
+        {"at":"feet","text":"With a strap, both feet stay flat on the floor.","ref":1},
+        {"at":"left-elbow","text":"The elbow points down to the floor.","ref":0},
+        {"at":"left-hand","text":"The thumb stands behind the neck, opposite the first two fingers.","ref":0},
+        {"at":"right-elbow","text":"The arm comes around the end of the body. Its weight makes the sound.","ref":2,"also":[1]},
+        {"at":"right-wrist","text":"Straight and loose, in one line with the forearm.","ref":1},
+        {"at":"right-hand","text":"The little finger rests lightly on the top. The hand turns on it.","ref":2},
+        {"at":"instrument","text":"A pair of strings is a course. Treat it as one flat band.","ref":2}
+      ] },
+      "first": [
+        "Set the lute so that it does not slip when you take both hands away.",
+        "Put the right little finger on the top, near the carved sound hole, on the side of the bridge.",
+        "Let the thumb fall through one course with the weight of the arm. Both strings must sound.",
+        "Let the index finger come back through the same course. The thumb plays on the beat, the index finger between the beats.",
+        "Play four notes on each open course. Listen for one even sound."
+      ],
+      "technique": [
+        {"name":"One sound from two strings","how":"Touch both strings of the course at the same time, and then move through them. The arm falls and does not push.","try":"Play one open course ten times, very slowly. Listen for both strings each time.","ref":2},
+        {"name":"Thumb under","how":"The hand lies almost along the strings. The thumb strikes down on the beat and passes under the index finger, inside the hand. The index finger strikes up between the beats. Lute players used this until the end of the 16th century.","try":"Play thumb and index in turn on one open course. First slowly, then a little faster, then slowly again.","ref":2,"also":[1]},
+        {"name":"Quiet left fingers","how":"Put the fingertip close beside the fret. Keep each finger down until its place is needed for another note, and lift it at the last moment.","try":"Play four notes up and down on one course. Leave each finger down as long as you can.","ref":0,"also":[2]},
+        {"name":"Chords","how":"Pluck the chord slowly, one string after the other, and then all together. The little finger does not move around.","try":"Take one chord. Spread it four times, then play it together four times.","ref":3},
+        {"name":"Move the left hand","how":"The whole left arm takes the hand to its new place. Move after a weak note, where a small gap is less easy to hear.","try":"Find one change of position in your piece. Play only the note before it and the note after it, five times.","ref":0,"also":[3]},
+        {"name":"Thumb out","how":"For later music the thumb stays outside the hand, stretched toward the neck. After a bass note it comes to rest on the next course. The last joint of the fingers stays loose, because a stiff finger sounds harsh.","try":"Play the bass courses 6, 7, 6 with the thumb. With six courses, play 5, 6, 5. Rest the thumb after each note.","ref":4,"also":[5]},
+        {"name":"Play with closed eyes","how":"Learn a short piece by heart, so that you can listen to the sound and feel the strings.","try":"Learn two bars by heart. Play them with closed eyes.","ref":2}
+      ],
+      "faults": [
+        {"sign":"You hear only one string of the pair.","cause":"The finger meets only the edge of the course.","fix":"Lay the fingertip on both strings first. Then move.","ref":2},
+        {"sign":"The hand bounces up and down.","cause":"The hand moves away from the top with each stroke.","fix":"Keep the knuckles at the same distance from the top all the time.","ref":1},
+        {"sign":"The sound is harsh.","cause":"The last joint of the finger is stiff.","fix":"Loosen the last joint and use the weight of the hand.","ref":4},
+        {"sign":"The sound is thin.","cause":"The fingernails touch the strings. A lute can sound tinny with nails. Still, some very fine players use them, and an old writer, Piccinini, praised them in 1623.","fix":"Cut the nails short and play with the flesh. If you want to keep them, ask a teacher.","ref":6},
+        {"sign":"The instrument slides, and the left hand must hold it.","cause":"The back is smooth.","fix":"Use a strap and a piece of foam, or lean the body on the edge of a table. Thomas Mace taught this for the lute in 1676.","ref":7}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"No source that we read gives minutes for the first weeks. The lute method of Stefan Lundgren gives 10 minutes to open strings and 5 minutes to the left hand. Stop when you are tired.","work":"Open courses with thumb and index finger. Then first notes with the left hand.","goal":"Each course sounds full, and thumb and index finger sound the same.","ref":0,"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 30 minutes with a rest of 10 minutes, 60 minutes in a day. This is the day plan of the same method. It is the custom of a teacher, not a study.","work":"First block: 10 minutes open strings, 5 minutes left hand, 15 minutes old pieces. Second block: new music.","goal":"You play easy pieces in two parts, and you keep the left fingers down.","ref":0,"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 30 minutes with a rest of 10 minutes. We found no source with a total for this level.","work":"Chords, changes of position, and the thumb out for later music.","goal":"You choose thumb under or thumb out by the age of the music.","ref":0,"also":[4],"evidence":"teachers"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians and not a test with lute players.","work":"Long pieces with several voices, sets of variations, and playing with singers.","goal":"The sound stays soft and full also in fast runs.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"blade-set","why":"The right arm hangs over the edge of a wide body. The muscles of the shoulder blade carry it."},
+        {"exercise":"back-twist","why":"The lute turns the trunk to one side. This turns it to both."},
+        {"exercise":"wrist-circles","why":"Thumb under uses a turn of the forearm, again and again."},
+        {"exercise":"finger-band","why":"It opens the hand that closes around the neck all day."}
+      ],
+      "special": [
+        {"name":"Thumb in the bass","how":"Play the bass courses 6, 7, 6, then 6, 7, 8, 6, then 6, 7, 8, 9, 6. Later leave out strings: 6, 8, 6, then 6, 9, 6 and 6, 10, 6. Rest the thumb on the next course after each note. With fewer courses, begin one or two courses higher.","dose":"The Lute Society gives the patterns and no number. A few rounds a day are enough while the tone stays soft.","care":"Keep the hand loose. Stop when the thumb gets stiff or hurts.","ref":4,"evidence":"teachers"},
+        {"name":"Ten minutes of open strings","how":"Play each open course with thumb and index finger in even notes. Change the rhythm. Close your eyes and listen.","dose":"10 minutes at the beginning of the day. This is the plan of a lute method.","care":"Do it softly. End at once with pain or a cramp in the fingers.","ref":0,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"We found no study that counts the injuries of lute players. In studies of other string players, most of them with a bow, 64 to 90 percent had pain or other trouble from playing.","prevent":"Take an instrument that fits you. Small hands need a smaller one. Do not practice when you are tired, and stop at once with pain or cramps. See a doctor if the pain comes back.","ref":9,"also":[6,0],"evidence":"review"}
+      ]
+    },
+    "theorbo": {
+      "as": "archlute",
+      "form": { "how": "sit", "text": "You sit with a very long neck that points up to the left, and the big body lies under the right arm. The little finger rests on the top and steadies the hand. The thumb plays all the long bass strings alone.", "points": [
+        {"at":"right-hand","text":"The little finger on the top steadies the hand.","ref":10},
+        {"at":"right-elbow","text":"The body is wide, so the arm cannot make very large strokes.","ref":10},
+        {"at":"left-hand","text":"Long strings need wide steps. A stretch over 4 frets is the limit.","ref":10},
+        {"at":"instrument","text":"The top strings are not the highest ones. The third string is.","ref":10}
+      ] },
+      "technique": [
+        {"name":"One sound from two strings","how":"Old theorbos had pairs of strings over the frets. Most players today use single strings there. If you have pairs, touch both strings at the same time, and then move through them.","try":"Look at your theorbo: pairs or single strings? Play one of them ten times, very slowly, with one full sound.","ref":10,"also":[2]},
+        {"name":"Re-entrant tuning","how":"Re-entrant means that the strings do not go up in order. The first two strings sound an octave lower than you expect, so the third string is the highest.","try":"Play the open strings 3, 2 and 1. The third string is the highest, and the second is the lowest of the three.","ref":10},
+        {"name":"Campanellas","how":"The word means little bells. Put the notes of a scale on different strings, so that they ring into each other like a harp.","try":"Play a scale of five notes with as many open strings as you can. Let all of them ring.","ref":10},
+        {"name":"Fast or loud","how":"A big instrument needs time to speak. Players choose between a fast run and a loud note.","try":"Play five notes slowly with a full sound, and then faster and lighter. Listen to the difference.","ref":10},
+        {"name":"Chords for a singer","how":"Theorbo players accompany from a bass line. Pluck two or three notes together, or spread up to six notes one after the other.","try":"Spread one chord slowly, from the bass up. Let it ring until it ends.","ref":10}
+      ],
+      "faults": [
+        {"sign":"You hear only one string of the pair.","cause":"This is for a theorbo with pairs of strings. The finger meets only the edge of the pair.","fix":"Lay the fingertip on both strings first. Then move.","ref":10,"also":[2]}
+      ]
+    },
+    "vihuela": {
+      "as": "lute",
+      "form": { "how": "sit", "text": "The vihuela looks like a guitar with pairs of strings, and people play it with bare fingers like a lute. Pictures in the Spanish books of Milan and Mudarra show the thumb under the fingers. The book of Narváez shows the thumb out.", "points": [
+        {"at":"right-hand","text":"Thumb under or thumb out: the old Spanish books show both.","ref":11},
+        {"at":"instrument","text":"Six pairs of strings on a body like a guitar. Meet both strings.","ref":11}
+      ] },
+      "first": [
+        "Sit upright and set the instrument so that both hands are free.",
+        "Put the thumb and the index finger on the first course.",
+        "Play the first course with thumb and index finger in turn.",
+        "Add one slow low note with the thumb.",
+        "Listen for both strings of each pair."
+      ],
+      "technique": [
+        {"name":"Dos dedos","how":"The name means two fingers: the thumb and the index finger play in turn. Mudarra wrote in 1546 that he likes this way best. He used it for runs that go up and for the ends of phrases.","try":"Play eight notes on the first course, thumb and index finger in turn.","ref":11},
+        {"name":"Dedillo","how":"The index finger alone goes back and forth, like a small pick. Mudarra used it for runs that go down. Fuenllana did not like it, because on the way back the nail strikes the string.","try":"Move the index finger back and forth on one course, very lightly. Compare the sound of the two directions.","ref":11},
+        {"name":"The two crossings","how":"In 1557 Venegas de Henestrosa described thumb and index finger in turn, with the thumb over the index finger or under it. He called the second one the foreign way. He also names index and middle finger in turn.","try":"Play four notes with the thumb out and four notes with the thumb under. Choose the one that sounds better.","ref":11}
+      ]
+    },
+    "baroque-guitar": {
+      "form": { "how": "sit", "text": "The body is small and light, with five pairs of strings. The right hand does two jobs: it strums chords and it plucks single notes. Our sources describe the hands and say little about the seat, so players today hold it like other small guitars.", "points": [
+        {"at":"right-hand","text":"Strum with loose fingers, or pluck the strings one by one.","ref":12},
+        {"at":"left-hand","text":"Keep the fingers down, so that notes on different strings ring on.","ref":12},
+        {"at":"instrument","text":"Five pairs, and the first is often a single string. One old tuning has no low string.","ref":13}
+      ] },
+      "first": [
+        "Tune the five pairs. Ask which stringing your music needs: with low strings or without them.",
+        "Hold one easy chord with the left hand.",
+        "Open the closed right hand, so that the fingers brush over the strings one after the other.",
+        "Bring the index finger back up through the strings.",
+        "Pluck the same chord note by note and let all notes ring."
+      ],
+      "technique": [
+        {"name":"Rasgueado","how":"This is the Spanish word for strumming. The fingers open one after the other from a loose fist and brush the strings with the back of the nails.","try":"Put the left hand flat on the strings to make them silent. Open the fingers four times, slowly.","ref":14,"also":[12]},
+        {"name":"Punteado","how":"This means plucked notes. Some composers mix plucked lines and strummed chords in one piece. Sanz kept the two apart.","try":"Play one chord two times strummed and two times plucked, in the same beat.","ref":12},
+        {"name":"Campanelas","how":"Little bells: the notes of a scale lie on different strings and ring into each other. The book of Bartolotti from 1640 seems to be the first one with them.","try":"Play three notes of a scale on three different strings. Keep all fingers down.","ref":12},
+        {"name":"Slurs","how":"The right hand plays one note, and the left hand makes the next one with a finger that falls or pulls off.","try":"Play an open string, then let a finger fall on the second fret. Make both notes the same in loudness.","ref":12}
+      ],
+      "faults": [
+        {"sign":"The strum is stiff and loud.","cause":"The fingers open with too much force.","fix":"Relax the hand after each stroke. Practice with muted strings.","ref":14},
+        {"sign":"The melody jumps up and down in a strange way.","cause":"The strings of the instrument do not fit the music.","fix":"Read which tuning the composer had. Sanz used one without low strings.","ref":13}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Strumming: at most 5 minutes at a time, in a session of 5 to 10 minutes. This is the rule of a guitar teacher. Then play something else.","work":"One chord, one slow strum, one plucked pattern.","goal":"The strum is even, and the hand is loose after it.","ref":14,"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 15 minutes with a break of 2 minutes, about 30 minutes in a day. This is a custom of guitar teachers.","work":"Dances with a few chords. Mix strummed and plucked bars.","goal":"You keep the beat when you change from strumming to plucking.","ref":15,"also":[16],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 15 minutes with a break of 2 minutes, 45 to 60 minutes in a day. This is a custom of guitar teachers.","work":"Scales as little bells, slurs, and playing from a bass line.","goal":"Notes on different strings ring together like a harp.","ref":16,"also":[12],"evidence":"teachers"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Whole suites, your own variations on a dance, and playing from a bass line.","goal":"Strummed and plucked notes sound as if one hand made them.","ref":8,"also":[12],"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"finger-band","why":"Strumming uses the muscles that open the fingers. This trains them with little load."},
+        {"exercise":"forearm-stretch","why":"The upper side of the forearm works hard in strumming."},
+        {"exercise":"blade-set","why":"The right arm hangs over the body. The shoulder blade carries it."}
+      ],
+      "special": [
+        {"name":"Muted strum","how":"Lay the left hand on the strings to make them silent. Open the right fingers from the hand one after the other: little, ring, middle, index. Relax after each stroke.","dose":"At most 5 minutes at a time, in a session of 5 to 10 minutes. This is the rule of a teacher.","care":"The forearm gets tight quickly. Rest when it does. Stop when the hand or the arm hurts. The nails and the skin can get sore.","ref":14,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"No study that we found counts injuries of baroque guitar players. A guitar teacher warns that too much practice of this strum can injure the hand.","prevent":"Practice it for at most 5 minutes at a time. Stop with pain, and see a doctor if it comes back.","ref":14,"evidence":"teachers"}
+      ]
+    },
+    "classical-guitar": {
+      "form": { "how": "sit", "text": "You sit, and the waist of the guitar rests on the left thigh. A footstool lifts the left leg, or a support lifts the guitar and both feet stay on the floor. The guitar touches the chest and both thighs, so the hands do not have to hold it.", "points": [
+        {"at":"head","text":"Upright. The head of the guitar is about as high as your eyes.","ref":17},
+        {"at":"shoulders","text":"Let both shoulders hang. Do not lift one or push it forward.","ref":15},
+        {"at":"right-elbow","text":"The forearm rests on the edge, a little in front of the elbow.","ref":17},
+        {"at":"right-wrist","text":"Keep the wrist straight and loose.","ref":17},
+        {"at":"right-hand","text":"The fingertips stand in one line along the strings, near the sound hole.","ref":18},
+        {"at":"left-wrist","text":"Bend it only a little, also in wide chords.","ref":15},
+        {"at":"left-hand","text":"The thumb stands behind the second finger and does not squeeze.","ref":17},
+        {"at":"feet","text":"Left foot on a stool, or a support and both feet on the floor.","ref":19}
+      ] },
+      "first": [
+        "Sit and set the guitar so that it stays when you open both hands.",
+        "Rest the right thumb on a low string and put the index finger on the first string.",
+        "Move the index finger through the string toward the palm. Let the note ring.",
+        "Change between index and middle finger, slowly and evenly.",
+        "Put a left finger close behind a fret and press only until the note is clear.",
+        "End with something that you can already play well."
+      ],
+      "technique": [
+        {"name":"Free stroke","how":"The finger plays the string and goes on toward the palm, over the next string and without touching it. Chords and broken chords use it.","try":"Play the open first string eight times, index and middle finger in turn. The next string stays silent.","ref":20},
+        {"name":"Rest stroke","how":"The finger plays the string and comes to rest on the next one. The sound is fuller, so melodies use it. The hand keeps the same form. Some teachers begin with it, others begin with the free stroke.","try":"Play four rest strokes and four free strokes on the first string. Listen to the difference.","ref":20},
+        {"name":"Little force on the left","how":"Stand on the fingertip, close behind the fret. Use less force until the note buzzes, and then a little more.","try":"Hold one note and look for the smallest force that still gives a clear sound.","ref":21,"also":[17]},
+        {"name":"Broken chords","how":"A broken chord, or arpeggio, gives the notes one after the other. The thumb plays the three low strings, and the fingers play the high ones. Put all left fingers down first, and lift them only after the last note.","try":"Hold one chord. Play thumb, index and middle finger in turn, very evenly.","ref":22},
+        {"name":"Slurs","how":"Up: a left finger falls on the string like a small hammer. Down: the finger pulls the string a little to the side as it leaves. Good position near the frets helps more than force.","try":"Play an open string, then drop the first finger on it. Do it five times, and make both notes the same in loudness.","ref":23,"also":[19]},
+        {"name":"Barré","how":"One finger presses several strings. Keep it straight and close to the fret, a little on its side. The weight of the left arm helps, so the thumb does not work like a vice.","try":"Press only two strings with the first finger. Play them one by one. Then rest the hand.","ref":24,"also":[19,74]},
+        {"name":"Nails and color","how":"Flesh and nail touch the string at the same time. The nail is a smooth ramp that sends the string toward the top of the guitar. Near the sound hole the tone is soft, near the bridge it is bright. Sor played without nails and Aguado with them.","try":"Play one note at three places between the bridge and the sound hole. Listen to the color.","ref":25,"also":[22,26]},
+        {"name":"Two voices at the same time","how":"Bring out the top line, then the bass, then the middle, in the same pattern. Giuliani printed 120 patterns for this in 1812.","try":"Take one pattern. Play it three times, each time with another voice in front.","ref":27},
+        {"name":"Tremolo","how":"The thumb plays the bass. The ring, middle and index fingers repeat one high note so fast that it seems to go on. Even notes matter more than speed. A slow tremolo with a good sound is already beautiful.","try":"Play it very slowly on open strings, thumb, ring, middle, index. Check that all four notes have the same length.","ref":28,"also":[26]}
+      ],
+      "faults": [
+        {"sign":"A note buzzes or is dull.","cause":"The finger is too far from the fret, or it lies too flat.","fix":"Go close to the fret and stand on the fingertip. Then use only as much force as the note needs.","ref":21},
+        {"sign":"The left thumb is tired.","cause":"It squeezes the neck.","fix":"Loosen the thumb. Take it away for a moment and use the weight of the arm.","ref":24},
+        {"sign":"The nail catches or clicks.","cause":"It is too long, or its edge is not smooth. This is common for beginners.","fix":"File it shorter and round. Test it with scales and broken chords.","ref":25},
+        {"sign":"The guitar slides away.","cause":"It has too few points of rest.","fix":"Let it rest on the chest and both thighs. A cloth that does not slip helps.","ref":15},
+        {"sign":"The tremolo gallops.","cause":"Two of the fingers do not play evenly.","fix":"Play scales with index and middle, and then with middle and ring finger. Then go back to the slow tremolo.","ref":28}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Blocks of 10 minutes with a break of 1 to 2 minutes. A teacher says that 10 good minutes every day are better than 2 hours on Sunday. No study tests it.","work":"Open strings, the first notes, one easy piece. A child needs a smaller guitar and shorter times.","goal":"The guitar sits still, and each note rings.","ref":16,"also":[15,29],"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 15 minutes with a break of 2 minutes, about 30 minutes in a day. This is the custom of two teachers.","work":"Technique, a study, an old piece, a new piece, and at the end something you enjoy.","goal":"You play easy pieces with an even sound and without long gaps.","ref":16,"also":[15],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 15 minutes with a break of 2 minutes, 45 to 60 minutes in a day. Make a long break after 30 minutes. This is the custom of two teachers.","work":"Broken chords, slurs, barré in small doses, and studies by Sor, Carcassi and Giuliani.","goal":"You hear when the hands get tight, and you stop to loosen them.","ref":16,"also":[15],"evidence":"teachers"},
+        {"when":"long-term player","time":"Blocks of 15 minutes with a break of 2 minutes, and 10 minutes of break in each hour. No study gives the best total for a day.","work":"Tremolo, long concert pieces, and old pieces at a slow speed. Keep the times even, also on Sunday.","goal":"You play a full program and your hands still feel fresh.","ref":15,"evidence":"teachers"},
+        {"when":"after a break","time":"15 to 30 minutes in a day at first, and then slowly more. This is the custom of a teacher. After pain, an injury or an illness, take the smaller steps on the page about time and rest, and ask a doctor or a physiotherapist first.","work":"Easy pieces at a very slow speed. Leave barré and wide stretches for later.","goal":"You are back at your old time without pain.","ref":15,"evidence":"teachers"}
+      ],
+      "strong": [
+        {"exercise":"blade-set","why":"Both arms work in front of the body, and the shoulder blades carry them."},
+        {"exercise":"back-twist","why":"Sitting with the guitar leans the trunk forward and to the right. This turns it to both sides."},
+        {"exercise":"band-row","why":"It works the upper back. In a survey, pain at the right side there disturbed guitar players the most.","ref":31,"evidence":"survey"},
+        {"exercise":"wrist-lower","why":"In a survey in Portugal, the wrist was the most common place of an injury.","ref":32,"evidence":"survey"},
+        {"exercise":"finger-band","why":"It opens the hand that closes around the neck and the strings all day."}
+      ],
+      "special": [
+        {"name":"Short barré","how":"Lay the first finger over two strings, then three, and later all six. Pluck each string. Let go and open the hand.","dose":"30 seconds to 2 minutes in a day. Another teacher says: not more than 30 seconds at a time.","care":"Stop when the ball of the thumb aches. Do not make up for lost days.","ref":30,"also":[15],"evidence":"teachers"},
+        {"name":"Giuliani in small groups","how":"Take a few of the 120 right-hand patterns. Play them slowly over two chords. Then change the rhythm, or bring out another voice.","dose":"A small group in one session, never all of them. The source gives no number.","care":"Loosen the hand between two patterns.","ref":27,"evidence":"teachers"},
+        {"name":"Open the hand","how":"Put the left hand on the strings to make them silent. Open the right fingers from the palm one after the other, as in a slow flamenco strum. It works the muscles that open the fingers.","dose":"At most 5 minutes at a time, in a session of 5 to 10 minutes. This is the rule of a teacher.","care":"The forearm gets tight quickly. Rest when it does. Too much of it can injure the hand. Stop with pain.","ref":14,"evidence":"teachers"},
+        {"name":"Slow warm-up","how":"Play easy broken chords or an easy piece so slowly that the hands feel no stress. Then go a little faster.","dose":"10 minutes, and again after a pause of more than 30 minutes. This is the custom of a teacher.","care":"Do not begin with stretches or with fast pieces.","ref":15,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"In a survey, 168 of 190 classical guitar players had pain from playing in the last year. The most common place was the ball of the left thumb, with 25 percent. Pain at the right side of the upper back disturbed the playing most.","prevent":"Press with less force, use the weight of the arm, and keep barré short. Stop when the thumb or the back hurts. See a doctor if the pain comes back.","ref":31,"also":[24,15],"evidence":"survey"},
+        {"text":"Of 105 guitar players in Portugal, 53 percent had been hurt by playing at some time, most often at the wrist. Players without a warm-up were hurt more often. A survey cannot prove the cause.","prevent":"Begin slowly, and stop before the hand is tired. If the pain stays for days or comes back, see a doctor or a physiotherapist. If the pain is strong, or if the hand is numb or weak, do not wait.","ref":32,"also":[15],"evidence":"survey"},
+        {"text":"A footstool lifts one leg, so the lower body is not even. In a test with 9 students it had the worst score for posture, but the students liked it best.","prevent":"If the back or the hip hurts, try a support that lifts the guitar and leaves both feet on the floor. If it still hurts, see a doctor.","ref":33,"also":[15],"evidence":"study"}
+      ]
+    },
+    "cittern": {
+      "form": { "how": "sit", "text": "The cittern has a flat back and wire strings, and a small pick or a quill moves them. The instrument lies on the lap, and the right arm leans on it only lightly. The advice here comes from a book that Thomas Robinson printed in 1609.", "points": [
+        {"at":"right-elbow","text":"Lean lightly on the cittern with the right arm.","ref":34},
+        {"at":"left-wrist","text":"Do not let the wrist fall in. Then the hand moves easily along the neck.","ref":34},
+        {"at":"left-hand","text":"Thumb and first finger stand at the same place of the neck.","ref":34},
+        {"at":"right-hand","text":"Only the little finger may touch the top. Keep the nails short.","ref":34}
+      ] },
+      "first": [
+        "Hold the pick between the first and the second finger, with the thumb on it. Most old pictures of such picks show this hold.",
+        "Strike an open pair of strings down, and hear both strings.",
+        "Strike down on the first note of each group of two, and up on the second.",
+        "Press one easy chord without strain and strum it slowly."
+      ],
+      "technique": [
+        {"name":"Down and up","how":"The first note of a group gets a stroke down and the second one a stroke up. The pick moves only a little.","try":"Play eight even notes on one open pair, down and up.","ref":34},
+        {"name":"Keep the fingers down","how":"A finger that stands on a fret stays there as long as it can. Put down only the fingers that you need.","try":"Play a run of four notes up. Lift no finger until the end.","ref":34},
+        {"name":"Clean stop, clean stroke","how":"Robinson asks for two things at the same time: press clean and strike clean.","try":"Play one chord note by note. Repair the note that buzzes.","ref":34}
+      ],
+      "faults": [
+        {"sign":"Your face shows effort.","cause":"The left hand strains. Robinson wrote that painful playing makes strange faces.","fix":"Use less force. Loosen the hand after each chord.","ref":34},
+        {"sign":"The pick turns or falls.","cause":"It has only two points of rest.","fix":"Hold it between two fingers and put the thumb on it.","ref":35}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"We found no source with minutes for the cittern. Blocks of 15 minutes are the custom of guitar teachers.","work":"Open strings with the pick, and two or three chords.","goal":"Both strings of a pair sound with each stroke.","ref":36,"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 15 minutes with a break of 2 minutes, 15 to 30 minutes in a day. This is a custom of guitar teachers.","work":"Dances of the time around 1600, with a tune and a few chords.","goal":"The runs are even, down and up.","ref":36,"also":[15],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 15 minutes with a break of 2 minutes, 45 to 60 minutes in a day. This is a custom of guitar teachers.","work":"The books of Holborne from 1597 and Robinson from 1609, and playing in a small group.","goal":"You play a run without a sign of effort in the hand or the face.","ref":16,"also":[34,15],"evidence":"teachers"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Solos with two voices, and the cittern part in music for several different instruments.","goal":"Your chords carry the beat of the group.","ref":8,"also":[34],"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"wrist-circles","why":"The pick hand works from the wrist."},
+        {"exercise":"blade-set","why":"It lets the right arm rest lightly and not hang on the instrument."},
+        {"exercise":"finger-band","why":"It opens the hand after chords on wire strings."}
+      ],
+      "watch": [
+        {"text":"No study counts the injuries of cittern players. Very few people play it.","prevent":"Take the old advice: play with ease, and stop when a chord hurts. See a doctor if the pain comes back.","ref":34,"evidence":"teachers"}
+      ]
+    },
+    "mandolin": {
+      "form": { "how": "sit", "text": "You sit upright, and the mandolin rests on the right thigh and against the body. Many players cross the right leg over the left. The right forearm rests on the edge near the end of the strings, and the neck points a little up.", "points": [
+        {"at":"back","text":"Sit upright. The back of the mandolin lies against the body.","ref":37},
+        {"at":"knees","text":"You may cross the right leg over the left.","ref":37},
+        {"at":"right-elbow","text":"The forearm rests on the edge, near the end of the strings.","ref":37},
+        {"at":"right-wrist","text":"All small strokes come from the loose wrist, not from the arm.","ref":37},
+        {"at":"right-hand","text":"Hold the pick firmly but not tightly, upright to the strings.","ref":37},
+        {"at":"left-elbow","text":"Let the elbow hang down.","ref":38},
+        {"at":"left-hand","text":"Do not lay the neck deep in the fold of the thumb, and never grab it.","ref":37},
+        {"at":"instrument","text":"Strike near the sound hole, on the side of the bridge.","ref":37}
+      ] },
+      "first": [
+        "Rest the forearm on the edge and let the hand hang loose.",
+        "Hold the pick between thumb and index finger, upright to the strings.",
+        "Strike an open pair of strings down. Both strings must sound.",
+        "Strike down and up very slowly, from the wrist.",
+        "Do the same on all four pairs, and then a little faster."
+      ],
+      "technique": [
+        {"name":"Down stroke","how":"Let the pick fall through both strings of the pair with a loose wrist. The tremolo, too, always begins with a stroke down.","try":"Play eight slow strokes down on each open pair.","ref":39},
+        {"name":"The little finger of the right hand","how":"Teachers do not agree. Cristofaro lets it rest on the top. Odell says that it is better not to do it.","try":"Play eight slow strokes with the finger on the top, and eight with a free hand. Which hand is looser?","ref":39,"also":[37]},
+        {"name":"Down and up","how":"The stroke up must sound like the stroke down. The upper arm stays quiet.","try":"Play four notes down and up on each open pair. Close your eyes: can you hear a difference?","ref":39},
+        {"name":"The left hand","how":"Stand on the fingertips close behind the frets. The thumb only touches the neck.","try":"Play the first five notes of a scale. Then take the thumb away for a moment.","ref":37},
+        {"name":"Tremolo","how":"Quick strokes down and up make one long note out of many short ones. Odell gives about 8 strokes for a quarter note. Two old methods begin with it early. Bickford waits until the single strokes are good.","try":"Play one open pair slowly down and up. Go faster while the wrist stays loose, and then slower again.","ref":37,"also":[39,38]},
+        {"name":"Loud and soft","how":"A firmer hold of the pick makes the sound louder. A lighter hold makes it softer. The movement stays the same.","try":"Play one long tremolo from soft to loud and back.","ref":37},
+        {"name":"Repeated notes in a tune","how":"Each note of the tune gets two or four quick strokes, always down and up in turn, also when you change the string.","try":"Play a tune that you know and strike each note twice.","ref":39}
+      ],
+      "faults": [
+        {"sign":"The pick snaps and scrapes.","cause":"The pick is thin, or you hold it too tightly.","fix":"Take a rather heavy pick. Hold it lightly but firmly.","ref":37},
+        {"sign":"The tremolo is stiff and stops.","cause":"The arm shakes and the wrist is locked.","fix":"Go back to slow strokes from the wrist, with the forearm on the edge.","ref":39},
+        {"sign":"Only one string of the pair sounds.","cause":"The pick does not go through both strings.","fix":"Strike slowly on open pairs and listen for two strings.","ref":39},
+        {"sign":"The left hand cannot reach.","cause":"It holds the whole neck like a stick.","fix":"Hold the neck up at the side of the thumb, so that a gap stays under it.","ref":37}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"We found no source with minutes for the mandolin. 15 minutes on most days are the custom of guitar teachers.","work":"Slow strokes on open pairs. Strings are hard on new fingertips, so stop when the skin burns.","goal":"Each stroke moves both strings.","ref":36,"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 15 minutes with a break of 2 minutes, 15 to 30 minutes in a day. This is a custom of guitar teachers.","work":"Scales with down and up strokes, easy tunes, the first tremolo.","goal":"Down and up sound the same.","ref":36,"also":[15],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 15 minutes with a break of 2 minutes, 45 to 60 minutes in a day. This is a custom of guitar teachers.","work":"Tremolo with a melody, and fast repeated notes.","goal":"You can begin and end the tremolo softly, at the right moment.","ref":16,"also":[15],"evidence":"teachers"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians, not a test with mandolin players.","work":"Two voices, tremolo with bass notes, and long pieces at half speed.","goal":"The wrist stays loose until the last bar.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"wrist-lower","why":"The tremolo is quick work for the muscles that lift the wrist."},
+        {"exercise":"forearm-stretch","why":"It lengthens the same muscles after the tremolo."},
+        {"exercise":"finger-band","why":"It opens the hand that holds the pick."},
+        {"exercise":"blade-set","why":"A quiet shoulder lets the wrist do the work."}
+      ],
+      "special": [
+        {"name":"Tremolo in steps","how":"Strike one open pair slowly down and up. Go faster in small steps, keep the fast speed for a moment, and go back to slow. Then change the pair.","dose":"Once on each pair. The old methods give no number of minutes.","care":"Stop when the forearm gets tight. Shake the hand out.","ref":39,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"We found no study that counts the injuries of mandolin players. In studies of other string players, most of them with a bow, 64 to 90 percent had pain or other trouble from playing.","prevent":"Keep the pick hold light and the tremolo short. Add pauses with music that has no tremolo. Stop when the wrist or the forearm hurts. See a doctor if it comes back.","ref":9,"evidence":"review"}
+      ]
+    },
+    "harp": {
+      "form": { "how": "sit", "text": "You sit upright, and the harp leans back to the right shoulder and touches the inner side of both knees. The right hand plays mostly the short strings and the left hand the long ones. The left foot works three pedals and the right foot four.", "points": [
+        {"at":"head","text":"Upright. It does not lean to the left or on the harp.","ref":40},
+        {"at":"shoulders","text":"Both shoulders stay down. The harp only touches the right one.","ref":40},
+        {"at":"back","text":"Sit straight, not stiff, and not on the very edge of the bench.","ref":40},
+        {"at":"left-elbow","text":"Forearms level. The left arm is free and does not touch the harp.","ref":41},
+        {"at":"right-wrist","text":"It may rest on the edge of the harp. Salzedo keeps it free.","ref":41},
+        {"at":"right-hand","text":"Thumb up, fingers down. The little finger does not play.","ref":42},
+        {"at":"knees","text":"The harp touches the inner side of both knees.","ref":40},
+        {"at":"feet","text":"Flat on the floor. For a pedal the heel stays down.","ref":41}
+      ] },
+      "first": [
+        "Set the seat so that both hands reach the middle of the strings with level forearms.",
+        "Bring the harp back until it is in balance. It must not press on the shoulder.",
+        "Put thumb and three fingers on four strings that are neighbors, thumb up.",
+        "Close one finger into the palm. The string sounds as the finger leaves it.",
+        "Play the four strings slowly and softly, and let the hand rest when it is closed."
+      ],
+      "technique": [
+        {"name":"Close the finger","how":"The finger pulls the string and goes on into the palm. A finger that stops like a hook makes a weak sound and a tight hand. Teachers do not agree on the end of the movement: Attl wrote in 1924 that the fingers stay near the strings and do not hide in the palm.","try":"Close all fingers in the air. Then do the same with one string.","ref":42,"also":[43,41]},
+        {"name":"Place before you play","how":"Put all fingers for the next notes on the strings at the same time. Then play them one after the other. The hand knows the way, and the music has no gap.","try":"Place four fingers, play them down one by one, and place them again.","ref":44},
+        {"name":"Raise the hand","how":"After a group of notes the closed hand rises slowly from the strings. It loosens the arm and lets the strings ring.","try":"Play one chord, close the hand and raise it slowly, until the sound ends.","ref":40},
+        {"name":"Chords","how":"Many chords on the harp are spread from the lowest note to the highest. In the old method the left hand begins.","try":"Spread one chord with three notes, very evenly. Then play the notes together.","ref":44},
+        {"name":"Pedals","how":"Each of the seven pedals changes one letter of the scale in all octaves. Up is flat, the middle is natural and down is sharp. Press the pedal down and into its notch.","try":"Move one pedal through its three places, slowly. The heel stays on the floor. Listen to the string.","ref":45,"also":[41,44]},
+        {"name":"Pedals in the music","how":"Decide before you play where each pedal moves. Move it together with a bass note or a chord, so that nobody hears it.","try":"Write one pedal change into your piece. Play only the bar before it and the bar after it.","ref":41},
+        {"name":"Glissando","how":"One finger or the thumb slides over many strings. The hand is firm, and the whole arm moves, with the elbow in front.","try":"Slide with the thumb over one octave, first very slowly.","ref":41},
+        {"name":"Loud without a stiff hand","how":"The force comes from the arms, the shoulders and the back, not from the fingers. Loud playing is for people who control their muscles.","try":"Play one note softly, half loud and loud. The shoulder may not rise.","ref":40}
+      ],
+      "faults": [
+        {"sign":"The fingers end like hooks.","cause":"The wrist is bent and the hand cannot close.","fix":"Line up the thumb with the forearm, let the wrist dip a little, and close the fingers into the palm.","ref":42},
+        {"sign":"The harp presses on the shoulder.","cause":"It leans too far, or it is too high for your seat.","fix":"Change the seat or the angle. A mirror or a photo shows it: from the side, the strings stand almost upright.","ref":42},
+        {"sign":"Strings buzz.","cause":"The pedal moves slowly while the string still swings, or it is not in its notch.","fix":"Press the pedal quickly, and down until it holds.","ref":41},
+        {"sign":"The shoulders rise.","cause":"You play too loudly too early.","fix":"Play softly. In the first weeks, softer is better.","ref":40}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Blocks of 10 minutes with a long break between them. A harp teacher says: not more than 10 to 15 minutes in one session at the beginning.","work":"Four strings that are neighbors, slowly and softly. Watch children well, because their hands get stiff when they play loudly.","goal":"Each finger closes, and the hand stays loose.","ref":43,"also":[40],"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 30 minutes, 60 minutes in a day. Lawrence and Salzedo wrote in 1929 that beginners play at most 90 minutes in a day, in parts of half an hour. It is the custom of teachers, not a study.","work":"Scales, broken chords, easy pieces and the first pedals.","goal":"Both hands place in advance.","ref":40,"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"Pedals in the music, chords in both hands, glissando.","goal":"Nobody hears the pedals.","ref":8,"also":[41],"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Loud orchestra parts in small doses, slow work for the tone, silent work with the pedals.","goal":"You play loudly and your shoulders stay down.","ref":8,"also":[40],"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"band-row","why":"The back carries the arms, and the arms make the sound."},
+        {"exercise":"blade-set","why":"The forearms stay level for a long time."},
+        {"exercise":"finger-band","why":"In a study, the muscles that close the fingers worked harder at the harp than the ones that open them. This trains the others.","ref":46,"evidence":"study"},
+        {"exercise":"wrist-lower","why":"It is for the muscles on the upper side of the forearm."},
+        {"exercise":"hip-march","why":"The feet move seven pedals while you sit."}
+      ],
+      "special": [
+        {"name":"Four strings, slowly","how":"Place four fingers on neighbor strings. Close one after the other into the palm. Raise the closed hand slowly, and place again.","dose":"In sessions of 10 to 15 minutes at the beginning, with a real break after each 10 minutes.","care":"Softly. Stop when fingers, shoulder or neck hurt.","ref":43,"evidence":"teachers"},
+        {"name":"Pedals without sound","how":"Sit at the harp and play only the pedals of a piece, in time. Say the name of each note.","dose":"The method gives no number. Once through the piece is a custom.","care":"Heels on the floor. Press, do not stamp.","ref":41,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"A study from 2024 measured the forearm muscles of harp players. The muscles that close the fingers worked at 42 percent of their maximum, and the ones that open them at 29 percent. The authors call this noteworthy.","prevent":"Make short blocks, and practice softly for a part of the time. The kind of string and the finger that you choose change the load, too. Stop when the hand or the arm hurts. See a doctor if it comes back.","ref":46,"evidence":"study"},
+        {"text":"New players can get a blister on a finger, and later hard skin. A doctor described one such beginner in 2008.","prevent":"Play for a few minutes only. Let a blister heal before you go on. Keep it clean and covered, and do not open it. Get medical help if it is very painful, hot or full of pus.","ref":47,"also":[112],"evidence":"study"}
+      ]
+    },
+    "gothic-harp": {
+      "as": "celtic-harp",
+      "form": { "how": "sit", "text": "Old pictures show the slim harp of the late Middle Ages with players who sit and players who stand, at the left or the right shoulder. No teaching book of that time tells how to play it. Players today build their way from pictures, from one Welsh book of about 1623 and from other harps.", "points": [
+        {"at":"shoulders","text":"Left or right: the pictures show both.","ref":48},
+        {"at":"right-hand","text":"The hand at the side of the harp shoulder plays the high strings.","ref":48},
+        {"at":"instrument","text":"Small wooden pins, called brays, can make the strings buzz.","ref":49}
+      ] },
+      "first": [
+        "Sit, or stand with one foot in front, and lean the light harp to one shoulder.",
+        "Let the hand on that side take the high strings.",
+        "Pluck one string with a light finger. The strings are not tight.",
+        "Stop the string again with a finger. Old Welsh music plans where each note ends.",
+        "Play a tune with one hand and one long low note with the other."
+      ],
+      "technique": [
+        {"name":"Close the finger","how":"The strings of an early harp are not tight. The finger needs no strength. It presses on the string, moves slowly and stays loose. This is not the technique of the modern harp.","try":"Move the fingers slowly in the air, as loosely as you can. Then do the same with one string.","ref":51},
+        {"name":"Nails and stopped notes","how":"The Welsh book of Robert ap Huw from about 1623 asks for nails and for strict stopping of the strings. Its finger movements are like those of old Gaelic harps, but not the same.","try":"Play three notes. Stop each one at the moment when the next one begins.","ref":49},
+        {"name":"Read old pictures with care","how":"A study looked through 1,241 pictures of harps and used only 49 of them. It left out angels and a mermaid, because a painter may not think of weight and balance there.","try":"Choose one old picture. Try its position, and ask if the hands can work there.","ref":48},
+        {"name":"Two hands","how":"The hand at the side of the harp shoulder plays the high strings. The other hand plays the low strings.","try":"Play one long low note, and four notes of the tune over it. Stop the low note before the next one.","ref":48}
+      ],
+      "faults": [
+        {"sign":"The sound is weak and the finger ends like a hook.","cause":"The finger pulls quickly and does not press on the string.","fix":"Press a little more on the string, and then move the finger slowly.","ref":51}
+      ],
+      "grow": [
+        {"when":"first year","time":"Blocks of 30 minutes, 60 minutes in a day. A method of 1929 for the big harp allows beginners at most 90 minutes in a day. We found no source for the gothic harp.","work":"Both hands, short tunes, and notes that you stop on purpose.","goal":"You play a tune with a low note and do not stop.","ref":40,"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"Songs of the late Middle Ages, one hand answering the other, and the first pieces of Robert ap Huw.","goal":"The hands find the strings without a look.","ref":8,"also":[49],"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Long pieces by heart, playing for singers, and your own way to read the pictures.","goal":"You can play a long evening, and nothing hurts the next day.","ref":8,"also":[48],"evidence":"clinical"}
+      ]
+    },
+    "triple-harp": {
+      "as": "celtic-harp",
+      "form": { "how": "sit", "text": "The triple harp has three rows of strings and no pedals. The two outer rows have the same notes, one for each hand. The inner row has the black notes of a piano. In Wales it leans on the left shoulder. On the Continent most players use the right one.", "points": [
+        {"at":"shoulders","text":"Left for the Welsh harp, right for the Italian one.","ref":50},
+        {"at":"right-hand","text":"The weight of the hand rests on the wood of the harp.","ref":51},
+        {"at":"left-hand","text":"Fingers curved and quiet, as in old paintings.","ref":51},
+        {"at":"back","text":"Set the harp almost upright. It does not lean back much.","ref":51}
+      ] },
+      "first": [
+        "Set the harp almost upright and let both hands rest on its wooden body.",
+        "Lay the fingers on the strings, not behind them.",
+        "Press gently. If the whole harp moves a little to the side, the fingers are right.",
+        "Let one finger slide slowly over the string until it sounds.",
+        "Reach one string of the inner row: push the outer string aside, and play the one behind it."
+      ],
+      "technique": [
+        {"name":"On the string","how":"The finger lies on the string and slides over it slowly, with even pressure, like a violin bow. The strings are not tight, so a loose hand does more than force.","try":"Press on four strings and push the harp a little to the side. Then let the fingers slide.","ref":51},
+        {"name":"Close the finger","how":"The strings of an early harp are not tight. The finger needs no strength. It presses on the string, moves slowly and stays loose. This is not the technique of the modern harp.","try":"Move the fingers slowly in the air, as loosely as you can. Then do the same with one string.","ref":51},
+        {"name":"Two hands","how":"The Italian harp leans on the right shoulder: the right hand plays the high part and the left hand the bass. The Welsh harp leans on the left shoulder, and the hands change their work.","try":"Play one long low note, and four notes of the tune over it.","ref":50,"also":[51,52]},
+        {"name":"Good and bad notes","how":"Around 1600, strong and weak notes followed each other as in Italian words. Thumb and middle finger play the strong ones, the index finger the weak ones. Up the scale: 3, 2. Down: 1, 2.","try":"Play a scale over one octave and say long, short, long, short.","ref":51},
+        {"name":"The inner row","how":"Push the outer string aside with the finger, lean on it, and play the inner string. The finger stays hooked until it is time to leave.","try":"Play G, G sharp, G. Only the finger moves, not the arm.","ref":51,"also":[50]},
+        {"name":"Split doubling","how":"Both outer rows have the same notes. So the two hands can play one note quickly in turn.","try":"Play the same note right, left, right, left. Make it sound like one hand.","ref":52}
+      ],
+      "faults": [
+        {"sign":"The fingers slip between the strings.","cause":"They stand behind the strings and pull.","fix":"Lay them on the strings and test again: can you push the whole harp aside?","ref":51},
+        {"sign":"The hand is tight.","cause":"You use the force of the modern harp.","fix":"These strings are not tight. Rest the hand on the wood and use less.","ref":51},
+        {"sign":"The sound is weak and the finger ends like a hook.","cause":"The finger pulls quickly and does not press on the string.","fix":"Press a little more on the string, and then move the finger slowly.","ref":51}
+      ],
+      "grow": [
+        {"when":"first year","time":"Blocks of 30 minutes, 60 minutes in a day. A method of 1929 for the big harp allows beginners at most 90 minutes in a day. We found no source for the triple harp.","work":"Both hands on the outer rows, scales with good and bad notes, and the first notes of the inner row.","goal":"You play a tune with a bass and do not stop.","ref":40,"also":[51],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"The inner row in the middle of a piece, split doubling, and playing for singers.","goal":"The finger finds the inner row without a look.","ref":8,"also":[51,52],"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Variations on a tune, playing from a bass line, and slow work for the tone.","goal":"You can play a long evening, and nothing hurts the next day.","ref":8,"also":[51],"evidence":"clinical"}
+      ]
+    },
+    "kithara": {
+      "form": { "how": "stand", "text": "Nobody plays the kithara today from an unbroken tradition. Vases show the player standing, with the big instrument upright against the left side. A strap around the left wrist holds it, and the right hand has a pick on a cord. Modern makers and players try out copies.", "points": [
+        {"at":"left-wrist","text":"A strap goes around the wrist and holds the instrument.","ref":53},
+        {"at":"left-hand","text":"The fingers are behind the strings and can stop or pluck them.","ref":53},
+        {"at":"right-hand","text":"It holds a pick that hangs on a cord.","ref":53}
+      ] },
+      "first": [
+        "The player stood upright and leaned the instrument on the left side of the body.",
+        "The left wrist went through the strap, so that the fingers were free behind the strings.",
+        "The right hand drew the pick over all strings in one stroke.",
+        "One theory says that the left fingers stopped the strings that should not sound. Not everybody agrees.",
+        "A Roman wall painting shows a player who plucks with both hands."
+      ],
+      "technique": [
+        {"name":"Stroke and stop","how":"The maker of a copy explains it like this: the pick strikes all strings, and the left fingers touch the ones that must be silent. The strings that are left make the chord. This is a theory from pictures, and not everybody agrees.","try":"Try it on any small harp or lyre: lay two fingers on two strings and strum all of them.","ref":53,"also":[55]},
+        {"name":"Song and dance","how":"The kithara was the instrument of trained players. It went with dance, song and spoken poems.","try":"Speak a poem and strike one chord at the beginning of each line.","ref":54}
+      ],
+      "watch": [
+        {"text":"No book tells how kithara players practiced, how long they played or what hurt them.","prevent":"If you play a copy, use a strap that carries the weight, and take breaks as with any other instrument. Stop when something hurts. See a doctor if it comes back.","ref":8,"also":[54],"evidence":"clinical"}
+      ]
+    },
+    "psaltery": {
+      "form": { "how": "sit", "text": "In old pictures the psaltery stands upright against the chest, and sometimes it lies flat on the lap or on the ground. Players pluck it with a quill in each hand, with bare fingers, or with one of each. Few people play it now, and there is no method from its own time.", "points": [
+        {"at":"instrument","text":"Mostly upright against the body, sometimes flat on the lap.","ref":55},
+        {"at":"right-hand","text":"A quill lies between two fingers, and the thumb holds it.","ref":35},
+        {"at":"left-hand","text":"It helps with a second quill or with bare fingers.","ref":55}
+      ] },
+      "first": [
+        "Lay the psaltery flat on your lap or on a table. This is easier than the upright way.",
+        "Hold a quill or a thin pick between the first and the second finger, with the thumb on it.",
+        "Pluck one string, or one pair of strings, near the bridge.",
+        "Play five notes up and down with one hand.",
+        "Add a low string with the other hand on the first note of each bar."
+      ],
+      "technique": [
+        {"name":"Two hands, one tune","how":"Pictures show two hands that work together. One modern player plucks the tune with a quill and low strings with the fingers of the other hand.","try":"Play a tune that you know with the right hand. Let the left hand play one low string with every fourth note.","ref":55},
+        {"name":"Two voices","how":"With a quill in each hand, each hand plays its own line. The same player shows it with a song by Machaut.","try":"Play the same five notes with both hands, the left hand one note later.","ref":55},
+        {"name":"Notes outside the scale","how":"Most psalteries have only the notes of one scale. Some players press a string near its end to make a higher note, or the maker adds strings.","try":"Look which notes your psaltery does not have. Choose a tune without them.","ref":55}
+      ],
+      "faults": [
+        {"sign":"The upright psaltery slides.","cause":"Only the arms hold it. Pictures often show no strap, but some of them may not be true to life.","fix":"Use a strap around the shoulders, as one painter shows it, or lay it flat.","ref":55}
+      ],
+      "strong": [
+        {"exercise":"chin-back","why":"The head looks down at the lap."},
+        {"exercise":"shoulder-rolls","why":"The arms hold the upright psaltery."}
+      ],
+      "watch": [
+        {"text":"We found no study and no old book on the health of psaltery players.","prevent":"Take breaks, and change between upright and flat on the lap. Stop when shoulder or neck hurt, and see a doctor if it comes back.","ref":8,"also":[55],"evidence":"clinical"}
+      ]
+    },
+    "zither": {
+      "form": { "how": "sit", "text": "The zither lies on a table that stands free, a little at an angle to you. One player asks for a low table of 65 to 70 centimeters, so that the elbows make a right angle. You sit with your body near the right side of the sound hole, upright and loose, with your feet on the floor. The left hand presses the melody strings on the fretboard. The right hand plays melody, chords and bass at the same time.", "points": [
+        {"at":"back","text":"Upright and loose, only a little forward.","ref":56},
+        {"at":"feet","text":"Both feet on the floor.","ref":56},
+        {"at":"left-elbow","text":"The left forearm is level.","ref":56},
+        {"at":"left-hand","text":"Bent fingers close behind the frets. All of them stay on the board.","ref":56},
+        {"at":"right-wrist","text":"The outer edge of the right hand rests at the end of the strings.","ref":56},
+        {"at":"right-hand","text":"The thumb wears a ring with a point for the melody.","ref":57}
+      ] },
+      "first": [
+        "Put the zither on a firm table, at a small angle.",
+        "Rest the outer edge of the right hand on the end piece.",
+        "Strike a melody string with the ring on the thumb. The thumb comes to rest on the next string.",
+        "Lay the other fingers on their strings before you play them.",
+        "Play one bass note with the ring finger, then a chord with the middle and the index finger."
+      ],
+      "technique": [
+        {"name":"The thumb ring","how":"The thumb moves in a small circle down through the string and rests on the next one.","try":"Play an open melody string eight times. Feel the rest after each stroke.","ref":56},
+        {"name":"Fingers that rest","how":"The right fingers strike down and rest on the next string. They never fly up. The most common mistake of beginners is a finger that does not rest.","try":"Play one accompaniment string ten times with the middle finger. Stop each time on the next string.","ref":56,"also":[57]},
+        {"name":"Bass and chord","how":"The ring finger plays the bass, the middle finger one string and the index finger two strings of a major chord.","try":"Play bass, chord, chord in the beat of a waltz.","ref":56},
+        {"name":"Exact left fingers","how":"The left thumb and three fingers land exactly at the frets. Fingers that do not play stay on the board.","try":"Play five notes up on one string and leave the fingers down.","ref":57,"also":[56]},
+        {"name":"The free little finger","how":"Old schools fixed the right little finger at the end piece. Today it lies loosely on a string.","try":"Play a waltz bar twice, with the little finger on the end piece and then on a string. Which one is looser?","ref":56}
+      ],
+      "faults": [
+        {"sign":"The chords are loud and scratchy.","cause":"The fingers pull up and do not rest.","fix":"Strike down and stop on the next string. Do it very slowly.","ref":56},
+        {"sign":"The hand hides what goes wrong.","cause":"You look from above and do not see the fingertips.","fix":"Put a mirror on the table.","ref":56}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Hand exercises for about 10 minutes with pauses, and then a few minutes of playing. This is the advice of a Czech player. He gives no total.","work":"Each hand alone. The skin gets sore at first and then hard.","goal":"Each finger comes to rest on the next string.","ref":56,"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 15 minutes with a break of 2 minutes, about 30 minutes in a day. This is a custom of guitar teachers. We found none for the zither.","work":"Both hands together, dances in three beats.","goal":"Bass and chords go on alone while you listen to the melody.","ref":15,"also":[16],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"Slow songs with a singing tone, other keys, playing with a guitar or a violin.","goal":"The melody is louder than the chords.","ref":8,"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Concert pieces, a zither with more bass strings, and slow work for the tone.","goal":"Melody, chords and bass sound like three players.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"chin-back","why":"The eyes look down at the table for a long time."},
+        {"exercise":"fist-spread","why":"The Czech player begins his practice with the same movements."},
+        {"exercise":"shoulder-rolls","why":"Both arms lie in front of you on the table."},
+        {"exercise":"back-twist","why":"You sit at a small angle to the table."}
+      ],
+      "special": [
+        {"name":"Fingers before you play","how":"Open and close the fists, spread the fingers, lift each finger alone, and touch the thumb with each fingertip. Shake the hands out between them.","dose":"About 10 minutes with pauses. This is the advice of a zither player.","care":"Slowly and without force. No study tests it.","ref":56,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"No study counts the injuries of zither players. One player names sore skin at the beginning.","prevent":"Take short sessions until the skin is hard. Sit close, with the edge of the table below your chin. Stop with pain in a hand or an arm, and see a doctor if it comes back.","ref":56,"evidence":"teachers"},
+        {"text":"A zither has more than 30 strings, and old strings can break when you tune them.","prevent":"Protect your eyes. Bring an old zither up to its notes slowly, over several days.","ref":58,"evidence":"teachers"}
+      ]
+    },
+    "balalaika": {
+      "form": { "how": "sit", "text": "You sit and hold the body of the balalaika with the right forearm, close to the chest. Its lower corner stands between the thighs. The neck lies between the left thumb and the index finger and points up to the left.", "points": [
+        {"at":"knees","text":"The lower corner rests between the thighs.","ref":59},
+        {"at":"right-elbow","text":"The forearm holds the body close to the chest.","ref":59},
+        {"at":"right-hand","text":"The tip of the index finger strikes over the end of the neck.","ref":60},
+        {"at":"right-wrist","text":"Keep hand and wrist loose.","ref":61},
+        {"at":"left-hand","text":"The thumb goes around the neck and presses the two E strings.","ref":60}
+      ] },
+      "first": [
+        "Set the corner between the thighs and lay the right arm on the body.",
+        "Hold the hand loose, with the index finger a little out.",
+        "Strike all three strings down with the tip of the index finger, between the sound hole and the neck.",
+        "Come back up through the strings.",
+        "Count to four and make 1 and 3 stronger."
+      ],
+      "technique": [
+        {"name":"The strum","how":"The index finger goes down and up over all three strings. One school moves only the wrist. Another guide uses the whole forearm for strokes with the thumb. Try both and stay loose.","try":"Strum four beats on the open strings. Make beats 1 and 3 stronger.","ref":60,"also":[59]},
+        {"name":"Pizzicato","how":"The thumb plucks one string down, and the index finger plucks it up. Use it for a melody of single notes.","try":"Play four notes on the A string, thumb down and index finger up.","ref":59},
+        {"name":"Tremolo","how":"The index finger goes down and up without a stop, with the same power in both directions. Many short notes become one long note.","try":"Strum slowly down and up. Go faster while the wrist stays loose. Then stop on one last stroke.","ref":60,"also":[59]},
+        {"name":"The left thumb","how":"The fingers press the A string. The thumb reaches over the edge of the neck and presses the E strings, so that a chord needs no barré.","try":"Press the E strings with the thumb and the A string with one finger. Strum once.","ref":60}
+      ],
+      "faults": [
+        {"sign":"The strum is scratchy and stiff.","cause":"The wrist is locked, and the finger hits too deep.","fix":"Let the hand swing. Only the fingertip touches the strings.","ref":60},
+        {"sign":"The top gets scratches.","cause":"You strike beside the dark plate that protects the soft wood.","fix":"Strike over that plate, at the end of the neck.","ref":59}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Stop when the fingertips get sore, and rest until they are good again. The Balalaika School gives no minutes. It asks only for a short rest, but a longer one is kinder to the skin.","work":"The strum on open strings and one song with two chords.","goal":"The strum runs without a stop while you sing.","ref":60,"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 15 minutes with a break of 2 minutes, 15 to 30 minutes in a day. This is a custom of guitar teachers. We found none for the balalaika.","work":"Songs with chords, single notes, and a first slow tremolo.","goal":"The melody is louder than the other strings.","ref":36,"also":[15],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 15 minutes with a break of 2 minutes, 45 to 60 minutes in a day. This is a custom of guitar teachers.","work":"Tremolo on long notes, quick changes of position, variations on dances.","goal":"You go from strum to tremolo and to single notes without a gap.","ref":16,"also":[60],"evidence":"teachers"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Fast dances at half speed, tremolo in short parts, and playing with others.","goal":"The wrist stays loose until the end of the dance.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"wrist-lower","why":"Strum and tremolo come from the wrist."},
+        {"exercise":"forearm-stretch","why":"It is for the forearm after much tremolo."},
+        {"exercise":"finger-band","why":"It opens the left hand that reaches around the neck."}
+      ],
+      "watch": [
+        {"text":"We found no study of balalaika players. A teaching book names sore fingertips at the beginning.","prevent":"Rest the skin when it burns. With pain in the thumb or the wrist, stop and use fewer chords with the thumb. See a doctor if it comes back.","ref":60,"evidence":"teachers"}
+      ]
+    },
+    "banjo": {
+      "form": { "how": "sit", "text": "You sit on a chair without arms, with both feet on the floor. The round body rests on the right thigh, or on both thighs, and a strap holds the weight of the neck. The right forearm lies on the armrest at the edge.", "points": [
+        {"at":"feet","text":"Both feet on the floor.","ref":62},
+        {"at":"back","text":"Sit upright. A strap keeps the neck up, also when you sit.","ref":63,"also":[64]},
+        {"at":"shoulders","text":"Loosen the whole arm, from the shoulder to the fingertips.","ref":62},
+        {"at":"right-elbow","text":"The forearm lies on the armrest.","ref":62},
+        {"at":"right-wrist","text":"Arch it a little. A wrist bent toward the head makes tension.","ref":62},
+        {"at":"right-hand","text":"Ring or little finger rests on the head near the bridge, or both do.","ref":62},
+        {"at":"left-hand","text":"The neck lies in the fork of the thumb and index finger. The strap carries it.","ref":63,"also":[64]},
+        {"at":"instrument","text":"Set the strap so that the banjo is as high standing as sitting.","ref":64}
+      ] },
+      "first": [
+        "Sit, put on the strap and set the height.",
+        "Rest the ring or the little finger on the head near the bridge. Do not touch the bridge.",
+        "Pluck the third string with the thumb, the second with the index finger, the first with the middle finger.",
+        "Play the short fifth string with the thumb.",
+        "Play eight slow notes in a row without a gap. This is a roll."
+      ],
+      "technique": [
+        {"name":"The roll","how":"A roll is a pattern of eight even notes for thumb, index and middle finger. In these rolls, no finger plays two notes in a row.","try":"Play strings 3, 2, 1, 5, 1, 2, 3, 1. Say the numbers aloud.","ref":65},
+        {"name":"Alternating thumb roll","how":"The thumb plays every second note. Strings: 3, 2, 5, 1, 4, 2, 5, 1.","try":"Set a metronome and play one note for each click.","ref":65},
+        {"name":"Picks","how":"Bluegrass players use three picks: one on the thumb, and metal ones on the index and the middle finger. The finger picks sit on the soft pads of the fingertips, and the bands close around the fingers.","try":"Play one roll with bare fingers and one with picks. Listen to the difference.","ref":64},
+        {"name":"Striking down","how":"In the old banjo style, also called stroke style, the nail strikes the string down, and the thumb pulls the short string after it.","try":"Strike the first string down with the nail of the index finger. Then let the thumb pluck the fifth string.","ref":63},
+        {"name":"Forward roll","how":"Strings 3, 2, 1, 5, 2, 1, 5, 1 with thumb, index, middle, thumb, index, middle, thumb, middle. It drives the music on.","try":"Play it for one minute without a stop, as slowly as you need.","ref":65},
+        {"name":"Pinch","how":"Thumb and one or two fingers pluck at the same time. A pinch ends a phrase or fills a gap.","try":"Play one roll and then one pinch. Keep the beat.","ref":65},
+        {"name":"Chords in the roll","how":"The right hand goes on without a change. The left hand changes the chord on the first note of the bar.","try":"Play four bars of G, two of C and two of D with one roll.","ref":65}
+      ],
+      "faults": [
+        {"sign":"The roll limps.","cause":"The notes do not have the same length.","fix":"One click of the metronome for each note. Go slower until it is even.","ref":65},
+        {"sign":"One note of the roll is weak.","cause":"It is most often the middle finger.","fix":"Play slowly and make the note of the middle finger as loud as the others.","ref":65},
+        {"sign":"The roll gets faster and faster.","cause":"You play easy places quickly.","fix":"Stay with the metronome for a whole song.","ref":65},
+        {"sign":"The right hand is tense.","cause":"The wrist falls toward the head.","fix":"Lift the wrist into a small arch and let the arm lie on the armrest.","ref":62}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Blocks of 15 minutes, and then a pause with something else. One banjo teacher wants an hour in a day, but never at once. Begin with one or two blocks.","work":"One bar of a roll for 7 days, until the hand knows it.","goal":"Eight even notes, again and again.","ref":66,"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 15 minutes with a pause between them, up to 60 minutes in a day. This is the custom of one teacher.","work":"Three rolls, chords G, C and D, and a first song.","goal":"The right hand rolls on while the left hand changes.","ref":66,"also":[65],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"Playing with others: melody in the roll, and soft rolls behind a singer.","goal":"You hear the melody inside the roll.","ref":8,"also":[65],"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians, not a test with banjo players.","work":"Fast songs at half speed, and long evenings with others.","goal":"Fast rolls feel as light as slow ones.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"finger-band","why":"Rolls close the fingers thousands of times. This opens them."},
+        {"exercise":"wrist-lower","why":"It is for the muscles that hold the arched wrist."},
+        {"exercise":"blade-set","why":"The shoulder blade carries the arm, so the hand can rest lightly."},
+        {"exercise":"back-twist","why":"The heavy round body holds the trunk in one place."}
+      ],
+      "special": [
+        {"name":"Two minutes of one roll","how":"Choose one roll and play it on open strings without a stop. Then go to the next roll without a gap.","dose":"2 minutes for each roll. This is the advice of a teaching page.","care":"Stop when the forearm gets tight. Even notes count, not speed.","ref":65,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"We found no study that counts the injuries of banjo players. In studies of other string players, most of them with a bow, 64 to 90 percent had pain or other trouble from playing.","prevent":"Use a strap, so that the left hand does not carry the neck. Keep rolls light, and stop with pain in the hand or the forearm. See a doctor if it comes back.","ref":9,"evidence":"review"}
+      ]
+    },
+    "ukulele": {
+      "form": { "how": "sit", "text": "The ukulele is so light that the right forearm holds it gently against the body. You can sit or stand. The left hand only touches the neck and moves freely.", "points": [
+        {"at":"right-elbow","text":"The middle of the forearm presses the ukulele softly to the body.","ref":67},
+        {"at":"right-wrist","text":"The hand swings from the wrist.","ref":68},
+        {"at":"right-hand","text":"Strum near the 12th fret, where the body begins.","ref":68},
+        {"at":"left-hand","text":"Press close behind the fret, only as much as the note needs.","ref":68}
+      ] },
+      "first": [
+        "Hold the ukulele softly to the body with the forearm.",
+        "Strum all four strings down with the nail of the index finger, near the 12th fret.",
+        "Come back up with the finger or the thumb.",
+        "Press one easy chord close behind the fret.",
+        "Strum slowly and evenly, four beats for each chord."
+      ],
+      "technique": [
+        {"name":"The common stroke","how":"The nail of the index finger goes down, and the nail of the thumb goes up. The wrist does the work.","try":"Lay the left hand on the strings to make them silent. Strum down and up for one minute.","ref":68},
+        {"name":"Chord changes","how":"Let the fingers land at the same time and stay low over the strings. Leave a finger that both chords need where it is.","try":"Change between two chords for one minute. Count the clean changes.","ref":69},
+        {"name":"Roll stroke","how":"The fingers brush down over the strings one after the other, so that one stroke becomes a small drum roll.","try":"Open the fingers slowly from a loose hand, little finger first.","ref":68},
+        {"name":"Fingerpicking","how":"Each finger gets its own string. Begin with one chord.","try":"Pluck the four strings one after the other, eight times, evenly.","ref":70}
+      ],
+      "faults": [
+        {"sign":"A string buzzes.","cause":"The finger is too far from the fret.","fix":"Move it close behind the fret, and only then use more force.","ref":68,"also":[21]},
+        {"sign":"The ukulele falls when the left hand moves.","cause":"The left hand carries it.","fix":"Hold it with the forearm, or use a strap.","ref":67},
+        {"sign":"The strum is loud and hard.","cause":"You use the arm and force.","fix":"Play lightly and slowly from the wrist. Force is not needed.","ref":68}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"15 minutes on most days. This is a custom of guitar teachers. The old ukulele books give no minutes.","work":"Three chords and the common stroke.","goal":"You strum a song from the first to the last bar.","ref":36,"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 15 minutes with a break of 2 minutes, 15 to 30 minutes in a day. This is a custom of guitar teachers.","work":"Songs with more chords, the roll stroke, and singing with it.","goal":"You change chords without a stop in the strum.","ref":36,"also":[15],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 15 minutes with a break of 2 minutes, 45 to 60 minutes in a day. This is a custom of guitar teachers.","work":"Melody and chords together, fingerpicking, music high on the neck.","goal":"You play the tune and the chords at the same time.","ref":16,"evidence":"teachers"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Solos over the whole neck, and roll strokes in many forms.","goal":"Your hands feel fresh after a long evening of songs.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"finger-band","why":"It opens the fingers and helps the roll stroke."},
+        {"exercise":"wrist-circles","why":"The strum swings from the wrist."},
+        {"exercise":"chin-back","why":"Many players look down at the small neck."}
+      ],
+      "watch": [
+        {"text":"We found no study of ukulele players. For the guitar, teachers call sore fingertips normal in the first weeks, but not pain in the wrist.","prevent":"Play short and often. Stop when the wrist hurts. Ask a doctor if the pain is sharp or comes back.","ref":21,"evidence":"teachers"}
+      ]
+    },
+    "steel-string-guitar": {
+      "form": { "how": "sit", "text": "You sit on a firm chair without arms, and the waist of the guitar lies over the thigh. The body of the guitar is close to you, and the neck points a little up. The guitar must stay where it is when both hands let go. If it does not, use a strap, also when you sit.", "points": [
+        {"at":"eyes","text":"Look straight ahead now and then, not only down at the hands.","ref":71},
+        {"at":"shoulders","text":"Let both shoulders drop before you play.","ref":71},
+        {"at":"left-elbow","text":"It hangs loose below the neck, not pressed to the waist.","ref":71},
+        {"at":"left-wrist","text":"A small bend is normal. Change a sharp one: lift the neck.","ref":71},
+        {"at":"left-hand","text":"The thumb is light and moves with the chords.","ref":71},
+        {"at":"right-elbow","text":"It rests lightly on the body. Do not clamp the guitar.","ref":71},
+        {"at":"right-hand","text":"The pick lies on the side of the index finger, the thumb on top.","ref":72},
+        {"at":"feet","text":"Both feet on the floor, knees level with the hips or lower.","ref":71}
+      ] },
+      "first": [
+        "Set the guitar so that it stays when both hands rest on your thighs.",
+        "Put the pick on the side of the index finger and the thumb on top. Only a small tip looks out.",
+        "Strum the open strings down, slowly, from a loose wrist and forearm.",
+        "Press one note close behind a fret. Add force slowly until it rings.",
+        "Hold one easy chord and strum it four times."
+      ],
+      "technique": [
+        {"name":"Hold the pick loosely","how":"Hold it so that it does not fly away, and no tighter. A clenched pick makes the hand, the arm and at last the shoulder tired.","try":"Strum and loosen the hold until the pick begins to slip. Then hold it a tiny bit tighter.","ref":73,"also":[72]},
+        {"name":"Strum","how":"Tilt the pick a little, so that it brushes over the strings. Begin with strokes down. Add the strokes up when the beat is steady.","try":"Choose one chord. Strum down on each beat for one minute.","ref":72},
+        {"name":"Change chords","how":"Choose two chords. The fingers stay low and land together. A finger that both chords use stays where it is. The strumming hand goes on.","try":"Set a metronome to about 50. Change on every fourth click. Go 5 to 10 faster when it is clean.","ref":69},
+        {"name":"Fingerpicking","how":"The thumb plays the low strings, and index, middle and ring finger play the high ones. Keep the movement small.","try":"Hold one chord and play thumb, index, middle, ring. Do it slowly for five minutes.","ref":70},
+        {"name":"Alternate picking","how":"The pick goes down, up, down, up on single notes. It is a small movement of the wrist.","try":"Play one open string with a metronome. Then play two notes on each string.","ref":73},
+        {"name":"Barre chords","how":"The first finger lies over several strings. Begin with two or three strings. Roll the finger a little to its side, and let the arm pull back gently.","try":"Hold a small barre for a few seconds, check each string, and let go.","ref":74},
+        {"name":"Hammer-on and pull-off","how":"Hammer-on: a finger falls on the string and makes the note alone. Pull-off: the finger leaves with a small pluck to the side.","try":"Play an open string and drop a finger on the second fret. Then pull it off.","ref":75},
+        {"name":"Palm mute","how":"The outer edge of the picking hand touches the strings at the bridge. The notes become short and dark, but you still hear their pitch.","try":"Play eight strokes on the low string, four open and four muted. Keep the beat.","ref":76}
+      ],
+      "faults": [
+        {"sign":"Notes buzz.","cause":"The finger is too far from the fret.","fix":"Go close behind the fret and then add force slowly.","ref":21},
+        {"sign":"The music stops at each chord change.","cause":"The fingers land one after the other, and the strumming hand waits for them.","fix":"Choose two chords, go slowly, and keep the strumming hand in motion.","ref":69},
+        {"sign":"The strum scratches.","cause":"Too much of the pick looks out, it lies flat, or you hold it too tightly.","fix":"Show only the tip and tilt it a little.","ref":73},
+        {"sign":"The left wrist hurts.","cause":"It is bent sharply, or the thumb squeezes.","fix":"Stop. Lift the neck of the guitar and loosen the thumb. Get advice if the pain comes back.","ref":21},
+        {"sign":"Every note needs much force.","cause":"The strings may be too high over the frets.","fix":"Ask a repair shop to set the guitar up.","ref":21}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Blocks of 10 minutes with a break of 1 to 2 minutes, 15 minutes in a day. The numbers are customs of two teachers. In each break, put both hands on your thighs and breathe out.","work":"Tune, two easy chords, slow strums. A child needs a guitar in a small size, and nylon strings are softer to the fingers.","goal":"The guitar stays still, and two chords ring.","ref":36,"also":[15,71,29],"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 10 minutes with a break of 1 to 2 minutes, 15 to 30 minutes in a day, on most days. The numbers are customs of two teachers.","work":"5 minutes each: warm-up, chords, strumming, and a song that you like.","goal":"You play a whole song without a stop.","ref":36,"also":[15],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"A core of 20 minutes on busy days, more on others. This is the custom of a teacher. Make a short break every 10 minutes.","work":"One weak place for a whole week. Go 2 to 4 beats a minute faster only when it is loose. Record yourself once a week.","goal":"You hear on the recording what the next week needs.","ref":77,"also":[71],"evidence":"teachers"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Mix songs with much barre and songs without it. Play some of the time standing.","goal":"You can play a long evening, and the hands feel fresh the next day.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"blade-set","why":"Both arms reach around the body of the guitar. The shoulder blades carry them."},
+        {"exercise":"back-twist","why":"It turns the trunk out of the position of the guitar."},
+        {"exercise":"wrist-lower","why":"In a survey, the wrist was the most common place of an injury of guitar players.","ref":32,"evidence":"survey"},
+        {"exercise":"finger-band","why":"Chords on steel strings close the hand. This opens it."},
+        {"exercise":"chin-back","why":"It is for the head that looks down at the frets."}
+      ],
+      "special": [
+        {"name":"Small barre, short time","how":"Lay the first finger over two or three strings and hold for a few seconds. Check each string. Relax and do it again.","dose":"A few seconds each time. A teacher of classical guitar gives 30 seconds to 2 minutes in a day.","care":"Stop when the hand aches. Do not close it harder.","ref":74,"also":[30],"evidence":"teachers"},
+        {"name":"Slurs in small steps","how":"Play hammer-ons with each pair of fingers, then pull-offs, then both. Make the second note as loud as the first.","dose":"3 minutes for each, in a block of 10 to 15 minutes. This is the plan of a teaching page.","care":"Slow and clean. Rest before the forearm gets tired.","ref":75,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"A review of 42 studies found that about 56 of 100 guitar players have pain in muscles and joints. The number is not exact: it may lie between 26 and 84. For treatment the evidence is not enough yet.","prevent":"Play in short blocks and warm up slowly. With pain, numbness or weakness, stop, and ask a doctor or a physiotherapist who knows musicians.","ref":78,"evidence":"review"},
+        {"text":"In a small study, all 25 players had pain in some joint in the last year. All of them practiced at least 20 hours a week. Only 40 percent warmed up. When they sat, the trunk leaned more to the front and to the right than when they stood.","prevent":"Change between sitting and standing. If a joint hurts for days, see a doctor or a physiotherapist.","ref":79,"evidence":"study"}
+      ]
+    },
+    "resonator-guitar": {
+      "as": "steel-string-guitar",
+      "form": { "how": "sit", "text": "This page is about the guitar with a round neck. You hold it like a steel-string guitar. Many players wear a slide, a tube of glass or metal, on the little finger or the ring finger. The slide lies on the strings and does not press them to the frets.", "points": [
+        {"at":"left-hand","text":"Slide on the fourth or third finger. Thumb lightly behind the neck.","ref":80},
+        {"at":"right-hand","text":"One player plucks with bare fingers, and the thumb stops the other strings.","ref":81},
+        {"at":"instrument","text":"Round neck: held like a guitar. Square neck: flat on the lap.","ref":113}
+      ] },
+      "first": [
+        "Put the slide on the ring or the little finger.",
+        "Lay it on one middle string at the 12th fret, exactly over the metal, not behind it.",
+        "Do not press. Pluck the string and compare the note with the same note pressed by a finger.",
+        "Lay a free finger lightly on the strings behind the slide, to stop the noise.",
+        "Move slowly from one fret to the next and stop exactly over it."
+      ],
+      "technique": [
+        {"name":"In tune with the slide","how":"The slide stands over the fret and parallel to it. The ear decides, not the eye.","try":"Play a note with a finger, and then with the slide. Repeat until both are the same.","ref":80,"also":[81]},
+        {"name":"Silence behind and beside","how":"A finger behind the slide stops the scratch. The right hand rests on the strings that you do not play.","try":"Play one note, count to two, and stop it completely.","ref":80,"also":[82]},
+        {"name":"Open tunings","how":"The open strings make a chord, for example D or G. So the slide can play a full chord with one straight line. Open E pulls more on the neck than D.","try":"Tune down to open D or G and lay the slide over the 5th fret.","ref":82},
+        {"name":"Thumb and melody","how":"The thumb plays the low strings and the fingers play the melody with the slide.","try":"Keep one low string going with the thumb and add one slide note in each bar.","ref":82},
+        {"name":"Vibrato","how":"The slide moves a very small way to both sides of the fret, in a calm beat. First learn to hit the note without it.","try":"Play one note three times: still, with slow vibrato, with faster vibrato.","ref":80}
+      ],
+      "faults": [
+        {"sign":"The slide knocks on the frets.","cause":"You press too hard.","fix":"Lay the slide on the string with no more than its weight.","ref":80},
+        {"sign":"The notes are a little low.","cause":"The slide stands behind the fret, where a finger would stand.","fix":"Bring it over the metal of the fret.","ref":80}
+      ],
+      "special": [
+        {"name":"Finger, then slide","how":"Play a short scale with the fingers and record it. Play the same scale with the slide and without vibrato. Compare.","dose":"10 minutes of one-string work. A teacher says that this takes you further than a whole solo.","care":"Rest when the hand gets tight. A slide needs little force.","ref":80,"evidence":"teachers"}
+      ]
+    },
+    "romantic-guitar": {
+      "as": "classical-guitar",
+      "form": { "how": "sit", "text": "The guitar of the early 19th century is smaller and lighter than a modern one. Carcassi puts the left foot on a stool and rests the guitar on the left thigh. Sor liked to lean it on a table, and Aguado built a stand for it.", "points": [
+        {"at":"right-hand","text":"Carcassi rests the little finger lightly on the top. On the modern guitar players do not.","ref":22},
+        {"at":"left-hand","text":"Fingers bent like small hammers over the first four frets.","ref":22},
+        {"at":"instrument","text":"Three points hold it, so that neither hand has to.","ref":22}
+      ] },
+      "technique": [
+        {"name":"Thumb and two fingers","how":"Sor used the thumb, the index and the middle finger. The ring finger came only for chords of four notes. The hand closes a little to pluck.","try":"Play a chord of three notes with the thumb and two fingers. Close the hand softly.","ref":18},
+        {"name":"Flesh of the finger","how":"Carcassi and Sor asked for the fingertip without the nail. The tone is round and soft.","try":"Play one string with the flesh only. Move toward the sound hole for a softer sound.","ref":22,"also":[26]}
+      ],
+      "faults": [
+        {"sign":"The light guitar sounds hard.","cause":"The stroke is as strong as on a modern guitar.","fix":"Play with the fingertip and let the string swing along the top, as Sor described.","ref":18}
+      ]
+    },
+    "archlute": {
+      "as": "lute",
+      "form": { "how": "sit", "text": "You hold it like a lute, but the long neck carries extra bass strings that no left finger can reach. A strap helps, because the neck is long. The right hand stays near the bridge, with the thumb over the bass strings.", "points": [
+        {"at":"right-hand","text":"The thumb reaches out over the bass strings, in front of the fingers.","ref":4},
+        {"at":"left-hand","text":"The left hand works only on the strings over the frets.","ref":10},
+        {"at":"instrument","text":"The long bass strings stay open. Each gives only one note.","ref":10}
+      ] },
+      "first": [
+        "Set the instrument with a strap, so that both hands are free.",
+        "Rest the little finger on the top and the thumb on a bass string.",
+        "Play one bass note with the thumb and let the thumb rest on the next string.",
+        "Add one note with a finger on a high string.",
+        "Look for the next bass string early, before you need it."
+      ],
+      "technique": [
+        {"name":"Thumb out","how":"Players of long bass strings need the thumb outside the hand. It rests on the next string after each note.","try":"Play two bass strings that are neighbors, eight slow notes. Rest the thumb each time.","ref":4},
+        {"name":"Thumb under","how":"This is the older way of the lute: the thumb passes under the index finger, inside the hand. With many bass strings the thumb stays outside the hand, so learn thumb out first.","try":"Play four slow notes with the thumb outside the hand. Look at the hand: the thumb is nearer to the neck than the fingers.","ref":4,"also":[1]},
+        {"name":"The next bass note","how":"Move the thumb to the next bass string early and wait there. So the jump is over before the note comes.","try":"Play a bass note, jump to the next bass string at once, wait, and play it. Do not look.","ref":4},
+        {"name":"Single basses go slowly","how":"The thumb alone plays the long open strings. Lines on them must be much slower than runs on the strings with frets.","try":"Play one line of music only in the bass. Find the speed at which each note is clear.","ref":10}
+      ],
+      "faults": [
+        {"sign":"The thumb hits the wrong bass string.","cause":"It leaves too late and must jump in time.","fix":"Leave early and rest on the string before you play it.","ref":4}
+      ],
+      "grow": [
+        {"when":"years 2 to 5","time":"Blocks of 30 minutes with a rest of 10 minutes. This is the plan of a lute method. We found no source with a total for this level.","work":"Chords, changes of position, and longer lines on the bass strings.","goal":"The thumb finds each bass string without a look.","ref":0,"also":[4],"evidence":"teachers"}
+      ],
+      "strong": [
+        {"exercise":"wrist-circles","why":"It keeps the wrist loose while the thumb reaches for the bass strings."}
+      ]
+    },
+    "celtic-harp": {
+      "form": { "how": "sit", "text": "You sit on a straight chair, and the small harp leans lightly against one shoulder. Many players use the right one, and others use the left one. It has no pedals: small levers at the top of the strings raise a note by a half step. Put a low harp on a box, so that you do not bend to it.", "points": [
+        {"at":"back","text":"Bring the harp to you. Do not turn or bend to reach it.","ref":43},
+        {"at":"shoulders","text":"The harp rests lightly. Too much weight there makes you tense.","ref":42},
+        {"at":"left-elbow","text":"Away from the body, but never higher than the shoulder.","ref":43},
+        {"at":"right-elbow","text":"The same height as the left one. It keeps the wrist straight.","ref":43},
+        {"at":"right-wrist","text":"Straight, or with a very small dip.","ref":42},
+        {"at":"right-hand","text":"Thumb and three fingers, thumb up. No little finger.","ref":43},
+        {"at":"instrument","text":"Seen from the side, the strings stand almost upright.","ref":42}
+      ] },
+      "first": [
+        "Set the height of the harp so that the hands reach the middle of the strings.",
+        "Lean the harp lightly to the shoulder. A strap or a stand helps with a small one.",
+        "Put thumb and three fingers on four strings that are neighbors.",
+        "Close one finger after the other into the palm, slowly and softly.",
+        "Stop after 10 minutes and shake the hands loose."
+      ],
+      "technique": [
+        {"name":"Close the finger","how":"The finger plays the string and closes fully into the palm. The hand stays loose. The thumb closes over the fingers.","try":"Make a thumbs-up sign, open the hand, and close it slowly around nothing. Then do it with a string.","ref":43,"also":[42]},
+        {"name":"Place before you play","how":"Put all fingers for the next notes on the strings together, and then play them one by one.","try":"Place three fingers, play them, and place the next three.","ref":44},
+        {"name":"Find your height","how":"People have different arms. Try other seats and angles until both wrists are almost straight.","try":"Take a photo from the side and one from the back. Compare it with the points above.","ref":42},
+        {"name":"Two hands","how":"With the harp at the right shoulder, the right hand plays the tune. The left hand plays long low notes with an octave or a fifth. With the harp at the left shoulder, the hands change their work.","try":"Play one long note with the low hand and four notes of the tune over it.","ref":44,"also":[48]}
+      ],
+      "faults": [
+        {"sign":"The sound is weak and the finger ends like a hook.","cause":"The hand does not close.","fix":"Thumb up, a small dip in the wrist, and the finger goes into the palm.","ref":42},
+        {"sign":"Neck or shoulder hurt.","cause":"You turn to see the strings, or the elbows are too high.","fix":"Turn the harp a little, change the seat, and let the elbows sink below the shoulders.","ref":43},
+        {"sign":"One hard place stays hard.","cause":"You repeat it too often in a row.","fix":"Do a few repeats, then something else, then again.","ref":43}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Blocks of 10 minutes with a long break between them. A harp teacher says: not more than 10 to 15 minutes in one session at the beginning.","work":"Four strings, first tunes with one hand. Children can begin on a harp without pedals, if it fits their size.","goal":"It never hurts.","ref":43,"also":[41],"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 30 minutes, 60 minutes in a day. A method of 1929 for the big harp allows beginners at most 90 minutes in a day. It is the custom of teachers, not a study.","work":"Both hands, chords with three notes, first levers.","goal":"You play a tune with a bass and do not stop.","ref":40,"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"Dance tunes with ornaments, levers in the middle of a piece, playing for singers.","goal":"The hands find the strings without a look.","ref":8,"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Long sets of dances, fast lever changes, and slow work for the tone.","goal":"You can play a long evening, and nothing hurts the next day.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"blade-set","why":"It holds the arms away from the body without lifted shoulders."},
+        {"exercise":"finger-band","why":"It works the muscles that open the fingers. Harp players mostly close them."},
+        {"exercise":"head-turns","why":"The head often looks to one side, at the strings."},
+        {"exercise":"back-twist","why":"It turns the trunk to the side without the harp."}
+      ],
+      "special": [
+        {"name":"Few repeats, many breaks","how":"Take one hard bar. Play it slowly a few times and leave it. Come back to it after another piece.","dose":"A teacher gives 10 to 15 minutes in one session for beginners, and a break after each 10 minutes.","care":"Too many repeats in a row can hurt fingers, shoulder and neck.","ref":43,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"We found no study about players of this kind of harp. For the concert harp, a study measured hard work of the muscles that close the fingers. A teacher of the small harp names sore joints and pain in the shoulder and the neck.","prevent":"Set the harp to your height, play softly, and take real breaks. Stop with pain, and see a doctor if it comes back. Players of harps with wire strings use other hand forms and their nails, so ask a teacher of that harp.","ref":46,"also":[43],"evidence":"study"}
+      ]
+    },
+    "oud": {
+      "form": { "how": "sit", "text": "You sit on a chair without arms, and the round body of the oud rests on the right thigh. The right arm goes around it. One teacher holds the body with the forearm, and another one wants the oud to stay on the leg without help. The neck lies in the left hand without weight. The front of the oud stands almost upright or looks a little up. Teachers do not agree on this, either.", "points": [
+        {"at":"shoulders","text":"Both hang. The neck is at a height that does not lift them.","ref":83},
+        {"at":"right-elbow","text":"The arm goes around the body. Wrist and hand do not rest on the face.","ref":86},
+        {"at":"right-wrist","text":"The risha moves from the wrist and not from the shoulder.","ref":83},
+        {"at":"right-hand","text":"The risha lies between thumb and index finger without extra force.","ref":83},
+        {"at":"left-hand","text":"The fingers stand a little apart, not stuck together.","ref":85},
+        {"at":"feet","text":"A footstool under the right foot can help, or cross your legs.","ref":86},
+        {"at":"instrument","text":"Keep the oud firm on the leg, and do not tilt it too much.","ref":85}
+      ] },
+      "first": [
+        "Sit on a chair without arms and set the oud on the right thigh.",
+        "Check that it does not slip when you loosen both hands.",
+        "Take the risha, a long and soft pick. About one centimeter looks out at the side of the index finger.",
+        "Strike one pair of strings down, from the wrist. This stroke is called sadd.",
+        "Strike up. This stroke is called radd. Then change slowly between the two."
+      ],
+      "technique": [
+        {"name":"Down stroke and up stroke","how":"The down stroke is a little louder. Learn it alone, then the up stroke alone, and then both in turn.","try":"Play 5 minutes on one open pair, slowly and with a clean sound.","ref":83,"also":[85,84]},
+        {"name":"Notes without frets","how":"The oud has no frets, so the ear finds the note. This is why it can play the quarter tones of Arabic music.","try":"Play two notes on one string. Check them with a tuner, then sing them, then play them again.","ref":83},
+        {"name":"One maqam for weeks","how":"A maqam is a scale with its own character and its own way through the notes. Stay with one, for example Rast or Nahawand, until the ear knows it.","try":"Play the first four notes of your maqam up and down. Then listen to a song in it.","ref":83},
+        {"name":"Fast risha","how":"Down and up in quick turn make a long note, a tremolo. The wrist stays loose.","try":"Play one pair slowly and go faster until the wrist begins to get tight. Then go back.","ref":84},
+        {"name":"Sing the phrase","how":"The ear leads the hand. Sing a short phrase of the maqam and look for it on the strings.","try":"Sing four notes and find them on the oud.","ref":83}
+      ],
+      "faults": [
+        {"sign":"The risha gets stuck.","cause":"It goes too deep between the strings.","fix":"Use only the tip.","ref":85},
+        {"sign":"Shoulder and wrist get tired.","cause":"The neck is too high, or the arm makes the stroke.","fix":"Lower the neck, let the shoulder hang and strike from the wrist.","ref":83},
+        {"sign":"The notes are out of tune.","cause":"You trust the finger and not the ear, or the oud itself is not in tune.","fix":"Tune before each session. Play slowly and compare each note with a tuner or an open string.","ref":83},
+        {"sign":"Pressing the strings hurts.","cause":"On some cheap ouds the strings are too high over the neck.","fix":"Ask a teacher or a maker to check it before you buy.","ref":83}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"20 to 30 minutes each day. An Egyptian teacher says that this is better than two hours once a week. It is a custom, not a study.","work":"5 minutes risha on one string, 10 minutes left hand or scale, 10 minutes a short piece, and then listen.","goal":"The down stroke and the up stroke are clean.","ref":83,"evidence":"teachers"},
+        {"when":"first year","time":"20 to 30 minutes each day, in parts of 5 and 10 minutes. This is the plan of the same teacher.","work":"One maqam for some weeks, with its scale, a song and much listening. Record yourself once a week.","goal":"You hear when a quarter tone is wrong.","ref":83,"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"More maqams, the change from one to another, and first free solos. A free solo is called taqsim.","goal":"You go into another maqam and come back.","ref":8,"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians, not a test with oud players.","work":"Long free solos, new teachers, and old recordings.","goal":"The sound stays round, also in the fast risha.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"blade-set","why":"The right arm hangs around a deep round body."},
+        {"exercise":"back-twist","why":"Many players lean over the oud to see the strings."},
+        {"exercise":"wrist-lower","why":"The risha hand works from the wrist."},
+        {"exercise":"finger-band","why":"It opens the fingers that press strings without frets."}
+      ],
+      "special": [
+        {"name":"Risha on one string","how":"Play one open pair with down strokes, then up strokes, then both in turn. Keep it slow and clean.","dose":"5 minutes at the beginning of each session. This is the plan of an oud teacher.","care":"The shoulder does not move. Stop when the wrist gets tight.","ref":83,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"We found no study of oud players. For another lute, the setar in Iran, 17 of 36 music students had pain in muscles and joints.","prevent":"Relax shoulder and wrist first, before you add speed. Choose an oud with low strings. Stop with pain, and see a doctor if it comes back.","ref":87,"also":[83],"evidence":"study"}
+      ]
+    },
+    "sitar": {
+      "form": { "how": "floor", "text": "You sit on the floor. The left leg is bent in front of you, the right leg lies across it, and the round gourd of the sitar rests on the sole of the left foot. The right forearm lies on the gourd and holds the sitar, so the left hand is free for the long neck.", "points": [
+        {"at":"back","text":"The spine is upright, with a little space to the sitar.","ref":88},
+        {"at":"left-hand","text":"Thumb and index finger stay opposite each other, in light touch.","ref":88},
+        {"at":"left-wrist","text":"Straight, in one line with the forearm.","ref":88},
+        {"at":"shoulders","text":"The left shoulder hangs. The right one is not too high or too low.","ref":88},
+        {"at":"right-elbow","text":"The forearm lies on the gourd and does not move.","ref":88},
+        {"at":"right-hand","text":"The thumb rests at the highest fret. The wire pick is on the index.","ref":88},
+        {"at":"feet","text":"The gourd rests on the sole of the left foot.","ref":88},
+        {"at":"instrument","text":"The neck goes up at 45 degrees. The front stands upright.","ref":88}
+      ] },
+      "first": [
+        "Sit on the floor, or on a flat cushion, and cross the right leg over the left one.",
+        "Put the gourd on the sole of the left foot and the right forearm on the gourd. Let go with the left hand: the sitar stays.",
+        "Push the wire pick, the mizrab, on the tip of the right index finger. It is tight but does not hurt.",
+        "Pluck the first string toward the palm. This stroke is called da.",
+        "Pluck it outward. This stroke is called ra. Then play da and ra in turn."
+      ],
+      "technique": [
+        {"name":"Da and ra","how":"Da goes in, ra goes out. All four fingers move together, and the forearm is still. The thumb never leaves its place.","try":"Play da, ra, da, ra on one string, slowly. Look at the thumb: does it move?","ref":88},
+        {"name":"The left index finger","how":"The rounded index finger presses close behind the fret and plays almost all notes. The middle finger takes the last note of a way up.","try":"Play four notes up with the index finger and the last one with the middle finger. Then go down with the index finger.","ref":88},
+        {"name":"Scales and alankars","how":"An alankar is a small pattern that goes step by step through the scale. It is daily bread in Indian music.","try":"Play 1 2 3, 2 3 4, 3 4 5 and so on, up and down.","ref":89},
+        {"name":"Mind","how":"Mind, also written meend, is a glide. The fingers pull the string to the side along the fret, as in gripping. The wrist stays straight, and the thumb is the anchor.","try":"Pull the string a little until you hear the next note of the scale. Check it with the fret.","ref":88},
+        {"name":"Chikari","how":"The high drone strings at the side get a quick stroke outward. They fill the time between two notes of the tune.","try":"Play one note of the tune, and then two strokes on the chikari strings.","ref":88},
+        {"name":"Wide pulls","how":"For a wide glide two fingers pull together, on one fret or on two frets side by side.","try":"Pull with index and middle finger, slowly up and slowly back. Stop before the skin burns.","ref":88}
+      ],
+      "faults": [
+        {"sign":"The sitar falls when the left hand moves.","cause":"The gourd is not on the foot, or the forearm is too light.","fix":"Set the gourd on the sole and lay the forearm on top.","ref":88},
+        {"sign":"The left hand is tight.","cause":"It is too close to the neck, or the thumb reaches around it.","fix":"Bring the thumb back opposite the index finger. Leave space between the palm and the neck.","ref":88},
+        {"sign":"The pull is not in tune.","cause":"You pull the string at a slant.","fix":"Pull along the fret, at a right angle to the string.","ref":88},
+        {"sign":"The index finger turns blue under the mizrab.","cause":"The wire is too tight.","fix":"Bend it wider, until it holds without pain.","ref":90}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Short sessions that slowly get longer. The sitar teachers that we read give no minutes. Get up when the legs go to sleep.","work":"Sitting, da and ra, and five notes. A child needs a small sitar with lighter strings.","goal":"You sit without pain, and the sitar stays.","ref":89,"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 15 minutes with a break of 2 minutes, about 30 minutes in a day. This is a custom of guitar teachers. We found none for the sitar.","work":"Scales, alankars, and a first raga with a slow part and a tune in a beat. A raga is more than a scale: it has its own rules, phrases and mood.","goal":"You play with the beat of a tabla from an app.","ref":15,"also":[89],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"Glides over more notes, chikari, faster patterns, and one raga for months.","goal":"The glides are in tune.","ref":8,"also":[88],"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians, not a test with sitar players.","work":"Long slow openings of a raga, and speed only with a still forearm.","goal":"You sit through a whole raga, and the back stays long.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"back-twist","why":"The seat turns the hips and the trunk to one side."},
+        {"exercise":"sit-stand","why":"It gives the legs work after long sitting on the floor."},
+        {"exercise":"blade-set","why":"The left arm works in the air along a long neck."},
+        {"exercise":"wrist-lower","why":"It is for the forearm after many pulls."},
+        {"exercise":"side-bend","why":"It opens the side of the trunk."}
+      ],
+      "special": [
+        {"name":"Pull and check","how":"Play a note with the fret. Go one fret lower and pull the string until you hear the same note. Then let it back slowly.","dose":"The teachers give no number. A few pulls on each fret, and then something without pulls.","care":"The skin gets hard with time. Rest when it is cut or burns.","ref":88,"evidence":"teachers"},
+        {"name":"Alankars with a beat","how":"Play one pattern through the scale with a tabla app or a metronome. First one note for each beat, and then two.","dose":"At the beginning of each session. The source gives no minutes.","care":"The thumb and the forearm are still. Go slower when they move.","ref":89,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"We found no study of sitar players. For the setar, a small lute in Iran, 17 of 36 music students had pain in muscles and joints.","prevent":"Stop when finger, wrist or shoulder hurt. Begin again later, with small pulls. Rest sore skin. See a doctor if the pain comes back.","ref":87,"also":[89],"evidence":"study"},
+        {"text":"The seat on the floor bends the knees and the hips a lot. One teaching page shows other seats, too, but says that they hold the sitar less well.","prevent":"If the knees hurt, do not force it. Ask a teacher for another seat. Stand up before a foot goes to sleep. See a doctor if the knees hurt again, or if a foot stays numb or weak.","ref":88,"evidence":"teachers"}
+      ]
+    },
+    "twelve-string-guitar": {
+      "as": "steel-string-guitar",
+      "form": { "how": "sit", "text": "You hold it like a guitar with six strings. The neck is wider, and each finger presses two strings at the same time. The strings pull harder on the guitar, so some players tune it a half step lower.", "points": [
+        {"at":"left-hand","text":"One finger presses both strings of a pair.","ref":91},
+        {"at":"instrument","text":"Four low pairs in octaves, two high pairs with the same note.","ref":91}
+      ] },
+      "first": [
+        "Tune the six main strings first, as on a normal guitar.",
+        "Tune the partner strings one by one. The four thin partners of the low strings sound an octave higher.",
+        "Tune until each pair sounds like one calm note, and then check all pairs again.",
+        "Press a chord close behind the frets and check each pair.",
+        "Strum slowly, so that the pick meets both strings of each pair."
+      ],
+      "technique": [
+        {"name":"Tune a pair","how":"Two strings that are almost the same make a slow wave in the sound. Tune until the wave stops.","try":"Play one pair. Turn one peg very slowly and listen to the wave.","ref":91},
+        {"name":"Strike the whole pair","how":"The pick must go through both strings. On many guitars the thin string lies on the upper side, so a stroke down meets it first.","try":"Pick one pair down and up. Listen how the sound changes.","ref":91}
+      ],
+      "faults": [
+        {"sign":"The thin G string breaks.","cause":"It is the highest and one of the thinnest strings of the guitar.","fix":"Bring it up to its note slowly and with care.","ref":91}
+      ],
+      "special": [
+        {"name":"Lower the strings","how":"Tune all strings a half step down, and put a capo on the first fret. A capo is a clamp over all strings.","dose":"As a normal tuning, for as long as you like.","care":"It takes some pull from the guitar and some work from the fingers.","ref":91,"evidence":"teachers"}
+      ]
+    },
+    "archtop-guitar": {
+      "as": "steel-string-guitar",
+      "form": { "how": "sit", "text": "In a big band the guitar player sits, often with the left leg over the right one, and the guitar rests at an angle on the knee. Freddie Green, who played with Count Basie for 50 years, held it almost flat. So his left wrist stayed nearly straight.", "points": [
+        {"at":"right-hand","text":"Loose, as if a broom handle could go through the closed hand.","ref":92},
+        {"at":"left-wrist","text":"Nearly straight when the guitar lies almost flat.","ref":93},
+        {"at":"instrument","text":"Tilt it by 20 to 45 degrees, as the room needs.","ref":92},
+        {"at":"feet","text":"In the big band, many players crossed the left leg over the right one.","ref":92,"also":[71]}
+      ] },
+      "technique": [
+        {"name":"Four in a bar","how":"The rhythm guitar of a big band plays one chord on each beat, soft and very even. The left hand lets go a little after each stroke, so that the chord is short.","try":"Play four beats with one chord. Loosen the left hand after each stroke.","ref":93},
+        {"name":"Small chords","how":"Begin with the full chord. Then leave out notes until two notes or one note sound. The left fingers silence the other strings.","try":"Play a chord with four notes, and then only its note on the D string.","ref":92,"also":[93]},
+        {"name":"The two sounds of the beat","how":"Beats 1 and 3 fall nearer the head of the guitar, and beats 2 and 4 nearer the bridge. The hand draws a flat figure eight.","try":"Draw the figure eight very large and slowly over muted strings. Then make it small.","ref":92}
+      ],
+      "faults": [
+        {"sign":"The guitar covers the singer and the bass.","cause":"The chords are too full and too long.","fix":"Play fewer notes and let the left hand loosen after each beat.","ref":93}
+      ]
+    },
+    "electric-guitar": {
+      "as": "steel-string-guitar",
+      "form": { "how": "stand", "text": "You stand with the guitar on a strap, or you sit with the strap on. The strap keeps the guitar at the same place, and the neck points a little up. The amplifier makes the loud sound, so the hands can stay light.", "points": [
+        {"at":"shoulders","text":"A wide strap spreads the weight on the left shoulder.","ref":94},
+        {"at":"right-hand","text":"The edge of the palm rests on the low strings that must be silent.","ref":95},
+        {"at":"right-elbow","text":"A hard edge under the elbow can press on a nerve. Move the arm.","ref":94},
+        {"at":"left-hand","text":"For bends, hook the thumb over the neck.","ref":96},
+        {"at":"feet","text":"Standing: the same weight on both feet. Sitting: both feet on the floor.","ref":99,"also":[71]}
+      ] },
+      "first": [
+        "Put on the strap. The guitar stays at its place when both hands let go.",
+        "Turn the amplifier to a low level and keep your ears away from the speaker.",
+        "Hold the pick loosely, with only a small tip.",
+        "Play one open string down and up, slowly.",
+        "Press one note close behind the fret, and stop it by loosening the finger."
+      ],
+      "technique": [
+        {"name":"Silence the other strings","how":"An amplifier makes each small noise loud. The picking hand rests on the lower strings, and the left fingers touch the higher ones.","try":"Press one note on a middle string and strum all six. Only this note may sound.","ref":95},
+        {"name":"Bend a string","how":"Two or three fingers push the string together, with the thumb over the neck. The wrist turns, and the fingers stay still. The ear checks the pitch.","try":"Play the note at the 12th fret of the B string. Then bend the 10th fret until it sounds the same.","ref":96,"also":[97]},
+        {"name":"Power chords with palm mute","how":"A power chord has only two notes. Rest the edge of the hand on the strings at the bridge and play short strokes down.","try":"Play two open strokes and two muted ones. Repeat for one minute.","ref":76}
+      ],
+      "faults": [
+        {"sign":"Bent notes sound out of tune.","cause":"You bend with one finger and do not know the note you want.","fix":"Play that note first. Then bend with helper fingers behind the main one.","ref":96},
+        {"sign":"Strings ring that you did not play.","cause":"No hand touches them.","fix":"Find out which hand can silence each free string. Repeat two beats slowly.","ref":95}
+      ],
+      "special": [
+        {"name":"Bends in tune","how":"Bend the note, let it come back, and check it against the pressed note. Then use the bend in a short phrase.","dose":"5 minutes for the pitch, 5 for bend and release, 5 for a phrase. This is the plan of a teaching page.","care":"Use light strings and helper fingers. Stop when the skin burns or the wrist hurts.","ref":97,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"In a survey in Portugal, 53 percent of 105 guitar players had been hurt by playing at some time, most often at the wrist, then at the lower back.","prevent":"Warm up, and stop when the wrist or the back hurts. See a doctor if it comes back. Players who did not warm up were hurt more often, but a survey cannot prove the cause.","ref":32,"evidence":"survey"},
+        {"text":"With an amplifier and a band, the sound can harm your ears for good. Long or repeated sound from 85 dBA can do this. A concert often has 94 to 110 dBA.","prevent":"Do not stand with your ears in front of the speaker. Use the lowest volume that works, and wear ear plugs for musicians in rehearsals and concerts. If your ears ring after you play, rest them. If it stays, see a doctor.","ref":114,"also":[115],"evidence":"clinical"}
+      ]
+    },
+    "electric-bass": {
+      "form": { "how": "stand", "text": "A wide strap carries the bass at all times, also when you sit. The body of the bass hangs between chest and hips, and the neck goes up at an angle. Then both arms can hang loose, and neither hand has to hold the bass.", "points": [
+        {"at":"shoulders","text":"A wide, soft strap spreads the weight. Drop the shoulders often.","ref":98},
+        {"at":"neck","text":"Put the music at the height of your eyes.","ref":99},
+        {"at":"feet","text":"Stand on both feet with the same weight.","ref":99},
+        {"at":"back","text":"A bass weighs 3 to 7 kilograms. Wear the strap also when you sit.","ref":99},
+        {"at":"left-wrist","text":"Keep it straight. Lift the neck of the bass if it bends.","ref":100},
+        {"at":"left-hand","text":"The thumb stands in the middle of the neck, behind fingers 1 and 2.","ref":100},
+        {"at":"left-elbow","text":"Let it hang. Do not rest it on the leg when you sit.","ref":100},
+        {"at":"right-hand","text":"Hanging and loose. The thumb rests on the edge of the pickup.","ref":101},
+        {"at":"instrument","text":"The head of the bass is between shoulder and eye.","ref":98}
+      ] },
+      "first": [
+        "Put on the strap and set the height. The hands let go, and the bass stays.",
+        "Turn on the amplifier at a low level, so that you do not have to pluck hard.",
+        "Rest the thumb on the pickup, directly above the lowest string.",
+        "Roll the index finger over the lowest string. Then the middle finger, in turn.",
+        "Press a note close behind the fret with little force."
+      ],
+      "technique": [
+        {"name":"Two fingers in turn","how":"Index and middle finger play in turn, always. A habit of one finger alone is easy at first and hard to lose later.","try":"Play 16 even notes on one open string, index and middle finger in turn.","ref":101,"also":[102]},
+        {"name":"Rolling stroke","how":"The finger rolls over the string and comes to rest on the next lower one. The sound is full, and that string is silent.","try":"Play the A string and feel how the finger stops on the E string.","ref":101},
+        {"name":"Let the amplifier work","how":"Pluck lightly. Near the neck the sound is warm, near the bridge it is bright.","try":"Turn the level up a little and pluck at half your force.","ref":101},
+        {"name":"One finger for each fret","how":"Four fingers stand over four frets. Do not stretch two neighbor fingers over more than one fret. Move the hand instead.","try":"Play four frets in a row high on the neck, where they are narrow. Then go lower.","ref":100},
+        {"name":"Silence with both hands","how":"The plucking hand silences the lower strings, and the first finger of the left hand lies flat over the higher ones.","try":"Play one note on the D string. Then touch the other strings: none may ring.","ref":100,"also":[101]},
+        {"name":"Cross the strings","how":"Keep index and middle finger in turn, also when you change the string.","try":"Play four notes on each open string, up and back, with a metronome.","ref":103},
+        {"name":"Thumb that wanders","how":"The thumb moves down with the hand and rests on the string below, so that the low strings stay silent.","try":"Go from the E string to the G string and let the thumb follow.","ref":101}
+      ],
+      "faults": [
+        {"sign":"The sound is thin and scratchy.","cause":"The finger pulls the string away from the bass.","fix":"Roll over the string toward the next one.","ref":101},
+        {"sign":"Low strings hum under your line.","cause":"Nothing silences them.","fix":"Let the thumb or the plucking finger rest on them.","ref":101},
+        {"sign":"The left wrist is bent.","cause":"The bass hangs too low or too flat.","fix":"Shorten the strap and lift the neck.","ref":98},
+        {"sign":"Notes buzz.","cause":"The finger is too far from the fret.","fix":"Stand as close behind the fret as you can. There it needs the least force.","ref":100}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Blocks of 10 to 15 minutes with a break of 2 minutes. The bass teachers that we read give no total. The break is a custom of a guitar teacher.","work":"Open strings with two fingers, then notes high on the neck.","goal":"Index and middle finger sound the same.","ref":15,"also":[101],"evidence":"teachers"},
+        {"when":"first year","time":"A few minutes of string crossing each day, and then songs. Change the length of your practice slowly.","work":"Notes with one finger for each fret, simple lines with a metronome.","goal":"You play a song from the beginning to the end with a steady beat.","ref":103,"also":[100],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians. Play half of the time standing.","work":"Lines over chords, silence between notes, recordings of yourself.","goal":"You play as well standing as sitting.","ref":8,"also":[98],"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Long concerts, five strings, other styles. In each pause, breathe out and drop the shoulders.","goal":"After a long evening on stage the back and the left hand feel normal.","ref":8,"also":[99],"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"band-row","why":"The weight of the bass hangs on one shoulder."},
+        {"exercise":"blade-set","why":"The muscles of the shoulder blade carry the strap side."},
+        {"exercise":"plank","why":"The trunk holds the body straight behind the weight."},
+        {"exercise":"wrist-lower","why":"It is for the forearm that presses thick strings."},
+        {"exercise":"finger-band","why":"It opens the hand after wide positions."}
+      ],
+      "special": [
+        {"name":"String crossing","how":"Play four notes on each open string, then two, then one, up and back. Index and middle finger always in turn.","dose":"A few minutes each day. This is the advice of a bass teacher.","care":"Clean before fast. Loosen the hand when it gets tight.","ref":103,"evidence":"teachers"},
+        {"name":"Half of the time standing","how":"Practice the same line sitting and then standing, with the same strap length.","dose":"Half of the practice. This is the advice of the same teacher.","care":"Sit down when the back gets tired, and move.","ref":98,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"In a survey of 141 professional players and students of the bass guitar and the double bass, the playing position had no clear link with pain. For the bass guitar the test was only about the right wrist. So it does not prove that posture is without effect.","prevent":"Change your position often. Stop when something hurts, and see a doctor if it comes back.","ref":104,"evidence":"survey"},
+        {"text":"A second study of the same kind of players found that players of several instruments did not have less pain than others.","prevent":"Do not count on another instrument as a rest. Make a real pause.","ref":105,"evidence":"survey"},
+        {"text":"With an amplifier and a band, the sound can harm your ears for good. Long or repeated sound from 85 dBA can do this. A concert often has 94 to 110 dBA.","prevent":"Do not stand with your ears in front of the speaker. Use the lowest volume that works, and wear ear plugs for musicians in rehearsals and concerts. If your ears ring after you play, rest them. If it stays, see a doctor.","ref":114,"also":[115],"evidence":"clinical"}
+      ]
+    },
+    "lap-steel": {
+      "form": { "how": "sit", "text": "This way to play comes from Hawaii. The guitar lies flat on your lap with the strings up. The left hand holds a steel bar, which only lies on the strings. The right hand plucks with a thumb pick and finger picks.", "points": [
+        {"at":"knees","text":"The neck lies on the left leg, a little above the knee.","ref":106},
+        {"at":"right-elbow","text":"The forearm rests on the edge of the guitar.","ref":106},
+        {"at":"right-wrist","text":"Arch it a little.","ref":106},
+        {"at":"left-hand","text":"Hold the bar loosely. The middle finger lies on the string behind it.","ref":106}
+      ] },
+      "first": [
+        "Lay the guitar flat on your lap.",
+        "Hold the bar with the thumb on top and the index, ring and little finger around it. This is the way of a method of 1916. The middle finger stays free.",
+        "Lay the bar on the strings exactly over a fret line. Do not press.",
+        "Pluck one string and listen: is the note right?",
+        "Slide slowly to the next line and stop exactly over it."
+      ],
+      "technique": [
+        {"name":"The bar over the line","how":"The fret lines are only marks. The bar stands over the line and parallel to it. The strings never touch the frets.","try":"Play one note at the 5th line and check it with a tuner.","ref":106},
+        {"name":"Guarding","how":"The middle finger lies on the string about 1 centimeter behind the bar. It stops the noise. On the pedal steel the ring and the little finger do this work, and you can try it here, too.","try":"Slide once with the finger and once without it. Listen.","ref":106,"also":[109]},
+        {"name":"Slides","how":"Do not lift the bar. Slide and stop exactly over the new line. The old method asks for few slides, with taste.","try":"Slide from the 5th to the 8th line, slowly. Listen for the end of the slide.","ref":106},
+        {"name":"Vibrato","how":"The bar moves back and forth by about 6 millimeters. It is quick but not hurried.","try":"Play a still note, and then add the vibrato at its end.","ref":106}
+      ],
+      "faults": [
+        {"sign":"The bar rattles.","cause":"It is pressed down, or it is held tightly.","fix":"Let its weight do the work.","ref":106},
+        {"sign":"You hear a whistle behind the bar.","cause":"The strings swing on that side, too.","fix":"Lay the middle finger on the strings behind the bar.","ref":106},
+        {"sign":"The notes are out of tune.","cause":"The bar does not stop exactly over the line.","fix":"Stop directly over the line, and listen.","ref":106}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"We found no source with minutes for the lap steel. 10 minutes of slow work on one string are the custom of a slide guitar teacher.","work":"One string, three lines, slow slides.","goal":"Each slide ends on the right note.","ref":80,"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 15 minutes with a break of 2 minutes, 15 to 30 minutes in a day. This is a custom of guitar teachers.","work":"Songs with one or two strings, guarding, first vibrato.","goal":"You play a slow song in tune.","ref":36,"also":[15],"evidence":"teachers"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"Chords with a straight bar, other tunings, playing with a singer.","goal":"Two notes together are in tune.","ref":8,"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"New tunings, and chords with the bar at a slant.","goal":"The notes are in tune, also when the bar lies at a slant.","ref":8,"also":[107],"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"chin-back","why":"The head looks down at the lap for a long time."},
+        {"exercise":"blade-set","why":"Both arms reach forward and down."},
+        {"exercise":"back-twist","why":"It moves the upper back after long sitting."},
+        {"exercise":"wrist-circles","why":"The left wrist makes the slides and the vibrato."}
+      ],
+      "special": [
+        {"name":"One string in tune","how":"Sound a long low note, for example from a tuner. Play three notes of a scale on one string and compare each with it.","dose":"10 minutes. This is the custom of a slide guitar teacher.","care":"Look up between two tunes, so that the neck can rest.","ref":80,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"We found no study of steel guitar players. A pedal steel teacher reminds his students to keep the head up, the shoulders back and the elbows low.","prevent":"Do the same with the lap steel. Look up between two tunes, and stand up in each pause. Stop when neck or shoulder hurt, and see a doctor if it comes back.","ref":108,"evidence":"teachers"}
+      ]
+    },
+    "pedal-steel": {
+      "form": { "how": "sit", "text": "You sit at the middle of a small table with strings, in front of about the 12th fret line. The left hand moves a steel bar, the right hand plucks, the left foot works the pedals and the right foot the volume. The knees move levers, too.", "points": [
+        {"at":"back","text":"Keep it straight and sit close to the middle.","ref":109},
+        {"at":"head","text":"Chin up and back. The strings are easy to stare at.","ref":108},
+        {"at":"shoulders","text":"Shoulders back, elbows down.","ref":108},
+        {"at":"left-elbow","text":"Both elbows make a right angle.","ref":109},
+        {"at":"knees","text":"The thighs are level or point a little down.","ref":109},
+        {"at":"feet","text":"Left heel on the floor, toes over pedals A and B.","ref":109},
+        {"at":"left-hand","text":"Ring and little finger lie on the strings behind the bar.","ref":109},
+        {"at":"right-hand","text":"A thumb pick and two finger picks. The hand stays on the strings.","ref":109}
+      ] },
+      "first": [
+        "Set the seat so that the thighs are level and the left heel stands in front of the B pedal.",
+        "Put on the picks. Lay the bar straight over a fret line.",
+        "Pluck one string with the thumb. Stop it with the edge of the palm.",
+        "Pluck two strings together with thumb and finger, and stop them again.",
+        "Press pedals A and B while two strings ring. Hear how the chord changes."
+      ],
+      "technique": [
+        {"name":"Blocking","how":"Strings ring for a long time, so you must stop them. The edge of the palm, the knuckles or the fingers come back to the strings after each note. Learn this first.","try":"Pluck a string, count one, stop it. Repeat on three strings.","ref":109,"also":[107,110]},
+        {"name":"The bar","how":"It stands over the fret line, at a right angle to the strings. The pressure is light and even. The fingers behind it silence the strings.","try":"Go from the 3rd to the 8th line and stop exactly. Watch the bar and not the right hand.","ref":108,"also":[109]},
+        {"name":"Pedals A and B","how":"The foot turns on its heel and presses A, B or both. Press softly. Do not stamp.","try":"Press A and B in four slow steps: none, B, A and B, none.","ref":108},
+        {"name":"Volume pedal","how":"It keeps a note alive while it dies. Keep it about half to two thirds down, and move it little. Some teachers unplug it for a part of the practice.","try":"Play a note and add volume so slowly that it seems to stay the same.","ref":108,"also":[107]},
+        {"name":"Two notes in a scale","how":"Play a scale in thirds or sixths. A third is the distance from C to E, a sixth the one from C to A. Use pedals for some steps and the bar for others.","try":"Play four steps of a scale with two strings, once with the bar and once with a pedal.","ref":108},
+        {"name":"Vibrato","how":"Some players roll the bar a little, others slide it. Both ways are in use.","try":"Play a long note still, and add a slow roll at its end.","ref":108}
+      ],
+      "faults": [
+        {"sign":"Everything rings into one cloud.","cause":"The strings are not stopped.","fix":"Go back to one string: pluck, stop, pluck, stop. This can take months.","ref":110},
+        {"sign":"The right hand jumps up after each note.","cause":"It leaves the strings.","fix":"Keep it close. The hand rests between two notes.","ref":110},
+        {"sign":"Notes are out of tune.","cause":"The bar is not over the line, or it lies at a slant.","fix":"Set the bar straight over the line, and check the note with a tuner.","ref":108}
+      ],
+      "grow": [
+        {"when":"first weeks","time":"Blocks of 10 to 15 minutes with a break of 2 minutes. The steel guitar teachers that we read give no minutes. The numbers are the custom of a guitar teacher.","work":"Pluck and stop, with a metronome. The bar on one line.","goal":"A clean note and a clean silence.","ref":15,"also":[109],"evidence":"teachers"},
+        {"when":"first year","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"Pedals A and B, three chords, slow songs.","goal":"The foot presses in time with the music.","ref":8,"also":[109],"evidence":"clinical"},
+        {"when":"years 2 to 5","time":"Blocks of 25 minutes with a pause of 5 minutes. This is general advice for musicians.","work":"Scales in thirds and sixths, faster picking, the volume pedal with taste.","goal":"You play behind a singer and leave room.","ref":8,"also":[108],"evidence":"clinical"},
+        {"when":"long-term player","time":"Blocks of 25 minutes with a pause of 5 minutes, or a pause of 10 to 15 minutes after 45 to 60 minutes. This is general advice for musicians.","work":"Knee levers, new tunings, solos at half speed.","goal":"Hands, feet and knees work without a look.","ref":8,"evidence":"clinical"}
+      ],
+      "strong": [
+        {"exercise":"chin-back","why":"The eyes stay on the strings, and the head follows them."},
+        {"exercise":"hip-march","why":"Feet and knees work under the table while you sit."},
+        {"exercise":"blade-set","why":"Both arms are in front of you for hours."},
+        {"exercise":"back-twist","why":"It moves the trunk after long sitting."},
+        {"exercise":"sit-stand","why":"It gives the legs other work than pedals."}
+      ],
+      "special": [
+        {"name":"Pluck and stop","how":"Set a slow metronome. Pluck on the first click and stop the string on the second. Then change the string.","dose":"The teachers give no number. Go slowly and add speed when each silence is clean.","care":"Keep the wrist loose. Rest when the hand gets tight.","ref":109,"evidence":"teachers"},
+        {"name":"Feet alone","how":"Without the right hand, press pedal A, then B, then both. The heel stays on the floor.","dose":"The teacher gives no number. A few slow rounds before you play.","care":"Press softly. Do not stamp.","ref":108,"evidence":"teachers"}
+      ],
+      "watch": [
+        {"text":"We found no study of steel guitar players. A teacher reminds his students to keep the head up, the shoulders back and the elbows low.","prevent":"Look up often, stand up in each pause, and set the seat so that the thighs are level. Stop when neck or back hurt, and see a doctor if it comes back.","ref":108,"evidence":"teachers"}
+      ]
+    }
+  },
+  "studies": [
+    {"id":"lute-open-courses","name":"Open courses, thumb and index finger","for":["lute","archlute","vihuela"],"level":"first weeks","abc":"X:1\nT:Open courses\nM:4/4\nL:1/4\nQ:1/4=60\nK:C\nG G G G | D D D D | A, A, A, A, | F, F, F, F, | C, C, C, C, | G,, G,, G,, G,, | C, C, F, F, | A, A, D D | G4 |]\n","how":"The thumb plays beats 1 and 3, and the index finger plays beats 2 and 4. Begin at 60. Listen for both strings of each pair and for two fingers that sound the same. Later go to 80, or play two notes for each beat at 60. Play it two or three times, and stop when the hand gets tight.","from":"A simple pattern that belongs to nobody. Thumb and index finger in turn is the first exercise of the Lute Society.","ref":2},
+    {"id":"carcassi-three-fingers","name":"Arpeggio with three fingers, No. 1","for":["classical-guitar","romantic-guitar","steel-string-guitar"],"level":"first year","abc":"X:1\nT:Arpeggio with three fingers, No. 1\nM:4/4\nL:1/8\nQ:1/4=60\nK:C\n|: (3C,CE (3G,CE (3C,CE (3G,CE | (3G,,B,F (3G,B,F (3G,,B,F (3G,B,F :| [C,G,CE]4 z4 |]\n","how":"Thumb, index finger, middle finger, in each group of three. Put down all left fingers of the chord first, and lift them only after its last note. Begin at 60 and go to 90 when all notes have the same length. Carcassi asks for each pattern several times.","from":"Matteo Carcassi, New and Improved Method for the Guitar, 1853, page 16","ref":22},
+    {"id":"giuliani-29","name":"Right-hand study No. 29","for":["classical-guitar","romantic-guitar"],"level":"years 2 to 5","abc":"X:1\nT:Right-hand study, Op. 1 No. 29\nM:4/4\nL:1/16\nQ:1/4=50\nK:C\n|: (6:4:6C,G,CG,EG, (6:4:6E,G,CG,EG, (6:4:6C,G,CG,EG, (6:4:6E,G,CG,EG, | (6:4:6B,,G,DG,FG, (6:4:6D,G,DG,FG, (6:4:6B,,G,DG,FG, (6:4:6D,G,DG,FG, :| [C,E,G,CE]16 |]\n","how":"Fingers: thumb, index, middle, index, ring, index. The index finger comes back on every second note, so keep it soft. Begin at 50 and go to 70 when it stays loose. Bring out the bass one time and the top note the next time.","from":"Mauro Giuliani, Studio per la chitarra, Op. 1, 1812, No. 29","ref":111},
+    {"id":"giuliani-100","name":"Right-hand study No. 100","for":["classical-guitar","romantic-guitar"],"level":"long-term player","abc":"X:1\nT:Right-hand study, Op. 1 No. 100\nM:4/4\nL:1/16\nQ:1/4=60\nK:C\n|: C,EEE E,EEE G,EEE CEEE | B,,FFF D,FFF G,FFF DFFF :| [C,E,G,CE]16 |]\n","how":"The fingers change: thumb, ring, middle, index, and then thumb, index, middle, ring. The three high notes must be like one long note. Begin at 60 and go to 90. If it gallops, go back. Two or three rounds are enough, and then open the hand.","from":"Mauro Giuliani, Studio per la chitarra, Op. 1, 1812, No. 100","ref":111},
+    {"id":"cristofaro-repeated","name":"Sixteenth notes, each played twice","for":["mandolin"],"level":"years 2 to 5","abc":"X:1\nT:Exercise on repeated sixteenths\nM:2/4\nL:1/16\nQ:1/4=60\nK:A\nE2 | AAcc ffee | ddcc BBAA | GGAA BBcc | ee^d^d =d=dFF | BBdd ff=f=f | ee^d^d =d=dcc | BB^A^A BB^B^B | ccAA EEEE | AAcc ffee | ddcc BBAA | GGAA BBcc | ee^d^d =d=dFF | dd=F=F ddEE | ccEE AAGG | FFBB AAGG | A2E2 A,2z2 |]\n","how":"Always down and up, also when the string changes. Begin at 60 with a loose wrist, and go to 90. Both strokes on a note must sound the same. Play four bars, rest the hand, and then play the next four.","from":"F. de Cristofaro, Method for Mandolin, 1894, page 57","ref":39},
+    {"id":"bochsa-lento","name":"Lesson 1, Lento","for":["harp","celtic-harp"],"level":"first year","abc":"X:1\nT:Lesson 1, Lento\nM:4/4\nL:1/4\nQ:1/4=60\nV:1 name=\"Harp, right hand\" clef=treble\nV:2 name=\"Harp, left hand\" clef=bass\nK:C\nV:1\nC2 E2 | G2 c2 | B2 B2 | c2 G2 | E2 G2 | c2 e2 | d2 d2 | c4 |\ne2 c2 | G4 | f2 d2 | G4 | e2 c2 | A4 | [DB]2 [DB]2 | [Ec]4 |]\nV:2\n[C,,C,]4 | [C,,C,]4 | [G,,G,]4 | [C,,C,]4 | [C,C]4 | [C,C]4 | [G,,G,]4 | [C,,C,]4 |\n[C,C]4 | [C,C]4 | [B,,B,]4 | [B,,B,]4 | [C,C]4 | [F,,F,]2 D,2 | [G,,G,]2 [G,,G,]2 | [C,,C,]4 |]\n","how":"Learn each hand alone, and then both together. Place the next fingers before you play them. Let each finger close softly, and let the octaves of the left hand ring. On a small harp without the low strings, play only the upper note of each octave. Begin at 60 and stay slow: Lento means slow. Play it softly two times.","from":"Nicolas Charles Bochsa, New and Improved Method of Instruction for the Harp, about 1840, page 55","ref":44},
+    {"id":"banjo-roll","name":"Forward and back roll on open strings","for":["banjo"],"level":"first weeks","abc":"X:1\nT:Forward and back roll\nM:4/4\nL:1/8\nQ:1/4=60\nK:C\n|: G,B,DG DB,G,D | G,B,DG DB,G,D :| [G,B,D]8 |]\n","how":"Strings 3, 2, 1, 5, 1, 2, 3, 1. Fingers: thumb, index, middle, thumb, middle, index, thumb, middle. Begin with one note for each click, and later two. Listen for eight notes of the same length and loudness. Two minutes without a stop are enough.","from":"A usual roll that belongs to nobody","ref":65},
+    {"id":"bass-open-strings","name":"Four notes on each open string","for":["electric-bass"],"level":"first weeks","abc":"X:1\nT:Open strings\nM:4/4\nL:1/4\nQ:1/4=60\nK:C\nE,,, E,,, E,,, E,,, | A,,, A,,, A,,, A,,, | D,, D,, D,, D,, | G,, G,, G,, G,, | G,, G,, G,, G,, | D,, D,, D,, D,, | A,,, A,,, A,,, A,,, | E,,,4 |]\n","how":"Index and middle finger in turn, also when the string changes. The strings that you do not play stay silent. Begin at 60 and go to 100 when the sound is even. Later play two notes on each string, and then one.","from":"A simple pattern that belongs to nobody","ref":103}
+  ]
+}

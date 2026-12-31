@@ -15,6 +15,7 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 | Stage | Who played together in a year, from a duke's court in 1568 to an orchestra of today. Each player has the instrument and the clothes of that time, and for nine of them you can hear and read a piece that they played |
 | Instruments | A walk through seven periods with more than 200 instruments. Each period is drawn in the technique of its own time. Click an instrument to see its story, its player, what it grew out of and what came after it |
 | Workshop | Instruments and mechanisms that you can take apart, with a list of their parts. Play a note, and the drawing shows what moves and what swings |
+| How to play | A jointed wooden figure shows how one sits or stands with an instrument, and what to practice from the first weeks to a player of many years. It moves through exercises for the body, and the page tells when to rest and when to see a doctor |
 | Range | One keyboard from the lowest to the highest note of music, and above it the notes that each instrument can play |
 | Sound | Why things make tones, and why a flute does not sound like a clarinet. Large strings, tubes, bars and skins swing in slow motion, and you change them |
 | Score | Short pieces as a score that you can play. You can change the text of the score, or write your own |
@@ -89,6 +90,7 @@ The page is plain JavaScript modules, with three.js for the drawing.
 | `src/scenes/` | One file for each scene. See [docs/SCENES.md](docs/SCENES.md) |
 | `src/instruments/` | The models. Code makes each one from real dimensions. See [docs/MODELS.md](docs/MODELS.md) |
 | `src/sound/` | The player of the recordings, and the calculated sounds. See [docs/SOUND.md](docs/SOUND.md) |
+| `data/play/` | How one plays: the guides, the exercises and the studies. See [docs/PLAY.md](docs/PLAY.md) |
 | `data/` | The facts with their sources, the scores and the tours. See [docs/DATA.md](docs/DATA.md) |
 | `assets/` | The recordings, the pictures for links, and the icon |
 | `tools/` | The local server, the checks, the scripts that write the search list, the text pages and the site, and the tools for pictures, sounds and scores |
@@ -107,7 +109,7 @@ Three files are made from others. A test fails when one of them is old:
 
 | Command | Writes | Run it after a change of |
 | --- | --- | --- |
-| `node tools/search.mjs` | `data/search.json`, the names that the search finds | An instrument, model, ensemble, piece or tour |
+| `node tools/search.mjs` | `data/search.json`, the names that the search finds | An instrument, model, ensemble, piece, tour, guide or exercise |
 | `node tools/sources.mjs` | `SOURCES.md` | A source |
 | `node tools/preload.mjs` | The list in `index.html` of the files that the browser gets at once | An `import`, a style or a small model |
 
@@ -128,6 +130,7 @@ If the site gets another address, change the `canonical` link, `og:url` and `og:
 - A model shows one typical instrument. Instruments of the same kind differ, and an old one was often changed later.
 - The first year of an instrument is often an estimate. The page then says "about".
 - A range is the usual one. Good players go further.
+- The page How to play gives general information. It is no medical advice, and it does not take the place of a teacher, a doctor or a physiotherapist.
 - We seldom know exactly where each player sat. If a source tells it, the page of the ensemble says so.
 - TakeNote is an independent project. The makers of the instruments have no part in it and do not endorse it. Their names and trademarks belong to them.
 
