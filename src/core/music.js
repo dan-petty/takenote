@@ -12,10 +12,25 @@ export const name = n => `${NAMES[((n % 12) + 12) % 12]}${Math.floor(n / 12) - 1
 /** The same with the signs of printed music. */
 export const pretty = n => (typeof n === 'number' ? name(n) : n).replace('#', '\u266f').replace(/^([A-G])b/, '$1\u266d');
 export const isBlack = n => [1, 3, 6, 8, 10].includes(((n % 12) + 12) % 12);
-/** The first key of a keyboard with so many keys: a C near the usual notes of an instrument, but one from which the letters A to K play as many of its notes as they can. One white key without a note does no harm. range: [low, high, middle]. */
-export function firstKey([low, high, middle = (low + high) / 2], keys) {
-  const near = Math.floor((middle - (keys - 3) / 2) / 12) * 12, plays = c => Math.min(10, Math.min(high, c + 12) - Math.max(low, c));
-  return Array.from({ length: 10 }, (_, i) => i * 12).sort((c, d) => plays(d) - plays(c) || Math.abs(c - near) - Math.abs(d - near))[0];
+const down = n => Math.floor(n / 12) * 12, up = n => Math.ceil(n / 12) * 12; // the C at or below a note, and at or above it
+/** The narrowest white key of the page in pixels. WCAG 2.2 asks for 24. With two more a phone on its side gets three octaves, and one held upright keeps one octave with keys of 47: two octaves would leave 25 for a finger. */
+const KEY = 26;
+/** How many octaves a row of keys has room for: 3, 2 or 1. */
+export const octaves = width => [3, 2].find(n => width >= (7 * n + 1) * KEY) ?? 1;
+/**
+ * What the keyboard shows of an instrument when it opens: { first, keys, home }. range: [low, high, middle]. room: how many octaves fit.
+ * home: the C on which the letters begin. It lies near the usual notes, but A to K play as many notes as they can. One white key without a note does no harm. A letter plays the same note on a small keyboard and on a large one.
+ * A range that fits is there as a whole, from a C if that works. It gets no octave that has no note, but always two where they fit: eight keys over the whole row look like a toy.
+ * Of a longer range three octaves have the letters in the middle. But up to three notes at the low end, as Bb1 and B1 of a bass clarinet, are not worth an octave.
+ */
+export function keyboard([low, high, middle = (low + high) / 2], room) {
+  const near = down(middle - 5), plays = c => Math.min(10, Math.min(high, c + 12) - Math.max(low, c)), home = Array.from({ length: 10 }, (_, i) => i * 12).sort((c, d) => plays(d) - plays(c) || Math.abs(c - near) - Math.abs(d - near))[0];
+  for (let n = Math.min(2, room); n <= room; n++) for (const first of [down(low), Math.floor(low) - isBlack(Math.floor(low))]) if (high <= first + 12 * n) return { first, keys: 12 * n + 1, home };
+  return { first: room < 3 ? home : Math.max(down(low + 3), home - 12), keys: 12 * room + 1, home };
+}
+/** The same keyboard an octave lower or higher, by: -12 or 12. The keys go as far as there are notes, and then the letters go on alone. */
+export function shifted({ first, keys, home }, [low, high], by) {
+  const at = (c, last) => Math.max(down(low), Math.min(last, c + by)); return { first: low >= first && high < first + keys ? first : at(first, up(high) - keys + 1), keys, home: at(home, up(high) - 12) };
 }
 /** The frequency of a note in Hz. a4: the pitch of the A, which was lower in many places before 1859. */
 export const hz = (n, a4 = 440) => a4 * 2 ** ((n - 69) / 12);
