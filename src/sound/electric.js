@@ -348,12 +348,14 @@ export const electric = {
   leslie(c, out, o) { const box = cabinet(c, out, o.at, o), b = new Bench(c, box.in, o), stop = b.end(.03); box.until = Infinity; for (const t of box.turns) t.stop(o.at + 1e6); b.chain(tonewheels(b, o), b.filter('lowpass', 6000, .7), b.gate); let mine = 1; box.held = (box.held || 0) + 1; return when => { const s = stop(when); box.held -= mine; mine = 0; if (box.held < 1) { box.until = when; for (const t of box.turns) t.stop(when + 5); } return s + .06; }; },
   /** Tubes that make a buzz, almost a square wave, with a filter and a strong vibrato. */
   clavioline(c, out, o) { const b = new Bench(c, out, o), { width = .3, vibrato = [6.3, 24] } = o, { tied } = b.single('clavioline', 0); b.sway(vibrato[0], vibrato[1], b.pitch, { grow: .02 }); const key = b.rise(tied ? .009 : .021); b.chain(b.osc(pulse(c, width)), b.filter('highpass', 520, .8), b.gain(1.6), b.shape(tube(1.6, .2), 4), b.filter('peaking', 1500, 1.2, 5), b.filter('lowpass', 4200, 1), key, b.gate); return b.end(.05); },
+  /** A string and a pickup, clean. */
+  guitar(c, out, o) { const b = new Bench(c, out, o); b.chain(pickup(b, o), b.gate); return b.end(o.damp ?? .14); },
   /** A steel bar on the string: it slides from the last note and shakes. swell: the foot opens the loudness after the pluck. */
   steel(c, out, o) {
     const b = new Bench(c, out, o), all = state(c), old = all.steel, { swell = 0, scoop = 1, vibrato = [5.2, .006] } = o, near = old && b.at - old.until < 1.5 && old.at <= b.at && Math.abs(Math.log2(old.hz / o.hz)) < .45, from = near ? old.hz / o.hz : 2 ** (-scoop / 12), now = (all.steel = { hz: o.hz, at: b.at, until: Infinity }); b.ends.push(when => { now.until = when; });
     const s = pickup(b, o, { from, tau: near ? .05 : .035, wait: .015 }), foot = b.gain(swell ? .12 : 1); if (swell) foot.gain.setTargetAtTime(1, b.at + .01, swell); const g = b.gain(0); g.gain.setValueAtTime(0, b.at + .35); g.gain.linearRampToValueAtTime(vibrato[1], b.at + .8); b.osc('sine', vibrato[0], 0, { free: true, to: b.at + 6 }).connect(g); g.connect(b.string.playbackRate); b.chain(s, foot, b.filter('lowpass', 5200, .7), b.gate); return b.end(.2);
   },
-  /** A string and a pickup through tubes, tone knobs and a speaker. */
+  /** The same string through tubes, tone knobs and a speaker. */
   amplifier(c, out, o) { const b = new Bench(c, out, o); b.chain(amplifier(b, pickup(b, o), o), b.gate); return b.end(.12); },
   /** Two transistors that are far too loud for themselves: the wave becomes almost square, but not the same above and below. */
   fuzz(c, out, o) { const b = new Bench(c, out, o); speaker(b, b.chain(pickup(b, o), b.gain(28), b.shape(x => (x > 0 ? tanh(3 * x) : .62 * tanh(5 * x)) * Math.min(1, Math.abs(x) * 90)), b.filter('highpass', 110, .7), b.filter('lowpass', 3600, .8)), 4200).connect(b.gate); return b.end(.1); },

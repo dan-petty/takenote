@@ -1,4 +1,4 @@
-// More calculated voices: two tools that work with tape, a step sequencer, and a synthesizer that feels the finger.
+// More calculated voices: two tools that work with tape, an organ with transistors, a step sequencer, and a synthesizer that feels the finger.
 // The first half fills lists of samples with plain arithmetic, so that node can test the pitch, the loudness and the loops. The recipes at the end play them. See docs/SOUND.md.
 // This file does not import recipes.js, which imports this one: a circle of modules fails when a page loads them in another order.
 import { dice, fretted, ladder, speech, string } from './electric.js';
@@ -15,6 +15,18 @@ class Filter {
   constructor(high = false) { this.high = high; this.p = this.r = 0; }
   set(hz, q, rate) { const w = TAU * Math.min(hz, rate * .42) / rate, c = Math.cos(w), k = Math.sin(w) / 2 / q, n = 1 / (1 + k), m = this.high ? (1 + c) / 2 * n : (1 - c) / 2 * n; this.b0 = m; this.b1 = this.high ? -2 * m : 2 * m; this.a1 = -2 * c * n; this.a2 = (1 - k) * n; return this; }
   run(v) { const y = this.b0 * v + this.p; this.p = this.b1 * v - this.a1 * y + this.r; this.r = this.b0 * v - this.a2 * y; return y; }
+}
+
+/**
+ * An organ with transistors. Twelve oscillators make the highest notes, and circuits halve them, so the ranks of a key are square waves in fixed steps from each other.
+ * ranks: [steps from the key, loudness] for the drawbars 16, 8, 4 and IV. flute: the share that goes through a soft filter, reed: the share that does not. vibrato: Hz and cents, one speed for all keys.
+ */
+export function divided({ hz, rate, ranks = [[-12, .7], [0, 1], [12, .8], [19, .3], [24, .3], [28, .25], [36, .25]], flute = .8, reed = .55, vibrato = [6.5, 9], seconds = .92 }) {
+  const turns = near(seconds * hz / 2), len = Math.round(turns * 2 / hz * rate), shakes = near(vibrato[0] * len / rate), deep = vibrato[1] * Math.LN2 / 1200, data = new Float32Array(len), before = Math.round(rate * .04), turn = TAU * shakes / len;
+  const voices = ranks.map(([s, a]) => [near(s % 12 ? turns * 2 * up(s) : turns * 2 ** (s / 12 + 1)) / len, a]).filter(([d]) => d * rate < 9000), sum = new Float32Array(len), soft = new Filter().set(Math.max(600, hz * 1.3), .7, rate), thin = new Filter(true).set(Math.max(260, hz * .9), .7, rate), end = new Filter().set(6500, .6, rate);
+  for (const [d, a] of voices) { let p = 0, run = d; for (let i = 0; i < len; i++) { if (i % 16 === 0) run = d * (1 + deep * Math.sin(turn * (i + 8))); sum[i] += a * pulse(p, d); p += run; if (p >= 1) p--; } }
+  for (let i = -before; i < len; i++) { const v = sum[i < 0 ? i + len : i], y = end.run(flute * 1.5 * soft.run(v) + reed * .5 * thin.run(v)); if (i >= 0) data[i] = y; } // the filters begin a little earlier, so that the end of the loop fits its start
+  return { data: level(data, rate), loop: [0, len / rate] };
 }
 
 /**
@@ -86,6 +98,7 @@ const start = (c, out, x, at, loud, more) => samples(c, out, x, at, loud, { rise
 const split = ({ note: n, hz, at, force, level: list, release, ...w }) => ({ n, hz, at, loud: force ** 1.4 * table(list, n), force: step(force), release, w });
 
 export const moreElectronic = {
+  divided(c, out, o) { const { hz, at, loud, release = .04, w } = split(o), v = start(c, out, note(divided, { hz, rate: c.sampleRate, ...w }), at, loud); return when => stop(v, when, release); },
   /** The string ends with the key. The tape runs on, and its echoes go out slowly. */
   echoes(c, out, o) { const { n, hz, at, loud, release = 1.1, w } = split(o), { dry, wet, half } = note(echoes, { hz, note: n, rate: c.sampleRate, ...w }), a = start(c, out, { data: dry }, at, loud, { rise: .001 }), b = start(c, out, { data: wet, rate: half }, at, loud); return when => { stop(a, when, .07); return stop(b, when + .3, release) + .3; }; },
   /** The key sets the speed of the tape. A second machine plays the same loop a little slower (apart), so the two voices slowly slide away from each other. */

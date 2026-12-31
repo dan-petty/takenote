@@ -6,12 +6,6 @@
    "url": "https://freesound.org/people/nikerk/packs/42113/",
    "license": "CC0 1.0"
   },
-  "thirdnail-roto-toms": {
-   "title": "Roto-Toms",
-   "publisher": "Thirdnail on Freesound",
-   "url": "https://freesound.org/people/Thirdnail/packs/42828/",
-   "license": "CC0 1.0"
-  },
   "beskhu-beatbox": {
    "title": "Human beat box",
    "publisher": "beskhu on Freesound",
@@ -24,24 +18,10 @@
    "url": "https://freesound.org/people/YleArkisto/sounds/455592/",
    "license": "CC BY 4.0"
   },
-  "thunder-sheet-freesound": {
-   "title": "Thunder Sheet, and Thundersheet",
-   "publisher": "jfmcrae, and a user who left, on Freesound",
-   "url": "https://freesound.org/people/jfmcrae/packs/28805/",
-   "also": "https://freesound.org/s/241777/",
-   "license": "CC0 1.0"
-  },
   "freepats-player-piano": {
    "title": "Piano FB: a Francis Bacon player piano",
    "publisher": "Piotr Barcz and FreePats",
    "url": "https://github.com/freepats/old-piano-FB",
-   "license": "CC0 1.0"
-  },
-  "quick-harmonium": {
-   "title": "Harmonium Samples: All Keys and Drones, cut by cabled_mess",
-   "publisher": "donyaquick and cabled_mess on Freesound",
-   "url": "https://freesound.org/people/donyaquick/sounds/330410/",
-   "also": "https://freesound.org/people/cabled_mess/packs/29512/",
    "license": "CC0 1.0"
   },
   "lurie-carillon": {
@@ -55,12 +35,6 @@
    "publisher": "Martin Parker and Jenny Nex, University of Edinburgh",
    "url": "https://doi.org/10.7488/ds/8090",
    "license": "CC BY 4.0"
-  },
-  "katzmann-electric-violin": {
-   "title": "Electric Violin Reiter Samples",
-   "publisher": "Reinhard Katzmann",
-   "url": "https://archive.org/details/ElectricViolinReiterSampleC",
-   "license": "CC BY-SA 3.0 DE"
   },
   "serna-viola-da-gamba": {
    "title": "Allegro from 27 Pieces for Solo Viola da Gamba by Carl Friedrich Abel",
@@ -87,24 +61,6 @@
     "78": "764/764709_2039537-hq.ogg#cents=-11",
     "81": "764/764690_2039537-hq.ogg#cents=20",
     "84": "764/764699_2039537-hq.ogg#cents=18"
-   }
-  },
-  "roto-toms": {
-   "source": "thirdnail-roto-toms",
-   "what": "Roto-toms of a school band, struck with a drumstick and tuned to seven notes",
-   "kind": "ring",
-   "sec": 2.4,
-   "fade": 0.3,
-   "base": "https://cdn.freesound.org/previews/",
-   "checked": "The tones of a skin do not fit one note. The cents come from the lowest tone, which is 16 dB or more above all others half a second after the stroke.",
-   "notes": {
-    "52": "788/788849_7258681-hq.ogg#cents=-16",
-    "54": "788/788855_7258681-hq.ogg#cents=-22",
-    "57": "788/788838_7258681-hq.ogg#cents=-49",
-    "59": "788/788843_7258681-hq.ogg#cents=1",
-    "61": "788/788846_7258681-hq.ogg#cents=-53",
-    "63": "788/788852_7258681-hq.ogg#cents=-17",
-    "65": "788/788858_7258681-hq.ogg#cents=-3"
    }
   },
   "beatboxing": {
@@ -140,19 +96,6 @@
     "64": "455/455592_4415905-hq.ogg#t=17.4,23.6"
    }
   },
-  "thunder-sheet": {
-   "source": "thunder-sheet-freesound",
-   "what": "Thunder sheets: one wobbles, a mallet strikes one at the corner, and soft mallets roll on it",
-   "kind": "hit",
-   "sec": 6,
-   "fade": 1.8,
-   "base": "https://cdn.freesound.org/previews/",
-   "notes": {
-    "48": "241/241777_4404173-hq.ogg#t=0,5.6",
-    "50": "512/512923_11243724-hq.ogg",
-    "52": "512/512921_11243724-hq.ogg"
-   }
-  },
   "player-piano": {
    "source": "freepats-player-piano",
    "what": "An old player piano from Francis Bacon, played by hand on its keys. It is a little out of tune, as many of these pianos are",
@@ -173,24 +116,6 @@
     "83": "B5.flac",
     "90": "F%236.flac",
     "98": "D7.flac"
-   }
-  },
-  "harmonium": {
-   "source": "quick-harmonium",
-   "what": "A harmonium from India with a bellows for one hand. It has free reeds of metal, as a harmonium with pedals has. Each key moves two of them, one octave apart. The notes above D5 are the sound of D5, moved up",
-   "kind": "hold",
-   "base": "https://cdn.freesound.org/previews/",
-   "notes": {
-    "41": "523/523883_5450487-hq.ogg",
-    "45": "523/523851_5450487-hq.ogg",
-    "48": "523/523878_5450487-hq.ogg",
-    "51": "523/523880_5450487-hq.ogg",
-    "54": "523/523861_5450487-hq.ogg",
-    "58": "523/523853_5450487-hq.ogg",
-    "62": "523/523863_5450487-hq.ogg",
-    "66": "523/523862_5450487-hq.ogg",
-    "70": "523/523852_5450487-hq.ogg",
-    "74": "523/523864_5450487-hq.ogg"
    }
   },
   "carillon": {
@@ -237,26 +162,6 @@
     "80": "A5_081_A5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg039.wav",
     "85": "D6_086_D6_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg044.wav"
    }
-  },
-  "electric-violin": {
-   "source": "katzmann-electric-violin",
-   "what": "An electric violin with five strings from the maker Reiter. The notes above E6 are the sound of E6, moved up",
-   "kind": "hold",
-   "fade": 0.1,
-   "base": "https://archive.org/download/ElectricViolinReiterSampleC/",
-   "notes": {
-    "55": "eviol_c.ogg#t=6.7,7.82&loop=.66,.9992",
-    "59": "eviol_g.ogg#t=4.06,5.38&loop=.25,.7514",
-    "62": "eviol_d.ogg#t=.88,2.24&loop=.41,1.0895",
-    "66": "eviol_g.ogg#t=9.95,10.9&loop=.42,.8214",
-    "69": "eviol_a.ogg#t=.4,1.65&loop=.29,1.1108",
-    "73": "eviol_a.ogg#t=2.86,4&loop=.29,.8501",
-    "76": "eviol_e.ogg#t=.36,1.65&loop=.57,1.105",
-    "80": "eviol_a.ogg#t=7.74,8.75&loop=.16,.8785",
-    "85": "eviol_e.ogg#t=6.4,7.36&loop=.16,.5606",
-    "88": "eviol_e.ogg#t=8.52,9.78&loop=.45,.9712"
-   },
-   "even": 0.5
   },
   "viola-da-gamba": {
    "source": "serna-viola-da-gamba",

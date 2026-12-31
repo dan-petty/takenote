@@ -11,8 +11,8 @@ import { curve, loudness, wave } from './tone.js';
 
 const make = { plucked, bowed, reed, lips, jet, sung, overtones }, RATE = 48000, items = Object.assign(...['acoustic', 'more-winds'].map(name => JSON.parse(readFileSync(new URL(`../../tools/sound/${name}.json`, import.meta.url))).items));
 /** Low, middle and high notes: about the range of each instrument. */
-const NOTES = { lute: [43, 60, 79], theorbo: [31, 48, 65], mandolin: [55, 72, 88], 'gothic-harp': [41, 62, 84], fortepiano: [29, 60, 91], cimbalom: [36, 60, 88], 'treble-viol': [50, 62, 81], 'hurdy-gurdy': [60, 67, 84], octobass: [24, 33, 43],
-  shawm: [60, 72, 84], aulos: [48, 55, 62], 'oboe-d-amore': [56, 64, 81], contrabassoon: [22, 36, 58], 'basset-horn': [41, 60, 84], regal: [36, 60, 84], bandoneon: [36, 60, 83], cornett: [55, 67, 81], cornet: [52, 67, 82], sackbut: [40, 52, 65], 'piccolo-trumpet': [62, 77, 91], 'renaissance-flute': [62, 74, 91], 'boy-soprano': [60, 72, 84], 'overtone-singing': [48, 81, 93] };
+const NOTES = { lute: [43, 60, 79], theorbo: [31, 48, 65], mandolin: [55, 72, 88], 'gothic-harp': [41, 62, 84], fortepiano: [29, 60, 91], cimbalom: [36, 60, 88], 'treble-viol': [50, 62, 81], 'hurdy-gurdy': [60, 67, 84], octobass: [24, 33, 43], 'electric-violin': [55, 76, 100],
+  shawm: [60, 72, 84], aulos: [48, 55, 62], 'cor-anglais': [52, 64, 81], contrabassoon: [22, 36, 58], 'basset-horn': [41, 60, 84], regal: [36, 60, 84], bandoneon: [36, 60, 83], cornett: [55, 67, 81], cornet: [52, 67, 82], sackbut: [40, 52, 65], 'piccolo-trumpet': [62, 77, 91], 'renaissance-flute': [62, 74, 91], 'boy-soprano': [60, 72, 84], 'overtone-singing': [48, 81, 93] };
 const ids = process.env.ALL ? Object.keys(items) : Object.keys(NOTES);
 const sound = (id, note, force = .8, rate = RATE) => { const { free, release, answers, hum, buzz, ...w } = items[id].with; return make[items[id].recipe]({ rate, note, hz: pitchOf(note), force, ...w }); };
 
@@ -44,14 +44,14 @@ test('a note is ready in less than 30 ms on average', () => {
 
 test('more force makes a brighter tone, the same note sounds the same each time, and another rate of the sound card has the same pitch', () => {
   const middle = (x, rate) => { const n = 8192, re = Float64Array.from({ length: n }, (_, i) => x[30000 + i] * (1 - Math.cos(2 * Math.PI * i / n))), im = new Float64Array(n); wave(re, im); let a = 0, b = 0; for (let i = 1; i < n / 2; i++) { const p = re[i] ** 2 + im[i] ** 2; a += i * p; b += p; } return a / b * rate / n; };
-  for (const id of ['sackbut', 'oboe-d-amore', 'treble-viol']) { assert.ok(middle(sound(id, 57, 1).data, RATE) > 1.08 * middle(sound(id, 57, .4).data, RATE), id); assert.deepEqual(sound(id, 57).data, sound(id, 57).data); const s = sound(id, 57, .8, 44100), [a, b] = s.loop.map(v => Math.round(v * 44100)); assert.ok(Math.abs(off(s.data, 44100, 220, a, b)) < 10, id); }
+  for (const id of ['sackbut', 'cor-anglais', 'treble-viol']) { assert.ok(middle(sound(id, 57, 1).data, RATE) > 1.08 * middle(sound(id, 57, .4).data, RATE), id); assert.deepEqual(sound(id, 57).data, sound(id, 57).data); const s = sound(id, 57, .8, 44100), [a, b] = s.loop.map(v => Math.round(v * 44100)); assert.ok(Math.abs(off(s.data, 44100, 220, a, b)) < 10, id); }
 });
 
 test('the models follow the real measures', () => {
   assert.deepEqual(finger({ note: 43, open: [43, 48], mm: 690 }), { string: 0, mm: 690 }); assert.ok(Math.abs(finger({ note: 60, open: [43, 48], mm: 690 }).mm - 345) < 1e-9); // an octave above the open string: half of it
   assert.equal(finger({ note: 31, open: [31, 45], mm: [1707, 933] }).mm, 1707); assert.ok(Math.abs(finger({ note: 66, lengths: { 60: 670, 72: 340 } }).mm - Math.sqrt(670 * 340)) < 1e-9);
   const partial = (x, f, rate = RATE) => { let a = 0, b = 0; const n = Math.round(24 * rate / 220); for (let i = 0; i < n; i++) { const w = 1 - Math.cos(2 * Math.PI * i / n); a += w * x[i + 30000] * Math.cos(2 * Math.PI * f * i / rate); b += w * x[i + 30000] * Math.sin(2 * Math.PI * f * i / rate); } return 20 * Math.log10(Math.hypot(a, b) + 1e-9); };
-  const aulos = sound('aulos', 57).data; assert.ok(partial(aulos, 660) - partial(aulos, 440) > 8, 'a cylinder that is closed at the reed has weak even harmonics'); const oboe = sound('oboe-d-amore', 57).data; assert.ok(Math.abs(partial(oboe, 660) - partial(oboe, 440)) < 8, 'a cone has them all');
+  const aulos = sound('aulos', 57).data; assert.ok(partial(aulos, 660) - partial(aulos, 440) > 8, 'a cylinder that is closed at the reed has weak even harmonics'); const oboe = sound('cor-anglais', 57).data; assert.ok(Math.abs(partial(oboe, 660) - partial(oboe, 440)) < 8, 'a cone has them all');
   assert.ok(Math.abs(curve({ 100: 0, 400: -12 })(200) + 6) < 1e-9);
 });
 
