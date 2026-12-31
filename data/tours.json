@@ -126,6 +126,21 @@
         ["field:octobass", "A bass of twice the size. The strings are too long and too thick for a hand, so levers and pedals press metal fingers onto them. Only three were built around 1850."],
         ["workshop:pipe-organ", "The whole row in one instrument. The smallest pipe of the giant in Atlantic City is thinner than a pencil. The longest is 64 feet long, and it has a bend, or it would not fit into its room.", [[36, 0, 4], [43, 0.6, 3.4], [48, 1.2, 2.8], [52, 1.8, 2.2], [60, 2.4, 1.6]]]
       ]
+    },
+    {
+      "id": "play-for-many-years",
+      "name": "How to play for many years",
+      "what": "Posture, warm-up, exercises, rest and hearing: a wooden figure shows what players do beside the music.",
+      "stops": [
+        ["play:violin", "The numbers show how the player holds it. The violin lies on the left collarbone, so the left hand does not carry it and is free to move. Both shoulders stay low."],
+        ["play:grand-piano", "The bench carries the player, and the arms hang from loose shoulders. The fingers are quick, but the force comes from the larger muscles of the upper arm and the trunk."],
+        ["play:warm-up", "Move first, then play. In a controlled trial with 55 good violinists the playing felt easier after each kind of warm-up. The listeners heard no difference."],
+        ["play:exercises.blade-set", "This one works the muscles that hold the shoulder blade. Move with the figure and its clock: hold for 10 seconds, then let go halfway. Stop when something hurts."],
+        ["play:violin.4", "Four buttons lead from the first weeks to a player of many years. The last one has exercises for a strong body, and what players of this instrument watch for."],
+        ["play:rest", "A common rule is a break of 5 minutes after 25 minutes of music. Other clinics say it a little differently. The signs that tell you to stop are on this page too."],
+        ["play:hearing", "Up to about 70 dBA, sound is not likely to harm the ear. From 85 dBA, long or repeated sound can harm it. The page shows how loud an orchestra is for its players."],
+        ["practice:metrognome", "Now play something slow and easy with the MetroGnome. He beats the time, and you see each beat before you hear it."]
+      ]
     }
   ]
 }

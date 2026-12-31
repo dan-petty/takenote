@@ -1,0 +1,8 @@
+// The addresses of the questions and the order of their views. tools/ideas.mjs tests the texts, the sources and the doors.
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { careful, named, ordered, readIdea } from './ideas.js';
+
+test('an address is a question, and after a point one of its views', () => { assert.deepEqual(readIdea('start.3'), { id: 'start', view: 3 }); assert.deepEqual(readIdea('ear-or-page'), { id: 'ear-or-page', view: null }); assert.deepEqual(readIdea(''), { id: '', view: null }); assert.deepEqual(readIdea('start.x'), { id: '', view: null }); });
+test('the views stand by their year and then by name, so no order takes a side', () => assert.deepEqual(ordered([{ who: 'B', from: 1900 }, { who: 'C', from: null }, { who: 'A', from: 1900 }, { who: 'D', from: -300 }]).map(v => v.who), ['D', 'A', 'B', 'C']));
+test('a question about health says that it is no medical advice, one about harm says where help is, and the others say nothing', () => { const refs = [{ url: 'https://example.com/help' }]; assert.match(careful({ care: true }, refs).text, /no medical advice/); assert.deepEqual(careful({ care: { text: 'Find help:', ref: 0 } }, refs), { text: 'Find help:', url: 'https://example.com/help' }); assert.equal(careful({}, refs), null); });
+test('two sources of one publisher get their titles, and the others keep the short name', () => { assert.deepEqual(named([{ publisher: 'Wikipedia', title: 'Raga' }, { publisher: 'BBC', title: 'News' }, { publisher: 'Wikipedia', title: 'Tala' }]).map(r => r.publisher), ['Wikipedia: Raga', 'BBC', 'Wikipedia: Tala']); });

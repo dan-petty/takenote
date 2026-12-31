@@ -182,7 +182,7 @@
         {
           "text": "Studio players in the United States saw the Moog as a threat to their jobs. For a time their union got it banned from commercial work.",
           "ref": 6,
-          "more": 200
+          "more": 192
         },
         {
           "text": "Mick Jagger bought a huge Moog in 1967. It served as a prop in one film and was later sold to the band Tangerine Dream.",
@@ -233,7 +233,7 @@
         6,
         7,
         8,
-        200
+        192
       ]
     },
     {
@@ -494,7 +494,7 @@
         16,
         17,
         175,
-        201
+        193
       ]
     },
     {
@@ -972,7 +972,7 @@
         33,
         34,
         177,
-        202
+        194
       ]
     },
     {
@@ -1297,7 +1297,7 @@
         {
           "text": "Beat It by Michael Jackson opens with seven strange notes. They are taken note for note from a demo record that was made to sell the Synclavier.",
           "ref": 45,
-          "more": 203
+          "more": 195
         },
         {
           "text": "The big silver knob has fans of its own. In 2019 the company sold a copy of the knob alone for 399 dollars. Some people came to its booth at a trade show just to see it.",
@@ -1344,7 +1344,7 @@
         48,
         49,
         138,
-        203
+        195
       ]
     },
     {
@@ -1906,12 +1906,12 @@
         {
           "text": "Two players flew to Japan to make its 128 sounds and had less than four days. In 1986 one of them, the electric piano, was on about 40 percent of the number one hits in the United States.",
           "ref": 70,
-          "more": 204
+          "more": 196
         },
         {
           "text": "American organ makers, Hammond and Wurlitzer among them, turned the idea down. An engineer from Yamaha in Japan came to Stanford and understood it in ten minutes.",
           "ref": 70,
-          "more": 205
+          "more": 197
         }
       ],
       "hear": [
@@ -1958,9 +1958,9 @@
         72,
         139,
         180,
-        200,
-        204,
-        205
+        192,
+        196,
+        197
       ]
     },
     {
@@ -2260,12 +2260,12 @@
         },
         {
           "text": "The beats of J Dilla stumble in a human way. Many say that he only switched off the timing correction. The writer Dan Charnas says that he did more: he used it to shift sounds against each other. His MPC is now in a museum of the Smithsonian.",
-          "ref": 206,
-          "more": 207
+          "ref": 198,
+          "more": 199
         },
         {
           "text": "In 2012 Roger Linn compared the small changes in the new Akai models to moving the deck chairs on the Titanic. Today he praises the makers of the new ones.",
-          "ref": 208
+          "ref": 200
         },
         {
           "text": "In the 1990s Akai took the name of Roger Linn off the machine. Many years later the company sent him two new ones as a gift. Now he likes to make music on them more than on his computer.",
@@ -2311,9 +2311,9 @@
         83,
         171,
         182,
-        206,
-        207,
-        208
+        198,
+        199,
+        200
       ]
     },
     {
@@ -2512,8 +2512,8 @@
       "quirks": [
         {
           "text": "Grand Wizzard Theodore tells how he found the scratch about 1975. His music was too loud, and his mother came to the door. He held the record while she spoke, his hand moved it a little, and he liked the noise.",
-          "ref": 209,
-          "more": 210
+          "ref": 201,
+          "more": 202
         },
         {
           "text": "John Cage wrote for turntables in 1939, long before hip hop. His piece asks for two that can change speed.",
@@ -2571,8 +2571,8 @@
         90,
         91,
         184,
-        209,
-        210
+        201,
+        202
       ]
     },
     {
@@ -3273,7 +3273,7 @@
         },
         {
           "text": "Its instruments were on the lists of best inventions of Time magazine. But the company fell into money trouble, and administrators took over in 2021 and again in October 2026.",
-          "ref": 211
+          "ref": 203
         }
       ],
       "hear": [
@@ -3309,7 +3309,7 @@
         118,
         141,
         142,
-        211
+        203
       ]
     },
     {
@@ -3758,7 +3758,7 @@
         },
         {
           "text": "Bing Crosby did not like to sing his radio show live, 39 weeks a year. In 1947 he was the first big star of American radio whose show came from tape. He put $50,000 into Ampex, a small firm that soon built such machines.",
-          "ref": 212
+          "ref": 204
         }
       ],
       "hear": [
@@ -3808,7 +3808,7 @@
         148,
         149,
         150,
-        212
+        204
       ]
     },
     {
@@ -4075,125 +4075,6 @@
         166,
         180
       ]
-    },
-    {
-      "id": "otamatone",
-      "name": "Otamatone",
-      "also": {},
-      "section": "electronic",
-      "group": "electronic",
-      "hs": null,
-      "from": 2009,
-      "about": false,
-      "to": null,
-      "back": null,
-      "what": "A small electronic singer in the shape of an eighth note with a face. One hand slides along the tail for the pitch, and the other hand squeezes the cheeks. The art group Maywa Denki from Tokyo invented it together with the toy company CUBE.",
-      "how": "The black strip on the tail is one long switch. Where a finger pinches it, a circuit makes a buzzing tone. At the top it is low, and at the bottom, near the head, it is high. There are no marks for the notes, and the high ones are closer together, so the ear must find them. The tone comes out of a speaker in the round head. When the other hand squeezes the cheeks, the mouth opens and the dark sound gets bright, like a person who says wah. A shake of the tail makes a vibrato.",
-      "range": {
-        "low": "F#1",
-        "high": "F#8",
-        "note": "One Deluxe model, measured from a recording. Its switch gives three ranges: low, middle and high.",
-        "ref": 198
-      },
-      "written": null,
-      "sizes": [
-        {
-          "name": "Total length, about",
-          "value": 27,
-          "unit": "cm",
-          "ref": 199
-        },
-        {
-          "name": "Width, about",
-          "value": 67,
-          "unit": "mm",
-          "ref": 193
-        },
-        {
-          "name": "Depth, about",
-          "value": 133,
-          "unit": "mm",
-          "ref": 193
-        },
-        {
-          "name": "Total length, Deluxe model, about",
-          "value": 44,
-          "unit": "cm",
-          "ref": 199
-        }
-      ],
-      "materials": [
-        "plastic case",
-        "soft silicone head",
-        "ribbon switch",
-        "three batteries"
-      ],
-      "quirks": [
-        {
-          "text": "In 2021 a man played the opera song Nessun dorma on this toy in the Spanish talent show. Two judges came to try it themselves, and then he got the golden buzzer.",
-          "ref": 195
-        },
-        {
-          "text": "It is a toy and an instrument at once. It won a grand prize at the Japan Toy Award in 2010, and it was the first electronic instrument of its makers.",
-          "ref": 192
-        },
-        {
-          "text": "It looks like an eighth note, and it looks like a tadpole. The Japanese word for a tadpole is otamajakushi.",
-          "ref": 195
-        }
-      ],
-      "hear": [
-        {
-          "work": "Nessun dorma, at Got Talent España",
-          "by": "Juanjo Monserrat",
-          "year": 2021,
-          "what": "The song is by Puccini. Watch the hand at the mouth: it sings the vowels, while the other hand makes all the notes.",
-          "ref": 195
-        }
-      ],
-      "links": {
-        "earlier": [],
-        "relatives": [
-          "theremin",
-          "ondes-martenot",
-          "talk-box"
-        ]
-      },
-      "scene": [
-        "solo",
-        "electronic",
-        "street"
-      ],
-      "look": "An eighth note that became a person. A soft round head, about as large as a tennis ball, sits at the bottom. It has a simple face of its own: two small dots as eyes and a wide mouth, which is only a straight cut in the silicone. Squeezed at both sides, the cut opens into an oval black mouth. From the top of the head a straight flat stem goes up, 27 cm in all, about 2 cm wide, with a matte black strip along its whole front. At the top the stem bends to the right in a curved flag, like the flag of an eighth note. A small switch for the volume and one for high, middle and low sit on the back of the head. The head is white, black, yellow, blue or pink, the stem has the same color, and only the strip is always black. The Deluxe model has the same shape and is 44 cm long.",
-      "home": {
-        "region": "east-asia",
-        "place": "Tokyo, Japan",
-        "people": null,
-        "at": [
-          139.7,
-          35.65
-        ],
-        "ref": 192
-      },
-      "own": [
-        {
-          "text": "オタマトーン",
-          "lang": "ja",
-          "say": "otamatone"
-        }
-      ],
-      "tones": null,
-      "refs": [
-        192,
-        193,
-        194,
-        195,
-        196,
-        197,
-        198,
-        199
-      ],
-      "respect": null
     }
   ],
   "refs": [
@@ -5347,54 +5228,6 @@
       "title": "Auto-Tune (by Antares Audio Technologies)",
       "publisher": "University of Illinois Urbana-Champaign",
       "url": "https://entrepreneurship.illinois.edu/node/10491",
-      "read": "2026-12-30"
-    },
-    {
-      "title": "Otamatone",
-      "publisher": "Maywa Denki",
-      "url": "https://www.maywadenki.com/products/goods/otamatone%E3%80%80/",
-      "read": "2026-12-30"
-    },
-    {
-      "title": "Otamatone",
-      "publisher": "Piano Plaza",
-      "url": "https://www.pianoplazawebshop.com/maker/otamatone/otamatone.html",
-      "read": "2026-12-30"
-    },
-    {
-      "title": "Otamatone Deluxe",
-      "publisher": "Piano Plaza",
-      "url": "https://pianoplazawebshop.com/maker/otamatone/otamatone_dx.html",
-      "read": "2026-12-30"
-    },
-    {
-      "title": "Otamatone",
-      "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Otamatone",
-      "read": "2026-12-30"
-    },
-    {
-      "title": "A test of the Otamatone",
-      "publisher": "Kaden Watch",
-      "url": "https://kaden.watch.impress.co.jp/docs/column_review/yajreview/382395.html",
-      "read": "2026-12-30"
-    },
-    {
-      "title": "About the Otamatone",
-      "publisher": "Otamatone, official page",
-      "url": "https://otamatone.jp/about/",
-      "read": "2026-12-30"
-    },
-    {
-      "title": "OtamatoneDeluxe.wav",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:OtamatoneDeluxe.wav",
-      "read": "2026-12-30"
-    },
-    {
-      "title": "Lineup",
-      "publisher": "Otamatone, official page",
-      "url": "https://otamatone.jp/lineup/",
       "read": "2026-12-30"
     },
     {

@@ -1,18 +1,24 @@
-// The room "Conduct": the visitor stands in front of a real ensemble, and the players follow his hand. The stage is that of scenes/stage.js, the hand is read in core/hand.js, core/following.js says how players follow, sound/led.js plays, and core/review.js judges.
+// The room "Conduct": the visitor stands in front of a real ensemble, and the players follow his hand. The stage is that of scenes/stage.js, see hall.js. The hand is read in core/hand.js, core/following.js says how players follow, sound/led.js plays, and core/review.js judges.
 // While he conducts, a sheet of glass lies over the drawing (pad.js) and a desk stands above the printed notes (desk.js).
 import { stroke } from '../../core/beat.js';
+import { noFlashing } from '../../core/calm.js';
+import { delayOn } from '../../core/delay.js';
+import { dataFile } from '../../core/files.js';
 import { written } from '../../core/following.js';
 import { kept } from '../../core/kept.js';
+import { before } from '../../core/leader.js';
 import { library } from '../../core/library.js';
-import { button, cite, credits, el } from '../../core/notes.js';
+import { button, cite, credits, el, tellUs } from '../../core/notes.js';
 import { entries, passed, review, shown, wish } from '../../core/review.js';
 import { gnome } from '../../instruments/build/gnome.js';
 import { led } from '../../sound/led.js';
 import { perform } from '../../sound/perform.js';
 import { placesOf } from '../../sound/places.js';
-import stage, { whose } from '../stage.js';
+import { whose } from '../stage.js';
 import { desk } from './desk.js';
+import { breath, hall, invite } from './hall.js';
 import { HELP, LEVELS, addressOf, slugOf } from './levels.js';
+import { delayLine, measure } from './measure.js';
 import { pad } from './pad.js';
 const REFS = [
   { title: 'Karl W. Gehrkens: Essentials in Conducting, 1919', publisher: 'Project Gutenberg', url: 'https://www.gutenberg.org/ebooks/22392' },
@@ -22,25 +28,25 @@ const REFS = [
 const BATONS = 1820; // from this time on the baton became popular
 /** What the visitor has reached stays on this device: { done: { level: steps }, help: { level: id } }. */
 const device = kept('takenote-conduct');
-const SIGN = 6, NEAR = 58, LONG = 6000; // beats before an entry in which its sign shows, how near to it a beat of the hand must be, in pixels, and the bars that the gnome can beat alone
+const SIGN = 6, NEAR = 58, LONG = 6000, NEWS = [.18, 2.6], WORDS = 1800, READS = 600; // beats before an entry in which its sign shows, how near to it a beat of the hand must be, in pixels, the bars that the gnome can beat alone, a change of the tempo that is worth a word, as a logarithm and as so many times the usual change of this hand, the milliseconds that these words stay, and those after which a visitor surely reads
 /** The needle on its way to a new tempo, as a time and not as a count of pictures. run: { q, seen }. */
 const soft = (run, to, sec) => { const now = performance.now(), k = 1 - Math.exp((run.seen - now) / 1000 / sec); run.seen = now; return run.q === undefined ? to : run.q + (to - run.q) * k; };
 const mod = (a, n) => ((a % n) + n) % n, short = name => name.split(/[,(:]|\. /)[0].trim();
 
 export default {
   async build(app) {
-    const { eng, kit, side, sound, still, fold, data, setArg, rebuild, refresh, arg } = app, { T } = kit, [lib, file] = await Promise.all([library(data), data('ensembles')]), all = file.items.filter(e => e.piece?.score).sort((a, b) => a.year - b.year), ids = all.map(e => e.id), want = addressOf(arg, ids), memory = { done: {}, help: {}, ...device.get() }; if (!want.known) setArg('');
+    const { eng, kit, side, sound, still, fold, data, setArg, rebuild, refresh, arg } = app, delay = delayOn(sound), models = new Map() /* the musicians that are ready: each level needs some of them again */, { T } = kit, [lib, file] = await data('ensembles').then(f => Promise.all([library(data, f.items.flatMap(e => e.players.map(p => p.inst))), f])), all = file.items.filter(e => e.piece?.score).sort((a, b) => a.year - b.year), ids = all.map(e => e.id), want = addressOf(arg, ids), memory = { done: {}, help: {}, ...device.get() }; if (!want.known) setArg('');
     const panel = el('div', { id: 'part-panel', className: 'parts plain practice conduct' }); side.append(panel);
-    let turn = 0; const show = async (level, piece) => { const mine = ++turn; setArg(slugOf(level, piece)); const c = await make(level, piece); if (mine === turn) { c.fill(); rebuild(c); } else c.end(); };
+    let turn = 0; const show = async (level, piece) => { const mine = ++turn, says = panel.querySelector('.now'); setArg(slugOf(level, piece)); panel.inert = true; says.textContent = 'The players take their seats\u2026'; panel.scrollTop = 0; try { const c = await make(level, piece); if (mine === turn) { c.fill(); rebuild(c); } else c.end(); } finally { if (mine === turn) { panel.inert = false; says.textContent = ''; } } };
 
     async function make(level, piece) {
-      const e = all.find(x => x.id === piece), c = await stage.build({ ...app, side: el('div'), arg: piece, setArg() {}, rebuild() {}, refresh() {}, fold() {} }), { groups, seats, chief } = c.band, V = (x, y, z) => new T.Vector3(x, y, z), free = level.id === 'free';
-      const man = gnome(kit, { box: false }), boss = kit.group(man.node); boss.scale.setScalar(chief ? 1.5 : .9); boss.rotation.y = Math.PI; if (chief) boss.position.copy(chief.position); else boss.position.set(0, 0, .2); boss.visible = false; c.root.add(boss);
-      let run = null, again = null, lock = null, score = null, last = null; // run: what sounds now. again: the performance that can be heard once more
+      const e = all.find(x => x.id === piece), c = await hall(kit, lib, e, models), { groups, seats, chief } = c, V = (x, y, z) => new T.Vector3(x, y, z), free = level.id === 'free'; await breath();
+      const man = gnome(kit, { box: false }), boss = before(kit.group(man.node), chief); boss.scale.setScalar(chief ? 1.5 : .9); boss.visible = false; c.root.add(boss);
+      let run = null, again = null, lock = null, score = null, last = null, trial = null; // run: what sounds now. again: the performance that can be heard once more. trial: the test of the delay
       const help = () => HELP.find(h => h.id === memory.help[level.id]) || HELP[free ? 2 : 0], shows = () => !still && help().part > 0, says = el('p', { className: 'now', role: 'status' }), go = button('Begin', () => (run ? stop() : begin()), 'line go'), result = el('section', { className: 'result', hidden: true }), notes = el('input', { type: 'checkbox', checked: true }); import('../../core/sheet.js').then(({ wanted }) => { notes.checked = wanted.on; notes.onchange = () => { wanted.on = notes.checked; }; });
 
       // ---- the score ----
-      const ready = () => (score ??= (async () => { const [{ parse }, { Sheet, wanted }, abc] = await Promise.all([import('../../core/score.js'), import('../../core/sheet.js'), fetch(`data/scores/${e.piece.score}.abc`).then(r => { if (!r.ok) throw new Error(`${r.status}`); return r.text(); })]);
+      const ready = () => (score ??= (async () => { const [{ parse }, { Sheet, wanted }, abc] = await Promise.all([import('../../core/score.js'), import('../../core/sheet.js'), dataFile(`scores/${e.piece.score}.abc`).then(r => r.text())]);
         const s = parse(abc, { lib }), of = whose(s.voices, groups), parts = groups.filter(g => of.includes(g)).map(g => ({ name: g.name, voices: s.voices.filter((_, i) => of[i] === g).map(v => v.index) })); s.of = of; s.place = placesOf(s.voices, e); s.sheet = new Sheet({ score: s, parts, lib, home: go, toggle: () => stop(), seek() {}, changed: () => { notes.checked = wanted.on; } }); s.wanted = wanted; return s; })().catch(q => { score = null; says.textContent = `The score did not load: ${q.message}`; return null; }));
 
       // ---- who plays now ----
@@ -48,15 +54,15 @@ export default {
       const awake = async () => { try { lock = await navigator.wakeLock?.request('screen'); if (!run) lock?.release(); } catch { /* the screen may sleep then */ } };
       /** Puts all away that belongs to the music. */
       const clear = () => { run?.pad?.end(); run?.desk?.end(); run?.sheet?.run(null, 0); run?.sheet?.close(); run = null; on.clear(); fresh = true; light(); eng.highlight(null); if (boss.visible) { boss.visible = false; if (chief) chief.visible = true; eng.touch(); } lock?.release().catch(() => {}); lock = null; go.textContent = 'Begin'; go.classList.remove('going'); says.textContent = ''; says.setAttribute('aria-live', 'polite'); fold(false); refresh(); };
-      const leave = () => { if (!run) return; run.who?.stop(); run.play?.stop(); clear(); };
+      const leave = () => { trial?.stop(); if (!run) return; run.who?.stop(); run.play?.stop(); clear(); };
       const stop = () => { const r = run; if (!r) return; r.who?.stop(); r.play?.stop(); clear(); go.focus({ preventScroll: true }); if (r.who) judge(r.who, null); };
       const open = (s, r) => { r.sheet = s.sheet; if (s.wanted.on) s.sheet.show(); fold(true); refresh(); awake(); if (still) loop(); };
 
       // ---- the visitor conducts ----
       async function begin() {
-        sound.wake(); /* a browser allows sound only in the click itself */ const mine = (run = {}); result.hidden = true; go.textContent = 'Stop'; go.classList.add('going'); says.textContent = 'The players get ready\u2026'; mine.desk = desk({ stop, loud: !!level.loud }); mine.desk.say('The players get ready\u2026'); const s = await ready(); if (run !== mine) return; if (!s) { const why = says.textContent; clear(); says.textContent = why; return; }
-        const group = q => s.of[q.voice]?.i, who = (mine.who = led(s, sound, { group, groups: groups.length, entries: level.asks.includes('entries') ? entries(s.events, written(s), group) : [], free: !!level.loud, place: s.place, on: change(s, 1), off: change(s, -1), made: part => { if (run === mine) mine.desk.say(`The players get ready: ${Math.round(part * 100)} %`); }, end: why => { if (run !== mine) return; clear(); if (why instanceof Error) { console.warn(why.message); says.textContent = 'The sounds did not load. Try again.'; } else judge(who, why); } }));
-        open(s, mine); try { await who.ready; } catch (q) { if (run !== mine) return; console.warn(q.message); clear(); says.textContent = 'The sounds did not load. Try again.'; return; } if (run !== mine) return;
+        if (delay.asks) return test(begin); sound.wake(); /* a browser allows sound only in the click itself */ const mine = (run = {}); result.hidden = true; go.textContent = 'Stop'; go.classList.add('going'); says.textContent = 'The players get ready\u2026'; mine.desk = desk({ stop, loud: !!level.loud }); mine.desk.say('The players get ready\u2026'); const s = await ready(); if (run !== mine) return; if (!s) { const why = says.textContent; clear(); says.textContent = why; return; }
+        const group = q => s.of[q.voice]?.i, who = (mine.who = led(s, sound, { group, groups: groups.length, entries: level.asks.includes('entries') ? entries(s.events, written(s), group) : [], free: !!level.loud, place: s.place, late: delay.late, on: change(s, 1), off: change(s, -1), made: part => { if (run === mine) mine.desk.say(`The players get ready: ${Math.round(part * 100)} %`); }, end: why => { if (run !== mine) return; clear(); if (why instanceof Error) { console.warn(why.message); says.replaceChildren('The sounds did not load. Try again. ', ...tellUs('sound')); } else judge(who, why); } }));
+        who.who.tap = !!level.tap; open(s, mine); try { await who.ready; } catch (q) { if (run !== mine) return; console.warn(q.message); clear(); says.replaceChildren('The sounds did not load. Try again. ', ...tellUs('sound')); return; } if (run !== mine) return;
         mine.pad = pad(eng, { tap: level.tap, still, period: () => who.who.period, beat }); mine.sign = el('button', { type: 'button', className: 'sign', hidden: true }); mine.sign.onpointerdown = q => cue(q.timeStamp); mine.sign.onclick = q => { if (!q.detail) cue(q.timeStamp); }; mine.pad.node.append(mine.sign); mine.pad.node.focus({ preventScroll: true }); mine.idle = performance.now(); mine.desk.quiet(true); mine.sheet.run({ time: who.time, get going() { return run === mine; } }, 0); boss.visible = !still && help().part === 1; if (boss.visible && chief) chief.visible = false; eng.index(); eng.home(); mine.desk.say(level.tap ? 'Tap the beat.' : 'Draw the beat.'); says.textContent = 'The players look at you.';
       }
       /** A beat of the hand. While the gnome shows the way before the music, the visitor can join him at each beat of the bar. Returns false when the players did not take it. */
@@ -67,6 +73,8 @@ export default {
       /** Does the visitor point at one of the players who come in now? */
       const at_ = (x, y) => { const mesh = eng.pick(x, y)?.mesh, due = run.who.due(SIGN); return !!mesh && !!due && due.groups.some(i => { let hit = false; groups[i].m.traverse(m => { hit ||= m === mesh; }); return hit; }); };
       const cue = stamp => { const got = run?.who?.cue(stamp); if (got) run.sign.classList.add('given'); };
+      /** What they do with a new tempo, in words that come when one hears it. A smaller change is only the trembling of the hand. */
+      const news = (now, { q, part, far, rough }) => { const say = text => { now.word = { text, from: performance.now() + far * 1000 }; }; now.pace ??= q; if (part !== (now.part ?? 1)) say(part < 1 ? 'Two taps are one beat.' : 'One tap is one beat.'); else if (Math.abs(Math.log(q / now.pace)) > Math.max(NEWS[0], NEWS[1] * rough)) say(`They play ${q > now.pace ? 'faster' : 'slower'} with you.`); else return; now.part = part; now.pace = q; };
       /** One beat of the pattern, also before the first note, where the count is below 0. */
       const beatOf = (who, j) => (j >= 0 ? who.beats[Math.min(j, who.beats.length - 1)] : { ...who.beats[0], k: mod(who.beats[0].k + j, who.beats[0].of), hold: false });
       /** The tempo that this page proposes there, in beats a minute. A hold cuts its beat, so it is that of the beat before. */
@@ -80,7 +88,7 @@ export default {
         // The needle goes softly from one tempo to the next, as the players do.
         run.q = hand && !hand.new ? still ? q : soft(run, q, .13) : undefined; d.beat(lampOf(a, f), a.of); d.tempo(run.q ?? 1, markOf(who, j) * (run.q ?? 1)); if (level.loud) d.wish(wishAt(who, j + 1), run.loud); if (hand && says.textContent) says.textContent = '';
         if (j !== run.j) { run.j = j; if (run.bar !== `${a.bar} ${a.of}` || a.k === 0) { run.bar = `${a.bar} ${a.of}`; const from = j - a.k; p.beats(Array.from({ length: a.of }, (_, i) => beatOf(who, from + i))); } }
-        d.say(!hand ? (level.tap ? 'Tap the beat.' : 'Draw the beat.') : waits === 'hold' ? 'A hold. Move on when you like.' : waits ? 'They wait for you.' : j < 0 ? `They begin in ${-j}.` : a.bar ? `Bar ${a.bar}` : 'Upbeat');
+        if (hand && j >= 0) news(run, who.who); const since = performance.now() - (run.word?.from ?? Infinity); d.say(!hand ? (level.tap ? 'Tap the beat.' : 'Draw the beat.') : waits === 'hold' ? 'A hold. Move on when you like.' : waits ? 'They wait for you.' : j < 0 ? `They begin in ${-j}.` : since >= 0 && since < WORDS ? run.word.text : a.bar ? `Bar ${a.bar}` : 'Upbeat');
         // After a wait the music goes to the next beat at once. The baton gets there in a fifth of a second.
         const to = stroke(a, next, Math.min(1, f), a.hold); if (run.at && Math.hypot(to[0] - run.at[0], to[1] - run.at[1]) > .2) run.slip = { by: [run.at[0] - to[0], run.at[1] - to[1]], at: performance.now() }; run.at = to; const left = run.slip ? Math.exp((run.slip.at - performance.now()) / 60) : 0;
         if (boss.visible) { const at = left > .01 ? to.map((v, i) => v + run.slip.by[i] * left) : to; if (!last || Math.hypot(at[0] - last[0], at[1] - last[1]) > 1e-3) { man.put(at); last = at; eng.stir(...man.moves); } }
@@ -98,38 +106,42 @@ export default {
         const whole = who.who.p >= who.beats.length, played = who.hand.some(h => h.i >= 0), r = !free && played && review({ beats: who.beats, hand: who.hand, until: whole ? who.beats.length : Math.min(Math.ceil(who.who.p), who.hand.at(-1).i + 1) /* what they played alone after his last beat is no fault */, entries: who.entries.filter(x => x.p < who.who.p).length, given: who.given.size, asks: level.asks }); if (!played) { if (why === 'left') says.textContent = 'No beat came, so the players went home.'; return; } again = { ...who.performance(), who };
         const good = whole && passed(r), step = HELP.indexOf(help()); if (good) { memory.done[level.id] = Math.max(memory.done[level.id] || 0, step + 1); if (HELP[step + 1] && !level.tap) memory.help[level.id] = HELP[step + 1].id; device.set(memory); } const next = LEVELS[LEVELS.indexOf(level) + 1];
         const line = l => el('li', {}, el('b', {}, l.name), l.part !== null && el('i', { className: 'part', 'aria-hidden': 'true' }, el('i', { style: `width:${Math.round(l.part * 100)}%` })), el('span', {}, l.text)), hear = button('Hear your performance', () => (run ? stop() : replay()), 'line'), again_ = button('Conduct again', () => begin(), 'line');
-        result.replaceChildren(...[el('h3', { tabIndex: -1 }, why === 'left' ? 'No beat came any more, so the players went home.' : free ? 'That was your concert.' : !whole ? 'You stopped before the end.' : good ? 'The players thank you.' : 'A good rehearsal. Once more?'), good && next && button(`Next: ${next.name}`, () => show(next, (next.pieces || ids)[0]), 'line go'), el('div', { className: 'pair' }, hear, again_), ...(r ? [el('ul', {}, r.lines.map(line)), el('p', {}, el('b', {}, 'Tip: '), r.tip)] : free ? [] : [el('p', {}, 'That was too short for a review.')]), good && !level.tap && HELP[step + 1] && el('p', {}, `Next time the MetroGnome ${HELP[step + 1].name}.`)].filter(Boolean)); result.hidden = false; tell(); panel.scrollTop = 0; result.querySelector('h3').focus({ preventScroll: true });
+        result.replaceChildren(...[el('h3', { tabIndex: -1 }, why === 'left' ? 'No beat came any more, so the players went home.' : free ? 'That was your concert.' : !whole ? 'You stopped before the end.' : good ? 'The players thank you.' : 'A good rehearsal. Once more?'), good && next && button(`Next: ${next.name}`, () => show(next, (next.pieces || ids)[0]), 'line go'), el('div', { className: 'pair' }, hear, again_), ...(r ? [el('ul', {}, r.lines.map(line)), el('p', {}, el('b', {}, 'Tip: '), r.tip)] : free ? [] : [el('p', {}, 'That was too short for a review.')]), good && !level.tap && HELP[step + 1] && el('p', {}, `Next time the MetroGnome ${HELP[step + 1].name}.`)].filter(Boolean)); if (good && next) invite(kit, all.find(x => x.id === (next.pieces || ids)[0]), models, () => !run); /* while he reads */ result.hidden = false; tell(); panel.scrollTop = 0; result.querySelector('h3').focus({ preventScroll: true });
       };
       /** Plays again what the players have played under this hand, with the normal tape. */
       const replay = async () => {
         const s = await ready(), mine = (run = {}); if (!s) return clear(); sound.wake(); go.textContent = 'Stop'; go.classList.add('going'); says.setAttribute('aria-live', 'off'); mine.desk = desk({ stop, loud: false }); mine.desk.say('Your performance'); open(s, mine);
-        const play = (mine.play = perform(again.events, sound, { place: s.place, on: change(s, 1), off: change(s, -1), end: () => { if (run === mine) clear(); } })), { who } = again; mine.sheet.run({ time: () => again.time(play.time()), get going() { return run === mine; } }, 0); mine.desk.quiet(true);
+        const play = (mine.play = perform(again.events, sound, { place: s.place, late: delay.late, on: change(s, 1), off: change(s, -1), end: () => { if (run === mine) clear(); } })), { who } = again; mine.sheet.run({ time: () => again.time(play.time()), get going() { return run === mine; } }, 0); mine.desk.quiet(true);
         mine.follow = () => { play.look(); const p = Math.max(0, again.place(play.time())), a = who.beats[Math.min(who.beats.length - 1, Math.floor(p))]; mine.desk.beat(lampOf(a, p % 1), a.of); mine.desk.say(a.bar ? `Your performance: bar ${a.bar}` : 'Your performance'); const next = again.place(play.time() + .4); if (next > p + .05) { const part = (next - p) * a.usual / .4; mine.q = soft(mine, part, .3); mine.desk.tempo(mine.q, markOf(who, Math.floor(p)) * mine.q); } };
       };
 
       /** What belongs to one picture. */
       const picture = () => { if (!run) return; if (run.pad) { run.who.look(); if (run?.pad) follow(); } else run.follow?.(); light(); }, loop = () => { if (!run) return; picture(); requestAnimationFrame(loop); }; // without motion the page draws nothing by itself, and the words and the lamps still follow the music
 
+      // ---- the delay of the sound ----
+      /** The test comes in place of the panel, and the players stop. done(): what goes on by itself after it. */
+      const test = done => { stop(); const over = then => () => { trial?.end(); trial = null; delete panel.dataset.view; fill(); go.focus({ preventScroll: true }); then?.(); }; trial = measure(sound, delay, { done: over(done), back: over() }); panel.dataset.view = 'delay'; panel.replaceChildren(trial.node); panel.scrollTop = 0; trial.first.focus({ preventScroll: true }); };
+
       // ---- the panel ----
       const steps = el('div', { className: 'topics steps', role: 'group', 'aria-label': 'Level' }), tell = () => steps.replaceChildren(...LEVELS.map(l => { const n = memory.done[l.id] || 0; return el('button', { type: 'button', 'aria-pressed': l === level, 'aria-label': `${l.pieces ? `Level ${l.id}: ` : ''}${l.name}${n ? `, done${n > 1 ? ` with ${n - 1} ${n > 2 ? 'steps' : 'step'} less help` : ''}` : ''}`, title: l.name, onclick: () => { if (l !== level) { stop(); show(l, (l.pieces || ids)[0]); } } }, l.pieces ? l.id : 'Free', n > 0 && el('i', { className: 'dots' }, '\u2022'.repeat(n))); }));
       const pick = (label, list, value, on) => { const b = el('select', {}, list.map(([v, t]) => el('option', { value: v }, t))); b.value = value; b.onchange = () => on(b.value); return el('label', {}, el('span', {}, label), b); }, list = level.pieces || ids, title = id => { const x = all.find(q => q.id === id); return `${x.piece.year}: ${x.piece.by.split(' ').at(-1)}`; };
-      const fill = () => { tell(); panel.replaceChildren(steps, result, el('section', { className: 'player' }, el('h2', {}, level.name), el('div', { className: 'start' }, go, says), el('p', {}, level.how), matchMedia('(pointer:fine)').matches && el('p', {}, `Keys: space for a beat${level.loud ? ', the arrows up and down for louder and softer' : ''}${level.asks.includes('entries') ? ', Enter for a sign to the group whose name shows' : ''}, Escape to stop.`)),
-        el('section', { className: 'fields' }, list.length > 1 && pick('Piece', list.map(id => [id, title(id)]), piece, id => { stop(); show(level, id); }), !level.tap && !still && pick('The MetroGnome', HELP.map(h => [h.id, h.name]), help().id, id => { memory.help[level.id] = id; device.set(memory); }), el('label', { className: 'check' }, notes, el('span', {}, 'Printed notes'))),
+      const fill = () => { tell(); panel.replaceChildren(steps, result, el('section', { className: 'player' }, el('h2', {}, level.name), el('div', { className: 'start' }, go, says, !delay.asks && delayLine(delay, () => test())), el('p', {}, level.how), matchMedia('(pointer:fine)').matches && el('p', {}, `Keys: space for a beat${level.loud ? ', the arrows up and down for louder and softer' : ''}${level.asks.includes('entries') ? ', Enter for a sign to the group whose name shows' : ''}, Escape to stop.`)),
+        el('section', { className: 'fields' }, list.length > 1 && pick('Piece', list.map(id => [id, title(id)]), piece, id => { stop(); show(level, id); }), !level.tap && !still && pick('The MetroGnome', HELP.map(h => [h.id, h.name]), help().id, id => { memory.help[level.id] = id; device.set(memory); }), el('label', { className: 'check' }, notes, el('span', {}, 'Printed notes')), noFlashing()),
         el('section', { className: 'why' }, el('h3', {}, e.name), el('p', {}, `You conduct ${e.piece.by}, ${e.piece.work}: ${e.piece.part}. `, `${e.led} `, cite(file.refs[e.ledRef])), e.year < BATONS && el('p', {}, `A baton in ${e.year}? The players would look at you and smile. Batons became popular only between 1820 and 1840. Before that the first violin or the harpsichord often led `, cite(REFS[2]), ', and some music masters tapped the time with a staff or a roll of paper ', cite(REFS[1]), '. We do not tell anybody.'),
           el('h3', {}, 'What the hand says'), el('p', {}, 'The beat is the moment when the hand turns. The movement before it tells the players when it will come ', cite(REFS[0]), '. That is why they can play with you and not after you. There are many ways to conduct. The ways of the hand here are those of this book from 1919.'), el('p', {}, 'Who has not played for a long time gets a sign: the conductor looks at the group and shows the entry ', cite(REFS[1]), '. In a hold within a phrase the movement out of it is also the upbeat of what follows ', cite(REFS[0]), '.'),
-          el('h3', {}, 'How they follow'), el('p', {}, 'The players do not copy each beat. They take over your tempo in some beats, as an orchestra does, and a small mistake of your hand changes nothing. Their notes are ready a moment before you hear them, so they answer a new tempo after one or two beats. Wireless headphones are late. The page knows that when they tell your device.')));
-      panel.scrollTop = 0; };
+          el('h3', {}, 'How they follow'), el('p', {}, 'No hand is quite even. The players know that, and they do not copy each small change. A new tempo is another thing: they take it from your next beat. Their notes are ready a moment before you hear them, so you hear the answer one or two beats later. Wireless headphones are late. The short test before your first piece finds out by how much, and then the players begin so much earlier.')));
+      panel.scrollTop = 0; setTimeout(() => { if (panel.contains(go) && !run) ready(); }, READS); /* the score is there before he presses Begin */ };
 
       const key = q => {
         if (q.ctrlKey || q.metaKey || q.altKey || !run?.pad || (/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY)$/.test(q.target.tagName) && q.target !== run.sign && q.key !== 'Escape')) return; const own = { ' ': 1, Escape: 1, ...(level.loud && { ArrowUp: 1, ArrowDown: 1 }), ...(level.asks.includes('entries') && { Enter: 1 }) }; if (!own[q.key]) return; q.preventDefault(); q.stopPropagation(); if (q.key === 'Escape') return stop(); if (q.key === 'Enter') return q.repeat || cue(q.timeStamp);
         if (q.key === ' ') return q.repeat || beat(q.timeStamp, null); run.loud = Math.min(1, Math.max(0, (run.loud ?? wishAt(run.who, (run.j ?? -1) + 1)) + (q.key === 'ArrowUp' ? .12 : -.12)));
-      }, away = () => { if (document.hidden) stop(); }; addEventListener('keydown', key, true); document.addEventListener('visibilitychange', away);
+      }, away = () => { if (document.hidden) { trial?.stop(); stop(); } }; addEventListener('keydown', key, true); document.addEventListener('visibilitychange', away);
       const boxes = [...groups.flatMap(g => seats[g.i].map(s => new T.Box3(V(s.x - .4, s.y, s.z - .4), V(s.x + .4, s.y + g.high, s.z + .4)))), new T.Box3(V(-1, 0, -1), V(1, 1.6, 1.4))], pol = Math.acos(1 / Math.sqrt(3)), phone = eng.w <= 620, rim = phone ? .3 : .5, close = kit.framing(boxes, 0, pol, [rim, rim, rim]), wide = close.height * close.aspect;
       const over = rim + Math.max(0, Math.min(wide * .16, wide / (phone ? 1.35 : 2.1) - close.height)); // where the stage has height to spare, a sign finds its place above the heads
       return {
-        root: c.root, fill, thing: c.thing, clear: true, rests: true, entire: true /* he must see each group to which he gives a sign */, title: 'Conduct', caption: `${e.short}. ${free ? 'Free conducting' : `Level ${level.id}: ${level.name}`}. Press Begin, and the players look at you.`, view: { ...kit.framing(boxes, 0, pol, [rim, over, rim]), az: 0, pol }, radius: c.radius,
-        callouts: () => (run ? [] : c.callouts()), leave, tick: () => { if (!still) picture(); },
-        credits: credits([...REFS, ...e.refs.map(r => file.refs[r])]), end() { removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', away); leave(); c.end(); },
+        root: c.root, fill, thing: 1.35, clear: true, rests: true, entire: true /* he must see each group to which he gives a sign */, title: 'Conduct', caption: `${e.short}. ${free ? 'Free conducting' : `Level ${level.id}: ${level.name}`}. Press Begin, and the players look at you.`, view: { ...kit.framing(boxes, 0, pol, [rim, over, rim]), az: 0, pol }, radius: c.radius * 2.4,
+        callouts: () => (run ? [] : c.callouts(eng.w <= 620 ? 8 : 14)), leave, tick: () => { if (!still) picture(); },
+        credits: credits([...REFS, ...e.refs.map(r => file.refs[r])]), end() { removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', away); leave(); trial?.end(); },
       };
     }
     const first = await make(want.level, want.piece); first.fill(); return first;

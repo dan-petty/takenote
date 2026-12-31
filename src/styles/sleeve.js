@@ -1,9 +1,9 @@
 // A record sleeve of the 1950s: one hard photograph in black halftone on a large empty field, and flat ink that does not follow the light. Between the blacks the retoucher scratches a line white.
 import { TAKE, base, roles, type } from './lib.js';
-const ink = '#1d1a18', paper = '#f3e3c3';
+const ink = '#191a1b', paper = '#f7ecd2';
 export default {
   ...base, id: 'sleeve', name: 'Record sleeve', scheme: 'light', note: 'A hard photograph in one black ink with flat color, from the record sleeves of the 1950s', fine: .62, aoRadius: .08,
-  css: { paper, ink, soft: '#62574a', signal: '#a6260d', font: type('Libre Franklin', 'Helvetica, Arial, sans-serif'), label: type('Libre Franklin', 'Helvetica, Arial, sans-serif'), size: '14.5px', 'label-size': '14px', display: '"Libre Franklin", Helvetica, sans-serif', 'head-weight': 900, 'key-white': '#fbf1dc', 'key-black': ink },
+  css: { paper, ink, soft: '#5a564e', signal: '#a6260d', font: type('Libre Franklin', 'Helvetica, Arial, sans-serif'), label: type('Libre Franklin', 'Helvetica, Arial, sans-serif'), size: '14.5px', 'label-size': '14px', display: '"Libre Franklin", Helvetica, sans-serif', 'head-weight': 900, 'key-white': '#fffaee', 'key-black': ink },
   edge: { sil: 1, part: 1, crease: 1, creaseCos: .8, jump: 6 }, light: [-.62, .5, .42], roles: roles(ink, '#ee4d2e', '#1f655c', paper),
   uniforms: { uPaper: paper, uInk: ink, uSpot: '#ee4d2e', uTint: '#7fb0a8', uDisc: '#f5cd52' },
   paint: `${TAKE}

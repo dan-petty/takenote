@@ -1,11 +1,11 @@
-// Sorts the finished research on instruments of the world into data/instruments/<group>.json. It can run again when a file changes: an entry that it wrote before gets the new text.
+// Sorts the finished research on instruments of the world into data/instruments/world-<group>.json, see WORLD in src/core/library.js. It can run again when a file changes: an entry that it wrote before gets the new text.
 // usage: node tools/world.mjs [FOLDER]   FOLDER: .local/world, with files { items, refs } in the form of docs/DATA.md
 // FOLDER/sort/words.json holds what an editor adds: { "id": { "respect": "the words for a visitor", "home": { "region": "..." }, "links": { "earlier": ["..."], "not": ["..."] }, ... } }. A field there comes before the one of the research, and lists of links are added to it. "not": it did not grow out of these, or nobody knows, so they are only relatives: the map draws each "earlier" as a fact. For an instrument that was in the data before, only the links count.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { ROOT, faults } from './check.mjs';
+import { WORLD } from '../src/core/library.js'; import { ROOT, faults } from './check.mjs';
 
 /** What stays in the research: the pose, the sound and the band are work for others, and "respect" is a note there to the authors of this page. */
-const OURS = ['posture', 'voice', 'stage', 'respect'];
+const OURS = ['posture', 'voice', 'stage', 'respect', 'respect_proposal'];
 /** Places that tell the region of a home: the region of the nearest one counts, unless the research names it. [longitude, latitude, ...]. */
 const NEAR = {
   'west-africa': [-16, 14, -9, 11, -6, 14, -2, 17, -1.6, 7, 4, 8, 5, 13, 8, 11, 12, 13, 7.5, 6], 'central-africa': [11.5, 4, 11, 0, 15, -4, 14, 12, 18, 5, 19, 0, 24, 5, 25, 0, 22, -6, 13, -9, 18, -12, 25, -10], 'east-africa': [30, -2.5, 32, 1, 37, -1, 39, 9, 38, 14, 45, 5, 35, -6, 39, -7, 47, -19, 31, 8, 33, 14, 42, 12],
@@ -23,7 +23,7 @@ export const regionAt = at => { let best = -2, id; for (const [r, l] of Object.e
 /** The same page with another ending is the same source. */
 const plain = url => url.replace(/^http:/, 'https:').replace(/#.*$/, '').replace(/\/$/, '');
 /** Every place of an entry that names a source: [the object, its key]. */
-function* cites(x) { for (const o of [x.range, x.home, x.tones, ...(x.sizes || []), ...(x.quirks || []), ...(x.hear || [])]) if (o && Number.isInteger(o.ref)) yield [o, 'ref']; for (const i of (x.refs || []).keys()) yield [x.refs, i]; }
+function* cites(x) { for (const o of [x.range, x.home, x.tones, ...(x.sizes || []), ...(x.quirks || []), ...(x.hear || [])]) for (const k of ['ref', 'more']) if (Number.isInteger(o?.[k])) yield [o, k]; for (const i of (x.refs || []).keys()) yield [x.refs, i]; }
 
 /** Links that an editor adds. not: these are no ancestors, only relatives. What an instrument grew out of is not also a relative. */
 export const link = (x, { not = [], ...more } = {}) => { for (const [k, l] of Object.entries({ ...more, relatives: [...(more.relatives || []), ...not] })) x.links[k] = [...new Set([...(x.links[k] || []), ...l])]; x.links.earlier = x.links.earlier.filter(i => !not.includes(i)); x.links.relatives = x.links.relatives.filter(i => !x.links.earlier.includes(i)); return x; };
@@ -45,10 +45,10 @@ export function unknown(files) { const ids = new Set(files.flatMap(f => f.items.
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const from = path.resolve(process.argv[2] || path.join(ROOT, '.local/world')), json = (f, or) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : or), DATA = path.join(ROOT, 'data/instruments'), LIST = path.join(from, 'sort/written.json'), words = json(path.join(from, 'sort/words.json'), {}), written = json(LIST, {}), log = [];
-  const parts = fs.readdirSync(from).filter(f => f.endsWith('.json')).sort().map(f => ({ name: f, ...json(path.join(from, f)) })).filter(p => p.items) /* not a report about them */, files = new Map(fs.readdirSync(DATA).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), json(path.join(DATA, f))])), there = new Map([...files.values()].flatMap(f => f.items.map(x => [x.id, f.group]))), jobs = new Map(), now = {};
+  const parts = fs.readdirSync(from).filter(f => f.endsWith('.json')).sort().map(f => ({ name: f, ...json(path.join(from, f)) })).filter(p => p.items) /* not a report about them */, files = new Map(fs.readdirSync(DATA).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), json(path.join(DATA, f))])), there = new Set([...files.values()].flatMap(f => f.items.map(x => x.id))), jobs = new Map(), now = {};
   for (const p of parts) for (const raw of p.items) {
-    if (now[raw.id]) { log.push(`${p.name}: ${raw.id} is also in ${now[raw.id].file}, and the first one stays`); continue; } if (there.has(raw.id) && !written[raw.id]) { log.push(`${p.name}: ${raw.id} was in the data before this research, and it stays as it is`); continue; } if (!files.has(raw.group)) { log.push(`${p.name}: ${raw.id} has the unknown group ${raw.group}`); continue; }
-    const { x, notes } = entry(raw, words[raw.id]); for (const n of notes) log.push(`${raw.id}: ${n}`); now[raw.id] = { file: p.name, group: raw.group }; if (!jobs.has(raw.group)) jobs.set(raw.group, []); jobs.get(raw.group).push({ x, from: p.refs });
+    if (now[raw.id]) { log.push(`${p.name}: ${raw.id} is also in ${now[raw.id].file}, and the first one stays`); continue; } if (there.has(raw.id) && !written[raw.id]) { log.push(`${p.name}: ${raw.id} was in the data before this research, and it stays as it is`); continue; } const group = `world-${raw.group}`; if (!WORLD.includes(group)) { log.push(`${p.name}: ${raw.id} has the group ${raw.group}, which has no file ${group}.json`); continue; } if (!files.has(group)) files.set(group, { group: raw.group, world: true, asOf: new Date().toISOString().slice(0, 10), items: [], refs: [] });
+    const { x, notes } = entry(raw, words[raw.id]); for (const n of notes) log.push(`${raw.id}: ${n}`); now[raw.id] = { file: p.name, group }; if (!jobs.has(group)) jobs.set(group, []); jobs.get(group).push({ x, from: p.refs });
   }
   for (const [id, w] of Object.entries(written)) if (now[id]?.group !== w.group) files.get(w.group).items = files.get(w.group).items.filter(x => x.id !== id); // it has gone, or it stands in another group now
   for (const [g, f] of files) { const next = put(f, jobs.get(g) || []); for (const x of next.items) if (!now[x.id] && words[x.id]) link(x, words[x.id].links); files.set(g, next); } log.push(...unknown([...files.values()]).map(l => `${l}, and there is no such instrument`));

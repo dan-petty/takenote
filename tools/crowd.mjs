@@ -3,11 +3,12 @@
 import './scores/cdn.mjs'; import { registerHooks } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), load = f => import(pathToFileURL(path.join(root, f)).href), { three, 'three/addons/': addons } = JSON.parse(/<script type="importmap">(.+?)<\/script>/.exec(fs.readFileSync(path.join(root, 'index.html'), 'utf8'))[1]).imports;
 registerHooks({ resolve: (s, c, next) => next(s === 'three' ? three : s === './three.core.js' ? three.replace('module', 'core') : s.startsWith('three/addons/') ? addons + s.slice(13) : s, c) }); // the same three.js as the page
-const kit = await load('src/core/kit.js'), { company, viewOf } = await load('src/scenes/stage.js'), { smalls } = await load('src/instruments/small/index.js'), { ISO } = await load('src/core/engine.js'), list = await smalls(), shapes = new Map(), CELL = .02;
+export const kit = await load('src/core/kit.js'), list = await (await load('src/instruments/small/index.js')).smalls();
+const { company, viewOf } = await load('src/scenes/stage.js'), { ISO } = await load('src/core/engine.js'), shapes = new Map(), CELL = .02;
 export const ensembles = JSON.parse(fs.readFileSync(path.join(root, 'data/ensembles.json'), 'utf8')).items.sort((a, b) => a.year - b.year);
 
 /** g: a painted model, whose triangles share their points. own: how many of its points belong to the instrument; they come first. Returns { p: the corners of all triangles, own: how many of these numbers belong to the instrument }. */
-const model = (g, own = 0) => { const { array: at } = g.attributes.position, { array: ix } = g.index, p = new Float32Array(3 * ix.length); ix.forEach((i, k) => { for (let c = 0; c < 3; c++) p[3 * k + c] = at[3 * i + c]; }); return { p, own: 3 * ix.filter(i => i < own).length }; };
+export const model = (g, own = 0) => { const { array: at } = g.attributes.position, { array: ix } = g.index, p = new Float32Array(3 * ix.length); ix.forEach((i, k) => { for (let c = 0; c < 3; c++) p[3 * k + c] = at[3 * i + c]; }); return { p, own: 3 * ix.filter(i => i < own).length }; };
 /** All that stands on a stage: { name, m: the model, at: [x, y, z, turn, size] }. A singer is all instrument. */
 export function crowd(e) {
   const { casts, desks, podium, band, raised } = company(kit, list, e, shapes), all = casts.flatMap(({ s, where }, i) => { const { inst } = e.players[i], m = model(s.g, s.own); return where.map((at, j) => ({ name: `${inst}${where.length > 1 ? ` ${j + 1}` : ''}`, inst, m, at })); });
@@ -32,9 +33,9 @@ export function pairs(all) {
   }
   return out;
 }
-/** How much of each instrument one can see among all others, from 0 to 1. What the own player hides does not count. */
-export function seen(all, az, dot = .012) {
-  const c = Math.cos(ISO), s = Math.sin(ISO), ca = Math.cos(az), sa = Math.sin(az), flat = all.map(({ m, at }) => { const go = mover(at), n = m.p.length, o = [0, 0, 0], q = new Float32Array(n); for (let i = 0; i < n; i += 3) { go(m.p, i, o); q[i] = (o[0] * ca - o[2] * sa) / dot; q[i + 1] = (o[1] * s - (o[0] * sa + o[2] * ca) * c) / dot; q[i + 2] = (o[0] * sa + o[2] * ca) * s + o[1] * c; } return q; });
+/** How much of each instrument one can see among all others, from 0 to 1. What the own player hides does not count. az, pol: where the camera is. */
+export function seen(all, az, dot = .012, pol = ISO) {
+  const c = Math.cos(pol), s = Math.sin(pol), ca = Math.cos(az), sa = Math.sin(az), flat = all.map(({ m, at }) => { const go = mover(at), n = m.p.length, o = [0, 0, 0], q = new Float32Array(n); for (let i = 0; i < n; i += 3) { go(m.p, i, o); q[i] = (o[0] * ca - o[2] * sa) / dot; q[i + 1] = (o[1] * s - (o[0] * sa + o[2] * ca) * c) / dot; q[i + 2] = (o[0] * sa + o[2] * ca) * s + o[1] * c; } return q; });
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of flat) for (let i = 0; i < q.length; i += 3) { x0 = Math.min(x0, q[i]); x1 = Math.max(x1, q[i]); y0 = Math.min(y0, q[i + 1]); y1 = Math.max(y1, q[i + 1]); }
   const W = Math.ceil(x1 - x0) + 2, H = Math.ceil(y1 - y0) + 2, Z = new Float32Array(W * H).fill(-1e9), who = new Int32Array(W * H).fill(-1), z = new Float32Array(W * H), mark = new Int32Array(W * H).fill(-1), own = new Uint8Array(W * H), left = new Int32Array(all.length), whole = new Int32Array(all.length);
   flat.forEach((q, u) => { const at = [], first = all[u].m.own; for (let i = 0; i < q.length; i += 9) {

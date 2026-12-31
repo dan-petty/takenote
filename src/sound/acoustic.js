@@ -30,11 +30,11 @@ function drones(c, out, make, list, o, at, gain) {
   const all = sounding.get(out) ?? new Map(), key = JSON.stringify([list, o]); sounding.set(out, all); let d = all.get(key);
   if (d && c.currentTime < d.stop && at < d.until + .3) { d.gate.open(at); for (const s of d.sources) s.stop(at + 3600); d.stop = Infinity; }
   else {
-    d = { gate: new Gate(c, out), held: 0, until: Infinity, stop: Infinity, last: 0 }; all.set(key, d);
+    d = { gate: new Gate(c, out), ends: new Map() /* of the notes above */, until: Infinity, stop: Infinity }; all.set(key, d);
     d.sources = list.map(({ note: n, db = 0, ...more }) => samples(c, d.gate.in, note(make, { ...o, ...more, note: n, hz: 440 * 2 ** ((n - 69) / 12), rate: c.sampleRate }), at, gain * lin(db)).s);
   }
-  d.held++; d.until = Infinity;
-  return when => { d.last = Math.max(d.last, when); if (--d.held > 0) return 0; d.until = d.last; d.stop = d.until + d.gate.close(d.until, .4, ...d.sources); return Math.max(0, d.stop - when); };
+  const me = {}; d.ends.set(me, Infinity); d.until = Infinity;
+  return when => { d.ends.set(me, when); /* a note with a length can still end sooner */ for (const [k, t] of d.ends) if (t < c.currentTime - 1) d.ends.delete(k); d.until = Math.max(when, ...d.ends.values()); if (d.until === Infinity) return 0; d.stop = d.until + d.gate.close(d.until, .4, ...d.sources); return Math.max(0, d.stop - when); };
 }
 
 /** Makes a recipe of a voice. free: the note rings on after the key. release: seconds until it is quiet after the end. answers: strings below that answer. hum: { notes, ... }: drones. buzz: the note of the string on the dog. */

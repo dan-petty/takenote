@@ -1,6 +1,6 @@
 // Writes SOURCES.md from the sources inside the data files: node tools/sources.mjs. The data files are the only place to edit a source.   (a test fails when the file is old)
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { GROUPS } from '../src/core/library.js'; import { ensembles, json, lib, licensePage, models, names, pieces, read, root, sounds, there } from './data.mjs';
+import { GROUPS, WORLD } from '../src/core/library.js'; import { ensembles, json, lib, licensePage, models, names, pieces, read, root, sounds, there } from './data.mjs'; import { fields, part as join, questions } from './ideas.mjs';
 const cell = s => String(s ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim(), link = (t, u) => (/^https?:/.test(u || '') ? `[${cell(t).replace(/[[\]]/g, '\\$&')}](${u.replaceAll('(', '%28').replaceAll(')', '%29')})` : cell(t)), title = id => lib.get(id)?.name || models.find(m => m.id === id)?.name;
 /** The sources of the scores. OpenScore gives the license CC0 to all its scores. In Mutopia each piece has its own license, so only the pieces stand here whose file says CC0. */
 const SCORES = { 'MarkGotham/Hauptstimme': 'OpenScore Orchestra', 'OpenScore/Lieder': 'OpenScore Lieder Corpus', 'OpenScore/StringQuartets': 'OpenScore String Quartets', 'MutopiaProject/MutopiaProject/master/ftp/JoplinS/maple': 'Mutopia', 'MutopiaProject/MutopiaProject/master/ftp/DowlandJ/ALS17/ComeAgain': 'Mutopia' };
@@ -17,7 +17,7 @@ export function text() {
     if (!url) return `| ${cell(q.name)}, ${cell(q.by)} | Typed for this project from ${link('this source', print)} | ${free === 'CC0 1.0' ? license(free) : cell(free)} |`;
     const at = Object.keys(SCORES).find(k => u.includes(`/${k}/`)); if (!at) throw new Error(`tools/scores/recipes.json: ${q.id} comes from a source without a known license`);
     return `| ${cell(q.name)}, ${cell(q.by)} | ${by === 'hand' ? 'Typed for this project and compared with ' : ''}${link(SCORES[at], `https://github.com/${at.replace('/master/', '/tree/master/')}`)} | ${license('CC0 1.0')} |`; }).filter(Boolean);
-  const refs = l => new Set(l.flatMap(d => (d.refs || []).map(r => r.url))).size, facts = GROUPS.map(g => json(`instruments/${g}`, {})), stories = json('regions', { items: [] }), parts = names('data/parts').map(f => json(`parts/${f.slice(0, -5)}`, {})), heard = rows(true), made = rows(false), part = (title, words, head, l) => (l.length ? `## ${title}\n\n${words}\n\n| ${head.join(' | ')} |\n| ${head.map(() => '---').join(' | ')} |\n${l.join('\n')}\n\n` : '');
+  const refs = l => new Set(l.flatMap(d => (d.refs || []).map(r => r.url))).size, plays = names('data/play').map(f => json(`play/${f.slice(0, -5)}`, {})), facts = [...GROUPS, ...WORLD].map(g => json(`instruments/${g}`, {})), stories = json('regions', { items: [] }), parts = names('data/parts').map(f => json(`parts/${f.slice(0, -5)}`, {})), heard = rows(true), made = rows(false), part = (title, words, head, l) => (l.length ? `## ${title}\n\n${words}\n\n| ${head.join(' | ')} |\n| ${head.map(() => '---').join(' | ')} |\n${l.join('\n')}\n\n` : '');
   return `# Sources
 
 \`node tools/sources.mjs\` writes this file from the sources in \`data/\`. Do not edit it by hand.
@@ -26,11 +26,13 @@ The code, the texts and the drawings have the [MIT license](LICENSE). That licen
 
 ${part('Recordings', 'These recordings were changed for this project: cut into single notes, set to the same loudness, and saved as MP3. Some have a loop, so that a note can go on. A changed recording keeps the license of its source.', ['Instruments', 'Source', 'License'], heard)}${part('Calculated sounds', 'The page calculates these sounds. They are not recordings. The models follow these sources.', ['Instruments', 'Source of the model', 'License of the source'], made)}${part('Scores', 'The composers died more than 70 years ago. The notes come from these sources and are written as text. The licenses here are those of the notes. Where a link shows a picture of an old print, the picture belongs to the library and is not used.', ['Piece', 'Source', 'License'], scores)}## Facts
 
-The texts were written for this project. Each fact has a link to its source, on the page and in the file. No sentence and no picture of a source is copied.
+The texts were written for this project. Each fact has a link to its source, on the page and in the file. No picture of a source is copied, and no sentence, but for short quotes in quotation marks.
 
 - Instruments: ${lib.size} instruments with ${refs(facts)} sources, in \`data/instruments/\`.
 - Parts of the models: ${parts.length} models with ${refs(parts)} sources, in \`data/parts/\`.
 - Ensembles: ${ensembles.items.length} ensembles with ${refs([ensembles])} sources, in \`data/ensembles.json\`.
+${plays.length ? `- How to play: the guides and ${plays.reduce((n, f) => n + (f.exercises?.length || 0), 0)} exercises with ${refs(plays)} sources, in \`data/play/\`.\n` : ''}- Ideas: ${questions.length} questions with ${refs(fields)} sources, in \`data/ideas/\`.
+- Take part: ${join.ways.length} ways with ${refs([join])} sources, in \`data/ideas/take-part.json\`.
 - Regions of the world: ${stories.items.length} stories with ${refs([stories])} sources, in \`data/regions.json\`.
 - The map of the page World: the shapes of the land come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain. \`node tools/land.mjs\` made them simpler. The projection is Equal Earth by B. Šavrič, T. Patterson and B. Jenny, [The Equal Earth map projection](https://doi.org/10.1080/13658816.2018.1504949), 2018.
 - The pages Sound, Range and Score name their sources on the page.

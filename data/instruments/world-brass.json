@@ -1,0 +1,1183 @@
+{
+  "group": "brass",
+  "world": true,
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "trutruka",
+      "name": "Trutruka",
+      "also": {
+        "other": [
+          "trutruca"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": null,
+      "from": 1570,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A natural horn of the Mapuche people in the south of Chile and Argentina: a cane of several meters with a cow horn at the end. For its players the sound is a message and not only music.",
+      "how": "The lips buzz at one end, which is cut at an angle. There are no finger holes and no valves, so the tube gives only the notes of its harmonic series. Most tunes use four of them, and the player shakes and bends the tone on the way. Many calls end with a large slide upward. The old form is a long straight cane. The most common form today is a coil of plastic hose in bright wool.",
+      "range": {
+        "low": "C4",
+        "high": "Ab4",
+        "note": "Harmonics 5 to 8 over a low A flat. The octave is worked out from the length of the tube.",
+        "ref": 0
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 4,
+          "unit": "m",
+          "ref": 0
+        },
+        {
+          "name": "Length of the coiled hose of a modern one",
+          "value": 3,
+          "unit": "m",
+          "ref": 1
+        },
+        {
+          "name": "Thickness of the cane, up to",
+          "value": 10,
+          "unit": "cm",
+          "ref": 1
+        }
+      ],
+      "materials": [
+        "colihue cane",
+        "horse gut",
+        "cow horn",
+        "plastic hose and wool on modern ones"
+      ],
+      "quirks": [
+        {
+          "text": "The maker splits the cane, hollows out both halves, ties them together and pulls fresh horse gut over them. The gut shrinks when it dries and closes every gap.",
+          "ref": 1
+        },
+        {
+          "text": "A prayer comes before the cutting of the cane. While the instrument is made, nobody steps over the cane, and people avoid loud noise.",
+          "ref": 0
+        },
+        {
+          "text": "The gift to play is seen as part of a family. It can come in a dream, and then the person should accept it.",
+          "ref": 0
+        },
+        {
+          "text": "The name seems to copy the sound: an instrument that says tu-tu. Early Spanish chronicles, first of all the one of Alonso de Ercilla, already tell of trumpets of the Mapuche.",
+          "ref": 1
+        }
+      ],
+      "hear": [
+        {
+          "work": "Del aire al aire",
+          "by": "Los Jaivas",
+          "year": 1981,
+          "what": "The opening of the album \"Alturas de Machu Picchu\", with the call of a trutruka.",
+          "ref": 2
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "alphorn",
+          "natural-trumpet"
+        ]
+      },
+      "scene": [
+        "folk",
+        "ceremony",
+        "street"
+      ],
+      "look": "The long form: a straight, slim tube of cane, 4 m long (13 ft) and up to 10 cm thick, a little thicker toward the far end. The surface is dull yellow-brown, because dried gut covers the cane like tight parchment, and thin cord or wool runs around it at short distances. At the near end the cane is cut at a slant, and the lips go on this oval opening. On the far end sits a curved cow horn, cream and dark gray, with its wide mouth up. The tube lies on the ground or in two low forked sticks. The modern form: 3 m of hose coiled into a few rings, wrapped completely in stripes of bright wool, with a short cane tip and the same cow horn. The page should build the coiled form for the hands and the long form beside it.",
+      "home": {
+        "region": "south-america",
+        "place": "Araucanía, Chile",
+        "people": "Mapuche people",
+        "at": [
+          -72.6,
+          -38.74
+        ],
+        "ref": 1
+      },
+      "own": [
+        {
+          "text": "trutruka",
+          "lang": "arn",
+          "say": "troo-TROO-kah"
+        }
+      ],
+      "tones": {
+        "what": "The four notes that the players of a study from 2025 use most: harmonics 5, 6, 7 and 8 over a low A flat. The distances are exact harmonics, the octave is worked out from the length of the tube.",
+        "notes": [
+          [
+            60,
+            -14
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            66,
+            -31
+          ],
+          [
+            68,
+            0
+          ]
+        ],
+        "ref": 0
+      },
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "respect": "The trutruka has its place in the ngillatun, a large prayer of a Mapuche community. The instruments for that prayer are kept apart, and some players say that one has to be Mapuche to play it well."
+    },
+    {
+      "id": "vaksin",
+      "name": "Vaksin",
+      "also": {
+        "fr": "vaccine",
+        "other": [
+          "vaccine",
+          "banbou",
+          "bambú"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": null,
+      "from": 1800,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A bamboo trumpet of Haiti that plays one single note. Three or more players, each with a different note, build a tune together while they walk with a Rara band.",
+      "how": "The player buzzes the lips at one end of the tube. A wall that grows inside the bamboo at each knot is left there, and a hole in it forms the mouthpiece. One tube gives one tone, so each player drops the note into the gaps of the others. At the same time the player taps the side of the tube with a stick, and the horn becomes a drum too.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length, at least",
+          "value": 1,
+          "unit": "m",
+          "ref": 4
+        },
+        {
+          "name": "Width, up to",
+          "value": 7,
+          "unit": "cm",
+          "ref": 4
+        }
+      ],
+      "materials": [
+        "bamboo",
+        "PVC pipe on modern ones"
+      ],
+      "quirks": [
+        {
+          "text": "Some players now use plastic water pipe. It weighs less and has no splinters.",
+          "ref": 3
+        },
+        {
+          "text": "Rara begins when Carnival is over. The bands go on foot through the weeks from Ash Wednesday to Easter.",
+          "ref": 3
+        },
+        {
+          "text": "For many people in Haiti the sound recalls those who escaped from slavery. Their troops are thought to have used bamboo trumpets in the revolution.",
+          "ref": 3
+        },
+        {
+          "text": "Work teams in the fields, the konbit, also play the vaksin, so that tired neighbors find new strength.",
+          "ref": 3
+        }
+      ],
+      "hear": [
+        {
+          "work": "Ibo Lele (Dreams Come True)",
+          "by": "RAM",
+          "year": 1993,
+          "what": "A band from Port-au-Prince mixes rock with the horns of Rara. The song is also in the film \"Philadelphia\".",
+          "ref": 5
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "natural-trumpet",
+          "trutruka"
+        ]
+      },
+      "scene": [
+        "folk",
+        "street",
+        "dance",
+        "ceremony"
+      ],
+      "look": "A plain, straight piece of bamboo, 1 m long or more (over 3 ft) and 5 to 7 cm wide (2 to 3 in), green when fresh and pale yellow when dry. Two or three knots show as raised rings around the tube. The near end is closed by the natural wall of a knot, with a round hole in the center for the lips. Some players wrap this end in leather or in a piece of bicycle tube. The far end is open and cut straight. Nothing else is on it: no bell, no holes, no keys. A band has at least three, clearly different in length: the longest gives the lowest note. Strips of colored cloth or paint can decorate them. Dents and worn spots on one side show where the stick strikes. The stick is thin and as long as a hand. The modern one is the same tube in white or gray plastic pipe.",
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "Léogâne, Haiti",
+        "people": "Rara bands of Haiti",
+        "at": [
+          -72.63,
+          18.51
+        ],
+        "ref": 3
+      },
+      "own": [
+        {
+          "text": "vaksin",
+          "lang": "ht",
+          "say": "vahk-SEN, the end through the nose"
+        },
+        {
+          "text": "banbou",
+          "lang": "ht",
+          "say": "bahn-BOO"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        3,
+        4,
+        5
+      ],
+      "respect": "Rara is joy and also religion. A band can walk to keep a promise to the spirits of Vodou, and some of its salutes belong only there."
+    },
+    {
+      "id": "didgeridoo",
+      "name": "Yidaki (didgeridoo)",
+      "also": {
+        "other": [
+          "didjeridu",
+          "mandapul"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121.11",
+      "from": 1000,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A long wooden tube of the Yolŋu people of north-east Arnhem Land in Australia. The player's lips make one deep drone, and the mouth fills it with rhythm, voices and animal calls. The word didgeridoo came from outsiders.",
+      "how": "You let your lips buzz loosely at the narrow end. The air in the tube answers with one low note. When the tongue goes up, the mouth lets some high overtones through and stops others, so the color changes as in speech. You can also sing into the tube while you buzz. To go on without a stop, you push air out of your cheeks and breathe in through your nose at the same time.",
+      "range": {
+        "low": "D2",
+        "high": "E3",
+        "note": "One yidaki from 1999: its drone and its first trumpet note. The maker's source gives the names D and E. The octaves are an estimate from its length.",
+        "ref": 6
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length, one yidaki from 1999",
+          "value": 155,
+          "unit": "cm",
+          "ref": 6
+        },
+        {
+          "name": "Mouth end, across, same one",
+          "value": 3.2,
+          "unit": "cm",
+          "ref": 6
+        },
+        {
+          "name": "Far end, across, same one",
+          "value": 9,
+          "unit": "cm",
+          "ref": 6
+        },
+        {
+          "name": "Usual length of a didgeridoo",
+          "value": 1.2,
+          "unit": "m",
+          "ref": 8
+        }
+      ],
+      "materials": [
+        "eucalyptus wood",
+        "beeswax",
+        "natural pigments"
+      ],
+      "quirks": [
+        {
+          "text": "Termites do the first part of the work. They eat the dead heart of a living eucalyptus tree. The maker walks through the forest, knocks on trunks and listens for a hollow one.",
+          "ref": 8
+        },
+        {
+          "text": "The best players do not only play the tube, they play their own mouth. Scientists in Sydney measured it. With a high tongue, the mouth holds back some overtones, and the strong ones that are left sound almost like vowels. Inside the mouth, the sound can reach 100 decibels.",
+          "ref": 9
+        },
+        {
+          "text": "Nobody knows how old it is. Rock paintings in the north of Australia show people who play it, and they are dated to about 1,000 to 1,500 years ago.",
+          "ref": 10
+        },
+        {
+          "text": "In 2008 a large publisher said sorry for a book for girls that told them to try it. In many Aboriginal communities it is an instrument for men in ceremony, and the book did not say so.",
+          "ref": 8
+        }
+      ],
+      "hear": [
+        {
+          "work": "Treaty",
+          "by": "Yothu Yindi",
+          "year": 1991,
+          "what": "Yidaki and ironwood clapsticks drive a rock song about a promise that a government did not keep. It is partly in the Gumatj language, and it was the first song of a mostly Aboriginal band in the Australian charts.",
+          "ref": 11
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "alphorn",
+          "natural-trumpet",
+          "lur"
+        ]
+      },
+      "scene": [
+        "ceremony",
+        "dance",
+        "rock",
+        "solo"
+      ],
+      "look": "One long, slightly crooked wooden tube, about 155 cm long. It is a natural tree trunk, so it is never perfectly straight or round. The mouth end is about 3 cm wide inside. The tube becomes slowly wider, to about 9 cm at the far end, often with a small extra flare. The wall is about 1 cm thick at the mouth and uneven at the far end. A smooth ring of dark brown beeswax may sit on the mouth end. The bark is gone. The surface is matte wood in warm brown, or painted in earth colors: broad bands of red ocher, black and white. Use plain bands only. Do not copy fine cross-hatched clan designs, because they belong to families. No holes, no keys, no metal.",
+      "home": {
+        "place": "North-east Arnhem Land, Australia",
+        "region": "oceania",
+        "people": "Yolŋu",
+        "at": [
+          136.89,
+          -12.25
+        ],
+        "ref": 7
+      },
+      "own": [
+        {
+          "text": "yiḏaki",
+          "lang": "dwu",
+          "say": "yidaki"
+        }
+      ],
+      "tones": {
+        "what": "The drone and the first trumpet note of one yidaki that was made in 1999. The octaves are an estimate",
+        "notes": [
+          [
+            38,
+            0
+          ],
+          [
+            52,
+            0
+          ]
+        ],
+        "ref": 6
+      },
+      "refs": [
+        6,
+        7,
+        8,
+        9,
+        11,
+        10,
+        12
+      ],
+      "respect": "The yidaki belongs to the Yolŋu, and it is alive in their ceremonies. By their custom men play it there. Yolŋu speakers say that the yidaki itself is public, and they ask people to remember who it comes from."
+    },
+    {
+      "id": "dungchen",
+      "name": "Dungchen",
+      "also": {
+        "de": "Dungchen",
+        "fr": "dungchen",
+        "it": "dungchen",
+        "other": [
+          "rag dung",
+          "Tibetan long horn"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": null,
+      "from": 1500,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A copper horn that can be as long as a car. Monks play it in pairs, sometimes from a roof, and the notes are long, slow and very low. The oldest one we found was made in China between 1368 and 1644.",
+      "how": "The lips swing loosely in a broad, flat mouthpiece. The tube gets wider all the way to the bell. The players use only three notes, each about one octave from the next. For the lowest one, the lower lip covers the opening and moves back and forth. For the higher ones, the lips press together more and more. A tube this long needs a strong breath, so pupils begin on a shorter trumpet or a conch and get the long horn at about 13. A fixed pitch is not the aim.",
+      "range": null,
+      "written": null,
+      "tuning": null,
+      "sizes": [
+        {
+          "name": "Length, longest ones, about",
+          "value": 4.5,
+          "unit": "m",
+          "ref": 14
+        },
+        {
+          "name": "Length, shortest ones, about",
+          "value": 0.9,
+          "unit": "m",
+          "ref": 14
+        },
+        {
+          "name": "Length, one from the mid-1900s, open",
+          "value": 167.5,
+          "unit": "cm",
+          "ref": 15
+        },
+        {
+          "name": "Length, same one, closed",
+          "value": 74,
+          "unit": "cm",
+          "ref": 15
+        },
+        {
+          "name": "Weight, same one",
+          "value": 1.5,
+          "unit": "kg",
+          "ref": 15
+        }
+      ],
+      "materials": [
+        "copper",
+        "brass",
+        "tin"
+      ],
+      "quirks": [
+        {
+          "text": "It closes like a telescope. A horn of 167 cm in a New York museum becomes 74 cm long, short enough to carry on a journey.",
+          "ref": 15
+        },
+        {
+          "text": "The three notes have names: dor is the low one, gyang the middle one and ti the high one.",
+          "ref": 14
+        },
+        {
+          "text": "In some monasteries the music is written as lines that look like clouds. A thicker line means a louder sound.",
+          "ref": 14
+        },
+        {
+          "text": "The name means big conch. In Tibet the family of horns has the name of the sea shell, although the sea is far away.",
+          "ref": 16
+        }
+      ],
+      "hear": [
+        {
+          "work": "Kundun, music for the film by Martin Scorsese",
+          "by": "Philip Glass",
+          "year": 1997,
+          "what": "Dhondup Namgyal Khorko plays Tibetan horns with an orchestra of Western instruments.",
+          "ref": 17
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "alphorn",
+          "natural-trumpet",
+          "lur"
+        ]
+      },
+      "scene": [
+        "ceremony",
+        "dance"
+      ],
+      "look": "A very long, straight metal cone in three parts. Each part slides into the next, wider one. The thin end is as thick as a thumb and carries a wide, flat, round mouthpiece, like a small plate. Each part is a smooth tube of red brown copper. A broad, shiny collar of brass or silver sits at each joint, with a rounded edge and a raised pattern of leaves or clouds. The last part opens slowly and then quickly to a wide bell, 15 to 30 cm across. The whole horn is 1.7 to 4.5 m long. Large ones cannot be held in the air. The bell rests on a carved and painted wooden stand, on the edge of a wall, or on the shoulder of a second monk. Two horns of the same kind always lie side by side. Rings for a cord are on the lower side.",
+      "home": {
+        "region": "south-asia",
+        "place": "Tibet, Bhutan, Nepal, Ladakh",
+        "people": "Tibetan Buddhist monasteries",
+        "at": [
+          91.1,
+          29.65
+        ],
+        "ref": 13
+      },
+      "own": [
+        {
+          "text": "དུང་ཆེན་",
+          "lang": "bo",
+          "say": "dungchen"
+        },
+        {
+          "text": "རག་དུང་",
+          "lang": "bo",
+          "say": "ragdung"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "respect": "This trumpet is for the prayers of Tibetan Buddhist monks and not for concerts."
+    },
+    {
+      "id": "kakaki",
+      "name": "Kakaki",
+      "also": {},
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121.12",
+      "from": 1463,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A metal trumpet of 2.4 to 4.3 meters that sounds for a ruler. It belongs to the palaces of the Hausa emirs in Nigeria and Niger. The first king of Kano with a kakaki was Muhammad Rumfa, who ruled from 1463 to 1499.",
+      "how": "The lips buzz at one end of a thin, straight tube of tin or brass. The tube is so long that its lowest notes are very deep. Players use only two notes, about a fifth apart, and now and then a third one just below. So the music lives from rhythm: short and long blasts say praises that everybody knows. In a group, one trumpet calls, and the others answer about a half step higher.",
+      "range": null,
+      "written": null,
+      "tones": {
+        "what": "Two natural notes about 750 cents apart, measured in Hausa emirates, and a rare third one 100 cents below. We calculated the pitch from a tube of 246 cm",
+        "notes": [
+          [
+            48,
+            7
+          ],
+          [
+            49,
+            7
+          ],
+          [
+            57,
+            -43
+          ]
+        ],
+        "ref": 21
+      },
+      "sizes": [
+        {
+          "name": "Length, average instrument in Katsina",
+          "value": 2464,
+          "unit": "mm",
+          "ref": 21
+        },
+        {
+          "name": "Length, short type",
+          "value": 2438,
+          "unit": "mm",
+          "ref": 21
+        },
+        {
+          "name": "Length, long type",
+          "value": 4267,
+          "unit": "mm",
+          "ref": 21
+        },
+        {
+          "name": "Bore at the mouthpiece",
+          "value": 25,
+          "unit": "mm",
+          "ref": 21
+        },
+        {
+          "name": "Bore before the bell",
+          "value": 70,
+          "unit": "mm",
+          "ref": 21
+        },
+        {
+          "name": "Bell diameter",
+          "value": 102,
+          "unit": "mm",
+          "ref": 21
+        }
+      ],
+      "materials": [
+        "tin from kerosene cans",
+        "thin brass"
+      ],
+      "quirks": [
+        {
+          "text": "A Hausa saying warns thieves: whoever steals a kakaki still does not have the right to blow it.",
+          "ref": 21
+        },
+        {
+          "text": "It comes apart in two pieces for the road. The mouth half is called the daughter, and the bell half is called the mother.",
+          "ref": 21
+        },
+        {
+          "text": "The trumpet of kings can come from the kitchen. Makers use thin brass, but also the metal of old kerosene cans.",
+          "ref": 21
+        },
+        {
+          "text": "Every Thursday evening the sara tells the town who rules. Kakaki and drums play before the palace of the emir.",
+          "ref": 22
+        }
+      ],
+      "hear": [
+        {
+          "work": "Kakaki Sound",
+          "by": "Recorded by Baban Asiya",
+          "year": 2026,
+          "what": "One minute that shows how much a player can say with two notes.",
+          "ref": 23
+        },
+        {
+          "work": "The voice of Kakaki",
+          "by": "Recorded by Bembety",
+          "year": 2026,
+          "what": "The long trumpet again, for a minute and a half.",
+          "ref": 24
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "natural-trumpet",
+          "alphorn",
+          "lur",
+          "algaita"
+        ]
+      },
+      "scene": [
+        "court",
+        "ceremony"
+      ],
+      "look": "A very long, thin, straight trumpet, longer than the player is tall: 246 cm on average, and up to 4.3 m. The metal is thin, silver gray or yellow, with small dents and a seam along its length. The tube has two halves that slide into each other in the middle, with a ring or a thicker place there. The mouth half is a narrow pipe, 2.5 cm wide, with a shallow funnel or a flat ring at the lips. The bell half gets wider slowly, from about 3 cm to 7 cm, and ends in a small round bell only 10 cm wide. It has no holes, no valves and no curves. In a parade, colored cloth can hang from it.",
+      "home": {
+        "region": "west-africa",
+        "place": "Northern Nigeria and Niger",
+        "people": "Hausa",
+        "at": [
+          8.52,
+          12
+        ],
+        "ref": 20
+      },
+      "own": [
+        {
+          "text": "kakaki",
+          "lang": "ha",
+          "say": "kakaki"
+        }
+      ],
+      "refs": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "respectRef": 68,
+      "respect": "The kakaki belongs to the emir. Only his musicians play it, or others with his permission."
+    },
+    {
+      "id": "karnay",
+      "name": "Karnay",
+      "also": {
+        "other": [
+          "karna",
+          "kernei"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121",
+      "from": 1010,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A straight brass trumpet of Uzbekistan and Tajikistan, two meters long or more. The player lifts the bell to the sky, and the whole street knows that there is a wedding. In the Persian Book of Kings of about 1010, trumpets of this name announce many a battle.",
+      "how": "There are no holes and no valves. The lips alone choose the note, and the reach is about one octave. The player blows short, hard rhythms on a few deep notes, while a shawm plays the tune and drums keep the beat. The trumpet comes apart into three pieces for travel. Players turn slowly, so that the sound sweeps over the roofs. Often two or more karnays play together.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of a Tajik karnay",
+          "value": 190,
+          "unit": "cm",
+          "ref": 27
+        },
+        {
+          "name": "Longest Tajik karnay",
+          "value": 210,
+          "unit": "cm",
+          "ref": 27
+        },
+        {
+          "name": "Diameter of the tube",
+          "value": 3.3,
+          "unit": "cm",
+          "ref": 27
+        },
+        {
+          "name": "Weight",
+          "value": 1,
+          "unit": "kg",
+          "ref": 27
+        },
+        {
+          "name": "Bell of a Persian karna",
+          "value": 23.4,
+          "unit": "cm",
+          "ref": 28
+        }
+      ],
+      "materials": [
+        "brass",
+        "copper"
+      ],
+      "quirks": [
+        {
+          "text": "A new player should put on new clothes before the first touch of the karnay. Nobody may step over it, and its mouthpiece must never lie on the ground.",
+          "ref": 29
+        },
+        {
+          "text": "Some players put the trumpet upright on the lips, let go with both hands and play on. Two meters of brass stand free in the air.",
+          "ref": 30
+        },
+        {
+          "text": "The Uzbek group Abbos played \"Smooth Criminal\" by Michael Jackson with karnays and surnays. The magazine Salon put it on its list of the best covers.",
+          "ref": 31
+        },
+        {
+          "text": "The band of the commandant regiment of Tajikistan is, by one account, the only military band in the world that plays karnays.",
+          "ref": 26
+        }
+      ],
+      "hear": [
+        {
+          "work": "Smooth Criminal",
+          "by": "Abbos, after Michael Jackson",
+          "year": 2014,
+          "what": "A pop song on trumpets two meters long. The year is that of the list in Salon, and the video is older.",
+          "ref": 31
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "natural-trumpet",
+          "kakaki",
+          "dungchen",
+          "lur"
+        ]
+      },
+      "scene": [
+        "ceremony",
+        "street",
+        "band",
+        "dance"
+      ],
+      "look": "A huge, thin trumpet of shining yellow brass, perfectly straight, about 2 m long (6 1/2 ft), taller than its player. The tube is a slim pipe, 3.3 cm thick, and it stays the same for most of its length. The last quarter opens like a long cone and ends in a wide, round bell, 20 to 25 cm across, with a rolled edge. Two or three round knobs like small balls sit on the tube where the three pieces plug into each other. The mouthpiece is a flat, broad cup of brass, wider than that of a trombone, fixed to the end. There are no valves, no slide and no bends. Fine rings are engraved around the joints, and a red or gold cord with tassels can hang from the middle.",
+      "home": {
+        "region": "central-asia",
+        "place": "Tashkent and all of Uzbekistan, and Tajikistan",
+        "people": "Uzbeks and Tajiks. The Kyrgyz have the related kernei",
+        "at": [
+          69.24,
+          41.3
+        ],
+        "ref": 26
+      },
+      "own": [
+        {
+          "text": "karnay",
+          "lang": "uz",
+          "say": "karnay"
+        },
+        {
+          "text": "карнай",
+          "lang": "tg",
+          "say": "karnay"
+        },
+        {
+          "text": "کرنای",
+          "lang": "fa",
+          "say": "karnāy"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        27,
+        29,
+        30,
+        31,
+        26,
+        32,
+        33,
+        28,
+        34,
+        35
+      ],
+      "respect": "Players honor the karnay. They never step over it, they keep it upright, and its mouthpiece never lies on the ground."
+    },
+    {
+      "id": "vuvuzela",
+      "name": "Vuvuzela",
+      "also": {
+        "other": [
+          "Lepatata",
+          "stadium horn"
+        ]
+      },
+      "section": "brass",
+      "group": "brass",
+      "hs": "423.121.22",
+      "from": 1965,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The long plastic horn of the football fans of South Africa. It has one note, near B flat below middle C, and thousands of them sound like a giant swarm of bees. The fan Freddie Maake says that he made the first one from a bicycle horn in 1965. Others claim it too.",
+      "how": "There is no reed inside. The lips buzz in the mouthpiece as in a trumpet, and the straight cone makes the buzz very loud. It is easy to get the one low note. With tight lips a skilled player also gets the next one, about an octave higher. Because each horn is a little higher or lower than the next, a full stadium does not make a chord. It makes a cloud of tones that rub against each other.",
+      "range": {
+        "low": "A#3",
+        "high": "A#4",
+        "note": "The low note and the next one, about 235 and 465 Hz. Nearly everybody plays only the low one.",
+        "ref": 36
+      },
+      "written": null,
+      "tones": {
+        "what": "The two lowest tones of the horn, measured at about 235 and 465 vibrations in a second. The upper one is a little less than an octave above the lower one.",
+        "notes": [
+          [
+            58,
+            14
+          ],
+          [
+            70,
+            -4
+          ]
+        ],
+        "ref": 36
+      },
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 65,
+          "unit": "cm",
+          "ref": 36
+        }
+      ],
+      "materials": [
+        "plastic",
+        "earlier aluminum or tin"
+      ],
+      "quirks": [
+        {
+          "text": "One big maker of vuvuzelas also sold ear plugs to the fans.",
+          "ref": 36
+        },
+        {
+          "text": "At one meter from the end the horn reaches 120 decibels, the limit where sound begins to hurt. Never blow it at the ear of a person.",
+          "ref": 36
+        },
+        {
+          "text": "Engineers proposed filters to take the horn out of the television sound. It has so few tones that they could be cut out. But the voice of the reporter suffered too.",
+          "ref": 36
+        },
+        {
+          "text": "For the World Cup of 2010 a vuvuzela 35 m long was put up on a road bridge in Cape Town. It stayed silent, because the city was afraid of the noise.",
+          "ref": 36
+        }
+      ],
+      "hear": [
+        {
+          "work": "Football World Cup, South Africa",
+          "by": "The fans in the stadiums",
+          "year": 2010,
+          "what": "Any match will do. The low roar never ends and swells when the ball comes near the goal.",
+          "ref": 36
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "natural-trumpet",
+          "shofar",
+          "kakaki",
+          "bugle",
+          "post-horn"
+        ]
+      },
+      "scene": [
+        "street",
+        "dance"
+      ],
+      "look": "A straight, smooth plastic horn, 65 cm long, all in one bright color: yellow, green, red, blue or orange, with a slight shine. It starts with a small round cup for the lips, about as wide as a coin. Behind the cup the tube is thin as a finger, and there is often a ring or a step. It gets wider very slowly over two thirds of its length. The last part opens faster to a round bell about as wide as a hand. The wall is thin, with a fine seam line from the mold on both sides and a small rolled edge at the bell. It has no valves, no holes and no slide. Many have a sticker or a print of a team or a flag, and some have a cord to hang it around the neck.",
+      "home": {
+        "region": "southern-africa",
+        "place": "South Africa, above all the stadiums of Soweto and Johannesburg",
+        "people": "Football fans; the Nazareth Baptist Church also claims its origin",
+        "at": [
+          27.86,
+          -26.27
+        ],
+        "ref": 36
+      },
+      "own": [
+        {
+          "text": "vuvuzela",
+          "lang": "zu",
+          "say": "vuvuzela"
+        }
+      ],
+      "respectRef": 77,
+      "fromRef": 74,
+      "refs": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "respect": "For football fans in South Africa it is a sign of pride. The Nazareth Baptist Church says that the horn goes back to its own customs."
+    }
+  ],
+  "refs": [
+    {
+      "title": "Trutrukatufe ka trutrukatun: reflexiones sobre el rol heredado y sobre sonido y dungun",
+      "publisher": "José Velásquez Arce and Leonardo Díaz-Collao, Diálogo Andino 76, 2025",
+      "url": "https://dialogoandino.uta.cl/wp-content/uploads/2025/03/08_Velasquez.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Las largas trompetas de los Andes: una breve introducción",
+      "publisher": "Edgardo Civallero, 2025",
+      "url": "https://www.aacademica.org/edgardo.civallero/272.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alturas de Machu Picchu (álbum)",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Alturas_de_Machu_Picchu_(%C3%A1lbum)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contested Brass: Tradition and Innovation in Haitian Rara",
+      "publisher": "Michael Largey, Historic Brass Society Journal, 2012",
+      "url": "https://www.historicbrass.org/images/hbj/hbj-2012/HBSJ_2012_JL01_008_Largey.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vaccine (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vaccine_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "RAM (band)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/RAM_(band)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "YiḏakiStory Blog, page 3 of 4",
+      "publisher": "Yidaki Story",
+      "url": "https://yidakistory.com/blog/page/3/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yirrkala",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yirrkala",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Didgeridoo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Didgeridoo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Acoustics of the yidaki or didjeridu",
+      "publisher": "University of New South Wales, School of Physics",
+      "url": "https://www.phys.unsw.edu.au/jw/yidakididjeridu.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Friday essay: the remarkable yidaki (and no, it's not a 'didge')",
+      "publisher": "The Conversation, Christine Nicholls",
+      "url": "https://theconversation.com/friday-essay-the-remarkable-yidaki-and-no-its-not-a-didge-74169",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Treaty (song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Treaty_(song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Should non-Aboriginal Women Play Didgeridoo?",
+      "publisher": "Yidaki Story",
+      "url": "https://yidakistory.com/dhawu/yidaki-issues/women-play-didgeridoo/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music of Tibet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Music_of_Tibet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dungchen",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Dungchen",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rag dung, mid-1900s",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/504293",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tibetan horn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tibetan_horn",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kundun",
+      "publisher": "Philip Glass",
+      "url": "https://philipglass.com/recordings/kundun/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dung-chen, 1368 to 1644",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503348",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dung-chen",
+      "publisher": "Hartenberger World Musical Instrument Collection",
+      "url": "https://wmic.net/tibet-dung-chen-auditory/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Muhammad Rumfa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Muhammad_Rumfa",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glossary of Hausa Music and Its Social Contexts (David W. Ames and Anthony V. King, 1971)",
+      "publisher": "Northwestern University Press, open copy in Arch",
+      "url": "https://arch.library.northwestern.edu/concern/generic_works/bz60cw358",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hausa music",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hausa_music",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kakaki Sound, by Baban Asiya",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Kakaki_Sound.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The voice of Kakaki, by Bembety",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:The_voice_of_Kakaki.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kakaki",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kakaki",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Karnay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Karnay",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Карнай (after S. Rahimov, 2014)",
+      "publisher": "Tajik Wikipedia",
+      "url": "https://tg.wikipedia.org/wiki/%D0%9A%D0%B0%D1%80%D0%BD%D0%B0%D0%B9",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Karna 89.4.2448, Iranian, late 19th century (read in the open data of the museum)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/504817",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Uzbek Karnay, April 2025",
+      "publisher": "Carnyx and Co, John Kenny",
+      "url": "https://carnyx.org.uk/2025/04/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Карнай",
+      "publisher": "House of Friendship of Peoples, Krasnoyarsk",
+      "url": "https://ddn24.ru/activity/muz_instruments/karnay",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Michael Jackson remembered: the very best MJ covers",
+      "publisher": "Salon",
+      "url": "https://www.salon.com/2014/04/05/michael_jackson_remembered_the_very_best_mj_covers/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Karnay",
+      "publisher": "Uzbek Wikipedia",
+      "url": "https://uz.wikipedia.org/wiki/Karnay",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Карнай",
+      "publisher": "Russian Wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%80%D0%BD%D0%B0%D0%B9",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Karnā (Stephen Blum)",
+      "publisher": "Encyclopaedia Iranica",
+      "url": "https://www.iranicaonline.org/articles/karna/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shahnameh",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Shahnameh",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vuvuzela",
+      "publisher": "Wikipedia, the free encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Vuvuzela",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vuvuzela",
+      "publisher": "Wikipedia, die freie Enzyklopädie",
+      "url": "https://de.wikipedia.org/wiki/Vuvuzela",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "File: Vuvuzela single note.ogg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Vuvuzela_single_note.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "File: Vuvuzela harmonics 1 to 3.ogg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Vuvuzela_harmonics_1_to_3.ogg",
+      "read": "2026-12-30"
+    }
+  ]
+}

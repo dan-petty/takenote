@@ -1,0 +1,379 @@
+{
+  "group": "electric",
+  "world": true,
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "chapman-stick",
+      "name": "Chapman Stick",
+      "also": {
+        "de": "Chapman Stick",
+        "other": [
+          "the Stick"
+        ]
+      },
+      "section": "strings",
+      "group": "electric",
+      "hs": "321.322",
+      "from": 1974,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A long fretboard with ten strings and almost no body. Both hands tap the strings, as on a piano. One player can be the bass, the chords and the tune at the same time.",
+      "how": "Nobody plucks. A finger taps a string down on a fret, and that tap itself starts the note. The strings lie very low and need little force. A magnet pickup turns their motion into a current for an amplifier. Five strings are for the bass and five for the melody. The left hand plays the bass side and the right hand the melody side, with all fingers across the neck. Each side has its own output, so the two can go to two amplifiers.",
+      "range": {
+        "low": "C1",
+        "high": "C6",
+        "note": "With ten strings and the tuning called Matched Reciprocal. Other tunings move it a little.",
+        "ref": 0
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Sounding string",
+          "value": 91.4,
+          "unit": "cm",
+          "ref": 2
+        },
+        {
+          "name": "Distance between two strings",
+          "value": 8,
+          "unit": "mm",
+          "ref": 0
+        },
+        {
+          "name": "Weight, about",
+          "value": 3.17,
+          "unit": "kg",
+          "ref": 2
+        }
+      ],
+      "materials": [
+        "hardwood or bamboo",
+        "steel strings",
+        "steel frets",
+        "magnetic pickups"
+      ],
+      "quirks": [
+        {
+          "text": "It hangs from the belt. A hook at its back goes over the belt of the player, and a strap holds it upright, so that both hands are free.",
+          "ref": 0
+        },
+        {
+          "text": "The bass strings are in an odd order. The lowest one is in the middle, and they get higher toward the edge.",
+          "ref": 3
+        },
+        {
+          "text": "In 1969 Emmett Chapman began to tap his guitar with the fingers of both hands. He called this way of playing Free Hands. Then he built an instrument for it.",
+          "ref": 4
+        },
+        {
+          "text": "In 1974 its inventor showed it on American television, in the guessing game What's My Line?",
+          "ref": 0
+        }
+      ],
+      "hear": [
+        {
+          "work": "Elephant Talk",
+          "by": "King Crimson",
+          "year": 1981,
+          "what": "Tony Levin plays the Stick on this album. Listen for quick, rolling low notes below the voice, which talks more than it sings.",
+          "ref": 5
+        }
+      ],
+      "links": {
+        "earlier": [
+          "electric-guitar"
+        ],
+        "relatives": [
+          "electric-bass",
+          "lap-steel"
+        ]
+      },
+      "scene": [
+        "rock",
+        "jazz",
+        "solo",
+        "studio"
+      ],
+      "look": "A plank, not a guitar: one straight, flat, narrow board of hardwood or bamboo, a little longer than a meter and about as wide as a hand, the same width from end to end. Its whole front is the fretboard. Ten thin steel strings run along it in two groups of five, with a slightly wider gap in the middle. Metal frets, thin round rods, cross it at right angles from the top to near the lower end. Near the lower end there is one flat dark box over the strings, the pickup, with two or four small knobs beside it. Below it is the metal bridge. The top end has no head like a guitar, only a short part with small tuners on both sides. On the back is a bent metal hook for the belt, and a strap goes from the upper part. Warm brown wood or striped bamboo, small inlaid lines or dots as marks, black and silver metal.",
+      "home": {
+        "region": "north-america",
+        "place": "Los Angeles, California, United States",
+        "people": null,
+        "at": [
+          -118.37,
+          34.12
+        ],
+        "ref": 1
+      },
+      "tones": null,
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "respect": null
+    },
+    {
+      "id": "electric-likembe",
+      "name": "Electric likembe",
+      "also": {
+        "other": [
+          "likembé"
+        ]
+      },
+      "section": "electronic",
+      "group": "electric",
+      "hs": "122.1",
+      "from": 1966,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A small box with metal tongues, played with the thumbs, through a homemade pickup and big horn speakers. Mingiedi Mawangu, a truck driver in Kinshasa, could not find the sound that he wanted, so he built it. His band Konono No 1 began in 1966.",
+      "how": "The thumbs push down thin metal tongues and let them snap up. A pickup with a magnet from an old car catches the sound, and an amplifier drives it far too hard. So the soft plink becomes a hot, buzzing tone that hangs on. The player must stop each note with a finger when it has to end. Three sizes play together: bass, middle and high.",
+      "range": null,
+      "written": null,
+      "tones": {
+        "what": "One tuning of a likembe player from Angola, Kufuna Kandonga, measured by Gerhard Kubik. The Zombo tuning of Konono No 1 is different, and we found no measurement of it. The first note is our choice",
+        "notes": [
+          [
+            60,
+            0
+          ],
+          [
+            62,
+            -24
+          ],
+          [
+            64,
+            -26
+          ],
+          [
+            65,
+            9
+          ],
+          [
+            67,
+            -22
+          ],
+          [
+            69,
+            -30
+          ],
+          [
+            72,
+            23
+          ]
+        ],
+        "ref": 9
+      },
+      "sizes": [
+        {
+          "name": "Length, a likembe without pickup, Tabwa, DR Congo",
+          "value": 216,
+          "unit": "mm",
+          "ref": 10
+        },
+        {
+          "name": "Side of the square bass likembe of Masanka Sankayi",
+          "value": 508,
+          "unit": "mm",
+          "ref": 11
+        }
+      ],
+      "materials": [
+        "wooden box",
+        "metal tongues",
+        "magnets from cars",
+        "wire",
+        "amplifier",
+        "horn speakers"
+      ],
+      "quirks": [
+        {
+          "text": "The microphone is a piece of carved wood with a magnet from the alternator of a car.",
+          "ref": 8
+        },
+        {
+          "text": "The music is older than the wires. It is said that it began as ritual music of the Zombo people for horns made of elephant tusks.",
+          "ref": 8
+        },
+        {
+          "text": "A French radio man recorded the band on the street in the late 1970s. The producer Vincent Kenis heard it on the radio, and later he crossed the Congo to find the band.",
+          "ref": 12
+        },
+        {
+          "text": "The son of the founder tuned his likembe a little differently from his father. Each player has a taste of his own.",
+          "ref": 12
+        }
+      ],
+      "hear": [
+        {
+          "work": "Congotronics",
+          "by": "Konono No 1",
+          "year": 2004,
+          "what": "Three electric likembes over drums made of scrap. The rough edge on each note is the amplifier.",
+          "ref": 11
+        },
+        {
+          "work": "Mungua-Muanga",
+          "by": "Konono No 1",
+          "year": 1978,
+          "what": "An early recording of the band, made in November 1978. It came out on a record in 1987.",
+          "ref": 8
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "electric-guitar",
+          "guitar-amplifier",
+          "fuzz-pedal",
+          "mbira",
+          "kalimba"
+        ]
+      },
+      "scene": [
+        "street",
+        "dance",
+        "electronic",
+        "studio",
+        "rock"
+      ],
+      "look": "A plain hand-made wooden box, about as large as a thick book, 22 cm long, a little wider at one end. The wood is raw or painted, with scratches. Across the top a metal bar holds a row of flat iron tongues, side by side. Their free ends point to the player, some long and some short, and shine where the thumbs rub them. Under or beside the tongues sits the pickup: a rough little block of wood with a dark magnet and copper wire, fixed with tape. A black cable leaves the box at the far end and goes to an old amplifier. Behind the player stand very large gray metal horn speakers, like the ones that call out in a stadium.",
+      "home": {
+        "region": "central-africa",
+        "place": "Kinshasa, DR Congo",
+        "people": "Zombo and other Kongo people",
+        "at": [
+          15.31,
+          -4.33
+        ],
+        "ref": 8
+      },
+      "own": [
+        {
+          "text": "likembé",
+          "lang": "ln",
+          "say": "likembe"
+        }
+      ],
+      "refs": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "respectRef": 87,
+      "respect": "This is the invention of Mingiedi Mawangu, from the music of the Zombo people. He died in 2015, and his family leads the band on."
+    }
+  ],
+  "refs": [
+    {
+      "title": "Chapman Stick",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chapman_Stick",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "US patent 3833751, Guitar-like instrument with magnetic pickup",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US3833751A/en",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Stick",
+      "publisher": "Stick Enterprises",
+      "url": "https://stick.com/instruments/the-stick/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Stick tunings",
+      "publisher": "Stick Enterprises",
+      "url": "https://stick.com/tunings-and-tech/stick-tunings/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Emmett Chapman",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Emmett_Chapman",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Discipline (King Crimson album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Discipline_(King_Crimson_album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The history of Stick Enterprises",
+      "publisher": "Stick Enterprises",
+      "url": "https://stick.com/about/the-history-of-stick-enterprises/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "There Will Be Violence, Geert Bevin",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Geert_Bevin_-_There_Will_Be_Violence_(original_on_Chapman_Stick).webm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Konono Nº1",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Konono_N%C2%BA1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mupeku, likembe of Kufuna Kandonga, Angola, measured by Gerhard Kubik (1980)",
+      "publisher": "Scale Library, Database of Musical Scales (DaMuSc)",
+      "url": "https://scalelibrary.org/scales/damusc/Angola_Mupeku_10497/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tabwa 'Likembe'",
+      "publisher": "Hartenberger World Musical Instrument Collection",
+      "url": "https://wmic.net/tabwa-likembe/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Congotronics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Congotronics",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Interview with Vincent Kenis on Konono No 1 and Congotronics",
+      "publisher": "The Quietus",
+      "url": "https://thequietus.com/articles/04393-konono-no-1-vincent-kenis-congotronics-interview",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mbira",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mbira",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Konono No 1 on stage in New York, photograph, 2007",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:KononoN%C2%B01.jpg",
+      "read": "2026-12-30"
+    }
+  ]
+}

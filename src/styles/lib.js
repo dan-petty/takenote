@@ -35,7 +35,7 @@ float shine(G g, float p){ return pow(max(0., dot(g.n, normalize(uLight + uView)
 
 // The second sign of a part that sounds: a strip of r css pixels around it, on the thing that lies behind. A color alone is not enough. 1: strip, 2: strip beside a string or a wire. Ink there would hide the string, so it gets a gap.
 int beside(vec2 px, G g, float r){
-  if (uLoud < .15 || alone(px, g)) return 0; r *= clamp(1.4 * uFine, .55, 1.); float k = 1.2 * r * css2w(); for (int i = 0; i < 8; i++) { ivec2 p = ivec2(px + RING[i] * r * uPx); float id = idAt(p); if (id > .5 && id != g.id && partOf(id).g > g.sound + .15 && zAt(p) < g.z + k) { if (!slimAt(p)) return 1; if (partOf(idAt(ivec2(px + RING[i] * r * .45 * uPx))).g > g.sound + .15) return 2; } } return 0;
+  if (uLoud < .15 || alone(px, g)) return 0; r *= clamp(1.4 * uFine, .55, 1.); float k = 1.2 * r * css2w(); for (int i = 0; i < 8; i++) { ivec2 p = ivec2(px + RING[i] * r * uPx); float id = idAt(p); if (id > .5 && id != g.id && partOf(id).g > g.sound + .15 && zAt(p) < g.z + k) { float gone = goneAt(p); if (gone > 0. && idAt(ivec2(px + RING[i] * r * (1. - gone) * uPx)) != id) continue; /* the strip goes with the note */ if (!slimAt(p)) return 1; if (partOf(idAt(ivec2(px + RING[i] * r * .45 * uPx))).g > g.sound + .15) return 2; } } return 0;
 }
 // A string or a wire is too thin for light and shadow. 0: this is no string, or one in a crowd (the strings of a piano on a small picture are a surface and not lines), 1: a light one or one over something dark, 2: a dark line, 3: it sounds, 4: the gap between two that sound, or a harp would become a flag.
 int string(vec2 px, G g){
@@ -61,7 +61,7 @@ vec3 stuff(G g){
   if (m == M_IVORY) return vec3(.94, .91, .83); if (m == M_SKIN) return vec3(.95, .89, .77); if (m == M_FELT) return mix(vec3(.17, .32, .24), vec3(.93, .91, .85), smoothstep(.45, .85, t));
   if (m == M_GUT) return mix(vec3(.84, .68, .36), vec3(.95, .92, .85), smoothstep(.82, .96, t)); if (m == M_PAINT) return vec3(.36, .72, 1.) * t; if (m == M_SCREEN) return t < .3 ? vec3(.05, .11, .12) : vec3(.2, .75, .42) * t;
   if (m == M_EBONY) return vec3(.022, .02, .022) + .34 * t; if (!wood(m)) return mix(vec3(.05), vec3(.93, .92, .90), t);
-  return m == M_SPRUCE ? mix(vec3(.74, .43, .13), vec3(.88, .72, .47), smoothstep(.74, .84, t)) : m == M_VARNISH ? vec3(.62, .27, .08) * (.3 + 1.4 * t) : m == M_ROSEWOOD ? vec3(.33, .17, .10) * (.6 + 1.7 * t) : mix(vec3(.48, .26, .14), vec3(.90, .73, .50), smoothstep(.35, .85, t));
+  return m == M_SPRUCE ? mix(vec3(.78, .52, .22), vec3(.88, .72, .47), smoothstep(.74, .84, t)) : m == M_VARNISH ? vec3(.58, .25, .12) * (.3 + 1.4 * t) : m == M_ROSEWOOD ? vec3(.31, .18, .12) * (.6 + 1.7 * t) : mix(vec3(.48, .26, .14), vec3(.90, .73, .50), smoothstep(.35, .85, t));
 }
 `;
 

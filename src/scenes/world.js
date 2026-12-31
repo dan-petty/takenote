@@ -3,11 +3,10 @@ import { yearText } from '../core/ages.js';
 import { KIND } from '../core/engine.js';
 import { place, beside as edge, rings, within } from '../core/globe.js';
 import { SECTIONS, library, mutes, span, unheard } from '../core/library.js';
-import { ACCENT, M } from '../core/materials.js';
+import { ACCENT } from '../core/materials.js';
 import { pretty } from '../core/music.js';
-import { button, cite, credits, el } from '../core/notes.js';
+import { button, cite, credits, el, tellUs } from '../core/notes.js';
 import { close as almost, find as search, prepare } from '../core/search.js';
-import { mistake } from '../core/pages.js';
 import { plays, tone, typical } from '../core/tuning.js';
 import { DEEP, REGIONS, UNREAD, family, regionOf, shelves, spread, telling, travellers, way, ways } from '../core/world.js';
 import { near, readYear, stage, turns, yearArg } from '../core/years.js';
@@ -106,7 +105,7 @@ export default {
       } else if (r) {
         const l = of.get(r).filter(there), story = tales.items.find(q => q.id === r.id)?.story || []; head.replaceChildren(back('World', world), h2(r.name), ...(x ? [told_(x)] : [])); body.replaceChildren(el('p', {}, story.flatMap(q => [`${q.text} `, cite(tales.refs[q.ref]), ' '])), ...SECTIONS.flatMap(([s, title]) => { const some = l.filter(q => q.section === s); return some.length ? [h3(title), el('ul', { className: 'flow' }, some.map(q => el('li', { className: use(q) ? '' : 'gone' }, link(q))))] : []; }), l.length ? '' : el('p', {}, 'No instrument of this page has a record from that year or before. That does not mean that there was no music.'));
       } else { const more = el('p', {}, year == null ? 'Choose a region. The numbers count the instruments of this page. It began with the orchestra and the studio, so they do not measure the music of a region.' : 'A year is the first record that we know, such as a text, a picture or a find. Many instruments are older. A question mark means that no instrument of this page has a record from then.'); head.replaceChildren(h2('Where they come from'), ...(phone ? [] : [more])); body.replaceChildren(el('ul', { className: 'regions' }, REGIONS.map((q, i) => el('li', {}, el('button', { type: 'button', onclick: () => region(q), onmouseenter: () => { eng.highlight(stands[i].g); eng.touch(); }, onmouseleave: () => { eng.highlight(null); eng.touch(); } }, q.name, el('span', {}, number(of.get(q))))))), phone ? more : ''); }
-      body.append(el('p', {}, `${UNREAD} Is something wrong, or is something missing? `, el('a', { href: mistake(location.origin + location.pathname.replace(/index\.html$/, ''), { scene: 'world', arg: name().split('.')[0] }), target: '_blank', rel: 'noopener' }, 'Tell us'), ' on GitHub.'));
+      body.append(el('p', {}, `${UNREAD} Is something wrong, or is something missing? `, ...tellUs('fact')));
       if (inside && !panel.contains(document.activeElement)) head.querySelector('h2').focus({ preventScroll: true }); if (panel.isConnected) panel.scrollTop = 0; tell();
     };
     const tell = () => { const cap = document.getElementById('cap'); if (eng.content === c && cap) cap.textContent = c.caption; };
@@ -125,7 +124,7 @@ export default {
       find(x, y, o) { if (o || shown) return null; const p = eng.ground({ x, y }); if (!p) return null; const [d, s] = stands.map(s => [Math.min(...[s.r.heart, ...s.list.map(q => homes.get(q))].map(([a, b]) => Math.hypot(a - p.x, b - p.z))), s]).reduce((a, b) => (b[0] < a[0] ? b : a)); return d < 3 ? { ...s.g.userData.label, node: s.g } : null; },
       choose(d) { if (d.region) region(d.region); else if (d.x) pick(d.x); else return false; return true; },
       click() { if (state.x) { state.x = null; lit(); setArg(name()); write(); eng.touch(); } else if (state.region || state.travel) world(); else return false; return true; },
-      keys: small ? null : { id: 'violin', range: [21, 108, 60] },
+      keys: small ? null : { id: 'violin', many: true, range: [21, 108, 60] },
       /** A key plays the chosen instrument, or one after the other of those that one sees. */
       note(n, on, force) { voices.get(n)?.stop(); voices.delete(n); if (!on) return void (voices.size || ring(null)); const those = (shown ? shown.xs : all).filter(x => use(x) && plays(x, n)), l = those.filter(x => !mute.has(x)), x = l.includes(state.x) ? state.x : l[Math.floor(Math.random() * l.length)], cap = document.getElementById('cap'); if (!x) { if (cap) cap.textContent = `${pretty(n)}: ${those.length ? 'we have no sound yet of those who have this note' : 'nobody here has this note'}.`; return; } const { note, bend } = tone(x, n); clearTimeout(timer); voices.set(n, sound.play(x.id, note, { bend, force })); ring(x); if (cap) cap.textContent = `${pretty(n)}: ${x.name}, ${x.home.place}.`; },
       end() { job++; clearTimeout(timer); for (const v of voices.values()) v.stop(); }, credits: [LAND, MAP, ...credits(tales.refs)],

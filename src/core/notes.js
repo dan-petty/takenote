@@ -1,4 +1,5 @@
 // Text beside a drawing: elements, lines with their sources, and the sources as credits.
+import { MAIL, report } from './report.js';
 export const el = (t, o, ...kids) => { const e = Object.assign(document.createElement(t), o); for (const [k, v] of Object.entries(o || {})) if (/^(aria-|data-|role$)/.test(k)) e.setAttribute(k, v); e.append(...kids.flat().filter(x => x != null && x !== false)); return e; };
 /** The small label above a list in the side panel. */
 export const tag = (id, text) => el('label', { className: 'tag', htmlFor: id }, text);
@@ -13,4 +14,9 @@ export function origin(s) {
   if (!s) return ['There is no sound for it yet.']; const text = (s.what || '').replace(/^Calculated: /, ''), whole = `${text.charAt(0).toUpperCase()}${text.slice(1)}${/[.!?]$/.test(text) || !text ? '' : '.'}`;
   if (s.files) return [`A recording. ${whole} `, cite(s.from), ...(s.from?.also ? [' and ', cite({ ...s.from, url: s.from.also, publisher: 'its second file' })] : []), s.from?.license ? `, ${s.from.license}, cut into notes for this page` : ''];
   return [`Calculated by this page, not a recording. ${whole} ${s.basis || ''} `, cite(s.from)];
+}
+/** Both ways to report something, 'sound' or 'fact', for the end of a text. app.js writes into these links what the page knows, just before they open. */
+export function tellUs(kind) {
+  const { text, form, mail } = report(kind), to = (by, href, text, more) => el('a', { href, 'data-report': kind, 'data-by': by, ...more }, text);
+  return [to('form', form, text, { target: '_blank', rel: 'noopener' }), ' (public, on GitHub) or write an email to ', to('mail', mail, MAIL), '.'];
 }

@@ -2,7 +2,7 @@
 import { catalogue, modelOf } from '../instruments/index.js';
 import { slug } from '../core/doors.js';
 import { library } from '../core/library.js';
-import { button, cite, credits, el, origin, tag } from '../core/notes.js';
+import { button, cite, credits, el, origin, tag, tellUs } from '../core/notes.js';
 import { rowsOf } from '../core/rows.js';
 import { around, bodies, strings } from '../core/bodies.js';
 import { waveLines } from '../core/waves.js';
@@ -27,7 +27,7 @@ class Swings {
 
 export default {
   async build({ eng, calls, kit, data, side, rebuild, refresh, arg = '', setArg, open, sound, still }) {
-    const lib = await library(data), first = modelOf(arg) || catalogue[0]; let want = arg.slice(first.id.length + 1); if (!modelOf(arg)) setArg(''); // an address must name what the page shows
+    const lib = await library(data, []), first = modelOf(arg) || catalogue[0]; let want = arg.slice(first.id.length + 1); if (!modelOf(arg)) setArg(''); // an address must name what the page shows
     const panel = el('div', { id: 'part-panel', className: 'parts' }), sel = el('select', { id: 'part' }), tiers = [...new Set(catalogue.map(c => c.tier))];
     sel.append(...tiers.map(t => { const g = el('optgroup', { label: t }); g.append(...catalogue.filter(c => c.tier === t).map(c => el('option', { value: c.id }, c.name))); return g; })); sel.value = first.id;
     sel.onchange = async () => { const c = await make(sel.value); if (c) { rebuild(c); setArg(sel.value); } }; side.append(tag('part', 'Instrument'), sel, panel);
@@ -41,7 +41,7 @@ export default {
       const line = el('p', { className: 'now', role: 'status' }, play ? play.pads ? 'Play: press a field below, or its letter.' : 'Play a note: press a key below, or the letters A to K.' : ''), source = el('p', { className: 'when' }), swings = play && new Swings(kit, a), root = kit.group(a, swings?.node); root.userData.era = modelOf(id)?.era;
       const hard = play?.say && !play.pads && Array.from({ length: play.high - play.low + 1 }, (_, i) => play.say(play.low + i)).some(t => /partial/.test(t)); // a word that one page of Sound explains
       if (play) sound.about(id).then(s => source.replaceChildren(...origin(s)), () => {});
-      panel.replaceChildren(...(play ? [el('section', { className: 'player' }, line, ...(hard ? [button('What is a partial?', () => open({ scene: 'sound', arg: 'string' }))] : []), source)] : []), ...rows.rows, ...(x ? [button(`Read about it: ${x.name}`, () => open({ scene: 'field', arg: id }))] : [])); panel.scrollTop = 0;
+      panel.replaceChildren(...(play ? [el('section', { className: 'player' }, line, ...(hard ? [button('What is a partial?', () => open({ scene: 'sound', arg: 'string' }))] : []), source, el('p', { className: 'when' }, ...tellUs('sound')))] : []), ...rows.rows, ...(x ? [button(`Read about it: ${x.name}`, () => open({ scene: 'field', arg: id })), button('How to play it', () => open({ scene: 'play', arg: id }))] : [])); panel.scrollTop = 0;
 
       const view = { target: [0, 0, 0], height: 1, aspect: 1.35, ...m.view }, pol = view.pol ?? Math.acos(1 / Math.sqrt(3)), az0 = view.az ?? Math.PI / 4;
       const boxes = t => { a.explode(t); a.updateMatrixWorld(true); return a.parts.map(p => new kit.T.Box3().setFromObject(p.node)).filter(b => !b.isEmpty()); }, usual = boxes(.7), widest = boxes(1);

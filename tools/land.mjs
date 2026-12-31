@@ -1,7 +1,7 @@
 // Writes data/land.json, the land of the page World: node tools/land.mjs ne_50m_land.geojson ne_50m_lakes.geojson
 // Both files come from Natural Earth (public domain), scale 1:50 million: https://www.naturalearthdata.com/ or https://github.com/nvkelso/natural-earth-vector. The coarser file for 1:110 million has no Bali, no Crete and no Tahiti.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { area, beside, place, within } from '../src/core/globe.js'; import { GROUPS } from '../src/core/library.js';
+import { area, beside, place, within } from '../src/core/globe.js'; import { GROUPS, WORLD } from '../src/core/library.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 /** Whole numbers in one unit of the board, how far a point may lie beside the drawn edge, and the smallest island and lake, in units and square units. An island with the home of an instrument counts at any size, also when the home lies a little beside it. A small one keeps its form. */
 const STEPS = 200, OFF = .024, ISLAND = .004, LAKE = .045, NEAR = .05;
@@ -18,6 +18,6 @@ export function made(land, lakes, homes = []) {
   return { from: 'Natural Earth, 1:50 million, public domain. Made by tools/land.mjs in the Equal Earth projection of src/core/globe.js', steps: STEPS, land: ready(solid.map(p => p[0]), ISLAND, lived), water: ready([...solid.flatMap(p => p.slice(1)), ...lakes.map(p => p[0])], LAKE) };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [land, lakes] = process.argv.slice(2).map(polygons), homes = GROUPS.flatMap(g => JSON.parse(fs.readFileSync(path.join(root, `data/instruments/${g}.json`), 'utf8')).items.map(x => x.home.at)), d = made(land, lakes, homes), text = `${JSON.stringify(d).replace(/\],\[/g, '],\n[')}\n`; fs.writeFileSync(path.join(root, 'data/land.json'), text);
+  const [land, lakes] = process.argv.slice(2).map(polygons), homes = [...GROUPS, ...WORLD].flatMap(g => JSON.parse(fs.readFileSync(path.join(root, `data/instruments/${g}.json`), 'utf8')).items.map(x => x.home.at)), d = made(land, lakes, homes), text = `${JSON.stringify(d).replace(/\],\[/g, '],\n[')}\n`; fs.writeFileSync(path.join(root, 'data/land.json'), text);
   console.log(`${d.land.length} lands, ${d.water.length} waters, ${d.land.concat(d.water).reduce((n, r) => n + r.length / 2, 0)} points, ${(text.length / 1000).toFixed(1)} KB`);
 }
