@@ -89,7 +89,6 @@ export default {
 - `make(k)` returns the instrument in its real size. It stands upright on `y = 0`, over the middle of `x = 0, z = 0`, and shows its front to `+z`. Aim at 2,500 triangles, in 3 to 25 meshes. `tools/look.mjs` refuses more than 4,000. Leave out what one cannot see from five meters.
 - `hold` places it in the hands of the player. `how`: `sit`, `stand` or `none` (nobody plays it there, such as a church bell). `turn` is applied first, then `at`. `hands` are the points where the hands are, and a missing hand hangs down. `elbows`: where each elbow points. The mouthpiece must meet the mouth. A device on a table gets a simple table in `make`. The wooden figure of the scene "How to play" takes its posture from the same `hold` (see [PLAY.md](PLAY.md)).
 - `bench: true` in `hold`: the instrument has its own bench, and the body of the player begins on it.
-- `knees` in `hold`: how far each knee is from the middle, for an instrument between the knees, such as a cello.
 - `foot` in `hold`: the height of a stool under the left foot, for a guitar on the left thigh.
 - Sticks and mallets belong to the hands. Give their object `userData.held = true`: then `smallOf()` leaves them out when nobody plays.
 

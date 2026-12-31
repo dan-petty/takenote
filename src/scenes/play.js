@@ -3,22 +3,18 @@
 import { bars } from '../core/charts.js';
 import { SPOTS, between, places, spot, state } from '../core/figure.js';
 import { SECTIONS, library } from '../core/library.js';
-import { button, cite, credits, el, tag } from '../core/notes.js';
-import { STEPS, TOPICS, about, blocks, clock, fileOf, guide, read, sourced, step, timeOf, verb, write } from '../core/play.js';
+import { button, cite, credits, el, tag, tellUs } from '../core/notes.js';
+import { CARE, PARTS, PLACE, PROOF, STEPS, TOPICS, WHEN, about, blocks, called, clock, fileOf, guide, holds, near, read, sourced, step, timeOf, verb, write } from '../core/play.js';
 import { EXERCISES, HANDS, WAITS, playing } from '../core/poses.js';
+import { PLAYERS } from '../core/reader.js';
 import { footstool, gym, stool } from '../instruments/build/gym.js';
 import { modelOf } from '../instruments/index.js';
 import { hand, manikin } from '../instruments/build/manikin.js';
 import { smalls } from '../instruments/small/index.js';
 
-const RAD = Math.PI / 180, CARE = 'General information, and no medical advice. Stop when something hurts. Ask a doctor or a physiotherapist who knows musicians.';
-const PLACE = { head: 'Head', neck: 'Neck', shoulders: 'Shoulders', back: 'Back', 'left-elbow': 'Left elbow', 'right-elbow': 'Right elbow', 'left-wrist': 'Left wrist', 'right-wrist': 'Right wrist', 'left-hand': 'Left hand', 'right-hand': 'Right hand', hips: 'Hips', knees: 'Knees', feet: 'Feet', mouth: 'Mouth', breath: 'Breath', eyes: 'Eyes', instrument: 'Instrument' };
-/** The parts of the body with exercises, from the head down, and where each one is on the figure. */
-const PARTS = [['face', 'Jaw and lips', 'mouth'], ['neck', 'Neck', 'neck'], ['shoulders', 'Shoulders', 'shoulders'], ['back', 'Upper back', 'back'], ['breath', 'Breath', 'breath'], ['core', 'Belly and lower back', 'core'], ['forearms', 'Forearms', 'forearm'], ['hands', 'Hands', 'left-hand'], ['hips', 'Hips', 'hips'], ['legs', 'Legs', 'knees']];
-const PROOF = { trial: 'controlled trial', review: 'review of studies', study: 'study', survey: 'survey', clinical: 'advice of clinics', teachers: 'custom of teachers' };
+const RAD = Math.PI / 180;
 /** Techniques that one long, slow stroke of the bow shows as they are. A figure of this size cannot show a small or a jumping stroke. */
 const STROKE = /whole bow|long (bow|swell)|straight path|draw slowly|back to the bow/i, BOW = /\bbow|stroke|spiccato|martel/i;
-const WHEN = { stop: 'Stop at once', soon: 'See a doctor soon', today: 'See a doctor today', emergency: 'Call an ambulance' };
 
 export default {
   async build(app) {
@@ -34,43 +30,42 @@ export default {
     const doing = (id, words, x) => { const e = exercises.get(id); return e && el('li', {}, Object.assign(button(e.name, () => go({ ex: id })), { value: id }), words && el('span', {}, `${words} `, x && from(x))); }, list = items => el('ul', { className: 'moves' }, items.filter(Boolean));
     /** One day as a line: dark blocks to play, light ones to rest, each as long as its minutes. */
     const day = text => { const t = timeOf(text), all = t && blocks(t); return t && el('div', { className: 'day', role: 'img', 'aria-label': all.map(([k, n]) => (n ? `${k} ${n} minutes` : k)).join(', ') }, all.map(([k, n]) => el('i', { className: k, style: `flex-grow:${n || t.play / 4}` }, `${n || ''}`))); };
-    const signs = first => row('When to stop', [el('p', {}, CARE), ...Object.entries(WHEN).map(([k, name]) => [el('h4', { className: k }, name), ...body.signs.filter(x => x.when === k).map(x => el('p', {}, el('b', {}, `${x.sign} `), `${x.do} `, from(x)))]).flat()], first);
+    const signs = first => row('When to stop', [...Object.entries(WHEN).map(([k, name]) => [el('h4', { className: k }, name), ...body.signs.filter(x => x.when === k).map(x => el('p', {}, el('b', {}, `${x.sign} `), `${x.do} `, from(x)))]).flat()], first);
 
     function study(x) {
-      const PLAY = 'Play it', name = lib.get(s.id).name, abc = /^V:/m.test(x.abc) ? x.abc : x.abc.replace(/^(K:.*)$/m, `V:1 name="${name}"\n$1`), b = button(PLAY, async () => {
-        const mine = tune?.b === b; hush(); if (mine) return; const now = (tune = { b, stop() {} }); b.textContent = 'Stop'; const { parse, perform } = await import('../core/score.js'); if (tune !== now) return; const on = new Set(), show = () => { eng.sounds(on.size && stage.held ? stage.held : null); eng.touch(); };
-        Object.assign(now, perform(parse(abc, { lib }).events, sound, { on: e => { on.add(e); show(); }, off: e => { on.delete(e); show(); }, end: hush }));
-      }, 'line'); return [el('h4', {}, x.name), el('p', {}, `${x.how} `, el('small', {}, `${x.from} `, from(x))), el('p', { className: 'doors' }, b, button('See the notes', async () => { const { pack } = await import('../core/score.js'); open({ scene: 'score', arg: await pack(abc) }); }, 'line'))];
+      const PLAY = 'Play it', [, meter, tempo] = /^M:\s*(\d\/4)$[^]*?^Q:\s*1\/4=(\d+)$/m.exec(x.abc) || [], beat = tempo && `metrognome-${tempo}-${meter.replace('/', '.')}`, name = lib.get(s.id).name, abc = /^V:/m.test(x.abc) ? x.abc : x.abc.replace(/^(K:.*)$/m, `V:1 name="${name}"\n$1`), b = button(PLAY, async () => {
+        const mine = tune?.b === b; hush(); if (mine) return; const now = (tune = { b, stop() {} }); b.textContent = 'Stop'; sound.wake(); /* before the wait: a browser permits a sound only just after the click */ const [{ parse }, { perform }] = await Promise.all([import('../core/score.js'), import('../sound/perform.js')]); if (tune !== now) return; const on = new Set(), show = () => { eng.sounds(on.size && stage.held ? stage.held : null); eng.touch(); };
+        Object.assign(now, perform(parse(abc, { lib }).events, sound, { on: e => { on.add(e); show(); }, off: e => { on.delete(e); show(); }, end: hush, cut: hush }));
+      }, 'line'); return [el('h4', {}, x.name), el('p', {}, `${x.how} `, el('small', {}, `${x.from} `, from(x))), el('p', { className: 'doors' }, b, button('See the notes', async () => { const { pack } = await import('../core/score.js'); open({ scene: 'score', arg: await pack(abc) }); }, 'line'), beat && button('Practice it with MetroGnome', () => open({ scene: 'practice', arg: beat }), 'line'))];
     }
     function hush() { const t = tune; tune = null; if (!t) return; t.stop(); t.b.textContent = 'Play it'; eng.sounds(null); eng.touch(); }
 
     /** The rows for one instrument and one step. */
     function lesson() {
-      const x = lib.get(s.id); if (!g) return [el('p', {}, `There is no guide for the ${x.name.toLowerCase()} yet. The page for every player has the warm-up, the exercises and the rest.`), el('p', {}, button('Open it', () => pick('')))];
+      const x = lib.get(s.id); if (!g) return [el('p', {}, `There is no guide for the ${called(x)} yet. The page for every player has the warm-up, the exercises and the rest.`), el('p', {}, button('Open it', () => pick('')))];
       const play = verb(x), when = step(g, STEPS[s.step][0]), grow = when.grow.find(x => x.when === STEPS[s.step][0]), back = when.grow.find(x => x !== grow), way = t => { const d = row(t.name, [el('p', {}, `${t.how} `, from(t)), said('Try', t.try || t.dose), said('Care', t.care)]); d.ontoggle = () => stage.shows?.(d.open ? t : null); return d; }, work = x => [day(x.time), el('p', {}, `${x.time} `, from(x)), said('Work on', x.work), said('Next step', x.goal)];
-      const posture = row(`${PLACED[g.form.how]} ${play}`, [g.form.text && el('p', {}, g.form.text), el('ol', { className: 'places' }, g.form.points.map((p, i) => { const li = el('li', { value: i + 1 }, el('b', {}, PLACE[p.at]), ` ${p.text} `, from(p)); li.onpointerenter = () => show(i + 1); li.onpointerleave = () => show(null); return li; })), g.as && el('p', { className: 'when' }, `What this page does not say apart is the same as for the ${lib.get(g.as).name.toLowerCase()}.`)], !s.step && !phone);
-      return [posture, ...(s.step ? [] : [g.first.length && row('The first sound', [el('ol', {}, g.first.map(t => el('li', {}, t.text || t)))])]), when.strong.length && row('Exercises for a strong body', [el('p', {}, 'Choose one, and the figure shows it.'), list(when.strong.map(e => doing(e.exercise, e.why, e)))], true), ...when.technique.map(way),
+      const posture = row(holds(g, x), [g.form.text && el('p', {}, g.form.text), el('ol', { className: 'places' }, g.form.points.map((p, i) => { const li = el('li', { value: i + 1 }, el('b', {}, PLACE[p.at]), ` ${p.text} `, from(p)); li.onpointerenter = () => show(i + 1); li.onpointerleave = () => show(null); return li; }))], !s.step && !phone);
+      const like = lib.get(g.as); return [like && el('p', {}, near(x, like)), like && el('p', { className: 'doors' }, button(`How to ${play}: ${like.name}`, () => go({ id: like.id, ex: null }), 'line')), posture, ...(s.step ? [] : [g.first.length && row('The first sound', [el('ol', {}, g.first.map(t => el('li', {}, t.text || t)))])]), when.strong.length && row('Exercises for a strong body', [el('p', {}, 'Choose one, and the figure shows it.'), list(when.strong.map(e => doing(e.exercise, e.why, e)))], true), ...when.technique.map(way),
         when.faults.length && row('What often goes wrong', when.faults.map(f => el('p', {}, el('b', {}, `${f.sign} `), `${f.cause} ${f.fix} `, from(f)))),
         ...when.special.map(way),
         grow && row(`How long to ${play}`, work(grow)), back && row('After a break', work(back)), when.studies.length && row(`${when.studies.length > 1 ? 'Studies' : 'A study'} to ${play}`, when.studies.flatMap(study)),
-        when.watch.length && row('What players watch for', when.watch.map(w => el('p', {}, `${w.text} `, w.prevent && `${w.prevent} `, from(w)))), s.step ? signs() : row('Before you begin', [el('p', {}, CARE), list(['march', 'shoulder-rolls', 'wrist-circles'].map(e => doing(e)))]), el('p', { className: 'doors' }, button(`Read about the ${x.name.toLowerCase()}`, () => open({ scene: 'field', arg: x.id }), 'line'), modelOf(x.id)?.id === x.id && button('Take it apart', () => open({ scene: 'workshop', arg: x.id }), 'line'))].filter(Boolean);
+        when.watch.length && row('What players watch for', when.watch.map(w => el('p', {}, `${w.text} `, w.prevent && `${w.prevent} `, from(w)))), !s.step && row('Before you begin', [list(['march', 'shoulder-rolls', 'wrist-circles'].map(e => doing(e)))]), signs(), el('p', { className: 'doors' }, button(`Read about the ${called(x)}`, () => open({ scene: 'field', arg: x.id }), 'line'), modelOf(x.id)?.id === x.id && button('Take it apart', () => open({ scene: 'workshop', arg: x.id }), 'line'), PLAYERS.includes(x.id) && button('Learn to read its notes', () => open({ scene: 'practice', arg: `read-${x.id}` }), 'line'))].filter(Boolean);
     }
     /** The rows for every player. */
     const general = {
       'warm-up': () => { const w = body.warm_up; return [row('1. Move first', [fact(w.about), list(w.away.map(a => doing(a.exercise, a.text)))], true), row('2. Then play something easy', facts(w.at)), row('3. After you play', facts(w.after)), row('What studies found', facts(w.evidence)), signs()]; },
       exercises: () => [row('Before you begin', facts(body.before)), ...PARTS.map(([id, name]) => row(name, [list(body.exercises.filter(e => e.part === id).map(e => doing(e.id, e.why.split(/(?<=[.!?]) /)[0])))])).map((d, i) => Object.assign(d, { part: i })), row('What studies found', facts(body.evidence)), signs()],
-      rest: () => { const l = body.load, i = l.after_injury, seat = body.sitting; return [row('Play a little, rest a little', [day('Blocks of 25 minutes with a break of 5 minutes.'), ...facts(l.block_and_pause)], true), row('The first weeks', facts(l.first_weeks)), row('Children', facts(l.children)), row('A normal week', [facts(l.normal_week), facts(l.increase), facts(l.hours)]), row('Before a concert and after a holiday', [facts(l.before_concert), facts(l.after_holiday)]), row('For many years', facts(l.long_term)), row('Back after an injury', [fact(i.about), bars({ items: i.steps.map(x => ({ name: `Step ${x.level}`, n: x.minutes_a_day, text: x.text })), say: x => `${x.n} minutes a day. ${x.text}` }), el('ol', {}, i.steps.map(x => el('li', {}, x.text))), ...facts(i.rules)]), row('Chair, stand and light', [fact(seat.about), ...facts([...seat.chair, ...seat.standing, seat.angle, ...seat.stand, seat.light, seat.guitar])]), row('How to practice', facts(body.mind)), signs()]; },
+      rest: () => { const l = body.load, i = l.after_injury, seat = body.sitting; return [row('Play a little, rest a little', [day('Blocks of 25 minutes with a break of 5 minutes.'), ...facts([...l.block_and_pause, l.about])], true), row('The first weeks', facts(l.first_weeks)), row('Children', facts(l.children)), row('A normal week', [facts(l.normal_week), facts(l.increase), facts(l.hours)]), row('Before a concert and after a holiday', [facts(l.before_concert), facts(l.after_holiday)]), row('For many years', facts(l.long_term)), row('Back after an injury', [fact(i.about), bars({ items: i.steps.map(x => ({ name: `Step ${x.level}`, n: x.minutes_a_day, text: x.text })), say: x => `${x.n} minutes a day. ${x.text}` }), el('ol', {}, i.steps.map(x => el('li', {}, x.text))), ...facts(i.rules)]), row('Chair, stand and light', [fact(seat.about), ...facts([...seat.chair, ...seat.standing, seat.angle, ...seat.stand, seat.light, seat.guitar])]), row('How to practice', facts(body.mind)), signs()]; },
       hearing: () => { const h = body.hearing, hours = m => (m < 60 ? `${m} minutes` : `${m / 60} hour${m > 60 ? 's' : ''}`), level = (name, n, most, text) => el('li', {}, el('span', {}, name), el('i', { style: `width:${n * 100 / most}%` }), el('b', {}, text)); return [row('What the numbers mean', [fact(h.words)], true), row('How loud it is for the player', [...h.at_the_ear.map(fact), fact(h.in_the_orchestra.about), el('ul', { className: 'levels' }, h.in_the_orchestra.mean.map(x => level(x.name, x.dBA - 70, 20, `${x.dBA} dBA`)))]), row('How long is safe in a day', [fact(h.time_table.about), el('ul', { className: 'levels' }, h.time_table.rows.map(x => level(`${x.dBA} dBA`, x.minutes, 480, hours(x.minutes)))), ...facts(h.limits)]), row('What can happen', facts(h.harm)), row('What helps', facts(h.care)), signs()]; },
     };
     /** One exercise. */
     function sheet() {
-      const e = exercises.get(s.ex), why = s.id && g?.strong.find(x => x.exercise === s.ex)?.why; return [el('section', {}, el('h2', {}, e.name), e.needs !== 'nothing' && said('You need', `${e.needs}.`), el('ol', {}, e.how.map(t => el('li', {}, t))), said('How much', e.dose), said('Care', e.care), why && said(`For the ${lib.get(s.id).name.toLowerCase()}`, why), said('Why', e.why), said('Later', e.harder), el('p', {}, from(e)), el('p', { className: 'when' }, CARE))];
+      const e = exercises.get(s.ex), why = s.id && g?.strong.find(x => x.exercise === s.ex)?.why; return [el('section', {}, el('h2', {}, e.name), e.needs !== 'nothing' && said('You need', `${e.needs}.`), el('ol', {}, e.how.map(t => el('li', {}, t))), said('How much', e.dose), said('Care', e.care), why && said(`For the ${called(lib.get(s.id))}`, why), said('Why', e.why), said('Later', e.harder), el('p', {}, from(e)))];
     }
 
     // ---- drawing ----
-    const PLACED = { sit: 'How to sit and', stand: 'How to stand and', floor: 'How to sit on the floor and', walk: 'How to walk and', machine: 'How to stand and' };
     const floor = r => at(cyl(r, r, .012, { tone: 1, kind: kit.KIND.ground, cast: false }, 64), 0, -.024, 0), show = n => { const c = stage?.labels?.find(l => l.n === n); eng.highlight(c?.node || c?.whole || null); app.calls.mark(c ? app.calls.items.find(i => i.n === n) : null); };
-    const scene = (root, { az = 32, pol = 74, title, caption, labels = [], frame, ...more }) => { root.updateMatrixWorld(true); const v = framing([frame || new T.Box3().setFromObject(root)], az * RAD, pol * RAD, [.06, .06, .02]); return (stage = { root, labels, entire: true, title, caption, view: { ...v, az: az * RAD, pol: pol * RAD }, radius: Math.max(v.height, v.height * v.aspect) * 1.2, credits: s.id && g && !s.ex ? g.refs : credits(raw.refs), callouts: () => labels, end: hush, ...more }); };
+    const scene = (root, { az = 32, pol = 74, title, caption, labels = [], frame, ...more }) => { root.updateMatrixWorld(true); const v = framing([frame || new T.Box3().setFromObject(root)], az * RAD, pol * RAD, [.06, .06, .02]); return (stage = { root, labels, entire: true, title, caption, view: { ...v, az: az * RAD, pol: pol * RAD }, radius: Math.max(v.height, v.height * v.aspect) * 1.2, credits: s.id && g && !s.ex ? g.refs : credits(raw.refs), callouts: () => labels, leave: hush, end: hush, ...more }); };
     const pin = (n, text, figure, name, st, act) => ({ n, text, node: figure.parts[SPOTS[name][0]], at: () => new T.Vector3(...spot(st, name)), act });
 
     /** The figure with the instrument, and a number at each place of the body that the guide names. */
@@ -117,7 +112,7 @@ export default {
     /** Text, and the drawing if it is another one. */
     async function fill() {
       sel.value = s.id || ''; steps.setAttribute('aria-label', s.id ? 'How long you have played' : 'Topics'); steps.replaceChildren(...names()); for (const [i, b] of [...steps.children].entries()) b.setAttribute('aria-pressed', i === s.step);
-      if (!s.ex) bar.replaceChildren(); panel.replaceChildren(...(s.ex ? sheet() : s.id ? lesson() : general[TOPICS[s.step][0]]())); panel.scrollTop = 0;
+      if (!s.ex) bar.replaceChildren(); panel.replaceChildren(el('p', { className: 'care' }, CARE), ...(s.ex ? sheet() : s.id ? lesson() : general[TOPICS[s.step][0]]()), el('p', { className: 'when' }, ...tellUs('fact'))); panel.scrollTop = 0;
     }
     const seen = () => (s.ex ? `x ${s.ex}` : s.id ? s.id : `t ${s.step}`), build = () => (s.ex ? moving() : s.id ? holding() : alone());
     async function load() { const x = lib.get(s.id), name = x && fileOf(x), id = s.id; const file = name && await data(`play/${name}`).catch(() => null); if (id === s.id) { g = file && guide(id, file); if (g) g.refs = credits(file.refs); } }

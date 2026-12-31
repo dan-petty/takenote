@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { STEPS, about, blocks, clock, fileOf, guide, read, step, timeOf, write } from './play.js';
+import { STEPS, about, blocks, called, clock, fileOf, guide, read, step, timeOf, write } from './play.js';
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}`, import.meta.url))), lib = new Map(fs.readdirSync(new URL('../../data/instruments/', import.meta.url)).flatMap(f => json(`instruments/${f}`).items.map(x => [x.id, { ...x, group: x.group || f.slice(0, -5) }]))), body = json('play/body.json'), exercises = new Map(body.exercises.map(e => [e.id, e]));
 
 test('an address names an instrument, its step and an exercise, or a topic', () => {
@@ -27,3 +27,4 @@ test('the clock of an exercise goes round, and is never at two places', () => {
 });
 test('each instrument finds a file for its guide', () => { for (const x of lib.values()) assert.ok(fileOf(x), x.id); });
 test('a technique marks only the places that it names', () => { const of = (name, how = '') => about({ name, how }); assert.deepEqual(of('Strum', 'Tilt the pick a little.'), []); assert.deepEqual(of('The left thumb', 'The right hand rests.'), ['left-hand']); assert.deepEqual(of('Shift', 'The whole left arm takes the hand to its new place.'), ['left-forearm']); assert.deepEqual(of('Warm up together', 'A wrist can wait.'), []); assert.deepEqual(of('Long tones', 'Hold the breath below, and the lips stay soft.'), ['head', 'waist']); assert.deepEqual(of('The feet'), ['left-foot', 'right-foot']); });
+test('the name of an instrument in a sentence keeps the capital letters that belong to it', () => { for (const [id, name] of Object.entries({ 'alto-flute': 'alto flute', 'french-horn': 'French horn', 'tr-808': 'Roland TR-808', 'e-flat-clarinet': 'E-flat clarinet', alto: 'alto', 'jews-harp': "jew's harp", 'moog-modular': 'Moog modular synthesizer' })) if (lib.has(id)) assert.equal(called(lib.get(id)), name); });

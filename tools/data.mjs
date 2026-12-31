@@ -1,6 +1,6 @@
 // What the tools read: the files of the page as lists. A file that is not there gives an empty list, so that the site can be made while a part of it is still to come.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { GROUPS, join } from '../src/core/library.js'; import { catalogue } from '../src/instruments/index.js'; import { find, plain, prepare } from '../src/core/search.js';
+import { GROUPS, join } from '../src/core/library.js'; import { catalogue } from '../src/instruments/index.js'; import { find, plain, prepare } from '../src/core/search.js'; import { guide } from '../src/core/play.js';
 export const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const there = f => fs.existsSync(path.join(root, f)), read = f => fs.readFileSync(path.join(root, f), 'utf8'), names = dir => (there(dir) ? fs.readdirSync(path.join(root, dir)).sort() : []);
 /** data/<name>.json, or `none` when there is no such file. */
@@ -12,6 +12,8 @@ export const lib = join(GROUPS.map(g => json(`instruments/${g}`, { items: [], re
 const quoted = (code, key) => { const m = new RegExp(`\\b${key}:\\s*(['"\`])((?:\\\\.|(?!\\1)[^\\\\])*)\\1`, 's').exec(code); return m && m[2].replace(/\\u([0-9a-f]{4})|\\(.)/gi, (_, u, c) => (u ? String.fromCharCode(parseInt(u, 16)) : c)); };
 /** The models that come apart and have their file: { id, name, tier, caption, code, parts, refs }. parts: { name: { why, ref, fact } }. */
 export const models = catalogue.filter(c => there(`src/instruments/${c.id}.js`)).map(c => { const code = read(`src/instruments/${c.id}.js`), { parts = {}, refs = [] } = json(`parts/${c.id}`, {}); return { ...c, code, caption: quoted(code.slice(Math.max(0, code.indexOf('const meta'))), 'caption') || '', parts, refs }; });
+/** How one plays each instrument: Map id -> guide, with the sources themselves in place of their numbers. */
+export const guides = new Map(names('data/play').filter(f => f !== 'body.json').flatMap(f => { const file = json(`play/${f.slice(0, -5)}`); return Object.keys(file.items).filter(id => lib.has(id)).map(id => [id, guide(id, file)]); }));
 export const ensembles = json('ensembles', { items: [], refs: [] }), sounds = json('sounds', { sources: {}, items: {} }), { tours } = json('tours', { tours: [] });
 
 /** The first line of a kind in a score: T is the title, C the composer. */

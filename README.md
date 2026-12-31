@@ -28,7 +28,7 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 
 ![Seven steps with small instruments. Each step is one period, in the drawing technique of that time](assets/periods.jpg)
 
-The guided tours go from drawing to drawing with a short text for each. The search also knows the German, French and Italian names of the instruments. Each instrument, model, ensemble, piece and tour also has a plain text page, which works without JavaScript: see [all pages](https://takenote.danielpetty.com/contents/).
+The guided tours go from drawing to drawing with a short text for each. The search also knows the German, French and Italian names of the instruments. Each instrument, model, ensemble, piece, tour and guide to play also has a plain text page, which works without JavaScript: see [all pages](https://takenote.danielpetty.com/contents/).
 
 ## Recorded or calculated
 

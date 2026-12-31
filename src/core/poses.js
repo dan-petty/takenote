@@ -19,6 +19,7 @@ const OWN = {
   octobass: { by: [0, 0, .12] }, 'treble-viol': { by: [0, -.04, 0] }, sitar: { by: [-.08, 0, .03] }, gong: { by: [-.06, 0, 0] }, 'bass-drum': { elbows: [, [.9, 1, 0]] }, 'portative-organ': { elbows: [[-.9, .3, 1]] },
   ...Object.fromEntries([['harmonium', 'legs'], ['player-piano', 'legs'], ['cimbalom', 'legs'], ['glass-armonica', 'legLeft'], ['trautonium', 'legRight'], ['pedal-steel', 'legRight']].map(([id, leg]) => [id, { pose: { [leg]: { to: [leg === 'legRight' ? -.13 : .13, .05, .33], toe: 4, heel: -14 } } }])), 'hi-hat': { pose: { legLeft: { to: [.13, .05, .3], toe: 4, heel: -14 } } }, // the heel on the floor and the ball of the foot on the pedal
   'pipe-organ': { pose: { legs: { to: [.13, .02, .43], toe: 8 } } }, 'hammond-organ': { pose: { legs: { to: [.13, .085, .43], toe: 8 } } }, mellotron: { pose: { legs: { to: [.13, 0, .3], toe: 8 } } }, // over the pedals, or before a closed box
+  harmonica: { az: 32 }, panpipes: { az: 32 }, serpent: { az: 32 }, sousaphone: { az: 32 }, // wide from the front, and only an edge from the side
 };
 /**
  * The pose of a player. x: the instrument, hold: how its small model lies in the hands (src/instruments/small/), how: 'sit', 'stand', 'floor' or 'walk', if the guide says so.
@@ -35,7 +36,7 @@ export function playing(x, hold, how) {
     const h = hold.hands?.[i], side = i ? 'left' : 'right', k = i ? 1 : -1; if (!h) return {}; const to = h.map((v, n) => v + by[n] + (lap && !i && n === 2 ? .022 : 0)) /* the forearm lies on the edge, and not in it */, out = to[1] > 1.5 ? [k, -.3, 0] : (i && (across ? [.3, -1, .5] : wide && [1, -1, .1])) || own.elbows?.[i] || hold.elbows?.[i] || [.7 * k, -1, -.2], low = w => out.map((v, n) => v + ([.3 * k, -1, .1][n] - v) * w), loose = { grip: 'hold', turn: x.group === 'bowed' || x.group === 'plucked' ? (i ? -55 : 50) : i ? 20 : 30 };
     const ways = [...(keys ? [0, .4].map(w => ({ to, elbow: low(w), dir: [-.16 * k, -.1, 1], palm: [0, -1, -.12], grip: x.section === 'percussion' ? 'fist' : [22, 30, 12] })) : []), ...[0, .2, .4, .6, .8].map(w => ({ to, elbow: low(w), ...loose }))]; return ways.find(a => { const s = state({ ...pose, [side]: a }); return s.off < .02 && joints(s).every(([n, v, [least, most]]) => !n.startsWith(side) || (v > least - .5 && v < most + .5)); }) || {};
   };
-  return { pose: hold?.hands ? { ...pose, right: own.pose?.right || arm(0), left: own.pose?.left || arm(1) } : pose, by, seat: on === 'sit' && !bench, az: own.az ?? (keys ? -108 : 32) };
+  return { pose: hold?.hands ? { ...pose, right: own.pose?.right || arm(0), left: own.pose?.left || arm(1) } : pose, by, seat: on === 'sit' && !bench, az: own.az ?? (keys ? -108 : chin ? -14 /* along the violin one would see only its scroll */ : blown && !across ? 58 : 32) };
 }
 
 // ---- the exercises of data/play/body.json ----

@@ -9,6 +9,22 @@ export const fileOf = ({ id, group }) => (group === 'electric' && Object.keys(WI
 
 /** A singer does not play the voice. */
 export const verb = x => (x.section === 'voice' ? 'sing' : 'play');
+/** The name of an instrument inside a sentence: "alto flute", but "French horn" and "Roland TR-808". */
+export const called = ({ name }) => { const n = name.replace(/ \(.*/, ''); return /^(English|French|Wagner|Hammond|Leslie|Rhodes|Wurlitzer|Hardanger|Celtic|Turkish|Mahler|Moog|Buchla|Simmons|Synclavier|Minimoog|Mellotron|Eurorack|[A-Z]-)|^.+[A-Z\d]/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
+
+// ---- the words that the scene and the text pages (tools/pages.mjs) both show ----
+/** In sight on each page, also when all its rows are closed. */
+export const CARE = 'Stop when something hurts. This is general information, and no medical advice. For pain ask a doctor or a physiotherapist who knows musicians.';
+/** What an instrument (x) says that has no complete guide, and is played like another one (y). */
+export const near = (x, y) => `The ${called(x)} has no complete guide of its own. What this page does not say about it is the same as for the ${called(y)}.`;
+const HOLD = { sit: 'How to sit and', stand: 'How to stand and', floor: 'How to sit on the floor and', walk: 'How to walk and', machine: 'How to stand and' };
+export const holds = (g, x) => `${HOLD[g.form.how]} ${verb(x)}`;
+export const PLACE = { head: 'Head', neck: 'Neck', shoulders: 'Shoulders', back: 'Back', 'left-elbow': 'Left elbow', 'right-elbow': 'Right elbow', 'left-wrist': 'Left wrist', 'right-wrist': 'Right wrist', 'left-hand': 'Left hand', 'right-hand': 'Right hand', hips: 'Hips', knees: 'Knees', feet: 'Feet', mouth: 'Mouth', breath: 'Breath', eyes: 'Eyes', instrument: 'Instrument' };
+/** What stands behind a statement on health, in short. The long words are the `labels` of body.json. */
+export const PROOF = { trial: 'controlled trial', review: 'review of studies', study: 'study', survey: 'survey', clinical: 'advice of clinics', teachers: 'custom of teachers' };
+export const WHEN = { stop: 'Stop at once', soon: 'See a doctor soon', today: 'See a doctor today', emergency: 'Call an ambulance' };
+/** The parts of the body with exercises, from the head down, and where each one is on the figure. */
+export const PARTS = [['face', 'Jaw and lips', 'mouth'], ['neck', 'Neck', 'neck'], ['shoulders', 'Shoulders', 'shoulders'], ['back', 'Upper back', 'back'], ['breath', 'Breath', 'breath'], ['core', 'Belly and lower back', 'core'], ['forearms', 'Forearms', 'forearm'], ['hands', 'Hands', 'left-hand'], ['hips', 'Hips', 'hips'], ['legs', 'Legs', 'knees']];
 /** Puts the source itself in the place of its number, at any depth. */
 export const sourced = (o, refs) => (Array.isArray(o) ? o.map(v => sourced(v, refs)) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'ref' ? refs[v] : k === 'also' && Number.isInteger(v?.[0]) ? v.map(i => refs[i]) : sourced(v, refs)])) : o);
 /** The guide of an instrument, or null. An instrument that is played like another one (`as`) has its own words first, and then those of the other one. */
