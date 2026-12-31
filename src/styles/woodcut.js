@@ -1,11 +1,11 @@
-// A black-line woodcut with a second block in red, as in the plates of Michael Praetorius, 1619: a heavy contour, and one set of strokes around the form. Only a black thing is solid black, with light strokes where the light falls.
+// A black-line woodcut, as in the plates of Michael Praetorius, 1619: a heavy contour, and one set of strokes around the form. Only a black thing is solid black, with light strokes where the light falls. A second block prints ochre on wood, as in the chiaroscuro prints of that time, but not on pale spruce. A third one is red and prints what sounds. The paper is new rag paper, not the brown of an old book.
 import { TAKE, base, roles, type } from './lib.js';
-const ink = '#1a120a', paper = '#f3e6c8';
+const ink = '#161412', paper = '#ece8dd';
 export default {
-  ...base, id: 'woodcut', name: 'Woodcut', scheme: 'light', note: 'Black lines and a second block in red, from the plates of a book about instruments of 1619', fine: .38,
-  css: { paper, ink, soft: '#66533a', signal: '#a8321a', font: type('EB Garamond', 'Georgia, serif'), label: type('EB Garamond', 'Georgia, serif'), size: '17px', 'label-size': '17px', display: '"Grenze Gotisch", "EB Garamond", serif', 'key-white': '#fbf2dc', 'key-black': ink },
-  edge: { sil: 3.6, part: 2.2, crease: 1.5, creaseCos: .8, jump: 5 }, light: [-.6, .7, .3], roles: roles(ink, '#b23a1e', '#66533a', paper),
-  uniforms: { uPaper: paper, uInk: ink, uRed: '#b23a1e' },
+  ...base, id: 'woodcut', name: 'Woodcut', scheme: 'light', note: 'Black lines after the plates of a book about instruments of 1619, with a block of ochre for wood and one of red for sound', fine: .38,
+  css: { paper, ink, soft: '#5a5449', signal: '#a92617', font: type('EB Garamond', 'Georgia, serif'), label: type('EB Garamond', 'Georgia, serif'), size: '17px', 'label-size': '17px', display: '"Grenze Gotisch", "EB Garamond", serif', 'key-white': '#faf7f0', 'key-black': ink },
+  edge: { sil: 3.6, part: 2.2, crease: 1.5, creaseCos: .8, jump: 5 }, light: [-.6, .7, .3], roles: roles(ink, '#c22c18', '#5a5449', paper),
+  uniforms: { uPaper: paper, uInk: ink, uRed: '#c22c18', uTone: '#deac6c' },
   paint: `${TAKE}
   // How dark the cutter makes this place: under .2 bare paper.
   float dark(G g){
@@ -20,6 +20,6 @@ export default {
     vec3 ax = g.kind == GROUND ? normalize(vec3(uView.x, 0., uView.z)) : normalize(g.grain); if (g.kind != GROUND && abs(dot(ax, g.n)) > (g.turned ? .985 : .8)) ax = normalize(cross(g.n, uRight + .3 * uUp));
     float d = dark(g) * (1. - .45 * min(1., 2. * g.sound)) /* less ink on a part that sounds, or it hides the red */, gap = max(3., 5.6 * uFine), gl = slide(g, ax), v = dot(g.w, ax), k = jet(g) ? .24 * smoothstep(1.2, .7, d) + min(.5, g.sound) : .76 * smoothstep(.2, 1., d); if (k < .12) k = 0.;
     vec2 q = anchored(px); float s = g.kind == CUT ? hatch(q.x + q.y, .34, 6. * uFine) : g.kind == GROUND && g.ndl > .3 ? hatch(q.y, k, floor(gap)) : calm(g, k, rule(v, gl, gap, gap * k)); ink = max(ink, jet(g) ? 1. - s : s);
-    vec3 c = g.sound > (jet(g) ? 0. : .9) ? uRed : g.sound > 0. ? mix(uPaper, uRed, rule(v + gap * .5 * gl, gl, gap, gap * g.sound)) : uPaper; return pointed(mix(c, uInk, ink), uInk, px, g);
+    vec3 c = g.kind == SOLID && wood(g.mat) && g.mat != M_SPRUCE ? uTone : uPaper; if (g.sound > (jet(g) ? 0. : .9)) c = uRed; else if (g.sound > 0.) c = mix(c, uRed, rule(v + gap * .5 * gl, gl, gap, gap * g.sound)); return pointed(mix(c, uInk, ink), uInk, px, g);
   }`,
 };
