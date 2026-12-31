@@ -25,7 +25,8 @@ These recordings were changed for this project: cut into single notes, set to th
 | Carillon | [Lurie Carillon samples](https://gobluebells.wordpress.com/2016/09/21/lurie-carillon-samples/), University of Michigan, recorded by Isaac Levine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Castanets, Maracas | [World percussion](https://github.com/freepats/world-percussion), FreePats, instruments and playing by Xavimart | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Celesta | [A Sampled Celesta, small set](https://github.com/Digital-Defiance/copyist-celesta), Neil Bickford and Digital Defiance | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Cello, Cello pizzicato | [Karoryfer x bigcat cello](https://github.com/sfzinstruments/karoryfer-bigcat.cello), Karoryfer Samples and bigcat Instruments | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Cello | [TinySOL, from Studio On Line](https://zenodo.org/records/3632193), Ircam, by Carmine-Emanuele Cella, Daniele Ghisi, Vincent Lostanlen, Fabien Lévy, Joshua Fineberg and Yan Maresz (Zenodo) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Cello pizzicato | [Karoryfer x bigcat cello](https://github.com/sfzinstruments/karoryfer-bigcat.cello), Karoryfer Samples and bigcat Instruments | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Church bell | [Linthelles, Église Saint-Memmie, 14h30, and Lachy, Église Saint-Gervais-Saint-Protais, 13h30](https://commons.wikimedia.org/wiki/File:Linthelles_-_Église_Saint-Memmie_-_14h30.ogg) ([second file](https://commons.wikimedia.org/wiki/File:Lachy_-_Église_Saint-Gervais-Saint-Protais_-_13h30.ogg)), Litlok, Wikimedia Commons | [CC BY-SA 4.0, also for the pieces cut here](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Classical guitar | [Spanish classical guitar](https://github.com/freepats/spanish-classical-guitar), FreePats | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Clavichord | [Unfretted Clavichord, ca. 1740. Sound Library](https://doi.org/10.7488/ds/8090), Martin Parker and Jenny Nex, University of Edinburgh | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -46,14 +47,14 @@ These recordings were changed for this project: cut into single notes, set to th
 | Serpent | [Serpent recording 2, and Serpent scarborough fayre](https://commons.wikimedia.org/wiki/File:Serpent_recording_2.ogg) ([second file](https://commons.wikimedia.org/wiki/File:Serpent_scarborough_fayre.ogg)), Kathryn Rose (Wikimedia Commons) | [CC BY-SA 3.0, also for the notes made from it](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Shofar | [Four tones of the shofar](https://commons.wikimedia.org/wiki/File:4_sjofar_tonen.ogg), Tom A. Fürstenberg (Wikimedia Commons) | [CC BY-SA 3.0, also for the notes made from it](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Sitar | [Sitar of the Discord SFZ GM Bank](https://github.com/sfzinstruments/Discord-SFZ-GM-Bank), Dr. Narayan Bhagawan Raikar | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Sopranino recorder | [Tounbeispill Sopraninoblockflütt (sound example of a sopranino recorder)](https://commons.wikimedia.org/wiki/File:TBSopranino.ogg), Marcus, of the Luxembourgish Wikipedia (Wikimedia Commons) | [CC BY-SA 3.0, also for the notes made from it](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Sopranino recorder | [The Recorder, Community Edition](https://versilian-studios.com/the-recorder/), Versilian Studios, played by Emily O'Brien | CC BY (its page names no version) |
 | Sousaphone | [War Tuba](https://github.com/sfzinstruments/karoryfer.war-tuba), Karoryfer Lecolds, played by Jakub Lewicki, recorded by D. Smolken | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Steel-string guitar | [Acoustic guitar of the Discord SFZ GM Bank](https://github.com/sfzinstruments/Discord-SFZ-GM-Bank), Jeff Learman | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Steelpan | [jSteelDrum](https://github.com/sfzinstruments/jlearman.SteelDrum), Jeff Learman | Unlicense (public domain) |
 | Toy piano | [Schoenhut Toy Piano](https://freesound.org/people/nikerk/packs/42113/), nikerk on Freesound | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Typewriter | [WWS Typewriter](https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg), Konrad Gutkowski for Work With Sounds, Wikimedia Commons | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Ukulele | [Ukulele](https://github.com/freepats/ukulele1), Mateusz Dąbrowski, FreePats | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Viola da gamba | [Bass viola da gamba by Matthias and Augustinus Kaiser: Adagio from Sonata VI of L'Echo du Danube by Johannes Schenck](https://commons.wikimedia.org/wiki/File:Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm), University of Edinburgh, St Cecilia's Hall, played by Lucia Capellaro (Wikimedia Commons) | [CC BY-SA 4.0, also for the notes made from it](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Viola da gamba | [Johannes Schenck: Sonata V for viola da gamba alone (Vienna manuscript), and Tobias Hume: Captaine Humes Pavan (1605)](https://commons.wikimedia.org/wiki/File:Johannes_Schenck_%281660-1712%29_%E2%80%93_Sonata_V_Sonata_V_for_Unaccompanied_Viola_da_Gamba_from_the_Vienna_Manuscript.ogg) ([second file](https://commons.wikimedia.org/wiki/File:Captaine_Hume%E2%80%99s_Pavan,_No.46,_the_First_Part_of_Ayres_%281605%29.ogg)), Phillip W. Serna (Wikimedia Commons) | [CC BY-SA 3.0, also for the notes made from it](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Wind machine | [Old wind machine](https://freesound.org/people/YleArkisto/sounds/455592/), YleArkisto, the sound archive of the Finnish radio, on Freesound | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Wurlitzer electronic piano | [Greg Sullivan's E-Pianos](https://github.com/sfzinstruments/GregSullivan.E-Pianos), Greg Sullivan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
@@ -159,6 +160,7 @@ The texts were written for this project. Each fact has a link to its source, on 
 - Instruments: 271 instruments with 1747 sources, in `data/instruments/`.
 - Parts of the models: 72 models with 542 sources, in `data/parts/`.
 - Ensembles: 24 ensembles with 94 sources, in `data/ensembles.json`.
+- How to play: the guides and 32 exercises with 912 sources, in `data/play/`.
 - The pages Sound, Range and Score name their sources on the page.
 
 The 3D models were made for this project from measures. No photo and no model of another project is copied.

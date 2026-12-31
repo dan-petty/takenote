@@ -1,5 +1,6 @@
 // The room of the note-reading game: from the first note to a line of real music in time, in short rounds. The questions and what comes back when are in core/reader.js, and core/timing.js judges what one plays in time.
 // The notes are printed on a board, see core/board.js, and the MetroGnome stands on top of it. He leads when the time counts, and his hat jumps for a right answer. Everything that one sees with a sound waits for the clock of the ear.
+import { noFlashing } from '../../core/calm.js';
 import { follow, pose } from '../../core/beat.js';
 import { Board, print } from '../../core/board.js';
 import { delayOn } from '../../core/delay.js';
@@ -8,6 +9,7 @@ import { mime } from '../../core/mime.js';
 import { library } from '../../core/library.js';
 import { M } from '../../core/materials.js';
 import { button, cite, credits, el } from '../../core/notes.js';
+import { verb } from '../../core/play.js';
 import { printed, readAs, signOf } from '../../core/printed.js';
 import * as R from '../../core/reader.js';
 import { natural, parse } from '../../core/score.js';
@@ -68,7 +70,7 @@ export default {
     /** Without motion nobody calls tick() while the drawing rests, so the page asks by itself, for as long as something goes on. */
     const wake = () => { if (still && !loop) loop = requestAnimationFrame(function next() { frame(); loop = busy() && !over ? requestAnimationFrame(next) : 0; }); };
     /** Notes that sound now. list: [{ sign, note }], written notes. silent: the visitor plays them himself, and only their light is missing. */
-    const ring = (list, { dur = ANSWER.dur, good = false, wait = 0, silent = false } = {}) => { sound.wake(); const mine = job; return sound.ready(player.id).then(() => { if (mine !== job || over) return; const now = performance.now(); for (const { sign, note } of list) { const v = silent ? null : sound.play(player.id, note + player.shift, { at: wait, dur, force: FORCE }); rings.push({ sign, good, dur, since: () => (v ? v.since : (performance.now() - now) / 1000 - sound.lag), page: now + 1500 + 1000 * (wait + dur) }); } wake(); }).catch(e => { console.warn(e.message); if (good && !still) hop = performance.now(); wake(); }); };
+    const ring = (list, { dur = ANSWER.dur, good = false, wait = 0, silent = false } = {}) => { sound.wake(); const mine = job; return sound.ready(player.id).then(() => { if (mine !== job || over) return; const now = performance.now(); for (const { sign, note } of list) { const v = silent ? null : sound.play(player.id, note + player.shift, { at: wait, dur, force: FORCE }); rings.push({ sign, good, dur, since: () => (v ? v.since : (performance.now() - now) / 1000 - sound.lag), page: now + 1500 + 1000 * (wait + dur) }); } wake(); }).catch(e => { if (!over) sound.fail(e); if (good && !still) hop = performance.now(); wake(); }); };
     /** The music is over: he lowers the baton, the light goes, and a screen reader may speak again. */
     const rest = () => { show = null; onBeat = null; lit.clear(); board?.light([]); lamp(-1); says.setAttribute('aria-live', 'polite'); wake(); };
     const halt = () => { trial?.end(); trial = null; const was = show; due = null; rings = []; game = null; rest(); was?.stop(); board?.node.classList.remove('live'); };
@@ -100,7 +102,7 @@ export default {
       const steps = R.FLOORS.map((f, i) => el('section', { className: 'floor' }, el('h3', {}, f), el('ol', { start: number(R.COURSE.find(x => x.floor === i)) }, R.COURSE.filter(x => x.floor === i).map(x => el('li', {}, el('button', { type: 'button', className: 'step-row', 'aria-current': x === next ? 'step' : 'false', onclick: () => intro(x) }, el('span', {}, `${number(x)}. ${x.name}`), starred(stars(x))))))));
       const forget = line('Forget my progress', () => { if (forget.sure) { memory.notes = {}; memory.steps = {}; save(); return home(); } forget.sure = true; forget.textContent = 'Press again to forget all of it'; });
       fill('home', [el('section', { className: 'player' }, el('div', { className: 'fields' }, pick('You read for', 'who', R.PLAYERS.filter(id => lib.has(id)).map(id => [id, lib.get(id).name]), () => { s.clef = null; changed(); }), player.clefs.length > 1 && pick('Clef', 'clef', player.clefs.map(c => [c, CLEFS[c]]), changed)), go), ...steps,
-        el('section', { className: 'fields' }, pick('Answer with', 'by', [['names', 'The names'], ['keys', 'A keyboard']]), pick('Names', 'names', [['letters', 'C D E'], ['syllables', 'Do Re Mi']], () => home(false)), pick('Tempo of the rhythms', 'pace', [[.75, 'Calm'], [1, 'Usual'], [1.25, 'Quick']]), el('p', {}, 'With Do Re Mi, C is always Do. The keyboard is that of the page, or your own one with a MIDI cable.'), delayLine(delay, () => test(home)), matchMedia('(pointer:fine)').matches && el('p', {}, 'Keys: C D E F G A B or 1 to 7 give an answer, # and \u2212 choose a sign, and the space bar taps.'), Object.keys(memory.notes).length > 0 && row(forget)), why()], first && go); card(R.cardOf(next, player, s.clef, s.names)).catch(fail);
+        el('section', { className: 'fields' }, pick('Answer with', 'by', [['names', 'The names'], ['keys', 'A keyboard']]), pick('Names', 'names', [['letters', 'C D E'], ['syllables', 'Do Re Mi']], () => home(false)), pick('Tempo of the rhythms', 'pace', [[.75, 'Calm'], [1, 'Usual'], [1.25, 'Quick']]), el('p', {}, 'With Do Re Mi, C is always Do. The keyboard is that of the page, or your own one with a MIDI cable.'), delayLine(delay, () => test(home)), matchMedia('(pointer:fine)').matches && el('p', {}, 'Keys: C D E F G A B or 1 to 7 give an answer, # and \u2212 choose a sign, and the space bar taps.'), noFlashing(), Object.keys(memory.notes).length > 0 && row(forget)), row(line(`How to ${verb(lib.get(s.who))}: ${player.name}`, () => open({ scene: 'play', arg: s.who }))), why()], first && go); card(R.cardOf(next, player, s.clef, s.names)).catch(fail);
     }
     const why = () => el('section', { className: 'why' }, el('h3', {}, 'How it works'),
       el('p', {}, 'First you learn a few landmarks by heart. The clef itself shows the first one ', cite(REFS.clefs), '. From the landmarks you find the other notes by steps and skips. Teachers of the piano have used this way since the 1950s ', cite(REFS.marks), '.'),

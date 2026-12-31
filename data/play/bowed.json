@@ -1,0 +1,3283 @@
+{
+  "asOf": "2026-12-30",
+  "refs": [
+    {
+      "title": "Louis Spohr's Celebrated Violin School, translated by John Bishop",
+      "publisher": "R. Cocks, London, 1843, on archive.org",
+      "url": "https://archive.org/details/louisspohrsceleb00spohuoft",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to Find the Best Shoulder Rest for Your Violin",
+      "publisher": "Strings magazine",
+      "url": "https://stringsmagazine.com/how-to-find-the-best-shoulder-rest-for-your-violin/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violin Playing As I Teach It, by Leopold Auer",
+      "publisher": "Duckworth, London, 1921, on archive.org",
+      "url": "https://archive.org/details/violinplayingasi00auer",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Versuch einer gründlichen Violinschule, by Leopold Mozart (German)",
+      "publisher": "Augsburg, 1756, on archive.org",
+      "url": "https://archive.org/details/10527451bsb",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Be a Better String Player: Relaxation, by Lara St. John",
+      "publisher": "Strings magazine",
+      "url": "https://stringsmagazine.com/be-a-better-string-player-relaxation/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to Hold a Violin or Viola Without Tensing Up",
+      "publisher": "Strings magazine",
+      "url": "https://stringsmagazine.com/how-to-hold-a-violin-or-viola-without-tensing-up/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choosing the Right Violin Size",
+      "publisher": "Triad Suzuki Academy",
+      "url": "https://www.triadsuzuki.com/learning/choosing-the-right-violin-size",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A Parent's Guide to Daily Violin Practice",
+      "publisher": "Triad Suzuki Academy",
+      "url": "https://www.triadsuzuki.com/learning/daily-practice-habits-and-practice-charts",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Learning to play the violin: motor control by freezing, not freeing degrees of freedom",
+      "publisher": "Journal of Motor Behavior, 2009, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19366657/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The role of deliberate practice in expert performance: revisiting Ericsson, Krampe and Tesch-Römer (1993)",
+      "publisher": "Royal Society Open Science, 2019, on PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6731745/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violists and Violinists Report More Intense Hand Pain on NRS Than Other Orchestra Musicians",
+      "publisher": "Medical Problems of Performing Artists, 2020, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32870968/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Signs and symptoms of temporomandibular disorders in adolescent violin players",
+      "publisher": "Acta Odontologica Scandinavica, 1996, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8876740/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Forty-two Etudes or Caprices for the Violin, by Rodolphe Kreutzer, revised by C. Grün",
+      "publisher": "B. F. Wood, Boston, 1908, on archive.org",
+      "url": "https://archive.org/details/fortytwoetudesor00kreuuoft",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Prevalence and Associated Factors of Playing-Related Musculoskeletal Disorders in Brazilian Violin Players",
+      "publisher": "Medical Problems of Performing Artists, 2017, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28282476/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Prevalence of Playing-related Musculoskeletal Disorders in String Players: A Systematic Review",
+      "publisher": "Journal of Manipulative and Physiological Therapeutics, 2018, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30077421/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Use of a Shoulder Rest for Playing the Violin Revisited",
+      "publisher": "Medical Problems of Performing Artists, 2019, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30826820/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ergonomics in violin and piano playing: A systematic review",
+      "publisher": "Applied Ergonomics, 2020, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32678769/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fiddler's neck: A review",
+      "publisher": "Ear, Nose and Throat Journal, 2017, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28231367/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Switching from Violin to Viola",
+      "publisher": "Triad Suzuki Academy",
+      "url": "https://www.triadsuzuki.com/learning/switching-from-violin-to-viola",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola ergonomics for thriving and health promotion",
+      "publisher": "Frontiers in Psychology, 2026, on PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13107652/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Your First Cello Lesson",
+      "publisher": "Strings magazine",
+      "url": "https://stringsmagazine.com/your-first-cello-lesson-a-beginners-guide-to-playing-cello/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Technics of Violoncello Playing, by E. van der Straeten",
+      "publisher": "London, 1898, on archive.org",
+      "url": "https://archive.org/details/technicsofviolon00stra",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "First Lessons on Cello, by Richard Hirschl and Shirley Strohm Mullins",
+      "publisher": "The Instrumentalist, 2009",
+      "url": "https://theinstrumentalist.com/may-2009/first-lessons-on-cello/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A Complete Theoretical and Practical School for the Violoncello, by Bernhard Romberg",
+      "publisher": "about 1840, on archive.org",
+      "url": "https://archive.org/details/imslp-complete-theoretical-and-practical-school-for-the-violoncello-romberg-bern",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Articulated coordination of the right arm in skilled cello bowing",
+      "publisher": "Frontiers in Psychology, 2014, on PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4137756/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Accuracy and underlying mechanisms of shifting movements in cellists",
+      "publisher": "Experimental Brain Research, 2006, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16642314/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cellists' sound quality is shaped by their primary postural behavior",
+      "publisher": "Scientific Reports, 2020, on PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7431865/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A study of right shoulder injury in collegiate and professional orchestral cellists",
+      "publisher": "Medical Problems of Performing Artists, 2012, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22739819/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Torso and Bowing Arm Three-Dimensional Joint Kinematics of Elite Cellists",
+      "publisher": "Medical Problems of Performing Artists, 2017, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28599015/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Diagnostic Ultrasound Findings and Treatments in Cellists with Performance-Related Musculoskeletal Disorders",
+      "publisher": "Medical Problems of Performing Artists, 2025, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41263516/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Demystifying the Double Bass, by Emma Sullivan",
+      "publisher": "Australian Strings Association",
+      "url": "https://www.austa.asn.au/wp-content/uploads/2017/01/Demystifying-the-double-bass-2.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Double Bass 101, by James Mick",
+      "publisher": "Florida Music Education Association, 2015",
+      "url": "https://flmusiced.org/flmusicapps/Sessions/Handouts/2015/3860_Double_Bass_101_-_Handout.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to bow a double bass, by Jason Heath",
+      "publisher": "Double Bass HQ",
+      "url": "https://doublebasshq.com/learn_posts/how-to-bow-a-double-bass-set-yourself-up-right/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "No association between posture and musculoskeletal complaints in a professional bassist sample",
+      "publisher": "European Journal of Pain, 2016, summary on PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26332347/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Variation in occupational exposure associated with musculoskeletal complaints among professional bassists",
+      "publisher": "International Archives of Occupational and Environmental Health, 2018, on PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5797213/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Octobass",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Octobass",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Montreal Symphony Orchestra welcomes rare octobass",
+      "publisher": "CBC News, copy at Jazz Promo Services",
+      "url": "https://jazzpromoservices.com/jazz-news/montreal-symphony-orchestra-welcomes-rare-octobass-montreal-cbc-news/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Après un rêve played on octobass",
+      "publisher": "The Strad",
+      "url": "https://www.thestrad.com/video/apres-un-reve-played-on-octobass/14027.article",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chelys, or The Division-Viol, by Christopher Simpson",
+      "publisher": "London, 1667, on archive.org",
+      "url": "https://archive.org/details/chelysminurition0000simp",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Traité de la viole, by Jean Rousseau (French)",
+      "publisher": "Paris, 1687, on archive.org",
+      "url": "https://archive.org/details/imslp-de-la-viole-rousseau-jean",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musick's Monument, by Thomas Mace",
+      "publisher": "London, 1676, on archive.org",
+      "url": "https://archive.org/details/musicksmonumento00mace",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dan McCarthy Takes a Deep Dive into Early Music Equipment",
+      "publisher": "Strings magazine, 2023",
+      "url": "https://stringsmagazine.com/dan-mccarthy-takes-a-deep-dive-into-early-music-equipment/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Back to the Future, by Joëlle Morton",
+      "publisher": "earlybass.com",
+      "url": "https://www.earlybass.com/articles-bibliographies/back-to-the-future/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chelys, volume 8, with articles on Ganassi and on the treble viol in France",
+      "publisher": "Viola da Gamba Society, 1978 to 1979",
+      "url": "https://vdgs.org.uk/chelys/08chelys1978-9.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Viola d'amore",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Viola_d%27amore",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Introducing the viola d'amore, by a player",
+      "publisher": "Steemit",
+      "url": "https://steemit.com/classical-music/@bengy/introducing-the-viola-d-amore",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Baryton",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Baryton",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rebec",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rebec",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Vielle, by Melanie Spiller",
+      "publisher": "melaniespiller.com",
+      "url": "https://www.melaniespiller.com/inst%20vielle.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rebec (Medieval)",
+      "publisher": "Early Music Instrument Database, Case Western Reserve University",
+      "url": "https://caslabs.case.edu/medren/medieval-instruments/rebec-medieval/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The mysteries of the medieval fiddle: lifting the veil on the vielle",
+      "publisher": "Early Music Muse",
+      "url": "https://earlymusicmuse.com/lifting-the-veil-on-the-vielle/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lira da braccio",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lira_da_braccio",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Challenge of the Solo, a lecture with a player of the lira",
+      "publisher": "Gresham College",
+      "url": "https://www.gresham.ac.uk/watch-now/challenge-solo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lira da braccio",
+      "publisher": "Musical Life of the Late Middle Ages in the Austrian Region, University of Vienna",
+      "url": "https://musical-life.net/en/lira-da-braccio",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Le corps et l'instrument (French)",
+      "publisher": "Lerautal, 2007",
+      "url": "http://lerautal.free.fr/vielle/intrumentcorps/le-corps-et-linstrument.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hurdy-gurdy FAQs",
+      "publisher": "GurdyWorld",
+      "url": "https://gurdyworld.com/hurdy-gurdy-faqs/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Description et transmission du geste instrumental, by Clémence Oppin (French)",
+      "publisher": "Cefedem Auvergne-Rhône-Alpes, 2019",
+      "url": "http://cefedem-aura.org/sites/default/files/recherche/memoire/cefedem-memoires-2019/cefedem-memoire-2019-oppin-clemence.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Percussion de la poignée dans le coup de 4 (French)",
+      "publisher": "Lerautal",
+      "url": "http://lerautal.free.fr/vielle/coups-de-poignet/les-quatre-coups.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Le coup de quatre (French)",
+      "publisher": "Lerautal",
+      "url": "http://lerautal.free.fr/vielle/coups-de-poignet/coup-de-quatre.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Why Do String Players Still Love Schubert's Arpeggione Sonata?",
+      "publisher": "Strings magazine",
+      "url": "https://stringsmagazine.com/why-do-string-players-still-love-schuberts-arpeggione-sonata/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Arpeggione",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arpeggione",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Finding a Creative Solution to the 300-Year-Old Conundrum of Bach's Cello Suites",
+      "publisher": "Strings magazine",
+      "url": "https://stringsmagazine.com/finding-my-own-solution-to-bachs-300-year-old-conundrum/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Owen Pallett on their first week with a violoncello da spalla",
+      "publisher": "Violoncello da Spalla newsletter",
+      "url": "https://violoncellodaspalla.substack.com/p/owen-pallett-on-their-first-week",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Holding the Nyckelharpa",
+      "publisher": "American Nyckelharpa Association",
+      "url": "https://www.nyckelharpa.org/tips/for-beginners/holding-the-nyckelharpa/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nyckelharpa basics",
+      "publisher": "American Nyckelharpa Association",
+      "url": "https://www.nyckelharpa.org/tips/spela-battre-column/play01/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Holding the nyckelharpa bow",
+      "publisher": "American Nyckelharpa Association",
+      "url": "https://www.nyckelharpa.org/tips/for-beginners/holding-the-nyckelharpa-bow/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Leif Alpsjö's tips",
+      "publisher": "American Nyckelharpa Association",
+      "url": "https://www.nyckelharpa.org/tips/spela-battre-column/play07/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Playing techniques",
+      "publisher": "American Nyckelharpa Association",
+      "url": "https://www.nyckelharpa.org/tips/spela-battre-column/play05/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ways to use a strap on a nyckelharpa",
+      "publisher": "Earl's Harpas",
+      "url": "http://earlharpas.com/strapping.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How To Choose An Electric Violin",
+      "publisher": "Forsyths",
+      "url": "https://www.forsyths.co.uk/content/51-how-to-choose-an-electric-violin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Violino piccolo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Violino_piccolo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hardanger fiddle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hardanger_fiddle",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Learning from Recordings, by Sarah Nagell",
+      "publisher": "Hardanger Fiddle Association of America",
+      "url": "https://www.hfaa.org/about-the-hardanger-fiddle/learn/learning-from-recordings",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Beginning to Tune",
+      "publisher": "Hardanger Fiddle Association of America",
+      "url": "https://www.hfaa.org/about-the-hardanger-fiddle/learn/beginning-to-tune",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Workshop Program",
+      "publisher": "Hardanger Fiddle Association of America",
+      "url": "https://www.hfaa.org/about-our-workshops/workshop-program",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hurdy-gurdy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hurdy-gurdy",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sound exposure of symphony orchestra musicians",
+      "publisher": "Annals of Occupational Hygiene, 2011 (abstract)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21841154/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Tinnitus",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/tinnitus/",
+      "read": "2026-12-31"
+    }
+  ],
+  "items": {
+    "violin": {
+      "form": {
+        "how": "stand",
+        "ref": 0,
+        "text": "Stand or sit tall and easy. The violin lies on the left collarbone, and the head rests on the chin rest with its own weight. Do not squeeze. So the left hand does not carry the instrument and is free to move.",
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Put the lower edge on the left collarbone. The right side slopes down a little.",
+            "ref": 0
+          },
+          {
+            "at": "head",
+            "text": "Rest the jaw on the chin rest. Keep the head straight and do not press.",
+            "ref": 1
+          },
+          {
+            "at": "shoulders",
+            "text": "Both shoulders stay low. If one goes up, change the chin rest or the shoulder rest.",
+            "ref": 1
+          },
+          {
+            "at": "left-elbow",
+            "text": "Bring the elbow under the middle of the instrument. Do not lean it on the body.",
+            "ref": 0
+          },
+          {
+            "at": "left-wrist",
+            "text": "Keep the wrist and the ball of the hand away from the neck.",
+            "ref": 0
+          },
+          {
+            "at": "left-hand",
+            "text": "Hold the neck lightly between thumb and first finger. Do not let it sink down.",
+            "ref": 0
+          },
+          {
+            "at": "right-hand",
+            "text": "Bend the thumb opposite the second finger. Lay the other fingers loosely on the bow.",
+            "ref": 0
+          },
+          {
+            "at": "right-elbow",
+            "text": "Lift the elbow a little for the low strings. Let it sink again for the high ones.",
+            "ref": 0
+          }
+        ],
+        "also": [
+          5
+        ]
+      },
+      "first": [
+        "Take only the bow. Hold it near the frog, the black block at its lower end. Bend the thumb, put it opposite the second finger and lay the other fingers softly on the stick.",
+        "Lay the instrument on the left collarbone and rest the jaw on it. Move the left hand away a little, but keep it below. The instrument must stay, and the left shoulder must not go up.",
+        "Put the bow on the A string, in its upper third. Stay about an inch (2.5 cm) from the bridge, the small wooden stand that carries the strings.",
+        "Keep the upper arm still. Open the forearm and draw the bow slowly to its point. Then push it back.",
+        "Look in a mirror. The bow and the string must make a right angle all the time.",
+        "Listen. If the string scratches, press less or move the bow faster. Leave the left hand out until the bow obeys you."
+      ],
+      "technique": [
+        {
+          "name": "Straight short strokes",
+          "when": "first weeks",
+          "how": "Use only the upper third of the bow. The upper arm stays still and the forearm moves. The bow stays parallel to the bridge.",
+          "try": "Play slow, short strokes on two open strings in turn. Look at the bow and not at your hand.",
+          "ref": 0
+        },
+        {
+          "name": "Whole bow",
+          "when": "first year",
+          "how": "Begin at the point and push the bow up. For the first third only the forearm moves. Then the upper arm goes with it until the frog is at the string. On the way back it is the other way round.",
+          "try": "Play the same open strings with whole bows, slower than before.",
+          "ref": 0
+        },
+        {
+          "name": "Speed, pressure and place",
+          "when": "first year",
+          "how": "These three make the tone. More pressure needs a faster bow. Thick strings need the bow a little farther from the bridge than thin ones.",
+          "try": "Play one open string slowly, then fast, then a little nearer to the bridge. Find where it rings.",
+          "ref": 0
+        },
+        {
+          "name": "Four fingers in place",
+          "when": "first year",
+          "how": "Put one finger on each string. The first goes on the highest string, the second on the next one, and so on down to the fourth. On a violin these are the notes F, C, G and D. Lift one finger and let it fall while the others stay.",
+          "try": "Do it without the bow, a few times for each finger. Stop when the hand gets tired.",
+          "ref": 2
+        },
+        {
+          "name": "Quiet shift",
+          "when": "years 2 to 5",
+          "how": "A shift moves the whole hand to a higher or lower place on the neck. The finger stays on the string but does not press hard. The thumb lies lightly on the neck and goes with the hand.",
+          "try": "Move the first finger on the highest string two steps up and back. On a violin this is from F to A. Nobody should hear the slide.",
+          "ref": 2
+        },
+        {
+          "name": "Vibrato",
+          "when": "years 2 to 5",
+          "how": "Vibrato is a small wave in the pitch. The left hand rocks slightly along the string while the finger holds the note. Use it as a color and not on each note.",
+          "try": "Take one long note. Begin the wave slowly, make it faster as you get louder, then slower again.",
+          "ref": 0
+        },
+        {
+          "name": "Martelé",
+          "when": "years 2 to 5",
+          "how": "The word means hammered. Play short, firm strokes at the point of the bow, from the wrist, with a stop after each. It prepares staccato, which is many short notes in one stroke.",
+          "try": "Play a slow scale at the point. Each note begins clearly and then stops.",
+          "ref": 2
+        },
+        {
+          "name": "Spiccato",
+          "when": "years 2 to 5",
+          "how": "In spiccato the bow jumps. Begin with small separate strokes in the middle of the bow, at a moderate speed and from the wrist. Then hold the bow more loosely. It begins to jump by itself. If you force it, it jumps unevenly.",
+          "try": "Repeat one open string until the bow leaves it by itself.",
+          "ref": 2
+        },
+        {
+          "name": "Long swell",
+          "when": "long-term player",
+          "how": "One stroke goes from soft to loud and back. At the soft ends the bow is slow and farther from the bridge. In the middle it is faster, nearer and firmer.",
+          "try": "Play one swell on each open string. Then try soft to loud, and loud to soft.",
+          "ref": 3,
+          "also": [
+            0
+          ]
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The tone is thin and the bow slides away.",
+          "cause": "The bow does not stay parallel to the bridge.",
+          "fix": "Go back to short strokes with a still upper arm. Use a mirror, or let a teacher stand at your left side, where the bow is easy to see.",
+          "ref": 0
+        },
+        {
+          "sign": "The left thumb squeezes the neck.",
+          "cause": "The hand carries the instrument because the support does not fit.",
+          "fix": "Take the left hand away for a moment. If the instrument stays without a lifted shoulder, the support is right. If not, try another chin rest or shoulder rest.",
+          "ref": 4,
+          "also": [
+            5
+          ]
+        },
+        {
+          "sign": "The left hand gets stiff.",
+          "cause": "The first finger stretches away from the others.",
+          "fix": "Keep all four fingers above their notes, close together and round.",
+          "ref": 3
+        },
+        {
+          "child": true,
+          "sign": "A child stretches out the left arm, or the instrument hangs down.",
+          "cause": "The instrument is too large.",
+          "fix": "In playing position the left hand must reach round the curled end of the neck with a bent elbow. If a child is between two sizes, take the smaller one. A teacher measures it in person.",
+          "ref": 6
+        },
+        {
+          "sign": "Fast notes run away.",
+          "cause": "You began too fast, and the bow is too short and too light.",
+          "fix": "Begin slowly with long strokes that stay on the string. Go faster only step by step.",
+          "ref": 3
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Blocks of 5 to 10 minutes, several times a day. Teachers ask this of small children, from experience. We found no study that gives a number for adults, so begin short too.",
+          "work": "Open strings: first short strokes, then whole bows. The left hand waits.",
+          "goal": "An even tone on each open string with both shoulders low.",
+          "ref": 7,
+          "evidence": "teachers"
+        },
+        {
+          "when": "first year",
+          "time": "One school asks for at least five days a week. Let the sessions grow with the attention of the player.",
+          "work": "First finger places, slow scales, short tunes. Begin each time with something that you play well.",
+          "goal": "A calm bow arm. This takes time. In a small study with 16 players, only those with more than 700 hours of practice moved the shoulder as quietly as experts.",
+          "ref": 7,
+          "also": [
+            8
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "Blocks of 30 to 40 minutes at most, then 10 to 15 minutes of rest. This is the rule of the teacher Leopold Auer from 1921 and not a study.",
+          "work": "Shifts, vibrato, separate and jumping strokes. Play one study with many different strokes.",
+          "goal": "The same clear tone in each position and at each speed.",
+          "ref": 2,
+          "evidence": "teachers"
+        },
+        {
+          "when": "long-term player",
+          "time": "Blocks of 30 to 40 minutes at most, then 10 to 15 minutes of rest, as Auer advised. In a study, 39 students guessed how long they practice alone in a week. The best said about 23 hours, the good ones 31, the less advanced ones 10. So more hours did not make the best. Diaries showed fewer hours than the guesses.",
+          "work": "Slow whole bows and slow scales each day. Then the hard places, in short blocks.",
+          "goal": "A free tone at the end of a long day.",
+          "ref": 9,
+          "also": [
+            2
+          ],
+          "evidence": "survey"
+        },
+        {
+          "when": "after a break",
+          "time": "Come back in small steps, as in the general plan for a return. Some players lose more than others. Auer wrote that his own hands were weak after a few days without the violin.",
+          "work": "Open strings, slow scales in low positions, easy pieces.",
+          "goal": "The old ease first, and the old speed later.",
+          "ref": 2,
+          "evidence": "teachers"
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "blade-set",
+          "why": "Both arms are in the air for hours. The muscles of the shoulder blades carry them."
+        },
+        {
+          "exercise": "band-open",
+          "why": "Researchers measured this one in violinists. It works the muscles that hold the shoulder blade down and back."
+        },
+        {
+          "exercise": "neck-nod",
+          "why": "In a survey with 590 orchestra players, those with a violin or viola had neck pain more often than the others.",
+          "ref": 10,
+          "evidence": "survey"
+        },
+        {
+          "exercise": "cross-arm",
+          "why": "The left elbow comes in under the instrument for a long time. This stretches the back of that shoulder."
+        },
+        {
+          "exercise": "jaw-rest",
+          "why": "In a study with 31 young violinists, stiff and painful jaws were more frequent than in others of the same age.",
+          "ref": 11,
+          "evidence": "study"
+        },
+        {
+          "exercise": "tendon-glides",
+          "why": "The left fingers stay bent all the time. This takes them through their full way."
+        }
+      ],
+      "special": [
+        {
+          "name": "Ten-second bows",
+          "how": "Draw one whole stroke on an open string, as slowly and evenly as you can. Then go back the same way. The tone stays equal from the frog to the point.",
+          "dose": "10 to 12 seconds for each stroke. Stop as soon as the arm feels tired. This is the advice of Leopold Auer from 1921 and not a study.",
+          "care": "Let the wrist and the fingers make the pressure and not the whole arm. Continue to breathe.",
+          "ref": 2,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Swells in one bow",
+          "how": "Make one swell in one slow stroke. When it is smooth, make two in the same stroke, and later more.",
+          "dose": "Leopold Mozart went up to five or six swells in one stroke. He gave no number of repeats.",
+          "care": "When the tone is soft, the left finger also presses less. Stop when the bow begins to shake.",
+          "ref": 3,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Four kinds of vibrato",
+          "how": "Hold a long note and make the wave quick. Then make it slow. Then go from slow to quick while the tone gets louder. Then go from quick to slow while it gets softer.",
+          "dose": "The book of Louis Spohr gives no number. One slow scale is enough for a day. This is our suggestion.",
+          "care": "The change must be smooth. If the thumb squeezes, stop and shake out the hand.",
+          "ref": 0,
+          "evidence": "teachers"
+        },
+        {
+          "name": "One study, many strokes",
+          "how": "Take a study in short, even notes, such as the etude in C by Kreutzer. Play its first lines with one new kind of stroke, slowly and with an even rhythm.",
+          "dose": "The edition that we read lists 46 ways to bow it. Take one or two new ways in a session. That number is our suggestion.",
+          "care": "Rest between two ways. The strokes at the point are hard work for the right forearm.",
+          "ref": 12,
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "text": "Pain is common but not normal. In a survey of 106 violinists in Brazil, 87 of 100 had pain in the last year and 77 of 100 in the last week. About 8 of 100 had to stop for a time. In violin and viola players it is mostly the left arm.",
+          "prevent": "Rest often. Let a teacher look at your posture and your chin rest. Stop when it hurts. If pain stays, or fingers are numb or a hand is weak, see a doctor or a physiotherapist who knows musicians.",
+          "ref": 13,
+          "also": [
+            14
+          ],
+          "evidence": "survey"
+        },
+        {
+          "text": "A high shoulder rest is not always better. In a test with 20 professionals, a higher one felt less comfortable. The jaw and the shoulder pressed harder, and the front of the left shoulder worked more. A review of 20 studies on violin and piano could not say which setup is best. Teachers do not agree: Auer wanted no cushion under the violin, and others today use a shoulder rest.",
+          "prevent": "Try a lower shoulder rest with a higher chin rest. Test it with your teacher for some days.",
+          "ref": 15,
+          "also": [
+            16,
+            1,
+            2
+          ],
+          "evidence": "study"
+        },
+        {
+          "text": "A red or rough mark under the jaw is called fiddler's neck. It comes from pressure and rubbing. A rash at the collarbone is more often an allergy to a material.",
+          "prevent": "Put a soft cloth on the chin rest and press less. A doctor should look at a rash or a lump that stays. An allergy test shows if a material must go.",
+          "ref": 17,
+          "evidence": "review"
+        },
+        {
+          "text": "The violin and the viola are loud at the left ear. In two Danish orchestras their players had 82 to 98 dBA, and the left ear got about 5 dB more than the right one. From 85 dBA, long or repeated sound can harm the ear.",
+          "prevent": "Rest your ears after loud work. Try an ear plug for musicians, at least on the left side. If your ears ring after you play, rest them. If it stays, see a doctor.",
+          "ref": 76,
+          "also": [
+            77
+          ],
+          "evidence": "study"
+        }
+      ]
+    },
+    "viola": {
+      "as": "violin",
+      "form": {
+        "text": "You hold it like a violin, on the collarbone and under the jaw. But it is longer and heavier, and violas have no standard size. So the fit matters even more.",
+        "ref": 18,
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Turn it to the left and let it slope, but only so far that the bow arm stays free.",
+            "ref": 19,
+            "also": [
+              1
+            ]
+          },
+          {
+            "at": "left-elbow",
+            "text": "Do not reach more than you must. A viola that is too large makes bad habits.",
+            "ref": 18
+          },
+          {
+            "at": "right-elbow",
+            "text": "Let a heavy, loose arm rest on the bow. Do not push down.",
+            "ref": 18
+          },
+          {
+            "at": "right-hand",
+            "text": "Hold the bow as on the violin. It is heavier, so the fingers do more work.",
+            "ref": 18
+          }
+        ]
+      },
+      "technique": [
+        {
+          "name": "Sink and draw slowly",
+          "when": "first year",
+          "how": "The strings are thicker and longer than those of a violin. Let the arm be heavy and draw the bow more slowly. If you press, the tone gets thin.",
+          "try": "Play the C string with slow bows until it hums. Then keep this tone on G.",
+          "ref": 18
+        },
+        {
+          "name": "Wider hand",
+          "when": "first year",
+          "how": "The notes are farther apart than on a violin. Open the hand softly. Do not make the shoulder stiff because the instrument looks large.",
+          "try": "Play one slow scale and listen to each note before you go on.",
+          "ref": 18
+        },
+        {
+          "name": "Alto clef",
+          "when": "first year",
+          "how": "Viola music uses the alto clef. This sign puts the middle C on the middle line. Learn the real names of the notes, not a trick that replaces them.",
+          "try": "Say the names of one line of music aloud. Then play it.",
+          "ref": 18
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The C string sounds thin or does not speak.",
+          "cause": "The bow presses from above and moves too fast.",
+          "fix": "Let the arm be heavy, draw slowly and give the low string time. Teachers expect some months until this is easy for a violinist.",
+          "ref": 18
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "As on the violin: short and often. If you come from the violin, do not play the same hours at once. The viola is heavier. We found no study with a number.",
+          "work": "Open strings with slow bows, most of all C and G. Then scales, so that the hand learns the wider steps.",
+          "goal": "A warm tone without pressure.",
+          "ref": 18,
+          "evidence": "teachers"
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "blade-set",
+          "why": "The viola is heavier and longer than the violin, so the muscles of the left shoulder blade have more to carry."
+        }
+      ],
+      "watch": [
+        {
+          "text": "Position counts more than size. In a laboratory, 31 viola players fingered a short tune without a bow. With the viola turned 50 degrees to the left and tilted 50 degrees, the muscles worked 29 percent less than with 20 and 20 degrees. It also felt 28 percent easier. Players with shorter arms had more work.",
+          "prevent": "Try small changes with your teacher: more to the left, more slope, another chin rest. The test had no bow, so check that the bow arm is still free. With short arms, try a smaller viola.",
+          "ref": 19,
+          "evidence": "study"
+        }
+      ]
+    },
+    "cello": {
+      "form": {
+        "how": "sit",
+        "ref": 20,
+        "text": "You sit near the front of a chair, in such a way that you can stand up at any time. The cello stands on its spike, leans on the middle of the chest and touches the knees lightly. So both hands are free. Teachers do not agree how long the spike should be, so test what is easy for you.",
+        "points": [
+          {
+            "at": "back",
+            "text": "Straight but not stiff. Do not sink down and do not lean back.",
+            "ref": 22
+          },
+          {
+            "at": "feet",
+            "text": "Both feet flat, as wide as the shoulders. You can stand up without moving them.",
+            "ref": 20
+          },
+          {
+            "at": "knees",
+            "text": "They meet the cello low on its waist. Do not squeeze: this takes away tone.",
+            "ref": 20,
+            "also": [
+              21
+            ]
+          },
+          {
+            "at": "instrument",
+            "text": "Set the spike so long that you sit as easily with the cello as without it.",
+            "ref": 20
+          },
+          {
+            "at": "left-elbow",
+            "text": "Halfway between hanging and level. Do not let it drop.",
+            "ref": 22
+          },
+          {
+            "at": "left-hand",
+            "text": "Round fingers on their soft tips. The thumb is opposite the second finger, not tight.",
+            "ref": 22
+          },
+          {
+            "at": "right-hand",
+            "text": "Bend the thumb opposite the middle finger. Hold the bow like a ripe fruit.",
+            "ref": 22
+          },
+          {
+            "at": "right-wrist",
+            "text": "Never below the bow. The weight goes from the shoulder down to the string.",
+            "ref": 22
+          }
+        ],
+        "also": [
+          21,
+          22
+        ]
+      },
+      "first": [
+        "Sit near the front of a chair without the cello. Stand up and sit down again. If your feet stay where they are, this is your place.",
+        "Set the spike, the metal foot of the cello. The cello comes to you. You do not bend to the cello.",
+        "Begin with plucked notes. Rest the right thumb on the edge of the fingerboard, the long black board under the strings. Pull an open string to the side.",
+        "Take only the bow. Bend the thumb opposite the middle finger. Move the bow on your left shoulder first, so that it cannot fall.",
+        "Put the middle of the bow on a string, halfway between the fingerboard and the bridge. The bridge is the wooden stand under the strings. Let the left hand lie on the knee.",
+        "Play short, easy rhythms. If the string scratches, press less and move the bow faster."
+      ],
+      "technique": [
+        {
+          "name": "Middle of the bow",
+          "when": "first weeks",
+          "how": "Use only the middle of the bow at first. Quick rhythms are easier than long notes. A beginner presses too much and moves too slowly, and this makes the scratch.",
+          "try": "Play the rhythm of a song on one open string, then on the next one.",
+          "ref": 22
+        },
+        {
+          "name": "Straight path",
+          "when": "first weeks",
+          "how": "The bow and the string make a right angle. On the highest string the bow goes away from the body. On the lowest string it stays closer.",
+          "try": "Place the bow straight at its lower end, then at its point. Now join the two places. Put a mirror at your left side.",
+          "ref": 22
+        },
+        {
+          "name": "Seesaw between the strings",
+          "when": "first year",
+          "how": "Each string has its own height of the arm. To change the string, the arm rocks like a seesaw. The shoulder does not go up with the elbow.",
+          "try": "Rock slowly between two open strings, four strokes on each.",
+          "ref": 22
+        },
+        {
+          "name": "Speed, place and weight",
+          "when": "first year",
+          "how": "Three things change the tone: how fast the bow moves, how near it is to the bridge, and how much of the arm lies on it.",
+          "try": "Keep two of them and change only one. Listen to what happens.",
+          "ref": 20
+        },
+        {
+          "name": "Whole bows",
+          "when": "first year",
+          "how": "Draw the whole bow for each note. Bernhard Romberg asked beginners for this, because it trains the wrist and takes the stiffness out of the arm. A study agrees in part: ten advanced players used the shoulder and the elbow to carry the bow, and ten beginners only the shoulder.",
+          "try": "Play slow notes in the first position, with one whole bow for each.",
+          "ref": 23,
+          "also": [
+            24
+          ]
+        },
+        {
+          "name": "Shift",
+          "when": "years 2 to 5",
+          "how": "In a shift the whole hand goes up or down the neck and keeps its shape. Feel for the place where the neck meets the body. In a test with nine players the thumb used this place as a guide.",
+          "try": "Go from the first finger low on the highest string to the same finger at the body of the instrument, and back. Do it slowly.",
+          "ref": 21,
+          "also": [
+            25
+          ]
+        },
+        {
+          "name": "Vibrato",
+          "when": "years 2 to 5",
+          "how": "Vibrato is a small wave in the pitch. The elbow works like a hinge. Then the movement gets so small that only the tip of the finger still rolls.",
+          "try": "Begin without the bow and with a large, slow movement. Make it smaller step by step.",
+          "ref": 20
+        },
+        {
+          "name": "Thumb position",
+          "when": "years 2 to 5",
+          "how": "High up, the thumb comes from behind the neck and lies across two strings. It works like a new end of the strings, and the hand plays whole scales over it. The left arm comes a little forward.",
+          "try": "Lay the side of the thumb across two strings in the middle of their length. Listen: on a cello the two notes must be a pure fifth, five steps apart.",
+          "ref": 21
+        },
+        {
+          "name": "Slow arpeggio",
+          "when": "long-term player",
+          "how": "An arpeggio is a chord with one note after the other. Here the bow rolls over all strings in one stroke. Romberg called it the test of all bowing, because it shows at once if the arm is stiff.",
+          "try": "Play it very slowly with the full length of the bow. Van der Straeten wanted only the hand to move, from the wrist. A method of today lets the arm rock with it, like a seesaw.",
+          "ref": 21,
+          "also": [
+            22
+          ]
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The string scratches.",
+          "cause": "The bow presses too hard and moves too slowly.",
+          "fix": "Use the middle of the bow and quicker notes. Give long notes later.",
+          "ref": 22
+        },
+        {
+          "sign": "Notes with the fourth finger are too low.",
+          "cause": "A cello has no frets and its steps are wide. The little finger does not reach far enough.",
+          "fix": "Keep the third and the fourth finger close together. Compare with an open string and trust your ear.",
+          "ref": 22
+        },
+        {
+          "sign": "The hand turns to the side and comes late in a shift.",
+          "cause": "The left elbow hangs down.",
+          "fix": "Lift the elbow until the arm slopes gently from the hand. Then the hand can go up without a new position of the arm.",
+          "ref": 21,
+          "also": [
+            22
+          ]
+        },
+        {
+          "sign": "The tone gets hard and shrill in difficult places.",
+          "cause": "The body stops moving. In a study with seven very good cellists, a harness held the chest and a collar held the head. The tone of important notes got worse.",
+          "fix": "Let the chest turn a little with the bow. Do not make a show of it.",
+          "ref": 26
+        },
+        {
+          "sign": "The shoulders go up.",
+          "cause": "You want to lift the elbow and lift the shoulder with it.",
+          "fix": "Stop. Let both arms hang. Then lift only the elbow.",
+          "ref": 22
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Short and often. We found no study and no cello book that gives minutes for an adult beginner. Stop before the hands feel tired.",
+          "work": "Sitting, plucked tunes, the bow alone, then open strings in the middle of the bow.",
+          "goal": "An open string that begins without a scratch.",
+          "ref": 22
+        },
+        {
+          "when": "first year",
+          "time": "Let the times grow slowly. The teacher Edmund van der Straeten wrote in 1898: stop when you are tired, read or learn some theory, and go on only when you feel rested.",
+          "work": "Whole bows, the first position, slow scales. Try again at home what you learned in the last lesson, on the same day.",
+          "goal": "A straight bow without a mirror.",
+          "ref": 21,
+          "evidence": "teachers"
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "Stay well below the limit of the long-term player. No study gives a number for these years. Add playing time or difficulty, but not both in one week. This last rule is our suggestion.",
+          "work": "Shifts, vibrato, first studies in the thumb position.",
+          "goal": "The same tone in low and high positions.",
+          "ref": 21
+        },
+        {
+          "when": "long-term player",
+          "time": "3 to 4 hours in a day is the most, wrote van der Straeten in 1898, and it is enough for the highest skill. This is the custom of a teacher and not a study. Count rehearsals too, and divide the time into short blocks.",
+          "work": "Slow arpeggios, long bows on the lowest string, then the hard places.",
+          "goal": "A light bow arm at the end of the day.",
+          "ref": 21,
+          "evidence": "teachers"
+        },
+        {
+          "when": "after a break",
+          "time": "A few minutes, a long rest, and a few minutes again, as in the plan for every player. We found no study on cellists who come back.",
+          "work": "Begin as in the first lesson: the chair, the bow alone, open strings in the middle of the bow.",
+          "goal": "Easy sitting and a clear tone, before you return to thumb position.",
+          "ref": 22
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "blade-set",
+          "why": "In a study of the right shoulder, injured cellists seemed to have weak muscles around the shoulder blade. The researchers suggest to train them. Nobody has tested yet if this protects.",
+          "ref": 27,
+          "evidence": "survey"
+        },
+        {
+          "exercise": "band-row",
+          "why": "It works the back of the shoulders. The arms of a cellist are always in front of the body."
+        },
+        {
+          "exercise": "back-twist",
+          "why": "In 31 very good cellists the chest was turned to the left through a whole scale. This moves the back to both sides.",
+          "ref": 28,
+          "evidence": "study"
+        },
+        {
+          "exercise": "cross-arm",
+          "why": "At the point of the bow on the highest string, the right arm goes far forward and turns in. This stretches the back of that shoulder.",
+          "ref": 28,
+          "evidence": "study"
+        },
+        {
+          "exercise": "tendon-glides",
+          "why": "The left fingers are bent and wide. This takes them through their full way."
+        }
+      ],
+      "special": [
+        {
+          "name": "One whole bow for each note",
+          "how": "Take a study in slow notes, such as the first one by Romberg. Draw each note from the lower end of the bow to its point, and the next one back. The wrist stays soft.",
+          "dose": "Once through, slowly. Romberg gives no number, so this is our suggestion.",
+          "care": "If the shoulder gets tired or goes up, stop and let the arm hang.",
+          "ref": 23,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Slow arpeggio over four strings",
+          "how": "Hold a simple chord and roll the bow over all strings, up in one stroke and down in the next. Use the whole bow.",
+          "dose": "Straeten wrote: very slowly. He gave no number of repeats. A few strokes are enough. That is our suggestion.",
+          "care": "Straeten wanted only the hand to move from string to string. Do not lock the arm for this. If it gets stiff, play two strings and not four.",
+          "ref": 21,
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "text": "The right shoulder is a weak point. In a study with questions and physical tests, 20 of 100 students and 42 of 100 orchestra cellists had had an injury there. Injured players seemed to have weak muscles at the shoulder blade.",
+          "prevent": "Take breaks. The researchers suggest to train the shoulder blades, but nobody has tested yet if this protects. Stop when it hurts. If the shoulder hurts when you lift the arm, see a doctor or a physiotherapist who knows musicians.",
+          "ref": 27,
+          "evidence": "study"
+        },
+        {
+          "text": "In a clinic for musicians, 51 cellists came with pain. One third had it at the left shoulder or its blade, one fourth in the left hand, and one fifth at the right shoulder. Most were students. These are people who were already ill, so the numbers do not tell how common it is.",
+          "prevent": "Do not let the left arm drop, and do not press with the thumb. Numb fingers or a weak hand need a doctor.",
+          "ref": 29,
+          "also": [
+            22
+          ],
+          "evidence": "study"
+        }
+      ]
+    },
+    "double-bass": {
+      "form": {
+        "how": "stand",
+        "ref": 30,
+        "also": [
+          31
+        ],
+        "text": "You stand behind the bass, or you sit on a high stool. The bass turns a little inward and leans back a little to you. So it is steady, and you reach low and high notes. The weight of the arms does the work, not force.",
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Set the spike so high that the upper end of the fingerboard is near your eyes.",
+            "ref": 30
+          },
+          {
+            "at": "feet",
+            "text": "Both feet firm and apart. On a stool, keep the right foot on the floor.",
+            "ref": 30
+          },
+          {
+            "at": "left-elbow",
+            "text": "Let the arm hang from the shoulder, so that its weight helps the fingers.",
+            "ref": 30
+          },
+          {
+            "at": "left-wrist",
+            "text": "Keep it straight.",
+            "ref": 31
+          },
+          {
+            "at": "left-hand",
+            "text": "Round fingers with space between them. The thumb is loose behind the middle.",
+            "ref": 30
+          },
+          {
+            "at": "right-hand",
+            "text": "Keep the shape that the hand has when the arm hangs. Do not grip the bow.",
+            "ref": 32
+          },
+          {
+            "at": "right-elbow",
+            "text": "Start the stroke in the back and the shoulder. The hand follows last.",
+            "ref": 32
+          }
+        ]
+      },
+      "first": [
+        "Set the height of the spike. The nut, where the strings begin at the top, should be about at the height of your eyes.",
+        "Let the right arm fall with its weight on the strings and pluck the D string. Hear how wide and open it rings.",
+        "Hold the bow straight up and stir with it as in a large pot. Do not hold it level in the air: the string must carry it.",
+        "Set the bow on the D string until you hear a small click. Its hair now holds the string.",
+        "Pull the string a little to the side. Let it go and move the bow for a quarter of its length. Then come back.",
+        "When two notes are easy, play four, then six, then eight. Stay in the lower part of the bow."
+      ],
+      "technique": [
+        {
+          "name": "Set, hold, release",
+          "when": "first weeks",
+          "how": "First the weight, then the movement. The arm lands on the string, the hair holds it, and then the bow goes. If the bow bounces, there is not enough weight on the string.",
+          "try": "Do it on each open string. Look in a mirror: bow and string make a right angle.",
+          "ref": 32
+        },
+        {
+          "name": "Two ways to hold the bow",
+          "when": "first weeks",
+          "how": "With the French bow the hand comes from above. With the German bow it holds the bow from the side and below, with the thumb on top. In a study with 141 bass players neither way had more complaints at the wrist.",
+          "try": "Try both with a teacher. Take the one with the calmer hand and stay with it.",
+          "ref": 32,
+          "also": [
+            33
+          ]
+        },
+        {
+          "name": "Hand in half steps",
+          "when": "first year",
+          "how": "Low on the neck the hand covers only one whole step: first, second and fourth finger, each a half step apart. The third finger helps the fourth. On its own it plays only high up.",
+          "try": "Play the scale on this page. All its notes lie in the first position or on open strings.",
+          "ref": 31,
+          "also": [
+            30
+          ]
+        },
+        {
+          "name": "Shift and pivot",
+          "when": "first year",
+          "how": "In a shift the whole hand moves to a new place. In a pivot the thumb stays and the hand rolls over it to reach one more note.",
+          "try": "Shift slowly with one finger between two notes. Say before each try what you want to improve.",
+          "ref": 31
+        },
+        {
+          "name": "Ramp and not stairs",
+          "when": "first year",
+          "how": "To change the string, the arm goes smoothly, like a ball on a ramp. It does not jump from step to step.",
+          "try": "Play two strings together. Then go slowly to only one of them.",
+          "ref": 30
+        },
+        {
+          "name": "Vibrato from the whole arm",
+          "when": "years 2 to 5",
+          "how": "Vibrato is a small wave in the pitch. On the bass it comes from the whole arm and not from the wrist. With the fourth finger, let the first one go.",
+          "try": "Set a metronome to 60. Make one wave for each beat, then two, three and four.",
+          "ref": 30
+        },
+        {
+          "name": "Spiccato",
+          "when": "years 2 to 5",
+          "how": "Spiccato is a stroke that leaves the string. Throw the bow with the weight of the whole arm. Then make the movement smaller until it always lands in the same place.",
+          "try": "Accent the first of four notes, then of three, then of two. So both directions get equal.",
+          "ref": 30
+        },
+        {
+          "name": "Thumb position",
+          "when": "years 2 to 5",
+          "how": "From the middle of the string upward, the thumb lies on the string and takes the place of the fourth finger. There the third finger plays too.",
+          "try": "Find the light, high note in the middle of the string, the harmonic. Put the thumb there and play three notes above it.",
+          "ref": 31,
+          "also": [
+            30
+          ]
+        },
+        {
+          "name": "Back to the bow",
+          "when": "long-term player",
+          "how": "Professional players go back to the basics of the bow nearly every day. They check the hold, the weight and the straight line.",
+          "try": "Begin the day with ten slow strokes on open strings in front of a mirror. The number is our suggestion.",
+          "ref": 32
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The sound is thin and airy.",
+          "cause": "The bow slides over the string and does not hold it.",
+          "fix": "Pluck the string with the weight of the arm. Then give the bow the same weight.",
+          "ref": 32
+        },
+        {
+          "sign": "The bow walks up and down the string.",
+          "cause": "It is not at a right angle to the string.",
+          "fix": "Work with a mirror and with short strokes. Look again and again.",
+          "ref": 32
+        },
+        {
+          "sign": "The hands cramp.",
+          "cause": "You use force and not weight.",
+          "fix": "Put the bass away. Let the arms hang, look at the shape of your hands, and begin again with the bow straight up.",
+          "ref": 32
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Short and often. The thick strings are hard for new fingers. We found no source that gives minutes for a beginner. For the hold of the bow, a teacher asks for a few moments several times a day.",
+          "work": "Plucked open strings, games with the bow, then short strokes on the D string.",
+          "goal": "A ringing open string with a relaxed hand.",
+          "ref": 32
+        },
+        {
+          "when": "first year",
+          "time": "Let the times grow slowly, and pluck and bow in turn, so that the hands change their work. This is our suggestion, because no source gives a number.",
+          "work": "Scales in the half and the first position, shifts to the third position.",
+          "goal": "One scale in tune, plucked and bowed.",
+          "ref": 30
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "We found no source with a number for these years. Jazz evenings and orchestra rehearsals count as playing time.",
+          "work": "Vibrato, jumping bow, first tries in thumb position. The thumb needs time to get used to the string.",
+          "goal": "You go from the lowest to the highest position without losing your balance.",
+          "ref": 30
+        },
+        {
+          "when": "long-term player",
+          "time": "Plan rest on the days with long rehearsals. In a study with 141 bass players nearly three of four had complaints. Those who also played another instrument had no fewer, and at the left shoulder they had more. So a change of instrument may not be a rest.",
+          "work": "Basics of the bow each day, then scales over the whole neck.",
+          "goal": "A full tone with less effort than last year.",
+          "ref": 34,
+          "evidence": "survey"
+        },
+        {
+          "when": "after a break",
+          "time": "A few minutes, a long rest, and a few minutes again, as in the plan for every player. We found no study on bass players who come back.",
+          "work": "Plucked notes with the weight of the arm, then short strokes. The skin of the fingertips needs time again.",
+          "goal": "Calm hands first, thumb position last.",
+          "ref": 32
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "bird-dog",
+          "why": "It works the muscles that hold the back. The back is the place where most bass players had complaints.",
+          "ref": 34,
+          "evidence": "survey"
+        },
+        {
+          "exercise": "bridge",
+          "why": "It works the hips and the back of the legs. They carry you when you stand for a long evening."
+        },
+        {
+          "exercise": "band-row",
+          "why": "Both arms work in front of the body. This one works the other side of the shoulders."
+        },
+        {
+          "exercise": "neck-nod",
+          "why": "In the same study 30 of 100 bass players had complaints at the neck.",
+          "ref": 34,
+          "evidence": "survey"
+        },
+        {
+          "exercise": "cross-arm",
+          "why": "The left shoulder carries the arm up at the neck of the bass. This stretches its back part."
+        },
+        {
+          "exercise": "forearm-stretch",
+          "why": "Thick strings need a firm hand. This gives the forearm a rest."
+        }
+      ],
+      "special": [
+        {
+          "name": "Waves with the metronome",
+          "how": "Hold one note and rock the arm evenly. The hand and the arm move as one.",
+          "dose": "Beats at 60 in a minute: one wave for each beat, then two, three and four. A teacher of the Australian Strings Association gives these steps, but no number of repeats.",
+          "care": "If the thumb squeezes the neck, stop and begin again with one wave.",
+          "ref": 30,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Short work in thumb position",
+          "how": "Put the thumb on the harmonic in the middle of the string. Play a few notes with the thumb and three fingers. Go through the strings in turn.",
+          "dose": "The same teacher uses it to build strength and good tuning. She gives no number. One or two minutes are enough at first. That is our suggestion.",
+          "care": "The skin at the side of the thumb gets sore easily. Stop before that.",
+          "ref": 30,
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "text": "Among 141 professional and student bass players, on double bass and bass guitar, 74 of 100 had complaints. In the last three months 42 of 100 had them often or always at the back and 30 at the neck. It was 24 at the left wrist and 23 at each shoulder.",
+          "prevent": "Change between standing and sitting, and take breaks. A strong back may help, but the study did not test this. Stop when it hurts. If pain stays, or a hand gets numb or weak, see a doctor.",
+          "ref": 34,
+          "evidence": "survey"
+        },
+        {
+          "child": true,
+          "text": "There is no proof that one posture is the right one. In the same group, the position of the left shoulder did not tell who had complaints. This was asked at one moment, so it is not the last word.",
+          "prevent": "Set up the bass for your own body, and change the height of the spike in small steps. A teacher tests a smaller size for a child: there are three quarter, half and quarter basses.",
+          "ref": 33,
+          "also": [
+            31
+          ],
+          "evidence": "survey"
+        }
+      ]
+    },
+    "octobass": {
+      "form": {
+        "how": "stand",
+        "ref": 35,
+        "also": [
+          36
+        ],
+        "text": "Nobody practices the octobass as a normal instrument today. Only a few exist. Our source knows one orchestra that uses it in concerts, in Montreal. It is about 3.5 meters (11.5 feet) high, so the left hand works levers, and metal clamps press the strings far above.",
+        "points": [
+          {
+            "at": "feet",
+            "text": "Stand on a small stool or a step, so that you reach the levers and the strings.",
+            "ref": 36
+          },
+          {
+            "at": "left-hand",
+            "text": "Move the levers. Each one closes a clamp at one place on the neck.",
+            "ref": 35
+          },
+          {
+            "at": "right-hand",
+            "text": "Bow one of only three strings, which are very thick.",
+            "ref": 35
+          }
+        ]
+      },
+      "first": [
+        "The player stands on a stool beside the instrument, about at the middle of its height, and bows below.",
+        "The bow goes over one of three open strings. In the old tuning they give C, G and C again.",
+        "For another note, the left hand presses a lever, or the foot presses a pedal. A clamp then closes on the string far above.",
+        "The clamp must close before the bow starts. So begin with slow notes. This is our suggestion, because no school exists."
+      ],
+      "technique": [
+        {
+          "name": "Levers for fingers",
+          "when": "first year",
+          "how": "The levers and the clamps do the work of the left hand. On the old instrument each string gives the notes of a fifth, that is five steps of the scale, one half step after the other.",
+          "try": "Watch the film of a player and look at the left hand.",
+          "ref": 35,
+          "also": [
+            37
+          ]
+        },
+        {
+          "name": "One octave below the bass",
+          "when": "first year",
+          "how": "The part mostly goes one octave below the double bass. Charles Gounod used it in only two parts of a mass from 1855.",
+          "try": "Listen for it in the Benedictus and in the Agnus Dei of that mass.",
+          "ref": 35
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "There is no school and no plan for practice. The player in Montreal is a bassist of the orchestra, so the double bass is the way to it.",
+          "work": "The double bass.",
+          "goal": "A slow, full bow on a very thick string.",
+          "ref": 36
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "band-row",
+          "why": "The bow arm pulls against a very thick string, as on the double bass."
+        },
+        {
+          "exercise": "bridge",
+          "why": "It works the hips and the back of the legs. They carry you when you stand on a step."
+        },
+        {
+          "exercise": "forearm-stretch",
+          "why": "It gives the hands a rest after the levers."
+        }
+      ],
+      "special": [],
+      "watch": [
+        {
+          "text": "No study exists on so few players. The nearest group are players of the double bass.",
+          "prevent": "Get on and off the step slowly, and never reach for a lever beside it. Stop when something hurts. If pain stays, or a hand is numb or weak, see a doctor. This is common sense and not a study.",
+          "ref": 36,
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "viola-da-gamba": {
+      "form": {
+        "how": "sit",
+        "ref": 38,
+        "text": "You sit, and the lower end of the viol rests on the calves. It has no spike. It must stay in place when you take the left hand away. The bow is held from below, with the palm up. Frets, thin loops of gut around the neck, show the places of the notes.",
+        "points": [
+          {
+            "at": "feet",
+            "text": "Flat on the floor, the toes turned out a little. Do not lift the heels.",
+            "ref": 38,
+            "also": [
+              39
+            ]
+          },
+          {
+            "at": "knees",
+            "text": "They hold the viol softly between them, and the calves carry it.",
+            "ref": 38
+          },
+          {
+            "at": "instrument",
+            "text": "The top leans to the left shoulder. The neck stays away from the head.",
+            "ref": 38,
+            "also": [
+              39
+            ]
+          },
+          {
+            "at": "left-hand",
+            "text": "Bring the thumb behind the neck. Press close to the fret but not on it.",
+            "ref": 38
+          },
+          {
+            "at": "right-hand",
+            "text": "Thumb and first finger hold the stick. The second finger touches the hair.",
+            "ref": 38
+          },
+          {
+            "at": "right-elbow",
+            "text": "Stretch the arm out, but let the elbow give a little.",
+            "ref": 40,
+            "also": [
+              38
+            ]
+          },
+          {
+            "at": "right-wrist",
+            "text": "It leads at each turn of the bow, and the arm comes after it.",
+            "ref": 40
+          }
+        ]
+      },
+      "first": [
+        "Sit easily near the front of a chair. Put both feet flat on the floor and set the viol on your calves.",
+        "Take both hands away. The viol must stay. If it slips on the cloth, lay a thin cloth between the calves and the viol.",
+        "Turn the right palm up. Hold the bow near its lower end, with thumb and first finger on the stick and the second finger on the hair.",
+        "Set the bow on one string. On a bass viol, stay about 2.5 inches (6 cm) from the bridge, the wooden stand under the strings. On a smaller viol go nearer.",
+        "Draw one long stroke on this string alone. Then push the bow back in the same line.",
+        "Do this until it is smooth. The English musician Thomas Mace wrote in 1676 that a beginner should think of nothing else before."
+      ],
+      "technique": [
+        {
+          "name": "One string, one long bow",
+          "when": "first weeks",
+          "how": "The bow crosses the string in a straight line, almost from the hand to the point. The point does not sink and does not rise.",
+          "try": "Play the open strings one after the other, with one long stroke for each.",
+          "ref": 40
+        },
+        {
+          "name": "Weight through the hair",
+          "when": "first weeks",
+          "how": "The finger on the hair makes it tighter or looser while you play. So the tone comes from this finger and not from pressure on the stick.",
+          "try": "Play one note and pull the hair softly with the finger. Then let it go. Listen to the change.",
+          "ref": 41
+        },
+        {
+          "name": "Push is the strong stroke",
+          "when": "first year",
+          "how": "On a viol the strong stroke is the push, from the point to the hand. It is the other way round on the violin. An even group of quick notes begins with a push.",
+          "try": "Play the same four notes twice: begin once with a push, and once with a pull.",
+          "ref": 38,
+          "also": [
+            42
+          ]
+        },
+        {
+          "name": "Frets",
+          "when": "first year",
+          "how": "Press the string down with the tip of the finger, close behind the fret and not on top of it. You can move the frets a little when a note is not in tune.",
+          "try": "Slide the finger slowly toward the fret and find the place with the clearest tone.",
+          "ref": 38,
+          "also": [
+            41
+          ]
+        },
+        {
+          "name": "Leave the fingers down",
+          "when": "first year",
+          "how": "A finger stays on its note until it must go. Simpson called this a hold. The hand gets calm, and the notes go on ringing together.",
+          "try": "Play a chord one note after the other and leave each finger where it is.",
+          "ref": 38
+        },
+        {
+          "name": "Shoulder for long, wrist for short",
+          "when": "years 2 to 5",
+          "how": "Long notes move from the shoulder. For quick notes the wrist moves, and the elbow gives way a little. If the shoulder makes quick notes, the whole body shakes.",
+          "try": "Play eight quick notes and look down: the upper arm is almost still.",
+          "ref": 38
+        },
+        {
+          "name": "Slow, then faster",
+          "when": "years 2 to 5",
+          "how": "The old way to learn quick variations, which are called divisions: begin in a slow beat and go faster by degrees. Each note must sound clear and full.",
+          "try": "Take one line of quick notes. Raise the speed only when each note is clean.",
+          "ref": 38
+        },
+        {
+          "name": "Near and far",
+          "when": "years 2 to 5",
+          "how": "Near the bridge the tone is rougher and louder, near the fingerboard it is softer. In a group you may go nearer, alone you stay a little farther away.",
+          "try": "Play one tune three times: near, in the middle, far.",
+          "ref": 40,
+          "also": [
+            43
+          ]
+        },
+        {
+          "name": "Chords from below",
+          "when": "long-term player",
+          "how": "Give the lowest string a good part of the bow first. Then roll over the others. Mace heard even teachers forget the low note.",
+          "try": "Stop on the lowest note, count one, and then roll.",
+          "ref": 40
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The low note of a chord is missing.",
+          "cause": "The bow hurries to the high strings.",
+          "fix": "Play the lowest string alone first and let it grow a little. Then go on.",
+          "ref": 40
+        },
+        {
+          "sign": "The lines break into single notes.",
+          "cause": "The fingers leave the strings too early.",
+          "fix": "Look for the notes that must stay, mark them, and keep those fingers down.",
+          "ref": 40,
+          "also": [
+            38
+          ]
+        },
+        {
+          "sign": "The viol falls against the shoulder when the thumb leaves the neck.",
+          "cause": "The left hand carries the viol. The legs or the floor must do this.",
+          "fix": "Set it higher or lower, turn it a little inward, and test it without hands.",
+          "ref": 39
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Short and often. The old books give no minutes, and we found no study on players of the viol.",
+          "work": "Long bows on one open string at a time.",
+          "goal": "A straight, smooth stroke that touches only one string.",
+          "ref": 40
+        },
+        {
+          "when": "first year",
+          "time": "Let the times grow slowly. Nobody has tested a number for this instrument.",
+          "work": "Scales over the frets, holds, simple parts in a group of viols.",
+          "goal": "Clear notes close behind the frets.",
+          "ref": 38
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "No source gives a number. A group of viols often plays for hours, so agree on breaks before you begin. This is our suggestion.",
+          "work": "Quick notes from the wrist, chords, notes above the frets.",
+          "goal": "You can begin each passage with a push or with a pull.",
+          "ref": 43
+        },
+        {
+          "when": "long-term player",
+          "time": "We found no plan for long-term players. The general advice for every player is the best that there is.",
+          "work": "Divisions over a bass, music with many chords, new pieces at sight.",
+          "goal": "Quick notes that are clear and full.",
+          "ref": 38
+        },
+        {
+          "when": "after a break",
+          "time": "A few minutes, a long rest, and a few minutes again, as in the plan for every player.",
+          "work": "The first exercise of Mace again: long bows on one string.",
+          "goal": "The straight stroke comes back first, the quick notes later.",
+          "ref": 40
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "blade-set",
+          "why": "The bow arm is stretched out to the side. The muscles at the shoulder blade hold it."
+        },
+        {
+          "exercise": "cross-arm",
+          "why": "It stretches the back of the shoulder after long bows."
+        },
+        {
+          "exercise": "wrist-circles",
+          "why": "Quick notes come from the wrist, so it must be loose."
+        },
+        {
+          "exercise": "bridge",
+          "why": "The legs hold the viol for a long time without a move. This gives the hips other work."
+        },
+        {
+          "exercise": "sit-stand",
+          "why": "It is a good break in a long evening with a group of viols."
+        }
+      ],
+      "special": [
+        {
+          "name": "One string and nothing else",
+          "how": "Draw the bow over one open string, nearly from end to end, and look only at the line. Then do the same on the next string.",
+          "dose": "Until it is smooth, wrote Mace. He gave no minutes. A few strokes on each string at the start of the day are our suggestion.",
+          "care": "If the arm gets heavy, rest it on the leg. The elbow must give a little and never lock.",
+          "ref": 40,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Both directions",
+          "how": "Take a hard place and begin it once with a push and once with a pull. Silvestro Ganassi asked for this in 1542.",
+          "dose": "Two or three times each way. The number is our suggestion.",
+          "care": "Go so slowly that the wrist stays loose.",
+          "ref": 43,
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "text": "We found no study on players of the viol. In a review of studies on violin, viola, cello and bass, 64 to 90 of 100 players had complaints. Cello and bass players named mostly the right arm.",
+          "prevent": "Watch the bow arm first. Rest it between two pieces. Stop when it hurts. If pain stays, or a hand is numb or weak, see a doctor or a physiotherapist who knows musicians.",
+          "ref": 14,
+          "evidence": "review"
+        }
+      ]
+    },
+    "treble-viol": {
+      "as": "viola-da-gamba",
+      "form": {
+        "text": "It is small, but you still hold it upright and never under the chin. It stands on the knees or between them, a little turned to the left. It rings more when it stands on the knees, because less of it touches the body.",
+        "ref": 43,
+        "points": [
+          {
+            "at": "knees",
+            "text": "Set the viol on them or between them. Hold it softly, so that it does not slip.",
+            "ref": 43
+          },
+          {
+            "at": "instrument",
+            "text": "On the knees, the upper end may lean on the chest. Then the left hand is free.",
+            "ref": 43
+          },
+          {
+            "at": "left-hand",
+            "text": "Round wrist and fingers. The thumb is behind the neck, opposite the first finger.",
+            "ref": 43
+          },
+          {
+            "at": "right-hand",
+            "text": "Hold the bow from below, two or three fingers away from its lower end.",
+            "ref": 43
+          }
+        ]
+      },
+      "first": [
+        "Sit straight and set the viol on your knees. Turn it a little to the left.",
+        "Let the upper end lean on the chest, and take the left hand away. The viol must stay.",
+        "Hold the bow from below with the palm up.",
+        "Set the bow about the width of a thumb from the bridge. Draw one long stroke on one string.",
+        "Now put the first finger just behind the second fret and play the next note."
+      ],
+      "technique": [
+        {
+          "name": "Four fingers on the frets",
+          "when": "first year",
+          "how": "First finger at the second fret, second at the fourth, third at the fifth, fourth at the seventh. The distances are small, so the hand covers more than on the bass viol.",
+          "try": "Play these four notes up and down on one string.",
+          "ref": 43
+        },
+        {
+          "name": "Close to the bridge",
+          "when": "first year",
+          "how": "The bow runs nearer to the bridge than on a large viol. One old source says the width of a thumb, another an inch and a half (4 cm).",
+          "try": "Start at the width of a thumb. Go away in small steps and listen for the best place.",
+          "ref": 43,
+          "also": [
+            40
+          ]
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The tuning changes each time you take it out.",
+          "cause": "You carry it by the frets, and they move.",
+          "fix": "Take it at the top of the neck or at the body. Look at the frets before you tune.",
+          "ref": 43
+        }
+      ]
+    },
+    "violone": {
+      "as": "viola-da-gamba",
+      "form": {
+        "how": "stand",
+        "ref": 42,
+        "text": "The violone is the large bass of the viols. You play it standing or sitting, better on a chair than on a high stool. It is nearly as large as a double bass, but it has six strings, frets and a bow that you hold from below.",
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Set it upright in front of you. It is nearly as large as a double bass.",
+            "ref": 42
+          },
+          {
+            "at": "feet",
+            "text": "Stand with both feet firm and apart, as with a double bass.",
+            "ref": 30
+          },
+          {
+            "at": "knees",
+            "text": "On a chair, the viol stands between the legs. Standing, the knees stay loose.",
+            "ref": 42
+          },
+          {
+            "at": "right-hand",
+            "text": "Hold the bow from below, some inches in from its end, with fingers on the hair.",
+            "ref": 42
+          },
+          {
+            "at": "left-hand",
+            "text": "Press lightly. The strings are low and not very tight.",
+            "ref": 42
+          }
+        ]
+      },
+      "first": [
+        "Find out how yours is tuned. One size sounds the notes as they are written, and a larger one sounds an octave lower.",
+        "Stand or sit so that the bow crosses the strings in a straight line.",
+        "Turn the right palm up and take the bow some inches in from its lower end.",
+        "Begin at the point and push. This is the strong stroke here.",
+        "Do not begin with a hard edge. Let the string wake up softly."
+      ],
+      "technique": [
+        {
+          "name": "From bass to violone",
+          "when": "first year",
+          "how": "On the violone in G, the three high strings are G, D and A, as on a double bass, but an octave higher. So a bass player can read at once.",
+          "try": "Play a simple bass line on these three strings.",
+          "ref": 42
+        },
+        {
+          "name": "Gentle start",
+          "when": "first year",
+          "how": "A viol bow gives a round beginning of the note, without a click. The tone is soft and full, and it does not carry very far.",
+          "try": "Play the same line with a double bass bow and a viol bow. Compare the beginnings.",
+          "ref": 42
+        },
+        {
+          "name": "Know when to be silent",
+          "when": "years 2 to 5",
+          "how": "In old music the same part was for cello, keyboard and violone. The player had to know where the low octave helps, and to rest in the other places.",
+          "try": "Play only the loud parts of a piece for full group. Leave out the solos.",
+          "ref": 42
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The strong beats sound weak.",
+          "cause": "You begin them with a pull, as on a double bass.",
+          "fix": "Turn the bow round: begin strong beats at the point, with a push.",
+          "ref": 42
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Most players come from the double bass or the bass viol. We found no plan and no study. Play it in short blocks beside your main instrument. This is our suggestion.",
+          "work": "Open strings with the bow from below. Then simple bass lines.",
+          "goal": "The push feels like the strong stroke.",
+          "ref": 42
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "bird-dog",
+          "why": "You often stand for a whole concert, as with a double bass. This works the muscles that hold the back."
+        },
+        {
+          "exercise": "band-row",
+          "why": "The arms work far in front of the body with a large instrument."
+        },
+        {
+          "exercise": "bridge",
+          "why": "It works the hips and the back of the legs. They carry you when you stand for a long concert."
+        }
+      ]
+    },
+    "viola-d-amore": {
+      "as": "violin",
+      "form": {
+        "text": "It is played under the chin like a violin, but it is larger and has six or seven strings for the bow. More strings run below them and ring by themselves. It has no frets, the small bars that mark the notes on a viol.",
+        "ref": 44,
+        "points": [
+          {
+            "at": "instrument",
+            "text": "The pegbox is long. Give it room in front of you.",
+            "ref": 45
+          },
+          {
+            "at": "right-elbow",
+            "text": "Make small changes of height. The strings lie very close together.",
+            "ref": 45
+          },
+          {
+            "at": "right-hand",
+            "text": "Use little weight on the bow and move it faster than on a violin.",
+            "ref": 45
+          }
+        ]
+      },
+      "first": [
+        "Tune all strings for the piece. The common tuning is A, D, A, D, F sharp, A, D.",
+        "Play the open strings slowly from low to high. Together they are a D major chord.",
+        "Stop the bow and listen. The thin strings below ring on.",
+        "Now play a scale. A violinist finds the hand position at once, but the fingers are different on each string."
+      ],
+      "technique": [
+        {
+          "name": "Light and quick bow",
+          "when": "first weeks",
+          "how": "The strings are so close that a heavy bow touches the next one. Take away weight and give more speed.",
+          "try": "Play each open string alone, without its neighbor.",
+          "ref": 45
+        },
+        {
+          "name": "Chords",
+          "when": "years 2 to 5",
+          "how": "The strings are tuned to a chord. So full chords lie well under the hand, if the tuning fits the piece.",
+          "try": "Roll the bow slowly over all open strings and back.",
+          "ref": 45
+        },
+        {
+          "name": "Written fingers",
+          "when": "years 2 to 5",
+          "how": "Some music shows where the fingers go and not what sounds. This is called scordatura. You read it as if the strings had the tuning of a violin.",
+          "try": "Look for the tuning at the start of the piece before you play one note.",
+          "ref": 44
+        }
+      ],
+      "faults": [
+        {
+          "sign": "Two strings sound when you want one.",
+          "cause": "The bow is too heavy, or the arm is between two heights.",
+          "fix": "Play softer and faster. Practice the change between two strings very slowly.",
+          "ref": 45
+        },
+        {
+          "sign": "The echo of the lower strings is gone.",
+          "cause": "The strings are out of tune, or the lower ones are tuned to another key.",
+          "fix": "Stay with one tuning for some days, and tune the lower strings to the key of the piece.",
+          "ref": 45
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Most players come from the violin or the viola, and they did so in old times. No study gives minutes. Begin with short sessions next to your main instrument.",
+          "work": "Open strings, scales in the first position, simple chords.",
+          "goal": "Each string alone, and a clear ring after each stroke.",
+          "ref": 44
+        }
+      ]
+    },
+    "baryton": {
+      "as": "viola-da-gamba",
+      "form": {
+        "text": "It is held like a bass viol: upright, on the legs and without a spike. The difference is behind the neck. There are thin metal strings, and the left thumb plucks them while the fingers and the bow play in front.",
+        "ref": 46,
+        "points": [
+          {
+            "at": "left-hand",
+            "text": "Fingers in front on the frets. The thumb is free for the strings behind.",
+            "ref": 46
+          },
+          {
+            "at": "instrument",
+            "text": "Upright on the legs. The hand must carry nothing, because the thumb has work.",
+            "ref": 46
+          }
+        ]
+      },
+      "first": [
+        "Set it on the legs like a bass viol and test it without hands.",
+        "Play the open strings with the bow. The metal strings behind ring with them.",
+        "Stop the bow. Pluck one metal string with the left thumb through the open back of the neck.",
+        "Hold one long note with the bow and pluck one low note below it."
+      ],
+      "technique": [
+        {
+          "name": "Thumb as a bass player",
+          "when": "first year",
+          "how": "The thumb plucks a bass while the bow plays the tune. Leopold Mozart described this in 1756, with 9 or 10 metal strings. The number is different on each old instrument.",
+          "try": "Pluck the first beat of each bar and bow a long note above it.",
+          "ref": 3,
+          "also": [
+            46
+          ]
+        },
+        {
+          "name": "Let the wires ring",
+          "when": "first year",
+          "how": "The metal strings also sound without a touch when the bow plays their note. Tune them to the key of the piece.",
+          "try": "Play a short note, stop, and listen to the echo.",
+          "ref": 46
+        },
+        {
+          "name": "Play with others",
+          "when": "years 2 to 5",
+          "how": "Joseph Haydn wrote more than a hundred trios for baryton, viola and cello. His prince played the baryton. They are still the main music for it.",
+          "try": "Learn a slow movement with few plucked notes first.",
+          "ref": 46
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Few people play it, and most know the bass viol first. We found no plan and no study. Pluck only for some minutes at first, because the thumb is not used to it. This is our suggestion.",
+          "work": "Bow alone, thumb alone, then both on long notes.",
+          "goal": "The left hand stays relaxed while the thumb plucks.",
+          "ref": 46
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "finger-band",
+          "why": "The left thumb does work that no other bowed instrument asks for. This opens the hand against a light band."
+        }
+      ]
+    },
+    "rebec": {
+      "form": {
+        "how": "stand",
+        "ref": 47,
+        "text": "Europe has no school from the time of the rebec, so players there follow old pictures. In the north of Europe it was held at the shoulder. In the south and in North Africa it stood on the lap, and the hand held the bow from below. In North Africa it is still heard in Andalusi music, so for that way ask a player from there.",
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Rest it on the shoulder, or set it upright on the lap.",
+            "ref": 47
+          },
+          {
+            "at": "right-hand",
+            "text": "Hold the bow some way in from its end. An old bow has another balance.",
+            "ref": 48
+          },
+          {
+            "at": "left-hand",
+            "text": "Stay low on the neck. Leopold Mozart warned that a low hold gives no support for shifts.",
+            "ref": 3
+          }
+        ]
+      },
+      "first": [
+        "Choose one way to hold it: at the shoulder, or upright on the lap.",
+        "Bow the middle string with short, light strokes.",
+        "If the bridge is flat, let the next string sound too. It gives a steady low note, a drone.",
+        "Play a simple dance tune on the high string over this drone."
+      ],
+      "technique": [
+        {
+          "name": "Tune over a drone",
+          "when": "first weeks",
+          "how": "In many old pictures the bridge is flat. Then the bow touches several strings together, and an open string goes on under the melody.",
+          "try": "Play five notes up and down while the next string rings.",
+          "ref": 47
+        },
+        {
+          "name": "Tuning in fifths",
+          "when": "first year",
+          "how": "The strings are often five notes apart, as on a violin. So a violinist knows the fingers. But this tuning was not used everywhere.",
+          "try": "Sing the open strings, then tune them pure in pairs.",
+          "ref": 49
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The rebec slips when the hand moves up.",
+          "cause": "Only the hand holds it. An instrument that hangs low has no support.",
+          "fix": "Stay in the first position, or set it upright on the lap.",
+          "ref": 3,
+          "also": [
+            47
+          ]
+        },
+        {
+          "sign": "You want one string and hear three.",
+          "cause": "The bridge is flat. This is no fault of the arm.",
+          "fix": "Use the sound as a drone, or ask a maker for a bridge with more curve.",
+          "ref": 47
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "No old book and no study gives minutes. Play short dances, as with any small fiddle.",
+          "work": "Drone, five notes, one dance.",
+          "goal": "A steady rhythm that people can dance to.",
+          "ref": 47
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "shoulder-rolls",
+          "why": "They show you if one shoulder has gone up under the instrument."
+        },
+        {
+          "exercise": "blade-set",
+          "why": "The bow arm is in the air as on a violin."
+        },
+        {
+          "exercise": "cross-arm",
+          "why": "It stretches the back of the shoulder after a long dance."
+        }
+      ],
+      "special": [],
+      "watch": [
+        {
+          "text": "We found no study on players of the rebec. In a review of studies on violin, viola, cello and bass players, 64 to 90 of 100 had complaints from playing.",
+          "prevent": "Change between shoulder and lap if your instrument allows it. Stop when something hurts. If pain stays, or a hand is numb or weak, see a doctor.",
+          "ref": 14,
+          "evidence": "review"
+        }
+      ]
+    },
+    "vielle": {
+      "form": {
+        "how": "stand",
+        "ref": 50,
+        "text": "In old pictures the vielle lies at the shoulder, or it leans on the upper chest. Some players stood, and some sat with the instrument upright between or on the knees. A few pictures show a strap around the neck.",
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Rest it on the shoulder, or let it lean on the upper chest.",
+            "ref": 50
+          },
+          {
+            "at": "left-hand",
+            "text": "Stay in the first position. The thumb can pluck the low string at the side.",
+            "ref": 50
+          },
+          {
+            "at": "right-hand",
+            "text": "At the shoulder, hold the bow from above. On the knee, hold it from below.",
+            "ref": 48
+          }
+        ],
+        "also": [
+          48
+        ]
+      },
+      "first": [
+        "Hold the vielle at the shoulder or the chest and let the hand find a comfortable place on the neck.",
+        "Lay the bow flat on all strings. With a flat bridge they sound together.",
+        "Keep this sound with slow, even strokes. It is your drone, a steady low sound.",
+        "Now press one finger on the highest string and make a small melody above it."
+      ],
+      "technique": [
+        {
+          "name": "Block of sound",
+          "when": "first weeks",
+          "how": "The bridge is often flat, so the bow plays most strings at once. One string has the tune and the others hum.",
+          "try": "Play five notes on the high string and never let the others stop.",
+          "ref": 50
+        },
+        {
+          "name": "Answer of the bourdon",
+          "when": "first year",
+          "how": "The bourdon is a low string beside the fingerboard. It can only sound open. The left thumb plucks it, or the bow touches it, where it fits the tune.",
+          "try": "Pluck it at the end of each phrase.",
+          "ref": 50
+        },
+        {
+          "name": "One tune, one drone",
+          "when": "first year",
+          "how": "If the melody goes to another string, the drone changes too. This gives two colors in one piece.",
+          "try": "Play the same short tune on two strings and compare the drones.",
+          "ref": 50
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The bow does not reach the string that you press.",
+          "cause": "The bridge is flat, and a pressed string lies lower than its neighbors.",
+          "fix": "Play the tune on an outer string, or ask a maker for a bridge with a small curve.",
+          "ref": 48
+        },
+        {
+          "sign": "The melody gets lost in the hum.",
+          "cause": "All strings get the same weight.",
+          "fix": "Tilt the bow a little to the melody string. A small curve in the bridge also helps.",
+          "ref": 48
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "No old book gives minutes, and there is no study. Many players come from the violin or the viol. Start with short sessions.",
+          "work": "Drone, five notes, then a song that you know.",
+          "goal": "You sing and play the same tune together, as in the Middle Ages.",
+          "ref": 50
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "shoulder-rolls",
+          "why": "There is no chin rest, so a shoulder goes up easily to hold the instrument. This shows it to you."
+        },
+        {
+          "exercise": "blade-set",
+          "why": "It helps to carry both arms in front of the body."
+        },
+        {
+          "exercise": "forearm-stretch",
+          "why": "The left hand helps to hold the neck here. This stretch gives it a rest."
+        }
+      ],
+      "special": [],
+      "watch": [
+        {
+          "text": "We found no study on players of the vielle. In a review of studies on violin, viola, cello and bass players, 64 to 90 of 100 had complaints from playing.",
+          "prevent": "Use a strap or the knee if the hand must carry too much. Stop when something hurts. If pain stays, or a hand is numb or weak, see a doctor.",
+          "ref": 14,
+          "evidence": "review"
+        }
+      ]
+    },
+    "lira-da-braccio": {
+      "form": {
+        "how": "stand",
+        "ref": 51,
+        "text": "The name says it: a lyre for the arm. It was played on the shoulder. It looks like a violin with a wider fingerboard and a flatter bridge. The player often sang or spoke a poem and played chords under the voice.",
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Rest it on the left shoulder. Do not press it with the head: you want to sing.",
+            "ref": 51
+          },
+          {
+            "at": "left-hand",
+            "text": "Make the chords mostly on the three high strings.",
+            "ref": 52
+          },
+          {
+            "at": "right-hand",
+            "text": "Use a bow with soft, loose hair, so that it touches several strings.",
+            "ref": 53
+          }
+        ]
+      },
+      "first": [
+        "Lay the long bow on three or four strings together.",
+        "Draw it slowly. You hear a chord and not one line.",
+        "Put the fingers on the three high strings and change only one note of the chord.",
+        "Speak or sing one line of a poem over each chord."
+      ],
+      "technique": [
+        {
+          "name": "Chords with the bow",
+          "when": "first weeks",
+          "how": "The bridge is almost flat, and the hair of the bow is loose. So the bow sounds three or four strings. One string alone is very hard to play. A player of today calls it impossible, but another source says that a tune can be played within limits.",
+          "try": "Play one chord with four slow strokes and keep all its notes.",
+          "ref": 52,
+          "also": [
+            53
+          ]
+        },
+        {
+          "name": "Two pairs of octaves",
+          "when": "first year",
+          "how": "Of the seven strings, two run beside the fingerboard and two more are an octave pair on it. The fingers rarely touch these pairs. They hum below the chord.",
+          "try": "Listen for the low octave under your chord. If it is missing, turn the bow a little.",
+          "ref": 52
+        },
+        {
+          "name": "Follow the voice",
+          "when": "years 2 to 5",
+          "how": "The instrument was made for poets who sang freely. Only one old manuscript has written examples for it. So players today must invent the chords.",
+          "try": "Take two chords and a short verse. Change the chord where the sentence turns.",
+          "ref": 53
+        }
+      ],
+      "faults": [
+        {
+          "sign": "You want a single line and hear a chord.",
+          "cause": "The bridge is almost flat. This is no fault of the arm.",
+          "fix": "Give the single line to the voice, and play the chords below it. A tune is possible only within limits.",
+          "ref": 52,
+          "also": [
+            53
+          ]
+        },
+        {
+          "sign": "The low strings drop out of the chord.",
+          "cause": "The hair of the bow is too tight, or the bow is tilted.",
+          "fix": "Loosen the hair a little and lay it flat on the strings.",
+          "ref": 53
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Few people play it today. We found no school with a plan and no study. Players come from the violin, the viola or the viol.",
+          "work": "Three chords with an even bow. Then speak over them.",
+          "goal": "The voice leads, and the chords follow.",
+          "ref": 53
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "blade-set",
+          "why": "The left arm is up under the instrument for a long time. These muscles help to carry it."
+        },
+        {
+          "exercise": "cross-arm",
+          "why": "It stretches the back of the shoulder when you put the instrument down."
+        },
+        {
+          "exercise": "low-breath",
+          "why": "You sing while you play. A low, quiet breath helps the voice."
+        }
+      ],
+      "special": [],
+      "watch": [
+        {
+          "text": "We found no study on players of the lira. In a review of studies on violin, viola, cello and bass players, 64 to 90 of 100 had complaints from playing.",
+          "prevent": "Begin with short poems and rest the arm between them. Stop when something hurts. If pain stays, or a hand is numb or weak, see a doctor.",
+          "ref": 14,
+          "evidence": "review"
+        }
+      ]
+    },
+    "hurdy-gurdy": {
+      "form": {
+        "how": "sit",
+        "ref": 54,
+        "text": "You sit, and the instrument lies on the thighs with a strap that holds it. The right hand turns a crank. A wheel with rosin, the sticky resin of bow players, then rubs the strings. The left hand presses keys. You can also stand, but then the hold must change.",
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Flat on the thighs or tilted. The keys must fall back by their own weight.",
+            "ref": 54
+          },
+          {
+            "at": "shoulders",
+            "text": "Lead the strap over the left collarbone. It sets the height.",
+            "ref": 54
+          },
+          {
+            "at": "right-elbow",
+            "text": "Let the arm hang from the shoulder. The shoulder does not go down to the crank.",
+            "ref": 54
+          },
+          {
+            "at": "right-hand",
+            "text": "Thumb on the thin part of the handle, the hand closed softly. Never squeeze.",
+            "ref": 54
+          },
+          {
+            "at": "left-hand",
+            "text": "The soft part of the hand rests on the key cover without weight.",
+            "ref": 54
+          },
+          {
+            "at": "left-elbow",
+            "text": "Hand and arm stay above the cover. With a low elbow the hand locks.",
+            "ref": 54
+          }
+        ]
+      },
+      "first": [
+        "Set the strap. The instrument stays on the thighs when you take both hands away.",
+        "Ask a teacher or a maker to set the strings, the cotton around them and the rosin. This is the hardest part at the start, and without it nothing sounds good.",
+        "Put the crank with its handle up. Let the right arm hang and close the hand softly around it.",
+        "Turn slowly and evenly. At the top the hand goes away from the body. Listen to one low string until the sound has no holes.",
+        "Now press one key after the other. When you let a key go, it falls back by itself."
+      ],
+      "technique": [
+        {
+          "name": "Even wheel",
+          "when": "first weeks",
+          "how": "The wheel is your bow. If it slows down, the sound gets softer. The arm turns in one round movement, and the handle can move freely inside the hand.",
+          "try": "Turn slowly for a while on one low string, without the keys. Listen for a sound that never changes.",
+          "ref": 54,
+          "also": [
+            55
+          ]
+        },
+        {
+          "name": "Left hand that jumps",
+          "when": "first year",
+          "how": "To go to another place on the keys, the whole arm turns from the shoulder. The hand is light on the cover and does not stick to it.",
+          "try": "Go between two places on the keys, first without a sound and then with the wheel.",
+          "ref": 54
+        },
+        {
+          "name": "One beat",
+          "when": "first year",
+          "how": "One string has a loose bridge, which players call the dog. A quick push at the crank makes it buzz. The push begins in the body and goes through the arm and the wrist. The hand and the fingers finish it.",
+          "try": "Give one buzz in each turn, always at the same place. First without the melody.",
+          "ref": 56
+        },
+        {
+          "name": "Two beats",
+          "when": "first year",
+          "how": "Two buzzes in a turn are the base. Four and six are made of the same movement.",
+          "try": "Play two even buzzes in each turn. Then add a simple tune.",
+          "ref": 56
+        },
+        {
+          "name": "Four beats",
+          "when": "years 2 to 5",
+          "how": "Think of a clock, as you see the crank from your seat. In one way, the ball of the thumb pushes at one and the end of the thumb at ten. The first two fingers push together at seven, and the ring finger at four. Schools use other places too.",
+          "try": "Learn each push alone. Then join two, then three, then four. Go very slowly.",
+          "ref": 57,
+          "also": [
+            58
+          ]
+        },
+        {
+          "name": "Two hands, two rhythms",
+          "when": "years 2 to 5",
+          "how": "The melody is fairly easy. The buzz takes much time. The two together are the hardest part, because the hands do different things.",
+          "try": "Keep two beats going and play only one long note. Then two notes. Then a tune.",
+          "ref": 55
+        },
+        {
+          "name": "Quiet playing",
+          "when": "long-term player",
+          "how": "Turn more slowly and use fewer strings, and it gets softer. The buzzing string cannot be played softly. A dog with a thicker body or small magnets make it a little quieter.",
+          "try": "Practice the tune without the buzzing string when others sleep.",
+          "ref": 55
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The left hand sticks and misses keys.",
+          "cause": "The elbow is too low, and the hand has sunk behind the keys.",
+          "fix": "Bring the hand and the arm above the key cover again.",
+          "ref": 54
+        },
+        {
+          "sign": "The buzz comes at the wrong time.",
+          "cause": "You went to four beats too early, or you squeeze the handle.",
+          "fix": "Go back to one push alone. The handle must be able to jump a little inside the hand.",
+          "ref": 58,
+          "also": [
+            57
+          ]
+        },
+        {
+          "sign": "The tone is rough or squeaks.",
+          "cause": "Cotton, rosin and the pressure of the string do not fit together.",
+          "fix": "Do not turn harder. Clean the wheel, put on new cotton and ask an experienced player.",
+          "ref": 55
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Short sessions. No source gives minutes, and we found no study on players of this instrument. The right arm repeats one movement, so rest it often.",
+          "work": "Strap, cotton and rosin, an even wheel, first tunes.",
+          "goal": "An even sound through one whole tune.",
+          "ref": 55
+        },
+        {
+          "when": "first year",
+          "time": "Short sessions again. A French player advises slow work in a fixed order, one beat after the other. No source gives minutes.",
+          "work": "Tunes without the buzz. One and two beats alone.",
+          "goal": "One buzz on each first beat of a dance.",
+          "ref": 58,
+          "evidence": "teachers"
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "Stop when the beats get uneven. The same player warns that the movements fall apart when you are tired.",
+          "work": "Four beats, slowly. Then with a tune.",
+          "goal": "Four even beats at a slow speed.",
+          "ref": 58,
+          "evidence": "teachers"
+        },
+        {
+          "when": "long-term player",
+          "time": "A dance evening is long work for one arm. Take turns with other players. This is our suggestion, because no source gives a number.",
+          "work": "Six beats, different accents, playing for dancers.",
+          "goal": "The accents follow the steps of the dance.",
+          "ref": 56
+        },
+        {
+          "when": "after a break",
+          "time": "A few minutes, a long rest, and a few minutes again, as in the plan for every player.",
+          "work": "Set up the strings first. Then an even wheel, then one beat.",
+          "goal": "A clean tone before the first buzz.",
+          "ref": 55
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "wrist-circles",
+          "why": "The right hand makes small, quick pushes. This keeps the wrist loose."
+        },
+        {
+          "exercise": "forearm-stretch",
+          "why": "It gives the right forearm a rest after many turns."
+        },
+        {
+          "exercise": "shoulder-rolls",
+          "why": "A strap over one shoulder can pull it up. This lets it come down again."
+        },
+        {
+          "exercise": "blade-set",
+          "why": "It helps the right arm to hang from a quiet shoulder."
+        },
+        {
+          "exercise": "back-twist",
+          "why": "You sit for a long time with the instrument on the lap. This turns the upper back."
+        }
+      ],
+      "special": [
+        {
+          "name": "One push at a time",
+          "how": "Choose one of the four places of the clock and give a push only there, turn after turn. The rest of the turn is quiet and even. Then take the next place.",
+          "dose": "Slowly, and only as long as each push is clean. Our source gives no number.",
+          "care": "Do not squeeze the handle. If the forearm gets hard, let the arm hang.",
+          "ref": 58,
+          "also": [
+            57
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Four beginnings",
+          "how": "Make four even pushes in a turn. Begin once at each of the four places of the clock, so that no push is the weak one.",
+          "dose": "A few turns for each beginning. The number is our suggestion.",
+          "care": "The buzz is loud and near. Rest your ears too.",
+          "ref": 57,
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "text": "We found no study on players of the hurdy-gurdy. The right arm repeats the same turn for a long time, so take pain there seriously. The buzzing string cannot be played softly.",
+          "prevent": "Work on the beats in short parts, and practice the tune without the buzz. Stop if the wrist or the elbow hurts, and see a doctor if pain stays or a hand is numb or weak.",
+          "ref": 55,
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "arpeggione": {
+      "as": "cello",
+      "form": {
+        "text": "It is a guitar for the bow, from about the year 1823. You hold it between the knees like a cello, but it has no spike. It has frets, the bars on the neck of a guitar, and six strings with the tuning of a guitar. Only a small number of people play it today.",
+        "ref": 59,
+        "points": [
+          {
+            "at": "instrument",
+            "text": "It has no spike, so the legs carry it. A player of today calls this awkward.",
+            "ref": 59
+          },
+          {
+            "at": "knees",
+            "text": "They hold it between them, only as firmly as it needs.",
+            "ref": 59
+          },
+          {
+            "at": "right-elbow",
+            "text": "Press little. With six strings, a heavy bow plays two strings at once.",
+            "ref": 59
+          }
+        ]
+      },
+      "first": [
+        "Sit as for a cello and hold it between the knees. It has no spike, so find a height where it does not slip.",
+        "Tune it like a guitar: E, A, D, G, B, E.",
+        "Bow each open string alone, with little weight.",
+        "Put your fingers down as for a guitar chord. Roll the bow slowly over the strings."
+      ],
+      "technique": [
+        {
+          "name": "One string of six",
+          "when": "first weeks",
+          "how": "The six strings leave little room for the bow. Use less weight than on a cello, or two strings sound.",
+          "try": "Play the six open strings one by one and come back without a second tone.",
+          "ref": 59
+        },
+        {
+          "name": "Broken chords",
+          "when": "first year",
+          "how": "The tuning of a guitar puts chords under the hand. So broken chords, thirds and two notes at once are the best of this instrument.",
+          "try": "Hold one guitar chord and bow its notes up and down.",
+          "ref": 60,
+          "also": [
+            59
+          ]
+        },
+        {
+          "name": "Clear notes",
+          "when": "years 2 to 5",
+          "how": "The frets make each note clear from the start. A player advises to use this and not to smear the notes. The tone is softer than that of strings today, so do not force it.",
+          "try": "Play a line from the sonata by Franz Schubert, with small differences in each note.",
+          "ref": 59
+        }
+      ],
+      "faults": [
+        {
+          "sign": "Two strings sound together.",
+          "cause": "You use the weight of a cello bow.",
+          "fix": "Take weight away and give more speed.",
+          "ref": 59
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "There is no school today, and we found no study. Most people who play its music use a cello or a viola. Players of the bass viol or the guitar know half of it. Begin with short sessions.",
+          "work": "Open strings, chords of the guitar with a slow bow.",
+          "goal": "Each of the six strings alone.",
+          "ref": 59
+        }
+      ]
+    },
+    "violoncello-piccolo": {
+      "as": "cello",
+      "form": {
+        "text": "It is a small cello, often with a fifth string: C, G, D, A and a high E. Most people play it between the knees. Some hold a very small one at the shoulder with a strap, and then it is played like a large viola. At the shoulder, the points for the knees and the feet of a cellist do not count. Nobody knows for sure which way Bach meant.",
+        "ref": 61,
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Between the knees like a cello. A very small one hangs on a strap at the chest.",
+            "ref": 61
+          },
+          {
+            "at": "left-hand",
+            "text": "The steps are smaller than on a full cello. Bring the fingers closer.",
+            "ref": 61
+          },
+          {
+            "at": "right-elbow",
+            "text": "Learn five heights of the arm. The fifth string needs one more.",
+            "ref": 61
+          }
+        ],
+        "also": [
+          62
+        ]
+      },
+      "first": [
+        "Decide how you hold it: between the knees, or on a strap at the shoulder.",
+        "With a strap, set its length first. The left hand must not carry anything.",
+        "Bow the five open strings from low to high and back. Feel the place of the arm for each.",
+        "Play a tune that you know on the high E string."
+      ],
+      "technique": [
+        {
+          "name": "High notes in a low place",
+          "when": "first year",
+          "how": "The fifth string gives high notes without high positions. The Sixth Suite by Bach is written for five strings. On four strings a cellist must go far up and sometimes leaves out notes.",
+          "try": "Play one phrase on the E string, and then on the A string high up. Compare.",
+          "ref": 61
+        },
+        {
+          "name": "At the shoulder",
+          "when": "years 2 to 5",
+          "how": "With a strap, a small change of the body moves the bow to a wrong string. On the C string the point comes near the left shoulder, and on the E string the lower end comes near the belly. So the posture must stay the same.",
+          "try": "Stand in front of a mirror and play C, then E, ten strokes each.",
+          "ref": 62
+        },
+        {
+          "name": "Bow upward",
+          "when": "years 2 to 5",
+          "how": "At the shoulder, the E string is bowed from below. The weight of the arm does not help there.",
+          "try": "Play short separate notes on the E string, softly and evenly.",
+          "ref": 62
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Begin with much less than on your main instrument. One player had it at the shoulder for three hours a day in the first week and went to bed sore. Do not copy this. We found no study.",
+          "work": "Open strings, strap and posture, then slow tunes.",
+          "goal": "You play five strings without touching the next one.",
+          "ref": 62,
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "text": "We found no study on small cellos. The report of one player is weak evidence. It tells of tired and sore muscles, but of no real pain.",
+          "prevent": "Set the strap with care: the left hand must not carry the weight. Pain, numb fingers or weakness are a sign to stop and to ask a doctor.",
+          "ref": 62,
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "nyckelharpa": {
+      "form": {
+        "how": "stand",
+        "ref": 63,
+        "text": "A strap holds the instrument in front of the body, and the right upper arm presses its lower end to the side. The left hand presses keys from below and carries nothing. The hold is the same if you stand or sit.",
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Almost level, about 30 degrees away from the body at the end with the pegs.",
+            "ref": 63
+          },
+          {
+            "at": "eyes",
+            "text": "Look down: you see only the side of the bridge that faces the lower end.",
+            "ref": 63
+          },
+          {
+            "at": "neck",
+            "text": "The strap runs behind the neck and down before both shoulders.",
+            "ref": 63
+          },
+          {
+            "at": "right-elbow",
+            "text": "It hangs below the tailpiece. The arm just above it presses down.",
+            "ref": 63
+          },
+          {
+            "at": "left-hand",
+            "text": "Round fingers on the keys. The thumb slides along the lowest row of keys.",
+            "ref": 64,
+            "also": [
+              63
+            ]
+          },
+          {
+            "at": "left-elbow",
+            "text": "The arm is free. It never holds the instrument up.",
+            "ref": 63
+          },
+          {
+            "at": "right-hand",
+            "text": "Make a ring of thumb and middle finger. The other fingers lie softly on the bow.",
+            "ref": 65
+          },
+          {
+            "at": "shoulders",
+            "text": "Both stay low and loose. The right one gets sore first.",
+            "ref": 66
+          }
+        ]
+      },
+      "first": [
+        "Put the strap over the head, so that it runs down before both shoulders.",
+        "Lay the right upper arm on the tailpiece, the part that holds the strings at the lower end. Take the left hand away. The instrument must stay.",
+        "Hold the bow with a loose ring of thumb and middle finger.",
+        "Set the bow on the A string, halfway between the box with the keys and the bridge. The bridge is the wooden stand under the strings. Keep a right angle.",
+        "Draw slow strokes on the open string.",
+        "Press the second key, then the fourth, the fifth and the seventh, each with its own finger. These are the first five notes of a scale."
+      ],
+      "technique": [
+        {
+          "name": "Scale and chord",
+          "when": "first weeks",
+          "how": "Each finger has two keys. On the C string the keys 0, 2, 4, 5 and 7 give the first five notes. On the A string the keys 0, 2 and 3 finish the scale. Zero is the open string.",
+          "try": "Play the scale on this page up and down. Then play the chord at its end.",
+          "ref": 64,
+          "also": [
+            63
+          ]
+        },
+        {
+          "name": "Open hand",
+          "when": "first weeks",
+          "how": "Leave the hand spread out, with each finger on its key or near it. Do not pull it together after a high note.",
+          "try": "Go up the scale and leave the fingers down. On the way back they are already there.",
+          "ref": 64
+        },
+        {
+          "name": "Bite and let go",
+          "when": "first year",
+          "how": "Press with the first finger at the start of a note for a very short time. Then let the bow go on with only its own weight. So the note is clear and light.",
+          "try": "Play three notes in one stroke and give each one its own small bite.",
+          "ref": 67
+        },
+        {
+          "name": "Tilt of the bow",
+          "when": "first year",
+          "how": "A Swedish master turns the stick of the bow by about 45 degrees, away from the bridge. The fingers and the thumb stay bent and move all the time. A bow that stands straight makes the wrist stiff, he writes.",
+          "try": "Play very slowly in front of a mirror. Look at one thing only: fingers, then thumb, then wrist.",
+          "ref": 66
+        },
+        {
+          "name": "Phrases and not notes",
+          "when": "years 2 to 5",
+          "how": "Learn a group of notes until it runs by itself. Then you think of a few phrases and not of many notes. The rhythm of a dance is in the phrase.",
+          "try": "Take the place where you must think too much. Slow it down and repeat the whole phrase, not one note.",
+          "ref": 67
+        },
+        {
+          "name": "Polska",
+          "when": "years 2 to 5",
+          "how": "The polska is a dance with three beats. In a quick one, each beat often has four notes: two in one stroke and two single.",
+          "try": "Practice this group on one key until you no longer think of the bow.",
+          "ref": 67
+        },
+        {
+          "name": "Another strap",
+          "when": "long-term player",
+          "how": "Some players lead the strap over a shoulder and under the other arm, or cross it on the back. Then the weight is not on the neck. In one way of holding, the bow arm does not touch the instrument at all.",
+          "try": "Borrow a strap and test it for some days, with slow tunes.",
+          "ref": 68
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The left hand is stiff and slow.",
+          "cause": "It helps to carry the instrument.",
+          "fix": "Take it away and test the hold. Make the strap shorter, or press a little more with the right arm.",
+          "ref": 63
+        },
+        {
+          "sign": "The tone grinds.",
+          "cause": "The pressure goes on after the start of the note.",
+          "fix": "Press only at the start and then let the bow run.",
+          "ref": 67
+        },
+        {
+          "sign": "The right wrist is bent all the time.",
+          "cause": "The bow stands too straight, or the elbow lies too high on the tailpiece.",
+          "fix": "Let the elbow hang lower and tilt the bow away from the bridge.",
+          "ref": 66,
+          "also": [
+            63
+          ]
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "Blocks of 5 to 10 minutes with a break, in which you put the instrument down and move. This is the advice of the Swedish player Leif Alpsjö and not a study.",
+          "work": "Strap and hold, open strings, the scale.",
+          "goal": "The left hand is free and finds five keys without looking.",
+          "ref": 66,
+          "evidence": "teachers"
+        },
+        {
+          "when": "first year",
+          "time": "Blocks of 5 to 10 minutes with a break stay a good rule for work alone at home. Slow practice brings you on faster, says the same player.",
+          "work": "Easy dances by ear, scales on other strings, the bite at the start of a note.",
+          "goal": "One polska that people can dance to.",
+          "ref": 66,
+          "evidence": "teachers"
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "We found no source with a number for these years. Alpsjö gets sore sooner when he practices alone than when he plays for fun with others. So keep the breaks at home.",
+          "work": "Phrases, quick groups of four, notes on two strings.",
+          "goal": "You begin to think of the dance and not of the keys.",
+          "ref": 66,
+          "also": [
+            67
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "when": "long-term player",
+          "time": "Take a break before you are sore, and change the position often. The instrument of today weighs more than four pounds (about 2 kg), more than twice as much as the old ones.",
+          "work": "Check the hold again from time to time. Good habits slip away slowly.",
+          "goal": "You play a dance evening with loose shoulders.",
+          "ref": 66,
+          "also": [
+            63
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "when": "after a break",
+          "time": "Blocks of 5 to 10 minutes with a break, as at the beginning. We found no study on players who come back.",
+          "work": "Strap, hold, scale and slow tunes.",
+          "goal": "No sore neck on the next day.",
+          "ref": 66
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "neck-nod",
+          "why": "In the usual way the strap hangs on the neck, and some players find it hard for the muscles there.",
+          "ref": 68,
+          "evidence": "teachers"
+        },
+        {
+          "exercise": "shoulder-rolls",
+          "why": "The right upper arm holds the instrument and stays still. This lets the shoulder move again.",
+          "ref": 66,
+          "evidence": "teachers"
+        },
+        {
+          "exercise": "blade-set",
+          "why": "It works the muscles that carry both arms."
+        },
+        {
+          "exercise": "back-twist",
+          "why": "The body carries a weight in front. This turns the upper back to both sides."
+        },
+        {
+          "exercise": "cross-arm",
+          "why": "It stretches the back of the right shoulder, which works without moving."
+        }
+      ],
+      "special": [
+        {
+          "name": "Slow bow in the mirror",
+          "how": "Play one slow note after the other in front of a mirror. Think only of soft, round fingers. In the middle of the bow, the forearm and the wrist make a straight line.",
+          "dose": "5 to 10 minutes, then a break. This is the rule of Leif Alpsjö for breaks and not a study.",
+          "care": "Look at only one thing at a time. If the shoulder gets sore, put the instrument down and move.",
+          "ref": 66,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Change the side",
+          "how": "Move the instrument a little more to the left, away from the right shoulder, and play the same slow tune. Lower the end with the pegs a little. Compare how free the bow arm is.",
+          "dose": "Try each way for a couple of weeks before you decide. This is the advice of the same player.",
+          "care": "Do not twist the wrist to reach the string.",
+          "ref": 66,
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "text": "We found no study on players of the nyckelharpa. Experienced players write that the neck, the right shoulder and the right upper arm get sore. The arm holds the instrument and cannot move freely.",
+          "prevent": "Stand when you can. Take breaks early, try another strap, and do not hold the bow or the instrument tightly. Sore muscles that do not get better, pain or numb fingers are a reason to stop and to see a doctor.",
+          "ref": 66,
+          "also": [
+            63,
+            68
+          ],
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "electric-violin": {
+      "as": "violin",
+      "form": {
+        "text": "You hold and bow it like a normal violin. The body can have any shape, so check that the chin rest and the shoulder rest really fit you. A cable or a small transmitter goes to the amplifier or to headphones.",
+        "ref": 69,
+        "points": [
+          {
+            "at": "instrument",
+            "text": "Try the weight before you buy. A heavy one is bad for the technique and the back.",
+            "ref": 69
+          },
+          {
+            "at": "left-hand",
+            "text": "Feel where the neck meets the body. High up, the hand needs this place as a guide.",
+            "ref": 69
+          }
+        ]
+      },
+      "first": [
+        "Turn the volume to zero. Connect the headphones or the amplifier, and only then turn it up slowly.",
+        "Set the chin rest and the shoulder rest. The violin must stay in place when you take the left hand away.",
+        "Play the open strings with slow bows. The string alone is very soft, so do not press to make it louder.",
+        "Change the volume at the amplifier and not with the arm."
+      ],
+      "technique": [
+        {
+          "name": "Quiet practice",
+          "when": "first weeks",
+          "how": "Without a cable the instrument is almost silent. So you can play when others sleep. But small faults of the bow are also hard to hear.",
+          "try": "Play one tune with headphones and one without. Compare the start of each note.",
+          "ref": 69
+        },
+        {
+          "name": "Smooth change of the bow",
+          "when": "first year",
+          "how": "The pickup, which turns the shaking into a signal, also takes small noises. Cheap ones click when the bow changes direction. A soft change makes less of it.",
+          "try": "Play long notes on one string and make the change so soft that you do not hear it.",
+          "ref": 69
+        },
+        {
+          "name": "Fifth string",
+          "when": "years 2 to 5",
+          "how": "Some models have a low C string, so you have a violin and a viola in one. The strings are closer together, and this takes time.",
+          "try": "Cross slowly from G to C and back without a touch of the next string.",
+          "ref": 69
+        }
+      ],
+      "watch": [
+        {
+          "text": "Weight is the point to check. Cheap models with a solid body can be much heavier than a normal violin. A shop with a repair room warns of back pain. This is experience. We found no study on electric violins.",
+          "prevent": "Choose a light one. If yours is heavy, the shoulder rest and the chin rest must carry it well. Take more breaks. Keep the headphones low: the part on hearing for every player says why.",
+          "ref": 69,
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "tenor-viol": {
+      "as": "viola-da-gamba",
+      "form": {
+        "text": "It is held like the bass viol, on the calves and without a spike, only smaller. The strings are G, C, F, A, D and G, from low to high.",
+        "ref": 41,
+        "points": [
+          {
+            "at": "knees",
+            "text": "The calves carry it. With smooth trousers, lay a thin cloth between.",
+            "ref": 41
+          },
+          {
+            "at": "right-hand",
+            "text": "Hold the bow from below, with one or two fingers on the hair.",
+            "ref": 41
+          }
+        ]
+      },
+      "technique": [
+        {
+          "name": "Place and speed",
+          "when": "first year",
+          "how": "The bridge is flatter than on a viola, because it carries six strings. A small mistake touches the next string. So the place of the bow and its speed count more than its weight.",
+          "try": "Play each open string alone, first slowly and then fast.",
+          "ref": 41
+        },
+        {
+          "name": "Tune while you play",
+          "when": "years 2 to 5",
+          "how": "Gut strings change with the air of the room. Players turn a peg a little in a rest, and they move a fret when one note is wrong.",
+          "try": "In a rest, pluck the next string so softly that only you hear it.",
+          "ref": 41
+        }
+      ]
+    },
+    "violino-piccolo": {
+      "as": "violin",
+      "form": {
+        "text": "It is held and bowed like a violin, but the body is as small as that of a child's violin. The player is usually a violinist who takes it for one piece, for example the first Brandenburg Concerto by Bach.",
+        "ref": 70,
+        "points": [
+          {
+            "at": "instrument",
+            "text": "The body is very short. Do not bend the head down to reach it.",
+            "ref": 70
+          },
+          {
+            "at": "left-hand",
+            "text": "Bring the fingers closer together. The string is as short as on a small violin.",
+            "ref": 70
+          }
+        ]
+      },
+      "first": [
+        "Hold it like a violin and let it lie lightly. It weighs less than you expect.",
+        "Play the open strings. They sound higher than on a violin: B flat, F, C and G.",
+        "Play a slow scale. Listen to each step, because the fingers now stand closer."
+      ],
+      "technique": [
+        {
+          "name": "Small steps",
+          "when": "first weeks",
+          "how": "The string is about as long as that of a violin when a finger stops it a step and a half above the open string. So all distances are smaller.",
+          "try": "Play a scale on a violin from the second position. Then feel the same distances on the small one.",
+          "ref": 70
+        },
+        {
+          "name": "High tuning",
+          "when": "first year",
+          "how": "The usual fingers give notes that are a step and a half higher than on a violin. Trust the fingers and check with the ear.",
+          "try": "Play a tune that you know by heart. Sing its new first note before you start.",
+          "ref": 70
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "There is no school for this instrument today and no study. Leopold Mozart wrote in 1756 that it was no longer needed. Play it after your normal warm-up, in short blocks. This is our suggestion.",
+          "work": "Scales and the slow parts of your piece.",
+          "goal": "Clean notes with a closer hand.",
+          "ref": 3
+        }
+      ]
+    },
+    "hardanger-fiddle": {
+      "as": "violin",
+      "form": {
+        "text": "It is held like a violin. The bridge is flatter, and the bow almost always touches two strings. The player often beats time with the foot, because this is music for dancers.",
+        "ref": 71,
+        "points": [
+          {
+            "at": "right-hand",
+            "text": "Hold the bow lightly. Many classical violinists take a lighter baroque bow.",
+            "ref": 71
+          },
+          {
+            "at": "right-elbow",
+            "text": "Learn three heights of the arm: low, middle and high pair of strings.",
+            "ref": 72
+          },
+          {
+            "at": "feet",
+            "text": "Tap or stamp the beat. It is part of the dance music.",
+            "ref": 71
+          }
+        ]
+      },
+      "first": [
+        "Tune with care. The thin wires under the fingerboard ring only if everything is exactly in tune.",
+        "Lay the bow on two strings. Let it move lightly and hear one sound of two notes.",
+        "Find the three places of the bow: the low pair, the middle pair and the high pair of strings.",
+        "Sing one short phrase of a tune. Then play the same phrase."
+      ],
+      "technique": [
+        {
+          "name": "Two strings, three heights",
+          "when": "first weeks",
+          "how": "Most tunes sound on two strings at the same time. With four strings there are only three pairs. The arm has one height for each.",
+          "try": "Play the three pairs slowly, up and down, without a third string.",
+          "ref": 72
+        },
+        {
+          "name": "Light, bouncing bow",
+          "when": "first year",
+          "how": "The strings are thinner than on a violin and need less weight. The stroke is smooth, light and springy, so that the sound never stops.",
+          "try": "Keep two open strings ringing for ten strokes without a gap.",
+          "ref": 71
+        },
+        {
+          "name": "Tune by ear and by touch",
+          "when": "first year",
+          "how": "Bow the high strings in pairs and make them pure. Then go to the low ones. Then tune the wires until they answer. Players test this with a small melody called forspill.",
+          "try": "Stop the bow and listen. A tuned fiddle rings on.",
+          "ref": 73
+        },
+        {
+          "name": "Learn a tune by ear",
+          "when": "first year",
+          "how": "Hear one phrase, sing it with the recording, sing it alone, and only then play it. Listen for the places where the bow turns.",
+          "try": "Learn one phrase today in this order.",
+          "ref": 72
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "The association in America takes players into its first class after about 3 months on any bowed instrument. Complete beginners get extra help. We found no source with minutes.",
+          "work": "Tuning, hold, single notes, simple dance rhythms.",
+          "goal": "Two simple tunes by ear.",
+          "ref": 74
+        },
+        {
+          "when": "first year",
+          "time": "After 1 to 2 years on a bowed instrument, the second class begins. This is the plan of a course and not a rule.",
+          "work": "Four or five slow tunes in small phrases, and playing on two strings.",
+          "goal": "You tune the fiddle by yourself.",
+          "ref": 74
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "The third class asks for 2 to 3 years of experience.",
+          "work": "Harder dance tunes, ornaments, rhythm patterns.",
+          "goal": "One tune at the speed of the dancers.",
+          "ref": 74
+        },
+        {
+          "when": "long-term player",
+          "time": "The highest class works on five or six hard tunes of one region in a few days, all by ear.",
+          "work": "The old dance tunes of one region: springar, gangar, rull and halling. Listen to old players.",
+          "goal": "The style of one place, with its own rhythm.",
+          "ref": 74
+        }
+      ],
+      "watch": [
+        {
+          "text": "We found no study on players of this fiddle. It is held as a violin, and in a review of studies the complaints of violinists were mostly in the left arm.",
+          "prevent": "Begin with short dances. Stop when it hurts, and see a doctor if pain stays or a hand is numb or weak. A long evening for dancers is a big jump in playing time, so prepare it over some weeks.",
+          "ref": 14,
+          "evidence": "review"
+        }
+      ]
+    }
+  },
+  "studies": [
+    {
+      "id": "spohr-open-strings",
+      "name": "Two open strings",
+      "for": [
+        "violin",
+        "electric-violin"
+      ],
+      "level": "first weeks",
+      "abc": "X:1\nT:First exercise\nM:4/4\nL:1/2\nQ:1/4=60\nK:C\nAA|AA|ee|A2|AA|AA|ee|A2|eA|ee|eA|e2|\nAA|AA|ee|A2|eA|ee|eA|e2|AA|AA|ee|A2|]",
+      "how": "Now: quarter note = 60, two strokes in a bar, only in the upper third of the bow. Once through is enough at first. Later use the whole bow at the same speed. Listen that each note begins without a scratch and that A and E are equally loud. The tempo is our suggestion.",
+      "from": "Louis Spohr, Violin School, first exercise, page 15 of the English edition from 1843. The second line for the teacher is left out, and the notes are written half as long.",
+      "ref": 0
+    },
+    {
+      "id": "spohr-13",
+      "name": "A slow song in the first position",
+      "for": [
+        "violin",
+        "electric-violin"
+      ],
+      "level": "first year",
+      "abc": "X:1\nT:No. 13, Andante\nM:4/4\nL:1/4\nQ:1/4=50\nK:C\n(cGce)|(dAf2)|(dg2f)|(e2f2)|(g2a/g/f/e/)|(f2g/f/e/d/)|(ec/B/Af)|(e2d)z|\n(cG)ce|(dA)f2|(dg2f)|(f2e2)|fcg2|(aeg/f/)e/d/|(cefB)|(d2c)z|]",
+      "how": "Now: quarter note = 50. Later 66, as Spohr writes. Play it two or three times. A curved line over the notes means one stroke, so divide the bow well. Listen to the change of string inside a stroke: nobody should hear it. The slow tempo and the repeats are our suggestion.",
+      "from": "Louis Spohr, Violin School, No. 13, page 29 of the English edition from 1843. The second line for the teacher is left out.",
+      "ref": 0
+    },
+    {
+      "id": "kreutzer-1",
+      "name": "Sixteen notes in a bar",
+      "for": [
+        "violin",
+        "electric-violin"
+      ],
+      "level": "years 2 to 5",
+      "abc": "X:1\nT:Etude in C\nM:4/4\nL:1/16\nQ:1/4=60\nK:C\ncegf efde cegf efde|cegf efde cded cdBc|Aced cdBc Aced cdBc|Aced cdBc ABcB ABGA|FAc_B ABGA FAdc =BcAB|\nGBdc BcAB GBed cdBc|Aced cdBc Acfe decd|Bdfe decd Bdgf efde|cegf efge aABc defd|gGAB cdec fFGA BcdB|\neEFG ABcA dDEF GABG|cCDE FABc dDEF GBcd|eEFG Acde fFGA Bdef|gGAB cefg aABc dfga|bBcd egab c'cde fabc'|\nd'def gGgf ecde fFfe|dBcd eEed cABc dDdc|BGAB cdec fdef gGAB|cg^fg egdg cede ceBe|Aa^ga =faea dfef dfcf|\nBb^ab =gbfb eg^fg egdg|cE=FG ADEF Ggec BGFD|CFEA GBcf egec BGFD|CFEA GBcf egec BGFD|CEGB (ce).g.c' c8|]",
+      "how": "Now: quarter note = 60 or slower, each note with its own small stroke. Begin in the middle of the bow. Later play at the point, as the book asks, and go up in small steps to about 100. Play only four bars first, three times, and then the next four. Listen that all four notes of a group are equal. When this is easy, take one of the other bowings of the book. The start in the middle, the tempo and the repeats are our suggestion. The book says Allegro moderato, which is fairly quick.",
+      "from": "Rodolphe Kreutzer, Forty-two Etudes, edition by C. Grün, 1908, page 4. It is number 1 there. Other editions have another order.",
+      "ref": 12
+    },
+    {
+      "id": "romberg-1",
+      "name": "Whole bows in the first position",
+      "for": [
+        "cello",
+        "violoncello-piccolo"
+      ],
+      "level": "first year",
+      "abc": "X:1\nT:No. 1\nM:4/4\nL:1/4\nQ:1/4=60\nK:C clef=bass\nC,,E,,G,,C,|E,G,C2|B,DB,G,|F,D,B,,2|E,G,E,C,|A,,C,A,,F,,|G,,C,E,C,|B,,G,,F,,D,,|\nC,,E,,G,,C,|E,C,G,,E,,|F,,A,,D,F,|A,F,D,A,,|G,,C,E,C,|B,,G,,F,,D,,|C,,E,,G,,C,|C,,4|]",
+      "how": "Now: quarter note = 60, with a whole bow for each note. If this is too quick, take 50. Later slower and fuller, and not faster: 50, then 40. Once or twice through. Listen that the low C string sounds as free as the A string. The tempo is our suggestion.",
+      "from": "Bernhard Romberg, School for the Violoncello, about 1840, page 16, No. 1. The accompaniment is left out.",
+      "ref": 23
+    },
+    {
+      "id": "bass-g-scale",
+      "name": "G major without a shift",
+      "for": [
+        "double-bass"
+      ],
+      "level": "first year",
+      "abc": "X:1\nT:G major in the first position\nM:4/4\nL:1/4\nQ:1/4=60\nK:G clef=bass\nG,,,2A,,,2|B,,,2C,,2|D,,2E,,2|^F,,2G,,2|\nG,,2F,,2|E,,2D,,2|C,,2B,,,2|A,,,2G,,,2|]",
+      "how": "Now: quarter note = 60, two notes in a bar, first plucked and then bowed. Later 80, with four notes in one stroke. Fingers: second finger on the E string for G, then open A, first, second, open D, first, fourth and open G. Listen that each open string is in tune with the fingers next to it. Play it three times. The tempo and the repeats are our suggestion.",
+      "from": "A simple scale that belongs to nobody. The fingers are those of the first position in Demystifying the Double Bass by Emma Sullivan. The notes are written here as they sound.",
+      "ref": 30
+    },
+    {
+      "id": "viol-open-strings",
+      "name": "Six strings, one line",
+      "for": [
+        "viola-da-gamba",
+        "baryton"
+      ],
+      "level": "first weeks",
+      "abc": "X:1\nT:Long bows on open strings\nM:4/4\nL:1/4\nQ:1/4=60\nK:C clef=bass\nD,,4|G,,4|C,4|E,4|A,4|D4|\nD4|A,4|E,4|C,4|G,,4|D,,4|]",
+      "how": "Now: quarter note = 60, one stroke for each note, first a push and then a pull. Later 40, so that the bow gets longer. Go up and down once, and rest the arm. Listen that only one string sounds and that the tone has no hole. The tempo is our suggestion.",
+      "from": "Our own pattern from the open strings, after the first exercise of Thomas Mace, 1676: long bows on one single string.",
+      "ref": 40
+    },
+    {
+      "id": "c-scale-keys",
+      "name": "Five keys, then a chord",
+      "for": [
+        "nyckelharpa",
+        "hurdy-gurdy"
+      ],
+      "level": "first weeks",
+      "abc": "X:1\nT:Scale and chord in C\nM:4/4\nL:1/4\nQ:1/4=60\nK:C\nCDEF|GABc|cBAG|FEDC|\nCEGc|GEC2|]",
+      "how": "Now: quarter note = 60. Later 90. Three times, with the fingers close to their keys. On the nyckelharpa: the C string with the keys 0, 2, 4, 5 and 7, then the A string with 0, 2 and 3. In the chord, take the same fingers as in the scale. On the hurdy-gurdy: leave out the buzzing string and turn the wheel evenly. If your melody string begins on G, play the same steps from there. Listen for a gap between the notes. The tempo and the repeats are our suggestion.",
+      "from": "The first exercise of the American Nyckelharpa Association. It is a simple scale and a chord.",
+      "ref": 64,
+      "also": [
+        75
+      ]
+    },
+    {
+      "id": "long-bows",
+      "name": "Ten-second bows",
+      "for": [
+        "violin",
+        "viola",
+        "electric-violin"
+      ],
+      "level": "long-term player",
+      "abc": "X:1\nT:Long bows on open strings\nM:4/4\nL:1/4\nQ:1/4=60\nK:C\nG,4-|G,4-|G,4|G,4-|G,4-|G,4|D4-|D4-|D4|\nD4-|D4-|D4|A4-|A4-|A4|A4-|A4-|A4|]",
+      "how": "Now: quarter note = 60, and one stroke for each long note, which is 12 beats. If the bow shakes, begin with 6 beats. Once through is enough. Listen that the tone is equal from the first to the last second. If the arm gets tired or hurts, stop. Auer asks for 10 to 12 seconds, and the rest is our suggestion.",
+      "from": "Our own pattern from the open strings, after Leopold Auer, Violin Playing As I Teach It, 1921.",
+      "ref": 2
+    }
+  ]
+}

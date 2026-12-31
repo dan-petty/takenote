@@ -18,14 +18,14 @@ export function heard(s, note, force, bend = 0) {
   return { near, step: s.unpitched ? 1 : 2 ** ((note + bend - near.note - near.cents / 100) / 12), loud: (s.gain ?? 1) * force ** 1.4, fade: s.release ?? .18, hz: Math.min(20000, 1800 + 18000 * force ** 1.5) };
 }
 
-/** Bytes of recordings that the page keeps, and the milliseconds in which it lets none of them go. The largest piece needs 89 MB, and all instruments together about six times as much. */
-const MOST = 96e6, FRESH = 30000;
+/** Bytes of recordings that the page keeps, and the milliseconds in which it lets none of them go. The largest piece needs 99 MB, and all instruments together about six times as much. */
+const MOST = 106e6, FRESH = 30000;
 /** The gain that makes room for notes that sound together, from the peak of each: six strings that are struck together are higher than the sound card can show. Measured: the peak of a chord is 1.2 to 1.4 times this sum. */
 export const fits = (highs, loudness) => Math.min(1, .88 / Math.max(.5, loudness) / (Math.min(1.3, .9 + .15 * highs.length) * Math.hypot(...highs)));
 
 export class Player {
   /** list: () => the promise of data/sounds.json. root: the folder of the recordings. */
-  constructor(list, root = 'assets/sound/') { this.list = list; this.root = root; this.buffers = new Map(); this.used = new Map(); /* when each of them was asked for */ this.voices = new Set(); this.loudness = .8; this.muted = false; this.turn = 0; }
+  constructor(list, root = 'assets/sound/') { this.list = list; this.root = root; this.buffers = new Map(); this.used = new Map(); /* when each of them was asked for */ this.voices = new Set(); this.asked = new Map(); /* what each sound is that this page has asked for, the newest one last: for a report */ this.loudness = .8; this.muted = false; this.turn = 0; }
   /** The audio context. The first call must come from a click or a key. */
   get ctx() {
     if (this.context) return this.context;
@@ -48,7 +48,11 @@ export class Player {
   set volume(v) { this.loudness = v; if (this.context) this.out.gain.setTargetAtTime(this.muted ? 0 : v, this.context.currentTime + .02, .02); }
   mute(on) { this.muted = on; this.volume = this.loudness; }
   /** What the list says about an instrument: { kind, ... } or null. */
-  async about(id) { const d = await (this.known ??= this.list().catch(e => { this.known = null; /* the next note asks for the list again */ throw e; })); return d.items[id] ? { ...d.items[id], from: d.sources?.[d.items[id].source] } : null; }
+  async about(id) { const d = await (this.known ??= this.list().catch(e => { this.known = null; /* the next note asks for the list again */ throw e; })); const s = d.items[id]; if (!s) return null; this.remember(id, s.files ? 'recording' : 'calculated'); return { ...s, from: d.sources?.[s.source] }; }
+  /** Remembers a sound for a report. kind: 'recording' or 'calculated'. */
+  remember(id, kind) { this.asked.delete(id); this.asked.set(id, kind); }
+  /** A note stays silent, because its recording did not load or its recipe has a fault. failed(): the page says it. turn: when the note was asked for. After silence() nobody waits for it, and the visitor may be on another page. */
+  fail(e, turn = this.turn) { console.warn(e.message); if (turn === this.turn) this.failed?.(); }
   /** Loads the recordings of an instrument. Safe to call again. */
   async ready(id) {
     const s = await this.about(id); if (!s?.files) return s; const key = s.files; this.used.set(key, performance.now()); if (this.buffers.has(key)) return this.buffers.get(key).then(() => s);
@@ -77,7 +81,7 @@ export class Player {
         (fall ? hand.last : hand.first)?.stop(Math.max(hand.over ?? 0, due + left) + 2); // a bell sounds on behind its closed gate, so the gate must not open before the bell is over
         clearTimeout(timer); timer = setTimeout(() => { voice.ended = true; this.voices.delete(voice); this.share(c.currentTime); }, (due - c.currentTime + quiet) * 1000 + 60);
       }; if (dur != null) finish(from + dur);
-    }).catch(e => console.warn(e.message));
+    }).catch(e => this.fail(e, turn));
     return voice;
   }
   /** A sound that is calculated. Returns the function that ends it. */
@@ -88,7 +92,7 @@ export class Player {
   sample(s, note, at, force, bend, gain, voice, out) {
     const c = this.context, src = c.createBufferSource(), g = c.createGain(), { near, step, loud: own, fade, hz } = heard(s, note, force, bend), loud = own * gain; if (!near.tops) near.tops = peaks(Object.assign(near, clean(near, near.loop && !s.rings ? .006 : .001)).buffer); /* the files begin nearly in silence: a longer rise cuts the stroke of a drum, a bar or a string */
     const { buffer, loop, tops } = near, most = loop ? Math.floor(loop[0] * 10) : Infinity; src.buffer = buffer; src.playbackRate.value = step; if (loop) { src.loop = true; [src.loopStart, src.loopEnd] = loop; } voice.high = t => loud * (tops[Math.min(most, Math.max(0, Math.floor((t - at) * step * 10)))] ?? 0);
-    const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = hz; g.gain.value = loud; const from = near.lead ??= loop && !s.rings ? 0 : Math.max(0, hit(buffer.getChannelData(0), buffer.sampleRate) - .004), gate = new Gate(c, out, { at, rise: from && .002 }); // a key answers at once, and what begins in the middle of a recording needs a soft edge
+    const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = hz; g.gain.value = loud; const from = near.lead ??= loop && !s.rings ? 0 : Math.max(0, hit(buffer.getChannelData(0), buffer.sampleRate) - .004), gate = new Gate(c, out, { at, rise: from ? .002 : loop && !s.rings && step > 1.26 ? .006 : 0 }); // a key answers at once, and what begins in the middle of a recording needs a soft edge. So does a held note far above its recording, because its own rise gets as short as its waves
     if (from) src.onended = () => gate.first.stop(); src.connect(tone).connect(g).connect(gate.in); src.start(at, from); return when => (s.rings ? buffer.duration : gate.close(when, fade * 2.5, src));
   }
   /** Mixes the notes of a piece ahead of time: see ahead.js. */

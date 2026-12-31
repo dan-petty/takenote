@@ -4,7 +4,7 @@ import { bars, strip } from '../core/charts.js';
 import { inside } from '../core/callouts.js';
 import { SECTIONS, library, span } from '../core/library.js';
 import { midi, pretty } from '../core/music.js';
-import { button, cite, cites, credits, el, origin } from '../core/notes.js';
+import { button, cite, cites, credits, el, origin, tellUs } from '../core/notes.js';
 import { BEAT, CHORDS, few, gentle, hold, inTurn, joined, share, stroll, together, voiced } from '../core/pace.js';
 import { close as almost, find as search, prepare } from '../core/search.js';
 import { GAP, PX, alive, near, plan, readYear, spans, stage, turns, yearArg } from '../core/years.js';
@@ -34,8 +34,8 @@ const clearOf = (T, a, b, room) => { const edge = (o, end) => { o.node.rotation.
 function panel(x, { all, bands, open, close, sound, about, hear }) {
   const box = el('section', { id: 'part-panel' }), add = (...n) => box.append(...n.filter(Boolean)), go = (t, scene, arg) => button(t, () => open({ scene, arg }), ''), fact = (k, v, r) => el('li', {}, `${k}: `, el('b', {}, v), r && ' ', r && cite(r)), h = t => el('h3', {}, t);
   add(el('button', { type: 'button', className: 'close', onclick: close }, 'All'), el('h2', {}, x.name), el('p', { className: 'when' }, `${AGES[x.era - 1].name}. ${span(x).replace(/^a/, 'A')}.`), el('p', {}, x.what));
-  const r = range(x), doors = [about && button('Hear it', hear, 'line'), modelOf(x.id) && button('Take it apart', () => open({ scene: 'workshop', arg: x.id })), r && button('Its range', () => open({ scene: 'range', arg: x.id })), about && button('Its sound', () => open({ scene: 'sound', arg: x.id }))]; add(el('p', { className: 'doors' }, ...doors.filter(Boolean)));
-  if (about) add(el('p', { className: 'when' }, ...origin(about)));
+  const r = range(x), doors = [about && button('Hear it', hear, 'line'), button(x.section === 'voice' ? 'How to sing' : 'How to play it', () => open({ scene: 'play', arg: x.id })), modelOf(x.id) && button('Take it apart', () => open({ scene: 'workshop', arg: x.id })), r && button('Its range', () => open({ scene: 'range', arg: x.id })), about && button('Its sound', () => open({ scene: 'sound', arg: x.id }))]; add(el('p', { className: 'doors' }, ...doors.filter(Boolean)));
+  if (about) add(el('p', { className: 'when' }, ...origin(about)), el('p', { className: 'when' }, ...tellUs('sound')));
   add(h('How it works'), el('p', {}, x.how)); if (x.quirks.length) add(h('Good to know'), el('ul', { className: 'quirks' }, x.quirks.map(q => el('li', {}, `${q.text} `, ...cites(q.ref, q.more)))));
   if (r) { const open_ = (x.tuning || []).map(midi); add(h('What it can play'), strip({ low: r[0], high: r[1], strings: open_, play: n => sound.play(x.id, n, { dur: 1.4 }) }), el('p', {}, x.range.note ? `${x.range.note} ` : '', cite(x.range.ref))); if (open_.length) add(el('p', {}, `Open strings: ${x.tuning.map(pretty).join(', ')}.`)); const s = x.written?.shift; if (s) add(el('p', {}, `The player reads C and one hears ${pretty(60 + s)}.`)); }
   if (x.sizes.length) add(h('Real size'), el('ul', {}, x.sizes.map(s => fact(s.name, `${s.value} ${s.unit}`, s.ref))), x.materials?.length && el('p', {}, `Made of ${x.materials.join(', ')}.`));
@@ -152,7 +152,7 @@ export default {
       const ring = on => { eng.sounds?.(on ? hero : null); eng.touch(); }, rest = () => { asked++; timers.splice(0).forEach(clearTimeout); for (const v of phrase.splice(0)) v.stop(); }, hush = () => { rest(); for (const v of voices.values()) v.stop(); voices.clear(); ring(false); };
       /** A short phrase in the comfortable part of the range: a chord up and down. It begins when the recording is here, or its first notes would come together. An instrument without a scale plays each of its strokes. */
       const pads = (!r && about?.pads) || [[60, x.name]], hear = async () => {
-        hush(); sound.wake?.(); const mine = asked, here = await sound.ready(x.id).catch(e => console.warn(e.message)); if (!here || mine !== asked) return;
+        hush(); sound.wake?.(); const mine = asked, { turn } = sound, here = await sound.ready(x.id).catch(e => sound.fail(e, turn)); if (!here || mine !== asked) return;
         if (pads[1]) { const soft = gentle(sound), own = pads.map(([n]) => heard(here, n, 1).near.buffer), long = own.map(lasts), at = inTurn(long); phrase.push(...pads.map(([n], i) => soft.play(x.id, n, { at: at[i], dur: own[i].duration, force: .7 }))); ring(true); timers.push(setTimeout(() => ring(false), (at.at(-1) + long.at(-1)) * 1000)); return; }
         const steps = r && r[1] - r[0] >= 12 ? [0, 4, 7, 12, 7, 4, 0] : r ? [0] : [0, 0], base = r ? Math.max(r[0], Math.min(r[1] - 12, typical(x) - 5)) : 60, t = BEAT, last = steps.length - 1; phrase.push(...steps.map((s, i) => (i === last ? gentle(sound) : sound).play(x.id, base + s, { at: i * t, dur: i === last ? 2 * BEAT : t, force: .7 }))); ring(true); timers.push(setTimeout(() => ring(false), (steps.length + 1.5) * t * 1000));
       };

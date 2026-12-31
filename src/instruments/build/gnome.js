@@ -1,6 +1,7 @@
 // The MetroGnome: a gnome who found the beat at work, among many others, and now leads. One sees both: rolled sleeves, a mended hat, strong boots, and an old work coat without sleeves, out of which he has cut himself the tails of a conductor. The same language as the players of build/player.js: few large shapes, each with one clear outline, and none of them quite even, because a hand has made them.
 // Units are meters for a gnome of about one meter with his hat. He looks to +z and stands on y = 0, so his right side is -x. His feet stand still and the rest is a puppet with pose(): only the beard and the point of the hat change their shape.
 import { M, shade } from '../../core/materials.js';
+import { calm } from '../../core/calm.js';
 import { HANDS } from '../../core/acting.js';
 import { BATON, BODY, FORE, LEFT, SHOULDER, UPPER, armAt, reach } from '../../core/arm.js';
 import { LOCKS, RINGS, hang } from '../../core/beard.js';
@@ -21,7 +22,7 @@ const HEM = widthOf([[.21, 0], [.2, 40], [.195, 90], [.2, 112], [.185, 128], [.0
 const row = (n, f) => Array.from({ length: n }, (_, j) => f(j, j / (n - 1))), round = (n, f) => row(n, j => f(j / n * 2 * Math.PI)), polar = (deg, y, r) => [r * Math.sin(deg * RAD), y, r * Math.cos(deg * RAD)];
 /**
  * box: false when he stands on the ground or on a podium. sits: he sits on an edge at y = 0, with his boots in front of it. Returns { node, pose(more), put(place), light(level, sounds), moves, feet, lamp }.
- * pose(more): some fields of REST, and the others stay as they are. put(place): he only beats the time; place comes from pose() of core/beat.js, the place of the baton and the swing of the beard. light(level): how bright the lamp of the box is, 0 to 1; sounds: true when a click sounds, for then it has the color of sound. moves: what eng.stir() needs, and feet too while he turns round. fine: how wide the lines of his age are. Where a pixel is clearly larger, they are only specks, and pose({ far: 1 }) takes them away.
+ * pose(more): some fields of REST, and the others stay as they are. put(place): he only beats the time; place comes from pose() of core/beat.js, the place of the baton and the swing of the beard. light(level): how bright the lamp of the box is, 0 to 1, and it rests while the visitor wants no flashing; sounds: true when a click sounds, for then it has the color of sound. moves: what eng.stir() needs, and feet too while he turns round. fine: how wide the lines of his age are. Where a pixel is clearly larger, they are only specks, and pose({ far: 1 }) takes them away.
  */
 export function gnome(kit, { box = true, sits = false } = {}) {
   const { T, at, ball, cyl, group, turn } = kit, { skin, paint: HAT, leather: COAT, cane: HAIR, white: SHIRT, cork: BOOT, spruce: PINE } = M, PANTS = shade(HAT, -.12), loose = { cast: false }; // what moves casts no shadow, see eng.stir()
@@ -78,9 +79,9 @@ export function gnome(kit, { box = true, sits = false } = {}) {
         ...(side ? [[[-.026, .6075], [-.004, .612], [.02, .612]], [[-.019, .6165], [.004, .621], [.026, .622]]].map(pts => fold(pts.map(([x, y]) => [x, y + .008 * up]))) : [])];
     }), all = one(false, ...list), { array: ids } = all.geometry.attributes.aId; ids.forEach((id, i) => { ids[i] = (list[id].on ?? 0) - head.userData.idSpan; }); return all; // each line counts as the thing on which it lies, so that no contour goes around it. For that this mesh must come right after the head in the neck
   };
-  const lids = drawn(0, .2, 0, 0), ink = lids.geometry.attributes.position, calm = ink.array.slice(), [SHUT, GLAD, UP, FAR] = [[1, .2, 0, 0], [0, 1, 0, 0], [0, .2, 1, 0], [0, .2, 0, 1]].map(w => drawn(...w).geometry.attributes.position.array.map((v, i) => v - calm[i]));
+  const lids = drawn(0, .2, 0, 0), ink = lids.geometry.attributes.position, usual = ink.array.slice(), [SHUT, GLAD, UP, FAR] = [[1, .2, 0, 0], [0, 1, 0, 0], [0, .2, 1, 0], [0, .2, 0, 1]].map(w => drawn(...w).geometry.attributes.position.array.map((v, i) => v - usual[i]));
   let shown = [0, 0, 0, 0]; // in small steps that nobody sees, so that a picture in which his face rests has nothing to do
-  const mien = (...all) => { const how = all.map(v => Math.round(64 * v) / 64), p = ink.array; if (how.every((k, n) => k === shown[n])) return; const [a, b, c, d] = shown = how; for (let i = 0; i < p.length; i++) p[i] = calm[i] + a * SHUT[i] + b * GLAD[i] + c * UP[i] + d * FAR[i]; ink.needsUpdate = true; };
+  const mien = (...all) => { const how = all.map(v => Math.round(64 * v) / 64), p = ink.array; if (how.every((k, n) => k === shown[n])) return; const [a, b, c, d] = shown = how; for (let i = 0; i < p.length; i++) p[i] = usual[i] + a * SHUT[i] + b * GLAD[i] + c * UP[i] + d * FAR[i]; ink.needsUpdate = true; };
   // A brow: a thick lock, one tip that hangs over the corner of the eye, and two paler tufts. As one part it has one contour.
   const PALE = shade(HAIR, .05), WHITE = shade(HAIR, .1), BROWS = [[1, .042, .0125, .063, .607, .1275], [-1, .039, .012, -.059, .6005, .1295]], brows = BROWS.map(([s, l, thick, ...place]) => { const tuft = (r, hint, ...pts) => taper(pts.map(([k, y, z]) => [s * k * l, y, z]), 7, r, hint, hint === WHITE ? 5 : 7), b = one(false,
     tuft(t => thick * Math.sin(Math.PI * (.05 + .92 * t)) ** .7, PALE, [-1, -.005, -.002], [-.4, .005, .005], [.3, .005, 0], [1, -.018, -.026]), tuft(t => .0085 * (1 - t) ** .6, PALE, [.4, .002, -.002], [.85, -.012, -.016], [1.18, -.031, -.034]), tuft(t => .008 * (1 - t) ** .6, WHITE, [-.4, .004, .001], [.15, .012, .005], [.72, .0125, -.01]), tuft(t => .007 * (1 - t) ** .6, WHITE, [0, .004, 0], [.55, .007, 0], [1.06, -.005, -.022])); b.geometry.attributes.aId.array.fill(0); return at(b, ...place); });
@@ -132,6 +133,6 @@ export function gnome(kit, { box = true, sits = false } = {}) {
   return {
     node, lamp, pose, feet, fine: FINE, moves: [arm, fore, hat, stick, torso], // the hat is the third: it jumps in the room Read music
     put([x, y, now = 0, next = 0, late = 1]) { const k = y - .4; pose({ place: [x, y], beard: [now, next, late], sink: -.018 * k, head: [-.05 * k, 0, 0], brows: [k, k], tip: [-.05 * next, -.05 * k] }); },
-    light(level, sounds) { lamp.traverse(m => Object.assign(m.userData, { tone: .12 + .88 * level, sound: sounds ? level : 0 })); },
+    light(level, sounds) { if (calm.on) level = 0; lamp.traverse(m => Object.assign(m.userData, { tone: .12 + .88 * level, sound: sounds ? level : 0 })); },
   };
 }

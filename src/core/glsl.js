@@ -32,6 +32,7 @@ float idAt(ivec2 p){ vec2 v = texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1)
 vec2 tagAt(ivec2 p){ vec3 v = texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).rgb; return vec2(floor(v.x * 255. + .5) * 256. + floor(v.y * 255. + .5), v.z); } // id, plain
 float zAt(ivec2 p){ return mix(uNearFar.x, uNearFar.y, texelFetch(tDepth, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).r); }
 vec3 nAt(ivec2 p){ return texelFetch(t1, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).xyz; }
+float goneAt(ivec2 p){ return texelFetch(t1, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).a; } // a note that goes by: how much of it is gone, see RUN in engine.js
 vec3 worldAt(vec2 px, float d01){ vec4 w = uInvVP * vec4(px / uRes * 2. - 1., d01 * 2. - 1., 1.); return w.xyz / w.w; }
 
 // The paper needs one read. It has no material and no shadow, and it lies behind everything.
@@ -50,20 +51,22 @@ const vec2 RING[8] = vec2[8](vec2(1,0), vec2(-1,0), vec2(0,1), vec2(0,-1), vec2(
 ivec2 off(vec2 px, vec2 d, float r){ vec2 q = d * max(r, 1.); return ivec2(floor(px + q)); }
 // Line weight follows depth: uSil is the width of a contour, uPart and uCrease are thinner (all in buffer pixels).
 // Far from a border the eight places around a pixel all show its own part, and then only the folds are left to look for.
+// strip: what sounds has its strip of ink outside, and no border inside to what is silent, or a small thing would be all black.
 // A small object with the hint "plain" gets one thin outline, drawn on one side only, and no folds: it does not clot into a blob. A slim one gets none, and none stands beside it.
-E edges(vec2 px, G g){
-  E e = E(0., 0., 0.); if (g.slim || alone(px, g)) return e; float rs = uSil * .5, rp = uPart * (g.plain ? .3 : .5), rc = uCrease * .5, r = max(rs, 1.) / uPxW; bool near = g.plain;
+E edges(vec2 px, G g, bool strip){
+  E e = E(0., 0., 0.); if (g.slim || alone(px, g)) return e; float rs = uSil * .5, rp = uPart * (g.plain ? .3 : .5), rc = uCrease * .5, r = max(rs, 1.) / uPxW; bool near = g.plain; strip = strip && g.sound > .15;
   if (!g.plain) for (int i = 0; i < 8; i += 2) {
-    ivec2 a = off(px, RING[i], rs), b = off(px, RING[i + 1], rs); vec2 A = tagAt(a), B = tagAt(b); if (A.x == g.id && B.x == g.id) continue; near = true; if (max(A.y, B.y) > .5) continue;
+    ivec2 a = off(px, RING[i], rs), b = off(px, RING[i + 1], rs); vec2 A = tagAt(a), B = tagAt(b); if (strip) { if (partOf(A.x).g < .15) { A.x = g.id; near = true; } if (partOf(B.x).g < .15) { B.x = g.id; near = true; } } if (A.x == g.id && B.x == g.id) continue; near = true; if (max(A.y, B.y) > .5) continue;
     if (g.bg || min(A.x, B.x) < .5 || abs(zAt(a) + zAt(b) - 2. * g.z) > uJump * r * 2.) { e.sil = 1.; break; }
   }
   if (g.bg) return e;
-  if (near) for (int i = 0; i < 8; i++) { vec2 A = tagAt(off(px, RING[i], rp)); if (A.x != g.id && (A.y < .5 || (g.plain && A.x < g.id))) { e.part = 1.; break; } }
+  if (near) for (int i = 0; i < 8; i++) { vec2 A = tagAt(off(px, RING[i], rp)); if (A.x != g.id && !(strip && partOf(A.x).g < .15) && (A.y < .5 || (g.plain && A.x < g.id))) { e.part = 1.; break; } }
   if (!g.plain && e.sil + e.part < .5) for (int i = 0; i < 4; i++) { ivec2 b = off(px, RING[i], rc); if (dot(nAt(b), g.n) < uCreaseCos && (!near || idAt(b) == g.id)) { e.crease = 1.; break; } }
   // A part that is only some pixels wide, such as the key of a small piano: two borders with ink on both sides would fill it. It gets one line of one pixel.
   if (e.part > .5 && !g.plain) for (int i = 0; i < 8; i += 2) { vec2 d = RING[i] * 2.4 * uPx; if (idAt(ivec2(px + d)) == g.id || idAt(ivec2(px - d)) == g.id) continue; e.part = 0.; for (int j = 0; j < 4; j++) { float id = idAt(off(px, RING[j], 1.)); if (id > .5 && id < g.id) e.part = 1.; } break; }
   return e;
 }
+E edges(vec2 px, G g){ return edges(px, g, false); }
 
 float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 // Screen patterns are anchored to the world origin, so they do not slide when the view pans.

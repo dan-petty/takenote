@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { BAR, BEAT, CHORDS, dies, few, gentle, hold, inTurn, joined, listed, reading, share, stroll, together, told, voiced, wordsAt } from './pace.js';
+import { BAR, BEAT, CHORDS, dies, few, gentle, hold, inTurn, joined, listed, reading, share, spare, stroll, together, told, voiced, wordsAt } from './pace.js';
 const near = (a, b, d = 1e-6) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`), rest = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
 /** Time passes only when the test says so. */
 const clock = t => { t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] }); return async sec => { await rest(); for (let k = 0; k < Math.round(sec * 20); k++) { t.mock.timers.tick(50); await rest(); } }; };
@@ -46,6 +46,10 @@ test('a cymbal rings for a bar, and the tape of the Mellotron begins again befor
 test('a gentle player is the same player with slower ends', async () => {
   const p = player(), g = gentle(p, .7), bell = await g.about('bell'), lute = await g.about('lute'); assert.ok(bell.release > .2); assert.equal((await p.about('bell')).release, .2); assert.equal(lute.with.body, 3); assert.equal(lute.with.release, bell.release); assert.equal(await g.about('nobody'), null);
   const v = g.play('bell', 60, { force: .3 }); assert.deepEqual([v.fall, v.force, v.by === p], [.7, .3, true]); g.count(); assert.equal(p.turn, 1); assert.equal(dies({ recipe: 'fuzz' }), true); assert.equal(dies(await p.about('bell')), true); assert.equal(dies(await p.about('flute')), false); assert.equal(dies(await p.about('lute')), true); assert.equal(dies(null), false);
+});
+test('a spare player loads only the recording that is nearest to its note', async () => {
+  const items = { bell: { files: { 60: 'a', 66: 'b', 72: 'c' } }, lute: { recipe: 'lute' }, drum: { files: { 40: 'd' } }, there: { files: { 60: 'e', 72: 'f', list: [1, 2] } } }, p = spare({ about: async id => items[id] ?? null, count: 1 }, id => ({ bell: 67, lute: 67, there: 67 })[id]);
+  const bell = await p.about('bell'); assert.deepEqual(bell.files, { 66: 'b' }); assert.equal((await p.about('bell')).files, bell.files, 'the player keeps the sounds by this object'); for (const id of ['lute', 'drum', 'there']) assert.equal(await p.about(id), items[id], id); assert.equal(await p.about('nobody'), null); assert.equal(p.count, 1); assert.equal(Object.keys(items.bell.files).length, 3);
 });
 test('a walk keeps each step for its time, asks for the next one ahead, and waits for it', async t => {
   const run = clock(t), log = [], asked = []; let free = null; const w = stroll({ step: k => { log.push(k); return k < 3 ? BAR : 0; }, ready: k => { asked.push(k); return k === 2 ? new Promise(r => { free = r; }) : null; }, changed: on => log.push(on) });

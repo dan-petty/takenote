@@ -8,7 +8,7 @@ const FAMILIES = {
 };
 const WHO = [
   [/^(soprano|mezzo-soprano|alto|countertenor|castrato|tenor|baritone|bass-baritone|bass|choir|boy-soprano|overtone-singing)$/, 'voice'], [/violin|viola|cello|viol|double-bass|octobass|rebec|vielle|lira|arpeggione|baryton|nyckel|hardanger|erhu|kemenche|sarangi/, 'bowed'], [/trombone|sackbut/, 'slide'],
-  [/organ|harmonium|accordion|bandoneon|concertina|melodica|sheng/, 'organ'], [/flute|recorder|piccolo$|whistle|ocarina|panpipes|shakuhachi/, 'flute'], [/horn|trumpet|cornet|tuba|ophicleide|serpent|euphonium|bugle|cimbasso|lur|shofar|sousaphone/, 'brass'], [/oboe|clarinet|bassoon|saxophone|cor-anglais|shawm|dulcian|crumhorn|rackett|chalumeau|basset|heckelphone|sarrusophone|aulos|bagpipe|harmonica|regal/, 'reed'],
+  [/organ|harmonium|accordion|bandoneon|concertina|melodica|sheng/, 'organ'], [/flute|recorder|piccolo$|whistle|ocarina|panpipes|shakuhachi/, 'flute'], [/horn|mellophone|trumpet|cornet|tuba|ophicleide|serpent|euphonium|bugle|cimbasso|lur|shofar|sousaphone/, 'brass'], [/oboe|clarinet|bassoon|saxophone|cor-anglais|shawm|dulcian|crumhorn|rackett|chalumeau|basset|heckelphone|sarrusophone|aulos|bagpipe|harmonica|regal/, 'reed'],
 ];
 export const familyOf = id => FAMILIES[WHO.find(([re]) => (re.test(id)))?.[1] ?? 'other'];
 
