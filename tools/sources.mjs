@@ -17,7 +17,7 @@ export function text() {
     if (!url) return `| ${cell(q.name)}, ${cell(q.by)} | Typed for this project from ${link('this source', print)} | ${free === 'CC0 1.0' ? license(free) : cell(free)} |`;
     const at = Object.keys(SCORES).find(k => u.includes(`/${k}/`)); if (!at) throw new Error(`tools/scores/recipes.json: ${q.id} comes from a source without a known license`);
     return `| ${cell(q.name)}, ${cell(q.by)} | ${by === 'hand' ? 'Typed for this project and compared with ' : ''}${link(SCORES[at], `https://github.com/${at.replace('/master/', '/tree/master/')}`)} | ${license('CC0 1.0')} |`; }).filter(Boolean);
-  const refs = l => new Set(l.flatMap(d => (d.refs || []).map(r => r.url))).size, facts = GROUPS.map(g => json(`instruments/${g}`, {})), parts = names('data/parts').map(f => json(`parts/${f.slice(0, -5)}`, {})), heard = rows(true), made = rows(false), part = (title, words, head, l) => (l.length ? `## ${title}\n\n${words}\n\n| ${head.join(' | ')} |\n| ${head.map(() => '---').join(' | ')} |\n${l.join('\n')}\n\n` : '');
+  const refs = l => new Set(l.flatMap(d => (d.refs || []).map(r => r.url))).size, plays = names('data/play').map(f => json(`play/${f.slice(0, -5)}`, {})), facts = GROUPS.map(g => json(`instruments/${g}`, {})), parts = names('data/parts').map(f => json(`parts/${f.slice(0, -5)}`, {})), heard = rows(true), made = rows(false), part = (title, words, head, l) => (l.length ? `## ${title}\n\n${words}\n\n| ${head.join(' | ')} |\n| ${head.map(() => '---').join(' | ')} |\n${l.join('\n')}\n\n` : '');
   return `# Sources
 
 \`node tools/sources.mjs\` writes this file from the sources in \`data/\`. Do not edit it by hand.
@@ -31,7 +31,7 @@ The texts were written for this project. Each fact has a link to its source, on 
 - Instruments: ${lib.size} instruments with ${refs(facts)} sources, in \`data/instruments/\`.
 - Parts of the models: ${parts.length} models with ${refs(parts)} sources, in \`data/parts/\`.
 - Ensembles: ${ensembles.items.length} ensembles with ${refs([ensembles])} sources, in \`data/ensembles.json\`.
-- The pages Sound, Range and Score name their sources on the page.
+${plays.length ? `- How to play: the guides and ${plays.reduce((n, f) => n + (f.exercises?.length || 0), 0)} exercises with ${refs(plays)} sources, in \`data/play/\`.\n` : ''}- The pages Sound, Range and Score name their sources on the page.
 
 The 3D models were made for this project from measures. No photo and no model of another project is copied.
 

@@ -3,6 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SPOTS } from '../src/core/figure.js';
+import { STEPS, guide } from '../src/core/play.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FOLDER = path.join(ROOT, 'data/instruments');
@@ -83,14 +85,26 @@ export function ensembleFaults(file, ids, scores) {
   refs.forEach((r, i) => { if (!used.has(i)) out.push(`refs[${i}] ${r.url}: nobody uses it`); }); return out;
 }
 
+const LEVELS = new Set(STEPS.map(([id]) => id)), WHEN = new Set([...LEVELS, 'after a break']), FORMS = new Set(['sit', 'stand', 'floor', 'walk', 'machine']);
+/** All faults of one file of data/play/: the exercises for every player (body.json), or the guides of a family. ids: the instruments. exercises: the ids of all exercises. */
+export function playFaults(file, ids, exercises) {
+  const out = [], refs = file.refs || [], used = new Set(), one = v => ['string', 'number'].includes(typeof v); refs.forEach((r, i) => { if (!r.title || !r.publisher || !/^https?:\/\/\S+$/.test(r.url || '')) out.push(`refs[${i}]: needs title, publisher and url`); });
+  const walk = (v, where) => { if (typeof v === 'string') { if (/[\u2014\u2013]/.test(v) && !/\.abc$/.test(where)) out.push(`${where} has a dash: write two sentences`); } else if (v && typeof v === 'object') for (const [k, w] of Object.entries(v)) { const here = `${where}.${k}`; if (k === 'ref' || (k === 'also' && Array.isArray(w) && w.every(one))) { for (const n of [w].flat()) if (!Number.isInteger(n) || !refs[n]) out.push(`${here}: there is no source ${n}`); else used.add(n); } else { if (k === 'exercise' && !exercises.has(w)) out.push(`${here}: there is no exercise ${w}`); if (k === 'when' && /\.grow\./.test(here) && !WHEN.has(w)) out.push(`${here}: the page has no step "${w}"`); walk(w, here); } } };
+  const { refs: _, studies = [], items = {}, ...rest } = file; walk(rest, 'file'); studies.forEach((s, i) => { walk(s, `studies.${s.id || i}`); if (!LEVELS.has(s.level)) out.push(`studies.${s.id}: the page has no step "${s.level}"`); for (const id of s.for || []) if (!ids.has(id)) out.push(`studies.${s.id}: there is no instrument ${id}`); });
+  for (const [id, g] of Object.entries(items)) { walk(g, id); if (!ids.has(id)) out.push(`${id}: there is no such instrument`); if (g.as && !items[g.as]) out.push(`${id}: it is played like ${g.as}, which is not in this file`); if (!FORMS.has(guide(id, file).form.how)) out.push(`${id}: how does one play it? ${[...FORMS].join(', ')}`); for (const p of g.form?.points || []) if (p.at !== 'instrument' && !SPOTS[p.at]) out.push(`${id}: the figure has no place "${p.at}"`); }
+  refs.forEach((r, i) => { if (!used.has(i)) out.push(`refs[${i}] ${r.url}: nobody uses it`); }); return out;
+}
+
 /** All files of the folder: [{ name, file }]. */
 export const load = (names = fs.existsSync(FOLDER) ? fs.readdirSync(FOLDER).filter(f => f.endsWith('.json')).map(f => path.join(FOLDER, f)) : []) => names.map(n => ({ name: path.basename(n), file: JSON.parse(fs.readFileSync(n, 'utf8')) }));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const PARTS = path.join(ROOT, 'data/parts'), named = process.argv.slice(2), isPart = f => path.basename(path.dirname(path.resolve(f))) === 'parts', texts = named.length ? named.filter(isPart) : fs.existsSync(PARTS) ? fs.readdirSync(PARTS).filter(f => f.endsWith('.json')).map(f => path.join(PARTS, f)) : [];
   let m = 0; for (const f of texts) for (const x of partFaults(JSON.parse(fs.readFileSync(f, 'utf8')))) { console.log(`parts/${path.basename(f)}: ${x}`); m++; } if (texts.length) console.log(m ? `${m} faults in the texts of the parts` : `${texts.length} texts of parts, no faults`);
-  const BANDS = path.join(ROOT, 'data/ensembles.json'), isBands = f => path.resolve(f) === BANDS; if (fs.existsSync(BANDS) && (!named.length || named.some(isBands))) { const all = new Set(load().flatMap(f => f.file.items.map(i => i.id))), notes = path.join(ROOT, 'data/scores'), bad = ensembleFaults(JSON.parse(fs.readFileSync(BANDS, 'utf8')), all, new Set(fs.existsSync(notes) ? fs.readdirSync(notes).filter(f => f.endsWith('.abc')).map(f => f.slice(0, -4)) : [])); for (const x of bad) console.log(`ensembles: ${x}`); m += bad.length; if (!bad.length) console.log('ensembles, no faults'); } if (named.length && named.every(f => isPart(f) || isBands(f))) process.exit(m ? 1 : 0);
-  const own = named.filter(f => !isPart(f) && !isBands(f)), files = load(own.length ? own : undefined), ids = new Set([...files, ...(own.length ? load() : [])].flatMap(f => f.file.items.map(i => i.id)));
+  const BANDS = path.join(ROOT, 'data/ensembles.json'), isBands = f => path.resolve(f) === BANDS; if (fs.existsSync(BANDS) && (!named.length || named.some(isBands))) { const all = new Set(load().flatMap(f => f.file.items.map(i => i.id))), notes = path.join(ROOT, 'data/scores'), bad = ensembleFaults(JSON.parse(fs.readFileSync(BANDS, 'utf8')), all, new Set(fs.existsSync(notes) ? fs.readdirSync(notes).filter(f => f.endsWith('.abc')).map(f => f.slice(0, -4)) : [])); for (const x of bad) console.log(`ensembles: ${x}`); m += bad.length; if (!bad.length) console.log('ensembles, no faults'); }
+  const PLAY = path.join(ROOT, 'data/play'), isPlay = f => path.dirname(path.resolve(f)) === PLAY, guides = named.length ? named.filter(isPlay) : fs.existsSync(PLAY) ? fs.readdirSync(PLAY).map(f => path.join(PLAY, f)) : [];
+  if (guides.length) { const all = new Set(load().flatMap(f => f.file.items.map(i => i.id))), moves = new Set(JSON.parse(fs.readFileSync(path.join(PLAY, 'body.json'), 'utf8')).exercises.map(e => e.id)); let k = 0; for (const f of guides) for (const x of playFaults(JSON.parse(fs.readFileSync(f, 'utf8')), all, moves)) { console.log(`play/${path.basename(f)}: ${x}`); k++; } console.log(k ? `${k} faults in the guides` : `${guides.length} files of guides, no faults`); m += k; } if (named.length && named.every(f => isPart(f) || isBands(f) || isPlay(f))) process.exit(m ? 1 : 0);
+  const own = named.filter(f => !isPart(f) && !isBands(f) && !isPlay(f)), files = load(own.length ? own : undefined), ids = new Set([...files, ...(own.length ? load() : [])].flatMap(f => f.file.items.map(i => i.id)));
   let n = 0; for (const { name, file } of files) for (const f of faults(file, ids)) { console.log(`${name}: ${f}`); n++; }
   console.log(n ? `${n} faults` : `${files.reduce((k, f) => k + f.file.items.length, 0)} instruments, no faults`); process.exit(n || m ? 1 : 0);
 }

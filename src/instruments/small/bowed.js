@@ -114,7 +114,7 @@ function fittings(k, d) {
   // The first strings of a lira or a vielle run free beside the neck.
   const X = (i, w) => (n > 1 ? mix(-w, w, i / (n - 1)) : 0), crest = i => [X(i, half), bridge, d.zb - crown * X(i, 1) ** 2];
   g.push(k.weld(k.group(line(n, (_, i) => [[X(i, half) * .9, rear, zt + high * .06], crest(i), ...(i < free ? [[-w0 * .5 - (free - i) * 6, nut + d.head * .3, S(nut)]] : [[X(i, w0 * .38), nut, d.zn], [X(i, w0 * .25), nut + d.head * .4, d.zn + BENT * d.head * .4 - 1]])]).flatMap(p => p.slice(1).map((q, j) => k.bar(p[j], q, thin, {}, 3)))), d.gut ? M.gut : M.steel));
-  return [...g, ...HEADS[d.headed](k, d), ...bow(k, d)];
+  return [...g, ...HEADS[d.headed](k, d), ...bow(k, d).map(m => Object.assign(m, { userData: { ...m.userData, bow: true } }))];
 }
 /** The edge of the front of a plan, as runs. */
 const edges = d => { const [a, b, c] = d.wide; return (OUTLINES[d.shape] ?? OUTLINES.violin)(a / 2, b / 2, c / 2).map(r => r.map(([x, y]) => [x, d.lift + y * d.body])); };
