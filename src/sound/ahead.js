@@ -26,7 +26,7 @@ const open = () => (line ??= new Promise((done, not) => {
 const leave = to => { clearTimeout(idle); idle = setTimeout(() => { line = null; to.end(); }, REST); };
 /** The way to the mixer, and what the list says about each instrument. */
 const known = async (player, list) => { const ids = [...new Set(list.map(e => e.id))], [to, ...all] = await Promise.all([open(), ...ids.map(id => player.about(id)), pause()]); return [to, new Map(ids.map((id, i) => [id, all[i]]))]; };
-/** The recordings that the mixer does not know yet, up to 90 MB for a piece: a copy of each one, because the page plays from its own. */
+/** The recordings that the mixer does not know yet, up to 100 MB for a piece: a copy of each one, because the page plays from its own. */
 function* recordings(used, has, rate) { const l = []; for (const [key, { buffer, loop }] of used) if (!has.has(key)) { yield; l.push({ key, data: padded(buffer.getChannelData(0)), loop: loop && loop.map(t => t * rate) }); } return l; }
 /** Begins a piece in the mixer, in small steps. m: its message without the recordings. over(): the piece has been stopped meanwhile, and the next one may talk to the mixer. */
 const begin = async (to, used, rate, m, over) => {
