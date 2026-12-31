@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "vvz": {"title": "VVZ-A#3, a plastic vuvuzela", "publisher": "sorohanro, Freesound", "url": "https://freesound.org/people/sorohanro/sounds/102634/", "license": "CC BY 4.0"},
+    "duduk-scale": {"title": "Scale by Duduk", "publisher": "arakedikian, Freesound", "url": "https://freesound.org/people/arakedikian/sounds/380472/", "license": "CC BY 3.0"},
+    "bansuri-notes": {"title": "Bansuri, major scale and single notes", "publisher": "sankalp, Freesound", "url": "https://freesound.org/people/sankalp/sounds/179693/", "license": "CC BY 4.0"},
+    "dizi-c": {"title": "Flute Dizi C, all notes", "publisher": "Hypnotriod, Freesound", "url": "https://freesound.org/people/Hypnotriod/packs/21613/", "license": "CC0 1.0"},
+    "quena-scale": {"title": "Quena scale", "publisher": "MarleneAyni, Freesound", "url": "https://freesound.org/people/MarleneAyni/sounds/569392/", "license": "CC0 1.0"},
+    "fujara-g": {"title": "Wood fujara samples", "publisher": "Satoration, Freesound", "url": "https://freesound.org/people/Satoration/sounds/54799/", "license": "CC BY 4.0"},
+    "vcsl": {"title": "Versilian Community Sample Library", "publisher": "Versilian Studios, recorded by Sam Gossner and Simon Dalzell", "url": "https://github.com/sgossner/VCSL", "license": "CC0 1.0"},
+    "kanun-notes": {"title": "Kanun, all chromatic tones as single notes", "publisher": "Barış Bozkurt, Freesound", "url": "https://freesound.org/people/barisbozkurt/sounds/211133/", "license": "CC0 1.0"}
+  },
+  "items": {
+    "vuvuzela": {"source": "vvz", "what": "x", "kind": "hold", "sec": 5, "base": "https://cdn.freesound.org/previews/102/", "notes": {"58": "102634_1179015-hq.mp3"}},
+    "duduk": {"source": "duduk-scale", "what": "x", "kind": "hold", "sec": 4, "base": "https://cdn.freesound.org/previews/380/", "notes": {"54": "380472_7030842-hq.mp3#t=0,4.35", "56": "380472_7030842-hq.mp3#t=4.75,9.6", "58": "380472_7030842-hq.mp3#t=10.1,14.4", "60": "380472_7030842-hq.mp3#t=15.2,19.9", "63": "380472_7030842-hq.mp3#t=25.9,30.8", "66": "380472_7030842-hq.mp3#t=35.9,40", "69": "380472_7030842-hq.mp3#t=44.4,47.6"}},
+    "bansuri": {"source": "bansuri-notes", "what": "x", "kind": "hold", "sec": 4, "least": 0.4, "base": "https://cdn.freesound.org/previews/179/", "notes": {"64": "179694_1859932-hq.mp3#t=.3,4.45", "68": "179693_1859932-hq.mp3#t=2.6,3.52", "71": "179693_1859932-hq.mp3#t=13.14,14.12", "73": "179693_1859932-hq.mp3#t=5.56,6.48", "76": "179694_1859932-hq.mp3#t=4.7,8.8", "84": "179694_1859932-hq.mp3#t=9.5,14.7"}},
+    "dizi": {"source": "dizi-c", "what": "x", "kind": "hold", "sec": 4.5, "base": "https://cdn.freesound.org/previews/384/", "notes": {"67": "384940_5093019-hq.mp3", "71": "384944_5093019-hq.mp3", "74": "384941_5093019-hq.mp3", "78": "384955_5093019-hq.mp3", "81": "384960_5093019-hq.mp3", "84": "384957_5093019-hq.mp3", "88": "384951_5093019-hq.mp3", "91": "384952_5093019-hq.mp3"}},
+    "quena": {"source": "quena-scale", "what": "x", "kind": "hold", "sec": 3, "base": "https://cdn.freesound.org/previews/569/", "notes": {"67": "569392_929621-hq.mp3#t=.4,3.5", "71": "569392_929621-hq.mp3#t=9.6,13.1", "74": "569392_929621-hq.mp3#t=18.3,21.3", "78": "569392_929621-hq.mp3#t=26.1,29.2", "81": "569392_929621-hq.mp3#t=33.7,36.05", "84": "569392_929621-hq.mp3#t=40.6,43.35", "88": "569392_929621-hq.mp3#t=47.9,50.15", "91": "569392_929621-hq.mp3#t=54.6,57.1"}},
+    "qanun": {"source": "kanun-notes", "what": "x", "kind": "ring", "damped": false, "sec": 4, "base": "https://cdn.freesound.org/previews/211/", "notes": {"53": "211133_2549676-hq.mp3#t=119.1,122.6", "56": "211133_2549676-hq.mp3#t=105.2,109.2", "59": "211133_2549676-hq.mp3#t=90.7,95.2", "62": "211133_2549676-hq.mp3#t=75.8,80.5", "65": "211133_2549676-hq.mp3#t=63.5,66.35", "68": "211133_2549676-hq.mp3#t=54.05,56.15", "71": "211133_2549676-hq.mp3#t=43.5,47.1", "74": "211133_2549676-hq.mp3#t=36.7,38.7", "77": "211133_2549676-hq.mp3#t=29.3,31.7", "80": "211133_2549676-hq.mp3#t=22.3,24.6", "83": "211133_2549676-hq.mp3#t=15.9,17.9", "86": "211133_2549676-hq.mp3#t=9.75,11.8", "88": "211133_2549676-hq.mp3#t=5.8,8.1"}}
+  }
+}

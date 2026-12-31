@@ -1,0 +1,1477 @@
+{
+ "sources": {
+  "struck-dundun": {
+   "title": "Drums of the Yoruba of Nigeria, booklet by William Bascom (1953)",
+   "publisher": "Smithsonian Folkways Recordings",
+   "url": "https://folkways-media.si.edu/docs/folkways/artwork/FW04441.pdf",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-sabar": {
+   "title": "Sabar terms, course 21M.293 (Patricia Tang)",
+   "publisher": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/21m-293-music-of-africa-fall-2005/d8470a03095110589e6122576d4d480d_sabar_terms.pdf",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-water-drum": {
+   "title": "Water drum",
+   "publisher": "Hartenberger World Musical Instrument Collection",
+   "url": "https://wmic.net/water-drum/",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-atumpan": {
+   "title": "Atumpan",
+   "publisher": "Royal Museum for Central Africa, Tervuren",
+   "url": "https://music.africamuseum.be/instruments/english/ghana/ashanti/atumpan.html",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-ingoma": {
+   "title": "Ingoma of Burundi",
+   "publisher": "Royal Museum for Central Africa, Tervuren",
+   "url": "https://music.africamuseum.be/instruments/english/burundi/ingoma.html",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-daf": {
+   "title": "Daf(f) and dāyera (Jean During, Veronica Doubleday)",
+   "publisher": "Encyclopaedia Iranica",
+   "url": "https://www.iranicaonline.org/articles/daff-and-dayera-daf-ar/",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-chenda": {
+   "title": "Chenda",
+   "publisher": "Wikipedia (German)",
+   "url": "https://de.wikipedia.org/wiki/Chenda",
+   "license": "CC BY-SA 4.0. Facts only, the code is our own (MIT)"
+  },
+  "struck-janggu": {
+   "title": "장구 (Janggu)",
+   "publisher": "National Gugak Center, Encyclopedia of Korean Music",
+   "url": "https://www.gugak.go.kr/ency/topic/view/111",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-pat-waing": {
+   "title": "Finite-difference model of mode shape changes of the Myanmar pat wain drum circle with tuning paste on drum head",
+   "publisher": "Rolf Bader, Proceedings of Meetings on Acoustics 29",
+   "url": "https://rolfbader.de/pat-wain",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-bata": {
+   "title": "Güiros and batá drums: two instrumental groups of Cuban Santería",
+   "publisher": "Islands of History",
+   "url": "https://islandsofhistory.org/volume-2/guiros-and-bata-drums-two-instrumental-groups-of-cuban-santeria-2/",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-ipu": {
+   "title": "Ancient Hawaiian Music, Bulletin 29 (1926), by Helen H. Roberts",
+   "publisher": "Bernice P. Bishop Museum",
+   "url": "https://www.musicandmore.info/music/_Books/Roberts_Ancient%20Hawaiian%20Music_1926.pdf",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-ghatam": {
+   "title": "Drum duet of N. Guruprasad, ghatam, and K. Arunprakash, mridangam",
+   "publisher": "xserra, Freesound",
+   "url": "https://freesound.org/people/xserra/sounds/161736/",
+   "license": "CC BY 4.0. Only measures were taken from it, the code is our own (MIT)"
+  },
+  "struck-lokole": {
+   "title": "Talking with Drums",
+   "publisher": "Phil Tulga",
+   "url": "https://www.philtulga.com/Talking%20with%20Drums.html",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-manguare": {
+   "title": "Reducing language to rhythm: Amazonian Bora drummed language exploits speech rhythm for long-distance communication",
+   "publisher": "Seifart and others, Royal Society Open Science 5, 2018",
+   "url": "https://pure.mpg.de/rest/items/item_2583479_11/component/file_2583489/content",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-timbila": {
+   "title": "Geometry and tuning assessment of timbilas through non-destructive reverse engineering techniques",
+   "publisher": "E. Oliveira and V. Debut, Sociedad Española de Acústica",
+   "url": "https://www.sea-acustica.es/archivo/publicaciones/ID90.pdf",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-chonta": {
+   "title": "Interplay between musical practices and tuning in the marimba de chonta music",
+   "publisher": "Useche, Hurtado and Demmer, arXiv 1802.10162",
+   "url": "https://arxiv.org/pdf/1802.10162",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-dan-da": {
+   "title": "Le lithophone préhistorique de Ndut Lieng Krak, BEFEO 45, 1952, by G. Condominas",
+   "publisher": "École française d'Extrême-Orient, copy at OpenArch",
+   "url": "https://os.pennds.org/archaeobib_filestore/pdf_articles/BEFEO/1952_45_2_Condominas.pdf",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-pyeongyeong": {
+   "title": "Acoustics of Korean percussion instruments: pyeongyeong and pyeonjong, dissertation by Junehee Yoo, 2005",
+   "publisher": "Northern Illinois University",
+   "url": "https://huskiecommons.lib.niu.edu/allgraduate-thesesdissertations/962/",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-bianzhong": {
+   "title": "Acoustical properties of ancient Chinese musical bells",
+   "publisher": "Jie Pan, Proceedings of Acoustics 2009, Adelaide",
+   "url": "https://www.acoustics.asn.au/conference_proceedings/AAS2009/papers/p61.pdf",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-jal-tarang": {
+   "title": "Jal tarang (from Emil Richards Collection)",
+   "publisher": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Jal_tarang_(from_Emil_Richards_Collection).jpg",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-cdm": {
+   "title": "CDM gamelan sample library: recordings of the Javanese gamelan of Casa da Música, Porto",
+   "publisher": "Digitópia, Casa da Música",
+   "url": "https://github.com/Digitopia/CDM-GAMELAN-SAMPLE-LIBRARY",
+   "license": "Artistic License 2.0. Only measures were taken from it, the code is our own (MIT)"
+  },
+  "struck-kulintang": {
+   "title": "Acoustic and vibrational properties of the kulintangan",
+   "publisher": "S. Hamdan and others, Pertanika Journal of Science and Technology 31, 2023",
+   "url": "http://journals-jd.upm.edu.my/resources/files/Pertanika%20PAPERS/JST%20Vol.%2031%20(2)%20Mar.%202023/24%20JST-3613-2022.pdf",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-hang": {
+   "title": "Modes of vibration and sound radiation from the Hang",
+   "publisher": "A. Morrison and T. Rossing, Archives of Acoustics",
+   "url": "https://acoustics.ippt.pan.pl/index.php/aa/article/download/709/627/",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-marimbula": {
+   "title": "Marimbol",
+   "publisher": "Wikipedia, Spanish edition",
+   "url": "https://es.wikipedia.org/wiki/Marimbol",
+   "license": "CC BY-SA 4.0. Facts only, the code is our own (MIT)"
+  },
+  "struck-uhadi": {
+   "title": "The Revival and Revitalization of Musical Bow Practice in South Africa, by Tandile Mandela, 2005",
+   "publisher": "University of Cape Town",
+   "url": "https://open.uct.ac.za/bitstreams/e505fc47-0085-4429-8fd9-31e05b3b8cb3/download",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-k-long-put": {
+   "title": "K'lông pút",
+   "publisher": "Vietnam National Authority of Tourism",
+   "url": "https://vietnamtourism.vn/index.php/about/items/1886",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-angklung": {
+   "title": "Angklung, first half of the 20th century",
+   "publisher": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/art/collection/search/505675",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-kayamb": {
+   "title": "Les instruments du maloya",
+   "publisher": "ethnomusicscape.de",
+   "url": "https://www.ethnomusicscape.de/reunion-Dateien/MusicalInstrumentsReunion.pdf",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-horn-rattle": {
+   "title": "Rattle: 'Steer Horn', Iroquois",
+   "publisher": "Hartenberger World Musical Instrument Collection",
+   "url": "https://wmic.net/rattle-steer-horn-iroquois/",
+   "license": "Facts only, the code is our own (MIT)"
+  },
+  "struck-cristal": {
+   "title": "The Cristal Baschet, by F. Gautier and others",
+   "publisher": "ISMA 2010, Laboratoire d'Acoustique Musicale",
+   "url": "https://www.lam.jussieu.fr/Publications/Conferences/ISMA2010_Gautier.pdf",
+   "license": "Facts only, the code is our own (MIT)"
+  }
+ },
+ "items": {
+  "talking-drum": {
+   "source": "struck-dundun",
+   "recipe": "drumSkin",
+   "what": "Calculated: single strokes on a drum whose skin gets tighter while it sounds. They are no words",
+   "basis": "A skin of 28.5 cm, struck near the middle with a stick. The pull of the cords moves all its tones together, over almost an octave, as Bascom describes it. The lowest pitch and the speed of the arm are our choice.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "60": {
+      "low": 108,
+      "at": 0.22,
+      "ms": 2.6,
+      "ring": 0.55,
+      "loss": 1.1,
+      "air": 0.95,
+      "glide": 20,
+      "crisp": -12,
+      "snap": 0.28,
+      "touch": {"db": -26, "at": 1500, "time": 0.012},
+      "slide": [[0.03, 1], [0.2, 1.8], [0.5, 1.72]]
+     },
+     "62": {"low": 108, "at": 0.22, "ms": 2.6, "ring": 0.55, "loss": 1.1, "air": 0.95, "glide": 20, "crisp": -12, "snap": 0.28, "touch": {"db": -26, "at": 1500, "time": 0.012}},
+     "64": {"low": 147, "at": 0.22, "ms": 2.6, "ring": 0.55, "loss": 1.1, "air": 0.95, "glide": 20, "crisp": -12, "snap": 0.28, "touch": {"db": -26, "at": 1500, "time": 0.012}},
+     "65": {"low": 200, "at": 0.22, "ms": 2.6, "ring": 0.42, "loss": 1.1, "air": 0.95, "glide": 20, "crisp": -12, "snap": 0.28, "touch": {"db": -26, "at": 1500, "time": 0.012}},
+     "67": {
+      "low": 108,
+      "at": 0.22,
+      "ms": 2.6,
+      "ring": 0.55,
+      "loss": 1.1,
+      "air": 0.95,
+      "glide": 20,
+      "crisp": -12,
+      "snap": 0.28,
+      "touch": {"db": -26, "at": 1500, "time": 0.012},
+      "slide": [[0.04, 1.82], [0.24, 1.12], [0.5, 1.06]]
+     }
+    }
+   },
+   "pads": {
+    "60": "The pitch goes up",
+    "62": "Low",
+    "64": "Middle",
+    "65": "High",
+    "67": "The pitch falls"
+   }
+  },
+  "sabar": {
+   "source": "struck-sabar",
+   "recipe": "drumSkin",
+   "what": "Calculated: single strokes with the stick and with the bare hand",
+   "basis": "A very tight goatskin on a tube of 79 cm that is open at the bottom. Its air swings about 96 times in a second, and only the hand in the middle brings that out. The width of the skin and its pitch are our estimate, because no source gives them.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "60": {
+      "low": 310,
+      "at": 0.5,
+      "ms": 1.0,
+      "ring": 0.27,
+      "loss": 0.75,
+      "air": 0.93,
+      "glide": 30,
+      "body": [[96, -13, 0.16], [290, -15, 0.09]],
+      "crisp": -7,
+      "snap": 0.4,
+      "touch": {"db": -17, "at": 3400, "time": 0.011}
+     },
+     "62": {
+      "low": 205,
+      "at": 0.1,
+      "ms": 5.5,
+      "ring": 0.13,
+      "loss": 0.9,
+      "air": 0.8,
+      "glide": 15,
+      "body": [[96, 3, 0.24], [288, -9, 0.12]],
+      "crisp": -20,
+      "touch": {"db": -22, "at": 500, "time": 0.02}
+     },
+     "64": {
+      "low": 310,
+      "at": 0.72,
+      "ms": 2.4,
+      "ring": 0.3,
+      "loss": 0.8,
+      "air": 0.93,
+      "glide": 22,
+      "body": [[96, -9, 0.16]],
+      "crisp": -13,
+      "touch": {"db": -24, "at": 1300, "time": 0.012}
+     },
+     "65": {"low": 310, "at": 0.85, "ms": 1.1, "ring": 0.1, "loss": 0.35, "less": 13, "glide": 30, "crisp": -6, "snap": 0.35, "touch": {"db": -16, "at": 2600, "time": 0.014}},
+     "67": {"low": 118, "at": 0.42, "ms": 2.2, "ring": 0.34, "loss": 0.9, "air": 0.9, "glide": 25, "crisp": -9, "snap": 0.35, "touch": {"db": -22, "at": 2000, "time": 0.012}}
+    }
+   },
+   "pads": {
+    "60": "Stick",
+    "62": "Hand in the middle",
+    "64": "Hand at the edge",
+    "65": "Slap",
+    "67": "Bass drum, stick"
+   }
+  },
+  "calabash-water-drum": {
+   "source": "struck-water-drum",
+   "recipe": "drumSkin",
+   "what": "Calculated: a stick on half a gourd that floats on water, and a hand that moves the gourd",
+   "basis": "Two sounds together: the click of the hard shell and the boom of the air between shell and water. We worked out the boom from a gourd of 38.7 cm: about 80 swings in a second, and more when the hand presses the gourd down. The weight of the gourd is estimated.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "60": {
+      "low": 80,
+      "tones": [[1, 0, 1], [2.02, -19, 0.5]],
+      "ms": 2.6,
+      "ring": 0.62,
+      "glide": 0,
+      "slide": [[0.05, 1], [0.3, 1.42], [0.6, 1.46]],
+      "body": [[410, -9, 0.05], [690, -8, 0.045], [1120, -11, 0.035], [1750, -14, 0.028], [2650, -19, 0.02]],
+      "touch": {"db": -21, "at": 2200, "time": 0.008}
+     },
+     "62": {
+      "low": 80,
+      "tones": [[1, 0, 1], [2.02, -19, 0.5]],
+      "ms": 2.6,
+      "ring": 0.68,
+      "glide": 0,
+      "slide": [[0.04, 1.4], [0.32, 0.98], [0.7, 0.95]],
+      "body": [[410, -9, 0.05], [690, -8, 0.045], [1120, -11, 0.035], [1750, -14, 0.028], [2650, -19, 0.02]],
+      "touch": {"db": -21, "at": 2200, "time": 0.008}
+     },
+     "64": {
+      "low": 101,
+      "tones": [[1, -6, 1], [2.02, -22, 0.5]],
+      "ms": 1.5,
+      "ring": 0.26,
+      "glide": 0,
+      "body": [[410, -3, 0.057499999999999996], [690, -2, 0.05175], [1120, -5, 0.04025], [1750, -8, 0.0322], [2650, -13, 0.023]],
+      "touch": {"db": -17, "at": 2600, "time": 0.008}
+     }
+    }
+   },
+   "pads": {
+    "60": "The hand presses down",
+    "62": "The hand lets go",
+    "64": "Beside the middle, dry"
+   }
+  },
+  "atumpan": {
+   "source": "struck-atumpan",
+   "recipe": "drumSkin",
+   "what": "Calculated: single strokes on the low and the high drum. They are no words",
+   "basis": "Two skins on goblets that are open at the foot, struck near the middle with bent sticks. The large one is 45 cm wide. No source gives the pitch of a pair, so the two notes, a fourth apart, are our choice.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "55": {
+      "low": 98,
+      "at": 0.3,
+      "ms": 2.6,
+      "ring": 1.0,
+      "loss": 1.25,
+      "air": 0.97,
+      "glide": 22,
+      "crisp": -12,
+      "snap": 0.25,
+      "touch": {"db": -25, "at": 1300, "time": 0.014},
+      "body": [[62, -15, 0.3]]
+     },
+     "60": {
+      "low": 131,
+      "at": 0.3,
+      "ms": 2.6,
+      "ring": 0.85,
+      "loss": 1.25,
+      "air": 0.97,
+      "glide": 22,
+      "crisp": -12,
+      "snap": 0.25,
+      "touch": {"db": -25, "at": 1300, "time": 0.014},
+      "body": [[78, -15, 0.26]]
+     }
+    }
+   },
+   "pads": {
+    "60": "High drum",
+    "55": "Low drum"
+   }
+  },
+  "ingoma": {
+   "source": "struck-ingoma",
+   "recipe": "drumSkin",
+   "what": "Calculated: single strokes with two wooden sticks, and one stroke of a whole group",
+   "basis": "A thick cow skin with its hair on a closed wooden cup. The large drum is 70 cm wide at the top, and the others are smaller. The skin has no fixed pitch, so the pitches are our estimate. In a group the drummers hit up to 25 thousandths of a second apart.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "60": {
+      "low": 76,
+      "at": 0.12,
+      "ms": 3.6,
+      "ring": 0.42,
+      "loss": 1.05,
+      "air": 1,
+      "glide": 45,
+      "body": [[52, -9, 0.16], [340, -22, 0.05]],
+      "crisp": -12,
+      "snap": 0.25,
+      "touch": {"db": -23, "at": 900, "time": 0.016}
+     },
+     "62": {
+      "low": 76,
+      "at": 0.8,
+      "ms": 1.8,
+      "ring": 0.32,
+      "loss": 0.7,
+      "air": 1,
+      "glide": 45,
+      "body": [[52, -9, 0.16], [340, -22, 0.05]],
+      "crisp": -8,
+      "snap": 0.3,
+      "touch": {"db": -20, "at": 1700, "time": 0.012},
+      "less": 5
+     },
+     "64": {
+      "low": 136,
+      "at": 0.12,
+      "ms": 2.6,
+      "ring": 0.3,
+      "loss": 1.05,
+      "air": 1,
+      "glide": 45,
+      "body": [[90, -11, 0.12]],
+      "crisp": -12,
+      "snap": 0.25,
+      "touch": {"db": -23, "at": 900, "time": 0.016}
+     },
+     "65": {
+      "low": 610,
+      "tones": [[1, 0, 1], [1.7, -4, 0.8], [2.75, -5, 0.6], [4.3, -10, 0.45], [6.1, -16, 0.35]],
+      "ms": 0.9,
+      "ring": 0.075,
+      "glide": 0,
+      "touch": {"db": -15, "at": 2600, "time": 0.007}
+     },
+     "67": [
+      {
+       "low": 76,
+       "at": 0.12,
+       "ms": 3.6,
+       "ring": 0.42,
+       "loss": 1.05,
+       "air": 1,
+       "glide": 45,
+       "body": [[52, -9, 0.16], [340, -22, 0.05]],
+       "crisp": -12,
+       "snap": 0.25,
+       "touch": {"db": -23, "at": 900, "time": 0.016}
+      },
+      {
+       "low": 98,
+       "at": 0.12,
+       "ms": 3.2,
+       "ring": 0.36,
+       "loss": 1.05,
+       "air": 1,
+       "glide": 45,
+       "body": [[66, -10, 0.14]],
+       "crisp": -12,
+       "snap": 0.25,
+       "touch": {"db": -23, "at": 900, "time": 0.016},
+       "wait": 0.009,
+       "db": -2
+      },
+      {
+       "low": 103,
+       "at": 0.4,
+       "ms": 3.2,
+       "ring": 0.36,
+       "loss": 1.05,
+       "air": 1,
+       "glide": 45,
+       "body": [[66, -10, 0.14]],
+       "crisp": -12,
+       "snap": 0.25,
+       "touch": {"db": -23, "at": 900, "time": 0.016},
+       "wait": 0.021,
+       "db": -4
+      },
+      {
+       "low": 136,
+       "at": 0.12,
+       "ms": 2.6,
+       "ring": 0.3,
+       "loss": 1.05,
+       "air": 1,
+       "glide": 45,
+       "body": [[90, -11, 0.12]],
+       "crisp": -12,
+       "snap": 0.25,
+       "touch": {"db": -23, "at": 900, "time": 0.016},
+       "wait": 0.014,
+       "db": -5
+      },
+      {
+       "low": 141,
+       "at": 0.5,
+       "ms": 2.6,
+       "ring": 0.3,
+       "loss": 1.05,
+       "air": 1,
+       "glide": 45,
+       "body": [[90, -11, 0.12]],
+       "crisp": -12,
+       "snap": 0.25,
+       "touch": {"db": -23, "at": 900, "time": 0.016},
+       "wait": 0.025,
+       "db": -6
+      }
+     ]
+    }
+   },
+   "pads": {
+    "60": "Large drum, middle",
+    "62": "Large drum, edge",
+    "64": "Small drum",
+    "65": "Stick on the wood",
+    "67": "The group"
+   }
+  },
+  "daf": {
+   "source": "struck-daf",
+   "recipe": "drumSkin",
+   "what": "Calculated: single strokes in the middle and at the edge, and the rings alone",
+   "basis": "A skin of 55 cm on a light frame, and some dozens of small steel rings that fall against it a few thousandths of a second after the stroke. The pitch of the skin and the tones of the rings are our estimate.",
+   "with": {
+    "free": true,
+    "quieter": {"64": -7},
+    "strokes": {
+     "60": {
+      "low": 84,
+      "at": 0.14,
+      "ms": 6,
+      "ring": 0.85,
+      "loss": 1.15,
+      "air": 0.9,
+      "glide": 30,
+      "crisp": -20,
+      "touch": {"db": -26, "at": 600, "time": 0.02},
+      "rings": {"db": -21, "count": 70, "from": 0.012, "time": 0.26, "tones": [[3900, -2, 0.12], [5200, 0, 0.13], [6700, -2, 0.11], [8300, -5, 0.09], [10200, -9, 0.07]]}
+     },
+     "62": {
+      "low": 84,
+      "at": 0.93,
+      "ms": 1.3,
+      "ring": 0.5,
+      "loss": 0.45,
+      "air": 0.9,
+      "less": 12,
+      "glide": 15,
+      "crisp": -8,
+      "snap": 0.3,
+      "touch": {"db": -20, "at": 2600, "time": 0.012},
+      "rings": {"db": -14, "count": 50, "from": 0.008, "time": 0.2, "tones": [[3900, -2, 0.12], [5200, 0, 0.13], [6700, -2, 0.11], [8300, -5, 0.09], [10200, -9, 0.07]]}
+     },
+     "64": {
+      "low": 84,
+      "at": 0.5,
+      "ms": 7,
+      "ring": 0.4,
+      "loss": 1.3,
+      "air": 0.9,
+      "glide": 0,
+      "db": -13,
+      "rings": {"db": -6, "count": 130, "from": 0.004, "time": 0.34, "tones": [[3900, -2, 0.12], [5200, 0, 0.13], [6700, -2, 0.11], [8300, -5, 0.09], [10200, -9, 0.07]]}
+     }
+    }
+   },
+   "pads": {
+    "60": "Dum, in the middle",
+    "62": "Tak, at the edge",
+    "64": "A push, only the rings"
+   }
+  },
+  "chenda": {
+   "source": "struck-chenda",
+   "recipe": "drumSkin",
+   "what": "Calculated: single strokes on the high and the low head, and a short roll of two sticks",
+   "basis": "Skins of 25 cm that are very tight, on a barrel of 50 cm. The upper head is one thin skin, and the lower one has five to seven layers, so it is darker and lower. The pitches are our estimate.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "60": {
+      "low": 345,
+      "at": 0.42,
+      "ms": 1.0,
+      "ring": 0.22,
+      "loss": 0.7,
+      "air": 0.96,
+      "glide": 45,
+      "body": [[205, -14, 0.07], [780, -20, 0.04]],
+      "crisp": -6,
+      "snap": 0.4,
+      "touch": {"db": -18, "at": 3300, "time": 0.009}
+     },
+     "62": {
+      "low": 162,
+      "at": 0.4,
+      "ms": 1.7,
+      "ring": 0.27,
+      "loss": 1.1,
+      "air": 0.95,
+      "glide": 25,
+      "body": [[205, -12, 0.09]],
+      "crisp": -10,
+      "snap": 0.35,
+      "touch": {"db": -22, "at": 1700, "time": 0.01}
+     },
+     "64": {
+      "low": 345,
+      "at": 0.42,
+      "ms": 1.0,
+      "ring": 0.22,
+      "loss": 0.7,
+      "air": 0.96,
+      "glide": 45,
+      "body": [[205, -14, 0.07], [780, -20, 0.04]],
+      "crisp": -6,
+      "snap": 0.4,
+      "touch": {"db": -18, "at": 3300, "time": 0.009},
+      "hits": [
+       [0, 0.5],
+       [0.1429, 0.52],
+       [0.2743, 0.6],
+       [0.384, 0.62],
+       [0.4956, 0.7],
+       [0.5897, 0.55],
+       [0.6885, 0.79],
+       [0.7826, 0.63],
+       [0.862, 0.89],
+       [0.9482, 0.7],
+       [1.0208, 0.77],
+       [1.1011, 0.78],
+       [1.1787, 0.86],
+       [1.2436, 0.85],
+       [1.3169, 0.94],
+       [1.3778, 0.73],
+       [1.4474, 1.03]
+      ]
+     }
+    }
+   },
+   "pads": {
+    "60": "High head",
+    "62": "Low head",
+    "64": "A roll on the high head"
+   }
+  },
+  "janggu": {
+   "source": "struck-janggu",
+   "recipe": "drumSkin",
+   "what": "Calculated: single strokes of the hand and of the thin bamboo stick",
+   "basis": "Two skins of 46 cm at the ends of one body with a waist. The left one is thick and low, the right one is thin and tight, and the air between them lets each one answer the other. The pitches are our estimate, because we found no measurement.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "60": [
+      {
+       "low": 92,
+       "at": 0.16,
+       "ms": 5.5,
+       "ring": 0.6,
+       "loss": 1.2,
+       "air": 0.94,
+       "glide": 25,
+       "body": [[182, -13, 0.25]],
+       "crisp": -17,
+       "touch": {"db": -27, "at": 500, "time": 0.02}
+      },
+      {
+       "low": 228,
+       "at": 0.45,
+       "ms": 0.9,
+       "ring": 0.22,
+       "loss": 0.6,
+       "air": 0.95,
+       "glide": 15,
+       "body": [[92, -16, 0.25]],
+       "crisp": -4,
+       "snap": 0.45,
+       "touch": {"db": -16, "at": 3600, "time": 0.012},
+       "db": -4,
+       "wait": 0.004
+      }
+     ],
+     "62": {
+      "low": 92,
+      "at": 0.16,
+      "ms": 5.5,
+      "ring": 0.6,
+      "loss": 1.2,
+      "air": 0.94,
+      "glide": 25,
+      "body": [[182, -13, 0.25]],
+      "crisp": -17,
+      "touch": {"db": -27, "at": 500, "time": 0.02}
+     },
+     "64": {
+      "low": 228,
+      "at": 0.45,
+      "ms": 0.9,
+      "ring": 0.22,
+      "loss": 0.6,
+      "air": 0.95,
+      "glide": 15,
+      "body": [[92, -16, 0.25]],
+      "crisp": -4,
+      "snap": 0.45,
+      "touch": {"db": -16, "at": 3600, "time": 0.012}
+     },
+     "65": {
+      "low": 228,
+      "at": 0.45,
+      "ms": 0.9,
+      "ring": 0.22,
+      "loss": 0.6,
+      "air": 0.95,
+      "glide": 15,
+      "body": [[92, -16, 0.25]],
+      "crisp": -4,
+      "snap": 0.45,
+      "touch": {"db": -16, "at": 3600, "time": 0.012},
+      "hits": [[0, 1.0], [0.125, 0.86], [0.23, 0.74], [0.3182, 0.64], [0.3923, 0.55], [0.4545, 0.47], [0.5068, 0.4], [0.5507, 0.35], [0.5876, 0.3]]
+     }
+    }
+   },
+   "pads": {
+    "60": "Deong, both hands",
+    "62": "Kung, the left hand",
+    "64": "Deok, the stick",
+    "65": "The stick bounces"
+   }
+  },
+  "pat-waing": {
+   "source": "struck-pat-waing",
+   "recipe": "drumSkin",
+   "what": "Calculated: a finger or a palm on a drum with a lump of paste on its skin",
+   "basis": "The paste makes the middle of the skin heavier, and then its first three tones stand near 1 : 2 : 3, as Rolf Bader found. So the drum has a clear note. It gets lower with the size of the 21 drums, from 21.6 to 8.9 cm. How long they ring is estimated.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "60": {
+      "tuned": true,
+      "tones": [[1, 0, 1], [2.01, -7, 0.7], [3.03, -13, 0.5], [4.2, -20, 0.36], [5.35, -25, 0.28]],
+      "ms": 3.2,
+      "ring": 0.62,
+      "size": 0.5,
+      "crowd": {},
+      "crisp": -14,
+      "least": 0.09,
+      "glide": 28,
+      "touch": {"db": -22, "at": 900, "time": 0.012}
+     }
+    }
+   }
+  },
+  "bata": {
+   "source": "struck-bata",
+   "recipe": "drumSkin",
+   "what": "Calculated: single strokes with bare hands on the six skins of three drums that are not consecrated",
+   "basis": "Skins from 32 to 16 cm. For their pitches we measured single strokes that a player gives away freely on Freesound. Which tone belongs to which skin is our reading, and the small skin of the iyá follows from its size. They are single strokes and no rhythm of a ceremony.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "60": {
+      "low": 147,
+      "at": 0.62,
+      "ms": 2.7,
+      "ring": 0.8,
+      "loss": 0.95,
+      "air": 0.97,
+      "glide": 25,
+      "crisp": -12,
+      "touch": {"db": -25, "at": 1100, "time": 0.012},
+      "body": [[235, -20, 0.3]]
+     },
+     "62": {
+      "low": 235,
+      "at": 0.62,
+      "ms": 2.1,
+      "ring": 0.5,
+      "loss": 0.95,
+      "air": 0.97,
+      "glide": 25,
+      "crisp": -12,
+      "touch": {"db": -25, "at": 1100, "time": 0.012},
+      "body": [[147, -16, 0.4]]
+     },
+     "64": {
+      "low": 227,
+      "at": 0.62,
+      "ms": 2.3,
+      "ring": 0.55,
+      "loss": 0.95,
+      "air": 0.97,
+      "glide": 25,
+      "crisp": -12,
+      "touch": {"db": -25, "at": 1100, "time": 0.012},
+      "body": [[303, -14, 0.3]]
+     },
+     "65": {
+      "low": 303,
+      "at": 0.62,
+      "ms": 1.9,
+      "ring": 0.42,
+      "loss": 0.95,
+      "air": 0.97,
+      "glide": 25,
+      "crisp": -12,
+      "touch": {"db": -25, "at": 1100, "time": 0.012},
+      "body": [[227, -14, 0.3]]
+     },
+     "67": {
+      "low": 298,
+      "at": 0.62,
+      "ms": 2,
+      "ring": 0.42,
+      "loss": 0.95,
+      "air": 0.97,
+      "glide": 25,
+      "crisp": -12,
+      "touch": {"db": -25, "at": 1100, "time": 0.012},
+      "body": [[500, -18, 0.2]]
+     },
+     "69": {
+      "low": 500,
+      "at": 0.62,
+      "ms": 1.5,
+      "ring": 0.34,
+      "loss": 0.95,
+      "air": 0.97,
+      "glide": 25,
+      "crisp": -12,
+      "touch": {"db": -25, "at": 1100, "time": 0.012},
+      "body": [[298, -17, 0.25]]
+     },
+     "71": {
+      "low": 235,
+      "at": 0.86,
+      "ms": 0.9,
+      "ring": 0.2,
+      "loss": 0.25,
+      "less": 16,
+      "glide": 20,
+      "body": [[962, 1, 0.15], [1019.72, -2, 0.14], [1491.1000000000001, -9, 0.09]],
+      "crisp": -6,
+      "snap": 0.35,
+      "touch": {"db": -17, "at": 2500, "time": 0.012}
+     },
+     "72": {
+      "low": 500,
+      "at": 0.86,
+      "ms": 0.9,
+      "ring": 0.2,
+      "loss": 0.25,
+      "less": 16,
+      "glide": 20,
+      "body": [[752, 1, 0.15], [797.12, -2, 0.14], [1165.6000000000001, -9, 0.09]],
+      "crisp": -6,
+      "snap": 0.35,
+      "touch": {"db": -17, "at": 2500, "time": 0.012}
+     }
+    }
+   },
+   "pads": {
+    "60": "Iyá, large skin",
+    "62": "Iyá, small skin",
+    "64": "Itótele, large skin",
+    "65": "Itótele, small skin",
+    "67": "Okónkolo, large skin",
+    "69": "Okónkolo, small skin",
+    "71": "Iyá, slap",
+    "72": "Okónkolo, slap"
+   }
+  },
+  "ipu-heke": {
+   "source": "struck-ipu",
+   "recipe": "drumSkin",
+   "what": "Calculated: a thump on the pad and a slap of the fingers",
+   "basis": "The air in two gourds that are joined gives one deep note, and the hard wall gives a dry crack. Nathaniel Emerson heard a low C from a large one, so we set the air near that note. The length of both sounds is our estimate.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "60": {
+      "low": 130.8,
+      "tones": [[1, 0, 1], [2.35, -20, 0.45], [3.6, -26, 0.3]],
+      "ms": 5.2,
+      "ring": 0.4,
+      "glide": 0,
+      "body": [[58, -9, 0.1], [430, -24, 0.05]],
+      "crowd": {"from": 520, "db": -26, "t60": 0.06, "slope": 4},
+      "touch": {"db": -17, "at": 260, "time": 0.045, "q": 0.6}
+     },
+     "62": {
+      "low": 1040,
+      "tones": [[1, 0, 1], [1.38, -1, 0.9], [1.94, -3, 0.8], [2.7, -6, 0.7], [3.6, -11, 0.6]],
+      "ms": 0.75,
+      "ring": 0.06,
+      "glide": 0,
+      "body": [[130.8, -9, 0.12], [430, -8, 0.05]],
+      "touch": {"db": -12, "at": 2300, "time": 0.009}
+     }
+    }
+   },
+   "pads": {
+    "60": "Thump on the pad",
+    "62": "Slap on the side"
+   }
+  },
+  "ghatam": {
+   "source": "struck-ghatam",
+   "recipe": "drumSkin",
+   "what": "Calculated: single strokes on the clay pot: the shoulder, the neck, and the deep gumki",
+   "basis": "The clay wall and the air in the pot sound together. We measured both on strokes of N. Guruprasad in a free recording of a concert: the wall is strongest near 1630 Hz, and the air swings 99 times in a second with the mouth closed and 141 times when it opens. This is one pot of one player, and others have other notes.",
+   "with": {
+    "free": true,
+    "strokes": {
+     "60": {
+      "low": 1632,
+      "tones": [
+       [1, 0, 1],
+       [0.9087, -10, 0.8],
+       [0.9277, -12, 0.8],
+       [0.9651, -11, 0.7],
+       [1.0404, -13, 0.7],
+       [1.1893, -7, 0.75],
+       [1.1955, -9, 0.75],
+       [1.2892, -11, 0.6],
+       [1.3297, -13, 0.6],
+       [0.7604, -16, 0.7],
+       [0.3438, -15, 0.9],
+       [1.9026, -15, 0.6],
+       [2.0221, -11, 0.7],
+       [2.2659, -14, 0.6],
+       [2.7132, -17, 0.55],
+       [3.4498, -23, 0.5],
+       [4.3505, -27, 0.4]
+      ],
+      "ms": 0.95,
+      "ring": 0.66,
+      "glide": 0,
+      "body": [[112, -15, 0.5], [134, -17, 0.5]],
+      "touch": {"db": -17, "at": 1900, "time": 0.01}
+     },
+     "62": {
+      "low": 1632,
+      "tones": [
+       [1, 0, 1],
+       [0.9087, -10, 0.8],
+       [0.9277, -12, 0.8],
+       [0.9651, -11, 0.7],
+       [1.0404, -13, 0.7],
+       [1.1893, -2, 0.75],
+       [1.1955, -4, 0.75],
+       [1.2892, -2, 0.6],
+       [1.3297, -6, 0.6],
+       [0.7604, -16, 0.7],
+       [0.3438, -21, 0.9],
+       [1.9026, -15, 0.6],
+       [2.0221, -5, 0.7],
+       [2.2659, -8, 0.6],
+       [2.7132, -12, 0.55],
+       [3.4498, -23, 0.5],
+       [4.3505, -27, 0.4]
+      ],
+      "ms": 0.5,
+      "ring": 0.42,
+      "glide": 0,
+      "body": [[134, -20, 0.4]],
+      "touch": {"db": -12, "at": 3800, "time": 0.007}
+     },
+     "64": {
+      "low": 99,
+      "tones": [[1, 0, 1], [2.83, -17, 0.6]],
+      "ms": 5.5,
+      "ring": 0.95,
+      "glide": 0,
+      "slide": [[0.03, 1], [0.24, 1.42], [0.6, 1.38]],
+      "body": [[561, -13, 0.3], [1015, -13, 0.3], [1490, -13, 0.25], [1632, -15, 0.3], [2104, -19, 0.2], [3300, -24, 0.2], [4428, -28, 0.15]],
+      "touch": {"db": -22, "at": 700, "time": 0.018}
+     }
+    }
+   },
+   "pads": {
+    "60": "Shoulder",
+    "62": "Neck, with the fingertips",
+    "64": "Gumki, the mouth opens"
+   }
+  },
+  "lokole": {
+   "source": "struck-lokole",
+   "recipe": "beaten",
+   "what": "Calculated: single strokes on the two edges of the slit, with sticks that have rubber heads. They are no words",
+   "basis": "The two edges of the slit swing like two short tongues over one hollow. Their notes, D and F sharp, come from a recording of a real drum of the Lokele, and the octave is our choice. The other tones and the short ring were measured on a modern log drum in a free sample library.",
+   "with": {
+    "free": true,
+    "sets": {
+     "50": [[1, 0, 1], [1.262, -19, 0.8], [2.02, -25, 0.5], [3.4, -13, 0.18], [4.7, -21, 0.14], [6.1, -27, 0.1]],
+     "54": [[1, 0, 1], [0.793, -20, 0.9], [2.02, -25, 0.5], [3.7, -12, 0.17], [5.3, -19, 0.14], [7.1, -27, 0.1]]
+    },
+    "ring": 0.8,
+    "size": 0.35,
+    "ms": 2.1,
+    "soft": 0.35,
+    "crowd": {"from": 620, "db": -26, "t60": 0.14, "slope": 5},
+    "thump": [[112, -15, 0.22]],
+    "knock": {"db": -30, "at": 700, "time": 0.02}
+   },
+   "pads": {
+    "50": "Thin edge, low",
+    "54": "Thick edge, high"
+   }
+  },
+  "manguare": {
+   "source": "struck-manguare",
+   "recipe": "beaten",
+   "what": "Calculated: single strokes of the two talking tones, one from each log. They are no words",
+   "basis": "Each log of two meters swings on both sides of its slit, about 95 times in a second on one drum and 140 times on the other, as the study of 2018 gives it. Heavy mallets with rubber make a soft start. The other tones and the length are our estimate.",
+   "with": {
+    "free": true,
+    "sets": {
+     "42": [[1, 0, 1], [1.32, -17, 0.8], [2.05, -22, 0.5], [3.3, -15, 0.24], [4.6, -22, 0.18], [6.4, -29, 0.12]],
+     "49": [[1, 0, 1], [0.76, -18, 0.8], [2.05, -22, 0.5], [3.5, -15, 0.22], [5.1, -23, 0.16], [7, -29, 0.12]]
+    },
+    "ring": 0.42,
+    "size": 0.4,
+    "ms": 1.9,
+    "soft": 0.55,
+    "crowd": {"from": 420, "db": -34, "t60": 0.12, "slope": 6},
+    "thump": [[61, -14, 0.2]],
+    "knock": {"db": -28, "at": 420, "time": 0.03}
+   },
+   "pads": {
+    "42": "Low drum",
+    "49": "High drum"
+   }
+  },
+  "timbila": {
+   "source": "struck-timbila",
+   "recipe": "beaten",
+   "what": "Calculated: a rubber stick on a wooden bar, with the buzz of the thin skin on its gourd",
+   "basis": "The tones of the bar and how fast they fade were measured on a timbila by Oliveira and Debut: the second one is about four times the note, and nobody tuned it. The gourd makes the note itself stronger, and a skin over its hole buzzes while the sound is loud. How strong it buzzes is our estimate.",
+   "with": {
+    "free": true,
+    "tones": [[1, 0, 1], [1.87, -19, 0.11], [4.05, -13, 0.16], [9.2, -22, 0.07]],
+    "ring": 0.9,
+    "size": 0.9,
+    "ms": 1.5,
+    "soft": 0.35,
+    "buzz": {"db": -9, "over": -17, "tones": [[900, -6, 0.012], [1650, 0, 0.01], [2700, -2, 0.008], [4100, -8, 0.006]]},
+    "crowd": {"from": 1300, "db": -24, "t60": 0.09, "slope": 5},
+    "knock": {"db": -30, "at": 1100, "time": 0.012}
+   }
+  },
+  "marimba-de-chonta": {
+   "source": "struck-chonta",
+   "recipe": "beaten",
+   "what": "Calculated: a stick with raw rubber on a bar of palm wood over a tube of cane",
+   "basis": "All 24 notes are those of a marimba by Francisco Tenorio, as the study measured them. The bar has its next tone at 2.76 times the note, with a sixth of its strength, and the closed tube adds one at 3 times. Both numbers are from the same study. The short ring is estimated.",
+   "with": {
+    "free": true,
+    "tones": [[1, 0, 1], [2.76, -15, 0.3], [3.0, -26, 0.5], [5.4, -25, 0.14], [8.9, -33, 0.08]],
+    "ring": 0.72,
+    "size": 0.55,
+    "ms": 1.25,
+    "soft": 0.4,
+    "thump": [[140, -27, 0.08]],
+    "crowd": {"from": 1500, "db": -26, "t60": 0.09, "slope": 5},
+    "knock": {"db": -30, "at": 1300, "time": 0.012}
+   }
+  },
+  "dan-da": {
+   "source": "struck-dan-da",
+   "recipe": "beaten",
+   "what": "Calculated: a hard mallet on a free bar of stone",
+   "basis": "The seven notes are those that Jaap Kunst measured on the stones. A free bar has its next tones near 2.8 and 5.5 times the note: that is the law of the bar and no measurement. Stone loses little, so the bar rings on for one to two seconds, which is an estimate.",
+   "with": {
+    "free": true,
+    "tones": [[1, 0, 1], [2.81, -9, 0.55], [3.7, -20, 0.35], [5.5, -13, 0.36], [7.4, -24, 0.22], [9.1, -20, 0.2], [13.6, -28, 0.12]],
+    "ring": 1.35,
+    "size": 0.35,
+    "ms": 0.85,
+    "soft": 0.3,
+    "crowd": {"from": 2600, "db": -26, "t60": 0.1, "slope": 3},
+    "knock": {"db": -30, "at": 2600, "time": 0.01}
+   }
+  },
+  "pyeongyeong": {
+   "source": "struck-pyeongyeong",
+   "recipe": "beaten",
+   "what": "Calculated: a hammer of horn on a hanging stone",
+   "basis": "Junehee Yoo measured the stones: the second tone stands at 1.5 times the note, a pure fifth above it, and the third one at 2.3 times. The tones above these and the length of the ring are estimated. The page plays the plain half steps, but the lowest stone in the study is 18 hundredths of a half step higher.",
+   "with": {
+    "free": true,
+    "tones": [[1, 0, 1], [1.5, -8, 0.8], [2.3, -13, 0.6], [3.35, -19, 0.4], [4.7, -23, 0.28], [6.6, -28, 0.18]],
+    "ring": 1.75,
+    "size": 0.45,
+    "ms": 0.62,
+    "soft": 0.3,
+    "knock": {"db": -24, "at": 3200, "time": 0.008}
+   }
+  },
+  "bianzhong": {
+   "source": "struck-bianzhong",
+   "recipe": "beaten",
+   "what": "Calculated: a wooden mallet on a bronze bell that has two notes",
+   "basis": "The notes are those that were measured on ten bells of the Marquis Yi of Zeng. Each bell gives one note at the middle and one at the side, and the other one sounds along, about 20 dB softer. The next tone stands at 2.83 times the middle note. These numbers are from Jie Pan. The bell is flat, so it stops soon: how soon is our estimate.",
+   "with": {
+    "free": true,
+    "sets": {
+     "55": [[1, 0, 1], [1.2702, -20, 0.85], [2.83, -15, 0.3], [3.05, -20, 0.26], [4.6, -24, 0.16], [6.3, -30, 0.1]],
+     "59": [[1, 0, 1], [0.7873, -20, 1.1], [2.2281, -17, 0.32], [2.4013, -14, 0.28], [3.6216, -23, 0.17], [4.96, -29, 0.11]],
+     "57": [[1, 0, 1], [1.2577, -20, 0.85], [2.83, -15, 0.3], [3.05, -20, 0.26], [4.6, -24, 0.16], [6.3, -30, 0.1]],
+     "61": [[1, 0, 1], [0.7951, -20, 1.1], [2.2501, -17, 0.32], [2.425, -14, 0.28], [3.6574, -23, 0.17], [5.009, -29, 0.11]],
+     "60": [[1, 0, 1], [1.1878, -20, 0.85], [2.83, -15, 0.3], [3.05, -20, 0.26], [4.6, -24, 0.16], [6.3, -30, 0.1]],
+     "63": [[1, 0, 1], [0.8419, -20, 1.1], [2.3825, -17, 0.32], [2.5677, -14, 0.28], [3.8726, -23, 0.17], [5.3038, -29, 0.11]],
+     "62": [[1, 0, 1], [1.2086, -20, 0.85], [2.83, -15, 0.3], [3.05, -20, 0.26], [4.6, -24, 0.16], [6.3, -30, 0.1]],
+     "65": [[1, 0, 1], [0.8274, -20, 1.1], [2.3416, -17, 0.32], [2.5236, -14, 0.28], [3.8061, -23, 0.17], [5.2127, -29, 0.11]],
+     "64": [[1, 0, 1], [1.1947, -20, 0.85], [2.83, -15, 0.3], [3.05, -20, 0.26], [4.6, -24, 0.16], [6.3, -30, 0.1]],
+     "67": [[1, 0, 1], [0.837, -20, 1.1], [2.3688, -17, 0.32], [2.5529, -14, 0.28], [3.8503, -23, 0.17], [5.2732, -29, 0.11]],
+     "69": [[1, 0, 1], [1.2072, -20, 0.85], [2.83, -15, 0.3], [3.05, -20, 0.26], [4.6, -24, 0.16], [6.3, -30, 0.1]],
+     "72": [[1, 0, 1], [0.8284, -20, 1.1], [2.3443, -17, 0.32], [2.5265, -14, 0.28], [3.8105, -23, 0.17], [5.2187, -29, 0.11]],
+     "74": [[1, 0, 1], [1.1954, -20, 0.85], [2.83, -15, 0.3], [3.05, -20, 0.26], [4.6, -24, 0.16], [6.3, -30, 0.1]],
+     "77": [[1, 0, 1], [0.8365, -20, 1.1], [2.3674, -17, 0.32], [2.5514, -14, 0.28], [3.8481, -23, 0.17], [5.2702, -29, 0.11]],
+     "76": [[1, 0, 1], [1.2051, -20, 0.85], [2.83, -15, 0.3], [3.05, -20, 0.26], [4.6, -24, 0.16], [6.3, -30, 0.1]],
+     "79": [[1, 0, 1], [0.8298, -20, 1.1], [2.3483, -17, 0.32], [2.5309, -14, 0.28], [3.8171, -23, 0.17], [5.2277, -29, 0.11]],
+     "78": [[1, 0, 1], [1.2454, -20, 0.85], [2.83, -15, 0.3], [3.05, -20, 0.26], [4.6, -24, 0.16], [6.3, -30, 0.1]],
+     "81": [[1, 0, 1], [1.1803, -20, 0.85], [2.83, -15, 0.3], [3.05, -20, 0.26], [4.6, -24, 0.16], [6.3, -30, 0.1]],
+     "84": [[1, 0, 1], [0.8472, -20, 1.1], [2.3977, -17, 0.32], [2.5841, -14, 0.28], [3.8973, -23, 0.17], [5.3376, -29, 0.11]]
+    },
+    "ring": 2.3,
+    "size": 0.6,
+    "ms": 1.15,
+    "soft": 0.35,
+    "pair": [2.5, -14],
+    "crowd": {"from": 2500, "db": -30, "t60": 0.3, "slope": 3},
+    "knock": {"db": -27, "at": 1500, "time": 0.015}
+   }
+  },
+  "jal-tarang": {
+   "source": "struck-jal-tarang",
+   "recipe": "beaten",
+   "what": "Calculated: a thin bamboo stick on the rim of a china bowl with water",
+   "basis": "The rim swings like a thin ring. The law of the ring puts its tones at 1, 2.8, 5.4 and 8.8 times the note, and we found no measurement of a real bowl. The water makes the wall heavier and is already in the pitch. The range is that of a real set. The ring of one to two seconds is our estimate.",
+   "with": {
+    "free": true,
+    "tones": [[1, 0, 1], [2.8, -10, 0.5], [5.4, -18, 0.28], [8.8, -27, 0.16]],
+    "ring": 2.3,
+    "size": 0.5,
+    "ms": 0.48,
+    "soft": 0.25,
+    "pair": [3.2, -9],
+    "knock": {"db": -25, "at": 3600, "time": 0.007}
+   },
+   "keys": [84, 89, 95, 101]
+  },
+  "gender": {
+   "source": "struck-cdm",
+   "recipe": "beaten",
+   "what": "Calculated: a soft padded disc on a thin bronze bar over its tube. The tone stops when the key comes up, as the hand of the player stops it",
+   "basis": "All 14 notes and the length of the ring were measured on a real gender in Porto: a bar needs about 17 seconds to become 60 dB weaker. The tube makes the note itself strong, and the next tones are 13 to 45 dB softer, near 3, 4.4 and 12 times the note. The low bars have more of them.",
+   "with": {
+    "release": 0.22,
+    "sets": {
+     "45": [[1, 0, 1], [3.0, -30, 0.5], [4.4, -20, 0.3], [5.5, -13, 0.03], [8.6, -22, 0.12], [12.4, -23, 0.2], [17.5, -30, 0.14], [24, -36, 0.1], [33, -42, 0.06]],
+     "52": [[1, 0, 1], [3.0, -33, 0.5], [4.3, -26, 0.32], [5.5, -21, 0.04], [8.6, -30, 0.14], [12.4, -30, 0.2], [17.5, -38, 0.12]],
+     "62": [[1, 0, 1], [3.0, -37, 0.5], [4.4, -31, 0.32], [5.5, -30, 0.1], [12.4, -37, 0.22]]
+    },
+    "exact": false,
+    "ring": 16.5,
+    "size": 0.05,
+    "ms": 1.5,
+    "soft": 0.75,
+    "rise": 0.018,
+    "longest": 9,
+    "pair": [1.1, -22],
+    "knock": {"db": -29, "at": 330, "time": 0.03},
+    "thump": [[190, -30, 0.12]]
+   }
+  },
+  "gong-ageng": {
+   "source": "struck-cdm",
+   "recipe": "beaten",
+   "what": "Calculated: one soft stroke on the knob of the great gong, and on the smaller gong suwukan",
+   "basis": "A sum of the tones that we measured on two gongs of the gamelan in Porto, with the time of each one. In the great gong two tones lie near 99 and 100 Hz, and together they make the slow wave. The tone near 80 Hz lasts longest. The deepest one, 49.7 Hz, is there but very weak, and one hears the 99 Hz above it. Small loudspeakers hardly play such low tones.",
+   "with": {
+    "free": true,
+    "sets": {
+     "31": [
+      [1.99859, 5, 17, 0.1],
+      [2.0171, 5.5, 12, 0.07],
+      [1.61275, -3.5, 40, 0.08],
+      [1.0, -34, 30, 0.1],
+      [1.73164, -26, 60, 0.1],
+      [2.43593, -19, 30, 0.5],
+      [2.61175, -18, 28, 0.06],
+      [2.97264, -26, 34, 1],
+      [4.25025, -18, 38, 0.8],
+      [4.61617, -18, 22, 1],
+      [4.89298, -15, 11, 0.05],
+      [5.61517, -24, 20, 0.4],
+      [5.83786, -26, 24, 1.4],
+      [6.2587, -21, 34, 0.2]
+     ],
+     "36": [
+      [2.31652, 2.5, 24, 0.05],
+      [2.30822, -7, 20, 0.1],
+      [1.90133, 3.5, 18, 0.05],
+      [2.00125, 2.5, 14, 0.05],
+      [1.60626, -2, 50, 0.08],
+      [1.68034, -4, 45, 0.1],
+      [1.0, -5.5, 26, 0.08],
+      [2.42381, -20, 55, 0.1],
+      [2.55208, -16, 34, 0.1],
+      [2.6805, -20, 28, 0.1],
+      [3.10728, -22, 55, 0.1],
+      [3.73861, -23, 35, 0.1],
+      [4.48567, -19, 34, 0.1],
+      [4.63164, -6, 25, 0.15],
+      [5.10039, -23, 26, 0.2],
+      [5.56883, -12, 21, 0.6],
+      [5.59624, -14, 20, 0.4]
+     ]
+    },
+    "ring": 1,
+    "size": 0,
+    "ms": 2.2,
+    "soft": 0,
+    "longest": 13,
+    "crowd": {"from": 560, "db": -19, "t60": 0.45, "slope": 3.5},
+    "knock": {"db": -17, "at": 190, "time": 0.12, "q": 0.5}
+   }
+  },
+  "kulintang": {
+   "source": "struck-kulintang",
+   "recipe": "beaten",
+   "what": "Calculated: a light wooden stick on the knob of a small iron gong",
+   "basis": "A set of eight iron gongs from a market in Sabah was measured in a laboratory, and each gong here has its own measured tones. A stroke on the knob makes the lowest one much stronger than the others. How strong the others are and how long the metal rings is our estimate. Sets of bronze from Mindanao have other notes.",
+   "with": {
+    "free": true,
+    "sets": {
+     "87": [[1.0, 0, 1], [1.3073, -13, 0.7], [3.1887, -19, 0.39], [3.6161, -23, 0.36]],
+     "84": [[1.0, 0, 1], [1.327, -13, 0.7], [2.9791, -18, 0.4], [3.0834, -22, 0.39], [3.2626, -19, 0.38], [3.5972, -23, 0.36], [3.8493, -20, 0.34], [4.0038, -24, 0.33]],
+     "82": [
+      [1.0, 0, 1],
+      [1.4101, -13, 0.7],
+      [2.7281, -18, 0.42],
+      [3.06, -21, 0.4],
+      [3.2056, -19, 0.38],
+      [3.5321, -22, 0.36],
+      [3.9347, -20, 0.34],
+      [4.2216, -24, 0.32],
+      [4.5514, -22, 0.31]
+     ],
+     "79": [
+      [1.0, 0, 1],
+      [1.4583, -13, 0.7],
+      [2.4609, -17, 0.45],
+      [2.7487, -21, 0.42],
+      [2.9179, -18, 0.41],
+      [3.5896, -23, 0.36],
+      [3.9381, -20, 0.34],
+      [4.125, -24, 0.33],
+      [4.5, -22, 0.31]
+     ],
+     "77": [
+      [1.0, 0, 1],
+      [1.4184, -13, 0.7],
+      [2.4227, -17, 0.45],
+      [3.4312, -22, 0.37],
+      [3.6979, -20, 0.35],
+      [3.8681, -23, 0.34],
+      [4.1092, -21, 0.33],
+      [4.4965, -25, 0.31],
+      [4.9688, -23, 0.29]
+     ],
+     "75": [
+      [1.0, 0, 1],
+      [1.4663, -13, 0.7],
+      [2.0048, -15, 0.8],
+      [4.0929, -24, 0.33],
+      [4.6651, -22, 0.3],
+      [4.9631, -26, 0.29],
+      [5.3429, -23, 0.27],
+      [5.6635, -27, 0.26],
+      [6.0144, -25, 0.25]
+     ],
+     "70": [
+      [1.0, 0, 1],
+      [1.4937, -13, 0.7],
+      [2.0042, -15, 0.8],
+      [4.2574, -24, 0.32],
+      [4.6941, -22, 0.3],
+      [5.0759, -26, 0.28],
+      [5.3692, -24, 0.27],
+      [6.4346, -29, 0.24],
+      [7.2152, -28, 0.22]
+     ],
+     "68": [
+      [1.0, 0, 1],
+      [1.6682, -13, 0.7],
+      [4.5118, -22, 0.31],
+      [5.1848, -26, 0.28],
+      [5.5095, -24, 0.27],
+      [6.237, -28, 0.24],
+      [6.4905, -26, 0.24],
+      [7.7346, -32, 0.21],
+      [11.0474, -36, 0.15]
+     ]
+    },
+    "ring": 1.7,
+    "size": 0.5,
+    "ms": 0.75,
+    "soft": 0.35,
+    "pair": [2.2, -15],
+    "thump": [[150, -28, 0.08]],
+    "knock": {"db": -24, "at": 2800, "time": 0.009}
+   }
+  },
+  "handpan": {
+   "source": "struck-hang",
+   "recipe": "beaten",
+   "what": "Calculated: a finger on a dent in a shell of steel",
+   "basis": "Each dent is hammered so that its first three tones stand at 1 : 2 : 3. Morrison and Rossing measured this, and also two more tones that do not fit, near 7.5 and 8.2 times the note. The other dents answer when they have a tone in common, and the air in the body hums softly near D2. The length of the ring is our estimate.",
+   "with": {
+    "free": true,
+    "tones": [[1, 0, 1], [2.004, -8, 0.75], [3.006, -13, 0.5], [7.5, -31, 0.07], [8.16, -33, 0.06]],
+    "mates": [50, 57, 58, 60, 62, 64, 65, 69],
+    "ring": 3.6,
+    "size": 0.35,
+    "ms": 1.9,
+    "soft": 0.3,
+    "longest": 5,
+    "thump": [[73.4, -22, 0.5]],
+    "crowd": {"from": 900, "db": -32, "t60": 0.11, "slope": 3},
+    "knock": {"db": -27, "at": 700, "time": 0.018}
+   }
+  },
+  "marimbula": {
+   "source": "struck-marimbula",
+   "recipe": "beaten",
+   "what": "Calculated: a finger on a steel tongue over a wooden box",
+   "basis": "A tongue that is held at one end has its next tones at 6.3 and 17.5 times the note. That is the law of the bar. The box of 22 liters gives the thump and adds soft tones at 2 and 3 times the note. The notes are those of a marimbol in Veracruz, in the even steps of a piano, which is an assumption. The short ring is our estimate.",
+   "with": {
+    "free": true,
+    "tones": [[1, 0, 1], [2, -11, 0.7], [3, -18, 0.5], [4, -25, 0.4], [6.27, -19, 0.12], [17.5, -32, 0.04]],
+    "ring": 0.52,
+    "size": 0.35,
+    "ms": 1.0,
+    "soft": 0.45,
+    "thump": [[112, -12, 0.13], [228, -15, 0.08], [415, -19, 0.05]],
+    "crowd": {"from": 520, "db": -26, "t60": 0.08, "slope": 3},
+    "knock": {"db": -22, "at": 1500, "time": 0.012}
+   }
+  },
+  "uhadi": {
+   "source": "struck-uhadi",
+   "recipe": "gourdBow",
+   "what": "Calculated: a stalk of grass on one long wire, and an open gourd that brings out one partial",
+   "basis": "A wire of 115 to 130 cm sounds with all its partials. It has two deep notes, a whole tone apart: free and pinched. For the higher keys the same wire is struck, and the gourd at the chest makes the partial 3, 4 or 5 step forward. The steps are from Tandile Mandela. The height and the strength of the gourd are our choice.",
+   "with": {
+    "free": true,
+    "wires": [41, 43],
+    "partials": [3, 4, 5],
+    "place": 0.14,
+    "ring": 3.4,
+    "lift": 13,
+    "swell": 0.11
+   }
+  },
+  "k-long-put": {
+   "source": "struck-k-long-put",
+   "recipe": "clappedTube",
+   "what": "Calculated: two hollow hands clap in front of a tube of bamboo",
+   "basis": "One short push of air makes the air in the tube swing. From C3 up the tubes are open at both ends, from 120 cm down to 42 cm, and the lower ones are closed at the far end: this gives an octave more depth. The length of the push and the quick end are our estimate.",
+   "with": {
+    "free": true,
+    "open": 48,
+    "ring": 0.42,
+    "puff": 3.4,
+    "breath": 0.5,
+    "hands": {"db": -21, "at": 850, "time": 0.03}
+   },
+   "keys": [43, 47, 48, 55, 60, 67]
+  },
+  "angklung": {
+   "source": "struck-angklung",
+   "recipe": "shakenTubes",
+   "what": "Calculated: three tubes of bamboo in one frame that a hand shakes as long as the key is down",
+   "basis": "The tubes sound the same note in three octaves. With each shake their feet hit the end of the slot, about ten times in a second, and each knock fades within two tenths of a second. No two knocks are the same. The speed of the hand and the tones of the bamboo are our estimate.",
+   "with": {
+    "release": 0.2,
+    "tubes": [[1, 0], [2, -4], [4, -11]],
+    "tones": [[1, 0, 0.2], [2.72, -15, 0.09], [5.2, -19, 0.05], [8.1, -22, 0.035]],
+    "knocks": 10,
+    "uneven": 0.32,
+    "seconds": 3.2,
+    "ms": 0.9
+   },
+   "keys": [43, 55, 67, 72, 84]
+  },
+  "kayamb": {
+   "source": "struck-kayamb",
+   "recipe": "seedRattle",
+   "what": "Calculated: some hundreds of hard seeds that slide in a flat box of thin stalks",
+   "basis": "Each seed knocks at the stalks on its way, and all together give a hiss that swells. At the wall they arrive nearly at the same time, and this is the beat. The box is 50 by 40 cm and 3 cm thick. The number of the seeds, their speed and the tones of the box are our estimate.",
+   "with": {
+    "free": true,
+    "waves": {
+     "60": [
+      {"at": 0, "time": 0.27, "count": 900, "db": -5, "hit": {"count": 260, "time": 0.034, "db": 4.5}},
+      {"at": 0.36, "time": 0.25, "count": 800, "db": -6, "hit": {"count": 240, "time": 0.038, "db": 3.5}}
+     ],
+     "62": [{"at": 0, "time": 0.62, "count": 1500, "db": -2, "hit": {"count": 150, "time": 0.07, "db": 1}}],
+     "64": [{"at": 0, "time": 0.085, "count": 170, "db": -9, "hit": {"count": 320, "time": 0.024, "db": 8}}]
+    },
+    "quieter": {"62": -8},
+    "shell": [[520, -18, 0.03], [1150, -9, 0.02], [1900, -3, 0.014], [2700, -1, 0.011], [3700, 0, 0.009], [4900, -1, 0.008], [6300, -3, 0.007], [8200, -6, 0.006], [10800, -10, 0.005]],
+    "ms": 0.13
+   },
+   "pads": {
+    "60": "There and back",
+    "62": "A soft swing",
+    "64": "A hard beat"
+   }
+  },
+  "haudenosaunee-horn-rattle": {
+   "source": "struck-horn-rattle",
+   "recipe": "seedRattle",
+   "what": "Calculated: one stroke of a cow horn with small balls inside, and a fast shake",
+   "basis": "When the horn hits the hand or the thigh, all balls jump and reach the wall within some thousandths of a second. The horn of 25 cm is a thin hard shell that sounds a little hollow. The number of the balls, their speed and the tones of the horn are our estimate.",
+   "with": {
+    "free": true,
+    "waves": {
+     "60": [{"at": 0, "time": 0.017, "count": 48, "db": 0, "shape": "shot"}, {"at": 0.041, "time": 0.05, "count": 16, "db": -15, "shape": "shot"}],
+     "62": [
+      {"at": 0.0, "time": 0.016, "count": 40, "db": -3, "shape": "shot"},
+      {"at": 0.0804, "time": 0.019, "count": 40, "db": -1.5, "shape": "shot"},
+      {"at": 0.1503, "time": 0.022, "count": 40, "db": 0, "shape": "shot"},
+      {"at": 0.2378, "time": 0.016, "count": 40, "db": -1.5, "shape": "shot"},
+      {"at": 0.3077, "time": 0.019, "count": 40, "db": 0, "shape": "shot"},
+      {"at": 0.3776, "time": 0.022, "count": 40, "db": -1.5, "shape": "shot"},
+      {"at": 0.465, "time": 0.016, "count": 40, "db": 0, "shape": "shot"},
+      {"at": 0.535, "time": 0.019, "count": 40, "db": -1.5, "shape": "shot"},
+      {"at": 0.6224, "time": 0.022, "count": 40, "db": 0, "shape": "shot"},
+      {"at": 0.6923, "time": 0.016, "count": 40, "db": -1.5, "shape": "shot"},
+      {"at": 0.7622, "time": 0.019, "count": 40, "db": 0, "shape": "shot"},
+      {"at": 0.8497, "time": 0.022, "count": 40, "db": -1.5, "shape": "shot"},
+      {"at": 0.9196, "time": 0.016, "count": 40, "db": 0, "shape": "shot"},
+      {"at": 1.007, "time": 0.019, "count": 40, "db": -1.5, "shape": "shot"},
+      {"at": 1.0769, "time": 0.022, "count": 40, "db": 0, "shape": "shot"}
+     ]
+    },
+    "shell": [[1180, 0, 0.022], [1950, -3, 0.016], [2650, -2, 0.012], [3500, -1, 0.01], [4600, -2, 0.008], [5900, -5, 0.007], [7600, -10, 0.006]],
+    "ms": 0.16
+   },
+   "pads": {
+    "60": "One stroke",
+    "62": "A fast shake"
+   }
+  },
+  "cristal-baschet": {
+   "source": "struck-cristal",
+   "recipe": "rubbed",
+   "what": "Calculated: a wet finger strokes a rod of glass, and a rod of steel swings with it",
+   "basis": "The finger sticks and slips once in each swing, as a bow does, and one swing of the metal is much stronger than all others, as Gautier and his colleagues measured it. So the tone is nearly pure. How strong the higher partials are, the slow start and the long end are our estimate.",
+   "with": {
+    "release": 1.1,
+    "shape": [0, -22, -27, -36, -39, -46, -50],
+    "attack": 0.22,
+    "scoop": 6,
+    "hiss": {"db": -50},
+    "drift": 3,
+    "alive": 2.6,
+    "lufs": -17.5,
+    "wobble": {"rate": 4.3, "cents": 3, "db": 0.8, "after": 0.4},
+    "seconds": 3
+   },
+   "keys": [43, 55, 67, 79]
+  }
+ }
+}

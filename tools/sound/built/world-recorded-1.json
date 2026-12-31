@@ -1,0 +1,129 @@
+{
+ "bansuri": {
+  "64": {
+   "cents": 52,
+   "loop": [
+    1.019819,
+    1.673628
+   ],
+   "match": 0.999,
+   "file": "bansuri/64.mp3",
+   "bytes": 10482,
+   "url": "https://cdn.freesound.org/previews/179/179694_1859932-hq.mp3#t=.3,4.45"
+  },
+  "76": {
+   "cents": 54,
+   "loop": [
+    1.409116,
+    2.067687
+   ],
+   "match": 0.997,
+   "file": "bansuri/76.mp3",
+   "bytes": 15630,
+   "url": "https://cdn.freesound.org/previews/179/179694_1859932-hq.mp3#t=4.7,8.8"
+  },
+  "84": {
+   "cents": -19,
+   "loop": [
+    1.206327,
+    3.929773
+   ],
+   "match": 0.998,
+   "file": "bansuri/84.mp3",
+   "bytes": 30086,
+   "url": "https://cdn.freesound.org/previews/179/179694_1859932-hq.mp3#t=9.5,14.7"
+  }
+ },
+ "duduk": {
+  "54": {
+   "cents": 46,
+   "loop": [
+    1.409116,
+    2.658481
+   ],
+   "match": 0.966,
+   "file": "duduk/54.mp3",
+   "bytes": 19089,
+   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=0,4.35"
+  },
+  "56": {
+   "cents": 27,
+   "loop": [
+    0.818526,
+    2.14483
+   ],
+   "match": 0.974,
+   "file": "duduk/56.mp3",
+   "bytes": 15135,
+   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=4.75,9.6"
+  },
+  "58": {
+   "cents": -41,
+   "loop": [
+    1.108571,
+    2.450295
+   ],
+   "match": 0.898,
+   "file": "duduk/58.mp3",
+   "bytes": 17996,
+   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=10.1,14.4"
+  },
+  "60": {
+   "cents": -66,
+   "loop": [
+    0.800204,
+    2.003469
+   ],
+   "match": 0.968,
+   "file": "duduk/60.mp3",
+   "bytes": 14459,
+   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=15.2,19.9"
+  },
+  "63": {
+   "cents": -63,
+   "loop": [
+    1.013946,
+    2.268231
+   ],
+   "match": 0.969,
+   "file": "duduk/63.mp3",
+   "bytes": 15708,
+   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=25.9,30.8"
+  },
+  "66": {
+   "cents": 16,
+   "loop": [
+    1.415624,
+    2.628413
+   ],
+   "match": 0.996,
+   "file": "duduk/66.mp3",
+   "bytes": 18516,
+   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=35.9,40"
+  },
+  "69": {
+   "cents": -8,
+   "loop": [
+    0.800272,
+    2.001338
+   ],
+   "match": 0.974,
+   "file": "duduk/69.mp3",
+   "bytes": 15863,
+   "url": "https://cdn.freesound.org/previews/380/380472_7030842-hq.mp3#t=44.4,47.6"
+  }
+ },
+ "vuvuzela": {
+  "58": {
+   "cents": 11,
+   "loop": [
+    0.910612,
+    3.184308
+   ],
+   "match": 0.999,
+   "file": "vuvuzela/58.mp3",
+   "bytes": 21791,
+   "url": "https://cdn.freesound.org/previews/102/102634_1179015-hq.mp3"
+  }
+ }
+}
