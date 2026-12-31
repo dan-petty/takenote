@@ -1,9 +1,11 @@
-// The right arm of the MetroGnome: an upper arm, a forearm, and the baton that goes on from it. No imports, so that node can test it. build/gnome.js draws it.
+// The arms of the MetroGnome: armAt() for the right one, an upper arm, a forearm, and the baton that goes on from it, and reach() for the left one. No imports, so that node can test it. build/gnome.js draws it.
 // After the rules of Karl W. Gehrkens, Essentials in Conducting (1919), chapter 3, https://www.gutenberg.org/ebooks/22392: the elbow stays well away from the body, the wrist is loose, the whole arm moves in the first beat, and mostly the forearm and the wrist in the others.
 // Units are meters for a gnome of about one meter. He looks to +z, so his right side is -x.
 /** From the shoulder to the elbow, from there to the hand, and from the hand to the point of the baton. */
 export const SHOULDER = [-.13, .39, .03], UPPER = .18, FORE = .2, BATON = .46;
-/** The outline of his body from the floor to the neck, as [radius, height]. The arm must stay outside. */
+/** Where his left hand rests: on his hip. */
+export const LEFT = [.21, .227, .086];
+/** The outline around his body and his clothes from the floor to the neck, as [radius, height]. The arm must stay outside. */
 export const BODY = [[0, 0], [.215, 0], [.232, .025], [.222, .1], [.185, .24], [.155, .36], [.118, .43], [.06, .46], [0, .46]];
 /**
  * The joints for a place of core/beat.js: { elbow, hand, tip }, each [x, y, z]. The place is [x, y]: x to the right of the conductor, y up, and the first beat falls to y = 0.
@@ -16,4 +18,11 @@ export function armAt([x, y]) {
   const dx = -.67 - .23 * x + .02 * y - elbow[0], dy = .19 + .56 * y / (1 + .22 * y) - elbow[1], dz = Math.sqrt(far ** 2 - dx * dx - dy * dy), flat = Math.hypot(dx, dz);
   const dip = Math.asin(BATON * Math.sin(bend) / far), along = FORE * Math.cos(dip) / far, below = FORE * Math.sin(dip) / far, level = along + below * dy / flat; // the hand is a little below the straight line from the elbow to the point
   return { elbow, hand: [elbow[0] + dx * level, elbow[1] + dy * along - flat * below, elbow[2] + dz * level], tip: [elbow[0] + dx, elbow[1] + dy, elbow[2] + dz] };
+}
+/**
+ * An arm whose hand goes to a place: { elbow, hand }. from: its shoulder. to: where the hand should be; it stops on the way to what is too far or too near for it. pole: the side to which the elbow points, here out, down and back for the left arm.
+ */
+export function reach(from, to, pole = [.8, -.55, -.5]) {
+  const by = to.map((v, i) => v - from[i]), l = Math.hypot(...by) || 1e-6, n = by.map(v => v / l), d = Math.min(UPPER + FORE - 1e-4, Math.max(.07, l)), a = (UPPER ** 2 - FORE ** 2 + d * d) / (2 * d), h = Math.sqrt(UPPER ** 2 - a * a), dot = pole.reduce((s, v, i) => s + v * n[i], 0), side = pole.map((v, i) => v - dot * n[i]), k = h / Math.hypot(...side);
+  return { elbow: from.map((v, i) => v + n[i] * a + side[i] * k), hand: from.map((v, i) => v + n[i] * d) };
 }

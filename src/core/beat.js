@@ -1,5 +1,6 @@
-// The beat: meters, tempo, and the way of a baton. For the MetroGnome, for a real score, and for the games. No imports, so that node can test it.
+// The beat: meters, tempo, and the way of a baton. For the MetroGnome, for a real score, and for the games. Without three.js, so that node can test it.
 // The ways of two, three, four and six beats follow Karl W. Gehrkens, Essentials in Conducting (1919), chapters 3 to 5, https://www.gutenberg.org/ebooks/22392: the first beat goes down, the last one up, the baton makes a rebound at each beat, and it waits in a hold.
+import { CALM, fade, swing } from './beard.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const SLOWEST = 20, FASTEST = 300;
 
@@ -84,10 +85,12 @@ const WAYS = { // five: he beats a two and a three, or a three and a two. This o
   5: [[0, 0], [-.35, .03], [-.68, .06], [.62, .03], [.14, .22]],
   6: [[0, 0], [-.3, .03], [-.62, .06], [.62, .03], [.4, .12], [.12, .26]],
 };
-/** Where he holds the baton when he does nothing: low, beside him. */
-const REST = [.15, -.25];
-/** After the last beat the baton sinks to its rest in SINK seconds: its place `sec` seconds later. from: where it was. to: where it belongs now, when he begins again before it is down. */
-export const SINK = .6, sinkAt = (from, sec, to = REST) => { const e = smooth(clamp(sec / SINK, 0, 1)); return to.map((v, i) => from[i] + (v - from[i]) * e); };
+/** Where he holds the baton when he does nothing: low, beside him. And his beard hangs still. */
+export const REST = [.05, -.22, 0, 0, 1];
+/** After the last beat the baton sinks to its rest in DOWN seconds, and the beard swings a little longer: all is still after SINK. sinkAt(): the place `sec` seconds later. from: where it was. to: where it belongs now, when he begins again before it is down. */
+const DOWN = .6; export const SINK = CALM, sinkAt = (from, sec, to = REST) => { const e = smooth(clamp(sec / DOWN, 0, 1)), old = fade(from.slice(2), sec), way = (a, b) => a + (b - a) * e; return to.map((v, i) => (i < 2 ? way(from[i], v) : i < 4 ? v + old[i - 2] : way(old[2], v))); };
+/** How far one place is from another: below a hair he need not be drawn again. */
+export const apart = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 /** How many beats a way can have. */
 export const MOST = 6;
 const spot = b => (b?.of ? WAYS[b.of][b.k].map(v => v * b.size) : REST), smooth = f => f * f * (3 - 2 * f), high = b => (b.k ? (b.of === 2 ? .52 : .42) : 1) * b.size;
@@ -112,13 +115,13 @@ export function phase(b, t) {
 export function lastOf(list, t) { let a = 0, z = list.length; while (a < z) { const m = (a + z) >> 1; if (list[m].t <= t) a = m + 1; else z = m; } return a - 1; }
 /**
  * Where the baton is at a moment. beats: [{ t, end, usual, k, of, size, short }] in the order of time; end is the time of the next beat. Before the first beat he lifts the baton, and after the last one he lets it sink.
- * Returns { at: [x, y], beat, since }: beat is the present one, or null, and since how many seconds ago it was.
+ * Returns { at, beat, since, beats, i, f }. at: [x, y] of the baton and then the swing of the beard, see beard.js. beat is the present one, or null, and since how many seconds ago it was. i, f: its number in the list `beats` and how far it has gone, for acting.js; -1 in the upbeat.
  */
 export function pose(beats, t) {
-  const i = lastOf(beats, t), a = beats[i], next = beats[i + 1], first = beats[0]; if (!first) return { at: [...REST], beat: null, since: Infinity };
-  if (!a) { const long = clamp(first.usual, .3, 1), f = 1 - (first.t - t) / long; return { at: f <= 0 ? [...REST] : stroke(null, first, f), beat: null, since: Infinity }; }
-  const since = t - a.t; if (!next && t > a.end) return { at: [...REST], beat: null, since };
-  return { at: stroke(a, next, phase(a, t), waits(a)), beat: a, since };
+  const i = lastOf(beats, t), a = beats[i], next = beats[i + 1], first = beats[0]; if (!first) return { at: [...REST], beat: null, since: Infinity, beats, i: -1, f: 0 };
+  if (!a) { const long = clamp(first.usual, .3, 1), f = 1 - (first.t - t) / long; return { at: f <= 0 ? [...REST] : [...stroke(null, first, f), ...REST.slice(2)], beat: null, since: Infinity, beats, i: -1, f: Math.max(0, f) }; }
+  const since = t - a.t, sway = f => swing(beats[i - 1], a, f, waits(a), a.n ?? i); if (!next && t > a.end) return { at: [...REST.slice(0, 2), ...fade(sway(1), t - a.end)], beat: null, since, beats, i, f: 1 };
+  const f = phase(a, t); return { at: [...stroke(a, next, f, waits(a)), ...sway(f)], beat: a, since, beats, i, f };
 }
 /** The whole way of one bar as points, for a line in the air, and the place of each beat. beat: a list of the beats of a bar, from beatAt() or follow(). */
 export function wayOf(beats, steps = 24) { return { line: beats.flatMap((a, i) => Array.from({ length: steps }, (_, j) => stroke(a, beats[(i + 1) % beats.length], j / steps))).concat([spot(beats[0])]), beats: beats.map(spot) }; }
@@ -155,7 +158,7 @@ export function follow({ events, bars, tune, at, clock }) {
   let j = 0, loud = null, cut = .4; for (const b of out) {
     let n = 0, force = 0, dur = 0; for (; j < events.length && events[j].start < b.end - 1e-3; j++) { const e = events[j]; n++; force += e.force; dur += Math.min(1, e.dur / (e.long || 1)); }
     if (n) { force /= n; loud = loud === null ? force : loud + (force - loud) * .7; cut += (clamp((.92 - dur / n) / .4, 0, 1) - cut) * .7; }
-    b.size = sizeAt(b.usual) * clamp(.55 + .6 * (loud ?? .6), .6, 1.15); b.short = cut;
+    b.size = sizeAt(b.usual) * clamp(.55 + .6 * (loud ?? .6), .6, 1.15); b.short = cut; b.loud = loud ?? .6;
   }
   return out;
 }

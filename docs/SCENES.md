@@ -78,9 +78,12 @@ These parts are for each scene, for example for a game or for the studies of a g
 
 | File | What it gives |
 | --- | --- |
-| `src/core/beat.js` | The meters, the beats of a metronome (`beatAt`) and of a score (`follow`), the place of the baton at each moment (`pose`), and the tempo that somebody taps (`tapper`). Plain arithmetic, tested in Node |
-| `src/core/arm.js` | The arm that holds the baton: `armAt(place)` gives his elbow, his hand and the point of the baton for each place of `pose`. Plain arithmetic, tested in Node |
-| `src/instruments/build/gnome.js` | The figure: `gnome(kit, { box })` returns `{ node, put, light, moves, lamp }` |
+| `src/core/beat.js` | The meters, the beats of a metronome (`beatAt`) and of a score (`follow`), the place of the baton and the swing of the beard at each moment (`pose`, which also says which beat it is and how far it has gone), and the tempo that somebody taps (`tapper`). Plain arithmetic, tested in Node |
+| `src/core/arm.js` | The arm that holds the baton: `armAt(place)` gives his elbow, his hand and the point of the baton for each place of `pose`, and `reach(from, to)` the same for the left arm, whose hand goes to any place. Plain arithmetic, tested in Node |
+| `src/core/beard.js` | The beard of the MetroGnome: `swing` says where it is in a beat, `fade` how it comes to rest, and `hang` gives the lines of its three locks. Plain arithmetic, tested in Node |
+| `src/core/acting.js` | His acting: `learn(beats, events, side)` writes into the beats of a piece what he has in mind there, `act(beats, i, f)` gives his pose at each moment of a beat, `wait(sec)` his pose while nothing sounds, and `bow(sec)` his bow. `fields()` makes a pose ready for `gnome.js`. It never changes the baton. Plain arithmetic, tested in Node |
+| `src/core/mime.js` | One call for each room: `mime(app, man)` moves the figure through his part. Call `tick(pose(beats, now))` in each picture while he leads and `tick()` while he waits, also without motion: where he is small on the screen, it takes away the lines of his age, which would be specks there. Call `end()` when a piece was played to its end |
+| `src/instruments/build/gnome.js` | The figure: `gnome(kit, { box, sits })` returns `{ node, put, pose, light, moves, feet, lamp }`. `pose({ … })` sets a gesture: the knees, the trunk, the head, the brows, the eyes (how far they are closed, and how much they smile), the left arm, the hat, the beard, and how far he has turned round. The table `REST` in the file names each field. `put(pose(beats, now).at)` only beats the time, without acting |
 | `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and the stage use it |
 | `src/core/timing.js` | For a visitor who plays in time: the count before a line (`countIn`), the judge of each tap, who learns what is usual for the visitor (`judge`), and the delay of a device from taps with a click (`delayOf`). Plain arithmetic, tested in Node |
 | `src/core/delay.js`, `src/scenes/practice/measure.js` | The sound delay of this visitor: the value for the whole page (`delayOn`), and the short test that finds it (`measure`). See [The sound delay](#the-sound-delay) |
@@ -88,9 +91,18 @@ These parts are for each scene, for example for a game or for the studies of a g
 | `src/sound/metronome.js`, `src/sound/click.js`, `src/sound/clock.js` | The clicks and the clock, see [SOUND.md](SOUND.md) |
 
 ```js
-const boss = leader({ eng, kit, still }, { size: .8 }); root.add(boss.node);
-const up = boss.lead(score, from, speed), show = perform(score.events, sound, { from, speed, lead: up }); boss.follow(show); // boss.tick() in tick(), and boss.follow(null) at the end
+const boss = leader({ eng, kit, still }, { size: .8 }); root.add(boss.node); // on a stage: root.add(before(boss.node, chief)) and turns: true, for he faces the players and turns round to the visitor for his bow
+const up = boss.lead(score, from, speed, placesOf(score.voices, ensemble)), show = perform(score.events, sound, { from, speed, lead: up }); boss.follow(show); // boss.tick() in tick()
+boss.follow(null, done); // done: the piece was played to its end, so he bows. He can leave when boss.busy is false
 ```
+
+How he acts comes from two sources: Karl W. Gehrkens, [Essentials in Conducting](https://www.gutenberg.org/ebooks/22392) (1919), for the breath before the attack, louder and softer, and the end of a note, and Brian Shelton, [The Misunderstood Left Hand](https://theinstrumentalist.com/april-may-2022/conductors-clinicthe-misunderstood-left-hand/) (The Instrumentalist, 2022), for the left hand that rests until it has something to say and the look before an entry. When you add a gesture, keep these rules:
+
+- The baton says the beat, and nothing may distract from it. The body moves around the baton and is lowest a moment after the beat.
+- A gesture needs a reason in the music: an entry, a change of loudness, a phrase, the end. Otherwise the left hand rests on his hip.
+- His usual look is calm. He blinks slowly every 4 to 7 seconds, but never on a first beat and never at an entry. He smiles with his eyes at the visitor and at the end of a piece.
+- The same moment gives the same pose. No random numbers, and nothing that depends on the pictures a second.
+- `node --test src/core/acting.test.mjs` checks all pieces of the page for jumps, for hurry, and for parts that go through each other.
 
 ### The sound delay
 

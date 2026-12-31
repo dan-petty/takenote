@@ -12,15 +12,15 @@ import { way } from './live.js';
  */
 export function metronome(sound, setup, { ended } = {}) {
   let wood = null, kind = null, beats = [], shown = [], back = [], to = null, ear = null, turn = 0; setup = { ...SETUP, click: 'wood', ...setup };
-  /** Put a beat at the end of the list. In silent bars the baton waits, so for the eye the beat before them lasts until the clicks come back. */
-  const add = (b, t) => { Object.assign(b, { t, zero: t, end: t + b.usual, sent: 0 }); beats.push(b); show(b); }, show = b => { if (b.silent) return; if (shown.length) shown.at(-1).end = b.t; shown.push(b); };
+  /** Put a beat at the end of the list. In silent bars the baton waits, so for the eye the beat before them lasts until the clicks come back. n: its number for the eye, see swing() in core/beard.js. */
+  const add = (b, t) => { Object.assign(b, { t, zero: t, end: t + b.usual, sent: 0 }); beats.push(b); show(b); }, show = b => { if (b.silent) return; const was = shown.at(-1); if (was) was.end = b.t; b.n ??= (was?.n ?? -1) + 1; shown.push(b); };
   const plan = until => { for (let b = beats.at(-1); b.t < until || !(shown.at(-1)?.t >= until); b = beats.at(-1)) add(after(setup, b), b.zero + b.usual); };
   const gone = () => { if (to) { stop(); ended?.(); } }, fill = until => {
     if (!beats.length) return; if (globalThis.document?.hidden) return gone(); const now = to.clock.currentTime; plan(until + 1);
     for (const b of beats) for (; b.sent < b.clicks.length; b.sent++) { const c = b.clicks[b.sent], t = b.zero + c.at * b.usual; if (t > until) return tidy(now); if (wood && t > now - .01) back.push({ t, take: to.put(wood[c.role], t) }); }
     tidy(now);
   };
-  const tidy = now => { back = back.filter(s => s.t > now - 1); const old = beats.findIndex(b => b.zero + b.usual > now - 3); if (old > 0) beats.splice(0, old); const k = shown.findIndex(b => b.end > now - 3); if (k > 0) shown.splice(0, k); };
+  const tidy = now => { back = back.filter(s => s.t > now - 1); const old = beats.findIndex(b => b.zero + b.usual > now - 3); if (old > 0) beats.splice(0, old); const k = shown.findIndex(b => b.end > now - 3) - 1 /* the swing of the beard begins with the beat before */; if (k > 0) shown.splice(0, k); };
   const quiet = from => { for (const { t, take } of back) if (t > from) take(); back = back.filter(s => s.t <= from); };
   const load = async () => { const id = setup.click; if (kind !== id) { wood = await clicks(sound, id); kind = id; } };
   const time = () => (to ? ear.seen() : 0);

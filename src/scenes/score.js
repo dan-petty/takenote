@@ -130,7 +130,7 @@ export default {
 
       /** The MetroGnome beats the time while the piece plays. He stands behind the tracks, so far away that no note hides him, and in the middle of what one sees: he covers nothing, and he moves on only when the camera does. */
       const boss = leader({ eng, kit, still }, { size: phone ? 1.6 : 2.4 }), spot = (az, [x, , z] = eng.ctl.target.toArray(), q = back - .5 - 1.4 * Math.max(...tracks[0].mine.map(e => TOP + heightOf(tracks[0], e)))) => V(clamp(x - (z - q) * Math.tan(clamp(az, -1.1, 1.1)), .5, end - .5), 0, q); boss.node.visible = false; root.add(boss.node);
-      const lead = () => { const on = !!st.show && beats.on && !still && st.above == null; if (on !== boss.node.visible) { boss.node.visible = on; eng.touch(); } if (!on) return; const p = spot(eng.ctl.getAzimuthalAngle()); if (p.distanceTo(boss.node.position) > .02) { boss.node.position.copy(p); eng.touch(); } boss.tick(); };
+      const lead = () => { const on = (!!st.show || boss.busy) && beats.on && !still && st.above == null; if (on !== boss.node.visible) { boss.node.visible = on; eng.touch(); } if (!on) return; const p = spot(eng.ctl.getAzimuthalAngle()); if (p.distanceTo(boss.node.position) > .02) { boss.node.position.copy(p); eng.touch(); } boss.tick(); };
 
       // What the visitor sees and hears.
       // What sounds has the color of sound, the note and its player. What the pointer, the caret or a click chose has only a mark.
@@ -149,11 +149,11 @@ export default {
       const sounding = () => { const text = st.show?.waiting ? 'The instruments load\u2026' : wordsAt(st.words, st.show?.time() ?? st.at); if (text !== st.said) said.textContent = st.said = text; /* what the visitor asked about a note stays until the next words */ };
       function start(from = 0, same) { // same: it goes on where it is, only the speed or the players are new, so a picture that the visitor turned stays
         st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; if (from >= length - .05) from = 0; st.at = from; if (!same) eng.hand = false; said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Stop'; st.said = null; st.words = told(bars, length, (a, b) => { const on = during(events, a, b); return listed(groups.filter(g => hears(g) && g.voices.some(v => on.has(v))).map(g => g.name)) || 'silence'; }, s.speed);
-        boss.node.visible = beats.on && !still && st.above == null; const up = boss.lead(score, from, s.speed), seats = placesOf(voices, piece && bands.find(b => b.piece?.score === piece.id));
+        boss.node.visible = beats.on && !still && st.above == null; const seats = placesOf(voices, piece && bands.find(b => b.piece?.score === piece.id)), up = boss.lead(score, from, s.speed, seats);
         st.show = perform(events, sound, { bars, place: seats, free: !piece?.own && !seats.steady, from, speed: s.speed, lead: same ? 0 : up /* the seconds of his upbeat */, hears: e => hears(groupOf(e.voice)), on: e => { const g = groupOf(e.voice); if (!hears(g)) return; st.on.add(e); g.hop = Math.max(g.hop, e.force); }, off: e => st.on.delete(e), change: () => { glow(); sounding(); }, end: () => stop(true), cut: () => stop() });
         boss.follow(st.show); if (wanted.on) sheet.show(); if (sheet.shown && !same) fold(true); /* on a phone the text makes room */ sheet.run(st.show, from); if (!was) refresh(); sounding(); eng.touch();
       }
-      function stop(done) { if (!st.show) return; const now = st.show.time(); st.show.stop(); st.show = null; boss.follow(null); st.on.clear(); st.at = done ? 0 : Math.min(now, length); sheet.run(null, st.at); play.textContent = 'Play'; said.setAttribute('aria-live', 'polite'); if (live()) { light(); lead(); glow(); idle(); if (done && !eng.hand) home(); refresh(); } }
+      function stop(done) { if (!st.show) return; const now = st.show.time(); st.show.stop(); st.show = null; boss.follow(null, done); st.on.clear(); st.at = done ? 0 : Math.min(now, length); sheet.run(null, st.at); play.textContent = 'Play'; said.setAttribute('aria-live', 'polite'); if (live()) { light(); lead(); glow(); idle(); if (done && !eng.hand) home(); refresh(); } }
       /** Back to the picture of the whole piece. */
       const home = () => { eng.fly({ zoom: eng.view.zoom || 1, target: V(...framed(st.t, eng.ctl.getAzimuthalAngle()).target) }, still ? 0 : 1100).then(() => live() && refresh()); };
       /** The printed notes below the drawing. They go along with the music, and a click on a note plays from there. */
@@ -173,7 +173,7 @@ export default {
       function tick(dt) {
         let busy = false; const near = (v, to, rate) => (Math.abs(to - v) < .004 ? to : v + (to - v) * (1 - Math.exp(-dt * rate)));
         st.show?.look(); // before the drawing, so that a light is in the same picture
-        if (st.show) { st.at = clamp(st.show.time(), 0, length); light(); /* a line, and lines are drawn over each picture */ follow(dt); lead(); if (st.wait !== st.show.waiting) { st.wait = st.show.waiting; sounding(); } }
+        if (st.show) { st.at = clamp(st.show.time(), 0, length); light(); /* a line, and lines are drawn over each picture */ follow(dt); lead(); if (st.wait !== st.show.waiting) { st.wait = st.show.waiting; sounding(); } } else if (boss.node.visible) lead(); // until his arm is down or his bow is over
         for (const g of groups) { if (g.hop > .01) { g.hop = still ? 0 : g.hop * Math.exp(-dt * 7); g.holder.position.y = eng.flat ? 0 : .16 * g.hop; busy = true; } const to = hears(g) ? 0 : 1; if (g.mute !== to) { g.mute = still ? to : near(g.mute, to, 9); for (const i of g.voices) body(tracks[i]); busy = true; } }
         const to = s.reads ? 1 : 0; if (st.r !== to) { st.r = still ? to : near(st.r, to, 4.5); for (const t of tracks) if (t.wr) { body(t); marks(t); } busy = true; if (st.r === to) { place(); refresh(); } }
         if (busy) eng.touch();
