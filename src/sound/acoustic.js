@@ -1,14 +1,15 @@
 // The recipes for the calculated acoustic instruments: they play what strings.js, tubes.js and voices.js calculate. See docs/SOUND.md.
 // This file does not import recipes.js, which imports this one: a circle of modules fails when a page loads them in another order.
+import { HALF, padded } from './sinc.js';
 import { lin } from './tone.js';
 import { answer, bowed, dog, plucked } from './strings.js';
 import { jet, lips, reed } from './tubes.js';
 import { beatbox, overtones, sung } from './voices.js';
 
 const kept = new Map(), MOST = 8e6; let held = 0;
-/** Calculated notes stay in memory, up to 8 million samples: a piece needs the same notes again and again, and a phone needs up to a second for one of them. */
+/** Calculated notes stay in memory, up to 8 million samples: a piece needs the same notes again and again, and a phone needs up to a second for one of them. They stand in padded(): so the mixer reads them without a copy. */
 function note(make, o) {
-  const key = make.name + JSON.stringify(o); let r = kept.get(key); if (r) kept.delete(key); else { r = make(o); held += r.data.length; } kept.set(key, r);
+  const key = make.name + JSON.stringify(o); let r = kept.get(key); if (r) kept.delete(key); else { r = make(o); const p = padded(r.data, r.loop?.map(t => t * o.rate)); r = { ...r, data: p.subarray(HALF, p.length - HALF) }; held += p.length; } kept.set(key, r);
   for (const [k, { data }] of kept) { if (held <= MOST || k === key) break; kept.delete(k); held -= data.length; } return r;
 }
 /** Six steps of force are enough for the color of the tone. The loudness follows the force exactly, as with the recordings. */

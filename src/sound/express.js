@@ -1,0 +1,44 @@
+// Small changes of time, length and force, as players make them, so that a score does not sound like a machine. Each change follows a published rule of music performance, see docs/SOUND.md.
+// The amounts are our own, and small: one can feel them, and nobody should notice them. The same piece gives the same result each time. No browser code, so that node can test it.
+import { clamp, dice } from './tone.js';
+
+/** Seconds: the most that a single note moves against the beat. */
+export const MOST = .015;
+const GRID = .02 /* seconds between two points of the curve of the tempo */, ARCH = .015 /* of the tempo, from the ends of a phrase to its middle */, LAST = .74 /* of the tempo, at the last note */, OCTAVE = 1.2 /* dB for an octave higher */, PHRASE = 1.1 /* dB from the ends of a phrase to its middle */, LONGER = 1.9 /* times as long as its neighbors: a note that ends a phrase */;
+const arch = u => 4 * u * (1 - u), middle = l => [...l].sort((a, b) => a - b)[l.length >> 1];
+
+/** The time of the players for each time of the score. bars: [{ at, n }]. All players have the same curve, so they stay together. Returns { at(score), back(players) }. */
+export function tempo(length, bars, last) {
+  const full = bars.filter(b => b.n > 0).map(b => b.at), phrases = full.filter((_, i) => i % 4 === 0), long = full.length > 1 ? middle(full.slice(1).map((t, i) => t - full[i])) : 2, rit = Math.min(long, 2.5, length / 6), n = Math.ceil(length / GRID) + 2, t = new Float64Array(n);
+  for (let i = 1, k = 0; i < n; i++) {
+    const s = (i - .5) * GRID; while (phrases[k + 1] <= s) k++; const a = phrases[k] ?? 0, b = phrases[k + 1] ?? length, arc = full.length > 3 && s >= a && b - a > 1.5 ? ARCH * (arch((s - a) / (b - a)) - 2 / 3) : 0, x = rit > 0 ? clamp((s - last + rit) / rit) : 0;
+    t[i] = t[i - 1] + GRID / ((1 + arc) * Math.cbrt(1 + (LAST ** 3 - 1) * x)); // the end: the tempo of a runner who stops
+  }
+  const find = v => { let a = 0, b = n - 2; while (a < b) { const m = (a + b + 1) >> 1; if (t[m] <= v) a = m; else b = m - 1; } return a; };
+  return { at: s => { const x = Math.max(0, s) / GRID, i = Math.min(n - 2, Math.floor(x)); return t[i] + (x - i) * (t[i + 1] - t[i]); }, back: v => { const i = find(v); return (i + (v - t[i]) / (t[i + 1] - t[i])) * GRID; } };
+}
+
+/**
+ * events: from parse(), in any order. bars: from parse(). free: false keeps everything as it is written: dances, drum machines and all that a sequencer plays.
+ * Returns { notes, at, back }. notes: [{ e, start, dur, force, swell }], one for each event in the same order, in the time of the players. swell: how much louder the middle of a long note is, in dB.
+ */
+export function express(events, { bars = [], free = true } = {}) {
+  if (!free || !events.length) return { notes: events.map(e => ({ e, start: e.start, dur: e.dur, force: e.force, swell: 0 })), at: s => s, back: s => s };
+  const { at, back } = tempo(Math.max(...events.map(e => e.start + (e.dur || 0))), bars, Math.max(...events.map(e => e.start))), parts = new Map(), out = new Map(); for (const e of events) (parts.get(e.voice) ?? parts.set(e.voice, []).get(e.voice)).push(e);
+  for (const [voice, own] of parts) {
+    const roll = dice((Number(voice) || 0) * 7919 + 17), chords = []; for (const e of own.sort((a, b) => a.start - b.start || a.note - b.note)) { const c = chords.at(-1); if (c && e.start - c.start < .005) c.list.push(e); else chords.push({ start: e.start, list: [e] }); }
+    const usual = own.reduce((s, e) => s + e.note, 0) / own.length, gap = i => chords[i + 1] ? chords[i + 1].start - chords[i].start : Math.max(...chords[i].list.map(e => e.dur || 0)), gaps = chords.map((_, i) => gap(i)), ends = chords.map((c, i) => { const next = chords[i + 1]; if (!next) return true; if (c.list.some(e => e.slur)) return false; const over = Math.max(...c.list.map(e => e.start + (e.dur || 0))), near = [gaps[i - 2], gaps[i - 1], gaps[i + 1], gaps[i + 2]].filter(v => v > 0); return next.start - over > .12 || gaps[i] > LONGER * middle(near); });
+    for (let i = 0, from = 0, to = -1; i < chords.length; i++) {
+      if (i > to) { from = i; to = i; while (to < chords.length - 1 && !(ends[to] && to - from > 1)) to++; } // a phrase has at least three notes
+      const c = chords[i], next = chords[i + 1], u = to > from ? (i - from) / (to - from) : .5, short = i && next && gaps[i] < .7 * gaps[i - 1] && gaps[i] < .75 * gaps[i + 1]; // a short note between long ones comes late, and so it is still shorter
+      const shift = clamp((short ? Math.min(.011, .08 * gaps[i]) : 0) + (roll() + roll() - 1) * .004, -MOST, MOST); c.shift = i ? shift : Math.max(0, shift);
+      for (const e of c.list) {
+        const again = next && !e.slur && next.list.some(f => Math.abs(f.note - e.note) < .01), room = next ? next.start - e.start - (e.dur ?? 0) : 1, breath = e.dur == null || room > .03 ? 0 : ends[i] && i === to ? Math.min(.09, .2 * e.dur) : again ? clamp(.12 * e.dur, .015, .06) : 0;
+        const db = clamp(OCTAVE * (e.note - usual) / 12, -1.5, 1.5) + PHRASE * (arch(u) - .6) + (roll() - .5) * .7, start = Math.max(0, at(e.start) + c.shift); out.set(e, { e, start, dur: e.dur == null ? e.dur : Math.max(.03, at(e.start + e.dur - breath) - start), force: clamp(e.force * 10 ** (db / 28), .02, 1), swell: e.dur > .6 ? clamp(.8 + .5 * (e.dur - .6), 0, 1.8) : 0 });
+      }
+    }
+    // A note that goes on to the next one ends where that one really begins.
+    for (let i = 0; i < chords.length - 1; i++) for (const e of chords[i].list) { const o = out.get(e); if (e.dur && Math.abs(e.start + e.dur - chords[i + 1].start) < .01 && Math.abs(o.start + o.dur - at(e.start + e.dur)) < 1e-9) o.dur = Math.max(.03, out.get(chords[i + 1].list[0]).start - o.start); }
+  }
+  return { notes: events.map(e => out.get(e)), at, back };
+}

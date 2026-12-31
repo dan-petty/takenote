@@ -99,7 +99,7 @@ export function lengthName(w) {
 
 /**
  * Reads a score. Returns { events, voices, bars, length, beat, title, composer, warnings }. Times are seconds.
- * events: [{ voice, id, note, step, start, dur, long, whole, force, text: [from, to] }] in the order of time. note: the MIDI number that sounds, with a part of a semitone for quarter tones. step: its place in the scale, 0 is the middle C. dur: as long as it sounds; long: as long as it is written, and whole the same in whole notes. force: 0 to 1. text: its place in abc.
+ * events: [{ voice, id, note, step, start, dur, long, whole, force, text: [from, to], slur }] in the order of time. slur: true when a slur binds it to the next note. note: the MIDI number that sounds, with a part of a semitone for quarter tones. step: its place in the scale, 0 is the middle C. dur: as long as it sounds; long: as long as it is written, and whole the same in whole notes. force: 0 to 1. text: its place in abc.
  * voices: [{ index, id, name, known, hand, clef, drums, low, high, count }] from the top of the score to its end. known: false for a name that is no instrument; then a piano plays it.
  * bars: [{ at, n }]: when each bar begins, and its number in the text.
  * lib: the library of instruments. With it, more names are known, and a note that the instrument does not have gives a warning.
@@ -134,7 +134,7 @@ export function parse(abc, { lib, hold = HOLD } = {}) {
       const step = order >= 0 && drums ? el.pitches[order].pitch : stepOf(note, (el?.pitches || []).map(p => p.pitch), order); // the letter of the text. A trill has notes that the text does not name
       if (drums && !mapped) { const [plain, sharp] = DRUM[step] || [38]; note = note > natural(step) && sharp ? sharp : plain; }
       const start = at(c.start), long = at(c.start + c.duration) - start, [p, q] = c.startChar >= 0 ? [c.startChar, c.endChar] : last || (n => [n.startChar, n.endChar])(notes.find(n => n.startChar >= 0) || { startChar: 0, endChar: 0 }), own = abc.slice(p, q), a = p + own.length - own.trimStart().length, end = Math.max(a, p + own.trimEnd().length); last = [p, q]; // the extra notes of an ornament have no place of their own
-      events.push({ voice: index, id: null, note, step, start, dur: Math.max(.03, long - c.gap * sec), long, whole: c.duration, force: Math.min(1, c.volume / 127), text: [a, end] });
+      events.push({ voice: index, id: null, note, step, start, dur: Math.max(.03, long - c.gap * sec), long, whole: c.duration, force: Math.min(1, c.volume / 127), text: [a, end], ...(c.gap < 0 && { slur: true }) }); // abcjs lets a note under a slur last a moment longer than its place
     }
     const all = events.filter(e => e.voice === index).map(e => e.note); return { index, id, name: name || `Voice ${index + 1}`, known: !!id, hand: handOf(name || ''), clef: CLEFS[clef] === undefined ? (/^bass/.test(clef) ? 'bass' : 'treble') : clef, drums, low: Math.min(...all), high: Math.max(...all), count: all.length };
   });

@@ -5,7 +5,7 @@ const near = (a, b, d = .002) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b
 
 /** A sound card whose clock runs only when the test says so. */
 function studio(t) {
-  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] }); const ctx = { currentTime: 10, outputLatency: 0 }, played = [], sound = { wake: () => ctx, ready: async () => {}, play: (id, note, o) => { const v = { id, note, when: ctx.currentTime + o.at, ahead: o.at, ...o, stopped: 0, stop() { v.stopped++; } }; played.push(v); return v; } };
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] }); const ctx = { currentTime: 10, outputLatency: 0 }, played = [], sound = { wake: () => ctx, ready: async () => {}, play: (id, note, o) => { const v = { id, note, when: ctx.currentTime + o.at, ahead: o.at, ...o, stopped: 0, stop() { v.stopped++; } }; played.push(v); return v; } }; t.mock.method(performance, 'now', () => ctx.currentTime * 1000);
   return { ctx, sound, played, async run(sec, step = 40) { const rest = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); }; await rest(); for (let k = 0; k < sec * 1000 / step; k++) { ctx.currentTime += step / 1000; t.mock.timers.tick(step); await rest(); } } };
 }
 const tune = [0, 1, 2, 3, 4].map(i => ({ voice: i % 2, id: 'violin', note: 60 + i, start: i, dur: .9, force: .5 }));
@@ -21,7 +21,7 @@ test('it starts in the middle of a note, can be faster, and can leave out a play
 test('a slow page skips what is over and does not play it late in a heap', async t => { const { ctx, sound, played, run } = studio(t); perform(tune, sound, {}); await run(.4); ctx.currentTime += 3; await run(1); assert.ok(!played.some(v => v.note === 61 || v.note === 62)); assert.ok(played.some(v => v.note === 64)); });
 test('a recording that does not come does not hold up the music for ever', async t => { const { sound, played, run } = studio(t); sound.ready = () => new Promise(() => {}); perform(tune, sound, { patience: 2000 }); await run(1.5); assert.equal(played.length, 0); await run(1.5); assert.ok(played.length > 0); });
 /** A player that can mix: it takes the even notes and leaves the others. */
-const mixing = sound => { const seen = { list: null, from: null, stopped: 0 }; sound.ahead = async list => { seen.list = list; return { rest: list.filter(n => n.note % 2), start(t) { seen.from = t; }, stop() { seen.stopped++; } }; }; return seen; };
+const mixing = sound => { const seen = { list: null, from: null, stopped: 0 }; sound.ahead = async (list, more) => { Object.assign(seen, { list, more }); return { gain: .3, rest: list.filter(n => n.note % 2), start(t) { seen.from = t; }, stop() { seen.stopped++; } }; }; return seen; };
 test('what the player can mix is on the tape, and only the rest is played note by note', async t => {
   const { ctx, sound, played, run } = studio(t), seen = mixing(sound), on = []; perform(tune, sound, { from: 1.5, speed: 2, hears: e => e.note !== 64, on: e => on.push(e.note) }); const begun = ctx.currentTime; await run(3);
   assert.deepEqual(seen.list.map(n => [n.note, n.at]), [[61, 0], [62, .25], [63, .75]]); near(seen.list[0].dur, .2); near(seen.list[1].dur, .45); near(seen.from, begun + .08); assert.deepEqual(played.map(v => v.note), [61, 63]); assert.deepEqual(on, [61, 62, 63, 64]);
@@ -29,4 +29,11 @@ test('what the player can mix is on the tape, and only the rest is played note b
 test('a stop ends the tape, also while it is mixed, and without a mixer all notes are still there', async t => {
   const { sound, played, run } = studio(t), seen = mixing(sound); const p = perform(tune, sound, {}); await run(1); p.stop(); assert.equal(seen.stopped, 1); const was = seen.from, q = perform(tune, sound, {}); q.stop(); await run(.5); assert.equal(seen.from, was);
   t.mock.method(console, 'warn', () => {}); played.length = 0; sound.ahead = async () => { throw new Error('The mixer is too slow.'); }; perform(tune, sound, {}); await run(6); assert.deepEqual(played.map(v => v.note), [60, 61, 62, 63, 64]);
+});
+test('the player learns who is silent and in which room they play, and a live note fits to the tape', async t => {
+  const { sound, played, run } = studio(t), seen = mixing(sound); let ended = 0; perform(tune, sound, { hears: e => e.voice === 1, place: { room: 'church', of: () => ({ pan: .3 }) }, end: () => ended++ }); await run(6); assert.deepEqual(seen.list.map(n => n.note), [61, 63]); assert.deepEqual(seen.more.silent.map(n => n.note), [60, 62, 64]); assert.equal(seen.more.room, 'church'); assert.equal(seen.list[0].place.pan, .3);
+  assert.deepEqual(played.map(v => [v.note, v.gain]), [[61, .3], [63, .3]]); for (const v of played) near(v.when, seen.from + v.note - 60, 1e-9); assert.equal(ended, 1); assert.equal(seen.stopped, 0, 'the room rings on after the last note');
+});
+test('free players leave the beat a little, and the drawing still follows the score', async t => {
+  const { sound, run } = studio(t), seen = mixing(sound), bars = [0, 1, 2, 3, 4].map(i => ({ n: i + 1, at: i })), times = []; const p = perform(tune, sound, { bars, free: true, on: e => times.push(p.time() - e.start) }); await run(7); assert.ok(seen.list.some(n => Math.abs(n.at - n.n.e.start) > .001)); assert.equal(times.length, 5); for (const s of times) assert.ok(s >= -.02 && s < .06, `${s}`);
 });

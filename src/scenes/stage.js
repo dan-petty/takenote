@@ -7,6 +7,7 @@ import { midi, pretty } from '../core/music.js';
 import { button, cite, credits, el } from '../core/notes.js';
 import { rowsOf } from '../core/rows.js';
 import { perform } from '../sound/perform.js';
+import { placesOf } from '../sound/places.js';
 import { bandstand } from '../core/bandstand.js';
 import { seating, seatOf } from '../core/seating.js';
 import { modelOf } from '../instruments/index.js';
@@ -59,15 +60,15 @@ export default {
       /** They come in one after the other, from the first violins to the drums, and build a chord of C major. */
       const enter = button('Let them come in', () => {
         if (show_) return hush(); enter.textContent = 'Stop'; says.textContent = READY; const seen = new Set(), order = [...groups].sort((a, b) => a.layer - b.layer || a.i - b.i).filter(g => !seen.has(g.inst + g.as) && seen.add(g.inst + g.as)), on = [], gap = Math.min(1.5, 22 / order.length), chord = [0, 7, 4, 0, 7];
-        const list = order.map((g, k) => { let n = 60; if (g.notes) { const mid = g.notes[0] + (g.notes[1] - g.notes[0]) * .45, want = chord[k % 5]; n = Math.round((mid - want) / 12) * 12 + want; while (n < g.notes[0]) n += 12; while (n > g.notes[1]) n -= 12; } return { g, id: g.inst, note: n, start: k * gap, dur: (order.length - k) * gap + 3, force: g.notes ? .55 : .5 }; });
-        show_ = perform(list, sound, { on: ({ g }) => { on.push(g); light(on); says.textContent = `${g.name}, ${g.n}.`; }, end: hush });
+        const list = order.map((g, k) => { let n = 60; if (g.notes) { const mid = g.notes[0] + (g.notes[1] - g.notes[0]) * .45, want = chord[k % 5]; n = Math.round((mid - want) / 12) * 12 + want; while (n < g.notes[0]) n += 12; while (n > g.notes[1]) n -= 12; } return { g, voice: k, id: g.inst, note: n, start: k * gap, dur: (order.length - k) * gap + 3, force: g.notes ? .55 : .5 }; });
+        show_ = perform(list, sound, { place: placesOf(order.map(g => ({ id: g.inst })), e), on: ({ g }) => { on.push(g); light(on); says.textContent = `${g.name}, ${g.n}.`; }, end: hush });
       }, 'line enter');
       /** The piece on the stands, from the score: each group lights up while it plays. Two voices of one kind, such as the first and the second violins, belong to two groups. */
       const PLAY = 'Play the piece', piece = e.piece?.score && button(PLAY, async () => {
         if (show_) return hush(); piece.textContent = 'Stop'; says.textContent = READY; const going = (show_ = { stop() {} }), [{ parse }, abc] = await Promise.all([import('../core/score.js'), fetch(`data/scores/${e.piece.score}.abc`).then(r => { if (!r.ok) throw new Error(`${r.status}`); return r.text(); })]).catch(q => (hush(), says.textContent = `The score did not load: ${q.message}`, [{}])); if (show_ !== going || !parse) return;
-        const { events, voices: parts, bars: beats } = parse(abc, { lib }), count = new Map(), of = parts.map(v => { const same = groups.filter(g => g.inst === v.id), k = count.get(v.id) || 0; count.set(v.id, k + 1); return same[Math.min(k, same.length - 1)]; }), on = new Map(); let ask = 0;
-        const draw = () => { ask = 0; if (show_ !== going) return; const gs = [...on.keys()], bar = beats.findLast(b => b.at <= going.time() + .02); light(gs); if (gs.length) says.textContent = `${bar?.n === 0 ? 'Upbeat' : `Bar ${bar?.n ?? 1}`}: ${gs.sort((a, b) => a.i - b.i).map(g => g.name.split(/[,(:]|\. /)[0].trim().toLowerCase()).join(', ')}.`; }, change = (v, by) => { const g = of[v]; if (!g) return; const n = (on.get(g) || 0) + by; if (n > 0) on.set(g, n); else on.delete(g); ask ||= requestAnimationFrame(draw); };
-        says.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ Object.assign(going, perform(events, sound, { on: q => change(q.voice, 1), off: q => change(q.voice, -1), end: hush }));
+        const { events, voices: parts, bars: beats } = parse(abc, { lib }), count = new Map(), of = parts.map(v => { const same = groups.filter(g => g.inst === v.id), k = count.get(v.id) || 0; count.set(v.id, k + 1); return same[Math.min(k, same.length - 1)]; }), on = new Map(), place = placesOf(parts, e);
+        const draw = () => { const gs = [...on.keys()], bar = beats.findLast(b => b.at <= going.time() + .02); light(gs); if (gs.length) says.textContent = `${bar?.n === 0 ? 'Upbeat' : `Bar ${bar?.n ?? 1}`}: ${gs.sort((a, b) => a.i - b.i).map(g => g.name.split(/[,(:]|\. /)[0].trim().toLowerCase()).join(', ')}.`; }, turn = (v, by) => { const g = of[v]; if (!g) return; const n = (on.get(g) || 0) + by; if (n > 0) on.set(g, n); else on.delete(g); };
+        says.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ Object.assign(going, perform(events, sound, { bars: beats, place, free: !place.steady, on: q => turn(q.voice, 1), off: q => turn(q.voice, -1), change: draw, end: hush }));
       }, 'line enter');
       const rows = rowsOf({ eng, calls, panel }, groups.map(g => ({ n: g.i + 1, name: `${g.name}${g.n > 1 ? `: ${g.n}` : ''}`, nodes: () => [g.m], body: [
         el('p', {}, `${g.x?.what || ''} `, !g.exact && el('em', {}, 'The number is an estimate. '), cite(refs[g.ref])), el('p', { className: 'doors' }, button('Hear it', () => { const [a, b] = g.notes || [60, 60], n = Math.round(a + (b - a) * .45); sound.play(g.inst, n, { dur: 1.6 }); }), modelOf(g.inst) && button('Take it apart', () => open({ scene: 'workshop', arg: g.inst })), g.x && button('Read about it', () => open({ scene: 'field', arg: g.inst }))),
@@ -77,7 +78,7 @@ export default {
 
       const boxes = groups.flatMap(g => plan.seats[g.i].filter((_, j, l) => l.length < 40 || j % 7 === 0).map(s => new T.Box3(new T.Vector3(s.x - .4, s.y, s.z - .4), new T.Vector3(s.x + .4, s.y + g.high, s.z + .4)))), az = band ? Math.PI / 7 : Math.PI / 4, view = kit.framing([...boxes, new T.Box3(new T.Vector3(-1, 0, -1), new T.Vector3(1, 1, 1))], az, Math.acos(1 / Math.sqrt(3)), phone ? [.4, .3, .3] : [R * .16, R * .06, R * .05]), named = new Set([...groups].sort((a, b) => b.n - a.n || a.i - b.i).slice(0, phone ? 8 : 14));
       const c = {
-        root, thing: 1.35, clear: true, rests: true, title: e.short, caption: `${e.short}. ${people(e)} people on the stage. ${e.led || ''}`.trim(), view: { ...view, az }, radius: R * 2.4,
+        root, thing: 1.35, clear: true, rests: true, tick: () => show_?.look?.(), title: e.short, caption: `${e.short}. ${people(e)} people on the stage. ${e.led || ''}`.trim(), view: { ...view, az }, radius: R * 2.4,
         callouts: () => groups.filter(g => named.has(g)).map(g => { const q = plan.seats[g.i], s = q[q.length >> 1]; return { n: g.i + 1, text: g.name.split(/[,(:]|\. /)[0].trim(), sub: g.n > 1 ? String(g.n) : null, inline: true, node: g.m, at: () => new T.Vector3(s.x, s.y + Math.min(1.25, g.high * .8), s.z) }; }), ...rows.ways,
         keys: { id: 'violin', range: [...KEYS, 60] },
         note(n, on, force) {
