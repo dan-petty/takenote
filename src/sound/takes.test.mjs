@@ -3,8 +3,8 @@ import test from 'node:test'; import assert from 'node:assert/strict';
 import { takes } from './takes.js';
 import { padded } from './sinc.js';
 const RATE = 48000, sine = secs => Float32Array.from({ length: secs * RATE }, (_, i) => .5 * Math.sin(i * .06)), note = more => ({ at: 0, end: null, step: 1, gain: 1, rise: 48, fall: 4800, ...more, data: padded(more.data, more.loop) });
-/** A mixer and all that it has made: ask(samples) or ask({ ... }). frame: 0 gives plain samples. */
-function mixer(notes, more) { const got = { left: [], over: false, tops: [] }, mix = takes(m => { got.left.push(...m.out[0]); got.tops.push(...m.tops); got.over = m.over; }), ask = m => mix({ id: 1, ...(typeof m === 'number' ? { next: m, at: got.left.length } : m) }); mix({ id: 1, rate: RATE, notes, frame: 0, ...more }); return { got, ask }; }
+/** A mixer and all that it has made: ask(samples) or ask({ ... }). */
+function mixer(notes, more) { const got = { left: [], over: false, tops: [] }, mix = takes(m => { got.left.push(...m.out[0]); got.tops.push(...m.tops); got.over = m.over; }), ask = m => mix({ id: 1, ...(typeof m === 'number' ? { next: m, at: got.left.length } : m) }); mix({ id: 1, rate: RATE, notes, ...more }); return { got, ask }; }
 const same = (a, b, d = 1e-6) => { assert.equal(a.length, b.length); for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > d) assert.fail(`sample ${i}: ${a[i]} is not ${b[i]}`); };
 test('a note in small pieces, or from its middle on, is the same as in one piece', () => {
   const notes = [note({ data: sine(1), loop: [9600, 40000], step: 1.07, tone: 3000 }), note({ data: sine(2), at: 700, gain: .3 })], whole = mixer(notes), parts = mixer(notes), late = mixer(notes, { skip: 24000 }); whole.ask(72000); for (let i = 0; i < 15; i++) parts.ask(4800); same(parts.got.left, whole.got.left); assert.equal(parts.got.tops.length, 15); late.ask(48000); same(late.got.left, whole.got.left.slice(24000));

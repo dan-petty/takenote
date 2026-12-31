@@ -74,7 +74,7 @@ The button "Help", or the key `?`, shows all keys on the page.
 ## What the page knows about you
 
 - The page has no account, no cookies, no advertisements and no statistics.
-- Your browser keeps the loudness that you choose, and whether letters start commands and play notes. Until you close the tab, it also keeps whether the text is folded. The page Practice keeps your settings of the metronome, what you have learned in the note-reading game and which levels of the conducting game you have done, and the page also keeps whether you want to see the MetroGnome beside a piece. These values stay in your browser.
+- Your browser keeps the loudness that you choose, and whether letters start commands and play notes. Until you close the tab, it also keeps whether the text is folded. The page Practice keeps your settings of the metronome, what you have learned in the note-reading game, which levels of the conducting game you have done, and how late your device plays a sound. The page also keeps whether you want to see the MetroGnome beside a piece. These values stay in your browser.
 - When you write your own score, the address holds its text after the `#`. The browser does not send that part to a server. Each person who has the link can read it.
 - The page asks for your MIDI keyboard only after you press "MIDI". It does not use the microphone.
 - The page loads three.js, abcjs and the letters of the drawings from jsDelivr, and its fonts from Google Fonts. The site itself is on GitHub Pages. As with each page on the web, these servers see your address.

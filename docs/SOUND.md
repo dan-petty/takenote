@@ -156,22 +156,23 @@ A light must come when the ear hears its note. The sound card is late by 10 to 5
 
 - A drawing with its own loop calls `look()` at the start of each picture. Then the light is in the same picture. `time()` is the time in the score for this picture.
 - What has no notes asks the `Ear` itself: `seen()` is the moment that one hears with the picture that is drawn now, and `near()` is the same for a light that comes on. `at(stamp)` is what one heard at the time of an event. `perform()` has it as `heard(stamp)`.
+- No browser knows the whole delay. Where the visitor has measured it, `late` of `perform()` and of `led()` adds the rest to the `Ear`: see [The sound delay](SCENES.md#the-sound-delay). It moves no note of `perform()`, only what one sees and what `heard()` says. The players of `led()` play so much sooner.
 - Never use a timer or a count of pictures for what one sees. The timer of 40 ms only hands over the live notes.
 
 ## A piece that someone conducts
 
-Nobody knows the tempo of such a piece before. `led(score, sound, { group, groups, entries, free, place, on, off, end })` in `src/sound/led.js` plays it in parts of .08 seconds:
+Nobody knows the tempo of such a piece before. `led(score, sound, { group, groups, entries, free, place, late, on, off, end })` in `src/sound/led.js` plays it in parts of .04 seconds:
 
 | File | What it does |
 | --- | --- |
-| `src/sound/led.js` | Asks `Players` in `src/core/following.js` what they do in the next .08 seconds, and says which notes begin and end there and how loud each group is |
+| `src/sound/led.js` | Asks `Players` in `src/core/following.js` what they do in the next .04 seconds, and says which notes begin and end there and how loud each group is |
 | `src/sound/ahead.js` | `flowing()` prepares the piece once. Then it gives each order to the worker and plays the answer |
 | `src/sound/flow.js` | Puts the notes of a part on the tape while it runs. Each group has a loudness of its own, and it can change while its notes sound |
 
 - It is the same tape as for `perform()`: the same recordings, seats, players and room. Only the limiter is missing, because it needs to know the next third of a second. So one gain for the whole piece keeps its loudest moment below full scale, also when the hand asks for more (`highest()` in `flow.js`).
 - All sounds are ready before they are needed: before the first beat those of the first 8 seconds, and the others in the pauses of the worker. At most about 40 voices sound at the same time. A phone must mix a part faster than it plays.
-- In Web Audio a part is ordered .25 seconds before it sounds. When one comes too late, the next ones are ordered earlier, up to .45 seconds. Each part begins with the last 240 samples of the one before, and both fade into each other there. The samples are the same, so nobody hears it. When a part is late, the music fades out and in, and there is no click.
-- In an `<audio>` element the parts join without a seam. There a part is ordered .6 seconds before it sounds, and up to 1.2 seconds when fewer than .45 seconds are ready: see [Firefox on Android](#firefox-on-android).
+- In Web Audio a part is ordered .25 seconds before it sounds. When one comes too late, the next ones are ordered earlier, up to .45 seconds. Parts that were ordered together are late for the same reason, so they count once. Each part begins with the last 240 samples of the one before, and both fade into each other there. The samples are the same, so nobody hears it. When a part is late, the music fades out and in, and there is no click.
+- In an `<audio>` element the parts join without a seam. There a part is ordered .38 seconds before it sounds: .3 seconds must be ready in the element, and the mixer has the rest. When parts come later than that, the time grows, up to 1.2 seconds. While all come in time, it gets shorter again, about .1 second in 4 seconds. See [Firefox on Android](#firefox-on-android).
 - `beat(stamp)` takes the time of the event (`event.timeStamp`), and the `Ear` says what the visitor heard at that moment. So the beat counts when the hand made it, and not when the page heard of it.
 - `performance()` gives the notes with the times that they had. `perform()` plays them again.
 
@@ -179,7 +180,7 @@ Nobody knows the tempo of such a piece before. `led(score, sound, { group, group
 
 `metronome(sound, setup, { ended })` in `src/sound/metronome.js` clicks: `start()`, `stop()`, `change({ bpm })`, and `pose()` for the baton. The setup is that of `SETUP` in `src/core/beat.js`.
 
-- It hands over the clicks .45 seconds ahead, so a page that stands still for a third of a second makes no click late. A new tempo counts at once, also in the middle of a beat, and the baton does not jump. In an `<audio>` element it counts half a second later, because what is in the element stays there.
+- It hands over the clicks .45 seconds ahead, so a page that stands still for a third of a second makes no click late. A new tempo counts at once, also in the middle of a beat, and the baton does not jump. In an `<audio>` element it counts .3 seconds later, because what is in the element stays there. A click that has begun there rings out.
 - `clicks(sound, id)` in `src/sound/click.js` gets the three clicks of a kind ready. The woodblock and the drum are the recordings of the page, cut so that one knows the sample of the stroke. The soft click is calculated. Each click begins on a whole sample, so that all sound the same.
 - Clicks that belong to a piece are `strokes` of `perform()`. They go onto its tape, each with the height that `click.js` gives it. Do not give a click to `perform()` as a note of the woodblock: its loudness would follow that of the piece.
 
@@ -213,16 +214,20 @@ Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms,
 | --- | --- |
 | `src/sound/by-file.js` | `FilePlayer`: the same functions as `Player`, but each sound goes to an element |
 | `src/sound/reel.js` | One element. `MediaSource` takes the samples piece by piece and joins them without a gap |
-| `src/sound/flac.js` | The pieces: FLAC with 24 bits in MP4, without compression, so nothing has to be encoded. A WAV file, when the browser refuses that form |
+| `src/sound/flac.js` | The pieces: FLAC with 24 bits in MP4, without compression, so nothing has to be encoded. The page packs them: 2 to 4 ms for a second of sound. A WAV file, when the browser refuses that form |
 | `src/sound/takes.js` | The worker that mixes the notes of the hands. A piece of music comes from `mixer.js`, as in the normal way |
 | `src/sound/partials.js` | The tone of the page Sound, which changes while it sounds |
 
 - A piece is one element, with the same samples as in the normal way. A synthesizer is calculated before the start in an `OfflineAudioContext`: that opens no sound card.
-- Up to 45 seconds of a piece are ready ahead. A device that mixes slower than it plays begins later, so that the element does not run dry.
+- Up to 45 seconds of a piece are ready ahead in the page. A device that mixes slower than it plays begins later, so that the element does not run dry.
+- **Never pause an element that sounds, and never set its `volume` then.** A phone crackles at both, also with many small steps. A sound gets softer and ends in its samples: `Reel.close()` lets it fade, puts .1 seconds of silence behind it, and the element ends by itself. `Reel.volume` changes the samples too. `Reel.halt()` pauses. It is only for a sound that the phone has ended itself, or that nobody hears.
+- What the element has, it plays. Firefox decodes 2 seconds at once. Samples that are written over them (measured in Firefox 159, with a recording of what one hears) are heard only 2.3 seconds later. So nobody can change what is in the element.
+- So the element gets each sound only a moment before its time. The rest waits in the page, where it can still change. `Reel.near` in `reel.js` is that moment: .3 seconds. It is the time from a key that goes up to the end of the note, from a new volume to its sound, and from a new tempo to its click.
+- A piece has 1 second in its element (`PIECE` in `by-file.js` is what comes on top). Nobody plays with it, and the page draws a lot while it sounds. With a processor that is 4 to 6 times slower, the page stood still for .3 to .8 seconds then. In a recording with such a page, .6 seconds had two holes of .8 seconds, and 1 second had none. So a piece ends about a second after Stop, and a new volume takes as long. The next piece waits until that end, because two pieces at once are noise.
+- With a smaller `Reel.near` the sound answers faster, but it can get holes. In Firefox 159 on Linux they begin between .15 and .2 seconds, and a slower sound server needs more. `waiting` events do not tell it. A clock that loses .04 seconds does: then `Reel.near` grows by .1, up to .8. A page that stood still for more than .1 second keeps more ready for some seconds.
 - Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once. `expect(id, notes, { dur, force })` does the same for a note that the page will play as an answer.
-- A key that goes up pauses the element. Android fades a paused sound out in about 20 ms; a desktop cuts it. A note that dies away slowly gets its real end, up to half a second later.
-- Never set `volume` in a fade of a few steps: Firefox changes it with a jump between two blocks. `Reel.volume` goes there in many small steps.
-- The clicks of a metronome, the tone of the page Sound and a piece that somebody conducts are written into an element that already plays. Half a second must be ready in it. With .4 seconds the element stopped now and then in Firefox 159, with .25 seconds many times. So a conductor hears the players answer after half a second.
+- When a key goes up, the note fades in .04 to .1 seconds, as its instrument does. A note that dies away slowly gets its real end from the worker, up to half a second later.
+- The clicks of a metronome, the tone of the page Sound and a piece that somebody conducts are written into an element that already plays: `Reel.more` makes the next samples when the element needs them.
 - `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last quarter of a second, as for the sound card.
 - `sound.wake().createGain()` and its like do not work there. The page then shows one line with a link to the bug.
 

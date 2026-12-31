@@ -5,7 +5,7 @@ const near = (a, b, d = .002) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b
 
 /** A sound card whose clock runs only when the test says so. */
 function studio(t) {
-  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] }); const ctx = { currentTime: 10, outputLatency: 0 }, played = [], sound = { wake: () => ctx, ready: async () => {}, play: (id, note, o) => { const v = { id, note, when: ctx.currentTime + o.at, ahead: o.at, ...o, stopped: 0, stop() { v.stopped++; } }; played.push(v); return v; } }; t.mock.method(performance, 'now', () => ctx.currentTime * 1000);
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] }); const ctx = { currentTime: 10, outputLatency: 0 }, played = [], sound = { delay: 0, wake: () => ctx, ready: async () => {}, play: (id, note, o) => { const v = { id, note, when: ctx.currentTime + o.at, ahead: o.at, ...o, stopped: 0, stop() { v.stopped++; } }; played.push(v); return v; } }; t.mock.method(performance, 'now', () => ctx.currentTime * 1000);
   return { ctx, sound, played, async run(sec, step = 40) { const rest = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); }; await rest(); for (let k = 0; k < sec * 1000 / step; k++) { ctx.currentTime += step / 1000; t.mock.timers.tick(step); await rest(); } } };
 }
 const tune = [0, 1, 2, 3, 4].map(i => ({ voice: i % 2, id: 'violin', note: 60 + i, start: i, dur: .9, force: .5 }));
@@ -39,6 +39,10 @@ test('the player learns who is silent and in which room they play, and a live no
 });
 test('free players leave the beat a little, and the drawing still follows the score', async t => {
   const { sound, run } = studio(t), seen = mixing(sound), bars = [0, 1, 2, 3, 4].map(i => ({ n: i + 1, at: i })), times = []; const p = perform(tune, sound, { bars, free: true, on: e => times.push(p.time() - e.start) }); await run(7); assert.ok(seen.list.some(n => Math.abs(n.at - n.n.e.start) > .001)); assert.equal(times.length, 5); for (const s of times) assert.ok(s >= -.02 && s < .06, `${s}`);
+});
+test('in headphones that are later than the browser says, all that he sees and heard() go by his ear, and the sound itself does not move', async t => {
+  const got = []; for (const late of [0, .28]) await t.test(`${late}`, async t => { const { ctx, sound, played, run } = studio(t), on = [], p = perform(tune, sound, { late, on: () => on.push(ctx.currentTime) }); await run(2.4); got.push({ on, heard: p.heard(ctx.currentTime * 1000), played: played.slice(0, 3).map(v => v.when) }); });
+  const [a, b] = got; assert.deepEqual(a.played, b.played); near(a.heard - b.heard, .28, 1e-6); for (const i of [0, 1]) near(b.on[i] - a.on[i], .28, 1e-6);
 });
 test('an upbeat for the one who conducts: the first note waits for it, nothing is lit in it, and only time(true) and heard() count it', async t => {
   const { ctx, sound, played, run } = studio(t), seen = mixing(sound), on = [], begun = ctx.currentTime, p = perform(tune, sound, { from: 1, speed: 2, lead: .5, on: e => on.push([e.note, ctx.currentTime]) }); assert.equal(p.time(true), 0); await run(.32); assert.equal(p.time(), 1); const early = p.time(true); assert.ok(early > 0 && early < .6, `${early}`); near(p.heard(ctx.currentTime * 1000 - 100), early - .2, 1e-6); assert.equal(on.length, 0);
