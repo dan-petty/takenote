@@ -1,7 +1,9 @@
 // The room of the note-reading game: from the first note to a line of real music in time, in short rounds. The questions and what comes back when are in core/reader.js, and core/timing.js judges what one plays in time.
 // The notes are printed on a board, see core/board.js, and the MetroGnome stands on top of it. He leads when the time counts, and his hat jumps for a right answer. Everything that one sees with a sound waits for the clock of the ear.
+import { noFlashing } from '../../core/calm.js';
 import { SINK, follow, pose, sinkAt } from '../../core/beat.js';
 import { Board, print } from '../../core/board.js';
+import { delayOn } from '../../core/delay.js';
 import { kept } from '../../core/kept.js';
 import { library } from '../../core/library.js';
 import { M } from '../../core/materials.js';
@@ -10,10 +12,11 @@ import { verb } from '../../core/play.js';
 import { printed, readAs, signOf } from '../../core/printed.js';
 import * as R from '../../core/reader.js';
 import { natural, parse } from '../../core/score.js';
-import { countIn, delayOf, finer, judge, offBy } from '../../core/timing.js';
+import { countIn, finer, judge } from '../../core/timing.js';
 import { SIZE, gnome } from '../../instruments/build/gnome.js';
 import { letters } from '../../keys.js';
 import { perform } from '../../sound/perform.js';
+import { delayLine, measure } from './measure.js';
 const REFS = {
   marks: { title: 'Bruno Emond and Gilles Comeau: Cognitive modelling of early music reading skill acquisition for piano', publisher: 'University of Ottawa', url: 'https://piano.uottawa.ca/wp-content/uploads/2020/10/09.-Emond_cognitive-modelling.pdf' },
   groups: { title: 'Andrew Waters, Geoffrey Underwood and John Findlay: Studying expertise in music reading, 1997', publisher: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/9158323/' },
@@ -22,7 +25,8 @@ const REFS = {
   eyes: { title: 'Sophie Furneaux and Michael Land: The effects of skill on the eye-hand span during musical sight-reading, 1999', publisher: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/10643087/' },
   breaks: { title: 'Nicholas Cepeda and others: Distributed practice in verbal recall tasks, 2006', publisher: 'York University', url: 'https://www.yorku.ca/ncepeda/publications/CPVWR2006.html' },
   recall: { title: 'Jeffrey Karpicke and Henry Roediger: The critical importance of retrieval for learning, 2008', publisher: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/18276894/' },
-  early: { title: 'Kentaro Ono, Akinori Nakamura and Burkhard Maess: Keeping an eye on the conductor, 2015', publisher: 'Frontiers in Human Neuroscience', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4382975/' },
+  early: { title: 'Theodore Zanto and others: A tablet-based assessment of rhythmic ability, 2019', publisher: 'Frontiers in Psychology', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6838143/' },
+  ages: { title: 'Elaine Thompson and others: Beat synchronization across the lifespan, 2015', publisher: 'PLOS ONE', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4481101/' },
   clefs: { title: 'Clef', publisher: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Clef' },
 };
 /** What the visitor has chosen and learned stays on this device. */
@@ -37,8 +41,8 @@ const FORCE = .75, BEHIND = .5, ANSWER = { dur: .7, force: FORCE }; // how hard 
 
 export default {
   async build({ eng, kit, data, side, arg, setArg, sound, keys, still, fold, open }) {
-    const { T, at, box, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), lib = await library(data), known = device.get(), memory = R.memoryOf(known), ask_ = asked(arg);
-    const s = { who: 'grand-piano', clef: 'treble', names: 'letters', by: 'names', pace: 1, delay: null }; for (const [k, ok] of Object.entries({ who: v => R.PLAYERS.includes(v), clef: v => !!CLEFS[v], names: v => !!R.NAMES[v], by: v => v === 'keys', pace: v => v >= .5 && v <= 1.5, delay: v => Math.abs(v) < .6 && v !== null })) if (ok(known[k])) s[k] = known[k];
+    const { T, at, box, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), lib = await library(data), delay = delayOn(sound) /* first: an older version has kept it beside the rest */, known = device.get(), memory = R.memoryOf(known), ask_ = asked(arg);
+    const s = { who: 'grand-piano', clef: 'treble', names: 'letters', by: 'names', pace: 1, told: false }; for (const [k, ok] of Object.entries({ who: v => R.PLAYERS.includes(v), clef: v => !!CLEFS[v], names: v => !!R.NAMES[v], by: v => v === 'keys', pace: v => v >= .5 && v <= 1.5, told: v => v === true })) if (ok(known[k])) s[k] = known[k];
     if (ask_.who && ask_.who !== s.who) Object.assign(s, { who: ask_.who, clef: null }); if (ask_.clef) s.clef = ask_.clef; let player; const save = () => device.set({ ...s, ...memory }), who = () => { player = R.playerOf(lib.get(s.who)); if (!player.clefs.includes(s.clef)) s.clef = player.clefs[0]; /* the usual one comes first */ }; who();
 
     // ---- the drawing ----
@@ -52,8 +56,8 @@ export default {
     const count = (n, k, now) => { const to = place(n, k); beads.forEach((b, i) => { if (b.visible !== i < n) { b.visible = i < n; eng.touch(); } if (Math.abs(b.position.x - to[i]) < 1e-4) return; if (now || still) { b.position.x = to[i]; eng.touch(); } else slides.push({ b, from: b.position.x, to: to[i], at: performance.now() }); }); if (slides.length) wake(); }; count(BEADS, 0, true);
 
     // ---- what moves and what is lit: all of it by the clock of the ear ----
-    let job = 0, run = null, view = null, rings = [], due = null, show = null, beats = [], game = null, hop = null, sink = null, loop = 0, over = false, onBeat = null; const lit = new Set();
-    const put = p => { if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1e-4) return; man.put((last = p)); stir(...man.moves); }, late = () => sound.lag > DEAF;
+    let job = 0, run = null, view = null, rings = [], due = null, show = null, beats = [], game = null, hop = null, sink = null, loop = 0, over = false, onBeat = null, trial = null, offered = false; const lit = new Set();
+    const put = p => { if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1e-4) return; man.put((last = p)); stir(...man.moves); }, late = () => sound.lag + delay.late > DEAF;
     const frame = () => {
       if (!busy()) return; const now = performance.now(); for (const r of rings) if (!r.on && r.since() >= 0) { r.on = true; if (r.good && !still) hop = now; } rings = rings.filter(r => r.since() < r.dur && now < r.page);
       show?.look(); /* the last note ends it */ if (show) { const heard = show.time(true), p = pose(beats, heard); if (!still) put(p.at); onBeat?.(p, heard); } else if (sink) { const sec = (now - sink.at) / 1000; put(sinkAt(sink.from, sec)); if (sec >= SINK) sink = null; }
@@ -68,7 +72,7 @@ export default {
     const ring = (list, { dur = ANSWER.dur, good = false, wait = 0, silent = false } = {}) => { sound.wake(); const mine = job; return sound.ready(player.id).then(() => { if (mine !== job || over) return; const now = performance.now(); for (const { sign, note } of list) { const v = silent ? null : sound.play(player.id, note + player.shift, { at: wait, dur, force: FORCE }); rings.push({ sign, good, dur, since: () => (v ? v.since : (performance.now() - now) / 1000 - sound.lag), page: now + 1500 + 1000 * (wait + dur) }); } wake(); }).catch(e => { if (!over) sound.fail(e); if (good && !still) hop = performance.now(); wake(); }); };
     /** The music is over: he lowers the baton, the light goes, and a screen reader may speak again. */
     const rest = () => { if (show && !still) sink = { from: last, at: performance.now() }; show = null; onBeat = null; lit.clear(); board?.light([]); lamp(-1); says.setAttribute('aria-live', 'polite'); wake(); };
-    const halt = () => { const was = show; due = null; rings = []; game = null; rest(); was?.stop(); board?.node.classList.remove('live'); };
+    const halt = () => { trial?.end(); trial = null; const was = show; due = null; rings = []; game = null; rest(); was?.stop(); board?.node.classList.remove('live'); };
 
     // ---- the panel ----
     const says = el('p', { className: 'says', role: 'status' }), hidden = t => el('span', { className: 'unseen' }, t), tell = (text, more) => says.replaceChildren(text, ...(more ? [hidden(` ${more}`)] : [])), lamps = el('div', { className: 'lamps', 'aria-hidden': 'true' }), numbers = n => lamps.replaceChildren(...Array.from({ length: n }, (_, i) => el('i', {}, String(i + 1)))), lamp = k => [...lamps.children].forEach((e, i) => e.classList.toggle('on', i === k)), panel = el('div', { id: 'part-panel', className: 'parts plain practice reader' }); side.append(panel);
@@ -97,7 +101,7 @@ export default {
       const steps = R.FLOORS.map((f, i) => el('section', { className: 'floor' }, el('h3', {}, f), el('ol', { start: number(R.COURSE.find(x => x.floor === i)) }, R.COURSE.filter(x => x.floor === i).map(x => el('li', {}, el('button', { type: 'button', className: 'step-row', 'aria-current': x === next ? 'step' : 'false', onclick: () => intro(x) }, el('span', {}, `${number(x)}. ${x.name}`), starred(stars(x))))))));
       const forget = line('Forget my progress', () => { if (forget.sure) { memory.notes = {}; memory.steps = {}; save(); return home(); } forget.sure = true; forget.textContent = 'Press again to forget all of it'; });
       fill('home', [el('section', { className: 'player' }, el('div', { className: 'fields' }, pick('You read for', 'who', R.PLAYERS.filter(id => lib.has(id)).map(id => [id, lib.get(id).name]), () => { s.clef = null; changed(); }), player.clefs.length > 1 && pick('Clef', 'clef', player.clefs.map(c => [c, CLEFS[c]]), changed)), go), ...steps,
-        el('section', { className: 'fields' }, pick('Answer with', 'by', [['names', 'The names'], ['keys', 'A keyboard']]), pick('Names', 'names', [['letters', 'C D E'], ['syllables', 'Do Re Mi']], () => home(false)), pick('Tempo of the rhythms', 'pace', [[.75, 'Calm'], [1, 'Usual'], [1.25, 'Quick']]), el('p', {}, 'With Do Re Mi, C is always Do. The keyboard is that of the page, or your own one with a MIDI cable. ', s.delay === null ? 'The delay of your device is not measured yet.' : `The delay of your device: ${Math.round(s.delay * 1000)} ms. Measure it again with other headphones.`), matchMedia('(pointer:fine)').matches && el('p', {}, 'Keys: C D E F G A B or 1 to 7 give an answer, # and \u2212 choose a sign, and the space bar taps.'), row(line('Measure the delay', () => measure(home)), Object.keys(memory.notes).length > 0 && forget)), row(line(`How to ${verb(lib.get(s.who))}: ${player.name}`, () => open({ scene: 'play', arg: s.who }))), why()], first && go); card(R.cardOf(next, player, s.clef, s.names)).catch(fail);
+        el('section', { className: 'fields' }, pick('Answer with', 'by', [['names', 'The names'], ['keys', 'A keyboard']]), pick('Names', 'names', [['letters', 'C D E'], ['syllables', 'Do Re Mi']], () => home(false)), pick('Tempo of the rhythms', 'pace', [[.75, 'Calm'], [1, 'Usual'], [1.25, 'Quick']]), el('p', {}, 'With Do Re Mi, C is always Do. The keyboard is that of the page, or your own one with a MIDI cable.'), delayLine(delay, () => test(home)), matchMedia('(pointer:fine)').matches && el('p', {}, 'Keys: C D E F G A B or 1 to 7 give an answer, # and \u2212 choose a sign, and the space bar taps.'), noFlashing(), Object.keys(memory.notes).length > 0 && row(forget)), row(line(`How to ${verb(lib.get(s.who))}: ${player.name}`, () => open({ scene: 'play', arg: s.who }))), why()], first && go); card(R.cardOf(next, player, s.clef, s.names)).catch(fail);
     }
     const why = () => el('section', { className: 'why' }, el('h3', {}, 'How it works'),
       el('p', {}, 'First you learn a few landmarks by heart. The clef itself shows the first one ', cite(REFS.clefs), '. From the landmarks you find the other notes by steps and skips. Teachers of the piano have used this way since the 1950s ', cite(REFS.marks), '.'),
@@ -105,29 +109,30 @@ export default {
       el('p', {}, 'Rhythm has steps of its own: the results of one study suggest that we read pitch and length apart from each other ', cite(REFS.apart), '.'),
       el('p', {}, 'While the hands play, the eyes are already ahead, by about one second in one study ', cite(REFS.eyes), '. The step \u201cLook ahead\u201d is for that.'),
       el('p', {}, 'In the steps with single notes or shapes, a mistake comes back after two others. What you know comes back after ten minutes, a day, three days, a week and more. Breaks between the days of practice help the memory ', cite(REFS.breaks), ', and an answer from memory helps more than to look again ', cite(REFS.recall), '. Both studies used words and not notes, and the exact times are a choice of this page.'),
-      el('p', {}, 'Studies often find that people tap a little before the beat ', cite(REFS.early), ', and wireless headphones are late. So the game can measure both together, and then it takes them away.'),
+      el('p', {}, 'Studies often find that people tap a little before the beat ', cite(REFS.early), ', and a phone or headphones can be late. So the game learns from your taps what is usual for you, and it judges the rhythm around that.'),
+      el('p', {}, 'Children tap less evenly than adults ', cite(REFS.ages), '. So a tap has much room in the first steps, and a little less in each later part.'),
       el('p', {}, 'There are other good ways to learn to read, and a teacher sees and hears more than a page can. Your progress stays on this device.'));
 
     /** What a step is about, before it begins. */
     async function intro(step) {
-      const mine = ++job; halt(); run = null; keyboard(false); address(step); const timed = step.kind === 'tap' || step.kind === 'time', start = line('Start', () => begin(step), 'go'), n = stars(step);
-      fill('intro', [el('section', { className: 'player' }, el('h2', {}, `${number(step)}. ${step.name}`), row(start, line('All steps', () => home())), el('p', {}, step.say), step.kind === 'tap' && el('p', {}, 'He counts first. Then tap where each note begins. You see a check for a tap in time, and an arrow for one that is early or late.'), step.kind === 'time' && el('p', {}, s.by === 'keys' ? 'He counts first. Then play the notes on the keyboard.' : 'He counts first. Then press the names in time.'), timed && s.delay === null && el('p', {}, 'Is it unfair? ', button('Measure the delay of your device', () => measure(() => intro(step)), 'inline'), ' once.'), n > 0 && el('p', { className: 'best' }, 'Your best: ', starred(n)))], start);
+      const mine = ++job; halt(); run = null; keyboard(false); address(step); const start = line('Start', () => begin(step), 'go'), n = stars(step);
+      fill('intro', [el('section', { className: 'player' }, el('h2', {}, `${number(step)}. ${step.name}`), row(start, line('All steps', () => home())), el('p', {}, step.say), step.kind === 'tap' && el('p', {}, 'He counts first, and you may tap with him. Then tap where each note begins. A check shows a tap in time, and an arrow one that came a little early or late.'), step.kind === 'time' && el('p', {}, s.by === 'keys' ? 'He counts first. Then play the notes on the keyboard.' : 'He counts first. Then press the names in time.'), timed(step) && !delay.asks && delayLine(delay, () => test(() => intro(step))), n > 0 && el('p', { className: 'best' }, 'Your best: ', starred(n)))], start);
       const example = step.music ? (await music()) && mine === job && R.round(step, { ...ground(), phrases })[0] : null; if (mine !== job) return; if (example) paint(await paperOf(example)).catch(fail); else card(R.cardOf(step, player, s.clef, s.names)).catch(fail);
     }
     const fail = e => { console.warn(e.message); tell('This did not load. Look at your connection and try again.'); }, music = async () => { if (!phrases.length) phrases = (await data('phrases')).phrases; return true; }, ground = () => ({ player, clef: s.clef, memory, now: Date.now() });
 
     // ---- a round ----
     async function begin(step) {
-      const mine = ++job; halt(); sound.wake(); sound.ready(player.id).catch(() => {}); if (sound.expect && ['tap', 'time'].includes(step.kind)) sound.play(player.id, tone() + player.shift, { dur: .3, force: .002 }); /* an element tells only while it plays how late it is: a note that nobody hears, 70 dB down */
+      if (timed(step) && delay.asks) return test(() => begin(step), () => intro(step)); const mine = ++job; halt(); sound.wake(); sound.ready(player.id).catch(() => {}); if (sound.expect && timed(step)) sound.play(player.id, tone() + player.shift, { dur: .3, force: .002 }); /* an element tells only while it plays how late it is: a note that nobody hears, 70 dB down */
       try { if (step.music) await music(); } catch (e) { return fail(e); } if (mine !== job) return; const queue = R.round(step, { ...ground(), phrases }), signed = ['signs', 'keys'].includes(step.id) || queue.some(q => Array.isArray(q.want) && q.want.some(w => w.acc));
-      run = { step, queue, n: queue.length, i: 0, j: 0, right: 0, missed: [], sign: 0, signed, small: !step.music && (await Promise.all(queue.map(paperOf))).map(p => p.one) }; if (mine !== job) return; count(run.n, 0); keyboard(s.by === 'keys' && ['name', 'time'].includes(step.kind)); fill('round', pad(step)); if (run.first) run.first.focus({ preventScroll: true }); ask();
+      run = { step, queue, n: queue.length, i: 0, j: 0, right: 0, fine: 0, missed: [], sign: 0, signed, small: !step.music && (await Promise.all(queue.map(paperOf))).map(p => p.one) }; if (mine !== job) return; count(run.n, 0); keyboard(s.by === 'keys' && ['name', 'time'].includes(step.kind)); fill('round', pad(step)); if (run.first) run.first.focus({ preventScroll: true }); ask();
     }
     /** The buttons of a step. What a finger presses counts from the first touch where the time counts, and else when it lets go. */
     function pad(step) {
-      const stop = line('Stop', () => home(), 'quit'), where = (run.where = el('span', { className: 'where' })), timed = step.kind === 'time', keys_ = s.by === 'keys' && (step.kind === 'name' || timed), answers = (list, act, wide) => el('div', { className: `answers ${wide || ''}`, role: 'group', 'aria-label': 'Your answer' }, (run.buttons = list.map(([v, text, aloud]) => { const b = el('button', { type: 'button', className: 'line answer' }, text); if (aloud) b.setAttribute('aria-label', aloud); b.value = v; if (timed) hold(b, e => act(e, v)); else b.onclick = () => act(v); return b; })));
-      const names = R.NAMES[s.names].map((n, i) => [i, n]), signs = run.signed && !timed && !keys_ && el('div', { className: 'answers signs', role: 'group', 'aria-label': 'Sign' }, (run.signs = [[-1, '\u266d', 'flat'], [0, '\u266e', 'natural, no sign'], [1, '\u266f', 'sharp']].map(([v, t, aloud]) => { const b = el('button', { type: 'button', className: 'line answer', 'aria-label': aloud, 'aria-pressed': v === 0, onclick: () => signOn(v) }, t); b.value = v; return b; })));
+      const stop = line('Stop', () => home(), 'quit'), where = (run.where = el('span', { className: 'where' })), quick = step.kind === 'time', keys_ = s.by === 'keys' && (step.kind === 'name' || quick), answers = (list, act, wide) => el('div', { className: `answers ${wide || ''}`, role: 'group', 'aria-label': 'Your answer' }, (run.buttons = list.map(([v, text, aloud]) => { const b = el('button', { type: 'button', className: 'line answer' }, text); if (aloud) b.setAttribute('aria-label', aloud); b.value = v; if (quick) hold(b, e => act(e, v)); else b.onclick = () => act(v); return b; })));
+      const names = R.NAMES[s.names].map((n, i) => [i, n]), signs = run.signed && !quick && !keys_ && el('div', { className: 'answers signs', role: 'group', 'aria-label': 'Sign' }, (run.signs = [[-1, '\u266d', 'flat'], [0, '\u266e', 'natural, no sign'], [1, '\u266f', 'sharp']].map(([v, t, aloud]) => { const b = el('button', { type: 'button', className: 'line answer', 'aria-label': aloud, 'aria-pressed': v === 0, onclick: () => signOn(v) }, t); b.value = v; return b; })));
       const by = { name: () => !keys_ && answers(names, say), time: () => !keys_ && answers(names, press), chord: () => answers(names.map(([i, n]) => [String(i), n]), choose), move: () => answers(R.MOVES.map(m => [m.id, m.name]), choose, 'words'), size: () => answers(R.SIZES.map(x => [x.id, x.name, x.aloud]), choose), tap: () => { const b = (run.tap = el('button', { type: 'button', className: 'line answer tap' }, 'Tap')); hold(b, press); return b; } }[step.kind]();
-      run.first = run.buttons?.[0] || run.tap; run.after = el('div', { className: 'after' }); return [el('section', { className: 'player' }, el('div', { className: 'head' }, where, (step.kind === 'tap' || timed) && lamps, stop), says, el('div', { className: `turns ${timed && !keys_ ? 'large' : ''}` }, el('div', {}, signs, by), run.after))];
+      run.first = run.buttons?.[0] || run.tap; run.after = el('div', { className: 'after' }); return [el('section', { className: 'player' }, el('div', { className: 'head' }, where, timed(step) && lamps, stop), says, el('div', { className: `turns ${quick && !keys_ ? 'large' : ''}` }, el('div', {}, signs, by), run.after))];
     }
     /** A button that is played: act(event) when it goes down, and up() when the finger leaves it. Without a pointer, as a screen reader sends it, a click is a short press. */
     const hold = (b, act) => { b.onpointerdown = e => { if (e.button) return; e.preventDefault(); act(e); b.setPointerCapture(e.pointerId); /* a finger that slides away still ends the note */ }; b.onpointerup = b.onpointercancel = () => lift(); b.onclick = e => { if (!e.detail) { act(e); setTimeout(lift, 250); } }; };
@@ -137,7 +142,7 @@ export default {
     /** The next question, or the end. */
     async function ask() {
       const q = run.queue[run.i], mine = job; if (!q) return result(); run.q = q; run.j = 0; run.tried = false; run.best = null; between(false); mark(null); const kind = run.step.kind, place = `${q.back ? 'Once more' : `${run.queue.slice(0, run.i).filter(x => !x.back).length + 1} of ${run.n}`}`; run.where.textContent = place; if (run.signs) signOn(0); if (q.piece) tell('The notes are on their way\u2026'); let p;
-      try { p = await paperOf(q); if (mine !== job || !(await paint(p, run.small || undefined))) return; } catch (e) { if (mine === job) fail(e); return; } run.p = p; run.shown = performance.now(); if (kind === 'tap' || kind === 'time') return ready(); if (kind === 'name') return cue(); tell(QUESTION[kind], `${CLEFS[s.clef]}. ${q.notes.map(w => R.placeOf(R.posOf(w.step, s.clef))).join(', then ')}.`);
+      try { p = await paperOf(q); if (mine !== job || !(await paint(p, run.small || undefined))) return; } catch (e) { if (mine === job) fail(e); return; } run.p = p; run.shown = performance.now(); if (timed(run.step)) return ready(); if (kind === 'name') return cue(); tell(QUESTION[kind], `${CLEFS[s.clef]}. ${q.notes.map(w => R.placeOf(R.posOf(w.step, s.clef))).join(', then ')}.`);
     }
     /** Asks for the note that is next. was: the name of the one before, for a visitor who hears the page. */
     function cue(was = '') {
@@ -162,7 +167,7 @@ export default {
     /** Before and after a line other buttons take the place of the answers: b, or false when it goes on. */
     const between = (...b) => { panel.classList.toggle('between', !!b[0]); run.after.replaceChildren(...(b[0] ? [row(...b)] : [])); };
     /** The buttons after a line. */
-    function after(text, more = []) { tell(text); const go = line(run.i + 1 < run.queue.length ? 'Next' : 'Finish', () => { halt(); if (run.best !== null) { run.right += run.best; count(run.n, Math.floor(run.right + 1e-6)); } run.i++; ask(); }, 'go'); between(go, ...more, line('Hear it', () => { halt(); hear(); }), run.q.piece && line('See the piece', () => open({ scene: 'score', arg: run.q.piece.piece }))); go.focus({ preventScroll: true }); }
+    function after(text, more = []) { tell(text); const go = line(run.i + 1 < run.queue.length ? 'Next' : 'Finish', () => { halt(); if (run.best !== null) { run.right += run.best; run.fine += run.best >= R.FINE; } run.i++; ask(); }, 'go'); between(go, ...more, line('Hear it', () => { halt(); hear(); }), run.q.piece && line('See the piece', () => open({ scene: 'score', arg: run.q.piece.piece }))); go.focus({ preventScroll: true }); }
 
     // ---- in time ----
     /** A rhythm teaches the beats of its meter, so they stay as they are. A slow piece can fall into smaller ones. */
@@ -175,7 +180,7 @@ export default {
       if (clicks) for (const b of beats) for (let i = 0, n = b.parts || 1; i < n; i++) strokes.push({ role: i ? 'between' : b.k ? 'beat' : 'first', start: b.t + (b.end - b.t) * i / n }); const start = q.piece ? player.shift - q.to.shift : 0; // the player has moved the passage by octaves
       if (own) p.own.forEach((e, i) => list.push({ id: player.id, note: q.piece ? e.note + start : tone() + player.shift, start: place(e.start), dur: e.dur / pace, force: FORCE, sign: e.sign })); if (others) for (const e of p.score.events) if (e.voice !== q.piece.v && e.start >= p.from - 1e-3 && e.start < p.to - 1e-3) list.push({ id: e.id, note: e.note, start: place(e.start), dur: Math.min(e.dur, p.to - e.start) / pace, force: e.force * .7 });
       sound.wake(); numbers(beats[0].of); onBeat = pulse;
-      show = perform(list, sound, { strokes, loud: others ? BEHIND : 1, lead: Math.min(1, beats[0].usual), until: place(to) + (count ? .4 : .1) /* a late tap for the last note still counts */, on: e => e.sign !== undefined && lit.add(e.sign), off: e => lit.delete(e.sign), end: () => { rest(); ended?.(); } }); says.setAttribute('aria-live', 'off'); wake(); return place;
+      show = perform(list, sound, { strokes, loud: others ? BEHIND : 1, late: delay.late, lead: Math.min(1, beats[0].usual), until: place(to) + (count ? .4 : .1) /* a late tap for the last note still counts */, on: e => e.sign !== undefined && lit.add(e.sign), off: e => lit.delete(e.sign), end: () => { rest(); ended?.(); } }); says.setAttribute('aria-live', 'off'); wake(); return place;
     }
     /** The written note that a tap plays, and the notes of a rhythm: a landmark of the instrument. */
     const tone = () => natural(R.marksOf(player, s.clef)[0]), usual = () => { const { step, q } = run; return step.kind === 'tap' ? s.pace : Math.min(step.id === 'time' ? .8 : 1, q.piece.gap / step.gap); };
@@ -186,36 +191,39 @@ export default {
       tell(step.kind === 'tap' ? `Look at the line first. ${q.meter === '6/8' ? 'Here we count 6/8 in two large beats.' : `${q.meter} means ${q.meter[0]} beats in a bar.`}` : `This is from ${titled(q)}. Look at it first.`, step.kind === 'tap' && `The line: ${R.lengthsOf(run.p.one.row.bars)}.`); between(go, line('Hear it', () => { halt(); hear(); })); go.focus({ preventScroll: true });
     }
     function lead() {
-      halt(); between(false); board.clear(); if (run.step.kind === 'tap') board.node.classList.add('live'); const { step, p, q } = run, at_ = play({ count: true, others: !!step.others, pace: usual(), ended: () => judged(r) }), r = judge(p.own.map((e, i) => ({ t: at_(e.start), ...(q.want && { note: s.by === 'keys' ? ((R.noteOf(q.want[i]) % 12) + 12) % 12 : mod7(q.want[i].step) }) })), { ease: step.floor < 3 ? 1.3 : 1 }); game = r; tell(late() ? 'He counts. The sound of your device is late, so your own taps are silent.' : 'He counts first.'); run.first?.focus({ preventScroll: true });
-      let plays = late(); /* that text is longer and stays */ onBeat = (now, t) => { pulse(now, t); if (!plays && now.beat && !now.beat.count) { plays = true; tell('Now you.'); } for (const i of r.over(t - (s.delay || 0))) board.mark(p.signs[i], 'missed'); };
+      halt(); between(false); board.clear(); if (run.step.kind === 'tap') board.node.classList.add('live'); const { step, p, q } = run, at_ = play({ count: true, others: !!step.others, pace: usual(), ended: () => judged(r) }), r = judge(p.own.map((e, i) => ({ t: at_(e.start), ...(q.want && { note: s.by === 'keys' ? ((R.noteOf(q.want[i]) % 12) + 12) % 12 : mod7(q.want[i].step) }) })), { beat: beats[0].usual, room: R.roomOf(step), from: delay.own }); let plays = late() && !run.told; /* the longer text stays, and once in a round is enough */ game = r; tell(plays ? 'He counts first. Your own taps are silent here, because this device plays them a little late.' : 'He counts first.'); run.told = true; run.first?.focus({ preventScroll: true });
+      onBeat = (now, t) => { pulse(now, t); if (!plays && now.beat && !now.beat.count) { plays = true; tell('Now you.'); } signs(r, t + moved()); };
     }
+    /** heard() of perform() knows already how late the sound is. The judge begins at the measured value, and what he has learned since then is his `from`. */
+    const moved = () => delay.late - delay.by;
+    /** The signs under the notes, as the judge sees them now. */
+    const signs = (r, t) => { const { p, q } = run; for (const { i, how } of r.news(t)) board.mark(p.signs[i], { good: 'yes', wrong: 'no' }[how] || how || '', q.want && ['good', 'early', 'late'].includes(how) ? R.wordOf(q.want[i], s.names) : ''); };
     let down = null; const lift = () => { down?.stop(); down = null; };
     /** A tap or a note in time. v: the letter, or nothing for a rhythm. midi: from a keyboard. The moment of the finger counts, as the ear heard the clicks then. */
     function press(e, v, midi) {
-      if (!game || !show) return; const { p, q } = run, t = show.heard(e?.timeStamp ?? performance.now()) - (s.delay || 0), r = game.tap(t, midi === undefined ? v : ((midi % 12) + 12) % 12);
-      if (r.i >= 0) board.mark(p.signs[r.i], { good: 'yes', wrong: 'no' }[r.how] || r.how, q.want && r.how !== 'wrong' ? R.wordOf(q.want[r.i], s.names) : ''); if (midi !== undefined || late()) return; lift(); down = sound.play(player.id, (v === undefined ? tone() : R.soundOf(q.want[r.i] || q.want[0], v)) + player.shift, { force: FORCE });
+      if (!game || !show) return; const { q } = run, t = show.heard(e?.timeStamp ?? performance.now()) + moved(), r = game.tap(t, midi === undefined ? v : ((midi % 12) + 12) % 12);
+      signs(game, t); if (midi !== undefined || late()) return; lift(); down = sound.play(player.id, (v === undefined ? tone() : R.soundOf(q.want[r.i] || q.want[0], v)) + player.shift, { force: FORCE });
     }
     function judged(r) {
-      lift(); game = null; board.node.classList.remove('live'); const x = r.result(), ms = Math.round(Math.abs(x.by) * 1000), { step } = run; run.best = Math.max(run.best ?? 0, x.share); if (run.q.piece) { R.learn(memory, run.q.id, { right: x.share > .7 }, Date.now()); save(); } if (x.share > .7 && !still) hop = performance.now();
-      const drift = x.good + x.near > 3 && ms > 60, text = [`${x.good} of ${x.of} in time`, x.near && `${x.near} nearly`, x.missed && `${x.missed} left out`, x.slips && `${x.slips} wrong`, x.extra && `${x.extra} too many`].filter(Boolean).join(', ') + '.' + (ms > 45 && x.good + x.near > 3 ? ` You are usually a little ${x.by > 0 ? 'late' : 'early'}.` : x.good === x.of && !x.extra ? ' Very good.' : '');
-      after(text, [line('Once more', lead), drift && s.delay === null && line('Measure the delay', () => measure(() => intro(step)))]);
+      lift(); game = null; board.node.classList.remove('live'); signs(r, Infinity); const x = r.result(), fine = x.share >= R.FINE, { step } = run, other = x.far !== null && delay.known && !offered, first = !other && fine && !s.told && Math.abs(x.own) > .06; run.best = Math.max(run.best ?? 0, x.share); count(run.n, run.fine + (run.best >= R.FINE)); delay.learn(x.own); if (first) s.told = true; if (other) offered = true; if (run.q.piece) R.learn(memory, run.q.id, { right: fine }, Date.now()); save(); if (fine && !still) hop = performance.now();
+      after(R.praise(x) + (other ? ` The sound seems to come ${x.far > 0 ? 'later' : 'earlier'} than in the test. Do you use other headphones? Then measure once more.` : first ? x.own < 0 ? ' You tap a little before the click. Most people do. We allow for it.' : ' Your taps come a little after the click. Often that is the device. We allow for it.' : ''), [line('Once more', lead), other && line('Measure again', () => test(() => begin(step), () => intro(step)))]);
+      const box = run.after; box.inert = true; setTimeout(() => { box.inert = false; box.querySelector('.go')?.focus({ preventScroll: true }); }, 900); // these buttons stand where the finger still taps: the next beat must not press one
     }
 
     /** The end of a round. */
     function result() {
-      const { step, right, n, missed } = run, share = right / n, got = R.finish(memory, step, s.clef, share), next = R.nextStep(memory, s.clef, step), timed = step.kind === 'tap' || step.kind === 'time'; job++; halt(); save(); keyboard(false); const go = got && next !== step ? line(`Next: ${next.name}`, () => intro(next), 'go wide') : line('Once more', () => begin(step), 'go wide');
+      const { step, right, n, missed, fine } = run, share = right / n, got = R.finish(memory, step, s.clef, share), next = R.nextStep(memory, s.clef, step), slow = step.kind === 'tap' && !got && s.pace > .75; job++; halt(); save(); keyboard(false); const go = got && next !== step ? line(`Next: ${next.name}`, () => intro(next), 'go wide') : line('Once more', () => begin(step), 'go wide');
       fill('result', [el('section', { className: 'player' }, el('h2', {}, starred(got), ` ${step.name}`), says, el('div', { className: 'stack' }, go, row(got && next !== step ? line('Once more', () => begin(step)) : null, line('All steps', () => home()))))], go);
-      tell(`${timed ? `${Math.round(100 * share)} percent in time.` : step.music || step.id === 'groups' ? `${Math.round(100 * share)} percent right at the first try.` : `${Math.round(right)} of ${n} right at the first try.`} ${['Go through it once more. It gets easier each time.', 'A good start. The next step is open.', 'Well done.', 'All of it. You know this step.'][got]}${missed.length ? ' Look at these again.' : ''}`); run = null; if (!still) hop = got ? performance.now() : null; wake();
+      tell(`${timed(step) ? fine ? `You got ${fine} of ${n} lines right.` : '' : step.music || step.id === 'groups' ? `${Math.round(100 * share)} percent right at the first try.` : `${Math.round(right)} of ${n} right at the first try.`} ${['Go through it once more. It gets easier each time.', 'A good start. The next step is open.', 'Well done.', 'All of it. You know this step.'][got]}${slow ? ' A calm tempo helps: choose it under \u201cAll steps\u201d.' : ''}${missed.length ? ' Look at these again.' : ''}`); run = null; if (!still) hop = got ? performance.now() : null; wake();
       if (missed.length) { const list = missed.slice(0, 7).sort((a, b) => a.step - b.step); card({ clef: s.clef, body: list.map(w => R.abcNote(w.step, { '-1': '_', 0: '', 1: '^' }[w.acc])).join(' '), names: list.map(w => R.wordOf(w, s.names)) }).catch(fail); }
     }
 
-    // ---- the delay of the device ----
-    /** Sixteen clicks and as many taps: how late the sound, the screen and the hand are together. */
-    function measure(back) {
-      job++; halt(); run = null; keyboard(false); const N = 16, GAP = .75, times = Array.from({ length: N }, (_, i) => i * GAP), taps = [], tap = el('button', { type: 'button', className: 'line answer tap' }, 'Start the clicks');
-      const hit = e => { if (show) { const by = offBy(show.heard(e.timeStamp), times.slice(2)); if (Math.abs(by) < GAP / 2) taps.push(by); return; } beats = times.map((t, i) => ({ t, end: t + GAP, usual: GAP, k: i % 4, of: 4, size: 1, short: .6 })); tap.textContent = 'Tap with each click'; taps.length = 0; sound.wake(); onBeat = pulse; says.setAttribute('aria-live', 'off');
-        show = perform([], sound, { strokes: times.map((start, i) => ({ role: i % 4 ? 'beat' : 'first', start })), lead: GAP, until: N * GAP, end: () => { rest(); const d = delayOf(taps); tap.textContent = 'Once more'; if (d.ok) { s.delay = +Math.min(.5, Math.max(-.2, d.by)).toFixed(3); save(); } tell(d.ok ? `You tap ${Math.abs(Math.round(d.by * 1000))} ms ${d.by < 0 ? 'before' : 'after'} the clicks. From now on the game takes this away.` : 'The taps were too different from each other. Try it once more.'); } }); wake(); };
-      numbers(4); hold(tap, hit); fill('delay', [el('section', { className: 'player' }, el('div', { className: 'head' }, el('h2', {}, 'The delay of your device'), line('Done', back, 'quit')), says, lamps, tap)], tap); tell('Tap with each click, with the loudspeaker or the headphones of your game.'); fill.tap = hit; card({ clef: 'treble', meter: '4/4', one: true, body: 'BBBB |]' }).catch(fail);
+    // ---- the delay of the sound ----
+    /** Does the moment of the finger count in this step? */
+    const timed = step => step.kind === 'tap' || step.kind === 'time';
+    /** The test comes in place of the exercise. done: what goes on by itself after it. */
+    function test(done, back = done) {
+      job++; halt(); run = null; offered = false; keyboard(false); trial = measure(sound, delay, { done, back, beaten: (play, list) => { if (!play) return rest(); beats = list; show = play; wake(); } }); fill('delay', [trial.node], trial.first); card({ clef: 'treble', meter: '4/4', one: true, body: 'BBBB |]' }).catch(fail);
     }
 
     // ---- the keyboards ----
@@ -227,11 +235,11 @@ export default {
     };
     /** Letters and numbers give answers, and the space bar taps. A field and another button keep their own keys. */
     const key = e => {
-      if (e.ctrlKey || e.metaKey || e.altKey || (e.shiftKey && /^[a-z]$/i.test(e.key)) /* with Shift a letter is a command of the page */ || !live() || /^(INPUT|TEXTAREA|SELECT|A|SUMMARY)$/.test(e.target.tagName) || e.target.closest('dialog')) return; const tapping = view === 'delay' || (view === 'round' && run?.step.kind === 'tap' && game), own = tapping && (e.target.tagName !== 'BUTTON' || e.target.classList.contains('tap')), k = e.key.toLowerCase(), take = () => { e.preventDefault(); e.stopImmediatePropagation(); };
-      if (own && (k === ' ' || k === 'enter' || (letters.on && /^[a-z]$/.test(k) && view === 'round'))) { take(); if (e.repeat) return; key.down = e.code; return view === 'delay' ? fill.tap(e) : press(e); }
+      if (e.ctrlKey || e.metaKey || e.altKey || (e.shiftKey && /^[a-z]$/i.test(e.key)) /* with Shift a letter is a command of the page */ || !live() || /^(INPUT|TEXTAREA|SELECT|A|SUMMARY)$/.test(e.target.tagName) || e.target.closest('dialog')) return; const tapping = view === 'round' && run?.step.kind === 'tap' && game, own = tapping && (e.target.tagName !== 'BUTTON' || e.target.classList.contains('tap')), k = e.key.toLowerCase(), take = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+      if (own && (k === ' ' || k === 'enter' || (letters.on && /^[a-z]$/.test(k)))) { take(); if (e.repeat) return; key.down = e.code; return press(e); }
       if (view !== 'round' || !letters.on || e.repeat || panel.classList.contains('between') || run.step.kind === 'tap' || (s.by === 'keys' && ['name', 'time'].includes(run.step.kind))) return; const kind = run.step.kind, i = s.names === 'letters' && k.length === 1 ? 'cdefgab'.indexOf(k) : -1, n = /^[1-8]$/.test(k) ? +k : 0;
       if (run.signs && ['#', '+', '-'].includes(k)) { take(); return signOn(k === '-' ? -1 : 1); } const v = kind === 'size' ? (n > 1 ? String(n) : null) : kind === 'move' ? R.MOVES[n - 1]?.id : i >= 0 ? i : n && n < 8 ? n - 1 : null; if (v === null || v === undefined) return; take(); if (kind === 'time') { key.down = e.code; press(e, v); } else if (kind === 'name') say(v); else choose(String(v));
-    }, up = e => { if (key.down && e.code === key.down) { key.down = null; e.preventDefault(); lift(); } }, live = () => eng.content === content, away = () => { if (document.hidden) leave(); }, leave = () => { if (!show) return; const played = game; halt(); if (played) ready(); };
+    }, up = e => { if (key.down && e.code === key.down) { key.down = null; e.preventDefault(); lift(); } }, live = () => eng.content === content, away = () => { if (document.hidden) leave(); }, leave = () => { if (trial) return trial.stop(); if (!show) return; const played = game; halt(); if (played) ready(); };
 
     const az = -.12, pol = 1.44, bounds = [new T.Box3(V(-WIDE / 2 - EDGE, -.07, -.1), V(WIDE / 2 + EDGE, TOP, .15)), new T.Box3(V(MAN_X + SIZE.left * MAN * .8, TOP, -.1), V(MAN_X + SIZE.right * MAN, TOP + (SIZE.high - SIZE.box) * MAN, .1))], phone = eng.w <= 620, whole = kit.framing(bounds, az, pol, phone ? [.02, .13 /* his hat jumps */, .14] : [.12, .13, .14]);
     if (!phone && eng.h < 320) whole.target[0] -= .2; // a phone on its side: the board stands clear of the button with the sources
