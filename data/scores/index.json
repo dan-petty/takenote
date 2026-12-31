@@ -288,6 +288,8 @@
    "composer": "Ludwig van Beethoven",
    "year": 1808,
    "bars": "First movement, bars 1 to 124, the exposition",
+   "of": "beethoven-5",
+   "lasts": 72,
    "ids": [
     "flute",
     "oboe",
@@ -397,6 +399,8 @@
    "composer": "Ludwig van Beethoven",
    "year": 1824,
    "bars": "Fourth movement, bars 92 to 187",
+   "of": "ode-to-joy",
+   "lasts": 145,
    "ids": [
     "flute",
     "oboe",

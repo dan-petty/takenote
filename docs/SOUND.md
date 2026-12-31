@@ -286,7 +286,7 @@ A visitor listens and reads at the same time. So what plays by itself never hurr
 - What dies away, such as a harp, sounds again softly once in a bar (`together(sound, notes, long)`), or at every second beat when nobody holds a tone.
 - A walk does not last for ever: `joined(list, most, cost)` makes one step of near neighbors.
 - `stroll({ step, ready, changed })` goes from step to step. It loads the next recordings ahead and waits for them. What the visitor does comes first: Pause rests at once, Play goes on from there, and the slider, a bar or a key ends the walk. It also rests when nobody sees the page, because the page is silent then.
-- A piece of music keeps its own tempo, and the light follows each note. Only the words are calm: `told(bars, length, who, speed)` gives words for some bars together, and they change at a bar line.
+- A piece of music keeps its own tempo, and the light follows each note. Only the words are calm: `told(bars, length, who, speed)` gives words for some bars together, and they change at a bar line. In a piece with named places, `guided(places, from, speed)` gives the sentence of each place. It begins with its place and stays until it is read, so the sentence after a short place comes later than its music.
 
 | Player | A step |
 | --- | --- |

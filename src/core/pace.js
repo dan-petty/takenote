@@ -46,6 +46,13 @@ export function told(bars, length, who, speed = 1) {
 }
 /** The voices that sound from one time to another, for the words about this part. */
 export const during = (events, from, to) => new Set(events.filter(e => e.start < to - .02 && e.start + e.dur > from + .05).map(e => e.voice));
+/** The words of the named places of a long piece. places: [{ at, text }] in seconds. Each text comes with its place and stays until it is read, so after a short place the next one is late. What is over when its turn comes is left out. from: where the music begins. */
+export function guided(places, from = 0, speed = 1) {
+  const out = []; let free = from; for (const [i, { at, text }] of places.entries()) { const begin = Math.max(at, free); if (begin >= (places[i + 1]?.at ?? Infinity)) continue; free = begin + reading(text, out.at(-1)?.text) * speed; out.push({ at: begin, text }); }
+  return out;
+}
+/** A place in the music as on a clock: 2:25. */
+export const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 /** The words at a time. */
 export const wordsAt = (list, time) => (list.findLast(w => w.at <= time + .02) ?? list[0])?.text ?? '';
 
