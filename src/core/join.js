@@ -52,7 +52,7 @@ export function answer(ways, choices = {}) {
     if (s.need === 'home' && w.at !== 'home' && !has('home')) never.push('home');
     if (s.hours && least(w) > +s.hours) no.push(`needs ${hours(least(w))} a week`); if (s.quiet && w.at === 'home' && w.for.noise === 'loud' && !w.soft) no.push('is loud at home');
     if (s.company === 'alone' && !w.for.alone) no.push('works only with others'); if (s.company === 'others' && w.for.alone && !w.together) no.push('works only alone');
-    if (s.need === 'money' && w.for.cost === 'some') no.push('costs some money'); if (s.need === 'far' && w.at === 'room') no.push('needs people near you');
+    if (s.need === 'money' && w.for.cost === 'some') no.push('costs some money'); if (s.need === 'far' && w.at === 'room' && !has('far')) no.push('needs people near you');
     // First what was made for this need, then what has advice for it, then advice for the rest that was said, then what suits it. Among equals first where one can come as one is, but not for somebody who plays well. Then what is made for fewer people.
     const rank = own ? 0 : has(s.need) ? 1 : advice.length ? 2 : 5 - suits(w, s.need), far = no[0]?.startsWith('needs ') ? least(w) : 0, easy = /plays well|professional/.test(s.level) ? 0 : w.ease, few = (s.age ? w.for.ages.length : 0) + (s.level ? w.for.levels.length : 0), x = { way: w, order: [far, rank, easy, few, i] };
     if (never.length) return; if (!no.length) fit.push({ ...x, why: reasons(w, s, advice.sort((a, b) => b.for.includes(s.need) - a.for.includes(s.need))) }); else if (no.length === 1) near.push({ ...x, no: no[0] });

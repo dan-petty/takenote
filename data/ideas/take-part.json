@@ -1086,6 +1086,42 @@
    "publisher": "NSPCC Learning",
    "url": "https://learning.nspcc.org.uk/research-resources/briefings/photography-sharing-images-guidance",
    "read": "2026-12-31"
+  },
+  {
+   "title": "Find a music teacher for your child",
+   "publisher": "Chetham's School of Music",
+   "url": "https://chethamsschoolofmusic.com/blog/choosing-a-music-teacher/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Choosing a Music Teacher",
+   "publisher": "Music Teachers National Association",
+   "url": "https://www.mtna.org/Choosing_a_Music_Teacher.html",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Find a Teacher",
+   "publisher": "Music Teachers National Association",
+   "url": "https://www.mtna.org/cgi/page.cgi/Find-a-Teacher.html",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Find a Teacher",
+   "publisher": "European Piano Teachers Association (UK)",
+   "url": "https://epta-uk.org/find-a-teacher/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Der VdM, ein aktiver Verband (in German)",
+   "publisher": "Verband deutscher Musikschulen",
+   "url": "https://www.musikschulen.de/vdm/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Find a Teacher",
+   "publisher": "Music Teachers' Association of NSW",
+   "url": "https://www.musicnsw.com.au/teacher-search/",
+   "read": "2026-12-31"
   }
  ],
  "ages": [
@@ -2276,6 +2312,127 @@
     "give -.2 -.2 20",
     "ukulele .35 .3 -25 child",
     "violin 1 0 -30 light"
+   ]
+  },
+  {
+   "id": "lessons",
+   "name": "Take lessons with a teacher",
+   "what": "A teacher hears and sees what you do not notice yourself, and finds the next small step. You meet once a week, alone or in a small group, and between the lessons you play at home. Music schools and many teachers who work alone take beginners of each age.",
+   "first": "Ask friends, the school or a music shop which teacher they know. Then take a trial lesson with two of them. Afterwards ask yourself: do I know one thing that I did not know before, and do I want to come back?",
+   "for": {
+    "ages": [
+     "before-school",
+     "school",
+     "teens",
+     "adults",
+     "sixty",
+     "eighty"
+    ],
+    "levels": [
+     "never played",
+     "a little",
+     "used to play",
+     "plays well",
+     "professional"
+    ],
+    "alone": false,
+    "cost": "some",
+    "noise": "loud",
+    "hours": "2 to 7"
+   },
+   "at": "room",
+   "ease": 1,
+   "easy": "A trial lesson shows if you two fit.",
+   "adapt": [
+    {
+     "who": "parents",
+     "how": "Ask to see the check for people who work with children, and ask for names of people who know the teacher. The door stays open, and you or another adult are near enough to hear. You may also sit in the lesson. Ask your child often how it goes.",
+     "ref": [
+      99,
+      181
+     ]
+    },
+    {
+     "who": "no teacher near you",
+     "for": [
+      "far",
+      "home"
+     ],
+     "how": "Take the lessons on a screen. The list of the music teachers in the US can show only those who teach online.",
+     "ref": 183
+    },
+    {
+     "who": "little money",
+     "for": [
+      "money"
+     ],
+     "how": "Ask a music school what a group lesson costs. Some associations help, too: pupils of the piano teachers of EPTA in the UK can get a grant from a fund.",
+     "ref": 184
+    },
+    {
+     "who": "you played before",
+     "for": [
+      "back"
+     ],
+     "how": "Say what you played and when you stopped. Many adults come back to lessons later in life.",
+     "ref": 183
+    }
+   ],
+   "examples": [
+    {
+     "name": "Music Teachers National Association",
+     "place": "United States",
+     "url": "https://www.mtna.org/cgi/page.cgi/Find-a-Teacher.html",
+     "what": "A list of teachers by place and instrument, and questions that you can ask them before you begin.",
+     "ref": [
+      183,
+      182
+     ]
+    },
+    {
+     "name": "Verband deutscher Musikschulen",
+     "place": "Germany",
+     "url": "https://www.musikschulen.de/suche/musikschulsuche/musikschulen/index.html",
+     "what": "About 930 public music schools for children, teens and adults.",
+     "ref": 185
+    },
+    {
+     "name": "EPTA UK",
+     "place": "United Kingdom",
+     "url": "https://epta-uk.org/find-a-teacher/",
+     "what": "Piano teachers in each region, and some who teach online.",
+     "ref": 184
+    },
+    {
+     "name": "Music Teachers' Association of NSW",
+     "place": "New South Wales, Australia",
+     "url": "https://www.musicnsw.com.au/teacher-search/",
+     "what": "A search for teachers whom the association has accredited, from accordion to voice.",
+     "ref": 186
+    }
+   ],
+   "tries": "Play the note reading game for five minutes. Write down the one thing that was hard. This is a good question for a first lesson.",
+   "doors": [
+    "practice:read",
+    "field:upright-piano",
+    "field:classical-guitar"
+   ],
+   "scene": "A room with one window. A child and a teacher stand with a [violin] each and look at each other. The father sits at the wall and listens.",
+   "ref": [
+    181,
+    182
+   ],
+   "asks": [
+    "phone-or-teacher",
+    "no-teacher",
+    "teacher",
+    "close-and-strict",
+    "who-gets-lessons"
+   ],
+   "group": [
+    "violin -.75 .1 35 child stand",
+    "violin .15 0 -35 stand",
+    "lap 1.15 -.15 -50 sit light"
    ]
   },
   {

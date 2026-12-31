@@ -161,8 +161,8 @@ The texts were written for this project. Each fact has a link to its source, on 
 - Parts of the models: 72 models with 542 sources, in `data/parts/`.
 - Ensembles: 24 ensembles with 94 sources, in `data/ensembles.json`.
 - How to play: the guides and 32 exercises with 912 sources, in `data/play/`.
-- Ideas: 42 questions with 418 sources, in `data/ideas/`.
-- Take part: 32 ways with 181 sources, in `data/ideas/take-part.json`.
+- Ideas: 42 questions with 420 sources, in `data/ideas/`.
+- Take part: 33 ways with 187 sources, in `data/ideas/take-part.json`.
 - The pages Sound, Range and Score name their sources on the page.
 
 The 3D models were made for this project from measures. No photo and no model of another project is copied.

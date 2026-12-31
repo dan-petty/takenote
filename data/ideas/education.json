@@ -486,6 +486,18 @@
    "publisher": "ThroughLine",
    "url": "https://findahelpline.com/",
    "read": "2026-12-31"
+  },
+  {
+   "title": "As Venezuela's future remains uncertain, its symphony orchestra reaches a new milestone, 2026",
+   "publisher": "NPR, on the station WVPE",
+   "url": "https://www.wvpe.org/npr-news/2026-01-27/as-venezuelas-future-remains-uncertain-its-symphony-orchestra-reaches-a-new-milestone",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "A History of Sexual Abuse in Venezuela's Lauded Youth Orchestra System, 2021",
+   "publisher": "Caracas Chronicles",
+   "url": "https://www.caracaschronicles.com/2021/07/01/a-history-of-sexual-abuse-in-venezuelas-lauded-youth-orchestra-system/",
+   "read": "2026-12-31"
   }
  ],
  "topics": [
@@ -992,6 +1004,10 @@
    "question": "Can an orchestra lift a child out of poverty?",
    "short": "Orchestra and poverty",
    "why": "A program from Venezuela promised that, and people copied it in many countries. It is a good case to learn how to ask: does it work, for whom, and at what price?",
+   "care": {
+    "text": "If somebody harms you, tell an adult you trust, or find help in your country:",
+    "ref": 79
+   },
    "views": [
     {
      "name": "The orchestra is a school of life",
@@ -1000,10 +1016,12 @@
      "place": "Venezuela",
      "says": "In an orchestra a child learns to listen, to wait, and to be needed. The family is proud, and the street looks different. \"From the minute a child is taught how to play an instrument, he's no longer poor.\"",
      "does": "Every afternoon after school: a hundred children, fifty music stands, one conductor. Those who came last year help those who came last week.",
-     "critics": "A fine sentence is not a proof, critics say. The largest test that we found, with children placed by chance, began only in 2012, after 37 years.",
+     "critics": "A fine sentence is not a proof, critics say. The largest test that we found, with children placed by chance, began only in 2012, after 37 years. In 2021 several former pupils told in public of sexual harassment and abuse. The program declared its solidarity with the victims, and promised to look into complaints and to protect pupils better.",
      "ref": [
       28,
-      29
+      29,
+      80,
+      81
      ],
      "group": [
       "lead -1.3 .05 60",
@@ -1020,7 +1038,7 @@
      "who": "Geoffrey Baker",
      "from": 2014,
      "place": "United Kingdom, about Venezuela",
-     "says": "An orchestra is not a picture of a free society. One person gives orders and the others are silent. A program that wants to change society should let the young people speak, choose, and invent, and it should reach the poorest first.",
+     "says": "An orchestra is not a picture of a free society. One person gives orders and the others are silent. Baker quotes an outside report of 1997 that found humiliation and bullying in the teaching. A program that wants to change society should let the young people speak, choose, and invent, and it should reach the poorest first.",
      "does": "The same hall, but now one looks at who speaks. The conductor speaks for two hours. The child at the last desk was never asked anything.",
      "critics": "A reviewer called his book of 2014 carefully researched, but negative all the way through. He himself went on to look for programs that change from within.",
      "ref": [
@@ -1044,7 +1062,7 @@
      "place": "Medellín, Colombia",
      "says": "Keep the network of schools, but ask hard questions about it. Reports from inside the program found that many advanced pupils became arrogant and shut others out. So it made room for Colombian music, for inventing, for projects, and for the voice of the pupils.",
      "does": "Chairs in a circle, not in rows. The children bring sounds from their street, write a piece with them, and decide together where to play it.",
-     "critics": "Not all liked it. Some of the staff and some pupils resisted, and there were long debates about what comes first, the music or the social aim.",
+     "critics": "Not all liked it. Some of the staff and some pupils resisted, and there were long debates about what comes first, the music or the social aim. In 2020 a press report told of at least eight cases of sexual abuse in the network. The network opened a line for reports and gave support to victims.",
      "ref": [
       30,
       31
