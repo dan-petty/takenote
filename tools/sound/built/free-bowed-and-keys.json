@@ -38,7 +38,7 @@
   "46": {
    "file": "beatboxing/46.mp3",
    "bytes": 10688,
-   "url": "https://cdn.freesound.org/previews/70/70626_1031833-hq.ogg"
+   "url": "https://cdn.freesound.org/previews/70/70626_1031833-hq.ogg#after=.02"
   }
  },
  "carillon": {
@@ -57,14 +57,14 @@
   "69": {
    "cents": -2,
    "file": "carillon/69.mp3",
-   "bytes": 23587,
-   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2SXB2V3hVczA3ZFE&resourcekey=0-Afxs4ii07uL_oVK5nZxdVA#cents=-2"
+   "bytes": 23405,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2SXB2V3hVczA3ZFE&resourcekey=0-Afxs4ii07uL_oVK5nZxdVA#cents=-2&db=-.8"
   },
   "73": {
    "cents": -4,
    "file": "carillon/73.mp3",
-   "bytes": 22416,
-   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2Sk9Cd1M3LW03V0E&resourcekey=0-2VwkImntcMvJ19cWnWrK5Q#cents=-4"
+   "bytes": 22078,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2Sk9Cd1M3LW03V0E&resourcekey=0-2VwkImntcMvJ19cWnWrK5Q#cents=-4&db=-1.5"
   },
   "77": {
    "cents": -2,
@@ -75,14 +75,14 @@
   "81": {
    "cents": 0,
    "file": "carillon/81.mp3",
-   "bytes": 22858,
-   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2VERmdlBrV2lFdHc&resourcekey=0-4QcQAJmvpVw5sQBtfEH2lw#cents=0"
+   "bytes": 22624,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2VERmdlBrV2lFdHc&resourcekey=0-4QcQAJmvpVw5sQBtfEH2lw#cents=0&db=-1.5"
   },
   "85": {
    "cents": -2,
    "file": "carillon/85.mp3",
-   "bytes": 23847,
-   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2VHhNb05raTQ1U1k&resourcekey=0-mhcYsU7Flav9p5a0saU8VA#cents=-2"
+   "bytes": 23691,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2VHhNb05raTQ1U1k&resourcekey=0-mhcYsU7Flav9p5a0saU8VA#cents=-2&db=-1"
   },
   "90": {
    "cents": -1,
@@ -142,8 +142,8 @@
   "61": {
    "cents": 4,
    "file": "clavichord/61.mp3",
-   "bytes": 14486,
-   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/D4_050_D3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg021.wav"
+   "bytes": 14356,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/D4_050_D3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg021.wav#db=-1.5"
   },
   "66": {
    "cents": 7,
@@ -160,8 +160,8 @@
   "76": {
    "cents": 8,
    "file": "clavichord/76.mp3",
-   "bytes": 19010,
-   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/F5_077_F5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg035.wav"
+   "bytes": 18854,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/F5_077_F5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg035.wav#db=-1.2"
   },
   "80": {
    "cents": 1,
@@ -184,10 +184,10 @@
    "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/E1.flac"
   },
   "38": {
-   "cents": 18,
+   "cents": 7,
    "file": "player-piano/38.mp3",
    "bytes": 20257,
-   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D2.flac"
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D2.flac#cents=7"
   },
   "45": {
    "cents": 22,
@@ -222,8 +222,8 @@
   "72": {
    "cents": -2,
    "file": "player-piano/72.mp3",
-   "bytes": 19842,
-   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/C5.flac"
+   "bytes": 19114,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/C5.flac#db=-3"
   },
   "77": {
    "cents": -7,
@@ -234,8 +234,8 @@
   "83": {
    "cents": 5,
    "file": "player-piano/83.mp3",
-   "bytes": 18257,
-   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/B5.flac"
+   "bytes": 18153,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/B5.flac#db=-1.5"
   },
   "90": {
    "cents": -1,
@@ -246,8 +246,8 @@
   "98": {
    "cents": -5,
    "file": "player-piano/98.mp3",
-   "bytes": 10248,
-   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D7.flac"
+   "bytes": 10092,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D7.flac#db=-2"
   }
  },
  "toy-piano": {
@@ -264,28 +264,28 @@
    "url": "https://cdn.freesound.org/previews/764/764701_2039537-hq.ogg#cents=2"
   },
   "66": {
-   "cents": 36,
+   "cents": 26,
    "file": "toy-piano/66.mp3",
    "bytes": 20469,
-   "url": "https://cdn.freesound.org/previews/764/764705_2039537-hq.ogg#cents=36"
+   "url": "https://cdn.freesound.org/previews/764/764705_2039537-hq.ogg#cents=26"
   },
   "69": {
    "cents": 25,
    "file": "toy-piano/69.mp3",
-   "bytes": 22186,
-   "url": "https://cdn.freesound.org/previews/764/764687_2039537-hq.ogg#cents=25"
+   "bytes": 21978,
+   "url": "https://cdn.freesound.org/previews/764/764687_2039537-hq.ogg#cents=25&db=-1"
   },
   "72": {
    "cents": 8,
    "file": "toy-piano/72.mp3",
-   "bytes": 22759,
-   "url": "https://cdn.freesound.org/previews/764/764696_2039537-hq.ogg#cents=8"
+   "bytes": 22445,
+   "url": "https://cdn.freesound.org/previews/764/764696_2039537-hq.ogg#cents=8&db=-1.5"
   },
   "75": {
    "cents": 20,
    "file": "toy-piano/75.mp3",
-   "bytes": 18543,
-   "url": "https://cdn.freesound.org/previews/764/764703_2039537-hq.ogg#cents=20"
+   "bytes": 18179,
+   "url": "https://cdn.freesound.org/previews/764/764703_2039537-hq.ogg#cents=20&db=-3.5"
   },
   "78": {
    "cents": -11,
@@ -296,8 +296,8 @@
   "81": {
    "cents": 20,
    "file": "toy-piano/81.mp3",
-   "bytes": 20832,
-   "url": "https://cdn.freesound.org/previews/764/764690_2039537-hq.ogg#cents=20"
+   "bytes": 20468,
+   "url": "https://cdn.freesound.org/previews/764/764690_2039537-hq.ogg#cents=20&db=-1.5"
   },
   "84": {
    "cents": 18,

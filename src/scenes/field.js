@@ -5,13 +5,14 @@ import { inside } from '../core/callouts.js';
 import { SECTIONS, library, span } from '../core/library.js';
 import { midi, pretty } from '../core/music.js';
 import { button, cite, cites, credits, el, origin } from '../core/notes.js';
-import { BEAT, CHORDS, few, gentle, hold, joined, share, stroll, together, voiced } from '../core/pace.js';
+import { BEAT, CHORDS, few, gentle, hold, inTurn, joined, share, stroll, together, voiced } from '../core/pace.js';
 import { close as almost, find as search, prepare } from '../core/search.js';
 import { GAP, PX, alive, near, plan, readYear, spans, stage, turns, yearArg } from '../core/years.js';
 import { letter, letterable, wrap } from '../graph/letters.js';
 import { person } from '../instruments/build/player.js';
 import { modelOf } from '../instruments/index.js';
 import { played, smallOf, smalls } from '../instruments/small/index.js';
+import { heard, lasts } from '../sound/player.js';
 
 const PZ = 3 /* a table in the next row hides the name behind it when the rows stand closer */, PAD = 1.42, RIM = .11, SKEW = .4 /* each row in front stands a little to the right, so that a tall instrument does not hide the name behind it */, STEP = .5, ISO = Math.acos(1 / Math.sqrt(3));
 const STEPS = 32 /* of the walk through the years: about four minutes */, LAP = .2 /* seconds in which the old sound is still as loud as before, while the new one begins */;
@@ -149,10 +150,14 @@ export default {
       }
       const { earlier: a, later: b, relatives: o } = parts, rows = Object.values(parts), voices = new Map(), size = x.sizes[0], timers = [], phrase = []; let asked = 0;
       const ring = on => { eng.sounds?.(on ? hero : null); eng.touch(); }, rest = () => { asked++; timers.splice(0).forEach(clearTimeout); for (const v of phrase.splice(0)) v.stop(); }, hush = () => { rest(); for (const v of voices.values()) v.stop(); voices.clear(); ring(false); };
-      /** A short phrase in the comfortable part of the range: a chord up and down. It begins when the recording is here, or its first notes would come together. */
-      const hear = async () => { hush(); sound.wake?.(); const mine = asked, here = await sound.ready(x.id).catch(e => console.warn(e.message)); if (!here || mine !== asked) return; const steps = r && r[1] - r[0] >= 12 ? [0, 4, 7, 12, 7, 4, 0] : r ? [0] : [0, 0], base = r ? Math.max(r[0], Math.min(r[1] - 12, typical(x) - 5)) : 60, t = BEAT, last = steps.length - 1; phrase.push(...steps.map((s, i) => (i === last ? gentle(sound) : sound).play(x.id, base + s, { at: i * t, dur: i === last ? 2 * BEAT : t, force: .7 }))); ring(true); timers.push(setTimeout(() => ring(false), (steps.length + 1.5) * t * 1000)); };
+      /** A short phrase in the comfortable part of the range: a chord up and down. It begins when the recording is here, or its first notes would come together. An instrument without a scale plays each of its strokes. */
+      const pads = (!r && about?.pads) || [[60, x.name]], hear = async () => {
+        hush(); sound.wake?.(); const mine = asked, here = await sound.ready(x.id).catch(e => console.warn(e.message)); if (!here || mine !== asked) return;
+        if (pads[1]) { const soft = gentle(sound), own = pads.map(([n]) => heard(here, n, 1).near.buffer), long = own.map(lasts), at = inTurn(long); phrase.push(...pads.map(([n], i) => soft.play(x.id, n, { at: at[i], dur: own[i].duration, force: .7 }))); ring(true); timers.push(setTimeout(() => ring(false), (at.at(-1) + long.at(-1)) * 1000)); return; }
+        const steps = r && r[1] - r[0] >= 12 ? [0, 4, 7, 12, 7, 4, 0] : r ? [0] : [0, 0], base = r ? Math.max(r[0], Math.min(r[1] - 12, typical(x) - 5)) : 60, t = BEAT, last = steps.length - 1; phrase.push(...steps.map((s, i) => (i === last ? gentle(sound) : sound).play(x.id, base + s, { at: i * t, dur: i === last ? 2 * BEAT : t, force: .7 }))); ring(true); timers.push(setTimeout(() => ring(false), (steps.length + 1.5) * t * 1000));
+      };
       const c = {
-        root, plan: down, thing: Math.max(...f.size.toArray()), title: x.name, caption: apart(x) ? 'Choose a neighbor to go there, or the instrument to take it apart.' : 'Every neighbor is a door: choose one to go there.', start: .5, radius: 40, clear: true, view: { target: [0, .6, 0], height: 12, aspect: 1.15 }, keys: about && (r ? { id: x.id, range: [...r, typical(x)] } : { id: x.id, range: [60, 60], pads: [{ note: 60, name: x.name }] }),
+        root, plan: down, thing: Math.max(...f.size.toArray()), title: x.name, caption: apart(x) ? 'Choose a neighbor to go there, or the instrument to take it apart.' : 'Every neighbor is a door: choose one to go there.', start: .5, radius: 40, clear: true, view: { target: [0, .6, 0], height: 12, aspect: 1.15 }, keys: about && (r ? { id: x.id, range: [...r, typical(x)] } : { id: x.id, range: [Math.min(...pads.map(p => p[0])), Math.max(...pads.map(p => p[0]))], pads: pads.map(([note, name]) => ({ note, name })) }),
         note(n, on, force) { if (on) { rest(); voices.set(n, sound.play(x.id, n, { force })); } else { voices.get(n)?.stop(); voices.delete(n); } ring(voices.size > 0); }, end: hush,
         explode(t) { const gap = .5 + 1.9 * t, lines = [], back = HZ + gap + D / 2, flat = !!eng.flat; // the rows are parallel; these distances keep them apart on the picture
           a?.g.position.set(-HX - gap - a.w / 2, 0, 0); b?.g.position.set(HX + gap + b.w / 2, 0, 0); o?.g.position.set(Math.max(1, o.w / 2 - 2.1), 0, -back - (flat ? 0 : Math.max(0, (body.max.y - 2.2) * .55))); /* far enough behind a tall instrument that the first name stays clear of it */ const now = p => p.size.clone().translate(p.g.position), ends = o && o.g.position.z + D / 2;

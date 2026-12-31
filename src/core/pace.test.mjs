@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { BAR, BEAT, CHORDS, dies, few, gentle, hold, joined, listed, reading, share, stroll, together, told, voiced, wordsAt } from './pace.js';
+import { BAR, BEAT, CHORDS, dies, few, gentle, hold, inTurn, joined, listed, reading, share, stroll, together, told, voiced, wordsAt } from './pace.js';
 const near = (a, b, d = 1e-6) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`), rest = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
 /** Time passes only when the test says so. */
 const clock = t => { t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] }); return async sec => { await rest(); for (let k = 0; k < Math.round(sec * 20); k++) { t.mock.timers.tick(50); await rest(); } }; };
@@ -16,6 +16,7 @@ test('a long walk joins neighbors, the cheapest first, and loses nothing', () =>
 test('a step has few sounds, with a pitch and from different sections first', () => {
   const x = (id, section, range = [48, 72]) => ({ id, section, range }), ids = l => few(l).map(q => q.id).join(' '); assert.equal(ids([x('oboe', 'winds'), x('flute', 'winds'), x('gong', 'percussion', null), x('harp', 'strings'), x('lute', 'strings'), x('horn', 'brass')]), 'oboe harp horn flute'); assert.equal(ids([x('gong', 'percussion', null), x('whip', 'percussion', null), x('anvil', 'percussion', null)]), 'gong whip'); assert.equal(ids([]), '');
 });
+test('strokes come one after the other on the beat, and one that rings for long does not hold the others up', () => { const at = inTurn([.1, .9, 60, BEAT, .3]); for (const [i, v] of [0, BEAT, 3 * BEAT, 3 * BEAT + 2 * BAR, 4 * BEAT + 2 * BAR].entries()) near(at[i], v); assert.deepEqual(inTurn([]), []); });
 test('a list of names is short', () => { assert.equal(listed(['A']), 'A'); assert.equal(listed(['A', 'B', 'C'], 2), 'A, B and C'); assert.equal(listed(['A', 'B', 'C', 'D'], 2), 'A, B and 2 more'); assert.equal(listed([]), ''); });
 test('the words beside a piece change at a bar line, never faster than one can read, and all bars are told', () => {
   const bars = Array.from({ length: 24 }, (_, i) => ({ at: i * .9, n: i })), length = 24 * .9 + .5, who = from => (from < 9 ? 'violins and flutes' : 'violins, violas, cellos, double basses and horns'), list = told(bars, length, who);
