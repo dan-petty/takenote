@@ -1281,6 +1281,7 @@
      "evidence": "study"
     },
     {
+     "child": true,
      "text": "In a small study of 13 marching players, the ball of the thumb hurt most. Snare and bass drum players felt the upper back, and tenor drum players the lower back.",
      "prevent": "Set the carrier for your own body. Young players need smaller and lighter drums.",
      "ref": 22,
@@ -1668,6 +1669,7 @@
    ],
    "watch": [
     {
+     "child": true,
      "text": "On the march, a bass drum hangs in front of the body. In a small study of 13 marching players, those with the bass drum felt most trouble in the upper back.",
      "prevent": "Choose a size for the body. For the concert drum, one maker names 28 inches for younger players and 32 to 36 inches for older ones. Stop when the back hurts. If the pain stays for days or comes back, see a doctor or a physiotherapist.",
      "ref": 22,
@@ -4272,6 +4274,7 @@
    ],
    "watch": [
     {
+     "child": true,
      "text": "Glass can break and cut. We found no health study of glass players.",
      "prevent": "Throw away each glass with a crack or a chip, and stay with children who play.",
      "ref": 82,
@@ -4403,6 +4406,7 @@
    ],
    "watch": [
     {
+     "child": true,
      "text": "The steel swings between the teeth. Teachers say: never bite on the frame, and leave a gap so that the steel cannot hit the teeth. We found no study with numbers.",
      "prevent": "If you have braces, a loose tooth or a new repair, ask your dentist first. This is our careful advice. Children need an adult with them.",
      "ref": 86,
@@ -5168,6 +5172,7 @@
      },
      {
       "at": "instrument",
+      "child": true,
       "text": "Most are 48 to 50 cm high. Children need a smaller one.",
       "ref": 98
      }
@@ -5758,6 +5763,7 @@
      "ref": 107
     },
     {
+     "child": true,
      "sign": "The hands get weak and the plates turn.",
      "cause": "The fingers are not strong enough yet, or the plates are too large.",
      "fix": "Rest often. Young players begin with a pair of about 17 inches (43 cm).",

@@ -3201,6 +3201,7 @@
      "ref": 58
     },
     {
+     "child": true,
      "sign": "The body leans, or the left elbow falls to the ribs.",
      "cause": "The left arm is tired.",
      "fix": "Put the trombone down and rest. A small player needs breaks and a support for the hand.",
@@ -3298,6 +3299,7 @@
    ],
    "watch": [
     {
+     "child": true,
      "text": "In a study with 20 brass students, a rod that carried the weight took 15 to 30 percent of the work from many muscles. For trombonists this helped the left side: chest, back of the shoulder and the muscle toward the neck.",
      "prevent": "Rest the arm between pieces. Stop when the left shoulder hurts, and ask about a support. This is also good for a young player. If the pain stays for days or comes back, see a doctor or a physiotherapist.",
      "evidence": "study",
@@ -3313,6 +3315,7 @@
      ]
     },
     {
+     "child": true,
      "text": "Small children often cannot reach the sixth and the seventh position, and the left arm tires early.",
      "prevent": "Leave these notes out, or use an extension for the slide, a trombone with an F attachment, or a smaller one.",
      "evidence": "teachers",
@@ -3630,6 +3633,7 @@
      },
      {
       "at": "instrument",
+      "child": true,
       "text": "Not on the lap. A cushion under it helps a small player.",
       "ref": 66
      },
@@ -3826,6 +3830,7 @@
    ],
    "watch": [
     {
+     "child": true,
      "text": "Braces on the teeth: a study compared 88 wind players with braces and 88 without. Those with braces were on average 20 cents away from the right pitch, and the others 15. A cent is a hundredth of a half step. They also felt more discomfort. The study cannot show that the braces are the cause.",
      "prevent": "Tell the orthodontist that you play. Some teachers move brass players with braces to the euphonium, because its large mouthpiece presses less.",
      "evidence": "study",
@@ -4250,6 +4255,7 @@
    ],
    "watch": [
     {
+     "child": true,
      "text": "A sousaphone weighs 30 to 60 pounds (14 to 27 kg). For a school bag, guides name 10 to 20 percent of the weight of the child as the limit. By the rule of 10 percent, even the lightest one asks for a player of 300 pounds (136 kg). By the rule of 20 percent it asks for 150 pounds (68 kg).",
      "prevent": "A strong player, a light model, short times and frequent breaks. Keep the tube off the side of the neck, because pressure there can make you faint. If the fingers get numb, the head hurts or you feel faint, take it off at once.",
      "evidence": "teachers",
@@ -5518,6 +5524,7 @@
    ],
    "watch": [
     {
+     "child": true,
      "text": "In a test with one player, the weight of the instrument changed the balance of the body more than the kind of strap did.",
      "prevent": "Rest without the instrument. Children should wait until the body is ready. A teacher of the baritone names the teenage years as a good time, and gives no fixed age.",
      "evidence": "study",

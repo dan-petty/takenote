@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { STEPS, about, blocks, called, clock, fileOf, guide, read, step, timeOf, write } from './play.js';
+import { STEPS, about, back, begins, blocks, called, clock, fileOf, guide, read, step, timeOf, write, young } from './play.js';
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}`, import.meta.url))), lib = new Map(fs.readdirSync(new URL('../../data/instruments/', import.meta.url)).flatMap(f => json(`instruments/${f}`).items.map(x => [x.id, { ...x, group: x.group || f.slice(0, -5) }]))), body = json('play/body.json'), exercises = new Map(body.exercises.map(e => [e.id, e]));
 
 test('an address names an instrument, its step and an exercise, or a topic', () => {
@@ -13,6 +13,15 @@ test('an instrument that is played like another one keeps its own words and take
   const g = guide('new', file); assert.equal(g.form.how, 'stand'); assert.deepEqual(g.form.points.map(p => p.text), ['new neck', 'old feet']); assert.equal(g.form.points[0].ref, refs[0]); assert.deepEqual(g.technique.map(t => t.how), ['new b', 'old a', 'old c']); assert.deepEqual(g.first, ['one']); assert.deepEqual(g.studies.map(x => x.id), ['s']); assert.equal(guide('none', file), null);
 });
 test('each technique belongs to one step only', () => { const g = guide('old', file), all = () => STEPS.map(([w]) => step(g, w).technique.map(t => t.name).join('')); assert.deepEqual(all(), ['', 'AB', 'C', '']); g.technique[1].when = 'years 2 to 5'; assert.deepEqual(all(), ['', 'A', 'BC', '']); assert.equal(step(g, 'first weeks').grow.length, 1); });
+const guides = new Map(fs.readdirSync(new URL('../../data/play/', import.meta.url)).filter(f => f !== 'body.json').flatMap(f => { const all = json(`play/${f}`); return Object.keys(all.items).map(id => [id, guide(id, all)]); }));
+test('who comes back after years finds a first step for each instrument', () => {
+  const way = id => back(lib.get(id), guides.get(id), body.load.after_break), has = (id, k) => way(id).facts.some(t => t[k]); assert.ok(has('clarinet', 'thing') && has('clarinet', 'plan')); assert.ok(!has('soprano', 'thing'), 'a voice lies in no case'); assert.ok(way('drum-kit').own && !has('drum-kit', 'plan'), 'one plan is enough');
+  for (const [id, g] of guides) if (begins(g)) { const { own, facts } = way(id); assert.ok(facts.length > 2 && (own || facts.some(t => t.plan)), id); }
+});
+test('the parents of a child find the facts on children of this instrument first, and then those for every child', () => {
+  const all = body.load.children, of = id => young(lib.get(id), guides.get(id), all); assert.match(of('violin')[0].text, /^A child stretches out the left arm.* The instrument is too large\. .*smaller one/); assert.match(of('cajon')[0].text, /^Instrument: /); assert.deepEqual(of('clarinet'), all); assert.ok(of('boy-soprano').some(t => /The child stops/.test(t.text)) && !of('boy-soprano').some(t => t.thing));
+  assert.deepEqual(['castrato', 'siren', 'clarinet'].map(id => begins(guides.get(id))), [false, false, true], 'nobody begins as a castrato');
+});
 test('playing time in words becomes blocks and pauses, and only when the words name a block', () => {
   for (const [text, want] of [['Blocks of 25 minutes with a pause of 5 minutes, about 60 to 90 minutes in a day.', { play: 25, pause: 5, day: 60 }], ['Blocks of 10 to 15 minutes, half an hour in a day. Later up to one hour in a day.', { play: 10, pause: null, day: 30 }], ['20 to 30 minutes at a time, 60 minutes in a day, 5 days a week.', { play: 20, pause: null, day: 60 }], ['5 minutes at a time. Then a rest of 10 minutes.', { play: 5, pause: 10, day: null }],
     ['60 minutes of singing, then a rest of 30 minutes if you can.', { play: 60, pause: 30, day: null }], ['A long rehearsal is hard work. In a trial, the voice measured better after 15 minutes. After 30 minutes of rest most were better.', null], ['30 minutes in a day', null], ['', null]]) assert.deepEqual(timeOf(text), want, text);

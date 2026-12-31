@@ -17,7 +17,7 @@ export const TOPICS = {
 /** The addresses of the scene Sound that are there now. */
 export const topics = () => (there('src/scenes/sound.js') ? [...read('src/scenes/sound.js').matchAll(/\bTOPICS(?:\.(\w+)|\['([\w-]+)'\])\s*=(?!=)/g)].map(m => m[1] || m[2]) : []);
 /** The pages of the scene How to play that are about no instrument. */
-export const PLAY = { 'warm-up': ['Warm up before you play', 'warm-up, movement, cool down'], exercises: ['Exercises for players', 'posture, strength, stretching, neck, shoulder, back, hand, wrist, breath'], rest: ['Playing time and rest', 'practice, pause, break, pain, injury, signs, children, chair, sitting'], hearing: ['Hearing: how loud is safe', 'decibel, dBA, earplugs, ears, noise, tinnitus'] };
+export const PLAY = { 'warm-up': ['Warm up before you play', 'warm-up, movement, cool down'], exercises: ['Exercises for players', 'posture, strength, stretching, neck, shoulder, back, hand, wrist, breath'], rest: ['Playing time, rest and pain', 'practice, pause, come back after a break, beginner, children, injury, signs, when to stop, doctor, physiotherapist, my arm hurts, pain in the arm, sore forearm, numb, tendinitis, tendonitis, elbow, wrist, shoulder, neck, back, chair, sitting'], hearing: ['Hearing: how loud is safe', 'decibel, dBA, earplugs, ears, noise, tinnitus'] };
 /** [arg, name, more words, other names, inner names] without the empty ones at the end. */
 const row = (arg, name, more = '', also = [], inner = []) => { const r = [arg, name, more, also, inner]; while (r.length > 2 && !r.at(-1).length) r.pop(); return r; };
 /** "Ludwig van Beethoven" is also "Beethoven". */

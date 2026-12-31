@@ -1277,6 +1277,7 @@
       ],
       "watch": [
         {
+          "child": true,
           "text": "A voice that goes away suddenly is not a normal part of singing or of growing up. The same is true for blood, a lump in the neck and trouble with the breath, and for pain when the child speaks or swallows.",
           "prevent": "The child stops and is silent. An adult asks a doctor without delay. If the child coughs up blood, get medical help on the same day. If it is more than a few spots, or if the child cannot get enough air, call the emergency number.",
           "ref": 25,
@@ -1286,6 +1287,7 @@
           ]
         },
         {
+          "child": true,
           "text": "A child cannot judge the load alone. In a choir of 99 children in an older study, 20 percent had a hoarse or disturbed voice.",
           "prevent": "Adults watch the minutes, the volume and the range. They ask if it hurts and they take the answer seriously. Pain or a hoarse voice means: stop.",
           "ref": 44,
@@ -1781,6 +1783,7 @@
       ],
       "watch": [
         {
+          "child": true,
           "text": "The hard styles can hurt. Tserendavaa told the researcher Carole Pegg that he injured his larynx as a child and could not swallow for some time. Blood vessels often broke, and he needed an operation for some near his eyes. Once he lost consciousness in a concert after he had not eaten. Mongolian singers asked her to tell others about the dangers.",
           "prevent": "Learn the hard styles from a teacher of the tradition. Stop at once if you feel pain or dizziness, see blood or become hoarse, and see a doctor. If the voice goes away suddenly, be silent and see a doctor for ear, nose and throat without delay. If you cough up blood, get medical help on the same day. If it is more than a few spots, or if you cannot get enough air, call the emergency number.",
           "ref": 55,

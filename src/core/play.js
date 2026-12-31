@@ -23,6 +23,10 @@ export const PLACE = { head: 'Head', neck: 'Neck', shoulders: 'Shoulders', back:
 /** What stands behind a statement on health, in short. The long words are the `labels` of body.json. */
 export const PROOF = { trial: 'controlled trial', review: 'review of studies', study: 'study', survey: 'survey', clinical: 'advice of clinics', teachers: 'custom of teachers' };
 export const WHEN = { stop: 'Stop at once', soon: 'See a doctor soon', today: 'See a doctor today', emergency: 'Call an ambulance' };
+/** Above the exercises of a guide: most who come for them train because something hurts. */
+export const SORE = 'If something hurts now, ask a doctor or a physiotherapist before you train.';
+/** The names of the rows for a child, for a player who comes back after months or years, and for one who was hurt. */
+export const CHILD = x => `When a child ${verb(x)}s`, BACK = 'Back after a break', HURT = 'Back after an injury';
 /** The parts of the body with exercises, from the head down, and where each one is on the figure. */
 export const PARTS = [['face', 'Jaw and lips', 'mouth'], ['neck', 'Neck', 'neck'], ['shoulders', 'Shoulders', 'shoulders'], ['back', 'Upper back', 'back'], ['breath', 'Breath', 'breath'], ['core', 'Belly and lower back', 'core'], ['forearms', 'Forearms', 'forearm'], ['hands', 'Hands', 'left-hand'], ['hips', 'Hips', 'hips'], ['legs', 'Legs', 'knees']];
 /** Puts the source itself in the place of its number, at any depth. */
@@ -33,10 +37,18 @@ export function guide(id, file) {
   const form = { ...base?.form, ...own.form, points: [...(own.form?.points || []), ...(base?.form?.points || []).filter(p => !own.form?.points?.some(q => q.at === p.at))] };
   return { ...(raw.as && { as: raw.as }), form, first: own.first || base?.first || [], ...Object.fromEntries(['technique', 'faults', 'grow', 'strong', 'special', 'watch'].map(k => [k, both(k)])), studies: sourced(file.studies || [], file.refs).filter(s => s.for.includes(id)) };
 }
+/** Can one begin with it? Nobody begins with a siren or as a castrato: a guide without a time for the first weeks has no words for a child, and none for a way back. */
+export const begins = g => g.grow.some(x => x.when === STEPS[0][0]);
+/** A voice has no pads that grow old, and nobody can take it along to the doctor (`thing`). */
+const fits = (x, all) => all.filter(t => !t.thing || x.section !== 'voice');
+/** What the parents of a child read: first what the guide says about children (`child`), then the facts for every child (all). */
+export const young = (x, g, all) => [...g.form.points.map(p => ({ ...p, text: `${PLACE[p.at]}: ${p.text}` })), ...g.faults.map(f => ({ ...f, text: `${f.sign} ${f.cause} ${f.fix}` })), ...g.watch.map(w => ({ ...w, text: `${w.text} ${w.prevent || ''}`.trim() }))].filter(t => t.child).concat(fits(x, all));
+/** The way back after a break: { own: the words of the guide, or nothing, facts: those for every player (all) }. A guide with its own blocks needs no second plan (`plan`). */
+export const back = (x, g, all) => { const own = g.grow.find(t => t.when === 'after a break'); return { own, facts: fits(x, all).filter(t => !t.plan || !timeOf(own?.time)) }; };
 /** What belongs to one step. Techniques stand from easy to hard, so of those without a step the first half belongs to the first year. */
 export function step(g, when) {
   const i = STEPS.findIndex(s => s[0] === when), last = i === STEPS.length - 1, half = g.technique.length / 2;
-  return { technique: g.technique.filter((t, k) => (t.when || STEPS[k < half ? 1 : 2][0]) === when), faults: i === 1 ? g.faults : [], grow: g.grow.filter(x => x.when === when || (last && x.when === 'after a break')), strong: last ? g.strong : [], special: last ? g.special : [], watch: last ? g.watch : [], studies: g.studies.filter(s => s.level === when) };
+  return { technique: g.technique.filter((t, k) => (t.when || STEPS[k < half ? 1 : 2][0]) === when), faults: i === 1 ? g.faults : [], grow: g.grow.filter(x => x.when === when), strong: last ? g.strong : [], special: last ? g.special : [], watch: last ? g.watch : [], studies: g.studies.filter(s => s.level === when) };
 }
 
 /** Which parts of the figure a technique is about: only those that its words name with their side, because a wrong place is worse than none. The name of the technique counts first. */
@@ -45,7 +57,7 @@ export function about({ name, how }) {
 }
 
 /** The parts of the page for every player, which is not about one instrument. */
-export const TOPICS = [['warm-up', 'Warm up'], ['exercises', 'Exercises'], ['rest', 'Time and rest'], ['hearing', 'Hearing']];
+export const TOPICS = [['warm-up', 'Warm up'], ['exercises', 'Exercises'], ['rest', 'Rest and pain'], ['hearing', 'Hearing']];
 /** What an address shows: 'violin', 'violin.2' for its second step, 'violin.4.plank' for an exercise from there, or 'exercises.plank'. What nobody knows falls away. */
 export function read(arg = '', lib, exercises) {
   const [a, b, c] = arg.split('.'), x = lib.has(a), t = TOPICS.findIndex(([id]) => id === a), n = x && /^[1-4]$/.test(b) ? b - 1 : 0, ex = x ? c : b; return { id: x ? a : null, step: x ? n : Math.max(0, t), ex: exercises.has(ex) && (x || t > -1) ? ex : null };

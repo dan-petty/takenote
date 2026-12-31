@@ -621,6 +621,7 @@
           "ref": 3
         },
         {
+          "child": true,
           "sign": "A child stretches out the left arm, or the instrument hangs down.",
           "cause": "The instrument is too large.",
           "fix": "In playing position the left hand must reach round the curled end of the neck with a bent elbow. If a child is between two sizes, take the smaller one. A teacher measures it in person.",
@@ -1387,6 +1388,7 @@
           "evidence": "survey"
         },
         {
+          "child": true,
           "text": "There is no proof that one posture is the right one. In the same group, the position of the left shoulder did not tell who had complaints. This was asked at one moment, so it is not the last word.",
           "prevent": "Set up the bass for your own body, and change the height of the spike in small steps. A teacher tests a smaller size for a child: there are three quarter, half and quarter basses.",
           "ref": 33,

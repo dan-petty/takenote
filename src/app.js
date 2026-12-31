@@ -145,7 +145,7 @@ const draw = (dt, now) => { tick(dt); /* first: it can change the labels */ if (
 /** Draw a new page to its end, labels included, so that nothing moves after it appears. */
 const settle = () => { for (let i = 0; i < 4; i++) { eng.inset = room(); eng.fit(); eng.touch(); calls.replan(); draw(0, true); if (!behind()) break; } eng.touch(); };
 /** Parts of the page that lie on the stage: labels keep clear of them. */
-const boxes = () => [...$('head').children, ...$('side').children, ...$('foot').children, ...$('edges').children, $('unfold')].filter(e => e.offsetWidth).map(area).map(b => ({ x: b.x - 6, y: b.y - 4, w: b.w + 12, h: b.h + 8 }));
+const boxes = () => [...(eng.w <= 620 ? [$('head')] /* on a phone its paper covers all that is behind it, also beside a short line */ : $('head').children), ...$('side').children, ...$('foot').children, ...$('edges').children, $('unfold')].filter(e => e.offsetWidth).map(area).map(b => ({ x: b.x - 6, y: b.y - 4, w: b.w + 12, h: b.h + 8 }));
 /** On a phone the text goes down to a bar while the visitor moves the drawing, and the drawing gets its room. */
 const store = { get: () => { try { return sessionStorage.text || null; } catch { return null; } }, set: v => { try { sessionStorage.text = v; } catch { /* a browser without storage forgets it at the next load */ } } }; let kept = store.get(); // what the visitor chose with the button: 'open', 'low' or nothing
 const fold = want => { const s = $('side'), b = $('unfold'), can = eng.w <= 620 && [...s.children].some(e => e.tagName !== 'SELECT' && !e.hidden && e.childNodes.length) /* a single menu always shows */, on = can && folded(kept, want); s.classList.toggle('low', on); b.hidden = !can; b.setAttribute('aria-expanded', !on); name(); eng.touch(); };

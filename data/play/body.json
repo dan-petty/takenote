@@ -678,6 +678,12 @@
       "publisher": "Clinical Journal of the American Society of Nephrology, 2008",
       "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2440284/",
       "read": "2026-12-31"
+    },
+    {
+      "title": "Playing without Pain: Strategies for the Developing Instrumentalist (2006), by a professor of orthopedic surgery",
+      "publisher": "Music Educators Journal, copy at the University of Alabama",
+      "url": "https://bands.ua.edu/wp-content/uploads/2015/07/Playing-without-pain-Dawson.pdf",
+      "read": "2026-12-31"
     }
   ],
   "labels": {
@@ -1090,7 +1096,7 @@
       "harder": "Take a thicker tube when 12 repeats are easy. A second group did 5 to 6 sets, 12 minutes a day. Its pain fell by 1.9 points, a little more than with the short plan.",
       "needs": "an elastic tube with handles",
       "why": "It was tested in a controlled trial with 198 office workers who often had neck and shoulder pain. With 2 minutes a day, the pain fell 1.4 points more, on a scale of 10, than in a group that got only information. Orchestra players did a similar lift with small weights in a trial of 9 weeks. Their pain also fell. The trial was too small to say if this works better than general fitness.",
-      "care": "Stop if a shoulder, the neck or an arm hurts. Check the tube for cracks, because it can break and hit you. Ask a doctor first if you have high blood pressure, a disease of the heart, a stroke in the past or another long illness. Do the same if you are pregnant, or if you have a slipped disc or an injury of the neck. Do it also with a pinched shoulder or strong pain in a joint of the arm. The trial left these people out.",
+      "care": "Stop if a shoulder, the neck or an arm hurts. Check the tube for cracks, because it can break and hit you. Ask a doctor first if you have high blood pressure, a disease of the heart, a stroke in the past or another long illness. Do the same if you are pregnant, or if you have a slipped disc or an injury of the neck. Ask a doctor first also if you have a pinched shoulder or strong pain in a joint of the arm. The trial left these people out.",
       "figure": [
         {
           "pose": "Stand on the middle of an elastic tube, feet as wide as the hips. Arms hang at the sides, one handle in each hand. The way up takes 2 seconds.",
@@ -2100,11 +2106,6 @@
         "evidence": "teachers"
       },
       {
-        "text": "If you come back after an injury, an illness or some years, begin with a few minutes. A British clinic gives this first step: 5 minutes of music, one hour of rest, 5 minutes of music. After 3 to 7 good days, take the next step. The plan is not made for new players. But we think that they can begin with short times too.",
-        "ref": 24,
-        "evidence": "clinical"
-      },
-      {
         "text": "Stop when something hurts. If pain comes after you play, go back to the time of the week before.",
         "ref": 32,
         "evidence": "teachers"
@@ -2132,9 +2133,25 @@
         "evidence": "teachers"
       },
       {
+        "text": "Pain is no normal part of learning. A professor of orthopedic surgery writes to music teachers that nobody should ignore or deny it. The child stops what hurts, and plays less and easier for a while. If the pain stays or gets worse, see a doctor.",
+        "ref": 113,
+        "evidence": "clinical"
+      },
+      {
+        "text": "Take the instrument along to the doctor. Some trouble shows only while the child plays.",
+        "ref": 113,
+        "evidence": "clinical",
+        "thing": true
+      },
+      {
         "text": "No study that we read gives a safe number of minutes for a child. Take the word \"it hurts\" seriously: in the survey in Perth, 3 of 10 children could not play as usual in the last month.",
         "ref": 10,
         "evidence": "survey"
+      },
+      {
+        "text": "A new teacher, another instrument or a band camp after a quiet summer can ask too much at once. A viola or a tuba that is too large for the child can also cause trouble.",
+        "ref": 113,
+        "evidence": "clinical"
       },
       {
         "text": "Children should also move for about 60 minutes a day on average, away from the instrument.",
@@ -2189,7 +2206,24 @@
         "evidence": "teachers"
       }
     ],
-    "after_holiday": [
+    "after_break": [
+      {
+        "text": "Have somebody look at an instrument that lay in its case for years. Pads and corks grow old and leak, strings go dead, and a piano goes flat. Then it sounds worse than you play.",
+        "ref": 24,
+        "evidence": "teachers",
+        "thing": true
+      },
+      {
+        "text": "Begin with a few minutes. After a long time away the body can carry less than before, and a sudden jump in playing time is a common cause of injury. A British health charity for performers gives this first step to players who come back: 5 minutes of music, one hour of rest, 5 minutes of music. After 3 to 7 good days, take the next step: two times 10 minutes. Singers can borrow the short blocks, but a voice teacher sets their times.",
+        "ref": 24,
+        "evidence": "clinical",
+        "plan": true
+      },
+      {
+        "text": "The first days can sound worse than you remember. An article for adults who come back says: that is information and not a verdict. Take one new piece that is a step easier than your old level, and one old favorite.",
+        "ref": 24,
+        "evidence": "teachers"
+      },
       {
         "text": "After a time with little playing, first build up the time and the difficulty. Only then go back to the full work.",
         "ref": 5,
@@ -2228,7 +2262,7 @@
         },
         {
           "level": 10,
-          "text": "The last level is the day of a professional, divided into blocks.",
+          "text": "Seven steps later comes the day of a professional, divided into blocks.",
           "minutes_a_day": 225,
           "ref": 24
         }
@@ -2386,7 +2420,7 @@
     },
     {
       "sign": "You feel dizzy or faint when you blow, sing or train.",
-      "do": "Stop at once. Sit down or lie down, and breathe as usual. If you faint, see a doctor. Call the emergency number if a person does not wake up within one minute, has pain in the chest or a very fast or uneven heartbeat, or fainted during an exercise.",
+      "do": "Stop at once. Sit down or lie down, and breathe as usual. If you faint, see a doctor. Call the emergency number if a person does not breathe, does not wake up within one minute, has pain in the chest or a very fast or uneven heartbeat, or fainted during an exercise.",
       "when": "stop",
       "ref": 97,
       "evidence": "clinical"

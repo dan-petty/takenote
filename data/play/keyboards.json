@@ -689,25 +689,25 @@
    ],
    "faults": [
     {
-     "sign": "The pedals thump",
+     "sign": "The pedals thump.",
      "cause": "The weight of the whole leg falls on them.",
      "fix": "Keep the knee still and play from the ankle, very slowly.",
      "ref": 31
     },
     {
-     "sign": "You slide on the bench or fall forward",
+     "sign": "You slide on the bench or fall forward.",
      "cause": "The bench is too far away or you sit too close to the edge.",
      "fix": "Do the test with both feet and both hands in the air. Move the bench and not your back.",
      "ref": 31
     },
     {
-     "sign": "Notes run together or have holes",
+     "sign": "Notes run together or have holes.",
      "cause": "One finger lifts too late or too early.",
      "fix": "Play one voice alone. Let each key go at the moment when the next one goes down.",
      "ref": 31
     },
     {
-     "sign": "The lower back aches",
+     "sign": "The lower back aches.",
      "cause": "The body hangs from the bench, or it is pulled too straight. The feet have no floor to help.",
      "fix": "Stop and stand up. Find the balance on the sitting bones again and check the height. If the pain stays, see a doctor.",
      "ref": 33
@@ -884,13 +884,13 @@
    ],
    "faults": [
     {
-     "sign": "The note goes up and down",
+     "sign": "The note goes up and down.",
      "cause": "The left hand presses in jumps.",
      "fix": "Practice long notes with only the bellows in your mind.",
      "ref": 38
     },
     {
-     "sign": "The line breaks in the middle",
+     "sign": "The line breaks in the middle.",
      "cause": "You had no plan for the air.",
      "fix": "Fill the bellows earlier, at the end of a word or a small group.",
      "ref": 37
@@ -1003,13 +1003,13 @@
    ],
    "faults": [
     {
-     "sign": "The pitch or the loudness jumps",
+     "sign": "The pitch or the loudness jumps.",
      "cause": "The helper changes the bellows too late or too hard.",
      "fix": "Start the second bellows before the first one is empty.",
      "ref": 41
     },
     {
-     "sign": "Notes stick together",
+     "sign": "Notes stick together.",
      "cause": "A finger leaves its key late.",
      "fix": "Play each voice alone and listen to the ends.",
      "ref": 31
@@ -1120,13 +1120,13 @@
    ],
    "faults": [
     {
-     "sign": "Repeated notes melt into one long note",
+     "sign": "Repeated notes melt into one long note.",
      "cause": "The finger does not leave the key, and only the finger can end a note here.",
      "fix": "Lift the finger, so that each repeated note of the melody is heard. The chords below it may last longer, says Stainer.",
      "ref": 31
     },
     {
-     "sign": "Notes stick together",
+     "sign": "Notes stick together.",
      "cause": "A finger leaves its key late.",
      "fix": "Play each voice alone and listen to the ends.",
      "ref": 31
@@ -1248,7 +1248,7 @@
    ],
    "faults": [
     {
-     "sign": "The sound swells with each step",
+     "sign": "The sound swells with each step.",
      "cause": "The strokes of the feet are uneven, or they are too strong.",
      "fix": "Take smaller and slower strokes, one foot after the other. A teacher gives the same advice for the bellows of the hand harmonium.",
      "ref": 42,
@@ -1257,13 +1257,13 @@
      ]
     },
     {
-     "sign": "With the Expression stop the sound dies",
+     "sign": "With the Expression stop the sound dies.",
      "cause": "The feet stop for a moment, and there is no air in store.",
      "fix": "Practice without the stop first, until the feet never rest.",
      "ref": 43
     },
     {
-     "sign": "The shoulder aches at the hand harmonium",
+     "sign": "The shoulder aches at the hand harmonium.",
      "cause": "You pump from the shoulder, or you lift it.",
      "fix": "Stop. Let the shoulder drop, and move the bellows from the elbow and the forearm. If the pain stays, see a doctor.",
      "ref": 44
@@ -1334,6 +1334,7 @@
      "evidence": "survey"
     },
     {
+     "child": true,
      "text": "A teacher of Sikh devotional singing says: pain in the wrist often means that the keys are too high or too far away, and pain in the shoulder means that you pump from there.",
      "prevent": "Stop, and change the seat before you play again. Children need a higher cushion. Then their wrists and the keys are at one height.",
      "ref": 44,
@@ -1411,19 +1412,19 @@
    ],
    "faults": [
     {
-     "sign": "The pitch goes up",
+     "sign": "The pitch goes up.",
      "cause": "You press too hard and stretch the string.",
      "fix": "Start the note with a clear touch and then keep an even, smaller force.",
      "ref": 91
     },
     {
-     "sign": "The note is weak or it stops",
+     "sign": "The note is weak or it stops.",
      "cause": "The finger does not hold the key firmly.",
      "fix": "Keep the weight of the finger on the key until the end of the note.",
      "ref": 30
     },
     {
-     "sign": "The hand is stiff",
+     "sign": "The hand is stiff.",
      "cause": "The fingers are straight.",
      "fix": "Bend them and let the thumb play too.",
      "ref": 27
@@ -1574,6 +1575,7 @@
      },
      {
       "at": "feet",
+      "child": true,
       "text": "Put a support under the feet of young players.",
       "ref": 23
      },
@@ -1630,19 +1632,19 @@
    ],
    "faults": [
     {
-     "sign": "The melody sounds chopped",
+     "sign": "The melody sounds chopped.",
      "cause": "The fingers leave the keys too early.",
      "fix": "Hold each key until the next finger plays.",
      "ref": 22
     },
     {
-     "sign": "You beat time with the head or the foot",
+     "sign": "You beat time with the head or the foot.",
      "cause": "The body counts, and the hands do not.",
      "fix": "Count in your mind. Couperin asked his pupils to leave the head, the body and the feet quiet.",
      "ref": 23
     },
     {
-     "sign": "The hands get stiff in fast places",
+     "sign": "The hands get stiff in fast places.",
      "cause": "The fingers are straight and the tendons are tight.",
      "fix": "Bend the fingers and let them go loose. Bach writes that stiffness hinders every movement.",
      "ref": 27
@@ -1797,13 +1799,13 @@
    ],
    "faults": [
     {
-     "sign": "You hear a knock with each note",
+     "sign": "You hear a knock with each note.",
      "cause": "The finger falls from high up.",
      "fix": "Start each note from the surface of the key.",
      "ref": 19
     },
     {
-     "sign": "Loud notes sound hard and thin",
+     "sign": "Loud notes sound hard and thin.",
      "cause": "You use the weight of the arm, as on a modern piano.",
      "fix": "Take the arm out and let the fingers play. Loud is less loud here.",
      "ref": 19
@@ -2035,31 +2037,31 @@
    ],
    "faults": [
     {
-     "sign": "A scale has bumps",
+     "sign": "A scale has bumps.",
      "cause": "The thumb comes too late under the hand, or one finger hits harder than the others.",
      "fix": "Go back to a slow speed, one hand at a time. Bring the thumb under the hand early.",
      "ref": 1
     },
     {
-     "sign": "The forearm gets hard and the notes slow down",
+     "sign": "The forearm gets hard and the notes slow down.",
      "cause": "You press on after the notes sound, you lift the fingers too high, or you played one pattern for too long.",
      "fix": "Stop and let the arm hang. Then go on with other music, softer and slower.",
      "ref": 0
     },
     {
-     "sign": "The shoulders creep up",
+     "sign": "The shoulders creep up.",
      "cause": "The seat is too low. Then every note needs more force, and the shoulders try to help.",
      "fix": "Raise the bench a little until the shoulders fall down by themselves.",
      "ref": 5
     },
     {
-     "sign": "Chords run into each other",
+     "sign": "Chords run into each other.",
      "cause": "The pedal stays down when the harmony changes.",
      "fix": "Let the pedal up exactly when the new chord comes, and press it again after it sounds. Listen, and do not only move the foot.",
      "ref": 5
     },
     {
-     "sign": "The hand hurts in wide chords",
+     "sign": "The hand hurts in wide chords.",
      "cause": "The stretch is too large for the hand, or you repeat it for too long.",
      "fix": "Stop. Break the chord, leave out a note or choose other music. The size of a hand is not a fault. If the pain stays, see a doctor.",
      "ref": 0
@@ -2184,6 +2186,7 @@
      "evidence": "review"
     },
     {
+     "child": true,
      "text": "The keys are wide for small hands. In a lab study with 20 expert pianists, a keyboard with narrower keys made players with small hands less tired.",
      "prevent": "Choose music that fits your hand, break wide chords or leave out a note. Children need pieces for small hands.",
      "ref": 9,
@@ -2281,19 +2284,19 @@
    ],
    "faults": [
     {
-     "sign": "The stool slides back",
+     "sign": "The stool slides back.",
      "cause": "You push the pedals forward and not down.",
      "fix": "Press down to the floor.",
      "ref": 17
     },
     {
-     "sign": "You sweat, and the ankles are stiff",
+     "sign": "You sweat, and the ankles are stiff.",
      "cause": "You work harder than the instrument needs.",
      "fix": "Make shorter strokes and let the ankles go loose. We also advise a rest between the rolls.",
      "ref": 17
     },
     {
-     "sign": "The music sounds like a machine",
+     "sign": "The music sounds like a machine.",
      "cause": "The speed and the loudness never change.",
      "fix": "Play one piece many times, but not all on one day. Each time, shape one line more clearly with the feet and the lever.",
      "ref": 18
@@ -2409,13 +2412,13 @@
    ],
    "faults": [
     {
-     "sign": "An object jumps or moves away",
+     "sign": "An object jumps or moves away.",
      "cause": "It is too loose or too smooth. Cage saw this with a pie plate and with nails.",
      "fix": "Use a screw or a bolt that stays in its place.",
      "ref": 15
     },
     {
-     "sign": "The tuning is not stable after the concert",
+     "sign": "The tuning is not stable after the concert.",
      "cause": "Metal can leave tiny scratches in the strings.",
      "fix": "Use an older piano for this music, and ask the tuner before and after.",
      "ref": 16
@@ -2467,13 +2470,13 @@
    ],
    "faults": [
     {
-     "sign": "All notes are equally loud",
+     "sign": "All notes are equally loud.",
      "cause": "The simple action hides small changes of the touch.",
      "fix": "Work with only one note until you can hear clear steps from soft to loud.",
      "ref": 50
     },
     {
-     "sign": "The back or the knees ache",
+     "sign": "The back or the knees ache.",
      "cause": "You sit too low for too long.",
      "fix": "Stand up, stretch the legs and put the piano higher. If the pain stays, see a doctor.",
      "ref": 0
@@ -2570,7 +2573,7 @@
    ],
    "faults": [
     {
-     "sign": "The melody blurs",
+     "sign": "The melody blurs.",
      "cause": "The pedal stays down too long, and the plates ring into each other.",
      "fix": "Change the pedal with the harmony, as at the piano.",
      "ref": 45
@@ -2690,13 +2693,13 @@
    ],
    "faults": [
     {
-     "sign": "There is no tone",
+     "sign": "There is no tone.",
      "cause": "The finger is dry or has grease on it.",
      "fix": "Wash it again with soap, and wet the glass and the finger.",
      "ref": 47
     },
     {
-     "sign": "The tone comes late",
+     "sign": "The tone comes late.",
      "cause": "The rims turn toward your fingertips.",
      "fix": "Turn the glasses the other way, so that they move away from the tips.",
      "ref": 47
@@ -2866,31 +2869,31 @@
    ],
    "faults": [
     {
-     "sign": "A bump at every turn",
+     "sign": "A bump at every turn.",
      "cause": "The strap of the left hand is loose, or the instrument hangs too far from the body.",
      "fix": "Tighten the strap by small steps until the hand has no gap. Then play slow turns.",
      "ref": 52
     },
     {
-     "sign": "The instrument opens and closes in jerks",
+     "sign": "The instrument opens and closes in jerks.",
      "cause": "The arm pulls the whole side out at once.",
      "fix": "Keep the lower edges together and open like a fan. Let the weight of the bass side help.",
      "ref": 52
     },
     {
-     "sign": "One shoulder hurts after some days",
+     "sign": "One shoulder hurts after some days.",
      "cause": "The instrument sits too far to one side.",
      "fix": "Move it a little to the left or right by the straps, and test for some days. If the pain stays, see a doctor or a physiotherapist.",
      "ref": 52
     },
     {
-     "sign": "The head hangs over the keys",
+     "sign": "The head hangs over the keys.",
      "cause": "You look for the notes. If you can see the keys well, the instrument may also hang too loose.",
      "fix": "Tighten the straps a little, and learn to find the notes by touch.",
      "ref": 52
     },
     {
-     "sign": "No air is left in the middle of a phrase",
+     "sign": "No air is left in the middle of a phrase.",
      "cause": "The bellows went too far out, and you did not use the air button.",
      "fix": "Do not open it to the end. Take air with the button before you need it. A method of 1854 says so already, and it is still true.",
      "ref": 57
@@ -2984,6 +2987,7 @@
    ],
    "watch": [
     {
+     "child": true,
      "text": "In a small study of 2016, 16 young accordion players had more pain in the shoulders, the wrists and the upper back than 16 pupils who played no instrument.",
      "prevent": "Choose a size that fits. Children need a small instrument and short blocks. Take pauses. If it hurts again and again, ask a doctor or a physiotherapist who knows musicians.",
      "ref": 58,
@@ -3070,13 +3074,13 @@
    ],
    "faults": [
     {
-     "sign": "The bellows is at its end in the middle of a tune",
+     "sign": "The bellows is at its end in the middle of a tune.",
      "cause": "You opened it with too much force, or you never used the valve.",
      "fix": "Plan the places where you turn, and take small sips of air.",
      "ref": 63
     },
     {
-     "sign": "Wrong buttons in every leap",
+     "sign": "Wrong buttons in every leap.",
      "cause": "The fingers fly up and lose their place.",
      "fix": "Keep them close above the buttons, and leave one finger as a guide.",
      "ref": 61
@@ -3214,19 +3218,19 @@
    ],
    "faults": [
     {
-     "sign": "The bellows sinks in the middle",
+     "sign": "The bellows sinks in the middle.",
      "cause": "Only the two ends rest on the legs, and the folds hang down.",
      "fix": "Bring the thighs together under the bellows and let them move with it.",
      "ref": 64
     },
     {
-     "sign": "The arms get tired soon",
+     "sign": "The arms get tired soon.",
      "cause": "The elbows are close to the body, so the arms do the work of the back.",
      "fix": "Make a round hug with the arms, and bend a little forward from the hips.",
      "ref": 64
     },
     {
-     "sign": "The fingers get stiff",
+     "sign": "The fingers get stiff.",
      "cause": "The thumb grips the wood, or the hand leans on the buttons.",
      "fix": "Let the thumb hang long and loose. It only serves the air lever.",
      "ref": 66
@@ -3398,19 +3402,19 @@
    ],
    "faults": [
     {
-     "sign": "The bells sound hard and loud",
+     "sign": "The bells sound hard and loud.",
      "cause": "The fist falls from above.",
      "fix": "Touch the lever first. Prepare it deeply and turn the wrist.",
      "ref": 67
     },
     {
-     "sign": "You lose your balance",
+     "sign": "You lose your balance.",
      "cause": "The bench is too far from the levers.",
      "fix": "Bring it closer and sit in the middle. The pedals are not a support.",
      "ref": 67
     },
     {
-     "sign": "The thighs are tired",
+     "sign": "The thighs are tired.",
      "cause": "The bench is too low.",
      "fix": "Raise it, but keep the forearm in line with the levers.",
      "ref": 67
@@ -3588,13 +3592,13 @@
    ],
    "faults": [
     {
-     "sign": "Everything has the same loudness",
+     "sign": "Everything has the same loudness.",
      "cause": "The right foot rests on the pedal and does not move.",
      "fix": "Plan one loud and one soft place in every eight bars, and play them with the foot.",
      "ref": 73
     },
     {
-     "sign": "A touched key sounds as loud as the melody",
+     "sign": "A touched key sounds as loud as the melody.",
      "cause": "On this organ a wrong touch is as loud as a right one.",
      "fix": "Play fewer notes and lift the fingers cleanly.",
      "ref": 73
@@ -3694,7 +3698,7 @@
    ],
    "faults": [
     {
-     "sign": "The organ covers the singer",
+     "sign": "The organ covers the singer.",
      "cause": "High drawbars are out all the time.",
      "fix": "Push the drawbar IV in for the verse, and pull it out for the chorus.",
      "ref": 82
@@ -3787,7 +3791,7 @@
    ],
    "faults": [
     {
-     "sign": "Notes sound out of tune",
+     "sign": "Notes sound out of tune.",
      "cause": "You press on after the stroke, so the string gets tighter.",
      "fix": "Strike and let go. Keep the pressure only when you want to bend the tone.",
      "ref": 74
@@ -3871,7 +3875,7 @@
    ],
    "faults": [
     {
-     "sign": "Every note barks",
+     "sign": "Every note barks.",
      "cause": "You strike as on a large piano.",
      "fix": "Play with less weight. The amplifier gives the loudness, and the finger gives the color.",
      "ref": 77
@@ -3949,7 +3953,7 @@
    ],
    "faults": [
     {
-     "sign": "A note begins in the middle or clicks",
+     "sign": "A note begins in the middle or clicks.",
      "cause": "The tape was not back at its start.",
      "fix": "Lift the finger fully and wait for a moment before you play the same key again.",
      "ref": 81
@@ -4036,7 +4040,7 @@
    ],
    "faults": [
     {
-     "sign": "Notes are missing on the way down",
+     "sign": "Notes are missing on the way down.",
      "cause": "The higher key is still pressed.",
      "fix": "Lift the higher finger a little earlier than you do on a piano.",
      "ref": 83
@@ -4142,13 +4146,13 @@
    ],
    "faults": [
     {
-     "sign": "Every note starts with a bump",
+     "sign": "Every note starts with a bump.",
      "cause": "The left hand strikes the intensity key.",
      "fix": "Lay the finger on it before the note, and press slowly.",
      "ref": 84
     },
     {
-     "sign": "Slides sound careless",
+     "sign": "Slides sound careless.",
      "cause": "The left hand stays down all the time.",
      "fix": "Decide for each step if the slide belongs to the music. If not, let the sound go for a moment.",
      "ref": 84
@@ -4344,19 +4348,19 @@
    ],
    "faults": [
     {
-     "sign": "The tune is never quite right",
+     "sign": "The tune is never quite right.",
      "cause": "You play faster than you can hear.",
      "fix": "Go back to a slow speed until each note is in tune. Then go on.",
      "ref": 87
     },
     {
-     "sign": "Last week's places are wrong today",
+     "sign": "Last week's places are wrong today.",
      "cause": "The room, the walls or another person changed the field.",
      "fix": "Tune the instrument again in every room and for every player.",
      "ref": 88
     },
     {
-     "sign": "It howls from note to note",
+     "sign": "It howls from note to note.",
      "cause": "The left hand is high all the time.",
      "fix": "Drop the left hand a little between two notes.",
      "ref": 87

@@ -170,7 +170,7 @@
         {"name":"Ten minutes of open strings","how":"Play each open course with thumb and index finger in even notes. Change the rhythm. Close your eyes and listen.","dose":"10 minutes at the beginning of the day. This is the plan of a lute method.","care":"Do it softly. End at once with pain or a cramp in the fingers.","ref":0,"evidence":"teachers"}
       ],
       "watch": [
-        {"text":"We found no study that counts the injuries of lute players. In studies of other string players, most of them with a bow, 64 to 90 percent had pain or other trouble from playing.","prevent":"Take an instrument that fits you. Small hands need a smaller one. Do not practice when you are tired, and stop at once with pain or cramps. See a doctor if the pain comes back.","ref":9,"also":[6,0],"evidence":"review"}
+        {"child": true, "text":"We found no study that counts the injuries of lute players. In studies of other string players, most of them with a bow, 64 to 90 percent had pain or other trouble from playing.","prevent":"Take an instrument that fits you. Small hands need a smaller one. Do not practice when you are tired, and stop at once with pain or cramps. See a doctor if the pain comes back.","ref":9,"also":[6,0],"evidence":"review"}
       ]
     },
     "theorbo": {
@@ -294,7 +294,7 @@
         {"when":"first year","time":"Blocks of 15 minutes with a break of 2 minutes, about 30 minutes in a day. This is the custom of two teachers.","work":"Technique, a study, an old piece, a new piece, and at the end something you enjoy.","goal":"You play easy pieces with an even sound and without long gaps.","ref":16,"also":[15],"evidence":"teachers"},
         {"when":"years 2 to 5","time":"Blocks of 15 minutes with a break of 2 minutes, 45 to 60 minutes in a day. Make a long break after 30 minutes. This is the custom of two teachers.","work":"Broken chords, slurs, barré in small doses, and studies by Sor, Carcassi and Giuliani.","goal":"You hear when the hands get tight, and you stop to loosen them.","ref":16,"also":[15],"evidence":"teachers"},
         {"when":"long-term player","time":"Blocks of 15 minutes with a break of 2 minutes, and 10 minutes of break in each hour. No study gives the best total for a day.","work":"Tremolo, long concert pieces, and old pieces at a slow speed. Keep the times even, also on Sunday.","goal":"You play a full program and your hands still feel fresh.","ref":15,"evidence":"teachers"},
-        {"when":"after a break","time":"15 to 30 minutes in a day at first, and then slowly more. This is the custom of a teacher. After pain, an injury or an illness, take the smaller steps on the page about time and rest, and ask a doctor or a physiotherapist first.","work":"Easy pieces at a very slow speed. Leave barré and wide stretches for later.","goal":"You are back at your old time without pain.","ref":15,"evidence":"teachers"}
+        {"when":"after a break","time":"15 to 30 minutes in a day at first, and then slowly more. This is the custom of a teacher. After pain, an injury or an illness, take the smaller steps on the page about rest and pain, and ask a doctor or a physiotherapist first.","work":"Easy pieces at a very slow speed. Leave barré and wide stretches for later.","goal":"You are back at your old time without pain.","ref":15,"evidence":"teachers"}
       ],
       "strong": [
         {"exercise":"blade-set","why":"Both arms work in front of the body, and the shoulder blades carry them."},
