@@ -18,9 +18,9 @@ Each sound says what it is: **a recording**, with its source and license, or **c
 }
 ```
 
-- `notes`: the MIDI number that **sounds**, and the file. File names are often one octave wrong. The tool measures the pitch of each file and refuses a wrong one.
+- `notes`: the MIDI number that **sounds**, and the file. File names are often one octave wrong. The tool measures the pitch of each file and refuses a wrong one. It measures a held note once more when it is built, over the whole loop and the first second, and writes that into `cents`: a player moves after the first third of a second, in our recordings by up to 12 cents.
 - A note in a longer recording: `"C2B2.aiff#t=12.3,15.8"` cuts the piece from 12.3 to 15.8 seconds.
-- A sung note with vibrato: `"a.wav#t=5.62,7.35&loop=.42,.98&cents=-14"` also names the loop in the piece, over whole waves of the vibrato, and the mean pitch. Say in `checked` how you measured it. `"a.wav#cents=12"` corrects the pitch of any file: the tool measures only a short part, and a note can move after that.
+- A sung note with vibrato: `"a.wav#t=5.62,7.35&loop=.42,.98&cents=-14"` also names the loop in the piece, over whole waves of the vibrato, and about the mean pitch. Say in `checked` how you measured it. `"a.wav#cents=12"` tells the tool where it must look for the pitch of any file.
 - One file in a large zip: `"https://.../archive.zip!/folder/a.wav"`. The server must send pieces (HTTP range).
 - Voices together: `["bass 60", "tenor 60"]` mixes notes that are already built. The match of the loop is low there, because the voices do not move together: check the loudness over the cross-fade instead.
 - One note each 3 to 4 semitones, 6 to 12 for each instrument. A shift of more than 3 semitones changes the character of the sound.
@@ -80,12 +80,15 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | File | What it does |
 | --- | --- |
 | `src/sound/express.js` | Small changes of time, length and force. Pure arithmetic |
+| `src/sound/intone.js` | How many cents each note bends, so that the players are in tune with each other |
 | `src/sound/places.js` | The room, and the place and the number of the players of each voice |
 | `src/sound/shape.js` | How each family begins, ends and binds its notes |
 | `src/sound/ahead.js` | Sends the notes to the worker, and plays its pieces of half a second one after the other. Up to 6 seconds are ready ahead |
 | `src/sound/mixer.js` | The worker. It has the recordings, calculates the calculated notes, and chooses the sound of each player |
 | `src/sound/tape.js` | Mixes notes into two lines of samples, left and right |
 | `src/sound/sinc.js` | Reads a sound between its samples |
+| `src/sound/alive.js` | Held notes that keep changing |
+| `src/sound/answer.js` | Strings that nobody plays: they answer and ring on |
 | `src/sound/room.js` | The room |
 | `src/sound/level.js` | The loudness of a piece, and the limiter |
 | `src/sound/clock.js` | When one hears what the page plays |
@@ -97,7 +100,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 
 ### Clean
 
-- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 48 MB).
+- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. A held note that changes all the time has 73 dB there, and 81 dB up to 4 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 48 MB).
 - **Loudness.** The worker adds the power of all notes before it mixes, and sets one gain for the piece: -16.5 LUFS, as BS.1770 measures it. A stroke or a chord that is too high gets lower itself. So the limiter has work in few pieces. It sees .3 seconds ahead and moves slowly. No peak is above -1.2 dB, also between the samples.
 - **Keys.** Notes that the visitor plays together share the room below full scale, see `share()` in `player.js`. The compressor at the end is only a guard: its threshold is -1 dB.
 - **Loops.** `even()` takes a slow swell out of a loop, because a loop repeats it. A change of .5 dB stays. A loop at another pitch has a cross-fade of 10 ms at its end.
@@ -122,6 +125,31 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | Noise | Up to 4 ms, the same each time |
 
 One note moves at most 15 ms against the others. The curve of the tempo is the same for all players, and `back()` gives the time in the score, so the drawing does not drift. Machines, drums alone and the pieces for dancing stay on the beat.
+
+### Players that listen
+
+Three things happen. The first needs notes that sound together, and the second needs another instrument. They change pitch, strength and color, and never the time of a note. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once.
+
+**1. They tune to each other** (`intone.js`).
+
+- *Fact.* A piano divides the octave into twelve equal steps. A pure interval is a ratio of small numbers. Then harmonics of both notes fall together and [stop beating](https://www.animations.physics.unsw.edu.au/jw/beats.htm). A pure major third has 386 cents and that of a piano 400, a minor third 316 and 300, a fifth 702 and 700, a major sixth 884 and 900 ([Devaney, Mandel and Fujinaga, 2012](https://archives.ismir.net/ismir2012/paper/000511.pdf)).
+- *Musicians differ.* In the same study four groups of three singers sang the major third 376, 397, 406 and 413 cents wide on average. So our way is one of many.
+- *Our choice.* Springs hold the notes: one between any two that sound together, which wants a pure interval, and a weak one that pulls each note back to the piano, so a piece does not drift. [Stange, Wick and Hinrichsen, 2017](https://arxiv.org/abs/1706.04338) describe the same idea. Voices, bowed strings without frets and trombones bend by at most 20 cents, other winds and the timpani by 12. Keyboards, harps, frets and bells stay, and the others tune to them. A note counts as long as it is written, and a roll as one long note. So a fast run of a harp holds nobody. The bass and the root move least. A note keeps one pitch from its beginning to its end.
+- *What comes out.* We measured the thirds and sixths of the Emperor quartet in the finished sound: they were 13.6 cents away from pure on average, and now they are 6.0. A recording has a small movement of its own, so it is never 0. In a choir one hears the least of it, because our singers move by 15 to 45 cents inside each tone.
+- A note of less than a second bends by whole steps of 4 cents. So the worker finds more sounds that it has converted already.
+
+**2. Free strings ring along** (`answer.js`).
+
+- *Fact.* A string answers when the music has a tone at its pitch or at one of its partials, and it rings on when the tone stops ([sympathetic resonance](https://en.wikipedia.org/wiki/Sympathetic_resonance)). Harps have such strings, and lutes and guitars where no finger stops them. A sitar or a viola d'amore has extra wires for it. On a piano the strings of the keys that are down are free, and so are the highest ones, which have [no dampers](https://faq.yamaha.com/my/s/article/000012300). We count [71 dampers](https://patents.google.com/patent/US5374775A/en). Other pianos have 66 or 69.
+- *Tunings.* [Baryton](https://de.wikipedia.org/wiki/Baryton): A d e f sharp g a b c sharp' d'. [Nyckelharpa](http://earlharpas.com/tuning.html): twelve half steps from G up. [Hardanger fiddle](https://www.hfaa.org/about-the-hardanger-fiddle/articles-on-the-hardanger-fiddle/what-you-should-know-about-the-hardanger-fiddle): four wires. [Viola d'amore](https://en.wikipedia.org/wiki/Viola_d'amore): D major, and we tune its wires like the strings that the bow plays. A harp and the wires of a sitar get the seven notes that the piece uses most.
+- *Our choice.* The strings are at most 12 dB below a tone that stays exactly at their pitch, and in a piece about 20 to 30 dB below the music. One hears them best in a rest and after the end. The strings hear only the instruments that have none, because a recording of a harp has the answer of its own strings in it already. So a harp alone has none, and two harps neither. A piece with more than twelve kinds of instruments has none either, because the others cover them. Short notes hardly wake a string: under the singer of the hurdy-gurdy man one hears nothing of it, and at the end of Mantua 1607 one does. A piece with a synthesizer or a drone has none either: in the normal way these sound beside the tape, and the strings could not hear them. The snares of a drum also answer, but [drummers find that annoying](https://www.4barsrest.com/articles/2004/art366.asp), so they are silent here.
+
+**3. Held notes keep changing** (`alive.js`).
+
+- *Fact.* A recording of a long note is a loop of .3 to 6 seconds, and each turn is the same. Players change all the time: in twelve long notes of free recordings we measured slow changes of about 1.8 cents and .8 dB. And a bow has an end: in whole notes of 4 seconds violinists draw it at about 15 cm/s, in half notes at 30 cm/s ([E. Schoonderwaldt, Mechanics and acoustics of violin bowing, 2009](https://www.speech.kth.se/publications/pdfs/schoonderwaldt_e.pdf)).
+- *Our choice.* In a note of a second or more the pitch wanders by 1 to 2 cents and the strength by about .5 dB. The strength also goes up by .7 dB to the middle of each bow or breath, and a stronger tone is brighter. Nothing of it is regular, so it is no vibrato, and each player has other changes. A loud bow lasts about 2.6 seconds and a soft one 5.5. A longer note has as many equal bows as come nearest to that, with a dip of 3 dB where the bow turns. Lips, reeds and voices start up to 5 cents off and settle at once. The sound goes back in its loop by another length each time, where the wave fits. In a section two players change like this. Organs and machines stay steady.
+
+All of it costs the mixer time: nearly nothing in a piece of short notes, and up to half as much again in a small piece of long ones.
 
 ### The room
 

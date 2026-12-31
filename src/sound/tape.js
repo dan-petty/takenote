@@ -30,19 +30,20 @@ export class Pitched {
 }
 
 export class Tape {
-  /** room: a name of ROOMS in room.js, or null for none. gain: how loud the whole tape is. */
-  constructor(rate, { room = null, gain = 1 } = {}) {
-    Object.assign(this, { rate, gain, mixed: 0, waiting: [], voices: [], room: room && new Room(rate, room), limiter: new Limiter(BLOCK, rate), out: [], used: 0, one: new Float32Array(BLOCK), wet: new Float32Array(BLOCK), still: 0 });
+  /** room: a name of ROOMS in room.js, or null for none. gain: how loud the whole tape is. free: strings that answer, from answer.js. */
+  constructor(rate, { room = null, gain = 1, free = null } = {}) {
+    Object.assign(this, { rate, gain, free, mixed: 0, waiting: [], voices: [], room: room && new Room(rate, room), limiter: new Limiter(BLOCK, rate), out: [], used: 0, one: new Float32Array(BLOCK), wet: new Float32Array(BLOCK), still: 0 });
   }
   /**
    * A note. at: its first sample on the tape. sound: a Pitched. from: where in the sound it begins. gain. pan: -1 is left, 1 is right. wet: how much of it goes to the room. tone: Hz of a lowpass, or 0.
    * rise: samples from silence to full, 0 for a stroke. end: the sample at which the key goes up, and fall: the samples until it is quiet then; without end it rings until the sound is over. bound: the next note takes over while this one falls, so both cross with the same strength. swell: how much louder the middle is than the ends, .1 is 10 %.
    * slide: { n, by }: over the first n samples the pitch comes from below (by < 0) or above, by so many parts of the frequency.
+   * life: from alive.js. It reads the recording by itself, also the slide. own: an instrument with free strings, and they do not hear it.
    */
-  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, slide = null }) {
+  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, slide = null, life = null, own = false }) {
     [at, end, from, rise, fall] = [at, end, from, rise, fall].map(Math.round); const f = lowpass(tone, this.rate), a = (pan + 1) * Math.PI / 4, o = slide ? Math.round(slide.by * slide.n / 2) : 0, n = o && from > TAPS && from + slide.n + Math.abs(o) + TAPS < sound.end ? Math.round(slide.n) : 0, off = n && o;
-    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0 };
-    sound.want = Math.max(sound.want, from + off + v.stop - at); let i = this.waiting.length; this.waiting.push(v); while (i > 0 && this.waiting[i - 1].at > at) { this.waiting[i] = this.waiting[i - 1]; i--; } this.waiting[i] = v;
+    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0, life, own, on: true };
+    if (!life) sound.want = Math.max(sound.want, from + off + v.stop - at); let i = this.waiting.length; this.waiting.push(v); while (i > 0 && this.waiting[i - 1].at > at) { this.waiting[i] = this.waiting[i - 1]; i--; } this.waiting[i] = v;
   }
   /** Up to which sample the notes must be known before next(n): the limiter looks ahead. */
   reach(n) { return (Math.ceil((this.used + n) / BLOCK) + this.limiter.ahead) * BLOCK; }
@@ -57,14 +58,14 @@ export class Tape {
   }
   /** Mixes one more block. */
   block() {
-    const from = this.mixed * BLOCK, l = new Float32Array(BLOCK), r = new Float32Array(BLOCK), { wet, waiting, voices, gain } = this; wet.fill(0); let n = 0; while (n < waiting.length && waiting[n].at < from + BLOCK) n++; if (n) voices.push(...waiting.splice(0, n));
-    let k = 0; for (const v of voices) if (this.play(v, from, l, r, wet)) voices[k++] = v; voices.length = k;
-    this.room?.play(wet, l, r); let top = 0; for (let i = 0; i < BLOCK; i++) { top = Math.max(top, Math.abs(l[i] *= gain), Math.abs(r[i] *= gain)); } this.still = top < 1e-4 ? this.still + BLOCK : 0; this.limiter.see(l, r, top); this.out.push([l, r]); this.mixed++;
+    const from = this.mixed * BLOCK, l = new Float32Array(BLOCK), r = new Float32Array(BLOCK), { wet, waiting, voices, gain, free } = this; wet.fill(0); let n = 0; while (n < waiting.length && waiting[n].at < from + BLOCK) n++; if (n) voices.push(...waiting.splice(0, n));
+    const some = own => { for (const v of voices) if (v.own === own) v.on = this.play(v, from, l, r, wet); }; some(false); if (free) { free.hear(l, r); some(true); free.play(l, r, wet); }
+    let k = 0; for (const v of voices) if (v.on) voices[k++] = v; voices.length = k; this.room?.play(wet, l, r); let top = 0; for (let i = 0; i < BLOCK; i++) { top = Math.max(top, Math.abs(l[i] *= gain), Math.abs(r[i] *= gain)); } this.still = top < 1e-4 ? this.still + BLOCK : 0; this.limiter.see(l, r, top); this.out.push([l, r]); this.mixed++;
   }
   /** Adds a voice to a block. Returns true when it goes on after that. */
   play(v, from, l, r, wet) {
-    const { sound: s, at, end, rise, fall, n, off, swell } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, shaped = up || down || begun < n, last = Math.min(end, v.stop) - at, loud = i => { const u = Math.min(1, (begun + i) / last); return 1 + swell * 4 * u * (1 - u); };
-    for (let i = a; i < b;) {
+    const { sound: s, at, end, rise, fall, n, off, swell } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, shaped = up || down || begun < n || v.life, last = Math.max(1, Math.min(end, v.stop) - at), loud = i => { const u = Math.min(1, (begun + i) / last); return 1 + swell * 4 * u * (1 - u); };
+    if (v.life) v.life.read(one, a, b, (v.from + begun + a) * s.step); else for (let i = a; i < b;) {
       if (begun + i < n) { // the pitch still slides: read between the samples
         const t = kernel(1), to = Math.min(b, n - begun); s.fill(v.from + begun + to + off + TAPS); for (; i < to; i++) { const p = (begun + i) / n; one[i] = between(s.y, Math.round((v.from + begun + i + off * (p + Math.sin(Math.PI * p) / Math.PI)) * PHASES), t); } continue;
       }

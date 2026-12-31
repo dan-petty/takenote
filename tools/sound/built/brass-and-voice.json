@@ -1,7 +1,7 @@
 {
  "alto": {
   "60": {
-   "cents": -12,
+   "cents": -22,
    "loop": [
     0.36932,
     2.114172
@@ -12,7 +12,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female5/long_tones/forte/f5_long_forte_a.wav#t=1.101,3.77&loop=0.369,2.109&cents=-12"
   },
   "64": {
-   "cents": -11,
+   "cents": -12,
    "loop": [
     0.311769,
     0.671723
@@ -23,7 +23,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female5/arpeggios/slow_piano/f5_arpeggios_c_slow_piano_a.wav#t=5.45,6.2&loop=0.29,0.65&cents=-11"
   },
   "67": {
-   "cents": -4,
+   "cents": 9,
    "loop": [
     0.203696,
     0.56932
@@ -34,7 +34,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female5/arpeggios/slow_piano/f5_arpeggios_c_slow_piano_a.wav#t=4.57,5.32&loop=0.19,0.56&cents=-4"
   },
   "69": {
-   "cents": -28,
+   "cents": -32,
    "loop": [
     0.187007,
     0.563515
@@ -45,7 +45,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female5/arpeggios/slow_piano/f5_arpeggios_f_slow_piano_a.wav#t=1.64,2.35&loop=0.17,0.55&cents=-28"
   },
   "72": {
-   "cents": -33,
+   "cents": -37,
    "loop": [
     0.196327,
     0.566236
@@ -56,7 +56,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female5/arpeggios/slow_piano/f5_arpeggios_f_slow_piano_a.wav#t=4.28,5.03&loop=0.19,0.56&cents=-33"
   },
   "77": {
-   "cents": -22,
+   "cents": -24,
    "loop": [
     0.207302,
     0.589819
@@ -69,7 +69,7 @@
  },
  "baritone": {
   "50": {
-   "cents": 13,
+   "cents": 12,
    "loop": [
     0.158209,
     0.529887
@@ -91,7 +91,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male5/scales/slow_forte/m5_scales_c_slow_forte_a.wav#t=10.66,11.43&loop=0.12,0.56&cents=28"
   },
   "57": {
-   "cents": -42,
+   "cents": -43,
    "loop": [
     0.158413,
     0.619433
@@ -102,7 +102,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male5/arpeggios/slow_piano/m5_arpeggios_f_slow_piano_a.wav#t=3.65,4.37&loop=0.14,0.6&cents=-42"
   },
   "60": {
-   "cents": -24,
+   "cents": -21,
    "loop": [
     0.179365,
     0.578345
@@ -113,7 +113,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male5/arpeggios/vibrato/m5_arpeggios_vibrato_a.wav#t=3.53,4.35&loop=0.17,0.57&cents=-24"
   },
   "65": {
-   "cents": 27,
+   "cents": 26,
    "loop": [
     0.126145,
     0.557596
@@ -148,7 +148,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male8/arpeggios/slow_forte/m8_arpeggios_f_slow_forte_a.wav#t=4.24,5.34&loop=0.17,0.72&cents=37"
   },
   "48": {
-   "cents": -14,
+   "cents": -11,
    "loop": [
     0.436644,
     0.991338
@@ -159,7 +159,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male8/arpeggios/slow_forte/m8_arpeggios_c_slow_forte_a.wav#t=5.62,7.35&loop=0.42,0.98&cents=-14"
   },
   "52": {
-   "cents": 18,
+   "cents": 17,
    "loop": [
     0.133265,
     0.493469
@@ -181,7 +181,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male8/arpeggios/slow_forte/m8_arpeggios_c_slow_forte_a.wav#t=3.89,4.63&loop=0.25,0.64&cents=7"
   },
   "60": {
-   "cents": -5,
+   "cents": -3,
    "loop": [
     0.188413,
     2.365261
@@ -192,7 +192,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male8/long_tones/forte/m8_long_forte_a.wav#t=3.43,6.06&loop=0.18,2.36&cents=-5"
   },
   "65": {
-   "cents": -1,
+   "cents": -4,
    "loop": [
     0.914739,
     2.650045
@@ -205,7 +205,7 @@
  },
  "bass-trombone": {
   "31": {
-   "cents": 15,
+   "cents": 18,
    "loop": [
     1.007324,
     2.262086
@@ -216,7 +216,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.%20Db1B1.aiff#t=27.2,29.61&cents=15"
   },
   "34": {
-   "cents": 9,
+   "cents": 10,
    "loop": [
     0.918889,
     2.197664
@@ -227,7 +227,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.%20Db1B1.aiff#t=41.4,43.84"
   },
   "36": {
-   "cents": 22,
+   "cents": 25,
    "loop": [
     1.000771,
     2.220023
@@ -238,7 +238,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.C2B2.aiff#t=0.04,2.45"
   },
   "39": {
-   "cents": 4,
+   "cents": 7,
    "loop": [
     0.81898,
     2.063016
@@ -249,6 +249,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.C2B2.aiff#t=14.7,16.94&cents=4"
   },
   "42": {
+   "cents": -1,
    "loop": [
     0.803605,
     2.015533
@@ -259,7 +260,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.C2B2.aiff#t=29.55,31.82"
   },
   "45": {
-   "cents": 5,
+   "cents": 8,
    "loop": [
     1.212154,
     2.417732
@@ -270,7 +271,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.C2B2.aiff#t=44.4,47.12&cents=5"
   },
   "49": {
-   "cents": -7,
+   "cents": -9,
    "loop": [
     1.02161,
     2.260136
@@ -292,7 +293,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.C3B3.aiff#t=26.4,28.67"
   },
   "57": {
-   "cents": 2,
+   "cents": 1,
    "loop": [
     0.801406,
     2.073968
@@ -303,7 +304,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.C3B3.aiff#t=47.2,49.5"
   },
   "61": {
-   "cents": -20,
+   "cents": -17,
    "loop": [
     0.804218,
     2.045488
@@ -314,7 +315,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.C4G4.aiff#t=4.3,6.54"
   },
   "64": {
-   "cents": -2,
+   "cents": -4,
    "loop": [
     0.816553,
     2.045737
@@ -325,7 +326,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.C4G4.aiff#t=17.6,19.87"
   },
   "67": {
-   "cents": -2,
+   "cents": 0,
    "loop": [
     0.803197,
     2.068231
@@ -349,7 +350,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Church_Call.ogg#t=6.32,9&loop=.24,1.78&cents=18"
   },
   "67": {
-   "cents": 10,
+   "cents": 9,
    "loop": [
     0.533991,
     0.906848
@@ -360,7 +361,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Church_Call.ogg#t=27.29,28.8&loop=.52,.9&cents=10"
   },
   "71": {
-   "cents": 7,
+   "cents": 9,
    "loop": [
     0.390204,
     0.722857
@@ -371,7 +372,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Church_Call.ogg#t=5.37,6.28&loop=.38,.72&cents=7"
   },
   "74": {
-   "cents": 13,
+   "cents": 16,
    "loop": [
     0.838231,
     1.394308
@@ -384,6 +385,7 @@
  },
  "choir": {
   "45": {
+   "cents": -3,
    "loop": [
     1.019252,
     4.455306
@@ -394,6 +396,7 @@
    "url": ""
   },
   "50": {
+   "cents": -2,
    "loop": [
     1.008639,
     5.485283
@@ -404,6 +407,7 @@
    "url": ""
   },
   "55": {
+   "cents": 4,
    "loop": [
     1.310159,
     5.596417
@@ -414,6 +418,7 @@
    "url": ""
   },
   "60": {
+   "cents": 6,
    "loop": [
     1.308934,
     7.214059
@@ -424,6 +429,7 @@
    "url": ""
   },
   "64": {
+   "cents": 2,
    "loop": [
     1.119977,
     4.295986
@@ -434,6 +440,7 @@
    "url": ""
   },
   "67": {
+   "cents": -7,
    "loop": [
     1.003401,
     5.044036
@@ -444,6 +451,7 @@
    "url": ""
   },
   "72": {
+   "cents": 10,
    "loop": [
     1.302721,
     5.34585
@@ -454,6 +462,7 @@
    "url": ""
   },
   "77": {
+   "cents": 5,
    "loop": [
     1.016735,
     4.092472
@@ -464,6 +473,7 @@
    "url": ""
   },
   "81": {
+   "cents": 2,
    "loop": [
     1.412222,
     5.253152
@@ -476,7 +486,7 @@
  },
  "countertenor": {
   "57": {
-   "cents": -66,
+   "cents": -62,
    "loop": [
     0.528277,
     0.929728
@@ -487,7 +497,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male9/scales/slow_piano/m9_scales_f_slow_piano_a.wav#t=8.77,9.91&loop=0.51,0.9&cents=-66"
   },
   "60": {
-   "cents": -36,
+   "cents": -33,
    "loop": [
     0.538844,
     1.61966
@@ -498,7 +508,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male9/long_tones/forte/m9_long_forte_a.wav#t=0.516,2.53&loop=0.534,1.614&cents=-36"
   },
   "65": {
-   "cents": -17,
+   "cents": -15,
    "loop": [
     0.462517,
     1.046485
@@ -509,7 +519,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male9/long_tones/forte/m9_long_forte_a.wav#t=5.68,8.07&loop=0.46,1.04&cents=-17"
   },
   "67": {
-   "cents": -32,
+   "cents": -31,
    "loop": [
     0.280884,
     0.906871
@@ -520,7 +530,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male9/arpeggios/vibrato/m9_arpeggios_vibrato_a.wav#t=4.94,5.93&loop=0.27,0.9&cents=-32"
   },
   "69": {
-   "cents": -5,
+   "cents": -3,
    "loop": [
     0.217075,
     0.631655
@@ -531,7 +541,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male9/arpeggios/slow_forte/m9_arpeggios_f_slow_forte_a.wav#t=5.95,6.84&loop=0.2,0.61&cents=-5"
   },
   "72": {
-   "cents": 5,
+   "cents": 6,
    "loop": [
     0.446122,
     2.077574
@@ -544,7 +554,7 @@
  },
  "french-horn": {
   "35": {
-   "cents": 13,
+   "cents": -2,
    "loop": [
     0.807211,
     2.134989
@@ -555,7 +565,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/frenchhorn/Horn.mf.Bb1B1.aiff#t=3.06,5.91&cents=13"
   },
   "41": {
-   "cents": -33,
+   "cents": -32,
    "loop": [
     1.018095,
     2.299252
@@ -566,7 +576,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.F2.stereo.aif#t=0,2.52"
   },
   "46": {
-   "cents": 3,
+   "cents": 1,
    "loop": [
     0.818594,
     2.019048
@@ -577,7 +587,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/frenchhorn/Horn.mf.C2B2.aiff#t=29.12,31.32"
   },
   "50": {
-   "cents": 18,
+   "cents": 17,
    "loop": [
     0.819025,
     2.087483
@@ -588,7 +598,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.D3.stereo.aif#t=0,2.21"
   },
   "53": {
-   "cents": 15,
+   "cents": 13,
    "loop": [
     1.002404,
     2.326621
@@ -599,7 +609,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.F3.stereo.aif#t=0,2.51"
   },
   "56": {
-   "cents": -8,
+   "cents": -7,
    "loop": [
     1.021156,
     2.295692
@@ -610,7 +620,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.Ab3.stereo.aif#t=0,2.36"
   },
   "60": {
-   "cents": -6,
+   "cents": -7,
    "loop": [
     0.90415,
     2.131973
@@ -621,7 +631,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.C4.stereo.aif#t=0,2.36"
   },
   "64": {
-   "cents": 10,
+   "cents": 7,
    "loop": [
     0.818163,
     2.10805
@@ -632,7 +642,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.E4.stereo.aif#t=0,2.21"
   },
   "67": {
-   "cents": 20,
+   "cents": 19,
    "loop": [
     0.80059,
     2.07941
@@ -643,7 +653,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.G4.stereo.aif#t=0,2.21"
   },
   "71": {
-   "cents": 2,
+   "cents": 3,
    "loop": [
     0.807551,
     2.041973
@@ -654,7 +664,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.B4.stereo.aif#t=0,2.21"
   },
   "74": {
-   "cents": -19,
+   "cents": -18,
    "loop": [
     0.8178,
     2.032177
@@ -667,7 +677,7 @@
  },
  "mezzo-soprano": {
   "60": {
-   "cents": -33,
+   "cents": -29,
    "loop": [
     0.199297,
     0.573016
@@ -678,7 +688,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female8/arpeggios/slow_piano/f8_arpeggios_c_slow_piano_a.wav#t=8.22,9.37&loop=0.19,0.57&cents=-33"
   },
   "64": {
-   "cents": -9,
+   "cents": -6,
    "loop": [
     0.182245,
     0.715238
@@ -689,7 +699,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female8/arpeggios/slow_piano/f8_arpeggios_c_slow_piano_a.wav#t=7.07,8.06&loop=0.17,0.7&cents=-9"
   },
   "67": {
-   "cents": 10,
+   "cents": 12,
    "loop": [
     0.133696,
     0.658345
@@ -711,7 +721,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female8/arpeggios/slow_piano/f8_arpeggios_f_slow_piano_a.wav#t=6.66,7.62&loop=0.37,0.72&cents=-12"
   },
   "72": {
-   "cents": -10,
+   "cents": -11,
    "loop": [
     0.301497,
     0.679932
@@ -722,7 +732,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female8/arpeggios/slow_piano/f8_arpeggios_f_slow_piano_a.wav#t=5.51,6.51&loop=0.29,0.67&cents=-10"
   },
   "77": {
-   "cents": -8,
+   "cents": 3,
    "loop": [
     1.044785,
     2.40034
@@ -735,7 +745,7 @@
  },
  "natural-horn": {
   "41": {
-   "cents": -33,
+   "cents": -32,
    "loop": [
     1.018095,
     2.299252
@@ -746,7 +756,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.F2.stereo.aif#t=0,2.52"
   },
   "48": {
-   "cents": 14,
+   "cents": 11,
    "loop": [
     1.220181,
     2.441043
@@ -757,7 +767,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.C3.stereo.aif#t=0,2.65&cents=14"
   },
   "53": {
-   "cents": 15,
+   "cents": 13,
    "loop": [
     1.002404,
     2.326621
@@ -779,7 +789,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.A3.stereo.aif#t=0,2.36"
   },
   "60": {
-   "cents": -6,
+   "cents": -7,
    "loop": [
     0.90415,
     2.131973
@@ -790,7 +800,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.C4.stereo.aif#t=0,2.36"
   },
   "65": {
-   "cents": 14,
+   "cents": 16,
    "loop": [
     0.810249,
     2.014649
@@ -801,7 +811,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.F4.stereo.aif#t=0,2.22"
   },
   "67": {
-   "cents": 20,
+   "cents": 19,
    "loop": [
     0.80059,
     2.07941
@@ -812,7 +822,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.G4.stereo.aif#t=0,2.21"
   },
   "69": {
-   "cents": 9,
+   "cents": 7,
    "loop": [
     0.817687,
     2.059002
@@ -834,7 +844,7 @@
    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Brass/Horn/Horn.ff.C5.stereo.aif#t=0,2.22"
   },
   "76": {
-   "cents": -9,
+   "cents": -7,
    "loop": [
     0.902245,
     2.131542
@@ -847,7 +857,7 @@
  },
  "serpent": {
   "48": {
-   "cents": 0,
+   "cents": -1,
    "loop": [
     0.248163,
     0.630522
@@ -869,7 +879,7 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Serpent_scarborough_fayre.ogg#t=13.92,15.39&loop=.12,.83&cents=-30"
   },
   "53": {
-   "cents": 3,
+   "cents": 4,
    "loop": [
     0.395329,
     2.224649
@@ -915,7 +925,7 @@
  },
  "shofar": {
   "70": {
-   "cents": 19,
+   "cents": 16,
    "loop": [
     1.521111,
     2.371927
@@ -928,7 +938,7 @@
  },
  "soprano": {
   "60": {
-   "cents": 28,
+   "cents": 27,
    "loop": [
     0.519388,
     0.955351
@@ -939,7 +949,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female3/long_tones/forte/f3_long_forte_a.wav#t=1.31,2.67&loop=0.51,0.95&cents=28"
   },
   "64": {
-   "cents": 24,
+   "cents": 23,
    "loop": [
     0.433651,
     0.813243
@@ -950,7 +960,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female3/arpeggios/vibrato/f3_arpeggios_vibrato_a.wav#t=6.01,6.97&loop=0.43,0.81&cents=24"
   },
   "67": {
-   "cents": 9,
+   "cents": 11,
    "loop": [
     0.212177,
     0.607846
@@ -961,7 +971,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female3/arpeggios/vibrato/f3_arpeggios_vibrato_a.wav#t=4.97,5.85&loop=0.21,0.6&cents=9"
   },
   "69": {
-   "cents": 11,
+   "cents": 18,
    "loop": [
     0.149342,
     0.766621
@@ -972,7 +982,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female3/arpeggios/slow_forte/f3_arpeggios_f_slow_forte_a.wav#t=6.44,7.44&loop=0.13,0.75&cents=11"
   },
   "73": {
-   "cents": -44,
+   "cents": -40,
    "loop": [
     0.874376,
     1.292109
@@ -983,7 +993,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/female3/long_tones/forte/f3_long_forte_a.wav#t=3.41,5.03&loop=0.86,1.28&cents=-44"
   },
   "78": {
-   "cents": -43,
+   "cents": -52,
    "loop": [
     0.502698,
     0.930567
@@ -996,7 +1006,7 @@
  },
  "tenor": {
   "48": {
-   "cents": 9,
+   "cents": 7,
    "loop": [
     0.373129,
     0.745737
@@ -1018,7 +1028,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male3/arpeggios/slow_piano/m3_arpeggios_c_slow_piano_a.wav#t=5.82,6.92&loop=0.14,0.86&cents=-20"
   },
   "55": {
-   "cents": -15,
+   "cents": -17,
    "loop": [
     0.317143,
     0.677438
@@ -1029,7 +1039,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male3/arpeggios/slow_piano/m3_arpeggios_c_slow_piano_a.wav#t=4.71,5.71&loop=0.31,0.67&cents=-15"
   },
   "57": {
-   "cents": 3,
+   "cents": 2,
    "loop": [
     0.467188,
     0.802834
@@ -1051,7 +1061,7 @@
    "url": "https://zenodo.org/records/1442513/files/VocalSet11.zip!/FULL/male3/arpeggios/slow_piano/m3_arpeggios_f_slow_piano_a.wav#t=5.66,6.72&loop=0.13,0.78&cents=-26"
   },
   "65": {
-   "cents": -9,
+   "cents": -8,
    "loop": [
     0.1222,
     0.470363
@@ -1064,6 +1074,7 @@
  },
  "trombone": {
   "41": {
+   "cents": 0,
    "loop": [
     1.007279,
     2.358367
@@ -1074,7 +1085,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/OldTrombone/Sustain/Trombone_Sustain_F1_v4_2.wav#t=0,2.58"
   },
   "45": {
-   "cents": -1,
+   "cents": 0,
    "loop": [
     0.913787,
     2.222608
@@ -1085,6 +1096,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/OldTrombone/Sustain/Trombone_Sustain_A1_v4_1.wav#t=0,2.37"
   },
   "48": {
+   "cents": 0,
    "loop": [
     1.414717,
     2.706621
@@ -1095,6 +1107,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/OldTrombone/Sustain/Trombone_Sustain_C2_v4_2.wav#t=0,2.82"
   },
   "51": {
+   "cents": 0,
    "loop": [
     1.205964,
     2.53619
@@ -1105,6 +1118,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/OldTrombone/Sustain/Trombone_Sustain_D%232_v4_1.wav#t=0,2.66"
   },
   "55": {
+   "cents": 0,
    "loop": [
     1.319342,
     2.523129
@@ -1115,6 +1129,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/OldTrombone/Sustain/Trombone_Sustain_G2_v4_2.wav#t=0,2.73"
   },
   "58": {
+   "cents": 0,
    "loop": [
     1.019864,
     2.517256
@@ -1125,6 +1140,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/OldTrombone/Sustain/Trombone_Sustain_A%232_v4_1.wav#t=0,2.67"
   },
   "60": {
+   "cents": 0,
    "loop": [
     1.012245,
     2.281066
@@ -1135,6 +1151,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/OldTrombone/Sustain/Trombone_Sustain_C3_v4_2.wav#t=0,2.37"
   },
   "63": {
+   "cents": 0,
    "loop": [
     1.100703,
     2.341383
@@ -1145,6 +1162,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/OldTrombone/Sustain/Trombone_Sustain_D%233_v4_2.wav#t=0,2.58"
   },
   "65": {
+   "cents": 0,
    "loop": [
     1.419093,
     2.69356
@@ -1155,6 +1173,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/OldTrombone/Sustain/Trombone_Sustain_F3_v4_2.wav#t=0,2.89"
   },
   "67": {
+   "cents": 0,
    "loop": [
     1.119478,
     2.351655
@@ -1167,7 +1186,7 @@
  },
  "trumpet": {
   "53": {
-   "cents": -5,
+   "cents": -2,
    "loop": [
     1.400249,
     2.61381
@@ -1178,7 +1197,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v3_rr1.wav#t=0,2.8"
   },
   "57": {
-   "cents": -2,
+   "cents": -3,
    "loop": [
     0.82102,
     2.109841
@@ -1189,7 +1208,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v3_rr1.wav#t=0,2.2"
   },
   "60": {
-   "cents": 1,
+   "cents": -2,
    "loop": [
     0.818027,
     2.471542
@@ -1200,6 +1219,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v3_rr1.wav#t=0,2.65"
   },
   "63": {
+   "cents": -1,
    "loop": [
     1.106689,
     3.212358
@@ -1210,7 +1230,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D%233_v3_rr1.wav#t=0,3.4"
   },
   "67": {
-   "cents": 7,
+   "cents": 5,
    "loop": [
     1.004943,
     2.22449
@@ -1221,7 +1241,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav#t=0,2.35"
   },
   "70": {
-   "cents": 2,
+   "cents": 1,
    "loop": [
     0.813628,
     2.712902
@@ -1232,7 +1252,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A%233_v3_rr1.wav#t=0,2.8"
   },
   "74": {
-   "cents": 7,
+   "cents": 3,
    "loop": [
     1.405125,
     3.328503
@@ -1243,6 +1263,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav#t=0,3.4"
   },
   "77": {
+   "cents": -1,
    "loop": [
     1.419388,
     2.892313
@@ -1253,7 +1274,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav#t=0,2.95"
   },
   "81": {
-   "cents": 7,
+   "cents": 3,
    "loop": [
     1.008481,
     2.26873
@@ -1264,7 +1285,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v3_rr1.wav#t=0,2.35"
   },
   "84": {
-   "cents": 1,
+   "cents": -2,
    "loop": [
     1.321111,
     2.522404
@@ -1277,7 +1298,7 @@
  },
  "tuba": {
   "34": {
-   "cents": 4,
+   "cents": 1,
    "loop": [
     3.855125,
     5.123537
@@ -1288,7 +1309,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/sus/Tuba3_sus_A%230_v2_rr1_Mid.wav#t=0,5.4&loop=3.85,5.118"
   },
   "39": {
-   "cents": 1,
+   "cents": 0,
    "loop": [
     1.320952,
     2.58
@@ -1299,7 +1320,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/sus/Tuba3_sus_D%231_v2_rr1_Mid.wav#t=0,2.65"
   },
   "41": {
-   "cents": -3,
+   "cents": 1,
    "loop": [
     1.001542,
     2.201927
@@ -1310,7 +1331,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/sus/Tuba3_sus_F1_v2_rr1_Mid.wav#t=0,2.36"
   },
   "46": {
-   "cents": 3,
+   "cents": 1,
    "loop": [
     5.014218,
     6.078118
@@ -1321,7 +1342,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/sus/Tuba3_sus_A%231_v2_rr1_Mid.wav#t=0,6.35&loop=5.0,6.072"
   },
   "50": {
-   "cents": -5,
+   "cents": -6,
    "loop": [
     1.218231,
     2.43415
@@ -1332,7 +1353,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/sus/Tuba3_sus_D2_v2_rr1_Mid.wav#t=0,2.65"
   },
   "53": {
-   "cents": -5,
+   "cents": -4,
    "loop": [
     1.408322,
     2.875714
@@ -1343,7 +1364,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/sus/Tuba3_sus_F2_v2_rr1_Mid.wav#t=0,2.95"
   },
   "58": {
-   "cents": 3,
+   "cents": 6,
    "loop": [
     1.121633,
     2.359184

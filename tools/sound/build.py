@@ -44,6 +44,16 @@ def pitch(x, sr, note):
     elif max(up.values()) > .985 * sure: fault = f'it repeats also {max(up, key=up.get)} times faster: it sounds higher'
     return dict(cents=c, sure=round(sure, 3), fault=fault)
 
+def mean(path, at, note):
+    """The pitch of a held note in cents beside the note. pitch() sees only a third of a second, and players move after that. This is the mean over the loop, for that is what one hears of a long note. It goes up to 3 cents toward the mean of the first second, for a short note has only that.
+    The sound is compared with itself about 4 ms later, in windows of 20 ms or more: that is short enough for a vibrato."""
+    x, sr = sf.read(path); s, e = (int(round(t * sr)) for t in at); T = sr / (440 * 2 ** ((note - 69) / 12)); n = max(1, round(.004 * sr / T)); far = min(200, 400 // n // 8 * 8); cents = np.arange(-far, far + 1, 8); w = int(max(.02 * sr, 3 * T) + 1.13 * n * T) + 2; y = np.r_[x[:e], np.resize(x[s:e], w)]
+    def over(a, b):
+        out = []
+        for i in range(a, b, sr // 200): r = [alike(y[i:i + w], n * T * 2 ** (-c / 1200)) for c in cents]; k = min(max(int(np.argmax(r)), 1), len(r) - 2); a, b, c = r[k - 1:k + 2]; out.append(cents[k] + 8 * np.clip(.5 * (a - c) / (a - 2 * b + c - 1e-12), -1, 1))
+        return float(np.mean(out))
+    long = over(s, e); return long + float(np.clip((over(sr // 10, min(e, int(1.1 * sr))) - long) / 2, -3, 3))
+
 def loop(x, sr, xf=.25, least=1.2, near=None):
     """The best loop: its start lies between .8 and 1.4 s and its end as late as possible. The last part fades into the sound before the start."""
     n, w = int(xf * sr), 2048; best = (-2, 0, 0)
@@ -119,7 +129,7 @@ def note(inst, item, key, name):
     if kind == 'hold': x, out['loop'], out['match'] = loop(x, sr, item.get('fade', .25), item.get('least', 1.2), [float(v) for v in part['loop'].split(',')] if 'loop' in part else None)
     else: n = min(len(x) // 2, int(item.get('fade', .6 if kind == 'ring' else .15) * sr)); x[-n:] *= np.cos(np.linspace(0, np.pi / 2, n)) ** 2
     to = ROOT / 'assets/sound' / inst / f'{key}.mp3'; to.parent.mkdir(parents=True, exist_ok=True); sf.write(to, x, sr, format='MP3', subtype='MPEG_LAYER_III', bitrate_mode='VARIABLE', compression_level=.6)
-    if 'loop' in out: out['loop'] = seam(to, out['loop'])
+    if 'loop' in out: out['loop'] = seam(to, out['loop']); c = out.get('cents', 0); out['cents'] = c + round(mean(to, out['loop'], int(key) + c / 100))
     return dict(out, file=f'{inst}/{key}.mp3', bytes=to.stat().st_size, url=url)
 
 def build(group, only):
