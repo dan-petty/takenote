@@ -11,6 +11,10 @@ test('silence ends a bell that would ring on, and the next note sounds again', a
   const c = card(t), p = new Player(list); const v = p.play('bell', 60); await rest(); v.stop(); assert.ok(heard(c, c.sources[0]) > 0, 'a bell rings on after the key'); p.silence(); assert.equal(heard(c, c.sources[0]), 0); p.play('bell', 60); await rest(); assert.ok(heard(c, c.sources[1]) > 0); assert.equal(heard(c, c.sources[0]), 0);
 });
 test('a note whose recording comes after the silence stays silent', async t => { const c = card(t), p = new Player(list); p.play('bell', 60, { dur: 1 }); p.silence(); await rest(); assert.equal(c.sources.length, 0); });
+test('the first touch of an instrument is heard, also when its key is up before the recording is here; when that takes long, nobody waits for it', async t => {
+  const c = card(t); let now = 0; t.mock.method(performance, 'now', () => now); const touch = async (comes, o) => { const p = new Player(list), n = c.sources.length, v = p.play('horn', 60, o); now += 90; v.stop(); now += comes - 90; await rest(); return c.sources.slice(n); };
+  const [s, ...more] = await touch(300); assert.equal(more.length, 0); assert.ok(heard(c, s) === 0 && s.over > .09 && s.over < 3, `it is as short as the touch: ${s.over}`); assert.equal((await touch(500)).length, 0, 'too late'); assert.equal((await touch(300, { at: 1 })).length, 0, 'stopped before its time'); assert.equal((await touch(300, { dur: 1 })).length, 0, 'a note of a phrase that is over');
+});
 test('a note with a length ends at its time, or before it when somebody stops it, and never later', async t => {
   const c = card(t), p = new Player(list), a = p.play('horn', 60, { dur: 5 }), b = p.play('horn', 60, { dur: 5 }); await rest(); assert.ok(c.sources[0].over > 5); a.stop(1); assert.ok(c.sources[0].over < 2); b.stop(9); assert.ok(c.sources[1].over < 6);
   t.mock.timers.tick(3000); assert.deepEqual([...p.voices], [b], 'a voice counts until its sound is over'); t.mock.timers.tick(9000); assert.equal(p.voices.size, 0);

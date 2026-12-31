@@ -3,8 +3,10 @@
 import { stroke } from '../../core/beat.js';
 import { noFlashing } from '../../core/calm.js';
 import { delayOn } from '../../core/delay.js';
+import { dataFile } from '../../core/files.js';
 import { written } from '../../core/following.js';
 import { kept } from '../../core/kept.js';
+import { before } from '../../core/leader.js';
 import { library } from '../../core/library.js';
 import { button, cite, credits, el, tellUs } from '../../core/notes.js';
 import { entries, passed, review, shown, wish } from '../../core/review.js';
@@ -39,12 +41,12 @@ export default {
 
     async function make(level, piece) {
       const e = all.find(x => x.id === piece), c = await hall(kit, lib, e, models), { groups, seats, chief } = c, V = (x, y, z) => new T.Vector3(x, y, z), free = level.id === 'free'; await breath();
-      const man = gnome(kit, { box: false }), boss = kit.group(man.node); boss.scale.setScalar(chief ? 1.5 : .9); boss.rotation.y = Math.PI; if (chief) boss.position.copy(chief.position); else boss.position.set(0, 0, 1.1) /* before Orfeo, who sings in the middle, and not in his coat */; boss.visible = false; c.root.add(boss);
+      const man = gnome(kit, { box: false }), boss = before(kit.group(man.node), chief); boss.scale.setScalar(chief ? 1.5 : .9); boss.visible = false; c.root.add(boss);
       let run = null, again = null, lock = null, score = null, last = null, trial = null; // run: what sounds now. again: the performance that can be heard once more. trial: the test of the delay
       const help = () => HELP.find(h => h.id === memory.help[level.id]) || HELP[free ? 2 : 0], shows = () => !still && help().part > 0, says = el('p', { className: 'now', role: 'status' }), go = button('Begin', () => (run ? stop() : begin()), 'line go'), result = el('section', { className: 'result', hidden: true }), notes = el('input', { type: 'checkbox', checked: true }); import('../../core/sheet.js').then(({ wanted }) => { notes.checked = wanted.on; notes.onchange = () => { wanted.on = notes.checked; }; });
 
       // ---- the score ----
-      const ready = () => (score ??= (async () => { const [{ parse }, { Sheet, wanted }, abc] = await Promise.all([import('../../core/score.js'), import('../../core/sheet.js'), fetch(`data/scores/${e.piece.score}.abc`).then(r => { if (!r.ok) throw new Error(`${r.status}`); return r.text(); })]);
+      const ready = () => (score ??= (async () => { const [{ parse }, { Sheet, wanted }, abc] = await Promise.all([import('../../core/score.js'), import('../../core/sheet.js'), dataFile(`scores/${e.piece.score}.abc`).then(r => r.text())]);
         const s = parse(abc, { lib }), of = whose(s.voices, groups), parts = groups.filter(g => of.includes(g)).map(g => ({ name: g.name, voices: s.voices.filter((_, i) => of[i] === g).map(v => v.index) })); s.of = of; s.place = placesOf(s.voices, e); s.sheet = new Sheet({ score: s, parts, lib, home: go, toggle: () => stop(), seek() {}, changed: () => { notes.checked = wanted.on; } }); s.wanted = wanted; return s; })().catch(q => { score = null; says.textContent = `The score did not load: ${q.message}`; return null; }));
 
       // ---- who plays now ----

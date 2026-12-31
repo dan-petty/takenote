@@ -1,0 +1,1879 @@
+{
+ "asOf": "2026-12-30",
+ "group": [
+  "glass-harp -.6 0 17",
+  "point .5 .15 -46",
+  "triangle 1 -.15 -28 child"
+ ],
+ "refs": [
+  {
+   "title": "Pythagoras",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/pythagoras/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "On the Sensations of Tone, translated by Alexander J. Ellis",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/stream/onsensationsofto00helmrich/onsensationsofto00helmrich_djvu.txt",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "McDermott, Lehr and Oxenham: Individual Differences Reveal the Basis of Consonance (2010)",
+   "publisher": "Current Biology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2885564/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ombak",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ombak",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "McDermott, Schultz, Undurraga and Godoy: Indifference to dissonance in native Amazonians reveals cultural variation in music perception (2016)",
+   "publisher": "Nature, copy of the McDermott Lab",
+   "url": "https://mcdermottlab.mit.edu/papers/McDermott_etal_2016_consonance.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sutartinės, Lithuanian multipart songs",
+   "publisher": "UNESCO Intangible Cultural Heritage",
+   "url": "https://ich.unesco.org/en/RL/sutartins-lithuanian-multipart-songs-00433",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Fritz and others: Universal recognition of three basic emotions in music (2009), abstract",
+   "publisher": "Current Biology",
+   "url": "https://doi.org/10.1016/j.cub.2009.02.058",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Marjieh and others: Timbral effects on consonance disentangle psychoacoustic mechanisms and suggest perceptual origins for musical scales (2024)",
+   "publisher": "Nature Communications",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11258268/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Pythagoras was wrong: there are no universal musical harmonies, new study finds",
+   "publisher": "University of Cambridge at EurekAlert",
+   "url": "https://www.eurekalert.org/news-releases/1035586",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Jacoby and others: Universal and Non-universal Features of Musical Pitch Perception Revealed by Singing (2019)",
+   "publisher": "Current Biology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9907018/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Zhu Zaiyu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zhu_Zaiyu",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "12 equal temperament",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/12_equal_temperament",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Robert Hasegawa: Survey of works by Harry Partch",
+   "publisher": "IRCAM",
+   "url": "https://brahms.ircam.fr/en/composer/harry-partch/workcourse",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Harry Partch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Partch",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Kopiez: Intonation of Harmonic Intervals: Adaptability of Expert Musicians to Equal Temperament and Just Intonation (2003), abstract",
+   "publisher": "Music Perception",
+   "url": "https://doi.org/10.1525/mp.2003.20.4.383",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Slendro, with words of Jennifer Lindsay in the notes",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Slendro",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mbira tunings",
+   "publisher": "Tinotenda",
+   "url": "https://tinotenda.org/tunings.htm",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sami Abu Shumays: Maqam Analysis: A Primer (2013)",
+   "publisher": "Music Theory Spectrum, copy of the author",
+   "url": "https://www.maqamlessons.com/analysis/media/MaqamAnalysisAPrimer_2013WebFormat.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Conversation with Jean Lambert, ethnomusicologist",
+   "publisher": "King's College London, project on the Cairo Congress of 1932",
+   "url": "https://1932muscon.kcl.ac.uk/conversation-with-jean-lambert-ethnomusicologist/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Wendy Carlos: Three Asymmetric Divisions of the Octave",
+   "publisher": "wendycarlos.com",
+   "url": "http://www.wendycarlos.com/resources/pitch.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mozart's music does not make you smarter, study finds (2010)",
+   "publisher": "University of Vienna, at ScienceDaily",
+   "url": "https://www.sciencedaily.com/releases/2010/05/100510075415.htm",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Oberleiter and Pietschnig: Unfounded authority, underpowered studies, and non-transparent reporting perpetuate the Mozart effect myth (2023)",
+   "publisher": "Scientific Reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9988829/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Schellenberg: Music lessons enhance IQ (2004), abstract",
+   "publisher": "Psychological Science",
+   "url": "https://doi.org/10.1111/j.0956-7976.2004.00711.x",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Bigand and Tillmann: Near and far transfer: Is music special? (2022), abstract",
+   "publisher": "Memory & Cognition",
+   "url": "https://doi.org/10.3758/s13421-021-01226-6",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sala and Gobet: Cognitive and academic benefits of music training with children: A multilevel meta-analysis (2020)",
+   "publisher": "Memory & Cognition",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7683441/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mehr, Schachner, Katz and Spelke: Two randomized trials provide no consistent evidence for nonmusical cognitive benefits of brief preschool music enrichment (2013)",
+   "publisher": "PLOS ONE",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3859544/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Hyde and others: Musical training shapes structural brain development (2009)",
+   "publisher": "The Journal of Neuroscience",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2996392/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "de Manzano and Ullén: Same Genes, Different Brains (2018), abstract",
+   "publisher": "Cerebral Cortex",
+   "url": "https://doi.org/10.1093/cercor/bhx299",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Theusch, Basu and Gitschier: Genome-wide study of families with absolute pitch (2009)",
+   "publisher": "American Journal of Human Genetics",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2706961/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Deutsch and others: Absolute pitch among American and Chinese conservatory students (2006), abstract",
+   "publisher": "The Journal of the Acoustical Society of America",
+   "url": "https://doi.org/10.1121/1.2151799",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sakakibara: A longitudinal study of the process of acquiring absolute pitch (2014), abstract",
+   "publisher": "Psychology of Music, abstract read at Crossref",
+   "url": "https://doi.org/10.1177/0305735612463948",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Wong and others: Is it impossible to acquire absolute pitch in adulthood? (2020), abstract",
+   "publisher": "Attention, Perception & Psychophysics",
+   "url": "https://doi.org/10.3758/s13414-019-01869-3",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Wong and others: Learning fast and accurate absolute pitch judgment in adulthood (2025)",
+   "publisher": "Psychonomic Bulletin & Review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12325523/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ken'ichi Miyazaki: How well do we understand absolute pitch? (2004)",
+   "publisher": "Acoustical Science and Technology",
+   "url": "https://www.jstage.jst.go.jp/article/ast/25/6/25_6_426/_article",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Schellenberg and Trehub: Good pitch memory is widespread (2003), abstract",
+   "publisher": "Psychological Science",
+   "url": "https://doi.org/10.1111/1467-9280.03432",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Tai and others: Chemical distinctions between Stradivari's maple and modern tonewood (2017)",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5224390/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Fritz and others: Player preferences among new and old violins (2012)",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3271912/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Fritz and others: Soloist evaluations of six Old Italian and six new violins (2014)",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4034184/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Elle O'Brien: Carleen Maley Hutchins",
+   "publisher": "Acoustics Today, Acoustical Society of America",
+   "url": "https://acousticstoday.org/historical-biographies-in-acoustics-carleen-maley-hutchins-by-elle-obrien/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Zither fetches record price in auction (2010)",
+   "publisher": "China Daily",
+   "url": "https://www.chinadaily.com.cn/a/201012/10/WS5a29063da310fcb6fafd30cb.html",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Fritz and others: Listener evaluations of new and Old Italian violins (2017)",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5448217/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Thaut and others: Rhythmic auditory stimulation in gait training for Parkinson's disease patients (1996), abstract",
+   "publisher": "Movement Disorders",
+   "url": "https://doi.org/10.1002/mds.870110213",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ghai and others: Effect of rhythmic auditory cueing on parkinsonian gait: A systematic review and meta-analysis (2018)",
+   "publisher": "Scientific Reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5764963/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About Nordoff and Robbins: our history",
+   "publisher": "Nordoff and Robbins",
+   "url": "https://www.nordoff-robbins.org.uk/about-us/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "The Nordoff Robbins approach",
+   "publisher": "Nordoff and Robbins",
+   "url": "https://www.nordoff-robbins.org.uk/the-nordoff-robbins-approach/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Vimbuza healing dance",
+   "publisher": "UNESCO Intangible Cultural Heritage",
+   "url": "https://ich.unesco.org/en/RL/vimbuza-healing-dance-00158",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Heybeli: Sultan Bayezid II Külliyesi: One of the Earliest Medical Schools, Founded in 1488 (2009)",
+   "publisher": "Clinical Orthopaedics and Related Research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2866917/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Hole and others: Music as an aid for postoperative recovery in adults (2015), abstract",
+   "publisher": "The Lancet",
+   "url": "https://doi.org/10.1016/S0140-6736(15)60169-6",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "van der Steen and others: Music-based therapeutic interventions for people with dementia (2025), abstract",
+   "publisher": "Cochrane Database of Systematic Reviews",
+   "url": "https://doi.org/10.1002/14651858.CD003477.pub5",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Popescu and others: Melodic Intonation Therapy for aphasia: A multi-level meta-analysis (2022)",
+   "publisher": "Annals of the New York Academy of Sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9804200/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Schink and others: Incidence and relative risk of hearing disorders in professional musicians (2014), abstract",
+   "publisher": "Occupational and Environmental Medicine",
+   "url": "https://doi.org/10.1136/oemed-2014-102172",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Deafness and hearing loss: Safe listening",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Albini: Combinatorics, Probability and Choice in Music Composition (2018)",
+   "publisher": "Bridges Conference Proceedings",
+   "url": "http://www.archive.bridgesmathart.org/2018/bridges2018-395.pdf",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Sketch of the Analytical Engine, with notes by Ada Lovelace (1843)",
+   "publisher": "Fourmilab",
+   "url": "https://www.fourmilab.ch/babbage/sketch.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Lejaren Hiller and Leonard Isaacson: Experimental Music (1959)",
+   "publisher": "Internet Archive",
+   "url": "https://archive.org/stream/experimentalmusi00hill/experimentalmusi00hill_djvu.txt",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mona Sanjakdar Chaarani: The Automatic Mechanical Hydraulic Organ of the Banu Musa ibn Shakir",
+   "publisher": "Muslim Heritage",
+   "url": "https://muslimheritage.com/hydraulic-organ-of-banu-musa/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "George E. Lewis: Too Many Notes: Computers, Complexity and Culture in Voyager (2000)",
+   "publisher": "Leonardo Music Journal, copy at Dartmouth College",
+   "url": "https://eamusic.dartmouth.edu/~larry/algoCompClass/readings/george%20lewis/lewis.too_many_notes.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Welcome to Magenta (2016)",
+   "publisher": "Google",
+   "url": "https://magenta.tensorflow.org/blog/2016/06/01/welcome-to-magenta/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Statement on AI training",
+   "publisher": "aitrainingstatement.org",
+   "url": "https://www.aitrainingstatement.org/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mehta, Chauhan and Choudhury: Missing Melodies: AI Music Generation and its Nearly Complete Omission of the Global South (2024)",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/html/2412.04100v2",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Figueiredo and others: Echoes of Humanity: Exploring the Perceived Humanness of AI Music (2025)",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/pdf/2509.25601",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Deezer and Ipsos survey on AI music (2025)",
+   "publisher": "Deezer",
+   "url": "https://newsroom-deezer.com/2025/11/deezer-ipsos-survey-ai-music/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Shank and others: AI Composer Bias: Listeners Like Music Less When They Think It Was Composed by an AI (2023), abstract",
+   "publisher": "Missouri University of Science and Technology",
+   "url": "https://scholarsmine.mst.edu/psysci_facwork/254/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Charles Darwin: The Descent of Man, volume 2 (1871)",
+   "publisher": "Darwin Online",
+   "url": "https://darwin-online.org.uk/converted/published/1871_Descent_F937/1871_Descent_F937.2.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Mehr and others: Universality and diversity in human song (2019)",
+   "publisher": "Science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7001657/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "How Steven Pinker's Mind Works, a review of his book of 1997",
+   "publisher": "Washington Examiner",
+   "url": "https://www.washingtonexaminer.com/magazine/171098/how-steven-pinkers-mind-works/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Savage and others: Music as a coevolved system for social bonding, with the paper of Mehr and others and 60 commentaries (2021)",
+   "publisher": "Behavioral and Brain Sciences, copy of the Human Systems and Behavior Lab",
+   "url": "https://www.hsb-lab.org/_files/ugd/9a6397_22edf21907a44f6fb4497728bf866c23.pdf?index=true",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Ellen Dissanayake: The earliest narratives were musical (2012)",
+   "publisher": "Research Studies in Music Education, copy of the author",
+   "url": "https://ellendissanayake.com/publications/pdf/EllenDissanayake-The_earliest_narratives_were_musical.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Bruno Nettl: A Life of Learning (2014)",
+   "publisher": "American Council of Learned Societies",
+   "url": "https://www.acls.org/wp-content/uploads/2021/11/Haskins_2014_BrunoNettl.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Zhang and others: Oldest playable musical instruments found at Jiahu early Neolithic site in China (1999), abstract",
+   "publisher": "Nature",
+   "url": "https://doi.org/10.1038/43865",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Conard, Malina and Münzel: New flutes document the earliest musical tradition in southwestern Germany (2009), abstract",
+   "publisher": "Nature",
+   "url": "https://doi.org/10.1038/nature08169",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Patel and others: Experimental evidence for synchronization to a musical beat in a nonhuman animal (2009), abstract",
+   "publisher": "Current Biology",
+   "url": "https://doi.org/10.1016/j.cub.2009.03.038",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Cook, Hood, Rouse and Reichmuth: Sensorimotor synchronization to rhythm in an experienced sea lion rivals that of humans (2025)",
+   "publisher": "Scientific Reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12045976/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Two macaques can tap to the beat of music in an experimental study (2025)",
+   "publisher": "Science Media Centre Spain",
+   "url": "https://sciencemediacentre.es/en/two-macaques-can-tap-beat-music-experimental-study",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Winkler and others: Newborn infants detect the beat in music (2009)",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2631079/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "That Ban(e) of Indian Music: Hearing Politics in The Harmonium (Matt Rahaim, 2011), title and summary",
+   "publisher": "The Journal of Asian Studies",
+   "url": "https://doi.org/10.1017/S0021911811000854",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "A Mathematical Model for Optimal Tuning Systems (Larry Polansky and others)",
+   "publisher": "Perspectives of New Music, copy at Dartmouth College",
+   "url": "https://eamusic.dartmouth.edu/~larry/published_articles/owt_pnm.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Indonesian Gamelan (with measures of Kunst and of Gadjah Mada University)",
+   "publisher": "Microtonal Theory",
+   "url": "https://www.microtonaltheory.com/microtonal-ethnography/indonesian-gamelan",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "'Mozart Effect' Was Just What We Wanted To Hear, with words of Frances Rauscher (2010)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2010/06/28/128104580/mozart-effect-was-just-what-we-wanted-to-hear",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Muting the Mozart effect, with words of Samuel Mehr (2013)",
+   "publisher": "Harvard Gazette",
+   "url": "https://news.harvard.edu/gazette/story/2013/12/muting-the-mozart-effect/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "How did Emperor Kangxi reject Zhu Zaiyu's Music Theory? (2024, in Korean), summary in English",
+   "publisher": "Daedong Institute, Sungkyunkwan University, at the Korea Citation Index",
+   "url": "https://www.kci.go.kr/kciportal/mobile/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003121622",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Scherzinger: Temporal Geometries of an African Music (2010)",
+   "publisher": "Music Theory Online",
+   "url": "https://www.mtosmt.org/issues/mto.10.16.4/mto.10.16.4.scherzinger.html",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Cai and Tai: Three Millennia of Tonewood Knowledge in Chinese Guqin Making (2018)",
+   "publisher": "Savart Journal",
+   "url": "https://www.savartjournal.org/articles/27/article.pdf",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Durier and others: The Story of the \"Qiulai\" Qin Unraveled by Radiocarbon Dating, Material Characterization and Chinese Written Sources (preprint)",
+   "publisher": "Research Square",
+   "url": "https://www.researchsquare.com/article/rs-656000/v1",
+   "read": "2026-12-31"
+  }
+ ],
+ "topics": [
+  {
+   "id": "consonance",
+   "question": "Why do some notes sound good together?",
+   "short": "Sweet and rough",
+   "why": "Two notes can melt into one, or they can rub against each other. For about 2,500 years people have asked if the reason is in the numbers, in the ear or in habit.",
+   "views": [
+    {
+     "name": "It is in the numbers",
+     "who": "Pythagoras, Hippasus and their followers",
+     "from": -450,
+     "place": "Greek cities in southern Italy",
+     "says": "Compare a whole string with its half, and you hear the octave. Take two thirds of it, and you hear the fifth. Take three quarters, and you hear the fourth. The sweetest pairs come from the smallest numbers, so harmony is an order that one can count.",
+     "does": "One person sits at a long box with strings and moves a bridge to a half, to two thirds and to three quarters. A second person listens with closed eyes. A third writes the numbers in the sand.",
+     "critics": "The numbers describe strings well, but they do not tell why an ear should care. The famous story that Pythagoras found them with hammers in a smithy cannot be true, because the pitch of a hammer does not follow its weight.",
+     "ref": [
+      0
+     ],
+     "group": [
+      "string -.65 .45",
+      "reach -.65 -.1 0 sit",
+      "ear .35 -.05 -35 sit",
+      "reach .95 .15 20 floor",
+      "sheet 1.15 .6 10"
+     ]
+    },
+    {
+     "name": "It is in the ear",
+     "who": "Hermann von Helmholtz",
+     "from": 1863,
+     "place": "Heidelberg, Germany",
+     "says": "A tone brings a row of higher tones with it, its partials. When partials of two notes lie very close together, they beat, and fast beats feel rough. He wrote: \"The most penetrating roughness arises even in the upper parts of the scale from beats of 30 to 40 in a second.\" A sweet pair is a pair without this rattle.",
+     "does": "Two small organ pipes sound side by side. One person slowly makes one pipe longer. A listener lifts a hand when the rattle starts, and lets it fall when the tone is calm again.",
+     "critics": "In a test with 265 students in Minnesota, the dislike of beats said almost nothing about who loved sweet chords. And in Bali, makers tune pairs of metal bars a little apart on purpose, because they want the beats. They call them ombak, \"wave\".",
+     "ref": [
+      1,
+      2,
+      3
+     ],
+     "group": [
+      "reach -.85 0 55",
+      "table -.15 .15",
+      "pipe -.3 .15 0 y.75",
+      "pipe 0 .15 0 y.75",
+      "hand .7 .05 -50",
+      "chair 1.2 -.2 -30"
+     ]
+    },
+    {
+     "name": "Two notes become one",
+     "who": "Josh McDermott, Andriana Lehr and Andrew Oxenham",
+     "from": 2010,
+     "place": "Minnesota, United States",
+     "says": "The partials of a voice or a string stand in even steps: 1, 2, 3, 4 times the lowest one. Two notes sound good together when all their partials fit into one such row. Then the ear hears one thing and not two.",
+     "does": "Three singers hold a chord until it rings like one voice. A fourth person turns around, listens, and tries to count the singers.",
+     "critics": "The Tsimane' in the Amazon forest of Bolivia did not prefer such tones to others, and neither did people in a town nearby. So the ear may notice the fit, but to love it takes something more.",
+     "ref": [
+      2,
+      4
+     ],
+     "group": [
+      "sing -.95 .2 30",
+      "sing -.6 -.2 10",
+      "sing -.15 .1 -20",
+      "ear .95 .05 110"
+     ]
+    },
+    {
+     "name": "We learn it",
+     "who": "Many composers and students of world music, tested by Josh McDermott, Alan Schultz, Eduardo Undurraga and Ricardo Godoy",
+     "from": 2016,
+     "place": "Santa Maria, Bolivia",
+     "says": "What sounds sweet is a habit, like food or language. Some peoples have no harmony at all in their music. Others love what a piano teacher calls wrong: in some sutartinės of Lithuania, two women sing side by side in seconds, the closest neighbors of the scale.",
+     "does": "On one side two women stand close and sing two notes that rub, and they smile. On the other side a Tsimane' singer sings alone, as is usual there. A visitor with headphones gives points for each sound.",
+     "critics": "Not all of it is habit. The Mafa, a people in Cameroon who did not know Western music, also liked music better in its natural sound than in a version that a computer had made rougher.",
+     "ref": [
+      4,
+      5,
+      6
+     ],
+     "group": [
+      "sing -1.2 .2 45",
+      "sing -.75 -.1 -35",
+      "wall -.25 -.1 30",
+      "sing .3 0 0",
+      "wall .65 -.15 30",
+      "write 1.25 .05 -40 phones"
+     ]
+    },
+    {
+     "name": "The instrument decides",
+     "who": "Raja Marjieh, Peter Harrison, Harin Lee, Fotini Deligiannaki and Nori Jacoby",
+     "from": 2024,
+     "place": "England and Germany, listeners in the United States and South Korea",
+     "says": "Each instrument has its own partials, so each one has its own best distances. A small gong is not a string. The steps that suit the bonang, a row of small gongs from Java, lie near the notes of a scale from Java.",
+     "does": "One person plays a harp, another a row of small gongs. A third slides a marker on the floor to the place where the pair sounds best. For the gongs the marker stops at another place.",
+     "critics": "The tones came from a computer, and nearly all listeners had heard Western music before. The study shows that such a scale fits such gongs. It does not prove how the people of Java found their scale.",
+     "ref": [
+      7,
+      8
+     ],
+     "group": [
+      "harp -1.05 -.1 25",
+      "gongs .1 .55",
+      "reach .15 -.05 0 floor",
+      "ball .85 .6 child",
+      "reach 1.25 .1 -50 bow"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "In Bolivia, 64 Tsimane' rated sweet and rough chords as equally pleasant. People in a Bolivian town and in the capital liked the sweet chords somewhat more, and people in the United States liked them much more. A second study with other Tsimane' listeners gave the same answer. The authors conclude that the love of sweet chords is hardly inborn.",
+     "strength": "strong",
+     "ref": 4
+    },
+    {
+     "text": "The same study tested roughness alone, without chords. Here all groups agreed, the Tsimane' too: they liked smooth tones more than rough ones. Roughness may bother people everywhere, but it does not decide what a good chord is.",
+     "strength": "mixed",
+     "ref": 4
+    },
+    {
+     "text": "More than 4,000 people in the United States and South Korea gave over 235,000 judgments in 23 experiments. When a computer changed the partials of a tone, the best distance between two notes moved too. So simple numbers alone cannot be the rule.",
+     "strength": "strong",
+     "ref": 8
+    },
+    {
+     "text": "Even the octave may be learned. People in the United States, and most of all musicians, sang a very high note back some whole octaves lower. A group of 86 Tsimane' did not: they kept the shape of the tune, but not the octave. The authors cannot fully rule out other reasons.",
+     "strength": "mixed",
+     "ref": 9
+    }
+   ],
+   "try": [
+    {
+     "do": "Listen to the same pair of notes in four heights, and say each time if you hear one note that trembles, a rattle, or two notes.",
+     "needs": "Pure sine tones, two at a time, 3 seconds each with 1 second of silence between them, soft fades of 0.05 s. Pair 1: 123.75 and 132 Hz (about 8 beats in a second). Pair 2: 247.5 and 264 Hz (about 16 beats). Pair 3: 495 and 528 Hz (33 beats, the example of Helmholtz). Pair 4: 990 and 1056 Hz (66 beats). Show the sum of the two waves, so that one can see the beats.",
+     "learn": "It is the same step each time, one half step, but it changes its face: low down it trembles, in the middle it rattles, high up it is two notes. The number of beats in a second is the difference of the two frequencies."
+    },
+    {
+     "do": "Pull the upper note slowly up, and stop where the pair sounds best. Do it once with a string and once with a gong.",
+     "needs": "Lower tone always 261.63 Hz (midi 60) with partials 1, 2, 3, 4 of equal strength. Upper tone on a slider from 4.0 to 6.0 half steps above it, in steps of 0.1. Setting \"string\": upper partials 1, 2, 3, 4. Setting \"gong\": upper partials 1, 1.52, 3.46, 3.92, the bonang model of the study. Both tones sound for 2 seconds and die away. At 5.0 the string pair has a beat of 1.2 in a second and the gong pair 7.6. At 4.8 the string pair has 10.9 and the gong pair 1.5.",
+     "learn": "The calm place for the string is at 5.0. For the gong it is a little lower, at 4.8. A note is not in tune by itself. It is in tune with the instrument beside it."
+    }
+   ],
+   "scene": "Four stations stand in a half circle. 1: a figure at the psaltery with a bridge and three marks on the floor. 2: two figures at a positive organ, one with a hand in the air. 3: three singers of the choir, close together. 4: two women who sing face to face, and one single singer apart from them. In the middle a gong and a harp share one marker on the floor. When the view changes, the light goes to its station, and the same two notes sound there. The picture between them shows first two strings with numbers, then the beating wave, then one row of partials, then only faces that smile or frown.",
+   "links": {
+    "instruments": [
+     "psaltery",
+     "positive-organ",
+     "harp",
+     "gong",
+     "choir",
+     "overtone-singing",
+     "vibraphone"
+    ],
+    "stage": [
+     "munich-1568"
+    ],
+    "scores": [
+     "alphorn",
+     "leipzig-1730"
+    ]
+   },
+   "more": [
+    {
+     "title": "On the Sensations of Tone",
+     "by": "Hermann von Helmholtz",
+     "year": 1863,
+     "what": "The book that started the science of musical sound. Free to read in English. Chapter 8 is about beats.",
+     "ref": 1
+    },
+    {
+     "title": "Indifference to dissonance in native Amazonians",
+     "by": "Josh McDermott and others",
+     "year": 2016,
+     "what": "Four pages in Nature at the center of the debate, with a map of the places.",
+     "ref": 4
+    }
+   ]
+  },
+  {
+   "id": "tuning",
+   "question": "Is the piano in tune?",
+   "short": "Tuning",
+   "why": "Each keyboard hides a bargain. Pure steps do not add up to a pure octave, so somebody must decide where to put the error. Other peoples made another bargain, or saw no error at all.",
+   "views": [
+    {
+     "name": "Twelve equal steps",
+     "who": "Zhu Zaiyu, a prince of the Ming dynasty",
+     "from": 1584,
+     "place": "Henan, China",
+     "says": "Make all twelve steps exactly equal. Then a song can start on any note and keep its shape, and no key is the poor one. The price is small and all keys share it.",
+     "does": "A player at a grand piano plays a short song. Then she starts it one key higher, and again, up to twelve times. The singers beside her go up with her, and nobody has to tune anything.",
+     "critics": "To ears that love the pure tones, each step is a little wrong, and the thirds more than a little. The composer Harry Partch called the piano \"twelve black and white bars in front of musical freedom\". And in China itself, the music experts of later emperors rejected the work of Zhu.",
+     "ref": [
+      10,
+      11,
+      12,
+      80
+     ],
+     "group": [
+      "grand-piano -1.45 -.35 90",
+      "sing .45 .65 -30",
+      "sing .7 .3 -35",
+      "sing 1.35 .65 -45"
+     ]
+    },
+    {
+     "name": "Pure steps",
+     "who": "Harry Partch",
+     "from": 1923,
+     "place": "California, United States",
+     "says": "The ear loves small whole numbers, such as 3 to 2 and 5 to 4. So build the scale from them, even if it takes 43 notes in an octave. If the instruments cannot play it, build new instruments.",
+     "does": "A man in work clothes tunes a reed organ with too many keys. Around him stand a huge kithara and big wooden bars that he made with his own hands. A viola with the neck of a cello hangs on the wall.",
+     "critics": "Pure steps are not all the same size, so a song that moves to other keys needs more and more notes. And habit is strong: two trained trumpet players came no closer to pure steps when the chord below them was pure.",
+     "ref": [
+      13,
+      12,
+      14
+     ],
+     "group": [
+      "harmonium -.85 -.1 15",
+      "=kithara .25 .35 0",
+      "=xylophone .85 -.15 -10"
+     ]
+    },
+    {
+     "name": "Each set has its own voice",
+     "who": "Gamelan makers in Java and Bali, mbira makers in Zimbabwe",
+     "from": null,
+     "place": "Indonesia and Zimbabwe",
+     "says": "A tuning is like a face. In the words of Jennifer Lindsay, \"no two gamelan sets will have exactly the same tuning\". A maker of the mbira, with its metal tongues for the thumbs, also chooses a tuning for each instrument. Nobody asks which one is right. One asks which one is beautiful.",
+     "does": "A maker sits on the floor in the middle of a set of bronze gongs. He strikes one, listens, and strikes its neighbor, until the whole set sounds like one family. Beside him two mbira makers compare their instruments and laugh about the difference.",
+     "critics": "You cannot borrow a gong from the next village, and it is hard to play along with a piano. A strong love for the sound of home can also shut doors: the national radio of India banned the harmonium from 1940 to 1971, because it was heard as something foreign.",
+     "ref": [
+      15,
+      16,
+      81,
+      75
+     ],
+     "group": [
+      "gongs -.75 .6",
+      "reach -.75 0 0 floor",
+      "=gong -.05 -.35 0",
+      "kalimba .6 .1 25 sit",
+      "kalimba 1.25 .05 -30 sit"
+     ]
+    },
+    {
+     "name": "The note moves with the melody",
+     "who": "Players of the Arab maqam, described by Sami Abu Shumays",
+     "from": 2013,
+     "place": "Egypt, Syria, Lebanon and Palestine",
+     "says": "Between E flat and E there is not one quarter tone but a whole street of notes. Each maqam, a family of melodies with its own scale and mood, wants its own place on this street. You learn it by ear, from people. A table cannot teach it.",
+     "does": "An oud player and a pupil sit face to face. The teacher plays a line, the pupil sings it back. The teacher shakes his head, and his finger moves on the neck without frets by the width of a hair.",
+     "critics": "In 1932 there was a great debate at the Congress of Arab Music in Cairo. Some wanted 24 equal steps for all. The composer Mohamed Abdelwahab wanted harmony as in Europe, and so a simpler scale. The modern side hoped to win new music, the other side feared to lose the old one.",
+     "ref": [
+      17,
+      18
+     ],
+     "group": [
+      "mat 0 .05",
+      "oud -.7 0 40 floor",
+      "sing .7 .05 -45 floor teen"
+     ]
+    },
+    {
+     "name": "New steps for new machines",
+     "who": "Wendy Carlos",
+     "from": 1986,
+     "place": "United States",
+     "says": "A synthesizer has no pipes and no frets, so why copy the piano? Her alpha scale has steps of 78 cents, a little smaller than a half step. Thirds and fifths come out almost pure. The octave is gone, and the melodies are \"amazingly exotic and fresh\".",
+     "does": "One person stands at a wall of synthesizer modules and climbs a stair of light. After 15 steps she is just below the octave of the first note, after 16 steps just above it. The stair never meets its start again.",
+     "critics": "Most instruments and most songs count on the octave. So this music stays a world of its own, and few people can join in.",
+     "ref": [
+      19
+     ],
+     "group": [
+      "moog-modular .1 -.1 0",
+      "tower .75 -.1 0 baby",
+      "tower 1.05 -.1 0 child",
+      "tower 1.35 -.1 0 teen"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "The numbers are settled. A cent is one hundredth of a half step. With twelve equal steps, the fifth is 2 cents too small, the major third 14 cents too wide and the minor third 16 cents too small, compared with the pure ones.",
+     "strength": "strong",
+     "ref": 11
+    },
+    {
+     "text": "Gong orchestras really differ. In 28 gamelan of two cities in Java, the single steps of the scale slendro lie between 216 and 266 cents. Five equal steps would be 240 cents each.",
+     "strength": "strong",
+     "ref": 76
+    },
+    {
+     "text": "Pure is not always what people like best. In one part of a large study, listeners gave the best marks to pairs that were a tiny bit off. For the octave the best places were 6 cents below and 8 cents above the pure one. Perhaps people enjoy the slow beats. With pure tones, which have no partials, the effect was gone.",
+     "strength": "mixed",
+     "ref": 7
+    },
+    {
+     "text": "Do good players change their tuning when the chord below them changes? Two professional trumpet players hardly did. They were off by 4.9 cents on average with an equal chord and by 6.7 cents with a pure one. That is no clear difference, and it is only two people.",
+     "strength": "weak",
+     "ref": 14
+    },
+    {
+     "text": "No study can crown one tuning. A scholar and player of Arab music writes that the maqam sounds wrong to many Western ears. To ears that grew up with the maqam, the piano sounds wrong. This is a matter of habit and taste.",
+     "strength": "none",
+     "ref": 17
+    }
+   ],
+   "try": [
+    {
+     "do": "Move the middle note of a chord until it stops trembling. Then jump back to the piano and compare.",
+     "needs": "Three tones with partials 1 to 6 (strength 1, 1/2, 1/3 and so on), held for as long as the finger is down: 261.63 Hz, the middle note, 392.44 Hz. Slider for the middle note from 380 to 410 cents above the lowest note, start at 400 (329.63 Hz). The pure place is 386.3 cents (327.03 Hz). At 400 cents two partials near 1310 Hz beat about 10 times in a second. At 386.3 they stand still. Buttons \"piano\" (400) and \"pure\" (386.3).",
+     "learn": "The piano third is alive with fast beats, and the pure one is calm. Some people call the calm one beautiful, others call it flat. Both are right about what they hear."
+    },
+    {
+     "do": "One tune, two gong orchestras, one piano. Hear the same tune in the tuning of the gamelan Manisrenga, then in the tuning of the gamelan Surak, then on the nearest keys of a piano.",
+     "needs": "Instrument vibraphone for the first two, grand-piano for the third. Steps 1 2 3 5 6 1' as midi notes. Manisrenga: 60, 62.195, 64.86, 67.13, 69.465, 72.05. Surak: 60, 62.06, 64.375, 66.76, 69.41, 72.055. Piano: 60, 62, 65, 67, 69, 72. The tune, made for this page, in steps: 1 2 3 5 3 2 5 6 1' 6 5 3 2 1, each .4 s, the last one 1.5 s. About 7 s for each tuning. The numbers come from the measured steps 219.5, 266.5, 227, 233.5, 258.5 cents and 206, 231.5, 238.5, 265, 264.5 cents.",
+     "learn": "The third note of the scale differs by almost half of a half step between the two gamelan. After three rounds none of them sounds wrong, but each has its own face."
+    }
+   ],
+   "scene": "One long wooden stair goes across the floor, and each view changes its steps. For Zhu Zaiyu a figure in a robe stands beside twelve equal steps and a grand piano. For Partch the steps are uneven and many, with a harmonium and a kithara beside them. For Java and Zimbabwe the stair falls apart into two short ones that do not match, one with a gong and one with a kalimba. For the maqam the third step slides slowly up and down below the foot of an oud player. For Wendy Carlos the stair, beside a modular synthesizer, climbs past the platform where the octave should be.",
+   "links": {
+    "instruments": [
+     "grand-piano",
+     "harmonium",
+     "kithara",
+     "gong",
+     "kalimba",
+     "oud",
+     "moog-modular",
+     "clavichord",
+     "vibraphone"
+    ],
+    "stage": [
+     "mantua-1607"
+    ],
+    "scores": [
+     "alphorn",
+     "maple-leaf-rag"
+    ]
+   },
+   "more": [
+    {
+     "title": "Maqam Analysis: A Primer",
+     "by": "Sami Abu Shumays",
+     "year": 2013,
+     "what": "A player explains how Arab melodies are made, with many written examples.",
+     "ref": 17
+    },
+    {
+     "title": "Three Asymmetric Divisions of the Octave",
+     "by": "Wendy Carlos",
+     "year": null,
+     "what": "The composer tells how she looked for new scales with a computer and what she found.",
+     "ref": 19
+    },
+    {
+     "title": "Indonesian Gamelan",
+     "by": "Microtonal Theory",
+     "year": 2026,
+     "what": "Tables with the measured steps of sixteen gamelan. You can use them to tune your own instrument.",
+     "ref": 77
+    }
+   ]
+  },
+  {
+   "id": "smarter",
+   "question": "Does music make you smarter?",
+   "short": "Music and the mind",
+   "why": "Parents pay for lessons, and schools fight for hours. Many of them hope that music will help with math and reading. It is good to know what is true before one counts on it.",
+   "views": [
+    {
+     "name": "Ten minutes of Mozart",
+     "who": "Frances Rauscher, Gordon Shaw and Katherine Ky",
+     "from": 1993,
+     "place": "California, United States",
+     "says": "After a piano sonata by Mozart, 36 students did better for 10 to 15 minutes in puzzles with shapes in space. Rauscher later said that they found no effect on intelligence in general. To apply the result to children, she said, was one of the first mistakes.",
+     "does": "A student sits with headphones and listens. Then she folds a sheet of paper in her mind and points to the right picture. Beside her another student sits in silence and does the same.",
+     "critics": "A summary of about 40 studies in 2010 found no gain that belongs to Mozart alone. Rauscher herself says that any music can do the same, if you enjoy it.",
+     "ref": [
+      20,
+      21,
+      78
+     ],
+     "group": [
+      "desk -.8 .45",
+      "think -.8 -.1 0 sit phones",
+      "paper -.8 .45 0 y.75",
+      "wall -.05 0 30",
+      "desk .8 .45",
+      "think .8 -.1 0 sit",
+      "paper .8 .45 0 y.75"
+     ]
+    },
+    {
+     "name": "Lessons train the whole mind",
+     "who": "E. Glenn Schellenberg, and Emmanuel Bigand and Barbara Tillmann",
+     "from": 2004,
+     "place": "Canada and France",
+     "says": "A lesson asks for attention, memory, careful hands and patience, week after week. Few other hobbies ask for all of it at once. In a trial with 144 children, those with keyboard or voice lessons gained a little more IQ than those with drama or without lessons.",
+     "does": "A child sits at a keyboard with a teacher. She reads two lines, uses two hands, counts and listens at the same time. In the next room other children play theater.",
+     "critics": "When a study decides by lot who gets the lessons, and when the other children also do something exciting, the lead of the music children shrinks to almost nothing. In the same trial, only the drama children got better at getting along with others.",
+     "ref": [
+      22,
+      23,
+      24
+     ],
+     "group": [
+      "midi-keyboard -1.15 .15 20 child",
+      "reach -.6 -.2 -20",
+      "wall -.05 -.05 30",
+      "arms .45 .1 20 child",
+      "dance .85 -.3 -20 child",
+      "point 1.3 .1 -50 child"
+     ]
+    },
+    {
+     "name": "Music needs no excuse",
+     "who": "Samuel Mehr, Adena Schachner, Rachel Katz and Elizabeth Spelke",
+     "from": 2013,
+     "place": "Massachusetts, United States",
+     "says": "We teach children Shakespeare because he is important, says Mehr, and not because he helps in a test. The same holds for music. Every culture has it, and it says something about what it means to be human. That is reason enough to teach it.",
+     "does": "A family sits on the kitchen floor with a ukulele, a pan and a small drum. They sing, and nobody measures anything.",
+     "critics": "A school has only so many hours and so much money. Those who decide often ask for effects that one can count, and joy is hard to count.",
+     "ref": [
+      25,
+      79
+     ],
+     "group": [
+      "mat 0 .1",
+      "ukulele -.9 0 35 floor",
+      "clap -.3 -.1 15 floor child",
+      "pan -.1 .35 -20",
+      "tambourine .35 0 -20 floor child",
+      "sing 1 .1 -45 floor"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "There is no special power in Mozart. The first study itself spoke of some minutes and one kind of puzzle. A summary of about 40 studies with more than 3,000 people found no gain that belongs to Mozart alone. This question is settled.",
+     "strength": "strong",
+     "ref": 20
+    },
+    {
+     "text": "A summary of 54 studies with 6,984 children looked at lessons. Where the groups were made by lot, the gain in thinking and school work was close to zero. The same was true where the other children also got an interesting activity.",
+     "strength": "strong",
+     "ref": 24
+    },
+    {
+     "text": "The debate is not quite over. Two researchers counted the same data again and found a small gain, about a quarter of the usual spread between children. If there is an effect, it is small.",
+     "strength": "mixed",
+     "ref": 23
+    },
+    {
+     "text": "Playing does change the brain where one would expect it. After 15 months of keyboard lessons, 15 children differed from 16 others in areas for hearing and for the hands, and they also did better in finger and melody tasks. In other tasks they were no better.",
+     "strength": "mixed",
+     "ref": 26
+    },
+    {
+     "text": "In nine pairs of twins with the same genes, one twin had played the piano far more than the other. The players had a thicker layer in areas for hearing and movement. This speaks for practice as the cause, but it is a very small group.",
+     "strength": "weak",
+     "ref": 27
+    }
+   ],
+   "try": [
+    {
+     "do": "Two short tunes: are they the same or not? Do six rounds, then six more, and look at your score.",
+     "needs": "Sound of the grand piano, 0.35 s for one note, 0.8 s of silence between the two tunes. Round 1: 60 62 64 67 65, same. Round 2: 60 64 62 65 64, then 60 64 62 67 64. Round 3: 67 65 64 60 62, same. Round 4: 62 65 69 67 65, then 62 65 69 67 64. Round 5: 60 67 65 64 62, then 60 67 65 62 62. Round 6: 64 62 60 65 64, same. For the second half use the same tunes 5 half steps higher in another order. Two buttons, \"same\" and \"different\", and one point for each right answer.",
+     "learn": "Was your second score higher? Then you trained just what you did. If it also helped with your math homework, that would be news. This is what the studies looked for and hardly found."
+    }
+   ],
+   "scene": "Three rooms without walls stand side by side. In the first a student with headphones looks at a folded sheet, and a clock beside her runs for 15 minutes and stops. In the second a child sits at an upright piano beside a teacher, and next door two children wear theater masks. In the third a family sits on the floor with a ukulele. Above each room hangs a simple bar that shows the measured effect: high for 15 minutes and then zero, almost zero, and no bar at all, because nobody measures.",
+   "links": {
+    "instruments": [
+     "upright-piano",
+     "ukulele",
+     "recorder",
+     "tambourine",
+     "fortepiano"
+    ],
+    "stage": [
+     "vienna-1781",
+     "amsterdam-2026"
+    ],
+    "scores": [
+     "ode-to-joy",
+     "emperor-quartet"
+    ]
+   },
+   "more": [
+    {
+     "title": "Two randomized trials of preschool music classes",
+     "by": "Samuel Mehr and others",
+     "year": 2013,
+     "what": "A short and honest study with a clear last page on why one should teach music.",
+     "ref": 25
+    }
+   ]
+  },
+  {
+   "id": "perfect-pitch",
+   "question": "Is perfect pitch a gift or a skill?",
+   "short": "Perfect pitch",
+   "why": "Some people hear a glass ring and say: that is an F sharp. It looks like magic. Many parents ask if their child has it, or needs it.",
+   "views": [
+    {
+     "name": "You are born with it",
+     "who": "Elizabeth Theusch, Analabha Basu and Jane Gitschier",
+     "from": 2009,
+     "place": "San Francisco, United States",
+     "says": "Many children start early and learn from the same teacher, but only a few get perfect pitch. It runs in families. In twins with the same genes, seven of ten pairs shared it. So training wakes something that must already be there.",
+     "does": "A family of four generations sits at a long table. Somebody taps a glass. The grandmother, one son and one grandchild say the same note at the same moment. The others shrug.",
+     "critics": "Families share the piano in the living room too, and not only the genes. The study itself found no single gene, and the authors say that early training also counts.",
+     "ref": [
+      28
+     ],
+     "group": [
+      "desk -.6 .5",
+      "desk .55 .5",
+      "hand -1.05 -.1 10 sit",
+      "lap -.55 -.1 5 sit",
+      "reach .1 -.3 0 sit",
+      "cup -.3 .5 0 y.75",
+      "cup .35 .55 0 y.75",
+      "lap .55 -.1 -5 sit",
+      "hand 1.1 -.15 -10 sit teen"
+     ]
+    },
+    {
+     "name": "The window of the first years",
+     "who": "Diana Deutsch, and Ayako Sakakibara with the method of Eguchi",
+     "from": 2006,
+     "place": "United States, China and Tokyo, Japan",
+     "says": "A small child learns to tie a sound to a name as it learns to speak. In Mandarin the pitch is a part of the word, so children practice this every day. Later the window closes. But at the right age perhaps every child could do it.",
+     "does": "A three-year-old sits beside a teacher at the piano. The teacher plays a chord. The child says which chord it was. They play this as a game, again and again.",
+     "critics": "The summary of the training study names no second group of children without this training. And studies of students can only show that things go together. They cannot show what causes what.",
+     "ref": [
+      29,
+      30
+     ],
+     "group": [
+      "hand -1.35 .35 80 child",
+      "upright-piano -.85 -.1 90",
+      "cards .75 .45",
+      "ball 1.2 .2"
+     ]
+    },
+    {
+     "name": "It is never too late",
+     "who": "Yetta Kwailing Wong and colleagues",
+     "from": 2020,
+     "place": "Hong Kong",
+     "says": "A few adults learned to name all twelve notes fast and well after some weeks of practice. One of them had started music only at the age of 24. If this can happen at all, the door is not locked. It is only heavy.",
+     "does": "A grown woman sits at a computer with headphones, late in the evening. A note sounds, she presses a name, a light turns green or red. A calendar with eight weeks hangs behind her.",
+     "critics": "Most people in these studies did not get that far. Many stopped before the end, and in the newest study nobody tested if the skill stays.",
+     "ref": [
+      31,
+      32
+     ],
+     "group": [
+      "reach -.65 .05 90 sit phones",
+      "desk .05 .05 90",
+      "screen .1 .05 -90 y.75",
+      "lamp .7 -.4",
+      "sign 1.15 -.25 -10"
+     ]
+    },
+    {
+     "name": "You do not need it",
+     "who": "Ken'ichi Miyazaki",
+     "from": 2004,
+     "place": "Niigata, Japan",
+     "says": "Music lives in the distance between the notes. A song stays the same song when you start it higher. In his tests, people with perfect pitch had more trouble than others to recognize a melody that had moved. For music, he writes, the skill is not needed and can even be in the way.",
+     "does": "Four singers begin a song. In the second verse they all start a little higher, and all but one go on. That one stops and frowns, because every note now has the wrong name.",
+     "critics": "Many who have it love it and use it, to tune, to write down music, to sing a first note out of silence. It need not be one or the other: a musician can train both ears.",
+     "ref": [
+      33
+     ],
+     "group": [
+      "sing -1.25 .15 30",
+      "sing -.65 -.25 15",
+      "sing -.15 .05 0",
+      "think .95 .15 -20"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Age counts. Among music students in China and in the United States, those who had started earlier had perfect pitch more often. At each starting age it was much more common among the Chinese students, who speak a language with tones. The study cannot separate language from other differences.",
+     "strength": "mixed",
+     "ref": 29
+    },
+    {
+     "text": "In Tokyo, 24 children of 2 to 6 years practiced naming chords. All but the two who stopped learned perfect pitch. That is remarkable, but it was one school, and the summary names no other group to compare.",
+     "strength": "weak",
+     "ref": 30
+    },
+    {
+     "text": "In Hong Kong, 43 adults trained for 12 to 40 hours. Six of them, 14 in 100, could then name all twelve notes with at least 90 of 100 right answers. The skill was still there one to three months later.",
+     "strength": "mixed",
+     "ref": 31
+    },
+    {
+     "text": "Families matter too. In 73 families with several people who have it, one place in the genes stood out among those with European roots. Other families did not show it. So there is not one gene for perfect pitch.",
+     "strength": "mixed",
+     "ref": 28
+    },
+    {
+     "text": "You probably have more of it than you think. Students without training heard the music of well-known TV shows, some of it moved up or down by one or two half steps. They could tell the real height better than by chance. They lacked only the names.",
+     "strength": "mixed",
+     "ref": 34
+    }
+   ],
+   "try": [
+    {
+     "do": "Here is the start of the Fifth Symphony by Beethoven, five times. Only one has the right height. Which one?",
+     "needs": "Notes 67 67 67 63 together with the same notes 12 and 24 lower, sound of violin, viola and cello. The three short notes 0.14 s each, the long one 1.8 s, silence of 2 s after each version. Five versions, moved by minus 2, minus 1, 0, plus 1 and plus 2 half steps, in a random order. Between two versions play 1 s of soft noise, so that the ear cannot simply compare. The right one is 67 67 67 63.",
+     "learn": "Trust your first feeling. In a study with the music of TV shows, students without training did better than chance at a game like this. You carry the height of tunes in you, although you cannot name it. If you miss, that is no surprise: orchestras do not all tune to the same height."
+    },
+    {
+     "do": "Is it the same tune, only higher? Three rounds.",
+     "needs": "Sound of the grand piano, 0.4 s for one note, 1 s of silence between the two tunes. First tune always 60 64 62 67 65 64. Round 1: 66 70 68 73 71 70 (same). Round 2: 66 70 68 73 72 70 (one note changed). Round 3: 64 68 66 71 69 68 (same).",
+     "learn": "You compared the steps and not the notes. This is called relative pitch, and nearly all music rests on it. In the study in Japan, people with perfect pitch fell back more in this task than others did."
+    }
+   ],
+   "scene": "A long table with a glass in the middle. For the first view a family of all ages sits there, and three of them raise a sign with the same note at once. Then the table becomes a low piano, with a small child and a teacher. Then it becomes a desk with a lamp, a grown player and a midi keyboard. For the last view the table is gone, and four singers stand on a stair. They all move one step up and go on singing, only one looks down at the old step.",
+   "links": {
+    "instruments": [
+     "upright-piano",
+     "midi-keyboard",
+     "glass-harp",
+     "choir",
+     "soprano",
+     "crotales"
+    ],
+    "stage": [
+     "vienna-1824"
+    ],
+    "scores": [
+     "beethoven-5",
+     "come-again"
+    ]
+   },
+   "more": [
+    {
+     "title": "How well do we understand absolute pitch?",
+     "by": "Ken'ichi Miyazaki",
+     "year": 2004,
+     "what": "A clear overview, free to read, by a researcher who doubts that the gift is a gift.",
+     "ref": 33
+    }
+   ]
+  },
+  {
+   "id": "old-violins",
+   "question": "Can you hear that a violin is 300 years old?",
+   "short": "Old violins",
+   "why": "A violin by Stradivari can cost as much as a row of houses. Some players dream of one all their lives. So it is a fair question what the ear gets for the money.",
+   "views": [
+    {
+     "name": "The old wood has a secret",
+     "who": "Hwan-Ching Tai and colleagues",
+     "from": 2017,
+     "place": "Taiwan and Cremona, Italy",
+     "says": "The old masters of Cremona did not only cut well. Their maple holds far more minerals than wood of today, as if it had lain in a bath of salts. Three centuries of age and of swinging have changed it too. Nobody can buy such wood now.",
+     "does": "A figure in a white coat holds a tiny chip of wood from the inside of an old violin over a lamp. Behind it a maker in an apron taps two plates of wood and holds them to the ear.",
+     "critics": "The authors tested a handful of samples, and they did not measure any sound. They write themselves that the effect on the tone still has to be studied.",
+     "ref": [
+      35
+     ],
+     "group": [
+      "point -1.05 0 35 light",
+      "table -.4 .2",
+      "candle -.4 .2 0 y.75",
+      "desk .8 .4",
+      "ear .8 0 0",
+      "plate .55 .4 0 y.75",
+      "plate 1.05 .4 0 y.75"
+     ]
+    },
+    {
+     "name": "Trust your ears, not the label",
+     "who": "Claudia Fritz, Joseph Curtin and colleagues",
+     "from": 2012,
+     "place": "France and the United States",
+     "says": "If the old violins are better, people should notice it when they do not know which one they hear. So let players wear dark glasses and let listeners sit behind a screen. In their results, the taste of the player and the single violin count for more than its age.",
+     "does": "A soloist with dark goggles stands in a dim room. A helper brings one violin after the other. She plays a few notes on each one and gives it to the left or to the right. Listeners behind a thin curtain write down old or new.",
+     "critics": "A few minutes with a strange violin are not a life with it. The old ones in the test could not be adjusted, and twelve violins cannot speak for all. Several soloists in the second test said that, in their experience, old violins have more character.",
+     "ref": [
+      36,
+      37
+     ],
+     "group": [
+      "give -1.3 .05 55",
+      "case -.95 .5 20",
+      "violin -.7 -.15 20 stand",
+      "curtain .1 0 50",
+      "write .8 .2 -60 sit",
+      "write 1.25 -.2 -60 sit"
+     ]
+    },
+    {
+     "name": "We can build better ones",
+     "who": "Carleen Hutchins",
+     "from": 1947,
+     "place": "New Jersey, United States",
+     "says": "A violin is no miracle but a box that swings. If we look at how each plate swings before we close the box, we can guide the sound. Then we can even make sizes that no old master ever built.",
+     "does": "A science teacher stands in her workshop at home. She spreads fine powder on a violin plate and makes it hum. The powder runs into lines and rings, she shaves off a little wood, and the picture changes. Eight violins stand behind her, from tiny to taller than a person.",
+     "critics": "Good makers reached fine results by hand and ear long before that. And a family of eight new sizes needs new music and new players, so most orchestras still use the old four.",
+     "ref": [
+      38
+     ],
+     "group": [
+      "desk -.95 .35",
+      "reach -.95 -.1 0",
+      "plate -.95 .35 90 y.75",
+      "=violin -.1 -.1 0 child",
+      "=violin .2 -.2",
+      "=viola .6 -.1",
+      "=cello .95 -.45",
+      "=double-bass 1.25 -.15"
+     ]
+    },
+    {
+     "name": "An old instrument is more than sound",
+     "who": "Players and collectors of the guqin",
+     "from": 1100,
+     "place": "China",
+     "says": "An old instrument carries the hands that played it. On the guqin, the long Chinese zither, the lacquer cracks with age. People love these patterns as a sign of its years, like the lines in a face, and many believe that the sound grows better with time. In 2010 a guqin from the Song dynasty sold for about 20 million dollars.",
+     "does": "A figure sits at a low table with a dark zither and turns it to the light, so that the fine cracks show. Two guests lean over it. Nobody plays for a while.",
+     "critics": "What we know about an instrument changes what we hear in it. That is a joy for the player, but it is no proof about the wood. And instruments that cost millions are often out of the reach of those who could play them.",
+     "ref": [
+      39,
+      82,
+      83
+     ],
+     "group": [
+      "qin -.35 .45",
+      "lap -.35 0 0 floor",
+      "lap .5 .1 -50 floor bow",
+      "lap 1.05 0 -50 floor bow"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "In 2010, 21 good violinists tried six violins without seeing them: two by Stradivari, one by Guarneri and three new ones. 13 would have taken a new one home. The least liked one was a Stradivari. Of 17 who guessed old or new, three were right, seven were wrong and seven had no idea.",
+     "strength": "mixed",
+     "ref": 36
+    },
+    {
+     "text": "Then ten famous soloists got more time and a concert hall, with six old and six new violins. Six of the ten chose a new one for a tour. In 69 guesses about the age they were right about half of the time, as with a coin.",
+     "strength": "mixed",
+     "ref": 37
+    },
+    {
+     "text": "And the listeners? 55 people in a hall near Paris and 82 in New York heard old and new violins behind a screen. In both halls the new ones carried better, and in the first hall also against an orchestra. In New York people also liked them more. Of 273 guesses in the first hall, 45 in 100 were right, which is no better than a coin.",
+     "strength": "strong",
+     "ref": 40
+    },
+    {
+     "text": "The wood is really different. An old neck and an old cello of Stradivari held about 9,000 parts of metals in a million, new maple about 2,000. But the study did not measure the sound.",
+     "strength": "none",
+     "ref": 35
+    }
+   ],
+   "try": [
+    {
+     "do": "Close your eyes. Three instruments play the same four notes. Say which one is the violin. Do six rounds and count.",
+     "needs": "Page sounds violin, viola and hardanger-fiddle, all three brought to the same loudness. Notes midi 62, 66, 69, 74, each 0.6 s, with 1 s of silence between two instruments. The order is random in each round, and the names stay hidden behind three identical boxes. After six rounds show the names and the score. By pure chance one gets two of six.",
+     "learn": "Without the eyes even a big difference takes work. The violins in the studies were much more alike than these three. Watch what you listen for: the vibrato, the start of the note, or the color."
+    },
+    {
+     "do": "Hear two violins, one with the sign \"300 years old\" and one with the sign \"made last year\". Describe each one with one word. Then lift the cloth.",
+     "needs": "The page sound violin, the same phrase twice: midi 67, 71, 74, 79, 78, 74, each 0.45 s, the last one 1.2 s. Both buttons play exactly the same sound at the same loudness. Which sign stands on which button is random. After the visitor has chosen a word for both, show the text: \"Both buttons played the same recording.\"",
+     "learn": "If you found two different words, nobody has tricked your ears. A label changes how we listen. That is why careful tests hide the names."
+    }
+   ],
+   "scene": "A small stage with a curtain that one can almost see through. Six violins hang in a row, and nothing shows which are old. For the first view a lamp shines through one plate and tiny grains glow in the wood. For the second view a soloist wears dark goggles, the curtain closes, and three listeners hold up signs, some with old and some with new. For the third view a woman in an apron makes the powder dance on a plate, and eight sizes stand behind her. For the last view all is quiet, and one old zither lies on a low table, with cracks in the lacquer that light up one by one.",
+   "links": {
+    "instruments": [
+     "violin",
+     "viola",
+     "cello",
+     "hardanger-fiddle",
+     "violino-piccolo",
+     "zither"
+    ],
+    "stage": [
+     "vienna-1781",
+     "mannheim-1758"
+    ],
+    "scores": [
+     "cello-suite",
+     "brandenburg-4"
+    ]
+   },
+   "more": [
+    {
+     "title": "Soloist evaluations of six Old Italian and six new violins",
+     "by": "Claudia Fritz and others",
+     "year": 2014,
+     "what": "The best known blind test, free to read, with the words of the soloists.",
+     "ref": 37
+    }
+   ]
+  },
+  {
+   "id": "healing",
+   "question": "Can music heal?",
+   "short": "Music as medicine",
+   "why": "In many places people sing and drum for the sick. Today doctors test it. Some hopes stand the test, some do not. If you are ill, ask a doctor or a trained music therapist.",
+   "care": true,
+   "views": [
+    {
+     "name": "The beat is a tool",
+     "who": "Michael Thaut and colleagues",
+     "from": 1996,
+     "place": "United States",
+     "says": "With Parkinson's disease the steps often get short and slow. A steady beat from outside can lead the legs when the inner beat is weak. So give music like a medicine: the right kind, at the right speed, with regular practice.",
+     "does": "A man with short steps walks along a line on the floor. A click with music comes from a small speaker, a little faster than he walks. His steps get longer, and a helper walks beside him and counts.",
+     "critics": "A beat helps with walking, but it does not stop the disease. And those who see music as a meeting would say that a person is more than a row of steps.",
+     "ref": [
+      41,
+      42
+     ],
+     "group": [
+      "speaker -1.15 -.15 30",
+      "walk -.35 .15 85",
+      "step .15 -.25 85",
+      "clock .85 -.35",
+      "chair 1.25 0 -40"
+     ]
+    },
+    {
+     "name": "Music is a meeting",
+     "who": "Paul Nordoff and Clive Robbins",
+     "from": 1959,
+     "place": "England",
+     "says": "In each person there is somebody who can answer to music. A therapist does not hand out songs. The two make music together, as partners, and for one moment the sick person is no patient but a player.",
+     "does": "A child who does not speak hits a drum, once, and waits. The therapist at the piano answers with a chord. The child hits twice. The chord comes twice. Now it is a talk.",
+     "critics": "No two sessions are alike, so it is hard to test them like a pill. Those who pay for health care ask for numbers, and a moment of joy does not fit well into a table.",
+     "ref": [
+      43,
+      44
+     ],
+     "group": [
+      "djembe -.85 0 35 child",
+      "upright-piano 1.35 -.05 -90"
+     ]
+    },
+    {
+     "name": "The whole village heals",
+     "who": "Healers, singers and drummers of the Tumbuka",
+     "from": 1850,
+     "place": "Northern Malawi",
+     "says": "A sick person is not sick alone. In the Vimbuza healing dance, women and children sing in a circle around the patient, and men play the drums, with a rhythm for each spirit. The patients, most of them women, can \"dance their disease\" and so show a pain that has no words.",
+     "does": "Evening in a village house. A woman dances in the middle, with a circle of singers around her. Three men play drums at the wall. The healer watches her feet and gives a sign for another rhythm.",
+     "critics": "Christian churches and modern medicine have spoken against it. Others answer that healing with a community is worth keeping beside the hospital. UNESCO names it a heritage. That is an honor for a culture, and not a test of its effect.",
+     "ref": [
+      45
+     ],
+     "group": [
+      "sing -1.35 .15 60",
+      "djembe -.9 -.25 25",
+      "djembe -.2 -.45 5",
+      "dance .2 .35 20",
+      "djembe .75 -.25 -20",
+      "sing 1.3 .15 -50"
+     ]
+    },
+    {
+     "name": "Sound, water and roses",
+     "who": "Doctors at the hospital of Sultan Bayezid II",
+     "from": 1488,
+     "place": "Edirne, Turkey",
+     "says": "A troubled mind needs a calm place first. The hospital had a stage for musicians, a fountain in the middle and roses in front of the windows. A patient should hear and see that the world is in order.",
+     "does": "A round hall with a fountain. On a low stage sit players with an oud and a frame drum. Around them people rest on cushions, and a doctor walks slowly from one to the next.",
+     "critics": "We found no comparison from that time of patients with and without music. We know that the hospital worked for about four centuries. We do not know how many people it cured, or why.",
+     "ref": [
+      46
+     ],
+     "group": [
+      "oud -1.25 -.05 35",
+      "frame-drum -.6 -.3 20 sit",
+      "fountain -.05 .2",
+      "lap .7 .1 -40 floor",
+      "stand 1.25 0 -50"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Walking with Parkinson's disease: a summary of 50 studies with 1,892 people found that a steady beat makes steps faster and longer. But only seven of the 50 studies chose the groups by lot.",
+     "strength": "mixed",
+     "ref": 42
+    },
+    {
+     "text": "In an early trial of 1996, 15 people with Parkinson's disease trained to walk with a beat. They walked 25 in 100 faster at the end. A group that trained without a beat gained 7 in 100.",
+     "strength": "weak",
+     "ref": 41
+    },
+    {
+     "text": "After an operation: in 73 trials, people who heard music had clearly less pain and fear, and they needed somewhat fewer painkillers. They did not go home sooner.",
+     "strength": "strong",
+     "ref": 47
+    },
+    {
+     "text": "Dementia: a summary of 30 studies with 1,720 people says that music therapy probably helps a little against sadness, and perhaps against difficult behavior. It probably did not help against agitation, and for thinking there was no clear effect. There was no sign that the effect lasts after the last session.",
+     "strength": "mixed",
+     "ref": 48
+    },
+    {
+     "text": "Speech after a stroke: some people who can hardly speak can still sing whole lines of a song. A therapy trains this with sung sentences and a tapping hand. In careful trials it helped people to repeat sentences, but hardly to talk in daily life. The summary counts only 129 people. Reports without a control group made it look almost six times better.",
+     "strength": "mixed",
+     "ref": 49
+    },
+    {
+     "text": "Music can also harm the ears. In one large study, among more than three million insured people in Germany, professional musicians had hearing loss from noise 3.6 times as often as others. The true number may be anywhere from about 2 to 7.",
+     "strength": "mixed",
+     "ref": 50
+    },
+    {
+     "text": "What is safe for the ears? At 80 decibels up to 40 hours in a week, at 90 decibels only about 4 hours, at 100 decibels about 20 minutes. Loud sound can harm the cells of the ear for good.",
+     "strength": "strong",
+     "ref": 51
+    }
+   ],
+   "try": [
+    {
+     "do": "Sit on a chair and tap one foot after the other, as if you walked. Press a key with each step. Then a drum joins you.",
+     "needs": "Part 1, 15 s without sound: the visitor presses the space bar or the screen with each step. Take the middle of the gaps between presses as the own speed. Part 2, 20 s: frame drum on each step at the own speed, with a grand piano chord 48, 55, 64 on each fourth step. Part 3, 20 s: the same, 10 in 100 faster. Show three rows of dots, one for each part, with the steps of the visitor and the drum.",
+     "learn": "Did your feet follow the drum, although nobody asked them to? Did they get faster in the third part? This pull is what helps some people with Parkinson's disease. This game is no therapy. Please stay on your chair."
+    },
+    {
+     "do": "Say \"good morning\" in a normal voice. Then sing it on two notes and tap with your left hand.",
+     "needs": "Three syllables, good, mor, ning. Sound of the alto or the choir, midi 60, 63, 60, each 0.8 s, with a soft drum on each syllable. Show a hand that taps with each syllable. Three rounds: first the voice of the page and the visitor together, then the drum only, then silence for 3 s.",
+     "learn": "The sung words are slower and easier to hold on to. A therapy for people who lost their speech after a stroke starts in this way. The notes here are our own example, and the therapy itself belongs in trained hands."
+    }
+   ],
+   "scene": "A round room with a floor that changes. First a line of footprints runs across it, short and close together at the beginning, longer beside a drum that beats. Then the line is gone, and a child with a drum sits opposite a therapist at an upright piano, and light goes back and forth between them. Then a ring of singers closes around a dancer, with three drummers at the wall. Then water rises in the middle of the room, and players with an oud and a frame drum sit on a low stage. At the edge hangs a small board with the found effects, and one line on it points down: loud music hurts the ear.",
+   "links": {
+    "instruments": [
+     "frame-drum",
+     "djembe",
+     "upright-piano",
+     "oud",
+     "tambourine",
+     "choir"
+    ],
+    "stage": [
+     "fargo-1940"
+    ],
+    "scores": [
+     "cello-suite"
+    ]
+   },
+   "more": [
+    {
+     "title": "Music-based therapeutic interventions for people with dementia",
+     "by": "Jenny van der Steen and others",
+     "year": 2025,
+     "what": "What a careful summary looks like. It says openly what is not known.",
+     "ref": 48
+    },
+    {
+     "title": "Vimbuza healing dance",
+     "by": "UNESCO",
+     "year": null,
+     "what": "A short text on the dance, the drums and the people who keep them.",
+     "ref": 45
+    }
+   ]
+  },
+  {
+   "id": "machines",
+   "question": "Can a machine compose?",
+   "short": "Machines that compose",
+   "why": "A computer now makes a song in less time than you need to hum it. People asked long before that if this is music. One early answer came from a pair of dice.",
+   "views": [
+    {
+     "name": "Let the dice decide",
+     "who": "Johann Philipp Kirnberger, and a game sold under the name of Mozart",
+     "from": 1757,
+     "place": "Germany",
+     "says": "A dance has a fixed plan, and each bar has a job. So write several good bars for each place and throw dice to choose. Everybody can then make a minuet, and the evening is fun. The music is in the bars, and the luck is only in the order.",
+     "does": "Friends sit around a table with candles, a table of numbers and two dice. One throws, one looks up the bar, one plays it at the harpsichord. They laugh about the odd turns.",
+     "critics": "The dice compose nothing. A person wrote every bar and made sure that all of them fit. And nobody has proved that the game with the name of Mozart is his, although he did leave a draft of a dice game.",
+     "ref": [
+      52
+     ],
+     "group": [
+      "harpsichord -1.4 -.4 90",
+      "table .55 .35",
+      "candle .5 .3 0 y.75",
+      "reach 0 .55 80 sit",
+      "hand 1.1 .5 -80 sit"
+     ]
+    },
+    {
+     "name": "Rules can make music",
+     "who": "Ada Lovelace, Lejaren Hiller and Leonard Isaacson, and long before them the Banu Musa brothers of Baghdad",
+     "from": 1843,
+     "place": "England, later Illinois, United States",
+     "says": "Much in music follows rules that one can write down. Lovelace saw this in 1843, before there was a computer: a machine of numbers \"might compose elaborate and scientific pieces of music of any degree of complexity or extent\". In Baghdad, a thousand years before her, three brothers had already described a flute that played by itself. A turning cylinder with pins opened and closed its holes. In 1956 a computer in Illinois picked notes by chance and threw out all that broke the rules. What was left was a string quartet.",
+     "does": "A wall of blinking lights. A strip of paper comes out, and a man copies the notes by hand. Four string players put the sheets on their stands and play what no person has ever thought of.",
+     "critics": "Hiller and Isaacson themselves called the piece a \"research record\" and not a work of art. A rule can tell what is wrong. It cannot tell what is worth saying.",
+     "ref": [
+      53,
+      54,
+      55
+     ],
+     "group": [
+      "rack -1.2 -.3 10",
+      "read -.55 .25 -30",
+      "violin -.15 -.25 20",
+      "violin .35 .1 5",
+      "viola .7 -.45 -10",
+      "cello 1.25 .15 -30"
+     ]
+    },
+    {
+     "name": "The machine is a partner",
+     "who": "George E. Lewis",
+     "from": 1988,
+     "place": "Amsterdam, Netherlands",
+     "says": "Do not ask the machine for a finished piece. Play with it. His program Voyager listens to an improviser, answers, and also has ideas of its own. He calls it \"a nonhierarchical, improvisational, subject-subject model of discourse\", which means a talk between equals. He builds it on ideas of African American music, and he says that no program is neutral.",
+     "does": "A trombone player stands beside a row of loudspeakers, an orchestra without players. He blows a line. The machine waits, picks it up, turns it around. He laughs and answers. Nobody leads.",
+     "critics": "Is it a talk if only one of the two can be bored, proud or tired? The listener hears two voices, but only one of them has a life behind it.",
+     "ref": [
+      56
+     ],
+     "group": [
+      "trombone -1.05 -.1 40 stand",
+      "speaker -.15 -.2 10",
+      "speaker .35 -.2 0",
+      "speaker .85 -.2 -10",
+      "speaker 1.35 -.05 -20"
+     ]
+    },
+    {
+     "name": "Let the machine learn",
+     "who": "Google Magenta and other makers of neural networks",
+     "from": 2016,
+     "place": "United States",
+     "says": "A network hears a great many pieces and finds patterns that nobody had to write down. It can become a tool for artists, as the camera once did, and it can play along with you. What they will make of it, nobody knows yet.",
+     "does": "A young person hums into a laptop, and a whole band answers from the loudspeakers. Behind the laptop stands a mountain of records.",
+     "critics": "More than 50,000 artists and others signed a statement that the use of their works without a license is \"a major, unjust threat\" to their living. And the mountain is lopsided: in one count of research data, about 86 of 100 hours of music came from Europe, North America and East Asia, and music from Africa was almost missing.",
+     "ref": [
+      57,
+      58,
+      59
+     ],
+     "group": [
+      "desk -.85 .6",
+      "laptop -.85 .6 180 y.75",
+      "sing -.85 0 0 sit",
+      "speaker .05 -.05",
+      "speaker .55 -.1 -5",
+      "books 1 .15",
+      "books 1.35 .1 30",
+      "tower 1.2 -.25 0 baby"
+     ]
+    },
+    {
+     "name": "Somebody has to mean it",
+     "who": "An old objection, also from Ada Lovelace",
+     "from": 1843,
+     "place": "England",
+     "says": "Lovelace wrote this too: \"The Analytical Engine has no pretensions whatever to originate anything.\" Others go on from there: a song is a message from somebody who loved, lost or danced. If nobody sends it, there may be pretty sound, but there is nobody to meet.",
+     "does": "An empty chair stands at the center of a stage, with light on it. The loudspeaker plays a love song. The listeners look at the chair, then at each other.",
+     "critics": "We often love music without a thought about who made it. And when nobody tells them, many listeners cannot say which of two songs came from a machine.",
+     "ref": [
+      53,
+      60
+     ],
+     "group": [
+      "stand -1.25 .15 60",
+      "speaker -.7 -.2 25",
+      "chair -.05 0 0",
+      "lap .6 .3 -60 sit",
+      "lap .9 -.25 -60 sit",
+      "lap 1.35 .25 -65 sit"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Can people tell? In a study from Brazil in 2025, 308 people heard pairs of songs, one by a machine and one by people. With two random songs they were right 53 times in 100, no better than a coin. With two songs in the same style they were right 66 times in 100. Many of them listened for the voice and for technical details.",
+     "strength": "mixed",
+     "ref": 60
+    },
+    {
+     "text": "A streaming company asked 9,000 people in eight countries to judge three songs, two by a machine and one by people. It reports that 97 of 100 failed. The company sells music and paid for this survey, which the institute Ipsos carried out. A pure guess would get all three right only 12 or 13 times in 100, so the task was hard to begin with.",
+     "strength": "weak",
+     "ref": 61
+    },
+    {
+     "text": "The label counts. In one of three experiments, people liked the same music less when they were told that a computer had composed it. In another one, with electronic music, the label made no difference.",
+     "strength": "mixed",
+     "ref": 62
+    },
+    {
+     "text": "What feeds these machines? Researchers looked at the data sets of 152 papers. About 86 of 100 hours came from Europe, North America and East Asia, about 5 from South Asia, about 5 from the Middle East, and less than 1 from Africa. What the machine did not hear, it cannot play well.",
+     "strength": "mixed",
+     "ref": 59
+    },
+    {
+     "text": "These tests go out of date quickly, because the machines change each year. And no test can answer if it is art. That depends on what you want from music.",
+     "strength": "none",
+     "ref": 60
+    }
+   ],
+   "try": [
+    {
+     "do": "Throw four dice and hear your minuet. There are 1,296 of them. Then choose the bars yourself.",
+     "needs": "Sound of the harpsichord. 3/4 time, one quarter note lasts 0.5 s. Four bars, and for each bar six choices, all our own. A number pair is midi note / length in quarter notes. Bar 1, bass 48 for 3 quarters: (1) 72/1 67/1 64/1; (2) 64/0.5 67/0.5 72/1 67/1; (3) 67/1 72/2; (4) 72/0.5 71/0.5 72/0.5 67/0.5 64/1; (5) 60/0.5 64/0.5 67/0.5 72/0.5 76/1; (6) 76/1 72/1 67/1. Bar 2, bass 53 for 3 quarters: (1) 69/1 72/1 69/1; (2) 77/0.5 76/0.5 74/0.5 72/0.5 69/1; (3) 65/1 69/1 72/1; (4) 72/2 69/1; (5) 69/0.5 72/0.5 77/1 72/1; (6) 74/1 72/1 69/1. Bar 3, bass 55 for 3 quarters: (1) 71/1 74/1 67/1; (2) 67/0.5 69/0.5 71/0.5 74/0.5 71/1; (3) 74/2 71/1; (4) 79/0.5 77/0.5 74/0.5 71/0.5 67/1; (5) 71/1 67/1 71/1; (6) 74/0.5 72/0.5 71/1 74/1. Bar 4, bass 48 for 3 quarters: (1) 72/3; (2) 72/1 67/1 60/1; (3) 76/1 72/2; (4) 64/1 60/2; (5) 72/0.5 67/0.5 64/0.5 67/0.5 60/1; (6) 67/1 72/2. Four dice, one for each bar. Show the chosen bars in a grid of 4 by 6. A press on another field changes the bar.",
+     "learn": "Each throw sounds fine, because a person took care that all bars fit. The dice only choose. Now make one yourself, and ask if it is yours."
+    },
+    {
+     "do": "Let the computer draw notes by chance, and switch the rules on one by one.",
+     "needs": "Sound of the grand piano, 0.35 s for one note. Eight notes, drawn at random from midi 60 62 64 65 67 69 71 72. Rule 1: the first and the last note are 60. Rule 2: no step is larger than 5 half steps. Rule 3: no note comes twice in a row. Rule 4: the note before the last one is 62. When a draw breaks a rule, throw this note out and draw again. Show the notes that were thrown out as small stones that fall down, and count them.",
+     "learn": "Without rules it sounds like rain on a roof. With each rule it sounds more like a tune, and more like all the others. This is the idea of the string quartet from 1956, only much smaller."
+    }
+   ],
+   "scene": "A long workshop bench with five places. A table with dice, candles and a harpsichord. A wall of lamps with a strip of paper, and a string quartet that reads from it. A trombone player who faces a player piano whose keys move alone, as a picture for the program. A figure with a laptop in front of a huge pile of records, a pile that leans to one side. At the end an empty chair in a cone of light with a loudspeaker beside it. The same eight notes go from place to place, and each place makes something else out of them.",
+   "links": {
+    "instruments": [
+     "harpsichord",
+     "player-piano",
+     "trombone",
+     "violin",
+     "cello",
+     "audio-workstation",
+     "sequencer",
+     "rca-synthesizer"
+    ],
+    "stage": [
+     "dusseldorf-1977",
+     "princeton-2026",
+     "new-york-1982"
+    ],
+    "scores": [
+     "drum-machine",
+     "acid-bass",
+     "vienna-1781"
+    ]
+   },
+   "more": [
+    {
+     "title": "Too Many Notes",
+     "by": "George E. Lewis",
+     "year": 2000,
+     "what": "A trombone player and programmer explains why each music program carries the culture of its maker.",
+     "ref": 56
+    },
+    {
+     "title": "Experimental Music",
+     "by": "Lejaren Hiller and Leonard Isaacson",
+     "year": 1959,
+     "what": "The two authors tell step by step how a computer helped to make a string quartet in 1956. Free to read.",
+     "ref": 54
+    }
+   ]
+  },
+  {
+   "id": "origin",
+   "question": "Why is there music at all?",
+   "short": "Where music comes from",
+   "why": "Music feeds nobody and keeps nobody dry. And yet no people without it has been found. So what is it for, and are we the only ones who have it?",
+   "views": [
+    {
+     "name": "It began with love songs",
+     "who": "Charles Darwin",
+     "from": 1871,
+     "place": "England",
+     "says": "Birds sing to win a partner, so perhaps our ancestors did the same before they could speak. Music is of no direct use in daily life, and still it stirs our strongest feelings. Darwin thought that notes and rhythm arose \"for the sake of charming the opposite sex\".",
+     "does": "A bird sings on a branch. Below it a figure sings to another figure, who turns the head. The voice goes up when the bird does.",
+     "critics": "Songs have many other jobs in the world: people sing to calm a baby, to dance and to heal. Love is only one of them.",
+     "ref": [
+      63,
+      64
+     ],
+     "group": [
+      "tree -.95 -.15",
+      "bird -.55 -.1 60 y1.31",
+      "sing -.25 .15 30",
+      "think .8 .05 -40"
+     ]
+    },
+    {
+     "name": "It is cheesecake for the ear",
+     "who": "Steven Pinker",
+     "from": 1997,
+     "place": "United States",
+     "says": "Some things please us only because they press many of our buttons at once. He called music \"auditory cheesecake\", a treat that tickles gifts which we have for other reasons, such as sorting the sounds around us. It is a great pleasure, but we did not need it to survive.",
+     "does": "A figure sits alone in an armchair with headphones and a slice of cake. Around the head small lights go on, one after the other: for words, for feeling, for movement.",
+     "critics": "Many who study music disagree. Babies react to a beat, and music costs time and strength in all societies. That is much effort for a dessert. But nobody has proved him wrong either.",
+     "ref": [
+      65,
+      66
+     ],
+     "group": [
+      "armchair 0 -.1",
+      "lap 0 -.05 0 floor phones y.4",
+      "lamp -.8 -.25",
+      "table .85 .2",
+      "cake .85 .2 0 y.75"
+     ]
+    },
+    {
+     "name": "It began with mother and child",
+     "who": "Ellen Dissanayake",
+     "from": 2000,
+     "place": "Seattle, United States",
+     "says": "All over the world people speak to babies in a sing-song, with repeats, with pauses and with big faces. A human baby is helpless for so long that it must win love, and the adult must win calm. This duet has much of what music needs. Later, groups made rituals of it.",
+     "does": "A woman holds a baby face to face. She says one short line, high and slow. The baby moves its arms. She waits, then sings the line again, a little higher.",
+     "critics": "This may tell where the feeling for music starts. It does not tell so easily why hundreds of people drum together all night, with nobody small in the room.",
+     "ref": [
+      67
+     ],
+     "group": [
+      "hold -.25 .1 10 sit",
+      "lamp -.9 -.2",
+      "chair .6 -.05 -25"
+     ]
+    },
+    {
+     "name": "It holds us together",
+     "who": "Patrick Savage, Psyche Loui, Bronwyn Tarr and colleagues",
+     "from": 2021,
+     "place": "Japan, United States, England and Austria",
+     "says": "Apes groom each other to stay friends, but one can groom only one friend at a time. Song and dance join many at once. A shared beat lets us act as one body, and that feels good. So groups with music held together better, and love songs, lullabies and songs that scare a rival are all parts of this.",
+     "does": "Two figures sit and comb each other's hair. Then somebody claps a beat, a third and a tenth join in, and soon a whole ring of people steps in the same rhythm.",
+     "critics": "Samuel Mehr and colleagues answer that music does not make the bond, it shows it. A group that sings well together tells its rivals: we are many and we are one. A lullaby tells the baby: I am here. Both papers came out side by side, with 60 comments.",
+     "ref": [
+      66
+     ],
+     "group": [
+      "comb -1.4 .25 85 sit",
+      "lap -.9 -.05 85 sit",
+      "clap -.2 .2 40",
+      "clap .1 -.25 10",
+      "step .55 -.35 -10",
+      "clap .95 .15 -45",
+      "dance 1.3 -.15 -60"
+     ]
+    },
+    {
+     "name": "The songs were given to us",
+     "who": "Tradition of the Blackfoot people, as told to Bruno Nettl",
+     "from": null,
+     "place": "Montana, United States",
+     "says": "In this tradition, songs first came to people in visions. A being, often an animal, sings the song only once and gives it away. Each song carries power. Nettl was told: \"the right way to do anything is to sing the right Blackfoot song with it.\"",
+     "does": "A person is alone under the open sky. An animal stands before him and sings, only once. In the morning he comes back to his people, and he sings the song that is now his.",
+     "critics": "This is a teaching about how to live with songs, and not a claim that one can test like the others. It asks another question: not what music is good for, but what we owe to it. It reached this page through a scholar from outside.",
+     "ref": [
+      68
+     ],
+     "group": [
+      "ear -.75 .05 45 floor",
+      "animal .55 0 -60",
+      "tree 1.15 -.45"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "text": "Music is everywhere. Researchers searched reports on 315 societies from all parts of the world and found music in each of them.",
+     "strength": "strong",
+     "ref": 64
+    },
+    {
+     "text": "Music is old. In Jiahu in China, people played flutes made from the wing bones of cranes almost 9,000 years ago, and one can still be played.",
+     "strength": "strong",
+     "ref": 69
+    },
+    {
+     "text": "In caves in the south of Germany there are flutes of bone and ivory that are more than 35,000 years old. Singing and drumming on skin leave no trace, so the true beginning is older and unknown.",
+     "strength": "strong",
+     "ref": 70
+    },
+    {
+     "text": "Animals can find a beat. The cockatoo Snowball danced to music, and when the music got faster or slower, he changed his speed by himself. Parrots also learn sounds by ear, so many thought that the two gifts belong together.",
+     "strength": "strong",
+     "ref": 71
+    },
+    {
+     "text": "Then came Ronan, a sea lion, who does not learn sounds that way. After long training she nodded to a beat more evenly than each of ten students who moved an arm to it. She is one animal, and she got a fish for it.",
+     "strength": "strong",
+     "ref": 72
+    },
+    {
+     "text": "In a study of 2025, two macaques tapped to the beat of real songs. They needed long training with rewards, and experts point out that this is far from what they do in nature. So the gift may come in small steps from species to species, and not all at once with us.",
+     "strength": "mixed",
+     "ref": 73
+    },
+    {
+     "text": "Babies come with an ear for the beat. The brains of 14 sleeping newborns, two or three days old, reacted when the first beat of a drum pattern was missing. They may have learned some of it before birth.",
+     "strength": "mixed",
+     "ref": 74
+    },
+    {
+     "text": "Which story of the beginning is true? No test has decided it yet. Nobody can go back and look, and several of them can be true at the same time.",
+     "strength": "none",
+     "ref": 66
+    }
+   ],
+   "try": [
+    {
+     "do": "Can you nod as evenly as a sea lion? Tap with the drum for 20 seconds.",
+     "needs": "Sound of the claves, one click each 0.5 s (120 beats in a minute) for 20 s. The visitor presses the space bar or the screen with each click. Leave out the first 8 presses. For each gap between two presses calculate the speed in beats per minute, then the mean and the spread (standard deviation). Show three marks on one scale: the visitor, Ronan with 121.6 and a spread of 3.8, ten students with 119.3 and a spread of 6.2. If more than a quarter of the clicks has no press, ask for another try. A second round can use 112 beats in a minute.",
+     "learn": "You did not wait for the click. If you had, you would always be late. You guessed it before it came, as Ronan does. Keep in mind that the students moved an arm and not a finger, so this is a game and not a fair race."
+    }
+   ],
+   "scene": "A clearing with a fire in the middle at dusk. Each view brings another group to the light. A singer under a branch with a bird, and a figure who turns the head. A single figure in an armchair with headphones and a slice of cake. A mother with a baby, face to face. Two figures who comb each other's hair, and around them a ring that grows to twenty dancers with frame drums. A person alone in the grass with an animal that sings to him. At the edge a white cockatoo and a sea lion sit and nod to the same beat, and in the grass lies a small flute of bone.",
+   "links": {
+    "instruments": [
+     "frame-drum",
+     "renaissance-flute",
+     "claves",
+     "soprano",
+     "choir",
+     "djembe",
+     "lur"
+    ],
+    "stage": [
+     "bronx-1973",
+     "munich-1568"
+    ],
+    "scores": [
+     "three-birds",
+     "come-again"
+    ]
+   },
+   "more": [
+    {
+     "title": "Two theories of the origin of music, with 60 answers",
+     "by": "Patrick Savage, Samuel Mehr and others",
+     "year": 2021,
+     "what": "A whole issue of a journal as one big discussion. Read the two summaries first, then pick the comments.",
+     "ref": 66
+    },
+    {
+     "title": "The Descent of Man, chapter 19",
+     "by": "Charles Darwin",
+     "year": 1871,
+     "what": "Some pages on voice and music, with gibbons, birds and a great many questions. Some of his words about peoples are of their time and hurt today.",
+     "ref": 63
+    },
+    {
+     "title": "A Life of Learning",
+     "by": "Bruno Nettl",
+     "year": 2014,
+     "what": "A warm lecture by a man who studied the music of the Blackfoot, of Iran and of his own culture.",
+     "ref": 68
+    }
+   ]
+  }
+ ]
+}
