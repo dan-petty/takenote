@@ -2,8 +2,10 @@
 import { M } from '../../core/materials.js';
 import { GROUPS } from '../../core/library.js';
 import { BODY, person } from '../build/player.js';
+/** The regional instruments of the world stand in files of their own. */
+const WORLD = ['world-plucked', 'world-strings', 'world-drums', 'world-bars-and-reeds', 'world-winds'];
 let all;
-export const smalls = () => (all ??= Promise.all(GROUPS.map(g => import(`./${g}.js`).then(m => m.default, e => (console.warn(`small/${g}: ${e.message}`), all = null, {})))).then(list => Object.assign({}, ...list)));
+export const smalls = () => (all ??= Promise.all([...GROUPS, ...WORLD].map(g => import(`./${g}.js`).then(m => m.default, e => (console.warn(`small/${g}: ${e.message}`), all = null, {})))).then(list => Object.assign({}, ...list)));
 const made = (list, k, id, more) => { try { if (list[id]) return list[id].make(k, more); } catch (e) { console.error(`${id}: ${e.message}`); } return k.box(.3, .4, .3, M.grey); };
 /** One small model without a player, or a plain block where there is none yet. Sticks and mallets (userData.held) belong to the hands, so they are not there. */
 export function smallOf(list, k, id) { const o = made(list, k, id), gone = []; o.traverse(m => m.userData.held && gone.push(m)); gone.forEach(m => m.removeFromParent()); return o; }
