@@ -1,5 +1,6 @@
 // The prepared piano: a string with a thing on it has other partials than a free string, and this file calculates them. The arithmetic needs no browser, so that node can test it.
 // recipes.js imports it: import { moreKeysAndVoice } from './more-keys-and-voice.js'; and then: recipes = { ...acoustic, ...electric, ...moreKeysAndVoice }.
+import { samples } from './gate.js';
 import { clamp, dice, level, ringing, tap } from './tone.js';
 
 /**
@@ -46,6 +47,6 @@ const kept = new Map();
 /** Starts a calculated note and returns the function that ends it. The last notes stay in memory. */
 const play = make => (c, out, { at, force, release = .16, ...o }) => {
   const e = { ...o, force: Math.round(force * 6) / 6, rate: c.sampleRate }, key = JSON.stringify([e.note, e.hz, e.force, e.rate, e.seed]), r = kept.get(key) ?? make(e); kept.delete(key); kept.set(key, r); if (kept.size > 24) kept.delete(kept.keys().next().value);
-  const b = c.createBuffer(1, r.data.length, c.sampleRate), s = c.createBufferSource(), g = c.createGain(); b.copyToChannel(r.data, 0); s.buffer = b; g.gain.value = force ** 1.4; s.connect(g).connect(out); s.start(at); return when => { g.gain.setTargetAtTime(0, when, release / 3); s.stop(when + release * 2.5); return release * 2.5; };
+  const { s, gate } = samples(c, out, r, at, force ** 1.4); return when => gate.close(when, release * 2.5, s);
 };
 export const moreKeysAndVoice = { prepared: play(prepared) };

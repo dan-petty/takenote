@@ -27,7 +27,7 @@ function conga(d) {
   const plates = weld(group(around(HOOKS, a => turn(group(at(plate(), 0, mm(plateY), mm(shellR + 2.6)), at(cyl(mm(8.6), mm(8.6), mm(30), {}, 18), 0, mm(plateY - 22), mm(lugR)), at(box(mm(9), mm(24), mm(12), {}), 0, mm(plateY - 19), mm(shellR + 6)), [-1, 1].map(s => { const c = cyl(mm(4.4), mm(3.6), mm(3), {}, 14); c.geometry.rotateX(PI / 2); return at(c, s * mm(26), mm(plateY + 28), mm(shellR + 2)); })), 0, a, 0), side)), M.nickel);
   return { R, top, S, skin, rim, hooks, plates, bands, foot, shell: staves(rest), front: staves(pulled) };
 }
-/** A plain wooden right hand, palm down, as the figure of the Stage has it. The knuckles are over the origin, and the fingers point to -z. */
+/** A plain right hand, palm down. The knuckles are over the origin, and the fingers point to -z. */
 function hand() {
   const oval = (z, w, h, y) => Array.from({ length: 20 }, (_, i) => { const a = i / 20 * 2 * PI, c = Math.cos(a), s = Math.sin(a), e = v => Math.sign(v) * Math.abs(v) ** .75; return [mm(e(c) * w / 2), mm(y + e(s) * h / 2), mm(z)]; }), wood = shade(M.boxwood, .06);
   const palm = loft([oval(-6, 80, 17, 9), oval(8, 86, 22, 11.5), oval(40, 88, 27, 14), oval(74, 78, 30, 16), oval(98, 60, 32, 18), oval(122, 54, 36, 20), oval(170, 58, 44, 24)], wood, { around: true, ends: true }), finger = (x, long, r) => pipe(smooth([[x, 10, 2], [x * 1.05, 11.5, -long * .4], [x * 1.08, 9, -long * .8], [x * 1.09, 7.5, -long]].map(p => p.map(mm)), 12), t => mm(r) * (t > .93 ? .72 : 1 - .16 * t), wood, { sides: 12 });

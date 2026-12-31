@@ -3,16 +3,17 @@
 import { T, mergeGeometries } from '../../core/kit.js';
 import { M, shade } from '../../core/materials.js';
 import { table } from '../build/doublereeds.js';
+import { BODY } from '../build/player.js';
 import { arc, pipe, skin } from '../build/shapes.js';
 
-const mm = v => v / 1000, RAD = Math.PI / 180, LIPS = { sit: [0, 1.215, .125], stand: [0, 1.555, .122] };
+const mm = v => v / 1000, RAD = Math.PI / 180;
 /** The rotation that turns the top of a model to `up` and its front to `front`. */
 const basis = (up, front) => { const y = new T.Vector3(...up).normalize(), x = y.clone().cross(new T.Vector3(...front)).normalize(); return new T.Matrix4().makeBasis(x, y, x.clone().cross(y)); };
 /** Puts a piece that stands on y = 0 at a point p (mm), with its top to `up`. */
 const aim = (o, p, up, front = [0, 0, 1]) => { o.quaternion.setFromRotationMatrix(basis(up, front)); o.position.set(...p.map(mm)); return o; };
 /** The hold from what one can see: tip: the point of the model that meets the lips, right and left: the middle of each hand, all in mm in the model; up and front: where the top and the front of the model look. */
 function held(how, { tip, up, front, right, left, ...more }) {
-  const m = basis(up, front), place = p => new T.Vector3(...p.map(mm)).applyMatrix4(m), at = new T.Vector3(...LIPS[how]).sub(place(tip));
+  const m = basis(up, front), place = p => new T.Vector3(...p.map(mm)).applyMatrix4(m), at = new T.Vector3(...BODY[how].mouth).sub(place(tip));
   return { how, turn: new T.Euler().setFromRotationMatrix(m).toArray().slice(0, 3), at: at.toArray(), hands: [right, left].map(p => place(p).add(at).toArray()), ...more };
 }
 /** Moves a model over the middle of the floor, and its hold with it. by: [x, y, z] in mm. */
@@ -119,7 +120,7 @@ function ocarina({ long, d }) {
 }
 
 /** The hold of a flute, to the right side of the player. hole: the height of the mouth hole. The holes look up, so -x of the model is the side of the lips. */
-const side = (hole, d, right, left) => held('sit', { tip: [-d * .55, hole, d * .4], up: [.95, .1, -.24], front: [0, .9, .43], right: [6, right, -d / 2 - 26], left: [-18, left, -d / 2 - 22], elbows: [[-.7, -1, -.1], [.5, -1, .5]] });
+const side = (hole, d, right, left) => held('sit', { tip: [-d * .55, hole, d * .4], up: [.95, .1, -.24], front: [0, .9, .43], right: [6, right, -d / 2 - 26], left: [-18, left, -d / 2 - 22], elbows: [[-.7, -1, -.1], [.4, -.3, .6]] });
 /** The keys of the flutes of today. foot, top: the first and the last cup; d: their diameter. */
 const FLUTE = [0, .055, .11, .18, .245, .305, .365, .425, .495, .555, .615, .675, .735, .795, .86, .92, .965], fluteKeys = (from, to, d) => ({ cups: FLUTE.map((t, i) => [from + (to - from) * t, i > 13 ? d * .65 : d * (i < 3 ? 1.04 : 1)]), rods: [[from - d * .5, from + (to - from) * .13, -62], [from + (to - from) * .16, from + (to - from) * .52, -62], [from + (to - from) * .54, to, -62], [from + (to - from) * .3, from + (to - from) * .85, 58]], levers: [[from + (to - from) * .5, 70, from + (to - from) * .44, 40], [from + (to - from) * .14, 74, from + (to - from) * .2, 40], [from + (to - from) * .33, 60, from + (to - from) * .33, 30], [from + (to - from) * .39, 60, from + (to - from) * .39, 30]], thin: Math.max(1, d * .085), high: d * .27 });
 /** The lip plate: an oval shell over the front of the tube, with the mouth hole. turned: its angle from the front. */
@@ -152,7 +153,7 @@ function bentFlute({ long, d, gap, crown, hole, foot, body, keys, cup, crutch, h
   return {
     make: k => k.group(lathe(k, [[0, d], [body, d]], M.silver), mouth(k, -.4, d - 2), pipe(bend.map(p => p.map(mm)), mm(d / 2 - .4), M.silver, { sides: 14 }), k.at(lathe(k, [[crown, d - 6], [crown + 3, d + 1], [crown + 14, d + 1]], M.silver), mm(-gap), 0, 0), rings(k, [[1, d + 2, 5], [foot, d + 3, 12], [body - 16, d + 3, 32]], joint), k.at(k.group(lipPlate(k, hole, d * .85, M.silver, -78), rings(k, [[top - 14, d + 2, 14]], joint)), mm(-gap), 0, 0), keywork(k, () => d, fluteKeys(...keys, cup)),
       crutch && k.group(k.bar([mm(-gap + d / 2), mm(crown + 40), 0], [mm(-d / 2), mm(crown + 40), 0], .003, M.silver, 6), k.bar([0, mm(crutch), 0], [mm(d / 2 + 26), mm(crutch), .008], .004, M.silver, 6), pipe(arc([mm(d / 2 + 56), mm(crutch), .008], .03, Math.PI * .62, Math.PI * 1.38, 6), t => .004 + .004 * Math.sin(t * Math.PI), M.rubber, { sides: 6 }))),
-    hold: held('sit', { tip: [-gap - d * .42, hole, -d * .3], up: [.96, .08, -.2], front: [0, .3, .95], right: [22, hands[0], -d / 2 - 24], left: [22, hands[1], -d / 2 - 24], elbows: [[-.7, -1, -.1], [.5, -1, .5]] }),
+    hold: held('sit', { tip: [-gap - d * .42, hole, -d * .3], up: [.96, .08, -.2], front: [0, .3, .95], right: [22, hands[0], -d / 2 - 24], left: [22, hands[1], -d / 2 - 24], elbows: [[-.7, -1, -.1], [.4, -.3, .6]] }),
   };
 }
 

@@ -30,7 +30,7 @@ export class Callouts {
   /** Find label places again on the next draw (after a zoom, a style change or an explode step). */
   replan() { this.plan = true; }
   draw(area, still) {
-    const E = this.eng, W = this.host.clientWidth, H = this.host.clientHeight, now = performance.now(); this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const E = this.eng, W = this.host.clientWidth, H = this.host.clientHeight, now = performance.now(); this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`); this.moving = false; // labels on their way to a new place
     const on = this.level !== 'off', full = this.level === 'full' && W > 620 && (H > 260 || !this.items?.some(i => i.listed)); /* a row of names needs height; numbers do where a list beside the picture has the names */ this.svg.classList.toggle('short', !full); this.svg.classList.toggle('low', H <= 260); /* one line for each label */ this.svg.style.display = on ? '' : 'none'; if (!on) return;
     if (this.face !== E.style) { this.face = E.style; for (const s of this.signs || []) measure(s); } // each style has its own type
     for (const s of this.signs || []) lay(s, E);
@@ -39,7 +39,7 @@ export class Callouts {
     let moved = 0; const step = 1 - .8 ** (Math.min(100, now - (this.last ?? now)) * .06); this.last = now; // a fifth of the way at 60 pictures in a second, and the same speed on a slow computer
     for (const { i, p } of P) {
       const f = i.off; i.g.style.display = f ? '' : 'none'; i.halo.style.display = f && !f.flat ? '' : 'none'; if (!f) continue; const c = i.now, near = Math.hypot(f.dx - c.dx, f.dy - c.dy) < .5, s = f.right ? 1 : -1;
-      if (still || near) { c.dx = f.dx; c.dy = f.dy; } else { c.dx += (f.dx - c.dx) * step; c.dy += (f.dy - c.dy) * step; } moved = Math.max(moved, Math.hypot(p.x - f.x, p.y - f.y));
+      if (still || near) { c.dx = f.dx; c.dy = f.dy; } else { this.moving = true; c.dx += (f.dx - c.dx) * step; c.dy += (f.dy - c.dy) * step; } moved = Math.max(moved, Math.hypot(p.x - f.x, p.y - f.y));
       const x = p.x + c.dx, y = p.y + c.dy, sx = x + s * f.shelf; let way = `${p.x},${p.y} ${x},${y} ${sx},${y}`;
       if (i.ring) { const k = 8 / Math.max(8, Math.hypot(c.dx, c.dy)); way = way.replace(/^\S+/, `${p.x + c.dx * k},${p.y + c.dy * k}`); } i.line.setAttribute('points', way); i.halo.setAttribute('points', way); for (const e of [i.end, i.casing]) { e?.setAttribute('cx', p.x); e?.setAttribute('cy', p.y); }
       for (const [t, dy] of [[i.t, 5], [i.sub, 21]]) if (t) { t.setAttribute('text-anchor', f.flat ? 'middle' : f.right ? 'start' : 'end'); t.setAttribute('x', f.flat ? x : sx + 4 * s); t.setAttribute('y', y + dy - (f.flat && f.tall ? 8 : 0)); }

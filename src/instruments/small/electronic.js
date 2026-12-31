@@ -333,15 +333,15 @@ function cs80(k) {
 /** The elbows point outward, so that the forearms pass over the front edge of a case. */
 const WIDE = [[-1, -.35, -.2], [1, -.35, -.2]];
 /** A machine that stands high, or has a screen, would show its back. So it stands at the right of its player and turns its front to the viewer. The player is at (x, z) of the machine, and so are the hands. For two hands it turns more: then the low keys lie in front of him, and the left hand reaches them without a way through the body. */
-const aside = (x, z, right, left, how = 'sit') => { const a = left ? 1.7 : 1, S = Math.sin(a), C = Math.cos(a), out = ([u, y, v]) => [(u - x) * C + (v - z) * S, y, (v - z) * C - (u - x) * S]; return { how, turn: [0, a, 0], at: out([0, 0, 0]), hands: [out(right), left && out(left)], elbows: [[-.3, -.6, -1], left ? [.4, -.1, 1] : [.8, -.7, -.5]], turnHead: -.8, tilt: .15 }; };
+const aside = (x, z, right, left, how = 'sit') => { const a = left ? 1.7 : 1, S = Math.sin(a), C = Math.cos(a), out = ([u, y, v]) => [(u - x) * C + (v - z) * S, y, (v - z) * C - (u - x) * S]; return { how, turn: [0, a, 0], at: out([0, 0, 0]), hands: [out(right), left && out(left)], elbows: [[-.3, -.6, -1], left ? [.4, -.1, 1] : [.8, -.7, -.5]] }; };
 /** A flat machine looks to its player, and the viewer sees its top from behind. z: how far away its middle is. y: the hands above the table. reach: their distance from the body. */
-const table = (z, y, reach, wide = .2, more = {}) => ({ how: 'sit', turn: [0, PI, 0], at: [0, 0, z], hands: [[-wide, TOP / 1000 + y, reach], [wide, TOP / 1000 + y, reach]], elbows: WIDE, tilt: .25, ...more }), up = (z, y, reach, wide = .22) => table(z, y - TOP / 1000, reach, wide, { how: 'stand' });
+const table = (z, y, reach, wide = .2, more = {}) => ({ how: 'sit', turn: [0, PI, 0], at: [0, 0, z], hands: [[-wide, TOP / 1000 + y, reach], [wide, TOP / 1000 + y, reach]], elbows: WIDE, ...more }), up = (z, y, reach, wide = .22) => table(z, y - TOP / 1000, reach, wide, { how: 'stand' });
 export default {
   'rca-synthesizer': { make: rca, hold: aside(.35, .87, [.1, 1.01, .44], null, 'stand') },
   'moog-modular': { make: modular, hold: aside(.3, .56, [0, 1.14, 0], null, 'stand') },
   'buchla-box': { make: buchla, hold: aside(.28, .64, [.05, .86, .23]) },
   minimoog: { make: k => on(k, 900, 460, minimoog(k)), hold: aside(.18, .43, [.13, .826, .15], [-.08, .826, .18]) },
-  'arp-2600': { make: arp, hold: aside(.18, .57, [.13, .82, .29], [-.08, .82, .32]) },
+  'arp-2600': { make: arp, hold: aside(.18, .57, [.13, .805, .29], [-.08, .805, .32]) },
   vcs3: { make: vcs, hold: aside(.28, .6, [0, .87, .06]) },
   vocoder: { make: vocoder, hold: { how: 'sit', turn: [0, 0, 0], at: [.13, 0, .55], hands: [[-.13, .8, .36], [.13, .8, .36]], elbows: WIDE } },
   'prophet-5': { make: k => on(k, 1060, 520, prophet(k)), hold: table(.5, .138, .4, .24) },
@@ -361,13 +361,13 @@ export default {
   tracker: { make: tracker, hold: aside(.16, .57, [.11, .785, .31], [-.09, .77, .34]) },
   'midi-keyboard': { make: midiKeys, hold: table(.57, .105, .4) },
   eurorack: { make: eurorack, hold: aside(.26, .56, [.06, .93, .09]) },
-  'loop-pedal': { make: looper, hold: { how: 'stand', turn: [0, PI, 0], at: [-.11, 0, .28], tilt: .45 } },
+  'loop-pedal': { make: looper, hold: { how: 'stand', turn: [0, PI, 0], at: [-.11, 0, .28] } },
   'wind-controller': { make: wind, hold: { how: 'stand', turn: [-.6, 0, 0], at: [0, 1.0, .5], hands: [[-.03, 1.2, .4], [.03, 1.38, .28]], elbows: [[-1, -.6, 0], [1, -.6, 0]] } },
   seaboard: { make: seaboard, hold: table(.49, .063, .42) },
   'grid-controller': { make: pads, hold: table(.46, .112, .42, .1) },
   'audio-workstation': { make: workstation, hold: aside(.3, .52, [.258, .757, .24], [.07, .757, .27]) },
   'auto-tune': { make: autotune, hold: { how: 'stand', turn: [0, 0, 0], at: [.4, 0, .1], hands: [[-.02, 1.22, .36], null], elbows: [[-1, -.7, 0], [.7, -1, -.2]] } },
-  'tape-recorder': { make: recorder, hold: aside(.2, .6, [.14, .8, .1], [-.1, .77, .19], 'stand') },
+  'tape-recorder': { make: recorder, hold: aside(.2, .58, [.14, .76, .1]) },
   'sequencer': { make: steps, hold: aside(.2, .5, [.1, .87, .1]) },
   'cs-80': { make: cs80, hold: table(.66, .165, .4, .24) },
 };

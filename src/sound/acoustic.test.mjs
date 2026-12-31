@@ -55,17 +55,17 @@ test('the models follow the real measures', () => {
   assert.ok(Math.abs(curve({ 100: 0, 400: -12 })(200) + 6) < 1e-9);
 });
 
-/** A stand-in for the audio context of a browser, which keeps a list of the sources. */
+/** A stand-in for the audio context of a browser, which keeps a list of the sources that one hears: what goes into a gain is a fade, see gate.js. */
 const pretend = () => { const sources = [], param = () => { const p = { value: 0, last: 0 }; for (const k of ['setTargetAtTime', 'setValueAtTime', 'linearRampToValueAtTime', 'cancelScheduledValues']) p[k] = v => { p.last = v; }; return p; }, node = more => ({ connect: n => n, ...more });
-  return { sampleRate: RATE, currentTime: 0, sources, createGain: () => node({ gain: param() }), createBuffer: (_, n, rate) => ({ duration: n / rate, copyToChannel() {} }), createBufferSource: () => { const s = node({ start: t => { s.from = t; }, stop: t => { s.to = t; } }); sources.push(s); return s; } }; };
+  return { sampleRate: RATE, currentTime: 0, sources, createGain: () => node({ gain: param() }), createBuffer: (_, n, rate) => ({ duration: n / rate, copyToChannel() {} }), createBufferSource: () => { const s = node({ connect: n => { if (n.connect) sources.push(s); return n; }, disconnect() {}, start: t => { s.from = t; }, stop: t => { s.to = t; } }); return s; } }; };
 
 test('nothing sounds on after the end', () => {
-  for (const id of Object.keys(items)) { const c = pretend(), { recipe, with: w } = items[id], end = recipes[recipe](c, {}, { note: 60, hz: pitchOf(60), at: 1, force: .8, ...w }), left = end(2); assert.ok(Number.isFinite(left) && left >= 0 && left < 9, `${id}: ${left}`); for (const s of c.sources) assert.ok((s.to ?? s.from + s.buffer.duration) <= 2 + left + .35 && (!s.loop || s.to), id); }
+  for (const id of Object.keys(items)) { const c = pretend(), { recipe, with: w } = items[id], end = recipes[recipe](c, {}, { note: 60, hz: pitchOf(60), at: 1, force: .8, ...w }), left = end(2); assert.ok(Number.isFinite(left) && left >= 0 && left < 9, `${id}: ${left}`); assert.ok(c.sources.length, id); for (const s of c.sources) assert.ok((s.to ?? s.from + s.buffer.duration) <= 2 + left + .35 && (!s.loop || s.to), id); }
 });
 
 test('the drones start once and hum on until the last note ends', () => {
   let way = {}; const c = pretend(), { recipe, with: w } = items['hurdy-gurdy'], play = (note, at) => recipes[recipe](c, way, { note, hz: pitchOf(note), at, force: .5, ...w }), loops = () => c.sources.filter(s => s.loop).length, drones = w.hum.notes.length;
-  const first = play(67, 1); assert.equal(loops(), 1 + drones); const second = play(69, 1.4); assert.equal(loops(), 2 + drones); first(1.5); assert.ok(second(2) < 1); const third = play(71, 2.02); assert.equal(loops(), 3 + drones); third(3); assert.equal(c.sources.filter(s => s.to > 3.3 && s.to < 3.6).length, drones);
+  const first = play(67, 1); assert.equal(loops(), 1 + drones); const second = play(69, 1.4); assert.equal(loops(), 2 + drones); first(1.5); assert.ok(second(2) < 1); const third = play(71, 2.02); assert.equal(loops(), 3 + drones); third(3); assert.equal(c.sources.filter(s => s.to > 3.6 && s.to < 3.9).length, drones);
   c.currentTime = 9; play(67, 9)(9.5); assert.equal(loops(), 4 + 2 * drones); // after a silence they start again
   play(67, 9.6); way = {}; play(67, 9.7); assert.equal(loops(), 6 + 3 * drones); // and also when the player has closed the old way out
 });

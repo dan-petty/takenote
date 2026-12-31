@@ -52,7 +52,7 @@ Each file in `data/instruments/` holds one group of instruments. `node tools/che
 | `written` | `shift` is the number of semitones from the written note to the sounding one: a B-flat clarinet has `-2`, a piccolo `12`. `null` if it has no staff notation with pitch |
 | `tuning` | The open strings from low to high, only for instruments with a few strings. Otherwise leave it out |
 | `sizes` | Real dimensions in `mm`, `cm`, `m`, `kg` or `g`, each with its source. The first one is the total length or height |
-| `quirks` | Two to four. A reader should want to tell somebody else |
+| `quirks` | Two to four. A reader should want to tell somebody else. `more` is a second source. Give one when people do not agree about the fact |
 | `hear` | One to three pieces or recordings where this instrument is easy to hear. A real solo is best |
 | `links` | `id`s of any group. `earlier`: it grew out of these. `relatives`: brothers and sisters, made or sounding alike. Instruments that only play together are no relatives. One direction is enough |
 | `scene` | One or more of `orchestra`, `chamber`, `early`, `opera`, `band`, `church`, `folk`, `jazz`, `rock`, `studio`, `electronic`, `solo` |

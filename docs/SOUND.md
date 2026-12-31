@@ -57,5 +57,133 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 - Electronic instruments use nodes of the browser: they are close to the real circuit, so this is their true way.
 - Models of strings and tubes fill a `Float32Array` with plain arithmetic, in a function without browser code: `string({ hz, rate, seconds, ... }) => { data, loop }`. Then Node can test the pitch. `played()` plays the result. A note must be ready in less than 30 ms.
 - The parameters are real measures where possible: string length, place of the pluck, bore, tube length.
+- A gate has its first value before its first event, and a fade is a sound of its own: use `src/sound/gate.js`. Do not write a fade into a gain at `currentTime`: Firefox reads it some milliseconds late, the gain jumps into the middle of the fade, and one hears a click. `node tools/sound/clicks.mjs firefox --ids=violin` looks for such steps at the start, at the end and in the loop.
 - No random clicks, no note louder than a recording (about -20 LUFS), nothing that sounds on after `end`.
 - A filter that rings on after a short pulse needs `awake()` at its input: a browser may stop a filter whose input is silent, and only a live context shows it. Test such a sound with `app.sound.play`, not only in an `OfflineAudioContext`.
+
+## A piece of music
+
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
+
+| Option | What it does | Without it |
+| --- | --- | --- |
+| `on`, `off` | The visitor hears the note begin and end now | |
+| `change` | Comes once in a picture, after all `on` and `off` | |
+| `end` | The last note is over. The room still rings | |
+| `cut` | The phone has stopped the music, for a call or with a button | `end` comes |
+| `bars`, `free: true` | The players shape the music | All notes come as written |
+| `place` | `placesOf(voices, ensemble)`: the room and the seat of each voice | The instruments sit side by side |
+
+A game that counts the beat must not set `free`.
+
+A phone cannot play forty voices at once. Firefox needs about nine times as much work for a voice that plays at another pitch than its recording, and each calculated note stops the page while it is made. So the player mixes the piece ahead of time:
+
+| File | What it does |
+| --- | --- |
+| `src/sound/express.js` | Small changes of time, length and force. Pure arithmetic |
+| `src/sound/places.js` | The room, and the place and the number of the players of each voice |
+| `src/sound/shape.js` | How each family begins, ends and binds its notes |
+| `src/sound/ahead.js` | Sends the notes to the worker, and plays its pieces of half a second one after the other. Up to 6 seconds are ready ahead |
+| `src/sound/mixer.js` | The worker. It has the recordings, calculates the calculated notes, and chooses the sound of each player |
+| `src/sound/tape.js` | Mixes notes into two lines of samples, left and right |
+| `src/sound/sinc.js` | Reads a sound between its samples |
+| `src/sound/room.js` | The room |
+| `src/sound/level.js` | The loudness of a piece, and the limiter |
+| `src/sound/clock.js` | When one hears what the page plays |
+
+- What needs nodes of the browser (synthesizers) and drones that go on from note to note stay live: the player gets them one by one, at an exact time and with the gain of the tape.
+- Fill an `AudioBuffer` before you give it to a source. Firefox takes the samples at that moment, and what comes later is silent.
+- Without a worker the page mixes by itself. When the worker gives no answer for 9 seconds (36 in the way for Firefox on Android), all notes are played one by one.
+- The tape is made in blocks of 256 samples. So each size of its pieces gives the same tape.
+
+### Clean
+
+- **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 24 MB).
+- **Loudness.** The worker adds the power of all notes before it mixes, and sets one gain for the piece: -16.5 LUFS, as BS.1770 measures it. A stroke or a chord that is too high gets lower itself. So the limiter has work in few pieces. It sees .3 seconds ahead and moves slowly. No peak is above -1.2 dB, also between the samples.
+- **Keys.** Notes that the visitor plays together share the room below full scale, see `share()` in `player.js`. The compressor at the end is only a guard: its threshold is -1 dB.
+- **Loops.** `even()` takes a slow swell out of a loop, because a loop repeats it. A change of .5 dB stays. A loop at another pitch has a cross-fade of 10 ms at its end.
+- **Time.** The music counts from the stroke of a recording and not from its first sample: `hit()` finds it.
+
+### Alive
+
+- **Start and end.** Held notes begin in 10 to 60 ms and end in 120 to 400 ms. It depends on the family, the force and the length. Plucked and struck notes keep their attack.
+- **Bound notes.** When the score has a slur, two notes cross in 30 to 70 ms, and the new one begins behind its attack. Voices, bows and trombones also slide a little. In a score without slurs, notes that touch each other bind for a shorter time.
+- **Sections.** Two to four players stand for a section. They differ a little in time, pitch, tone and place. Together they are as loud as one.
+- **The same note again** takes the next recording or another pitch correction, another tone and another start point.
+- **Expression.** The rules are from the KTH rule system for musical performance. We read [A. Friberg, R. Bresin and J. Sundberg, Overview of the KTH rule system for musical performance, 2006](https://continuum-hypothesis.com/music/kth.pdf), and for the last bars [H. Honing, The final ritard, 2003](https://www.mcg.uva.nl/mmm-2003/papers/mmm-63.pdf), which gives the formula of Friberg and Sundberg (1999). The amounts are our own and small:
+
+| Rule | What it does here |
+| --- | --- |
+| Phrase arch | The tempo goes up and down by 1.5 % over four bars, the force by 1.1 dB over a phrase |
+| Final ritardando | The tempo falls to .74 at the last note, as a runner stops |
+| High loud | 1.2 dB louder for each octave |
+| Duration contrast | A short note between long ones comes up to 11 ms late |
+| Repetition articulation | A gap of 15 to 60 ms before the same note |
+| Punctuation | A breath of up to 90 ms at the end of a phrase |
+| Noise | Up to 4 ms, the same each time |
+
+One note moves at most 15 ms against the others. The curve of the tempo is the same for all players, and `back()` gives the time in the score, so the drawing does not drift. Machines, drums alone and the pieces for dancing stay on the beat.
+
+### The room
+
+The room has six early echoes for each ear and a net of eight delays (a feedback delay network). Its cost is the same for one voice and for eighty. Players at the back have a little more of it. Notes that the visitor plays have no room. The values are our choice:
+
+| Room | Fades by 60 dB in | For |
+| --- | --- | --- |
+| `studio` | .35 s | Rock, electronic instruments |
+| `air` | .4 s | A band in the open air |
+| `club` | .7 s | Jazz |
+| `chamber` | .95 s | Few players |
+| `theater` | 1.25 s | Opera |
+| `hall` | 1.9 s | Orchestra |
+| `church` | 2.8 s | Church music, organ, choir |
+
+### What one sees
+
+A light must come when the ear hears its note. The sound card is late by 10 to 50 ms, and wireless headphones by 100 to 300 ms. The picture is late too: a drawing is on the screen about one and a half pictures after it began. `Ear` in `clock.js` asks the browser for the time that leaves the loudspeaker. `perform()` tells `on()` and `off()` from `requestAnimationFrame`, in the picture that is nearest to the note.
+
+- A drawing with its own loop calls `look()` at the start of each picture. Then the light is in the same picture. `time()` is the time in the score for this picture.
+- Never use a timer or a count of pictures for what one sees. The timer of 40 ms only hands over the live notes.
+
+## Firefox on Android
+
+Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms, and a phone cannot fill it in time: all sound crackles ([bug 2087144](https://bugzilla.mozilla.org/show_bug.cgi?id=2087144)). An `<audio>` element is clean, but only while no `AudioContext` is open. So the page opens none there. `byFile()` in `src/sound/way.js` decides it. `?sound=file` takes this way in each browser, and `?sound=live` the normal one.
+
+| File | What it does |
+| --- | --- |
+| `src/sound/by-file.js` | `FilePlayer`: the same functions as `Player`, but each sound goes to an element |
+| `src/sound/reel.js` | One element. `MediaSource` takes the samples piece by piece and joins them without a gap |
+| `src/sound/flac.js` | The pieces: FLAC with 24 bits in MP4, without compression, so nothing has to be encoded. A WAV file, when the browser refuses that form |
+| `src/sound/takes.js` | The worker that mixes the notes of the hands. A piece of music comes from `mixer.js`, as in the normal way |
+| `src/sound/partials.js` | The tone of the page Sound, which changes while it sounds |
+
+- A piece is one element, with the same samples as in the normal way. A synthesizer is calculated before the start in an `OfflineAudioContext`: that opens no sound card.
+- Up to 45 seconds of a piece are ready ahead. A device that mixes slower than it plays begins later, so that the element does not run dry.
+- Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once.
+- A key that goes up pauses the element. Android fades a paused sound out in about 20 ms; a desktop cuts it. A note that dies away slowly gets its real end, up to half a second later.
+- Never set `volume` in a fade of a few steps: Firefox changes it with a jump between two blocks. `Reel.volume` goes there in many small steps.
+- `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last quarter of a second, as for the sound card.
+- `sound.wake().createGain()` and its like do not work there. The page then shows one line with a link to the bug.
+
+## The pace
+
+A visitor listens and reads at the same time. So what plays by itself never hurries them. `src/core/pace.js` has the rule, and each player takes it from there:
+
+- One pulse: a beat of 0.8 seconds, and a bar of four beats. Another instrument takes over after a whole bar at the earliest. Instruments of one step begin together, as a chord.
+- A step stays until its new words are read, in whole bars (`hold(text, was)`): 13 letters in a second, and one second to see that the words are new. Words change only with a step.
+- The new sound comes in while the old one fades away under it: `rise` and `fall` of `play()`, in seconds. `together()` and `gentle(sound)` set them, so no sound ends dry, also a calculated one. On the tape of a piece only the end is slow: a note begins there as its instrument does. A stroke keeps its own start. A chord is as loud as one instrument alone (`share(n)`), and a stroke in it is softer than a tone, because at first it is much louder.
+- The chords take their notes from C D E G A, so each one goes with the next. `voiced(ranges, chord)` gives each instrument a note in the good part of its range.
+- What dies away, such as a harp, sounds again softly once in a bar (`together(sound, notes, long)`), or at every second beat when nobody holds a tone.
+- A walk does not last for ever: `joined(list, most, cost)` makes one step of near neighbors.
+- `stroll({ step, ready, changed })` goes from step to step. It loads the next recordings ahead and waits for them. What the visitor does comes first: Pause rests at once, Play goes on from there, and the slider, a bar or a key ends the walk. It also rests when nobody sees the page, because the page is silent then.
+- A piece of music keeps its own tempo, and the light follows each note. Only the words are calm: `told(bars, length, who, speed)` gives words for some bars together, and they change at a bar line.
+
+| Player | A step |
+| --- | --- |
+| Instruments, Play the years | The new instruments of some years. Up to four of them hold a chord |
+| Instruments, a key that is held down | One instrument, then the next one that has this note. A tune with short notes stays on one instrument |
+| Stage, Play the years | One ensemble, without a sound |
+| Stage, Let them come in | A few related groups (`src/core/entrance.js`). At the end all play one chord. A player is lit while one hears him |
+| Range, Hear this note on all | One instrument, or a few neighbors when there are many |
+
+Test a new player with the ear and with a watch: note when each sound begins, who plays it, and how long each text stands.

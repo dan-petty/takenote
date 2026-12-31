@@ -202,7 +202,7 @@ function archtop(k) {
 function held(how, turn, [own, room], right, left, more) {
   const e = new T.Euler(...turn), go = p => new T.Vector3(...all(p)).applyEuler(e), at = new T.Vector3(...room).sub(go(own)); return { how, turn, at: at.toArray(), hands: [right, left].map(p => go(p).add(at).toArray()), ...more };
 }
-const neckUp = (degrees, back = -.08, yaw = 0) => [back, yaw, -(90 - degrees) * PI / 180], onLap = [[-.9, .15, 1], [.6, -1, .1]];
+const neckUp = (degrees, back = -.08, yaw = 0) => [back, yaw, -(90 - degrees) * PI / 180], onLap = [[-.4, 0, 1], [.6, -1, .1]];
 const pegPairs = (n, x, y0, step) => range(n, i => [i % 2 ? x : -x, y0 + step * Math.floor(i / 2)]);
 export default {
   lute: { make: k => pear(k, { body: 460, width: 300, depth: 170, ribs: 11, woods: [M.maple, M.pear], S: 660, foot: 78, wide: [62, 78], wood: M.pear, neckWood: M.walnut, frets: 8, fret: M.gut, courses: 11, pair: 1, r: .5, gap: 105, bar: [128, 12, 7], last: 3, kind: 'box', lean: 1.4, headed: { L: 200, a: 60, b: 40, n: 20, high: .011 }, more: z => roses(k, 46, [[0, 268]], z) }),
@@ -218,11 +218,11 @@ export default {
     hold: held('sit', neckUp(24), [[135, 220, 0], [-.11, .575, .2]], [0, 180, 70], [26, 700, 0], { elbows: onLap }) },
   mandolin: { make: k => pear(k, { body: 275, width: 185, depth: 130, ribs: 11, woods: [M.rosewood, M.varnish], S: 325, foot: 85, wide: [30, 38], wood: M.varnish, neckWood: M.varnish, frets: 14, courses: 4, pair: 1, r: .5, gap: 38, bar: [70, 5, 8], tail: 0, string: M.steel, kind: 'flat', lean: .2, headed: { side: [[0, 0], [15, 0], [26, 22], [29, 135], [18, 160], [0, 170]], at: [-1, 1].flatMap(s => range(4, i => [s * 28, 38 + 28 * i])) }, more: z => [...hole(k, 22, 0, 168, z), k.at(k.extrude([[-34, 100], [34, 100], [46, 142], [26, 146], [-26, 146], [-46, 142]].map(all), .0006, M.rosewood), 0, 0, z)] }),
     hold: held('sit', neckUp(28), [[80, 110, -50], [-.04, .605, .17]], [-6, 122, 105], [26, 370, 40], { elbows: [[-1, 1, .3], [.6, -1, .1]] }) },
-  harp: { make: concertHarp, hold: held('sit', [-.2, PI / 2, 0], [[30, 0, 0], [-.13, 0, .62]], [170, 1230, -55], [30, 1120, 60], { elbows: [[-1, -.3, 0], [1, -.4, .2]] }) },
-  'gothic-harp': { make: gothicHarp, hold: held('sit', [-.1, PI / 2, 0], [[-20, 0, 0], [-.115, .565, .31]], [30, 520, -45], [0, 410, 45], { elbows: [[-1, -.6, 0], [.8, -1, 0]] }) },
-  'triple-harp': { make: tripleHarp, hold: held('sit', [-.25, PI / 2, 0], [[-90, 4, 0], [.13, .012, .8]], [40, 920, -60], [90, 1010, 60], { elbows: [[-1, -.4, .2], [1, -.3, 0]] }) },
-  kithara: { make: kithara, hold: held('stand', [0, -.25, .06], [[0, 0, 0], [.275, .95, .185]], [-20, 230, 90], [40, 400, -45], { elbows: [[-1, -.5, .2], [1, -.6, -.2]] }) },
-  psaltery: { make: psaltery, hold: held('sit', [-.45, 0, 0], [[0, 0, -35], [0, .575, .27]], [-130, 210, 70], [130, 250, 70], { elbows: [[-1, -.5, .2], [1, -.5, .2]] }) },
+  harp: { make: concertHarp, hold: held('sit', [-.2, PI / 2, 0], [[30, 0, 0], [-.165, 0, .62]], [170, 1230, -38], [30, 1120, 42], { elbows: [[-1, -.3, 0], [1, -.4, .2]] }) },
+  'gothic-harp': { make: gothicHarp, hold: held('sit', [-.1, PI / 2, 0], [[-20, 0, 0], [-.13, .565, .31]], [30, 520, -36], [0, 410, 36], { elbows: [[-1, -.6, 0], [.8, -1, 0]] }) },
+  'triple-harp': { make: tripleHarp, hold: held('sit', [-.25, PI / 2, 0], [[-90, 4, 0], [.13, .012, .8]], [40, 920, -42], [90, 1010, 42], { elbows: [[-1, -.4, .2], [1, -.3, 0]] }) },
+  kithara: { make: kithara, hold: held('stand', [0, -.25, .06], [[0, 0, 0], [.275, .95, .185]], [-20, 230, 90], [40, 400, -5], { elbows: [[-1, -.5, .2], [1, -.6, -.2]] }) },
+  psaltery: { make: psaltery, hold: held('sit', [-.45, 0, 0], [[0, 0, -35], [0, .575, .27]], [-130, 210, 70], [130, 250, 70], { elbows: [[-1, 0, .4], [1, 0, .4]] }) },
   zither: { make: zither, hold: held('sit', [.32 - PI / 2, 0, PI], [[0, 40, -26], [0, .672, .13]], [130, 110, 45], [-150, 80, 40], { elbows: [[-1, -.3, 0], [1, -.3, 0]] }) },
   balalaika: { make: balalaika, hold: held('sit', neckUp(30), [[190, 0, 0], [-.12, .57, .2]], [0, 180, 80], [26, 480, 20], { elbows: onLap }) },
   banjo: { make: banjo, hold: held('sit', neckUp(25), [[130, 143, 0], [-.11, .58, .2]], [0, 150, 75], [26, 720, 10], { elbows: onLap }) },
@@ -238,10 +238,10 @@ export default {
       ...[-1, 1].map(s => k.tube([[44, 118], [58, 116], [70, 121], [76, 131], [70, 138], [64, 133]].map(([x, y]) => [mm(x) * s, mm(y), z + .001]), .0028, M.ebony, 12, 4)), k.many(disc(k, .003, 0, 0, 0, M.ivory, 6, .003), spread(6, .058).map(x => [x, .117, z + .007]), M.ivory)] }),
     hold: held('sit', neckUp(24), [[100, 260, 0], [-.11, .575, .2]], [0, 190, 80], [26, 730, 0], { elbows: onLap }) },
   archlute: { make: k => theorbo(k, { body: 590, width: 395, depth: 165, ribs: 17, woods: [M.varnish, M.maple], S: 670, foot: 100, wide: [66, 84], long: 1440, box: [205, 68, 48], rose: 372 }), hold: held('sit', neckUp(30), [[170, 240, -40], [-.12, .595, .2]], [10, 180, 125], [26, 700, 50], { elbows: onLap }) },
-  'celtic-harp': { make: celticHarp, hold: held('sit', [-.2, PI / 2, 0], [[-90, 0, 0], [-.06, .015, .785]], [190, 850, -55], [110, 800, 55], { knees: .24, elbows: [[-1, -.4, 0], [1, -.4, .2]] }) },
+  'celtic-harp': { make: celticHarp, hold: held('sit', [-.2, PI / 2, 0], [[-90, 0, 0], [-.06, .015, .785]], [190, 850, -42], [110, 800, 42], { elbows: [[-1, -.4, 0], [1, -.4, .2]] }) },
   oud: { make: k => pear(k, { body: 500, width: 370, depth: 190, ribs: 15, woods: [M.rosewood, M.maple], S: 610, foot: 96, wide: [38, 56], wood: M.walnut, neckWood: M.walnut, courses: 6, pair: 1, lone: 1, r: .6, gap: 74, bar: [118, 14, 9], barWood: M.walnut, last: 4, kind: 'box', lean: .95, headed: { L: 215, a: 42, b: 26, n: 12, size: .95, high: .017 }, more: z => [disc(k, .053, 0, .302, z - .0004, M.pearl, 28), ...roses(k, 47, [[0, 302]], z), k.many(k.bar([0, 0, 0], [0, 0, .0006], .025, M.pearl, 16), [-1, 1].map(s => [s * .092, .2, z - .0004]), M.pearl), ...roses(k, 21, [[-92, 200], [92, 200]], z), k.at(k.extrude([[-30, 150], [0, 142], [30, 150], [37, 196], [24, 238], [0, 246], [-24, 238], [-37, 196]].map(all), .0006, M.rosewood), 0, 0, z)] }),
-    hold: held('sit', neckUp(16), [[150, 230, -50], [-.12, .58, .2]], [0, 190, 125], [22, 660, 50], { elbows: onLap }) },
-  sitar: { make: sitar, hold: held('sit', neckUp(40, -.1), [[150, 90, 0], [-.2, .53, .23]], [10, 330, 165], [40, 830, 130], { elbows: [[-1, .1, .4], [.8, -1, .1]] }) },
+    hold: held('sit', neckUp(16), [[150, 230, -50], [-.12, .58, .2]], [0, 190, 125], [22, 660, 50], { elbows: [[-.1, .2, 1], onLap[1]] }) },
+  sitar: { make: sitar, hold: held('sit', neckUp(40, -.1), [[150, 90, 0], [-.2, .53, .23]], [10, 330, 165], [40, 830, 130], { elbows: [[-.35, .4, .85], [.8, -1, .1]] }) },
   'twelve-string-guitar': { make: k => guitar(k, { body: 505, upper: 298, waist: 280, lower: 412, square: 1, depth: 118, S: 634, foot: 223, wide: [47, 60], wood: M.darkVarnish, rim: M.ebony, neckWood: M.darkVarnish, lift: 3, frets: 20, courses: 6, pair: 1, r: .6, gap: 54, string: M.steel, dots: [3, 5, 7, 9, 12, 15], bar: [168, 34, 8], kind: 'flat', lean: .22, headed: { side: [[0, 0], [24, 0], [37, 22], [41, 212], [0, 217]], at: [-1, 1].flatMap(s => range(6, i => [s * (37 + i * .7), 36 + 32 * i])) }, more: z => [...hole(k, 50, 0, 362, z), k.at(k.extrude([[44, 330], [66, 372], [88, 336], [98, 268], [76, 230], [48, 250], [34, 306]].map(all), .0006, M.rosewood), 0, 0, z), k.many(disc(k, .003, 0, 0, 0, M.ivory, 6, .004), spread(6, .054).flatMap(x => [[x, .212, z + .008], [x, .2, z + .008]]), M.ivory)] }),
     hold: held('sit', neckUp(16), [[140, 300, 0], [-.11, .57, .2]], [0, 300, 95], [26, 790, 0], { elbows: onLap }) },
   'archtop-guitar': { make: archtop, hold: held('sit', neckUp(26), [[140, 300, 0], [-.115, .585, .2]], [0, 330, 95], [26, 830, 10], { elbows: onLap }) },
