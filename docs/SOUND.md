@@ -226,6 +226,12 @@ Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms,
 - `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last quarter of a second, as for the sound card.
 - `sound.wake().createGain()` and its like do not work there. The page then shows one line with a link to the bug.
 
+## A report of a sound
+
+A visitor can report a sound with a form on GitHub or by email. `src/core/report.js` writes both, with the same lines: the page, the sounds that it has asked for (at most 8, the newest one first), the way of the sound, and the browser. To hear what the visitor heard, put the way into the address of the page before the `#`: `?sound=file` for “by file” and `?sound=live` for “live”. A sound that is new on the page needs no work for this, because `about()` of the player remembers it.
+
+When a recording does not load, the player calls `failed()`, and the line under the title says it with the same links. MetroGnome and Conduct say it in their own line. A sound that is no instrument, such as the soft click, tells its name with `remember()`.
+
 ## The pace
 
 A visitor listens and reads at the same time. So what plays by itself never hurries them. `src/core/pace.js` has the rule, and each player takes it from there:

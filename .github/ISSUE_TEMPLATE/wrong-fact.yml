@@ -1,5 +1,5 @@
 name: Report a wrong fact
-description: A text, number, date, note or sound on the site is not correct.
+description: A text, number, date or note on the site is not correct.
 title: "Wrong fact: "
 labels: [bug]
 body:
@@ -15,7 +15,7 @@ body:
     id: wrong
     attributes:
       label: What is wrong?
-      description: Copy the text or the number that is not correct. For a sound, write which instrument and which note.
+      description: Copy the text or the number that is not correct.
     validations:
       required: true
   - type: textarea

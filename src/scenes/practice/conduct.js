@@ -4,7 +4,7 @@ import { stroke } from '../../core/beat.js';
 import { written } from '../../core/following.js';
 import { kept } from '../../core/kept.js';
 import { library } from '../../core/library.js';
-import { button, cite, credits, el } from '../../core/notes.js';
+import { button, cite, credits, el, tellUs } from '../../core/notes.js';
 import { entries, passed, review, shown, wish } from '../../core/review.js';
 import { gnome } from '../../instruments/build/gnome.js';
 import { led } from '../../sound/led.js';
@@ -55,8 +55,8 @@ export default {
       // ---- the visitor conducts ----
       async function begin() {
         sound.wake(); /* a browser allows sound only in the click itself */ const mine = (run = {}); result.hidden = true; go.textContent = 'Stop'; go.classList.add('going'); says.textContent = 'The players get ready\u2026'; mine.desk = desk({ stop, loud: !!level.loud }); mine.desk.say('The players get ready\u2026'); const s = await ready(); if (run !== mine) return; if (!s) { const why = says.textContent; clear(); says.textContent = why; return; }
-        const group = q => s.of[q.voice]?.i, who = (mine.who = led(s, sound, { group, groups: groups.length, entries: level.asks.includes('entries') ? entries(s.events, written(s), group) : [], free: !!level.loud, place: s.place, on: change(s, 1), off: change(s, -1), made: part => { if (run === mine) mine.desk.say(`The players get ready: ${Math.round(part * 100)} %`); }, end: why => { if (run !== mine) return; clear(); if (why instanceof Error) { console.warn(why.message); says.textContent = 'The sounds did not load. Try again.'; } else judge(who, why); } }));
-        open(s, mine); try { await who.ready; } catch (q) { if (run !== mine) return; console.warn(q.message); clear(); says.textContent = 'The sounds did not load. Try again.'; return; } if (run !== mine) return;
+        const group = q => s.of[q.voice]?.i, who = (mine.who = led(s, sound, { group, groups: groups.length, entries: level.asks.includes('entries') ? entries(s.events, written(s), group) : [], free: !!level.loud, place: s.place, on: change(s, 1), off: change(s, -1), made: part => { if (run === mine) mine.desk.say(`The players get ready: ${Math.round(part * 100)} %`); }, end: why => { if (run !== mine) return; clear(); if (why instanceof Error) { console.warn(why.message); says.replaceChildren('The sounds did not load. Try again. ', ...tellUs('sound')); } else judge(who, why); } }));
+        open(s, mine); try { await who.ready; } catch (q) { if (run !== mine) return; console.warn(q.message); clear(); says.replaceChildren('The sounds did not load. Try again. ', ...tellUs('sound')); return; } if (run !== mine) return;
         mine.pad = pad(eng, { tap: level.tap, still, period: () => who.who.period, beat }); mine.sign = el('button', { type: 'button', className: 'sign', hidden: true }); mine.sign.onpointerdown = q => cue(q.timeStamp); mine.sign.onclick = q => { if (!q.detail) cue(q.timeStamp); }; mine.pad.node.append(mine.sign); mine.pad.node.focus({ preventScroll: true }); mine.idle = performance.now(); mine.desk.quiet(true); mine.sheet.run({ time: who.time, get going() { return run === mine; } }, 0); boss.visible = !still && help().part === 1; if (boss.visible && chief) chief.visible = false; eng.index(); eng.home(); mine.desk.say(level.tap ? 'Tap the beat.' : 'Draw the beat.'); says.textContent = 'The players look at you.';
       }
       /** A beat of the hand. While the gnome shows the way before the music, the visitor can join him at each beat of the bar. Returns false when the players did not take it. */

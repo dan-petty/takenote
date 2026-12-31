@@ -79,10 +79,10 @@ export class FilePlayer extends Player {
   // ---- Notes of the hands ----
   play(id, note, { at = 0, dur = null, force = PLAIN, bend = 0, gain = 1, rise = 0, fall = 0 } = {}) {
     const from = performance.now(), v = { id, note, at, dur, force, bend, gain, rise, fall, turn: this.turn, ended: false, until: null, high: () => 0, get since() { return v.of ? v.of.ear.seen() - at : -1; }, stop: (later = 0) => { if (v.until != null || v.rings) return; v.until = Math.max(at + .06, (performance.now() - from) / 1000 + later); v.of?.let(); } }; if (globalThis.document?.hidden) return v; // a page that nobody sees is silent, also when it plays by itself
-    if (!this.hand) { const hand = (this.hand = []); queueMicrotask(() => { this.hand = null; this.sing(hand).catch(e => console.warn(e.message)); }); } this.hand.push(v); return v;
+    if (!this.hand) { const hand = (this.hand = []); queueMicrotask(() => { this.hand = null; this.sing(hand).catch(e => this.fail(e, v.turn)); }); } this.hand.push(v); return v;
   }
   async sing(hand) {
-    if (hand[1]) for (const v of [...hand]) { const s = v.dur == null && await this.about(v.id); if (s?.recipe && !Object.hasOwn(makes, s.recipe)) { hand.splice(hand.indexOf(v), 1); this.sing([v]).catch(e => console.warn(e.message)); } } if (!hand[0]) return; // a held note that is made only for some seconds needs its own element
+    if (hand[1]) for (const v of [...hand]) { const s = v.dur == null && await this.about(v.id); if (s?.recipe && !Object.hasOwn(makes, s.recipe)) { hand.splice(hand.indexOf(v), 1); this.sing([v]).catch(e => this.fail(e, v.turn)); } } if (!hand[0]) return; // a held note that is made only for some seconds needs its own element
     const [v] = hand, { turn } = v, from = performance.now(), key = keyOf(v), alone = hand.length === 1 && !v.at && !v.bend && v.gain === 1 && !v.rise && !v.fall, one = alone && v.dur == null; let take = alone && (one ? color(v.force) === PLAIN : v.force === this.near?.force) ? this.first.get(key) : null;
     if (take) this.first.delete(key); else take = await this.mix(hand, one);
     if (!take) return; if (one) take.loud = loud(v.force); /* several notes together are softer in the file: the volume gives that back, as far as there is room */ if (turn !== this.turn || (hand.every(v => v.until != null) && performance.now() - from > 400)) return this.drop(take); /* its recording came too late: the next note has it */ take.voices = hand; for (const v of hand) { v.of = take; if (take.rings) v.until = null; v.rings = take.rings; }
