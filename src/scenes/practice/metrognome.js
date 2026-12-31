@@ -1,10 +1,12 @@
 // The room of the MetroGnome: a metronome that one can see. A gnome beats the time like a conductor, and each click comes at the lowest place of his baton.
 // The sound card is the clock: sound/metronome.js gives it the clicks ahead of time and says which moment one hears now, and tick() puts his arm where it belongs at that moment. Only his arm, his hat and his lamp are drawn again.
+import { armAt } from '../../core/arm.js';
 import { BETWEEN, FASTEST, METERS, SINK, SLOWEST, beatAt, betweenOf, meterOf, namesOf, sinkAt, tapper, wayOf } from '../../core/beat.js';
+import { noFlashing } from '../../core/calm.js';
 import { kept } from '../../core/kept.js';
 import { button, cite, credits, el, tellUs } from '../../core/notes.js';
 import { M } from '../../core/materials.js';
-import { SIZE, gnome, tipAt } from '../../instruments/build/gnome.js';
+import { SIZE, gnome } from '../../instruments/build/gnome.js';
 import { CLICKS } from '../../sound/click.js';
 import { metronome } from '../../sound/metronome.js';
 import { START, setupOf, slug, within } from './setup.js';
@@ -16,12 +18,11 @@ const REFS = [
 /** What the visitor has chosen stays on this device. */
 const memory = kept('takenote-metrognome');
 const FLOOR = .62; // half of the width of the plate under him
-const CALM = .34; // seconds between two flashes: more than three in a second can harm
 
 export default {
   async build({ eng, kit, side, arg, setArg, refresh, sound, still }) {
-    const { T, Links } = kit, s = setupOf(memory.get(), arg), man = gnome(kit), root = Object.assign(new T.Group(), { userData: { era: 3 } }), way = new Links([], 'guide', { width: 1.6, alpha: .8 }), stage = eng.canvas.parentElement, V = (x, y, z) => new T.Vector3(x, y, z), phone = eng.w <= 620;
-    const m = metronome(sound, s, { ended: () => state() }), flash = el('div', { className: 'beat-flash', 'aria-hidden': 'true' }), tap = tapper(); let asked = false, last = null, sink = null, lit = 0, beat = null, flashed = -1, loop = 0, lock = null, places = [], told = 0; stage.append(flash);
+    const { T, Links } = kit, s = setupOf(memory.get(), arg), man = gnome(kit), root = Object.assign(new T.Group(), { userData: { era: 3 } }), way = new Links([], 'guide', { width: 1.6, alpha: .8 }), V = (x, y, z) => new T.Vector3(x, y, z), phone = eng.w <= 620;
+    const m = metronome(sound, s, { ended: () => state() }), tap = tapper(); let asked = false, last = null, sink = null, lit = 0, beat = null, loop = 0, lock = null, places = [], told = 0;
     root.add(kit.at(kit.cyl(.6, FLOOR, .03, { ...M.spruce, tone: .9, kind: kit.KIND.ground }, 64), 0, -.03, 0), man.node, way); man.node.userData.label = { name: 'MetroGnome', note: 'Click: he begins or stops.', act: () => toggle() };
 
     // ---- what one can change ----
@@ -29,7 +30,7 @@ export default {
     const less = button('\u2212', () => plus(-1), 'line step'), more = button('+', () => plus(1), 'line step'), typed = number({ className: 'bpm', 'aria-label': 'Tempo: beats a minute' }, bpm => set({ bpm }, true)), slider = el('input', { type: 'range', min: SLOWEST, max: FASTEST, step: 1, 'aria-label': 'Tempo' }), name = el('output', { className: 'name' }), counts = el('span', { className: 'counts' }), go = button('Start', () => toggle(), 'line go'), tapping = button('Tap the tempo', null, 'line'), lamps = el('div', { className: 'lamps', 'aria-hidden': 'true' }), says = el('p', { className: 'now', role: 'status' });
     less.setAttribute('aria-label', 'Slower by 1'); more.setAttribute('aria-label', 'Faster by 1'); slider.oninput = () => set({ bpm: +slider.value }); slider.onchange = () => set({}, true);
     // The moment of the finger counts, and not the click after it. A key and a screen reader send a click without a finger.
-    const hit = e => { const bpm = tap(e.timeStamp / 1000); if (bpm) set({ bpm }, true); says.textContent = bpm ? `${bpm} ${meterOf(s.meter).counts} a minute.` : 'Tap again, in time.'; clearTimeout(told); told = setTimeout(() => { if (!m.going) says.textContent = ''; }, 4000); }; tapping.onpointerdown = e => { if (!e.button) hit(e); }; tapping.onclick = e => { if (!e.detail) hit(e); };
+    const hit = e => { const { bpm, more, even } = tap(e.timeStamp / 1000); if (bpm) set({ bpm }, true); says.textContent = bpm ? `${bpm} ${meterOf(s.meter).counts} a minute.` : !even ? 'Tap evenly, and he follows.' : more > 1 ? 'Two more taps.' : 'One more tap.'; clearTimeout(told); told = setTimeout(() => { told = 0; if (!m.going) says.textContent = ''; }, 4000); }; tapping.onpointerdown = e => { if (!e.button) hit(e); }; tapping.onclick = e => { if (!e.detail) hit(e); };
     const pick = (label, key, list, on = v => ({ [key]: v })) => { const b = el('select', {}, list.map(([v, t]) => el('option', { value: v }, t))); b.value = s[key]; b.onchange = () => set(on(typeof START[key] === 'number' ? +b.value : b.value), true); return Object.assign(el('label', {}, el('span', {}, label), b), { box: b }); }, tick_ = (label, key) => { const c = el('input', { type: 'checkbox', checked: s[key] }); c.onchange = () => set({ [key]: c.checked }, true); return el('label', { className: 'check' }, c, el('span', {}, label)); }, some = (n, one = 'bar') => `${n} ${one}${n === 1 ? '' : 's'}`;
     const meter = pick('Meter', 'meter', METERS.map(x => [x.id, x.name])), between = pick('Between the beats', 'between', []), goal = number({ value: s.goal }, v => set({ goal: v }, true)), fold = (title, open, ...all) => el('details', { open }, el('summary', {}, el('span', {}, title)), el('div', { className: 'fields' }, ...all));
     const words = () => {
@@ -37,37 +38,37 @@ export default {
       const fits = BETWEEN.filter(b => b.suits(x)).map(b => [b.id, b.name]); if (between.box.children.length !== fits.length || between.box.lastChild?.value !== fits.at(-1)[0]) between.box.replaceChildren(...fits.map(([v, t]) => el('option', { value: v }, t))); between.box.value = s.between; if (lamps.children.length !== x.beats.length) lamps.replaceChildren(...x.beats.map((_, i) => el('i', {}, String(i + 1))));
     };
     /** done: the visitor has let go of it, so the address and the memory of the device change too. */
-    const set = (more, done) => { if (more.meter) more.between = betweenOf(more.between ?? s.between, meterOf(more.meter)).id; Object.assign(s, more); const { way: _, flash: _f, shake: _s, ...time } = more; if (Object.keys(time).length) m.change(time).catch(quiet); if ('bpm' in more || 'meter' in more || 'way' in more) air(); words(); if (done) { memory.set(s); setArg(`${s.bpm}-${slug(s.meter)}`); } };
+    const set = (more, done) => { if (more.meter) more.between = betweenOf(more.between ?? s.between, meterOf(more.meter)).id; Object.assign(s, more); const { way: _, shake: _s, ...time } = more; if (Object.keys(time).length) m.change(time).catch(quiet); if ('bpm' in more || 'meter' in more || 'way' in more) air(); words(); if (done) { memory.set(s); setArg(`${s.bpm}-${slug(s.meter)}`); } };
     /** The way of the baton as a thin line in the air, with a number at each beat. */
-    const air = () => { const all = meterOf(s.meter).beats.map((_, k) => beatAt(s, 0, k)), w = wayOf(all), at = p => V(...tipAt(p)).add(V(0, SIZE.box, 0)); way.set(s.way ? [w.line.map(at)] : []); places = s.way ? w.beats.map(at) : []; eng.touch(); refresh(); };
+    const air = () => { const all = meterOf(s.meter).beats.map((_, k) => beatAt(s, 0, k)), w = wayOf(all), at = p => V(...armAt(p).tip).add(V(0, SIZE.box, 0)); way.set(s.way ? [w.line.map(at)] : []); places = s.way ? w.beats.map(at) : []; eng.touch(); refresh(); };
 
     // ---- begin and stop ----
     const state = () => { const on = asked || m.going; go.textContent = on ? 'Stop' : 'Start'; go.classList.toggle('going', on); says.setAttribute('aria-live', on ? 'off' : 'polite'); /* the clicks are what one listens to */ if (!on) { says.textContent = ''; lock?.release().catch(() => {}); lock = null; if (last) sink = { from: last, at: performance.now() }; show(null, 0); words(); } };
-    const quiet = e => { console.warn(e.message); asked = false; m.stop(); state(); says.replaceChildren('This sound did not load. Try the soft click. ', ...tellUs('sound')); };
+    const quiet = e => { console.warn(e.message); asked = false; m.stop(); state(); clearTimeout(told); told = 0; /* what he says about the taps ends now, and this stays */ says.replaceChildren('This sound did not load. Try the soft click. ', ...tellUs('sound')); };
     async function toggle() {
-      if (asked || m.going) { asked = false; m.stop(); return state(); } asked = true; sink = null; beat = null; state(); says.textContent = 'He lifts the baton.'; try { await m.start(); } catch (e) { return quiet(e); } asked = false; state(); if (still) follow();
+      if (asked || m.going) { asked = false; m.stop(); return state(); } asked = true; beat = null; state(); says.textContent = 'He lifts the baton.'; try { await m.start(); } catch (e) { return quiet(e); } asked = false; state(); if (still) follow();
       try { lock = await navigator.wakeLock?.request('screen'); if (!m.going) lock?.release(); } catch { /* the screen may sleep then */ }
     }
     const follow = () => { cancelAnimationFrame(loop); loop = requestAnimationFrame(() => { if (!m.going) return; tell(m.pose(), m.now()); follow(); }); }; // without motion only the row of numbers changes
 
     // ---- each picture ----
     const show = (b, since) => { const k = b && since < .5 ? b.k : -1; [...lamps.children].forEach((e, i) => e.classList.toggle('on', i === k)); };
-    /** What is beside the drawing: the row of numbers, the words, the flash and the vibration. b: the beat for the baton, now: the same, or a silent one. */
+    /** What is beside the drawing: the row of numbers, the words and the vibration. b: the beat for the baton, now: the same, or a silent one. */
     const tell = ({ beat: b, since }, now) => {
       const loud = b && now && !now.silent; show(loud ? b : null, 0); if (now && now !== beat) {
-        const bar = beat?.bar !== now.bar; beat = now; if (bar) { says.textContent = now.lead ? 'He counts in.' : now.silent ? `Bar ${now.bar + 1}. Silent: keep the time.` : `Bar ${now.bar + 1}`; words(); } if (loud && s.shake) navigator.vibrate?.(now.k ? 25 : 60);
-        if (loud && s.flash && !still && now.t - flashed > CALM) { flashed = now.t; flash.animate([{ opacity: now.k ? .3 : .6 }, { opacity: 0 }], { duration: 240, easing: 'ease-out' }); }
+        const bar = beat?.bar !== now.bar; beat = now; if (bar) { if (!told) /* what he says about the taps stays for a moment */ says.textContent = now.lead ? 'He counts in.' : now.silent ? `Bar ${now.bar + 1}. Silent: keep the time.` : `Bar ${now.bar + 1}`; words(); } if (loud && s.shake) navigator.vibrate?.(now.k ? 25 : 60);
       }
     };
     const put = (at, level, loud) => { if (!last || Math.hypot(at[0] - last[0], at[1] - last[1]) > 1e-4) { man.put(at); last = at; eng.stir(...man.moves); } const step = Math.round(level * 16) / 16; if (step !== lit) { lit = step; man.light(step, loud); eng.stir(man.lamp); } };
+    const sunk = to => { if (!sink) return to; const sec = (performance.now() - sink.at) / 1000, at = sinkAt(sink.from, sec, to); if (sec >= SINK) sink = null; return at; };
     const tick = () => {
-      if (still) return; if (m.going) { const p = m.pose(), now = m.now(); put(p.at, p.beat && !now?.silent ? (p.beat.k || !s.strong ? .7 : 1) * Math.exp(-p.since / .13) : 0, s.click !== 'none'); return tell(p, now); }
-      if (sink) { const sec = (performance.now() - sink.at) / 1000; put(sinkAt(sink.from, sec), 0, false); if (sec >= SINK) sink = null; }
+      if (still) return; if (m.going) { const p = m.pose(), now = m.now(); put(sunk(p.at), p.beat && !now?.silent ? (p.beat.k || !s.strong ? .7 : 1) * Math.exp(-p.since / .13) : 0, s.click !== 'none'); return tell(p, now); }
+      if (sink) put(sunk(), 0, false);
     };
 
     side.append(el('div', { id: 'part-panel', className: 'parts plain practice' },
-      el('section', { className: 'player' }, el('div', { className: 'tempo' }, less, typed, more, el('p', {}, name, counts)), el('div', { className: 'pair' }, go, tapping), lamps, says, slider) /* on a phone only the first of them are in sight */,
-      el('section', { className: 'fields' }, meter, between, pick('Sound', 'click', CLICKS.map(c => [c.id, c.name])), tick_('The first beat is stronger', 'strong'), tick_('Show the way of the baton', 'way'), !still && tick_('Flash the whole picture', 'flash'), 'vibrate' in navigator && navigator.maxTouchPoints > 0 && tick_('Vibrate on each beat', 'shake')),
+      el('section', { className: 'player' }, el('div', { className: 'tempo' }, less, typed, more, el('p', {}, name, counts)), el('div', { className: 'pair' }, go, tapping), el('div', { className: 'beat-row' }, lamps, noFlashing()), says, slider) /* on a phone only the first of them are in sight */,
+      el('section', { className: 'fields' }, meter, between, pick('Sound', 'click', CLICKS.map(c => [c.id, c.name])), tick_('The first beat is stronger', 'strong'), tick_('Show the way of the baton', 'way'), 'vibrate' in navigator && navigator.maxTouchPoints > 0 && tick_('Vibrate on each beat', 'shake')),
       fold('Faster step by step', s.by > 0, pick('Faster by', 'by', [[0, 'Off'], ...[1, 2, 3, 4, 5, 8, 10].map(n => [n, some(n, 'beat')])]), pick('After', 'every', [1, 2, 4, 8, 16].map(n => [n, some(n)])), el('label', {}, el('span', {}, 'Up to'), goal), el('p', {}, 'If the goal is slower than the tempo, he gets slower.')),
       fold('Silent bars', s.rest > 0, pick('Silent', 'rest', [[0, 'Off'], ...[1, 2, 4].map(n => [n, some(n)])]), pick('After', 'play', [1, 2, 3, 4, 8].map(n => [n, some(n)])), el('p', {}, 'The clicks stop, and he waits with his baton above. Go on alone. When he comes back, you hear if you kept the time.')),
       fold('Count-in', s.lead > 0, pick('Before bar 1', 'lead', [[0, 'Off'], ...[1, 2].map(n => [n, some(n)])])),
@@ -75,11 +76,11 @@ export default {
     /** The space bar, as on a music program. On a button or in a field it has its own work. */
     const key = e => { if (e.key !== ' ' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(e.target.tagName)) return; e.preventDefault(); toggle(); }; addEventListener('keydown', key);
     man.put(m.pose().at); air(); words();
-    const box = new T.Box3(V(SIZE.left, 0, -.2), V(Math.max(SIZE.right, FLOOR), SIZE.high, FLOOR)), az = -.14, pol = 1.4;
+    const box = new T.Box3(V(SIZE.left, 0, -.2), V(Math.max(SIZE.right, FLOOR), SIZE.high, Math.max(SIZE.front, FLOOR))), az = .05, pol = 1.4;
     return {
       root, rests: true, thing: 1.1, title: 'MetroGnome', caption: 'He beats the time, and you see each beat before you hear it. Press him, or press Start.', view: { ...kit.framing([box], az, pol, phone ? [.03, .02, .02] : [.2, .12, .12]), az, pol }, radius: 2.2, entire: true,
-      tick, credits: credits(REFS), signs: () => places.map((at, i) => ({ text: String(i + 1), at: () => V(at.x, at.y - .05, at.z), right: V(1, 0, 0), down: V(0, -1, 0), w: .1, h: .085, big: .08, bare: true })), hint: d => (d.act ? 'Click: he begins or stops.' : ' '),
-      leave() { if (asked || m.going) toggle(); }, end() { m.stop(); clearTimeout(told); cancelAnimationFrame(loop); lock?.release().catch(() => {}); removeEventListener('keydown', key); flash.remove(); },
+      tick, credits: credits(REFS), signs: () => { const k = places.length > 5 ? .8 : 1; /* six stand close together */ return places.map((at, i) => ({ text: String(i + 1), at: () => V(at.x, at.y - .05, at.z), right: V(1, 0, 0), down: V(0, -1, 0), w: .1 * k, h: .085 * k, big: .08 * k, bare: true })); }, hint: d => (d.act ? 'Click: he begins or stops.' : ' '),
+      leave() { if (asked || m.going) toggle(); }, end() { m.stop(); clearTimeout(told); cancelAnimationFrame(loop); lock?.release().catch(() => {}); removeEventListener('keydown', key); },
     };
   },
 };

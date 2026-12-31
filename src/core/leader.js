@@ -11,16 +11,17 @@ export const wanted = { get on() { return kept; }, set on(v) { kept = !!v; try {
  * follow(show): show is what perform() gives back, or null at the end. tick(): call it in each picture; it draws nothing when nothing moves.
  */
 export function leader({ eng, kit, still }, { box = true, size = 1 } = {}) {
-  const { T } = kit, man = gnome(kit, { box }), node = kit.group(man.node), { high, left, right } = SIZE, LOOK = [.36, .95] /* so far to the side and above he is seen on the page */, own = kit.framing([new T.Box3(new T.Vector3(left, 0, -.2), new T.Vector3(right, high, .2))], ...LOOK), back = new T.Quaternion().setFromEuler(new T.Euler(LOOK[1] - Math.PI / 2, LOOK[0], 0, 'YXZ')).invert(); node.scale.setScalar(size); node.userData.label = { name: 'The MetroGnome', note: 'He beats the time of this piece.' }; let score = null, beats = [], show = null, last = pose([], 0).at, sink = null, lit = 0; man.put(last);
+  const { T } = kit, man = gnome(kit, { box }), node = kit.group(man.node), { high, left, right, front } = SIZE, LOOK = [.36, .95] /* so far to the side and above he is seen on the page */, own = kit.framing([new T.Box3(new T.Vector3(left, 0, -.2), new T.Vector3(right, high, front))], ...LOOK), back = new T.Quaternion().setFromEuler(new T.Euler(LOOK[1] - Math.PI / 2, LOOK[0], 0, 'YXZ')).invert(); node.scale.setScalar(size); node.userData.label = { name: 'The MetroGnome', note: 'He beats the time of this piece.' }; let score = null, beats = [], show = null, last = pose([], 0).at, sink = null, lit = 0; man.put(last);
   const put = at => { if (Math.hypot(at[0] - last[0], at[1] - last[1]) < 1e-4) return; man.put(last = at); eng.stir(...man.moves); }, light = v => { v = Math.round(v * 12) / 12; if (!box || v === lit) return; man.light(lit = v, true); eng.stir(man.lamp); };
+  const sunk = to => { if (!sink) return to; const sec = (performance.now() - sink.at) / 1000, at = sinkAt(sink.from, sec, to); if (sec >= SINK) sink = null; return at; };
   return {
     node, wide: own.aspect,
     stand(x, y, high) { const k = high / own.height / eng.scale(); node.scale.setScalar(k); node.quaternion.copy(eng.cam.quaternion).multiply(back); node.position.copy(eng.unproject(x + high * own.aspect / 2, y + high / 2, -.8)).sub(new T.Vector3(...own.target).multiplyScalar(k).applyQuaternion(node.quaternion)); }, // close to the viewer, so nothing of the drawing stands before him
     lead(next, from = 0, speed = 1) { if (next !== score) { score = next; beats = follow(next); } if (still || !node.visible || !beats.length) return 0; const first = beats[0], one = Math.min(1, Math.max(.3, first.usual)); return (from > .05 ? one : one - first.t) / speed; },
     follow(play) { if (!play && show) { sink = { from: last, at: performance.now() }; } show = play; },
     tick() {
-      if (still || !node.visible) return; if (show) { const p = pose(beats, show.time(true)); put(p.at); return light(p.beat ? (p.beat.k ? .7 : 1) * Math.exp(-p.since / .13) : 0); }
-      if (sink) { const sec = (performance.now() - sink.at) / 1000; put(sinkAt(sink.from, sec)); light(0); if (sec >= SINK) sink = null; }
+      if (still || !node.visible) return; if (show) { const p = pose(beats, show.time(true)); put(sunk(p.at)); return light(p.beat ? (p.beat.k ? .7 : 1) * Math.exp(-p.since / .13) : 0); }
+      if (sink) { put(sunk()); light(0); }
     },
   };
 }
