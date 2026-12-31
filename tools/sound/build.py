@@ -4,7 +4,7 @@ usage: python tools/sound/build.py GROUP [instrument or instrument:note ...]   r
        python tools/sound/build.py --merge                  writes data/sounds.json from all groups
 A manifest: { "sources": { "vsco": { "title", "publisher", "url", "license" } }, "items": { "violin": { "source": "vsco", "what": "Solo violin with vibrato", "kind": "hold", "base": "https://.../", "notes": { "55": "file.wav" } } } }
 notes: the MIDI number that SOUNDS (the A of 440 Hz is 69) and the file. The tool measures each note and stops when the file has another pitch: names of files are often one octave off. A piece of a longer recording: "file.wav#t=12.3,15.8" (seconds). After it can follow "&loop=.41,.98" (this loop in the piece, for a voice with vibrato: the tool only finds the best end within 12 ms) and "&cents=-12" (the mean pitch, measured by hand). "&db=-1.5" makes one note softer than the tool would, when it is louder than its neighbors; it cannot make a note louder, because the peaks have no room. "&after=.02": so many seconds of silence after the end, when one hears the encoder there. Several pieces of one note, for a note that is short: "file.ogg#t=.47,.8;13.6,14.2;1.3,1.5" (see grown; it needs the key clean). A file in a zip on a server that sends pieces: "https://.../archive.zip!/folder/file.wav". A list of notes that are built already, ["bass 60", "tenor 60"], gives these voices together: a choir.
-kind: hold (a loop goes on while the key is down), ring (it dies away by itself), hit (no pitch). More keys: sec, fade (the longest cross-fade at the end of the loop in seconds, normally .25; the tool takes a shorter one when the pitch moves a little and a long one makes a hole in the loudness), least (the shortest loop, normally 1.2 s; for short notes with a steady tone), even (0 to 1: how much of a slow swell the tool takes away, as a hand on the loudness knob would), rise (seconds until a piece is at full loudness, normally .003), clean (for notes out of a piece of music: the share that stays of what lies between the partials, see tuned), fade (seconds at the end; for a gong that rings longer than its file), gain, release, damped (a ring that stops with the key), checked (a reason why the pitch cannot be measured, for bells), pads (for hit: [[36, "Long kick"], [46, "Open hi-hat"]], the recordings that a visitor can play, each with its name; the first one is the usual stroke).
+kind: hold (a loop goes on while the key is down), ring (it dies away by itself), hit (no pitch). More keys: sec, fade (the longest cross-fade at the end of the loop in seconds, normally .25; the tool takes a shorter one when the pitch moves a little and a long one makes a hole in the loudness), least (the shortest loop, normally 1.2 s; for short notes with a steady tone), even (0 to 1: how much of a slow swell the tool takes away, as a hand on the loudness knob would), rise (seconds until a piece is at full loudness, normally .003), clean (for notes out of a piece of music: the share that stays of what lies between the partials, see tuned), fade (seconds at the end; for a gong that rings longer than its file), gain, release, damped (a ring that stops with the key), checked (a reason why the pitch cannot be measured, for bells), waves (for a held sound with a tone below its note: after so many waves of the note it is the same again; 2 for an organ with a stop one octave lower), pads (for hit: [[36, "Long kick"], [46, "Open hi-hat"]], the recordings that a visitor can play, each with its name; the first one is the usual stroke).
 as: { "voice": { "as": "tenor", "what": "A tenor sings ..." } } gives a model that shows only one part of an instrument the sound of the whole one. Its text must say so.
 """
 import os
@@ -44,13 +44,14 @@ def pitch(x, sr, note):
     elif max(up.values()) > .985 * sure: fault = f'it repeats also {max(up, key=up.get)} times faster: it sounds higher'
     return dict(cents=c, sure=round(sure, 3), fault=fault)
 
-def mean(path, at, note):
+def mean(path, at, note, waves=1):
     """The pitch of a held note in cents beside the note. pitch() sees only a third of a second, and players move after that. This is the mean over the loop, for that is what one hears of a long note. It goes up to 3 cents toward the mean of the first second, for a short note has only that.
-    The sound is compared with itself about 4 ms later, in windows of 20 ms or more: that is short enough for a vibrato."""
-    x, sr = sf.read(path); s, e = (int(round(t * sr)) for t in at); T = sr / (440 * 2 ** ((note - 69) / 12)); n = max(1, round(.004 * sr / T)); far = min(200, 400 // n // 8 * 8); cents = np.arange(-far, far + 1, 8); w = int(max(.02 * sr, 3 * T) + 1.13 * n * T) + 2; y = np.r_[x[:e], np.resize(x[s:e], w)]
+    The sound is compared with itself about 4 ms later, in windows of 20 ms or more: that is short enough for a vibrato. waves: after so many waves of the note the sound is the same again."""
+    x, sr = sf.read(path); s, e = (int(round(t * sr)) for t in at); T = sr / (440 * 2 ** ((note - 69) / 12)); n = waves * max(1, round(.004 * sr / T / waves)); far = min(200, 400 // n // 8 * 8); cents = np.arange(-far, far + 1, 8); w = int(max(.02 * sr, 3 * T) + 1.13 * n * T) + 2; y = np.r_[x[:e], np.resize(x[s:e], w)]
     def over(a, b):
-        out = []
-        for i in range(a, b, sr // 200): r = [alike(y[i:i + w], n * T * 2 ** (-c / 1200)) for c in cents]; k = min(max(int(np.argmax(r)), 1), len(r) - 2); a, b, c = r[k - 1:k + 2]; out.append(cents[k] + 8 * np.clip(.5 * (a - c) / (a - 2 * b + c - 1e-12), -1, 1))
+        out = []; sure = []
+        for i in range(a, b, sr // 200): r = [alike(y[i:i + w], n * T * 2 ** (-c / 1200)) for c in cents]; k = min(max(int(np.argmax(r)), 1), len(r) - 2); a, b, c = r[k - 1:k + 2]; sure.append(b); out.append(cents[k] + 8 * np.clip(.5 * (a - c) / (a - 2 * b + c - 1e-12), -1, 1))
+        if np.mean(sure) < .5: raise ValueError(f'it does not repeat with this pitch ({np.mean(sure):.2f}): perhaps it needs the key waves')
         return float(np.mean(out))
     long = over(s, e); return long + float(np.clip((over(sr // 10, min(e, int(1.1 * sr))) - long) / 2, -3, 3))
 
@@ -167,7 +168,7 @@ def note(inst, item, key, name):
     else: n = min(len(x) // 2, int(item.get('fade', .6 if kind == 'ring' else .15) * sr)); x[-n:] *= np.cos(np.linspace(0, np.pi / 2, n)) ** 2; x = np.r_[x, np.zeros(int(float(part.get('after', 0)) * sr))] # the encoder leaves some noise in its last block
     to = ROOT / 'assets/sound' / inst / f'{key}.mp3'; to.parent.mkdir(parents=True, exist_ok=True); sf.write(to, x, sr, format='MP3', subtype='MPEG_LAYER_III', bitrate_mode='VARIABLE', compression_level=.6)
     if joints: out['joints'] = joints
-    if 'loop' in out: out['loop'] = seam(to, out['loop']); c = out.get('cents', 0); out['cents'] = c + round(mean(to, out['loop'], int(key) + c / 100))
+    if 'loop' in out: out['loop'] = seam(to, out['loop']); c = out.get('cents', 0); out['cents'] = c + round(mean(to, out['loop'], int(key) + c / 100, item.get('waves', 1)))
     return dict(out, file=f'{inst}/{key}.mp3', bytes=to.stat().st_size, url=url)
 
 def build(group, only):
