@@ -123,6 +123,7 @@ A need is one of the choices in `MENUS` of `src/core/join.js`, for example `eyes
 | --- | --- |
 | `tunes` | One button for each. `name` stands beside it from the beginning, and `was` comes at the end. `as: 0` plays the first tune again |
 | `play` | Lines that sound together: `on` is the instrument, `notes` are MIDI numbers, `each` is the length in seconds. A list inside `notes` is a chord, and `null` is a rest. `62.2` lies between two keys. `last`, `at`, `times`, `force` and `bend` can be left out |
+| `loud` | A gain for a tune that is louder than the others beside it. The page brings recordings to the same loudness, but it only estimates that of a calculated instrument |
 | `mix` | `true` puts the tunes in a new order each time |
 | `pick`, `marks` | The words of the choice: one tune of all, or one word for each tune. Without them the lesson comes when all has been heard |
 | `right` | The tune or the word that is right, if there is one |

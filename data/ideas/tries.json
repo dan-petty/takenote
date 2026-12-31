@@ -9,7 +9,7 @@
 {"name":"The second step low","play":[{"on":"sitar","notes":[60,61,64,61,60],"each":[1,1,0.5,0.5,2]},{"on":"sitar","notes":[[48,55],[48,55],[48,55]],"each":2,"force":0.35}]}]},
 {"ask":"old-sound","n":1,"mix":true,"pick":"I like this one","tunes":[
 {"was":"A harpsichord, the oldest kind of the three","play":[{"on":"harpsichord","notes":[43,50,59,57,59,50,59,50,43,50,59,57,59,50,59,50],"each":0.21,"last":1}]},
-{"was":"A fortepiano, an early piano","play":[{"on":"fortepiano","notes":[43,50,59,57,59,50,59,50,43,50,59,57,59,50,59,50],"each":0.21,"last":1}]},
+{"was":"A fortepiano, an early piano","loud":0.52,"play":[{"on":"fortepiano","notes":[43,50,59,57,59,50,59,50,43,50,59,57,59,50,59,50],"each":0.21,"last":1}]},
 {"was":"A modern grand piano","play":[{"on":"grand-piano","notes":[43,50,59,57,59,50,59,50,43,50,59,57,59,50,59,50],"each":0.21,"last":1}]},
 {"name":"The harpsichord again, with the low pitch of many old instruments (A at 415 Hz)","later":true,"play":[{"on":"harpsichord","notes":[43,50,59,57,59,50,59,50,43,50,59,57,59,50,59,50],"each":0.21,"last":1,"bend":-1.01}]}]},
 {"ask":"strange","n":2,"mix":true,"marks":["Unpleasant","In between","Pleasant"],"tell":"Tsimane listeners in the rainforest of Bolivia rated smooth and rough chords as equally pleasant.","tunes":[
