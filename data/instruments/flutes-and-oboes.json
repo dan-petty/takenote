@@ -630,8 +630,8 @@
           "ref": 28
         },
         {
-          "text": "Old whistles can be bad for you. Many had a plug of lead in the mouthpiece, and the brand Generation used lead too before it changed to plastic.",
-          "ref": 28
+          "text": "Old whistles can be bad for you. Many had a plug of lead in the mouthpiece, and lead is poisonous, above all for children. Look at an old one, but do not blow it.",
+          "ref": 170
         },
         {
           "text": "An inventor from Pennsylvania made a whistle in 1921 with a spring lever that bends each note down by a half step. Popular Mechanics printed an article about it.",
@@ -668,7 +668,8 @@
         29,
         30,
         155,
-        14
+        14,
+        170
       ]
     },
     {
@@ -4407,6 +4408,12 @@
       "publisher": "Wikipedia (Italian)",
       "url": "https://it.wikipedia.org/wiki/Flauto_dolce",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Lead poisoning",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health",
+      "read": "2026-12-31"
     }
   ]
 }

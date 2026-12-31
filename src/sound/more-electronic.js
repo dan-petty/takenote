@@ -2,6 +2,7 @@
 // The first half fills lists of samples with plain arithmetic, so that node can test the pitch, the loudness and the loops. The recipes at the end play them. See docs/SOUND.md.
 // This file does not import recipes.js, which imports this one: a circle of modules fails when a page loads them in another order.
 import { dice, fretted, ladder, speech, string } from './electric.js';
+import { samples } from './gate.js';
 import { level } from './tone.js';
 
 const TAU = 2 * Math.PI, near = (v, n = 1) => Math.max(n, Math.round(v)), up = s => 2 ** (s / 12), ease = x => (x <= 0 ? 0 : x >= 1 ? 1 : .5 - .5 * Math.cos(Math.PI * x));
@@ -92,13 +93,8 @@ const kept = new Map(), step = f => Math.max(1, Math.round(f * 5)) / 5;
 function note(make, o) { const key = make.name + JSON.stringify(o); let r = kept.get(key); kept.delete(key); kept.set(key, r ??= make(o)); if (kept.size > 12) kept.delete(kept.keys().next().value); return r; }
 /** The loudness of a note that needs a correction, from a list [[note, factor], ...]. */
 const table = (list, n) => { if (!list) return 1; const i = list.findIndex(([m]) => m >= n); if (i < 1) return list.at(i ? -1 : 0)[1]; const [[a, x], [b, y]] = [list[i - 1], list[i]]; return x + (y - x) * (n - a) / (b - a); };
-/** Starts samples. rise: seconds, so that a loop does not begin with a click. */
-function start(c, out, { data, loop, rate = c.sampleRate }, at, loud, { speed = 1, rise = .003, side = 0 } = {}) {
-  const b = c.createBuffer(1, data.length, rate), s = c.createBufferSource(), g = c.createGain(); b.copyToChannel(data, 0); s.buffer = b; s.playbackRate.value = speed; if (loop) { s.loop = true; [s.loopStart, s.loopEnd] = loop; }
-  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + rise); s.connect(g); if (side) { const p = c.createStereoPanner(); p.pan.value = side; g.connect(p).connect(out); } else g.connect(out); s.start(at); return { s, g };
-}
-/** Lets samples go out and returns the seconds until it is quiet. */
-const stop = ({ s, g }, when, release) => { g.gain.setTargetAtTime(0, when, release / 4); s.stop(when + release * 2); return release * 2; };
+/** Starts samples that do not begin in silence, and lets them go out: seconds until it is quiet. */
+const start = (c, out, x, at, loud, more) => samples(c, out, x, at, loud, { rise: .003, ...more }), stop = ({ s, gate }, when, release) => gate.close(when, release * 2, s);
 const split = ({ note: n, hz, at, force, level: list, release, ...w }) => ({ n, hz, at, loud: force ** 1.4 * table(list, n), force: step(force), release, w });
 
 export const moreElectronic = {

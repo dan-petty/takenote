@@ -82,17 +82,25 @@ The keys are the names of the parts. The rules for facts in [DATA.md](DATA.md) a
 
 ```js
 export default {
-  violin: { make: k => group, hold: { how: 'sit', at: [x, y, z], turn: [rx, ry, rz], hands: [right, left], elbows, turnHead } },
+  violin: { make: k => group, hold: { how: 'sit', at: [x, y, z], turn: [rx, ry, rz], hands: [right, left], elbows } },
 };
 ```
 
 - `make(k)` returns the instrument in its real size. It stands upright on `y = 0`, over the middle of `x = 0, z = 0`, and shows its front to `+z`. Aim at 2,500 triangles, in 3 to 25 meshes. `tools/look.mjs` refuses more than 4,000. Leave out what one cannot see from five meters.
-- `hold` places it in the hands of the figure of `src/instruments/build/player.js`. The figure looks to `+z`, so its right hand is at `-x`. `how`: `sit`, `stand` or `none` (nobody plays it there, such as a church bell). `turn` is applied first, then `at`. `hands` are the points where the hands are. `BODY` in that file has the mouth, the shoulders and the lap. The mouthpiece must meet the mouth, a violin lies between chin and left shoulder, and a cello stands between the knees. A device on a table gets a simple table in `make`. The wooden figure of the scene "How to play" takes its posture from the same `hold` (see [PLAY.md](PLAY.md)).
+- `hold` places it in the hands of the player. `how`: `sit`, `stand` or `none` (nobody plays it there, such as a church bell). `turn` is applied first, then `at`. `hands` are the points where the hands are, and a missing hand hangs down. `elbows`: where each elbow points. The mouthpiece must meet the mouth. A device on a table gets a simple table in `make`. The wooden figure of the scene "How to play" takes its posture from the same `hold` (see [PLAY.md](PLAY.md)).
+- `bench: true` in `hold`: the instrument has its own bench, and the body of the player begins on it.
 - `knees` in `hold`: how far each knee is from the middle, for an instrument between the knees, such as a cello.
 - `foot` in `hold`: the height of a stool under the left foot, for a guitar on the left thigh.
 - Sticks and mallets belong to the hands. Give their object `userData.held = true`: then `smallOf()` leaves them out when nobody plays.
-- The Stage gives `person()` the clothes of the year (`dressOf()` in `player.js`). Do not put clothes in a model.
-- A thing without a body, such as a voice, shows the singer: `make` returns `person('stand')`, and `how` is `none`.
+
+### The player
+
+`person()` in `src/instruments/build/player.js` makes a piece like one of a board game, 1.72 m tall. It is one turned body with a round head, and each arm is one bent tube with a small ball as its hand. It has no legs, no chair and no face, because one looks at the instrument. **Keep it that simple.**
+
+- It looks to `+z`, so its right hand is at `-x`. `BODY` has the mouth, the shoulders and the hands at rest. A player who sits is a lower piece that also begins on the floor.
+- An arm reaches 0.59 m from the shoulder. Let no part of the instrument go through the head, the body or an arm, and let no hand hang in the air. A mouthpiece may go into the head by about 1 cm.
+- The Stage gives each player the one sign of the year, from `dressOf()`: a ruff, a wide coat with a collar, or only a collar. Do not put clothes in a model.
+- A voice has no body of its own, so its model is the singer, and `how` is `none`. The singers in `small/voice.js` are pieces of one set. A high voice is light and a low voice is dark. The height, the foot and one ring show the rest.
 
 ## Look at it
 

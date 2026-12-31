@@ -149,6 +149,8 @@ export function formOf(g) {
   const r = area && 2 * Math.abs(volume) / area, [thick, across] = hi.map((v, i) => v - lo[i]).sort((a, b) => a - b); return { axis, slim: r && long > 30 * r && area > 5 * r * long && area < 16 * r * long ? r : 0 /* a rod has the area 2 * pi * r * long; a plate has more, and a row of knobs has less */, ribbon: thick < long * 1e-5 && across < long / 15 ? across / 2 : 0, turned: k > 0 && off / k < .1 };
 }
 
+/** Is this object in the picture, with all its parents? */
+const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
 /** The pace of the pulses on lines and of all that moves in a style. */
 const FLOW = .25;
 
@@ -177,9 +179,10 @@ export class Engine {
       gl_Position = projectionMatrix * viewMatrix * m * vec4(position,1.); }`, fragmentShader: `out vec4 o; void main(){ o = vec4(1.); }` });
     this.gMat = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: gVert, fragmentShader: gFrag, side: T.DoubleSide,
       uniforms: { uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uGrain: { value: V() }, uFat: { value: 0 }, uForm: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
+    this.moved = new Set(); this.places = new WeakMap(); this.near = new T.OrthographicCamera(); this.near.matrixWorldAutoUpdate = false; // for stir()
     this.made = new Map(); this.time = 0; this.w = this.h = 1; this.hot = []; this.names = []; this.loud = new Set();
-    this.u = { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, tDepth: { value: null }, tAO: { value: null }, uRes: { value: new T.Vector2() }, uFaint: { value: 1 }, uPx: { value: 1 }, uPxW: { value: 1 }, uInvVP: { value: new T.Matrix4() }, uNearFar: { value: new T.Vector2() }, uAnchor: { value: new T.Vector2() }, uMiddle: { value: V() }, uLight: { value: this.light }, uView: { value: V() }, uRight: { value: V() }, uUp: { value: V() }, tHot: { value: new T.DataTexture(new Uint8Array(131072), 256, 256, T.RGFormat) }, uTime: { value: 0 }, uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: .8 }, uJump: { value: 5 }, uAoR: { value: 1 } };
-    this.ao = pass(LIB + `layout(location=0) out vec4 o; void main(){ o = vec4(occlusion(gl_FragCoord.xy * 2.)); }`, this.u);
+    this.u = { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, tDepth: { value: null }, tAO: { value: null }, uRes: { value: new T.Vector2() }, uFaint: { value: 1 }, uPx: { value: 1 }, uPxW: { value: 1 }, uInvVP: { value: new T.Matrix4() }, uNearFar: { value: new T.Vector2() }, uAnchor: { value: new T.Vector2() }, uMiddle: { value: V() }, uLight: { value: this.light }, uView: { value: V() }, uRight: { value: V() }, uUp: { value: V() }, tHot: { value: new T.DataTexture(new Uint8Array(131072), 256, 256, T.RGFormat) }, uTime: { value: 0 }, uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: .8 }, uJump: { value: 5 }, uAoR: { value: 1 }, uLoud: { value: 0 } };
+    this.ao = pass(LIB + `layout(location=0) out vec4 o; void main(){ o = occlusion(gl_FragCoord.xy * 2.); }`, this.u);
     // Average color of a cell, and in alpha how much its pixels differ: that finds lines that are much thinner than a cell.
     this.sift = pass(`precision highp float; uniform sampler2D t; uniform vec2 uCell; in vec2 vUv; out vec4 o; void main(){ vec3 a = vec3(0.), lo = vec3(1.), hi = vec3(0.); for (int i = 0; i < 64; i++) { vec3 c = texture(t, vUv + ((vec2(i % 8, i / 8) + .5) / 8. - .5) * uCell).rgb; a += c / 64.; lo = min(lo, c); hi = max(hi, c); } vec3 d = hi - lo; o = vec4(a, max(d.r, max(d.g, d.b))); }`, { t: { value: null }, uCell: { value: new T.Vector2() } });
     this.ages = pass(LIB + `layout(location=0) out vec4 o; void main(){ ivec2 b = ivec2(gl_FragCoord.xy) * ${TILE}; int n = 0; for (int i = 0; i < ${TILE * TILE}; i++) { ivec2 p = b + ivec2(i % ${TILE}, i / ${TILE}); if (p.x >= int(uRes.x) || p.y >= int(uRes.y)) continue; n |= 1 << (int(texelFetch(t2, p, 0).b * 255. + .5) & 7); } o = vec4(float(n) / 255.); }`, { t2: { value: null }, uRes: { value: new T.Vector2() } }); // the ages in each tile, as bits
@@ -190,10 +193,10 @@ export class Engine {
     const made = this.made.get(s); if (made) return made; const e = { sil: 1.6, part: .9, crease: .7, creaseCos: .8, jump: 5, ...s.edge }, u = { ...this.u, uFine: { value: 1 }, ...uniformsOf(s.uniforms) }; let layers = null;
     if (s.ages) { // a picture in several techniques: each period is painted by the style of its time
       const own = q => { const z = { sil: 1.6, part: .9, crease: .7, creaseCos: .8, jump: 5, ...q.edge }, v = { ...this.u, uFine: { value: 1 } }; Object.assign(v, { uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: z.creaseCos }, uJump: { value: z.jump } }); return { z, v }; };
-      layers = Object.entries(s.ages).map(([era, q]) => { const { z, v } = own(q); Object.assign(v, uniformsOf(q.uniforms)); return { era: +era, z, v, fine: q.fine, pass: tiled(+era, LIB + declare(q.uniforms) + q.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ivec2 p = ivec2(px); if ((int(texelFetch(t2, p, 0).b * 255. + .5) & 7) != ${era} || idAt(p) < .5) discard; else { G g = sampleG(px); E e = ${q.ownEdges ? 'E(0., 0., 0.)' : 'edges(px, g)'}; o = vec4(paint(g, e, px), 1.); } }`, v) }; });
+      layers = Object.entries(s.ages).map(([era, q]) => { const { z, v } = own(q); Object.assign(v, uniformsOf(q.uniforms)); return { era: +era, z, v, fine: q.fine, pass: tiled(+era, LIB + declare(q.uniforms) + q.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ivec2 p = ivec2(px); if ((int(texelFetch(t2, p, 0).b * 255. + .5) & 7) != ${era} || idAt(p) < .5) discard; else o = vec4(paint(sampleG(px), px), 1.); }`, v) }; });
     }
     const decl = declare(s.uniforms), other = s.ages ? `int era = int(texelFetch(t2, ivec2(px), 0).b * 255. + .5) & 7; if (${Object.keys(s.ages).map(e => `era == ${e}`).join(' || ')}) discard; else ` : ''; // the base sheet leaves out what the others paint
-    const paint = pass(LIB + decl + s.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ${other}{ G g = sampleG(px); E e = ${s.ownEdges ? 'E(0., 0., 0.)' : 'edges(px, g)'}; o = vec4(paint(g, e, px), 1.); } }`, u);
+    const paint = pass(LIB + decl + s.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ${other}o = vec4(paint(sampleG(px), px), 1.); }`, u);
     const final = pass(LIB + decl + (s.finish || 'vec3 finish(vec3 c, vec3 glow, vec2 px){ return c; }') + `
       uniform sampler2D tInk; uniform float uGlow; in vec2 vUv; layout(location=0) out vec4 o;
       void main(){ vec3 c = texture(tInk, vUv).rgb, gl = vec3(0.);
@@ -225,12 +228,12 @@ export class Engine {
     const c = this.canvas, dpr = sharp || Math.min(window.devicePixelRatio || 1, 2), w = Math.max(2, Math.round(c.clientWidth * dpr)), h = Math.max(2, Math.round(c.clientHeight * dpr));
     if (!force && w === this.bw && h === this.bh) return;
     if (w !== this.bw || h !== this.bh) this.r.setSize(w, h, false); /* this empties the canvas */ this.bw = w; this.bh = h; this.w = w / dpr; this.h = h / dpr; this.dpr = dpr; // w and h of the engine are css pixels, bw and bh are pixels of the screen
-    const s = this.style; let ss = Math.max((s?.ss || 2) / Math.max(1, dpr * .75), s?.ssMin || 0);
+    const s = this.style; let ss = (s?.ss || 2) / Math.max(1, dpr * .75);
     if (w * h * ss * ss > this.maxPixels) ss = Math.sqrt(this.maxPixels / (w * h));
     this.ss = ss; const W = this.W = Math.round(w * ss), H = this.H = Math.round(h * ss), near = { minFilter: T.NearestFilter, magFilter: T.NearestFilter };
     /* Two styles with the same size of picture share their buffers: it is slow to make them. */ const old = this.held || new Map(), held = (this.held = new Map()), hold = (name, w, h, make) => { const key = `${name} ${w} ${h}`, t = old.get(key) || make(); old.delete(key); held.set(key, t); return t; };
     this.gb = hold('gb', W, H, () => { const t = new T.WebGLRenderTarget(W, H, { count: 4, ...near, depthTexture: new T.DepthTexture(W, H, T.UnsignedIntType) }); t.textures[1].type = T.HalfFloatType; return t; });
-    this.aoT = hold('ao', W, H, () => new T.WebGLRenderTarget(W >> 1 || 1, H >> 1 || 1, { depthBuffer: false }));
+    this.aoT = hold('ao', W, H, () => new T.WebGLRenderTarget(W + 15 >> 4 << 3, H + 15 >> 4 << 3, /* half the size, and each side can be halved three times more: alone() needs exact small copies */ { depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapNearestFilter }));
     this.ink = hold('ink', W, H, () => new T.WebGLRenderTarget(W, H, { depthBuffer: false, ...near }));
     this.out = hold('out', W, H, () => new T.WebGLRenderTarget(W, H, { depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter }));
     for (const t of old.values()) t.dispose();
@@ -325,14 +328,35 @@ export class Engine {
     if (r || b || t) this.cam.setViewOffset(w, h, r / 2, (b - t) / 2, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
   }
   touch() { this.dirty = true; }
-  /** What sounds now: a style paints it in its color of sound, and marks it in a second way. o: an object, a list, or null for silence. level: how strong, 0 to 1. { mesh, at, n } is a part of an instanced mesh: n copies from `at` on. By hand: mesh.userData.sound, a number or a list with a number for each copy, and then touch(). */
+  /** Only colors are new: the shapes, their shadows and the light on them stay as they were, and that is most of the work. */
+  tune() { this.tuned = true; }
+  /** Only these things have moved: the next picture draws just the part in which they were and are, and the rest stays. For what moves in every picture, such as the arm of a conductor: a phone cannot draw all of it so often. They cast no shadow (cast: false). */
+  stir(...list) { for (const o of list) this.moved.add(o); }
+  /** That part, [x, y, width, height] in pixels of the buffers, or null when all must be drawn. pxW, px: pixels of a unit of the world and of a css pixel. */
+  patch(pxW, px) {
+    const all = new T.Box3(), v = V(); let known = true; for (const o of this.moved) { const was = this.places.get(o), now = new T.Box3().setFromObject(o); this.places.set(o, now); if (was) all.union(was).union(now); else known = false; } this.moved.clear();
+    if (!known) this.dirty = true; if (this.dirty || all.isEmpty()) return null; const far = this.style.reach * px + this.u.uAoR.value * pxW, lo = [1e9, 1e9], hi = [-1e9, -1e9]; // so far a thing changes what is beside it
+    for (let i = 0; i < 8; i++) { v.set(i & 1 ? all.max.x : all.min.x, i & 2 ? all.max.y : all.min.y, i & 4 ? all.max.z : all.min.z).project(this.cam); [[v.x, this.W], [v.y, this.H]].forEach(([q, n], k) => { const p = (q * .5 + .5) * n; lo[k] = Math.min(lo[k], p - far); hi[k] = Math.max(hi[k], p + far); }); }
+    const [x, y] = lo.map(p => 2 * Math.floor(Math.max(0, p) / 2)), w = Math.min(this.W, Math.ceil(hi[0])) - x, h = Math.min(this.H, Math.ceil(hi[1])) - y; return w > 0 && h > 0 ? [x, y, w, h] : null;
+  }
+  /** Draw into a buffer, or on the canvas (null): all of it, or only this part. */
+  into(t, part) {
+    const r = this.r, k = t === this.aoT ? .5 : t ? 1 : this.bw / this.W, on = !!part, [x, y] = on ? part.map(p => Math.floor(p * k)) : [0, 0], w = on ? Math.ceil((part[0] + part[2]) * k) - x : t?.width, h = on ? Math.ceil((part[1] + part[3]) * k) - y : t?.height;
+    if (t) { t.scissorTest = on; t.scissor.set(x, y, w, h); } else { r.setScissorTest(on); if (on) r.setScissor(x, y, w, h); } r.setRenderTarget(t);
+  }
+  /** The shapes in a part of the picture. A camera that sees only this part leaves out all things beside it. */
+  shapesIn([x, y, w, h]) {
+    const { r, cam: c, near: n, gb, W, H } = this; n.projectionMatrix.makeScale(W / w, H / h, 1).setPosition((W - 2 * x - w) / w, (H - 2 * y - h) / h, 0).multiply(c.projectionMatrix); n.matrixWorld.copy(c.matrixWorld); n.matrixWorldInverse.copy(c.matrixWorldInverse);
+    gb.viewport.set(x, y, w, h); this.into(gb, [x, y, w, h]); r.setClearColor(0, 0); r.clear(); r.render(this.scene, n); gb.viewport.set(0, 0, W, H); this.into(this.aoT, [x, y, w, h]); r.render(this.ao.s, cam0);
+  }
+  /** What sounds now: a style paints it in its color of sound, and marks it in a second way. o: an object, a list, or null for silence. level: how strong, 0 to 1. { mesh, at, n } is a part of an instanced mesh: n copies from `at` on. By hand: mesh.userData.sound, a number or a list with a number for each copy, and then tune(). */
   sounds(o, level = 1) {
     for (const d of this.loud) d.sound = 0; this.loud = new Set(); // only its own marks: a model that marks by hand also ends it
     for (const x of [o || []].flat()) if (x.mesh) { const d = x.mesh.userData; this.loud.add(d); d.sound ||= Array(x.mesh.isInstancedMesh ? x.mesh.count : d.idSpan).fill(0); d.sound.fill?.(level, x.at, x.at + x.n); } else x.traverse(({ userData: d }) => { d.sound = level; this.loud.add(d); });
-    this.touch();
+    this.tune();
   }
   /** The amplitudes stand beside what the pointer marks: one point for each id. A part with the hint M.sound is only there while something sounds, such as a fingertip or a wave, so it always counts. */
-  hear() { const t = this.u.tHot.value, d = t.image.data; for (const [a, z, m] of this.names) { const s = loud(m.userData); for (let i = a; i < z; i++) { const v = Math.round(255 * (s[i - a] ?? s)); if (d[2 * i + 3] !== v) { d[2 * i + 3] = v; t.needsUpdate = true; } } } }
+  hear() { const t = this.u.tHot.value, d = t.image.data; let most = 0; for (const [a, z, m] of this.names) { const s = loud(m.userData); for (let i = a; i < z; i++) { const k = s[i - a] ?? s, v = Math.round(255 * k); if (k > most && shown(m)) most = k; if (d[2 * i + 3] !== v) { d[2 * i + 3] = v; t.needsUpdate = true; } } } this.u.uLoud.value = most; }
   /** Lines and dots of a style get finer when the things are small on the screen, or a trumpet becomes a black blot. In steps, and only when the view is at rest: patterns that change while one zooms flicker. */
   refine() {
     const thing = this.pxW * (this.content.thing ?? this.view.height * .6); if (thing === this.was) return; this.was = thing; clearTimeout(this.due);
@@ -344,25 +368,26 @@ export class Engine {
     this.ctl.update(); c.updateMatrixWorld(); c.updateProjectionMatrix(); this.scene.updateMatrixWorld();
     const pxW = this.H * c.zoom / (c.top - c.bottom), px = this.ss * this.dpr; // buffer pixels per world unit, per css pixel
     this.pxW = pxW / px; this.refine();
-    if (this.dirty) {
-      this.dirty = false; this.hear(); const R = this.radius, L = this.light, tgt = this.view.target;
+    const moved = this.moved.size ? this.patch(pxW, px) : null, shapes = this.dirty, part = shapes || this.tuned ? null : moved; if (shapes || moved || this.tuned) this.hear();
+    if (shapes) {
+      this.dirty = false; const R = this.radius, L = this.light, tgt = this.view.target;
       Object.assign(this.sun, { left: -R, right: R, top: R, bottom: -R, near: 0, far: R * 6 }); this.sun.position.copy(L).multiplyScalar(R * 3).add(tgt); this.sun.up.set(0, 1, .01); this.sun.lookAt(tgt); this.sun.updateMatrixWorld(); this.sun.updateProjectionMatrix();
       this.gMat.uniforms.uShadowM.value.multiplyMatrices(this.sun.projectionMatrix, this.sun.matrixWorldInverse); this.gMat.uniforms.uShadowBias.value = R / 700;
       this.scene.overrideMaterial = this.shadowMat; r.setRenderTarget(this.shadow); r.clear(); r.render(this.scene, this.sun); this.scene.overrideMaterial = null;
-      c.layers.set(LAYER.solid); r.setRenderTarget(this.gb); r.setClearColor(0, 0); r.clear(); r.render(this.scene, c);
+      c.layers.set(LAYER.solid); this.into(this.gb); r.setClearColor(0, 0); r.clear(); r.render(this.scene, c);
       [u.t0.value, u.t1.value, u.t2.value, u.t3.value] = this.gb.textures; u.tDepth.value = this.gb.depthTexture; u.uRes.value.set(this.W, this.H); u.uPx.value = px; u.uPxW.value = pxW;
       u.uInvVP.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse).invert(); u.uNearFar.value.set(c.near, c.far);
-      const o = V(0, 0, 0).project(c); u.uAnchor.value.set((o.x * .5 + .5) * this.W, (o.y * .5 + .5) * this.H); u.uFaint.value = Math.min(1, Math.max(.35, this.line * 19)); const t = V(...this.content.view.target).project(c); u.uMiddle.value.set((t.x * .5 + .5) * this.W, (t.y * .5 + .5) * this.H, this.content.view.height * pxW);
+      const o = V(0, 0, 0).project(c); const whole = v => Math.round(Math.round(v / px) * px); u.uAnchor.value.set(whole((o.x * .5 + .5) * this.W), whole((o.y * .5 + .5) * this.H)); /* whole css pixels, or the dots change their look while the view moves */ u.uFaint.value = Math.min(1, Math.max(.35, this.line * 19)); const t = V(...this.content.view.target).project(c); u.uMiddle.value.set((t.x * .5 + .5) * this.W, (t.y * .5 + .5) * this.H, this.content.view.height * pxW);
       const m = c.matrixWorld.elements; u.uRight.value.set(m[0], m[1], m[2]); u.uUp.value.set(m[4], m[5], m[6]); u.uView.value.set(m[8], m[9], m[10]);
       const e = this.edge, fine = this.uFine.value = this.fineOf(this.style.fine); u.uSil.value = e.sil * px * fine; u.uPart.value = e.part * px * fine; u.uCrease.value = e.crease * px * fine; u.uCreaseCos.value = e.creaseCos; u.uJump.value = e.jump;
       u.tAO.value = null; u.uAoR.value = (this.style.aoRadius || .06) * this.view.height;
-      if (this.style.ao) { r.setRenderTarget(this.aoT); r.render(this.ao.s, cam0); } else { r.setRenderTarget(this.aoT); r.setClearColor(0xffffff, 1); r.clear(); }
-      u.tAO.value = this.aoT.texture; r.setRenderTarget(this.ink); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px);
-    }
-    u.uTime.value = this.time; r.setRenderTarget(this.out); this.copy.u.t.value = this.ink.texture; r.render(this.copy.s, cam0);
+      this.into(this.aoT); r.render(this.ao.s, cam0); u.tAO.value = this.aoT.texture;
+    } else if (moved) this.shapesIn(moved);
+    if (shapes || moved || this.tuned) { this.tuned = false; this.into(this.ink, part); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px); }
+    u.uTime.value = this.time; this.into(this.out, part); this.out.texture.mipmapsAutoUpdate = false; /* once is enough, after the lines */ this.copy.u.t.value = this.ink.texture; r.render(this.copy.s, cam0); this.out.texture.mipmapsAutoUpdate = true;
     const lines = o => { if (!o.isLinks) return; const s = { color: '#888', width: 1, alpha: 1, dash: [0, 0], hidden: 0, ...(this.style.roles[o.role] || (o.role === 'guide' ? { ...this.style.roles.assembly, width: 1, dash: [1.5, 5], alpha: .55, hidden: 0 } : this.style.roles.ink)), ...o.opt }, q = o.material.uniforms, p = s.pulse || [0, 0, 0]; q.tDepth.value = this.gb.depthTexture; q.uRes.value.set(this.W, this.H); q.uDash.value.set(s.dash[0] * px, s.dash[1] * px); q.uColor.value.set(s.color); q.uPulseColor.value.set(s.pulseColor || s.color); const few = Math.min(1, Math.max(.5, Math.min(this.w, this.h) / 700)); /* a small picture has short lines */ q.uPulse.value.set(p[0] * px * few, p[1] * px * few, p[2] * px * few, p[3] || 0); const wide = s.width > 2 ? Math.max(2, s.width * few) : s.width; q.uRound.value = s.round ? 1 : 0; q.uEdgeW.value = (s.width < 4 ? 0 : (s.edgeWidth || 0) * wide / s.width) * px; if (s.edge) q.uEdgeColor.value.set(s.edge); q.uWidth.value = Math.max(1, wide * px); q.uAlpha.value = s.alpha; q.uHidden.value = s.hidden; q.uPxW.value = pxW; q.uTime.value = this.time; q.uBias.value = this.radius * .0012 / (c.far - c.near); }; this.root.traverseVisible(lines);
     c.layers.set(LAYER.line); r.render(this.scene, c); c.layers.set(LAYER.solid);
-    r.setRenderTarget(null); this.final.u.tInk.value = this.out.texture; r.render(this.final.s, cam0);
+    this.into(null, part); this.final.u.tInk.value = this.out.texture; r.render(this.final.s, cam0); if (part) r.setScissorTest(false);
   }
   /** least: how much finer the lines of a style may get. Below that they close up or vanish. */
   fineOf(least = 1) { return Math.min(1, Math.max(least, this.line)); }
@@ -378,7 +403,7 @@ export class Engine {
   unproject(x, y, z) { return V(x / this.w * 2 - 1, 1 - y / this.h * 2, z).unproject(this.cam); }
   /** Id ranges of all meshes of an object. { mesh, at, n } is a part of a mesh: n ids from `at` on. An object with userData.stands, a list of such parts, stands for them. */
   idsOf(o) {
-    const some = ({ mesh, at, n }) => { const b = this.names.find(x => x[2] === mesh); for (let q = mesh; q; q = q.parent) if (!q.visible) return []; return b ? [[b[0] + at, b[0] + at + n, mesh]] : []; }; if (o.mesh) return some(o);
+    const some = ({ mesh, at, n }) => { const b = this.names.find(x => x[2] === mesh); return b && shown(mesh) ? [[b[0] + at, b[0] + at + n, mesh]] : []; }; if (o.mesh) return some(o);
     const mine = new Set(), more = []; o.traverseVisible(m => { if (m.isMesh && !m.isLinks) mine.add(m); if (m.userData.stands) more.push(...m.userData.stands.flatMap(some)); }); return [...this.names.filter(n => mine.has(n[2])), ...more];
   }
   /** The present picture in cells of a few css pixels: how much ink each has, lines included, and which object is there. calm: ids whose even surface counts as paper. Call it after render(). */
@@ -409,6 +434,6 @@ export class Engine {
   /** The same for ranges of numbers [first, last + 1]. */
   glow(s) {
     if (String(s) === String(this.hot)) return;
-    const t = this.u.tHot.value, d = t.image.data; for (const [v, list] of [[0, this.hot], [255, s]]) for (const [a, z] of list) for (let i = a; i < z; i++) d[2 * i] = v; t.needsUpdate = true; this.hot = s; this.touch();
+    const t = this.u.tHot.value, d = t.image.data; for (const [v, list] of [[0, this.hot], [255, s]]) for (const [a, z] of list) for (let i = a; i < z; i++) d[2 * i] = v; t.needsUpdate = true; this.hot = s; this.tune();
   }
 }

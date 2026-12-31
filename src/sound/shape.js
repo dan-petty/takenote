@@ -1,0 +1,20 @@
+// How a note begins and ends, and which notes bind. A bow, a breath or a voice needs time to start and to stop; a hammer and a finger do not. No browser code, so that node can test it.
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, x) => a + (b - a) * x;
+
+/** The families: seconds from silence to full for a loud short note and for a soft long one, seconds until a long note is quiet, whether notes can bind, and whether the pitch can slide from note to note. */
+const FAMILIES = {
+  voice: { rise: [.02, .06], fall: .3, binds: true, slides: true, sings: true }, bowed: { rise: [.018, .05], fall: .26, binds: true, slides: true }, slide: { rise: [.014, .035], fall: .2, binds: true, slides: true },
+  brass: { rise: [.012, .032], fall: .2, binds: true }, reed: { rise: [.012, .028], fall: .17, binds: true }, flute: { rise: [.018, .04], fall: .18, binds: true }, organ: { rise: [.01, .02], fall: .3 }, other: { rise: [.01, .03], fall: .2 },
+};
+const WHO = [
+  [/^(soprano|mezzo-soprano|alto|countertenor|castrato|tenor|baritone|bass-baritone|bass|choir|boy-soprano|overtone-singing)$/, 'voice'], [/violin|viola|cello|viol|double-bass|octobass|rebec|vielle|lira|arpeggione|baryton|nyckel|hardanger|erhu|kemenche|sarangi/, 'bowed'], [/trombone|sackbut/, 'slide'],
+  [/organ|harmonium|accordion|bandoneon|concertina|melodica|sheng/, 'organ'], [/flute|recorder|piccolo$|whistle|ocarina|panpipes|shakuhachi/, 'flute'], [/horn|mellophone|trumpet|cornet|tuba|ophicleide|serpent|euphonium|bugle|cimbasso|lur|shofar|sousaphone/, 'brass'], [/oboe|clarinet|bassoon|saxophone|cor-anglais|shawm|dulcian|crumhorn|rackett|chalumeau|basset|heckelphone|sarrusophone|aulos|bagpipe|harmonica|regal/, 'reed'],
+];
+export const familyOf = id => FAMILIES[WHO.find(([re]) => (re.test(id)))?.[1] ?? 'other'];
+
+/** Seconds for the start and the end of a note that is held. force: 0 to 1, dur: seconds, fall: what data/sounds.json says about its end. A loud note starts faster, and a short one must still speak. */
+export function shape(id, force, dur, fall) {
+  const f = familyOf(id), long = clamp(dur / .5); return { rise: Math.min(mix(f.rise[0], f.rise[1], clamp(1.25 - force) * long), Math.max(.01, dur * .25)), fall: clamp((fall && fall > f.fall ? fall : f.fall) * mix(.55, 1.15, long) * mix(1.1, .95, force), .12, .4) };
+}
+/** Seconds of the cross-fade between two notes that bind. slur: the score asks for it; else the player only does not stop between them. */
+export const joint = (slur, dur) => clamp((slur ? .07 : .04) * mix(.6, 1, clamp(dur / .4)), .03, .07);
