@@ -22,7 +22,7 @@ export function soft(hz, rate, level) { const n = Math.round(.12 * rate), up = .
 
 /** Makes the clicks of a kind ready: { first, beat, between }, each as cut() returns it, or null when there is nothing to hear. */
 export async function clicks(sound, id) {
-  const { from, tone } = clickOf(id), rate = sound.ctx.sampleRate, ready = {}; if (!from && !tone) return null;
+  const { from, tone } = clickOf(id), rate = sound.ctx.sampleRate, ready = {}; if (!from && !tone) return null; if (tone) sound.remember?.('soft-click', 'calculated'); // a recording says it by itself
   for (const role of ['first', 'beat', 'between']) ready[role] = tone ? soft(tone[role][0], rate, tone[role][1]) : await sound.ready(from[role][0]).then(s => { const { buffer: b } = s.files.list.find(f => f.note === from[role][1]); return cut(Array.from({ length: b.numberOfChannels }, (_, c) => b.getChannelData(c)), rate, from[role][2]); });
   return ready;
 }

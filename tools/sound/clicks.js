@@ -6,7 +6,7 @@ export const list = () => sounds.items;
 
 // ---- What the sources do ----
 let mine = null, near = false; /* the note that starts sources now, and whether a loop begins shortly before its join */ const { start } = AudioScheduledSourceNode.prototype, begins = AudioBufferSourceNode.prototype.start, note = s => { if (mine && s.loop) mine.push(s); };
-AudioScheduledSourceNode.prototype.start = function (...a) { note(this); return start.apply(this, a); }; AudioBufferSourceNode.prototype.start = function (at = 0, ...a) { this.from = at; note(this); if (near && this.loop && !a.length) a = [this.ahead = Math.max(0, this.loopEnd - .15 * this.playbackRate.value)]; return begins.call(this, at, ...a); };
+AudioScheduledSourceNode.prototype.start = function (...a) { note(this); return start.apply(this, a); }; AudioBufferSourceNode.prototype.start = function (at = 0, ...a) { this.from = at; note(this); if (near && this.loop && !a[0]) a = [this.ahead = Math.max(0, this.loopEnd - .15 * this.playbackRate.value)]; return begins.call(this, at, ...a); };
 /** A gate whose first event is also its value, so that nothing slips through before it. */
 const { createGain } = BaseAudioContext.prototype; let perfect = false;
 BaseAudioContext.prototype.createGain = function () { const g = createGain.call(this); if (perfect) { const p = g.gain, set = p.setValueAtTime, to = p.setTargetAtTime; let first = true; p.setTargetAtTime = (...a) => { first = false; return to.apply(p, a); }; p.setValueAtTime = (v, t) => { if (first) p.value = v; first = false; return set.call(p, v, t); }; } return g; };
@@ -53,9 +53,9 @@ export async function still(notes, { at = .1 + 1 / 3 / RATE, only = null } = {})
     const x = await take(all.map(n => ({ ...n, ...more })), LONG); x.forEach((x, i) => { const p = top(was[i]) || 1, a = ms(at + when), [v, w] = step(x, [{ x: was[i] }], a, x.length - 64, p); let z = x.length - 1; while (z > 0 && Math.abs(x[z]) < 1e-7) z--; out[i][name] = db(v); out[i][`${name} at`] = +((w / RATE - at - when) * 1000).toFixed(1); if (z > a && z < x.length - 64) out[i][`${name} last`] = db(top(x, z - 48, z + 1) / p); });
   } return out;
 }
-/** The joins of all loops, each one shortly after its note begins: how much higher the corner at a join is than each corner in the 25 ms beside it. */
+/** The joins of all loops, each one shortly after its note begins: how much higher the corner at a join is than each corner in the 75 ms beside it. So long, because one wave of a low organ note lasts 30 ms, and its sharpest corner comes once in a wave. */
 export async function loops(notes) {
-  const seconds = .8; near = true; const x = await take(notes.map(n => ({ ...n, at: .1 })), seconds, { ideal: true }).finally(() => { near = false; }); return x.map((x, i) => { const d = corners(x), p = top(x) || 1; let most = 0, n = 0, where = 0; for (const l of x.loops) if (l.turn > .06) for (let t = l.from + l.pass; t < seconds - .03; t += l.turn) { const k = Math.round(t * RATE), v = top(d, k - 60, k + 60) - Math.max(top(d, k - 1200, k - 60), top(d, k + 60, k + 1200)); n++; if (v > most) { most = v; where = t; } } return { ...notes[i], joins: n, loop: db(most / p), at: +where.toFixed(3) }; });
+  const seconds = .8; near = true; const x = await take(notes.map(n => ({ ...n, at: .1 })), seconds, { ideal: true }).finally(() => { near = false; }); return x.map((x, i) => { const d = corners(x), p = top(x) || 1; let most = 0, n = 0, where = 0; for (const l of x.loops) if (l.turn > .06) for (let t = l.from + l.pass; t < seconds - .03; t += l.turn) { const k = Math.round(t * RATE), v = top(d, k - 60, k + 60) - Math.max(top(d, k - 3600, k - 60), top(d, k + 60, k + 3600)); n++; if (v > most) { most = v; where = t; } } return { ...notes[i], joins: n, loop: db(most / p), at: +where.toFixed(3) }; });
 }
 const spin = ms => { const t = performance.now(); while (performance.now() - t < ms); }, BUSY = 40;
 /** What a hand does. busy: the page has other work in the same task. */

@@ -70,6 +70,11 @@ test('the drones start once and hum on until the last note ends', () => {
   play(67, 9.6); way = {}; play(67, 9.7); assert.equal(loops(), 6 + 3 * drones); // and also when the player has closed the old way out
 });
 
+test('a note with a length that is stopped sooner takes the drones with it, and only once', () => {
+  const c = pretend(), way = {}, { recipe, with: w } = items['hurdy-gurdy'], play = (note, at) => recipes[recipe](c, way, { note, hz: pitchOf(note), at, force: .5, ...w }), drones = w.hum.notes.length, over = () => c.sources.filter(s => s.loop).map(s => s.to).sort((a, b) => a - b).slice(-drones);
+  const one = play(67, 1); one(9); one(2); assert.ok(over().every(t => t < 3), `${over()}`); // its own end comes first, and then somebody stops it
+  const two = play(69, 2.1), three = play(71, 2.2); two(9); two(3); three(4); assert.ok(over().every(t => t > 4 && t < 5), `${over()}`);
+});
 test('the strings that answer and the dog are clean too', () => {
   for (const s of [answer({ rate: RATE, hz: 220 }), dog({ rate: RATE, hz: 262 })]) { assert.ok(s.data.length > 1000); assert.ok(s.data.every(v => Math.abs(v) < 1)); }
 });
