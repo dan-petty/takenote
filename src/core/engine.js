@@ -327,11 +327,13 @@ export class Engine {
     if (r || b || t) this.cam.setViewOffset(w, h, r / 2, (b - t) / 2, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
   }
   touch() { this.dirty = true; }
-  /** What sounds now: a style paints it in its color of sound, and marks it in a second way. o: an object, a list, or null for silence. level: how strong, 0 to 1. { mesh, at, n } is a part of an instanced mesh: n copies from `at` on. By hand: mesh.userData.sound, a number or a list with a number for each copy, and then touch(). */
+  /** Only colors are new: the shapes, their shadows and the light on them stay as they were, and that is most of the work. */
+  tune() { this.tuned = true; }
+  /** What sounds now: a style paints it in its color of sound, and marks it in a second way. o: an object, a list, or null for silence. level: how strong, 0 to 1. { mesh, at, n } is a part of an instanced mesh: n copies from `at` on. By hand: mesh.userData.sound, a number or a list with a number for each copy, and then tune(). */
   sounds(o, level = 1) {
     for (const d of this.loud) d.sound = 0; this.loud = new Set(); // only its own marks: a model that marks by hand also ends it
     for (const x of [o || []].flat()) if (x.mesh) { const d = x.mesh.userData; this.loud.add(d); d.sound ||= Array(x.mesh.isInstancedMesh ? x.mesh.count : d.idSpan).fill(0); d.sound.fill?.(level, x.at, x.at + x.n); } else x.traverse(({ userData: d }) => { d.sound = level; this.loud.add(d); });
-    this.touch();
+    this.tune();
   }
   /** The amplitudes stand beside what the pointer marks: one point for each id. A part with the hint M.sound is only there while something sounds, such as a fingertip or a wave, so it always counts. */
   hear() { const t = this.u.tHot.value, d = t.image.data; let most = 0; for (const [a, z, m] of this.names) { const s = loud(m.userData); for (let i = a; i < z; i++) { const k = s[i - a] ?? s, v = Math.round(255 * k); if (k > most && shown(m)) most = k; if (d[2 * i + 3] !== v) { d[2 * i + 3] = v; t.needsUpdate = true; } } } this.u.uLoud.value = most; }
@@ -346,8 +348,9 @@ export class Engine {
     this.ctl.update(); c.updateMatrixWorld(); c.updateProjectionMatrix(); this.scene.updateMatrixWorld();
     const pxW = this.H * c.zoom / (c.top - c.bottom), px = this.ss * this.dpr; // buffer pixels per world unit, per css pixel
     this.pxW = pxW / px; this.refine();
-    if (this.dirty) {
-      this.dirty = false; this.hear(); const R = this.radius, L = this.light, tgt = this.view.target;
+    const shapes = this.dirty; if (shapes || this.tuned) this.hear();
+    if (shapes) {
+      this.dirty = false; const R = this.radius, L = this.light, tgt = this.view.target;
       Object.assign(this.sun, { left: -R, right: R, top: R, bottom: -R, near: 0, far: R * 6 }); this.sun.position.copy(L).multiplyScalar(R * 3).add(tgt); this.sun.up.set(0, 1, .01); this.sun.lookAt(tgt); this.sun.updateMatrixWorld(); this.sun.updateProjectionMatrix();
       this.gMat.uniforms.uShadowM.value.multiplyMatrices(this.sun.projectionMatrix, this.sun.matrixWorldInverse); this.gMat.uniforms.uShadowBias.value = R / 700;
       this.scene.overrideMaterial = this.shadowMat; r.setRenderTarget(this.shadow); r.clear(); r.render(this.scene, this.sun); this.scene.overrideMaterial = null;
@@ -358,8 +361,9 @@ export class Engine {
       const m = c.matrixWorld.elements; u.uRight.value.set(m[0], m[1], m[2]); u.uUp.value.set(m[4], m[5], m[6]); u.uView.value.set(m[8], m[9], m[10]);
       const e = this.edge, fine = this.uFine.value = this.fineOf(this.style.fine); u.uSil.value = e.sil * px * fine; u.uPart.value = e.part * px * fine; u.uCrease.value = e.crease * px * fine; u.uCreaseCos.value = e.creaseCos; u.uJump.value = e.jump;
       u.tAO.value = null; u.uAoR.value = (this.style.aoRadius || .06) * this.view.height;
-      r.setRenderTarget(this.aoT); r.render(this.ao.s, cam0); u.tAO.value = this.aoT.texture; r.setRenderTarget(this.ink); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px);
+      r.setRenderTarget(this.aoT); r.render(this.ao.s, cam0); u.tAO.value = this.aoT.texture;
     }
+    if (shapes || this.tuned) { this.tuned = false; r.setRenderTarget(this.ink); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px); }
     u.uTime.value = this.time; r.setRenderTarget(this.out); this.copy.u.t.value = this.ink.texture; r.render(this.copy.s, cam0);
     const lines = o => { if (!o.isLinks) return; const s = { color: '#888', width: 1, alpha: 1, dash: [0, 0], hidden: 0, ...(this.style.roles[o.role] || (o.role === 'guide' ? { ...this.style.roles.assembly, width: 1, dash: [1.5, 5], alpha: .55, hidden: 0 } : this.style.roles.ink)), ...o.opt }, q = o.material.uniforms, p = s.pulse || [0, 0, 0]; q.tDepth.value = this.gb.depthTexture; q.uRes.value.set(this.W, this.H); q.uDash.value.set(s.dash[0] * px, s.dash[1] * px); q.uColor.value.set(s.color); q.uPulseColor.value.set(s.pulseColor || s.color); const few = Math.min(1, Math.max(.5, Math.min(this.w, this.h) / 700)); /* a small picture has short lines */ q.uPulse.value.set(p[0] * px * few, p[1] * px * few, p[2] * px * few, p[3] || 0); const wide = s.width > 2 ? Math.max(2, s.width * few) : s.width; q.uRound.value = s.round ? 1 : 0; q.uEdgeW.value = (s.width < 4 ? 0 : (s.edgeWidth || 0) * wide / s.width) * px; if (s.edge) q.uEdgeColor.value.set(s.edge); q.uWidth.value = Math.max(1, wide * px); q.uAlpha.value = s.alpha; q.uHidden.value = s.hidden; q.uPxW.value = pxW; q.uTime.value = this.time; q.uBias.value = this.radius * .0012 / (c.far - c.near); }; this.root.traverseVisible(lines);
     c.layers.set(LAYER.line); r.render(this.scene, c); c.layers.set(LAYER.solid);
@@ -410,6 +414,6 @@ export class Engine {
   /** The same for ranges of numbers [first, last + 1]. */
   glow(s) {
     if (String(s) === String(this.hot)) return;
-    const t = this.u.tHot.value, d = t.image.data; for (const [v, list] of [[0, this.hot], [255, s]]) for (const [a, z] of list) for (let i = a; i < z; i++) d[2 * i] = v; t.needsUpdate = true; this.hot = s; this.touch();
+    const t = this.u.tHot.value, d = t.image.data; for (const [v, list] of [[0, this.hot], [255, s]]) for (const [a, z] of list) for (let i = a; i < z; i++) d[2 * i] = v; t.needsUpdate = true; this.hot = s; this.tune();
   }
 }

@@ -1,4 +1,5 @@
 // Calculated percussion: a tuned cowbell, the box under Mahler's hammer, and a pipe with its drum. Pure arithmetic and one small player, so that node can test the sound.
+import { samples } from './gate.js';
 import { clamp, dice, level, ringing, tap } from './tone.js';
 import { jet } from './tubes.js';
 
@@ -35,13 +36,12 @@ export function tabor({ rate, force = .8, low = 128, buzz = -13, seed = 5, lufs 
 const kept = new Map(), last = new WeakMap(), step = f => Math.round(f * 6) / 6;
 /** The last sounds stay in memory. */
 const made = (make, o) => { const key = make.name + JSON.stringify(o); let r = kept.get(key); kept.delete(key); kept.set(key, r ??= make(o)); if (kept.size > 24) kept.delete(kept.keys().next().value); return r; };
-function start(c, out, { data, loop }, at, gain) { const b = c.createBuffer(1, data.length, c.sampleRate), s = c.createBufferSource(), g = c.createGain(); b.copyToChannel(data, 0); s.buffer = b; if (loop) { s.loop = true; [s.loopStart, s.loopEnd] = loop; } g.gain.value = gain; s.connect(g).connect(out); s.start(at); return { s, g }; }
 /** A stroke dies away by itself. A new key does not stop it, and the end is where the samples end. */
-const stroke = make => (c, out, { at, force, ...o }) => { const r = made(make, { ...o, force: step(force), rate: c.sampleRate }), over = at + r.data.length / c.sampleRate; start(c, out, r, at, force ** 1.4); return when => Math.max(0, over - when); };
+const stroke = make => (c, out, { at, force, ...o }) => { const r = made(make, { ...o, force: step(force), rate: c.sampleRate }), over = at + r.data.length / c.sampleRate; samples(c, out, r, at, force ** 1.4); return when => Math.max(0, over - when); };
 /** The pipe sounds as long as the key is down. The drum beats along with the notes, but it leaves out those that come sooner than beat seconds after its last stroke. */
 function pipeAndTabor(c, out, { at, force, beat = .42, drum = {}, release = .09, ...o }) {
-  const pipe = start(c, out, made(jet, { ...o, force: step(force), rate: c.sampleRate }), at, force ** 1.4), before = last.get(c) ?? -1; let over = 0;
-  if (at < before || at - before >= beat) { last.set(c, at); const r = made(tabor, { ...drum, force: step(force), rate: c.sampleRate }); start(c, out, r, at, force ** 1.4); over = at + r.data.length / c.sampleRate; }
-  return when => { pipe.g.gain.setTargetAtTime(0, when, release / 3); pipe.s.stop(when + release * 2.5); return Math.max(release * 2.5, over - when); };
+  const { s, gate } = samples(c, out, made(jet, { ...o, force: step(force), rate: c.sampleRate }), at, force ** 1.4), before = last.get(c) ?? -1; let over = 0;
+  if (at < before || at - before >= beat) { last.set(c, at); const r = made(tabor, { ...drum, force: step(force), rate: c.sampleRate }); samples(c, out, r, at, force ** 1.4); over = at + r.data.length / c.sampleRate; }
+  return when => Math.max(gate.close(when, release * 2.5, s), over - when);
 }
 export const morePercussion = { cowbell: stroke(cowbell), hammerBox: stroke(hammerBox), pipeAndTabor };
