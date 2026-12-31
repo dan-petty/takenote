@@ -57,136 +57,180 @@
  },
  "cello": {
   "36": {
-   "cents": 6,
+   "cents": 11,
    "loop": [
-    1.220522,
-    2.439048
+    1.657937,
+    5.186803
    ],
-   "match": 0.987,
+   "match": 0.985,
    "file": "cello/36.mp3",
-   "bytes": 17531,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/C1_mf_g.wav#t=0.0,2.8"
+   "bytes": 52278,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-C2-ff-4c.wav#t=0,5.29&loop=1.646,5.175"
   },
-  "42": {
-   "cents": -4,
-   "loop": [
-    1.003084,
-    2.282404
-   ],
-   "match": 0.994,
-   "file": "cello/42.mp3",
-   "bytes": 16047,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/Gb1_mf_g.wav#t=0.015,2.415"
-  },
-  "45": {
-   "cents": 1,
-   "loop": [
-    0.913039,
-    2.139819
-   ],
-   "match": 0.994,
-   "file": "cello/45.mp3",
-   "bytes": 14070,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/A1_mf_d.wav#t=0.0,2.4"
-  },
-  "48": {
-   "cents": -3,
-   "loop": [
-    1.30127,
-    4.122177
-   ],
-   "match": 0.993,
-   "file": "cello/48.mp3",
-   "bytes": 24755,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/C2_mf_d.wav#t=0.0,4.2"
-  },
-  "54": {
-   "cents": 1,
-   "loop": [
-    1.41415,
-    3.056644
-   ],
-   "match": 0.992,
-   "file": "cello/54.mp3",
-   "bytes": 18931,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/Gb2_mf_g.wav#t=0.03,3.43"
-  },
-  "60": {
+  "40": {
    "cents": -2,
    "loop": [
-    1.417256,
-    2.626463
+    1.294354,
+    4.899932
    ],
-   "match": 0.994,
-   "file": "cello/60.mp3",
-   "bytes": 17035,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/C3_mf_d.wav#t=0.03,2.83"
+   "match": 0.992,
+   "file": "cello/40.mp3",
+   "bytes": 52590,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-E2-ff-4c.wav#t=0,5.00&loop=1.275,4.880"
   },
-  "63": {
-   "cents": 5,
+  "43": {
+   "cents": -1,
    "loop": [
-    1.010975,
-    2.254127
+    1.446372,
+    4.989478
    ],
-   "match": 0.994,
-   "file": "cello/63.mp3",
-   "bytes": 15215,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/Eb3_mf_g.wav#t=0.0,2.4"
+   "match": 0.997,
+   "file": "cello/43.mp3",
+   "bytes": 45619,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G2-ff-4c.wav#t=0,5.10&loop=1.430,4.984"
   },
-  "69": {
+  "45": {
+   "cents": -2,
+   "loop": [
+    0.838662,
+    5.260113
+   ],
+   "match": 0.985,
+   "file": "cello/45.mp3",
+   "bytes": 46183,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-A2-ff-4c.wav#t=0,5.37&loop=0.820,5.250"
+  },
+  "48": {
+   "cents": 0,
+   "loop": [
+    1.577052,
+    4.24288
+   ],
+   "match": 0.985,
+   "file": "cello/48.mp3",
+   "bytes": 38467,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-C3-ff-3c.wav#t=0,4.35&loop=1.574,4.232"
+  },
+  "52": {
+   "cents": 0,
+   "loop": [
+    1.616395,
+    5.437392
+   ],
+   "match": 0.969,
+   "file": "cello/52.mp3",
+   "bytes": 49044,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-E3-ff-2c.wav#t=0,5.54&loop=1.598,5.419"
+  },
+  "55": {
+   "cents": -5,
+   "loop": [
+    0.939819,
+    4.685986
+   ],
+   "match": 0.993,
+   "file": "cello/55.mp3",
+   "bytes": 41527,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G3-mf-2c.wav#t=0,4.81&loop=0.939,4.691"
+  },
+  "59": {
    "cents": 3,
    "loop": [
-    1.113288,
-    2.458549
+    0.85,
+    5.655646
    ],
-   "match": 0.978,
-   "file": "cello/69.mp3",
-   "bytes": 17996,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/A3_mf_d.wav#t=0.0,2.8"
+   "match": 0.969,
+   "file": "cello/59.mp3",
+   "bytes": 51235,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-B3-ff-2c.wav#t=0,5.76&loop=0.844,5.641"
   },
-  "72": {
+  "62": {
    "cents": 4,
    "loop": [
-    1.314399,
-    2.578594
+    0.78424,
+    4.971383
    ],
-   "match": 0.996,
-   "file": "cello/72.mp3",
-   "bytes": 17919,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/C4_mf_g.wav#t=0.015,2.815"
+   "match": 0.972,
+   "file": "cello/62.mp3",
+   "bytes": 46700,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-D4-ff-2c.wav#t=0,5.09&loop=0.784,4.971"
   },
-  "75": {
-   "cents": 4,
+  "64": {
+   "cents": -4,
    "loop": [
-    1.017052,
-    2.221474
+    1.867959,
+    6.383061
    ],
-   "match": 0.988,
-   "file": "cello/75.mp3",
-   "bytes": 16358,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/Eb4_mf_d.wav#t=0.03,2.43"
+   "match": 0.974,
+   "file": "cello/64.mp3",
+   "bytes": 54413,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-E4-mf-1c.wav#t=0,6.50&loop=1.861,6.376"
   },
-  "78": {
-   "cents": 4,
+  "67": {
+   "cents": -2,
    "loop": [
-    1.0,
-    2.234172
+    1.344376,
+    4.160975
    ],
-   "match": 0.987,
-   "file": "cello/78.mp3",
-   "bytes": 15890,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/Gb4_mf_d.wav#t=0.045,2.445"
+   "match": 0.98,
+   "file": "cello/67.mp3",
+   "bytes": 40326,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G4-ff-1c.wav#t=0,4.27&loop=1.335,4.146"
   },
-  "84": {
-   "cents": 1,
+  "71": {
+   "cents": -3,
    "loop": [
-    1.302063,
-    2.535646
+    0.751678,
+    5.530204
    ],
-   "match": 0.995,
-   "file": "cello/84.mp3",
-   "bytes": 22914,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer-bigcat.cello/HEAD/Samples/sus/C5_f_g.wav#t=0.03,2.83"
+   "match": 0.973,
+   "file": "cello/71.mp3",
+   "bytes": 49322,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-B4-ff-1c.wav#t=0,5.65&loop=0.748,5.530"
+  },
+  "74": {
+   "cents": 2,
+   "loop": [
+    1.096961,
+    4.854059
+   ],
+   "match": 0.969,
+   "file": "cello/74.mp3",
+   "bytes": 46020,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-D5-ff-1c.wav#t=0,4.97&loop=1.095,4.849"
+  },
+  "76": {
+   "cents": -3,
+   "loop": [
+    0.848073,
+    5.418141
+   ],
+   "match": 0.952,
+   "file": "cello/76.mp3",
+   "bytes": 50977,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-E5-ff-1c.wav#t=0,5.53&loop=0.844,5.414"
+  },
+  "79": {
+   "cents": 2,
+   "loop": [
+    1.778549,
+    5.990612
+   ],
+   "match": 0.924,
+   "file": "cello/79.mp3",
+   "bytes": 55311,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-G5-mf-1c.wav#t=0,6.09&loop=1.766,5.973"
+  },
+  "83": {
+   "cents": 2,
+   "loop": [
+    1.226054,
+    5.376485
+   ],
+   "match": 0.917,
+   "file": "cello/83.mp3",
+   "bytes": 51088,
+   "url": "https://zenodo.org/records/3632193/files/TinySOL.zip!/TinySOL/audio/Strings/Violoncello/ordinario/Vc-ord-B5-ff-1c.wav#t=0,5.47&loop=1.205,5.354"
   }
  },
  "cello-pizzicato": {
