@@ -56,7 +56,7 @@ python3 -m http.server --bind 127.0.0.1 8000
 
 A server is necessary. If you open `index.html` as a file, the browser does not load the modules.
 
-The text pages are not in the repository. `node tools/site.mjs` makes the complete site in `dist/`.
+The text pages are not in the repository. `node tools/site.mjs` makes the complete site in `dist/`. There the modules and the data are in a folder of their own for each release, `release/<hash>/`, so a browser never mixes the files of two releases.
 
 ## Move around and play
 

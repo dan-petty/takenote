@@ -1,6 +1,7 @@
 // Music that a visitor types (ABC notation) as a drawing that plays. Each voice is a track with its five staff lines, one behind the other as in a printed score, and time runs along it. The players, the clefs and the gate stand still, and the notes go by.
 // A note is a solid body: as long as it lasts, as tall as it is high, as thick as it is loud. The slider takes the printed score apart: the bodies stand up, and the tracks move away to their players.
 import { button, cite, credits, el, tag } from '../core/notes.js';
+import { dataFile } from '../core/files.js';
 import { library } from '../core/library.js';
 import { pretty } from '../core/music.js';
 import { eraOfPiece } from '../core/ages.js';
@@ -58,7 +59,7 @@ CLEF.tenor = CLEF.alto.map(l => l.map(([x, y]) => [x, y + 2])); CLEF.soprano = C
 export default {
   async build({ eng, calls, kit, data, side, rebuild, refresh, fold, arg = '', setArg, open, sound, still, taken }) {
     const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), [lib, small, { pieces }] = await Promise.all([library(data), smalls(), data('scores/index')]), byId = new Map(pieces.map(p => [p.id, p])), texts = new Map(); let bands = []; /* who plays the piece on the stage, and where they sit */ data('ensembles').then(d => { bands = d.items; }, () => {});
-    const load = async id => { if (!texts.has(id)) { const r = await fetch(`data/scores/${id}.abc`); if (!r.ok) throw new Error(`The score did not load (${r.status}).`); texts.set(id, await r.text()); } return texts.get(id); };
+    const load = async id => { if (!texts.has(id)) texts.set(id, await (await dataFile(`scores/${id}.abc`)).text()); return texts.get(id); };
 
     /** A body of the music: four cross-sections of a box, without the floor that nobody sees. The shader puts them in their places, see RUN in engine.js. */
     const prism = () => {
