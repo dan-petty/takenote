@@ -1,7 +1,7 @@
 // The worker that mixes a piece. ahead.js talks to it: { turn, rate, room, notes, others, samples, strings, keys } begins a piece, { turn, some } brings its first notes before that when there are many, { next } asks for that many samples more of it, and the answer is { turn, out: [left, right], gain, over }. With { at, frame } too, out is [a piece from flac.js] that begins at that sample of its stream.
 // With flow: { groups, most, seam }, somebody conducts, and nobody knows yet when the notes come: { next, start, stop, loud } says it for each piece, see flow.js. First the answers { turn, made } tell how much is ready, from 0 to 1.
 import { makes, parts } from './acoustic.js';
-import { alive } from './alive.js';
+import { alive, seedFor } from './alive.js';
 import { Answer } from './answer.js';
 import { piece } from './flac.js';
 import { Flow, highest } from './flow.js';
@@ -37,7 +37,7 @@ export function mixer(reply) {
   const skip = (n, slow) => (n.enter ? slow + (n.enter - 1) * .07 : Math.max(0, slow - Math.min(.12, Math.max(.04, .12 * n.dur + .03))));
   /** Puts a note on the tape, once for each player that the ear needs. The same note again is never the same sound: it takes the next recording or another color, and begins at another place. first: the tape is made up to here already. by: see Tape.add(). Returns the voices that end when the key goes up. */
   const put = (n, first = 0, by = null) => {
-    const voices = [], rate = tape.rate, times = n.players, roll = dice(n.first * 977 + n.turn * 13 + Math.round(n.at) % 9973), quiet = 1 / Math.sqrt(times), life = dice(n.who * 613 + n.note * 89 + n.turn * 29 + Math.round(n.at) % 9941) /* other dice for each player of the piece and each note of a chord: nobody breathes with the others */;
+    const voices = [], rate = tape.rate, times = n.players, roll = dice(n.first * 977 + n.turn * 13 + Math.round(n.at) % 9973), quiet = 1 / Math.sqrt(times), life = dice(seedFor(n));
     for (let j = 0; j < times; j++) {
       const { late, on, tone, side } = ROW[(j + n.first) % 4], v = n.turn % 3, src = n.sounds[(j + n.first + n.turn) % n.sounds.length], color = (times > 1 ? tone : 1) * (n.turn ? [1, .84, 1.12][v] : 1), wait = times > 1 ? Math.round((j ? late + .004 * roll() : 0) * rate) : 0, long = n.dur > .5;
       for (const p of n.make ? made(n) : [{ ...sample(src.key), gain: 1 }]) {

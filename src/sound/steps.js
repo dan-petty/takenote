@@ -1,4 +1,4 @@
-// Long work in small steps, so that the page can draw and answer in between: a phone needs a quarter of a second to sort the notes of an opera. The work is a function* that says `yield` after each small part, and it can give a promise there that has to be waited for.
+// Long work in small steps, so that the page can draw and answer in between: a phone needs up to a quarter of a second to sort the notes of an opera and to copy its recordings. The work is a function* that says `yield` after each small part, and it can give a promise there that has to be waited for.
 
 const MOST = 8; // milliseconds of work without a pause: half of a picture
 /** Lets the page draw and answer. */

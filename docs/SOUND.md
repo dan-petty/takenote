@@ -161,12 +161,12 @@ All of it costs the mixer time: nearly nothing in a piece of short notes, and up
 
 ### A phone keeps up
 
-A phone is 4 to 6 times slower than a computer. If the mixer is slower than the music, the tape has a gap. If the page works for long without a pause, it does not draw and does not answer. On a computer the largest pieces take the mixer about .1 seconds for each second of music. In Chromium, slowed down 4 times, no work of the page after a press on Play takes more than 50 ms without a pause.
+A phone is 4 to 6 times slower than a computer. If the mixer is slower than the music, the tape has a gap. If the page works for long without a pause, it does not draw and does not answer. On a computer the largest pieces take the mixer about .1 seconds for each second of music. In Chromium, slowed down 4 times, no work of the sound after a press on Play takes more than 50 ms without a pause. Other work of the page takes longer. A score needs about .1 seconds for the printed notes, and as much again for the next drawing. The stage needs .3 seconds, because it reads the score only at the first press.
 
 - **Four products at once.** Most of the time goes into the sum of 14 samples and 14 weights. `simd.js` does it with WebAssembly and needs a fifth of the time in Chromium and an eighth in Firefox. A browser without it (Chromium and Firefox before 2021, Safari before 2023) uses the loop in `sinc.js`. Both give the same sound: the largest difference in a piece is 118 dB below full scale.
 - **One loop for the room.** The eight delays and the six echoes are read in one loop, and a third of the time is left.
 - **A short look first.** For the doors in a loop (see `alive.js`) a quick look at every 20th sample says where a full one is worth it. The doors are the same.
-- **Small steps in the page.** To shape and sort the notes of an opera takes a phone a third of a second. A `function*` says `yield` after each small part of this work, and `gently()` in `steps.js` gives the page a turn after 8 ms. Without a page, `atOnce()` does the same work without a pause. The notes of a large piece go to the worker in parts of 800, because the browser packs a message without a pause.
+- **Small steps in the page.** To shape and sort the notes of an opera and to copy its recordings takes a phone up to a quarter of a second. A `function*` says `yield` after each small part of this work, and `gently()` in `steps.js` gives the page a turn after 8 ms. Without a page, `atOnce()` does the same work without a pause. The notes of a large piece go to the worker in parts of 800, because the browser packs a message without a pause.
 
 ### The room
 

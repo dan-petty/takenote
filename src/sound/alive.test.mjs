@@ -1,6 +1,7 @@
-// node --test src/sound/alive.test.mjs
+// node --test src/sound/alive.test.mjs   The parser of the scores comes from the network once, see tools/scores/cdn.mjs.
+import '../../tools/scores/cdn.mjs';
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { Alive, alive, curves, doors, kindOf } from './alive.js'; import { padded } from './sinc.js'; import { dice } from './tone.js';
+import { sorted } from './ahead.js'; import { Alive, alive, curves, doors, kindOf, seedFor } from './alive.js'; import { express } from './express.js'; import { placesOf } from './places.js'; import { padded } from './sinc.js'; import { dice, seedOf } from './tone.js'; const { parse } = await import('../core/score.js');
 const R = 48000, near = (a, b, d, what = '') => assert.ok(Math.abs(a - b) <= d, `${what} ${a} is not ${b}`), db = v => 20 * Math.log10(v), rms = a => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length), json = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}`, import.meta.url), 'utf8')), std = l => { const m = l.reduce((a, b) => a + b, 0) / l.length; return Math.sqrt(l.reduce((s, v) => s + (v - m) ** 2, 0) / l.length); };
 const ONE = ['violin', 'tenor', 'flute', 'clarinet', 'trumpet', 'trombone'], times = Array.from({ length: 1500 }, (_, i) => i * 256 / R), life = (id, seed, o = {}) => { const at = curves({ kind: kindOf(id), dur: 8, force: .6, roll: dice(seed), ...o }); return times.map(at); };
 /** The dips of the strength: seconds and dB below the sound beside them. */
@@ -68,4 +69,12 @@ test('a noise, which fits nowhere, keeps its plain loop', () => { const roll = d
 test('one does not hear the loop come again', () => {
   const loop = [.6 * R, 1.85 * R].map(Math.round), s = sound(breathing, 2 * R, loop), n = 9 * R, plain = new Float32Array(n).map((_, i) => s.data[7 + (i < loop[1] ? i : loop[0] + (i - loop[1]) % (loop[1] - loop[0]))]); const was = again(plain.subarray(R)); assert.ok(was > .95, `${was}`);
   const is = Array.from({ length: 12 }, (_, seed) => again(play(s, n, { seed, curve: curves({ kind: kindOf('clarinet'), dur: 9, force: .5, roll: dice(seed) }) }).subarray(R))); assert.ok(is.every(v => v < .9) && is.reduce((x, y) => x + y, 0) / is.length < .7, `${is}`);
+});
+test('no two long notes that sound together in a score of the site live the same life', () => {
+  const S = json('sounds.json').items, bands = json('ensembles.json').items, about = new Map(Object.entries(S).map(([id, s]) => [id, s.files ? { ...s, files: Object.assign({ ...s.files }, { list: Object.keys(s.files).map(n => ({ note: +n, cents: 0, loop: s.loops?.[n], buffer: null })) }) } : s])); let pairs = 0;
+  for (const { id, own } of json('scores/index.json').pieces) {
+    const p = parse(fs.readFileSync(new URL(`../../data/scores/${id}.abc`, import.meta.url), 'utf8')), place = placesOf(p.voices, bands.find(b => b.piece?.score === id)), list = express(p.events, { bars: p.bars, free: !own && !place.steady }).notes.map(({ e, ...n }) => ({ ...n, id: e.id, note: e.note, at: n.start, voice: e.voice, slur: e.slur, place: place.of(e.voice) }));
+    const l = sorted(list, about, R).notes.filter(n => n.held && kindOf(n.id)).sort((a, b) => a.at - b.at).map(n => ({ n, life: dice(seedFor(n))() })); l.forEach((a, i) => { for (let k = i + 1; k < l.length && l[k].n.at < a.n.end; k++, pairs++) assert.notEqual(a.life, l[k].life, `${id}: ${a.n.id} ${a.n.note} and ${l[k].n.id} ${l[k].n.note} at ${(l[k].n.at / R).toFixed(2)} s`); });
+  }
+  assert.ok(pairs > 4000, `${pairs}`); const all = new Set(); for (let a = 0; a < 20; a++) for (let b = 0; b < 20; b++) for (let c = 0; c < 20; c++) for (let d = 0; d < 20; d++) all.add(seedOf(a, b, c, d)); assert.ok(all.size > 159990, `${all.size}`);
 });

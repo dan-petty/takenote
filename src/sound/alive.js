@@ -3,7 +3,7 @@
 import { hz } from '../core/music.js';
 import { familyOf } from './shape.js';
 import { HALF, kernel, read, TAPS } from './sinc.js';
-import { clamp, dice, lin, mix } from './tone.js';
+import { clamp, dice, lin, mix, seedOf } from './tone.js';
 
 /**
  * One instrument stands for each family of shape.js. cents, db: the usual size of the slow changes (standard deviation). bright: dB of brightness for each dB of strength. settle: cents that a start is off at most.
@@ -81,8 +81,10 @@ export class Alive {
   }
 }
 
+/** The seed for the life of a note: another one for each player of the piece and each note of a chord, so nobody breathes with the others. */
+export const seedFor = n => seedOf(n.who, n.note, n.turn, Math.round(n.at));
 /** The life of a note for the tape, or null for one that stays as it is. n: a note from sorted() in ahead.js. sound: { data, loop }, and free or answers for the parts of a calculated note that ring by themselves. roll: from dice(). */
 export function alive(n, sound, step, rate, roll) {
-  const kind = kindOf(n.id); if (!kind || !n.held || !sound.loop || sound.free || sound.answers || n.dur < LEAST) return null; const own = dice(Math.floor(roll() * 1e6));
+  const kind = kindOf(n.id); if (!kind || !n.held || !sound.loop || sound.free || sound.answers || n.dur < LEAST) return null; const own = dice(roll() * 2 ** 32);
   return new Alive(sound, step, rate, { roll: own, curve: curves({ kind, dur: n.dur, force: n.force, roll: own, bound: !!n.enter, swell: n.swell }), high: Math.max(HIGH, 3 * hz(n.note)), slide: n.slide });
 }
