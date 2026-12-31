@@ -44,7 +44,7 @@ const bench = (k, { x = 0, wood = M.walnut, seat = M.leather, wide = 560 }) => k
  */
 const desk = (build, s) => {
   const c = (s.deep - SEAT - 160) / 2, { x = 0, y, reach = 95, apart = 200 } = s, hand = i => { const [a, b, c] = s.hands?.[i < 0 ? 0 : 1] || [apart, y + 42, reach]; return [mm(i * a), mm(b), mm(SEAT + c)]; };
-  return { make: k => k.group(k.at(k.group(build(k, s), bench(k, s)), 0, 0, mm(c))), hold: { how: 'sit', chair: false, turn: [0, Math.PI, 0], at: [mm(x), 0, mm(c + SEAT)], hands: [hand(-1), hand(1)] } };
+  return { make: k => k.group(k.at(k.group(build(k, s), bench(k, s)), 0, 0, mm(c))), hold: { how: 'sit', bench: true, turn: [0, Math.PI, 0], at: [mm(x), 0, mm(c + SEAT)], hands: [hand(-1), hand(1)] } };
 };
 
 // ---- Wings: the strings run away from the player ----
@@ -179,7 +179,7 @@ function concertina(k) {
   const cut = new k.T.CircleGeometry(mm(8), 5).rotateY(Math.PI / 2), holes = s => Array.from({ length: 12 }, (_, i) => { const a = (i + .5) * Math.PI / 6; return [mm(s * (half + 48.9)), mm(76 + 53 * Math.sin(a)), mm(53 * Math.cos(a)), s < 0 ? Math.PI : 0]; });
   return k.group(one(-1), one(1), k.many(cut, [...holes(-1), ...holes(1)], M.hollow), k.many(hexa(k, 84, 9), Array.from({ length: 11 }, (_, i) => [mm(-half + 9 + i * 18), y, 0]), M.black), k.many(hexa(k, 72, 2 * half), [[0, y, 0]], M.leather), k.many(new k.T.CylinderGeometry(mm(3.4), mm(3.4), mm(9), 4).rotateZ(Math.PI / 2), [-1, 1].flatMap(s => Array.from({ length: 24 }, (_, i) => [mm(s * (half + 52)), mm(48 + (i % 6) * 11), mm(-24 + (i / 6 | 0) * 14 + (i % 2) * 2)])), M.ivory));
 }
-/** The open bellows hangs over the knees like an arch, so the two boxes lean outward. */
+/** The open bellows hangs over the lap like an arch, so the two boxes lean outward. */
 function bandoneon(k) {
   const R = 300, H = 235, A = .56, T = 104, low = -(R * Math.cos(A) - T * Math.sin(A)), wood = shade(M.black, .06), n = 15, on = a => [mm((R + H / 2) * Math.sin(a)), mm(low + (R + H / 2) * Math.cos(a)), 0, 0, 0, -a], end = (s, o) => { const [x, y] = on(s * A); return k.at(k.turn(o, 0, 0, -s * A), x, y, 0); }, sector = (r, q) => [...Array.from({ length: 9 }, (_, i) => -A + 2 * A * i / 8).map(a => [q * Math.sin(a), low + q * Math.cos(a)]), ...Array.from({ length: 9 }, (_, i) => A - 2 * A * i / 8).map(a => [r * Math.sin(a), low + r * Math.cos(a)])];
   const hand = s => { const o = (a, b) => (s < 0 ? [-b, -a] : [a, b]); return end(s, k.group(block(k, o(0, T), [-H / 2, H / 2], [-132, 132], wood), k.weld(k.group([[66, 12], [0, 24], [-60, 36]].map(([z, h]) => block(k, o(T, T + h), [-H / 2 + 24, H / 2 - 24], [z, -118], wood))), shade(wood, .1)), strap(k, [[s * T, -90, 96], [s * (T + 42), -40, 96], [s * (T + 46), 40, 96], [s * T, 90, 96]], 14), block(k, o(T - 60, T - 54), [-H / 2 - .6, H / 2 + .6], [-132.8, 132.8], M.pearl), k.many(new k.T.BoxGeometry(mm(9), mm(9), mm(9)), Array.from({ length: s < 0 ? 38 : 33 }, (_, i) => { const r = i % 6, c = i / 6 | 0; return [mm(s * (T + (r < 2 ? 40 : r < 4 ? 28 : 16))), mm(-78 + c * 25 + (r % 2) * 6), mm([-101, -76, -44, -18, 16, 44][r] - Math.abs(c - 3) * 3)]; }), M.ivory))); };
@@ -292,11 +292,11 @@ export default {
   'harmonium': desk(cabinet, { W: 1390, H: 1090, deep: 680, shelf: 300, arm: 262, bed: 610, y: 735, rear: 16, ...keyset(36, 96), flap: 60, wide: 440, wood: M.walnut, more: harmonium, reach: 110 }),
   'regal': desk(regal, { W: 910, deep: 1165, y: 716, wood: M.darkVarnish, reach: 75, apart: 150 }),
   'portative-organ': { make: k => k.group(k.at(portative(k), 0, 0, .06)), hold: { how: 'sit', turn: [0, -.75, 0], at: [.03, .565, .35], hands: [[-.085, .67, .44], [.14, .8, .23]], elbows: [[-1, -.6, .1], [1, -.6, -.1]] } },
-  'pipe-organ': { make: k => k.group(organ(k)), hold: { how: 'sit', chair: false, at: [0, 0, -mm(SPOT - (SPOT + 1230 - 1500) / 2)], hands: [[-.2, .85, .5], [.2, .78, .42]] } },
+  'pipe-organ': { make: k => k.group(organ(k)), hold: { how: 'sit', bench: true, at: [0, 0, -mm(SPOT - (SPOT + 1230 - 1500) / 2)], hands: [[-.2, .835, .5], [.2, .77, .42]] } },
   'glass-armonica': desk(armonica, { W: 910, deep: 300, y: 905, wood: M.walnut, hands: [[170, 910, 94], [170, 934, 72]] }),
   'accordion': { make: k => k.group(accordion(k)), hold: { how: 'sit', at: [.03, .57, .25], hands: [[-.22, .82, .335], [.285, .82, .28]], elbows: [[-1, -.5, -.1], [1, -.5, -.2]] } },
   'concertina': { make: concertina, hold: { how: 'stand', at: [0, 1.02, .3], hands: [[-.17, 1.1, .3], [.17, 1.1, .3]], elbows: [[-1, -.7, -.3], [1, -.7, -.3]] } },
-  'bandoneon': { make: bandoneon, hold: { how: 'sit', at: [0, .487, .3], hands: [[-.365, .61, .33], [.365, .61, .33]], elbows: [[-1, -.5, -.3], [1, -.5, -.3]] } },
+  'bandoneon': { make: bandoneon, hold: { how: 'sit', at: [0, .487, .3], hands: [[-.365, .61, .33], [.365, .61, .33]], elbows: [[-.7, 0, .7], [.7, 0, .7]] } },
   'carillon': desk(carillon, { W: 2700, deep: 900, y: 905, reach: 60, apart: 260, wide: 900, wood: M.maple, seat: M.maple }),
   'celesta': desk(cabinet, { W: 1370, H: 1010, deep: 820, shelf: 300, arm: 250, bed: 610, y: 735, rear: 16, ...keyset(48, 108), wood: M.boxwood, more: celesta, reach: 110 }),
   'positive-organ': { make: k => k.group(k.at(chest(k, CHEST), 0, 0, mm(CHEST.deep / 2 - 60))), hold: { how: 'stand', turn: [0, Math.PI, 0], at: [0, 0, mm(CHEST.deep / 2 - 60 + 250)], hands: [[-.2, mm(CHEST.y + 42), .34], [.2, mm(CHEST.y + 42), .34]], elbows: [[-1, -.5, -.3], [1, -.5, -.3]] } },

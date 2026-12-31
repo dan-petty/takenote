@@ -13,9 +13,9 @@ const place = e => e.code || e.key?.toLowerCase();
 const KEPT = 'takenote-keys'; let keys_ = true; try { keys_ = localStorage.getItem(KEPT) !== 'off'; } catch { /* a private window can refuse it */ }
 export const letters = { get on() { return keys_; }, set on(v) { keys_ = !!v; try { localStorage.setItem(KEPT, v ? 'on' : 'off'); } catch { /* it holds until the page closes */ } } };
 export class Keys {
-  /** down(note, force), up(note): what the page does with them. sound: the player, for its loudness. */
-  constructor(box, { down, up, sound }) {
-    this.box = box; this.on = new Map(); this.down = down; this.up = up; this.low = 48; this.range = null;
+  /** down(note, force), up(note): what the page does with them. sound: the player, for its loudness. moved(): other keys are in reach now, see `notes`. */
+  constructor(box, { down, up, sound, moved = () => {} }) {
+    this.box = box; this.moved = moved; this.on = new Map(); this.down = down; this.up = up; this.low = 48; this.range = null;
     this.row = el('div', { className: 'keyrow', role: 'group' }); this.less = el('button', { type: 'button', className: 'move', title: 'One octave lower (key Z)', onclick: () => this.shift(-12) }, '\u2039'); this.more = el('button', { type: 'button', className: 'move', title: 'One octave higher (key X)', onclick: () => this.shift(12) }, '\u203a');
     this.less.setAttribute('aria-label', 'One octave lower'); this.more.setAttribute('aria-label', 'One octave higher'); box.replaceChildren(this.less, this.row, this.more, this.knobs(sound));
     const at = e => { const k = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-note]'); return k && this.row.contains(k) && !k.disabled ? +k.dataset.note : null; };
@@ -40,7 +40,9 @@ export class Keys {
   set(range, pads = null) {
     this.release(); this.range = range; this.pads = pads; this.box.hidden = !range; this.box.classList.toggle('pads', !!pads); this.less.hidden = this.more.hidden = !!pads; if (!range) return; if (pads) return this.draw(); this.span = span(this.row); this.low = firstKey(range, this.span); this.draw();
   }
-  shift(by) { const [a, b] = this.range; const to = this.low + by; if (to + this.span <= a || to > b) return; this.release(); this.low = to; this.draw(); }
+  shift(by) { const [a, b] = this.range; const to = this.low + by; if (to + this.span <= a || to > b) return; this.release(); this.low = to; this.draw(); this.moved(); }
+  /** The notes that a hand can reach now, from the middle to the ends. */
+  get notes() { const [a, b] = this.range ?? [1, 0], mid = this.low + this.span / 2; return this.pads ? this.pads.map(p => p.note) : Array.from({ length: a > b ? 0 : this.span }, (_, i) => this.low + i).filter(n => n >= a && n <= b).sort((p, q) => Math.abs(p - mid) - Math.abs(q - mid)); }
   draw() {
     const had = this.row.contains(document.activeElement), SPAN = this.span, n = this.pads?.length; this.row.setAttribute('aria-label', n ? 'Sounds. The letters on the fields play them.' : 'Keyboard. The letters A to K play notes, Z and X move by an octave.'); this.row.style.setProperty('--row', n > 7 ? Math.ceil(n / 2) : n || 1); /* two full rows and not one and a rest */ if (n) return void this.row.replaceChildren(...this.pads.map(({ note, name: text }, i) => { const k = el('button', { type: 'button', className: 'pad', title: text }, el('span', {}, text)); k.dataset.note = note; if (PADS[i]) k.append(el('i', { 'aria-hidden': 'true' }, PADS[i].toUpperCase())); return k; }));
     const [a, b] = this.range, whites = Array.from({ length: SPAN }, (_, i) => this.low + i).filter(n => !isBlack(n)); let w = 0;

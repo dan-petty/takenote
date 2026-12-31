@@ -1045,7 +1045,7 @@
       "to": null,
       "back": null,
       "what": "The most common saxophone and the usual first one for beginners. It sings in jazz, in school bands and in most classical saxophone solos.",
-      "how": "The reed opens and closes on the mouthpiece and shakes the air in a cone of thin brass. Keys close the big holes, because fingers are far too small for them. When all holes are shut, the whole tube sounds. A small hole near the neck opens for the upper octave. The brass itself hardly matters for the tone: the reed and the cone do the work.",
+      "how": "The reed opens and closes on the mouthpiece and shakes the air in a cone of thin brass. Keys close the big holes, because fingers are far too small for them. When all holes are shut, the whole tube sounds. A small hole near the neck opens for the upper octave. Many players say that the metal changes the tone. Scientists doubt it for woodwinds and look at the shape: the reed and the cone do the work.",
       "range": {
         "low": "Db3",
         "high": "A5",
@@ -1175,7 +1175,9 @@
         60,
         61,
         62,
-        96
+        96,
+        126,
+        127
       ]
     },
     {
@@ -2945,6 +2947,18 @@
       "publisher": "Encyclopedia.com",
       "url": "https://www.encyclopedia.com/education/news-wires-white-papers-and-books/pablo-augustus",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Music acoustics FAQ: how important are the materials?",
+      "publisher": "Joe Wolfe, UNSW Sydney",
+      "url": "https://newt.phys.unsw.edu.au/jw/musFAQ.html",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Does material affect tone quality in woodwind instruments?",
+      "publisher": "Bret Pimentel",
+      "url": "https://bretpimentel.com/does-material-affect-tone-quality-in-woodwind-instruments-why-scientists-and-musicians-just-cant-seem-to-agree/",
+      "read": "2026-12-31"
     }
   ]
 }

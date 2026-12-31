@@ -1,0 +1,27 @@
+// node --test src/sound/flow.test.mjs   A piece in small parts is the same sound as the tape makes in one: no seam, no click, no clipping.
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { Flow, highest, SEAM } from './flow.js'; import { mixer } from './mixer.js'; import { padded } from './sinc.js'; import { BLOCK, OPEN, Pitched, Tape } from './tape.js';
+const R = 48000, ALL = 61440, wave = (hz, sec = 1, top = .5) => Float32Array.from({ length: R * sec }, (_, i) => top * Math.sin(2 * Math.PI * hz * i / R) * Math.min(1, i / 200)), db = v => 20 * Math.log10(v), high = x => x.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
+/** The pieces as the page plays them: each SEAM samples over the one before. late: this piece never comes. */
+const joined = (pieces, late = -1) => { const n = pieces[0].length - SEAM, out = new Float32Array(n * pieces.length + SEAM); pieces.forEach((p, k) => { if (k !== late) p.forEach((v, i) => { out[k * n + i] += v; }); }); return out; };
+const notes = [[0, 1000, 21000, 220, 1], [1, 9000, 40000, 331.7, 1.37], [0, 20990, 45000, 180, .81]].map(([group, at, end, hz, step], i) => ({ i, group, at, end, sound: { sound: new Pitched(padded(wave(hz)), step, [4000, 4000 + Math.round(R / hz * 100)]), gain: .3, fall: 7200, tone: 6000, rise: 48 } }));
+const run = (size, loud = () => [1, 1], seam = true) => { const f = new Flow(new Tape(R, { limiter: OPEN }), 2, notes, (n, at, by) => [f.tape.add({ ...n.sound, at, by })], seam), out = []; for (let from = 0; from < ALL; from += size) { const now = k => notes.filter(n => n[k] >= from && n[k] < from + size).map(n => [n.i, n[k]]); out.push(f.next({ next: size, start: now('at'), stop: now('end'), loud: loud(from + size) })[0]); } return out; };
+
+test('the pieces together are the tape, to 100 dB, whatever their size is, with a seam and without', () => {
+  const tape = new Tape(R, { limiter: OPEN }); for (const n of notes) tape.add({ ...n.sound, at: n.at, end: n.end }); const [whole] = tape.next(ALL); assert.ok(high(whole) > .1);
+  for (const size of [2 * BLOCK, 15 * BLOCK, 20 * BLOCK]) for (const seam of [true, false]) { const out = run(size, undefined, seam), all = seam ? joined(out).slice(SEAM) : Float32Array.from(out.flatMap(p => [...p])); let worst = 0; for (let i = 0; i < ALL - SEAM; i++) worst = Math.max(worst, Math.abs(all[i] - whole[i])); assert.ok(worst < 1e-5, `${db(worst)} dB`); }
+});
+test('a loudness that changes has no step, and only its own group follows it', () => {
+  const bend = (x, i) => Math.abs(x[i] - 2 * x[i - 1] + x[i - 2]), all = joined(run(3840, at => [at > 20000 ? 1.6 : .4, 1])), still = joined(run(3840)); let step = 0; for (let i = 2; i < all.length; i++) step = Math.max(step, bend(all, i) - 4.2 * bend(still, i)); assert.ok(step < 2e-3, `${step}`);
+  const alone = run(3840, at => [0, 1], false), both = run(3840, () => [1, 1], false); assert.ok(high(alone[4]) > 0 && high(alone[4]) < .8 * high(both[4])); assert.ok(high(alone[1]) < 1e-6 && high(both[1]) > .05);
+});
+test('a piece that does not come leaves a gap with soft ends', () => { const out = run(3840), all = joined(out, 5), whole = joined(out), bend = x => { let m = 0; for (let i = 2; i < x.length; i++) m = Math.max(m, Math.abs(x[i] - 2 * x[i - 1] + x[i - 2])); return m; }; assert.ok(bend(all) < 1.05 * bend(whole)); });
+test('the worker makes all sounds ready first, tells how far it is, and keeps the loudest moment below full scale', () => {
+  const said = [], take = mixer(m => said.push(m)), n = { end: 9000, dur: .1, held: true, pan: 0, far: .2, spread: 0, players: 1, rise: 480, fall: 3000, enter: 0, swell: 0, first: 0, turn: 0, tone: 0 }, chord = [262, 330, 392, 523, 659, 784].map((hz, i) => ({ ...n, i, group: 0, at: 0, gain: 3, sounds: [{ key: `${hz}`, step: 1 }] })), made = { ...n, i: 6, group: 1, at: 100, gain: .5, make: 'bowed', more: { note: 60, hz: 261.6, force: .6 }, sounds: [{ step: 1 }] }, again = { ...made, i: 7, at: 4000, held: false, turn: 1, make: 'plucked', more: { note: 60, hz: 261.6, force: .6, open: [48, 60], mm: 650, made: 'gut', place: 90 } };
+  take({ turn: 3, rate: R, room: 'club', notes: [...chord, made, again], others: [], samples: [262, 330, 392, 523, 659, 784].map(hz => ({ key: `${hz}`, data: padded(wave(hz)), loop: null })), keys: ['262', '330', '392', '523', '659', '784'], flow: { groups: 2, most: 1.4, seam: true } }); assert.equal(said.at(-1).made, 1);
+  take({ next: 9600 - 9600 % BLOCK, start: [...chord.map(n => [n.i, 0]), [6, 100], [7, 4000]], loud: [1.4, 1.4] }); const { out, over, turn } = said.at(-1); assert.equal(turn, 3); assert.equal(out[0].length, 9600 - 9600 % BLOCK + SEAM); assert.equal(over, false); assert.ok(high(out[0]) > .3 && high(out[0]) <= 1, `${high(out[0])}`);
+  take({ next: BLOCK, at: 960, frame: 0, stop: chord.map(n => [n.i, 9500]).concat([[6, 9500], [7, 9500]]) }); for (let k = 0; k < 4 && !said.at(-1).over; k++) take({ next: 200 * BLOCK }); assert.equal(said.at(-1).over, true, 'it is quiet, also in the room');
+});
+test('the height of many notes together is a little more than the root of the sum of their squares, and notes that do not meet do not add up', () => {
+  const one = highest([{ at: 0, end: 4000, top: .4 }], R), two = highest([0, 0].map(at => ({ at, end: 4000, top: .4 })), R); assert.ok(one > .4 && one < .6); assert.ok(Math.abs(two / one - Math.SQRT2) < 1e-9); assert.equal(highest([{ at: 0, end: 4000, top: .4 }, { at: 9000, end: 12000, top: .4 }], R), one);
+});

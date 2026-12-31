@@ -1,4 +1,4 @@
-// Calculated voices for instruments without a free recording: bells of a carillon, rods of a toy piano, drums without a body, glass and steel that are rubbed, and three machines of the theatre.
+// Calculated voices of drums without a body, of glass and steel that are rubbed, of a steel sheet that is shaken, and of the lion's roar.
 // Pure arithmetic without browser code, so that node can test it. The measures come with each instrument from data/sounds.json.
 import { recipe } from './acoustic.js';
 import { clamp, dice, level, ringing, steady, tap } from './tone.js';
@@ -34,16 +34,6 @@ function rush(data, rate, { at, gain, q, seed, turns = 1 }) {
   }
   return data;
 }
-/**
- * A drum of slats that turns under a cloth: { data, loop }. The key is the hand on the crank: a higher key turns faster, so the wind gets louder and higher. turns: of the drum in a second at middle C. slats: on the drum. at: Hz of the rubbing cloth at that speed.
- */
-export function wind({ rate, note = 60, force = .8, turns = 1.1, slats = 14, at = 620, seconds = 4, seed = 1, lufs = -22 }) {
-  const speed = 2 ** ((note - 60) / 14), rounds = Math.max(1, Math.round(turns * speed * seconds)), slow = rate / 2, n = Math.round(seconds * slow), body = new Float32Array(n), w = 2 * Math.PI / seconds, hand = t => .5 * Math.sin(w * t) + .32 * Math.sin(2 * w * t + 1) + .3 * Math.sin(rounds * w * t); // the arm is stronger on the way down
-  const slat = t => 1 + .28 * Math.sin(rounds * slats * w * t) + .12 * Math.sin(rounds * w * t);
-  rush(body, slow, { turns: 2, q: 1.6, seed, at: t => at * speed * 2 ** (.55 * hand(t)), gain: t => 10 ** (.3 * hand(t)) * slat(t) }); rush(body, slow, { turns: 2, q: .7, seed: seed + 1, at: t => 2.6 * at * speed * 2 ** (.4 * hand(t)), gain: t => .3 * (.4 + force) * 10 ** (.42 * hand(t)) * slat(t) });
-  const lead = Math.round(.5 * slow), data = new Float32Array(lead + n + 32); for (let i = 0; i < data.length; i++) data[i] = body[((i - lead) % n + n) % n] * (i < lead ? Math.sin(i / lead * Math.PI / 2) ** 2 : 1);
-  return { data: level(twice(data), rate, { lufs: lufs + clamp((note - 60) / 4, -4, 2), from: 2 * lead, to: 2 * (lead + n) }), loop: [lead / slow, (lead + n) / slow] };
-}
 /** A large thin sheet of steel that a hand shakes: { data }. Slow waves break up into many small ones: first the rumble, then the crackle. low: Hz of the lowest tones. shakes: in a second. */
 export function sheet({ rate, force = .8, low = 34, shakes = 5.5, seconds = 4.5, seed = 1, lufs = -20 }) {
   const slow = rate / 2, n = Math.round(seconds * slow), roll = dice(seed), hand = t => (t < 1.3 ? .55 + .45 * Math.sin(2 * Math.PI * shakes * t) ** 2 : 1) * Math.min(1, t / .05), die = (t, from, half) => (t < from ? Math.sin(t / from * Math.PI / 2) : .5 ** ((t - from) / half)), bumps = Float64Array.from({ length: 64 }, () => .35 + 1.1 * roll()), rough = t => { const u = t * 9 % 63, i = Math.floor(u); return bumps[i] + (bumps[i + 1] - bumps[i]) * (u - i); };
@@ -58,4 +48,4 @@ export function roar({ rate, force = .8, pulls = [58, 92, 50], skin = [[88, 0, .
   for (const [f, db, t60] of skin) { const r = 10 ** (-3 / (t60 * 3 * rate)), w = 2 * Math.PI * f / rate, a1 = 2 * r * Math.cos(w), a2 = r * r, g = 10 ** (db / 20) * Math.sin(w); let y1 = 0, y2 = 0; for (let i = 0; i < n; i++) { const y = kicks[i] * g + a1 * y1 - a2 * y2; y2 = y1; y1 = y; data[i] += y; } }
   return { data: level(fall(data, Math.round(.15 * rate)), rate, { lufs, gate: true }) };
 }
-export const moreStruck = { rung: recipe(rung), rubbed: recipe(rubbed), wind: recipe(wind), sheet: recipe(sheet), roar: recipe(roar) };
+export const moreStruck = { rung: recipe(rung), rubbed: recipe(rubbed), sheet: recipe(sheet), roar: recipe(roar) };

@@ -6,7 +6,9 @@ export const lin = d => 10 ** (d / 20);
 export const mix = (a, b, x) => a + (b - a) * x;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 /** Random numbers from 0 to 1 that are the same each time for the same seed: a note sounds the same when it comes again. */
-export function dice(seed) { let a = (seed * 2654435761) >>> 0 || 1; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+export function dice(seed) { let a = Math.imul(seed, 2654435761) || 1; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+/** One seed for dice() from some whole numbers: when only one of them is another one, the seed is another one too. */
+export const seedOf = (...numbers) => numbers.reduce((s, n) => { s = Math.imul(s ^ n, 2654435761); return s ^ (s >>> 15); }, 1);
 /** Random numbers around 0 with a spread of 1, nearly normal. */
 const fill = (a, f) => { for (let i = 0; i < a.length; i++) a[i] = f(i); return a; };
 const bell = r => () => 2 * (r() + r() + r()) - 3;
@@ -60,15 +62,15 @@ function air(data, rate, { db, at, q = 1 }, from, total, seed, attack, burst, bu
  * strength(f, k): dB of harmonic k at the frequency f. breath(f, k): dB of the noise that comes with each harmonic, in the same scale. hiss: { db, at, q }: noise between the harmonics, around a frequency.
  * attack: seconds until the first harmonic is there. late: how much longer each higher harmonic takes, as a share. scoop: cents below the pitch at the start. burst: how many times stronger the noise is at the start, and burstTime, how long.
  * wobble: { rate, cents, db, after }: vibrato in Hz and cents, with a swell in dB, that starts after some seconds. drift: how far the pitch wanders, in cents. alive: how much each harmonic comes and goes, in dB.
- * parts: several sources that sound together: [{ cents, db, times, wait }]. times: the pitch as a multiple. pulse: 0 to 1, how much the harmonics start together: 1 is one sharp puff of air in each period, 0 is a mix.
+ * parts: several sources that sound together: [{ cents, db, times }]. times: the pitch as a multiple. pulse: 0 to 1, how much the harmonics start together: 1 is one sharp puff of air in each period, 0 is a mix.
  * Returns { data, loop: [from, to] in seconds, hz: the pitch it has }.
  */
 export function steady({ rate, hz, strength, breath = null, hiss = null, attack = .05, late = .04, scoop = 0, burst = 0, burstTime = .05, wobble = null, drift = 1.5, alive = .7, parts = [{}], pulse = .5, top = 12000, seconds = 2.4, seed = 1, lufs = -20 }) {
   const waves = Math.max(1, Math.round(hz * seconds)), size = Math.round(waves * rate / hz), long = size / rate, hop = size / Math.max(8, Math.round(long / (hz < 60 ? .032 : hz < 120 ? .024 : .017))), turns = Math.round(size / hop); // turns: pictures of the spectrum in one loop
   const lead = Math.ceil(Math.max(.25, attack * 2.6, burst ? burstTime * 6 : 0, wobble ? (wobble.after ?? .25) + .35 : 0) * rate / hop), from = Math.round(lead * hop), total = from + size, data = new Float32Array(total + 64), all = lead + turns;
   parts.forEach((p, no) => {
-    const roll = dice(seed + 101 * no), f0 = Math.max(1, Math.round(waves * (p.times ?? 1) * 2 ** ((p.cents ?? 0) / 1200))) / long, K = Math.max(1, Math.floor(Math.min(top, rate * .45, 330 * f0) / f0)), N = K < 24 ? 256 : K < 56 ? 512 : K < 130 ? 1024 : 2048, gain = lin(p.db ?? 0), wait = Math.round((p.wait ?? 0) * rate / hop);
-    const swing = (wobble?.cents ?? 0) * (p.wobble ?? 1), cycles = swing || wobble?.db ? Math.max(1, Math.round((wobble.rate + (no ? (roll() - .5) * .7 : 0)) * long)) : 0, shift = no ? roll() * 6.28 : -1.57, bend = 2 ** (Math.max(20, swing) / 1200);
+    const roll = dice(seed + 101 * no), f0 = Math.max(1, Math.round(waves * (p.times ?? 1) * 2 ** ((p.cents ?? 0) / 1200))) / long, K = Math.max(1, Math.floor(Math.min(top, rate * .45, 330 * f0) / f0)), N = K < 24 ? 256 : K < 56 ? 512 : K < 130 ? 1024 : 2048, gain = lin(p.db ?? 0);
+    const swing = wobble?.cents ?? 0, cycles = swing || wobble?.db ? Math.max(1, Math.round((wobble.rate + (no ? (roll() - .5) * .7 : 0)) * long)) : 0, shift = no ? roll() * 6.28 : -1.57, bend = 2 ** (Math.max(20, swing) / 1200);
     const low = new Float64Array(K + 1), mid = new Float64Array(K + 1), high = new Float64Array(K + 1), puff = new Float64Array(K + 1), cos = new Float64Array(K + 1), sin = new Float64Array(K + 1), slow = [];
     for (let k = 1; k <= K; k++) {
       const f = k * f0; mid[k] = lin(strength(f, k)); low[k] = swing ? lin(strength(f / bend, k)) : mid[k]; high[k] = swing ? lin(strength(f * bend, k)) : mid[k]; puff[k] = breath ? lin(breath(f, k)) : 0;
@@ -79,7 +81,7 @@ export function steady({ rate, hz, strength, breath = null, hiss = null, attack 
     // The pitch and the wave at each picture.
     const cents = new Float64Array(all + 1), tables = new Float32Array((all + 1) * (N + 1)), re = new Float64Array(N), im = new Float64Array(N);
     const picture = (i, sign) => { // sign: two real waves share one Fourier synthesis, the second one turned by 90 degrees
-      const j = ((i - lead) % turns + turns) % turns, t = (i - wait) * hop / rate, x = 2 * Math.PI * j / turns, vib = cycles ? Math.sin(cycles * x + shift) : 0, grow = i >= lead ? 1 : clamp((t - (wobble?.after ?? .25)) / .3); let c = swing * vib * grow; for (const [n, a, q] of wander) c += a * Math.sin(n * x + q); if (i < lead && t < attack * 3) c -= scoop * Math.exp(-t / (attack * .7)); cents[i] = c;
+      const j = ((i - lead) % turns + turns) % turns, t = i * hop / rate, x = 2 * Math.PI * j / turns, vib = cycles ? Math.sin(cycles * x + shift) : 0, grow = i >= lead ? 1 : clamp((t - (wobble?.after ?? .25)) / .3); let c = swing * vib * grow; for (const [n, a, q] of wander) c += a * Math.sin(n * x + q); if (i < lead && t < attack * 3) c -= scoop * Math.exp(-t / (attack * .7)); cents[i] = c;
       const up = swing ? swing * vib * grow / Math.max(20, swing) : 0, swell = wobble?.db ? lin(wobble.db * vib * grow) : 1, start = burst && i < lead ? 1 + burst * Math.exp(-Math.max(0, t) / burstTime) * clamp(t / .012) : 1;
       for (let k = 1; k <= K; k++) {
         let a = up > 0 ? mid[k] + up * (high[k] - mid[k]) : up < 0 ? mid[k] - up * (low[k] - mid[k]) : mid[k], n = puff[k] * start; if (k <= slow.length) { const s = slow[k - 1]; a *= 1 + alive * .115 * (.6 * Math.sin(s[0] * x + s[1]) + .5 * Math.sin(s[2] * x + s[3])); } a *= swell;

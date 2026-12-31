@@ -1,0 +1,64 @@
+import '../../tools/scores/cdn.mjs';
+import assert from 'node:assert/strict'; import fs from 'node:fs'; import test from 'node:test';
+const { parse, natural, reading } = await import('./score.js'), { engrave, engraver } = await import('./engraver.js'), { brief, fitted, lights, lines, printed, readAs, runs, signOf, tall, wide } = await import('./printed.js');
+const json = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}`, import.meta.url))), lib = new Map(fs.readdirSync(new URL('../../data/instruments', import.meta.url)).flatMap(f => json(`instruments/${f}`).items.map(x => [x.id, x])));
+const fontsOf = s => Object.fromEntries(Object.entries(s.tune.formatting).filter(([k]) => /font$|^(percmap|graceSlurs|flatbeams)$/.test(k)));
+const text = (body, more = '') => `X:1\nT:t\nM:4/4\nL:1/4\nQ:1/4=60\n${more}K:C\n${body}`, one = (s, rows = printed(s.tune)) => engrave({ rows, fonts: fontsOf(s), from: 0, names: null, number: null, width: 900 }), near = (a, b, d = .01) => assert.ok(Math.abs(a - b) < d, `${a} and not ${b}`);
+/** Each sign of a drawing, and how many times it is there. */
+const signs = page => page.svg.join('').match(/data-sign="[^"]*"/g)?.map(s => s.slice(11, -1)) || [];
+
+for (const { id } of json('scores/index.json').pieces) test(`${id}: each note that sounds finds its sign in the line that stands there`, () => {
+  const s = parse(fs.readFileSync(new URL(`../../data/scores/${id}.abc`, import.meta.url), 'utf8'), { lib }), rows = printed(s.tune), n = rows[0].bars.length, turns = rows[0].bars.flatMap((b, k) => b.w.map(w => ({ at: s.at(w), k, w }))).sort((a, b) => a.at - b.at);
+  const parts = rows.length > 9 ? [0, rows.length >> 1, rows.length - 1].map(i => [i]) /* an orchestra takes long: three of its players here, and the arithmetic of all of them */ : [rows.map((_, i) => i)];
+  for (const r of rows) assert.equal(r.bars.length, n); for (const e of s.events) assert.ok(e.sign >= 0, 'a note without a place in the text');
+  const written = new Set(rows.flatMap(r => r.bars.flatMap(b => b.els)).filter(e => e.pitches).flatMap(e => [signOf(e.startChar), ...(e.gracenotes || []).map((_, i) => signOf(e.startChar, i + 1))])), lit = lights(s.events); for (const l of lit) assert.ok(written.has(l.sign), `${l.sign} at ${l.on}`);
+  for (const part of parts) {
+    const mine = part.map(i => rows[i]), split = lines(Array.from({ length: n }, (_, k) => wide(mine, k)), 700), pages = split.map(([a, b]) => engrave({ rows: mine.map(r => ({ staff: r.staff, bars: r.bars.slice(a, b) })), fonts: fontsOf(s), from: a, names: null, number: a + 1, width: 800 })), has = pages.map(p => new Set(signs(p))), all = runs(turns, split), voices = s.voices.filter(v => part.includes(v.row)).map(v => v.index);
+    for (const l of lights(s.events.filter(e => voices.includes(e.voice)))) { const { line, turns: t } = all.findLast(r => r.turns[0].at <= l.on + .02); assert.ok(has[line].has(l.sign), `${id}: no sign ${l.sign} at second ${l.on.toFixed(2)} in line ${line}`); const turn = t.findLast(x => x.at <= l.on + .02); assert.ok(pages[line].bars.some(([k, a, b]) => k === turn.k && b > a)); }
+    for (const p of pages) { for (const [k, a, b] of p.bars) assert.ok(b - a > 8, `bar ${k} has no room`); assert.ok(p.width < 800 * 1.2, `a line is ${Math.round(p.width)} wide`); }
+  }
+});
+test('a tied note goes on in its next sign, and a rest or a new note ends it', () => {
+  const s = parse(text('C4- | C2 D2 |')), l = lights(s.events), [a, b, c] = [...new Set(l.map(x => x.sign))]; assert.equal(l.length, 3); assert.deepEqual(l.map(x => x.sign), [a, b, c]); near(l[0].off, 4); near(l[1].on, 4); near(l[1].off, 6, .1); near(l[2].on, 6);
+  assert.deepEqual(signs(one(s)), [a, b, c]);
+});
+test('a chord with one tied note lights the next chord for that note', () => {
+  const s = parse(text('[CE-]2 [EG]2 |')), l = lights(s.events), last = l.filter(x => x.sign === l.at(-1).sign); assert.ok(l.at(-1).on >= 1.9); assert.equal(new Set(l.map(x => x.sign)).size, 2); assert.ok(last.length <= 2);
+});
+test('a trill is one light, and each small note has its own', () => {
+  const t = lights(parse(text('Tc4 | d4 |')).events); assert.equal(t.length, 2); near(t[0].off, 4, .2); near(t[1].on, 4);
+  const s = parse(text('{de}c2 g2 |')), g = lights(s.events), at = g.at(-2).sign; assert.deepEqual(g.slice(0, 3).map(x => x.sign), [`${at}.1`, `${at}.2`, at]); assert.deepEqual(new Set(signs(one(s))), new Set(g.map(x => x.sign)));
+});
+test('the same note again is a new light', () => { const l = lights(parse(text('C C C C |')).events); assert.equal(l.length, 4); for (let i = 1; i < 4; i++) assert.ok(l[i].on >= l[i - 1].off); });
+test('a repeat brings its line again', () => {
+  const s = parse(text('|: C4 | D4 :| E4 |')), rows = printed(s.tune), turns = rows[0].bars.flatMap((b, k) => b.w.map(w => ({ at: s.at(w), k, w }))).sort((a, b) => a.at - b.at); assert.deepEqual(turns.map(t => t.k), [0, 1, 0, 1, 2]); near(turns[2].at, 8);
+  assert.deepEqual(runs(turns, [[0, 1], [1, 3]]).map(r => r.line), [0, 1, 0, 1]); assert.equal(runs(turns, [[0, 3]]).length, 1);
+});
+test('lines that stand side by side have their first staff line at one height, and each fits its place', () => {
+  const at = { wide: 360, high: 64, top: 16, k: .5 }; for (const p of [{ width: 700, top: 40, high: 120 }, { width: 700, top: 70, high: 190 }, { width: 900, top: 25, high: 90 }]) { const { scale, y } = fitted(p, at), on = v => (v - y) * scale; assert.ok(Math.abs(on(p.top) - at.top) < 1e-9); assert.ok(on(p.high) <= at.high + 1e-9 && p.width * scale <= at.wide + 1e-9 && scale <= at.k); }
+});
+test('the lines hold all bars, none is too full, and none is nearly empty', () => {
+  for (const [w, room] of [[[50, 60, 70, 80, 90, 40, 30], 200], [[300, 20, 20], 100], [Array(33).fill(60), 420], [[10], 5]]) {
+    const out = lines(w, room); assert.deepEqual(out.flatMap(([a, b]) => Array.from({ length: b - a }, (_, i) => a + i)), w.map((_, i) => i)); for (const [a, b] of out) assert.ok(b - a === 1 || w.slice(a, b).reduce((x, y) => x + y) <= room);
+  }
+  const even = lines(Array(9).fill(100), 800); assert.deepEqual(even.map(([a, b]) => b - a), [5, 4]);
+});
+test('what the player reads sounds as before: each sign of the key and each sharp or flat', () => {
+  const BY = { dblflat: -2, flat: -1, natural: 0, sharp: 1, dblsharp: 2 }, mod = (a, b) => ((a % b) + b) % b, sign = (key, step) => { const a = (key.accidentals || []).find(a => 'cdefgab'.indexOf(a.note.toLowerCase()) === mod(step, 7)); return a ? BY[a.acc] : 0; }; let seen = 0;
+  for (const { id } of json('scores/index.json').pieces) {
+    const s = parse(fs.readFileSync(new URL(`../../data/scores/${id}.abc`, import.meta.url), 'utf8'), { lib }), rows = printed(s.tune);
+    for (const v of s.voices) { const to = reading(v, lib.get(v.id)), row = rows[v.row], out = readAs(row, to); if (out === row) continue; seen++;
+      row.bars.forEach((b, k) => { const c = out.bars[k]; for (let step = 0; step < 7; step++) assert.equal(natural(step - to.steps) + sign(c.key, step - to.steps) + to.shift, natural(step) + sign(b.key, step), `${id}, ${v.name}, bar ${k}`);
+        const was = b.els.filter(e => e.pitches).flatMap(e => e.pitches), is = c.els.filter(e => e.pitches).flatMap(e => e.pitches); assert.equal(is.length, was.length); was.forEach((p, i) => { assert.equal(is[i].accidental === undefined, p.accidental === undefined); if (p.accidental in BY) assert.equal(natural(is[i].pitch) + BY[is[i].accidental] + to.shift, natural(p.pitch) + BY[p.accidental]); }); });
+    }
+  }
+  assert.ok(seen > 20);
+});
+test('a line is about as high as the page thinks before it is drawn', () => {
+  for (const id of ['beethoven-5', 'vienna-1781', 'quoniam']) { const s = parse(fs.readFileSync(new URL(`../../data/scores/${id}.abc`, import.meta.url), 'utf8'), { lib }), rows = printed(s.tune).slice(0, 5), page = engrave({ rows: rows.map(r => ({ staff: r.staff, bars: r.bars.slice(0, 3) })), fonts: fontsOf(s), from: 0, names: null, number: null, width: 900 }), [top, high] = tall(rows, 0, 3); assert.ok(page.high / high > .75 && page.high / high < 1.15, `${id}: ${page.high} and not ${high}`); assert.ok(Math.abs(page.top - top) < 20); }
+});
+test('a name at the edge of the page is short', () => { for (const [a, b] of [['Natural horn 1 in D', 'Horn 1'], ['Grand piano, right hand', 'Right hand'], ['Choir (soprano)', 'Soprano'], ['Violin 1', 'Violin 1']]) assert.equal(brief(a), b); });
+test('the engraver answers each question, also one that it cannot read', () => {
+  const said = [], ask = engraver(m => said.push(m)), s = parse(text('C D E F |')), warn = console.warn; console.warn = () => {}; try { ask({ n: 1, line: { rows: [{}] } }); } finally { console.warn = warn; } ask({ n: 2, line: { rows: printed(s.tune), fonts: fontsOf(s), from: 0, names: null, number: null, width: 500 } });
+  assert.deepEqual(said.map(m => m.n), [1, 2]); assert.equal(said[0].page, null); assert.equal(signs(said[1].page).length, 4); assert.deepEqual(structuredClone(said[1].page), said[1].page);
+});

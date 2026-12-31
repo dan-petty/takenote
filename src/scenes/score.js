@@ -6,7 +6,12 @@ import { pretty } from '../core/music.js';
 import { eraOfPiece } from '../core/ages.js';
 import { M } from '../core/materials.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
-import { CLEFS, drumName, lengthName, LETTERS, pack, packed, parse, perform, reading, spell, unpack, wayName } from '../core/score.js';
+import { during, listed, told, wordsAt } from '../core/pace.js';
+import { CLEFS, drumName, lengthName, LETTERS, pack, packed, parse, reading, spell, unpack, wayName } from '../core/score.js';
+import { perform } from '../sound/perform.js';
+import { placesOf } from '../sound/places.js';
+import { Sheet, wanted } from '../core/sheet.js';
+import { leader, wanted as beats } from '../core/leader.js';
 
 // SIDE: the time of a piece is about this long, on a wide screen and on a phone. DEEP: all tracks together are about this deep, so few voices get large ones. MORE: what a full orchestra gets on top of that, because its picture is wide and has room above and below. STEP: half the space between two staff lines, one step of the scale, in a full orchestra. GAP: between two tracks, closed and open; many tracks stand closer. SEMI: how much taller a body is for each half step.
 const SIDE = [25, 18], DEEP = [22, 18], MORE = 5, STEP = .115, GAP = [.12, 1], SEMI = .072, TOP = .07, ISO = Math.acos(1 / Math.sqrt(3)), START = .75, WAIT = 450, LONG = 8000;
@@ -47,25 +52,29 @@ const CLEF = {
 CLEF.tenor = CLEF.alto.map(l => l.map(([x, y]) => [x, y + 2])); CLEF.soprano = CLEF.alto.map(l => l.map(([x, y]) => [x, y - 4]));
 
 export default {
-  async build({ eng, kit, data, side, rebuild, refresh, arg = '', setArg, open, sound, still }) {
-    const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), [lib, small, { pieces }] = await Promise.all([library(data), smalls(), data('scores/index')]), byId = new Map(pieces.map(p => [p.id, p])), texts = new Map();
+  async build({ eng, kit, data, side, rebuild, refresh, fold, arg = '', setArg, open, sound, still }) {
+    const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), [lib, small, { pieces }] = await Promise.all([library(data), smalls(), data('scores/index')]), byId = new Map(pieces.map(p => [p.id, p])), texts = new Map(); let bands = []; /* who plays the piece on the stage, and where they sit */ data('ensembles').then(d => { bands = d.items; }, () => {});
     const load = async id => { if (!texts.has(id)) { const r = await fetch(`data/scores/${id}.abc`); if (!r.ok) throw new Error(`The score did not load (${r.status}).`); texts.set(id, await r.text()); } return texts.get(id); };
 
     // The text panel. It stays while the drawings come and go.
-    const s = { solo: null, reads: false, speed: 1, mark: null, mine: null, now: null }; // solo: the player who sounds alone. mark: the note that the visitor chose. mine: the text of the visitor. now: the drawing that is shown
+    const s = { solo: null, reads: false, speed: 1, mark: null, mine: null, now: null, notes: false }; // solo: the player who sounds alone. mark: the note that the visitor chose. mine: the text of the visitor. now: the drawing that is shown. notes: the strip with the printed notes is there
     const sel = el('select', { id: 'piece' }), panel = el('div', { id: 'part-panel', className: 'parts plain score-text' }), said = el('p', { className: 'now', role: 'status' }), listen = el('div'), players = el('ul', { className: 'players' }), says = el('p', { className: 'says', role: 'status' }), why = el('div', { className: 'why', hidden: true }), source = el('p', { className: 'when' });
     for (const [i, [to, label]] of AGE.entries()) { const list = pieces.filter(p => (p.own ? i === AGE.length - 1 : p.year <= to && p.year > (AGE[i - 1]?.[0] ?? 0))); if (!list.length) continue; const g = el('optgroup', { label }); g.append(...list.map(p => el('option', { value: p.id }, p.own ? p.name : `${p.composer.split(' ').at(-1)}: ${p.name}`))); sel.append(g); }
     sel.append(el('option', { value: OWN }, 'My own score'));
     const play = button('Play', () => s.now?.toggle(), 'go'), speed = el('input', { type: 'range', min: 50, max: 150, step: 5, value: 100, id: 'speed', oninput: () => { s.speed = speed.value / 100; speed.setAttribute('aria-valuetext', `${speed.value} percent`); clearTimeout(speed.due); speed.due = setTimeout(() => s.now?.again(), 150); /* each change starts the notes again: once, when the hand rests */ } });
     // The text of the score. Behind it lies a copy that nobody sees, except for the lines under the notes that sound: color never stands behind a letter.
     const area = el('textarea', { id: 'abc', rows: 9, spellcheck: false, autocapitalize: 'off', autocomplete: 'off', 'aria-describedby': 'abc-says' }), copy = el('pre', { 'aria-hidden': 'true' }), sheet = el('div', { className: 'sheet' }, copy, area); says.id = 'abc-says'; area.setAttribute('wrap', 'soft');
-    /** Underlines places of the text: [[from, to]]. show: brings the first one into view. */
-    const under = (list, show) => { const t = area.value, out = []; let n = 0; for (const [a, b] of [...list].sort((p, q) => p[0] - q[0])) { if (a < n) continue; out.push(t.slice(n, a), el('u', {}, t.slice(a, b))); n = b; } copy.replaceChildren(...out, `${t.slice(n)}\n`); if (show && list.length) { const u = copy.querySelector('u'); area.scrollTop = clamp(area.scrollTop, u.offsetTop - area.clientHeight * .7, u.offsetTop - area.clientHeight * .25); } copy.scrollTop = area.scrollTop; };
+    /** Underlines places of the text: [[from, to]]. show: brings the first one into view. A closed editor has no marks and costs nothing. The browser marks the places, and the text stays one piece: to make it again for each note took half of the time of a phone. A browser that cannot do it shows no lines. Some have the object and not the look, so it is the look that is asked for. */
+    const marks = globalThis.CSS?.supports?.('selector(::highlight(x))') ? CSS.highlights : null, under = (list, show) => {
+      if (!editor.open) { marks?.delete('sounds'); return; } const t = `${area.value}\n`, fresh = copy.firstChild?.data !== t; if (fresh) copy.textContent = t;
+      const [text] = copy.childNodes, range = ([a, b]) => { const r = document.createRange(); r.setStart(text, Math.min(a, t.length)); r.setEnd(text, Math.min(b, t.length)); return r; }; marks?.set('sounds', new Highlight(...list.map(range)));
+      if (show && list.length) { const y = range(list[0]).getBoundingClientRect().top - copy.getBoundingClientRect().top + copy.scrollTop; area.scrollTop = clamp(area.scrollTop, y - area.clientHeight * .7, y - area.clientHeight * .25); } if (show || fresh) copy.scrollTop = area.scrollTop;
+    };
     area.onscroll = () => { copy.scrollTop = area.scrollTop; };
     const editor = el('details', { className: 'editor' }, el('summary', {}, el('span', {}, 'Change the notes')), el('p', {}, 'This text is the score. Change a letter, and you hear the new note.'), sheet, says,
       el('p', { className: 'howto' }, el('b', {}, 'C D E'), ' are notes, ', el('b', {}, 'c d e'), ' the same ones higher. ', el('b', {}, 'C,'), ' goes down an octave, and ', el('b', {}, "c'"), ' goes up. ', el('b', {}, 'C2'), ' lasts twice as long, ', el('b', {}, 'z'), ' is a rest, ', el('b', {}, '^F'), ' is F sharp and ', el('b', {}, '_B'), ' is B flat. ', el('b', {}, '[CEG]'), ' is a chord and ', el('b', {}, '|'), ' ends a bar. The name behind ', el('b', {}, 'V:'), ' chooses the instrument. ', cite(ABC)));
-    const switch_ = el('input', { type: 'checkbox', id: 'reads', onchange: () => { s.reads = switch_.checked; s.now?.read(); } }), reads = el('div', { className: 'switch' }, switch_, el('label', { htmlFor: 'reads' }, 'Show what the players read'), why);
-    panel.append(el('section', { className: 'player' }, play, el('label', { htmlFor: 'speed' }, 'Speed'), speed, said), listen, el('h3', { className: 'tag' }, 'The players'), players, reads, editor, source); side.append(tag('piece', 'Piece'), sel, panel);
+    const switch_ = el('input', { type: 'checkbox', id: 'reads', onchange: () => { s.reads = switch_.checked; s.now?.read(); } }), reads = el('div', { className: 'switch' }, switch_, el('label', { htmlFor: 'reads' }, 'Show what the players read'), why), printed = el('input', { type: 'checkbox', id: 'printed', onchange: () => { s.now?.print(printed.checked); fold(printed.checked); } }), notes = el('div', { className: 'switch' }, printed, el('label', { htmlFor: 'printed' }, 'Show the printed notes')), beater = el('input', { type: 'checkbox', id: 'beater', checked: beats.on, onchange: () => { beats.on = beater.checked; s.now?.lead(); } }), gnome = el('div', { className: 'switch' }, beater, el('label', { htmlFor: 'beater' }, 'The MetroGnome beats the time'));
+    panel.append(el('section', { className: 'player' }, play, el('label', { htmlFor: 'speed' }, 'Speed'), speed, said), notes, ...(still ? [] : [gnome]) /* without motion he has nothing to show */, listen, el('h3', { className: 'tag' }, 'The players'), players, reads, editor, source); side.append(tag('piece', 'Piece'), sel, panel);
 
     /** The drawing of a text. piece: its record, or null for a score of the visitor. */
     function draw(abc, score, piece) {
@@ -123,13 +132,17 @@ export default {
         left = Math.min(...groups.map(g => g.word - g.wide)); ends[0].position.set(left - .3, 0, (front + back) / 2); ends[1].position.set(far, 0, (front + back) / 2); system.set([[[0, TOP + .01, tracks.at(-1).node.position.z], [0, TOP + .01, tracks[0].node.position.z - 8 * H]]]); pull.set(e > .02 && tracks.length > 1 ? [[[end, TOP / 2, front], [end, TOP / 2, back]]] : []); light(); eng.touch();
       }
 
+      /** The MetroGnome beats the time while the piece plays. He stands behind the tracks, so far away that no note hides him, and in the middle of what one sees: he covers nothing, and he moves on only when the camera does. */
+      const boss = leader({ eng, kit, still }, { size: phone ? 1.6 : 2.4 }), spot = (az, [x, , z] = eng.ctl.target.toArray(), q = back - .5 - 1.4 * Math.max(...tracks[0].mine.map(e => TOP + heightOf(tracks[0], e)))) => V(clamp(x - (z - q) * Math.tan(clamp(az, -1.1, 1.1)), .5, end - .5), 0, q); boss.node.visible = false; root.add(boss.node);
+      const lead = () => { const on = !!st.show && beats.on && !still && st.above == null; if (on !== boss.node.visible) { boss.node.visible = on; eng.touch(); } if (!on) return; const p = spot(eng.ctl.getAzimuthalAngle()); if (p.distanceTo(boss.node.position) > .02) { boss.node.position.copy(p); eng.touch(); } boss.tick(); };
+
       // What the visitor sees and hears.
       // What sounds has the color of sound, the note and its player. What the pointer, the caret or a click chose has only a mark.
       const idOf = ev => { const { t, i } = slot.get(ev); return t.bodies.userData.id + i + 1; }, chosen = () => [...new Set([st.hover?.event, st.caret, s.mark].filter(e => slot.has(e)))], heard = () => new Set([...st.on, ...st.rung.keys()]);
       function glow() {
         if (!live()) return; const loud = [...heard()], notes = chosen(), out = notes.map(e => [idOf(e), idOf(e) + 1]), who = new Set(); if (st.hover?.player != null) who.add(groups[st.hover.player]); if (st.hover?.reads) who.add(st.hover.reads);
         eng.sounds([...loud.map(e => { const { t, i } = slot.get(e); return { mesh: t.bodies, at: i, n: 1 }; }), ...new Set(loud.map(e => groupOf(e.voice).model))]);
-        for (const g of who) for (const [a, z] of eng.idsOf(g.model)) out.push([a + 1, z + 1]); eng.glow(out.sort((a, b) => a[0] - b[0])); under([...new Set([...loud, ...notes])].map(e => e.text), !st.on.size && notes.length > 0);
+        for (const g of who) for (const [a, z] of eng.idsOf(g.model)) out.push([a + 1, z + 1]); eng.glow(out.sort((a, b) => a[0] - b[0])); under(area.value === abc ? [...new Set([...notes, ...loud])].map(e => e.text) : [] /* a letter is new, and the places are of the old text */, !st.on.size && notes.length > 0); sheet.ring([...st.rung.keys()]);
       }
       const hears = g => s.solo == null || s.solo === g.index, name = (e, t = slot.get(e).t) => (t.v.drums ? cap(drumName(e.note)) : pretty(spell(e.note, e.step))), about = e => { const { t } = slot.get(e), w = t.wr?.shift && !t.v.drums ? ` The player reads ${pretty(spell(e.note - t.wr.shift, e.step - t.wr.steps))}.` : ''; return `${cap(lengthName(e.whole))}, ${loud(e.force)}. ${t.g.name}.${w}`; };
       const tell = e => { const b = bars.findLast(b => b.at <= e.start + .001); said.textContent = `${name(e)}: ${about(e)}${b ? ` ${barName(b)}.` : ''}`; };
@@ -137,29 +150,35 @@ export default {
 
       /** One note alone, because the visitor clicked it. */
       const ring = e => { s.mark = e; const { t } = slot.get(e), dur = Math.max(.25, Math.min(3, e.dur)); sound.play(e.id, e.note, { dur, force: e.force }); clearTimeout(st.rung.get(e)); st.rung.set(e, setTimeout(() => { st.rung.delete(e); glow(); }, Math.max(.4, dur) * 1000)); t.g.hop = 1; tell(e); glow(); };
-      const sounding = () => { const now = st.show?.time() ?? st.at, bar = bars.findLast(b => b.at <= now + .02), who = groups.filter(g => [...st.on].some(e => g.voices.includes(e.voice))); said.textContent = st.show?.waiting ? 'The instruments load\u2026' : `${barName(bar)}: ${who.length > 4 ? `${who.length} players` : who.map(g => g.name).join(', ') || 'silence'}.`; };
-      let ask = 0; const soon = () => { ask ||= requestAnimationFrame(() => { ask = 0; if (st.show) { glow(); sounding(); } }); };
+      const sounding = () => { const text = st.show?.waiting ? 'The instruments load\u2026' : wordsAt(st.words, st.show?.time() ?? st.at); if (text !== st.said) said.textContent = st.said = text; /* what the visitor asked about a note stays until the next words */ };
+      const seats = placesOf(voices, piece && bands.find(b => b.piece?.score === piece.id)); // before the press on Play, which must be quick
       function start(from = 0, same) { // same: it goes on where it is, only the speed or the players are new, so a picture that the visitor turned stays
-        st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; if (from >= length - .05) from = 0; st.at = from; if (!same) eng.hand = false; said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Stop';
-        st.show = perform(events, sound, { from, speed: s.speed, hears: e => hears(groupOf(e.voice)), on: e => { const g = groupOf(e.voice); if (!hears(g)) return; st.on.add(e); g.hop = Math.max(g.hop, e.force); soon(); }, off: e => { if (st.on.delete(e)) soon(); }, end: () => stop(true) }); if (!was) refresh(); sounding(); eng.touch();
+        st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; if (from >= length - .05) from = 0; st.at = from; if (!same) eng.hand = false; said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Stop'; st.said = null; st.words = told(bars, length, (a, b) => { const on = during(events, a, b); return listed(groups.filter(g => hears(g) && g.voices.some(v => on.has(v))).map(g => g.name)) || 'silence'; }, s.speed);
+        boss.node.visible = beats.on && !still && st.above == null; const up = boss.lead(score, from, s.speed);
+        st.show = perform(events, sound, { bars, place: seats, free: !piece?.own && !seats.steady, from, speed: s.speed, lead: same ? 0 : up /* the seconds of his upbeat */, hears: e => hears(groupOf(e.voice)), on: e => { const g = groupOf(e.voice); if (!hears(g)) return; st.on.add(e); g.hop = Math.max(g.hop, e.force); }, off: e => st.on.delete(e), change: () => { glow(); sounding(); }, end: () => stop(true), cut: () => stop() });
+        boss.follow(st.show); if (wanted.on) sheet.show(); if (sheet.shown && !same) fold(true); /* on a phone the text makes room */ sheet.run(st.show, from); if (!was) refresh(); sounding(); eng.touch();
       }
-      function stop(done) { if (!st.show) return; const now = st.show.time(); st.show.stop(); st.show = null; st.on.clear(); st.at = done ? 0 : Math.min(now, length); play.textContent = 'Play'; said.setAttribute('aria-live', 'polite'); if (live()) { light(); glow(); idle(); if (done && !eng.hand) home(); refresh(); } }
+      function stop(done) { if (!st.show) return; const now = st.show.time(); st.show.stop(); st.show = null; boss.follow(null); st.on.clear(); st.at = done ? 0 : Math.min(now, length); sheet.run(null, st.at); play.textContent = 'Play'; said.setAttribute('aria-live', 'polite'); if (live()) { light(); lead(); glow(); idle(); if (done && !eng.hand) home(); refresh(); } }
       /** Back to the picture of the whole piece. */
       const home = () => { eng.fly({ zoom: eng.view.zoom || 1, target: V(...framed(st.t, eng.ctl.getAzimuthalAngle()).target) }, still ? 0 : 1100).then(() => live() && refresh()); };
-      const again = () => { if (st.show) start(st.show.time(), true); }, solo = i => { s.solo = s.solo === i ? null : i; row(); again(); /* a long note of the others stops at once */ refresh(); eng.touch(); };
+      /** The printed notes below the drawing. They go along with the music, and a click on a note plays from there. */
+      let gone = false; const sheet = new Sheet({ score, parts: groups, lib, home: printed, reads: s.reads, toggle: () => toggle(), seek: t => start(t), read: on => { s.reads = switch_.checked = on; me.read(); }, moved: t => { st.at = t; light(); eng.touch(); }, changed: on => { if (gone) return; s.notes = printed.checked = on; if (!on) fold(false); } });
+      const again = () => { if (st.show) start(st.show.time(), true); }, solo = i => { s.solo = s.solo === i ? null : i; sheet.hears(e => hears(groupOf(e.voice))); sheet.choose(s.solo ?? undefined); row(); again(); /* a long note of the others stops at once */ refresh(); eng.touch(); };
 
       // The view: all of the piece, and while it plays a part of it that goes along with the light.
-      const crowd = !phone && voices.length > 14 /* a large orchestra reaches up to the words at the top left, so those are few and it stands a little to the right */, az0 = phone ? .62 : .36, boxes = (t, from = left, to = far) => { const b = [new T.Box3(V(from, 0, back - .1), V(to, .3, front + .3)), new T.Box3(V(-1.8, 0, back), V(Math.min(to, end), tall + .2, front))]; return b; };
+      const crowd = !phone && voices.length > 14 /* a large orchestra reaches up to the words at the top left, so those are few and it stands a little to the right */, az0 = phone ? .62 : .36, boxes = (t, from = left, to = far) => { const b = [new T.Box3(V(from, 0, back - .1), V(to, .3, front + .3)), new T.Box3(V(-1.8, 0, back), V(Math.min(to, end), tall + .2, front))]; return boss.node.visible ? [...b, boss.room()] : b; };
       const framed = (t, az, ...x) => { if (Math.abs(st.t - t) > 1e-3) { const was = st.t; st.t = t; place(); const f = framed(t, az, ...x); st.t = was; place(); return f; } const f = kit.framing(boxes(t, ...x), az, ISO, phone ? [.1, .3, .2] : [.4, .5, .5]); if (crowd) { const [a, b, z] = f.target; f.target = [a - .7 * Math.cos(az), b, z + .7 * Math.sin(az)]; } return f; };
       /** The camera goes with the light at an even speed. It starts gently, and it stops where the music stops. A visitor who moves the picture keeps it. */
       function follow(dt) {
-        if (!st.show || still || eng.hand || eng.anim || eng.flat) return; const wide = phone ? 7 : 19, low = phone ? -2.2 : left /* with the names */, az = eng.ctl.getAzimuthalAngle(), a = clamp(X(st.at) - wide * .45, low, Math.max(low, end - wide)), f = kit.framing([new T.Box3(V(a, 0, back - .1), V(a + wide, tall + .1, front + .2))], az, ISO, phone ? [.3, .4, .4] : [.3, 1.8, .4] /* below the title */), zoom = clamp(eng.need(c.view) / eng.need(f), phone ? 1.3 : 1, 3); if (zoom < 1.2) return; // a wide screen shows a deep score as a whole
+        if (!st.show || still || eng.hand || eng.anim || eng.flat) return; const wide = phone ? 7 : 19, low = phone ? -2.2 : left /* with the names */, az = eng.ctl.getAzimuthalAngle(), a = clamp(X(st.at) - wide * .45, low, Math.max(low, end - wide)), him = boss.node.visible; let f = kit.framing([new T.Box3(V(a, 0, back - .1), V(a + wide, tall + .1, front + .2)), ...(him ? [boss.room()] : [])], az, ISO, phone ? [.3, .4, .4] : [.3, 1.8, .4] /* below the title */), zoom = clamp(eng.need(c.view) / eng.need(f), phone ? 1.3 : 1, 3); if (zoom < 1.2) { if (!him) return; f = framed(st.t, az); zoom = Math.min(1, eng.need(c.view) / eng.need(f)); } // a wide screen shows a deep score as a whole, with room for the MetroGnome
+        if (Math.abs(eng.cam.zoom / zoom - 1) < .002 && eng.ctl.target.distanceTo(V(...f.target)) < .01) return; // it stands still, and nothing is drawn for it
         const k = 1 - Math.exp(-dt * 1.5), [q, p] = eng.looks(); eng.cam.zoom *= (zoom / eng.cam.zoom) ** k; eng.ctl.target.lerp(V(...f.target), k); eng.place(q, p); eng.cam.updateProjectionMatrix();
       }
 
       function tick(dt) {
         let busy = false; const near = (v, to, rate) => (Math.abs(to - v) < .004 ? to : v + (to - v) * (1 - Math.exp(-dt * rate)));
-        if (st.show) { st.at = clamp(st.show.time(), 0, length); light(); follow(dt); busy = true; if (st.wait !== st.show.waiting) { st.wait = st.show.waiting; sounding(); } }
+        st.show?.look(); // before the drawing, so that a light is in the same picture
+        if (st.show) { st.at = clamp(st.show.time(), 0, length); light(); /* a line, and lines are drawn over each picture */ follow(dt); lead(); if (st.wait !== st.show.waiting) { st.wait = st.show.waiting; sounding(); } }
         for (const g of groups) { if (g.hop > .01) { g.hop = still ? 0 : g.hop * Math.exp(-dt * 7); g.holder.position.y = eng.flat ? 0 : .16 * g.hop; busy = true; } const to = hears(g) ? 0 : 1; if (g.mute !== to) { g.mute = still ? to : near(g.mute, to, 9); for (const i of g.voices) body(tracks[i]); busy = true; } }
         const to = s.reads ? 1 : 0; if (st.r !== to) { st.r = still ? to : near(st.r, to, 4.5); for (const t of tracks) if (t.wr) { body(t); marks(t); } busy = true; if (st.r === to) { place(); refresh(); } }
         if (busy) eng.touch();
@@ -215,13 +234,14 @@ export default {
       c = {
         root, title: piece && !piece.own ? `${piece.composer.split(' ').at(-1)}: ${title}` : title, caption: `${piece ? (piece.own ? `${piece.bars}, written for this page.` : `${piece.bars}, ${piece.about ? 'about ' : ''}${piece.year}.`) : 'Your own notes.'}${crowd ? '' : phone ? ' A tall note is high, and a thick one is loud. Tap one to hear it.' : ' Click a note to hear it, or the ground to play from there.'}`, start: START, credits: [...(piece && !piece.own ? [{ what: 'Notes', text: piece.source, url: piece.url, ...(piece.license.startsWith('CC0') && { licence: piece.license, licenceUrl: CC0 }) }] : []), ...credits([READER, ABC, TRANSPOSE])],
         view: { target: f.target, height: f.height, aspect: f.aspect, az: az0, pol: ISO }, radius: Math.max(f.height, f.height * f.aspect) * 1.3, aim: az => framed(START, az).target, size: az => framed(START, az),
-        main: () => [...groups.flatMap(g => [V(g.word - g.wide, 0, g.z + .7), V(g.word - g.wide, 0, g.z - .9), V(g.x0, g.size.y * g.k, g.z)]), ...[back, front].flatMap(z => [V(0, 0, z), V(Math.min(end, 4), tall, z)])], /* a phone comes closer: the names, the players and the beginning stay in view */ explode: t => { st.t = t; place(); }, callouts, signs, find, point, tick, hint: d => (d.event ? `${press} to hear it.` : ' ') /* the other notes say themselves what a click does */,
+        main: () => [...groups.flatMap(g => [V(g.word - g.wide, 0, g.z + .7), V(g.word - g.wide, 0, g.z - .9), V(g.x0, g.size.y * g.k, g.z)]), ...[back, front].flatMap(z => [V(0, 0, z), V(Math.min(end, 4), tall, z)])], /* a phone comes closer: the names, the players and the beginning stay in view */ explode: t => { st.t = t; place(); }, callouts, signs, find, point, tick, get rests() { return !st.show; }, /* only the light of the music moves by itself */ hint: d => (d.event ? `${press} to hear it.` : ' ') /* the other notes say themselves what a click does */,
         plan: (on, az = 0) => { st.above = on ? az : null; place(); }, // from above an instrument lies on its back
-        end() { stop(); for (const t of st.rung.values()) clearTimeout(t); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', away); if (s.now === me) s.now = null; },
+        end() { stop(); gone = true; sheet.close(); for (const t of st.rung.values()) clearTimeout(t); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', away); if (s.now === me) { s.now = null; under([]); /* the marks belong to the page, and would keep the text of a scene that is gone */ } },
       };
       const at_ = i => (i == null ? null : events.find(e => i >= e.text[0] && i <= e.text[1] && (i < e.text[1] || !events.some(q => q.text[0] === i))) || null); // the note at a place of the text
       const me = {
-        content: c, toggle, stop, again, read: () => { explain(); refresh(); },
+        content: c, toggle, stop, again, lead, glow, read: () => { explain(); refresh(); sheet.asRead(s.reads); },
+        print: on => { if (on) { wanted.on = true; sheet.show(); } else sheet.away(); },
         /** The visitor changed this note: it sounds. */
         hear(i) { const e = at_(i); if (e) ring(e); },
         /** The caret in the text stands on a note: it lights up. */
@@ -237,16 +257,16 @@ export default {
     }
 
     /** The notes begin below the names and the clefs: the open text shows them. */
-    const toNotes = () => { const k = /^K:.*\n/m.exec(area.value); if (editor.open && k && k.index + k[0].length < area.value.length) { under([[k.index + k[0].length, k.index + k[0].length + 1]], true); under([]); } }; editor.addEventListener('toggle', toNotes);
+    const toNotes = () => { const k = /^K:.*\n/m.exec(area.value); if (k && k.index + k[0].length < area.value.length) under([[k.index + k[0].length, k.index + k[0].length + 1]], true); under([]); }; editor.addEventListener('toggle', () => { toNotes(); s.now?.glow(); /* what sounds, or the note that the visitor chose */ });
     /** Reads the text and makes its drawing, or says what is wrong and returns null. */
     function make(abc, piece) {
       let score; try { score = parse(abc, { lib }); } catch (e) { console.warn(e); says.textContent = 'I cannot read this text.'; return null; }
       if (!score.events.length) { says.textContent = score.warnings[0] || 'There are no notes yet. Write some letters below the line K:.'; return null; }
-      s.solo = null; s.mark = null; const d = draw(abc, score, piece); s.now?.stop(); s.now = d; d.words(); return d.content;
+      s.solo = null; s.mark = null; const d = draw(abc, score, piece); s.now?.stop(); s.now = d; d.words(); if (s.notes) d.print(true); return d.content;
     }
-    const fill = t => { area.value = t; under([]); toNotes(); };
+    const fill = t => { area.value = t; toNotes(); };
     sel.onchange = async () => {
-      const id = sel.value; clearTimeout(typing); try { const abc = id === OWN ? s.mine ?? STARTER : await load(id); if (sel.value !== id || !sel.isConnected) return; fill(abc); const c = make(abc, byId.get(id)); if (c) { rebuild(c); if (id === OWN) { editor.open = true; share(abc); } else setArg(id); } } catch (e) { says.textContent = e.message; editor.open = true; }
+      const id = sel.value; clearTimeout(typing); try { const abc = id === OWN ? s.mine ?? STARTER : await load(id); if (sel.value !== id || !sel.isConnected) return; fill(abc); if (id === OWN) editor.open = true; /* what is wrong in it stands there too */ const c = make(abc, byId.get(id)); if (c) { rebuild(c); if (id === OWN) share(abc); else setArg(id); } } catch (e) { says.textContent = e.message; editor.open = true; }
     };
     let typing = 0, sent = 0;
     /** The text goes into the address, so that a link brings the same score. A long one has no link. */

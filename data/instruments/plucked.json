@@ -631,8 +631,9 @@
           "ref": 28
         },
         {
-          "text": "Nylon strings came to the guitar because of parachutes. After the Second World War a lot of parachute nylon was left over, and the maker Albert Augustine had DuPont make strings of nylon. They took the place of gut.",
-          "ref": 26
+          "text": "Where did the maker Albert Augustine find nylon for his first strings in the 1940s? His company says that it was fishing line. Others say that it came from an army surplus store. The guitarist Andrés Segovia helped him to make the strings better, and they took the place of gut.",
+          "ref": 162,
+          "more": 163
         }
       ],
       "hear": [
@@ -678,7 +679,9 @@
         27,
         28,
         29,
-        160
+        160,
+        162,
+        163
       ]
     },
     {
@@ -1025,7 +1028,7 @@
           "ref": 5
         },
         {
-          "text": "Harpists do not play with their little fingers. They are too short to reach the strings.",
+          "text": "Most harpists do not play with their little fingers, because these are too short.",
           "ref": 41
         },
         {
@@ -1337,7 +1340,7 @@
       "about": true,
       "to": 200,
       "back": 1978,
-      "what": "The big concert lyre of ancient Greece, the instrument of the god Apollo and of the star singers at public contests. The word guitar comes from its name.",
+      "what": "The big concert lyre of ancient Greece, the instrument of the god Apollo and of the star singers at public contests. The word guitar goes back to its name, by way of Arabic.",
       "how": "A pick in the right hand sweeps over the strings, usually seven. The fingers of the left hand touch the strings that should not sound and mute them. The strings are all about the same length, so thickness and pull set the pitch. A bridge carries the motion to a deep, hollow wooden box.",
       "range": null,
       "written": null,
@@ -1371,8 +1374,9 @@
           "ref": 54
         },
         {
-          "text": "Aristotle said that this instrument was not for schools. It was there for pleasure only, so boys learned music on the simple lyre.",
-          "ref": 55
+          "text": "Aristotle wrote that this instrument was not for schools, because it needs great skill. Beginners learned music on the simple lyre.",
+          "ref": 55,
+          "more": 165
         }
       ],
       "hear": [
@@ -1407,7 +1411,9 @@
         53,
         54,
         55,
-        56
+        56,
+        164,
+        165
       ]
     },
     {
@@ -1704,8 +1710,8 @@
       ],
       "quirks": [
         {
-          "text": "The first paper that names it is a police report. In 1688 guards at the Moscow Kremlin stopped two men who were drunk and played the balalaika.",
-          "ref": 68
+          "text": "The oldest known paper that names it is a report of 1688. Two men on a cart sang, played the balalaika and shouted at the guards of a Moscow gate, and the guards took them in.",
+          "ref": 166
         },
         {
           "text": "Two of its three strings are tuned to the very same note.",
@@ -1754,7 +1760,8 @@
         66,
         67,
         68,
-        93
+        93,
+        166
       ]
     },
     {
@@ -1839,8 +1846,8 @@
       ],
       "quirks": [
         {
-          "text": "Its first known mention is in a law. In 1678 the council of Martinique put limits on the gatherings of enslaved people who danced to a drum and a banza.",
-          "ref": 69
+          "text": "In 1678 the council of Martinique told planters not to allow dances of enslaved people. A history from 1847 says that they danced to a drum and a banza, an early banjo.",
+          "ref": 168
         },
         {
           "text": "Many players tap tiny spikes made for model railroads into the neck. They hook the short string under a spike to raise its note.",
@@ -1891,7 +1898,9 @@
         72,
         73,
         92,
-        158
+        158,
+        167,
+        168
       ]
     },
     {
@@ -1967,8 +1976,8 @@
       ],
       "quirks": [
         {
-          "text": "In Hawaiian, the word means something like jumping flea. It may describe the fast fingers of the player.",
-          "ref": 76
+          "text": "The Hawaiian word meant flea long before the instrument came. Nobody is sure how the name jumped over. The player Ernest Kaai wrote in 1910 that the fingers skip over the strings like a flea.",
+          "ref": 169
         },
         {
           "text": "Sam Kamaka made an oval ukulele, and his friends said that it looked like a pineapple. An artist painted one as the fruit, and in 1928 Kamaka got a patent for the shape.",
@@ -2022,7 +2031,8 @@
         76,
         77,
         78,
-        79
+        79,
+        169
       ]
     },
     {
@@ -2106,7 +2116,7 @@
       ],
       "quirks": [
         {
-          "text": "Its most popular shape has the name of a warship. The big, deep dreadnought guitar came out when the dreadnought was the most feared ship at sea.",
+          "text": "One of its most popular shapes has the name of a warship. The big, deep dreadnought guitar came out when the dreadnought was the most feared ship at sea.",
           "ref": 83
         },
         {
@@ -2633,12 +2643,13 @@
       ],
       "quirks": [
         {
-          "text": "The harp of the Irish state looks to the left. The harp on a Guinness looks to the right, and it was there first. When the state registered its harps in 1984, it left out the right side, so as not to get in the way of the beer.",
-          "ref": 118
+          "text": "The harp of the Irish state looks to the left. The harp on a Guinness looks to the right, and it was there first. State papers show that the government feared a quarrel over the trademark of the beer. So in 1984 it registered only harps that look to the left.",
+          "ref": 170,
+          "more": 171
         },
         {
-          "text": "Visitors in Dublin wonder why the real harp is so much wider than the one on the coins. The coins copy a bad repair of the 1830s. Experts took the harp apart in 1961 and built it up again in its old, wide shape.",
-          "ref": 117
+          "text": "Visitors in Dublin wonder why the real harp is so much wider than the one on the coins. The coins show it after a repair of the 1800s. In 1961 experts of the British Museum took the harp apart and gave it the wider shape that they thought was right.",
+          "ref": 172
         },
         {
           "text": "The harper Turlough O'Carolan lost his sight to smallpox at 18. At 21 he got a horse and a guide, and for almost fifty years he rode through Ireland and made tunes for the people who took him in.",
@@ -2684,7 +2695,10 @@
         117,
         118,
         119,
-        120
+        120,
+        170,
+        171,
+        172
       ]
     },
     {
@@ -2707,7 +2721,7 @@
       "about": true,
       "to": null,
       "back": null,
-      "what": "The pear-shaped lute of the Arab world and Turkey, and the parent of the European lute. It has no frets, so the player can slide to notes between the notes.",
+      "what": "The pear-shaped lute of the Arab world, Turkey, Iran and their neighbors. An early form of it came to Europe and became the lute. It has no frets, so the player can slide to notes between the notes.",
       "how": "A long, thin pick strikes pairs of strings, and the bridge on the top passes the shaking to the thin wood. The bowl behind it is large and light, which gives a dark, warm tone. The neck is smooth. A finger can stop the string anywhere, not only at a fret. Notes fade fast, so players often repeat them in a quick tremolo.",
       "range": {
         "low": "C2",
@@ -2764,8 +2778,8 @@
       ],
       "quirks": [
         {
-          "text": "The same note is not the same in Cairo and Damascus. The third note of one scale is 14 cents higher in Syria, and an expert hears from it where a player learned. A fret would have to pick a side.",
-          "ref": 123
+          "text": "The same note is not the same in Cairo and Damascus. The third note of one scale is a little higher in Syria, and an expert hears from it where a player learned. A fret would have to pick a side.",
+          "ref": 174
         },
         {
           "text": "The star player Ziryab is said to have plucked it with the quill of an eagle. The story goes that he dyed its four strings to match the four humors of old medicine, and added a fifth one for the soul.",
@@ -2812,7 +2826,9 @@
         123,
         124,
         125,
-        126
+        126,
+        173,
+        174
       ]
     },
     {
@@ -2907,8 +2923,8 @@
           "work": "Norwegian Wood",
           "by": "The Beatles",
           "year": 1965,
-          "what": "The sitar doubles the tune. This was its first time on a Western rock record. Harrison had bought a cheap one in a shop in London.",
-          "ref": 134
+          "what": "The sitar doubles the tune. It was one of the first Western pop songs with a sitar. Harrison had bought a cheap one in a shop in London.",
+          "ref": 175
         },
         {
           "work": "Within You Without You",
@@ -2941,7 +2957,8 @@
         132,
         133,
         134,
-        135
+        135,
+        175
       ]
     },
     {
@@ -3031,8 +3048,8 @@
       ],
       "quirks": [
         {
-          "text": "Lead Belly made the 12-string famous. Before that he sat in a prison in Texas. He wrote a song that asked the governor for his freedom, and in 1925 he was pardoned.",
-          "ref": 141
+          "text": "Lead Belly made the 12-string famous. Before that he sat in a prison in Texas. He wrote a song that asked the governor for his freedom, and in 1925 the governor let him go.",
+          "ref": 176
         },
         {
           "text": "A Hard Day's Night opens with a 12-string chord so odd that mathematicians took it apart. In 2004 one of them found an important piano in it. In 2012 another one used the same math and gave more weight to a second guitar.",
@@ -3090,7 +3107,8 @@
         142,
         143,
         144,
-        145
+        145,
+        176
       ]
     },
     {
@@ -4205,6 +4223,96 @@
       "publisher": "University of Strathclyde",
       "url": "https://strathprints.strath.ac.uk/28522/",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Nylon (R)Evolution: Segovia, Augustine, DuPont, and the History of Modern Guitar Strings",
+      "publisher": "Classical Guitar",
+      "url": "https://classicalguitarmagazine.com/nylon-revolution-segovia-augustine-dupont-and-the-history-of-modern-guitar-strings/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "History",
+      "publisher": "Augustine Strings",
+      "url": "https://www.augustinestrings.com/about-6-1",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "guitarra",
+      "publisher": "Real Academia Española",
+      "url": "https://dle.rae.es/guitarra",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Politics, Book 8, translated by Benjamin Jowett",
+      "publisher": "MIT, Internet Classics Archive",
+      "url": "https://classics.mit.edu/Aristotle/politics.8.eight.html",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "О своей любви пробалалаю",
+      "publisher": "Культура, Свой",
+      "url": "https://portal-kultura.ru/svoy/articles/rodnaya-lira/254920-o-svoey-lyubvi-probalalayu/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Quantitative similarities between the banjo and a diverse collection of West African lutes",
+      "publisher": "Humanities and Social Sciences Communications",
+      "url": "https://www.nature.com/articles/s41599-022-01401-3",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "From the Calendas to the Calenda, by Jeroen Dewulf",
+      "publisher": "Journal of American Folklore",
+      "url": "https://www.institutdesameriques.fr/sites/ida/files/2022-02/dewulf_jeoren_-_from_the_calendas_to_the_calenda_on_the_afro-iberian_performance_culture_in_the_americas_2018.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "A New History of the Origins and Development of the ʻUkulele, 1838 to 1915, by John King and Jim Tranquada",
+      "publisher": "Hawaiian Journal of History",
+      "url": "https://www.laguitarra-blog.com/wp-content/uploads/2012/04/a-new-history-of-origins-and-development-of-the-ukelele-1838-1915.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "State feared Guinness objections over plan to make harp logo a trademark",
+      "publisher": "The Irish Times",
+      "url": "https://www.irishtimes.com/culture/state-feared-guinness-objections-over-plan-to-make-harp-logo-a-trademark-1.1637930",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The History of the Guinness Harp",
+      "publisher": "Guinness Storehouse",
+      "url": "https://www.guinness-storehouse.com/en/discover/guinness-galleries/the-guinness-harp",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Trinity College Harp",
+      "publisher": "Wire Strung Harp",
+      "url": "https://www.wirestrungharp.com/harps/historic/trinity_table/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Crafting and playing the Oud",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/crafting-and-playing-the-oud-01867",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Fuzzy Boundaries of Intonation in Maqam, by Sami Abu Shumays",
+      "publisher": "Maqam Lessons",
+      "url": "https://www.maqamlessons.com/analysis/media/FuzzyBoundaries_MaqamIntonation2009.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Norwegian Wood (This Bird Has Flown)",
+      "publisher": "The Beatles Bible",
+      "url": "https://www.beatlesbible.com/songs/norwegian-wood-this-bird-has-flown/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Lead Belly/Lomax Chronology",
+      "publisher": "Association for Cultural Equity",
+      "url": "https://www.culturalequity.org/alan-lomax/friends/ledbetter/chronology",
+      "read": "2026-12-31"
     }
   ]
 }
