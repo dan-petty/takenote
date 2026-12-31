@@ -84,3 +84,30 @@ test('what swings: some instruments are not what their family says', () => {
   assert.equal(size('dx7', 'electronic', mm('Height', 102), mm('Width', 1018)).what, 'Width'); assert.equal(size('glockenspiel', 'percussion', mm('Length of the case', 760), mm('Height on its stand, highest setting', 940)).value, .76); assert.equal(size('steelpan', 'percussion', mm('Diameter of the drum', 595), mm('Height of the cut side of a lead pan', 140)).value, .595);
   assert.equal(size('upright-piano', 'keyboards', mm('Height', 1320), mm('Width', 1525)).what, 'Height');
 });
+
+// A note that a section does not have, with all instruments of the page, for each key of the piano.
+const rows = R.pitched(fs.readdirSync(new URL('../../data/instruments/', import.meta.url)).flatMap(f => JSON.parse(fs.readFileSync(new URL(`../../data/instruments/${f}`, import.meta.url), 'utf8')).items)), sections = [...new Set(rows.map(r => r.section))].map(id => ({ id, list: rows.filter(r => r.section === id) })), PIANO = Array.from({ length: 88 }, (_, i) => 21 + i), can = (l, n) => l.filter(r => R.reaches(r, n)).length;
+test('a mark says truly where a note lies beside a section', () => {
+  for (const { id, list } of sections) for (const n of PIANO) {
+    const out = R.beside(m => can(list, m) > 0, n), notes = PIANO.concat(R.LOW, ...Array.from({ length: R.HIGH - R.LOW }, (_, i) => R.LOW + i + 1)).filter(m => can(list, m)); if (can(list, n)) { assert.equal(out, null); continue; }
+    assert.ok(can(list, out.to), `${id} ${n}`); assert.equal(out.far, Math.min(...notes.map(m => Math.abs(m - n)))); assert.equal(out.far, Math.abs(out.to - n)); assert.equal(out.side, Math.min(...notes) > n ? -1 : Math.max(...notes) < n ? 1 : 0);
+  }
+  const gap = R.beside(n => [60, 72].includes(n), 63); assert.deepEqual(gap, { side: 0, to: 60, far: 3, below: 60, above: 72 }); assert.equal(R.beside(() => false, 60), null);
+});
+test('a section without the note joins in the nearest octave that a good group of it can play', () => {
+  for (const { id, list } of sections) for (const n of PIANO) {
+    const at = R.octave(list, n), all = Array.from({ length: 9 }, (_, i) => [n - 12 * (i + 1), n + 12 * (i + 1)]).flat().filter(m => can(list, m)), most = Math.max(...all.map(m => can(list, m))); if (!all.length) { assert.equal(at, null); continue; }
+    assert.equal(Math.abs(at - n) % 12, 0); assert.notEqual(at, n); assert.ok(can(list, at) >= Math.min(3, most), `${id} ${n}`); for (const m of all) if (Math.abs(m - n) < Math.abs(at - n)) assert.ok(can(list, m) < Math.min(3, most), `${id}: ${m} is nearer to ${n} than ${at}`);
+  }
+  const one = (...only) => ({ low: only[0], high: only.at(-1), only: new Set(only) }); assert.equal(R.octave([one(60)], 61), null); assert.equal(R.octave([one(48), one(48, 72), one(72)], 60, 2), 48); assert.equal(R.octave([one(48), one(72), one(72)], 60, 1), 72);
+});
+test('the words for a note that is not there', () => {
+  assert.equal(R.shift(-12), 'an octave lower'); assert.equal(R.shift(24), 'two octaves higher');
+  const x = (name, side, joins) => ({ name, side, joins }); assert.equal(R.missing([x('Voices', 1, -12)]), 'Too high for Voices: they join an octave lower.'); assert.equal(R.missing([x('Brass', 1, -12)]), 'Too high for Brass: it joins an octave lower.'); assert.equal(R.missing([x('Voices', 1, -24), x('Brass', 1, -12)]), 'Too high for Voices and Brass: they join lower.');
+  assert.equal(R.missing([x('Voices', -1, 12), x('Percussion', 0, 12)]), 'Too low for Voices: they join an octave higher. Percussion has a gap here: it joins an octave higher.'); assert.equal(R.missing([x('Voices', 1, null)]), 'Too high for Voices.');
+  assert.equal(R.distance({ side: -1, to: 55, far: 7 }), '7 keys below its lowest note, G3.'); assert.equal(R.distance({ side: 1, to: 84, far: 1 }, 'their'), '1 key above their highest note, C6.'); assert.equal(R.distance({ side: 0, below: 65, above: 70 }), 'between its notes F4 and B\u266d4.'); assert.equal(R.nearest(36, 60), 'Its nearest C is C4, two octaves higher.');
+  assert.equal(R.lasting(52), 'about 50 seconds'); assert.equal(R.lasting(470), 'about 8 minutes');
+});
+test('a few play for a section: the best known ones, and not three of one kind while another kind is left out', () => {
+  const kinds = l => l.map(x => x.kind + x.rank).join(' '), of = (kind, ...ranks) => ranks.map(rank => ({ kind, rank })), list = [...of('bow', 0, 0, 0, 0), ...of('lute', 0, 1, 2), ...of('harp', 1), ...of('zither', 2)]; assert.equal(kinds(R.band(list, 4)), 'bow0 lute0 harp1 bow0'); assert.equal(R.band(list, 9).length, 9); assert.deepEqual(R.band([], 4), []);
+});

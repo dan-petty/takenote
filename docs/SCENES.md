@@ -22,6 +22,7 @@ export default {
 | `rebuild(content)` | Shows a new drawing in place of this one. `refresh()`: the labels of this one changed |
 | `fold(on)` | On a phone the text at the bottom makes room for the drawing, or it comes back |
 | `sound` | `sound.play(id, note, { at, dur, force })` returns a voice with `stop()`. `sound.about(id)`, `sound.ready(id)` loads the recordings. Nothing sounds before a click or a key |
+| `taken()` | What the page has over the drawing: `{ text, foot }`, two lists of boxes `{ x, y, w, h }` in pixels. `text`: the title and the words below it. `foot`: the buttons at the bottom |
 | `still` | True for a picture and for a visitor who wants no motion: draw the final state, start no animation |
 | `eng` | The engine. `eng.touch()` draws again. `eng.highlight(node or list or null)` lights parts up. `eng.w`, `eng.h`: the size of the stage; below 620 it is a phone |
 
@@ -33,11 +34,14 @@ export default {
 | `title`, `caption` | The heading, and one or two short sentences that say what one can do here |
 | `view` | `{ target: [x, y, z], height, aspect }`: what must fit. Add `az` (radians, normally π/4) and `pol`. `kit.framing(boxes, az, pol, [side, over, under])` calculates it |
 | `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object |
-| `signs()` | Names that lie on the ground: `{ text, at, right, down, w, h, big, enter, align }`. `align` is `start` or `end`; without it the text stands in the middle |
+| `signs()` | Names that lie on the ground: `{ text, at, right, down, w, h, big, enter, align }`. `align` is `start` or `end`; without it the text stands in the middle. A sign that moves with the music has `say: () => text` for words that change and `dim: () => 0 to 1` for its strength. When `at()` returns null, the sign is not there |
 | `explode(t)`, `start`, `slide` | What the slider does, from 0 to 1, and its first value. Leave `explode` out if there is nothing to pull apart. `slide` is its name, if it is not "Take apart" |
 | `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`, or `eng.tune()` when only colors are new. Without a change do not call it: a still page must cost nothing. For a small thing that moves in every picture call `eng.stir(...objects)`: only the part of the picture around them is drawn again. Such objects need `cast: false`, because their shadow would stay |
+| `fits(w, h)` | For a drawing that adapts to the free room, in pixels. It sets its own sizes and returns `{ target, height, aspect }`. The page calls it at the start, when the room changes, and in a view from above. `largest()` in `src/core/passing.js` finds the largest size that covers no text |
+| `pin()` | After each move of the camera, for a thing that keeps its place on the screen. Give it `userData.loose = true`: then a view from above does not try to fit it |
+| `grab({ x, y })` | A finger or the left mouse button goes down there. Return a function `(dx, dy) => …` that takes the movement, or null, and then the drawing moves as always |
 | `rests` | `true` for a drawing in which nothing moves by itself, also no line. A scene in which only the music moves something gives a getter, such as the score: it rests while nothing plays. The page then draws only after `eng.touch()`, `eng.tune()` or a move of the camera. `tick` still runs, and after `eng.stir()` the page draws the small part without the labels |
-| `keys` | `{ id, range: [low, high, middle], pads, shift }`: shows the keyboard for the instrument `id`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes |
+| `keys` | `{ id, range: [low, high, middle], pads, shift }`: shows the keyboard for the instrument `id`: three octaves, or two or one in a narrow window, around the usual note `middle`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
 | `point(d)`, `hint(d)`, `choose(d)`, `click()` | The pointer is on a thing; a word for it; a click on it; Escape. `rowsOf()` makes them for a list |
 | `leave()` | The visitor has chosen another page. What moves with the sound stops now: to build the next page can hold the pictures for some tenths of a second, and the sound would go on |
@@ -48,6 +52,14 @@ An object with `userData.part = { name, note, enter }` or `userData.label = { na
 ## Lines
 
 `new kit.Links(paths, role, options)` draws lines with a width in pixels. `paths` is a list of polylines. `links.set(paths)` changes them. Roles: `ink`, `ghost` (thin and dashed), `assembly`, `guide` (weaker than all others), `signal`, `fibre` (with pulses that run), `sound` (what swings, strong), `swing` (its limits, thin), `letter`. The roles take the ink of the style, which is light in a dark style: a line on a light floor needs its own color. A mesh with `tone` 0 to 1 and `accent` gets its look from the style: use `M` and `ACCENT` of `src/core/materials.js`.
+
+## Things that go by
+
+On the score page the notes go by, and the players, the clefs and the camera stand still. The bodies hang in one group, and each picture moves only this group. Three parts do the work:
+
+- `Passing` in `src/core/passing.js` gives a seat in one instanced mesh to each note near the gate, and gives the seat to another note later. So a piece of three minutes costs the same as a short one.
+- `userData.run = [clef, gate, end]` on the mesh: three places on the x axis of the world. Behind the gate a body gets thinner and lower, and at the clef nothing is left. The shader does it, so nothing is transparent, and the edges and the shadow go along. There the body has one thin outline, and the strip around a note that sounds gets narrower with it. The geometry needs four cross-sections, at x = 0, 1/3, 2/3 and 1.
+- `run` with the same list in the options of `Links`: lines get pale there.
 
 ## Rules
 
@@ -78,10 +90,14 @@ These parts are for each scene, for example for a game or for the studies of a g
 
 | File | What it gives |
 | --- | --- |
-| `src/core/beat.js` | The meters, the beats of a metronome (`beatAt`) and of a score (`follow`), and the place of the baton at each moment (`pose`). Plain arithmetic, tested in Node |
+| `src/core/beat.js` | The meters, the beats of a metronome (`beatAt`) and of a score (`follow`), the place of the baton at each moment (`pose`), and the tempo that somebody taps (`tapper`). Plain arithmetic, tested in Node |
+| `src/core/arm.js` | The arm that holds the baton: `armAt(place)` gives his elbow, his hand and the point of the baton for each place of `pose`. Plain arithmetic, tested in Node |
 | `src/instruments/build/gnome.js` | The figure: `gnome(kit, { box })` returns `{ node, put, light, moves, lamp }` |
-| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and the stage use it |
-| `src/core/timing.js` | For a visitor who plays in time: the count before a line (`countIn`), the judge of each tap (`judge`), and the delay of a device (`delayOf`). Plain arithmetic, tested in Node |
+| `src/core/calm.js` | "No flashing", one choice for the whole page: `calm.on`, and the switch `noFlashing()` for each room in which he beats. With it his lamp rests, and a line under the number shows the beat (`:root[data-calm]` in `practice.css`). It is on from the start when the system asks for less motion. A new sign of the beat must obey it, and nothing may flash the whole picture |
+| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and the stage use it. `stand(x, y, high)` puts him at a place of the screen, in pixels: call it in `pin()` |
+| `src/core/passing.js` | Music that goes by: which notes have a body (`Passing`), how fast it goes (`paceOf`), how large the drawing can be (`largest`), and the pages for a visitor who wants no motion (`turned`). Plain arithmetic, tested in Node |
+| `src/core/timing.js` | For a visitor who plays in time: the count before a line (`countIn`), the judge of each tap, who learns what is usual for the visitor (`judge`), and the delay of a device from taps with a click (`delayOf`). Plain arithmetic, tested in Node |
+| `src/core/delay.js`, `src/scenes/practice/measure.js` | The sound delay of this visitor: the value for the whole page (`delayOn`), and the short test that finds it (`measure`). See [The sound delay](#the-sound-delay) |
 | `src/core/board.js` | Printed notes that lie on a plane of the drawing, with a light and with signs at the notes |
 | `src/sound/metronome.js`, `src/sound/click.js`, `src/sound/clock.js` | The clicks and the clock, see [SOUND.md](SOUND.md) |
 
@@ -89,6 +105,23 @@ These parts are for each scene, for example for a game or for the studies of a g
 const boss = leader({ eng, kit, still }, { size: .8 }); root.add(boss.node);
 const up = boss.lead(score, from, speed), show = perform(score.events, sound, { from, speed, lead: up }); boss.follow(show); // boss.tick() in tick(), and boss.follow(null) at the end
 ```
+
+### The sound delay
+
+A phone, and wireless headphones even more, play a sound later than the browser says. So the page measures it before the first exercise that compares the moment of a finger with the moment of a sound: the rhythms and the lines in time of the note-reading game, and each level of Conduct. It is not needed for "Tap the tempo" of the MetroGnome, because there only the time between two taps counts, nor for the names of notes without time, nor where somebody plays the keys freely: do not add it there.
+
+```js
+const delay = delayOn(sound); // the same value in each room
+if (delay.asks) trial = measure(sound, delay, { done, back, beaten }); // in place of the exercise, and done() begins the exercise
+const show = perform(events, sound, { late: delay.late }), at = show.heard(e.timeStamp) + (delay.late - delay.by); // led() also has `late`
+```
+
+- He hears 12 clicks in 8 seconds and taps with the last 8. They are `strokes` of `perform()`, so they come to the ear in the same way as an exercise.
+- `by` is what the test found. It is the delay of the device less the moment by which this visitor taps before a click. `own` is what the judge has learned since then, counted from `by`: add both, and never one of them twice. A new test sets `own` to 0.
+- `late` is `by` and `own` together, and never less than 0. All that one sees goes by it, and so do the players who follow a hand. Who taps before the click hears nothing sooner.
+- The sound card and the `<audio>` element of Firefox on Android have a value each. In a recording of what one hears, beside the moment that `Ear` says, Firefox on a computer was 20 to 25 ms later with the sound card than with the element. In Chromium both were equal within 10 ms.
+- When the taps do not agree, he can try again or go on without it. Then nobody asks again in this visit. `far` in the result of `judge()` says that all taps are suddenly at another place, as with other headphones. Then the room offers the test once.
+- The value stays in `localStorage` as `takenote-delay`. If you change a number of `delayOf()` or of the clicks, run the tests of `timing.js` and `measure.js`. There a child and somebody whose hand trembles measure it, and headphones are up to .45 seconds late.
 
 The note-reading game:
 
@@ -101,7 +134,10 @@ The note-reading game:
 - To add a step, add a line to `COURSE`. A rhythm needs only its pieces from `CELLS`. The tests then ask its questions for each instrument and clef.
 - A question is a short text in ABC notation. So the game shows the same print as the score page, and the test reads the text back and compares the notes.
 - A screen reader says what the print shows: `placeOf()` and `signWord()` for a note, `lengthsOf()` for a rhythm.
-- A tap counts at the time of its event, `event.timeStamp`. `heard(stamp)` of `perform()` says what the visitor heard then. The measured delay of the device is taken away after that.
+- A tap counts at the time of its event, `event.timeStamp`. `heard(stamp)` of `perform()` says what the visitor heard then. See [The sound delay](#the-sound-delay).
+- Most people tap 20 to 100 ms before a click, and a phone is late by an unknown time. So `judge()` looks at each line around the offset that fits its taps best, 200 ms or a fifth of a beat at most. `own` of its result goes into the next line, and it stays on the device beside the measured delay. A sign under a note can change while the line goes on: `news()` gives the new ones.
+- `roomOf(step)` says how far a tap may be beside its note: a fifth of a beat in the first steps, and an eighth in the last ones. One note in seven may be outside of that. A rhythm with a tap at another place, or with several taps too many, gets less than half, so that a wrong rhythm gives no star. `praise()` has the words.
+- If you change one of these numbers, run `node --test src/core/timing.test.mjs`. There a child, an adult without training and an amateur play on devices that are 0, 60 and 150 ms late, and others play wrong rhythms.
 
 ```js
 const board = new Board(eng, [topLeft, topRight, bottomLeft]); // three points of the drawing
@@ -114,16 +150,23 @@ The conducting game:
 | --- | --- |
 | `src/core/hand.js` | Finds the beats in the movement of a finger or a mouse: the lowest point, where the movement turns up. Plain arithmetic, tested in Node |
 | `src/core/following.js` | The players who follow the hand: `written(score)` gives the beats, and `Players` says where the music is at each second. Plain arithmetic, tested in Node |
-| `src/core/review.js` | Which groups need a sign, how loud the hand is beside the wish of the composer, and the review at the end. Plain arithmetic, tested in Node |
+| `src/core/review.js` | Which groups need a sign, how loud the hand is beside the wish of the composer, how the visitor has beaten (`ways`), and the review at the end. Plain arithmetic, tested in Node |
 | `src/scenes/practice/levels.js` | The levels, their pieces, and the addresses |
-| `src/scenes/practice/conduct.js` | The room. The ensemble is that of `src/scenes/stage.js`, seen from the place of the conductor |
+| `src/scenes/practice/conduct.js` | The room |
+| `src/scenes/practice/hall.js` | The ensemble in its seats, with the musicians of `src/scenes/stage.js`. It builds one kind of musician after the other and lets the page answer in between, because a phone needs more than two seconds for all |
 | `src/scenes/practice/pad.js` | The glass over the drawing: it reads the hand and draws its way |
 | `src/scenes/practice/desk.js` | The strip above the printed notes: the tempo, the loudness, the beats and the bar |
 
 - `practice-conduct-4-munich-1910` opens level 4 with that piece, `practice-conduct-4` with its first piece, and `practice-conduct-munich-1910` the free mode.
 - A place in the music is a number of beats: 3.5 is the middle of the fourth beat, and a number below 0 is in the count before the first note.
-- The players do not wait for a beat: they expect it. A small difference changes their tempo a little, and a large one, or the second one in the same direction, changes it by more than half. After a jump of the hand to a new tempo they are together with it again after three to five beats. A beat that comes much too early is in doubt: it counts only when the next one comes as soon, and else it was a slip of the hand that changes nothing. `led()` in [SOUND.md](SOUND.md) plays that.
-- The numbers in `hand.js` and `following.js` come from trials with hands that tremble, that hurry and slow down, that are late, that are suddenly small, and that leave out or repeat a beat. Run the tests of both files after you change one.
+- The players do not wait for a beat: they expect it. `led()` in [SOUND.md](SOUND.md) plays what they decide.
+- They play for the ear of the visitor, so `led()` gets the measured delay as `late`. Without it, a hand on a device that is 300 ms late hears the music 300 ms after its beat, waits for it, and becomes slower and slower.
+- `Players` measures how much the beats of this hand usually change from one to the next (`rough`). A difference of that size is trembling, and the players take over only a small part of it. A second difference in the same direction counts more. A difference of 4.5 times that size is a new tempo, and they take it from this one beat.
+- What they do is heard only after the sound that is final already. So a jump to a new tempo is answered one or two beats after the first beat that shows it. A pause of more than 2.6 beats is no new tempo.
+- A drawn beat has its place in the bar, so after a jump the players keep the count of the hand when they can meet it within four beats. If not, they take the beat of the music that they reach first. `tap = true` is for a level in which a touch is a beat for sure. A tap does not say which beat of the bar it is, so there they always take the first one. A drawn beat that takes as long as two can be a beat that nobody saw, so half the tempo counts only with the second one. A tap is always seen, so there it counts at once.
+- Two touches within a third of a beat are one beat, until the next one comes as soon. The players go up to 3 times faster than the page proposes. Beyond that, or when the visitor gives two taps for each beat in the count-in, two taps are one beat. One hurried tap at the beginning does not count as that.
+- The review compares each beat with those around it (`ways()`), so a new tempo is no fault, at once or slowly. It must also not count a beat as missing that the visitor has given.
+- The numbers in `hand.js` and `following.js` come from trials with hands that change by 3, 6 and 10 percent from beat to beat, that hurry and slow down, that jump to half or to 2.6 times the tempo, that are late, that are suddenly small, and that leave out or repeat a beat. Run the tests of both files after you change one.
 - While somebody conducts, the rows of the page below the notes are away, because the hand needs a high stage. On a phone on its side the text is away too.
 - To add a piece to a level, add its id to `pieces` in `levels.js`. The ensemble must have a score.
 

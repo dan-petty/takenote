@@ -14,6 +14,7 @@ const check = (m, most, period) => { const all = found(m, period), want = m.time
 test('each meter of the baton gives its beats, slow and fast, small and large, at the lowest point', () => {
   for (const meter of ['1', '2/4', '3/4', '4/4', '6/8-6']) for (const bpm of [50, 90, 138]) for (const size of [70, 130, 220]) check(moves({ meter, bpm, size }), .02, 60 / bpm);
 });
+test('a thumb that moves little on a tall phone gives each beat too', () => { for (const meter of ['2/4', '3/4', '4/4']) for (const bpm of [60, 110]) check(moves({ meter, bpm, size: 44, bars: 8 }), .03, 60 / bpm); });
 test('a hand that trembles makes no more beats, and they stay in their places', () => { for (const seed of [3, 11, 29]) for (const rate of [60, 120]) check(moves({ shake: 1.6, wobble: .02, rate, seed }), .035, 60 / 90); });
 test('the beat is known soon after the turn', () => { for (const bpm of [60, 90, 132]) { const late = check(moves({ bpm, rate: 120 }), .02, 60 / bpm).map(({ now, b }) => now - b.t); assert.ok(late.reduce((a, b) => a + b) / late.length < .075, `${late.map(v => Math.round(v * 1000))}`); } });
 test('a rebound is no beat, and a hand that comes down and stops has beaten', () => {

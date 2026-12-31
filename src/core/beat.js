@@ -38,11 +38,19 @@ export const NAMES = [['Larghissimo', 0, 24], ['Grave', 24, 40], ['Largo', 40, 6
 /** The names that fit a tempo, the slowest first. */
 export const namesOf = bpm => NAMES.filter(([, a, z]) => bpm >= a && (bpm < z || (bpm === z && !NAMES.some(([, b]) => b === z)))).map(([n]) => n);
 
-/** Tempo by tapping: tap(seconds) returns the tempo, or null after the first tap. The median forgives one bad tap. After a pause it begins again. */
-export function tapper(most = 6) {
-  let taps = []; return t => {
-    if (taps.length && t - taps.at(-1) > 60 / SLOWEST * 1.1) taps = []; taps.push(t); taps = taps.slice(-most - 1); if (taps.length < 2) return null;
-    const gaps = taps.slice(1).map((v, i) => v - taps[i]).sort((a, b) => a - b), k = gaps.length >> 1, gap = gaps.length % 2 ? gaps[k] : (gaps[k - 1] + gaps[k]) / 2; return clamp(Math.round(60 / gap), SLOWEST, FASTEST);
+/** Tempo by tapping. EQUAL: gaps are equal when each one lies so near to their average. TWICE: seconds, a finger that touches sooner has bounced. LAST: so many gaps make the average. */
+const EQUAL = .15, TWICE = .15, LAST = 6, mean = l => l.reduce((a, b) => a + b, 0) / l.length, equal = l => l.every(g => Math.abs(g / mean(l) - 1) <= EQUAL);
+/**
+ * tap(seconds) returns { bpm, more, even }. bpm: 60 divided by the average of the gaps, or null while the tempo stays as it was: it needs three taps in a row with equal gaps. more: so many taps are missing. even: false when the last gap was another one than that before it.
+ * After that each tap that fits joins the average, and one that does not fit changes nothing. Three taps in a row that agree on another tempo begin a new average. After a pause all begins again. Only the time between two taps counts, so it does not matter how late a device is.
+ */
+export function tapper() {
+  let last = -Infinity, good = 0 /* the last tap that belongs to the tempo */, gaps = [] /* that make the tempo */, row = [] /* equal ones that belong to no tempo yet */, said = null;
+  const fits = gap => gaps.length > 0 && Math.abs(gap / mean(gaps) - 1) <= EQUAL, join = (list, t, rest = []) => { gaps = list.slice(-LAST); row = rest; good = t; return { bpm: clamp(Math.round(60 / mean(gaps)), SLOWEST, FASTEST), more: 0, even: true }; };
+  return t => {
+    const gap = t - last; if (gap < TWICE) return said; last = t; if (gap > 60 / SLOWEST * 1.1) { gaps = []; row = []; return (said = { bpm: null, more: 2, even: true }); }
+    const n = row.push(gap); while (!equal(row)) row.shift(); const whole = fits(t - good); // the tap between was one too many. But who taps twice as fast looks the same until his next tap, so the row stays
+    return (said = fits(gap) ? join([...gaps, gap], t) : row.length > (whole ? 2 : 1) ? join(row.slice(-2), t) : whole ? join([...gaps, t - good], t, row) : { bpm: null, more: 1, even: row.length === n && !gaps[0] });
   };
 }
 
@@ -76,10 +84,10 @@ const WAYS = { // five: he beats a two and a three, or a three and a two. This o
   5: [[0, 0], [-.35, .03], [-.68, .06], [.62, .03], [.14, .22]],
   6: [[0, 0], [-.3, .03], [-.62, .06], [.62, .03], [.4, .12], [.12, .26]],
 };
-/** Where he holds the baton when he does nothing: low, at his side. */
-const REST = [.5, -.32];
-/** After the last beat the baton sinks to his side in SINK seconds: its place `sec` seconds later. from: where it was. */
-export const SINK = .6, sinkAt = (from, sec) => { const e = smooth(clamp(sec / SINK, 0, 1)); return REST.map((v, i) => from[i] + (v - from[i]) * e); };
+/** Where he holds the baton when he does nothing: low, beside him. */
+const REST = [.15, -.25];
+/** After the last beat the baton sinks to its rest in SINK seconds: its place `sec` seconds later. from: where it was. to: where it belongs now, when he begins again before it is down. */
+export const SINK = .6, sinkAt = (from, sec, to = REST) => { const e = smooth(clamp(sec / SINK, 0, 1)); return to.map((v, i) => from[i] + (v - from[i]) * e); };
 /** How many beats a way can have. */
 export const MOST = 6;
 const spot = b => (b?.of ? WAYS[b.of][b.k].map(v => v * b.size) : REST), smooth = f => f * f * (3 - 2 * f), high = b => (b.k ? (b.of === 2 ? .52 : .42) : 1) * b.size;

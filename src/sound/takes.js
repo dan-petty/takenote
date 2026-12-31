@@ -1,7 +1,6 @@
-// The worker that mixes the notes of the hands for an <audio> element, see by-file.js: { id, rate, notes, skip, next, frame, at } begins a take, which is one note or a few that begin together (skip: so many samples of it are there already), { id, next, at } asks for more of it, { id, longer } brings other samples for the same note, which go on further, { id, stop } lets the notes go at that sample, and { id, end: true } forgets all of it.
-// The answer is { id, out, tops, over, gain }. out: a piece from flac.js, or with frame: 0 the two sides as samples. tops: the highest peak of each tenth of a second. gain: how much softer than the notes it is, so that several of them have room.
+// The worker that mixes the notes of the hands for an <audio> element, see by-file.js: { id, rate, notes, skip, next } begins a take, which is one note or a few that begin together (skip: so many samples of it are there already), { id, next } asks for more of it, { id, longer } brings other samples for the same note, which go on further, { id, stop } lets the notes go at that sample, and { id, end: true } forgets all of it.
+// The answer is { id, out, tops, over, gain }. out: the two sides as samples. tops: the highest peak of each tenth of a second. gain: how much softer than the notes it is, so that several of them have room.
 import { makes, parts } from './acoustic.js';
-import { piece } from './flac.js';
 import { padded, TAPS } from './sinc.js';
 import { OPEN, Pitched, Tape } from './tape.js';
 
@@ -18,9 +17,9 @@ function begin({ rate, notes }) {
 /** reply(answer, what goes over to the page with it). Returns the function that takes the messages. */
 export function takes(reply) {
   const all = new Map(); return m => {
-    if (m.end) return void all.delete(m.id); if (m.notes) all.set(m.id, { tape: begin(m), frame: m.frame, tops: Math.round(m.rate / 10) });
-    const t = all.get(m.id); if (!t) return; const { tape, frame } = t; if (m.longer) [...tape.voices, ...tape.waiting].forEach((v, i) => Object.assign(v, { sound: new Pitched(m.longer[i] ?? m.longer[0]), stop: v.at + m.longer[0].length - TAPS })); if (m.skip) tape.next(m.skip); if (m.stop) for (const v of [...tape.voices, ...tape.waiting]) if (v.fall > 1) { v.fall = Math.min(v.fall, Math.max(1, v.stop - m.stop)); /* not longer than its samples */ v.end = m.stop; v.stop = m.stop + v.fall; }
-    if (!m.next) return; const [l, r] = tape.next(m.next), tops = Array.from({ length: Math.ceil(l.length / t.tops) }, (_, k) => { let top = 0; for (let i = k * t.tops; i < Math.min(l.length, (k + 1) * t.tops); i++) top = Math.max(top, l[i], -l[i], r[i], -r[i]); return top; }), out = frame ? [piece(l, r, m.at, frame)] : [l, r], over = tape.quiet, { gain } = tape; if (over) all.delete(m.id); reply({ id: m.id, out, tops, over, gain }, out.map(o => o.buffer));
+    if (m.end) return void all.delete(m.id); if (m.notes) all.set(m.id, { tape: begin(m), tops: Math.round(m.rate / 10) });
+    const t = all.get(m.id); if (!t) return; const { tape } = t; if (m.longer) [...tape.voices, ...tape.waiting].forEach((v, i) => Object.assign(v, { sound: new Pitched(m.longer[i] ?? m.longer[0]), stop: v.at + m.longer[0].length - TAPS })); if (m.skip) tape.next(m.skip); if (m.stop) for (const v of [...tape.voices, ...tape.waiting]) if (v.fall > 1) { v.fall = Math.min(v.fall, Math.max(1, v.stop - m.stop)); /* not longer than its samples */ v.end = m.stop; v.stop = m.stop + v.fall; }
+    if (!m.next) return; const out = tape.next(m.next), [l, r] = out, tops = Array.from({ length: Math.ceil(l.length / t.tops) }, (_, k) => { let top = 0; for (let i = k * t.tops; i < Math.min(l.length, (k + 1) * t.tops); i++) top = Math.max(top, l[i], -l[i], r[i], -r[i]); return top; }), over = tape.quiet, { gain } = tape; if (over) all.delete(m.id); reply({ id: m.id, out, tops, over, gain }, out.map(o => o.buffer));
   };
 }
 if (globalThis.WorkerGlobalScope && globalThis instanceof WorkerGlobalScope) { const take = takes((m, over) => postMessage(m, over)); onmessage = e => take(e.data); postMessage('here'); }

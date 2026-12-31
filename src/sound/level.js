@@ -5,7 +5,8 @@ import { between, HALF, kernel, PHASES, TAPS } from './sinc.js';
 export const LOUD = -16.5;
 /** The highest peak, also between the samples: -1.2 dB below full scale. */
 export const TOP = 10 ** (-1.2 / 20);
-const SLICE = .025; // seconds
+/** Seconds: the loudness is measured in slices of this length. */
+export const SLICE = .025;
 
 /** The two filters of BS.1770 for this sample rate, as [b0, b1, b2, a1, a2]: the head makes high tones louder, and the ear hears very low ones less. */
 function filters(rate) {

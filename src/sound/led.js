@@ -6,18 +6,18 @@ import { BLOCK } from './tape.js';
 import { Players, placeOf, secondOf, written } from '../core/following.js';
 import { AFTER, BEFORE, gainOf, wish } from '../core/review.js';
 
-const PIECE = .08, E = 1e-6, STEP = 25; // seconds of a piece, about, and the milliseconds between two looks at the clock
-const SHY = 10 ** (-7 / 20), GROW = 8, SOON = .3; // who comes in without a sign plays so softly, and grows for so many beats; how much of a new loudness comes with each piece
+const PIECE = .04, E = 1e-6, STEP = 25; // seconds of a piece, about, and the milliseconds between two looks at the clock
+const SHY = 10 ** (-7 / 20), GROW = 8, SOON = .16; // who comes in without a sign plays so softly, and grows for so many beats; how much of a new loudness comes with each piece
 const LEFT = 12, LAST = 6, RING = 4; // seconds without a beat after which the players go home, after which the last chord ends, and in which it may ring out
 
 /**
  * score: from parse(). sound: the player. group(event): the number of the group that plays it, below `groups`. entries: from entries() of core/review.js. free: the hand gives the loudness too; without it they play as the score says.
- * place: { room, of(voice) } from placesOf(): where they sit.
+ * place: { room, of(voice) } from placesOf(): where they sit. late: so many seconds later than the browser says this visitor hears them, see core/delay.js: then they play for his ear, and what he sees comes with what he hears.
  * on(event), off(event): the visitor hears the note begin and end with the next picture. made(part): how much is ready. end(why): the piece is over: null, also when the phone has ended the sound, 'left' when no beat came any more, or an error.
  * Returns the ensemble. ready: a promise. beat(at, level): the hand beats; at is a moment of performance.now(), level is 0 to 1 or null. cue(at, group): a sign for the next entry. look(): in each picture. performance(): what they have played, for perform().
  */
-export function led(score, sound, { group = () => 0, groups = 1, entries = [], free = false, place = placesOf(score.voices), on, off, made, end } = {}) {
-  sound.wake(); const beats = written(score), list = [], twins = new Map(), given = new Set(), hand = [], played = [], queue = []; let level = null, all = 1, shy = Array(groups).fill(1), flow = null, ear = null, rate = 0, size = 0, pos = 0, till = 0, next = 0, sounding = [], lead = 0, timer = 0, over = false, done = 0, late = 0;
+export function led(score, sound, { group = () => 0, groups = 1, entries = [], free = false, place = placesOf(score.voices), late: ears = 0, on, off, made, end } = {}) {
+  sound.wake(); const beats = written(score), list = [], twins = new Map(), given = new Set(), hand = [], played = [], queue = []; let level = null, all = 1, shy = Array(groups).fill(1), flow = null, ear = null, rate = 0, size = 0, pos = 0, till = 0, next = 0, sounding = [], lead = 0, timer = 0, over = false, done = 0, late = 0, known = 0, base = 0;
   for (const e of [...score.events].sort((a, b) => a.start - b.start)) { const g = group(e); if (g == null || !e.dur) continue; const key = [g, e.id, e.note, e.force, e.start, e.dur, e.grow?.length].join(), same = twins.get(key); if (same) { same.times++; same.events.push(e); continue; } const n = { id: e.id, note: e.note, force: e.force, at: e.start, dur: e.dur, ...(e.grow && { grow: e.grow.map(([t, by]) => [t, by ** 1.4]) }), group: g, place: place.of(e.voice), times: 1, events: [e], p: placeOf(beats, e.start), to: placeOf(beats, e.start + Math.max(.03, e.dur)) }; twins.set(key, n); list.push(n); }
   const n = beats.length, who = new Players(beats, [...new Set(list.map(n => n.p))].sort((a, b) => a - b));
   const light = to => { while (queue.length && queue[0].t <= to) { const { n, on: yes } = queue.shift(); for (const e of n.events) (yes ? on : off)?.(e); } };
@@ -39,7 +39,7 @@ export function led(score, sound, { group = () => 0, groups = 1, entries = [], f
     if (done && h > done && (flow.quiet || h > done + RING + 1)) return halt(null); while (till < now + lead) piece();
   };
   const halt = why => { if (over) return; over = true; clearInterval(timer); light(Infinity); for (const o of sounding) { for (const e of o.n.events) off?.(e); played.push({ ...o, end: Math.min(till, flow.clock.currentTime) }); } sounding = []; if (why === null) flow.end(); else { flow?.stop(); sound.silence?.(); } if (why !== undefined) end?.(why); };
-  const ready = (async () => { await Promise.all([...new Set(list.map(n => n.id))].map(id => sound.ready?.(id))); flow = await sound.flowing(list, groups, { room: place.room, most: free ? gainOf(1, 0) : 1, made, late: s => { late++; lead = Math.min(flow.lead[1], lead + Math.max(.04, s)); }, gone: () => halt(null), fail: halt }); if (over) return flow.stop(); rate = flow.rate; size = Math.round(PIECE * rate / BLOCK) * BLOCK; [lead] = flow.lead; ear = new Ear(flow.clock, sound.delay); })();
+  const ready = (async () => { await Promise.all([...new Set(list.map(n => n.id))].map(id => sound.ready?.(id))); flow = await sound.flowing(list, groups, { room: place.room, most: free ? gainOf(1, 0) : 1, made, late: (s, at) => { let to = lead + s; if (s > 0) { late++; if (at >= known) { known = till; base = lead; } /* the ones that were ordered before that are late for the same reason: it counts once */ to = Math.max(lead, base + Math.max(PIECE, s)); } lead = Math.min(flow.lead[1], Math.max(flow.lead[0], to)); }, gone: () => halt(null), fail: halt }); if (over) return flow.stop(); rate = flow.rate; size = Math.round(PIECE * rate / BLOCK) * BLOCK; [lead] = flow.lead; ear = new Ear(flow.clock, sound.delay + ears); })();
   const at = () => who.at(ear.seen());
   return {
     ready, beats, entries, who, hand, given, get going() { return !over; }, get late() { return late; }, get lead() { return lead; },

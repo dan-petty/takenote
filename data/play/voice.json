@@ -1,0 +1,2241 @@
+{
+  "asOf": "2026-12-30",
+  "refs": [
+    {
+      "title": "Caruso and Tetrazzini on the Art of Singing",
+      "publisher": "Metropolitan Company, 1909, at Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/20069",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hints on Singing, by Manuel García",
+      "publisher": "Ascherberg, Hopwood and Crew, 1894, at the Internet Archive",
+      "url": "https://archive.org/details/hintsonsinging00garc",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Art of Singing, op. 21, by Mathilde Marchesi",
+      "publisher": "G. Schirmer, 1904, at the Internet Archive",
+      "url": "https://archive.org/details/artofsinging21marc",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ten Singing Lessons, by Mathilde Marchesi",
+      "publisher": "Harper, 1901, at the Internet Archive",
+      "url": "https://archive.org/details/tensinginglesson00marc_0",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Subjective and Objective Measures of Singing After Different Warm-Up Durations",
+      "publisher": "Journal of Voice, 2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32891479/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Make the Right Choice for Your Voice",
+      "publisher": "British Voice Association, 2020",
+      "url": "https://britishvoiceassociation.org.uk/wp-content/uploads/Make-The-Right-Choice-For-Your-Voice.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Impact of Vocal Cool-down Exercises",
+      "publisher": "Journal of Voice, 2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26778328/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fit to Sing",
+      "publisher": "BAPAM, copy at Florida State University",
+      "url": "https://music.fsu.edu/wp-content/uploads/2022/06/FittoSing_BAPAMfactsheet.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Breathing and Singing: Objective Characterization of Breathing Patterns in Classical Singers",
+      "publisher": "PLOS One, 2016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4861272/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Practical Method of Italian Singing, by Nicola Vaccai",
+      "publisher": "Boston edition of 1878, at the Internet Archive",
+      "url": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effects on vocal range and voice quality of singing voice training: the classically trained female voice",
+      "publisher": "Journal of Voice, 2014",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24084360/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vocal resonance, resonance tuning and vowel changes",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/soprane.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effects of professional singing education on vocal vibrato",
+      "publisher": "Journal of Voice, 2007",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16876980/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Taking Care of Your Voice",
+      "publisher": "National Institute on Deafness and Other Communication Disorders",
+      "url": "https://www.nidcd.nih.gov/health/taking-care-your-voice",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Training for vocal conditioning of singers: a scoping review",
+      "publisher": "CoDAS, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13330938/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Singing in and out of COVID",
+      "publisher": "Respirology, 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9877761/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effect of Core Stabilization Exercises on Acoustic Properties and Performance of Voice",
+      "publisher": "Journal of Voice, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40345906/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vocal Function Exercises With and Without Maximally Sustained Phonation: A Randomized Controlled Trial",
+      "publisher": "Journal of Voice, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10175512/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The value of vocal function exercises in the practice regimen of singers",
+      "publisher": "Journal of Voice, 1995",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7757147/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Influence of Messa di Voce speed on vocal stability of professionally trained singers",
+      "publisher": "PLOS One, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12151380/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to Sing, by Lilli Lehmann",
+      "publisher": "Macmillan, 1914, at Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/19116",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Prevalence of Voice Disorders in Singers: Systematic Review and Meta-Analysis",
+      "publisher": "Journal of Voice, 2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28342677/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Quantifying vocal fatigue recovery after a vocal loading exercise",
+      "publisher": "Annals of Otology, Rhinology and Laryngology, 2009",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3311979/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Variability in Acoustic, Physiological, and Perceptual Features of Belting: A Scoping Review",
+      "publisher": "Journal of Voice, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13552544/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Backstage at Broadway: a demographic study",
+      "publisher": "Journal of Voice, 2014",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24495423/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hoarseness",
+      "publisher": "National Institute on Deafness and Other Communication Disorders",
+      "url": "https://www.nidcd.nih.gov/health/hoarseness",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Return to Vocal Performance After Vocal Fold Hemorrhage",
+      "publisher": "Otolaryngology Head and Neck Surgery, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40013553/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choir and Chorus Conducting, by F. W. Wodell",
+      "publisher": "Theodore Presser, 1919, at the Internet Archive",
+      "url": "https://archive.org/details/choirchoruscondu00wodeuoft",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A Comparison of Countertenor Singing at Various Professional Levels",
+      "publisher": "Journal of Voice, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38644071/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Countertenor",
+      "publisher": "VoiceTeacher.com",
+      "url": "https://www.voiceteacher.com/counter_Tenor.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Voice acoustics: an introduction",
+      "publisher": "University of New South Wales",
+      "url": "https://newt.phys.unsw.edu.au/jw/voice.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Teaching Countertenors, by Peter G. Thoresen",
+      "publisher": "Dissertation, Indiana University",
+      "url": "https://scholarworks.iu.edu/dspace/bitstreams/a0beb4dd-cf5b-44e0-b687-fb9933095219/download",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Developing the Male Head Voice, by Shawn T. Eaton",
+      "publisher": "The Voice College",
+      "url": "https://www.thevoicecollege.co.uk/uploads/7/8/4/2/7842626/developing-the-male-head-voice.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vocal tract configurations in tenors' passaggio in different vowel conditions",
+      "publisher": "Journal of Voice, 2014",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24412038/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Formant Tuning and Feedback in the Male Passaggio",
+      "publisher": "Journal of Voice, 2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27816356/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Reflux Disease in Singers: A Systematic Review",
+      "publisher": "Journal of Voice, 2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39648095/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Child-Voice in Singing, by F. E. Howard",
+      "publisher": "H. W. Gray, 1898, at the Internet Archive",
+      "url": "https://archive.org/details/childvoiceinsing0000howa",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Child's Voice: A Closer Look at Pedagogy and Science",
+      "publisher": "Journal of Singing, 2007",
+      "url": "https://www.nats.org/_Library/Kennedy_JOS_Files_2013/JOS-063-5-2007-537.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choral Warm-Ups for Changing Adolescent Voices, by P. Freer",
+      "publisher": "Music Educators Journal, 2009",
+      "url": "https://www.musicedconsultants.net/uploads/1/0/1/6/101642100/choral_warm-ups_for_changing_adolescent_voices_by_patrick_freer.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Effects of Three Physical and Vocal Warm-up Procedures on Choral Sound: Younger Populations",
+      "publisher": "Journal of Voice, 2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30598421/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Singing Voice Parameters of Boys and Girls Aged 8 to 12.5 and Effects of a Music Pedagogical Intervention",
+      "publisher": "Journal of Voice, 2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32843260/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Which Sung Pitch Range is Best for Boys During Voice Change?",
+      "publisher": "Journal of Voice, 2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31926649/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effect of Voice Change on Singing Pitch Accuracy in Young Male Singers",
+      "publisher": "Journal of Interdisciplinary Music Studies, 2008",
+      "url": "https://unipub.uni-graz.at/jims/download/pdf/14496254",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pediatric Voice Disorders and Singing in Children's Choir",
+      "publisher": "JAMA Otolaryngology, 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30869740/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Evaluation of dysphonia in a children's choir",
+      "publisher": "Folia Phoniatrica et Logopaedica, 1994",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8162134/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Choir acoustics: an overview of scientific research",
+      "publisher": "KTH Stockholm, 2002",
+      "url": "https://www.speech.kth.se/qpsr/2002/2002_43_1_001-008.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Stagger breathing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stagger_breathing",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vibrato Synchronicity in Sustained Notes From Female Singers Blending to a Prerecorded Singer",
+      "publisher": "Journal of Voice, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40976720/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Amateur choir singers: Does good vocal health matter?",
+      "publisher": "International Journal of Language and Communication Disorders, 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36908211/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Voice Quality of Choir Singers and the Effect of a Performance on the Voice",
+      "publisher": "Journal of Voice, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36130858/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vocal resistance among choir singers",
+      "publisher": "European Archives of Oto-Rhino-Laryngology, 2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32754870/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The effect of vocal function exercises on the voices of aging community choral singers",
+      "publisher": "Journal of Voice, 2012",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22717496/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Effect of hydration and vocal rest on the vocal fatigue in amateur karaoke singers",
+      "publisher": "Journal of Voice, 2003",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12825654/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Effect of Hydration on Voice Quality in Adults: A Systematic Review",
+      "publisher": "Journal of Voice, 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29122414/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About Tuvan Throat Singing",
+      "publisher": "Alash Ensemble",
+      "url": "https://www.alashensemble.com/about_tts.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mongolian conceptualizations of overtone singing, by Carole Pegg, 1992",
+      "publisher": "Sound Transformations",
+      "url": "https://soundtransformations.co.uk/mongolian-conceptualizations-overtone-singing-xoomii-carole-pegg-1992/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "On the magic of overtone singing, by Piero Cosi and Graziano Tisato",
+      "publisher": "The Voice College",
+      "url": "https://www.thevoicecollege.co.uk/uploads/7/8/4/2/7842626/on_the_magic_of_overtone_singing_(piero_cosi)_lc.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Experimental research on overtone singing, by Hugo Zemp and Trân Quang Hai, 1991",
+      "publisher": "Sound Transformations",
+      "url": "https://soundtransformations.co.uk/experimental-research-overtone-singing-hugo-zemp-et-tran-quang-hai-1991/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Khoomei: How To's and Why's, by Michael Emory",
+      "publisher": "Friends of Tuva",
+      "url": "https://fotuva.org/music/emory.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Overtone focusing in biphonic Tuvan throat singing",
+      "publisher": "eLife, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7064340/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Voice source characteristics in Mongolian throat singing",
+      "publisher": "Journal of Voice, 2001",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12269637/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to beatbox from scratch",
+      "publisher": "School of Beatbox",
+      "url": "https://www.schoolofbeatbox.com/how-to-beatbox-from-scratch-master-basic-sounds-snare-drum/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to beatbox for beginners",
+      "publisher": "NameOnTheBeat",
+      "url": "https://nameonthebeat.com/en-us/blogs/alles-over-beats/how-to-beatbox-for-beginners",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Paralinguistic mechanisms of production in human beatboxing: a real-time magnetic resonance imaging study",
+      "publisher": "Journal of the Acoustical Society of America, 2013",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3574116/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Voice Complaints, Vocal and Non-vocal Behaviours Among Beatboxers",
+      "publisher": "Journal of Voice, 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33358295/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Vocal Fatigue in Beat Boxers",
+      "publisher": "Journal of Voice, 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33388228/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Functional endoscopic analysis of beatbox performers",
+      "publisher": "Journal of Voice, 2014",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24368015/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kastrat",
+      "publisher": "German Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Kastrat",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Present State of Music in France and Italy, by Charles Burney",
+      "publisher": "London, 1773, at the Internet Archive",
+      "url": "https://archive.org/details/bub_gb_x0QJAAAAQAAJ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Caffarelli (castrato)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Caffarelli_(castrato)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Observations on the Florid Song, with the report of Bontempi from 1695",
+      "publisher": "Cantori San Carlo",
+      "url": "http://www.cantorisancarlo.it/Observations.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Castrato",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Castrato",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fifty Lessons, op. 9, by Giuseppe Concone, for low voice",
+      "publisher": "B. F. Wood, 1910, at the Internet Archive",
+      "url": "https://archive.org/details/fiftylessonsform00conc",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Coughing up blood (blood in phlegm)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/coughing-up-blood/",
+      "read": "2026-12-31"
+    }
+  ],
+  "items": {
+    "soprano": {
+      "form": {
+        "how": "stand",
+        "text": "The whole body is the instrument. Stand freely on both feet, with the chest open and the head level. Do not stand stiffly like a soldier: the neck, the jaw and the tongue stay loose.",
+        "ref": 0,
+        "points": [
+          {
+            "at": "feet",
+            "text": "Both feet are firm on the floor. You lean on nothing.",
+            "ref": 1
+          },
+          {
+            "at": "back",
+            "text": "Upright, with an open chest. The chest does not fall in while you sing.",
+            "ref": 2
+          },
+          {
+            "at": "shoulders",
+            "text": "Back and low. They do not rise when you breathe in.",
+            "ref": 1
+          },
+          {
+            "at": "head",
+            "text": "Level and straight. It does not lean to one side.",
+            "ref": 3
+          },
+          {
+            "at": "neck",
+            "text": "Long and loose. The chin does not push forward for high notes.",
+            "ref": 0
+          },
+          {
+            "at": "mouth",
+            "text": "The jaw falls by itself, about one finger wide. Lips and tongue are loose.",
+            "ref": 1
+          },
+          {
+            "at": "breath",
+            "text": "Slow and low. The ribs and the belly widen, and nobody hears it.",
+            "ref": 1
+          },
+          {
+            "at": "eyes",
+            "text": "Look into a mirror. It shows a frown or a stiff jaw at once.",
+            "ref": 1
+          }
+        ]
+      },
+      "first": [
+        "Stand before a mirror. Let the shoulders sink and the jaw hang.",
+        "Breathe in slowly and without noise. Feel the ribs and the belly become wide.",
+        "Choose a note in the middle of your voice, where singing is as easy as speaking.",
+        "Sing \"ah\" softly, right on the note. Do not slide up to it and do not push air before it.",
+        "Hold it only as long as it is easy. Stop, breathe and rest. Then sing the next note, one step higher.",
+        "Go back down when the throat feels tight. Stop after 4 or 5 minutes, and at once if it hurts."
+      ],
+      "technique": [
+        {
+          "name": "Warm up and cool down",
+          "when": "first year",
+          "how": "Move the neck, the shoulders and the upper back first. Then wake the voice with lip trills and soft slides in the middle. In a small study with 9 students, a voice warm-up of 5 to 10 minutes made singing easier than none, and easier than 15. After a long session, slide down softly to the pitch of your speech. Most of 20 women in another study liked this, but it had no proven effect.",
+          "try": "Hum a slow slide from an easy high note down to a low one. Do it before you sing and again at the end.",
+          "ref": 4,
+          "also": [
+            5,
+            6,
+            7
+          ],
+          "evidence": "study"
+        },
+        {
+          "name": "Breath support",
+          "when": "first year",
+          "how": "Support means that the body, and not the throat, controls how fast the air goes out. Fill the lungs slowly, wide at the ribs and the belly. Begin the phrase with little pressure, and add a little as the air runs out. A study measured 7 professional and 4 untrained singers. The professionals used the belly more, and drew it in just before the note.",
+          "try": "Breathe in slowly. Let the air out through a small opening of the lips, in one even stream. Breathe in again before the air is used up. Stop if you feel dizzy.",
+          "ref": 1,
+          "also": [
+            8
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Clean start",
+          "when": "first year",
+          "how": "Teachers call the start of a note the onset. Begin in the middle of the pitch, light and clear. Do not let an \"h\" slip in before it, and do not cough it out.",
+          "try": "Sing short, soft notes on \"ah\" with a rest after each one. Listen only to the start.",
+          "ref": 1,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Vowels",
+          "when": "first year",
+          "how": "The vowel carries the tone. Let the jaw fall and keep the tongue still. Teachers differ on the jaw: García opens it about one finger wide, and Luisa Tetrazzini as far as it goes with ease. On the way up, make each vowel a little rounder: \"ah\" goes toward \"oh\". On the way down, open it again.",
+          "try": "Sing \"ah, eh, ee, oh, oo\" on one easy note. Look in the mirror: only small movements are necessary.",
+          "ref": 1,
+          "also": [
+            0
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Smooth line",
+          "when": "first year",
+          "how": "The Italian word is legato. The notes are joined, with no gap, no slide and no \"h\". Fill the whole note with the vowel. Sing the consonant late, together with the next syllable.",
+          "try": "Sing one line of a song you know on its vowels only. Then add the consonants, short and quick.",
+          "ref": 9,
+          "also": [
+            1
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Join the registers",
+          "when": "first year",
+          "how": "A register is a row of notes that the vocal folds make in the same way. Chest voice is the one you speak with. Head voice is lighter and higher. García let women end the chest voice at E4 to F4, just above middle C, and never higher. In a study, 10 women used the loud chest voice in the middle less after 3 years of training.",
+          "try": "Sing middle C in chest voice and the D above it in the lighter voice. Go back and forth, slowly and softly. Make the change small.",
+          "ref": 1,
+          "also": [
+            10
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "High notes",
+          "when": "years 2 to 5",
+          "how": "The air in the mouth and throat has its own pitch, a resonance. On high notes a soprano opens the lips and the jaw more, and an alto does this in her highest part. So the resonance follows the note. The tone becomes louder with no more effort. The vowels become less clear, and that is normal.",
+          "try": "Sing \"oo\" on a comfortable high note. Slide up one or two steps, and let the jaw open on the way.",
+          "ref": 11,
+          "evidence": "study"
+        },
+        {
+          "name": "Fast notes",
+          "when": "years 2 to 5",
+          "how": "Sing a run slowly at first and exactly in time. Every note has its own pitch and the same length, with no \"h\". Go faster only when the run stays clean. García wrote that this study takes two years or more.",
+          "try": "Sing five notes up and down so slowly that each one is clean. Then set the metronome one step faster.",
+          "ref": 1,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Vibrato",
+          "when": "years 2 to 5",
+          "how": "Vibrato is a small, regular wave of the pitch. It needs no special exercise at first. A study followed 22 singing students for 3 years. Slow waves became faster, fast waves became slower, and uneven waves became more regular.",
+          "try": "Hold an easy note with an even breath. If a wave comes by itself, let it. Do not shake the jaw to make one.",
+          "ref": 12,
+          "evidence": "study"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The tone is pressed and sits deep in the throat.",
+          "cause": "The root of the tongue pushes back.",
+          "fix": "Let the tongue lie loose, as at the start of a yawn.",
+          "ref": 1,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "The tone goes through the nose.",
+          "cause": "The soft palate, the soft back part of the roof of the mouth, hangs too low.",
+          "fix": "Pinch the nose shut on \"ah\". If the sound changes, raise the palate as if you begin to yawn.",
+          "ref": 1,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "The tone shakes.",
+          "cause": "The air does not flow evenly.",
+          "fix": "Go back to short, easy notes with a steady breath. García warns that the cure takes time.",
+          "ref": 1,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "You slide up to every note.",
+          "cause": "The voice starts below the pitch.",
+          "fix": "Hear the note in your head first. Then begin right on it.",
+          "ref": 1,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "The voice is hoarse, or the high notes are gone.",
+          "cause": "The voice is tired or ill.",
+          "fix": "Do not sing now. Rest the voice and drink water. If it is not better after two weeks, see a doctor. If the voice went away suddenly, be silent and see a doctor without delay.",
+          "ref": 13,
+          "also": [
+            5,
+            25
+          ],
+          "evidence": "clinical"
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "4 to 5 minutes, up to three times a day. If the voice is even a little tired, stop for the rest of the day. This is the rule of García from 1894. We found no trial that tells a beginner how many minutes are right.",
+          "work": "Quiet breaths, single notes in the middle of the voice, then three notes in a row.",
+          "goal": "A clean start, and a throat that feels as good after the lesson as before.",
+          "ref": 1,
+          "evidence": "teachers"
+        },
+        {
+          "when": "first year",
+          "time": "Blocks of 10 to 15 minutes, half an hour in a day. Later up to one hour in a day. This is the custom of the teacher Mathilde Marchesi.",
+          "work": "Slow scales in the middle range, vowels, smooth lines and simple songs. Leave out notes that are too high.",
+          "goal": "A whole song with a quiet breath at each comma.",
+          "ref": 3,
+          "also": [
+            2
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "Blocks of 15 to 30 minutes, about one hour in a day. García allowed at most three half hours, far apart. He wrote that three or four hours a day ruin the voice. A British health charity tells singers to stop for a short time after about 20 minutes.",
+          "work": "Join the registers, sing runs and the swell, and learn longer pieces.",
+          "goal": "Three songs in a row that end as fresh as they began.",
+          "ref": 1,
+          "also": [
+            7
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "when": "long-term player",
+          "time": "20 to 30 minutes at a time, 60 minutes in a day, 5 days a week. One singer in a study trained in this way for four months before a recital, and singing the program tired the singer less and less. This is one case, not a rule.",
+          "work": "Keep the middle of the voice in order every day. Learn new music by reading it first. Do not add much time at once before a concert.",
+          "goal": "The full program two or three times in the last month, on different days.",
+          "ref": 14,
+          "also": [
+            7
+          ],
+          "evidence": "study"
+        },
+        {
+          "when": "after a break",
+          "time": "5 to 10 minutes at a time, then a long pause. Add 5 minutes at a time, up to half an hour. This is Marchesi's rule for the first days of a beginner. We use it here because it is careful: we found no trial on the way back. After an illness or trouble with the voice, ask a doctor when you may sing again.",
+          "work": "Lip trills, hums and slow scales in the middle first. High, loud and long songs come last. After an infection some singers need weeks. If the voice stays weak, see a doctor or a voice therapist.",
+          "goal": "García says that a pause of days or weeks does not take away what you learned.",
+          "ref": 2,
+          "also": [
+            15,
+            1
+          ],
+          "evidence": "teachers"
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "straw-voice",
+          "why": "Work for the breath and the folds together. In a review of training plans for singers, exercises of this kind were among the most used.",
+          "ref": 14,
+          "evidence": "review"
+        },
+        {
+          "exercise": "lip-trill",
+          "why": "A soft way to wake the voice before the first song and to bring it down after the last one."
+        },
+        {
+          "exercise": "bird-dog",
+          "why": "Singing uses the muscles around the belly and the back. In a small study, 17 music students trained them for 10 weeks. Their breath control and tone became better than those of 10 others.",
+          "ref": 16,
+          "evidence": "trial"
+        },
+        {
+          "exercise": "back-twist",
+          "why": "Keeps the ribs free, because they must open for every breath."
+        },
+        {
+          "exercise": "chin-back",
+          "why": "Brings the head back over the shoulders after hours with a score."
+        },
+        {
+          "exercise": "jaw-rest",
+          "why": "Reminds the jaw to hang. A tight jaw makes a tight tone."
+        }
+      ],
+      "special": [
+        {
+          "name": "Four exercises for the voice",
+          "how": "Speech therapists call them vocal function exercises. Sing as softly as you can. 1. Hold a nasal \"ee\". 2. Slide from a low note to a high one with a small, round mouth. 3. Slide back down. 4. Hold five notes, one after the other, with the same small mouth.",
+          "dose": "In the studies: each exercise twice, two times a day, for 4 to 6 weeks. The people held the notes as long as they could. The notes became longer in small trials, and so they did in a study with 20 singing students.",
+          "care": "Breathe freely between the notes. Stop when the tone breaks or the throat feels tight. The people in the studies learned it from a specialist, so ask a voice therapist or a singing teacher.",
+          "ref": 17,
+          "also": [
+            18,
+            14
+          ],
+          "evidence": "trial"
+        },
+        {
+          "name": "Swell on one note",
+          "how": "The old name is messa di voce. Begin very softly, grow until the middle of the note, and become soft again. The pitch stays the same. In a study with 10 professionals the tone was least steady at the start and at the end, so listen there.",
+          "dose": "García cuts it in two at first: the growing half in one breath, the fading half in the next. He gives no number. A few good ones are enough.",
+          "care": "It is not an exercise for beginners. Take a breath before the air is used up.",
+          "ref": 1,
+          "also": [
+            19
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "The slow scale",
+          "how": "Sing one scale up and down in very long, even notes, without force. Listen to each step. The opera singer Lilli Lehmann wrote that she sang this scale every day.",
+          "dose": "She needed 40 to 50 minutes for all keys and then rested for at least 10 minutes. This is the habit of one singer. Begin with one key, and sing only as long as you do not tire.",
+          "care": "Do not do it with a hoarse voice.",
+          "ref": 20,
+          "evidence": "teachers"
+        },
+        {
+          "name": "The program as training",
+          "how": "Read the music and learn it in your head. Then sing parts of it in short sessions. Near the concert, sing the whole program.",
+          "dose": "One singer in a study took 6 months to learn the music, 4 months of short sessions, and 1 month with the pianist. In that month the singer went through the whole program 2 or 3 times.",
+          "care": "Do not train hard on the days next to a big concert.",
+          "ref": 14,
+          "evidence": "study"
+        }
+      ],
+      "watch": [
+        {
+          "text": "A small blood vessel in a vocal fold can break when the voice works very hard. Then the voice goes away suddenly, or it becomes hoarse very fast. Sometimes only the singing voice changes, and speech sounds normal.",
+          "prevent": "Stop at once. Do not sing, speak or whisper. See a doctor for ear, nose and throat without delay. The doctor decides when you sing again. In a study with 32 performers, half were back on stage within 12 days, and 2 had a new bleeding within 30 days. Nobody has proved which pause is safe.",
+          "ref": 25,
+          "also": [
+            26,
+            13
+          ],
+          "evidence": "clinical"
+        },
+        {
+          "text": "Some signs need a doctor, even if you can still sing. These are pain when you speak or swallow, and a lump in the neck. Blood when you cough and trouble with the breath cannot wait.",
+          "prevent": "Do not sing. See a doctor soon. Do the same if the voice is gone for some days, or hoarse for more than two weeks. If you cough up blood, or if you can hardly swallow, get medical help on the same day. If it is more than a few spots of blood, or if you cannot get enough air, call the emergency number.",
+          "ref": 25,
+          "also": [
+            5,
+            73
+          ],
+          "evidence": "clinical"
+        },
+        {
+          "text": "Voice trouble is common. In a review of 11 studies, 46 percent of the singers said that they had it: 22 percent of the students and 55 percent of the singing teachers.",
+          "prevent": "The biggest risk is a sudden jump in time or difficulty. Warm up the body and then the voice, and plan short breaks.",
+          "ref": 21,
+          "also": [
+            7
+          ],
+          "evidence": "review"
+        },
+        {
+          "text": "A tired voice needs hours. In a study, 86 teachers read aloud for two hours, as loud as in a classroom. They judged their own voices: 90 percent was back after 4 to 6 hours, and all of it after 12 to 18 hours. This was speech and not singing.",
+          "prevent": "Do not put a long rehearsal and a concert on the same day if you can choose.",
+          "ref": 22,
+          "evidence": "study"
+        }
+      ]
+    },
+    "mezzo-soprano": {
+      "as": "soprano",
+      "technique": [
+        {
+          "name": "Join the registers",
+          "when": "first year",
+          "how": "For this voice the change lies among the notes that you sing most. Marchesi wrote that mezzos and altos can need months to join chest voice and middle voice. Make the last two chest notes a little darker on the way up. Open them again on the way down.",
+          "try": "Sing five slow notes from middle C up to G and back on \"ah\". Change to the lighter voice at E or F. Listen that nobody can hear the place.",
+          "ref": 2,
+          "also": [
+            3
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Belting",
+          "when": "years 2 to 5",
+          "how": "Belting is the bright, loud, speaking way to sing high notes in musicals and pop. The larynx, the voice box, is higher, the throat is narrower and the mouth opens like a megaphone. The folds stay closed for more than half of each wave, and the air pressure is high. García allowed women no chest voice above F4, so not all teachers accept this style. A review of 112 publications found that belters do this in very different ways.",
+          "try": "Say one line of the song clearly, as to a friend across the room. Then sing it on a comfortable low pitch in the same way. Learn the high notes with a teacher, and stop at the first scratch in the throat.",
+          "ref": 23,
+          "also": [
+            1
+          ],
+          "evidence": "review"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The voice jumps between low and high notes.",
+          "cause": "The chest voice goes up too far and then lets go.",
+          "fix": "Change earlier. García's limit for women is F4, the F above middle C.",
+          "ref": 1,
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "text": "In a survey of 135 Broadway performers, more than 25 percent had once been told by a doctor that the voice was injured. About 55 percent always warmed up, and only 7 percent always cooled down.",
+          "prevent": "If a doctor finds an injury, ask the doctor and a voice therapist how much you may sing, and when.",
+          "ref": 24,
+          "evidence": "survey"
+        }
+      ]
+    },
+    "alto": {
+      "as": "mezzo-soprano",
+      "technique": [
+        {
+          "name": "Low notes without force",
+          "when": "first year",
+          "how": "Force does not make a voice bigger. A book for choir leaders from 1919 says so, and it adds a rule: do not practice the two lowest and the two highest notes that you have. Good work in the middle brings the ends too.",
+          "try": "Walk down by steps on \"oh\". Stop at the last note that still has a clear tone. That is your lowest note for today.",
+          "ref": 27,
+          "evidence": "teachers"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The low notes sound like another person.",
+          "cause": "The chest voice begins with a jolt.",
+          "fix": "Come down slowly from the middle and let the chest voice in softly. Repeat the two notes around the change.",
+          "ref": 1,
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "countertenor": {
+      "as": "soprano",
+      "first": [
+        "Stand before a mirror. Let the shoulders sink and the jaw hang.",
+        "Breathe in slowly and without noise. Feel the ribs and the belly become wide.",
+        "Say \"hoo\" softly, high and light, like an owl. This light voice is the falsetto.",
+        "Sing \"oo\" softly on a high note that is easy. Do not push air before it.",
+        "Come down five notes, one after the other, and stay soft. Then stop, breathe and rest.",
+        "Begin again one step lower. Stop after 4 or 5 minutes, and at once if it hurts."
+      ],
+      "technique": [
+        {
+          "name": "Falsetto as the main voice",
+          "when": "first year",
+          "how": "Falsetto is the light, high voice of men. Only a part of each vocal fold swings. Practice makes it clear and strong, not more air. In a study, 4 countertenors closed the folds more than men without practice do in falsetto. Each of the 4 sang in his own way.",
+          "try": "Sing \"oo\" softly on a high, easy note and come down five notes. Repeat it one step lower. Do this every day, also in the low part of the falsetto.",
+          "ref": 28,
+          "also": [
+            29,
+            30
+          ],
+          "evidence": "study"
+        },
+        {
+          "name": "Join the registers",
+          "when": "first year",
+          "how": "The change between chest voice and falsetto usually lies between middle C and the E above it. A teacher of countertenors describes a second change higher up: near C5 for low countertenors and near E5 for high ones.",
+          "try": "Slide slowly from a soft falsetto note down past middle C. Do not hold on to the falsetto. Let the change come, and make it a little smaller each time.",
+          "ref": 31,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Keep both voices",
+          "when": "first year",
+          "how": "Do not give up the chest voice. It keeps the low notes of a part alive, and the change becomes easier when both sides are in practice. Teachers do not agree on the amount: another one warns against too much of it.",
+          "try": "After the falsetto work, sing one easy song in your normal voice.",
+          "ref": 31,
+          "also": [
+            29
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "High notes",
+          "when": "years 2 to 5",
+          "how": "On the way up, move the vowels toward the \"uh\" in \"about\". Breathe low, with quiet shoulders.",
+          "try": "Sing five rising notes on \"ah\". Let the last two become a little like \"uh\".",
+          "ref": 31,
+          "evidence": "teachers"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The falsetto is thin and full of air.",
+          "cause": "You push more breath to make it louder.",
+          "fix": "Sing softer and lower for some weeks. Let the tone become clear first and loud later.",
+          "ref": 29,
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "tenor": {
+      "as": "baritone",
+      "technique": [
+        {
+          "name": "Join the registers",
+          "when": "first year",
+          "how": "Tenors change the feeling of the voice in two places: near D4 and near G4. Between them chest voice slowly gives way to a lighter mix, the head voice. Closed vowels such as \"oo\" and \"ee\", hums and lip trills help, because they keep the voice light.",
+          "try": "Begin in falsetto on \"oo\" near C5 and sing five notes down. Start a little lower each time, down to F4. Teachers build this for weeks before they add strength.",
+          "ref": 32,
+          "evidence": "teachers"
+        },
+        {
+          "name": "High notes",
+          "when": "years 2 to 5",
+          "how": "Sing with an open tone up to about F sharp 4. Then round the vowel a little and let the mouth open. A study looked into the throats of 4 world-class tenors from C4 to A4. In their stage voice the lips and the jaw were wider and the larynx was lower than in falsetto.",
+          "try": "Sing a rising scale of five notes that ends on G4. Change the vowel step by step, not at once.",
+          "ref": 1,
+          "also": [
+            33,
+            32
+          ],
+          "evidence": "teachers"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The head goes forward on the high notes.",
+          "cause": "You reach for the note with the neck.",
+          "fix": "Stay tall and look into a mirror. If the head moves, sing the phrase one or two steps lower.",
+          "ref": 0,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "The high notes sound like a shout.",
+          "cause": "The open vowel goes up too far.",
+          "fix": "Sing softer, and begin to round the vowel before F sharp 4.",
+          "ref": 1,
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "baritone": {
+      "as": "soprano",
+      "technique": [
+        {
+          "name": "Easy low notes first",
+          "when": "first year",
+          "how": "García lets men begin each day with low and easy notes on an open \"ah\" or \"eh\". Then come short scales of three, four and five notes. The high notes come last.",
+          "try": "Sing three notes up and down in the range in which you speak. Move the pattern up by one small step at a time, and stop before it becomes loud.",
+          "ref": 1,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Join the registers",
+          "when": "first year",
+          "how": "Chest voice carries nearly the whole range of a low male voice. Above it lies a light voice, the falsetto. Teachers use it, and closed vowels such as \"oo\", to make the top of the voice lighter.",
+          "try": "Start on a soft, high \"oo\" and slide down into your normal voice. Let the start of the slide be as light as a sigh.",
+          "ref": 32,
+          "also": [
+            30
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "High notes",
+          "when": "years 2 to 5",
+          "how": "Low voices need the wide mouth of a soprano less. They round the tone instead: teachers say that they cover it. Sing with an open tone up to about D4 or E flat 4, just above middle C. From there let \"ah\" go a little toward \"oh\". A paper on 9 male singers says that the tone becomes a little darker above this place.",
+          "try": "Sing five rising notes on \"ah\" that end near E flat 4. Let only the last note become rounder. It must not become louder. If E flat 4 is close to your highest note, as for many basses, end two notes lower.",
+          "ref": 1,
+          "also": [
+            34,
+            11
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "The ring",
+          "when": "years 2 to 5",
+          "how": "Trained male voices often have extra strength at 2 to 4 kilohertz, where the ear hears well and an orchestra is weak. It is called the singer's formant. The larynx sinks, and the space just above the folds becomes narrow. So the voice carries without a shout.",
+          "try": "Breathe in as at the start of a yawn and feel the larynx sink. Sing \"ah\" with a bright tone in this open throat. Do not press the larynx down with the tongue.",
+          "ref": 30,
+          "evidence": "study"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The high notes sound like a shout.",
+          "cause": "The open vowel goes up too far.",
+          "fix": "Sing softer and round the vowel earlier, from about D4.",
+          "ref": 1,
+          "evidence": "teachers"
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "About 5 minutes at a time, up to three times a day. García lets no beginner sing longer. Later he gives men 10 minutes at most, and a long rest when they are even a little tired. We found no trial that tells a beginner how many minutes are right.",
+          "work": "Low, easy notes on \"ah\" and \"eh\", then three notes in a row.",
+          "goal": "An even tone on five notes, with a loose throat.",
+          "ref": 1,
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "text": "Acid from the stomach can come up and irritate the throat. In a review of 18 studies, 25 to 65 percent of the singers reported such signs, and the number changed from study to study. Only 2 of the studies used objective tests. Other problems give the same signs, so nobody can give a sure number.",
+          "prevent": "Do not take medicine for it on your own. If you often have heartburn, or a sore throat for a long time, see a doctor. Small meals and no late dinner can help.",
+          "ref": 35,
+          "also": [
+            5,
+            13
+          ],
+          "evidence": "review"
+        }
+      ]
+    },
+    "bass-baritone": {
+      "as": "baritone",
+      "technique": [
+        {
+          "name": "Choose notes that fit",
+          "when": "first year",
+          "how": "This voice stands between two types, so the name of a part does not tell if it fits. García allows a singer to move an exercise to another key and to leave out notes that are too much.",
+          "try": "Take one song. Sing it in the printed key and then two half steps lower. Keep the key in which the end is as easy as the start.",
+          "ref": 1,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Learn long roles in silence",
+          "when": "years 2 to 5",
+          "how": "Big roles are long. Save the voice and work with the head first. Marchesi asks her pupils to study the music before they sing it. In one study a singer learned a recital by reading every day before the sung practice began.",
+          "try": "Read one page and hear it in your head. Mark each breath. Only then sing it, once.",
+          "ref": 2,
+          "also": [
+            14
+          ],
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "bass": {
+      "as": "baritone",
+      "technique": [
+        {
+          "name": "Low notes without force",
+          "when": "first year",
+          "how": "A low note has many overtones, higher notes that sound with it. Some of them always meet a resonance of the throat. So a low note carries without pressure. Do not practice the two lowest notes that you have.",
+          "try": "Walk down by steps on \"ah\" from an easy note. Stop at the last note that is still a tone and not only a rattle.",
+          "ref": 11,
+          "also": [
+            27
+          ],
+          "evidence": "study"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The low notes rattle or have no tone.",
+          "cause": "You press, or you go below your range today.",
+          "fix": "Stop two notes higher. Work in the middle, and try again on another day.",
+          "ref": 27,
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "boy-soprano": {
+      "form": {
+        "how": "stand",
+        "text": "A child stands or sits upright and sings softly, with the mouth well open. The sessions are short. The best help is a teacher who knows the voices of children.",
+        "ref": 36,
+        "also": [
+          37
+        ],
+        "points": [
+          {
+            "at": "back",
+            "text": "Upright and easy, standing or sitting.",
+            "ref": 36
+          },
+          {
+            "at": "mouth",
+            "text": "Well open. The sound stays soft.",
+            "ref": 36
+          },
+          {
+            "at": "breath",
+            "text": "Breathe out first. Then the new breath comes in by itself.",
+            "ref": 38
+          },
+          {
+            "at": "neck",
+            "text": "Loose. No child has to push for a high or a loud note.",
+            "ref": 37
+          },
+          {
+            "at": "instrument",
+            "text": "Young children stay between E4 and F5, and sing the top notes only rarely.",
+            "ref": 36
+          },
+          {
+            "at": "eyes",
+            "text": "On the teacher, who listens and does not sing over the child.",
+            "ref": 36
+          }
+        ]
+      },
+      "first": [
+        "Stand or sit upright and shake out the arms.",
+        "Breathe out, and let the new air come in.",
+        "Hum a soft slide from high to low, like a sigh.",
+        "Sing \"oo\" softly on F4, the F above middle C, or on another easy note.",
+        "Sing a short song that you like. Begin in a key that is a little high rather than low, and keep it soft. Stop when you are tired or when it hurts."
+      ],
+      "technique": [
+        {
+          "name": "Soft head voice",
+          "when": "first year",
+          "how": "A child has a light head voice and a thick chest voice. Loud singing or very low songs bring out the thick one. So sing softly. A teacher of 1898 keeps young children between E4 and F5, from just above middle C to one octave higher.",
+          "try": "Sing a scale that begins on F4 and not on middle C, as softly as you can with a clear tone.",
+          "ref": 36,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Breath and body first",
+          "when": "first year",
+          "how": "In a study with two children's choirs and a high school choir, a warm-up of 5 minutes for the body and the voice was the favorite. Two of the three choirs sounded fuller after it. Breathe out before you breathe in.",
+          "try": "Stretch, roll the shoulders, breathe out and in, and slide on a hum. Then sing the first song.",
+          "ref": 39,
+          "also": [
+            38
+          ],
+          "evidence": "study"
+        },
+        {
+          "name": "Vowels and words",
+          "when": "first year",
+          "how": "The words of a song teach the mouth. Give each vowel its own shape and speak the consonants clearly. Ask for beauty and not for power.",
+          "try": "Speak one line slowly with a big mouth. Sing it in the same way.",
+          "ref": 37,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Sing very softly",
+          "when": "years 2 to 5",
+          "how": "To sing softly and still clearly is a skill. In a study, 64 children had an extra music program for a year. After it they could sing more softly than 52 others.",
+          "try": "Sing one line three times, each time softer. Stop when the tone becomes only air.",
+          "ref": 40,
+          "evidence": "trial"
+        },
+        {
+          "name": "The changing voice",
+          "when": "years 2 to 5",
+          "how": "One day the speaking voice begins to drop. This is normal growth. For some time the voice can crack or sound husky. Many teachers let a boy sing on in the notes that are easy, and these move down in steps. Others are more careful: a book from 1898 calls much choir singing in this time very unsafe. It can be less healthy to hold on to the high part. In a study of one boy who did so, the folds worked less well there at 13 than at 10.",
+          "try": "Hum any note that feels easy today. Slide down from it. Use this note to begin each exercise, also when your friends have another one. Stop if it hurts.",
+          "ref": 38,
+          "also": [
+            41,
+            42,
+            36
+          ],
+          "evidence": "teachers"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The voice is loud and rough.",
+          "cause": "The child shouts in the chest voice.",
+          "fix": "Sing softer and a little higher.",
+          "ref": 36,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "The high notes crack, and the speaking voice is lower than before.",
+          "cause": "The voice begins to change.",
+          "fix": "Tell the teacher at once. Take a lower part with few notes. If the change is quick, stop singing for a time. If it hurts, or if the voice is hoarse for more than two weeks, see a doctor.",
+          "ref": 37,
+          "also": [
+            36,
+            5
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "sign": "The voice of a child is hoarse again and again.",
+          "cause": "This is not a normal part of singing.",
+          "fix": "Do not sing with it. See a doctor for ear, nose and throat.",
+          "ref": 13,
+          "evidence": "clinical"
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "At most 5 minutes of voice exercises, and half of that is enough. Then sing songs. This is the rule of a school teacher from 1898. We found no study that gives a safe number of minutes for a child.",
+          "work": "Soft slides, \"oo\" and easy songs.",
+          "goal": "A soft and clear tone on five notes.",
+          "ref": 36,
+          "evidence": "teachers"
+        },
+        {
+          "when": "first year",
+          "time": "15 to 20 minutes in a day were the custom in schools in 1898. Stop earlier when the child is tired.",
+          "work": "Songs in an easy range, clear words, and listening to others.",
+          "goal": "A whole song in tune, alone or with one friend.",
+          "ref": 36,
+          "evidence": "teachers"
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "The teacher sets the time, and the child stops before the voice is tired. We found no proven number of hours. In a Spanish study, 752 children sang in choirs for about 7.5 hours a week. Voice problems were less common than in 743 other children: 16 against 32 percent. This does not prove that so much singing is safe for each child. Training and regular visits to a doctor can be the reason.",
+          "work": "Longer lines, soft high notes, singing in parts.",
+          "goal": "A concert that does not make the voice tired.",
+          "ref": 43,
+          "evidence": "study"
+        },
+        {
+          "when": "long-term player",
+          "time": "Short sessions while the voice changes. The body decides the time, not the calendar.",
+          "work": "Sing in the new range, which can be small. One system of stages gives the first new low voice only about B2 to D sharp 4. Avoid big jumps.",
+          "goal": "A new voice as tenor, baritone or bass. García waited until the change was complete before serious training.",
+          "ref": 42,
+          "also": [
+            1
+          ],
+          "evidence": "study"
+        },
+        {
+          "when": "after a break",
+          "time": "Begin with a few minutes in the middle of the voice.",
+          "work": "Hum, slide down and sing an easy song. After a cold, wait until the speaking voice is clear again.",
+          "goal": "The songs from before, with the same ease.",
+          "ref": 13,
+          "evidence": "clinical"
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "shoulder-rolls",
+          "why": "A playful start that keeps the shoulders low."
+        },
+        {
+          "exercise": "side-bend",
+          "why": "Opens the ribs for the breath."
+        },
+        {
+          "exercise": "lip-trill",
+          "why": "Children like it, and nobody can shout on it."
+        }
+      ],
+      "watch": [
+        {
+          "child": true,
+          "text": "A voice that goes away suddenly is not a normal part of singing or of growing up. The same is true for blood, a lump in the neck and trouble with the breath, and for pain when the child speaks or swallows.",
+          "prevent": "The child stops and is silent. An adult asks a doctor without delay. If the child coughs up blood, get medical help on the same day. If it is more than a few spots, or if the child cannot get enough air, call the emergency number.",
+          "ref": 25,
+          "evidence": "clinical",
+          "also": [
+            73
+          ]
+        },
+        {
+          "child": true,
+          "text": "A child cannot judge the load alone. In a choir of 99 children in an older study, 20 percent had a hoarse or disturbed voice.",
+          "prevent": "Adults watch the minutes, the volume and the range. They ask if it hurts and they take the answer seriously. Pain or a hoarse voice means: stop.",
+          "ref": 44,
+          "also": [
+            37
+          ],
+          "evidence": "study"
+        }
+      ]
+    },
+    "choir": {
+      "form": {
+        "how": "stand",
+        "text": "A choir stands for a concert and often sits in a rehearsal. Both positions are the same from the hips up: tall, open and free. Change between them from time to time. The chair has the right height for you, and it supports the lower back when you rest.",
+        "ref": 27,
+        "points": [
+          {
+            "at": "back",
+            "text": "Sit tall and away from the back of the chair. Lean on it when you do not sing.",
+            "ref": 27
+          },
+          {
+            "at": "shoulders",
+            "text": "Low, also when the breath must be quick.",
+            "ref": 27
+          },
+          {
+            "at": "eyes",
+            "text": "On the conductor and on the music. Wear glasses if you need them.",
+            "ref": 7
+          },
+          {
+            "at": "neck",
+            "text": "Long and free. A heavy score belongs on a stand.",
+            "ref": 7
+          },
+          {
+            "at": "breath",
+            "text": "Full, quick and silent, before you feel out of air.",
+            "ref": 27
+          },
+          {
+            "at": "mouth",
+            "text": "Throat, tongue, jaw and lips stay free from stiffness.",
+            "ref": 27
+          },
+          {
+            "at": "instrument",
+            "text": "Leave space to the next singer. You hear yourself better.",
+            "ref": 45
+          }
+        ],
+        "also": [
+          7
+        ]
+      },
+      "first": [
+        "Stand where you can hear yourself and the singers on both sides.",
+        "Hear the note in your head before you sing.",
+        "Breathe in with the group, silently and low.",
+        "Sing softer than your neighbor at first, and join the pitch and the vowel.",
+        "Keep the breath active in soft music. Soft notes do not sing themselves.",
+        "Take a new breath before you need it."
+      ],
+      "technique": [
+        {
+          "name": "Hear yourself and the others",
+          "when": "first year",
+          "how": "You need enough of your own voice in your ears, or you lose control of it. In a test, 23 choir singers wanted their own voice louder than the others, by 6 decibels on average. In a real choir it was only 3 to 4. More space between the singers helps.",
+          "try": "Take one step to the side and sing the same line again. Notice if you sing with less force.",
+          "ref": 45,
+          "evidence": "review"
+        },
+        {
+          "name": "The quick breath",
+          "when": "first year",
+          "how": "Learn to fill the lungs fast and without noise, mostly through the mouth and with quiet shoulders. Then let the air go very slowly. Train it first without a tone.",
+          "try": "Breathe in during one beat. Count softly aloud on the slow breath out. Take the next breath before you feel empty.",
+          "ref": 27,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Breathe at different times",
+          "when": "first year",
+          "how": "The name is staggered breathing. In a long line each singer takes a breath at another place, never all together. So the audience hears no gap. Leave softly and come back softly.",
+          "try": "Hold one note with a friend. Take turns with the breath, so that the note never stops.",
+          "ref": 46,
+          "also": [
+            27
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Blend",
+          "when": "first year",
+          "how": "Blend begins with the same pitch. Then listen to the vowel: all sing the same one. Singers also change their vibrato: in a study, women who matched a recorded voice changed the speed and the width of the wave.",
+          "try": "Sing one long \"oo\" in the group. Make your vowel so like the others that you cannot find your own voice at once.",
+          "ref": 27,
+          "also": [
+            47
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Warm up together",
+          "when": "years 2 to 5",
+          "how": "In a survey of amateur choirs, singers whose choir warmed up together had fewer complaints. A warm-up alone at home did not show this. A survey cannot prove the cause.",
+          "try": "Come ten minutes early. Move the neck, the shoulders and the upper back before the first sound.",
+          "ref": 48,
+          "also": [
+            7
+          ],
+          "evidence": "survey"
+        },
+        {
+          "name": "Soft and in tune",
+          "when": "years 2 to 5",
+          "how": "Sing a soft passage with the same energy as a loud one. Many choirs sink here, because the singers let the breath go.",
+          "try": "Sing one phrase at normal volume and then very softly. Keep the ribs as wide the second time.",
+          "ref": 27,
+          "evidence": "teachers"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The choir sinks in pitch.",
+          "cause": "The breath is weak, the air in the room is bad, or the singers are tired.",
+          "fix": "Open a window, stand up, and take the breath in the right places. Listen to the basses: if they sink, all sink.",
+          "ref": 27,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "You sing louder than you want.",
+          "cause": "You cannot hear yourself.",
+          "fix": "Ask for more space. In one study, choir singers reported less tension when they stood farther apart.",
+          "ref": 45,
+          "evidence": "review"
+        },
+        {
+          "sign": "The throat is tired after each rehearsal.",
+          "cause": "The part goes to the ends of your range, or there are no breaks.",
+          "fix": "Leave out some high notes, and ask the conductor if another part fits better. If it goes on, see a voice specialist.",
+          "ref": 13,
+          "also": [
+            48
+          ],
+          "evidence": "clinical"
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "One rehearsal a week. A British health charity tells singers to stop for a short time about every 20 minutes.",
+          "work": "Learn your line, watch the conductor and sing softly.",
+          "goal": "You find your first note and hold your line next to another part.",
+          "ref": 7,
+          "evidence": "clinical"
+        },
+        {
+          "when": "first year",
+          "time": "The weekly rehearsal, and 10 to 15 minutes at home on other days. The short blocks at home are a custom of singing teachers.",
+          "work": "Quick breath, vowels, and singing from the page.",
+          "goal": "Your part from start to end without help.",
+          "ref": 3,
+          "evidence": "teachers"
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "A long rehearsal is hard work. In a trial with 30 choir singers, the voice measured better after 15 minutes, but the singers already felt more tired. In another study, 21 women sang for 60 minutes without a stop and had clear signs of fatigue. After half an hour of silence most of the signs were weaker.",
+          "work": "Blend, soft singing and long lines.",
+          "goal": "A concert after which you can still speak easily.",
+          "ref": 49,
+          "also": [
+            50
+          ],
+          "evidence": "trial"
+        },
+        {
+          "when": "long-term player",
+          "time": "Blocks of about 20 minutes with a short pause between them. After an hour of singing, take a longer rest. In one study, an hour without a stop tired 21 singers, and 30 minutes of silence made most signs weaker. Before a concert, add rehearsal time slowly.",
+          "work": "Care for the older voice: sing often, warm up and cool down. The British Voice Association says that older singers need regular exercise.",
+          "goal": "Many more years in the choir.",
+          "ref": 7,
+          "also": [
+            50,
+            5
+          ],
+          "evidence": "clinical"
+        },
+        {
+          "when": "after a break",
+          "time": "Sing half of the rehearsal and listen to the other half. This is our own idea, and we found no study on it. A health charity for artists warns of a sudden jump in the amount of singing.",
+          "work": "Easy pieces in the middle range first.",
+          "goal": "A full rehearsal with no hoarse voice on the next day.",
+          "ref": 7,
+          "evidence": "clinical"
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "sit-stand",
+          "why": "Strong legs for a concert on your feet."
+        },
+        {
+          "exercise": "chin-back",
+          "why": "For the neck that looks down at the score."
+        },
+        {
+          "exercise": "blade-set",
+          "why": "Holds the shoulders back while the arms carry the folder."
+        },
+        {
+          "exercise": "straw-voice",
+          "why": "A quiet warm-up that nobody in the room will hear."
+        },
+        {
+          "exercise": "march",
+          "why": "Wakes the legs and the breath before a long evening."
+        }
+      ],
+      "special": [
+        {
+          "name": "Four exercises for the older voice",
+          "how": "Speech therapists call them vocal function exercises. Hold a soft nasal \"ee\". Slide up with a small, round mouth. Slide down. Then hold five notes, one after the other.",
+          "dose": "In a trial with 22 older choir singers, one group did them for 5 weeks. Their voices became less rough and their notes longer. In the usual plan each exercise comes twice, two times a day.",
+          "care": "Sing softly and breathe freely between the notes. Learn it from a voice therapist or a teacher. The trial was small.",
+          "ref": 51,
+          "also": [
+            17
+          ],
+          "evidence": "trial"
+        }
+      ],
+      "watch": [
+        {
+          "text": "If the voice goes away suddenly in a loud song, a small blood vessel in a vocal fold may be broken. Sometimes only the singing voice becomes hoarse, and speech sounds normal.",
+          "prevent": "Stop at once and be silent. Do not whisper. See a doctor for ear, nose and throat without delay. Pain when you swallow and a lump in the neck need a doctor too. If you cough up blood, get medical help on the same day. If it is more than a few spots, or if you cannot get enough air, call the emergency number.",
+          "ref": 25,
+          "also": [
+            13,
+            73
+          ],
+          "evidence": "clinical"
+        },
+        {
+          "text": "Many singers do not know whom to ask when the voice is in trouble. In a survey of amateur choirs, some singers had no diagnosis and had never asked for help. A quarter of them had high scores for voice problems.",
+          "prevent": "If the voice is hoarse for more than two weeks, see a doctor. A speech therapist can help too.",
+          "ref": 48,
+          "also": [
+            5
+          ],
+          "evidence": "survey"
+        },
+        {
+          "text": "Water and pauses help. In a study with 20 amateur karaoke singers, those who drank water and rested sang longer and kept their tone.",
+          "prevent": "Bring water to the rehearsal and drink during the breaks.",
+          "ref": 52,
+          "also": [
+            53
+          ],
+          "evidence": "trial"
+        }
+      ]
+    },
+    "overtone-singing": {
+      "form": {
+        "how": "sit",
+        "text": "Sit or stand upright, with a free belly and a calm throat. The body makes one low, steady note, the drone. The tongue and the lips do the rest. In Tuva and Mongolia, singers learned it outdoors from older singers. For a long time mostly men sang it. Today women sing it too.",
+        "ref": 54,
+        "also": [
+          55
+        ],
+        "points": [
+          {
+            "at": "breath",
+            "text": "Even and slow. In the easy style, khoomei, the belly stays relaxed.",
+            "ref": 56
+          },
+          {
+            "at": "neck",
+            "text": "No strain. The throat must not hurt.",
+            "ref": 54
+          },
+          {
+            "at": "mouth",
+            "text": "Small and round. The lips move from \"oh\" toward \"ee\", very slowly.",
+            "ref": 57
+          },
+          {
+            "at": "left-hand",
+            "text": "Some singers hold a cup to the mouth to hear an echo.",
+            "ref": 55
+          },
+          {
+            "at": "right-hand",
+            "text": "A hand behind the ear helps you to hear the first overtones.",
+            "ref": 58
+          }
+        ]
+      },
+      "first": [
+        "Eat something before, and sit in a quiet room.",
+        "Sing one low, comfortable note. Keep the same pitch to the end of the breath.",
+        "Change the vowel very slowly: \"oo, oh, ah, eh, ee\". Do not change the note.",
+        "Cup a hand behind the ear. Listen for a thin, high whistle above your voice.",
+        "When you hear it, stop the movement and stay there. Then move the tongue a tiny step.",
+        "Stop if you cough or choke, if you feel dizzy or if it hurts. Rest. Another time, try a lower or softer note."
+      ],
+      "technique": [
+        {
+          "name": "The drone",
+          "when": "first year",
+          "how": "The whistle comes out of the low note. So this note must be steady, and it does not have to be loud. Each overtone is a multiple of this note, so it moves when the drone moves.",
+          "try": "Hold one low note and count slowly to five. The pitch must not move. Rest and repeat.",
+          "ref": 54,
+          "also": [
+            56
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "One room in the mouth",
+          "when": "first year",
+          "how": "The easy method uses the mouth as one space. The tip of the tongue stays down, and you change the vowel. It works well for beginners. The whistle is soft and does not go very high.",
+          "try": "Slide from \"oo\" to \"ee\" in one long breath. Count how many steps you hear in the whistle.",
+          "ref": 57,
+          "also": [
+            56
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Two rooms in the mouth",
+          "when": "first year",
+          "how": "Put the tip of the tongue on the roof of the mouth, as for an \"L\". Now there is a space in front and one behind. Move the tip forward, and the overtone goes up. You can also open the lips from \"oh\" toward \"ee\".",
+          "try": "Say \"L\" and hold it with a low note. Move only the lips, very slowly.",
+          "ref": 57,
+          "also": [
+            59
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Listen on three levels",
+          "when": "first year",
+          "how": "The Tuvan ear enjoys a sound with many layers. Follow the drone first, then the middle of the sound, and then the whole sound with the whistle above it.",
+          "try": "Play a recording of a Tuvan group. Listen three times, each time to another layer.",
+          "ref": 54,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Khoomei and sygyt",
+          "when": "years 2 to 5",
+          "how": "Khoomei is the middle style, soft like wind between rocks. Sygyt is the high style with a sharp whistle. It needs a strong tension in the throat and the belly, so it comes later. A study filmed one Tuvan singer in a scanner. He made one narrow place with the tip of the tongue and one with the root.",
+          "try": "Find a whistle in khoomei first. Learn sygyt from a teacher, and sing it only for a short time in each session.",
+          "ref": 54,
+          "also": [
+            59,
+            56
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Kargyraa",
+          "when": "years 2 to 5",
+          "how": "This is the deep style. The false folds, two soft edges above the vocal folds, swing too, at half the speed. So we hear a note one octave lower. Doctors saw this in one Mongolian singer. Do not look for the sound with a hard cough, because that is bad for the vocal folds.",
+          "try": "Learn it only with a teacher. Keep it soft and short, and stop when it tickles, burns or makes you cough.",
+          "ref": 60,
+          "also": [
+            56,
+            58
+          ],
+          "evidence": "study"
+        },
+        {
+          "name": "Find your own type",
+          "when": "years 2 to 5",
+          "how": "A Mongolian teacher, Tserendavaa, listens first to what a pupil does by nature. Then he gives advice for this one type. He shows it, and the pupil copies.",
+          "try": "Record three ways to make the whistle. Choose the one that is easiest for the throat and stay with it for a month.",
+          "ref": 55,
+          "evidence": "teachers"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "You hear no whistle.",
+          "cause": "The vowel changes too fast, or the low part of the sound hides the whistle.",
+          "fix": "Move the tongue ten times slower. Let a little of the sound go through the nose, because this makes the low part weaker.",
+          "ref": 56,
+          "also": [
+            58
+          ],
+          "evidence": "study"
+        },
+        {
+          "sign": "The drone goes up with the whistle.",
+          "cause": "The voice follows the ear.",
+          "fix": "Let a friend or a tuner hold the low note while you change the vowel.",
+          "ref": 58,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "You cough, or the throat burns.",
+          "cause": "You press too hard and too soon.",
+          "fix": "Stop for today. Come back with a soft, open tone. Hard coughing is bad for the vocal folds.",
+          "ref": 58,
+          "evidence": "teachers"
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "10 to 15 minutes in a day at most, in small pieces. This is the limit of the singer and teacher Trân Quang Hai, who warned that the art can be dangerous. We found no study on the time.",
+          "work": "A steady drone and slow vowels.",
+          "goal": "One clear overtone that you can find again.",
+          "ref": 55,
+          "also": [
+            58
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "when": "first year",
+          "time": "Stay at 10 to 15 minutes in a day, with a rest after each breath.",
+          "work": "The two easy methods, and three or four overtones in a row.",
+          "goal": "A short tune on one drone.",
+          "ref": 55,
+          "also": [
+            57
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "Traditional training is long. Tserendavaa began at the age of 9 and sang in public at 25.",
+          "work": "One main style with a teacher. Then add sygyt or kargyraa.",
+          "goal": "A song of your teacher from memory, with the right style.",
+          "ref": 55,
+          "evidence": "teachers"
+        },
+        {
+          "when": "long-term player",
+          "time": "Keep the hard styles short and put soft singing between them. Eat before a concert. A Mongolian singer says that the power becomes less after the age of 40.",
+          "work": "Clear melodies, changes between styles, and playing an instrument while you sing.",
+          "goal": "Songs that sound easy. Tserendavaa says that men should stop in old age.",
+          "ref": 55,
+          "evidence": "teachers"
+        },
+        {
+          "when": "after a break",
+          "time": "Begin again like in the first weeks: soft, short, one style. This is a careful way of our own: we found no source on the way back.",
+          "work": "Drone and vowels, then khoomei.",
+          "goal": "The old overtones without pressure.",
+          "ref": 58,
+          "evidence": "teachers"
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "low-breath",
+          "why": "A calm start, because the drone needs an even stream of air."
+        },
+        {
+          "exercise": "side-bend",
+          "why": "Opens the ribs for long lines."
+        },
+        {
+          "exercise": "neck-nod",
+          "why": "Trains the deep muscles of the neck. They hold the head while the throat stays loose."
+        },
+        {
+          "exercise": "jaw-rest",
+          "why": "The jaw must be able to stay still for a long time."
+        }
+      ],
+      "special": [
+        {
+          "name": "Ladder of overtones",
+          "how": "Hold one drone. Go up the overtones one by one and wait on each. Come down again in the same way.",
+          "dose": "One breath for each ladder, with a rest after it. This is a simple pattern and not a dose from a study.",
+          "care": "End the breath before you are empty. Never press for one more note.",
+          "ref": 57,
+          "evidence": "teachers"
+        },
+        {
+          "name": "Sing with an echo",
+          "how": "Mongolian singers hold a cup to the mouth or sing against the wind, to hear and to train the sound. Sing softly toward a wall or a cup and listen to what comes back.",
+          "dose": "A few minutes. The source gives no number.",
+          "care": "Stop when the throat becomes dry.",
+          "ref": 55,
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "child": true,
+          "text": "The hard styles can hurt. Tserendavaa told the researcher Carole Pegg that he injured his larynx as a child and could not swallow for some time. Blood vessels often broke, and he needed an operation for some near his eyes. Once he lost consciousness in a concert after he had not eaten. Mongolian singers asked her to tell others about the dangers.",
+          "prevent": "Learn the hard styles from a teacher of the tradition. Stop at once if you feel pain or dizziness, see blood or become hoarse, and see a doctor. If the voice goes away suddenly, be silent and see a doctor for ear, nose and throat without delay. If you cough up blood, get medical help on the same day. If it is more than a few spots, or if you cannot get enough air, call the emergency number.",
+          "ref": 55,
+          "also": [
+            25,
+            73
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "text": "The Tuvan group Alash says that the art does not strain the throat. We found no large study on this. Doctors examined the singer and teacher Trân Quang Hai. They found slight inflammation of the vocal folds and a worn lining in the nose.",
+          "prevent": "Take a sore throat as a sign of a wrong way, and not as a part of the training.",
+          "ref": 54,
+          "also": [
+            55
+          ],
+          "evidence": "teachers"
+        }
+      ]
+    },
+    "beatboxing": {
+      "form": {
+        "how": "stand",
+        "text": "Stand loosely, with free knees and an open chest. The lips, the tongue and the breath are the drums. The voice itself is silent for most sounds.",
+        "ref": 61,
+        "points": [
+          {
+            "at": "feet",
+            "text": "Under the shoulders.",
+            "ref": 61
+          },
+          {
+            "at": "knees",
+            "text": "Loose, so that the body can move with the beat.",
+            "ref": 61
+          },
+          {
+            "at": "shoulders",
+            "text": "Rolled back, so that the chest is open.",
+            "ref": 61
+          },
+          {
+            "at": "mouth",
+            "text": "Firm cheeks. They do not blow up like a balloon.",
+            "ref": 61
+          },
+          {
+            "at": "breath",
+            "text": "Small sips of air, often through the nose, on a hi-hat.",
+            "ref": 62
+          },
+          {
+            "at": "eyes",
+            "text": "Look into a mirror to see the lips and the jaw.",
+            "ref": 61
+          }
+        ]
+      },
+      "first": [
+        "Say \"boom\", but stop after the \"b\". Use only air and no voice. This is the kick, the big drum.",
+        "Say a short, sharp \"t\" with the tongue behind the upper teeth. This is the hi-hat, the small cymbals.",
+        "Say a hard, dry \"k\" at the back of the mouth. This is the snare, the bright drum.",
+        "Say them slowly in a row: B t K t, B t K t.",
+        "Repeat until it goes round without a stop. Sip water, and stop when the lips are tired."
+      ],
+      "technique": [
+        {
+          "name": "Kick",
+          "when": "first year",
+          "how": "Close the lips, let a little pressure grow and release it at once. Images from a scanner show how one artist does it: he closes the larynx and pushes it up like a piston. So no breath from the lungs is necessary.",
+          "try": "Hold a hand before the mouth. Feel a small pop and not a wind.",
+          "ref": 63,
+          "also": [
+            61
+          ],
+          "evidence": "study"
+        },
+        {
+          "name": "Hi-hat",
+          "when": "first year",
+          "how": "Put the tip of the tongue on the ridge behind the upper teeth. A short \"t\" is the closed hi-hat. A longer \"tsss\" is the open one. The jaw stays still.",
+          "try": "Say eight even \"t\" sounds to a slow metronome. Make the last one long.",
+          "ref": 61,
+          "also": [
+            62
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Snare",
+          "when": "first year",
+          "how": "There are two easy ones: a hard \"k\" at the back of the mouth, or \"pf\" with the lips almost closed. Begin with the one that comes easily. Use one until it is clean.",
+          "try": "Say kick and snare in turn at 60 beats per minute. Go faster only when both are equally loud.",
+          "ref": 61,
+          "also": [
+            62
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Breathe inside the beat",
+          "when": "first year",
+          "how": "All three sounds push air out, so you soon have no air left. Take small sips of air on a hi-hat. Later, make the \"k\" while you breathe in. Then the snare fills the lungs.",
+          "try": "Repeat the first beat eight times. Put a quick sip of air through the nose on the same hi-hat each time.",
+          "ref": 62,
+          "also": [
+            61
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Time",
+          "when": "first year",
+          "how": "A beat that runs away is no beat. Start with a click at 70 to 80 beats per minute. When the loop is clean, go up by 5.",
+          "try": "Record two bars and listen. Look for a sound that comes too early or a breath that you can hear.",
+          "ref": 61,
+          "also": [
+            62
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Clicks",
+          "when": "years 2 to 5",
+          "how": "Clicks pull air into the mouth and do not need the lungs. Press the tongue to the roof of the mouth and draw it down fast. This makes the sound of a wooden stick on a drum.",
+          "try": "Put one click in every second bar, in place of a hi-hat.",
+          "ref": 63,
+          "also": [
+            61
+          ],
+          "evidence": "study"
+        },
+        {
+          "name": "Bass",
+          "when": "years 2 to 5",
+          "how": "Lip bass: let a slow stream of air shake loose lips. Throat bass: hum a low note and narrow the back of the throat only until you feel it buzz. Keep the volume low, because this sound can strain the voice.",
+          "try": "Start with lip bass on one long, soft note. Learn throat bass later and for a few seconds at a time. Leave it out on days with a sore throat.",
+          "ref": 61,
+          "also": [
+            62
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "Build a piece",
+          "when": "years 2 to 5",
+          "how": "Do not use all sounds at once. Begin with kick and snare, add the hi-hat, then bass, then a few clicks. Leave some beats empty.",
+          "try": "Make eight bars: four with two sounds, four with three.",
+          "ref": 61,
+          "evidence": "teachers"
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The kick sounds like \"buh\".",
+          "cause": "The voice comes along.",
+          "fix": "Whisper it. There is no vowel after the \"b\".",
+          "ref": 62,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "You run out of breath.",
+          "cause": "Each sound uses too much air.",
+          "fix": "Make the sounds smaller and sip air on the hi-hat.",
+          "ref": 62,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "The beat becomes faster and faster.",
+          "cause": "You go for speed before the sounds are clean.",
+          "fix": "Go back to a slow click. Raise it by a few beats only after some clean rounds.",
+          "ref": 62,
+          "evidence": "teachers"
+        },
+        {
+          "sign": "The throat is rough.",
+          "cause": "You force sounds in the throat.",
+          "fix": "Take a break and drink water. Use only the lips and the tongue until it is well. Stop when it hurts. If the voice is hoarse for more than two weeks, see a doctor.",
+          "ref": 62,
+          "also": [
+            5
+          ],
+          "evidence": "teachers"
+        }
+      ],
+      "grow": [
+        {
+          "when": "first weeks",
+          "time": "About 10 minutes in a day: 2 for warm-up, 4 for single sounds, 2 for a loop, 2 for free play. This is the plan of a beatbox teacher. A few minutes a day are better than one hour a week.",
+          "work": "Kick, hi-hat, snare and the first beat.",
+          "goal": "One minute of B t K t without a stop.",
+          "ref": 61,
+          "also": [
+            62
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "when": "first year",
+          "time": "Several short blocks of about 10 minutes. The block is the custom of teachers. We found no study on practice time.",
+          "work": "Three beats, a sip of air in each, and a steady click.",
+          "goal": "Change between two beats without a gap.",
+          "ref": 61,
+          "also": [
+            62
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "when": "years 2 to 5",
+          "time": "Blocks of 10 to 20 minutes. Rest the lips and the throat between them. Your own body gives the limit here, because no study does.",
+          "work": "Inward snare, clicks, lip bass, and your own pieces.",
+          "goal": "A piece of two minutes with a start, a high point and an end.",
+          "ref": 61,
+          "evidence": "teachers"
+        },
+        {
+          "when": "long-term player",
+          "time": "Plan the loud sounds. Put clicks and lips between throat sounds, and do not practice at full volume. Use the microphone for the volume.",
+          "work": "Breath plans for long shows, soft practice, and a body that moves freely.",
+          "goal": "A full show after which you breathe and speak normally.",
+          "ref": 62,
+          "evidence": "teachers"
+        },
+        {
+          "when": "after a break",
+          "time": "Begin again with 10 minutes in a day. This is a careful way of our own: we found no source on the way back.",
+          "work": "Kick, hi-hat and snare at a slow click. Throat sounds come last.",
+          "goal": "Your old beats with less air than before.",
+          "ref": 61,
+          "evidence": "teachers"
+        }
+      ],
+      "strong": [
+        {
+          "exercise": "lip-trill",
+          "why": "Loosens the lips before and after practice."
+        },
+        {
+          "exercise": "jaw-rest",
+          "why": "The jaw stays still while the tongue works."
+        },
+        {
+          "exercise": "low-breath",
+          "why": "In a survey, almost half of the beatboxers had trouble with the breath while they performed. Learn to come back to a calm breath.",
+          "ref": 64,
+          "evidence": "survey"
+        },
+        {
+          "exercise": "march",
+          "why": "Shows ask for stamina, and this builds it without noise."
+        }
+      ],
+      "special": [
+        {
+          "name": "Inward and outward",
+          "how": "Beat one bar with the \"k\" on the way out and one bar with the \"k\" on the way in. Go back and forth. The breath stays level, and you can go on for a long time.",
+          "dose": "Two minutes at a slow click, and then rest. This is one part of a teacher's plan of ten minutes.",
+          "care": "Do it gently. Stop if you feel dizzy or if the throat is dry.",
+          "ref": 61,
+          "also": [
+            62
+          ],
+          "evidence": "teachers"
+        },
+        {
+          "name": "The quiet show",
+          "how": "Go through your whole set very softly, with small sounds and the right breaths. The mouth learns the way, and the voice rests.",
+          "dose": "Once on days without a show. This is our own idea, and we found no study on it.",
+          "care": "Do not whisper with pressure. Drink water.",
+          "ref": 62,
+          "also": [
+            13
+          ],
+          "evidence": "teachers"
+        }
+      ],
+      "watch": [
+        {
+          "text": "If the voice goes away suddenly, a small blood vessel in a vocal fold may be broken. This can happen when the throat works very hard. Blood when you cough, pain when you swallow or trouble with the breath are signs of danger too.",
+          "prevent": "Stop at once and be silent. Do not whisper. See a doctor for ear, nose and throat without delay. If you cough up blood, get medical help on the same day. If it is more than a few spots, or if you cannot get enough air, call the emergency number.",
+          "ref": 25,
+          "also": [
+            13,
+            73
+          ],
+          "evidence": "clinical"
+        },
+        {
+          "text": "In a survey of 37 beatboxers in India, 73 percent had a tired voice after long use, and 86 percent had trouble with the breath after a show. In another survey, beatboxers were less tired than untrained singers.",
+          "prevent": "Plan breaths, use a microphone, and take breaks. If you often lose your breath, ask a doctor.",
+          "ref": 64,
+          "also": [
+            65
+          ],
+          "evidence": "survey"
+        },
+        {
+          "text": "Doctors looked into the throats of 4 beatboxers. The artists used the whole throat, and this may protect the vocal folds. Four people are too few to be sure.",
+          "prevent": "Change between lips, tongue and throat, so that no place does all the work.",
+          "ref": 66,
+          "evidence": "study"
+        }
+      ]
+    },
+    "castrato": {
+      "form": {
+        "how": "stand",
+        "text": "Nobody trains or sings as a castrato today, and nobody should. We know the training only from books and letters. The boys had gone through an operation that changed the body for life, probably often because the family hoped for money. Charles Burney wrote in 1773 that the law forbade it even then. The boys lived in music schools. Four famous ones were in Naples. In winter the boys there got up two hours before light and worked until eight in the evening.",
+        "ref": 67,
+        "also": [
+          68,
+          69,
+          71
+        ],
+        "points": [
+          {
+            "at": "eyes",
+            "text": "On a mirror. The teacher watched for every wrong movement.",
+            "ref": 70
+          },
+          {
+            "at": "mouth",
+            "text": "Calm. No twisted lips and no frown, says a report on a school in Rome.",
+            "ref": 70
+          },
+          {
+            "at": "breath",
+            "text": "Very long lines. Control of the breath was the base of the art.",
+            "ref": 71
+          }
+        ]
+      },
+      "first": [
+        "Morning in a school in Rome, as Bontempi told it in 1695: one hour of difficult pieces, one hour of trills and one hour of runs. The school was not only for castrati.",
+        "Then one hour of reading and writing, and one hour of singing before the teacher and a mirror.",
+        "Afternoon: the theory of music, writing music on a slate, books, and the harpsichord. Some days they sang against an echo outside the city, to hear their own mistakes.",
+        "In Naples, Charles Burney visited a school in 1770. Many boys practiced in one room, each one something different.",
+        "A legend says that the teacher Porpora kept the singer Caffarelli on one page of exercises for six years. Nobody can prove it.",
+        "Do not copy these hours. Today teachers let a child sing for a short time, and never through pain. Countertenors and women sing this music now."
+      ]
+    }
+  },
+  "studies": [
+    {
+      "id": "voice-vaccai-scale",
+      "name": "The scale in small steps",
+      "for": [
+        "soprano",
+        "mezzo-soprano",
+        "alto",
+        "countertenor",
+        "choir"
+      ],
+      "level": "first year",
+      "abc": "X:1\nT:The Scale\nM:4/4\nL:1/4\nQ:1/4=60\nK:C\nC2 D E | F G A z | D2 E ^F | G A _B z | d2 c _B | A G F z | A2 G F | E D C z |\nC2 D E | F G A B | c2 d>d | e2 z2 | e2 d c | B A G F | E2 D>D | C2 z2 |]",
+      "how": "Now: quarter note = 60, one breath for every two bars. Later 72. Sing it twice, with a rest between. Fill every note with its vowel, and listen that no note begins with an \"h\". If the top is too high, begin on a lower note. The tempo is our suggestion: the book says only Adagio, which means slow.",
+      "from": "Nicola Vaccai, Practical Method of Italian Singing, 1832, lesson 1. Copied from the Boston edition of 1878.",
+      "ref": 9
+    },
+    {
+      "id": "voice-vaccai-scale-low",
+      "name": "The scale in small steps, for low voices",
+      "for": [
+        "tenor",
+        "baritone",
+        "bass-baritone",
+        "bass"
+      ],
+      "level": "first year",
+      "abc": "X:1\nT:The Scale\nM:4/4\nL:1/4\nQ:1/4=60\nK:C clef=bass\nC,2 D, E, | F, G, A, z | D,2 E, ^F, | G, A, _B, z | D2 C _B, | A, G, F, z | A,2 G, F, | E, D, C, z |\nC,2 D, E, | F, G, A, B, | C2 D>D | E2 z2 | E2 D C | B, A, G, F, | E,2 D,>D, | C,2 z2 |]",
+      "how": "Now: quarter note = 60, one breath for every two bars. Later 72. Sing it twice, with a rest between. Fill every note with its vowel, and listen that no note begins with an \"h\". If the top is too high, begin on a lower note. The tempo is our suggestion: the book says only Adagio, which means slow.",
+      "from": "Nicola Vaccai, Practical Method of Italian Singing, 1832, lesson 1. Copied from the Boston edition of 1878. One octave lower, as men sing it.",
+      "ref": 9
+    },
+    {
+      "id": "voice-concone-1",
+      "name": "A long line",
+      "for": [
+        "mezzo-soprano",
+        "alto",
+        "countertenor"
+      ],
+      "level": "years 2 to 5",
+      "abc": "X:1\nT:Lesson 1\nM:4/4\nL:1/4\nQ:1/4=60\nK:Bb\nB,2 C2 | D>E F z | G2 A2 | B>c d z | d3 c | B3 A | G3 E | D2 C z |\nF2 A2 | B2 F z | c2 F2 | d2 B z | F2 A2 | B2 F z | E F D F | C3 z |\nB,2 C2 | D>E F z | G2 A2 | B>c d z | d3 c | B3 G | F4 | B, z z2 |]",
+      "how": "Now: quarter note = 60, on \"ah\" or on the names of the notes. Later 88, the tempo of the printed edition. Breathe at each rest. Sing it once, rest, and sing it again. Listen that each line grows a little and becomes soft again.",
+      "from": "Giuseppe Concone, Fifty Lessons, op. 9, number 1, in the edition for low voice of 1910.",
+      "ref": 72
+    },
+    {
+      "id": "voice-concone-1-low",
+      "name": "A long line, for low voices",
+      "for": [
+        "baritone",
+        "bass-baritone",
+        "bass"
+      ],
+      "level": "years 2 to 5",
+      "abc": "X:1\nT:Lesson 1\nM:4/4\nL:1/4\nQ:1/4=60\nK:Bb clef=bass\nB,,2 C,2 | D,>E, F, z | G,2 A,2 | B,>C D z | D3 C | B,3 A, | G,3 E, | D,2 C, z |\nF,2 A,2 | B,2 F, z | C2 F,2 | D2 B, z | F,2 A,2 | B,2 F, z | E, F, D, F, | C,3 z |\nB,,2 C,2 | D,>E, F, z | G,2 A,2 | B,>C D z | D3 C | B,3 G, | F,4 | B,, z z2 |]",
+      "how": "Now: quarter note = 60, on \"ah\" or on the names of the notes. Later 88, the tempo of the printed edition. Breathe at each rest. Sing it once, rest, and sing it again. Listen that each line grows a little and becomes soft again.",
+      "from": "Giuseppe Concone, Fifty Lessons, op. 9, number 1, in the edition for low voice of 1910. One octave lower, as men sing it.",
+      "ref": 72
+    },
+    {
+      "id": "voice-garcia-runs",
+      "name": "Runs with time to breathe",
+      "for": [
+        "soprano",
+        "mezzo-soprano"
+      ],
+      "level": "years 2 to 5",
+      "abc": "X:1\nT:Breathing in Exercises\nM:2/4\nL:1/16\nQ:1/4=40\nK:C\nCEAG FEDC | DFBA GFED | E4 z4 | EGcB AGFE | FAdc BAGF | G4 z4 |\nGBed cBAG | Acfe dcBA | B4 z4 | Bdgf edcB | c4 z4 |]",
+      "how": "Now: quarter note = 40. Later 60, 80 and more, but only while all notes are equal. García's goal was about 132. At each long rest, fill the lungs slowly. Sing it once or twice, then rest. Listen that the highest note of each group is not louder than the others.",
+      "from": "Manuel García, Hints on Singing, 1894, page 22, section 21, on the breath in exercises.",
+      "ref": 1
+    },
+    {
+      "id": "voice-garcia-runs-low",
+      "name": "Runs with time to breathe, for men",
+      "for": [
+        "tenor",
+        "baritone"
+      ],
+      "level": "years 2 to 5",
+      "abc": "X:1\nT:Breathing in Exercises\nM:2/4\nL:1/16\nQ:1/4=40\nK:C clef=bass\nC,E,A,G, F,E,D,C, | D,F,B,A, G,F,E,D, | E,4 z4 | E,G,CB, A,G,F,E, | F,A,DC B,A,G,F, | G,4 z4 |\nG,B,ED CB,A,G, | A,CFE DCB,A, | B,4 z4 | B,DGF EDCB, | C4 z4 |]",
+      "how": "Now: quarter note = 40. Later 60, 80 and more, but only while all notes are equal. García's goal was about 132. At each long rest, fill the lungs slowly. Sing it once or twice, then rest. Listen that the highest note of each group is not louder than the others.",
+      "from": "Manuel García, Hints on Singing, 1894, page 22, section 21, on the breath in exercises. One octave lower, as men sing it.",
+      "ref": 1
+    },
+    {
+      "id": "voice-drone-vowels",
+      "name": "One low note, five vowels",
+      "for": [
+        "overtone-singing"
+      ],
+      "level": "first weeks",
+      "abc": "X:1\nT:One low note, five vowels\nM:4/4\nL:1/4\nQ:1/4=60\nK:C clef=bass\nC,4- | C,4 | z4 | D,4- | D,4 | z4 | C,4- | C,4 | z4 |]",
+      "how": "On each long note, move slowly through \"oo, oh, ah, eh, ee\". The pitch does not move. The page plays only the low note, and the whistle above it is yours to find. Sing it once or twice. Breathe in quietly during the empty bar. Choose another low note if this one is not easy.",
+      "from": "A simple pattern that belongs to nobody. The row of vowels comes from the lesson of Michael Emory.",
+      "ref": 58
+    },
+    {
+      "id": "voice-first-beat",
+      "name": "The first beat",
+      "for": [
+        "beatboxing"
+      ],
+      "level": "first weeks",
+      "abc": "X:1\nT:The first beat\nM:4/4\nL:1/8\nQ:1/4=70\nK:C clef=perc\nF g c g F g c g | F g c g F g c g | F g c F F g c g | F g c g F g c z |]",
+      "how": "Low notes are the kick \"B\", the middle ones the snare \"K\", the high ones the hi-hat \"t\". Now: quarter note = 70. Later 80, and then 5 more each time. Repeat it four times. Listen that the snare always comes on beats 2 and 4. Sip air through the nose on a hi-hat.",
+      "from": "The common first beat of beatboxers, B t K t, and one bar with an extra kick. It belongs to nobody.",
+      "ref": 62
+    }
+  ]
+}

@@ -15,6 +15,7 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 | Stage | Who played together in a year, from a duke's court in 1568 to an orchestra of today. Each player has the instrument of that time, and for nine of them you can hear and read a piece that they played |
 | Instruments | A walk through seven periods with more than 200 instruments. Each period is drawn in the technique of its own time. Click an instrument to see its story, its player, what it grew out of and what came after it |
 | Workshop | Instruments and mechanisms that you can take apart, with a list of their parts. Play a note, and the drawing shows what moves and what swings |
+| How to play | A jointed wooden figure shows how one sits or stands with an instrument, and what to practice from the first weeks to a player of many years. It moves through exercises for the body, and the page tells when to rest and when to see a doctor |
 | Range | One keyboard from the lowest to the highest note of music, and above it the notes that each instrument can play |
 | Sound | Why things make tones, and why a flute does not sound like a clarinet. Large strings, tubes, bars and skins swing in slow motion, and you change them |
 | Score | Short pieces as a score that you can play. You can change the text of the score, or write your own |
@@ -27,7 +28,7 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 
 ![Seven steps with small instruments. Each step is one period, in the drawing technique of that time](assets/periods.jpg)
 
-The guided tours go from drawing to drawing with a short text for each. The search also knows the German, French and Italian names of the instruments. Each instrument, model, ensemble, piece and tour also has a plain text page, which works without JavaScript: see [all pages](https://takenote.danielpetty.com/contents/).
+The guided tours go from drawing to drawing with a short text for each. The search also knows the German, French and Italian names of the instruments. Each instrument, model, ensemble, piece, tour and guide to play also has a plain text page, which works without JavaScript: see [all pages](https://takenote.danielpetty.com/contents/).
 
 ## Recorded or calculated
 
@@ -74,7 +75,7 @@ The button "Help", or the key `?`, shows all keys on the page.
 ## What the page knows about you
 
 - The page has no account, no cookies, no advertisements and no statistics.
-- Your browser keeps the loudness that you choose, and whether letters start commands and play notes. Until you close the tab, it also keeps whether the text is folded. The page Practice keeps your settings of the metronome, what you have learned in the note-reading game and which levels of the conducting game you have done, and the page also keeps whether you want to see the MetroGnome beside a piece. These values stay in your browser.
+- Your browser keeps the loudness that you choose, and whether letters start commands and play notes. Until you close the tab, it also keeps whether the text is folded. The page Practice keeps your settings of the metronome, what you have learned in the note-reading game, which levels of the conducting game you have done, and how late your device plays a sound. The page also keeps whether you want to see the MetroGnome beside a piece, and whether you want "No flashing". These values stay in your browser.
 - When you write your own score, the address holds its text after the `#`. The browser does not send that part to a server. Each person who has the link can read it.
 - The page asks for your MIDI keyboard only after you press "MIDI". It does not use the microphone.
 - The page loads three.js, abcjs and the letters of the drawings from jsDelivr, and its fonts from Google Fonts. The site itself is on GitHub Pages. As with each page on the web, these servers see your address.
@@ -90,6 +91,7 @@ The page is plain JavaScript modules, with three.js for the drawing.
 | `src/scenes/` | One file for each scene. See [docs/SCENES.md](docs/SCENES.md) |
 | `src/instruments/` | The models. Code makes each one from real dimensions. See [docs/MODELS.md](docs/MODELS.md) |
 | `src/sound/` | The player of the recordings, and the calculated sounds. See [docs/SOUND.md](docs/SOUND.md) |
+| `data/play/` | How one plays: the guides, the exercises and the studies. See [docs/PLAY.md](docs/PLAY.md) |
 | `data/` | The facts with their sources, the scores and the tours. See [docs/DATA.md](docs/DATA.md) |
 | `assets/` | The recordings, the pictures for links, and the icon |
 | `tools/` | The local server, the checks, the scripts that write the search list, the text pages and the site, and the tools for pictures, sounds and scores |
@@ -104,11 +106,11 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 
 The tests need no browser and no packages. The first run loads abcjs and three.js from jsDelivr, and after that they need no internet. `node tools/check.mjs` tests only the data files.
 
-Three files are made from others. A test fails when one of them is old:
+These files are made from others. A test fails when one of them is old:
 
 | Command | Writes | Run it after a change of |
 | --- | --- | --- |
-| `node tools/search.mjs` | `data/search.json`, the names that the search finds | An instrument, model, ensemble, piece or tour |
+| `node tools/search.mjs` | `data/search.json`, the names that the search finds | An instrument, model, ensemble, piece, tour, guide or exercise |
 | `node tools/phrases.mjs` | `data/phrases.json`, the passages for the note-reading game | A piece |
 | `node tools/sources.mjs` | `SOURCES.md` | A source |
 | `node tools/preload.mjs` | The list in `index.html` of the files that the browser gets at once | An `import`, a style or a small model |
@@ -130,6 +132,7 @@ If the site gets another address, change the `canonical` link, `og:url` and `og:
 - A model shows one typical instrument. Instruments of the same kind differ, and an old one was often changed later.
 - The first year of an instrument is often an estimate. The page then says "about".
 - A range is the usual one. Good players go further.
+- The page How to play gives general information. It is no medical advice, and it does not take the place of a teacher, a doctor or a physiotherapist.
 - We seldom know exactly where each player sat. If a source tells it, the page of the ensemble says so.
 - TakeNote is an independent project. The makers of the instruments have no part in it and do not endorse it. Their names and trademarks belong to them.
 

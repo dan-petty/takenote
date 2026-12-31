@@ -5,8 +5,12 @@ const u16 = n => [n >>> 8 & 255, n & 255], u32 = n => [n >>> 24, n >>> 16 & 255,
 /** A box of MP4: its length, its name and what is in it, as lists of bytes. */
 const box = (name, ...parts) => { const all = parts.flat(); return [...u32(8 + all.length), ...[...name].map(c => c.charCodeAt(0)), ...all]; };
 const table = (bits, poly) => Uint16Array.from({ length: 256 }, (_, n) => { let c = n << (bits - 8); for (let k = 0; k < 8; k++) c = c & 1 << (bits - 1) ? c << 1 ^ poly : c << 1; return c & (1 << bits) - 1; }), CRC8 = table(8, 0x07), CRC16 = table(16, 0x8005);
-/** Two sides as whole numbers of 24 bits, one after the other in x from `at` on. big: the high byte comes first. step: bytes from one sample of a side to the next. */
-function put(x, at, side, from, n, step, big) { const a = big ? 0 : 2, c = 2 - a; for (let i = from, to = from + n; i < to; i++, at += step) { const v = Math.round((side[i] > 1 ? 1 : side[i] < -1 ? -1 : side[i]) * FULL); x[at + a] = v >> 16; x[at + 1] = v >> 8; x[at + c] = v; } }
+/** A sample as a whole number of 24 bits. */
+const whole = v => Math.round((v > 1 ? 1 : v < -1 ? -1 : v) * FULL);
+/** The checksum of three bytes at once: the page packs what sounds next while it draws, and byte by byte this was most of the work. */
+const more = t => Uint16Array.from(t, v => v << 8 & 0xffff ^ CRC16[v >> 8]), CRC16B = more(CRC16), CRC16C = more(CRC16B), sum = (c, bytes) => bytes.reduce((c, b) => c << 8 & 0xffff ^ CRC16[c >> 8 ^ b], c);
+/** Writes n samples of a side into x from o on, the high byte first. c: the checksum of what is before them. Returns the new one. The same number as whole(): with an offset it is always positive, and then cutting it off rounds it, in half the time. */
+function write(x, o, side, from, n, c) { for (let i = from, to = from + n; i < to; i++, o += 3) { const u = side[i], v = ((u > 1 ? 1 : u < -1 ? -1 : u) * FULL + 8388608.5 | 0) ^ 8388608, h = v >> 16, m = v >> 8 & 255, l = v & 255; x[o] = h; x[o + 1] = m; x[o + 2] = l; c = CRC16C[c >> 8 ^ h] ^ CRC16B[c & 255 ^ m] ^ CRC16[l]; } return c; }
 
 export const TYPE = 'audio/mp4; codecs="flac"';
 /** The beginning of the stream. rate: samples in a second, size: samples in each frame. */
@@ -22,10 +26,10 @@ export function piece(left, right, at, size) {
   const heads = Array.from({ length: n }, (_, i) => { const h = [0xff, 0xf8, 0x70, 0x1c, ...utf(k + i), ...u16(size - 1)]; return [...h, h.reduce((c, b) => CRC8[c ^ b], 0)]; }), long = heads.map(h => h.length + 2 * (1 + 3 * size) + 2);
   const traf = off => box('moof', box('mfhd', zeros(4), u32(k + 1)), box('traf', box('tfhd', [0, 2, 0, 0], u32(1)), box('tfdt', [1, 0, 0, 0], u32(Math.floor(at / 2 ** 32)), u32(at >>> 0)), box('trun', [0, 0, 2, 1], u32(n), u32(off), long.flatMap(u32)))), first = traf(traf(0).length + 8), data = long.reduce((a, b) => a + b, 0), x = new Uint8Array(first.length + 8 + data);
   x.set(first); x.set([...u32(8 + data), 0x6d, 0x64, 0x61, 0x74], first.length); let o = first.length + 8;
-  heads.forEach((h, i) => { const from = o; x.set(h, o); o += h.length; for (const side of [left, right]) { x[o++] = 2; /* verbatim */ put(x, o, side, i * size, size, 3, true); o += 3 * size; } let c = 0; for (let j = from; j < o; j++) c = (c << 8 ^ CRC16[c >> 8 ^ x[j]]) & 0xffff; x[o++] = c >> 8; x[o++] = c & 255; }); return x;
+  heads.forEach((h, i) => { x.set(h, o); o += h.length; let c = sum(0, h); for (const side of [left, right]) { x[o++] = 2; /* verbatim */ c = write(x, o, side, i * size, size, sum(c, [2])); o += 3 * size; } x[o++] = c >> 8; x[o++] = c & 255; }); return x;
 }
 /** A whole sound as a WAV file. */
 export function wav(left, right, rate) {
   const data = 6 * left.length, low = (n, k) => Array.from({ length: k }, (_, i) => n >>> 8 * i & 255), word = s => [...s].map(c => c.charCodeAt(0)), x = new Uint8Array(44 + data);
-  x.set([...word('RIFF'), ...low(36 + data, 4), ...word('WAVEfmt '), ...low(16, 4), ...low(1, 2), ...low(2, 2), ...low(rate, 4), ...low(6 * rate, 4), ...low(6, 2), ...low(24, 2), ...word('data'), ...low(data, 4)]); put(x, 44, left, 0, left.length, 6, false); put(x, 47, right, 0, right.length, 6, false); return x;
+  x.set([...word('RIFF'), ...low(36 + data, 4), ...word('WAVEfmt '), ...low(16, 4), ...low(1, 2), ...low(2, 2), ...low(rate, 4), ...low(6 * rate, 4), ...low(6, 2), ...low(24, 2), ...word('data'), ...low(data, 4)]); [left, right].forEach((side, k) => { for (let i = 0, o = 44 + 3 * k; i < side.length; i++, o += 6) { const v = whole(side[i]); x[o] = v; x[o + 1] = v >> 8; x[o + 2] = v >> 16; } }); return x;
 }

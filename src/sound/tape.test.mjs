@@ -40,6 +40,9 @@ test('only what the mixer cannot make stays for the player, and what is silent c
   const { rest, notes, used, others } = sort([{ id: 'violin', note: 60, at: 0 }, { id: 'violin', note: 60, at: 1, mute: true }, { id: 'minimoog', note: 60, at: 0 }, { id: 'nobody', note: 60, at: 0 }]); assert.equal(notes.length, 1); assert.deepEqual(rest.map(e => e.id), ['minimoog']); assert.ok(used.size > 0); assert.deepEqual(others.map(o => o.mute), [false, true]);
   for (const id of ids) if (sort([{ id, note: 60, at: 0 }]).rest.length) assert.ok(!S[id].files, id);
 });
+test('a soft note of a synthesizer counts less for the loudness of a piece than a strong one, as with the instruments that the mixer plays', () => {
+  const power = (id, force) => sort([{ id, note: 60, at: 0, force, mute: id === 'violin' }]).others[0].power; near(power('minimoog', .4) / power('minimoog', .8), power('violin', .4) / power('violin', .8), 1e-9);
+});
 test('a slur binds two notes, a chord, a drum or a pause does not', () => {
   const two = (a, b) => sort([{ id: 'violin', note: 60, at: 0, ...a }, { id: 'violin', note: 62, at: 1, ...b }]).notes, [a, b] = two({ slur: true }, {}); assert.ok(a.bound); assert.ok(b.at < RATE && b.at > RATE * .96); near(a.end, b.at, 1); near(a.fall, b.rise, 1e-9); assert.ok(a.fall >= .03 * RATE && a.fall <= .07 * RATE); assert.ok(b.slide.by < 0);
   for (const [x, y] of [[{ slur: true, dur: .9 }, {}], [{ slur: true }, { note: 60 }], [{ slur: true, id: 'grand-piano' }, { id: 'grand-piano' }]]) { const [p, q] = two(x, y); assert.ok(!p.bound && q.at === RATE, JSON.stringify([x, y])); } const { notes } = sort([{ id: 'violin', note: 60, at: 0, slur: true }, { id: 'violin', note: 62, at: 1 }, { id: 'violin', note: 65, at: 1 }]); assert.ok(notes.every(n => !n.bound));
