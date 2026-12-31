@@ -95,7 +95,7 @@
    "year": 1607,
    "place": "Mantua",
    "kind": "opera",
-   "what": "The first fully developed opera, written for the carnival at the court of Mantua. The score of 1609 lists about 41 instruments, each chosen for its color.",
+   "what": "One of the first operas, and the oldest one that theaters still play often. It was written for the carnival at the court of Mantua. The score of 1609 lists about 41 instruments, each chosen for its color.",
    "podium": false,
    "led": "The leader is not known. No detailed report of the first night exists. In Germany a music master of that time tapped the beat with a staff or a roll of paper.",
    "ledRef": 0,
@@ -235,7 +235,8 @@
     0,
     1,
     48,
-    82
+    82,
+    91
    ]
   },
   {
@@ -336,8 +337,9 @@
      "ref": 6
     },
     {
-     "text": "Why three singers for each part and not two? Because singers often got sick at this time of year. As proof Bach pointed to the prescriptions of the school doctor for the apothecary.",
-     "ref": 83
+     "text": "Why three singers for each part and not two? Because singers often got sick at this time of year. As proof Bach pointed to the prescriptions of the school doctor. Scholars still argue how many sang at once. Joshua Rifkin says mostly one for each part, others say more.",
+     "ref": 83,
+     "more": 92
     },
     {
      "text": "In the 18th century the leader of a group of players was usually one of them. He gave the beat with the bow of his violin, or with his hands at the keyboard.",
@@ -436,7 +438,8 @@
     48,
     50,
     83,
-    88
+    88,
+    92
    ]
   },
   {
@@ -705,8 +708,8 @@
      "ref": 13
     },
     {
-     "text": "Beethoven could not hear the applause. The singer Caroline Unger went to him and turned him around, so that he could see the people clap.",
-     "ref": 54
+     "text": "Beethoven could not hear the applause. The singer Caroline Unger went to him and turned him around, so that he could see the people clap. Reports differ: it was after the second movement or at the end.",
+     "ref": 93
     },
     {
      "text": "Two of the solo singers were very young. Henriette Sontag was 18 and Caroline Unger was 20.",
@@ -882,7 +885,8 @@
     14,
     54,
     55,
-    79
+    79,
+    93
    ]
   },
   {
@@ -2643,7 +2647,7 @@
      "ref": 39
     },
     {
-     "text": "The rappers hated the music at first. Pow Wow forgot his words during the recording and sang \"zz-zz-zz\" instead. It stayed on the record.",
+     "text": "Baker says that the rappers hated the music at first. Pow Wow forgot his words during the recording and sang \"zz-zz-zz\" instead. It stayed on the record.",
      "ref": 39
     }
    ],
@@ -3446,6 +3450,24 @@
    "publisher": "Sideband, copy at the Internet Archive",
    "url": "https://web.archive.org/web/2020/https://www.sidebandchronicles.com/about",
    "read": "2026-12-30"
+  },
+  {
+   "title": "Monteverdi's L'Orfeo",
+   "publisher": "Lumen Learning, SUNY",
+   "url": "https://courses.lumenlearning.com/suny-musicapp-medieval-modern/chapter/monteverdis-lorfeo/",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Performing Bach: One or Many?, by Robin A. Leaver",
+   "publisher": "The Choral Scholar, NCCO",
+   "url": "https://ncco-usa.org/publications/the-choral-scholar-american-choral-review/issues/10/articles/6/download",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "Beethoven 200 years ago today: Friday, May 7, 1824",
+   "publisher": "The Unheard Beethoven",
+   "url": "https://unheardbeethoven.org/beethoven-200-years-ago-today-friday-may-7-1824/",
+   "read": "2026-12-31"
   }
  ]
 }

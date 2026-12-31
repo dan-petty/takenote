@@ -4,7 +4,7 @@ import { bars, strip } from '../core/charts.js';
 import { inside } from '../core/callouts.js';
 import { SECTIONS, library, span } from '../core/library.js';
 import { midi, pretty } from '../core/music.js';
-import { button, cite, credits, el, origin } from '../core/notes.js';
+import { button, cite, cites, credits, el, origin } from '../core/notes.js';
 import { close as almost, find as search, prepare } from '../core/search.js';
 import { GAP, PX, alive, near, plan, readYear, spans, stage, turns, yearArg } from '../core/years.js';
 import { letter, letterable, wrap } from '../graph/letters.js';
@@ -31,7 +31,7 @@ function panel(x, { all, bands, open, close, sound, about, hear }) {
   add(el('button', { type: 'button', className: 'close', onclick: close }, 'All'), el('h2', {}, x.name), el('p', { className: 'when' }, `${AGES[x.era - 1].name}. ${span(x).replace(/^a/, 'A')}.`), el('p', {}, x.what));
   const r = range(x), doors = [about && button('Hear it', hear, 'line'), modelOf(x.id) && button('Take it apart', () => open({ scene: 'workshop', arg: x.id })), r && button('Its range', () => open({ scene: 'range', arg: x.id })), about && button('Its sound', () => open({ scene: 'sound', arg: x.id }))]; add(el('p', { className: 'doors' }, ...doors.filter(Boolean)));
   if (about) add(el('p', { className: 'when' }, ...origin(about)));
-  add(h('How it works'), el('p', {}, x.how)); if (x.quirks.length) add(h('Good to know'), el('ul', { className: 'quirks' }, x.quirks.map(q => el('li', {}, `${q.text} `, cite(q.ref)))));
+  add(h('How it works'), el('p', {}, x.how)); if (x.quirks.length) add(h('Good to know'), el('ul', { className: 'quirks' }, x.quirks.map(q => el('li', {}, `${q.text} `, ...cites(q.ref, q.more)))));
   if (r) { const open_ = (x.tuning || []).map(midi); add(h('What it can play'), strip({ low: r[0], high: r[1], strings: open_, play: n => sound.play(x.id, n, { dur: 1.4 }) }), el('p', {}, x.range.note ? `${x.range.note} ` : '', cite(x.range.ref))); if (open_.length) add(el('p', {}, `Open strings: ${x.tuning.map(pretty).join(', ')}.`)); const s = x.written?.shift; if (s) add(el('p', {}, `The player reads C and one hears ${pretty(60 + s)}.`)); }
   if (x.sizes.length) add(h('Real size'), el('ul', {}, x.sizes.map(s => fact(s.name, `${s.value} ${s.unit}`, s.ref))), x.materials?.length && el('p', {}, `Made of ${x.materials.join(', ')}.`));
   if (x.hear.length) add(h('Listen to'), el('ul', { className: 'quirks' }, x.hear.map(q => el('li', {}, el('b', {}, q.work), `, ${q.by}, ${q.year}. ${q.what} `, cite(q.ref)))));
