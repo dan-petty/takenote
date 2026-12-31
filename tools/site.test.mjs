@@ -20,6 +20,8 @@ test('the site folder holds the page, its modules and its data, and nothing else
     // The notes for modellers stay in the repository: no page reads them, and each visitor would load them.
     const own = JSON.parse(await readFile(path.join(root, 'data/instruments/bowed.json'), 'utf8')), sent = JSON.parse(await readFile(path.join(out, release, 'data/instruments/bowed.json'), 'utf8'));
     assert.ok(own.items.some(i => i.look) && sent.items.every(i => !('look' in i))); assert.deepEqual(sent.items, own.items.map(({ look, ...i }) => i)); assert.deepEqual(sent.refs, own.refs);
+    for (const f of ['learning', 'appreciating', 'culture', 'science', 'education', 'take-part']) assert.doesNotMatch(await readFile(path.join(out, release, `data/ideas/${f}.json`), 'utf8'), /"(scene|needs)":/, f);
+    const words = async dir => JSON.parse(await readFile(path.join(dir, 'data/ideas/appreciating.json'), 'utf8')).topics.find(q => q.id === 'feeling').try[1].learn; assert.equal(await words(path.join(out, release)), await words(root), 'the words of an experiment that is there');
     // Each module that a module of the page names is there too.
     const lost = []; for (const f of have.filter(f => /\.m?js$/.test(f))) for (const [, to] of (await readFile(path.join(out, f), 'utf8')).matchAll(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"$]+\.m?js)['"]/g)) if (!names.has(path.posix.join(path.posix.dirname(f), to))) lost.push(`${f} needs ${to}`); assert.deepEqual(lost, []);
     assert.equal(refusal(out, await readdir(out, { recursive: true })), null, 'an earlier site can be replaced');

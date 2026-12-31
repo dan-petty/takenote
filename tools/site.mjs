@@ -20,8 +20,11 @@ export const inRelease = (page, release) => page.replace(/(["'`])((?:src|data)\/
 /** Copies src/ and data/ of the folder "from" into the folder of their release, and returns the name of that folder. The same files give the same name on each computer. */
 async function release(from, out) {
   const next = path.join(out, 'release/next'); for (const f of parts) await cp(path.join(from, f), path.join(next, f), { recursive: true, filter: f => !skip.test(f) });
-  // "look" is written for the person who builds a model. No page reads it, so the visitors do not load it.
-  const dir = path.join(next, 'data/instruments'); for (const f of await readdir(dir)) { const file = path.join(dir, f), d = JSON.parse(await readFile(file, 'utf8')); d.items = d.items.map(({ look, ...i }) => i); await writeFile(file, JSON.stringify(d)); }
+  // Some lines are written for the person who builds a model, a group of figures or an experiment. No page reads them, so the visitors do not load them.
+  const file = path.join(next, 'data/ideas/tries.json'), { tries } = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : {}; // its own list, so an earlier release keeps its name when the list grows
+  const lean = async (dir, change) => { const at = path.join(next, dir); for (const f of existsSync(at) ? await readdir(at) : [] /* an earlier release */) { const file = path.join(at, f); await writeFile(file, JSON.stringify(change(JSON.parse(await readFile(file, 'utf8'))))); } };
+  await lean('data/instruments', d => ({ ...d, items: d.items.map(({ look, ...i }) => i) }));
+  await lean('data/ideas', d => ({ ...d, ...(d.topics && { topics: d.topics.map(({ scene, ...q }) => ({ ...q, try: q.try?.map((t, i) => (tries.some(x => x.ask === q.id && x.n === i + 1) ? { do: t.do, learn: t.learn } : null)) })) }), ...(d.ways && { ways: d.ways.map(({ scene, ...w }) => w) }) }));
   const all = createHash('sha256'); for (const f of (await readdir(next, { recursive: true, withFileTypes: true })).filter(f => f.isFile()).map(f => path.join(f.parentPath, f.name)).sort()) all.update(`${path.relative(next, f)}\0`).update(await readFile(f)).update('\0');
   const name = `release/${all.digest('hex').slice(0, 12)}/`, to = path.join(out, name); if (existsSync(to)) await rm(next, { recursive: true }); else await rename(next, to); return name;
 }

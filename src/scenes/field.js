@@ -2,6 +2,7 @@
 import { AGES, yearText } from '../core/ages.js';
 import { bars, strip } from '../core/charts.js';
 import { inside } from '../core/callouts.js';
+import { asking } from '../core/doors.js';
 import { SECTIONS, library, span } from '../core/library.js';
 import { midi, pretty } from '../core/music.js';
 import { button, cite, cites, credits, el, origin, tellUs } from '../core/notes.js';
@@ -31,7 +32,7 @@ const inkOf = (eng, era) => { const s = eng.style?.ages?.[era] || eng.style; ret
 /** How far a player b stands from the instrument a, aside and back, so that neither covers the other. The usual view goes along the diagonal, so only x - z counts there. The player goes back as far as the block has room, and then aside. */
 const clearOf = (T, a, b, room) => { const edge = (o, end) => { o.node.rotation.y = -Math.PI / 4; const v = new T.Box3().setFromObject(o.node, true)[end].x * Math.SQRT2; o.node.rotation.y = 0; return v; }, need = edge(a, 'max') - edge(b, 'min') + .2, x = (a.size.x + b.size.x) / 2 + .7, back = Math.min(room, Math.max(0, need - x)); return [Math.max(x, need - back), back]; };
 /** The page beside a deep drawing. */
-function panel(x, { all, bands, open, close, sound, about, hear }) {
+function panel(x, { all, bands, items, open, close, sound, about, hear }) {
   const box = el('section', { id: 'part-panel' }), add = (...n) => box.append(...n.filter(Boolean)), go = (t, scene, arg) => button(t, () => open({ scene, arg }), ''), fact = (k, v, r) => el('li', {}, `${k}: `, el('b', {}, v), r && ' ', r && cite(r)), h = t => el('h3', {}, t);
   add(el('button', { type: 'button', className: 'close', onclick: close }, 'All'), el('h2', {}, x.name), el('p', { className: 'when' }, `${AGES[x.era - 1].name}. ${span(x).replace(/^a/, 'A')}.`), el('p', {}, x.what));
   const r = range(x), doors = [about && button('Hear it', hear, 'line'), button(x.section === 'voice' ? 'How to sing' : 'How to play it', () => open({ scene: 'play', arg: x.id })), modelOf(x.id) && button('Take it apart', () => open({ scene: 'workshop', arg: x.id })), r && button('Its range', () => open({ scene: 'range', arg: x.id })), about && button('Its sound', () => open({ scene: 'sound', arg: x.id }))]; add(el('p', { className: 'doors' }, ...doors.filter(Boolean)));
@@ -41,6 +42,7 @@ function panel(x, { all, bands, open, close, sound, about, hear }) {
   if (x.sizes.length) add(h('Real size'), el('ul', {}, x.sizes.map(s => fact(s.name, `${s.value} ${s.unit}`, s.ref))), x.materials?.length && el('p', {}, `Made of ${x.materials.join(', ')}.`));
   if (x.hear.length) add(h('Listen to'), el('ul', { className: 'quirks' }, x.hear.map(q => el('li', {}, el('b', {}, q.work), `, ${q.by}, ${q.year}. ${q.what} `, cite(q.ref)))));
   const on = bands.filter(e => e.players.some(p => p.inst === x.id)); if (on.length) add(h('On the stage'), el('ul', {}, on.map(e => el('li', {}, go(e.short, 'stage', e.id)))));
+  const asks = asking(items, x.id); if (asks.length) add(h('Questions'), el('ul', {}, asks.map(q => el('li', {}, go(q.question, 'ideas', q.id)))));
   for (const [k, t] of SIDES) if (x.rel[k].length) add(h(t), el('ul', {}, x.rel[k].map(y => el('li', {}, go(y.name, 'field', y.id), ` ${yearText(y.from, y.about)}`))));
   const L = { de: 'German', fr: 'French', it: 'Italian' }, also = Object.entries(L).filter(([k]) => x.also?.[k]).map(([k, t]) => el('li', {}, `${t}: `, el('b', { lang: k }, x.also[k]))); if (x.also?.other?.length) also.push(el('li', {}, 'Also: ', el('b', {}, x.also.other.join(', ')))); if (also.length) add(h('Other names'), el('ul', {}, also));
   if (x.hs) add(el('p', { className: 'when' }, `Hornbostel-Sachs number: ${x.hs}`)); return box;
@@ -73,7 +75,7 @@ function overYears({ all, ages, eng, refresh, open, changed, start, sound, small
 
 export default {
   async build(app) {
-    const { kit, eng, data, side, arg, open, refresh, still, setArg, sound } = app, phone = eng.w <= 620, small = phone || innerHeight <= 430, { T, box, at, group, turn, extrude, Links } = kit, [lib, list, bands] = await Promise.all([library(data), smalls(), data('ensembles').then(d => d.items, () => [])]), all = [...lib.values()].sort((a, b) => a.from - b.from), root = new T.Group();
+    const { kit, eng, data, side, arg, open, refresh, still, setArg, sound } = app, phone = eng.w <= 620, small = phone || innerHeight <= 430, { T, box, at, group, turn, extrude, Links } = kit, [lib, list, bands, items] = await Promise.all([library(data), smalls(), data('ensembles').then(d => d.items, () => []), arg ? data('ideas/index').then(d => d.items, () => []) : []]), all = [...lib.values()].sort((a, b) => a.from - b.from), root = new T.Group();
     const find = el('input', { type: 'search', placeholder: `Find one of ${all.length} instruments`, 'aria-label': 'Find an instrument', id: 'find-instrument' }), names = el('datalist', { id: 'instrument-names' }, all.map(x => el('option', { value: x.name }))); find.setAttribute('list', 'instrument-names');
     const none = el('p', { className: 'note', role: 'status', hidden: true, style: 'background:var(--paper)' }), tell = t => { none.textContent = t; none.hidden = !t; }; let table = null;
     /** The list and the rules of the large search, with the instruments only: "organ" is the pipe organ, and not the first name with these letters. It comes when the visitor goes into the field. */
@@ -167,7 +169,7 @@ export default {
         callouts: () => [{ text: x.name, sub: size ? `${size.name}: ${size.value} ${size.unit}` : null, ...(apart(x) && { enter: { scene: 'workshop', arg: x.id } }), at: () => new T.Vector3(-HX, -.15, HZ), also: () => [new T.Vector3(0, -.15, HZ), new T.Vector3(HX, -.15, HZ), new T.Vector3(HX, -.15, 0)] }, ...rows.map((p, i) => { const q = phone ? .2 : 0, /* without names on the plates the dot stands on the plate */ on = (e, z = D / 2) => p.g.position.clone().add(new T.Vector3(e * (p.w / 2 - q), q ? .01 : -.08, z - Math.sign(z) * q)); return { n: i + 1, text: p.title, sub: p.more ? `and ${p.more} more in the list` : null, at: () => on(-1), also: () => [on(1), on(1, -D / 2), on(-1, -D / 2)] }; })],
         credits: credits(x.refs),
       };
-      side.append(panel(x, { all, bands, open, sound, about, hear, close: () => open({ scene: 'field', arg: '' }) })); return c;
+      side.append(panel(x, { all, bands, items, open, sound, about, hear, close: () => open({ scene: 'field', arg: '' }) })); return c;
     }
   },
 };
