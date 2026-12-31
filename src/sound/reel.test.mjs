@@ -1,6 +1,6 @@
 // node --test src/sound/reel.test.mjs   An element whose clock the test moves, and that gives back the samples that it got. It is as strict as Firefox on a phone: what it has it plays, and a pause or another volume while it sounds is a crackle.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { Reel } from './reel.js';
+import { onward, Reel } from './reel.js';
 const R = 48000, F = 480, near = (a, b, d, what = '') => assert.ok(Math.abs(a - b) <= d, `${what} ${a} is not ${b}`), wave = (n, from = 0) => Float32Array.from({ length: n }, (_, i) => .5 * Math.sin((from + i) * .03));
 /** The samples of the left side in a piece from flac.js: each frame has a head of 7 bytes and its number, and keeps the samples as they are. */
 const unpack = x => { const v = new DataView(x.buffer), out = []; let at = v.getUint32(0) + 8; while (at < x.length) { const n = x[at + 4] < 0x80 ? 1 : Math.clz32(~(x[at + 4] << 24)), from = at + 8 + n; for (let i = 0; i < F; i++) { const o = from + 3 * i; out.push((v.getInt8(o) << 16 | x[o + 1] << 8 | x[o + 2]) / 8388607); } at = from + 3 * F + 1 + 3 * F + 2; } return out; };
@@ -28,7 +28,11 @@ test('a sound that ends goes on with the same samples, fades to nothing and runs
 });
 test('the end can wait for a moment, and samples that are still being made come into it', t => {
   const { run, reel } = studio(t), r = reel(); add(r, .6); r.play(); run(.2); r.close(.1, .8); run(.01); assert.equal(r.el.got.length, .6 * R); add(r, .2); add(r, .2); run(.01); const { got } = r.el; near(got.findLastIndex(v => v) / R, .9, .001); near(got[.8 * R - 5], wave(1, .8 * R - 5)[0], 1e-6); run(2); assert.equal(r.ends, 1); assert.equal(r.el.crackles, 0);
-  const dry = reel(); add(dry, .3); dry.play(); run(.1); dry.close(); run(1); assert.equal(dry.ends, 1, 'when they never come it ends all the same');
+});
+test('an end whose samples never come is made of the last ones: no step, no crackle, and silent as soon as the others', t => {
+  const { run, reel } = studio(t); for (const more of [0, .02]) { /* and also when only a part of them is here */ const r = reel(); for (let i = 0; i < 5; i++) add(r, .08); r.play(); run(.15); if (more) { add(r, more); r.held.length || assert.fail('the element has all of it'); } else assert.equal(r.given, r.end); const from = r.end; r.close(); run(1); assert.equal(r.ends, 1); assert.equal(r.el.crackles, 0);
+    const { got } = r.el, last = got.findLastIndex(v => Math.abs(v) > 1e-4), all = wave(got.length); assert.ok(last > from && last < from + .06 * R, `${(last - from) / R} s behind what was there`); for (let i = 1; i < got.length; i++) assert.ok(Math.abs(got[i] - got[i - 1]) < .0165, `a step at ${i}, and ${from} was the end`); assert.ok(got.slice(from, from + 480).every((v, i) => Math.abs(v) <= Math.abs(all[from + i]) + .03), 'it goes on as before'); }
+  assert.equal(onward([wave(2000), wave(2000)], 1900), null, 'too little to go on with');
 });
 test('another loudness is in the samples: it comes soon and without a step, and the volume of the element stays', t => {
   const { run, reel } = studio(t), r = reel({ early: true }); r.room = 1.5; add(r, 6); r.volume = .4; near(r.el.volume, .4, 1e-9); r.play(); run(1); const a = r.el.got.length; r.volume = .1; run(1); const b = r.el.got.length; r.volume = .9; run(2); const { got } = r.el, all = wave(got.length), g = i => got[i] / all[i], loud = k => { let i = k; while (Math.abs(all[i]) < .4) i++; return g(i); };

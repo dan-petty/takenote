@@ -4,9 +4,18 @@
 import { Ear } from './clock.js';
 import { head, piece, TYPE, wav } from './flac.js';
 
-const PART = .04, LOOK = 20 /* seconds in one piece for the element, and the milliseconds between two looks at what it still has */, SOFT = .05, AFTER = .1 /* seconds of a short end, and of the silence behind it */, REST = .1, HOLE = .04 /* so much time a clock can only lose by a hole in the sound: its steps are smaller */, MOST = .8;
+const PART = .04, LOOK = 20 /* seconds in one piece for the element, and the milliseconds between two looks at what it still has */, SOFT = .05, AFTER = .1 /* seconds of a short end, and of the silence behind it */, REST = .1, HOLE = .04 /* so much time a clock can only lose by a hole in the sound: its steps are smaller */, MOST = .8, BACK = .2;
 const bell = x => .5 - .5 * Math.cos(Math.PI * Math.min(1, Math.max(0, x)));
 let slow = 0, looked = 0; // seconds for which the page stood still lately
+/**
+ * What could come next, when it does not come: n samples from the place where the last ones were most like now, as a phone hides a gap in a call. sides: left and right. Null when there is too little to choose from.
+ * LIKE: so many samples are compared, 5 ms. The place is n or more samples back, so nothing repeats in itself, and the small step at the join goes away in a millisecond.
+ */
+const LIKE = 240;
+export function onward(sides, n) {
+  const [l, r] = sides, z = l.length; let back = 0, least = Infinity; for (let k = n; k + LIKE < z; k++) { let sum = 0; for (let i = z - LIKE; i < z && sum < least; i += 2) sum += (l[i] - l[i - k]) ** 2 + (r[i] - r[i - k]) ** 2; if (sum < least) { least = sum; back = k; } }
+  return back ? sides.map(x => { const step = x[z - 1] - x[z - 1 - back]; return Float32Array.from({ length: n }, (_, i) => x[z - back + i] + step * .93 ** (i + 1)); }) : null;
+}
 
 /** One element with its sound. It plays once, and then it is over. */
 export class Reel {
@@ -20,7 +29,7 @@ export class Reel {
    * early: the element gets its beginning before one knows how loud it will be. Then its own volume is set when it starts, and stays.
    */
   constructor(rate, { whole = !Reel.can, spare = 0, early = false } = {}) {
-    const el = new Audio(), reel = this; Object.assign(this, { rate, whole, spare, early, el, frame: 480 /* samples: 10 ms */, end: 0, given: 0 /* samples that are here, and those that the element has */, held: [], gone: 0 /* what is here and the element does not have, and how much of its first part is given */, line: [], more: null, fall: null, over: false, buffer: null, runs: false, quiet: false, cut: null, base: 1, room: 1, gain: 1, want: 1, best: -Infinity, lost: 0 }); el.preload = 'auto';
+    const el = new Audio(), reel = this; Object.assign(this, { rate, whole, spare, early, el, frame: 480 /* samples: 10 ms */, end: 0, given: 0 /* samples that are here, and those that the element has */, held: [], gone: 0 /* what is here and the element does not have, and how much of its first part is given */, tail: [] /* the last parts, BACK seconds or more */, line: [], more: null, fall: null, over: false, buffer: null, runs: false, quiet: false, cut: null, base: 1, room: 1, gain: 1, want: 1, best: -Infinity, lost: 0 }); el.preload = 'auto';
     this.ear = new Ear({ get currentTime() { return reel.time; } }); // the clock of the element moves in steps
     for (const e of ['pause', 'error']) el.addEventListener(e, () => { if (!this.quiet && !el.ended) this.halt(this.cut); }); // the phone ended it, not the page: the button in the notifications, a call, headphones that were pulled out
     el.addEventListener('ended', () => { if (this.quiet) return; this.quiet = true; clearInterval(this.timer); this.free(); this.done?.(); }); if (whole) return;
@@ -34,7 +43,7 @@ export class Reel {
     try { buffer.appendBuffer(line[0]); line.shift(); } catch (e) { if (e.name !== 'QuotaExceededError') throw e; this.full ??= setTimeout(() => { this.full = null; this.next(); }, 500); }
   }
   /** sides: left and right. Nobody may change them after that. */
-  add(sides) { if (this.quiet || this.over) return; this.held.push(sides); this.end += sides[0].length; this.feed(); }
+  add(sides) { if (this.quiet || this.over) return; this.held.push(sides); this.tail.push(sides); this.end += sides[0].length; while (this.tail.slice(1).reduce((n, [x]) => n + x.length, 0) > BACK * this.rate) this.tail.shift(); this.feed(); }
   /** Nothing comes after this. */
   finish() {
     if (this.over || this.quiet) return; this.over = true; if (!this.whole) return this.feed(); const [l, r] = [0, 1].map(s => { const x = new Float32Array(this.end); let at = 0; for (const p of this.held) { x.set(p[s], at); at += p[s].length; } return x; });
@@ -69,12 +78,14 @@ export class Reel {
   /** Is there still enough? A page that stood still, and a clock that has lost time, both ask for more from now on. */
   look() {
     const t = performance.now(), gap = (t - this.seen - LOOK) / 1000; this.seen = t; slow = Math.max(gap, slow * .5 ** ((t - looked) / 3000)); looked = t; if (this.whole) return; this.feed();
-    if (this.fall && !this.over && this.left < .02) return this.halt(); /* the samples of its end do not come */ if (this.time < .5 || this.over) return; const o = this.ear.at(t) - t / 1000; if (o > this.best - HOLE) { this.best = Math.max(o, this.best - 4e-6 /* two clocks never go exactly alike */); this.lost = t; } else if (t - this.lost > 1000 /* a busy device only tells it late */) { Reel.near = Math.min(MOST, Reel.near + .1); this.best = o; }
+    if (this.fall && !this.over) { if (this.left < .02) return this.halt(); if (this.left < Reel.near - .05) this.mend(); } if (this.time < .5 || this.over) return; const o = this.ear.at(t) - t / 1000; if (o > this.best - HOLE) { this.best = Math.max(o, this.best - 4e-6 /* two clocks never go exactly alike */); this.lost = t; } else if (t - this.lost > 1000 /* a busy device only tells it late */) { Reel.near = Math.min(MOST, Reel.near + .1); this.best = o; }
   }
   /** Ends it softly, after what the element has already. secs: how long it fades. at: the second at which that begins, or as soon as possible. What nobody hears yet ends at once, and also what cannot end softly, because it is one file. */
   close(secs = SOFT, at = 0) { if (this.quiet || this.fall) return; if (this.whole || !this.timer) return this.halt(); this.fall = { at: Math.max(this.given, Math.ceil(at * this.rate / this.frame) * this.frame), n: Math.ceil(secs * this.rate / this.frame) * this.frame }; this.feed(); }
+  /** It has been told to end, and the samples of its end do not come: nobody mixes them any more, or too late. An element that is cut off crackles, so it goes on with what it has, only for a short end. */
+  mend() { const { fall, rate, given, tail } = this, begun = fall.at < given, at = begun ? fall.at : given, n = begun ? fall.n : Math.min(fall.n, SOFT * rate), need = at + n - this.end, more = need > 0 && onward([0, 1].map(s => Float32Array.from(tail.flatMap(p => [...p[s]]))), need); if (more === null) return; Object.assign(fall, { at, n }); if (more) this.add(more); else this.feed(); }
   /** Ends it now, with a crackle on some phones. It is for a sound that the phone has ended itself, and for one that nobody hears. */
   halt(then) { if (this.quiet) return; this.quiet = true; clearInterval(this.timer); this.el.pause(); setTimeout(() => this.free(), 400); /* not at once: that could cut the end */ this.done?.(); then?.(); }
   /** Without a source nobody can start the element again, also not the button in the notifications. */
-  free() { if (this.url) URL.revokeObjectURL(this.url); this.held = []; this.line = []; this.el.removeAttribute('src'); this.el.load(); }
+  free() { if (this.url) URL.revokeObjectURL(this.url); this.held = []; this.tail = []; this.line = []; this.el.removeAttribute('src'); this.el.load(); }
 }
