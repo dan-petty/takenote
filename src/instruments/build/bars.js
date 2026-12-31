@@ -158,15 +158,15 @@ export function table(plan) {
     const R = r + 7, bend = PI * R, down = Math.min(straight(q.side) - R - r, long - bend - 40), up = long - bend - down, yb = y - down; t.turn = Array.from({ length: 11 }, (_, i) => [q.x, yb - R * Math.sin(i / 10 * PI), q.z - q.side * R * (1 - Math.cos(i / 10 * PI))]);
     t.path = [[q.x, yb + up, q.z - q.side * 2 * R], ...[...t.turn].reverse(), [q.x, y, q.z]]; t.show = long; return [q.n, t];
   })), all = [...tubes.values()], plain = all.filter(t => !t.fold), bent = all.filter(t => t.fold);
-  const strips = [1, -1].map(s => [-1, 1].map(e => { const p = x => [x, at(s, .5, x) + e * (radius(x) + 1.2)]; return board(p(X0), p(X1), mouth(s) - 30, mouth(s) - 8, 1.8); }));
-  part.tubes = [1, -1].map((s, i) => group(pile(plain.filter(t => t.q.side === s).map(t => tube(t.q.x, t.y, t.q.z, t.r, t.show)), o.tube.hint), pile(strips[i], shade(o.tube.hint, -.12))));
+  const pipes = { ...o.tube.hint, grain: [0, 1, 0] } /* all pipes of a row are one body, and its long axis is that of the row */, strips = [1, -1].map(s => [-1, 1].map(e => { const p = x => [x, at(s, .5, x) + e * (radius(x) + 1.2)]; return board(p(X0), p(X1), mouth(s) - 30, mouth(s) - 8, 1.8); }));
+  part.tubes = [1, -1].map((s, i) => group(pile(plain.filter(t => t.q.side === s).map(t => tube(t.q.x, t.y, t.q.z, t.r, t.show)), pipes), pile(strips[i], shade(o.tube.hint, -.12))));
   // The end that turns up is the closed one. The tube goes a little beyond its stopper, and a strap joins the short ends.
   const straps = [1, -1].map(s => bent.filter(t => t.q.side === s)).filter(l => l.length).map(l => { const [a, b] = [l[0], l.at(-1)].map(({ q, r, path }) => [q.x, path[0][2] - q.side * (r + 1.2)]), y = l[0].turn[0][1] + 12; return board(a, b, y, y + 24, 1.8); });
-  part.bent = bent.length ? group(pile(bent.map(t => { const [x, y, z] = t.path[0]; return pipe([...t.path.slice(1)].reverse().concat([[x, y + 14, z]]), t.r, {}, { sides: 14, wall: 1.6 }); }), o.tube.hint), pile(straps, shade(o.tube.hint, -.12))) : null;
+  part.bent = bent.length ? group(pile(bent.map(t => { const [x, y, z] = t.path[0]; return pipe([...t.path.slice(1)].reverse().concat([[x, y + 14, z]]), t.r, {}, { sides: 14, wall: 1.6 }); }), pipes), pile(straps, shade(o.tube.hint, -.12))) : null;
   part.caps = bent.length ? group(pile(bent.map(({ r, path: [[x, y, z]] }) => put(cyl(r - 1.8, r - 1.8, 5, {}, 16), x, y, z)), shade(o.tube.hint, -.2)), pile(bent.map(({ path: [[x, y, z]] }) => put(cyl(6, 6, 5, {}, 6), x, y + 5, z)), M.steel)) : null;
   part.stops = [1, -1].map(s => pile(plain.filter(t => t.q.side === s).map(t => put(cyl(t.r - 1.8, t.r - 1.8, 5, {}, 16), t.q.x, t.y - t.long, t.q.z)), shade(o.tube.hint, -.2)));
   // Between the groups of two and three black keys the back row has no bar. Makers fill the line with tubes that have a lid.
-  part.fake = o.tube.show ? pile(front.slice(1).flatMap((q, i) => { const p = front[i]; if (q.n - p.n > 1) return []; const x = (p.x + p.w / 2 + q.x - q.w / 2) / 2, r = radius(x), y = mouth(-1), long = Math.min(straight(-1), Math.max(o.tube.show(lay.share(x)), tubeOf(p.n, r))); return [put(cyl(r, r, long, {}, 16), x, y - long, at(-1, .5, x))]; }), o.tube.hint) : null;
+  part.fake = o.tube.show ? pile(front.slice(1).flatMap((q, i) => { const p = front[i]; if (q.n - p.n > 1) return []; const x = (p.x + p.w / 2 + q.x - q.w / 2) / 2, r = radius(x), y = mouth(-1), long = Math.min(straight(-1), Math.max(o.tube.show(lay.share(x)), tubeOf(p.n, r))); return [put(cyl(r, r, long, {}, 16), x, y - long, at(-1, .5, x))]; }), pipes) : null;
 
   // The stand: at each end a beam on two wheels and two legs that slide, then one long bar that joins the ends.
   const R = o.wheel, beam = 2.18 * R + 16, B = o.base, floor = beam + B.high, legs = mid.map((x, i) => ({ x, half: o.stand[i], foot: Math.max(o.stand[i], 235), top: blockLow })), joint = mix(floor, blockLow, .66), cross = joint - 46, iron = [], casters = [];
