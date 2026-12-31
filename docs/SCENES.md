@@ -54,6 +54,7 @@ An object with `userData.part = { name, note, enter }` or `userData.label = { na
 - Each number has a source or is calculated on the page. The page says which.
 - It must work on a phone (390 px wide), with touch, with the keyboard, and with a screen reader: real buttons and labels, `aria-live` for text that changes, no information only in the drawing.
 - A sound starts only after the visitor asks for it, and it stops when the page closes.
+- What plays or changes by itself takes its time from `src/core/pace.js`. See [the pace](SOUND.md#the-pace).
 - Simple American English, short sentences.
 - Logic without three.js goes into `src/core/<name>.js` with a test beside it, `<name>.test.mjs`, for `node --test`.
 - On a phone the panel at the side shows only `#part-panel`: put buttons and sliders of the scene into one box with it.

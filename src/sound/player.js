@@ -47,28 +47,29 @@ export class Player {
     this.buffers.set(key, all); all.catch(() => this.buffers.delete(key)); await all; return s;
   }
   /**
-   * Starts a note and returns its voice: { stop(at) }. at: seconds from now, or when: a time on the clock of the sound card. dur: seconds, or null until stop(). force: 0 to 1. gain: how loud beside the other notes.
+   * Starts a note and returns its voice: { stop(at) }. at: seconds from now, or when: a time on the clock of the sound card. dur: seconds, or null until stop(). force: 0 to 1. gain: how loud beside the other notes. rise, fall: seconds in which the sound comes in and goes away, whatever instrument it is; without them the instrument begins and ends as it does.
    * An instrument whose recordings are not here yet is silent, and the next note has them.
    */
-  play(id, note, { at = 0, when = null, dur = null, force = .8, bend = 0, gain = 1 } = {}) {
+  play(id, note, { at = 0, when = null, dur = null, force = .8, bend = 0, gain = 1, rise = 0, fall = 0 } = {}) {
     const c = this.wake(), t = when ?? c.currentTime + Math.max(0, at) + .004, voice = { id, note, ended: false, high: () => 0 }, turn = this.turn; let over = false, finish = null, due = Infinity, timer = 0;
     voice.stop = (later = 0) => { over = true; const at = c.currentTime + later; if (at < due) finish?.(at); }; if (globalThis.document?.hidden) return voice; // a page that nobody sees is silent, also when it plays by itself
     this.ready(id).then(s => {
-      if (!s || over || turn !== this.turn) return; /* an instrument without a sound stays silent: another sound in its place would be wrong */ const from = Math.max(t, c.currentTime + .002), end = s.files?.list ? this.sample(s, note, from, force, bend, gain, voice) : this.recipe(s, note, from, force, bend, gain, voice);
-      this.voices.add(voice); this.share(from); finish = at => { due = Math.max(at, from + .03); const left = end(due) ?? .5; clearTimeout(timer); timer = setTimeout(() => { voice.ended = true; this.voices.delete(voice); this.share(c.currentTime); }, (due - c.currentTime + left) * 1000 + 60); }; if (dur != null) finish(from + dur);
+      if (!s || over || turn !== this.turn) return; /* an instrument without a sound stays silent: another sound in its place would be wrong */ const from = Math.max(t, c.currentTime + .002), hand = rise || fall ? c.createGain() : null, out = hand ?? this.open.hands; hand?.connect(this.open.hands); if (rise) { hand.gain.value = 0; hand.gain.setValueAtTime(0, from); hand.gain.setTargetAtTime(1, from, rise / 3); }
+      const end = s.files?.list ? this.sample(s, note, from, force, bend, gain, voice, out) : this.recipe(s, note, from, force, bend, gain, voice, out);
+      this.voices.add(voice); this.share(from); finish = at => { due = Math.max(at, from + .03); if (fall) { hand.gain.cancelScheduledValues(due); hand.gain.setTargetAtTime(0, due, fall / 4); } const left = fall + (end(due + fall) ?? .5); clearTimeout(timer); timer = setTimeout(() => { voice.ended = true; this.voices.delete(voice); this.share(c.currentTime); }, (due - c.currentTime + left) * 1000 + 60); }; if (dur != null) finish(from + dur);
     }).catch(e => console.warn(e.message));
     return voice;
   }
   /** A sound that is calculated. Returns the function that ends it. */
-  recipe(s, note, at, force, bend, gain, voice) {
-    const c = this.context; let to = this.open.hands; if (gain !== 1) { to = c.createGain(); to.gain.value = gain; to.connect(this.open.hands); } voice.high = t => (t < at - .5 ? 0 : .5 * gain * force ** 1.4 * 2 ** -Math.max(0, t - at)); return recipes[s.recipe](c, to, { note, hz: hz(note + bend), at, force, ...s.with });
+  recipe(s, note, at, force, bend, gain, voice, out) {
+    const c = this.context; let to = out; if (gain !== 1) { to = c.createGain(); to.gain.value = gain; to.connect(out); } voice.high = t => (t < at - .5 ? 0 : .5 * gain * force ** 1.4 * 2 ** -Math.max(0, t - at)); return recipes[s.recipe](c, to, { note, hz: hz(note + bend), at, force, ...s.with });
   }
   /** A recording at the pitch that is nearest, moved to the note. Returns the function that ends it. */
-  sample(s, note, at, force, bend, gain, voice) {
+  sample(s, note, at, force, bend, gain, voice, out) {
     const c = this.context, src = c.createBufferSource(), g = c.createGain(), { near, step, loud: own, fade, hz } = heard(s, note, force, bend), loud = own * gain, tops = (near.tops ??= peaks(near.buffer)), most = near.loop ? Math.floor(near.loop[0] * 10) : Infinity;
     src.buffer = near.buffer; src.playbackRate.value = step; if (near.loop) { src.loop = true; [src.loopStart, src.loopEnd] = near.loop; } voice.high = t => loud * (tops[Math.min(most, Math.max(0, Math.floor((t - at) * step * 10)))] ?? 0);
     const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = hz;
-    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + (near.loop && !s.rings ? .006 : .001)); /* the files start in silence: a longer fade cuts the stroke of a drum, a bar or a string */ src.connect(tone).connect(g).connect(this.open.hands); src.start(at, near.lead ??= near.loop && !s.rings ? 0 : Math.max(0, hit(near.buffer.getChannelData(0), near.buffer.sampleRate) - .004)); // a key answers at once
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + (near.loop && !s.rings ? .006 : .001)); /* the files start in silence: a longer fade cuts the stroke of a drum, a bar or a string */ src.connect(tone).connect(g).connect(out); src.start(at, near.lead ??= near.loop && !s.rings ? 0 : Math.max(0, hit(near.buffer.getChannelData(0), near.buffer.sampleRate) - .004)); // a key answers at once
     return when => { if (s.rings) return near.buffer.duration; g.gain.cancelScheduledValues(when); g.gain.setValueAtTime(loud, when); g.gain.setTargetAtTime(0, when, fade / 3); src.stop(when + fade * 2.5); return fade * 2.5; };
   }
   /** Mixes the notes of a piece ahead of time: see ahead.js. */
