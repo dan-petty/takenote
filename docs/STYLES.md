@@ -19,7 +19,7 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 export default {
   id, name, note, scheme: 'light' /* or 'dark' */,
   css: { paper, ink, soft, signal, font, label, size, 'label-size', display, 'head-weight', 'key-white', 'key-black' },
-  light: [-.6, .7, .3], edge: { sil, part, crease, creaseCos, jump }, fine: .5, ss: 2, aoRadius: .05, glow: 0,
+  light: [-.6, .7, .3], edge: { sil, part, crease, creaseCos, jump }, fine: .5, ss: 2, aoRadius: .05, glow: 0, reach: 12,
   roles: roles(ink, sound, other, edge), uniforms: { uPaper: '#f3e6c8' }, paint: `vec3 paint(G g, vec2 px){ ... }`,
 };
 ```
@@ -30,6 +30,7 @@ export default {
 - `uMiddle` is the middle of the drawing on the page and its height, in pixels. `sleeve` puts its yellow disc there. `uFaint` is 1, and less among tiny things: a line cannot get finer than a pixel, so multiply the ink of contours by it, or a field of small instruments turns black.
 - Patterns stand in css pixels: `vec2 q = anchored(px)`. Then they do not slide when the view moves.
 - `finish(c, glow, px)` is optional and works on the whole picture, lines included. In the mixed style only the one of the base sheet runs.
+- `reach` says how many css pixels a thing changes around it, with its lines, its glow and the shadow that it throws on the paper. A part that moves in each picture, such as the arm of the MetroGnome, is drawn again with so much around it (`eng.stir()`), and the rest of the picture stays. Too small, and it leaves traces.
 - Fonts: add the family to the list in `index.html` and end each stack with `type(name, rest)`: it adds Libertinus Serif for ♭, ♮ and ♯. The browser gets the file of a font only when a style uses it.
 
 ## Light patterns

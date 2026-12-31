@@ -5,7 +5,7 @@ const HOME = 'https://cdn.jsdelivr.net/', cache = path.join(process.env.XDG_CACH
 registerHooks({
   resolve(what, context, next) {
     if (!what.startsWith(HOME)) return next(what, context); const file = path.join(cache, `${what.slice(HOME.length).replace(/[^\w@.-]+/g, '_')}.mjs`);
-    if (!fs.existsSync(file)) { fs.mkdirSync(cache, { recursive: true }); execFileSync('curl', ['-sfL', '-m', '60', '--retry', '4', '--retry-all-errors', '-o', `${file}.part`, what]); fs.renameSync(`${file}.part`, file); }
+    if (!fs.existsSync(file)) { const part = `${file}.${process.pid}`; /* node runs many test files at the same time, so each has a file of its own */ fs.mkdirSync(cache, { recursive: true }); execFileSync('curl', ['-sfL', '-m', '60', '--retry', '4', '--retry-all-errors', '-o', part, what]); fs.renameSync(part, file); }
     return { url: pathToFileURL(file).href, shortCircuit: true };
   },
 });

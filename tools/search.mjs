@@ -32,6 +32,7 @@ export function lists() {
     { name: 'Tour', scene: 'tour', items: tours.map(t => row(t.id, t.name, t.what)) },
     { name: 'Sound', scene: 'sound', items: Object.entries(TOPICS).filter(([id]) => known.has(id)).map(([id, [name, more, short]]) => row(id, name, more, [short])) },
     { name: 'Period', scene: 'field', items: AGES.map((a, i) => row(`period-${a.era}`, a.name, `${a.years}${i ? AGES[i + 1] ? '' : ', the newest instruments' : ', the oldest instruments'}`)) },
+    { name: 'Practice', scene: 'practice', items: [row('metrognome', 'MetroGnome: a metronome that you can see', 'tempo, beat, click, meter, baton, tap the tempo, practice, count', ['Metronome', 'Conductor']), row('conduct', 'Conduct: the players follow your hand', 'conductor, baton, beat, downbeat, upbeat, cue, fermata, hold, dynamics, tempo, rubato, orchestra, game', ['Conducting', 'Dirigent', 'Dirigieren']), row('read', 'Read music: a game that teaches notes', 'sight-reading, note names, staff, clef, rhythm, interval, chord, key signature, learn', ['Sight-reading', 'Note reading', 'Solf\u00e8ge'])] },
     { name: 'Page', scene: 'range', items: [row('', 'Range: the lowest and the highest note', 'compass, pitch, great keyboard, size and pitch'), ...FAMILIES.map(([id, name]) => row(id, `Range: ${name.toLowerCase()}`, 'compass, pitch', FAMILY[id]))] },
   ].filter(k => k.items.length);
 }

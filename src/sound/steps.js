@@ -2,7 +2,7 @@
 
 const MOST = 8; // milliseconds of work without a pause: half of a picture
 /** Lets the page draw and answer. */
-export const pause = () => globalThis.scheduler?.yield?.() ?? new Promise(r => { setTimeout(r); });
+export const pause = () => globalThis.scheduler?.yield?.() ?? new Promise(r => { setTimeout(r, 0); });
 /** Does the work in pieces of a few milliseconds, and returns what it returns. */
 export async function gently(work) { for (let from = performance.now(); ;) { const { done, value } = work.next(); if (done) return value; if (value) await value; if (performance.now() - from > MOST) { await pause(); from = performance.now(); } } }
 /** Does all of it now. */

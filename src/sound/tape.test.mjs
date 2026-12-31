@@ -78,6 +78,10 @@ test('free strings ring on after the tune, they hear the flute and not their own
   const list = [{ id: 'lute', note: 62, at: 0, dur: .2, force: .1, voice: 1 }, { id: 'renaissance-flute', note: 69, at: .5, dur: 1.5, force: .6, voice: 0 }], { notes, others } = sorted(list, about, RATE), play = (strings, size) => { const out = [], mix = mixer(m => out.push(...m.out[0])); mix({ turn: 1, rate: RATE, room: null, notes: notes.map(n => ({ ...n })), others, samples: [], keys: [], strings }); for (let i = 0; i < 4 * RATE; i += size) mix({ next: size }); return Float32Array.from(out); };
   const strings = stringsOf(list, about, RATE), a = play(null, 24000), b = play(strings, 24000), d = a.map((v, i) => b[i] - v), late = x => rms(x.slice(2.6 * RATE, 3 * RATE)); assert.deepEqual(play(null, 24000), a); assert.deepEqual(play(strings, 6000), b); const beside = db(rms(d.slice(RATE, 2 * RATE)) / rms(a.slice(RATE, 2 * RATE))); assert.ok(beside > -36 && beside < -15, beside); assert.ok(late(b) > 3 * late(a), `${late(b)} ${late(a)}`); assert.ok(rms(a.slice(0, .45 * RATE)) > .001); assert.ok(d.slice(0, .45 * RATE).every(v => !v), 'a lute alone');
 });
+test('what the free strings do not hear, such as a click, sounds all the same, also in a piece without strings', () => {
+  const heard = [], free = { hear: l => heard.push(Math.max(...l)), play() {} }, tape = free => { const t = new Tape(RATE, { free }); t.add({ at: 0, sound: put(flat(9600, .2)), own: true }); t.add({ at: 4800, sound: put(flat(4800, .1)) }); return t.next(9600)[0]; }, a = tape(free);
+  assert.deepEqual(tape(null), a); near(a[1000], .2, 1e-6); near(a[9000], .3, 1e-6); assert.equal(heard[4], 0); near(Math.max(...heard), .1, 1e-6);
+});
 test('a piece can begin with the same string twice', () => { const [a] = play([{ id: 'harp', note: 60, at: 0 }, { id: 'harp', note: 60, at: 0 }]); assert.ok(a.every(Number.isFinite)); assert.ok(rms(a) > .001); });
 /** How alike two sounds are: 1 is the same wave. */
 const like = (x, y) => { let s = 0; for (let i = 0; i < x.length; i++) s += x[i] * y[i]; return s / x.length / rms(x) / rms(y); };

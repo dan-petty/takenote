@@ -7,7 +7,7 @@ import { head, hz as pitch, near, pretty, wave } from '../core/music.js';
 import * as P from '../core/tones.js';
 import { modelOf } from '../instruments/index.js';
 import { smallOf, smalls } from '../instruments/small/index.js';
-import { live } from '../sound/live.js';
+import { way } from '../sound/live.js';
 import { recipes } from '../sound/recipes.js';
 const { THINGS } = P;
 
@@ -43,7 +43,6 @@ const TOPICS = {};
 const kept = {}; // the settings of each thing stay from one visit to the next
 
 /** What plays a tone and a piece of a recording: the player itself, when it takes the way of by-file.js. */
-const way = sound => (sound.tone ? sound : live(sound));
 
 /** The tone of this page: it sounds as long as the picture moves, and each bar can change while it sounds. */
 class Tone {
