@@ -934,6 +934,10 @@
    "question": "Who should hand music on: a master, a family, or a school?",
    "short": "Master or school?",
    "why": "Music goes from person to person. The way that it takes decides who may learn, what it costs, and what is still the same after two hundred years.",
+   "care": {
+    "text": "If somebody harms you, tell an adult you trust, or find help in your country:",
+    "ref": 33
+   },
    "views": [
     {
      "name": "Live with the master",
