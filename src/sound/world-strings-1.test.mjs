@@ -12,7 +12,7 @@ const NOTES = {
   kora: [41, 48, 50, 51.85, 53, 55, 56.85, 58, 60, 62, 63.85, 65, 67, 68.85, 70, 72, 74, 75.85, 77, 79, 80.85], ngoni: [53, 55, 58, 60, 63, 65, 67, 70], kundi: [69.43, 71.06, 74.22, 76.43, 77.87], guembri: [36.2, 38.2, 39.8, 41.1, 43.2, 44.8, 46.8, 48.2],
   valiha: [39, 44, 46, 48, 49, 51, 53, 55, 56, 58, 60, 61, 63, 65, 67, 70, 72, 73, 75], tar: [48, 55, 57.05, 58.4, 60, 61.35, 63.4, 65, 67, 69.05, 71.1, 72, 74.05, 76.1, 77.65], dombra: [50, 52, 55, 57, 60, 62, 64, 67, 70, 74], komuz: [45, 47, 50, 53, 57, 60, 62, 65, 69],
   ektara: [45, 48, 50, 52, 55, 57, 60, 62], pipa: [45, 50, 52, 57, 60, 64, 69, 72, 76, 81, 84, 88, 91], koto: [55, 57, 58, 62, 63, 67, 69, 70, 74, 75, 79, 81], shamisen: [48, 50, 52, 53, 55, 57, 60, 62, 65, 67, 70, 72, 75, 78], tonkori: [57, 60, 62, 65, 67], geomungo: [34, 36, 39, 43, 46, 49, 53, 56, 60, 63, 68, 72, 75],
-  'chapman-stick': [24, 28, 31, 36, 40, 45, 48, 52, 57, 60, 64, 69, 72, 76, 81, 84], 'electric-likembe': [60, 61.76, 63.74, 65.09, 66.78, 68.7, 72.23], otamatone: [30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 114],
+  bandura: [33, 40, 48, 52, 55, 59, 64, 67, 71, 76, 81, 86, 91], bouzouki: [48, 50, 53, 55, 57, 60, 62, 64, 69, 74, 81, 88], 'chapman-stick': [24, 28, 31, 36, 40, 45, 48, 52, 57, 60, 64, 69, 72, 76, 81, 84], 'electric-likembe': [60, 61.76, 63.74, 65.09, 66.78, 68.7, 72.23], otamatone: [30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 114],
 };
 const some = id => (process.env.ALL ? NOTES[id] : NOTES[id].filter((_, i, l) => i % Math.ceil(l.length / 5) === 0 || i === l.length - 1)), plucks = Object.keys(NOTES).filter(id => id !== 'otamatone');
 const sound = (id, n, more = {}) => { const { free, release, ...w } = items[id].with; return strings1Makes[items[id].recipe]({ rate: RATE, note: n, hz: pitchOf(n), force: .8, ...w, ...more }); };
@@ -64,7 +64,8 @@ test('the models follow what is known of the instruments', () => {
   assert.ok(mean('ngoni', n => fades(sound('ngoni', n).data)) < .7 * mean('valiha', n => fades(sound('valiha', n).data)), 'skin and bamboo'); assert.ok(mean('kundi', n => fades(sound('kundi', n).data)) < .5); assert.ok(mean('chapman-stick', n => fades(sound('chapman-stick', n).data)) > 1);
   // A thick string of gut or silk is twisted out of thin ones: its tones lie nearly at whole multiples.
   for (const [id, n] of [['guembri', 36.2], ['geomungo', 34]]) { const x = sound(id, n, { bend: 0 }).data, f = pitchOf(n); assert.ok(Math.abs(off(x, 5 * f) - off(x, 2 * f)) < 16, id); }
-  const low = sound('tar', 48).data; assert.ok(db(at(low, pitchOf(60)), at(low, pitchOf(48))) > -6, 'the low pair of the tar has a string one octave higher');
+  for (const id of ['tar', 'bouzouki']) { const low = sound(id, 48).data; assert.ok(db(at(low, pitchOf(60)), at(low, pitchOf(48))) > -6, `the low pair of the ${id} has a string one octave higher`); }
+  assert.ok(fades(sound('bandura', 40).data) > 1.2, 'nothing stops the strings of the bandura'); const of = made => sound('bandura', 40, { made }).data; assert.deepEqual(of({ 33: 'wound', 55: 'steel' }), of('wound')); assert.deepEqual(of({ 33: 'wound', 40: 'steel' }), of('steel'), 'what a string is made of can change from one note up');
   const buzz = n => { const f = pitchOf(n), sum = more => { const x = sound('shamisen', n, more).data; let s = 0; for (let k = Math.ceil(1400 / f); k * f < 2600; k++) s += at(x, k * f, .25, .6); return s; }; return db(sum({}), sum({ sawari: null })); }; assert.ok(buzz(48) > 3, 'the low string of the shamisen buzzes on the wood'); assert.ok(Math.abs(buzz(65)) < .5, 'and the others do not');
 });
 

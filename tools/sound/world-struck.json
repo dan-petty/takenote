@@ -163,10 +163,11 @@
    "license": "Facts only, the code is our own (MIT)"
   },
   "struck-kayamb": {
-   "title": "Les instruments du maloya",
-   "publisher": "ethnomusicscape.de",
+   "title": "Les instruments du maloya, and as recordings: maloya au marché couvert de Saint-Pierre, and café de la gare, Saint-Pierre",
+   "publisher": "ethnomusicscape.de, and Pierre Gauthier, radio aporee, on the Internet Archive",
    "url": "https://www.ethnomusicscape.de/reunion-Dateien/MusicalInstrumentsReunion.pdf",
-   "license": "Facts only, the code is our own (MIT)"
+   "also": "https://archive.org/details/aporee_7717_9465",
+   "license": "Facts only, and CC BY-SA 3.0 for the recordings. Only measures were taken from them, the code is our own (MIT)"
   },
   "struck-horn-rattle": {
    "title": "Rattle: 'Steer Horn', Iroquois",
@@ -175,10 +176,11 @@
    "license": "Facts only, the code is our own (MIT)"
   },
   "struck-cristal": {
-   "title": "The Cristal Baschet, by F. Gautier and others",
-   "publisher": "ISMA 2010, Laboratoire d'Acoustique Musicale",
-   "url": "https://www.lam.jussieu.fr/Publications/Conferences/ISMA2010_Gautier.pdf",
-   "license": "Facts only, the code is our own (MIT)"
+   "title": "Vibro-acoustic modeling of the Cristal Baschet: playability and timbre of friction-produced sounds, by Audrey Couineaux, 2024",
+   "publisher": "Le Mans Université, on HAL. The second file: The Cristal Baschet, Rob Scallon, by Avid, Wikimedia Commons (CC BY 3.0)",
+   "url": "https://theses.hal.science/tel-05088215",
+   "also": "https://commons.wikimedia.org/wiki/File:The_Cristal_Baschet_Rob_Scallon.webm",
+   "license": "Facts from the study and only measures from the video, the code is our own (MIT)"
   }
  },
  "items": {
@@ -1517,13 +1519,13 @@
    "source": "struck-uhadi",
    "recipe": "gourdBow",
    "what": "Calculated: a stalk of grass on one long wire, and an open gourd that brings out one partial",
-   "basis": "A wire of 115 to 130 cm sounds with all its partials. It has two deep notes, a whole tone apart: free and pinched. For the higher keys the same wire is struck, and the gourd at the chest makes the partial 3, 4 or 5 step forward. The steps are from Tandile Mandela. The height and the strength of the gourd are our choice.",
+   "basis": "A wire of 115 to 130 cm sounds with all its partials. It has two deep notes, a whole tone apart: free and pinched. For the higher keys the same wire is struck, and the gourd at the chest makes the partial 3, 4 or 5 step forward. The steps are from Tandile Mandela. We found no free recording of an uhadi. So how uneven the partials are, how fast they fade and the rustle of the stroke follow the nearest relative that we have, the berimbau of Paulo Gonçalves. A stalk of grass is softer than its stick, so this sound is darker. How much darker, and the strength of the gourd, are our choice.",
    "with": {
     "free": true,
     "wires": [41, 43],
     "partials": [3, 4, 5],
     "place": 0.14,
-    "ring": 3.4,
+    "ring": 4.2,
     "lift": 13,
     "swell": 0.11
    }
@@ -1562,19 +1564,21 @@
    "source": "struck-kayamb",
    "recipe": "seedRattle",
    "what": "Calculated: some hundreds of hard seeds that slide in a flat box of thin stalks",
-   "basis": "Each seed knocks at the stalks on its way, and all together give a hiss that swells. At the wall they arrive nearly at the same time, and this is the beat. The box is 50 by 40 cm and 3 cm thick. The number of the seeds, their speed and the tones of the box are our estimate.",
+   "basis": "Each seed knocks at the stalks on its way, and all together give a hiss that swells. At the wall they arrive nearly at the same time, and this is the beat. Then the last ones bounce and come to rest. The box is 50 by 40 cm and 3 cm thick. The hiss above 3000 hertz and its end after the beat were compared with two free recordings of maloya in Saint-Pierre by Pierre Gauthier. Drums and voices cover the lower part there. So the lower part, the number of the seeds and their speed are our estimate.",
    "with": {
     "free": true,
     "waves": {
      "60": [
       {"at": 0, "time": 0.27, "count": 900, "db": -5, "hit": {"count": 260, "time": 0.034, "db": 4.5}},
-      {"at": 0.36, "time": 0.25, "count": 800, "db": -6, "hit": {"count": 240, "time": 0.038, "db": 3.5}}
+      {"at": 0.29, "time": 0.16, "count": 150, "db": -9, "shape": "shot"},
+      {"at": 0.36, "time": 0.25, "count": 800, "db": -6, "hit": {"count": 240, "time": 0.038, "db": 3.5}},
+      {"at": 0.63, "time": 0.26, "count": 170, "db": -9, "shape": "shot"}
      ],
-     "62": [{"at": 0, "time": 0.62, "count": 1500, "db": -2, "hit": {"count": 150, "time": 0.07, "db": 1}}],
-     "64": [{"at": 0, "time": 0.085, "count": 170, "db": -9, "hit": {"count": 320, "time": 0.024, "db": 8}}]
+     "62": [{"at": 0, "time": 0.62, "count": 1500, "db": -2, "hit": {"count": 150, "time": 0.07, "db": 1}}, {"at": 0.67, "time": 0.28, "count": 180, "db": -8, "shape": "shot"}],
+     "64": [{"at": 0, "time": 0.085, "count": 170, "db": -9, "hit": {"count": 320, "time": 0.024, "db": 8}}, {"at": 0.1, "time": 0.24, "count": 170, "db": -7, "shape": "shot"}]
     },
     "quieter": {"62": -6},
-    "shell": [[520, -18, 0.03], [1150, -9, 0.02], [1900, -3, 0.014], [2700, -1, 0.011], [3700, 0, 0.009], [4900, -1, 0.008], [6300, -3, 0.007], [8200, -6, 0.006], [10800, -10, 0.005]],
+    "shell": [[460, -21, 0.0258], [520, -21, 0.0304], [580, -20, 0.0286], [640, -19, 0.0227], [700, -18, 0.0297], [770, -18, 0.0264], [890, -15, 0.0223], [1030, -15, 0.0245], [1140, -14, 0.017], [1270, -10, 0.0164], [1430, -9, 0.0165], [1620, -10, 0.0131], [1790, -6, 0.0143], [1990, -5, 0.0134], [2210, -4, 0.0137], [2440, -4, 0.012], [2810, -3, 0.0098], [3260, -5, 0.0095], [3730, -4, 0.0089], [4070, -3, 0.0096], [4600, -2, 0.0076], [5240, -4, 0.008], [5880, -4, 0.0086], [6600, -6, 0.0056], [7520, -7, 0.0076], [8630, -11, 0.0055], [9810, -14, 0.0053], [10810, -15, 0.0041], [12360, -14, 0.0045]],
     "ms": 0.13
    },
    "pads": [[60, "There and back"], [62, "A soft swing"], [64, "A hard beat"]]
@@ -1613,20 +1617,31 @@
   },
   "cristal-baschet": {
    "source": "struck-cristal",
-   "recipe": "rubbed",
+   "recipe": "fiddle",
    "what": "Calculated: a wet finger strokes a rod of glass, and a rod of steel swings with it",
-   "basis": "The finger sticks and slips once in each swing, as a bow does. One swing of the metal is much stronger than all others, as Gautier and his colleagues measured it. So the tone is nearly pure. How strong the higher partials are, the slow start and the long end are our estimate.",
+   "basis": "The finger sticks and slips once in each swing, as a bow does. A real one is close to a pure tone. We measured this in a short free video in which Rob Scallon plays it: the second partial is 10 to 50 dB weaker than the first, and very little lies above 1300 hertz. Audrey Couineaux and her colleagues in Le Mans measured the metal plate itself. There single partials between 1300 and 4200 hertz step forward, and the finger turns back about every two seconds. Here these partials are soft, as in the video. The slow start and the long end are our estimate.",
    "with": {
     "release": 1.1,
-    "shape": [0, -22, -27, -36, -39, -46, -50],
+    "open": [36],
+    "mm": 1000,
+    "bow": 300,
+    "lift": [0, -12, -24, -22, -24, -24, -24, -24, -22, -20, -18, -16],
+    "out": {"100": 0, "600": 0, "1000": -10, "1500": -17, "2000": -19, "2600": -21, "3000": -26, "4200": -31, "5000": -37, "7000": -45},
+    "hills": 6,
+    "sharp": [10, 30],
+    "deep": 1.5,
+    "rasp": -36,
     "attack": 0.22,
     "scoop": 6,
-    "hiss": {"db": -50},
+    "rough": 0.3,
     "drift": 2,
-    "alive": 1,
-    "lufs": -17.5,
+    "shake": 1,
+    "alive": 0.7,
+    "turns": 0.67,
+    "dip": 2.5,
     "wobble": {"rate": 4.3, "cents": 2.5, "db": 0.3, "after": 0.4},
-    "seconds": 3
+    "lufs": -17.5,
+    "seed": 9
    }
   }
  }

@@ -1,7 +1,7 @@
 // Calculated drums, bars, gongs, rattles and tubes from many places of the world. Pure arithmetic without browser code, so that node can test it. The measures come with each instrument from data/sounds.json.
 // Everything here works in one way: a hand, a stick or a seed pushes for a moment, and the thing swings in its own tones until they die away. A push that grows from zero makes no click, and a longer one is softer.
 import { recipe } from './acoustic.js';
-import { clamp, dice, level, lin, loudness, tap } from './tone.js';
+import { clamp, dice, hills, level, lin, loudness, tap } from './tone.js';
 
 /** Twice as many samples. The new one between two others comes from the six around it. */
 function doubled(x, n) {
@@ -160,15 +160,16 @@ export function shakenTubes({ rate, note = 60, hz, force = .8, take = 0, tubes, 
 /**
  * A bow with one wire and an open gourd, struck with a stalk of grass: { data }. wires: the two deep notes, with the wire free or pinched. partials: which partials the gourd can bring out. A key that is not a deep note is such a partial of one of the two: the wire is struck as always, and then the player moves the gourd at her chest until this partial steps forward.
  * place: where the stalk hits, a share of the wire. ring: seconds until the deep note is 60 dB weaker. lift: dB that the gourd gives, swell: seconds until it is there.
+ * wood: dB by which the stick of the bow lifts one partial and holds another. Each partial also has its own time. A wire whose partials are all alike sounds like an organ. stalk: the rustle of the stroke, see rush().
  */
-export function gourdBow({ rate, note = 41, hz, force = .8, take = 0, wires = [41, 43], partials = [3, 4, 5], place = .14, ring = 3.4, lift = 13, swell = .11, ms = 1.3, snap = .25, seed = 1, lufs = -14.5 }) {
-  const roll = dice(seed * 61 + note * 5 + take * 977), deep = wires.map(w => 440 * 2 ** ((w - 69) / 12)), found = partials.flatMap(k => deep.map(f => [k, Math.abs(1200 * Math.log2(hz / k / f))])).filter(([, c]) => c < 60).sort((a, b) => a[1] - b[1])[0], k = wires.includes(Math.round(note)) || !found ? 1 : found[0], f0 = hz / k, at = place * (.92 + .16 * roll()), list = [];
-  for (let p = 1; p < 24; p++) {
-    const f = f0 * p * (1 + 1.2e-5 * (p * p - k * k)), t60 = ring / (1 + .16 * (p - 1)) , db = 20 * Math.log10(Math.abs(Math.sin(Math.PI * p * at)) + .02) - 5.5 * Math.log2(p) + (p > 1 ? 2 * (roll() - .5) : 6); list.push({ hz: f, db, t60 }, { hz: f * 1.0007, db: db - 9, t60: t60 * 1.3 });
+export function gourdBow({ rate, note = 41, hz, force = .8, take = 0, wires = [41, 43], partials = [3, 4, 5], place = .14, ring = 4.2, lift = 13, swell = .11, ms = .5, snap = .6, wood = 8, stalk = [[900, -27, .09], [2200, -24, .06], [5000, -25, .035]], seed = 1, lufs = -14.5 }) {
+  const roll = dice(seed * 61 + note * 5 + take * 977), own = dice(seed * 61 + 7), bow = hills(seed + 3, wood, 3), deep = wires.map(w => 440 * 2 ** ((w - 69) / 12)), found = partials.flatMap(k => deep.map(f => [k, Math.abs(1200 * Math.log2(hz / k / f))])).filter(([, c]) => c < 60).sort((a, b) => a[1] - b[1])[0], k = wires.includes(Math.round(note)) || !found ? 1 : found[0], f0 = hz / k, at = place * (.92 + .16 * roll()), list = [];
+  for (let p = 1; p * f0 < 6500; p++) {
+    const f = f0 * p * (1 + 1.2e-5 * (p * p - k * k)), t60 = ring * (.65 + .7 * own()) / (1 + (f / 1700) ** 1.5), db = 20 * Math.log10(Math.abs(Math.sin(Math.PI * p * at)) + .04) - 4.5 * Math.log2(p) + (p === k ? 0 : bow(f)) + 2 * (roll() - .5) + (p > 1 ? 0 : 3); list.push({ hz: f, db, t60 }); if (f < 1500) list.push({ hz: f * 1.0007, db: db - 9, t60: t60 * 1.3 });
     if (p === k && k > 1) for (const [d, less] of [[0, 0], [.9, -10], [-1.3, -12]]) list.push({ hz: f + d, db: db + lift + less, t60 }, { hz: f + d, db: db + lift + less, t60: 6.9 * swell, turn: -1 }); // the hand never holds the gourd quite still
-    else if (k > 1 && p > 1) { list.at(-1).db -= 6; list.at(-2).db -= 6; }
+    else if (k > 1 && p > 1) for (const t of list) if (Math.abs(t.hz / f - 1) < .001) t.db -= 6;
   }
-  const stay = ms * (.8 / force) ** .4, push = new Float32Array(Math.round((stay / 1000 + .001) * rate)); strike(push, rate, 0, stay, 1, snap); const data = swings({ rate, seconds: Math.min(3.6, ring), tones: list, push }); tap(data, rate, { db: -27 + (force - .8) * 10, at: 2600, q: .6, time: .012, seed: note + take }); return done(data, rate, lufs, .4);
+  const stay = ms * (.8 / force) ** .4, push = new Float32Array(Math.round((stay / 1000 + .001) * rate)); strike(push, rate, 0, stay, 1, snap); const data = swings({ rate, seconds: Math.min(3.6, ring), tones: list, push }); rush(data, rate, stalk, { force, seed: note + take }); return done(data, rate, lufs, .4);
 }
 
 /** A stroke is never quite the same twice: four versions of each one come in turn, and they stay in memory. */

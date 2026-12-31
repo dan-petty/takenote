@@ -113,6 +113,28 @@
    "file": "didgeridoo/37.mp3",
    "bytes": 63315,
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Lip%20Aerophones/Didgeridoo/Didgeridoo1_Sus2_Main.wav#loop=4.286,10.086"
+  },
+  "41": {
+   "cents": 4,
+   "loop": [
+    2.017846,
+    8.211497
+   ],
+   "match": 0.959,
+   "file": "didgeridoo/41.mp3",
+   "bytes": 56502,
+   "url": "https://cdn.freesound.org/previews/167/167378_1037961-hq.mp3#t=.02,9.9&loop=2.0,8.2"
+  },
+  "54": {
+   "cents": -44,
+   "loop": [
+    0.285102,
+    1.033764
+   ],
+   "match": 0.964,
+   "file": "didgeridoo/54.mp3",
+   "bytes": 7595,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/Monviso-Medley-didgeridoo-solo-by-Andrea-Ferroni.ogv/Monviso-Medley-didgeridoo-solo-by-Andrea-Ferroni.ogv.240p.vp9.webm#t=3.62,4.76&loop=.28,1.02"
   }
  },
  "dizi": {
@@ -391,6 +413,80 @@
    "file": "guqin/72.mp3",
    "bytes": 11601,
    "url": "https://cdn.freesound.org/previews/176/176265_3274730-hq.mp3#t=91.212,92.8"
+  }
+ },
+ "hulusi": {
+  "69": {
+   "loop": [
+    1.307415,
+    2.689229
+   ],
+   "match": 1.0,
+   "joints": 0.919,
+   "cents": 0,
+   "file": "hulusi/69.mp3",
+   "bytes": 18619,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Chinese_flute_Hulusi.wav#t=11.23,11.55;11.3,11.6"
+  },
+  "70": {
+   "loop": [
+    1.210408,
+    2.977846
+   ],
+   "match": 1.0,
+   "joints": 0.96,
+   "cents": 0,
+   "file": "hulusi/70.mp3",
+   "bytes": 20387,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Chinese_flute_Hulusi.wav#t=10.87,11.2;5.42,5.62"
+  },
+  "72": {
+   "loop": [
+    1.301837,
+    2.574694
+   ],
+   "match": 1.0,
+   "joints": 0.954,
+   "cents": 0,
+   "file": "hulusi/72.mp3",
+   "bytes": 19061,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Chinese_flute_Hulusi.wav#t=5.66,6.1;4.68,4.96;5.75,6.05"
+  },
+  "74": {
+   "loop": [
+    1.313129,
+    2.666576
+   ],
+   "match": 1.0,
+   "joints": 0.989,
+   "cents": 0,
+   "file": "hulusi/74.mp3",
+   "bytes": 20232,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Chinese_flute_Hulusi.wav#t=6.25,7.4;6.6,8.75"
+  },
+  "77": {
+   "loop": [
+    1.302132,
+    2.945533
+   ],
+   "match": 1.0,
+   "joints": 0.931,
+   "cents": 0,
+   "file": "hulusi/77.mp3",
+   "bytes": 22624,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Chinese_flute_Hulusi.wav#t=1.5,1.89;2.35,2.66;3.08,3.42"
+  },
+  "79": {
+   "loop": [
+    1.000454,
+    2.458073
+   ],
+   "match": 1.0,
+   "joints": 0.908,
+   "cents": 0,
+   "file": "hulusi/79.mp3",
+   "bytes": 19167,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Chinese_flute_Hulusi.wav#t=.33,1.2;.6,1.45"
   }
  },
  "ney": {
