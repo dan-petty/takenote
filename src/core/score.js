@@ -99,9 +99,11 @@ export function lengthName(w) {
 
 /**
  * Reads a score. Returns { events, voices, bars, length, beat, title, composer, warnings }. Times are seconds.
- * events: [{ voice, id, note, step, start, dur, long, whole, force, text: [from, to] }] in the order of time. note: the MIDI number that sounds, with a part of a semitone for quarter tones. step: its place in the scale, 0 is the middle C. dur: as long as it sounds; long: as long as it is written, and whole the same in whole notes. force: 0 to 1. text: its place in abc.
- * voices: [{ index, id, name, known, hand, clef, drums, low, high, count }] from the top of the score to its end. known: false for a name that is no instrument; then a piano plays it.
- * bars: [{ at, n }]: when each bar begins, and its number in the text.
+ * events: [{ voice, id, note, step, start, dur, long, whole, force, text: [from, to], sign }] in the order of time. note: the MIDI number that sounds, with a part of a semitone for quarter tones. step: its place in the scale, 0 is the middle C. dur: as long as it sounds; long: as long as it is written, and whole the same in whole notes. force: 0 to 1. text: its place in abc.
+ *   sign: the place in the text where the parser saw its written note begin; the printed note has the same number, see sheet.js. ties: [{ at, sign }]: the other written notes of a tied one, and when it comes to each of them. grace: which of the small notes before a note it is, from 1.
+ * voices: [{ index, row, id, name, known, hand, clef, drums, low, high, count }] from the top of the score to its end. row: its place among the staves, where a voice without a note counts too. known: false for a name that is no instrument; then a piano plays it.
+ * bars: [{ at, n, w }]: when each bar begins, its number in the text, and its place in whole notes.
+ * tune, at, clock: for the printed notes, see sheet.js, and for the beats, see beat.js. What abcjs has read, and from a place in whole notes to its seconds, with the holds and without them.
  * lib: the library of instruments. With it, more names are known, and a note that the instrument does not have gives a warning.
  */
 export function parse(abc, { lib, hold = HOLD } = {}) {
@@ -125,18 +127,21 @@ export function parse(abc, { lib, hold = HOLD } = {}) {
   const steps = [[0, sec]]; for (const [w, s] of next.sort((a, b) => a[0] - b[0])) { if (w - steps.at(-1)[0] < 1e-4) steps[steps.length - 1][1] = s; else if (Math.abs(steps.at(-1)[1] - s) > 1e-9) steps.push([w, s]); }
   const clock = w => steps.reduce((t, [from, s], i) => t + s * Math.min(Math.max(w - from, 0), (steps[i + 1]?.[0] ?? Infinity) - from), 0), spans = [...holds].slice(0, 400) /* no music has more */, at = w => spans.reduce((t, [s, d]) => t + (hold - 1) * (clock(Math.min(Math.max(w, s), s + d)) - clock(s)), clock(w)); // in a fermata the time stands still for all voices
 
+  /** Where an element stands in the text, without the spaces around it. */
+  const place = el => { const own = abc.slice(el.startChar, el.endChar), a = el.startChar + own.length - own.trimStart().length; return [a, Math.max(a, el.startChar + own.trimEnd().length)]; };
   const mapped = /^%%percmap/m.test(abc), defs = named(abc), own = [...defs.values()], full = (audio.tracks || []).length === own.length, events = [], voices = tracks.map((t, index) => {
-    const k = audio.tracks.indexOf(t), name = (full && own[k].name) || t.find(c => c.cmd === 'text' && c.type === 'name')?.text || (full ? [...defs.keys()][k] : null), notes = t.filter(c => c.cmd === 'note'), clef = clefs[k] || 'treble', els = new Map(); let last = null;
-    for (const el of written[k] || []) if (el.pitches) els.set(el.startChar, el);
+    const k = audio.tracks.indexOf(t), name = (full && own[k].name) || t.find(c => c.cmd === 'text' && c.type === 'name')?.text || (full ? [...defs.keys()][k] : null), notes = t.filter(c => c.cmd === 'note'), clef = clefs[k] || 'treble', signs = (written[k] || []).filter(el => el.pitches).flatMap(el => when(el).map(w => ({ w, el }))).sort((a, b) => a.w - b.w) /* the notes as they are written, in their time */; let s = 0, grace = 0;
     const id = (name && instrumentOf(name, lib)) || (notes[0].instrument ? GM[notes[0].instrument] : null), drums = clef === 'perc' || notes[0].instrument === 128;
     for (const c of notes) {
-      const el = els.get(c.startChar); let note = c.pitch + (c.cents || 0) / 100; const order = el?.midiPitches?.length === el?.pitches.length ? (el?.midiPitches || []).findIndex(m => m.pitch === c.pitch) : -1;
-      const step = order >= 0 && drums ? el.pitches[order].pitch : stepOf(note, (el?.pitches || []).map(p => p.pitch), order); // the letter of the text. A trill has notes that the text does not name
+      while (signs[s + 1]?.w <= c.start + 1e-4) s++; while (s && signs[s].w > c.start + 1e-4) s--; const el = signs[s]?.el; // also for the notes of an ornament, which the parser writes out without their place in the text
+      grace = c.style === 'grace' ? grace + 1 : 0; let note = c.pitch + (c.cents || 0) / 100; const small = el?.gracenotes?.[grace - 1], order = small ? 0 : el?.midiPitches?.length === el?.pitches.length ? (el?.midiPitches || []).findIndex(m => m.pitch === c.pitch) : -1;
+      const step = order >= 0 && drums ? el.pitches[order].pitch : stepOf(note, (small ? [small] : el?.pitches || []).map(p => p.pitch), order); // the letter of the text. A trill has notes that the text does not name
       if (drums && !mapped) { const [plain, sharp] = DRUM[step] || [38]; note = note > natural(step) && sharp ? sharp : plain; }
-      const start = at(c.start), long = at(c.start + c.duration) - start, [p, q] = c.startChar >= 0 ? [c.startChar, c.endChar] : last || (n => [n.startChar, n.endChar])(notes.find(n => n.startChar >= 0) || { startChar: 0, endChar: 0 }), own = abc.slice(p, q), a = p + own.length - own.trimStart().length, end = Math.max(a, p + own.trimEnd().length); last = [p, q]; // the extra notes of an ornament have no place of their own
-      events.push({ voice: index, id: null, note, step, start, dur: Math.max(.03, long - c.gap * sec), long, whole: c.duration, force: Math.min(1, c.volume / 127), text: [a, end] });
+      const start = at(c.start), long = at(c.start + c.duration) - start, ties = []; let tied = c.style ? null : el?.pitches.find(p => p.startTie && mod(p.pitch - step, 7) === 0);
+      for (let i = s + 1; tied?.startTie && signs[i]; i++) { const { w, el } = signs[i], from = tied.pitch; tied = el.pitches.find(p => p.endTie && p.pitch === from); if (tied) ties.push({ at: at(w), sign: el.startChar }); }
+      events.push({ voice: index, id: null, note, step, start, dur: Math.max(.03, long - c.gap * sec), long, whole: c.duration, force: Math.min(1, c.volume / 127), text: el ? place(el) : [0, 0], sign: el?.startChar, ...(grace && { grace }), ...(ties.length && { ties }) });
     }
-    const all = events.filter(e => e.voice === index).map(e => e.note); return { index, id, name: name || `Voice ${index + 1}`, known: !!id, hand: handOf(name || ''), clef: CLEFS[clef] === undefined ? (/^bass/.test(clef) ? 'bass' : 'treble') : clef, drums, low: Math.min(...all), high: Math.max(...all), count: all.length };
+    const all = events.filter(e => e.voice === index).map(e => e.note); return { index, row: k, id, name: name || `Voice ${index + 1}`, known: !!id, hand: handOf(name || ''), clef: CLEFS[clef] === undefined ? (/^bass/.test(clef) ? 'bass' : 'treble') : clef, drums, low: Math.min(...all), high: Math.max(...all), count: all.length };
   });
   for (const v of voices) { if (v.id === 'bass' && !voices.some(o => SINGERS.includes(o.id))) v.id = 'double-bass'; if (!v.known) { v.id = v.drums ? 'drum-kit' : 'grand-piano'; if (defs.size) warnings.push(`I know no instrument with the name ${v.name}, so ${v.drums ? 'a drum kit' : 'a piano'} plays it.`); } }
   for (const e of events) e.id = voices[e.voice].id; events.sort((a, b) => a.start - b.start || a.voice - b.voice || a.note - b.note);
@@ -145,7 +150,7 @@ export function parse(abc, { lib, hold = HOLD } = {}) {
   // The top of a range depends on the player where lips, breath or a finger make the note, and many double basses have a fifth string. A key that is not there cannot sound.
   if (lib) for (const v of voices) { const x = lib.get(v.id), r = x?.range, to = s => { const m = /^([A-G])([#b]?)(-?\d)$/.exec(s ?? ''); return m ? natural('CDEFGAB'.indexOf(m[1]) + 7 * (+m[3] - 4)) + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) : NaN; }; if (!r || v.drums) continue; const name = n => spell(n, near(n)), a = to(r.low), b = to(r.high), under = v.id === 'double-bass' ? 5 : 0, over = /keyboards|percussion|electronic/.test(x.section) ? 0 : 5; if (v.low < a - under) warnings.push(`${name(v.low)} is too low for this instrument: ${x.name}. Its lowest note is ${name(a)}.`); if (v.high > b + over) warnings.push(`${name(v.high)} is too high for this instrument: ${x.name}. Its highest note is ${name(b)}.`); }
   const { bars, uneven } = measures(written, voices, at, abc, when); warnings.push(...uneven);
-  return { events, voices, bars, length: Math.max(...events.map(e => e.start + e.dur)), beat: tune.getBeatLength() * sec, title: tune.metaText?.title || '', composer: tune.metaText?.composer || '', warnings };
+  return { events, voices, bars, length: Math.max(...events.map(e => e.start + e.dur)), beat: tune.getBeatLength() * sec, title: tune.metaText?.title || '', composer: tune.metaText?.composer || '', warnings, tune, at, clock };
 }
 /** What each voice has, from the first line to the last. */
 function spread(tune) { const out = []; for (const line of tune.lines) { let i = 0; for (const staff of line.staff || []) for (const v of staff.voices) (out[i++] ??= []).push(...v); } return out; }
@@ -171,7 +176,7 @@ function measures(written, voices, at, abc, when) {
     if (!/^%%setbarnb/m.test(abc) && usual && list.length > 1 && list[1].t - list[0].t < usual - .002) shift = base - 1; // an upbeat is bar 0
     list.slice(0, -1).forEach((b, i) => { const m = b.meter ? b.meter.num / b.meter.den : usual, has = list[i + 1].t - b.t; if (!m || uneven.length > 2 || Math.abs(has - m) < .002 || (i === 0 && has < m)) return; const line = abc.slice(0, b.el.startChar).split('\n').length; uneven.push(`Line ${line}: bar ${b.n + shift} of ${voices[k].name} has ${count(has)} quarter note${Math.abs(has - .25) < .002 ? '' : 's'}, and ${count(m)} fit into it.`); });
   });
-  return { bars: [...bars].sort((a, b) => a[0] - b[0]).map(([w, n]) => ({ at: at(w), n: n + shift })), uneven };
+  return { bars: [...bars].sort((a, b) => a[0] - b[0]).map(([w, n]) => ({ at: at(w), n: n + shift, w })), uneven };
 }
 
 // ---- the text in an address ----

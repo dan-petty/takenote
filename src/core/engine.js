@@ -177,6 +177,7 @@ export class Engine {
       gl_Position = projectionMatrix * viewMatrix * m * vec4(position,1.); }`, fragmentShader: `out vec4 o; void main(){ o = vec4(1.); }` });
     this.gMat = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: gVert, fragmentShader: gFrag, side: T.DoubleSide,
       uniforms: { uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uGrain: { value: V() }, uFat: { value: 0 }, uForm: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
+    this.moved = new Set(); this.places = new WeakMap(); this.near = new T.OrthographicCamera(); this.near.matrixWorldAutoUpdate = false; // for stir()
     this.made = new Map(); this.time = 0; this.w = this.h = 1; this.hot = []; this.names = []; this.loud = new Set();
     this.u = { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, tDepth: { value: null }, tAO: { value: null }, uRes: { value: new T.Vector2() }, uFaint: { value: 1 }, uPx: { value: 1 }, uPxW: { value: 1 }, uInvVP: { value: new T.Matrix4() }, uNearFar: { value: new T.Vector2() }, uAnchor: { value: new T.Vector2() }, uMiddle: { value: V() }, uLight: { value: this.light }, uView: { value: V() }, uRight: { value: V() }, uUp: { value: V() }, tHot: { value: new T.DataTexture(new Uint8Array(131072), 256, 256, T.RGFormat) }, uTime: { value: 0 }, uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: .8 }, uJump: { value: 5 }, uAoR: { value: 1 } };
     this.ao = pass(LIB + `layout(location=0) out vec4 o; void main(){ o = vec4(occlusion(gl_FragCoord.xy * 2.)); }`, this.u);
@@ -327,6 +328,25 @@ export class Engine {
   touch() { this.dirty = true; }
   /** Only colors are new: the shapes, their shadows and the light on them stay as they were, and that is most of the work. */
   tune() { this.tuned = true; }
+  /** Only these things have moved: the next picture draws just the part in which they were and are, and the rest stays. For what moves in every picture, such as the arm of a conductor: a phone cannot draw all of it so often. They cast no shadow (cast: false). */
+  stir(...list) { for (const o of list) this.moved.add(o); }
+  /** That part, [x, y, width, height] in pixels of the buffers, or null when all must be drawn. pxW, px: pixels of a unit of the world and of a css pixel. */
+  patch(pxW, px) {
+    const all = new T.Box3(), v = V(); let known = true; for (const o of this.moved) { const was = this.places.get(o), now = new T.Box3().setFromObject(o); this.places.set(o, now); if (was) all.union(was).union(now); else known = false; } this.moved.clear();
+    if (!known) this.dirty = true; if (this.dirty || all.isEmpty()) return null; const far = 12 * px + (this.style.ao ? this.u.uAoR.value * pxW : 0) + (this.style.glow ? 32 * px : 0), lo = [1e9, 1e9], hi = [-1e9, -1e9]; // so far a thing changes what is beside it: lines, the shade in corners, a glow
+    for (let i = 0; i < 8; i++) { v.set(i & 1 ? all.max.x : all.min.x, i & 2 ? all.max.y : all.min.y, i & 4 ? all.max.z : all.min.z).project(this.cam); [[v.x, this.W], [v.y, this.H]].forEach(([q, n], k) => { const p = (q * .5 + .5) * n; lo[k] = Math.min(lo[k], p - far); hi[k] = Math.max(hi[k], p + far); }); }
+    const [x, y] = lo.map(p => 2 * Math.floor(Math.max(0, p) / 2)), w = Math.min(this.W, Math.ceil(hi[0])) - x, h = Math.min(this.H, Math.ceil(hi[1])) - y; return w > 0 && h > 0 ? [x, y, w, h] : null;
+  }
+  /** Draw into a buffer, or on the canvas (null): all of it, or only this part. */
+  into(t, part) {
+    const r = this.r, k = (t ? t.width : this.bw) / this.W, on = !!part, [x, y] = on ? part.map(p => Math.floor(p * k)) : [0, 0], w = on ? Math.ceil((part[0] + part[2]) * k) - x : t?.width, h = on ? Math.ceil((part[1] + part[3]) * k) - y : t?.height;
+    if (t) { t.scissorTest = on; t.scissor.set(x, y, w, h); } else { r.setScissorTest(on); if (on) r.setScissor(x, y, w, h); } r.setRenderTarget(t);
+  }
+  /** The shapes in a part of the picture. A camera that sees only this part leaves out all things beside it. */
+  shapesIn([x, y, w, h]) {
+    const { r, cam: c, near: n, gb, W, H } = this; n.projectionMatrix.makeScale(W / w, H / h, 1).setPosition((W - 2 * x - w) / w, (H - 2 * y - h) / h, 0).multiply(c.projectionMatrix); n.matrixWorld.copy(c.matrixWorld); n.matrixWorldInverse.copy(c.matrixWorldInverse);
+    gb.viewport.set(x, y, w, h); this.into(gb, [x, y, w, h]); r.setClearColor(0, 0); r.clear(); r.render(this.scene, n); gb.viewport.set(0, 0, W, H); if (this.style.ao) { this.into(this.aoT, [x, y, w, h]); r.render(this.ao.s, cam0); }
+  }
   /** What sounds now: a style paints it in its color of sound, and marks it in a second way. o: an object, a list, or null for silence. level: how strong, 0 to 1. { mesh, at, n } is a part of an instanced mesh: n copies from `at` on. By hand: mesh.userData.sound, a number or a list with a number for each copy, and then tune(). */
   sounds(o, level = 1) {
     for (const d of this.loud) d.sound = 0; this.loud = new Set(); // only its own marks: a model that marks by hand also ends it
@@ -346,27 +366,27 @@ export class Engine {
     this.ctl.update(); c.updateMatrixWorld(); c.updateProjectionMatrix(); this.scene.updateMatrixWorld();
     const pxW = this.H * c.zoom / (c.top - c.bottom), px = this.ss * this.dpr; // buffer pixels per world unit, per css pixel
     this.pxW = pxW / px; this.refine();
-    const shapes = this.dirty; if (shapes || this.tuned) this.hear();
+    const moved = this.moved.size ? this.patch(pxW, px) : null, shapes = this.dirty, part = shapes || this.tuned ? null : moved; if (shapes || moved || this.tuned) this.hear();
     if (shapes) {
       this.dirty = false; const R = this.radius, L = this.light, tgt = this.view.target;
       Object.assign(this.sun, { left: -R, right: R, top: R, bottom: -R, near: 0, far: R * 6 }); this.sun.position.copy(L).multiplyScalar(R * 3).add(tgt); this.sun.up.set(0, 1, .01); this.sun.lookAt(tgt); this.sun.updateMatrixWorld(); this.sun.updateProjectionMatrix();
       this.gMat.uniforms.uShadowM.value.multiplyMatrices(this.sun.projectionMatrix, this.sun.matrixWorldInverse); this.gMat.uniforms.uShadowBias.value = R / 700;
       this.scene.overrideMaterial = this.shadowMat; r.setRenderTarget(this.shadow); r.clear(); r.render(this.scene, this.sun); this.scene.overrideMaterial = null;
-      c.layers.set(LAYER.solid); r.setRenderTarget(this.gb); r.setClearColor(0, 0); r.clear(); r.render(this.scene, c);
+      c.layers.set(LAYER.solid); this.into(this.gb); r.setClearColor(0, 0); r.clear(); r.render(this.scene, c);
       [u.t0.value, u.t1.value, u.t2.value, u.t3.value] = this.gb.textures; u.tDepth.value = this.gb.depthTexture; u.uRes.value.set(this.W, this.H); u.uPx.value = px; u.uPxW.value = pxW;
       u.uInvVP.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse).invert(); u.uNearFar.value.set(c.near, c.far);
       const o = V(0, 0, 0).project(c); u.uAnchor.value.set((o.x * .5 + .5) * this.W, (o.y * .5 + .5) * this.H); u.uFaint.value = Math.min(1, Math.max(.35, this.line * 19)); const t = V(...this.content.view.target).project(c); u.uMiddle.value.set((t.x * .5 + .5) * this.W, (t.y * .5 + .5) * this.H, this.content.view.height * pxW);
       const m = c.matrixWorld.elements; u.uRight.value.set(m[0], m[1], m[2]); u.uUp.value.set(m[4], m[5], m[6]); u.uView.value.set(m[8], m[9], m[10]);
       const e = this.edge, fine = this.uFine.value = this.fineOf(this.style.fine); u.uSil.value = e.sil * px * fine; u.uPart.value = e.part * px * fine; u.uCrease.value = e.crease * px * fine; u.uCreaseCos.value = e.creaseCos; u.uJump.value = e.jump;
       u.tAO.value = null; u.uAoR.value = (this.style.aoRadius || .06) * this.view.height;
-      if (this.style.ao) { r.setRenderTarget(this.aoT); r.render(this.ao.s, cam0); } else { r.setRenderTarget(this.aoT); r.setClearColor(0xffffff, 1); r.clear(); }
+      this.into(this.aoT); if (this.style.ao) r.render(this.ao.s, cam0); else { r.setClearColor(0xffffff, 1); r.clear(); }
       u.tAO.value = this.aoT.texture;
-    }
-    if (shapes || this.tuned) { this.tuned = false; r.setRenderTarget(this.ink); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px); }
-    u.uTime.value = this.time; r.setRenderTarget(this.out); this.copy.u.t.value = this.ink.texture; r.render(this.copy.s, cam0);
+    } else if (moved) this.shapesIn(moved);
+    if (shapes || moved || this.tuned) { this.tuned = false; this.into(this.ink, part); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px); }
+    u.uTime.value = this.time; this.into(this.out, part); this.out.texture.mipmapsAutoUpdate = false; /* once is enough, after the lines */ this.copy.u.t.value = this.ink.texture; r.render(this.copy.s, cam0); this.out.texture.mipmapsAutoUpdate = true;
     const lines = o => { if (!o.isLinks) return; const s = { color: '#888', width: 1, alpha: 1, dash: [0, 0], hidden: 0, ...(this.style.roles[o.role] || (o.role === 'guide' ? { ...this.style.roles.assembly, width: 1, dash: [1.5, 5], alpha: .55, hidden: 0 } : this.style.roles.ink)), ...o.opt }, q = o.material.uniforms, p = s.pulse || [0, 0, 0]; q.tDepth.value = this.gb.depthTexture; q.uRes.value.set(this.W, this.H); q.uDash.value.set(s.dash[0] * px, s.dash[1] * px); q.uColor.value.set(s.color); q.uPulseColor.value.set(s.pulseColor || s.color); const few = Math.min(1, Math.max(.5, Math.min(this.w, this.h) / 700)); /* a small picture has short lines */ q.uPulse.value.set(p[0] * px * few, p[1] * px * few, p[2] * px * few, p[3] || 0); const wide = s.width > 2 ? Math.max(2, s.width * few) : s.width; q.uRound.value = s.round ? 1 : 0; q.uEdgeW.value = (s.width < 4 ? 0 : (s.edgeWidth || 0) * wide / s.width) * px; if (s.edge) q.uEdgeColor.value.set(s.edge); q.uWidth.value = Math.max(1, wide * px); q.uAlpha.value = s.alpha; q.uHidden.value = s.hidden; q.uPxW.value = pxW; q.uTime.value = this.time; q.uBias.value = this.radius * .0012 / (c.far - c.near); }; this.root.traverseVisible(lines);
     c.layers.set(LAYER.line); r.render(this.scene, c); c.layers.set(LAYER.solid);
-    r.setRenderTarget(null); this.final.u.tInk.value = this.out.texture; r.render(this.final.s, cam0);
+    this.into(null, part); this.final.u.tInk.value = this.out.texture; r.render(this.final.s, cam0); if (part) r.setScissorTest(false);
   }
   /** least: how much finer the lines of a style may get. Below that they close up or vanish. */
   fineOf(least = 1) { return Math.min(1, Math.max(least, this.line)); }

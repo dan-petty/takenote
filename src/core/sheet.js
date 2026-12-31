@@ -1,0 +1,139 @@
+// The printed notes of a score, and a light that goes along with the music: a strip between the drawing and the menu.
+// printed.js says which bars stand in which line, and engraver.js draws one line after the other, in a worker. A line that is drawn once is never drawn again: the notes that sound are copies in color, on a layer of their own above it, so that a phone paints a few notes and not a page. At the end of a line the next one is there already.
+import { el } from './notes.js';
+import { brief, lights, lines, printed, readAs, runs, tall, wide } from './printed.js';
+import { SCREEN } from '../sound/ear.js';
+import { reading } from './score.js';
+
+/** A visitor who has closed the strip does not want it with the next piece. */
+const KEPT = 'takenote-sheet'; let kept = true; try { kept = localStorage.getItem(KEPT) !== 'off'; } catch { /* a private window can refuse it */ }
+export const wanted = { get on() { return kept; }, set on(v) { kept = !!v; try { localStorage.setItem(KEPT, v ? 'on' : 'off'); } catch { /* it holds until the page closes */ } } };
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), pic = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+const PLAY = 'M4 2.500v11l9-5.500z', STOP = 'M3.500 3.500h9v9h-9z', MORE = 'M3 10.500 8 5.500l5 5', LESS = 'M3 5.500l5 5 5-5', AWAY = 'M3.500 3.500l9 9m0-9-9 9';
+const TEXT = 11.5, KEY = 74, TIED = 1e-3, AHEAD = 20; // the size of names and numbers on the screen, the room of a clef with its key in pixels of the engraver, what counts as the same moment, and for how many seconds of music the lines are ready
+
+/** The look of the page. It stands in a tree of its own: the rules of app.css with :has() would else make the browser look at all elements again with each note, a quarter of a second for an orchestra. Each layer is painted alone, and a note that sounds is also thicker, because its color must not be the only sign. */
+const LOOK = `.page{position:absolute;left:0;right:0;overflow:hidden;visibility:hidden}.page>*{position:absolute}svg{inset:0;width:100%;height:100%;fill:currentColor;stroke:none;overflow:visible}text{font-family:var(--font)}
+.page[style*=visible] svg{will-change:transform}.now{background:var(--ink);opacity:.09;width:0}.light{color:var(--signal);pointer-events:none}.light>*{fill:currentColor;stroke:currentColor;stroke-width:1.5px;stroke-linejoin:round}@media(forced-colors:active){.light{color:Highlight}}`;
+
+/** The way to the engraver: a function that takes { n, line }. A browser that has no worker with modules engraves in the page, with a pause after each line. */
+let way = null, count = 0; const waits = new Map(), answer = ({ n, page }) => { waits.get(n)?.(page); waits.delete(n); };
+const open = () => (way ??= new Promise((done, fail) => {
+  const here = () => import('./engraver.js').then(({ engraver }) => { const take = engraver(answer); done(m => setTimeout(() => take(m))); }, e => { way = null; fail(e); });
+  let w; try { w = new Worker(new URL('./engraver.js', import.meta.url), { type: 'module' }); } catch { return void here(); }
+  const no = () => { clearTimeout(late); w.terminate(); here(); }, late = setTimeout(no, 8000); w.onerror = no;
+  w.onmessage = ({ data }) => { if (data !== 'here') return answer(data); clearTimeout(late); w.onerror = () => { way = null; for (const n of [...waits.keys()]) answer({ n, page: null }); }; done(m => w.postMessage(m)); };
+}));
+/** One line of the page, or null if it could not be drawn. */
+export const engraved = line => open().then(send => new Promise(done => { waits.set(++count, done); send({ n: count, line }); })).catch(() => null);
+
+export class Sheet {
+  /** score: what parse() returns. parts: the players, [{ name, voices: [index] }]. lib: the library of instruments. toggle(): Play or Stop. seek(t): play from this second. read(on): the visitor wants the notes as the players read them. changed(shown): the strip came or went. moved(t): the visitor chose this place, and no music plays. home: the button that brings the strip back. */
+  constructor(o) {
+    Object.assign(this, { reads: false, part: null, big: false, place: 0, job: 0, pages: new Map(), nodes: new Map(), lit: new Map(), live: new Set() }, o); this.hears(() => true); // pages: what the engraver sent, for each line. nodes: the lines on the screen, for each run. lit: the signs that have the color of sound
+  }
+  get shown() { return !!this.box; }
+
+  // ---- the strip ----
+  show() {
+    if (this.box) return; const knob = (d, label, act, o) => { const b = el('button', { type: 'button', className: 'knob', title: label, 'aria-label': label, onclick: act, ...o }); b.innerHTML = pic(d); return b; };
+    this.go = knob(PLAY, 'Play', () => this.toggle()); this.size = knob(MORE, 'Larger', () => { this.big = !this.big; this.plan(); }); this.which = el('select', { 'aria-label': 'Whose notes', onchange: () => this.choose(this.which.value === 'all' ? null : +this.which.value) }); this.as = el('button', { type: 'button', className: 'as', title: 'The notes as the players read them', onclick: () => (this.read ?? (on => this.asRead(on)))(!this.reads) }, 'As read');
+    this.music = el('div', { className: 'music', tabIndex: 0, role: 'slider', 'aria-label': 'Place in the music. The arrow keys move by a bar, and Enter plays.', 'aria-valuemin': 1 }); this.said = el('p', { className: 'said', role: 'status' }); this.page = this.music.attachShadow({ mode: 'open' }); this.page.append(el('style', { textContent: LOOK }));
+    this.box = el('section', { id: 'staff', 'aria-label': 'Printed notes' }, el('div', { className: 'knobs' }, this.go, this.which, this.as, this.size, knob(AWAY, 'Close the printed notes', () => this.away())), el('div', { className: 'paper' }, this.music, this.said));
+    this.which.append(...(this.parts.length > 1 ? [el('option', { value: 'all' }, 'All players')] : []), ...this.parts.map((p, i) => el('option', { value: i }, p.name))); this.which.disabled = this.parts.length < 2;
+    this.music.onclick = e => { const t = this.time(e); if (t != null) this.seek(t); };
+    this.box.onkeydown = e => { const by = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, Home: -1e9, End: 1e9 }[e.key]; if (e.key === 'Escape') { e.stopPropagation(); this.away(); } else if (e.target === this.music && (by || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (by) this.step(by); else this.toggle(); } e.stopPropagation(); /* the drawing does not turn, and no letter plays a note */ };
+    const { tune, voices, at } = this.score; this.all = printed(tune); this.written = this.all.map((r, i) => { const v = voices.find(v => v.row === i), to = v && reading(v, this.lib?.get(v.id)); return to ? { all: readAs(r, to), usual: to.shift % 12 ? r : readAs(r, to), moved: to.shift % 12 !== 0 } : { all: r, usual: r }; }); // an octave is moved in each printed score
+    this.turns = this.all[0].bars.flatMap((b, k) => b.w.map(w => ({ at: at(w), k, w }))).sort((a, b) => a.at - b.at); this.music.setAttribute('aria-valuemax', this.turns.length);
+    document.body.insertBefore(this.box, document.getElementById('keys')); this.watch = new ResizeObserver(() => { if (this.box && this.music.offsetWidth !== this.wide) { clearTimeout(this.due); this.due = setTimeout(() => this.box && this.plan(), 200); } }); this.wide = this.music.offsetWidth; this.watch.observe(this.music); this.part ??= this.usual(); this.plan(); this.knob(); if (this.play) this.run(this.play, this.from); this.changed?.(true);
+  }
+  /** The visitor closes it, and it stays away until he asks for it. */
+  away() { wanted.on = false; this.close(); this.home?.focus({ preventScroll: true }); }
+  close() { if (!this.box) return; this.job++; this.loop = null; clearTimeout(this.due); this.watch.disconnect(); this.box.remove(); this.box = null; this.lit.clear(); this.nodes.clear(); this.pages.clear(); this.changed?.(false); }
+  knob() { if (!this.box) return; const on = !!this.play; this.go.innerHTML = pic(on ? STOP : PLAY); this.go.title = on ? 'Stop' : 'Play'; this.go.setAttribute('aria-label', this.go.title); }
+
+  // ---- what stands on the page ----
+  rows(part = this.part) { const all = this.written.map(w => (this.reads ? w.all : w.usual)); return part === null ? all.map((r, i) => [r, i]) : this.parts[part].voices.map(v => this.score.voices[v].row).map(i => [all[i], i]); }
+  /** What a visitor sees first: all players if their notes are large enough on this screen, and if not, the player with the most notes. */
+  usual() { if (this.fits()) return null; const n = p => this.score.events.filter(e => p.voices.includes(e.voice)).length; return this.parts.map(n).reduce((b, x, i, a) => (x > a[b] ? i : b), 0); }
+  /** The limits of this screen: how high the notes may be, and how large they are at most and at least. */
+  room() { const phone = innerWidth <= 620; return { most: innerHeight * .64 * this.big || (phone ? clamp(innerHeight * .18, 90, 150) : clamp(innerHeight * .25, 100, 240)), large: phone ? .8 : .95, small: (phone ? .5 : .42) - .12 * this.big }; }
+  fits() { const rows = this.rows(null).map(r => r[0]), { most, small } = this.room(); return tall(rows, 0, rows[0].bars.length)[1] * small <= most; }
+  /** part: the number of a player, null for all of them, or nothing for the usual view. */
+  choose(part = this.box ? this.usual() : null) { if (part === this.part) return; this.part = part; if (!this.box) return; if (part === null && !this.fits()) this.big = true; this.plan(); }
+  asRead(on) { this.reads = on; if (this.box) this.plan(); }
+  /** Plans the page for the players, the width and the height that are there now, and orders its first lines. */
+  plan() {
+    const list = this.rows(), rows = list.map(r => r[0]), n = rows[0].bars.length, { most, large, small } = this.room(), css = getComputedStyle(this.box), pen = document.createElement('canvas').getContext('2d'); pen.font = `100px ${css.fontFamily}`;
+    const who = list.map(([, i]) => this.score.voices.find(v => v.row === i)); this.names = rows.length < 2 || (this.part !== null && who.every(v => v?.hand)) /* two hands of one player: the list names him */ ? null : who.map(v => brief(v?.name || '')); this.em = Math.max(.4, ...(this.names || []).filter(Boolean).map(s => pen.measureText(s).width / 100 / s.length));
+    const W = (this.wide = this.music.offsetWidth), widths = Array.from({ length: n }, (_, k) => wide(rows, k)), longest = Math.max(0, ...(this.names || []).map(s => s.length)), split = k => lines(widths, W / k - KEY - 14 - longest * this.em * TEXT / k), size = all => { const t = all.map(([a, b]) => tall(rows, a, b)), up = Math.max(...t.map(x => x[0])); return [up + 5, up + 10 + Math.max(...t.map(([a, b]) => b - a))]; }, scale = high => clamp(most / high, small, large);
+    let k = scale(size(split(scale(tall(rows, 0, n)[1])))[1]); this.lines = split(k); [this.top, this.high] = size(this.lines); k = Math.min(k, scale(this.high)); Object.assign(this, { k, m: clamp(Math.floor(most / (this.high * k)), 1, this.big ? 9 : 2), mine: rows }); this.runs = runs(this.turns, this.lines); this.m = Math.min(this.m, this.runs.length);
+    this.music.style.height = `${Math.round(Math.min(most, this.m * this.high * k))}px`; this.job++; this.pages.clear(); for (const x of this.nodes.values()) x.box.remove(); this.nodes.clear(); this.lit.clear(); this.music.scrollTop = 0;
+    this.which.value = this.part ?? 'all'; this.as.hidden = !list.some(([, i]) => this.written[i].moved); this.as.setAttribute('aria-pressed', this.reads); this.size.innerHTML = pic(this.big ? LESS : MORE); this.size.title = this.big ? 'Smaller' : 'Larger'; this.size.setAttribute('aria-label', this.size.title); this.say('The notes are on their way\u2026'); this.stale(); this.at(this.place, this.on);
+  }
+  say(text, ...more) { this.said.replaceChildren(text, ...more); }
+  /** Orders the lines that the music needs next, one after the other, for the time that the page shows and AHEAD after it. The engraver rests as soon as they are there. */
+  async order() {
+    if (this.busy || !this.box) return; const line = this.runs.slice(this.r).filter((r, i) => i <= this.m || r.turns[0].at < this.place + AHEAD).map(r => r.line).find(l => !this.pages.has(l)); if (line === undefined) return;
+    const job = this.job, [a, b] = this.lines[line], first = this.score.bars.find(x => Math.abs(x.w - this.mine[0].bars[a].w[0]) < TIED), fonts = Object.fromEntries(Object.entries(this.score.tune.formatting).filter(([k]) => /font$|^(percmap|graceSlurs|flatbeams)$/.test(k))); this.busy = true;
+    const page = await engraved({ rows: this.mine.map(r => ({ staff: r.staff, bars: r.bars.slice(a, b).map(({ els, signs, clef, key }) => ({ els, signs, clef, key })) })), fonts, from: a, names: this.names, number: first?.n || null, letters: TEXT / this.k, em: this.em, width: this.wide / this.k }); this.busy = false; if (!this.box) return; if (job !== this.job) return this.order();
+    if (!page) return this.say('The notes did not load. ', el('button', { type: 'button', onclick: () => { this.say(''); this.order(); } }, 'Try again')); this.pages.set(line, page); this.stale(); this.at(this.place, this.on); this.order();
+  }
+  /** The line of a run as an element. It is made ahead of its time, and it waits unseen. A large one comes in pieces, with a pause after each: the page never stands still for an orchestra. */
+  node(q) {
+    const was = this.nodes.get(q), p = this.pages.get(this.runs[q]?.line); if (was || !p) return was; const box = el('div', { className: 'page' }), signs = new Map(), w = Math.max(this.wide / this.k, p.width), h = Math.max(this.high, this.top + p.high - p.top);
+    const view = `viewBox="0 ${p.top - this.top} ${w} ${h}" preserveAspectRatio="xMinYMin" aria-hidden="true"`; box.innerHTML = `<div class="now"></div><svg ${view}></svg><svg class="light" ${view}></svg>`; const [bar, svg, light] = box.children, scale = Math.min(this.wide / w, this.high * this.k / h), node = { box, p, signs, bar, svg, light, scale, half: this.half(q, p, w) };
+    box.style.height = `${this.high * this.k}px`; Object.assign(bar.style, { top: `${(this.top - 8) * scale}px`, height: `${(p.bottom - p.top + 16) * scale}px` });
+    const piece = i => { if (this.nodes.get(q) !== node) return; const g = document.createElementNS(svg.namespaceURI, 'g'); g.innerHTML = p.svg[i]; for (const e of g.querySelectorAll('[data-sign]')) signs.set(e.dataset.sign, [...(signs.get(e.dataset.sign) || []), e]); svg.append(g); if (i + 1 < p.svg.length) return void setTimeout(piece, 0, i + 1); node.whole = true; if (i) { this.stale(); this.at(this.place, this.on); } };
+    this.page.append(box); this.nodes.set(q, node); piece(0); return node;
+  }
+  /** Where only one line has room, the next one shows early, as when a player turns half a page: { at, x }. From this second on it stands left of x. That is the beginning of the last bar, or the middle of a bar that fills the line. */
+  half(q, p, w) {
+    if (this.m > 1 || q + 1 >= this.runs.length) return null; const last = this.runs[q].turns.at(-1), b = p.bars.find(b => b[0] === last.k); if (b[1] > w * .3) return { at: last.at, x: b[1] / w };
+    const from = this.mine[0].bars[last.k].w[0], m = p.moments.find(m => m[1] > w * .5 && m[1] < b[2]); return m ? { at: this.score.at(last.w + m[0] - from), x: (m[1] - 4) / w } : null;
+  }
+  /** Puts each line in its place. A line that is over makes room for later music, and the line that sounds never moves. */
+  arrange() {
+    const { r, m } = this, whole = q => this.node(q)?.whole, own = this.node(r); if (!whole(r)) return void this.order(); /* the engraver is late: what is there stays there */ this.say('');
+    const after = own.half && this.now >= own.half.at && whole(r + 1), seen = new Map(); for (let q = r; q < r + m; q++) { const s = q % m, to = q < this.runs.length ? q : q - m; if (to >= 0 && whole(to)) seen.set(to, [s, '']); }
+    if (after) { const x = `${(own.half.x * 100).toFixed(2)}%`; seen.set(r, [0, `inset(0 0 0 ${x})`]); seen.set(r + 1, [0, `inset(0 calc(100% - ${x} + 6px) 0 0)`]); }
+    this.node(r + m); for (const [q, n] of this.nodes) { const to = seen.get(q); if (!to && (q < r || q > r + m)) { n.box.remove(); this.nodes.delete(q); continue; } const s = n.box.style; s.visibility = to ? 'visible' : 'hidden'; if (to) { s.top = `${to[0] * this.high * this.k}px`; s.clipPath = to[1]; } } this.order();
+  }
+
+  // ---- the light ----
+  /** Which notes the visitor hears: only these get a light. */
+  hears(f) { this.spans = lights(this.score.events.filter(f)); this.next = 0; this.live.clear(); this.stale(); }
+  /** What is on the screen is not right any more. */
+  stale() { this.since = this.until = this.r = -1; this.last = Infinity; }
+  /** The music at second t. on: it sounds. Between two changes this costs nothing, and at a change only what is new gets another color. */
+  at(t, on = false) {
+    this.place = t; if (!this.box || (t >= this.since && t < this.until && on === this.on)) return; this.on = on; this.now = t; const i = Math.max(0, this.turns.findLastIndex(x => x.at <= t + TIED)), turn = this.turns[i], run = this.runs.findIndex(r => r.turns.includes(turn)), was = this.nodes.get(run)?.half, turned = run !== this.r; this.r = run;
+    const half = this.node(run)?.half, late = !!half && t >= half.at; if (turned || late !== this.late || was !== half) { this.late = late; this.arrange(); } const node = this.nodes.get(run);
+    if (node && node.bar !== this.mark?.bar) { if (this.mark) this.mark.bar.style.width = 0; this.mark = null; } if (node && turn !== this.mark?.turn) { const [, a, b] = node.p.bars.find(b => b[0] === turn.k); node.bar.style.left = `${a * node.scale}px`; node.bar.style.width = `${(b - a) * node.scale}px`; this.mark = { bar: node.bar, turn }; }
+    if (t < this.last) { this.next = 0; this.live.clear(); } this.last = t; while (this.spans[this.next]?.on <= t) this.live.add(this.spans[this.next++]); for (const l of this.live) if (l.off <= t) this.live.delete(l);
+    this.glow(on ? [...this.live].map(l => l.sign) : [], run);
+    this.since = t; this.until = node ? Math.min(this.turns[i + 1]?.at ?? Infinity, half && !late ? half.at : Infinity, this.spans[this.next]?.on ?? Infinity, ...[...this.live].map(l => l.off)) : this.since; if (!on) this.music.setAttribute('aria-valuenow', i + 1), this.music.setAttribute('aria-valuetext', this.name(turn));
+  }
+  /** The signs that have light now. Near the end of a line a long note can still stand in the line before. */
+  glow(signs, run) {
+    const want = new Set(signs); for (const [s, l] of this.lit) if (!want.has(s) || l.all !== l.node.signs.get(s) || (l.run !== run && this.nodes.get(run)?.signs.has(s))) { for (const e of l.copies) e.remove(); this.lit.delete(s); }
+    for (const s of want) if (!this.lit.has(s)) for (const q of [run, run - 1]) { const node = this.nodes.get(q), all = node?.signs.get(s); if (!all) continue; const copies = all.map(e => e.cloneNode(true)); node.light.append(...copies); this.lit.set(s, { run: q, node, all, copies }); break; }
+  }
+  /** Notes that sound without the music, because the visitor touched them. */
+  ring(events) { if (this.box && !this.play) { const signs = events.map(e => lights([e])[0]?.sign); this.glow(signs, [...this.nodes].find(([, n]) => signs.some(s => n.signs.has(s)))?.[0]); } }
+  name(turn) { const b = this.score.bars.findLast(b => b.w <= turn.w + TIED); return b?.n === 0 ? 'Upbeat' : `Bar ${b?.n ?? 1}`; }
+  /** The music begins, or it is over: play is what perform() returns, or null, and from is where it began. The clock of the ear moves the light, once for each picture of the screen. */
+  run(play, from = this.place) {
+    this.play = play; this.from = from; this.knob(); if (!play) { this.loop = null; if (this.box) this.stale(); return this.at(from); }
+    const loop = (this.loop = () => { if (loop !== this.loop || !this.box) return; if (!play.going) return this.run(null); requestAnimationFrame(loop); const t = play.time(); if (t > from) this.at(t + SCREEN, true); /* until the first note reaches the ear, this clock stands at the start */ }); requestAnimationFrame(loop);
+  }
+
+  // ---- the visitor ----
+  /** The second of the music at a place of the page, or null. */
+  time(e) {
+    const way = e.composedPath(), [q, n] = [...this.nodes].find(([, n]) => way.includes(n.box)) || []; if (!n) return null; const x = new DOMPoint(e.clientX, e.clientY).matrixTransform(n.light.getScreenCTM().inverse()).x, bar = n.p.bars.find(b => x < b[2]) || n.p.bars.at(-1), near = n.p.moments.filter(m => m[1] >= bar[1] && m[1] < bar[2]).reduce((a, m) => (!a || Math.abs(m[1] + 5 - x) < Math.abs(a[1] + 5 - x) ? m : a), null);
+    const turn = this.runs[q].turns.filter(t => t.k === bar[0]).reduce((a, t) => (!a || Math.abs(t.at - this.place) < Math.abs(a.at - this.place) ? t : a), null); return this.score.at(turn.w + (near ? near[0] - this.mine[0].bars[bar[0]].w[0] : 0));
+  }
+  step(by) { const i = this.turns.findLastIndex(x => x.at <= this.place + TIED), t = this.turns[clamp(Math.max(0, i) + by, 0, this.turns.length - 1)].at; if (this.play) this.seek(t); else { this.moved?.(t); this.at(t); } }
+}

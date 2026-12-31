@@ -20,6 +20,7 @@ export default {
 | `arg`, `setArg(a)` | What the scene shows, from the address `#scene-style-arg`. `setArg` changes the address without a new page. Use only small letters, digits, hyphens and points in it. A visitor can type anything there: look `arg` up in a list or a Map, and show something else if it is not there |
 | `open({ scene, arg })` | Goes to another page. The way back stays |
 | `rebuild(content)` | Shows a new drawing in place of this one. `refresh()`: the labels of this one changed |
+| `fold(on)` | On a phone the text at the bottom makes room for the drawing, or it comes back |
 | `sound` | `sound.play(id, note, { at, dur, force })` returns a voice with `stop()`. `sound.about(id)`, `sound.ready(id)` loads the recordings. Nothing sounds before a click or a key |
 | `still` | True for a picture and for a visitor who wants no motion: draw the final state, start no animation |
 | `eng` | The engine. `eng.touch()` draws again. `eng.highlight(node or list or null)` lights parts up. `eng.w`, `eng.h`: the size of the stage; below 620 it is a phone |
@@ -34,8 +35,8 @@ export default {
 | `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object |
 | `signs()` | Names that lie on the ground: `{ text, at, right, down, w, h, big, enter, align }`. `align` is `start` or `end`; without it the text stands in the middle |
 | `explode(t)`, `start`, `slide` | What the slider does, from 0 to 1, and its first value. Leave `explode` out if there is nothing to pull apart. `slide` is its name, if it is not "Take apart" |
-| `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`, or `eng.tune()` when only colors are new. Without a change do not call it: a still page must cost nothing |
-| `rests` | `true` for a drawing in which nothing moves by itself, also no line. The page then draws only after `eng.touch()`, `eng.tune()` or a move of the camera |
+| `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`, or `eng.tune()` when only colors are new. Without a change do not call it: a still page must cost nothing. For a small thing that moves in every picture call `eng.stir(...objects)`: only the part of the picture around them is drawn again. Such objects need `cast: false`, because their shadow would stay |
+| `rests` | `true` for a drawing in which nothing moves by itself, also no line. The page then draws only after `eng.touch()`, `eng.tune()` or a move of the camera. `tick` still runs, and after `eng.stir()` the page draws the small part without the labels |
 | `keys` | `{ id, range: [low, high, middle], pads }`: shows the keyboard for the instrument `id`. Then `note(n, on, force)` is called for each key |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
 | `point(d)`, `hint(d)`, `choose(d)`, `click()` | The pointer is on a thing; a word for it; a click on it; Escape. `rowsOf()` makes them for a list |
@@ -59,6 +60,51 @@ An object with `userData.part = { name, note, enter }` or `userData.label = { na
 - On a phone the panel at the side shows only `#part-panel`: put buttons and sliders of the scene into one box with it.
 - CSS of a scene goes into `src/scenes/<id>.css`. Use the variables of the page: `--paper`, `--ink`, `--soft`, `--signal`, `--font`, `--label`.
 
+## Rooms of the page Practice
+
+`src/scenes/practice.js` is a scene with rooms. Each room is one file in `src/scenes/practice/`, and its content is that of a scene: everything above is true for it too. Add a room in two steps:
+
+1. Write `src/scenes/practice/<id>.js` with `export default { build(app) }`.
+2. Add `{ id, name, load }` to `ROOMS` in `src/scenes/practice.js`. The buttons that go from room to room come from this list.
+
+- The address is `practice-<id>`, or `practice-<id>-<rest>`. The room gets only the rest in `arg`, and `setArg(rest)` writes the whole address. `practice-metrognome-96-3.4` opens the MetroGnome with 96 beats a minute in 3/4.
+- `side` already has the buttons of the rooms. Add the box `part-panel` with the class `practice` for the look of `src/scenes/practice.css`: `.fields` for labels with a list or a switch, `.lamps` for the row of beats.
+- `practice-read-violin-treble-lines` opens the note-reading game for a violin, in the treble clef, at the step "The five lines". The clef and the step can be missing.
+- Results may stay in `localStorage` of the device, inside `try`. Nothing is sent.
+
+These parts are for each scene, for example for a game or for the studies of a guide:
+
+| File | What it gives |
+| --- | --- |
+| `src/core/beat.js` | The meters, the beats of a metronome (`beatAt`) and of a score (`follow`), and the place of the baton at each moment (`pose`). Plain arithmetic, tested in Node |
+| `src/instruments/build/gnome.js` | The figure: `gnome(kit, { box })` returns `{ node, put, light, moves, lamp }` |
+| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and the stage use it |
+| `src/core/timing.js` | For a visitor who plays in time: the count before a line (`countIn`), the judge of each tap (`judge`), and the delay of a device (`delayOf`). Plain arithmetic, tested in Node |
+| `src/core/board.js` | Printed notes that lie on a plane of the drawing, with a light and with signs at the notes |
+| `src/sound/metronome.js`, `src/sound/click.js`, `src/sound/ear.js` | The clicks and the clock, see [SOUND.md](SOUND.md) |
+
+```js
+const boss = leader({ eng, kit, still }, { size: .8 }); root.add(boss.node);
+const up = boss.lead(score, from, speed), show = perform(score.events, sound, { from, speed, lead: up }); boss.follow(show); // boss.tick() in tick(), and boss.follow(null) at the end
+```
+
+The note-reading game:
+
+| File | What it does |
+| --- | --- |
+| `src/core/reader.js` | The steps (`COURSE`), the questions of a round (`round`), what comes back when (`learn`, `choose`, `again`), and the stars. Plain arithmetic, tested in Node |
+| `data/phrases.json` | Passages of the pieces that one player can read alone. `node tools/phrases.mjs` finds them |
+| `src/scenes/practice/read.js` | The room: the drawing, the panel, and the ways to answer |
+
+- To add a step, add a line to `COURSE`. A rhythm needs only its pieces from `CELLS`. The tests then ask its questions for each instrument and clef.
+- A question is a short text in ABC notation. So the game shows the same print as the score page, and the test reads the text back and compares the notes.
+- A tap counts at the time of its event, `event.timeStamp`. The clock of `src/sound/ear.js` says what the visitor heard then. The measured delay of the device is taken away after that.
+
+```js
+const board = new Board(eng, [topLeft, topRight, bottomLeft]); // three points of the drawing
+await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(sign, 'yes', 'G'); board.point(sign); board.place(); // board.place() in tick(), and board.end() at the end
+```
+
 ## Look at it
 
 ```sh
@@ -67,3 +113,21 @@ SIZE=390x780 PX=3e5 node tools/cam.mjs .local/shots phone 'scene=range&style=cop
 ```
 
 `EVAL='...'` runs code in the page first, for example `app.content.note(69, true)`. `JS_ONLY=1` prints the result and takes no picture. `LIVE=1` runs the page with movement. More pictures in one call are faster: the page stays open, and only the first one loads it. This tool needs Podman. Without it, look at the page in your browser.
+
+The conducting game:
+
+| File | What it does |
+| --- | --- |
+| `src/core/hand.js` | Finds the beats in the movement of a finger or a mouse: the lowest point, where the movement turns up. Plain arithmetic, tested in Node |
+| `src/core/following.js` | The players who follow the hand: `written(score)` gives the beats, and `Players` says where the music is at each second. Plain arithmetic, tested in Node |
+| `src/core/review.js` | Which groups need a sign, how loud the hand is beside the wish of the composer, and the review at the end. Plain arithmetic, tested in Node |
+| `src/scenes/practice/levels.js` | The levels, their pieces, and the addresses |
+| `src/scenes/practice/conduct.js` | The room. The ensemble is that of `src/scenes/stage.js`, seen from the place of the conductor |
+| `src/scenes/practice/pad.js` | The glass over the drawing: it reads the hand and draws its way |
+| `src/scenes/practice/desk.js` | The strip above the printed notes: the tempo, the loudness, the beats and the bar |
+
+- `practice-conduct-4-munich-1910` opens level 4 with that piece, `practice-conduct-4` with its first piece, and `practice-conduct-munich-1910` the free mode.
+- A place in the music is a number of beats: 3.5 is the middle of the fourth beat, and a number below 0 is in the count before the first note.
+- The players do not wait for a beat: they expect it. A small difference changes their tempo a little, and a large one, or the second one in the same direction, changes it at once. `led()` in [SOUND.md](SOUND.md) plays that.
+- The numbers in `hand.js` and `following.js` come from trials with hands that tremble, that are late, and that leave out or repeat a beat. Run the tests of both files after you change one.
+- To add a piece to a level, add its id to `pieces` in `levels.js`. The ensemble must have a score.

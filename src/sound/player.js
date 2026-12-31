@@ -17,7 +17,7 @@ export class Player {
     if (this.context) return this.context;
     const c = (this.context = new (globalThis.AudioContext || globalThis.webkitAudioContext)({ latencyHint: globalThis.matchMedia?.('(pointer: coarse)').matches ? 'balanced' : 'interactive' })) /* a phone needs a larger store of sound, or it crackles; Firefox chooses by itself */, end = c.createDynamicsCompressor();
     Object.assign(end.threshold, { value: -8 }); end.ratio.value = 12; end.attack.value = .002; end.release.value = .12;
-    this.out = c.createGain(); this.out.gain.value = this.muted ? 0 : this.loudness; this.out.connect(end); end.connect(c.destination); return c;
+    this.guard = end; this.out = c.createGain(); this.out.gain.value = this.muted ? 0 : this.loudness; this.out.connect(end); end.connect(c.destination); return c;
   }
   /** The way out of the notes that sound now. silence() closes it, and the next note opens a new one. */
   get way() { if (!this.open) { this.open = this.ctx.createGain(); this.open.connect(this.out); } return this.open; }
@@ -55,6 +55,9 @@ export class Player {
   }
   /** Mixes the notes of a piece ahead of time: see ahead.js. */
   async ahead(list) { return (await import('./ahead.js')).ahead(this, list); }
+  /** The same for a piece that someone conducts: see flowing() in ahead.js. top: up to here the compressor at the end leaves the sound alone. */
+  async flowing(...o) { return (await import('./ahead.js')).flowing(this, ...o); }
+  get top() { this.ctx; return 10 ** (this.guard.threshold.value / 20); }
   /** Ends all that sounds, also a bell that would ring on, and forgets the notes whose recordings are still on their way. */
   silence() { this.turn++; for (const v of this.voices) v.stop(); const old = this.open, t = this.context?.currentTime; this.open = null; if (!old) return; old.gain.setValueAtTime(1, t); old.gain.linearRampToValueAtTime(0, t + .15); setTimeout(() => old.disconnect(), 400); }
 }

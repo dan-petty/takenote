@@ -18,6 +18,7 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 | Range | One keyboard from the lowest to the highest note of music, and above it the notes that each instrument can play |
 | Sound | Why things make tones, and why a flute does not sound like a clarinet. Large strings, tubes, bars and skins swing in slow motion, and you change them |
 | Score | Short pieces as a score that you can play. You can change the text of the score, or write your own |
+| Practice | The MetroGnome beats the time like a conductor. You choose the tempo, the meter and what clicks between the beats. He can get faster step by step, or be silent for some bars while you keep the time. In another game you stand in front of nine ensembles, from Mantua in 1607 to Munich in 1910, and the players follow your hand. A third one teaches you to read notes, from the first landmark to a line of a real piece in time |
 
 | | | |
 | --- | --- | --- |
@@ -73,7 +74,7 @@ The button "Help", or the key `?`, shows all keys on the page.
 ## What the page knows about you
 
 - The page has no account, no cookies, no advertisements and no statistics.
-- Your browser keeps the loudness that you choose, and whether letters start commands and play notes. Until you close the tab, it also keeps whether the text is folded. These values stay in your browser.
+- Your browser keeps the loudness that you choose, and whether letters start commands and play notes. Until you close the tab, it also keeps whether the text is folded. The page Practice keeps your settings of the metronome, what you have learned in the note-reading game and which levels of the conducting game you have done, and the page also keeps whether you want to see the MetroGnome beside a piece. These values stay in your browser.
 - When you write your own score, the address holds its text after the `#`. The browser does not send that part to a server. Each person who has the link can read it.
 - The page asks for your MIDI keyboard only after you press "MIDI". It does not use the microphone.
 - The page loads three.js, abcjs and the letters of the drawings from jsDelivr, and its fonts from Google Fonts. The site itself is on GitHub Pages. As with each page on the web, these servers see your address.
@@ -108,6 +109,7 @@ Three files are made from others. A test fails when one of them is old:
 | Command | Writes | Run it after a change of |
 | --- | --- | --- |
 | `node tools/search.mjs` | `data/search.json`, the names that the search finds | An instrument, model, ensemble, piece or tour |
+| `node tools/phrases.mjs` | `data/phrases.json`, the passages for the note-reading game | A piece |
 | `node tools/sources.mjs` | `SOURCES.md` | A source |
 | `node tools/preload.mjs` | The list in `index.html` of the files that the browser gets at once | An `import`, a style or a small model |
 

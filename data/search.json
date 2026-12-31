@@ -433,6 +433,11 @@
 ["period-6","Synthesizer age","1968 to 1999"],
 ["period-7","Now","since 2000, the newest instruments"]
 ]},
+{"name":"Practice","scene":"practice","items":[
+["metrognome","MetroGnome: a metronome that you can see","tempo, beat, click, meter, baton, tap the tempo, practice, count",["Metronome","Conductor"]],
+["conduct","Conduct: the players follow your hand","conductor, baton, beat, downbeat, upbeat, cue, fermata, hold, dynamics, tempo, rubato, orchestra, game",["Conducting","Dirigent","Dirigieren"]],
+["read","Read music: a game that teaches notes","sight-reading, note names, staff, clef, rhythm, interval, chord, key signature, learn",["Sight-reading","Note reading","Solfège"]]
+]},
 {"name":"Page","scene":"range","items":[
 ["","Range: the lowest and the highest note","compass, pitch, great keyboard, size and pitch"],
 ["voice","Range: voices","compass, pitch",["Voices","Singers"]],

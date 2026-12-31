@@ -1,0 +1,32 @@
+// node --test src/sound/flow.test.mjs   A piece in small parts is the same sound as the tape makes in one: no seam, no click, no clipping.
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { Flow, SEAM } from './flow.js'; import { mixer } from './mixer.js'; import { Tape, padded } from './tape.js';
+const R = 48000, wave = (hz, sec = 1, top = .5) => padded(Float32Array.from({ length: R * sec }, (_, i) => top * Math.sin(2 * Math.PI * hz * i / R) * Math.min(1, i / 200))), db = v => 20 * Math.log10(v);
+/** The pieces as the page plays them: each SEAM samples over the one before. late: this piece never comes. */
+const joined = (pieces, late = -1) => { const n = pieces[0].length - SEAM, out = new Float32Array(n * pieces.length + SEAM); pieces.forEach((p, k) => { if (k !== late) p.forEach((v, i) => { out[k * n + i] += v; }); }); return out; };
+const notes = [['a', 0, 1000, 21000, 220, 1], ['b', 1, 9000, 40000, 331.7, 1.37], ['c', 0, 20990, 45000, 180, .81]].map(([, group, at, end, hz, step], i) => ({ i, group, at, end, shape: [{ data: wave(hz), step, loop: [4000, 4000 + Math.round(R / hz * 100)], gain: .3, fade: .15, tone: 6000, rise: .001 }] }));
+const run = (size, loud = () => [1, 1], top = 1) => { const f = new Flow(R, 2, top); for (const n of notes) f.know(n, n.shape); f.level(); const out = []; for (let from = 0; from < 60000; from += size) out.push(f.next({ next: size, start: notes.filter(n => n.at >= from && n.at < from + size).map(n => [n.i, n.at]), stop: notes.filter(n => n.end >= from && n.end < from + size).map(n => [n.i, n.end]), loud: loud(from + size) })); return { out, f }; };
+
+test('the pieces together are the tape, to 100 dB, whatever their size is', () => {
+  const tape = new Tape(R); for (const n of notes) tape.add({ ...n.shape[0], at: n.at, end: n.end }); const whole = tape.next(60000);
+  for (const size of [1920, 3840, 4801]) { const { out, f } = run(size), all = joined(out); let worst = 0; for (let i = 0; i < 60000; i++) worst = Math.max(worst, Math.abs(all[i + SEAM] - f.gain * whole[i])); assert.ok(db(worst) < -100, `${db(worst)} dB`); }
+});
+test('a loudness that changes has no step, and only its own group follows it', () => {
+  const { out } = run(3840, at => [at > 20000 ? 1.6 : .4, 1]), all = joined(out), still = joined(run(3840, () => [1, 1]).out); let step = 0; for (let i = 2; i < all.length; i++) step = Math.max(step, Math.abs(all[i] - 2 * all[i - 1] + all[i - 2]) - 4.2 * Math.abs(still[i] - 2 * still[i - 1] + still[i - 2])); assert.ok(step < 2e-3, `${step}`);
+});
+test('a piece that does not come leaves a gap with soft ends', () => { const { out } = run(3840), all = joined(out, 5), whole = joined(out); const bend = x => { let m = 0; for (let i = 2; i < x.length; i++) m = Math.max(m, Math.abs(x[i] - 2 * x[i - 1] + x[i - 2])); return m; }; assert.ok(bend(all) < 1.05 * bend(whole)); });
+test('a loud piece gets one gain that keeps it at the top, and a quiet piece is not blown up', () => { const { out } = run(3840, () => [1, 1], .1), high = joined(out).reduce((a, v) => Math.max(a, Math.abs(v)), 0); assert.ok(high < .1 * Math.sqrt(3) / 1.35 && high > .05, `${high}`); /* three even tones can meet in step, which is the worst case */ assert.equal(run(3840, () => [1, 1], 4).f.gain, 1); });
+test('the worker makes all sounds ready first, and tells how far it is', () => {
+  const said = [], take = mixer(m => said.push(m)), data = wave(440); take({ turn: 3, rate: R, notes: [{ key: 'x', i: 0, group: 0, at: 0, end: 9000, times: 2, step: 1, gain: .2, fade: .1, rise: .001 }, { make: 'bowed', more: { note: 60, hz: 261.6, force: .6 }, i: 1, group: 1, at: 100, end: 9000, times: 1 }], samples: [{ key: 'x', data: data.slice(1, -3), loop: null }], keys: ['x'], flow: 2, top: .4 });
+  assert.equal(said.at(-1).made, 1); take({ next: 4800, start: [[0, 0], [1, 100]], stop: [], loud: [1, 1] }); const { out, quiet, turn } = said.at(-1); assert.equal(turn, 3); assert.equal(out.length, 4800 + SEAM); assert.equal(quiet, false); assert.ok(out.slice(SEAM + 200).some(v => Math.abs(v) > .02));
+  take({ next: 48000, stop: [[0, 5000], [1, 5000]] }); take({ next: 48000 }); assert.equal(said.at(-1).quiet, true); assert.ok(said.at(-1).out.slice(SEAM).every(v => v === 0));
+});
+/** A sound card that writes down what it plays. */
+const card = () => { const c = { sampleRate: R, currentTime: 5, played: [], createBuffer: (_, n) => ({ n, copyToChannel(d) { this.data = d; } }), createGain: () => ({ gain: { setValueAtTime() {}, linearRampToValueAtTime() {} }, connect: x => x, soft: true }), createBufferSource: () => ({ connect(x) { this.to = x; return x; }, disconnect() {}, start(when, from = 0) { c.played.push({ when, from, soft: !!this.to.soft, data: this.buffer.data }); }, stop(t) { this.over = t; } }) }; return c; };
+test('the page plays each piece at its time, and a late one softly from its middle', async () => {
+  const { flowing } = await import('./ahead.js'), ctx = card(), data = wave(440).slice(1, -3), near_ = { note: 69, cents: 0, buffer: { getChannelData: () => data }, loop: [.2, .7] }, about = { files: { 69: 'a4', list: [near_] }, gain: 1 }, late = [], made = [], player = { ctx, way: {}, top: .4, about: async () => about };
+  const f = await flowing(player, [{ id: 'x', note: 69, force: .8, at: 0, dur: 1, group: 0, times: 2 }, { id: 'x', note: 76, force: .8, at: 1, dur: 1, group: 1 }], 2, { made: p => made.push(p), late: s => late.push(s) }); assert.equal(made.at(-1), 1); const rest = () => new Promise(r => setTimeout(r, 30));
+  f.next({ next: 4800, start: [[0, 0]], stop: [], loud: [1, 1] }, 5.5); f.next({ next: 4800, start: [], stop: [[0, 6000]], loud: [1, 1] }, 5.6); await rest(); assert.deepEqual(ctx.played.map(p => +p.when.toFixed(4)), [5.495, 5.595]); assert.ok(ctx.played.every(p => !p.soft && p.data.length === 4800 + SEAM)); assert.ok(ctx.played[0].data.some(v => Math.abs(v) > .05)); assert.equal(f.quiet, false);
+  ctx.currentTime = 5.75; f.next({ next: 4800, start: [], stop: [], loud: [1, 1] }, 5.7); await rest(); const p = ctx.played.at(-1); assert.ok(p.soft); assert.ok(Math.abs(p.when - p.from - 5.695) < 1e-6); assert.ok(Math.abs(late[0] - .055) < 1e-6); f.next({ next: 48000, stop: [] }, 5.8); await rest(); f.next({ next: 4800 }, 6.8); await rest(); assert.equal(f.quiet, true);
+  const n = ctx.played.length; await flowing(player, [{ id: 'x', note: 69, force: .8, at: 0, dur: 1, group: 0 }], 1); f.next({ next: 4800 }, 7); await rest(); assert.equal(ctx.played.length, n); // a new piece ends the old one
+});

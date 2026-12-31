@@ -10,11 +10,13 @@ export class Tape {
   constructor(rate) { this.rate = rate; this.at = 0; this.waiting = []; this.voices = []; }
   /**
    * A note. at: its first sample on the tape. data: from padded(). step: samples of the data for each one of the tape, so 2 is an octave higher. loop: [from, to] in samples of the data. gain.
-   * end: the sample at which the key goes up, and fade: the seconds until it is quiet then; without end it rings until the data is over. rise: seconds from silence to full. tone: Hz of a lowpass, or 0.
+   * end: the sample at which the key goes up, and fade: the seconds until it is quiet then; without end it rings until the data is over, or until lift(). rise: seconds from silence to full. tone: Hz of a lowpass, or 0. Returns the voice, for lift().
    */
   add({ at, data, step = 1, loop = null, gain = 1, end = Infinity, fade = .18, rise = 0, tone = 0 }) {
-    this.waiting.push({ at: Math.round(at), data, step, loop, gain, end: Math.round(end), over: end + fade * 2.5 * this.rate, fall: Math.exp(-3 / (fade * this.rate)), rise: rise * this.rate, f: lowpass(tone, this.rate), pos: 0, level: 1, x1: 0, x2: 0, y1: 0, y2: 0 });
+    const tail = fade * 2.5 * this.rate, v = { at: Math.round(at), data, step, loop, gain, end: Math.round(end), tail, over: end + tail, fall: Math.exp(-3 / (fade * this.rate)), rise: rise * this.rate, f: lowpass(tone, this.rate), pos: 0, level: 1, x1: 0, x2: 0, y1: 0, y2: 0 }; this.waiting.push(v); return v;
   }
+  /** The key of a voice goes up at this sample: for a note whose end nobody knew when it began. */
+  lift(v, end) { v.end = Math.round(Math.max(end, this.at)); v.over = v.end + v.tail; }
   /** The next n samples. */
   next(n) {
     const out = new Float32Array(n), from = this.at, to = (this.at += n); this.waiting = this.waiting.filter(v => { if (v.at >= to) return true; this.voices.push(v); return false; }); this.voices = this.voices.filter(v => this.play(v, out, from, to)); return out;
