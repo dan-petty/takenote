@@ -2,7 +2,7 @@
 // The sound card is the clock: sound/metronome.js gives it the clicks ahead of time and says which moment one hears now, and tick() puts his arm where it belongs at that moment. Only his arm, his hat and his lamp are drawn again.
 import { BETWEEN, FASTEST, METERS, SINK, SLOWEST, beatAt, betweenOf, meterOf, namesOf, sinkAt, tapper, wayOf } from '../../core/beat.js';
 import { kept } from '../../core/kept.js';
-import { button, cite, credits, el } from '../../core/notes.js';
+import { button, cite, credits, el, tellUs } from '../../core/notes.js';
 import { M } from '../../core/materials.js';
 import { SIZE, gnome, tipAt } from '../../instruments/build/gnome.js';
 import { CLICKS } from '../../sound/click.js';
@@ -43,7 +43,7 @@ export default {
 
     // ---- begin and stop ----
     const state = () => { const on = asked || m.going; go.textContent = on ? 'Stop' : 'Start'; go.classList.toggle('going', on); says.setAttribute('aria-live', on ? 'off' : 'polite'); /* the clicks are what one listens to */ if (!on) { says.textContent = ''; lock?.release().catch(() => {}); lock = null; if (last) sink = { from: last, at: performance.now() }; show(null, 0); words(); } };
-    const quiet = e => { console.warn(e.message); asked = false; m.stop(); state(); says.textContent = 'This sound did not load. Try the soft click.'; };
+    const quiet = e => { console.warn(e.message); asked = false; m.stop(); state(); says.replaceChildren('This sound did not load. Try the soft click. ', ...tellUs('sound')); };
     async function toggle() {
       if (asked || m.going) { asked = false; m.stop(); return state(); } asked = true; sink = null; beat = null; state(); says.textContent = 'He lifts the baton.'; try { await m.start(); } catch (e) { return quiet(e); } asked = false; state(); if (still) follow();
       try { lock = await navigator.wakeLock?.request('screen'); if (!m.going) lock?.release(); } catch { /* the screen may sleep then */ }

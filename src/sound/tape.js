@@ -2,6 +2,7 @@
 // Plain arithmetic without browser code: it runs in a worker, see mixer.js, and Node can test it.
 import { Limiter } from './level.js';
 import { Room } from './room.js';
+import { strength } from './shape.js';
 import { between, HALF, kernel, PHASES, stretch, TAPS } from './sinc.js';
 
 /** The tape is made in blocks of this size, whatever the page asks for: so each size of its pieces gives the same tape. */
@@ -14,9 +15,6 @@ export const OPEN = { ahead: 0, see() {}, gains: () => [1, 1] };
 const ease = Float32Array.from({ length: EASE + 2 }, (_, i) => { const u = Math.min(1, i / EASE); return Math.sin(Math.PI / 2 * u * u * (3 - 2 * u)); });
 /** The lowpass of a BiquadFilterNode: [b, a1, a2], where b counts once, twice and once, or null when it lets everything through. */
 function lowpass(hz, rate) { if (!hz || hz >= rate * .45) return null; const w = 2 * Math.PI * hz / rate, c = Math.cos(w), a = Math.sin(w) / (2 * 10 ** .05), n = 1 + a; return [(1 - c) / 2 / n, -2 * c / n, (1 - a) / n]; }
-
-/** The height at x of a line through these points: [[x, height], ...]. */
-export function along(points, x) { const k = points.findIndex(p => p[0] > x); if (k < 1) return points.at(k)[1]; const [a, g] = points[k - 1], [b, h] = points[k]; return g + (h - g) * (x - a) / (b - a); }
 
 /** A recording at one pitch. It is converted once, as far as the notes need it, and then each note only adds it: a piece has thousands of notes and some hundred different sounds. */
 export class Pitched {
@@ -35,20 +33,21 @@ export class Pitched {
 }
 
 export class Tape {
-  /** room: a name of ROOMS in room.js, or null for none. gain: how loud the whole tape is. limiter: OPEN for a tape that must not look ahead. */
-  constructor(rate, { room = null, gain = 1, limiter = new Limiter(BLOCK, rate) } = {}) {
-    Object.assign(this, { rate, gain, mixed: 0, waiting: [], voices: [], room: room && new Room(rate, room), limiter, out: [], used: 0, one: new Float32Array(BLOCK), wet: new Float32Array(BLOCK), still: 0 });
+  /** room: a name of ROOMS in room.js, or null for none. gain: how loud the whole tape is. free: strings that answer, from answer.js. limiter: OPEN for a tape that must not look ahead. */
+  constructor(rate, { room = null, gain = 1, free = null, limiter = new Limiter(BLOCK, rate) } = {}) {
+    Object.assign(this, { rate, gain, free, mixed: 0, waiting: [], voices: [], room: room && new Room(rate, room), limiter, out: [], used: 0, one: new Float32Array(BLOCK), sides: [0, 1, 2].map(() => new Float64Array(BLOCK)) /* left, right and what goes to the room: adding is faster without a change of the numbers */, still: 0 });
   }
   /**
    * A note. at: its first sample on the tape. sound: a Pitched. from: where in the sound it begins. gain. pan: -1 is left, 1 is right. wet: how much of it goes to the room. tone: Hz of a lowpass, or 0.
    * rise: samples from silence to full, 0 for a stroke. end: the sample at which the key goes up, and fall: the samples until it is quiet then; without end it rings until the sound is over. bound: the next note takes over while this one falls, so both cross with the same strength. swell: how much louder the middle is than the ends, .1 is 10 %. grow: [[sample after at, gain]], in this order: the gain goes in a line from point to point, for a note that the score makes louder or softer.
    * slide: { n, by }: over the first n samples the pitch comes from below (by < 0) or above, by so many parts of the frequency.
+   * life: from alive.js. It reads the recording by itself, also the slide. own: the free strings do not hear it, because the instrument has them itself, or because it is a click.
    * by: { from, to }, the gain of its group at the beginning and at the end of a block, see flow.js. Returns the voice, for lift().
    */
-  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, grow = null, slide = null, by = null }) {
+  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, grow = null, slide = null, life = null, own = false, by = null }) {
     [at, end, from, rise, fall] = [at, end, from, rise, fall].map(Math.round); const f = lowpass(tone, this.rate), a = (pan + 1) * Math.PI / 4, o = slide ? Math.round(slide.by * slide.n / 2) : 0, n = o && from > TAPS && from + slide.n + Math.abs(o) + TAPS < sound.end ? Math.round(slide.n) : 0, off = n && o;
-    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, grow, by, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0 };
-    sound.want = Math.max(sound.want, from + off + v.stop - at); let i = this.waiting.length; this.waiting.push(v); while (i > 0 && this.waiting[i - 1].at > at) { this.waiting[i] = this.waiting[i - 1]; i--; } this.waiting[i] = v; return v;
+    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, grow, by, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0, life, own, on: true };
+    if (!life) sound.want = Math.max(sound.want, from + off + v.stop - at); let i = this.waiting.length; this.waiting.push(v); while (i > 0 && this.waiting[i - 1].at > at) { this.waiting[i] = this.waiting[i - 1]; i--; } this.waiting[i] = v; return v;
   }
   /** The key of a voice goes up at this sample: for a note whose end nobody knew when it began. */
   lift(v, end) { v.end = Math.round(end); v.stop = Math.min(v.stop, v.end + v.fall); }
@@ -65,14 +64,14 @@ export class Tape {
   }
   /** Mixes one more block. */
   block() {
-    const from = this.mixed * BLOCK, l = new Float32Array(BLOCK), r = new Float32Array(BLOCK), { wet, waiting, voices, gain } = this; wet.fill(0); let n = 0; while (n < waiting.length && waiting[n].at < from + BLOCK) n++; if (n) voices.push(...waiting.splice(0, n));
-    let k = 0; for (const v of voices) if (this.play(v, from, l, r, wet)) voices[k++] = v; voices.length = k;
-    this.room?.play(wet, l, r); let top = 0; for (let i = 0; i < BLOCK; i++) { top = Math.max(top, Math.abs(l[i] *= gain), Math.abs(r[i] *= gain)); } this.still = top < 1e-4 ? this.still + BLOCK : 0; this.limiter.see(l, r, top); this.out.push([l, r]); this.mixed++;
+    const from = this.mixed * BLOCK, { sides: [l, r, wet], waiting, voices, gain, free } = this, left = new Float32Array(BLOCK), right = new Float32Array(BLOCK); l.fill(0); r.fill(0); wet.fill(0); let n = 0; while (n < waiting.length && waiting[n].at < from + BLOCK) n++; if (n) voices.push(...waiting.splice(0, n));
+    const some = own => { for (const v of voices) if (v.own === own) v.on = this.play(v, from, l, r, wet); }; some(false); free?.hear(l, r); some(true); free?.play(l, r, wet);
+    let k = 0; for (const v of voices) if (v.on) voices[k++] = v; voices.length = k; this.room?.play(wet, l, r); let top = 0; for (let i = 0; i < BLOCK; i++) { const p = Math.abs(left[i] = l[i] * gain), q = Math.abs(right[i] = r[i] * gain); if (p > top) top = p; if (q > top) top = q; } this.still = top < 1e-4 ? this.still + BLOCK : 0; this.limiter.see(left, right, top); this.out.push([left, right]); this.mixed++;
   }
   /** Adds a voice to a block. Returns true when it goes on after that. */
   play(v, from, l, r, wet) {
-    const { sound: s, at, end, rise, fall, n, off, swell, grow, by } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, shaped = up || down || begun < n, last = Math.min(end, v.stop) - at, loud = i => { const u = Math.min(1, (begun + i) / last); return (1 + swell * 4 * u * (1 - u)) * (grow ? along(grow, begun + i) : 1) * (by ? by.from + (by.to - by.from) * i / BLOCK : 1); };
-    for (let i = a; i < b;) {
+    const { sound: s, at, end, rise, fall, n, off, swell, grow, by } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, shaped = up || down || begun < n || v.life, last = Math.max(1, Math.min(end, v.stop) - at), loud = i => strength(begun + i, last, swell, grow) * (by ? by.from + (by.to - by.from) * i / BLOCK : 1);
+    if (v.life) v.life.read(one, a, b, (v.from + begun + a) * s.step); else for (let i = a; i < b;) {
       if (begun + i < n) { // the pitch still slides: read between the samples
         const t = kernel(1), to = Math.min(b, n - begun); s.fill(v.from + begun + to + off + TAPS); for (; i < to; i++) { const p = (begun + i) / n; one[i] = between(s.y, Math.round((v.from + begun + i + off * (p + Math.sin(Math.PI * p) / Math.PI)) * PHASES), t); } continue;
       }
@@ -87,6 +86,6 @@ export class Tape {
   /** Adds m samples of x, from k on, to the block at i, through the tone of the voice. Its gain goes from g to h. */
   mix(v, x, k, i, m, g, h, l, r, wet) {
     const { l: gl, r: gr, w: gw, b, a1, a2 } = v, d = (h - g) / m, end = i + m; if (!b) { for (; i < end; i++, k++, g += d) { const y = x[k] * g; l[i] += y * gl; r[i] += y * gr; wet[i] += y * gw; } return; } let { z1, z2 } = v;
-    for (; i < end; i++, k++, g += d) { const u = b * x[k], y = u + z1, z = y * g; z1 = 2 * u - a1 * y + z2; z2 = u - a2 * y; l[i] += z * gl; r[i] += z * gr; wet[i] += z * gw; } v.z1 = z1; v.z2 = z2;
+    for (; i < end; i++, k++, g += d) { const u = b * x[k], y = u + z1, z = y * g; z1 = 2 * u + z2 - a1 * y; /* in this order the processor waits least */ z2 = u - a2 * y; l[i] += z * gl; r[i] += z * gr; wet[i] += z * gw; } v.z1 = z1; v.z2 = z2;
   }
 }

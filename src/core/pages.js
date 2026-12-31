@@ -10,8 +10,3 @@ export function pageOf(scene, arg = '') {
   const id = scene === 'workshop' ? modelOf(arg)?.id : arg;
   return FOLDER[scene] && /^[a-z0-9-]+$/.test(id || '') && !NONE[scene]?.test(id) ? `${FOLDER[scene]}/${id}/` : null;
 }
-/** The form that reports a wrong fact, with the address of the drawing filled in. Only plain names go into it: the address of a visitor's own score holds its text, so that stays out. */
-export function mistake(home, { scene, style, arg = '' }) {
-  const at = [scene, style, /^[a-z0-9-]+$/.test(arg) && arg].filter(Boolean).join('-');
-  return `${REPO}/issues/new?${new URLSearchParams({ template: 'wrong-fact.yml', page: scene ? `${home}#${at}` : home })}`;
-}

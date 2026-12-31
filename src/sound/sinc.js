@@ -1,4 +1,5 @@
 // Reads a sound between its samples, for another pitch and for the true height of a peak. Plain arithmetic, so that node can test it.
+import { fast } from './simd.js';
 export const TAPS = 14, HALF = TAPS / 2, PHASES = 2048; const BETA = 8.6;
 const bessel = v => { let s = 1, t = 1; for (let k = 1; k < 30; k++) { t *= (v / 2 / k) ** 2; s += t; } return s; }, kernels = new Map(); let hill = null; /* a Kaiser window */
 /** Samples with 7 more before and after them, so that nobody has to ask for the ends. loop: see tail(). */
@@ -14,13 +15,16 @@ export function kernel(step) {
   for (let p = 0; p < PHASES; p++) { let sum = 0; for (let k = 0; k < TAPS; k++) { const x = Math.PI * cut * place(p, k); sum += t[p * TAPS + k] = (x ? Math.sin(x) / x : 1) * hill[p * TAPS + k]; } for (let k = 0; k < TAPS; k++) t[p * TAPS + k] /= sum; }
   kernels.set(cut, t); return t;
 }
-/** Writes y from sample `from` to `to`: each one is read `pace` parts of a sample further on in x. All counts are small whole numbers: with fractions this loop needs ten times as long. */
-export function stretch(x, y, from, to, pace, t) {
-  const whole = Math.floor(pace / PHASES), part = pace % PHASES, at = from * pace; let i = Math.floor(at / PHASES) + 1, p = at % PHASES;
-  for (let n = from; n < to; n++) {
-    const a = p * TAPS; y[n] = x[i] * t[a] + x[i + 1] * t[a + 1] + x[i + 2] * t[a + 2] + x[i + 3] * t[a + 3] + x[i + 4] * t[a + 4] + x[i + 5] * t[a + 5] + x[i + 6] * t[a + 6] + x[i + 7] * t[a + 7] + x[i + 8] * t[a + 8] + x[i + 9] * t[a + 9] + x[i + 10] * t[a + 10] + x[i + 11] * t[a + 11] + x[i + 12] * t[a + 12] + x[i + 13] * t[a + 13];
-    i += whole; p += part; if (p >= PHASES) { p -= PHASES; i++; }
+/** Writes n samples to y, from y[to] on. The first one is read at `place`, in samples behind x[base], the next one a step further on, and so on, and each step is longer than the last one by `more`. x[base] is the first of the 14 samples around the place 0. t: from kernel(). */
+export function read(x, base, place, step, more, y, to, n, t) { if (!fast(x, base, place, step, more, y, to, n, t, TAPS)) plain(x, base, place, step, more, y, to, n, t); }
+/** The same without WebAssembly. */
+export function plain(x, base, place, step, more, y, to, n, t) {
+  for (const end = to + n; to < end; to++) {
+    const q = (place * PHASES) | 0 /* not rounded up: behind the last sample there is nothing */, i = base + (q >> 11), a = (q & 2047) * TAPS; y[to] = x[i] * t[a] + x[i + 1] * t[a + 1] + x[i + 2] * t[a + 2] + x[i + 3] * t[a + 3] + x[i + 4] * t[a + 4] + x[i + 5] * t[a + 5] + x[i + 6] * t[a + 6] + x[i + 7] * t[a + 7] + x[i + 8] * t[a + 8] + x[i + 9] * t[a + 9] + x[i + 10] * t[a + 10] + x[i + 11] * t[a + 11] + x[i + 12] * t[a + 12] + x[i + 13] * t[a + 13];
+    place += step; step += more;
   }
 }
+/** Writes y from sample `from` to `to`: each one is read `pace` parts of a sample further on in x. */
+export function stretch(x, y, from, to, pace, t) { const at = from * pace; read(x, Math.floor(at / PHASES) + 1, at % PHASES / PHASES, pace / PHASES, 0, y, from, to - from, t); }
 /** The value of x at a place that is counted in parts of a sample. t: from kernel(). There must be 7 samples on both sides. */
 export function between(x, pos, t) { let y = 0, i = Math.floor(pos / PHASES) - HALF + 1, a = (pos % PHASES) * TAPS; for (const end = a + TAPS; a < end; a++, i++) y += x[i] * t[a]; return y; }

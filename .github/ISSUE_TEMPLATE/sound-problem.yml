@@ -1,0 +1,49 @@
+name: Report a sound problem
+description: Something sounds wrong, crackles, or does not sound at all.
+title: "Sound problem: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for listening so well. A few words are enough, and you do not need to know anything about music.
+        Reports here are **public**, so please write nothing private. You need a free GitHub account to send one. Without it, write an email to contact@danielpetty.com.
+  - type: dropdown
+    id: wrong
+    attributes:
+      label: What is wrong?
+      multiple: true
+      options:
+        - Crackles or clicks
+        - The start or the end of a note
+        - It does not sound like the instrument
+        - Wrong pitch
+        - Too loud or too soft
+        - The light and the sound do not come together
+        - No sound
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: headphones
+    attributes:
+      label: How did you listen?
+      options:
+        - With headphones
+        - Without headphones
+        - Both, and it is the same
+  - type: textarea
+    id: more
+    attributes:
+      label: Tell us more
+      description: For example, which note or which moment, and what you did before.
+  - type: textarea
+    id: real
+    attributes:
+      label: "If you play this instrument: what does a real one do?"
+      description: A link to a recording helps most. Best is one with a free license, because the site may use it.
+  - type: textarea
+    id: facts
+    attributes:
+      label: What the page knows
+      description: The link on the site fills this in. You can change or delete it. If it is empty, write the address of the page, the instrument and your browser.
