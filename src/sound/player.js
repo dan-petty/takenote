@@ -4,7 +4,7 @@ import { hz } from '../core/music.js';
 import { Ear } from './clock.js';
 import { clean, Gate, homes } from './gate.js';
 import { hit } from './level.js';
-import { recipes } from './recipes.js';
+import { recipes, there } from './recipes.js';
 
 /** The highest peak of a recording from each tenth of a second to its end. */
 function peaks(buffer) { const x = buffer.getChannelData(0), n = Math.round(buffer.sampleRate / 10), l = new Array(Math.ceil(x.length / n)).fill(0); let top = 0; for (let k = l.length - 1; k >= 0; k--) { for (let i = k * n; i < Math.min(x.length, k * n + n); i += 3) top = Math.max(top, x[i], -x[i]); l[k] = top; } return l; }
@@ -57,7 +57,7 @@ export class Player {
   fail(e, turn = this.turn) { console.warn(e.message); if (turn === this.turn) this.failed?.(); }
   /** Loads the recordings of an instrument. Safe to call again. */
   async ready(id) {
-    const s = await this.about(id); if (!s?.files) return s; const key = s.files; this.used.set(key, performance.now()); if (this.buffers.has(key)) return this.buffers.get(key).then(() => s);
+    const s = await this.about(id); await there(s?.recipe); if (!s?.files) return s; const key = s.files; this.used.set(key, performance.now()); if (this.buffers.has(key)) return this.buffers.get(key).then(() => s);
     const c = this.ctx, all = Promise.all(Object.entries(s.files).map(async ([n, f]) => { const r = await fetch(this.root + f); if (!r.ok) throw new Error(`${f}: ${r.status}`); return { note: +n, cents: s.cents?.[n] || 0, buffer: await c.decodeAudioData(await r.arrayBuffer()), loop: s.loops?.[n] }; })).then(list => (key.list = list.sort((a, b) => a.note - b.note)));
     this.buffers.set(key, all); all.catch(() => this.buffers.delete(key)); await all; this.used.set(key, performance.now()); this.tidy(); return s;
   }

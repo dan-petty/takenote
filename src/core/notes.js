@@ -1,5 +1,5 @@
 // Text beside a drawing: elements, lines with their sources, and the sources as credits.
-import { MAIL, report } from './report.js';
+import { unheard } from './library.js'; import { MAIL, report } from './report.js';
 export const el = (t, o, ...kids) => { const e = Object.assign(document.createElement(t), o); for (const [k, v] of Object.entries(o || {})) if (/^(aria-|data-|role$)/.test(k)) e.setAttribute(k, v); e.append(...kids.flat().filter(x => x != null && x !== false)); return e; };
 /** The small label above a list in the side panel. */
 export const tag = (id, text) => el('label', { className: 'tag', htmlFor: id }, text);
@@ -9,6 +9,8 @@ export const cite = r => (r ? el('a', { href: r.url, title: r.title, target: '_b
 export const cites = (a, b) => (b ? [cite(a), ' and ', cite(b)] : [cite(a)]);
 export const button = (text, onclick, className = 'line') => el('button', { type: 'button', className, onclick }, text);
 export const credits = refs => refs.map(r => ({ what: r.publisher, text: r.title, url: r.url, ...(r.licence && { licence: r.licence, licenceUrl: r.licenceUrl }) }));
+/** Why an instrument (x) has no sound here, and where one can hear its players. */
+export const silence = x => { const { text, ref } = unheard(x); return ref ? [`${text} `, cite(ref)] : [text]; };
 /** Where a sound comes from, in words. s: the answer of sound.about(). A recording names its license, and a calculated sound says so first. */
 export function origin(s) {
   if (!s) return ['There is no sound for it yet.']; const text = (s.what || '').replace(/^Calculated: /, ''), whole = `${text.charAt(0).toUpperCase()}${text.slice(1)}${/[.!?]$/.test(text) || !text ? '' : '.'}`;

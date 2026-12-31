@@ -17,7 +17,7 @@ test('a disputed fact brings both of its sources', () => {
 });
 
 test('a page knows who has no sound, and says the reason where there is one', async () => {
-  const [a, b, c] = [{ id: 'a' }, { id: 'b' }, { id: 'c', silent: 'Only its own people may hear it.' }], sound = { about: async id => (id === 'a' ? { recipe: 'reed' } : null) }; assert.deepEqual([...await mutes([a, b, c], sound)], [b, c]); assert.match(unheard(b), /no sound of it yet/); assert.equal(unheard(c), c.silent);
+  const [a, b, c] = [{ id: 'a' }, { id: 'b' }, { id: 'c', silent: { text: 'Only its own people may hear it.', ref: null } }], sound = { about: async id => (id === 'a' ? { recipe: 'reed' } : null) }; assert.deepEqual([...await mutes([a, b, c], sound)], [b, c]); assert.match(unheard(b).text, /no sound of it yet/); assert.equal(unheard(c), c.silent);
 });
 
 test('a period of the music of Europe names nothing from elsewhere', () => {

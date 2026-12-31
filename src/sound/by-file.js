@@ -105,7 +105,7 @@ export class FilePlayer extends Player {
       return [{ free: !!s.rings, slow: dur == null && fade > .35, at: from, end: s.rings ? null : end, data, loop, step, gain: loud * gain, tone: hz, rise: (near.loop && !s.rings ? .006 : .001) * RATE, fall }];
     }
     if (Object.hasOwn(makes, s.recipe)) { const { hum, ...o } = s.with ?? {}, { notes: low = [], ...more } = hum ?? {}; return [{ free: !!o.free, slow: dur == null && !!o.answers, at: from, end, gain, make: s.recipe, more: { ...o, note, hz: hz(note + bend), force } }, ...low.map(({ note, db = 0, ...own }) => ({ free: !!o.free, at: from, end, gain: gain * lin(db) * loud(.7) / loud(.8), make: s.recipe, more: { ...o, ...more, ...own, note, hz: hz(note), force: .8 } }))]; }
-    const n = { note, force, bend, dur }, { rings, left } = after(s, n), held = dur == null && !rings, sides = await offline(s, rings ? { ...n, dur: dur ?? .06 } : n); 
+    const n = { note, force, bend, dur }, { rings, left } = after(s, n), held = dur == null && !rings, sides = await offline(s, rings ? { ...n, dur: dur ?? .06 } : n);
     return sides.map((data, i) => ({ free: rings, slow: dur == null && left > .3, at: from, end: null, data, step: 1, gain, side: sides[1] ? i * 2 - 1 : 0, rise: 0, fall: rings ? 0 : left * RATE, other: held && ((secs, dur) => offline(s, { ...n, dur }, secs)) }));
   }
   /** An instrument has opened: the notes that the visitor can reach get their elements now, and then a key has its sound at once. notes: from the most likely one on, each a key or { note, bend }. dur, force: as in play(), for notes that the page itself will play as an answer. */

@@ -61,7 +61,7 @@ Each file in `data/instruments/` holds one group of instruments. The regional in
 | `own` | The names in the language and the writing of the players: `[{ "text": "عود", "lang": "ar", "say": "ood" }]`. `say` helps an English reader. Leave it out if there is none |
 | `tones` | `null`, or the notes of an instrument that has only some notes or other steps than a piano: `{ "what", "notes": [[62, 0], [64, -14]], "ref" }`. Each note is a key and its cents, from -50 to 50. The first sentence of `what` says to a visitor what the scale is. The keyboard, the strip and the sound of the page then have only these notes |
 | `respect` | `null`, or one or two sentences that the page shows to a visitor about an instrument that is sacred, or that has a painful history |
-| `silent` | `null`, or the reason why the page has no sound of it and will get none. Without it an instrument that is not in `data/sounds.json` says that the sound is not there yet |
+| `silent` | `null`, or `{ "text": "...", "ref": 3 }`: the reason why the page has no sound of it, and the page where one can hear or see its players. `ref` can be `null`. Without it an instrument that is not in `data/sounds.json` says that the sound is not there yet |
 | `ref`, `refs` | Positions in the list `refs` of this file. The first one is 0 |
 
 ## Regions of the world

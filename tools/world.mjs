@@ -23,7 +23,7 @@ export const regionAt = at => { let best = -2, id; for (const [r, l] of Object.e
 /** The same page with another ending is the same source. */
 const plain = url => url.replace(/^http:/, 'https:').replace(/#.*$/, '').replace(/\/$/, '');
 /** Every place of an entry that names a source: [the object, its key]. */
-function* cites(x) { for (const o of [x.range, x.home, x.tones, ...(x.sizes || []), ...(x.quirks || []), ...(x.hear || [])]) for (const k of ['ref', 'more']) if (Number.isInteger(o?.[k])) yield [o, k]; for (const i of (x.refs || []).keys()) yield [x.refs, i]; }
+function* cites(x) { for (const o of [x.range, x.home, x.tones, x.silent, ...(x.sizes || []), ...(x.quirks || []), ...(x.hear || [])]) for (const k of ['ref', 'more']) if (Number.isInteger(o?.[k])) yield [o, k]; for (const i of (x.refs || []).keys()) yield [x.refs, i]; }
 
 /** Links that an editor adds. not: these are no ancestors, only relatives. What an instrument grew out of is not also a relative. */
 export const link = (x, { not = [], ...more } = {}) => { for (const [k, l] of Object.entries({ ...more, relatives: [...(more.relatives || []), ...not] })) x.links[k] = [...new Set([...(x.links[k] || []), ...l])]; x.links.earlier = x.links.earlier.filter(i => !not.includes(i)); x.links.relatives = x.links.relatives.filter(i => !x.links.earlier.includes(i)); return x; };

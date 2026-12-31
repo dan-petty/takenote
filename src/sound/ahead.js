@@ -7,6 +7,7 @@ import { gainFor, profile, SLICE, USUAL } from './level.js';
 import { way } from './live.js';
 import { offline, RATE } from './nodes.js';
 import { heard } from './player.js';
+import { there } from './recipes.js';
 import { familyOf, joint, shape } from './shape.js';
 import { padded } from './sinc.js';
 import { atOnce, gently, pause } from './steps.js';
@@ -26,7 +27,7 @@ const open = () => (line ??= new Promise((done, not) => {
 /** A mixer that gets no work for a minute goes, with all that it holds. */
 const leave = to => { clearTimeout(idle); idle = setTimeout(() => { line = null; to.end(); }, REST); };
 /** The way to the mixer, and what the list says about each instrument. */
-const known = async (player, list) => { const ids = [...new Set(list.map(e => e.id))], [to, ...all] = await Promise.all([open(), ...ids.map(id => player.about(id)), pause()]), about = new Map(ids.map((id, i) => [id, all[i]])); if (!player.reel /* there they are notes of the tape */) await weigh(list, about); return [to, about]; };
+const known = async (player, list) => { const ids = [...new Set(list.map(e => e.id))], [to, ...all] = await Promise.all([open(), ...ids.map(id => player.about(id)), pause()]), about = new Map(ids.map((id, i) => [id, all[i]])); await Promise.all(all.map(s => there(s?.recipe).catch(() => {}))) /* a note without its recipe stays silent, and the player says it */; if (!player.reel /* there they are notes of the tape */) await weigh(list, about); return [to, about]; };
 /** Seconds of a synthesizer that are measured, with this force, and how long the page waits for that. weighed: what it has measured, by the name of the note. */
 const SOME = 2, FIRM = .8, WAIT = 2000, weighed = new Map(), nameOf = ({ id, note, dur }) => `${id} ${note} ${Math.round(2 * Math.log2(Math.max(.05, dur ?? 1)))}` /* notes that are nearly as long as each other count as one */;
 /**

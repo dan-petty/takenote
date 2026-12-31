@@ -68,7 +68,7 @@ export function voiced(ranges, chord = CHORDS[0], height = 62) {
 export const share = (n, force = .62) => force * Math.max(1, n) ** -.36;
 
 /** Calculated sounds that die away after the stroke, the pluck or the hammer, as measured. A recording says it itself: it has no loop. */
-const STRUCK = /^(plucked|guitar|steel|amplifier|fuzz|wah|echoes|talkbox|clavinet|tine|fm|m1|acid|grid|turntable|prepared|rung|cowbell|hammerBox|sheet|roar|drums|beatbox)$/;
+const STRUCK = /^(plucked|guitar|steel|amplifier|fuzz|wah|echoes|talkbox|clavinet|tine|fm|m1|acid|grid|turntable|prepared|rung|cowbell|hammerBox|sheet|roar|drums|beatbox|strung|tapped|likembe|grazed|course|soft|strummed|beaten|drumSkin|seedRattle|clappedTube|gourdBow)$/;
 export const dies = s => !!s && (s.files ? !s.loops : STRUCK.test(s.recipe));
 /** The beats after which a note is played again: never when it goes on by itself. alone: nothing else sounds. A recording of more than 3 seconds, such as a cymbal, rings long enough for a bar, and a tape of the Mellotron ends after 8 seconds. */
 const again = (s, alone) => (s?.recipe === 'mellotron' ? 8 : !dies(s) ? Infinity : alone && !(s.files?.list?.[0].buffer.duration > 3) ? 2 : 4);

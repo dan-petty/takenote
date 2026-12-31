@@ -534,9 +534,14 @@
       "refs": [
         15,
         16,
-        17
+        17,
+        145
       ],
-      "respect": "The older form, the kuisi, belongs to the Kogi and Ika peoples of the Sierra Nevada de Santa Marta and to their rites. This page shows the form of San Jacinto, which is for dance."
+      "respect": "The older form, the kuisi, belongs to the Kogi and Ika peoples of the Sierra Nevada de Santa Marta and to their rites. This page shows the form of San Jacinto, which is for dance.",
+      "silent": {
+        "text": "We found no free recording of single notes, and no measured scale. You can hear Los Gaiteros de San Jacinto play a pair of them.",
+        "ref": 145
+      }
     },
     {
       "id": "putorino",
@@ -2094,10 +2099,15 @@
         78,
         79,
         80,
-        81
+        81,
+        144
       ],
       "respectRef": 68,
-      "respect": "In Katsina and Zaria the algaita honors high officials. The kakaki, the long trumpet, honors the emir."
+      "respect": "In Katsina and Zaria the algaita honors high officials. The kakaki, the long trumpet, honors the emir.",
+      "silent": {
+        "text": "We found no free recording, and no source gives its scale. You can hear one with a dance band from the northeast of Nigeria.",
+        "ref": 144
+      }
     },
     {
       "id": "tambin",
@@ -4130,6 +4140,18 @@
       "publisher": "Koizumi Fumio Memorial Archives, Tokyo University of the Arts",
       "url": "https://www.geidai.ac.jp/labs/koizumi/gcat0/english/html-text/354.html",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Music from the Villages of Northeastern Nigeria",
+      "publisher": "Smithsonian Folkways",
+      "url": "https://folkways.si.edu/music-from-the-villages-of-northeastern-nigeria/world/album/smithsonian",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Un Fuego de Sangre Pura: Los Gaiteros de San Jacinto from Colombia",
+      "publisher": "Smithsonian Folkways",
+      "url": "https://folkways.si.edu/los-gaiteros-de-san-jacinto/un-fuego-de-sangre-pura-from-colombia/latin-world/music/album/smithsonian",
+      "read": "2026-12-31"
     }
   ]
 }

@@ -7,3 +7,5 @@ import { moreKeysAndVoice } from './more-keys-and-voice.js';
 import { morePercussion } from './more-percussion.js';
 import { moreStruck } from './more-struck.js';
 export const recipes = { ...acoustic, ...electric, ...moreElectronic, ...moreKeysAndVoice, ...morePercussion, ...moreStruck };
+/** Those of the world are a third more, and most visitors never need them: they come when the first of them is to sound. name: of a recipe, or nothing. */
+let world; export const there = async name => { if (name && !Object.hasOwn(recipes, name)) await (world ??= import('./world.js').then(m => { Object.assign(recipes, m.world); }, e => { world = null; /* the next note asks again */ throw e; })); };

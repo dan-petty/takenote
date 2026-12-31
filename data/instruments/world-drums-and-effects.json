@@ -723,9 +723,14 @@
         20,
         23,
         24,
-        26
+        26,
+        196
       ],
-      "respect": "The kundu belongs to the singsing, the big feast with dance, all over the country. In some places its sound is also the voice of a spirit, or of a child who died."
+      "respect": "The kundu belongs to the singsing, the big feast with dance, all over the country. In some places its sound is also the voice of a spirit, or of a child who died.",
+      "silent": {
+        "text": "We found no free recording, and in Bosavi the sound stands for a bird and a dead child, so we do not invent one. You can hear drummers from Bosavi here.",
+        "ref": 196
+      }
     },
     {
       "id": "garamut",
@@ -854,7 +859,11 @@
         33,
         35
       ],
-      "respect": "Rules differ from place to place. On some islands only men play. In the Sepik, some of these drums are sacred and stay in the house of the men. On the atolls south of Manus, women have their own way to play it."
+      "respect": "Rules differ from place to place. On some islands only men play. In the Sepik, some of these drums are sacred and stay in the house of the men. On the atolls south of Manus, women have their own way to play it.",
+      "silent": {
+        "text": "We found no free recording, and the signals of these drums call real people, so we do not invent one. You can hear a group from Manus here.",
+        "ref": 33
+      }
     },
     {
       "id": "haudenosaunee-water-drum",
@@ -974,7 +983,11 @@
         36,
         39
       ],
-      "respect": "Social songs can be sung anywhere. Ceremonial songs stay in the longhouse, and nobody records there."
+      "respect": "Social songs can be sung anywhere. Ceremonial songs stay in the longhouse, and nobody records there.",
+      "silent": {
+        "text": "We found no free recording, and the sources only say that it sounds high, clear and soft. The Onondaga Nation shows films of social dances and songs on its own page.",
+        "ref": 36
+      }
     },
     {
       "id": "haudenosaunee-horn-rattle",
@@ -1194,7 +1207,11 @@
         43,
         46
       ],
-      "respect": "Drum dance and drum song belong to everybody in Greenland, whatever their age or gender. In the past the drum also helped the angakkoq, the spiritual guide."
+      "respect": "Drum dance and drum song belong to everybody in Greenland, whatever their age or gender. In the past the drum also helped the angakkoq, the spiritual guide.",
+      "silent": {
+        "text": "We found no free recording of a drum from Greenland and no measured pitch. A film of UNESCO shows drum singers of the Inuit.",
+        "ref": 49
+      }
     },
     {
       "id": "txalaparta",
@@ -5243,6 +5260,12 @@
       "publisher": "Zenodo",
       "url": "https://zenodo.org/records/8333916",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Group Ceremonial Drumming with Ilib Kuwo, from Bosavi",
+      "publisher": "Smithsonian Folkways",
+      "url": "https://folkways.si.edu/costumed-dancing-drummers/group-ceremonial-drumming-ilib-kuwo/world/music/track/smithsonian",
+      "read": "2026-12-31"
     }
   ]
 }

@@ -2,10 +2,10 @@
 import { yearText } from '../core/ages.js';
 import { KIND } from '../core/engine.js';
 import { place, beside as edge, rings, within } from '../core/globe.js';
-import { SECTIONS, library, mutes, span, unheard } from '../core/library.js';
+import { SECTIONS, library, mutes, span } from '../core/library.js';
 import { ACCENT } from '../core/materials.js';
 import { pretty } from '../core/music.js';
-import { button, cite, credits, el, tellUs } from '../core/notes.js';
+import { button, cite, credits, el, silence, tellUs } from '../core/notes.js';
 import { close as almost, find as search, prepare } from '../core/search.js';
 import { plays, tone, typical } from '../core/tuning.js';
 import { DEEP, REGIONS, UNREAD, family, regionOf, shelves, spread, telling, travellers, way, ways } from '../core/world.js';
@@ -93,7 +93,7 @@ export default {
     // The text.
     const head = el('div'), body = el('div'), slide = el('input', { type: 'range', min: 0, max: stops.length, step: 1, 'aria-label': 'Year of the instruments' }), out = el('output'), quick = el('div', { className: 'row', role: 'group', 'aria-label': 'A year' }, [1200, 1600, 1900, null].map(y => Object.assign(button(y == null ? 'All' : String(y), () => when(y), ''), { year: y }))), modes = el('div', { className: 'row', role: 'group', 'aria-label': 'What the map shows' }, button('At home', () => (state.travel ? world() : null), ''), button('How they traveled', () => (state.travel ? null : travel(state.x || lib.get(FIRST) || all[0])), ''));
     const panel = el('section', { id: 'part-panel', className: 'world' }, head, modes, el('div', { className: 'time' }, el('label', {}, slide, out), quick), body), when = y => { state.year = y == null ? null : near(stops, y); show(true); }; let ask = 0; slide.oninput = () => { cancelAnimationFrame(ask); ask = requestAnimationFrame(() => when(stops[+slide.value] ?? null)); }; side.append(panel);
-    const link = (x, f = () => { const come = eng.view.zoom > 1 && state.x !== x; pick(x); if (come) go(); }) => button(x.name, f, ''), h3 = t => el('h3', {}, t), told_ = x => el('div', { className: 'chosen' }, el('h3', {}, x.name, ...(x.own || []).map(o => el('span', { lang: o.lang }, ` ${o.text}`))), el('p', {}, `${x.home.place}${x.home.people ? `. ${x.home.people}` : ''}. ${span(x).replace(/^a/, 'A')}.`), mute.has(x) ? el('p', {}, unheard(x)) : null, el('p', { className: 'doors' }, mute.has(x) ? null : button('Hear it', () => hear(x), 'line'), button('Read about it', () => open({ scene: 'field', arg: x.id }), ''), state.travel && state.root === x ? null : (x.rel.earlier.length > 0 || x.rel.later.length > 0) && button('Its family', () => travel(x), ''), state.travel && button(regionOf(x.home.region).name, () => region(regionOf(x.home.region)), '')));
+    const link = (x, f = () => { const come = eng.view.zoom > 1 && state.x !== x; pick(x); if (come) go(); }) => button(x.name, f, ''), h3 = t => el('h3', {}, t), told_ = x => el('div', { className: 'chosen' }, el('h3', {}, x.name, ...(x.own || []).map(o => el('span', { lang: o.lang }, ` ${o.text}`))), el('p', {}, `${x.home.place}${x.home.people ? `. ${x.home.people}` : ''}. ${span(x).replace(/^a/, 'A')}.`), mute.has(x) ? el('p', {}, ...silence(x)) : null, el('p', { className: 'doors' }, mute.has(x) ? null : button('Hear it', () => hear(x), 'line'), button('Read about it', () => open({ scene: 'field', arg: x.id }), ''), state.travel && state.root === x ? null : (x.rel.earlier.length > 0 || x.rel.later.length > 0) && button('Its family', () => travel(x), ''), state.travel && button(regionOf(x.home.region).name, () => region(regionOf(x.home.region)), '')));
     /** The families that went far, for a visitor who does not know what to choose. */
     let far; const field = el('input', { type: 'search', placeholder: 'Find an instrument', 'aria-label': 'Find an instrument and its family', id: 'find-family' }), none = el('p', { role: 'status' }), index = () => prepare([{ name: 'Instrument', items: all.map(x => [x.id, x.name]) }]); field.onchange = () => { const v = field.value.trim(); if (!v) return; const l = index(), [q] = [...search(l, v, 1), ...almost(l, v, 1)], x = q && lib.get(q.arg); none.textContent = x ? '' : `Nothing found for \u201c${v}\u201d.`; if (x) travel(x); };
     const write = () => {

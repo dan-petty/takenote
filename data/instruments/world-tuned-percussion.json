@@ -421,7 +421,11 @@
         11,
         12
       ],
-      "respect": "It plays at rites and feasts of Maya communities and brotherhoods. Few people still play this form."
+      "respect": "It plays at rites and feasts of Maya communities and brotherhoods. Few people still play this form.",
+      "silent": {
+        "text": "We found no free recording and no measured tuning of this old form with gourds. We also know no good recording that we can link to.",
+        "ref": null
+      }
     },
     {
       "id": "marimbula",

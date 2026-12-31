@@ -2673,10 +2673,15 @@
         117,
         118,
         119,
-        120
+        120,
+        302
       ],
       "respectRef": 58,
-      "respect": "There are two kinds of mvet. One is sacred, and a player learns it through a strict initiation. This is the other one, which plays for everybody at public feasts."
+      "respect": "There are two kinds of mvet. One is sacred, and a player learns it through a strict initiation. This is the other one, which plays for everybody at public feasts.",
+      "silent": {
+        "text": "We found no free recording of single notes, and no source says how the strings are tuned. A film of UNESCO shows the art of its storytellers.",
+        "ref": 302
+      }
     },
     {
       "id": "kundi",
@@ -5831,9 +5836,14 @@
         262,
         263,
         258,
-        264
+        264,
+        303
       ],
-      "respect": "The nyatiti plays at funerals, at days of remembrance and at feasts of the Luo. By tradition only men play it. Today some women do too, with a blessing from the elders."
+      "respect": "The nyatiti plays at funerals, at days of remembrance and at feasts of the Luo. By tradition only men play it. Today some women do too, with a blessing from the elders.",
+      "silent": {
+        "text": "We found no free recording, and the only list of its notes does not agree with itself. You can hear Geda Osilo from Nairobi play it here.",
+        "ref": 303
+      }
     },
     {
       "id": "valiha",
@@ -6146,9 +6156,14 @@
         274,
         277,
         278,
-        279
+        279,
+        304
       ],
-      "respect": "Its songs keep the history of the kings, the families and the battles of Burundi and Rwanda. Some belong to rituals, and those are not on this page."
+      "respect": "Its songs keep the history of the kings, the families and the battles of Burundi and Rwanda. Some belong to rituals, and those are not on this page.",
+      "silent": {
+        "text": "We found no free recording of single notes, and no measured tuning. You can hear Sophie Nzayisenga and other players from Rwanda in this archive.",
+        "ref": 304
+      }
     },
     {
       "id": "dan-bau",
@@ -8817,6 +8832,24 @@
       "publisher": "The Vibes",
       "url": "https://www.thevibes.com/index.php/articles/culture/12008/sarawaks-sedate-sape-strikes-a-global-note",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Mvet Oyeng, musical art, practices and skills associated with the Ekang community",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/mvet-oyeng-musical-art-practices-and-skills-associated-with-the-ekang-community-02253",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Tok Ot Hotel: Nyatiti Music of the Luo People from Kenya, Geda Osilo",
+      "publisher": "Antonovka Records",
+      "url": "https://antonovkarecords.bandcamp.com/album/tok-ot-hotel-nyatiti-music-of-the-luo-people-from-kenya",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Inanga: A Song of Survival in a Daughter's Rwanda, a film and 21 recordings",
+      "publisher": "Global Music Archive, Vanderbilt University",
+      "url": "https://www.globalmusicarchive.org/documentary.html",
+      "read": "2026-12-31"
     }
   ]
 }

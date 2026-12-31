@@ -246,9 +246,14 @@
       "refs": [
         3,
         4,
-        5
+        5,
+        40
       ],
-      "respect": "Rara is joy and also religion. A band can walk to keep a promise to the spirits of Vodou, and some of its salutes belong only there."
+      "respect": "Rara is joy and also religion. A band can walk to keep a promise to the spirits of Vodou, and some of its salutes belong only there.",
+      "silent": {
+        "text": "We found no free recording of single horns and no measured pitch. You can hear bands from Haiti here.",
+        "ref": 40
+      }
     },
     {
       "id": "didgeridoo",
@@ -1178,6 +1183,12 @@
       "publisher": "Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:Vuvuzela_harmonics_1_to_3.ogg",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Caribbean Revels: Haitian Rara and Dominican Gaga",
+      "publisher": "Smithsonian Folkways",
+      "url": "https://folkways.si.edu/caribbean-revels-haitian-rara-and-dominican-gaga/latin-world/music/album/smithsonian",
+      "read": "2026-12-31"
     }
   ]
 }

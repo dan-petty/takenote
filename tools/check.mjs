@@ -61,9 +61,9 @@ export function faults(file, ids) {
     }
     for (const o of x.own || []) { if (!o.text || !/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(o.lang || '')) say(x, `own: ${o.text} needs a text and a language such as "ar"`); if (o.say != null && !(o.say.length >= 1 && o.say.length <= 80)) say(x, `own: "say" of ${o.text} needs 1 to 80 letters`); }
     if (x.tones) { const l = x.tones.notes; text('what', 20, 400, x.tones, 'tones: '); cite(x.tones.ref, 'tones'); if (!(l?.length >= 2 && l.length <= 60) || l.some(n => !(Number.isInteger(n[0]) && n[0] >= 0 && n[0] < 128 && Math.abs(n[1]) <= 50))) say(x, 'tones: "notes" needs 2 to 60 pairs of a key and its cents, -50 to 50'); else if (x.range && l.some(([n, c]) => n + c / 100 < midi(x.range.low) - 1 || n + c / 100 > midi(x.range.high) + 1)) say(x, 'tones: a note is outside of the range'); }
-    for (const k of ['respect', 'silent']) if (x[k] != null) text(k, 20, 320);
+    if (x.respect != null) text('respect', 20, 320); if (x.silent != null) { text('text', 20, 320, x.silent, 'silent: '); if (x.silent.ref !== null) cite(x.silent.ref, 'silent'); }
     for (const r of x.refs || []) { if (!refs[r]) say(x, `refs: there is no source ${r}`); used.add(r); }
-    for (const [k, v] of [...['what', 'how', 'look', 'respect', 'silent'].map(k => [k, x[k]]), ['tones', x.tones?.what], ['home', x.home?.place]]) if (/[\u2014\u2013]/.test(v || '')) say(x, `"${k}" has a dash: write two sentences`);
+    for (const [k, v] of [...['what', 'how', 'look', 'respect'].map(k => [k, x[k]]), ['silent', x.silent?.text], ['tones', x.tones?.what], ['home', x.home?.place]]) if (/[\u2014\u2013]/.test(v || '')) say(x, `"${k}" has a dash: write two sentences`);
   }
   refs.forEach((r, i) => { if (!used.has(i)) out.push(`refs[${i}] ${r.url}: nobody uses it`); });
   return out;
