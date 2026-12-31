@@ -2,7 +2,6 @@
 // printed.js says which bars stand in which line, and engraver.js draws one line after the other, in a worker. A line that is drawn once is never drawn again: the notes that sound are copies in color, on a layer of their own above it, so that a phone paints a few notes and not a page. At the end of a line the next one is there already.
 import { el } from './notes.js';
 import { brief, lights, lines, printed, readAs, runs, tall, wide } from './printed.js';
-import { SCREEN } from '../sound/ear.js';
 import { reading } from './score.js';
 
 /** A visitor who has closed the strip does not want it with the next piece. */
@@ -126,7 +125,7 @@ export class Sheet {
   /** The music begins, or it is over: play is what perform() returns, or null, and from is where it began. The clock of the ear moves the light, once for each picture of the screen. */
   run(play, from = this.place) {
     this.play = play; this.from = from; this.knob(); if (!play) { this.loop = null; if (this.box) this.stale(); return this.at(from); }
-    const loop = (this.loop = () => { if (loop !== this.loop || !this.box) return; if (!play.going) return this.run(null); requestAnimationFrame(loop); const t = play.time(); if (t > from) this.at(t + SCREEN, true); /* until the first note reaches the ear, this clock stands at the start */ }); requestAnimationFrame(loop);
+    const loop = (this.loop = () => { if (loop !== this.loop || !this.box) return; if (!play.going) return this.run(null); requestAnimationFrame(loop); const t = play.time(); if (t > from) this.at(t, true); /* until the first note reaches the ear, this clock stands at the start */ }); requestAnimationFrame(loop);
   }
 
   // ---- the visitor ----

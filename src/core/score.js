@@ -99,7 +99,7 @@ export function lengthName(w) {
 
 /**
  * Reads a score. Returns { events, voices, bars, length, beat, title, composer, warnings }. Times are seconds.
- * events: [{ voice, id, note, step, start, dur, long, whole, force, text: [from, to], sign }] in the order of time. note: the MIDI number that sounds, with a part of a semitone for quarter tones. step: its place in the scale, 0 is the middle C. dur: as long as it sounds; long: as long as it is written, and whole the same in whole notes. force: 0 to 1. text: its place in abc.
+ * events: [{ voice, id, note, step, start, dur, long, whole, force, text: [from, to], sign, slur }] in the order of time. note: the MIDI number that sounds, with a part of a semitone for quarter tones. step: its place in the scale, 0 is the middle C. dur: as long as it sounds; long: as long as it is written, and whole the same in whole notes. force: 0 to 1. text: its place in abc. slur: true when a slur binds it to the next note.
  *   sign: the place in the text where the parser saw its written note begin; the printed note has the same number, see sheet.js. ties: [{ at, sign }]: the other written notes of a tied one, and when it comes to each of them. grace: which of the small notes before a note it is, from 1.
  * voices: [{ index, row, id, name, known, hand, clef, drums, low, high, count }] from the top of the score to its end. row: its place among the staves, where a voice without a note counts too. known: false for a name that is no instrument; then a piano plays it.
  * bars: [{ at, n, w }]: when each bar begins, its number in the text, and its place in whole notes.
@@ -139,7 +139,7 @@ export function parse(abc, { lib, hold = HOLD } = {}) {
       if (drums && !mapped) { const [plain, sharp] = DRUM[step] || [38]; note = note > natural(step) && sharp ? sharp : plain; }
       const start = at(c.start), long = at(c.start + c.duration) - start, ties = []; let tied = c.style ? null : el?.pitches.find(p => p.startTie && mod(p.pitch - step, 7) === 0);
       for (let i = s + 1; tied?.startTie && signs[i]; i++) { const { w, el } = signs[i], from = tied.pitch; tied = el.pitches.find(p => p.endTie && p.pitch === from); if (tied) ties.push({ at: at(w), sign: el.startChar }); }
-      events.push({ voice: index, id: null, note, step, start, dur: Math.max(.03, long - c.gap * sec), long, whole: c.duration, force: Math.min(1, c.volume / 127), text: el ? place(el) : [0, 0], sign: el?.startChar, ...(grace && { grace }), ...(ties.length && { ties }) });
+      events.push({ voice: index, id: null, note, step, start, dur: Math.max(.03, long - c.gap * sec), long, whole: c.duration, force: Math.min(1, c.volume / 127), text: el ? place(el) : [0, 0], sign: el?.startChar, ...(grace && { grace }), ...(ties.length && { ties }), ...(c.gap < 0 && { slur: true }) }); // abcjs lets a note under a slur last a moment longer than its place
     }
     const all = events.filter(e => e.voice === index).map(e => e.note); return { index, row: k, id, name: name || `Voice ${index + 1}`, known: !!id, hand: handOf(name || ''), clef: CLEFS[clef] === undefined ? (/^bass/.test(clef) ? 'bass' : 'treble') : clef, drums, low: Math.min(...all), high: Math.max(...all), count: all.length };
   });

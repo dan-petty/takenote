@@ -11,8 +11,6 @@ import { natural, parse } from '../../core/score.js';
 import { countIn, delayOf, finer, judge, offBy } from '../../core/timing.js';
 import { SIZE, gnome } from '../../instruments/build/gnome.js';
 import { letters } from '../../keys.js';
-import { SCREEN, ear } from '../../sound/ear.js';
-import { softer } from '../../sound/level.js';
 import { perform } from '../../sound/perform.js';
 const REFS = {
   marks: { title: 'Bruno Emond and Gilles Comeau: Cognitive modelling of early music reading skill acquisition for piano', publisher: 'University of Ottawa', url: 'https://piano.uottawa.ca/wp-content/uploads/2020/10/09.-Emond_cognitive-modelling.pdf' },
@@ -33,8 +31,7 @@ const asked = arg => { const who = ORDER.find(id => arg === id || arg.startsWith
 /** The board in the drawing: the paper, the frame around it, and the rail with its beads. The gnome stands on top. */
 const WIDE = 3, HIGH = 1.7, EDGE = .1, RAIL = .27, TOP = RAIL + HIGH + EDGE, BEADS = 10, MAN = .62, MAN_X = .92;
 const DEAF = .09; // the delay of the loudspeaker from which on one's own taps are silent: their sound would come too late and confuse
-/** How high the waves may go, so that the limiter of the page has nothing to do: notes alone, the notes of the visitor with the clicks, and the other players behind him. LOUD: the clicks beside notes. */
-const ALONE = .38, WITH = .18, BEHIND = .12, LOUD = .6, FORCE = .75;
+const FORCE = .75, BEHIND = .5; // how hard he plays, and how loud the other players are behind the visitor
 
 export default {
   async build({ eng, kit, data, side, arg, setArg, sound, keys, still, fold, open }) {
@@ -53,11 +50,11 @@ export default {
     const count = (n, k, now) => { const to = place(n, k); beads.forEach((b, i) => { if (b.visible !== i < n) { b.visible = i < n; eng.touch(); } if (Math.abs(b.position.x - to[i]) < 1e-4) return; if (now || still) { b.position.x = to[i]; eng.touch(); } else slides.push({ b, from: b.position.x, to: to[i], at: performance.now() }); }); if (slides.length) wake(); }; count(BEADS, 0, true);
 
     // ---- what moves and what is lit: all of it by the clock of the ear ----
-    let job = 0, run = null, view = null, clock = null, rings = [], due = null, show = null, beats = [], game = null, hop = null, sink = null, loop = 0, over = false, onBeat = null; const lit = new Set();
-    const put = p => { if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1e-4) return; man.put((last = p)); stir(...man.moves); }, late = () => (sound.context?.outputLatency || 0) > DEAF;
+    let job = 0, run = null, view = null, rings = [], due = null, show = null, beats = [], game = null, hop = null, sink = null, loop = 0, over = false, onBeat = null; const lit = new Set();
+    const put = p => { if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1e-4) return; man.put((last = p)); stir(...man.moves); }, late = () => sound.lag > DEAF;
     const frame = () => {
-      if (!busy()) return; const now = performance.now(), t = rings.length ? clock() + SCREEN : 0; for (const r of rings) if (!r.on && t >= r.from) { r.on = true; if (r.good && !still) hop = now; } rings = rings.filter(r => t < r.to && now < r.page);
-      if (show) { show.look(); const heard = show.time(true) + SCREEN, p = pose(beats, heard); if (!still) put(p.at); onBeat?.(p, heard); } else if (sink) { const k = Math.min(1, (now - sink.at) / 600), e = k * k * (3 - 2 * k), rest = pose([], 0).at; put(rest.map((v, i) => sink.from[i] + (v - sink.from[i]) * e)); if (k === 1) sink = null; }
+      if (!busy()) return; const now = performance.now(); for (const r of rings) if (!r.on && r.since() >= 0) { r.on = true; if (r.good && !still) hop = now; } rings = rings.filter(r => r.since() < r.dur && now < r.page);
+      if (show) { show.look(); const heard = show.time(true), p = pose(beats, heard); if (!still) put(p.at); onBeat?.(p, heard); } else if (sink) { const k = Math.min(1, (now - sink.at) / 600), e = k * k * (3 - 2 * k), rest = pose([], 0).at; put(rest.map((v, i) => sink.from[i] + (v - sink.from[i]) * e)); if (k === 1) sink = null; }
       board?.light([...new Set([...rings.filter(r => r.on && r.sign !== undefined).map(r => r.sign), ...lit])]);
       if (hop !== null) { const k = Math.min(1, (now - hop) / 340); hat.position.y = brim + .16 * 4 * k * (1 - k); if (k === 1) hop = null; stir(hat); }
       if (slides.length) { for (const x of slides) { const k = Math.min(1, (now - x.at) / 320); x.b.position.x = x.from + (x.to - x.from) * k * k * (3 - 2 * k); x.done = k === 1; stir(x.b); } slides = slides.filter(x => !x.done); }
@@ -65,10 +62,8 @@ export default {
     }, busy = () => rings.length || show || due || hop !== null || slides.length || sink || lit.size;
     /** Without motion nobody calls tick() while the drawing rests, so the page asks by itself, for as long as something goes on. */
     const wake = () => { if (still && !loop) loop = requestAnimationFrame(function next() { frame(); loop = busy() && !over ? requestAnimationFrame(next) : 0; }); };
-    /** The recordings of the instrument, and how strong its notes may be: see level.js. */
-    let recorded = {}; const load = () => { const { id } = player; return sound.ready(id).then(s => { recorded = { id, s }; }); }, fair = (notes, most, force = FORCE) => force * softer(notes.map(note => ({ s: recorded.id === player.id ? recorded.s : null, note, force })), most);
     /** Notes that sound now. list: [{ sign, note }], written notes. silent: the visitor plays them himself, and only their light is missing. */
-    const ring = (list, { dur = .7, good = false, wait = 0, silent = false } = {}) => { sound.wake(); const mine = job; return load().then(() => { if (mine !== job || over) return; const c = sound.ctx, force = fair(list.map(n => n.note + player.shift), ALONE), from = c.currentTime + .004 + wait; clock ??= ear(c); for (const { sign, note } of list) { if (!silent) sound.play(player.id, note + player.shift, { at: wait, dur, force }); rings.push({ sign, good, from, to: from + dur, page: performance.now() + 1500 + 1000 * (wait + dur) }); } wake(); }).catch(e => { console.warn(e.message); if (good && !still) hop = performance.now(); wake(); }); };
+    const ring = (list, { dur = .7, good = false, wait = 0, silent = false } = {}) => { sound.wake(); const mine = job; return sound.ready(player.id).then(() => { if (mine !== job || over) return; const now = performance.now(); for (const { sign, note } of list) { const v = silent ? null : sound.play(player.id, note + player.shift, { at: wait, dur, force: FORCE }); rings.push({ sign, good, dur, since: () => (v ? v.since : (performance.now() - now) / 1000 - sound.lag), page: now + 1500 + 1000 * (wait + dur) }); } wake(); }).catch(e => { console.warn(e.message); if (good && !still) hop = performance.now(); wake(); }); };
     /** The music is over: he lowers the baton, the light goes, and a screen reader may speak again. */
     const rest = () => { if (show && !still) sink = { from: last, at: performance.now() }; show = null; onBeat = null; lit.clear(); board?.light([]); lamp(-1); says.setAttribute('aria-live', 'polite'); wake(); };
     const halt = () => { const was = show; due = null; rings = []; game = null; rest(); was?.stop(); board?.node.classList.remove('live'); };
@@ -121,7 +116,7 @@ export default {
 
     // ---- a round ----
     async function begin(step) {
-      const mine = ++job; halt(); sound.wake(); load().catch(() => {});
+      const mine = ++job; halt(); sound.wake(); sound.ready(player.id).catch(() => {});
       try { if (step.music) await music(); } catch (e) { return fail(e); } if (mine !== job) return; const queue = R.round(step, { ...ground(), phrases }), signed = ['signs', 'keys'].includes(step.id) || queue.some(q => Array.isArray(q.want) && q.want.some(w => w.acc));
       run = { step, queue, n: queue.length, i: 0, j: 0, right: 0, missed: [], sign: 0, signed, small: !step.music && (await Promise.all(queue.map(paperOf))).map(p => p.one) }; if (mine !== job) return; count(run.n, 0); keyboard(s.by === 'keys' && ['name', 'time'].includes(step.kind)); fill('round', pad(step)); if (run.first) run.first.focus({ preventScroll: true }); ask();
     }
@@ -169,10 +164,10 @@ export default {
     /** Plays the line on the board. count: he counts a bar first. own: one hears the notes themselves. others: and the other players. pace: 1 is the tempo of the score. Returns the place of a second of the score in it. */
     function play({ count = false, own = false, clicks = true, others = false, pace = 1, ended }) {
       const { p, q } = run, all = beatsOf(p), to = Math.min(p.to, all.at(-1).end), c = countIn(finer(all, pace), p.from, to, pace), cut = count ? 0 : c.lead, place = t => c.at(t) - cut, list = [], strokes = []; beats = c.beats.filter(b => count || !b.count).map(b => ({ ...b, t: b.t - cut, end: b.end - cut }));
-      if (clicks) for (const b of beats) for (let i = 0, n = b.parts || 1; i < n; i++) strokes.push({ role: i ? 'between' : b.k ? 'beat' : 'first', start: b.t + (b.end - b.t) * i / n, loud: LOUD }); const start = q.piece ? player.shift - q.to.shift : 0; // the player has moved the passage by octaves
+      if (clicks) for (const b of beats) for (let i = 0, n = b.parts || 1; i < n; i++) strokes.push({ role: i ? 'between' : b.k ? 'beat' : 'first', start: b.t + (b.end - b.t) * i / n }); const start = q.piece ? player.shift - q.to.shift : 0; // the player has moved the passage by octaves
       if (own) p.own.forEach((e, i) => list.push({ id: player.id, note: q.piece ? e.note + start : tone() + player.shift, start: place(e.start), dur: e.dur / pace, force: FORCE, sign: e.sign })); if (others) for (const e of p.score.events) if (e.voice !== q.piece.v && e.start >= p.from - 1e-3 && e.start < p.to - 1e-3) list.push({ id: e.id, note: e.note, start: place(e.start), dur: Math.min(e.dur, p.to - e.start) / pace, force: e.force * .7 });
-      list.push({ start: place(to) + (count ? .4 : .1), dur: 0, silent: true }); /* a late tap for the last note still counts */ sound.wake(); numbers(beats[0].of); onBeat = ({ beat }) => lamp(beat ? beat.k : -1);
-      show = perform(list, sound, { strokes, most: others ? BEHIND : clicks ? WITH : ALONE, lead: Math.min(1, beats[0].usual), hears: e => !e.silent, on: e => e.sign !== undefined && lit.add(e.sign), off: e => lit.delete(e.sign), end: () => { rest(); ended?.(); } }); says.setAttribute('aria-live', 'off'); wake(); return place;
+      sound.wake(); numbers(beats[0].of); onBeat = ({ beat }) => lamp(beat ? beat.k : -1);
+      show = perform(list, sound, { strokes, loud: others ? BEHIND : 1, lead: Math.min(1, beats[0].usual), until: place(to) + (count ? .4 : .1) /* a late tap for the last note still counts */, on: e => e.sign !== undefined && lit.add(e.sign), off: e => lit.delete(e.sign), end: () => { rest(); ended?.(); } }); says.setAttribute('aria-live', 'off'); wake(); return place;
     }
     /** The written note that a tap plays, and the notes of a rhythm: a landmark of the instrument. */
     const tone = () => natural(R.marksOf(player, s.clef)[0]), usual = () => { const { step, q } = run; return step.kind === 'tap' ? s.pace : Math.min(step.id === 'time' ? .8 : 1, q.piece.gap / step.gap); };
@@ -189,8 +184,8 @@ export default {
     let down = null; const lift = () => { down?.stop(); down = null; };
     /** A tap or a note in time. v: the letter, or nothing for a rhythm. midi: from a keyboard. The moment of the finger counts, as the ear heard the clicks then. */
     function press(e, v, midi) {
-      if (run?.waits && run.step.kind === 'tap') return lead(); if (!game || !show) return; const { p, q } = run, t = show.time(true) - (performance.now() - (e?.timeStamp ?? performance.now())) / 1000 - (s.delay || 0), r = game.tap(t, midi === undefined ? v : ((midi % 12) + 12) % 12);
-      if (r.i >= 0) board.mark(p.signs[r.i], { good: 'yes', wrong: 'no' }[r.how] || r.how, q.want && r.how !== 'wrong' ? R.wordOf(q.want[r.i], s.names) : ''); if (midi !== undefined || late()) return; lift(); let note = tone(); if (v !== undefined) { const w = q.want[r.i] || q.want[0], step = [-1, 0, 1].map(o => 7 * (Math.floor(w.step / 7) + o) + v).reduce((a, b) => (Math.abs(b - w.step) < Math.abs(a - w.step) ? b : a)); note = natural(step) + (step === w.step ? w.acc : 0); } down = sound.play(player.id, note + player.shift, { force: fair([note + player.shift], WITH) });
+      if (run?.waits && run.step.kind === 'tap') return lead(); if (!game || !show) return; const { p, q } = run, t = show.heard(e?.timeStamp ?? performance.now()) - (s.delay || 0), r = game.tap(t, midi === undefined ? v : ((midi % 12) + 12) % 12);
+      if (r.i >= 0) board.mark(p.signs[r.i], { good: 'yes', wrong: 'no' }[r.how] || r.how, q.want && r.how !== 'wrong' ? R.wordOf(q.want[r.i], s.names) : ''); if (midi !== undefined || late()) return; lift(); let note = tone(); if (v !== undefined) { const w = q.want[r.i] || q.want[0], step = [-1, 0, 1].map(o => 7 * (Math.floor(w.step / 7) + o) + v).reduce((a, b) => (Math.abs(b - w.step) < Math.abs(a - w.step) ? b : a)); note = natural(step) + (step === w.step ? w.acc : 0); } down = sound.play(player.id, note + player.shift, { force: FORCE });
     }
     function judged(r) {
       lift(); game = null; board.node.classList.remove('live'); const x = r.result(), ms = Math.round(Math.abs(x.by) * 1000), { step } = run; run.best = Math.max(run.best ?? 0, x.share); if (run.q.piece) { R.learn(memory, run.q.id, { right: x.share > .7 }, Date.now()); save(); } if (x.share > .7 && !still) hop = performance.now();
@@ -210,8 +205,8 @@ export default {
     /** Sixteen clicks and as many taps: how late the sound, the screen and the hand are together. */
     function measure(back) {
       job++; halt(); run = null; keyboard(false); const N = 16, GAP = .75, times = Array.from({ length: N }, (_, i) => i * GAP), taps = [], tap = el('button', { type: 'button', className: 'line answer tap' }, 'Start the clicks');
-      const hit = e => { if (show) { const by = offBy(show.time(true) - (performance.now() - e.timeStamp) / 1000, times.slice(2)); if (Math.abs(by) < GAP / 2) taps.push(by); return; } beats = times.map((t, i) => ({ t, end: t + GAP, usual: GAP, k: i % 4, of: 4, size: 1, short: .6 })); tap.textContent = 'Tap with each click'; taps.length = 0; sound.wake(); onBeat = ({ beat }) => lamp(beat ? beat.k : -1); says.setAttribute('aria-live', 'off');
-        show = perform([{ start: N * GAP, dur: 0, silent: true }], sound, { strokes: times.map((start, i) => ({ role: i % 4 ? 'beat' : 'first', start })), lead: GAP, hears: x => !x.silent, end: () => { rest(); const d = delayOf(taps); tap.textContent = 'Once more'; if (d.ok) { s.delay = +Math.min(.5, Math.max(-.2, d.by)).toFixed(3); save(); } tell(d.ok ? `You tap ${Math.abs(Math.round(d.by * 1000))} ms ${d.by < 0 ? 'before' : 'after'} the clicks. From now on the game takes this away.` : 'The taps were too different from each other. Try it once more.'); } }); wake(); };
+      const hit = e => { if (show) { const by = offBy(show.heard(e.timeStamp), times.slice(2)); if (Math.abs(by) < GAP / 2) taps.push(by); return; } beats = times.map((t, i) => ({ t, end: t + GAP, usual: GAP, k: i % 4, of: 4, size: 1, short: .6 })); tap.textContent = 'Tap with each click'; taps.length = 0; sound.wake(); onBeat = ({ beat }) => lamp(beat ? beat.k : -1); says.setAttribute('aria-live', 'off');
+        show = perform([], sound, { strokes: times.map((start, i) => ({ role: i % 4 ? 'beat' : 'first', start })), lead: GAP, until: N * GAP, end: () => { rest(); const d = delayOf(taps); tap.textContent = 'Once more'; if (d.ok) { s.delay = +Math.min(.5, Math.max(-.2, d.by)).toFixed(3); save(); } tell(d.ok ? `You tap ${Math.abs(Math.round(d.by * 1000))} ms ${d.by < 0 ? 'before' : 'after'} the clicks. From now on the game takes this away.` : 'The taps were too different from each other. Try it once more.'); } }); wake(); };
       numbers(4); hold(tap, hit); fill('delay', [el('section', { className: 'player' }, el('div', { className: 'head' }, el('h2', {}, 'The delay of your device'), line('Done', back, 'quit')), says, lamps, tap)], tap); tell('Tap with each click, with the loudspeaker or the headphones of your game.'); fill.tap = hit; card({ clef: 'treble', meter: '4/4', one: true, body: 'BBBB |]' }).catch(fail);
     }
 
@@ -219,7 +214,7 @@ export default {
     /** The keyboard of the page and a MIDI keyboard, with the written notes that the steps can ask for: two octaves around the first landmark. */
     const keyboard = on => { const [mark] = R.marksOf(player, s.clef); keys.set(on ? [Math.max(player.low, natural(mark - 14)), Math.min(player.high, natural(mark + 14)), natural(mark)] : null); keys.ready = player.id; }, voices = new Map();
     const note = (n, on, force = .8) => {
-      if (!on) { voices.get(n)?.stop(); return void voices.delete(n); } voices.get(n)?.stop(); voices.set(n, sound.play(player.id, n + player.shift, { force: fair([n + player.shift], game ? WITH : ALONE, force) })); if (!run?.q || due) return; if (game && run.step.kind === 'time') return press(globalThis.event, undefined, n);
+      if (!on) { voices.get(n)?.stop(); return void voices.delete(n); } voices.get(n)?.stop(); voices.set(n, sound.play(player.id, n + player.shift, { force })); if (!run?.q || due) return; if (game && run.step.kind === 'time') return press(globalThis.event, undefined, n);
       const w = run.step.kind === 'name' && run.q.want[run.j]; if (!w || panel.classList.contains('done')) return; const want = midiOf(w); if (n !== want && (n - want) % 12 === 0) return tell(`The name is right. Now play it ${n < want ? 'higher' : 'lower'}.`); answer(n === want, w);
     };
     /** Letters and numbers give answers, and the space bar taps. A field and another button keep their own keys. */

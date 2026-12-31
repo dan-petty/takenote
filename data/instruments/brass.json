@@ -139,7 +139,7 @@
       "quirks": [
         {
           "text": "It is made of keratin, the same stuff as your fingernails. A crack or a hole that changes the sound makes it unfit for worship, and it may be carved but not painted in colors.",
-          "ref": 8
+          "ref": 190
         },
         {
           "text": "The horn calls of the Ewoks in Return of the Jedi are said to be a real shofar that Elmer Bernstein had recorded for The Ten Commandments.",
@@ -147,11 +147,13 @@
         },
         {
           "text": "An echo does not count. Old rules say that you must hear the horn itself, so most modern authorities hold that a shofar on the radio or online does not fulfill the duty.",
-          "ref": 8
+          "ref": 8,
+          "more": 195
         },
         {
-          "text": "By custom the congregation hears 100 or 101 blasts on each day of the new year feast. Only 30 of them are the strict duty.",
-          "ref": 8
+          "text": "By custom the congregation hears 100 or 101 blasts on each day of the new year feast. Only 30 of them are the strict duty. Many congregations do not blow the horn on a Sabbath.",
+          "ref": 8,
+          "more": 190
         }
       ],
       "hear": [
@@ -182,7 +184,8 @@
         8,
         9,
         10,
-        190
+        190,
+        195
       ]
     },
     {
@@ -756,12 +759,13 @@
       ],
       "quirks": [
         {
-          "text": "Trumpet playing was once a contest at the ancient Olympic Games. From 396 BC the prize went to the loudest player, not to the most musical one.",
-          "ref": 37
+          "text": "Trumpet playing was once a contest at the ancient Olympic Games, from 396 BC on. Nobody knows for sure how the judges chose the winner, but beautiful music was not the goal.",
+          "ref": 196,
+          "more": 197
         },
         {
-          "text": "Two trumpets from the tomb of Tutankhamun were blown live on BBC radio in 1939, after 3,000 silent years. The presenter later claimed that the silver one had shattered in rehearsal.",
-          "ref": 38
+          "text": "Two trumpets from the tomb of Tutankhamun were blown live on BBC radio in 1939, after 3,000 silent years. The presenter later told a story that the silver one had shattered at an earlier try.",
+          "ref": 198
         },
         {
           "text": "Three valves give eight combinations, but only seven different lengths of tube. One pair of valves makes the same length as the third valve alone.",
@@ -827,7 +831,10 @@
         37,
         38,
         39,
-        177
+        177,
+        196,
+        197,
+        198
       ]
     },
     {
@@ -1162,8 +1169,8 @@
           "ref": 54
         },
         {
-          "text": "Gustave Besson was only 18 when he got a patent for a better cornet in 1837. It beat every other model of its time.",
-          "ref": 53
+          "text": "Gustave Besson was only about 18 when he brought out a new cornet, around 1838. It had great success, and an old music dictionary calls it better than all earlier models.",
+          "ref": 200
         },
         {
           "text": "Louis Armstrong began on the cornet. His change to the trumpet is often named as the moment when jazz left the cornet behind.",
@@ -1215,7 +1222,8 @@
         54,
         55,
         56,
-        181
+        181,
+        200
       ]
     },
     {
@@ -1405,7 +1413,7 @@
       ],
       "quirks": [
         {
-          "text": "At President Kennedy's funeral in 1963 the bugler Keith Clark cracked the sixth note of Taps before the whole world. People heard it as a sob. For weeks other buglers at Arlington missed the same note.",
+          "text": "At President Kennedy's funeral in 1963 the bugler Keith Clark cracked the sixth note of Taps before the whole world. People heard it as a sob. He said later that for weeks other buglers at Arlington missed the same note.",
           "ref": 63
         },
         {
@@ -2462,8 +2470,8 @@
           "ref": 111
         },
         {
-          "text": "It got into the King James Bible by mistake. The word there really meant a kind of harp.",
-          "ref": 111
+          "text": "The King James Bible names a sackbut in the Book of Daniel. Scholars say that the old word there meant a small harp, a very different instrument.",
+          "ref": 199
         }
       ],
       "hear": [
@@ -2520,7 +2528,8 @@
         117,
         168,
         176,
-        187
+        187,
+        199
       ]
     },
     {
@@ -5078,6 +5087,42 @@
       "publisher": "Wikipedia (Italian)",
       "url": "https://it.wikipedia.org/wiki/Eufonio",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Mishnah Rosh Hashanah, chapter 3",
+      "publisher": "Sefaria",
+      "url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah.3",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Heralds and trumpeters",
+      "publisher": "Ancient Olympics, KU Leuven",
+      "url": "http://ancientolympics.arts.kuleuven.be/eng/TC014EN.html",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The War Trumpet Myth",
+      "publisher": "Horn and Trumpet, vol. V",
+      "url": "https://www.hornandtrumpet.com/journal/vol-v/2023-05-the-war-trumpet/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Recreating the sound of Tutankhamun's trumpets",
+      "publisher": "BBC News",
+      "url": "https://www.bbc.co.uk/news/world-middle-east-13092827",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Book of Daniel, chapter 3",
+      "publisher": "Cambridge Bible for Schools and Colleges, on Bible Hub",
+      "url": "https://biblehub.com/commentaries/cambridge/daniel/3.htm",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "A Dictionary of Music and Musicians: Besson, Gustave",
+      "publisher": "George Grove (editor), Wikisource",
+      "url": "https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Besson,_Gustave",
+      "read": "2026-12-31"
     }
   ]
 }

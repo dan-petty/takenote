@@ -12,7 +12,7 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 
 | Scene | What it shows |
 | --- | --- |
-| Stage | Who played together in a year, from a duke's court in 1568 to an orchestra of today. Each player has the instrument and the clothes of that time, and for nine of them you can hear and read a piece that they played |
+| Stage | Who played together in a year, from a duke's court in 1568 to an orchestra of today. Each player has the instrument of that time, and for nine of them you can hear and read a piece that they played |
 | Instruments | A walk through seven periods with more than 200 instruments. Each period is drawn in the technique of its own time. Click an instrument to see its story, its player, what it grew out of and what came after it |
 | Workshop | Instruments and mechanisms that you can take apart, with a list of their parts. Play a note, and the drawing shows what moves and what swings |
 | Range | One keyboard from the lowest to the highest note of music, and above it the notes that each instrument can play |
@@ -102,7 +102,7 @@ The renderer draws the scene once into a set of buffers: surface, depth, object 
 node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 ```
 
-The tests need no browser and no packages. The first run loads abcjs from jsDelivr, and after that they need no internet. `node tools/check.mjs` tests only the data files.
+The tests need no browser and no packages. The first run loads abcjs and three.js from jsDelivr, and after that they need no internet. `node tools/check.mjs` tests only the data files.
 
 Three files are made from others. A test fails when one of them is old:
 

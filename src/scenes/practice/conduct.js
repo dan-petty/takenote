@@ -6,9 +6,9 @@ import { library } from '../../core/library.js';
 import { button, cite, credits, el } from '../../core/notes.js';
 import { entries, passed, review, shown, wish } from '../../core/review.js';
 import { gnome } from '../../instruments/build/gnome.js';
-import { SCREEN } from '../../sound/ear.js';
 import { led } from '../../sound/led.js';
 import { perform } from '../../sound/perform.js';
+import { placesOf } from '../../sound/places.js';
 import stage, { whose } from '../stage.js';
 import { desk } from './desk.js';
 import { HELP, LEVELS, addressOf, slugOf } from './levels.js';
@@ -40,7 +40,7 @@ export default {
 
       // ---- the score ----
       const ready = () => (score ??= (async () => { const [{ parse }, { Sheet, wanted }, abc] = await Promise.all([import('../../core/score.js'), import('../../core/sheet.js'), fetch(`data/scores/${e.piece.score}.abc`).then(r => { if (!r.ok) throw new Error(`${r.status}`); return r.text(); })]);
-        const s = parse(abc, { lib }), of = whose(s.voices, groups), parts = groups.filter(g => of.includes(g)).map(g => ({ name: g.name, voices: s.voices.filter((_, i) => of[i] === g).map(v => v.index) })); s.of = of; s.sheet = new Sheet({ score: s, parts, lib, home: go, toggle: () => stop(), seek() {}, changed: () => { notes.checked = wanted.on; } }); s.wanted = wanted; return s; })().catch(q => { score = null; says.textContent = `The score did not load: ${q.message}`; return null; }));
+        const s = parse(abc, { lib }), of = whose(s.voices, groups), parts = groups.filter(g => of.includes(g)).map(g => ({ name: g.name, voices: s.voices.filter((_, i) => of[i] === g).map(v => v.index) })); s.of = of; s.place = placesOf(s.voices, e); s.sheet = new Sheet({ score: s, parts, lib, home: go, toggle: () => stop(), seek() {}, changed: () => { notes.checked = wanted.on; } }); s.wanted = wanted; return s; })().catch(q => { score = null; says.textContent = `The score did not load: ${q.message}`; return null; }));
 
       // ---- who plays now ----
       const on = new Map(); let fresh = false; const change = (s, by) => q => { const g = s.of[q.voice], n = (on.get(g) || 0) + by; if (n > 0) on.set(g, n); else on.delete(g); fresh = true; }, light = () => { if (!fresh) return; fresh = false; eng.sounds(on.size ? [...on.keys()].map(g => g.m) : null); };
@@ -53,7 +53,7 @@ export default {
       // ---- the visitor conducts ----
       async function begin() {
         sound.wake(); /* a browser allows sound only in the click itself */ const mine = (run = {}); result.hidden = true; go.textContent = 'Stop'; go.classList.add('going'); says.textContent = 'The players get ready\u2026'; const s = await ready(); if (run !== mine) return; if (!s) { const why = says.textContent; clear(); says.textContent = why; return; }
-        const group = q => s.of[q.voice]?.i, who = (mine.who = led(s, sound, { group, groups: groups.length, entries: level.asks.includes('entries') ? entries(s.events, written(s), group) : [], free: !!level.loud, on: change(s, 1), off: change(s, -1), made: part => { if (run === mine) mine.desk.say(`The players get ready: ${Math.round(part * 100)} %`); }, end: why => { if (run !== mine) return; clear(); if (why instanceof Error) { console.warn(why.message); says.textContent = 'The sounds did not load. Try again.'; } else judge(who, why); } }));
+        const group = q => s.of[q.voice]?.i, who = (mine.who = led(s, sound, { group, groups: groups.length, entries: level.asks.includes('entries') ? entries(s.events, written(s), group) : [], free: !!level.loud, place: s.place, on: change(s, 1), off: change(s, -1), made: part => { if (run === mine) mine.desk.say(`The players get ready: ${Math.round(part * 100)} %`); }, end: why => { if (run !== mine) return; clear(); if (why instanceof Error) { console.warn(why.message); says.textContent = 'The sounds did not load. Try again.'; } else judge(who, why); } }));
         mine.desk = desk({ stop, loud: !!level.loud }); mine.desk.say('The players get ready\u2026'); open(s, mine); try { await who.ready; } catch (q) { if (run !== mine) return; console.warn(q.message); clear(); says.textContent = 'The sounds did not load. Try again.'; return; } if (run !== mine) return;
         mine.pad = pad(eng, { tap: level.tap, still, period: () => who.who.period, beat }); mine.sign = el('button', { type: 'button', className: 'sign', hidden: true }); mine.sign.onpointerdown = q => cue(q.timeStamp); mine.sign.onclick = q => { if (!q.detail) cue(q.timeStamp); }; mine.pad.node.append(mine.sign); mine.pad.node.focus({ preventScroll: true }); mine.idle = performance.now(); mine.desk.quiet(true); mine.sheet.run({ time: who.time, get going() { return run === mine; } }, 0); boss.visible = !still && help().part === 1; if (boss.visible && chief) chief.visible = false; eng.index(); eng.home(); mine.desk.say(level.tap ? 'Tap the beat.' : 'Draw the beat.'); says.textContent = 'The players look at you.';
       }
@@ -68,7 +68,7 @@ export default {
       /** One beat of the pattern, also before the first note, where the count is below 0. */
       const beatOf = (who, j) => (j >= 0 ? who.beats[Math.min(j, who.beats.length - 1)] : { ...who.beats[0], k: mod(who.beats[0].k + j, who.beats[0].of), hold: false });
       const follow = () => {
-        const { who, desk: d, pad: p, sign, idle } = run, { last: hand, lead, q } = who.who, place = hand ? who.place(SCREEN) : (performance.now() - idle) / 1000 / who.beats[0].usual - lead - LONG * who.beats[0].of, j = Math.floor(place + 1e-6), f = place - j, a = beatOf(who, j), next = who.beats.length > j + 1 ? beatOf(who, j + 1) : null, waits = who.waits(), part = help().part;
+        const { who, desk: d, pad: p, sign, idle } = run, { last: hand, lead, q } = who.who, place = hand ? who.place() : (performance.now() - idle) / 1000 / who.beats[0].usual - lead - LONG * who.beats[0].of, j = Math.floor(place + 1e-6), f = place - j, a = beatOf(who, j), next = who.beats.length > j + 1 ? beatOf(who, j + 1) : null, waits = who.waits(), part = help().part;
         // The needle goes softly from one tempo to the next, as the players do.
         run.q = hand && !hand.new ? still ? q : soft(run, q, .13) : undefined; d.beat(a.k, a.of); d.tempo(run.q ?? 1, 60 / a.usual * (run.q ?? 1)); if (level.loud) d.wish(wish(beatOf(who, Math.max(0, j)).loud), run.loud);
         if (j !== run.j) { run.j = j; if (run.bar !== `${a.bar} ${a.of}` || a.k === 0) { run.bar = `${a.bar} ${a.of}`; const from = j - a.k; p.beats(Array.from({ length: a.of }, (_, i) => beatOf(who, from + i))); } }
@@ -95,7 +95,7 @@ export default {
       /** Plays again what the players have played under this hand, with the normal tape. */
       const replay = async () => {
         const s = await ready(), mine = (run = {}); if (!s) return clear(); sound.wake(); go.textContent = 'Stop'; go.classList.add('going'); says.setAttribute('aria-live', 'off'); mine.desk = desk({ stop, loud: false }); mine.desk.say('Your performance'); open(s, mine);
-        const play = (mine.play = perform(again.events, sound, { on: change(s, 1), off: change(s, -1), end: () => { if (run === mine) clear(); } })), { who } = again; mine.sheet.run({ time: () => again.time(play.time()), get going() { return run === mine; } }, 0); mine.desk.quiet(true);
+        const play = (mine.play = perform(again.events, sound, { place: s.place, on: change(s, 1), off: change(s, -1), end: () => { if (run === mine) clear(); } })), { who } = again; mine.sheet.run({ time: () => again.time(play.time()), get going() { return run === mine; } }, 0); mine.desk.quiet(true);
         mine.follow = () => { play.look(); const p = Math.max(0, again.place(play.time())), a = who.beats[Math.min(who.beats.length - 1, Math.floor(p))]; mine.desk.beat(a.k, a.of); mine.desk.say(a.bar ? `Your performance: bar ${a.bar}` : 'Your performance'); const next = again.place(play.time() + .4); if (next > p + .05) { const part = (next - p) * a.usual / .4; mine.q = soft(mine, part, .3); mine.desk.tempo(mine.q, 60 / a.usual * mine.q); } };
       };
 

@@ -100,7 +100,7 @@
       ],
       "quirks": [
         {
-          "text": "MIT scientists studied the measurements of hundreds of old violins from Cremona. The f-holes grew longer and louder over the years, and small cutting errors of about 2 percent are enough to explain the change.",
+          "text": "MIT scientists studied the measurements of hundreds of old violins from Cremona. The f-holes grew longer and louder over the years, and small cutting errors of about 2 percent are enough to explain the change. Nobody knows if the makers did it on purpose.",
           "ref": 2
         },
         {
@@ -108,12 +108,14 @@
           "ref": 0
         },
         {
-          "text": "The best-kept Stradivari, from 1716, got its name from a joke. Its owner always talked about it and never showed it, so a violinist said it was like the Messiah: people wait and he never comes.",
-          "ref": 3
+          "text": "One Stradivari from 1716 looks almost new. A few experts doubt that Stradivari made it, but the tree rings in its wood fit his lifetime. It got its name from a joke. Its owner always talked about it and never showed it, so people in Paris said it was like the Messiah: they waited and he did not come.",
+          "ref": 131,
+          "more": 132
         },
         {
-          "text": "A Stradivari violin sold in 2011 for 16 million dollars, a record for a musical instrument at auction. The money went to tsunami relief.",
-          "ref": 4
+          "text": "A Stradivari violin sold in 2011 for almost 16 million dollars, then a record for a violin at auction. The money went to tsunami relief in Japan.",
+          "ref": 134,
+          "more": 135
         }
       ],
       "hear": [
@@ -169,7 +171,12 @@
         4,
         5,
         6,
-        121
+        121,
+        131,
+        132,
+        133,
+        134,
+        135
       ]
     },
     {
@@ -1094,8 +1101,8 @@
           "ref": 35
         },
         {
-          "text": "Around 1700 the French made a still smaller viol so that viol players could play violin music. Many women chose it, because a violin on the shoulder was not thought ladylike.",
-          "ref": 47
+          "text": "Around 1700 the French made a still smaller viol so that viol players could play violin music. Many women chose it. The composer Michel Corrette wrote around 1748 that the position for the violin did not suit ladies.",
+          "ref": 136
         }
       ],
       "hear": [
@@ -1130,7 +1137,8 @@
         45,
         46,
         47,
-        127
+        127,
+        136
       ]
     },
     {
@@ -1487,7 +1495,7 @@
           "ref": 57
         },
         {
-          "text": "Only about 50 old barytons are known, some of them just from papers. Nobody is even sure where it was invented. England is the best guess.",
+          "text": "Only about 50 old barytons are known, some of them just from papers. Nobody is sure where it was invented. The researcher Terence Pamplin suggested England.",
           "ref": 57
         },
         {
@@ -1718,7 +1726,7 @@
           "ref": 65
         },
         {
-          "text": "Around 1280 a friar in Paris, Jerome of Moravia, wrote down how to tune it. This is the oldest surviving text on how a medieval instrument was built and tuned.",
+          "text": "Around 1280 a friar in Paris, Jerome of Moravia, wrote down how to tune it. This is one of the oldest texts from Europe on how to tune a bowed instrument.",
           "ref": 65
         },
         {
@@ -1961,7 +1969,7 @@
       ],
       "quirks": [
         {
-          "text": "Queen Marie-Antoinette liked to play the simple country girl, and the nobles at her court took up the beggar's instrument. One of that kind, now in London, is covered in silver, ivory, tortoiseshell and false jewels.",
+          "text": "In the later 1700s country life was in fashion, and French nobles took up the beggar's instrument. One of that kind, now in London, is covered in silver, ivory, tortoiseshell and false jewels.",
           "ref": 72
         },
         {
@@ -2851,7 +2859,7 @@
       "about": true,
       "to": null,
       "back": null,
-      "what": "The national instrument of Norway: a richly decorated fiddle with four strings for the bow and four or five more below them that ring along by themselves.",
+      "what": "For many Norwegians the national instrument: a richly decorated fiddle with four strings for the bow and four or five more below them that ring along by themselves.",
       "how": "The bow plays the upper strings, often two at a time, because the bridge is flatter than that of a violin. Thin steel wires run through the bridge and under the fingerboard, and nobody touches them. When a bowed note fits one of them, the wire starts to swing too and goes on ringing. The short strings are thin and tuned high, so the tone is bright, with a silver hum around it.",
       "range": {
         "low": "B3",
@@ -2919,16 +2927,17 @@
           "ref": 115
         },
         {
-          "text": "Take the wires of this fiddle that nobody plays: A, F sharp, E, D. Hum them in this order, and you have the start of Morning by Edvard Grieg. It is no accident, the tune comes from them.",
-          "ref": 111
+          "text": "Take the wires of this fiddle that nobody plays: A, F sharp, E, D. Hum them in this order, and you have the start of Morning by Edvard Grieg. The fiddler Ragnhild Hemsing says that Grieg took these notes from the fiddle.",
+          "ref": 137
         },
         {
           "text": "Legend says that a spirit in the waterfall teaches the fiddle for a leg of smoked mutton. If there is too little meat on the bone, you only learn how to tune it.",
           "ref": 118
         },
         {
-          "text": "In the 1800s many people called it the devil's instrument. Around 1860 the fiddles of the valley of Numedal went into a bonfire. Later its fiddlers had to travel over the mountains to Telemark to learn their own tunes again.",
-          "ref": 117
+          "text": "In the 1800s many people called it the devil's instrument. In a religious revival of the 1850s and 1860s, fiddles were burned in the valley of Numedal. Later its fiddlers had to travel over the mountains to Telemark to learn their own tunes again.",
+          "ref": 117,
+          "more": 138
         }
       ],
       "hear": [
@@ -2979,7 +2988,9 @@
         116,
         117,
         118,
-        119
+        119,
+        137,
+        138
       ]
     }
   ],
@@ -3769,6 +3780,54 @@
       "publisher": "Yamaha",
       "url": "https://usa.yamaha.com/products/musical_instruments/strings/silent_series/ysv104/index.html",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Messiah violin, by Stradivari",
+      "publisher": "Ashmolean Museum",
+      "url": "https://www.ashmolean.org/messiah-violin-stradivari",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Violin, Antonio Stradivari, Cremona, 1716, the Messiah",
+      "publisher": "Tarisio",
+      "url": "https://tarisio.com/archive/property/40111",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Tree Ring Circus",
+      "publisher": "Soundpost",
+      "url": "https://soundpostonline.com/tree-ring-circus/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The \"Lady Blunt\" Stradivarius of 1721",
+      "publisher": "Tarisio",
+      "url": "https://tarisio.com/auctions/notable-sales/lady-blunt-stradivarius-of-1721",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Ancient Chinese musical instrument fetches record price",
+      "publisher": "AFP, Terra Daily",
+      "url": "https://terradaily.com/ancient-chinese-musical-instrument-fetches-record-price-999/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Pardessus in Paradise: J.S. Bach and his French contemporaries",
+      "publisher": "Early Music Vancouver",
+      "url": "https://www.earlymusic.bc.ca/events/pardessus-in-paradise/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Peer Gynt",
+      "publisher": "Ragnhild Hemsing",
+      "url": "https://www.ragnhildhemsing.com/projects/peer-gynt",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Skylla for fylla",
+      "publisher": "Ballade.no",
+      "url": "https://www.ballade.no/folkemusikk/skylla-for-fylla/",
+      "read": "2026-12-31"
     }
   ]
 }

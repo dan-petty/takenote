@@ -1,67 +1,95 @@
 // Plays a piece from a tape that a worker mixes some seconds ahead. Forty voices that each change their pitch are too much for a phone, above all in Firefox: the sound crackles. The tape is one voice at its own pitch.
 import { hz } from '../core/music.js';
 import { makes } from './acoustic.js';
-import { SEAM } from './flow.js';
+import { Gate } from './gate.js';
+import { gainFor, USUAL } from './level.js';
+import { way } from './live.js';
 import { heard } from './player.js';
+import { familyOf, joint, shape } from './shape.js';
+import { padded } from './sinc.js';
 
-const PIECE = .5, FAR = 12, FIRST = 3, LATE = 9000; // seconds in one piece of the tape, how many of them are ready ahead, how many before the music begins, and the milliseconds after which the notes are played one by one
-let line = null, turn = 0;
-/** The way to the mixer: { send(message, what goes over with it), take(answer), fail(error), has: the recordings that it knows }. A browser that has no worker with modules mixes in the page. */
-const open = () => (line ??= new Promise(done => {
-  const to = { has: new Set(), take: null, fail: null }, here = () => import('./mixer.js').then(({ mixer }) => { const mix = mixer(m => to.take?.(m)); to.send = m => setTimeout(() => { try { mix(m); } catch (e) { to.fail?.(e); } }); done(to); });
+const PIECE = .5, FAR = 12, FIRST = 3, LATE = 9000, REST = 60000; // seconds in one piece of the tape, how many of them are ready ahead, how many before the music begins, and the milliseconds without an answer after which the notes are played one by one, and after which a mixer without work goes, with its 100 MB
+const HELD = /^(bowed|reed|lips|jet|sung|overtones)$/ /* recipes with a tone that lasts */, MOST = 90 /* voices at the same time, about, before the sections get fewer players */, LIVE = 40 /* and when somebody conducts: each part is mixed while the one before it sounds, and a phone has to keep up */, ALONE = { pan: 0, far: .2, players: 1, spread: 0 };
+let line = null, turn = 0, now = null, idle = 0; /* the tape that plays or still rings out */
+/** The way to the mixer: { send(message, what goes over with it), end(), take(answer), fail(error), has: the recordings that it knows }. A browser that has no worker with modules mixes in the page. After a fault the next piece opens a new one. */
+const open = () => (line ??= new Promise((done, not) => {
+  const to = { has: new Set(), take: null, fail: null, end() {} }, here = () => import('./mixer.js').then(({ mixer }) => { const mix = mixer(m => to.take?.(m)); to.send = m => setTimeout(() => { try { mix(m); } catch (e) { to.fail?.(e); } }); done(to); }, e => { line = null; not(e); });
   let w; try { w = new Worker(new URL('./mixer.js', import.meta.url), { type: 'module' }); } catch { return void here(); }
-  const no = () => { clearTimeout(late); w.terminate(); here(); }, late = setTimeout(no, 4000); w.onerror = no;
-  w.onmessage = ({ data }) => { if (data !== 'here') return void to.take?.(data); clearTimeout(late); w.onerror = e => to.fail?.(new Error(e.message)); to.send = (m, over) => w.postMessage(m, over); done(to); };
+  const no = () => { clearTimeout(late); w.terminate(); here(); }, late = setTimeout(no, 6000); w.onerror = no;
+  w.onmessage = ({ data }) => { if (data !== 'here') return void to.take?.(data); clearTimeout(late); w.onerror = e => to.fail?.(new Error(e.message)); to.send = (m, over) => w.postMessage(m, over); to.end = () => w.terminate(); done(to); };
 }));
 
+/** A mixer that gets no work for a minute goes, with all that it holds. */
+const leave = to => { clearTimeout(idle); idle = setTimeout(() => { line = null; to.end(); }, REST); };
+/** The way to the mixer, and what the list says about each instrument. */
+const known = async (player, list) => { const ids = [...new Set(list.map(e => e.id))], [to, ...all] = await Promise.all([open(), ...ids.map(id => player.about(id))]); return [to, new Map(ids.map((id, i) => [id, all[i]]))]; };
+/** Begins a piece in the mixer. m: the rest of its message. It gets the recordings that it does not have yet. */
+const begin = (to, used, rate, m) => { const samples = [...used].filter(([key]) => !to.has.has(key)).map(([key, { buffer, loop }]) => ({ key, data: padded(buffer.getChannelData(0)), loop: loop && loop.map(t => t * rate) })); to.has = new Set(used.keys()); to.send({ ...m, rate, samples, keys: [...used.keys()] }, samples.map(s => s.data.buffer)); };
+
 /**
- * What the mixer gets. list: [{ id, note, force, at, dur }], at and dur in seconds from the start of the music; dur is null for a stroke. about: what data/sounds.json says about each id, with its recordings.
- * Returns { rest, notes, used }. rest: what the player must play live, such as the notes of a synthesizer, which is made of parts of the browser, or a drone, which goes on from note to note. used: the recordings by the name of their file.
+ * What the mixer gets. list: [{ id, note, force, at, dur, voice, slur, swell, place, mute, peak, i }], at and dur in seconds from the start of the music; dur is null for a stroke. All after dur can be left out. voice: whose note it is, for the notes that bind. slur: it binds to the next one. swell: dB. place: { pan, far, players, spread }, see places.js. mute: it only counts for the loudness. peak: a click of the MetroGnome: its wave is as high as this whatever the gain of the piece is, and each one is the same. i: the number of the note, for a piece that somebody conducts.
+ * about: what data/sounds.json says about each id, with its recordings. voices: how many may sound at the same time, about. Returns { rest, notes, used, others }. rest: what the player must play live, such as the notes of a synthesizer, which is made of parts of the browser, or a drone, which goes on from note to note. used: the recordings by the name of their file. others: what sounds beside the tape or not at all, as the mixer needs it for the loudness.
  */
-export function sorted(list, about, rate) {
-  const rest = [], notes = new Map(), used = new Map();
-  for (const e of list) {
-    const s = about.get(e.id); if (!s) continue; const h = s.files?.list && heard(s, e.note, e.force), rings = !!(h && s.rings); if (h ? e.dur == null && h.near.loop && !rings : !Object.hasOwn(makes, s.recipe) || s.with?.hum || e.dur == null) { rest.push(e); continue; }
-    const key = [e.id, e.note, e.force, e.at, e.dur].join(), twin = notes.get(key); if (twin) { twin.times++; continue; } // four horns in unison are one note, four times as strong
-    const n = { at: Math.round(e.at * rate), end: e.dur == null ? Infinity : (e.at + Math.max(.03, e.dur)) * rate, times: 1 }; notes.set(key, n);
-    if (h) { const file = s.files[h.near.note]; used.set(file, h.near); Object.assign(n, { key: file, step: h.step, gain: h.loud, fade: rings ? null : h.fade, tone: h.hz, rise: .001 }); } else Object.assign(n, { make: s.recipe, more: { ...s.with, note: e.note, hz: hz(e.note), force: e.force } });
+export function sorted(list, about, rate, voices = MOST) {
+  const rest = [], notes = [], used = new Map(), others = [], groups = new Map(), parts = new Map(), moment = e => Math.round(e.at * 2000), low = Math.min; let slurs = false;
+  // A part is a voice of the score on one instrument, with what it has to remember from note to note. All parts of an instrument are its group.
+  const part = e => { const k = `${e.voice} ${e.id}`; let p = parts.get(k); if (!p) { const g = groups.get(e.id) ?? { all: [], next: new Map(), family: familyOf(e.id), drum: /timpani|drum/.test(e.id) }; groups.set(e.id, g); parts.set(k, (p = { g, first: g.all.length, players: 1, chords: new Map(), old: new Map(), last: null, slurs: false })); g.all.push(p); } return p; };
+  for (const e of list) { const p = part(e), t = moment(e); p.chords.set(t, (p.chords.get(t) || 0) + 1); p.players = Math.max(p.players, e.place?.players ?? 1); if (e.slur) slurs = p.slurs = true; }
+  for (const e of [...list].sort((a, b) => a.at - b.at)) {
+    const s = about.get(e.id); if (!s) continue; const h = s.files?.list && heard(s, e.note, e.force), rings = !!(h && s.rings), live = h ? e.dur == null && h.near.loop && !rings : !Object.hasOwn(makes, s.recipe) || s.with?.hum || e.dur == null;
+    if (live || e.mute) { others.push({ at: e.at, long: rings || e.dur == null ? .4 : e.dur, power: (s.gain ?? 1) ** 2 * (h || Object.hasOwn(makes, s.recipe) ? e.force ** 2.8 : 1) /* measured: a synthesizer is as loud with a soft key */, mute: !!e.mute }); if (!e.mute) rest.push(e); continue; }
+    const p = part(e), { g, last } = p, place = e.place ?? ALONE, held = h ? !!h.near.loop && !rings : HELD.test(s.recipe) && !s.with?.free, several = g.all.length > 1 || p.players > 1, dur = e.dur == null ? null : Math.max(.03, e.dur), release = s.release ?? s.with?.release, sh = held ? shape(e.id, e.force, dur, release) : null, was = p.old.get(e.note), turn = was && !e.peak ? was.turn + 1 : 0; // the same note once more: the mixer varies it
+    const n = { at: e.at * rate, end: dur == null || rings ? Infinity : (e.at + dur) * rate, dur: dur ?? 0, held, pan: place.pan, far: place.far, spread: place.spread, players: held ? place.players : 1, rise: held ? sh.rise * rate : 0, fall: (held ? sh.fall : 1.3 * (release ?? .18)) * rate, enter: 0, bound: false, slide: null, swell: held ? 10 ** ((e.swell ?? 0) / 20) - 1 : 0, first: p.first, turn, peak: e.peak, i: e.i, rings, sounds: null, gain: 0, tone: 0, make: null, more: null };
+    if (rings && was) { was.end = n.at; was.fall = (s.unpitched || g.drum ? .3 : .08) * rate; n.cuts = was.i; } p.old.set(e.note, n); // a string or a skin that is struck again leaves its old sound
+    // Two sounds for each note of a group: the nearest recording and the next one, 6 cents apart. The players of a section and the notes that come again take turns.
+    if (h) {
+      const two = held && (several || turn > 0), sound = (f, cents) => { const key = s.files[f.note]; used.set(key, f); return { key, step: (s.unpitched ? 1 : 2 ** ((e.note - f.note - f.cents / 100) / 12)) * 2 ** (cents / 1200) }; }; n.gain = h.loud; n.tone = h.hz; n.sounds = [sound(h.near, several ? 2.5 : 0)];
+      if (two) { let next = g.next.get(e.note); if (!next) { next = h.near; let far = 4.001; for (const f of s.files.list) { const d = Math.abs(f.note - e.note); if (f !== h.near && d < far) { far = d; next = f; } } g.next.set(e.note, next); } n.sounds.push(sound(next, several ? -3.5 : -2)); }
+    } else { const force = e.tone ?? e.force; n.make = s.recipe; n.more = { ...s.with, note: e.note, hz: hz(e.note), force }; n.sounds = held && (several || turn) ? [{ step: several ? 1.0014 : 1 }, { step: .998 }] : [{ step: 1 }]; n.gain = (e.force / force) ** 1.4; }
+    // Does the last note of this part bind to this one? The slurs of the score say so. A score without them says nothing, and then the notes that touch each other bind a little; singers always do.
+    const f = g.family, alone = e.voice !== undefined && p.chords.get(moment(e)) === 1; if (held && f.binds && alone && last?.alone && Math.abs(last.note - e.note) > .01 && Math.abs(e.at - last.over) <= .04 && dur > .06 && (last.slur || !slurs || (f.sings && !p.slurs))) {
+      const { slur } = last, x = low(joint(slur, low(dur, last.dur)), .4 * dur, .4 * last.dur) * rate, by = e.note - last.note; n.enter = slur ? 2 : 1; n.rise = x; n.at -= x / 2; last.n.end = n.at; last.n.fall = x; last.n.bound = true; if (slur && f.slides && Math.abs(by) < 8 && dur > .14) n.slide = { by: -Math.sign(by) * (2 ** (low(38, 16 * Math.abs(by)) / 1200) - 1), n: .055 * rate };
+    } p.last = { n, note: e.note, dur: dur ?? 0, over: e.at + (dur ?? 0), slur: !!e.slur, alone }; notes.push(n);
   }
-  return { rest, notes: [...notes.values()], used };
+  const long = notes.reduce((t, n) => Math.max(t, n.at / rate + n.dur), 1), load = most => notes.reduce((t, n) => t + low(most, copies(n.players)) * (low(n.dur, 5) + .3), 0) / long; let most = 4; while (most > 1 && load(most) > voices) most--; for (const n of notes) { n.players = low(most, copies(n.players)); n.at = Math.max(0, Math.round(n.at)); } return { rest, notes, used, others };
 }
+/** How many players the ear needs for a section of n. */
+const copies = n => (n < 2 ? 1 : n < 4 ? 2 : n < 12 ? 3 : 4);
 
-/** The recordings that the mixer does not have yet. */
-const bring = (to, used, rate) => { const samples = [...used].filter(([key]) => !to.has.has(key)).map(([key, { buffer, loop }]) => ({ key, data: buffer.getChannelData(0).slice(), loop: loop && loop.map(t => t * rate) })); to.has = new Set(used.keys()); return samples; };
-
-/** Mixes the list for a player whose recordings are here. Returns { rest, start(t0), stop() } when the first seconds are ready. t0: when the music begins on the clock of the sound card. */
-export async function ahead(player, list) {
-  const c = player.ctx, rate = c.sampleRate, mine = ++turn, ids = [...new Set(list.map(e => e.id))], [to, ...all] = await Promise.all([open(), ...ids.map(id => player.about(id))]), { rest, notes, used } = sorted(list, new Map(ids.map((id, i) => [id, all[i]])), rate);
-  const size = Math.round(PIECE * rate), way = player.way, ready = [], playing = new Set(); let t0 = null, asked = 0, came = 0, gone = 0, over = !notes.length, go, no; const first = new Promise((yes, not) => { go = yes; no = not; });
-  if (over || mine !== turn) return { rest, start() {}, stop() {} };
-  const ask = () => { while (!over && asked - came < 2 && asked - gone < FAR) { asked++; to.send({ next: size }); } };
+/**
+ * Mixes the list for a player whose recordings are here. room: a name in room.js, or null. loud: a gain for the piece, less than 1 where it plays behind the visitor. silent: notes that nobody hears now, such as those of the other players when one plays alone: they only count for the loudness.
+ * Returns the tape { rest, gain, lost, start(t0), stop() } when its first seconds are ready. gain: what the player must do with the notes of rest, so that they fit to the tape. lost: after a fault the second from which the tape is silent, else null. t0: when the music begins on the clock of the sound card.
+ */
+export async function ahead(player, heard, { room = null, silent = [], loud = 1 } = {}) {
+  now?.stop(); now = null; clearTimeout(idle); /* the room of the last piece */ const list = [...heard, ...silent.map(n => ({ ...n, mute: true }))], c = player.ctx, rate = c.sampleRate, mine = ++turn, [to, about] = await known(player, list), music = sorted(list, about, rate), { rest, notes, used, others } = music, reel = await player.reel?.(music, about); /* an <audio> element instead of Web Audio, see by-file.js */
+  leave(to); if (!notes.length || mine !== turn) return reel?.halt(), { rest, gain: loud * gainFor(others.filter(o => !o.mute).map(o => ({ ...o, p: USUAL }))), lost: null, start() {}, stop() {} };
+  const far = reel ? 90 /* 13 MB; Firefox takes 20 */ : FAR, size = Math.round(PIECE * rate), ready = [], playing = new Set(), out = reel ? null : new Gate(c); let t0 = null, asked = 0, came = 0, gone = 0, since = 0 /* when the first piece came */, over = false, wait = 0, go, no; const first = new Promise((yes, not) => { go = yes; no = not; });
+  /** Ends the sound at t. One time for all of it: between two looks at the clock a busy page can lose more than the fade is long. */
+  const fade = t => { for (const s of playing) s.onended = null; out.close(t, .15, ...playing); playing.clear(); }, watch = () => { clearTimeout(wait); if (!over && asked > came) wait = setTimeout(() => to.fail?.(new Error('The mixer gives no answer.')), reel ? 4 * LATE : LATE); };
+  const ask = () => { while (!over && asked - came < 2 && (asked - gone < far || reel?.whole)) { to.send({ next: size, ...(reel && { at: reel.end + (asked - came) * size, frame: reel.frame }) }); asked++; } watch(); leave(to); };
+  /** Is there enough to begin? An element must not run dry in the middle. A slow phone mixes an orchestra slower than it plays: then the music begins later, so that the rest comes in time. */
+  const long = notes.reduce((t, n) => Math.max(t, n.at / rate + n.dur), 0), enough = () => { if (!reel || came < FIRST) return came >= FIRST; const pace = .8 * (came - 1) * PIECE / (performance.now() - since) * 1000; return !reel.whole && came >= Math.min(far - 2, long * (1 - pace) / PIECE); };
   const play = (data, k) => {
-    const b = c.createBuffer(1, size, rate), s = c.createBufferSource(), when = t0 + k * size / rate, late = c.currentTime - when, done = () => { gone++; playing.delete(s); s.disconnect(); ask(); }; if (late >= PIECE || globalThis.document?.hidden) return void (gone++, ask()); /* a page that nobody sees is silent */
-    b.copyToChannel(data, 0); s.buffer = b; /* in this order: Firefox takes the samples here, and what comes later stays silent */ s.connect(way); s.onended = done; playing.add(s); if (late > 0) s.start(0, late); else s.start(when);
+    const when = t0 + k * size / rate, late = c.currentTime - when; if (late >= PIECE || globalThis.document?.hidden) return void (gone++, ask()); /* a page that nobody sees is silent */ const b = c.createBuffer(2, size, rate), s = c.createBufferSource();
+    data.forEach((d, i) => b.copyToChannel(d, i)); s.buffer = b; /* in this order: Firefox takes the samples here, and what comes later stays silent */ s.connect(out.in); s.onended = () => { gone++; playing.delete(s); s.disconnect(); ask(); }; playing.add(s); if (late > 0) s.start(0, late); else s.start(when);
   };
-  to.take = m => { if (m.turn !== mine || over) return; const k = came++; over = m.over; if (t0 === null) ready.push([m.out, k]); else play(m.out, k); if (over || came >= FIRST) go(); ask(); };
-  to.fail = e => { over = true; no(e); console.warn(e.message); }; const wait = setTimeout(() => { over = true; no(new Error('The mixer is too slow.')); }, LATE);
-  const samples = bring(to, used, rate);
-  to.send({ turn: mine, rate, notes, samples, keys: [...used.keys()] }, samples.map(s => s.data.buffer)); ask(); try { await first; } finally { clearTimeout(wait); }
-  return { rest, start(at) { t0 = Math.ceil(at * rate) / rate; for (const [d, k] of ready.splice(0)) play(d, k); ask(); }, stop() { over = true; go(); for (const s of playing) { s.onended = null; s.stop(c.currentTime + .2); } playing.clear(); } };
+  const tape = (now = { rest, gain: 1, lost: null, reel, start(at) { t0 = Math.ceil(at * rate) / rate; if (reel) return reel.start(at); out.out.connect(player.way); for (const [d, k] of ready.splice(0)) play(d, k); ask(); }, stop() { over = true; clearTimeout(wait); go(); if (reel) return reel.halt(); fade(c.currentTime + .01); setTimeout(() => out.out.disconnect(), 1000); } });
+  to.take = m => { if (m.turn !== mine || over) return; const k = came++; since ||= performance.now(); over = m.over; tape.gain = m.gain; if (reel) { reel.add(m.out, size); if (over) reel.finish(); } else if (t0 === null) ready.push([m.out, k]); else play(m.out, k); if (over || enough()) go(); ask(); };
+  to.fail = e => { line = to.take = to.fail = null; to.end(); console.warn(e.message); if (over) return; over = true; clearTimeout(wait); tape.lost = came * PIECE; no(e); if (reel) { if (t0 === null) reel.halt(); else reel.finish(); } else if (t0 !== null) fade(Math.max(c.currentTime + .01, t0 + tape.lost - .2)); };
+  if (reel) reel.heard = t => { gone = Math.floor(t * rate / size); ask(); };
+  begin(to, used, rate, { turn: mine, room, loud, notes, others }); ask(); await first; return tape;
 }
 
 /**
  * The same for a piece that someone conducts: when its notes come is known only a moment before, see led.js. list: as for ahead(), with the times that they have in the score; group: whose loudness they follow, below `groups`; times: how many play it in unison.
- * most: the highest gain that a group can get in an order. made(part) hears how much is ready. Returns { rate, next(order, when), quiet, stop() } when each note is ready. next(): order is what Flow.next() needs, and when is the moment of its first sample on the clock of the sound card. late(seconds) hears that a piece came too late. quiet: nothing sounds any more.
+ * most: the highest gain that a group can get in an order. made(part) hears how much is ready. late(seconds) hears that a piece came too late. gone() hears that the phone has ended the sound, and fail(error) that the mixer broke.
+ * Returns { rate, clock, lead, begin(lead), next(order, when), quiet, end(), stop() } when each note is ready. clock, lead and begin(): see flow() in live.js. next(): order is what Flow.next() needs, and when is the moment of its first sample. quiet: nothing sounds any more. end(): no order comes after this, and what is there still sounds.
  */
-export async function flowing(player, list, groups, { most = 1, made = () => {}, late = () => {}, fail = () => {} } = {}) {
-  const c = player.ctx, rate = c.sampleRate, mine = ++turn, ids = [...new Set(list.map(e => e.id))], [to, ...all] = await Promise.all([open(), ...ids.map(id => player.about(id))]), about = new Map(ids.map((id, i) => [id, all[i]])), used = new Map(), notes = [];
-  list.forEach((e, i) => { const s = sorted(Array(e.times || 1).fill(e), about, rate); for (const [k, v] of s.used) used.set(k, v); for (const n of s.notes) notes.push({ ...n, i, group: e.group }); });
-  const way = player.way, whens = [], playing = new Set(); let over = mine !== turn, go, no; const flow = { rate, quiet: true, next(order, when) { if (over || mine !== turn) return; whens.push([when, order.next / rate]); flow.quiet = false; to.send(order); }, stop() { over = true; for (const s of playing) { s.onended = null; s.stop(c.currentTime + .2); } playing.clear(); } }, ready = new Promise((yes, not) => { go = yes; no = not; });
-  const play = (data, [when, long]) => {
-    const b = c.createBuffer(1, data.length, rate), s = c.createBufferSource(), wait = c.currentTime - (when -= SEAM / rate), from = wait > 0 ? wait + .003 : 0; if (from > 0) late(wait); if (from >= long || globalThis.document?.hidden) return; b.copyToChannel(data, 0); s.buffer = b; playing.add(s);
-    if (!from) { s.connect(way); s.onended = () => { playing.delete(s); s.disconnect(); }; return s.start(when); } // too late: what is left of it comes in softly
-    const g = c.createGain(), t = c.currentTime + .003; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .005); s.connect(g).connect(way); s.onended = () => { playing.delete(s); g.disconnect(); }; s.start(t, from);
-  };
-  to.take = m => { if (m.turn !== mine || over) return; if (m.out) { flow.quiet = m.quiet && !(whens.length > 1); return play(m.out, whens.shift()); } made(m.made); if (m.made === 1) go(); }; to.fail = e => { over = true; no(e); fail(e); };
-  if (over) return flow; if (!notes.length) throw new Error('None of these notes can be mixed.'); const samples = bring(to, used, rate); to.send({ turn: mine, rate, notes: notes.sort((a, b) => a.at - b.at), samples, keys: [...used.keys()], flow: groups, top: player.top / most }, samples.map(s => s.data.buffer)); await ready; return flow;
+export async function flowing(player, list, groups, { room = null, most = 1, made = () => {}, late = () => {}, gone = () => {}, fail = () => {} } = {}) {
+  now?.stop(); now = null; clearTimeout(idle); const { sampleRate: rate } = player.ctx, mine = ++turn, [to, about] = await known(player, list), { notes, used, others } = sorted(list.map((e, i) => ({ ...e, i })), about, rate, LIVE); leave(to); if (mine !== turn) throw new Error('Another piece has begun.'); if (!notes.length) throw new Error('None of these notes can be mixed.');
+  for (const n of notes) { const { group, times = 1 } = list[n.i]; n.group = group; n.gain *= Math.sqrt(times); } const out = way(player).flow({ late, gone }), waits = []; let over = false, go, no; const ready = new Promise((yes, not) => { go = yes; no = not; });
+  const flow = (now = { rate, clock: out.clock, lead: out.lead, quiet: true, begin: out.begin, next(order, when) { if (over) return; waits.push([when, order.next]); flow.quiet = false; to.send({ ...order, ...(out.frame && { at: Math.round(when * rate), frame: out.frame }) }); leave(to); }, end() { over = true; out.end(); }, stop() { over = true; go(); out.stop(); } });
+  to.take = m => { if (m.turn !== mine || over) return; if (m.out) { flow.quiet = m.over && !waits[1]; return out.add(m.out, ...waits.shift()); } made(m.made); if (m.made === 1) go(); };
+  to.fail = e => { line = to.take = to.fail = null; to.end(); if (over) return; over = true; no(e); out.stop(); fail(e); };
+  begin(to, used, rate, { turn: mine, room, notes, others, flow: { groups, most, seam: out.seam } }); await Promise.all([ready, out.ready]); return flow;
 }

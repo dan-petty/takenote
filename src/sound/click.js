@@ -1,4 +1,4 @@
-// The clicks of the MetroGnome. Each is a short sound that is made ready once, and the sound card starts it at an exact sample. So all clicks of a kind are the same wave, and nothing is left to do while the music goes on.
+// The clicks of the MetroGnome. Each is a short sound that is made ready once, and it comes at an exact sample. So all clicks of a kind are the same wave, and nothing is left to do while the music goes on.
 /** Which sounds there are. from: a recording of the page, [instrument, note, loudness]. tone: a soft sine, [Hz, loudness]. */
 export const CLICKS = [
   { id: 'wood', name: 'Woodblock', from: { first: ['woodblock', 76, 1], beat: ['woodblock', 77, .8], between: ['woodblock', 77, .3] } },
@@ -7,7 +7,7 @@ export const CLICKS = [
   { id: 'none', name: 'No sound' },
 ];
 export const clickOf = id => CLICKS.find(c => c.id === id) || CLICKS[0];
-/** The highest point of the loudest click. With the volume of the page it stays below the place where the limiter begins to work (-8 dB), so no click changes the next one. */
+/** The highest point of the loudest click. Notes that the visitor plays with it still have room below full scale. */
 export const PEAK = .36;
 const LONG = .3, OUT = .06, IN = .002, bell = x => .5 - .5 * Math.cos(Math.PI * Math.min(1, Math.max(0, x)));
 /** The sample at which a stroke is there for the ear: the first one with a quarter of the highest point. */
@@ -20,12 +20,11 @@ export function cut(channels, rate, level) {
 /** A soft click: a sine that rises in 4 ms and dies away, without an edge. */
 export function soft(hz, rate, level) { const n = Math.round(.12 * rate), up = .004; return { data: [Float32Array.from({ length: n }, (_, i) => { const t = i / rate; return PEAK * level * Math.sin(2 * Math.PI * hz * t) * bell(t / up) * Math.exp(-Math.max(0, t - up) / .018) * bell((n - 1 - i) / (.02 * rate)); })], at: up / 2 }; }
 
-/** Makes the clicks of a kind ready. Returns play(role, when, loud): the stroke is there at `when`, a time of the audio context. loud: 1, or less where music plays with it. It gives back the source, or null when there is nothing to hear. */
+/** Makes the clicks of a kind ready: { first, beat, between }, each as cut() returns it, or null when there is nothing to hear. */
 export async function clicks(sound, id) {
-  const { from, tone } = clickOf(id), ctx = sound.ctx, rate = ctx.sampleRate, ready = {}; if (!from && !tone) return () => null;
-  for (const role of ['first', 'beat', 'between']) {
-    const { data, at } = tone ? soft(tone[role][0], rate, tone[role][1]) : await sound.ready(from[role][0]).then(s => { const { buffer: b } = s.files.list.find(f => f.note === from[role][1]); return cut(Array.from({ length: b.numberOfChannels }, (_, c) => b.getChannelData(c)), rate, from[role][2]); });
-    const buffer = ctx.createBuffer(data.length, data[0].length, rate); data.forEach((d, c) => buffer.copyToChannel(d, c)); ready[role] = { buffer, at };
-  }
-  return (role, when, loud = 1) => { const { buffer, at } = ready[role], src = ctx.createBufferSource(); src.buffer = buffer; if (loud === 1) src.connect(sound.way); else { const g = ctx.createGain(); g.gain.value = loud; src.connect(g).connect(sound.way); } src.start(Math.max(0, Math.round((when - at) * rate) / rate)); return src; }; // on a whole sample: between two of them the browser would make another, darker wave
+  const { from, tone } = clickOf(id), rate = sound.ctx.sampleRate, ready = {}; if (!from && !tone) return null;
+  for (const role of ['first', 'beat', 'between']) ready[role] = tone ? soft(tone[role][0], rate, tone[role][1]) : await sound.ready(from[role][0]).then(s => { const { buffer: b } = s.files.list.find(f => f.note === from[role][1]); return cut(Array.from({ length: b.numberOfChannels }, (_, c) => b.getChannelData(c)), rate, from[role][2]); });
+  return ready;
 }
+/** Clicks that belong to a piece, as notes for its tape: sorted() in ahead.js says what `peak` is. */
+export const struck = role => { const [id, note, level] = CLICKS[0].from[role]; return { e: { id, note }, dur: null, force: level ** (1 / 1.4), peak: PEAK * level }; };

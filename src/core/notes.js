@@ -4,6 +4,8 @@ export const el = (t, o, ...kids) => { const e = Object.assign(document.createEl
 export const tag = (id, text) => el('label', { className: 'tag', htmlFor: id }, text);
 /** A link to a source, by its publisher. */
 export const cite = r => (r ? el('a', { href: r.url, title: r.title, target: '_blank', rel: 'noopener' }, r.publisher) : '');
+/** The sources of one fact. A fact that people dispute has two. */
+export const cites = (a, b) => (b ? [cite(a), ' and ', cite(b)] : [cite(a)]);
 export const button = (text, onclick, className = 'line') => el('button', { type: 'button', className, onclick }, text);
 export const credits = refs => refs.map(r => ({ what: r.publisher, text: r.title, url: r.url, ...(r.licence && { licence: r.licence, licenceUrl: r.licenceUrl }) }));
 /** Where a sound comes from, in words. s: the answer of sound.about(). A recording names its license, and a calculated sound says so first. */

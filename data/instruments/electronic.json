@@ -117,7 +117,7 @@
       "about": false,
       "to": null,
       "back": null,
-      "what": "A cabinet full of small electronic boxes that the player joins with cords to build a sound. It was the first synthesizer on sale, and it made electronic sound famous.",
+      "what": "A cabinet full of small electronic boxes that the player joins with cords to build a sound. It was one of the first synthesizers on sale, and it made electronic sound famous.",
       "how": "Oscillators make plain, buzzing waves. A filter takes away the high parts of the wave, and an amplifier opens and closes to shape each note. The secret is voltage: one volt more makes the pitch jump one octave. One box can thus control another, and a cord decides which box controls which.",
       "range": null,
       "written": null,
@@ -159,8 +159,9 @@
           "ref": 6
         },
         {
-          "text": "Studio players saw the Moog as a threat to their jobs. For a time it was banned from commercial work in the United States.",
-          "ref": 6
+          "text": "Studio players in the United States saw the Moog as a threat to their jobs. For a time their union got it banned from commercial work.",
+          "ref": 6,
+          "more": 174
         },
         {
           "text": "Mick Jagger bought a huge Moog in 1967. It served as a prop in one film and was later sold to the band Tangerine Dream.",
@@ -210,7 +211,8 @@
         5,
         6,
         7,
-        8
+        8,
+        174
       ]
     },
     {
@@ -449,7 +451,8 @@
         0,
         15,
         16,
-        17
+        17,
+        175
       ]
     },
     {
@@ -798,7 +801,7 @@
       "about": false,
       "to": null,
       "back": null,
-      "what": "The first synthesizer that plays several notes at once and remembers every sound. One press of a button brings back a sound that took an hour to find.",
+      "what": "A synthesizer that plays several notes at once and remembers every sound. It is called the first one that did both in full. One press of a button brings back a sound that took an hour to find.",
       "how": "It holds five small synthesizers, one for each note of a chord. Each has two oscillators, a filter and an amplifier. A computer chip reads the knobs many times per second and stores their positions as numbers. When the player picks a program, the chip sends the same numbers back to all five voices.",
       "range": null,
       "written": null,
@@ -884,7 +887,8 @@
       "refs": [
         32,
         33,
-        34
+        34,
+        176
       ]
     },
     {
@@ -940,7 +944,7 @@
       ],
       "quirks": [
         {
-          "text": "All 16 oscillators can pile up on a single key. Press more keys, and the pile is shared out among them. No other synthesizer of its time that plays chords did this.",
+          "text": "All 16 oscillators can pile up on a single key. Press more keys, and the pile is shared out among them.",
           "ref": 36
         },
         {
@@ -1006,7 +1010,7 @@
       "about": false,
       "to": null,
       "back": null,
-      "what": "An Australian computer with a piano keyboard, a screen and a light pen. It could record any sound and play it as notes, and its makers gave this trick the name sampling.",
+      "what": "An Australian computer with a piano keyboard, a screen and a light pen. It could record any sound and play it as notes, and its makers are often named as the people who called this trick sampling.",
       "how": "A microphone picks up a sound. The computer measures it thousands of times a second and keeps the list of numbers in memory. A key makes the computer read the list aloud: slowly for a low note, fast for a high one. The player can also draw a wave on the screen with a light pen and hear it. In the first models memory was so small that a sound usually lasted one second or less.",
       "range": null,
       "written": null,
@@ -1177,7 +1181,8 @@
         },
         {
           "text": "Beat It by Michael Jackson opens with seven strange notes. They are taken note for note from a demo record that was made to sell the Synclavier.",
-          "ref": 45
+          "ref": 45,
+          "more": 177
         },
         {
           "text": "The big silver knob has fans of its own. In 2019 the company sold a copy of the knob alone for 399 dollars. Some people came to its booth at a trade show just to see it.",
@@ -1223,7 +1228,8 @@
         47,
         48,
         49,
-        138
+        138,
+        177
       ]
     },
     {
@@ -1390,7 +1396,7 @@
       ],
       "quirks": [
         {
-          "text": "It failed in the shops. Musicians wanted real drum sounds, and these were called toy-like. Roland stopped it in 1983. In the end no other drum machine was on so many hits.",
+          "text": "It failed in the shops. Musicians wanted real drum sounds, and these were called toy-like. Roland stopped it in 1983. In the end it was on a huge number of hits.",
           "ref": 57
         },
         {
@@ -1678,7 +1684,7 @@
       "about": false,
       "to": null,
       "back": null,
-      "what": "The first digital synthesizer that sold in large numbers. Its glassy bells and electric pianos are the sound of the pop music of the 1980s.",
+      "what": "It is called the first digital synthesizer with great success. Its glassy bells and electric pianos are the sound of the pop music of the 1980s.",
       "how": "It has no filter and no buzzing waves. It uses pure tones, called operators, and lets one shake the pitch of another hundreds of times per second. The ear does not hear a shaking tone any more: it hears new, bright tones on top. Six operators play for each note, joined in one of 32 ways. A harder touch shakes more, and the sound gets brighter.",
       "range": {
         "low": "C2",
@@ -1729,12 +1735,14 @@
           "ref": 69
         },
         {
-          "text": "Two players flew to Japan to make its 128 sounds and had less than four days. In 1986 one of them, the electric piano, was on 40 percent of the number one hits in the United States.",
-          "ref": 70
+          "text": "Two players flew to Japan to make its 128 sounds and had less than four days. In 1986 one of them, the electric piano, was on about 40 percent of the number one hits in the United States.",
+          "ref": 70,
+          "more": 178
         },
         {
           "text": "American organ makers, Hammond and Wurlitzer among them, turned the idea down. An engineer from Yamaha in Japan came to Stanford and understood it in ten minutes.",
-          "ref": 70
+          "ref": 70,
+          "more": 179
         }
       ],
       "hear": [
@@ -1779,7 +1787,10 @@
         70,
         71,
         72,
-        139
+        139,
+        174,
+        178,
+        179
       ]
     },
     {
@@ -1869,7 +1880,7 @@
           "work": "Chant No. 1 (I Don't Need This Pressure On)",
           "by": "Spandau Ballet",
           "year": 1981,
-          "what": "The first record on which a drummer plays the six sided pads with his sticks.",
+          "what": "Said to be the first record on which a drummer plays the six sided pads with his sticks.",
           "ref": 75
         }
       ],
@@ -2004,7 +2015,7 @@
       "about": false,
       "to": null,
       "back": null,
-      "what": "A sampler and drum machine with 16 soft rubber pads. The player records any sound, puts it on a pad and taps out a beat. It became the standard tool of hip hop.",
+      "what": "A sampler and drum machine with 16 soft rubber pads. The player records any sound, puts it on a pad and taps out a beat. It became a standard tool of hip hop.",
       "how": "A sound goes in through a cable and is stored as numbers, 40,000 for each second. The player cuts it into pieces and gives each piece to a pad. The pads feel how hard a finger hits. A clock in the machine remembers every hit, moves it to the nearest beat if asked, and plays the pattern again and again.",
       "range": null,
       "written": null,
@@ -2047,12 +2058,13 @@
           "ref": 81
         },
         {
-          "text": "J Dilla switched off the function that corrects the timing, so his beats stumble in a human way. His MPC is now in a museum of the Smithsonian.",
-          "ref": 81
+          "text": "The beats of J Dilla stumble in a human way. Many say that he only switched off the timing correction. The writer Dan Charnas says that he did more: he used it to shift sounds against each other. His MPC is now in a museum of the Smithsonian.",
+          "ref": 180,
+          "more": 181
         },
         {
-          "text": "Roger Linn was not impressed by the new models that Akai made without him. He compared the small changes to moving the deck chairs on the Titanic.",
-          "ref": 81
+          "text": "In 2012 Roger Linn compared the small changes in the new Akai models to moving the deck chairs on the Titanic. Today he praises the makers of the new ones.",
+          "ref": 182
         },
         {
           "text": "In the 1990s Akai took the name of Roger Linn off the machine. Many years later the company sent him two new ones as a gift. Now he likes to make music on them more than on his computer.",
@@ -2096,7 +2108,10 @@
         81,
         82,
         83,
-        171
+        171,
+        180,
+        181,
+        182
       ]
     },
     {
@@ -2273,8 +2288,9 @@
       ],
       "quirks": [
         {
-          "text": "The scratch was found because a mother called. The young Grand Wizzard Theodore held a record still to hear her, moved it a little, and liked the noise.",
-          "ref": 89
+          "text": "Grand Wizzard Theodore tells how he found the scratch about 1975. His music was too loud, and his mother came to the door. He held the record while she spoke, his hand moved it a little, and he liked the noise.",
+          "ref": 183,
+          "more": 184
         },
         {
           "text": "John Cage wrote for turntables in 1939, long before hip hop. His piece asks for two that can change speed.",
@@ -2330,7 +2346,9 @@
         88,
         89,
         90,
-        91
+        91,
+        183,
+        184
       ]
     },
     {
@@ -2387,7 +2405,7 @@
       ],
       "quirks": [
         {
-          "text": "The first one was made as a favor. Karsten Obarski wrote it to help a friend who needed music for a computer game.",
+          "text": "The first program with the name tracker was made as a favor. Karsten Obarski wrote it to help a friend who needed music for a computer game.",
           "ref": 94
         },
         {
@@ -2964,8 +2982,8 @@
           "ref": 116
         },
         {
-          "text": "Prizes did not save the company. Its instruments were on the lists of best inventions of Time magazine, but in October 2026 it collapsed for the second time.",
-          "ref": 117
+          "text": "Its instruments were on the lists of best inventions of Time magazine. But the company fell into money trouble, and administrators took over in 2021 and again in October 2026.",
+          "ref": 185
         }
       ],
       "hear": [
@@ -3000,7 +3018,8 @@
         117,
         118,
         141,
-        142
+        142,
+        185
       ]
     },
     {
@@ -3242,7 +3261,7 @@
       "about": false,
       "to": null,
       "back": null,
-      "what": "A computer program that moves a sung note to the nearest right note. It was made to hide mistakes. Singers then used it as an effect that makes the voice jump like a robot. It is a sound tool and not an instrument of its own.",
+      "what": "A computer program that moves a sung note to the nearest note of a scale. It was made to hide mistakes. Singers then used it as an effect that makes the voice jump like a robot. It is a sound tool and not an instrument of its own.",
       "how": "A sung tone repeats the same wave hundreds of times per second. The program compares the wave with itself to find how long one repeat is, and that gives the pitch. Then it squeezes or stretches the waves to the pitch of the nearest note, and repeats or drops single waves to keep the time. When the change is slow, it is hard to hear. When it is instant, the voice snaps from note to note.",
       "range": null,
       "written": null,
@@ -3404,8 +3423,8 @@
           "ref": 149
         },
         {
-          "text": "Bing Crosby did not like to sing his radio show live, 39 weeks a year. In 1947 his show was the first in America to come from tape, and he put $50,000 of his own money into Ampex, a small firm that soon built such machines.",
-          "ref": 145
+          "text": "Bing Crosby did not like to sing his radio show live, 39 weeks a year. In 1947 he was the first big star of American radio whose show came from tape. He put $50,000 into Ampex, a small firm that soon built such machines.",
+          "ref": 186
         }
       ],
       "hear": [
@@ -3454,7 +3473,8 @@
         147,
         148,
         149,
-        150
+        150,
+        186
       ]
     },
     {
@@ -3524,7 +3544,7 @@
           "ref": 155
         },
         {
-          "text": "Kraftwerk had one built to order in Bonn in 1976. It was a colleague that never got tired. Once sequencers did the work, the drummer Wolfgang Flür had less and less to do.",
+          "text": "Kraftwerk had one built to order in Bonn in 1976. It was a colleague that never got tired.",
           "ref": 156
         }
       ],
@@ -4746,6 +4766,84 @@
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/(No_Pussyfooting)",
       "read": "2026-12-30"
+    },
+    {
+      "title": "The Social Construction of the Early Electronic Music Synthesizer",
+      "publisher": "Trevor Pinch and Frank Trocco, ICON, copy at the University of Victoria",
+      "url": "https://web.uvic.ca/~aschloss/course_mat/MU307/MU307%20Labs/Lab3_BUCHLA/Suzanne%20Ciani/Pinch_Trocco.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "From Modular to Minimoog",
+      "publisher": "Cornell University Library",
+      "url": "https://exhibits.library.cornell.edu/moog/feature/from-modular-to-minimoog",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Dave Smith, 1950 to 2022",
+      "publisher": "Sound on Sound",
+      "url": "https://www.soundonsound.com/news/dave-smith-1950-2022",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Did Michael Jackson's Beat It copy a synth demo record?",
+      "publisher": "Synthtopia",
+      "url": "https://www.synthtopia.com/content/2023/07/22/did-michael-jacksons-beat-it-copy-a-synth-demo-record/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Yamaha DX7 was the most important release in synth history",
+      "publisher": "MusicRadar",
+      "url": "https://www.musicradar.com/news/the-yamaha-dx7-was-the-most-important-release-in-synth-history",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Father of the Digital Synthesizer",
+      "publisher": "Priceonomics",
+      "url": "https://priceonomics.com/the-father-of-the-digital-synthesizer/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Dilla Time: Dan Charnas and Fred Hosken in conversation, IASPM Journal 14(2), 2024",
+      "publisher": "International Association for the Study of Popular Music",
+      "url": "https://iaspmjournal.net/index.php/IASPM_Journal/article/download/1503/2037",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The AKAI MPC: the drum machine that changed popular music",
+      "publisher": "Vox",
+      "url": "https://www.vox.com/culture/2018/4/16/16615352/akai-mpc-music-history-impact",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Interview: Roger Linn, 2012",
+      "publisher": "BBoy Tech Report",
+      "url": "https://www.bboytechreport.com/2012/11/02/interview-roger-linn/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Interview: Grand Wizard Theodore",
+      "publisher": "Red Bull Music Academy Daily",
+      "url": "https://daily.redbullmusicacademy.com/2017/03/grand-wizard-theodore-interview/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "In 1977, a 12-year-old invented record scratching and changed hip-hop forever",
+      "publisher": "KEXP and NPR, copy at Wyoming Public Media",
+      "url": "https://www.wyomingpublicmedia.org/2023-12-09/in-1977-a-12-year-old-invented-record-scratching-and-changed-hip-hop-forever",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "ROLI has entered administration",
+      "publisher": "MusicTech",
+      "url": "https://musictech.com/news/industry/roli-enters-administration/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Magnetophon and the Birth of the Laugh Track, by Allison Marsh",
+      "publisher": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/magnetophon-laugh-track",
+      "read": "2026-12-31"
     }
   ]
 }

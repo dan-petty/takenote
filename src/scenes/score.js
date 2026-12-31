@@ -6,9 +6,10 @@ import { pretty } from '../core/music.js';
 import { eraOfPiece } from '../core/ages.js';
 import { M } from '../core/materials.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
+import { during, listed, told, wordsAt } from '../core/pace.js';
 import { CLEFS, drumName, lengthName, LETTERS, pack, packed, parse, reading, spell, unpack, wayName } from '../core/score.js';
 import { perform } from '../sound/perform.js';
-import { SCREEN } from '../sound/ear.js';
+import { placesOf } from '../sound/places.js';
 import { Sheet, wanted } from '../core/sheet.js';
 import { leader, wanted as beats } from '../core/leader.js';
 
@@ -52,7 +53,7 @@ CLEF.tenor = CLEF.alto.map(l => l.map(([x, y]) => [x, y + 2])); CLEF.soprano = C
 
 export default {
   async build({ eng, kit, data, side, rebuild, refresh, fold, arg = '', setArg, open, sound, still }) {
-    const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), [lib, small, { pieces }] = await Promise.all([library(data), smalls(), data('scores/index')]), byId = new Map(pieces.map(p => [p.id, p])), texts = new Map();
+    const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), [lib, small, { pieces }] = await Promise.all([library(data), smalls(), data('scores/index')]), byId = new Map(pieces.map(p => [p.id, p])), texts = new Map(); let bands = []; /* who plays the piece on the stage, and where they sit */ data('ensembles').then(d => { bands = d.items; }, () => {});
     const load = async id => { if (!texts.has(id)) { const r = await fetch(`data/scores/${id}.abc`); if (!r.ok) throw new Error(`The score did not load (${r.status}).`); texts.set(id, await r.text()); } return texts.get(id); };
 
     // The text panel. It stays while the drawings come and go.
@@ -145,12 +146,12 @@ export default {
 
       /** One note alone, because the visitor clicked it. */
       const ring = e => { s.mark = e; const { t } = slot.get(e), dur = Math.max(.25, Math.min(3, e.dur)); sound.play(e.id, e.note, { dur, force: e.force }); clearTimeout(st.rung.get(e)); st.rung.set(e, setTimeout(() => { st.rung.delete(e); glow(); }, Math.max(.4, dur) * 1000)); t.g.hop = 1; tell(e); glow(); };
-      const sounding = () => { const now = st.show?.time() ?? st.at, bar = bars.findLast(b => b.at <= now + .02), who = groups.filter(g => [...st.on].some(e => g.voices.includes(e.voice))); said.textContent = st.show?.waiting ? 'The instruments load\u2026' : `${barName(bar)}: ${who.length > 4 ? `${who.length} players` : who.map(g => g.name).join(', ') || 'silence'}.`; };
-      let ask = 0; const lit = () => { cancelAnimationFrame(ask); ask = 0; if (st.show) { glow(); sounding(); } }, soon = () => { ask ||= requestAnimationFrame(lit); }; // tick() does it at once
+      const sounding = () => { const text = st.show?.waiting ? 'The instruments load\u2026' : wordsAt(st.words, st.show?.time() ?? st.at); if (text !== st.said) said.textContent = st.said = text; /* what the visitor asked about a note stays until the next words */ };
       function start(from = 0, same) { // same: it goes on where it is, only the speed or the players are new, so a picture that the visitor turned stays
-        st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; if (from >= length - .05) from = 0; st.at = from; if (!same) eng.hand = false; said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Stop';
-        boss.node.visible = beats.on && !still && st.above == null; const up = boss.lead(score, from, s.speed);
-        st.show = perform(events, sound, { from, speed: s.speed, lead: same ? 0 : up /* the seconds of his upbeat */, hears: e => hears(groupOf(e.voice)), on: e => { const g = groupOf(e.voice); if (!hears(g)) return; st.on.add(e); g.hop = Math.max(g.hop, e.force); soon(); }, off: e => { if (st.on.delete(e)) soon(); }, end: () => stop(true) }); boss.follow(st.show); if (wanted.on) sheet.show(); if (sheet.shown && !same) fold(true); /* on a phone the text makes room */ sheet.run(st.show, from); if (!was) refresh(); sounding(); eng.touch();
+        st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; if (from >= length - .05) from = 0; st.at = from; if (!same) eng.hand = false; said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Stop'; st.said = null; st.words = told(bars, length, (a, b) => { const on = during(events, a, b); return listed(groups.filter(g => hears(g) && g.voices.some(v => on.has(v))).map(g => g.name)) || 'silence'; }, s.speed);
+        boss.node.visible = beats.on && !still && st.above == null; const up = boss.lead(score, from, s.speed), seats = placesOf(voices, piece && bands.find(b => b.piece?.score === piece.id));
+        st.show = perform(events, sound, { bars, place: seats, free: !piece?.own && !seats.steady, from, speed: s.speed, lead: same ? 0 : up /* the seconds of his upbeat */, hears: e => hears(groupOf(e.voice)), on: e => { const g = groupOf(e.voice); if (!hears(g)) return; st.on.add(e); g.hop = Math.max(g.hop, e.force); }, off: e => st.on.delete(e), change: () => { glow(); sounding(); }, end: () => stop(true), cut: () => stop() });
+        boss.follow(st.show); if (wanted.on) sheet.show(); if (sheet.shown && !same) fold(true); /* on a phone the text makes room */ sheet.run(st.show, from); if (!was) refresh(); sounding(); eng.touch();
       }
       function stop(done) { if (!st.show) return; const now = st.show.time(); st.show.stop(); st.show = null; boss.follow(null); st.on.clear(); st.at = done ? 0 : Math.min(now, length); sheet.run(null, st.at); play.textContent = 'Play'; said.setAttribute('aria-live', 'polite'); if (live()) { light(); lead(); glow(); idle(); if (done && !eng.hand) home(); refresh(); } }
       /** Back to the picture of the whole piece. */
@@ -171,7 +172,8 @@ export default {
 
       function tick(dt) {
         let busy = false; const near = (v, to, rate) => (Math.abs(to - v) < .004 ? to : v + (to - v) * (1 - Math.exp(-dt * rate)));
-        if (st.show) { st.show.look(); if (ask) lit(); st.at = clamp(st.show.time() + SCREEN * s.speed, 0, length); light(); /* a line, and lines are drawn over each picture */ follow(dt); lead(); if (st.wait !== st.show.waiting) { st.wait = st.show.waiting; sounding(); } }
+        st.show?.look(); // before the drawing, so that a light is in the same picture
+        if (st.show) { st.at = clamp(st.show.time(), 0, length); light(); /* a line, and lines are drawn over each picture */ follow(dt); lead(); if (st.wait !== st.show.waiting) { st.wait = st.show.waiting; sounding(); } }
         for (const g of groups) { if (g.hop > .01) { g.hop = still ? 0 : g.hop * Math.exp(-dt * 7); g.holder.position.y = eng.flat ? 0 : .16 * g.hop; busy = true; } const to = hears(g) ? 0 : 1; if (g.mute !== to) { g.mute = still ? to : near(g.mute, to, 9); for (const i of g.voices) body(tracks[i]); busy = true; } }
         const to = s.reads ? 1 : 0; if (st.r !== to) { st.r = still ? to : near(st.r, to, 4.5); for (const t of tracks) if (t.wr) { body(t); marks(t); } busy = true; if (st.r === to) { place(); refresh(); } }
         if (busy) eng.touch();

@@ -260,7 +260,7 @@ export default {
   theremin: { make: make(theremin), hold: { how: 'stand', turn: [0, Math.PI, 0], at: [0, 0, .42], hands: [[-.33, 1.4, .36], [.43, .97, .36]], elbows: [[-1, -.6, -.1], [1, -.3, -.3]] } },
   'ondes-martenot': { make: make(ondes), hold: { ...keyboard(.62, .8), at: [-.32, 0, .62], hands: [[-.08, .79, .44], [.4, .75, .3]] } },
   trautonium: { make: make(trautonium), hold: { ...keyboard(.52, .82, .16, .42) } },
-  'hammond-organ': { make: make(hammond), hold: { ...keyboard(.49, .78), chair: false } },
+  'hammond-organ': { make: make(hammond), hold: { ...keyboard(.49, .78), bench: true } },
   'leslie-speaker': { make: make(leslie), hold: { how: 'none' } },
   clavioline: { make: make(clavioline), hold: { ...keyboard(.55, .79), at: [-.21, 0, .55], hands: [[-.1, .79, .46], [.12, .68, .385]] } },
   'electric-guitar': { make: make(guitar), hold: { how: 'stand', turn: [0, 0, -1.2], at: [-.288, .997, .09], hands: [[-.03, 1.06, .2], [.33, 1.18, .19]], elbows: [[-1, -.2, .5], [.6, -1, .1]] } },
@@ -276,5 +276,5 @@ export default {
   mellotron: { make: make(mellotron), hold: { ...keyboard(.66, .8), hands: [[-.28, .77, .47], [.03, .77, .47]] } },
   'talk-box': { make: make(talkBox), hold: { how: 'sit', turn: [0, Math.PI, 0], at: [-.12, 0, .52], hands: [null, [.01, 1.1, .35]] } },
   'tape-echo': { make: make(tapeEcho), hold: { how: 'none' } },
-  'combo-organ': { make: make(combo), hold: { how: 'stand', turn: [0, Math.PI, 0], at: [0, 0, .56], hands: [[-.17, .865, .36], [.17, .865, .36]], tilt: .2 } },
+  'combo-organ': { make: make(combo), hold: { how: 'stand', turn: [0, Math.PI, 0], at: [0, 0, .53], hands: [[-.17, .865, .33], [.17, .865, .33]] } },
 };

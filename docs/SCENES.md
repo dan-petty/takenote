@@ -55,6 +55,7 @@ An object with `userData.part = { name, note, enter }` or `userData.label = { na
 - Each number has a source or is calculated on the page. The page says which.
 - It must work on a phone (390 px wide), with touch, with the keyboard, and with a screen reader: real buttons and labels, `aria-live` for text that changes, no information only in the drawing.
 - A sound starts only after the visitor asks for it, and it stops when the page closes.
+- What plays or changes by itself takes its time from `src/core/pace.js`. See [the pace](SOUND.md#the-pace).
 - Simple American English, short sentences.
 - Logic without three.js goes into `src/core/<name>.js` with a test beside it, `<name>.test.mjs`, for `node --test`.
 - On a phone the panel at the side shows only `#part-panel`: put buttons and sliders of the scene into one box with it.
@@ -81,7 +82,7 @@ These parts are for each scene, for example for a game or for the studies of a g
 | `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and the stage use it |
 | `src/core/timing.js` | For a visitor who plays in time: the count before a line (`countIn`), the judge of each tap (`judge`), and the delay of a device (`delayOf`). Plain arithmetic, tested in Node |
 | `src/core/board.js` | Printed notes that lie on a plane of the drawing, with a light and with signs at the notes |
-| `src/sound/metronome.js`, `src/sound/click.js`, `src/sound/ear.js` | The clicks and the clock, see [SOUND.md](SOUND.md) |
+| `src/sound/metronome.js`, `src/sound/click.js`, `src/sound/clock.js` | The clicks and the clock, see [SOUND.md](SOUND.md) |
 
 ```js
 const boss = leader({ eng, kit, still }, { size: .8 }); root.add(boss.node);
@@ -98,21 +99,12 @@ The note-reading game:
 
 - To add a step, add a line to `COURSE`. A rhythm needs only its pieces from `CELLS`. The tests then ask its questions for each instrument and clef.
 - A question is a short text in ABC notation. So the game shows the same print as the score page, and the test reads the text back and compares the notes.
-- A tap counts at the time of its event, `event.timeStamp`. The clock of `src/sound/ear.js` says what the visitor heard then. The measured delay of the device is taken away after that.
+- A tap counts at the time of its event, `event.timeStamp`. `heard(stamp)` of `perform()` says what the visitor heard then. The measured delay of the device is taken away after that.
 
 ```js
 const board = new Board(eng, [topLeft, topRight, bottomLeft]); // three points of the drawing
 await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(sign, 'yes', 'G'); board.point(sign); board.place(); // board.place() in tick(), and board.end() at the end
 ```
-
-## Look at it
-
-```sh
-SIZE=1100x720 PX=8e5 node tools/cam.mjs .local/shots one 'scene=range&style=copper' two 'scene=range&style=poster&arg=violin'
-SIZE=390x780 PX=3e5 node tools/cam.mjs .local/shots phone 'scene=range&style=copper'
-```
-
-`EVAL='...'` runs code in the page first, for example `app.content.note(69, true)`. `JS_ONLY=1` prints the result and takes no picture. `LIVE=1` runs the page with movement. More pictures in one call are faster: the page stays open, and only the first one loads it. This tool needs Podman. Without it, look at the page in your browser.
 
 The conducting game:
 
@@ -131,3 +123,22 @@ The conducting game:
 - The players do not wait for a beat: they expect it. A small difference changes their tempo a little, and a large one, or the second one in the same direction, changes it at once. `led()` in [SOUND.md](SOUND.md) plays that.
 - The numbers in `hand.js` and `following.js` come from trials with hands that tremble, that are late, and that leave out or repeat a beat. Run the tests of both files after you change one.
 - To add a piece to a level, add its id to `pieces` in `levels.js`. The ensemble must have a score.
+
+## Look at it
+
+```sh
+SIZE=1100x720 PX=8e5 node tools/cam.mjs .local/shots one 'scene=range&style=copper' two 'scene=range&style=poster&arg=violin'
+SIZE=390x780 PX=3e5 node tools/cam.mjs .local/shots phone 'scene=range&style=copper'
+```
+
+`EVAL='...'` runs code in the page first, for example `app.content.note(69, true)`. `JS_ONLY=1` prints the result and takes no picture. `LIVE=1` runs the page with movement. More pictures in one call are faster: the page stays open, and only the first one loads it. This tool needs Podman. Without it, look at the page in your browser.
+
+A graphics card draws a picture in seconds, also when your computer is busy. If you have a Kubernetes cluster with one, put `tools/far.sh` before the command. It starts a browser there, gives its address to the command, and stops it after the last job. If something killed `far.sh`, the browser goes on: `tools/far.sh true` stops it.
+
+```sh
+tools/far.sh node tools/cam.mjs .local/shots one 'scene=stage&arg=bayreuth-1876&style=panel' two 'scene=field&style=chromo'
+```
+
+The cluster needs a deployment that runs `playwright launch-server` with Chromium on port 3000. `SHOT_BROWSER=<namespace>/<deployment>` names it. The browser needs no copy of your files: the tool answers each request of the page. Some labels can stand in other places than in a picture of the local browser, so make the two pictures of a comparison in the same way.
+
+`node tools/crowd.mjs vienna-1781` measures the Stage without a browser: who goes through whom, and how much of each instrument one can see. Without a name it measures all ensembles. Use it after a change of `src/core/seating.js`, of `src/core/bandstand.js` or of a small model.

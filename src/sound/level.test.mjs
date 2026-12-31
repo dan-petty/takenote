@@ -1,14 +1,17 @@
 // node --test src/sound/level.test.mjs
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { peak, softer } from './level.js'; import { heard } from './player.js';
-const RATE = 8000, wave = (hz, top) => ({ numberOfChannels: 1, getChannelData: () => Float32Array.from({ length: RATE }, (_, i) => top * Math.sin(2 * Math.PI * hz * i / RATE)) });
-const s = { gain: 1.2, files: { list: [{ note: 60, cents: 0, buffer: wave(262, .9) }, { note: 72, cents: 0, buffer: wave(523, .3) }] } }, near = (a, b, d = .01) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`);
-/** The notes added up, sample by sample, as the mixer does it. */
-const mixed = (notes, k) => { let top = 0; const all = notes.map(n => { const h = heard(s, n.note, n.force * k); return { ...n, x: h.near.buffer.getChannelData(0), loud: h.loud, step: h.step }; }); for (let i = 0; i < 3 * RATE; i++) { let v = 0; for (const n of all) { const t = i / RATE - n.at; if (t >= 0 && t < n.dur) v += n.loud * n.x[Math.floor(t * RATE * n.step) % RATE]; } top = Math.max(top, Math.abs(v)); } return top; };
-test('one loud note comes down to the limit, and a soft one stays as it is', () => {
-  const loud = [{ s, note: 60, force: .75, at: 0, dur: 1 }], k = softer(loud, .2); assert.ok(peak(s, 60, .75) > .6); near(peak(s, 60, .75 * k), .2, 1e-6); near(mixed(loud, k), .2); assert.equal(softer([{ s, note: 72, force: .5, at: 0, dur: 1 }], .2), 1);
+import { even, gainFor, Limiter, LOUD, profile, TOP } from './level.js';
+const RATE = 48000, near = (a, b, d) => assert.ok(Math.abs(a - b) <= d, `${a} is not ${b}`), sine = (hz, n, amp = 1) => Float32Array.from({ length: n }, (_, i) => amp * Math.sin(2 * Math.PI * hz * i / RATE)), db = v => 20 * Math.log10(v);
+
+test('the measure is the one of the standard: a full tone of 997 Hz on one side has -3 LUFS', () => { const { p, top } = profile(sine(997, RATE), RATE); near(10 * Math.log10(p[20]) - .691, -3.01, .1); near(top, 1, .01); });
+test('the gain brings a piece to the wanted loudness, whatever its number of voices, and silence does not count', () => {
+  const { p } = profile(sine(997, 2 * RATE, .1), RATE), note = at => ({ at, long: 2, power: 1, p }), one = gainFor([note(0)]); near(db(one), LOUD + 20, .4); /* the ends of the piece count a little */ near(db(gainFor([note(0), note(0), note(0), note(0)])), db(one) - 6.02, .1); near(db(gainFor([note(0), note(60)])), db(one), .2); assert.equal(gainFor([]), 1);
 });
-test('notes that sound together count together, notes after each other do not', () => {
-  const chord = [60, 64, 67, 72].map(note => ({ s, note, force: .75, at: 0, dur: 1 })), line = chord.map((n, i) => ({ ...n, at: i * .5, dur: .3 })), k = softer(chord, .38); assert.ok(k < softer(line, .38)); for (const [list, f] of [[chord, k], [line, softer(line, .38)]]) { const top = mixed(list, f); assert.ok(top <= .38 && top > .2, `${top}`); }
+test('a slow swell of a loop gets even, without a step, and a loop that is even stays as it is', () => {
+  const loop = [.5 * RATE, 2 * RATE], swell = d => sine(400, 2.02 * RATE, .3).map((v, i) => v * 10 ** (d * Math.sin(2 * Math.PI * (i / RATE - .5) / 1.5) / 20)), rough = x => { const l = []; for (let i = loop[0]; i < loop[1]; i += 2400) { let s = 0; for (let k = i; k < i + 2400; k++) s += x[k] ** 2; l.push(10 * Math.log10(s)); } return Math.max(...l) - Math.min(...l); };
+  for (const d of [2.5, 0]) { const x = swell(d), was = x.slice(), before = rough(x), got = profile(x, RATE, loop); even(x, RATE, got); assert.ok(rough(x) < (d ? 2.4 : .05), `${before} becomes ${rough(x)}`); let step = 0; for (let i = 2; i < loop[1]; i++) step = Math.max(step, Math.abs(x[i] / (was[i] || 1) - x[i - 1] / (was[i - 1] || 1)) * (Math.abs(was[i]) > .05 && Math.abs(was[i - 1]) > .05)); assert.ok(step < 1e-3); near(x[loop[1]], x[loop[0]], .02); }
 });
-test('a sound without a recording counts too', () => { const n = { s: { recipe: 'organ' }, note: 60, force: 1, at: 0, dur: 1 }; assert.equal(softer([n], .4), 1); assert.ok(softer([n, n, n, n], .4) < 1); });
+test('the limiter keeps the true peak, moves slowly, and does nothing below it', () => {
+  const size = 256, run = loud => { const lim = new Limiter(size, RATE), n = 400, x = sine(11000, n * size).map((v, i) => v * loud(i / RATE) * (i % 5 ? 1 : .999)), g = []; for (let k = 0; k < n; k++) { const b = x.slice(k * size, k * size + size); lim.see(b, b, b.reduce((a, v) => Math.max(a, Math.abs(v)), 0)); if (k >= lim.ahead) g.push(lim.gains(k - lim.ahead)); } return { x, g }; };
+  assert.ok(run(() => .5).g.every(([a, b]) => a > .999999 && b > .999999)); const { x, g } = run(t => (t > 1 && t < 1.1 ? 2 : .5)); assert.ok(g.every(([a, b], k) => Math.abs(db(b / a)) < .45 && (!k || Math.abs(g[k - 1][1] - a) < 1e-9)), 'slow and without a step'); for (const [k, [a]] of g.entries()) if (k * size / RATE > 1.005 && k * size / RATE < 1.09) near(a * 2, TOP, .02 * TOP); assert.ok(g.at(-1)[1] > .999); assert.ok(x.length);
+});
