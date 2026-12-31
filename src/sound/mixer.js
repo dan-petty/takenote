@@ -1,9 +1,8 @@
-// The worker that mixes a piece. ahead.js talks to it: { turn, rate, room, notes, others, samples, strings, keys } begins a piece, { turn, some } brings its first notes before that when there are many, { next } asks for that many samples more of it, and the answer is { turn, out: [left, right], gain, over }. With { at, frame } too, out is [a piece from flac.js] that begins at that sample of its stream.
+// The worker that mixes a piece. ahead.js talks to it: { turn, rate, room, notes, others, samples, strings, keys } begins a piece, { turn, some } brings its first notes before that when there are many, { next } asks for that many samples more of it, and the answer is { turn, out: [left, right], gain, over }.
 // With flow: { groups, most, seam }, somebody conducts, and nobody knows yet when the notes come: { next, start, stop, loud } says it for each piece, see flow.js. First the answers { turn, made } tell how much is ready, from 0 to 1.
 import { makes, parts } from './acoustic.js';
 import { alive, seedFor } from './alive.js';
 import { Answer } from './answer.js';
-import { piece } from './flac.js';
 import { Flow, highest } from './flow.js';
 import { even, gainFor, hit, profile, TOP, USUAL } from './level.js';
 import { ROOMS } from './room.js';
@@ -11,7 +10,7 @@ import { HALF, tail } from './sinc.js';
 import { BLOCK, OPEN, Pitched, Tape } from './tape.js';
 import { dice } from './tone.js';
 
-const SOON = 8, FREE = 12; // seconds of a conducted piece that are ready before its first beat, and the milliseconds after each part in which the rest gets ready
+const SOON = 8, FREE = 6; // seconds of a conducted piece that are ready before its first beat, and the milliseconds after each part in which the rest gets ready
 const HOLD = 6e6; // samples of converted sounds that stay in memory: 24 MB. With all of them a large piece needs 5 % less work
 /** The players of a section: how late they are in seconds, how much further into the sound they begin, how bright they are, and their place in the row, -1 to 1. Always the same, as players are. */
 const ROW = [{ late: 0, on: 0, tone: 1, side: -.4 }, { late: .012, on: .03, tone: .8, side: .7 }, { late: .019, on: .31, tone: 1.2, side: -1 }, { late: .007, on: .37, tone: .9, side: .2 }];
@@ -75,7 +74,7 @@ export function mixer(reply) {
       turn = m.turn; flow = null; line = []; strung = new Set(m.strings?.map(s => s.id)); tape = new Tape(m.rate, { room: m.room, free: m.strings && new Answer(m.rate, m.strings), ...(m.flow && { limiter: OPEN }) }); wetness = m.room ? 1 + 10 ** (ROOMS[m.room].wet / 10) : 1; for (const [key, s] of samples) if (!m.keys.includes(key)) { samples.delete(key); sounds.delete(s.data); } for (const { key, data, loop } of m.samples) samples.set(key, { data, loop, ...profile(inside(data), m.rate, loop), hit: hit(inside(data), m.rate) });
       notes = [...(some.turn === turn ? some.notes : []), ...m.notes].sort((a, b) => a.at - b.at); some = {}; tape.gain = level(m.others ?? []) * (m.loud ?? 1); if (m.flow) conducted(m.flow, m.room);
     }
-    if (m.next) { const to = tape.reach(m.next) + .06 * tape.rate; while (notes.length && notes[0].at < to) for (const n of chord()) put(n); let out = flow ? flow.next(m) : tape.next(m.next); if (m.frame) out = [piece(...out, m.at, m.frame)]; if (!flow) tidy(); /* a conductor can need each sound again, and then there is no time */ reply({ turn, out, gain: tape.gain, over: !notes.length && (flow ?? tape).quiet }, out.map(o => o.buffer)); for (const end = performance.now() + FREE; line.length && performance.now() < end;) if (fill(line[0], 16384)) line.shift(); }
+    if (m.next) { const to = tape.reach(m.next) + .06 * tape.rate; while (notes.length && notes[0].at < to) for (const n of chord()) put(n); const out = flow ? flow.next(m) : tape.next(m.next); if (!flow) tidy(); /* a conductor can need each sound again, and then there is no time */ reply({ turn, out, gain: tape.gain, over: !notes.length && (flow ?? tape).quiet }, out.map(o => o.buffer)); for (const end = performance.now() + FREE; line.length && performance.now() < end;) if (fill(line[0], 16384)) line.shift(); }
   };
 }
 if (globalThis.WorkerGlobalScope && globalThis instanceof WorkerGlobalScope) { const take = mixer((m, over) => postMessage(m, over)); onmessage = e => take(e.data); postMessage('here'); }

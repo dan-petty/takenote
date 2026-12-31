@@ -1,5 +1,5 @@
 // node --test src/core/timing.test.mjs
-import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import { follow } from './beat.js'; import { countIn, delayOf, finer, judge, offBy, windowsOf } from './timing.js';
+import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import { follow } from './beat.js'; import { countIn, delayOf, finer, judge, windowsOf } from './timing.js';
 const { parse } = await import('./score.js'), near = (a, b, d = 1e-6) => assert.ok(Math.abs(a - b) <= d, `${a} is not ${b}`), rhythm = (body, more = 'M:4/4\nQ:1/4=60') => parse(`X:1\n${more}\nL:1/4\nK:C\n${body}\n`);
 /** The same noise each time. */
 const noise = seed => () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - .5) * 2;
@@ -19,15 +19,47 @@ test('who plays slowly gets more beats, on the same places of the music', () => 
 
 test('a passage from the middle of a piece has its own beats and nothing else', () => { const s = rhythm('c c c c|d d d d|e e e e|f4|]'), line = countIn(follow(s), 4, 12), own = line.beats.filter(b => !b.count); assert.deepEqual(own.map(b => b.bar), [2, 2, 2, 2, 3, 3, 3, 3]); near(line.at(4), 4); near(line.length, 12, 1e-3);
   const slow = countIn(follow(s), 4, 12, .5); assert.deepEqual(slow.beats.map(b => +b.t.toFixed(2)), Array.from({ length: 12 }, (_, i) => i * 2)); near(slow.at(5), 10); });
-test('no tap can belong to two notes, also when they are very fast', () => { for (const gap of [.08, .15, .3, 1, 3]) for (const ease of [1, 1.3]) { const times = [0, gap, 3 * gap, 3.5 * gap], w = windowsOf(times, ease); w.forEach((a, i) => { assert.ok(a.good < a.reach); if (i) assert.ok(times[i - 1] + w[i - 1].reach < times[i] - a.reach); }); } });
+test('no tap can belong to two notes, also when they are very fast', () => { for (const gap of [.08, .15, .3, 1, 3]) for (const room of [.12, .2]) { const times = [0, gap, 3 * gap, 3.5 * gap], w = windowsOf(times, .8, room); w.forEach((a, i) => { assert.ok(a.good < a.reach); if (i) assert.ok(times[i - 1] + w[i - 1].reach < times[i] - a.reach); }); } });
+/** A judge who knows already that this visitor has no offset. */
+const plain = (notes, o) => judge(notes, { from: 0, ...o });
 test('the judge tells good, early, late, left out and too many', () => {
-  const j = judge([0, 1, 2, 3, 4].map(t => ({ t }))); assert.equal(j.tap(.03).how, 'good'); assert.equal(j.tap(.86).how, 'early'); assert.equal(j.tap(2.15).how, 'late'); assert.equal(j.tap(2.2).how, 'extra'); assert.equal(j.tap(2.5).how, 'extra'); assert.deepEqual(j.over(3.2), []); assert.deepEqual(j.over(3.3), [3]); assert.deepEqual(j.over(3.4), []); assert.equal(j.tap(4).i, 4); assert.deepEqual(j.over(9), []);
-  const r = j.result(); assert.deepEqual([r.good, r.near, r.missed, r.extra], [2, 2, 1, 2]); near(r.share, 3 / 7);
+  const j = plain([0, 1, 2, 3, 4].map(t => ({ t }))); assert.equal(j.tap(.03).how, 'good'); assert.equal(j.tap(.76).how, 'early'); assert.equal(j.tap(2.24).how, 'late'); assert.equal(j.tap(2.3).how, 'extra'); assert.equal(j.tap(2.5).how, 'extra'); assert.deepEqual(j.news(3.2).map(n => [n.i, n.how]), [[0, 'good'], [1, 'early'], [2, 'late']]); assert.deepEqual(j.news(3.4), [{ i: 3, how: 'missed' }]); assert.deepEqual(j.news(3.5), []); assert.equal(j.tap(4).i, 4);
+  const r = j.result(); assert.deepEqual([r.good, r.near, r.early, r.missed, r.extra], [2, 2, 1, 1, 2]);
 });
-test('another note at the right time can be corrected, and it counts only a little', () => { const j = judge([{ t: 0, note: 60 }, { t: 1, note: 62 }]); assert.equal(j.tap(0, 61).how, 'wrong'); assert.equal(j.tap(.05, 60).how, 'good'); assert.equal(j.tap(1, 62).how, 'good'); const r = j.result(); assert.equal(r.slips, 1); assert.ok(r.share > .7 && r.share < 1); });
-test('a player who does nothing gets nothing, and one who taps wildly gets little', () => { const notes = Array.from({ length: 12 }, (_, i) => ({ t: i / 2 })), none = judge(notes); none.over(99); assert.equal(none.result().share, 0); const wild = judge(notes); for (let t = 0; t < 6; t += .07) wild.tap(t); wild.over(99); assert.ok(wild.result().share < .3, String(wild.result().share)); });
-test('the usual scatter of a hand is in time for a beginner', () => { const r = noise(7), notes = Array.from({ length: 200 }, (_, i) => ({ t: i * .8 })), j = judge(notes, { ease: 1.3 }); for (const { t } of notes) j.tap(t - .02 + .06 * r()); assert.ok(j.result().share > .95); });
-test('the delay is that of the hand, a slip does no harm, and wild taps give none', () => {
-  const r = noise(3), clicks = Array.from({ length: 12 }, (_, i) => i * .6), taps = clicks.map(t => offBy(t + .18 + .02 * r(), clicks)); taps[4] = -.29; const d = delayOf(taps); assert.ok(d.ok); near(d.by, .18, .015);
-  assert.equal(delayOf(taps.slice(0, 4)).ok, false); assert.equal(delayOf(clicks.map(() => .3 * r())).ok, false);
+test('another note at the right time can be corrected, and it counts only a little', () => { const j = plain([{ t: 0, note: 60 }, { t: 1, note: 62 }]); assert.equal(j.tap(0, 61).how, 'wrong'); assert.deepEqual(j.news(0), [{ i: 0, how: 'wrong' }]); assert.equal(j.tap(.05, 60).how, 'good'); assert.deepEqual(j.news(.1), [{ i: 0, how: 'good' }]); assert.equal(j.tap(1, 62).how, 'good'); const r = j.result(); assert.equal(r.slips, 1); assert.ok(r.share > .7 && r.share < 1); });
+test('a player who does nothing gets nothing, and one who taps wildly gets little', () => { const notes = Array.from({ length: 12 }, (_, i) => ({ t: i / 2 })), none = plain(notes); assert.equal(none.news(99).length, 12); assert.equal(none.result().share, 0); const wild = plain(notes); for (let t = 0; t < 6; t += .07) wild.tap(t); assert.ok(wild.result().share < .3, String(wild.result().share)); });
+test('who taps with him while he counts loses nothing', () => { const j = plain([4, 5, 6, 7].map(t => ({ t }))); for (const t of [0, 1, 2, 3]) assert.equal(j.tap(t).how, 'count'); for (const t of [4, 5, 6, 7]) j.tap(t); assert.equal(j.result().share, 1); });
+test('a melody forgives a note at another place, but in a rhythm it is the thing to learn', () => { const times = [0, 1, 2, 4, 5, 6, 7], play = notes => { const j = plain(notes); for (const t of [0, 1, 3, 4, 5, 6, 7]) j.tap(t, 60); return j.result().share; }; assert.ok(play(times.map(t => ({ t, note: 60 }))) > .7); assert.ok(play(times.map(t => ({ t }))) < .5); });
+
+// Visitors with a hand that scatters: a part of the time since their last tap, one beat at most because the clicks go on, and 20 ms at least.
+const RHYTHMS = { 'long and short': [0, 2, 3, 4, 5, 6], 'two in a beat': [0, 1, 1.5, 2, 3, 4, 4.5, 5, 5.5, 6], 'between the beats': [0, .5, 1.5, 2, 3, 4, 5.5, 6] }, BEAT = 60 / 76, LONG = 8;
+const gauss = seed => { const r = noise(seed), u = () => (r() + 1) / 2; return () => Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u()); };
+/** A visitor plays many lines. plan(beats): what he does, in beats. early: where he taps by himself. Returns the share of the lines that are fine, and what the judge has learned. */
+const visit = (at, { spread, early = -.05, device = 0, room, plan = l => l, lines = 60 }) => { const hand = gauss(11), notes = at.map(b => ({ t: (4 + b) * BEAT })); let from, fine = 0; for (let n = 0; n < lines; n++) { const j = judge(notes, { beat: BEAT, room, from }), taps = plan(at); taps.map((b, i) => (4 + b) * BEAT + early + device + hand() * Math.max(.02, spread * BEAT * Math.min(1, i ? b - taps[i - 1] : 1))).filter(t => t < (4 + LONG) * BEAT + .4).sort((a, b) => a - b).forEach(t => j.tap(t)); const r = j.result(); from = r.own; fine += r.share >= .8; } return { fine: fine / lines, own: from }; };
+test('who plays the rhythm passes, also a child, and also on a device that is late', () => {
+  for (const [name, at] of Object.entries(RHYTHMS)) for (const device of [0, .06, .15]) for (const [who, o] of Object.entries({ child: { spread: .1, room: .2 }, adult: { spread: .08, room: .18 }, amateur: { spread: .04, early: -.025, room: .12 } })) { const { fine, own } = visit(at, { ...o, device }); assert.ok(fine >= .9, `${who}, ${name}, ${device}: ${fine}`); near(own, (o.early ?? -.05) + device, .045); }
+});
+test('a wrong rhythm does not pass, and no offset hides it', () => {
+  const equal = at => at.map((_, i) => i * LONG / at.length), swapped = at => { const i = at.findIndex((b, i) => Math.abs((at[i + 1] ?? LONG) - b - ((at[i + 2] ?? LONG) - at[i + 1])) > .1); return at.map((b, k) => (k === i + 1 ? at[i] + (at[i + 2] ?? LONG) - at[i + 1] : b)); }, later = by => at => at.map(b => b + by);
+  for (const [name, at] of Object.entries(RHYTHMS)) for (const device of [0, .15]) for (const [what, plan] of Object.entries({ equal, swapped, 'a beat late': later(1), 'a beat early': later(-1), 'half a beat late': later(.5) })) { const { fine } = visit(at, { spread: .04, room: .2, device, plan }); assert.ok(fine <= .05, `${what}, ${name}, ${device}: ${fine}`); }
+});
+test('who taps all the time does not pass, also in a line that is full of short notes, and one tap too many is a slip', () => {
+  const at = [0, .25, .5, .75, 1, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75], o = { spread: .02, room: .14 }; assert.equal(visit(at, { ...o, plan: () => Array.from({ length: 16 }, (_, i) => i / 4) }).fine, 0); assert.equal(visit(at, { ...o, plan: l => [...l, 1.5].sort((a, b) => a - b) }).fine, 1);
+});
+test('the first taps show what is usual, and then an early sign becomes a good one', () => {
+  const j = plain([0, 1, 2, 3, 4, 5].map(t => ({ t }))), late = .17; assert.equal(j.tap(late).how, 'late'); assert.deepEqual(j.news(late), [{ i: 0, how: 'late' }]); for (let t = 1; t < 6; t++) j.tap(t + late); assert.ok(j.news(6).some(n => n.i === 0 && n.how === 'good')); assert.equal(j.result().good, 6);
+  const next = judge([{ t: 0 }], { from: j.result().own }); assert.equal(next.tap(late).how, 'good', 'the next line begins with it');
+});
+/** Taps with clicks that come every .7 seconds, by a hand that scatters. */
+const GAP = .7, clicked = (hand, late, spread, n = 8) => Array.from({ length: n }, (_, i) => (i + 4) * GAP + late + spread * hand());
+test('the delay is that of the hand, however late the headphones are, and a slip or a tap that is left out does no harm', () => {
+  for (const late of [-.15, -.05, 0, .06, .15, .3, .45]) { const taps = clicked(gauss(3), late, .02), slip = taps.with(2, taps[2] - .3), gone = taps.toSpliced(4, 2); for (const l of [taps, slip, gone, [...slip].reverse()]) { const d = delayOf(l, GAP); assert.ok(d.ok, `${late}`); near(d.by, late, .03); } }
+});
+test('a child and somebody who trembles can measure it too, and wild taps or too few give nothing', () => {
+  const pass = f => Array.from({ length: 300 }, f).filter(l => delayOf(l, GAP).ok).length / 300, hand = gauss(5), any = noise(77), wild = () => Array.from({ length: 8 }, () => 5 + 2.8 * any());
+  for (const late of [0, .3]) { assert.ok(pass(() => clicked(hand, late, .1 * GAP)) > .95, 'a child'); assert.ok(pass(() => clicked(hand, late, .14 * GAP)) > .75, 'a hand that trembles'); } assert.ok(pass(wild) < .15); assert.equal(delayOf(clicked(hand, .1, 0, 4), GAP).ok, false); assert.equal(delayOf([], GAP).ok, false);
+});
+test('the judge says it when all taps are suddenly at another place, and a wrong rhythm is no new place', () => {
+  const hand = gauss(7), line = (at, jump, plan = l => l) => { const j = judge(at.map(b => ({ t: (4 + b) * BEAT })), { beat: BEAT, room: .18, from: -.03 }); for (const b of plan(at)) j.tap((4 + b) * BEAT - .03 + jump + .03 * hand()); return j.result().far; };
+  for (const [name, at] of Object.entries(RHYTHMS)) { for (const jump of [-.25, .2, .3]) near(line(at, jump) ?? NaN, jump - .03, .05); for (let i = 0; i < 20; i++) { assert.equal(line(at, 0), null, name); assert.equal(line(at, 0, l => l.slice(0, 2)), null, name); } }
 });
