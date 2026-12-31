@@ -8,8 +8,8 @@ export const KEYS = [
 ];
 /** With a keyboard on the screen, the letters play. The commands above then need Shift. */
 export const PLAY = [['A S D F G H J K L ;', 'The white keys, from a C upward'], ['W E T Y U O P', 'The black keys'], ['Z and X', 'One octave lower or higher'], ['Shift and a letter', 'The command of that letter in the list above'], ['A MIDI keyboard', 'Press \u201cMIDI\u201d beside the keys, and allow it in the browser']];
-const MOUSE = [['Drag', 'Move the drawing'], ['Drag with the right button', 'Turn the drawing'], ['Mouse wheel, or pinch', 'Come closer or go away'], ['Click', 'Open a thing or its label. On an open part, a second click closes it again'], ['Right-click', 'Save as a PNG picture']];
-const TOUCH = [['One finger', 'Move the drawing'], ['Pinch', 'Come closer or go away. Two fingers also move the drawing'], ['Twist two fingers', 'Turn the drawing'], ['Two fingers side by side, up or down', 'Tilt the drawing'], ['Tap', 'Open a thing or its number. On an open part, a second tap closes it again'], ['Arrow button at the text', 'Fold the text away or bring it back']];
+const MOUSE = [['Drag', 'Move the drawing. In a score, drag along the tracks to look ahead or back'], ['Drag with the right button', 'Turn the drawing'], ['Mouse wheel, or pinch', 'Come closer or go away'], ['Click', 'Open a thing or its label. On an open part, a second click closes it again'], ['Right-click', 'Save as a PNG picture']];
+const TOUCH = [['One finger', 'Move the drawing. In a score, pull along the tracks to look ahead or back'], ['Pinch', 'Come closer or go away. Two fingers also move the drawing'], ['Twist two fingers', 'Turn the drawing'], ['Two fingers side by side, up or down', 'Tilt the drawing'], ['Tap', 'Open a thing or its number. On an open part, a second tap closes it again'], ['Arrow button at the text', 'Fold the text away or bring it back']];
 let dialog = null;
 export function help() {
   if (!dialog) {

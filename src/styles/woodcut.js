@@ -14,7 +14,7 @@ export default {
     if (m == M_SKIN || m == M_IVORY || m == M_GUT) return d * .8 - .22; return d + (m == M_SPRUCE ? -.2 : m == M_VARNISH ? .16 : m == M_ROSEWOOD ? .26 : m == M_BOXWOOD ? .02 : (.62 - g.tone) * .75);
   }
   vec3 paint(G g, vec2 px){
-    int by = beside(px, g, 2.6); if (by > 0) return by == 1 ? uInk : uPaper; E e = edges(px, g); float ink = max(e.sil, max(e.part, e.crease)) * uFaint; if (g.bg) return mix(uPaper, uInk, ink);
+    int by = beside(px, g, 2.6); if (by > 0) return by == 1 ? uInk : uPaper; E e = edges(px, g, true); float ink = max(e.sil, max(e.part, e.crease)) * uFaint; if (g.bg) return mix(uPaper, uInk, ink);
     int wire = string(px, g); if (wire > 0) return wire == 2 ? uInk : wire == 3 ? uRed : uPaper; if (seam(px, g)) return mix(uPaper, uInk, .25);
     // The strokes go around the form: lines of equal place along the long axis of the part. A face that looks along this axis gets another one.
     vec3 ax = g.kind == GROUND ? normalize(vec3(uView.x, 0., uView.z)) : normalize(g.grain); if (g.kind != GROUND && abs(dot(ax, g.n)) > (g.turned ? .985 : .8)) ax = normalize(cross(g.n, uRight + .3 * uUp));
