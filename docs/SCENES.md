@@ -15,7 +15,7 @@ export default {
 | Name | Meaning |
 | --- | --- |
 | `kit` | The model kit, `src/core/kit.js`. `kit.T` is three.js. Units are meters or any unit that suits the drawing |
-| `data(name)` | The promise of `data/<name>.json`. `library(data)` from `src/core/library.js` gives all instruments as a Map |
+| `data(name)` | The promise of `data/<name>.json`. `library(data)` from `src/core/library.js` gives all instruments as a Map. For another kind of file use `dataFile('scores/bolero.abc')` from `src/core/files.js`: a path from the place of the page does not work on the public site, where each release has a folder of its own |
 | `side` | The element for the text panel at the right. Fill it with `el()`, `tag()`, `button()`, `cite()` from `src/core/notes.js`. Where a text says where a sound comes from, `tellUs('sound')` adds the links for a report. Boxes with text need the id `part-panel` for their look; lists that open one row at a time come from `src/core/rows.js` |
 | `arg`, `setArg(a)` | What the scene shows, from the address `#scene-style-arg`. `setArg` changes the address without a new page. Use only small letters, digits, hyphens and points in it. A visitor can type anything there: look `arg` up in a list or a Map, and show something else if it is not there |
 | `open({ scene, arg })` | Goes to another page. The way back stays |
@@ -41,6 +41,9 @@ export default {
 | `pin()` | After each move of the camera, for a thing that keeps its place on the screen. Give it `userData.loose = true`: then a view from above does not try to fit it |
 | `grab({ x, y })` | A finger or the left mouse button goes down there. Return a function `(dx, dy) => …` that takes the movement, or null, and then the drawing moves as always |
 | `rests` | `true` for a drawing in which nothing moves by itself, also no line. A scene in which only the music moves something gives a getter, such as the score: it rests while nothing plays. The page then draws only after `eng.touch()`, `eng.tune()` or a move of the camera. `tick` still runs, and after `eng.stir()` the page draws the small part without the labels |
+| `reads` | `true` for a page that one reads: [Ideas and Take part](#pages-that-one-reads). The camera then stands still, and a wheel or a finger over the drawing moves nothing in it |
+| `room()` | What covers the stage, for a page that lays itself out: `[right, bottom, top, margin]` in pixels. Leave it out, and the page measures the text beside the drawing |
+| `print()` | What a saved picture shows besides the drawing: `{ texts: [element], bottom }`. `bottom` is the height that the picture leaves out below |
 | `keys` | `{ id, range: [low, high, middle], pads, shift }`: shows the keyboard for the instrument `id`: three octaves, or two or one in a narrow window, around the usual note `middle`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
 | `below` | An element between the drawing and the menus, such as the row with the places of a long piece. No rule with `:has()` or `~` may look at it: the browser would look at the whole page again with each note |
@@ -83,6 +86,61 @@ A whole section of a piece has named places. `Chapters` in `src/core/chapters.js
 - Logic without three.js goes into `src/core/<name>.js` with a test beside it, `<name>.test.mjs`, for `node --test`.
 - On a phone the panel at the side shows only `#part-panel`: put buttons and sliders of the scene into one box with it.
 - CSS of a scene goes into `src/scenes/<id>.css`. Use the variables of the page: `--paper`, `--ink`, `--soft`, `--signal`, `--font`, `--label`.
+
+## The row of scenes
+
+`src/scenes/index.js` has the ten scenes in the order of the menu: Stage, Instruments, Workshop, Take part, How to play, Practice, Score, Range, Sound, Ideas. The rule: first what one looks at, then what one does, then what explains it.
+
+- Stage, Instruments and Workshop are the drawings that most people come for.
+- Take part, How to play and Practice stand together, because they help a person to begin and to go on. Take part is the first of them: a phone shows only the start of the row, and a shy beginner must see that this page is there. Score is the last thing that one does.
+- Range, Sound and Ideas explain what one saw and did.
+
+A new scene goes to the end of its group. The keys `1` to `9` and `0` count along the row, so the names behind it get other keys. The search and the text pages have their own orders, because people type and read there: see `lists()` in `tools/search.mjs` and `KIND` in `tools/pages.mjs`.
+
+| Window | What must fit, in each style |
+| --- | --- |
+| 1440x900 | The ten names in two rows, beside the styles in two rows. The bar is 105 px high |
+| 1280x720 | The same. From 1241 to 1330 px the names stand closer together |
+| 915x412 | The ten names in one row |
+| 486x825 | Stage, Instruments, Workshop and Take part, complete. A stroke to the side brings the others |
+
+Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 396 px in the style with the widest letters. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or an eleventh scene needs a new measure in all styles.
+
+## Text pages and their links
+
+`tools/pages.mjs` writes one text page for each thing, and `src/core/pages.js` has their addresses. Each page has one task.
+
+| Page | What it tells |
+| --- | --- |
+| `instrument/<id>/` | What the instrument is: its story, its range, its player, its sound and music for it |
+| `how-to-play/<id>/` | How one holds and plays it, step by step, what can hurt, and how long to practice |
+| `question/<id>/` | What people think about one question, with their critics and their sources. It does not say who is right |
+| `way/<id>/` | One way to make music with others or alone: the first step, for whom it is, and what it costs |
+
+The pages lead to each other, here and in the drawings, where the data already say so. `learning()` and `guided()` in `src/core/doors.js` choose the links:
+
+- An instrument leads to its guide and to three questions that name it at most.
+- A guide leads to two questions about learning at most, and to one way to take part.
+- A question about learning leads back to the guides of its first two instruments. The other questions lead to instruments, tours and drawings.
+- A way leads to the guide of its first instrument. An answer to "When life gets in the way" leads to the guide page on pain or on hearing, if it has a `door`.
+
+## Pages that one reads
+
+Ideas and Take part show small groups of figures, and under each group the text that belongs to it. `reading(app, { ... })` of `src/core/reading.js` makes such a page and returns the content of the scene. Its look is in `src/scenes/ideas.css`.
+
+| Name | Meaning |
+| --- | --- |
+| `lead` | Elements above the drawing: the heading, what the page is about, and who speaks |
+| `groups` | One object for each text, from `await groups(kit, [lines, lines, ...])` of `src/instruments/build/groups.js` |
+| `heads` | `[{ name, sub }]`: a button for each group. Without heads the page is a list |
+| `texts` | One element for each group. All have the same number of children: line 3 of each text begins at the same height |
+| `after` | What stands below all texts |
+| `now`, `chosen(i)` | The chosen group from 0, or -1; and what happens when somebody chooses one |
+
+- On a wide screen the drawing is a band, and each group stands exactly over its column. With less room the names keep one row, and the texts stand below each other. The names stay at the top while one reads the texts and leave with them, so that nothing that comes after seems to belong to one of them. On a phone the band shows one group: the one that the visitor reads. A finger or a wheel on the drawing moves the text, and on a phone a stroke to the side brings the next group. When a phone turns or the letters of a style arrive, the visitor stays at the same place of the same text.
+- The views of a question stand by their year. All have the same room and the same parts, and the page does not say who is right. `src/core/ideas.js` has the order, the words that each page says about itself, and the line of care.
+- `src/core/groups.js` describes the lines of a group: `violin -.95 0 40 child` is a child with a violin, 95 cm to the left, turned by 40 degrees to the right. It has all words for poses, things and marks. The lines stand in `data/ideas/`.
+- After a change of a group run `node tools/groups.mjs start` with the id of the page. It says who goes through whom, who is hidden, and which group is too wide for its text.
 
 ## Rooms of the page Practice
 

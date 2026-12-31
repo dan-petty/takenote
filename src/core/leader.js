@@ -4,6 +4,8 @@ import { SINK, follow, pose, sinkAt } from './beat.js';
 /** A visitor can send him away. The choice stays on this device. */
 const KEPT = 'takenote-gnome'; let kept = true; try { kept = localStorage.getItem(KEPT) !== 'off'; } catch { /* a private window can refuse it */ }
 export const wanted = { get on() { return kept; }, set on(v) { kept = !!v; try { localStorage.setItem(KEPT, v ? 'on' : 'off'); } catch { /* it holds until the page closes */ } } };
+/** On a stage he always faces the players, as everybody does who leads. chief: the conductor whose podium he takes, or without one he stands in front of all: a singer can stand in the middle. */
+export const before = (node, chief) => { node.rotation.y = Math.PI; if (chief) node.position.copy(chief.position); else node.position.set(0, 0, 1.1); return node; };
 /**
  * box: true when he stands on his own box, false on a podium. size: how much larger than one meter he is. Returns:
  * node: what goes into the drawing. The scene shows and hides it. wide: how wide he is with the way of his baton, for a height of 1. stand(x, y, high): he stands on the page and not in the drawing, with his upper left corner at x, y of the stage, in css pixels. Call it after each move of the camera, see `pin` in docs/SCENES.md.

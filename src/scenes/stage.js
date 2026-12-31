@@ -5,6 +5,7 @@ import { M } from '../core/materials.js';
 import { library } from '../core/library.js';
 import { midi, pretty } from '../core/music.js';
 import { called, entrance } from '../core/entrance.js';
+import { dataFile } from '../core/files.js';
 import { button, cite, cites, credits, el } from '../core/notes.js';
 import { dies, during, gentle, hold, listed, stroll, told, wordsAt } from '../core/pace.js';
 import { rowsOf } from '../core/rows.js';
@@ -84,9 +85,9 @@ export default {
       }, 'line enter');
       /** The piece on the stands, from the score: each group lights up while it plays, and the printed notes run along. */
       const PLAY = 'Play the piece', NOTES = 'Printed notes'; let score = null, sheet = null, part = null; // part: the group whose row is open
-      const read = async () => { const [{ parse }, { Sheet, wanted }, L, abc] = await Promise.all([import('../core/score.js'), import('../core/sheet.js'), import('../core/leader.js'), fetch(`data/scores/${e.piece.score}.abc`).then(r => { if (!r.ok) throw new Error(`${r.status}`); return r.text(); })]);
+      const read = async () => { const [{ parse }, { Sheet, wanted }, L, abc] = await Promise.all([import('../core/score.js'), import('../core/sheet.js'), import('../core/leader.js'), dataFile(`scores/${e.piece.score}.abc`).then(r => r.text())]);
         const s = parse(abc, { lib }), of = whose(s.voices, groups), parts = groups.filter(g => of.includes(g)).map(g => ({ g, name: g.name, voices: s.voices.filter((_, i) => of[i] === g).map(v => v.index) }));
-        sheet = new Sheet({ score: s, parts, lib, home: notes, toggle: () => (show_ ? hush() : start(sheet.place)), seek: t => start(t), changed: on => { notes.setAttribute('aria-pressed', on); if (!on) fold(false); } }); follow(); boss = Object.assign(L.leader(app, chief ? { box: false, size: 1.5 } : { size: .8 }), { asked: L.wanted }); boss.node.visible = false; if (chief) { boss.node.position.copy(chief.position); boss.node.rotation.y = Math.PI; } else boss.node.position.set(0, 0, .7); root.add(boss.node); eng.index(); return { ...s, of, wanted }; };
+        sheet = new Sheet({ score: s, parts, lib, home: notes, toggle: () => (show_ ? hush() : start(sheet.place)), seek: t => start(t), changed: on => { notes.setAttribute('aria-pressed', on); if (!on) fold(false); } }); follow(); boss = Object.assign(L.leader(app, chief ? { box: false, size: 1.5 } : { size: .8 }), { asked: L.wanted }); boss.node.visible = false; root.add(L.before(boss.node, chief)); eng.index(); return { ...s, of, wanted }; };
       /** He is there while a piece plays, if the visitor wants him: on the podium, or without one as a small gnome in front of the players: a singer can stand in the middle. */
       const gnome = play => { if (!boss) return; const on = !!play && boss.asked.on && !still; boss.follow(play?.time ? play : null); /* he comes while the sounds still load */ if (on !== boss.node.visible) { boss.node.visible = on; if (chief) chief.visible = !on; eng.touch(); } };
       const ready = () => (score ??= read().catch(q => { score = null; says.textContent = `The score did not load: ${q.message}`; return null; })), follow = () => { const i = sheet?.parts.findIndex(p => p.g.i + 1 === part); sheet?.choose(i < 0 ? undefined : i); };
