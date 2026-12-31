@@ -66,7 +66,7 @@ export function mixer(reply) {
   const fill = ({ p, to }, most = Infinity) => { p.fill(Math.min(to, p.have + most)); return p.have >= to; };
   /** The gain of the whole piece, from what each note adds to it. */
   const level = others => {
-    const add = ns => ns.filter(n => !n.peak).map(n => { const s = !n.make && samples.get(n.sounds[0].key), r = tape.rate, long = n.end === Infinity ? 9 : (n.end - n.at + .3 * n.fall) / r; return { at: n.at / r, long, power: (n.gain * (1 + n.swell * 2 / 3)) ** 2 * (n.make ? n.more.force ** 2.8 : 1) * wetness, p: s ? s.p : USUAL, loop: s?.turn, into: s && n.held ? skip(n, s.speaks) : 0 }; }), rest = l => l.map(o => ({ ...o, p: USUAL }));
+    const add = ns => ns.filter(n => !n.peak).map(n => { const s = !n.make && samples.get(n.sounds[0].key), r = tape.rate, long = n.end === Infinity ? 9 : (n.end - n.at + .3 * n.fall) / r; return { at: n.at / r, long, power: (n.gain * (1 + n.swell * 2 / 3)) ** 2 * (n.make ? n.more.force ** 2.8 : 1) * wetness, p: s ? s.p : USUAL, loop: s?.turn, into: s && n.held ? skip(n, s.speaks) : 0 }; }), rest = l => l.map(o => ({ p: USUAL, ...o }));
     const now = [...add(notes), ...rest(others.filter(o => !o.mute))], solo = gainFor(now); return others.some(o => o.mute) ? Math.min(solo, 2 * gainFor([...now, ...rest(others)])) : solo; // one player alone is not blown up to an orchestra
   };
   return m => {

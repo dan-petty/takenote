@@ -1,5 +1,6 @@
 // The logic of the great keyboard: where each key lies, which instruments reach a note, and what the size of an instrument has to do with its lowest one. No three.js, so that node can test it.
 import { C_AIR, hz, isBlack, midi, pretty } from './music.js';
+import { listed } from './pace.js';
 /** The keys of the great keyboard, C0 to C9, and those of a piano. */
 export const LOW = 12, HIGH = 120, PIANO = [21, 108];
 /** What a young person can hear, in Hz. */
@@ -59,6 +60,39 @@ export function reach(can, of, what = NOUN.all) {
   if (!can) return `None of the ${word(of)} ${what} can play this note.`;
   return can === of ? `All ${word(of)} ${what} can play this note.` : `${word(can)} of ${word(of)} ${what} can play this note.`;
 }
+
+// A note that somebody does not have.
+/** Where it lies for him, or null when he has it. has(n): true or false. Returns { side: 1 too high, -1 too low, 0 in a gap, to: the nearest note that he has, far: so many keys away, below, above: the next ones on both sides, or null }. */
+export function beside(has, n) {
+  if (has(n)) return null; let below = n, above = n; while (below >= LOW && !has(below)) below--; while (above <= HIGH && !has(above)) above++; if (below < LOW) below = null; if (above > HIGH) above = null; if (below == null && above == null) return null;
+  const to = above == null || (below != null && n - below <= above - n) ? below : above; return { side: above == null ? 1 : below == null ? -1 : 0, to, far: Math.abs(n - to), below, above };
+}
+/** The note in another octave on which a section joins when it does not have the note itself, as in an orchestra: the nearest one that a good group of it can play, or null. list: its instruments. When there is never such a group, the most that there are. */
+export function octave(list, n, good = 3) {
+  const all = Array.from({ length: 18 }, (_, i) => n + 12 * (i % 2 ? 1 : -1) * ((i >> 1) + 1)).map(m => ({ m, can: list.filter(r => reaches(r, m)).length })).filter(o => o.can), least = Math.min(good, Math.max(0, ...all.map(o => o.can))), at = all.find(o => o.can >= least); if (!at) return null;
+  const other = all.find(o => o.m === 2 * n - at.m); return other?.can > at.can ? other.m : at.m; // of two at the same distance the one with more players
+}
+const TIMES = ['', 'an octave', 'two octaves', 'three octaves', 'four octaves', 'five octaves', 'six octaves', 'seven octaves', 'eight octaves'], letter = n => pretty(n).replace(/-?\d+$/, '');
+/** "an octave lower", for -12 half steps. */
+export const shift = by => by && `${TIMES[Math.abs(by) / 12]} ${by < 0 ? 'lower' : 'higher'}`;
+/** What the panel says of the sections that do not have a note. list: [{ name, side, joins: half steps to the octave in which it joins, or nothing }]. */
+export function missing(list) {
+  const groups = new Map(); for (const x of list) { const k = `${x.side} ${!!x.joins}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); }
+  return [...groups.values()].map(l => {
+    const [{ side, joins }] = l, names = listed(l.map(x => x.name), 9), many = l.length > 1 || /[^s]s$/.test(names), how = l.every(x => x.joins === joins) ? shift(joins) : l.every(x => x.joins < 0) ? 'lower' : l.every(x => x.joins > 0) ? 'higher' : 'in another octave';
+    return `${side ? `Too ${side > 0 ? 'high' : 'low'} for ${names}` : `${names} ${many ? 'have' : 'has'} a gap here`}${joins ? `: ${many ? 'they join' : 'it joins'} ${how}` : ''}.`;
+  }).join(' ');
+}
+/** The same for one instrument, or for a family without other sections beside it. out: from beside(). */
+export const distance = ({ side, to, far, below, above }, whose = 'its') => (side ? `${far} ${far === 1 ? 'key' : 'keys'} ${side > 0 ? `above ${whose} highest` : `below ${whose} lowest`} note, ${pretty(to)}.` : `between ${whose} notes ${pretty(below)} and ${pretty(above)}.`);
+/** The nearest octave of a note that one instrument has, in words. */
+export const nearest = (n, m) => `Its nearest ${letter(n)} is ${pretty(m)}, ${shift(m - n)}.`;
+/** Some who play for a whole section: the best known ones, and as different ones as there are. list: [{ kind: what is alike, rank: 0 for a known one, 1 or 2 for the others }], the best known ones first. */
+export function band(list, most) {
+  const seen = new Map(), turn = k => { const n = seen.get(k) || 0; seen.set(k, n + 1); return n; }; return list.map((x, i) => ({ x, i })).sort((a, b) => a.x.rank - b.x.rank || a.i - b.i).map(o => ({ ...o, cost: turn(o.x.kind) + .8 * o.x.rank })).sort((a, b) => a.cost - b.cost || a.i - b.i).slice(0, most).map(o => o.x);
+}
+/** So long something takes, in round words. */
+export const lasting = sec => (sec < 90 ? `about ${Math.max(1, Math.round(sec / 5)) * 5} seconds` : `about ${Math.round(sec / 60)} minutes`);
 /** What is special about a note, in a few words, or null. */
 export function about(n) {
   if (n === 69) return 'The note to which an orchestra tunes.'; if (n === 60) return 'Middle C, the one near the lock of a piano.'; if (n === PIANO[0]) return 'The lowest key of a piano.'; if (n === PIANO[1]) return 'The highest key of a piano.';
