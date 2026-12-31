@@ -256,7 +256,7 @@ export default {
     /** The choice has changed: new places, a new view, new words. */
     function settle() { plan(); s.hover = null; front = goal = back(); go(); fill(); measures(); travel(); refresh(); write(); tellAll(); mark(); show(); }
     /** An instrument is chosen. loud: it also plays. From the mountains the way goes to the rows of its family. */
-    function pick(i, loud) { quiet(); s.one = i; s.hover = null; if (i != null) s.note = null; if (i != null && (piles || !lay.list.includes(i))) { s.filter = R.homeOf(rows[i]); settle(); } else { if (names) label(); if (s.t > .98) fill(); else guest(null); refresh(); write(); mark(); show(); } if (loud && i != null) sing(rows[i]); }
+    function pick(i, loud) { quiet(); land(); s.one = i; s.hover = null; if (i != null) s.note = null; if (i != null && (piles || !lay.list.includes(i))) { s.filter = R.homeOf(rows[i]); settle(); } else { if (names) label(); if (s.t > .98) fill(); else guest(null); refresh(); write(); mark(); show(); } if (loud && i != null) sing(rows[i]); }
     let timers = []; const after = (ms, f) => timers.push(setTimeout(f, ms)), voices = new Map();
     function quiet() { timers.forEach(clearTimeout); timers = []; const t = s.tour; if (!t) return; s.tour = null; t.voice?.stop(); for (const n of [...down]) if (!voices.has(n)) press(n, false); front = goal = back(); if (t.way) { guest(null); write(); } show(); }
     /** Waits for the recordings of an instrument, but not for long: then the light on the key and its sound come together. The click that asks for it wakes the sound, because a browser listens to a click only. */
@@ -275,7 +275,7 @@ export default {
     }
     /** All sections or all instruments that have the note play it, in the way that the visitor has chosen. The light and the words come with the sound: the clock of the sound card says when. */
     function tour() {
-      const n = s.note, all = spots(n), way = comeIn(all), { steps } = way, each = !bySection(), notes = new Map(steps.flatMap(q => q.list.map(x => [x.i, x.note]))), ids = new Map(way.events.map(e => [e.id, e.note]));
+      land(); const n = s.note, all = spots(n), way = comeIn(all), { steps } = way, each = !bySection(), notes = new Map(steps.flatMap(q => q.list.map(x => [x.i, x.note]))), ids = new Map(way.events.map(e => [e.id, e.note]));
       const mine = (s.tour = { way, step: -1, row: null, rows: [], notes, come: new Map(), lit: new Map(), note: n, end: 0, look: null, voice: { stop: () => play.stop() } }), enter = k => {
         if (s.tour !== mine || k <= mine.step) return; mine.step = k; const { list, on, group, title, more } = steps[k], f = group?.o.f; mine.rows = on.map(x => x.i); mine.row = each ? list[0]?.i ?? null : null;
         if (f) { mine.end = !piles && each ? body[mine.row].z : f.far + .01; mine.come.set(f, (mine.come.get(f) ?? 0) + list.length); }
@@ -313,7 +313,7 @@ export default {
       const f = said(m, 'hill') || said(m, 'floor') || (m === lamps && lay.floors[hit.index % L]) || (m === floors && lay.floors[hit.index - L]); if (f) return onHill(f, R.keyAt(meets(x, y, 'z', f.near - .6).x, .1)); const g = m === floors && lay.floors.find(f => { const { z } = meets(x, y, 'y', f.y); return z <= f.near && z >= f.far; }); return g ? onHill(g, R.keyAt(meets(x, y, 'y', g.y).x, .1)) : null;
     }
     let wait = 0; function point(d) {
-      const h = d?.row != null ? { row: d.row } : d?.key != null ? { key: d.key } : null; if (h?.row === s.hover?.row && h?.key === s.hover?.key) return; if (h && sweep) { sweep = null; s.note = HOME; write(); } s.hover = h; front = goal = back();
+      const h = d?.row != null ? { row: d.row } : d?.key != null ? { key: d.key } : null; if (h?.row === s.hover?.row && h?.key === s.hover?.key) return; if (h && land()) write(); s.hover = h; front = goal = back();
       clearTimeout(wait); if (h?.row != null) wait = setTimeout(() => guest(h.row), still ? 0 : 90); else guest(null); show();
     }
 
@@ -353,12 +353,12 @@ export default {
     const measures = () => { const on = phase(s.t) === 2; curves.set(on ? waves.map(w => w.path()) : []); meters.set(on ? ruler() : []); breaks.set(on ? cuts() : []); human.visible = on; scale.visible = !on && !above(); };
     function explode(t) {
       if (sent != null && Math.abs(t - sent) > .006) ride++; const half = s.t > .5, was = stage_; s.t = t; stage_ = phase(t); if (stage_ !== was) { if (stage_) quiet(); s.hover = null; fill(); measures(); if (live()) refresh(); if (stage_ !== 1) guest(null); }
-      place(); if (!live()) return; light(); if (!eng.flat) { seat(); Object.assign(eng.view, c.view, { target: V(...c.view.target) }); eng.ctl.target.copy(eng.view.target); eng.cam.zoom = 1; eng.place(c.view.az, c.view.pol); eng.fit(); } if (half !== t > .5) { if (half) s.note ??= s.one == null ? kept : null; else { kept = s.one == null ? s.note : null; s.note = null; } write(); tellAll(); mark(); }
+      place(); if (!live()) return; light(); if (!eng.flat) { seat(); Object.assign(eng.view, c.view, { target: V(...c.view.target) }); eng.ctl.target.copy(eng.view.target); eng.cam.zoom = 1; eng.place(c.view.az, c.view.pol); eng.fit(); } if (half !== t > .5) { land(); if (half) s.note ??= s.one == null ? kept : null; else { kept = s.one == null ? s.note : null; s.note = null; } write(); tellAll(); mark(); }
     }
     let ride = 0, sent = null; // the ride of the slider that goes on, and where it is: a second click, or a hand on the slider, ends it
     function slide(id) { quiet(); const to = +id, knob = document.getElementById('explode'), from = s.t, start = performance.now(), mine = ++ride, put = v => { sent = v; knob.value = v * 100; knob.dispatchEvent(new Event('input')); }; if (to && eng.flat) document.getElementById('above').click(); /* from above one sees nothing of standing beams */ if (still) return put(to); const step = () => { if (!live() || mine !== ride) return; const k = Math.min(1, (performance.now() - start) / 1300); put(mix(from, to, k)); if (k < 1) requestAnimationFrame(step); }; step(); }
 
-    let sweep = null, clock = 0; const RUN = 1.6; // the light runs once over the keys when the page opens, in seconds
+    let sweep = null, clock = 0; const RUN = 1.6, /* the light runs once over the keys when the page opens, in seconds */ land = () => { if (!sweep) return false; sweep = null; s.note = HOME; return true; }; // it is at its place at once when the visitor does something
     plan(); human.visible = false; if (first == null && !from.size) { s.own = last != null; s.note = last ?? (piles ? HOME : null); if (!still && last == null && piles) { sweep = { t: 0 }; s.note = R.LOW; } }
     const c = {
       root, title: 'Range', caption: words(), view: {}, radius: 90, thing: 12, start: s.t, slide: 'Size and pitch', clear: true, explode, signs, note, find, point, aim: az => sight(s.t, az).target, keys: { id: 'grand-piano', range: [R.LOW, R.HIGH, 60] }, credits: credits([PIPES, CONES, LIPS, STRINGS, HOLLOW, REEDS, KEYS, HEARING, FOLDS, PLAYERS, DOUBLING]),

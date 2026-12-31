@@ -4,6 +4,7 @@ import { noFlashing } from '../../core/calm.js';
 import { follow, pose } from '../../core/beat.js';
 import { Board, print } from '../../core/board.js';
 import { delayOn } from '../../core/delay.js';
+import { dataFile } from '../../core/files.js';
 import { kept } from '../../core/kept.js';
 import { mime } from '../../core/mime.js';
 import { library } from '../../core/library.js';
@@ -88,7 +89,7 @@ export default {
     /** A question as print, with the signs of its notes: { score, one, signs, own, from, to }. from, to: seconds of the score. */
     const paperOf = async q => {
       if (q.piece) {
-        const { piece: p, to } = q; if (!texts.has(p.piece)) { const r = await fetch(`data/scores/${p.piece}.abc`); if (!r.ok) throw new Error(`The score did not load (${r.status}).`); const score = parse(await r.text()); texts.set(p.piece, { score, rows: printed(score.tune) }); } const { score, rows } = texts.get(p.piece), a = score.bars[p.k], z = score.bars[p.k + p.n], own = score.events.filter(e => e.voice === p.v && e.start >= a.at - 1e-3 && e.start < z.at - 1e-3);
+        const { piece: p, to } = q; if (!texts.has(p.piece)) { const score = parse(await (await dataFile(`scores/${p.piece}.abc`)).text()); texts.set(p.piece, { score, rows: printed(score.tune) }); } const { score, rows } = texts.get(p.piece), a = score.bars[p.k], z = score.bars[p.k + p.n], own = score.events.filter(e => e.voice === p.v && e.start >= a.at - 1e-3 && e.start < z.at - 1e-3);
         return { score, one: print(score, readAs(rows[score.voices[p.v].row], to), p.k, p.n), own, signs: own.map(e => e.sign), from: a.at, to: z.at };
       }
       const abc = R.abcOf(q); if (!papers.has(abc)) { const score = parse(abc), own = [...score.events].sort((a, b) => a.start - b.start); papers.set(abc, { score, one: print(score), own, signs: [...new Set(own.map(e => e.sign))], from: 0, to: Infinity }); } return papers.get(abc);

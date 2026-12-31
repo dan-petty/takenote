@@ -5,6 +5,7 @@ import { apart, stroke } from '../../core/beat.js';
 import { learn } from '../../core/acting.js';
 import { noFlashing } from '../../core/calm.js';
 import { delayOn } from '../../core/delay.js';
+import { dataFile } from '../../core/files.js';
 import { written } from '../../core/following.js';
 import { kept } from '../../core/kept.js';
 import { before } from '../../core/leader.js';
@@ -48,7 +49,7 @@ export default {
       const help = () => HELP.find(h => h.id === memory.help[level.id]) || HELP[free ? 2 : 0], shows = () => !still && help().part > 0, says = el('p', { className: 'now', role: 'status' }), go = button('Begin', () => (run ? stop() : begin()), 'line go'), result = el('section', { className: 'result', hidden: true }), notes = el('input', { type: 'checkbox', checked: true }); import('../../core/sheet.js').then(({ wanted }) => { notes.checked = wanted.on; notes.onchange = () => { wanted.on = notes.checked; }; });
 
       // ---- the score ----
-      const ready = () => (score ??= (async () => { const [{ parse }, { Sheet, wanted }, abc] = await Promise.all([import('../../core/score.js'), import('../../core/sheet.js'), fetch(`data/scores/${e.piece.score}.abc`).then(r => { if (!r.ok) throw new Error(`${r.status}`); return r.text(); })]);
+      const ready = () => (score ??= (async () => { const [{ parse }, { Sheet, wanted }, abc] = await Promise.all([import('../../core/score.js'), import('../../core/sheet.js'), dataFile(`scores/${e.piece.score}.abc`).then(r => r.text())]);
         const s = parse(abc, { lib }), of = whose(s.voices, groups), parts = groups.filter(g => of.includes(g)).map(g => ({ name: g.name, voices: s.voices.filter((_, i) => of[i] === g).map(v => v.index) })); s.of = of; s.place = placesOf(s.voices, e); s.sheet = new Sheet({ score: s, parts, lib, home: go, toggle: () => stop(), seek() {}, changed: () => { notes.checked = wanted.on; } }); s.wanted = wanted; return s; })().catch(q => { score = null; says.textContent = `The score did not load: ${q.message}`; return null; }));
 
       // ---- who plays now ----

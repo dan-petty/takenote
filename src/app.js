@@ -13,6 +13,7 @@ import { Keys, letters } from './keys.js';
 import { closer, cut, folded, keep } from './core/phone.js';
 import { picture, fileName, owed } from './core/picture.js';
 import { pageOf } from './core/pages.js';
+import { dataFile } from './core/files.js';
 import { el, tellUs } from './core/notes.js';
 import { details, place, report, system } from './core/report.js';
 
@@ -26,7 +27,7 @@ function flat() {
 const start = () => { try { return new Engine($('view'), { maxPixels: Math.max(1e5, +q.get('px') || 7e6), check: shot }); } catch (e) { flat(); throw e; } };
 const eng = start(), calls = new Callouts(stage, eng), cache = {}; eng.flat = q.has('flat');
 const app = { eng, calls, kit, scene: null, style: null, content: null, explode: .7, arg: '', trail: [], still, shot };
-app.data = name => (cache[name] ??= (globalThis.early?.[name] || fetch(`data/${name}.json`)).then(r => { if (!r.ok) throw new Error(`data/${name}.json: ${r.status}`); return r.json(); }).catch(e => { delete cache[name]; delete globalThis.early?.[name]; /* the next try asks the server again */ throw e; }));
+app.data = name => (cache[name] ??= (globalThis.early?.[name]?.then(r => (r.ok ? r : dataFile(`${name}.json`))) || dataFile(`${name}.json`)).then(r => r.json()).catch(e => { delete cache[name]; delete globalThis.early?.[name]; /* the next try asks the server again */ throw e; }));
 
 const file = byFile(navigator.userAgent, location.search); app.sound = new (file ? (await import('./sound/by-file.js')).FilePlayer : Player)(() => app.data('sounds'));
 /** One line in place of the caption, when this browser cannot play something. */
@@ -75,7 +76,7 @@ async function setScene(id, arg = '', { how = 'side', style, trail = [], typed }
     // A page that is not on the screen changes nothing and opens nothing.
     const own = { style: page.style, arg, side, rebuild: c => here() && swap('side', () => { if (here()) { show(c); crumbs(); settle(); } else c.end?.(); }), refresh: () => here() && refresh(), fold: on => here() && fold(on), taken: () => ({ text: written(), foot: footed() }), typed: typed || !app.scene, open: (...x) => (here() ? open(...x) : undefined), setArg: a => { page.arg = a; if (!here()) return; app.arg = a; route(); crumbs(); guide?.turned(s.id, a); const to = s.look?.(a) && suits(s, a); /* a page without a time of its own keeps the style */ if (to && to !== app.style) restyle(to.id); } };
     [content] = await Promise.all([mod.build({ ...app, ...own }), ready(page.style)]);
-  } catch (e) { console.error(e); if (mine === job) { stay(`This drawing did not load: ${e.message}`); root.dataset.failed = '1'; } return; } finally { clearTimeout(slow); }
+  } catch (e) { console.error(e); if (mine === job) { stay(`This drawing did not load. Load the page again. ${e.message}`); root.dataset.failed = '1'; } return; } finally { clearTimeout(slow); }
   if (mine !== job) return void content?.end?.();
   const lost = id && s.id !== id ? id : arg !== page.arg && !arg.startsWith('pako:') /* a score tells its own trouble */ ? arg : ''; // an old or damaged address: the visitor must not take this page for the one he wanted
   await swap(how, () => {
@@ -180,12 +181,14 @@ $('explode').oninput = e => { explode(e.target.value / 100); if (app.content?.st
 $('unfold').onclick = () => { kept = $('side').classList.contains('low') ? 'open' : 'low'; store.set(kept); fold(); }; $('side').addEventListener('toggle', name, true);
 $('edges').onclick = e => { const [x, y] = { left: [-1, 0], right: [1, 0], top: [0, -1], bottom: [0, 1] }[e.target.dataset.at] || [], [r, b, t] = room(); if (x != null) eng.pan(x * (eng.w - r) * .5, y * (eng.h - b - t) * .5, still ? 0 : 450).then(() => calls.replan()); };
 /** Tours: a row of drawings with a text for each. The module comes with the first tour. */
-let guide = null; const tours = (id, stop) => import('./tour.js').then(async m => { guide ??= m.guide({ data: app.data, box: $('tour'), go: (scene, arg) => setScene(scene, arg), replan: () => calls.replan(), note: (n, on) => app.content?.note?.(n, on, .8) }); return id ? guide.start(id, stop) : guide.list(); }).catch(e => { console.warn(e.message); return false; }); $('tours').onclick = () => tours();
-const seek = () => import('./search.js').then(m => m.search({ data: app.data, open: d => (d.scene === 'tour' ? tours(d.arg) : open(d)) }), e => console.warn(e.message)); $('seek').onclick = seek;
+/** A part of the page did not load: there is no network, or the page is open since many releases of the site. */
+const late = e => { console.warn(e.message); say('This part did not load. Load the page again.'); };
+let guide = null; const tours = (id, stop) => import('./tour.js').then(async m => { guide ??= m.guide({ data: app.data, box: $('tour'), go: (scene, arg) => setScene(scene, arg), replan: () => calls.replan(), note: (n, on) => app.content?.note?.(n, on, .8) }); return id ? guide.start(id, stop) : guide.list(); }).catch(e => { late(e); return false; }); $('tours').onclick = () => tours();
+const seek = () => import('./search.js').then(m => m.search({ data: app.data, open: d => (d.scene === 'tour' ? tours(d.arg) : open(d)) }), late); $('seek').onclick = seek;
 /** Links to this drawing. */
-const share = () => import('./share.js').then(m => { const p = pageOf(app.scene.id, app.arg), keep = new URLSearchParams([...new URLSearchParams(location.search)].filter(([k]) => k === 'tour')).toString(); m.share({ home: home(), tail: `${keep && `?${keep}`}${location.hash}`, page: p, title: `${app.content?.title || app.scene.name}, a drawing by TakeNote`, own: app.scene.id === 'score' && /^(own$|pako:)/.test(app.arg), long: app.scene.id === 'score' && app.arg === 'own' }); }, e => console.warn(e.message)); $('share-it').onclick = share;
+const share = () => import('./share.js').then(m => { const p = pageOf(app.scene.id, app.arg), keep = new URLSearchParams([...new URLSearchParams(location.search)].filter(([k]) => k === 'tour')).toString(); m.share({ home: home(), tail: `${keep && `?${keep}`}${location.hash}`, page: p, title: `${app.content?.title || app.scene.name}, a drawing by TakeNote`, own: app.scene.id === 'score' && /^(own$|pako:)/.test(app.arg), long: app.scene.id === 'score' && app.arg === 'own' }); }, late); $('share-it').onclick = share;
 /** How to move around, and the keys. */
-const helps = () => import('./help.js').then(m => m.help(), e => console.warn(e.message)); $('helps').onclick = helps;
+const helps = () => import('./help.js').then(m => m.help(), late); $('helps').onclick = helps;
 $('labels').onclick = () => { calls.level = calls.level === 'off' ? 'full' : 'off'; $('labels').setAttribute('aria-pressed', calls.level !== 'off'); };
 $('all').onclick = async () => { const on = $('grid').hidden && !compare.due; if (on) { const mine = (compare.due = {}); $('all').setAttribute('aria-pressed', true); for (const s of styles) { await eng.ready(s); if (compare.due !== mine) return; } } compare(on); };
 /** Draw the current view once in every style. */
