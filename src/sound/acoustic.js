@@ -45,4 +45,6 @@ export const recipe = make => (c, out, { at, ...o }) => {
 };
 /** The voices behind the recipes: each one calculates samples. */
 export const makes = { plucked, bowed, reed, lips, jet, sung, overtones };
+/** Does an instrument without recordings need parts of the browser? The mixer cannot do that. s: what data/sounds.json says about it. */
+export const ofNodes = s => !Object.hasOwn(makes, s.recipe) || !!s.with?.hum;
 export const acoustic = Object.fromEntries(Object.entries(makes).map(([k, make]) => [k, recipe(make)]));

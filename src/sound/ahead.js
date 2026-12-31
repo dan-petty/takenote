@@ -1,6 +1,6 @@
 // Plays a piece from a tape that a worker mixes some seconds ahead. Forty voices that each change their pitch are too much for a phone, above all in Firefox: the sound crackles. The tape is one voice at its own pitch.
 import { hz } from '../core/music.js';
-import { makes } from './acoustic.js';
+import { makes, ofNodes } from './acoustic.js';
 import { Gate } from './gate.js';
 import { gainFor, USUAL } from './level.js';
 import { way } from './live.js';
@@ -36,8 +36,8 @@ export function sorted(list, about, rate, voices = MOST) {
   const part = e => { const k = `${e.voice} ${e.id}`; let p = parts.get(k); if (!p) { const g = groups.get(e.id) ?? { all: [], next: new Map(), family: familyOf(e.id), drum: /timpani|drum/.test(e.id) }; groups.set(e.id, g); parts.set(k, (p = { g, first: g.all.length, players: 1, chords: new Map(), old: new Map(), last: null, slurs: false })); g.all.push(p); } return p; };
   for (const e of list) { const p = part(e), t = moment(e); p.chords.set(t, (p.chords.get(t) || 0) + 1); p.players = Math.max(p.players, e.place?.players ?? 1); if (e.slur) slurs = p.slurs = true; }
   for (const e of [...list].sort((a, b) => a.at - b.at)) {
-    const s = about.get(e.id), pitch = e.note + (e.bend ?? 0); if (!s) continue; const h = s.files?.list && heard(s, e.note, e.force), rings = !!(h && s.rings), live = h ? e.dur == null && h.near.loop && !rings : !Object.hasOwn(makes, s.recipe) || s.with?.hum || e.dur == null;
-    if (live || e.mute) { others.push({ at: e.at, long: rings || e.dur == null ? .4 : e.dur, power: (s.gain ?? 1) ** 2 * (h || Object.hasOwn(makes, s.recipe) ? e.force ** 2.8 : 1) /* measured: a synthesizer is as loud with a soft key */, mute: !!e.mute }); if (!e.mute) rest.push(e); continue; }
+    const s = about.get(e.id), pitch = e.note + (e.bend ?? 0); if (!s) continue; const h = s.files?.list && heard(s, e.note, e.force), rings = !!(h && s.rings), live = h ? e.dur == null && h.near.loop && !rings : ofNodes(s) || e.dur == null;
+    if (live || e.mute) { others.push({ at: e.at, long: rings || e.dur == null ? .4 : e.dur, power: (s.gain ?? 1) ** 2 * (h || Object.hasOwn(makes, s.recipe) ? e.force : e.force / .8 /* measured: with this force most synthesizers have the usual loudness */) ** 2.8, mute: !!e.mute }); if (!e.mute) rest.push(e); continue; }
     const p = part(e), { g, last } = p, place = e.place ?? ALONE, held = h ? !!h.near.loop && !rings : HELD.test(s.recipe) && !s.with?.free, several = g.all.length > 1 || p.players > 1, dur = e.dur == null ? null : Math.max(.03, e.dur), release = s.release ?? s.with?.release, sh = held ? shape(e.id, e.force, dur, release) : null, was = p.old.get(e.note), turn = was && !e.peak ? was.turn + 1 : 0; // the same note once more: the mixer varies it
     const n = { at: e.at * rate, end: dur == null || rings ? Infinity : (e.at + dur) * rate, dur: dur ?? 0, held, pan: place.pan, far: place.far, spread: place.spread, players: held ? place.players : 1, rise: held ? sh.rise * rate : 0, fall: (held && !s.soft ? sh.fall : 1.3 * (release ?? .18)) * rate, enter: 0, bound: false, slide: null, swell: held ? 10 ** ((e.swell ?? 0) / 20) - 1 : 0, first: p.first, turn, peak: e.peak, i: e.i, rings, sounds: null, gain: 0, tone: 0, make: null, more: null };
     if (rings && was) { was.end = n.at; was.fall = (s.unpitched || g.drum ? .3 : .08) * rate; n.cuts = was.i; } p.old.set(e.note, n); // a string or a skin that is struck again leaves its old sound

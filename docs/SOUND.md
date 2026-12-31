@@ -70,7 +70,7 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores and the stage use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur }`. The scores, the stage and the range use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
@@ -246,6 +246,13 @@ A visitor listens and reads at the same time. So what plays by itself never hurr
 | Instruments, a key that is held down | One instrument, then the next one that has this note. A tune with short notes stays on one instrument |
 | Stage, Play the years | One ensemble, without a sound |
 | Stage, Let them come in | A few related groups (`src/core/entrance.js`). At the end all play one chord. A player is lit while one hears him |
-| Range, Hear this note on all | One instrument, or a few neighbors when there are many |
+| Range, Hear this note, by section | Up to six players of one section (`turns()` in `src/core/entrance.js`). A section that does not have the note joins in the nearest octave (`octave()` in `src/core/ranges.js`) |
+| Range, Hear this note, by instrument | One instrument |
+
+In the Range the visitor chooses what comes after a step. "One at a time": the sound ends with its step. "Keep playing": it goes on, until all play once more together.
+
+- Up to 24 instruments sound at once, and up to 3 synthesizers of them. Then the first ones make room: their light goes out, and the words say so. We measured the mixer on a busy computer: 24 held tones need 7 % of the time that they sound, 48 need 15 %, and a slow phone is about ten times slower.
+- `spare(sound, noteOf)` in `pace.js` loads one recording of each instrument, the nearest one to the note. For A4 on 150 instruments these are 1.2 MB of 11.5 MB.
+- An instrument with its own scale plays only by itself: one at a time, by instrument.
 
 Test a new player with the ear and with a watch: note when each sound begins, who plays it, and how long each text stands.

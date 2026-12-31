@@ -33,7 +33,7 @@ export class Callouts {
     const E = this.eng, W = this.host.clientWidth, H = this.host.clientHeight, now = performance.now(); this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`); this.moving = false; // labels on their way to a new place
     const on = this.level !== 'off', full = this.level === 'full' && W > 620 && (H > 260 || !this.items?.some(i => i.listed)); /* a row of names needs height; numbers do where a list beside the picture has the names */ this.svg.classList.toggle('short', !full); this.svg.classList.toggle('low', H <= 260); /* one line for each label */ this.svg.style.display = on ? '' : 'none'; if (!on) return;
     if (this.face !== E.style) { this.face = E.style; for (const s of this.signs || []) measure(s); } // each style has its own type
-    for (const s of this.signs || []) lay(s, E);
+    for (const s of this.signs || []) { lay(s, E); if (s.soft) s.t.classList.toggle('soft', s.soft()); } // soft: () => is it out of the question just now?
     const P = []; for (const i of this.items) { const v = i.at(), p = v && (full || i.n != null) ? E.project(this.plan ? v : tip(i, v)) : null; if (p && p.x > 0 && p.y > 0 && p.x < W && p.y < H) P.push({ i, p, v }); else i.g.style.display = i.halo.style.display = 'none'; }
     if (this.plan) { this.plan = false; this.since = now; this.place(P, area, W, H, full); } // the picture of this frame is on the canvas
     let moved = 0; const step = 1 - .8 ** (Math.min(100, now - (this.last ?? now)) * .06); this.last = now; // a fifth of the way at 60 pictures in a second, and the same speed on a slow computer

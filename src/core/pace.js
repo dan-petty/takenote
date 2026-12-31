@@ -72,11 +72,14 @@ const STRUCK = /^(plucked|guitar|steel|amplifier|fuzz|wah|echoes|talkbox|clavine
 export const dies = s => !!s && (s.files ? !s.loops : STRUCK.test(s.recipe));
 /** The beats after which a note is played again: never when it goes on by itself. alone: nothing else sounds. A recording of more than 3 seconds, such as a cymbal, rings long enough for a bar, and a tape of the Mellotron ends after 8 seconds. */
 const again = (s, alone) => (s?.recipe === 'mellotron' ? 8 : !dies(s) ? Infinity : alone && !(s.files?.list?.[0].buffer.duration > 3) ? 2 : 4);
+/** The same player with some functions of its own. */
+const but = (sound, more) => new Proxy(sound, { get: (o, k) => (Object.hasOwn(more, k) ? more[k] : Reflect.get(o, k)) });
 /** The same player, but each note goes away slowly, so the old sound fades under the new one. release: for the notes that it mixes ahead of time, and soft: also a bow and a breath end so slowly there. */
-export const gentle = (sound, fall = FADE) => {
-  const more = { play: (id, note, o) => sound.play(id, note, { fall, ...o }), about: async id => { const s = await sound.about(id); return s && { ...s, release: fall, soft: true, ...(s.recipe && { with: { ...s.with, release: fall } }) }; } };
-  return new Proxy(sound, { get: (o, k) => (Object.hasOwn(more, k) ? more[k] : Reflect.get(o, k)) });
-};
+export const gentle = (sound, fall = FADE) => but(sound, { play: (id, note, o) => sound.play(id, note, { fall, ...o }), about: async id => { const s = await sound.about(id); return s && { ...s, release: fall, soft: true, ...(s.recipe && { with: { ...s.with, release: fall } }) }; } });
+/** The same player, but it knows only one recording of each instrument: the one that is nearest to the note noteOf(id). For many instruments that all play one note: the others would be nine tenths of what the page loads and keeps. */
+export const spare = (sound, noteOf) => { const all = new Map(); return but(sound, { about: async id => {
+  const s = await sound.about(id), n = noteOf(id); if (!s?.files || s.files.list || n == null) return s; if (!all.has(id)) { const k = Object.keys(s.files).reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a)); all.set(id, { [k]: s.files[k] }); } return { ...s, files: all.get(id) };
+} }); };
 /**
  * Lets notes sound together. notes: [{ id, note, force }]. long: the seconds of the step. What sounds on by itself comes in softly. What dies away is played again, softer: at every second beat when nothing else sounds, and else once in a bar. It is not as strong as its force when others hold a tone, because a stroke is much louder than a tone at first. Returns stop(later), later in seconds.
  */
