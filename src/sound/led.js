@@ -46,7 +46,7 @@ export function led(score, sound, { group = () => 0, groups = 1, entries = [], f
     /** first: which beat it is when it is the first one, from -who.lead to 0. */
     beat(stamp, size = null, first) {
       if (over || !rate) return null; const t = ear.at(stamp); if (!timer) { till = flow.begin(lead); who.far = till + PIECE - ear.at(); timer = setInterval(pump, STEP); }
-      const b = who.beat(t, first); if (!b) return null; if (size != null) level = size; hand.push({ i: b.i, t, level: size }); pump(); return b;
+      const b = who.beat(t, first); if (!b) return null; if (size != null) level = size; if (b.before) hand.push({ ...b.before, level: size }); hand.push({ i: b.i, t, level: size }); pump(); return b;
     },
     /** The entry that needs a sign soon: { k, p, groups, given, in: beats until then }, up to `far` beats before it. */
     due(far = 6) { const p = at(), k = entries.findIndex(e => p < e.p + AFTER); return k >= 0 && p > entries[k].p - far ? { ...entries[k], k, in: entries[k].p - p, given: given.has(k) } : null; },

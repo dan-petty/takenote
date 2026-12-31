@@ -3,8 +3,8 @@
 export const LEVELS = [
   { id: '1', name: 'Keep the time', tap: true, asks: [], pieces: ['mantua-1607', 'london-1749'], how: 'Tap the beat with a finger or with the space bar. After some taps the players begin, and then they follow you.' },
   { id: '2', name: 'The way of the hand', asks: [], pieces: ['vienna-1824', 'bayreuth-1876', 'london-1749'], how: 'Draw the beat with a finger or the mouse. The beat is at the lowest point, where your hand turns up again.' },
-  { id: '3', name: 'Loud and soft', loud: true, asks: ['loud'], pieces: ['mannheim-1758', 'vienna-1824'], how: 'A large movement makes them loud, and a small one makes them soft. The wedge shows what the composer wants.' },
-  { id: '4', name: 'Give the signs', asks: ['entries'], pieces: ['leipzig-1730', 'munich-1910', 'paris-1830'], how: 'Who has rested for a long time needs a sign. Tap the name that shows, or press Enter, one beat before the entry. Without a sign they come in softly.' },
+  { id: '3', name: 'Loud and soft', loud: true, asks: ['loud'], pieces: ['mannheim-1758', 'paris-1830'], how: 'A large movement makes them loud, and a small one makes them soft. The wedge shows what the composer wants.' },
+  { id: '4', name: 'Give the signs', asks: ['entries'], pieces: ['leipzig-1730', 'munich-1910', 'paris-1830'], how: 'Who has rested for a long time needs a sign. One beat before the entry, beat at the name that shows, tap it, or press Enter. Without a sign they come in softly.' },
   { id: '5', name: 'With freedom', loud: true, asks: ['loud', 'entries'], pieces: ['vienna-1781'], how: 'This piece gets slower, faster, and stops. In a hold they wait for you: the music goes on when your hand moves on.' },
   { id: 'free', name: 'Free', loud: true, asks: [], pieces: null, how: 'Take the piece and the tempo that you like. Nobody counts your points.' },
 ];

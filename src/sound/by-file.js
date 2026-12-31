@@ -3,6 +3,7 @@
 import { hz } from '../core/music.js';
 import { makes } from './acoustic.js';
 import { sorted } from './ahead.js';
+import { Ear } from './clock.js';
 import { Partials } from './partials.js';
 import { fits, heard, Player } from './player.js';
 import { recipes } from './recipes.js';
@@ -12,11 +13,11 @@ import { lin } from './tone.js';
 
 const RATE = 48000 /* what Android itself has, so nobody has to convert it */, TENTH = RATE / 10, READY = [1.5, .5] /* seconds of a note that waits for its key. The second is for a note that dies away slowly after the key */, FIRST = .3 /* of a note that nobody waited for: it should sound at once */, AHEAD = [1.2, .5] /* that are ready later */;
 const MOST = 12 /* elements that sound at the same time */, KEPT = 26 /* notes that wait for a key: two octaves and one */, MANY = 32 /* beginnings of notes that stay, .4 to 1.6 MB each: a note that comes again needs no mixer */, SILENCE = .2 * RATE /* before a piece: the clock of the element needs some steps until it is exact */, LEAD = 480 /* samples: a recipe wants to know of its note some milliseconds before */;
-let store = .5; // seconds that are ready in an element that is filled while it plays. With .4 the element stops now and then in Firefox
+let store = .5; const LEAST = .45; // seconds that are ready in an element that is filled while it plays. With .4 the element stops now and then in Firefox
 const PART = RATE / 50 /* samples that are made at once for it */, low = reel => { if (reel.time >= 0 && reel.left < .12) store = 1; return !reel.quiet && reel.left < store; }; // does it need more? A page that was too busy to fill it in time keeps more ready from then on
 const SLOW = .55; // with the shape of the tape a slow end is then as long as in player.js
 const PLAIN = .8, SOFT = .5; // the two forces that color a note of the hands. How loud it is follows the force exactly.
-const color = force => (force < .6 ? SOFT : PLAIN), loud = force => force ** 1.4, sleep = ms => new Promise(r => setTimeout(r, ms));
+const color = force => (force < .6 ? SOFT : PLAIN), loud = force => force ** 1.4, sleep = ms => new Promise(r => setTimeout(r, ms)), keyOf = ({ id, note, dur }) => `${id} ${note} ${dur ?? ''}`;
 
 /** The way to takes.js: a worker, or the page itself where a worker with modules is not possible. */
 const open = take => new Promise(done => {
@@ -30,9 +31,9 @@ const open = take => new Promise(done => {
  */
 class Take {
   constructor(player, id, notes, alone) {
-    const [n] = notes, free = notes.filter(n => n.free).length; Object.assign(this, { player, id, notes, rings: free === notes.length /* it goes on after the key, as a drum does */, soft: notes.some(n => n.soft), slow: alone ? !!n.slow : notes.some(n => n.soft && n.slow) || (free > 0 && notes.some(n => !n.free && n.end == null)), other: (alone && n.other) || null, has: n.data?.length, reel: new Reel(RATE), tops: [], loud: 1, voices: [], asked: false });
+    const [n] = notes, free = notes.filter(n => n.free).length; Object.assign(this, { player, id, notes, rings: free === notes.length /* it goes on after the key, as a drum does */, soft: notes.some(n => n.soft), slow: alone ? !!n.slow : notes.some(n => n.soft && n.slow) || (free > 0 && notes.some(n => !n.free && n.end == null)), other: (alone && n.other) || null, has: n.data?.length, reel: new Reel(RATE), tops: [], loud: 1, voices: [], asked: false }); const { reel } = this; this.ear = new Ear({ get currentTime() { return reel.time; } }); // the clock of the element moves in steps
   }
-  play() { const { reel } = this, from = performance.now(); reel.el.addEventListener('waiting', () => { if (reel.time >= 0) AHEAD[1] = 1; /* this device is busy */ }); reel.play(); this.timer = setInterval(() => { if (reel.time >= 0) this.player.lag = (performance.now() - from) / 1000 - reel.time; this.ask(); }, 100); this.ask(); }
+  play() { const { reel } = this, from = performance.now(); reel.el.addEventListener('waiting', () => { if (reel.time >= 0) AHEAD[1] = 1; /* this device is busy */ }); reel.play(); this.timer = setInterval(() => { if (reel.time >= 0) this.player.lag = (performance.now() - from) / 1000 - this.ear.at(); this.ask(); }, 100); this.ask(); }
   /** The mixer hears of a note only when more of it is needed than its beginning, and it goes through that beginning again. */
   send(m) { const { id, reel, notes, begun } = this; if (reel.quiet) return; this.begun = true; this.player.send({ id, frame: reel.frame, ...(!begun && { rate: RATE, notes: notes.map(({ other, slow, free, ...n }) => (n.data ? { ...n, data: padded(n.data, n.loop) } : n)), skip: reel.end }), ...m }); }
   /** Asks the mixer for more, when less is ready than should be. */
@@ -59,6 +60,8 @@ export class FilePlayer extends Player {
   constructor(...a) { super(...a); Object.assign(this, { takes: new Map(), sounding: new Set(), first: new Map(), starts: new Map(), ends: new WeakMap(), count: 0, hand: null, film: null }); }
   /** Only to read the recordings. */
   get ctx() { return (this.reads ??= new OfflineAudioContext(1, 1, RATE)); }
+  /** For perform(): a note that comes alone needs an element of its own here, so it waits longer for the recordings. */
+  get patience() { return 20000; }
   get way() { return null; }
   get delay() { return 0; }
   /** As in player.js. An element does not tell how late it is, so each note measures it, and until then it counts as late. */
@@ -75,23 +78,23 @@ export class FilePlayer extends Player {
 
   // ---- Notes of the hands ----
   play(id, note, { at = 0, dur = null, force = PLAIN, bend = 0, gain = 1, rise = 0, fall = 0 } = {}) {
-    const from = performance.now(), v = { id, note, at, dur, force, bend, gain, rise, fall, turn: this.turn, ended: false, until: null, high: () => 0, get since() { return v.of ? v.of.reel.time - at : -1; }, stop: (later = 0) => { if (v.until != null || v.rings) return; v.until = Math.max(at + .06, (performance.now() - from) / 1000 + later); v.of?.let(); } }; if (globalThis.document?.hidden) return v; // a page that nobody sees is silent, also when it plays by itself
+    const from = performance.now(), v = { id, note, at, dur, force, bend, gain, rise, fall, turn: this.turn, ended: false, until: null, high: () => 0, get since() { return v.of ? v.of.ear.seen() - at : -1; }, stop: (later = 0) => { if (v.until != null || v.rings) return; v.until = Math.max(at + .06, (performance.now() - from) / 1000 + later); v.of?.let(); } }; if (globalThis.document?.hidden) return v; // a page that nobody sees is silent, also when it plays by itself
     if (!this.hand) { const hand = (this.hand = []); queueMicrotask(() => { this.hand = null; this.sing(hand).catch(e => console.warn(e.message)); }); } this.hand.push(v); return v;
   }
   async sing(hand) {
     if (hand[1]) for (const v of [...hand]) { const s = v.dur == null && await this.about(v.id); if (s?.recipe && !Object.hasOwn(makes, s.recipe)) { hand.splice(hand.indexOf(v), 1); this.sing([v]).catch(e => console.warn(e.message)); } } if (!hand[0]) return; // a held note that is made only for some seconds needs its own element
-    const [v] = hand, { turn } = v, from = performance.now(), key = `${v.id} ${v.note}`, one = hand.length === 1 && v.dur == null && !v.at && !v.bend && v.gain === 1 && !v.rise && !v.fall; let take = one && color(v.force) === PLAIN ? this.first.get(key) : null;
+    const [v] = hand, { turn } = v, from = performance.now(), key = keyOf(v), alone = hand.length === 1 && !v.at && !v.bend && v.gain === 1 && !v.rise && !v.fall, one = alone && v.dur == null; let take = alone && (one ? color(v.force) === PLAIN : v.force === this.near?.force) ? this.first.get(key) : null;
     if (take) this.first.delete(key); else take = await this.mix(hand, one);
     if (!take) return; if (one) take.loud = loud(v.force); /* several notes together are softer in the file: the volume gives that back, as far as there is room */ if (turn !== this.turn || (hand.every(v => v.until != null) && performance.now() - from > 400)) return this.drop(take); /* its recording came too late: the next note has it */ take.voices = hand; for (const v of hand) { v.of = take; if (take.rings) v.until = null; v.rings = take.rings; }
     take.reel.done = () => { clearInterval(take.timer); this.sounding.delete(take); this.takes.delete(take.id); this.send({ id: take.id, end: true }); for (const v of hand) v.ended = true; this.share(); }; if (this.sounding.size >= MOST) this.sounding.values().next().value.reel.halt();
-    this.sounding.add(take); this.share(); take.play(); take.let(); if (one) { await sleep(300); if (this.near?.id === v.id) this.keep(v.id, v.note).catch(() => {}); }
+    this.sounding.add(take); this.share(); take.play(); take.let(); if (alone) { await sleep(300); const { near } = this; if (near?.id === v.id && near.dur === v.dur && (one || near.notes.includes(v.note))) this.keep(near, v.note).catch(() => {}); }
   }
   /** Mixes some notes into an element. one: a note of the hands, that can be louder or softer later. wait: until its key is pressed. Returns the take when its beginning is there. */
   async mix(list, one, wait) {
     const [{ id, note, force }] = list, key = one && `${id} ${note} ${color(force)}`, old = this.starts.get(key); if (old) { const take = new Take(this, ++this.count, old.notes, true); this.takes.set(take.id, take); take.take(old); return take; }
     const notes = (await Promise.all(list.map(async n => { const s = await this.ready(n.id); return s ? this.note(s, one ? { ...n, force: color(n.force), gain: 1 / loud(color(n.force)) } : n) : []; }))).flat(); if (!notes.length) return null; // an instrument without a sound stays silent
     const take = new Take(this, ++this.count, notes, !list[1]), from = performance.now(), more = () => new Promise(r => { take.ready = r; }); this.takes.set(take.id, take); take.ask((wait ? READY[+take.slow] : FIRST) * RATE); await more();
-    if (wait) { if (!take.reel.whole) { this.starts.set(key, { ...take.start, notes }); if (this.starts.size > MANY) this.starts.delete(this.starts.keys().next().value); } } else { take.ask(); if (performance.now() - from > 250 && !take.reel.over) await more(); /* this device is busy: a sound a little later is better than one with a hole */ } take.ready = null; return take;
+    if (wait) { if (key && !take.reel.whole) { this.starts.set(key, { ...take.start, notes }); if (this.starts.size > MANY) this.starts.delete(this.starts.keys().next().value); } } else { take.ask(); if (performance.now() - from > 250 && !take.reel.over) await more(); /* this device is busy: a sound a little later is better than one with a hole */ } take.ready = null; return take;
   }
   /** A note as takes.js needs it, in one or more parts. free: it goes on after the key. soft: the page has asked for a slow end, `fall` in play(): then nothing goes on, and all of it fades. */
   async note(s, n) {
@@ -118,12 +121,12 @@ export class FilePlayer extends Player {
     if (dur == null) { if (secs > 40) end(secs - 1); /* nobody holds a key so long */ } else { const left = end(dur) || .5; if (left > guess) { [c, end] = make(dur + left + .05); end(dur); } }
     const b = await c.startRendering(), [l, r] = [0, 1].map(i => b.getChannelData(i).subarray(LEAD)); let last = l.length; if (dur != null) while (last > 1 && !l[last - 1] && !r[last - 1]) last--; const same = l.every((v, i) => v === r[i]); return (same ? [l] : [l, r]).map(x => x.slice(0, last));
   }
-  /** An instrument has opened: the notes that the visitor can reach get their elements now, and then a key has its sound at once. notes: from the most likely one on. */
-  async expect(id, notes = []) {
-    const near = (this.near = { id, notes: notes.slice(0, KEPT) }), all = new Set(near.notes.map(n => `${id} ${n}`)); for (const [k, t] of this.first) if (!all.has(k)) { this.first.delete(k); this.drop(t); }
-    for (const n of near.notes) { if (this.near !== near) return; await this.keep(id, n).catch(() => {}); await sleep(20); /* the drawing comes first */ }
+  /** An instrument has opened: the notes that the visitor can reach get their elements now, and then a key has its sound at once. notes: from the most likely one on. dur, force: as in play(), for notes that the page itself will play as an answer. */
+  async expect(id, notes = [], { dur = null, force = PLAIN } = {}) {
+    const near = (this.near = { id, dur, force, notes: notes.slice(0, KEPT) }), all = new Set(near.notes.map(note => keyOf({ id, note, dur }))); for (const [k, t] of this.first) if (!all.has(k)) { this.first.delete(k); this.drop(t); }
+    for (const n of near.notes) { if (this.near !== near) return; await this.keep(near, n).catch(() => {}); await sleep(20); /* the drawing comes first */ }
   }
-  async keep(id, note) { const k = `${id} ${note}`; if (this.first.has(k)) return; const v = { id, note, dur: null, force: PLAIN }, take = await this.mix([v], true, true); if (!take) return; if (this.near?.id === id && !this.first.has(k)) this.first.set(k, take); else this.drop(take); }
+  async keep({ id, dur, force }, note) { const v = { id, note, dur, force }, k = keyOf(v); if (this.first.has(k)) return; const take = await this.mix([v], dur == null, true); if (!take) return; if (this.near?.id === id && this.near.dur === dur && !this.first.has(k)) this.first.set(k, take); else this.drop(take); }
   drop(take) { take.reel.halt(); this.takes.delete(take.id); this.send({ id: take.id, end: true }); }
 
   // ---- A piece ----
@@ -170,7 +173,7 @@ export class FilePlayer extends Player {
   /** The way of a piece that somebody conducts, see live.js. The element runs before the first beat, in silence: then its clock is exact when the hand begins. ready: it runs. */
   flow({ late, gone }) {
     const reel = new Reel(RATE, { whole: false }), quiet = [0, 1].map(() => new Float32Array(PART)), fill = () => { while (!begun && low(reel)) reel.add(quiet, PART); }; let begun = false; fill(); const voice = this.run(reel, setInterval(fill, 40)); reel.cut = gone;
-    return { clock: { get currentTime() { return reel.time; } }, lead: [store, 1], frame: reel.frame, ready: (async () => { while (!(reel.time > 0) && !reel.quiet) await sleep(10); })(), begin() { begun = true; return reel.end / RATE; }, add(part, when, n) { if (reel.left < .25) late(.25 - reel.left); reel.add(part, n); }, end: () => reel.finish(), stop: voice.stop };
+    return { clock: { get currentTime() { return reel.time; } }, lead: [store + .1 /* the mixer needs its time too */, 1.2], frame: reel.frame, ready: (async () => { while (!(reel.time > 0) && !reel.quiet) await sleep(10); })(), begin() { begun = true; return reel.end / RATE; }, /** With less ready than the element needs, the sound gets holes: then the next pieces are ordered earlier. */ add(part, when, n) { reel.add(part, n); const short = LEAST - reel.left; if (short > 0) late(short); }, end: () => reel.finish(), stop: voice.stop };
   }
   silence() { this.turn++; for (const v of [...this.voices]) v.stop(); for (const t of [...this.sounding]) t.reel.halt(); this.film?.halt(); this.film = null; }
 }

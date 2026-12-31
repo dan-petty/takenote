@@ -1,12 +1,12 @@
 // Counts and clicks by the clock of the sound card, for the MetroGnome, for the studies of the guides and for the games. What one sees asks for the time that one hears now: see clock.js.
-import { SETUP, after, beatAt, lastOf, pose } from '../core/beat.js';
+import { SETUP, after, beatAt, lastOf, pose, tempoAt } from '../core/beat.js';
 import { clicks } from './click.js';
 import { Ear } from './clock.js';
 import { way } from './live.js';
 
 /**
  * A metronome. setup: see SETUP in core/beat.js, and click: one of CLICKS. ended(): it has stopped by itself, because the page went out of sight or the phone has ended the sound.
- * Returns { start(), stop(), change(more), going, setup, time(), now(), pose() }.
+ * Returns { start(), stop(), change(more), going, setup, bpm, time(), now(), pose() }. bpm: the tempo that counts now. A new one is there at once, and one hears and sees it some tenths of a second later.
  * start() must come from a click or a key. change({ bpm: 90 }) counts from the next moment on that nobody has written yet, also in the middle of a beat, and the baton does not jump: see ticker() in live.js and in by-file.js.
  * time(): the moment that one hears with the picture that is drawn now, on the clock of the sound. now(): the beat of this moment, or null: see beatAt(), with t and end. pose(): the place of the baton, see pose() in core/beat.js.
  */
@@ -26,7 +26,7 @@ export function metronome(sound, setup, { ended } = {}) {
   const time = () => (to ? ear.seen() : 0);
   function stop() { turn++; const was = to; if (!was) return; quiet(was.clock.currentTime + .01); to = null; beats = []; shown = []; was.stop(); }
   return {
-    get setup() { return setup; }, get going() { return !!to; },
+    get setup() { return setup; }, get going() { return !!to; }, get bpm() { const b = beats[lastOf(beats, time())]; return b ? tempoAt(setup, b.bar) : setup.bpm; },
     /** Loads the clicks and begins with one beat for the baton to rise. Resolves when it counts. */
     async start() {
       stop(); const mine = turn; sound.wake(); await load(); if (mine !== turn) return; setup = { ...setup, from: 0 }; const first = beatAt(setup, -setup.lead, 0);

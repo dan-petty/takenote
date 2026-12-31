@@ -4,7 +4,7 @@ const wait = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => { c
 /** Elements whose clock runs with the page, and that keep the pieces they get. There is no AudioContext at all: a player that asks for one fails here. */
 const made = []; globalThis.Audio = class extends EventTarget {
   constructor() { super(); Object.assign(this, { paused: true, ended: false, volume: 1, got: 0, src: '' }); made.push(this); }
-  get currentTime() { return this.from ? (this.paused ? this.stopped : performance.now() - this.from) / 1000 : 0; }
+  get currentTime() { const t = this.from ? (this.paused ? this.stopped : performance.now() - this.from) / 1000 : 0; return Audio.step ? Math.floor(t / Audio.step) * Audio.step : t; }
   async play() { this.paused = false; this.from = performance.now(); } pause() { if (this.paused) return; this.stopped = performance.now() - this.from; this.paused = true; this.dispatchEvent(new Event('pause')); } removeAttribute() { this.src = ''; } load() {}
 };
 globalThis.MediaSource = class extends EventTarget {
@@ -21,6 +21,13 @@ test('notes that begin together are one element, and a key that goes up ends onl
 test('a short touch sounds as long as the key was down, and a note that waits needs no mixer', async () => {
   const p = studio(); await p.expect('cornett', [60, 62]); assert.equal(made.length, 2); const mix = p.mixer, seen = []; p.mixer = mix.then(send => (m, over) => { seen.push(m); return send(m, over); }); const v = p.play('cornett', 60); await sleep(.15); v.stop(); await until(() => v.ended, 'it ends'); const el = made.find(e => e.from); assert.ok(el.currentTime > .14 && el.currentTime < .6, `${el.currentTime} s`); assert.ok(!seen.some(m => m.notes));
   await until(() => made.length === 3, 'the same note waits again'); p.silence();
+});
+test('an answer that was expected begins at once, ends by itself after its length, and waits again', async () => {
+  const p = studio(), o = { dur: .3, force: .75 }; await p.expect('cornett', [60], o); const [el] = made, v = p.play('cornett', 60, o); await sleep(.005); assert.ok(!el.paused, 'its element was there'); assert.equal(sounding().length, 1); const { tops } = v.of; assert.ok(tops[1] > .02 && tops.length > 10 && tops.slice(7).every(t => t < .001), `${tops}`);
+  await until(() => made.length === 2, 'the same answer waits again'); p.play('cornett', 60, { ...o, dur: .6 }); await until(() => made.length === 3, 'another length is another sound'); p.silence();
+});
+test('the age of a note grows evenly, also where the clock of an element moves in steps', async () => {
+  Audio.step = .04; try { const p = studio(), v = p.play('cornett', 60); await until(() => v.since > .1, 'it sounds'); const off = []; for (let i = 0; i < 60; i++) { off.push(v.since - performance.now() / 1000); await sleep(.005); } v.stop(); assert.ok(Math.max(...off) - Math.min(...off) < .015, `${Math.max(...off) - Math.min(...off)}`); } finally { Audio.step = 0; }
 });
 test('there are never more than 12 elements that sound, and the first one makes room', async () => { const p = studio(); await p.expect('cornett', [60]); const all = []; for (let i = 0; i < 14; i++) { all.push(p.play('cornett', 60)); await until(() => all[i].of, 'it has its element'); } assert.equal(sounding().length, 12); assert.ok(all[0].ended && all[1].ended && !all[2].ended); p.silence(); });
 test('the phone ends the music: the page hears of it, and nothing can begin the element again', async () => {
@@ -43,7 +50,7 @@ test('a metronome in an element: each click is the same wave at its exact sample
 });
 test('somebody conducts through an element: it runs before the first beat, each part goes on where the last one ended, and one hears of a part that is late', async () => {
   const p = studio(), late = [], flow = p.flow({ late: s => late.push(s), gone() {} }), part = [new Float32Array(3840), new Float32Array(3840)]; await flow.ready; const at = flow.begin(); assert.ok(at > flow.clock.currentTime && at - flow.clock.currentTime <= flow.lead[0] + .03); assert.equal(Math.round(at * 48000) % flow.frame, 0);
-  const [reel] = p.tones; for (let i = 0; i < 4; i++) flow.add(part, 0, 3840); assert.equal(reel.end, Math.round(at * 48000) + 4 * 3840); assert.equal(late.length, 0); await until(() => reel.left < .2, 'the next part is late'); flow.add(part, 0, 3840); flow.stop(); assert.equal(late.length, 1); assert.ok(late[0] > .04 && late[0] < .25); assert.equal(sounding().length, 0); assert.ok(!p.tones.size);
+  const [reel] = p.tones; for (let i = 0; i < 4; i++) flow.add(part, 0, 3840); assert.equal(reel.end, Math.round(at * 48000) + 4 * 3840); assert.equal(late.length, 0); await until(() => reel.left < .2, 'the next part is late'); flow.add(part, 0, 3840); flow.stop(); assert.equal(late.length, 1); assert.ok(late[0] > .1 && late[0] < .45); assert.equal(sounding().length, 0); assert.ok(!p.tones.size);
 });
 test('a phrase that was planned ends at once, and what comes too late leaves nothing behind', async () => {
   const p = studio(), l = [0, 1, 2].map(at => p.play('cornett', 60, { at, dur: .9 })); await until(() => l[0].of, 'the phrase sounds'); for (const v of l) v.stop(); assert.equal(sounding().length, 0); assert.ok(l.every(v => v.ended));

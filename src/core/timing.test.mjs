@@ -14,6 +14,7 @@ test('who plays slowly gets more beats, on the same places of the music', () => 
   const waltz = follow(rhythm('c/c/c/|c3/2|]', 'M:3/8\nQ:3/8=60')), slow = finer(waltz, .5); assert.deepEqual(waltz.map(b => b.of), [1, 1]); assert.deepEqual(finer(waltz, 1), waltz); assert.deepEqual(slow.map(b => [b.k, b.of]), [[0, 3], [1, 3], [2, 3], [0, 3], [1, 3], [2, 3]]); slow.forEach((b, i) => near(b.t, i / 3, 1e-3)); near(slow.at(-1).end, waltz.at(-1).end);
   const four = finer(follow(rhythm('c c c|]', 'M:3/4\nQ:1/4=60')), .5); assert.deepEqual(four.map(b => b.k), [0, 1, 2, 3, 4, 5]); near(four[1].usual, .5, 1e-3); const { beats, lead } = countIn(slow, 0, 2, .5); assert.equal(beats.filter(b => b.count).length, 3); near(lead, 2, 1e-2);
   const many = follow(rhythm('c c c c|]', 'M:4/4\nQ:1/4=60')); assert.deepEqual(finer(many, .5).map(b => b.parts), [2, 2, 2, 2]); assert.deepEqual(finer(many, .4).map(b => b.parts), [4, 4, 4, 4]); // eight beats in a bar are more than a baton can show
+  const two = finer(follow(rhythm('c/c/c/ c3/2|]', 'M:6/8\nQ:3/8=54')), .75, 1); assert.deepEqual(two.map(b => [b.k, b.of, b.parts]), [[0, 2, 3], [1, 2, 3]]); // slowly too, 6/8 keeps its two large beats
 });
 
 test('a passage from the middle of a piece has its own beats and nothing else', () => { const s = rhythm('c c c c|d d d d|e e e e|f4|]'), line = countIn(follow(s), 4, 12), own = line.beats.filter(b => !b.count); assert.deepEqual(own.map(b => b.bar), [2, 2, 2, 2, 3, 3, 3, 3]); near(line.at(4), 4); near(line.length, 12, 1e-3);

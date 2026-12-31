@@ -1,5 +1,5 @@
 // The beat: meters, tempo, and the way of a baton. For the MetroGnome, for a real score, and for the games. No imports, so that node can test it.
-// The ways follow Karl W. Gehrkens, Essentials in Conducting (1919), chapters 3 to 5, https://www.gutenberg.org/ebooks/22392: the first beat goes down, the last one up, the baton makes a rebound at each beat, and it waits in a hold.
+// The ways of two, three, four and six beats follow Karl W. Gehrkens, Essentials in Conducting (1919), chapters 3 to 5, https://www.gutenberg.org/ebooks/22392: the first beat goes down, the last one up, the baton makes a rebound at each beat, and it waits in a hold.
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const SLOWEST = 20, FASTEST = 300;
 
@@ -68,7 +68,7 @@ const sizeAt = usual => clamp((usual / .6) ** .5, .5, 1.08);
 
 // ---- the way of the baton ----
 // The places of the beats as the conductor sees them: x to his right, y up, and 1 is the height from which the first beat falls. Who looks at him sees a mirror.
-const WAYS = {
+const WAYS = { // five: he beats a two and a three, or a three and a two. This one way for all five is a common one of today
   1: [[0, 0]],
   2: [[0, 0], [.3, .14]],
   3: [[0, 0], [.62, .03], [.16, .2]],
@@ -78,6 +78,8 @@ const WAYS = {
 };
 /** Where he holds the baton when he does nothing: low, at his side. */
 const REST = [.5, -.32];
+/** After the last beat the baton sinks to his side in SINK seconds: its place `sec` seconds later. from: where it was. */
+export const SINK = .6, sinkAt = (from, sec) => { const e = smooth(clamp(sec / SINK, 0, 1)); return REST.map((v, i) => from[i] + (v - from[i]) * e); };
 /** How many beats a way can have. */
 export const MOST = 6;
 const spot = b => (b?.of ? WAYS[b.of][b.k].map(v => v * b.size) : REST), smooth = f => f * f * (3 - 2 * f), high = b => (b.k ? (b.of === 2 ? .52 : .42) : 1) * b.size;

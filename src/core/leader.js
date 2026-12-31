@@ -1,6 +1,6 @@
 // The MetroGnome leads a piece that is played: on the stage, beside a score, and in the guides. He gives the upbeat, follows the tempo of the score with its holds, and beats larger where the music is loud.
 import { gnome, SIZE } from '../instruments/build/gnome.js';
-import { follow, pose } from './beat.js';
+import { SINK, follow, pose, sinkAt } from './beat.js';
 /** A visitor can send him away. The choice stays on this device. */
 const KEPT = 'takenote-gnome'; let kept = true; try { kept = localStorage.getItem(KEPT) !== 'off'; } catch { /* a private window can refuse it */ }
 export const wanted = { get on() { return kept; }, set on(v) { kept = !!v; try { localStorage.setItem(KEPT, v ? 'on' : 'off'); } catch { /* it holds until the page closes */ } } };
@@ -19,7 +19,7 @@ export function leader({ eng, kit, still }, { box = true, size = 1 } = {}) {
     follow(play) { if (!play && show) { sink = { from: last, at: performance.now() }; } show = play; },
     tick() {
       if (still || !node.visible) return; if (show) { const p = pose(beats, show.time(true)); put(p.at); return light(p.beat ? (p.beat.k ? .7 : 1) * Math.exp(-p.since / .13) : 0); }
-      if (sink) { const k = Math.min(1, (performance.now() - sink.at) / 600), e = k * k * (3 - 2 * k), rest = pose([], 0).at; put(rest.map((v, i) => sink.from[i] + (v - sink.from[i]) * e)); light(0); if (k === 1) sink = null; }
+      if (sink) { const sec = (performance.now() - sink.at) / 1000; put(sinkAt(sink.from, sec)); light(0); if (sec >= SINK) sink = null; }
     },
   };
 }

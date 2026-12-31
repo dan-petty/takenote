@@ -3,14 +3,14 @@
 import { follow, lastOf } from './beat.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), E = 1e-6;
 /**
- * How the players follow. The numbers come from trials with hands that tremble by 10 to 40 ms, that jump to a new tempo and that slow down: a small difference is only a hand, a large one or one that comes again is a wish.
- * learn: how much of a new tempo they take over at a beat. by, was: the logarithm of the difference at this beat and at the last one. meet: how much of their distance from the hand (seconds) they make good in the next MEET seconds, and at least two beats. GIVE: how much faster or slower than their tempo they play for that.
+ * How the players follow. Each beat of a hand is a little early or late, so they keep their own idea of where it beats, the seat: a small difference is only a hand, a large one or one that comes again is a wish. The numbers come from a search with hands that tremble by 10 to 40 ms, that jump to a new tempo, and that hurry and slow down. More haste would swing past the new tempo and copy the trembling.
+ * All in seconds. by: how much later than they expected the hand has beaten, was: what was left of that at the beat before. learn: how much of it is a new tempo. shift: how much of it moves the seat. meet: how much of their distance from the hand they make good in the next MEET seconds, and at least two beats. GIVE: how much faster or slower than their tempo they play for that.
  */
-const learn = (by, was) => Math.min(.85, .15 + Math.abs(by) + (by * was > 0 ? 5 * Math.min(Math.abs(by), Math.abs(was)) : 0)), meet = sec => Math.min(1, .4 + 3 * Math.abs(sec)), MEET = 1.6, GIVE = 1.3;
+const learn = (by, was) => Math.min(.6, .055 + 4.3 * Math.abs(by) + (by * was > 0 ? 2.7 * Math.min(Math.abs(by), Math.abs(was)) : 0)), shift = by => Math.min(1, .42 + 1.6 * Math.abs(by)), meet = sec => Math.min(1, .55 + 5 * Math.abs(sec)), MEET = 1.6, GIVE = 1.3;
 /** When no beat comes: they play the next one and MOMENT of it, and then they hold what sounds. When the beats are fast, or the headphones late, it is one beat more: they can know that the hand is missing only WAIT of a beat after its time. LATE: a hand that comes after so much of a beat gives the beat after it. */
 const MOMENT = .92, WAIT = .35, LATE = .65;
-/** A second beat after less than this part of the usual time is no beat. */
-const SOON = .45;
+/** A second beat after less than SOON of the usual time is no beat. One that comes before DOUBT of it can be a slip, or the first of a much faster tempo. Only the next beat tells: the players go on until then, and what fits better counts. FIRM: the old tempo has the better claim. Who does it again at once means it. */
+const SOON = .45, DOUBT = .75, FIRM = .1, beside = (a, b) => Math.abs(b / a - 1);
 /** The slowest and the fastest that they go, as a part of the tempo of the score. */
 export const SLOW = .4, FAST = 2.2;
 /** How much of a held beat passes before the music stands still. */
@@ -36,7 +36,7 @@ export const leadOf = beats => { const { k, of } = beats[0]; let n = k; while (n
 export class Players {
   /** beats: from written(). starts: the places where notes begin, in their order. */
   constructor(beats, starts = beats.map((_, i) => i)) {
-    const lead = leadOf(beats); Object.assign(this, { beats, starts, lead, n: beats.length, q: 1 /* the tempo, as a part of that of the score */, p: -lead, far: 0 /* seconds from what one hears to what is final already */, last: null, by: 0, goal: null, jump: null, lost: false /* the caller sets it when they stood still for another reason: at the next beat they go to the place of the hand */, path: [] });
+    const lead = leadOf(beats); Object.assign(this, { beats, starts, lead, n: beats.length, q: 1 /* the tempo, as a part of that of the score */, p: -lead, far: 0 /* seconds from what one hears to what is final already */, last: null, doubt: null /* when the beat came that can be a slip */, quick: false /* the last beat was early, or it came after a slip */, seat: 0, by: 0, goal: null, jump: null, lost: false /* the caller sets it when they stood still for another reason: at the next beat they go to the place of the hand */, path: [] });
     this.stops = beats.map((b, i) => (b.hold ? Math.max(i + HELD, Math.min(i + .95, (starts.findLast(p => p < i + 1 - E) ?? 0) + .02)) : null));
   }
   usual(i) { return this.beats[clamp(i, 0, this.n - 1)].usual; }
@@ -50,12 +50,18 @@ export class Players {
   }
   /** Do the players wait for the hand? 'hold' in a hold of the score, 'wait' because it does not come, or null. p: a place that one hears. */
   waits(p = this.p) { if (!this.last || p < this.limit - 1e-3 || p >= this.n) return null; return this.stops[Math.floor(p)] != null ? 'hold' : 'wait'; }
-  /** The hand beats while the visitor hears the second t. first: which beat of the count-in it is, for the first one. Returns { i, early }: which beat it was, and by how many beats the players were before it; or null when it was none. */
+  /** The hand beats while the visitor hears the second t. first: which beat of the count-in it is, for the first one. Returns { i, early, before }: which beat it was, by how many beats the players were before it, and { i, t } of the beat before it if that one was in doubt until now; or null when it was none, or when nobody knows yet. */
   beat(t, first = -this.lead) {
     if (!this.last) { this.last = { i: first, t, new: true }; this.jump = { i: first, t }; return { i: first, early: 0 }; }
-    const { last } = this, p = this.at(t), held = this.waits(p), d = t - last.t; if (d < SOON * this.span(last.i, last.i + 1) / this.q && !held) return null; if (last.i >= this.n) return null;
-    let i = last.i + 1; if (i >= 0 && p > i + LATE && this.stops[i] == null && i + 1 <= this.n) i++; const stood = held || this.stops[last.i] != null, paused = stood || this.lost, r = this.span(last.i, i) / d;
-    if (last.new && d < 4) this.q = r; /* the first two beats give the tempo */ else if (!stood) { const by = Math.log(r / this.q); this.q *= Math.exp(by * learn(by, this.by)); this.by = by; } this.q = clamp(this.q, SLOW, FAST); this.last = { i, t }; this.lost = false;
+    const { last, doubt } = this, usual = this.span(last.i, last.i + 1) / this.q, d = t - last.t, held = this.waits(this.at(t)); if (last.i >= this.n || (d < SOON * usual && !held)) return null;
+    const soon = d < DOUBT * usual && !held && !last.new && !this.lost && this.stops[last.i] == null; if (soon && !this.quick) { this.doubt ??= t; return null; } this.doubt = null; this.quick = soon || doubt !== null;
+    const before = doubt !== null && beside(doubt - last.t, t - doubt) + FIRM < beside(usual, d) ? { i: this.count(doubt).i, t: doubt } : undefined; return this.last.i < this.n ? { ...this.count(t), before } : before;
+  }
+  /** One more beat of the hand, at t. */
+  count(t) {
+    const { last } = this, p = this.at(t), held = this.waits(p), d = t - last.t;
+    let i = last.i + 1, t0 = t; if (i >= 0 && p > i + LATE && this.stops[i] == null && i + 1 <= this.n) i++; const stood = held || this.stops[last.i] != null, paused = stood || this.lost;
+    if (last.new && d < 4) this.q = this.span(last.i, i) / d; /* the first two beats give the tempo */ else if (!stood) { const beat = this.span(last.i, i) / this.q, by = clamp(t - this.seat - beat, -.6 * beat, 1.5 * beat), part = learn(by, this.by); this.q /= (1 + by / beat) ** part; this.by = by * (1 - part); t0 = t - by * (1 - shift(by)); } this.seat = t0; this.q = clamp(this.q, SLOW, FAST); this.last = { i, t }; this.lost = false;
     this.jump = this.p < 0 || paused || this.jump /* they have not gone there yet */ ? { i, t } : null; this.goal = this.p < 0 ? null : { i, t, off: paused ? 0 : (p - i) * (1 - meet((p - i) * this.usual(i) / this.q)) }; return { i, early: paused || i < 0 ? 0 : p - i };
   }
   /** The music goes on from one second to the next. What this gives is final: [{ t, p, rate }], with rate in beats a second. */

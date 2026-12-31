@@ -1,7 +1,7 @@
 // The printed notes of a score, and a light that goes along with the music: a strip between the drawing and the menu.
 // printed.js says which bars stand in which line, and engraver.js draws one line after the other, in a worker. A line that is drawn once is never drawn again: the notes that sound are copies in color, on a layer of their own above it, so that a phone paints a few notes and not a page. At the end of a line the next one is there already.
 import { el } from './notes.js';
-import { brief, lights, lines, printed, readAs, runs, tall, wide } from './printed.js';
+import { brief, fitted, lights, lines, printed, readAs, runs, tall, wide } from './printed.js';
 import { reading } from './score.js';
 
 /** A visitor who has closed the strip does not want it with the next piece. */
@@ -57,18 +57,19 @@ export class Sheet {
   /** What a visitor sees first: all players if their notes are large enough on this screen, and if not, the player with the most notes. */
   usual() { if (this.fits()) return null; const n = p => this.score.events.filter(e => p.voices.includes(e.voice)).length; return this.parts.map(n).reduce((b, x, i, a) => (x > a[b] ? i : b), 0); }
   /** The limits of this screen: how high the notes may be, and how large they are at most and at least. */
-  room() { const phone = innerWidth <= 620; return { most: innerHeight * .64 * this.big || (phone ? clamp(innerHeight * .18, 90, 150) : clamp(innerHeight * .25, 100, 240)), large: phone ? .8 : .95, small: (phone ? .5 : .42) - .12 * this.big }; }
-  fits() { const rows = this.rows(null).map(r => r[0]), { most, small } = this.room(); return tall(rows, 0, rows[0].bars.length)[1] * small <= most; }
+  room() { const phone = Math.min(innerWidth, 1.45 * innerHeight) <= 620 /* also on its side */; return { most: innerHeight * .64 * this.big || (innerWidth <= 620 ? clamp(innerHeight * .18, 90, 150) : clamp(innerHeight * .25, 100, 240)), large: phone ? .8 : .95, small: (phone ? .5 : .42) - .12 * this.big }; }
+  fits(list = this.rows(null)) { const rows = list.map(r => r[0]), { most, small } = this.room(); return tall(rows, 0, rows[0].bars.length)[1] * small <= most; }
   /** part: the number of a player, null for all of them, or nothing for the usual view. */
   choose(part = this.box ? this.usual() : null) { if (part === this.part) return; this.part = part; if (!this.box) return; if (part === null && !this.fits()) this.big = true; this.plan(); }
   asRead(on) { this.reads = on; if (this.box) this.plan(); }
   /** Plans the page for the players, the width and the height that are there now, and orders its first lines. */
   plan() {
-    const list = this.rows(), rows = list.map(r => r[0]), n = rows[0].bars.length, { most, large, small } = this.room(), css = getComputedStyle(this.box), pen = document.createElement('canvas').getContext('2d'); pen.font = `100px ${css.fontFamily}`;
-    const who = list.map(([, i]) => this.score.voices.find(v => v.row === i)); this.names = rows.length < 2 || (this.part !== null && who.every(v => v?.hand)) /* two hands of one player: the list names him */ ? null : who.map(v => brief(v?.name || '')); this.em = Math.max(.4, ...(this.names || []).filter(Boolean).map(s => pen.measureText(s).width / 100 / s.length));
-    const W = (this.wide = this.music.offsetWidth), widths = Array.from({ length: n }, (_, k) => wide(rows, k)), longest = Math.max(0, ...(this.names || []).map(s => s.length)), split = k => lines(widths, W / k - KEY - 14 - longest * this.em * TEXT / k), size = all => { const t = all.map(([a, b]) => tall(rows, a, b)), up = Math.max(...t.map(x => x[0])); return [up + 5, up + 10 + Math.max(...t.map(([a, b]) => b - a))]; }, scale = high => clamp(most / high, small, large);
+    const list = this.rows(), whose = i => this.score.voices.find(v => v.row === i); if (this.part !== null && !this.big) while (list[1] && !whose(list.at(-1)[1])?.hand && !this.fits(list)) list.pop(); // the low strip has no half staves: it shows the first players of a group, and the larger one shows them all
+    const rows = list.map(r => r[0]), n = rows[0].bars.length, { most, large, small } = this.room(), css = getComputedStyle(this.box), pen = document.createElement('canvas').getContext('2d'); pen.font = `100px ${css.fontFamily}`;
+    const who = list.map(([, i]) => whose(i)); this.names = rows.length < 2 || (this.part !== null && who.every(v => v?.hand)) /* two hands of one player: the list names him */ ? null : who.map(v => brief(v?.name || '')); this.em = Math.max(.4, ...(this.names || []).filter(Boolean).map(s => pen.measureText(s).width / 100 / s.length));
+    const W = (this.wide = this.music.offsetWidth), widths = Array.from({ length: n }, (_, k) => wide(rows, k)), longest = Math.max(0, ...(this.names || []).map(s => s.length)), split = k => lines(widths, W / k - KEY - 14 - longest * this.em * TEXT / k), size = all => { const t = all.map(([a, b]) => tall(rows, a, b)), up = Math.max(...t.map(x => x[0])); return [up + 5, up + 10 + Math.max(...t.map(([a, b]) => b - a))]; }, tallest = this.big ? most : most * 1.25 /* both hands of a piano need a little more, and smaller notes, before a line is cut */, scale = high => clamp(tallest / high, this.big ? small : small * .8, clamp(most / high, small, large));
     let k = scale(size(split(scale(tall(rows, 0, n)[1])))[1]); this.lines = split(k); [this.top, this.high] = size(this.lines); k = Math.min(k, scale(this.high)); Object.assign(this, { k, m: clamp(Math.floor(most / (this.high * k)), 1, this.big ? 9 : 2), mine: rows }); this.runs = runs(this.turns, this.lines); this.m = Math.min(this.m, this.runs.length);
-    this.music.style.height = `${Math.round(Math.min(most, this.m * this.high * k))}px`; this.job++; this.pages.clear(); for (const x of this.nodes.values()) x.box.remove(); this.nodes.clear(); this.lit.clear(); this.music.scrollTop = 0;
+    this.music.style.height = `${Math.round(Math.min(tallest, this.m * this.high * k))}px`; this.job++; this.pages.clear(); for (const x of this.nodes.values()) x.box.remove(); this.nodes.clear(); this.lit.clear(); this.music.scrollTop = 0;
     this.which.value = this.part ?? 'all'; this.as.hidden = !list.some(([, i]) => this.written[i].moved); this.as.setAttribute('aria-pressed', this.reads); this.size.innerHTML = pic(this.big ? LESS : MORE); this.size.title = this.big ? 'Smaller' : 'Larger'; this.size.setAttribute('aria-label', this.size.title); this.say('The notes are on their way\u2026'); this.stale(); this.at(this.place, this.on);
   }
   say(text, ...more) { this.said.replaceChildren(text, ...more); }
@@ -81,22 +82,22 @@ export class Sheet {
   }
   /** The line of a run as an element. It is made ahead of its time, and it waits unseen. A large one comes in pieces, with a pause after each: the page never stands still for an orchestra. */
   node(q) {
-    const was = this.nodes.get(q), p = this.pages.get(this.runs[q]?.line); if (was || !p) return was; const box = el('div', { className: 'page' }), signs = new Map(), w = Math.max(this.wide / this.k, p.width), h = Math.max(this.high, this.top + p.high - p.top);
-    const view = `viewBox="0 ${p.top - this.top} ${w} ${h}" preserveAspectRatio="xMinYMin" aria-hidden="true"`; box.innerHTML = `<div class="now"></div><svg ${view}></svg><svg class="light" ${view}></svg>`; const [bar, svg, light] = box.children, scale = Math.min(this.wide / w, this.high * this.k / h), node = { box, p, signs, bar, svg, light, scale, half: this.half(q, p, w) };
-    box.style.height = `${this.high * this.k}px`; Object.assign(bar.style, { top: `${(this.top - 8) * scale}px`, height: `${(p.bottom - p.top + 16) * scale}px` });
+    const was = this.nodes.get(q), p = this.pages.get(this.runs[q]?.line); if (was || !p) return was; const box = el('div', { className: 'page' }), signs = new Map(), { wide, k } = this, high = this.high * k, { scale, y } = fitted(p, { wide, high, top: this.top * k, k });
+    const view = `viewBox="0 ${y} ${wide / scale} ${high / scale}" preserveAspectRatio="xMinYMin" aria-hidden="true"`; box.innerHTML = `<div class="now"></div><svg ${view}></svg><svg class="light" ${view}></svg>`; const [bar, svg, light] = box.children, node = { box, p, signs, bar, svg, light, scale, half: this.half(q, p, scale) };
+    box.style.height = `${high}px`; Object.assign(bar.style, { top: `${this.top * k - 8 * scale}px`, height: `${(p.bottom - p.top + 16) * scale}px` });
     const piece = i => { if (this.nodes.get(q) !== node) return; const g = document.createElementNS(svg.namespaceURI, 'g'); g.innerHTML = p.svg[i]; for (const e of g.querySelectorAll('[data-sign]')) signs.set(e.dataset.sign, [...(signs.get(e.dataset.sign) || []), e]); svg.append(g); if (i + 1 < p.svg.length) return void setTimeout(piece, 0, i + 1); node.whole = true; if (i) { this.stale(); this.at(this.place, this.on); } };
     this.page.append(box); this.nodes.set(q, node); piece(0); return node;
   }
-  /** Where only one line has room, the next one shows early, as when a player turns half a page: { at, x }. From this second on it stands left of x. That is the beginning of the last bar, or the middle of a bar that fills the line. */
-  half(q, p, w) {
-    if (this.m > 1 || q + 1 >= this.runs.length) return null; const last = this.runs[q].turns.at(-1), b = p.bars.find(b => b[0] === last.k); if (b[1] > w * .3) return { at: last.at, x: b[1] / w };
-    const from = this.mine[0].bars[last.k].w[0], m = p.moments.find(m => m[1] > w * .5 && m[1] < b[2]); return m ? { at: this.score.at(last.w + m[0] - from), x: (m[1] - 4) / w } : null;
+  /** Where only one line has room, the next one shows early, as when a player turns half a page: { at, x }. From this second on it stands left of x, in pixels of the screen. That is the beginning of the last bar, or the middle of a bar that fills the line. */
+  half(q, p, scale) {
+    if (this.m > 1 || q + 1 >= this.runs.length) return null; const w = this.wide / scale, last = this.runs[q].turns.at(-1), b = p.bars.find(b => b[0] === last.k); if (b[1] > w * .3) return { at: last.at, x: b[1] * scale };
+    const from = this.mine[0].bars[last.k].w[0], m = p.moments.find(m => m[1] > w * .5 && m[1] < b[2]); return m ? { at: this.score.at(last.w + m[0] - from), x: (m[1] - 4) * scale } : null;
   }
   /** Puts each line in its place. A line that is over makes room for later music, and the line that sounds never moves. */
   arrange() {
     const { r, m } = this, whole = q => this.node(q)?.whole, own = this.node(r); if (!whole(r)) return void this.order(); /* the engraver is late: what is there stays there */ this.say('');
     const after = own.half && this.now >= own.half.at && whole(r + 1), seen = new Map(); for (let q = r; q < r + m; q++) { const s = q % m, to = q < this.runs.length ? q : q - m; if (to >= 0 && whole(to)) seen.set(to, [s, '']); }
-    if (after) { const x = `${(own.half.x * 100).toFixed(2)}%`; seen.set(r, [0, `inset(0 0 0 ${x})`]); seen.set(r + 1, [0, `inset(0 calc(100% - ${x} + 6px) 0 0)`]); }
+    if (after) { const { x } = own.half; seen.set(r, [0, `inset(0 0 0 ${x.toFixed(1)}px)`]); seen.set(r + 1, [0, `inset(0 ${(this.wide - x + 6).toFixed(1)}px 0 0)`]); }
     this.node(r + m); for (const [q, n] of this.nodes) { const to = seen.get(q); if (!to && (q < r || q > r + m)) { n.box.remove(); this.nodes.delete(q); continue; } const s = n.box.style; s.visibility = to ? 'visible' : 'hidden'; if (to) { s.top = `${to[0] * this.high * this.k}px`; s.clipPath = to[1]; } } this.order();
   }
 

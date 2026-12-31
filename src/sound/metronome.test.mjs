@@ -19,6 +19,10 @@ test('a slow page that stands still for two seconds goes on in time, and nothing
 test('a new tempo counts at once, and the beat that has begun goes on', async t => {
   const s = studio(t), m = metronome(s.sound, { bpm: 60, click: 'soft' }); await m.start(); await s.run(1 + 1.3); const h0 = s.heard()[0]; await m.change({ bpm: 120 }); const at = s.clock() + .03, done = at - h0 - Math.floor(at - h0); await s.run(3); const h = s.heard().filter(v => v > at); near(h[0], at + (1 - done) * .5, .021); for (let i = 1; i < h.length; i++) near(h[i] - h[i - 1], .5, 1 / RATE); assert.equal(m.setup.bpm, 120);
 });
+test('quick presses on plus all count, also before one hears the first of them', async t => {
+  const s = studio(t, { late: .2 }), m = metronome(s.sound, { bpm: 60, click: 'soft' }); assert.equal(m.bpm, 60); await m.start(); await s.run(3); for (let i = 1; i < 11; i++) { m.change({ bpm: m.bpm + 1 }); assert.equal(m.bpm, 60 + i); await s.run(.1); } await s.run(3); assert.equal(m.now().bpm, 70);
+  const up = metronome(s.sound, { bpm: 200, click: 'soft', by: 10, every: 1, goal: 240 }); await up.start(); await s.run(1.2 + .4 + 2 * 4 * .3); assert.ok(up.bpm > 200, 'the tempo that the training has reached'); assert.equal(up.bpm, up.now().bpm);
+});
 test('a slider that moves gives no double and no lost click, and the baton does not jump', async t => {
   const s = studio(t, { late: .2 }), m = metronome(s.sound, { bpm: 100, click: 'soft' }); await m.start(); let bpm = 100, last = null, n = 0; await s.run(12, () => { if (n++ % 3 === 0 && bpm < 180) m.change({ bpm: ++bpm }); const { at } = m.pose(); if (last) assert.ok(Math.hypot(at[0] - last[0], at[1] - last[1]) < .35, 'a jump of the baton'); last = at; }); await soon();
   const h = s.heard(); for (let i = 1; i < h.length; i++) assert.ok(h[i] - h[i - 1] > 60 / 185 && h[i] - h[i - 1] < 60 / 99, `${h[i] - h[i - 1]}`);

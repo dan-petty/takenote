@@ -37,9 +37,10 @@ export default {
 | `explode(t)`, `start`, `slide` | What the slider does, from 0 to 1, and its first value. Leave `explode` out if there is nothing to pull apart. `slide` is its name, if it is not "Take apart" |
 | `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`, or `eng.tune()` when only colors are new. Without a change do not call it: a still page must cost nothing. For a small thing that moves in every picture call `eng.stir(...objects)`: only the part of the picture around them is drawn again. Such objects need `cast: false`, because their shadow would stay |
 | `rests` | `true` for a drawing in which nothing moves by itself, also no line. A scene in which only the music moves something gives a getter, such as the score: it rests while nothing plays. The page then draws only after `eng.touch()`, `eng.tune()` or a move of the camera. `tick` still runs, and after `eng.stir()` the page draws the small part without the labels |
-| `keys` | `{ id, range: [low, high, middle], pads }`: shows the keyboard for the instrument `id`. Then `note(n, on, force)` is called for each key |
+| `keys` | `{ id, range: [low, high, middle], pads, shift }`: shows the keyboard for the instrument `id`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
 | `point(d)`, `hint(d)`, `choose(d)`, `click()` | The pointer is on a thing; a word for it; a click on it; Escape. `rowsOf()` makes them for a list |
+| `leave()` | The visitor has chosen another page. What moves with the sound stops now: to build the next page can hold the pictures for some tenths of a second, and the sound would go on |
 | `end()` | The page closes: stop sounds and timers. The app itself ends all notes of `app.sound` when a new page opens |
 
 An object with `userData.part = { name, note, enter }` or `userData.label = { name, note, act }` answers to the pointer. When many things share one instanced mesh, `userData.stands = [{ mesh, at, n }]` on an object names the copies that belong to it.
@@ -99,6 +100,7 @@ The note-reading game:
 
 - To add a step, add a line to `COURSE`. A rhythm needs only its pieces from `CELLS`. The tests then ask its questions for each instrument and clef.
 - A question is a short text in ABC notation. So the game shows the same print as the score page, and the test reads the text back and compares the notes.
+- A screen reader says what the print shows: `placeOf()` and `signWord()` for a note, `lengthsOf()` for a rhythm.
 - A tap counts at the time of its event, `event.timeStamp`. `heard(stamp)` of `perform()` says what the visitor heard then. The measured delay of the device is taken away after that.
 
 ```js
@@ -120,8 +122,9 @@ The conducting game:
 
 - `practice-conduct-4-munich-1910` opens level 4 with that piece, `practice-conduct-4` with its first piece, and `practice-conduct-munich-1910` the free mode.
 - A place in the music is a number of beats: 3.5 is the middle of the fourth beat, and a number below 0 is in the count before the first note.
-- The players do not wait for a beat: they expect it. A small difference changes their tempo a little, and a large one, or the second one in the same direction, changes it at once. `led()` in [SOUND.md](SOUND.md) plays that.
-- The numbers in `hand.js` and `following.js` come from trials with hands that tremble, that are late, and that leave out or repeat a beat. Run the tests of both files after you change one.
+- The players do not wait for a beat: they expect it. A small difference changes their tempo a little, and a large one, or the second one in the same direction, changes it by more than half. After a jump of the hand to a new tempo they are together with it again after three to five beats. A beat that comes much too early is in doubt: it counts only when the next one comes as soon, and else it was a slip of the hand that changes nothing. `led()` in [SOUND.md](SOUND.md) plays that.
+- The numbers in `hand.js` and `following.js` come from trials with hands that tremble, that hurry and slow down, that are late, that are suddenly small, and that leave out or repeat a beat. Run the tests of both files after you change one.
+- While somebody conducts, the rows of the page below the notes are away, because the hand needs a high stage. On a phone on its side the text is away too.
 - To add a piece to a level, add its id to `pieces` in `levels.js`. The ensemble must have a score.
 
 ## Look at it

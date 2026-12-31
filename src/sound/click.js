@@ -6,7 +6,7 @@ export const CLICKS = [
   { id: 'drum', name: 'Drums', from: { first: ['drum-kit', 36, 1], beat: ['drum-kit', 38, .75], between: ['drum-kit', 42, .4] } },
   { id: 'none', name: 'No sound' },
 ];
-export const clickOf = id => CLICKS.find(c => c.id === id) || CLICKS[0];
+const clickOf = id => CLICKS.find(c => c.id === id) || CLICKS[0];
 /** The highest point of the loudest click. Notes that the visitor plays with it still have room below full scale. */
 export const PEAK = .36;
 const LONG = .3, OUT = .06, IN = .002, bell = x => .5 - .5 * Math.cos(Math.PI * Math.min(1, Math.max(0, x)));

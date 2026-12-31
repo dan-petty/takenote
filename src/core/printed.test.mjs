@@ -1,6 +1,6 @@
 import '../../tools/scores/cdn.mjs';
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import test from 'node:test';
-const { parse, natural, reading } = await import('./score.js'), { engrave, engraver } = await import('./engraver.js'), { brief, lights, lines, printed, readAs, runs, signOf, tall, wide } = await import('./printed.js');
+const { parse, natural, reading } = await import('./score.js'), { engrave, engraver } = await import('./engraver.js'), { brief, fitted, lights, lines, printed, readAs, runs, signOf, tall, wide } = await import('./printed.js');
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}`, import.meta.url))), lib = new Map(fs.readdirSync(new URL('../../data/instruments', import.meta.url)).flatMap(f => json(`instruments/${f}`).items.map(x => [x.id, x])));
 const fontsOf = s => Object.fromEntries(Object.entries(s.tune.formatting).filter(([k]) => /font$|^(percmap|graceSlurs|flatbeams)$/.test(k)));
 const text = (body, more = '') => `X:1\nT:t\nM:4/4\nL:1/4\nQ:1/4=60\n${more}K:C\n${body}`, one = (s, rows = printed(s.tune)) => engrave({ rows, fonts: fontsOf(s), from: 0, names: null, number: null, width: 900 }), near = (a, b, d = .01) => assert.ok(Math.abs(a - b) < d, `${a} and not ${b}`);
@@ -33,6 +33,9 @@ test('the same note again is a new light', () => { const l = lights(parse(text('
 test('a repeat brings its line again', () => {
   const s = parse(text('|: C4 | D4 :| E4 |')), rows = printed(s.tune), turns = rows[0].bars.flatMap((b, k) => b.w.map(w => ({ at: s.at(w), k, w }))).sort((a, b) => a.at - b.at); assert.deepEqual(turns.map(t => t.k), [0, 1, 0, 1, 2]); near(turns[2].at, 8);
   assert.deepEqual(runs(turns, [[0, 1], [1, 3]]).map(r => r.line), [0, 1, 0, 1]); assert.equal(runs(turns, [[0, 3]]).length, 1);
+});
+test('lines that stand side by side have their first staff line at one height, and each fits its place', () => {
+  const at = { wide: 360, high: 64, top: 16, k: .5 }; for (const p of [{ width: 700, top: 40, high: 120 }, { width: 700, top: 70, high: 190 }, { width: 900, top: 25, high: 90 }]) { const { scale, y } = fitted(p, at), on = v => (v - y) * scale; assert.ok(Math.abs(on(p.top) - at.top) < 1e-9); assert.ok(on(p.high) <= at.high + 1e-9 && p.width * scale <= at.wide + 1e-9 && scale <= at.k); }
 });
 test('the lines hold all bars, none is too full, and none is nearly empty', () => {
   for (const [w, room] of [[[50, 60, 70, 80, 90, 40, 30], 200], [[300, 20, 20], 100], [Array(33).fill(60), 420], [[10], 5]]) {

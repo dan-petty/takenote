@@ -6,15 +6,29 @@ const mod = (a, b) => ((a % b) + b) % b, range = (a, b) => Array.from({ length: 
 const shuffled = (list, random) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(random() * (i + 1)) % (i + 1); [a[i], a[k]] = [a[k], a[i]]; } return a; };
 
 // ---- names and places ----
-export const NAMES = { letters: [...'CDEFGAB'], syllables: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'] }, SIGNS = { '-1': '\u266d', 0: '', 1: '\u266f' };
+export const NAMES = { letters: [...'CDEFGAB'], syllables: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'] };
+const SIGNS = { '-1': '\u266d', 0: '', 1: '\u266f' };
 /** The name of a note, with its sign or, for a voice that reads it aloud, with a word. */
 export const wordOf = ({ step, acc = 0 }, names = 'letters', aloud = false) => `${NAMES[names][mod(step, 7)]}${aloud ? { '-1': ' flat', 0: '', 1: ' sharp' }[acc] : SIGNS[acc]}`;
+/** A written note as a number of half steps, as a keyboard has it. The player sounds it `shift` half steps higher. */
+export const noteOf = ({ step, acc = 0 }) => natural(step) + acc;
+/** Is this the name of the note? letter: from 0 for C to 6 for B. sign: -1, 0 or 1, or undefined where nobody asks for it. */
+export const isName = ({ step, acc = 0 }, letter, sign) => letter === mod(step, 7) && (sign === undefined || sign === acc);
+/** The note that a name plays: the one that stands there, or for another letter the nearest note with that name, without a sign. */
+export const soundOf = (want, letter) => { const step = [-1, 0, 1].map(o => 7 * (Math.floor(want.step / 7) + o) + letter).reduce((a, b) => (Math.abs(b - want.step) < Math.abs(a - want.step) ? b : a)); return noteOf(step === want.step ? want : { step }); };
 /** Where a note stands, counted from the lowest line of the staff: 0 is that line, 1 the space above it. */
 export const posOf = (step, clef) => step - CLEFS[clef];
 /** The same in words, for a visitor who cannot see it and for all others as a help. */
 export function placeOf(pos) {
   if (pos >= 0 && pos <= 8) return pos % 2 ? `in the ${['first', 'second', 'third', 'fourth'][(pos - 1) / 2]} space from below` : `on the ${['lowest', 'second', 'middle', 'fourth', 'highest'][pos / 2]} line`;
   const far = pos < 0 ? -pos : pos - 8, side = pos < 0 ? 'below' : 'above', n = Math.floor(far / 2), line = ['', 'first', 'second', 'third', 'fourth', 'fifth'][n]; return !n ? `just ${side} the staff` : far % 2 ? `just ${side} the ${line} short line ${side} the staff` : `on the ${line} short line ${side} the staff`;
+}
+/** The sign that is printed before a note, in words. sign: as abcjs names it, or nothing. */
+export const signWord = sign => ({ sharp: ', with a sharp', flat: ', with a flat', natural: ', with a natural sign' }[sign] || '');
+/** A rhythm in words: "quarter note, 2 eighth notes, quarter rest. half note". bars: from printed() in printed.js. */
+export function lengthsOf(bars) {
+  const LONG = { 1: 'whole', .5: 'half', .25: 'quarter', .125: 'eighth', .0625: 'sixteenth' };
+  return bars.map(b => { const out = []; let three = false; for (const e of b.els.filter(e => e.duration)) { const plain = LONG[e.duration], what = [`${plain || LONG[e.duration / 1.5]} ${e.rest ? 'rest' : 'note'}`, plain ? '' : ' with a dot'], last = out.at(-1); three ||= !!e.startTriplet; if (last?.what.join() === what.join() && last.three === three) last.n++; else out.push({ what, n: 1, three }); if (e.endTriplet) three = false; } return out.map(({ what: [name, dot], n, three }) => `${n > 1 ? `${n} ${name}s` : name}${dot}${three ? ' in one beat' : ''}`).join(', '); }).join('. ');
 }
 /** The letter of ABC notation for a note, with its octave. */
 export const abcNote = (step, sign = '') => { const o = Math.floor(step / 7), l = 'CDEFGAB'[mod(step, 7)]; return sign + (o > 0 ? l.toLowerCase() + "'".repeat(o - 1) : l + ','.repeat(-o)); };
@@ -47,7 +61,7 @@ export const MOVES = [{ id: 'step-up', name: 'Step up', by: 1 }, { id: 'skip-up'
 export const SIZES = [2, 3, 4, 5, 6, 7, 8].map(n => ({ id: String(n), name: String(n), aloud: ['second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'octave'][n - 2] }));
 /** Pieces of rhythm: [text, length, where they may begin in a bar]. The length is in quarter notes, and in eighths for 6/8. */
 const CELLS = {
-  quarter: ['B', 1], half: ['B2', 2, [0, 2]], whole: ['B4', 4, [0]], rest: ['z', 1], pause: ['z2', 2, [0, 2]], pair: ['B/B/', 1], long: ['B3', 3, [0]], dotted: ['B3/B/', 2, [0, 1, 2]], four: ['B//B//B//B//', 1], tail: ['B/B//B//', 1], head: ['B//B//B/', 1], skip: ['B3//B//', 1], triplet: ['(3B/B/B/', 1], off: ['B/BB/', 2, [0, 1, 2]], lift: ['z/B/', 1],
+  quarter: ['B', 1], half: ['B2', 2, [0, 2]], whole: ['B4', 4, [0]], rest: ['z', 1], pause: ['z2', 2, [0, 2]], pair: ['B/B/', 1], long: ['B3', 3, [0]], dotted: ['B3/B/', 2, [0, 1, 2]], four: ['B//B//B//B//', 1], tail: ['B/B//B//', 1], head: ['B//B//B/', 1], triplet: ['(3B/B/B/', 1], off: ['B/BB/', 2, [0, 1, 2]], lift: ['z/B/', 1],
   sway: ['B2B', 3], three: ['BBB', 3], held: ['B3', 3], six: ['B6', 6, [0]], wait: ['B2z', 3],
 };
 /**
@@ -57,7 +71,7 @@ const CELLS = {
 export const COURSE = [
   { id: 'marks', floor: 0, kind: 'name', name: 'Landmarks', say: 'Learn these notes by heart. From them you find all the others.' },
   { id: 'moves', floor: 0, kind: 'move', name: 'Step or skip', say: 'A step goes from a line to the next space. A skip goes from a line to the next line, or from a space to the next space.' },
-  { id: 'pulse', floor: 0, kind: 'tap', name: 'Long and short', say: 'A black note with a stem lasts one beat. A white one with a stem lasts two, and one without a stem four.', cells: ['quarter', 'half', 'whole'], fresh: ['half'], meters: ['4/4'], bpm: 76 },
+  { id: 'pulse', floor: 0, kind: 'tap', name: 'Long and short', say: 'In these rhythms a filled note with a stem lasts one beat. An open one with a stem lasts two, and an open one without a stem four.', cells: ['quarter', 'half', 'whole'], fresh: ['half'], meters: ['4/4'], bpm: 76 },
   { id: 'near', floor: 0, kind: 'name', name: 'Neighbors', say: 'One step up or down from a landmark: say the landmark, then the next letter.' },
   { id: 'lines', floor: 1, kind: 'name', name: 'The five lines', say: 'From line to line you skip one letter.' },
   { id: 'spaces', floor: 1, kind: 'name', name: 'The four spaces', say: 'From space to space you skip one letter too.' },
@@ -65,18 +79,19 @@ export const COURSE = [
   { id: 'staff', floor: 1, kind: 'name', name: 'The whole staff', say: 'Lines and spaces together. Look for the nearest landmark.' },
   { id: 'eighths', floor: 1, kind: 'tap', name: 'Two in a beat', say: 'Two eighth notes with a beam share one beat. Count: one and two and.', cells: ['quarter', 'half', 'pair', 'rest'], fresh: ['pair'], meters: ['4/4', '3/4'], bpm: 72 },
   { id: 'groups', floor: 1, kind: 'name', name: 'Small groups', say: 'Read the first note of a group. Then follow its shape: up, down, step or skip.' },
-  { id: 'phrase', floor: 1, kind: 'name', name: 'First melodies', say: 'These notes are from real pieces. Take your time.', music: { altered: 0, most: 8, leap: 5, low: -2, high: 10 } },
   { id: 'dots', floor: 2, kind: 'tap', name: 'Dots', say: 'A dot adds half of its length to a note: a quarter note with a dot lasts one beat and a half.', cells: ['quarter', 'pair', 'dotted', 'long', 'half'], fresh: ['dotted', 'long'], meters: ['4/4', '3/4'], bpm: 72 },
   { id: 'ledger', floor: 2, kind: 'name', name: 'Above and below', say: 'Short lines go on where the staff ends. Count from the staff, or from a landmark.' },
   { id: 'signs', floor: 2, kind: 'name', name: 'Sharp, flat, natural', say: 'A sharp makes a note a half step higher, a flat a half step lower. A natural sign takes them away.' },
   { id: 'keys', floor: 2, kind: 'name', name: 'Key signatures', say: 'Signs after the clef count for the whole line, and for these letters in each octave.' },
   { id: 'sixteenths', floor: 2, kind: 'tap', name: 'Four in a beat', say: 'Two beams: four sixteenth notes share one beat.', cells: ['quarter', 'pair', 'four', 'tail', 'head', 'half'], fresh: ['four', 'tail', 'head'], meters: ['2/4', '4/4'], bpm: 60 },
+  { id: 'phrase', floor: 2, kind: 'name', name: 'First melodies', say: 'These notes are from real pieces. Take your time.', music: { altered: 2, most: 8, leap: 5, low: -2, high: 10 } }, // real music shows a key and natural signs, so it comes after them
   { id: 'intervals', floor: 3, kind: 'size', name: 'Intervals', say: 'Count both notes and all between them. A step is a 2, a skip is a 3. Odd numbers go from line to line, or from space to space.' },
   { id: 'chords', floor: 3, kind: 'chord', name: 'Chords', say: 'Three notes, all on lines or all in spaces: the lowest one gives the name. If one gap is wider, the upper note of that gap gives it.' },
   { id: 'threes', floor: 3, kind: 'tap', name: 'Three in a beat', say: 'In 6/8 a bar has two large beats, and each one has three eighth notes.', cells: ['held', 'three', 'sway', 'six', 'wait'], fresh: ['three', 'sway'], meters: ['6/8'], bpm: 54 },
   { id: 'ahead', floor: 3, kind: 'name', name: 'Look ahead', say: 'When you name a note, the next one goes away. So look one note ahead.', music: { altered: 9, most: 12, leap: 8, low: -4, high: 12 }, hide: true },
-  { id: 'offbeat', floor: 4, kind: 'tap', name: 'Between the beats', say: 'Some notes begin between two beats. Go on counting: one and two and.', cells: ['quarter', 'pair', 'off', 'lift', 'dotted', 'skip', 'triplet'], fresh: ['off', 'lift', 'triplet'], meters: ['4/4'], bpm: 72 },
-  { id: 'time', floor: 4, kind: 'time', name: 'Play in time', say: 'Now pitch and rhythm together, slowly. If you miss a note, go on with the next one.', music: { altered: 9, most: 10, leap: 7, low: -3, high: 11 }, gap: .55 },
+  { id: 'offbeat', floor: 4, kind: 'tap', name: 'Between the beats', say: 'Some notes begin between two beats. Go on counting: one and two and.', cells: ['quarter', 'pair', 'off', 'lift', 'dotted'], fresh: ['off', 'lift'], meters: ['4/4'], bpm: 72 },
+  { id: 'triplets', floor: 4, kind: 'tap', name: 'Triplets', say: 'A small 3 stands at three notes: they share one beat, and each one is equally long.', cells: ['quarter', 'pair', 'half', 'triplet'], fresh: ['triplet'], meters: ['4/4', '3/4'], bpm: 66 },
+  { id: 'time', floor: 4, kind: 'time', name: 'Play in time', say: 'Now pitch and rhythm together, slowly. A curved line from a note to the same note makes one long note of them: play it once. If you miss a note, go on with the next one.', music: { altered: 9, most: 10, leap: 7, low: -3, high: 11 }, gap: .55 },
   { id: 'true', floor: 4, kind: 'time', name: 'Play with the others', say: 'The true tempo, or a little slower if the notes are very fast. The other players play with you.', music: { altered: 9, most: 14, leap: 8, low: -4, high: 12 }, gap: .24, others: true },
 ];
 export const stepOf = id => COURSE.find(s => s.id === id);
@@ -158,9 +173,9 @@ export function passage(p, player, clef, { altered, most, leap, low, high }) {
   for (const o of [0, -1, 1, -2, 2, -3, 3]) { const shift = player.shift - 12 * o, down = own - 7 * o, all = p.steps.map((s, i) => ({ step: s - down, note: p.notes[i] - shift })); if (all.every(({ step, note }) => note >= player.low && note <= player.high && posOf(step, clef) >= low && posOf(step, clef) <= high) && all.filter(({ step, note }) => note !== natural(step)).length <= altered) return { shift, steps: down, clef, octave: o, want: all.map(({ step, note }) => ({ step, acc: note - natural(step) })) }; }
   return null;
 }
-/** The passages for a step, the short ones first, and those that the visitor has not seen for the longest time. */
+/** The passages for a step, the short ones first, and those that the visitor has not seen for the longest time. In time, a passage that would go slower than at half its tempo is no melody any more. */
 export function passages(phrases, step, player, clef, memory, n, random) {
-  const fit = music => phrases.map(p => ({ p, to: passage(p, player, clef, music) })).filter(x => x.to && x.to.want.every(w => Math.abs(w.acc) < 2)); let all = fit(step.music); if (all.length < n) all = fit({ ...step.music, altered: 9, leap: 9, low: -5, high: 13, most: 14 });
+  const fit = (music, least = 0) => phrases.filter(p => p.gap >= least).map(p => ({ p, to: passage(p, player, clef, music) })).filter(x => x.to && x.to.want.every(w => Math.abs(w.acc) < 2)); let all = fit(step.music, (step.gap || 0) / 2); if (all.length < n) all = fit({ ...step.music, altered: 9, leap: 9, low: -5, high: 13, most: 14 });
   const id = x => `music:${x.p.piece}:${x.p.v}:${x.p.k}`, seen = x => memory.notes[id(x)]?.[1] || 0, out = [], list = shuffled(all, random).sort((a, b) => seen(a) - seen(b)); for (const x of list) { if (out.length === n) break; if (!out.some(o => o.p.piece === x.p.piece)) out.push(x); } for (const x of list) if (out.length < n && !out.includes(x)) out.push(x); // different pieces first
   return out.sort((a, b) => a.p.notes.length - b.p.notes.length).map(x => ({ id: id(x), piece: x.p, to: x.to, clef, want: x.to.want }));
 }
@@ -190,5 +205,5 @@ const starsOf = share => (share >= .97 ? 3 : share >= .8 ? 2 : share >= .6 ? 1 :
 /** Where the progress of a step is kept. A rhythm is the same in each clef. */
 export const placeIn = (step, clef) => (step.kind === 'tap' ? step.id : `${clef}/${step.id}`);
 export function finish(memory, step, clef, share) { const k = placeIn(step, clef), [was, n] = memory.steps[k] || [0, 0], stars = starsOf(share); memory.steps[k] = [Math.max(was, stars), n + 1]; return stars; }
-/** The first step without a star: there the way goes on. After the last one it is the step with the fewest stars. */
-export function nextStep(memory, clef) { const stars = s => memory.steps[placeIn(s, clef)]?.[0] || 0; return COURSE.find(s => !stars(s)) || COURSE.reduce((a, b) => (stars(b) < stars(a) ? b : a)); }
+/** The first step without a star: there the way goes on. after: a step that is over now; who has begun further on goes on from there. After the last one it is the step with the fewest stars. */
+export function nextStep(memory, clef, after) { const stars = s => memory.steps[placeIn(s, clef)]?.[0] || 0, open = COURSE.filter(s => !stars(s)); return open.find(s => COURSE.indexOf(s) > COURSE.indexOf(after)) || open[0] || COURSE.reduce((a, b) => (stars(b) < stars(a) ? b : a)); }

@@ -77,6 +77,7 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 | `until` | It does not end before this second | It ends with the last note |
 | `loud` | A gain for all notes, for players behind the visitor | 1 |
 | `strokes` | Clicks of the MetroGnome, `{ role, start }`, exact to the sample | |
+| `patience` | Milliseconds until the next recording must be there. While they arrive, the music waits for all of them | 6000, in the way for Firefox on Android 20000 |
 
 A game that counts the beat must not set `free`.
 
@@ -163,7 +164,7 @@ Nobody knows the tempo of such a piece before. `led(score, sound, { group, group
 - It is the same tape as for `perform()`: the same recordings, seats, players and room. Only the limiter is missing, because it needs to know the next third of a second. So one gain for the whole piece keeps its loudest moment below full scale, also when the hand asks for more (`highest()` in `flow.js`).
 - All sounds are ready before they are needed: before the first beat those of the first 8 seconds, and the others in the pauses of the worker. At most about 40 voices sound at the same time. A phone must mix a part faster than it plays.
 - In Web Audio a part is ordered .25 seconds before it sounds. When one comes too late, the next ones are ordered earlier, up to .45 seconds. Each part begins with the last 240 samples of the one before, and both fade into each other there. The samples are the same, so nobody hears it. When a part is late, the music fades out and in, and there is no click.
-- In an `<audio>` element the parts join without a seam. There a part is ordered .5 seconds before it sounds: see [Firefox on Android](#firefox-on-android).
+- In an `<audio>` element the parts join without a seam. There a part is ordered .6 seconds before it sounds, and up to 1.2 seconds when fewer than .45 seconds are ready: see [Firefox on Android](#firefox-on-android).
 - `beat(stamp)` takes the time of the event (`event.timeStamp`), and the `Ear` says what the visitor heard at that moment. So the beat counts when the hand made it, and not when the page heard of it.
 - `performance()` gives the notes with the times that they had. `perform()` plays them again.
 
@@ -211,7 +212,7 @@ Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms,
 
 - A piece is one element, with the same samples as in the normal way. A synthesizer is calculated before the start in an `OfflineAudioContext`: that opens no sound card.
 - Up to 45 seconds of a piece are ready ahead. A device that mixes slower than it plays begins later, so that the element does not run dry.
-- Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once.
+- Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once. `expect(id, notes, { dur, force })` does the same for a note that the page will play as an answer.
 - A key that goes up pauses the element. Android fades a paused sound out in about 20 ms; a desktop cuts it. A note that dies away slowly gets its real end, up to half a second later.
 - Never set `volume` in a fade of a few steps: Firefox changes it with a jump between two blocks. `Reel.volume` goes there in many small steps.
 - The clicks of a metronome, the tone of the page Sound and a piece that somebody conducts are written into an element that already plays. Half a second must be ready in it. With .4 seconds the element stopped now and then in Firefox 159, with .25 seconds many times. So a conductor hears the players answer after half a second.

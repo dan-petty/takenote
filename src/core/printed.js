@@ -47,6 +47,11 @@ export function tall(rows, from, to) {
     for (const e of r.bars.slice(from, to).flatMap(b => b.els)) { const marks = e.decoration || []; if (marks.some(d => LOUD.test(d))) s.loud = 7; if (!e.pitches) continue; const at = e.pitches.map(p => p.verticalPos), low = Math.min(...at), high = Math.max(...at), stem = low + high < 12; s.up = Math.max(s.up, high + (stem ? 7 : 6) + (marks.includes('fermata') ? 3.4 : 0)); s.down = Math.min(s.down, low - (stem ? 3 : 7)); } }
   for (const s of staves.values()) { if (last !== null) s.up = Math.max(s.up, 10 + APART - last); y += s.up * STEP; if (last === null) top = y - 10 * STEP; last = 2 - s.down + s.loud; y += (s.loud - s.down) * STEP; } return [top, y];
 }
+/**
+ * How one engraved line stands in its place of the strip: { scale, y }. page: { width, top, high } in pixels of the engraver, and top is the first staff line. at: { wide, high, top, k } of the strip on the screen, and k is the usual size.
+ * A line that came out wider or higher than planned gets smaller. Its first staff line stays where that of each other line is, for the next line can stand beside it. y: what is at the upper edge, in pixels of the engraver.
+ */
+export function fitted(page, { wide, high, top, k }) { const scale = Math.min(k, wide / page.width, (high - top) / (page.high - page.top)); return { scale, y: page.top - top / scale }; }
 /** Lines of the page: [[first bar, bar after the last]], as few as the width allows, and all about equally full. */
 export function lines(widths, room) {
   const fill = most => { const out = []; let sum = Infinity; widths.forEach((w, i) => { if (sum + w > most) { out.push([i, i + 1]); sum = w; } else { out.at(-1)[1] = i + 1; sum += w; } }); return out; }, few = fill(room).length;

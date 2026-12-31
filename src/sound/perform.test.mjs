@@ -19,6 +19,9 @@ test('it starts in the middle of a note, can be faster, and can leave out a play
   played.length = 0; perform(tune, sound, { hears: e => e.voice === 0 }); await run(6); assert.deepEqual(played.map(v => v.note), [60, 62, 64]);
 });
 test('a slow page skips what is over and does not play it late in a heap', async t => { const { ctx, sound, played, run } = studio(t); perform(tune, sound, {}); await run(.4); ctx.currentTime += 3; await run(1); assert.ok(!played.some(v => v.note === 61 || v.note === 62)); assert.ok(played.some(v => v.note === 64)); });
+test('while recordings still arrive, the music waits for all of them', async t => {
+  const { sound, played, run } = studio(t), three = ['a', 'b', 'c'].map((id, i) => ({ ...tune[0], id, start: i })), got = {}; sound.ready = id => new Promise(r => { got[id] = r; }); perform(three, sound, { patience: 2000 }); for (const id of ['a', 'b']) { await run(1.5); got[id](); await run(.1); assert.equal(played.length, 0); } await run(1.5); assert.equal(played.length, 0); got.c(); await run(.5); assert.ok(played.length > 0);
+});
 test('a recording that does not come does not hold up the music for ever', async t => { const { sound, played, run } = studio(t); sound.ready = () => new Promise(() => {}); perform(tune, sound, { patience: 2000 }); await run(1.5); assert.equal(played.length, 0); await run(1.5); assert.ok(played.length > 0); });
 /** A player that can mix: it takes the even notes and leaves the others. */
 const mixing = sound => { const seen = { list: null, from: null, stopped: 0 }; sound.ahead = async (list, more) => { Object.assign(seen, { list, more }); return { gain: .3, rest: list.filter(n => n.note % 2), start(t) { seen.from = t; }, stop() { seen.stopped++; } }; }; return seen; };
