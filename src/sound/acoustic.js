@@ -5,7 +5,7 @@ import { HALF, padded } from './sinc.js';
 import { lin } from './tone.js';
 import { answer, bowed, dog, plucked } from './strings.js';
 import { jet, lips, reed } from './tubes.js';
-import { beatbox, overtones, sung } from './voices.js';
+import { overtones, sung } from './voices.js';
 
 const kept = new Map(), MOST = 8e6; let held = 0;
 /** Calculated notes stay in memory, up to 8 million samples: a piece needs the same notes again and again, and a phone needs up to a second for one of them. They stand in padded(): so the mixer reads them without a copy. */
@@ -44,5 +44,5 @@ export const recipe = make => (c, out, { at, ...o }) => {
   return when => Math.max(...ends.map(end => end(when)));
 };
 /** The voices behind the recipes: each one calculates samples. */
-export const makes = { plucked, bowed, reed, lips, jet, sung, overtones, beatbox };
+export const makes = { plucked, bowed, reed, lips, jet, sung, overtones };
 export const acoustic = Object.fromEntries(Object.entries(makes).map(([k, make]) => [k, recipe(make)]));

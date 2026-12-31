@@ -245,15 +245,15 @@ const tube = (drive, bias = .15) => { const z = tanh(bias); return x => tanh(dri
 function mouth(b, from, said, size = 1) { const out = b.gain(1); VOWELS.ah.forEach((_, j) => { const f = b.filter('bandpass', 1000, [5, 9, 11][j]); said.forEach(([t, v], i) => (i ? f.frequency.setTargetAtTime(VOWELS[v][j] * size, b.at + t, .08) : f.frequency.setValueAtTime(VOWELS[v][j] * size, b.at))); b.chain(from, f, b.gain([1, .8, .4][j]), out); }); return out; }
 
 // ---------- Strings with pickups ----------
-/** An electric guitar, bass or steel guitar as a string and a pickup. scale, pickups, pluck, width and pick are meters. open: the notes of the empty strings. */
-function strung(c, { hz, note, open = [40, 45, 50, 55, 59, 64], scale = .648, pickups = [.162], pluck = .12, width = .025, pick = .005, ring = 7, dull = 1, stiff = .1, seconds = 5 }) {
+/** An electric guitar or a steel guitar as a string and a pickup. scale, pickups and pluck are meters. open: the notes of the empty strings. */
+function strung(c, { hz, note, open = [40, 45, 50, 55, 59, 64], scale = .648, pickups = [.162], pluck = .12, ring = 7, dull = 1, stiff = .1, seconds = 5 }) {
   const { length } = fretted(Math.round(note), open, scale), high = Math.max(1, hz / 220) ** .6, at = m => clamp(m / length, .02, .5);
-  return keep(c, ['string', hz.toFixed(2), scale, pickups, pluck, ring, dull, seconds].join(), () => tape(c, string({ hz, rate: 32000, seconds: Math.min(seconds, 1 + ring / high), pluck: at(pluck), pickups: pickups.map(at), width: width / length, pick: pick / length, ring: ring / high, dull: dull / high ** .5, stiff }).data, 32000));
+  return keep(c, ['string', hz.toFixed(2), scale, pickups, pluck, ring, dull, seconds].join(), () => tape(c, string({ hz, rate: 32000, seconds: Math.min(seconds, 1 + ring / high), pluck: at(pluck), pickups: pickups.map(at), width: .025 / length, pick: .005 / length, ring: ring / high, dull: dull / high ** .5, stiff }).data, 32000));
 }
 /** What comes out of its socket. The coil and the cable make a small hill, and nothing passes above it. slide: { from, tau, wait }, the speed of the string before it gets to its note. */
 function pickup(b, o, slide = null) {
   const s = b.play(strung(b.c, o)); if (slide) { s.playbackRate.setValueAtTime(slide.from, b.at); s.playbackRate.setTargetAtTime(1, b.at + slide.wait, slide.tau); }
-  const end = b.chain(s, b.filter('lowpass', 900 + 9000 * b.force ** 2, .6), b.filter('lowpass', o.coil ?? 4200, o.peak ?? 1.6)); b.string = s; return end;
+  const end = b.chain(s, b.filter('lowpass', 900 + 9000 * b.force ** 2, .6), b.filter('lowpass', 4200, 1.6)); b.string = s; return end;
 }
 /** A speaker of 12 inches: nothing below 75 Hz, a hill near 2.5 kHz, and nothing above 5 kHz. */
 const speaker = (b, from, top = 4800) => b.chain(from, b.filter('highpass', 75, .8), b.filter('peaking', 2400, 1, 5), b.filter('lowpass', top, .9), b.filter('lowpass', top * 1.15, .6));
@@ -282,11 +282,11 @@ function cabinet(c, out, at, { horn = [50, 400], drum = [40, 340], radius = .18,
   ears.connect(final); final.connect(out); box.turns[0].onended = () => final.disconnect(); return box;
 }
 /** The nine contacts of one Hammond key. They close one after the other within a few thousandths of a second: this is the key click. bars: the drawbars from 0 to 8, about 3 dB for each step. */
-function tonewheels(b, { bars = [8, 8, 8, 0, 0, 0, 0, 0, 0], strike = 0, fall = .16 }) {
-  const mix = b.gain(.12), all = state(b.c), keys = (all.keys = (all.keys || []).filter(k => k.until > b.at)), first = !keys.some(k => k.at < b.at - .03), me = { at: b.at, until: Infinity }, late = [0, 1.7, .6, 3.1, 2.2, 4, 1.1, 2.9, 4.6].map(t => t * (1.5 - b.force) / 1000); keys.push(me); b.ends.push(when => { me.until = when; });
-  const sound = (w, loud, from) => { const hz = wheel(w), g = b.gain(loud), door = new Gate(b.c, mix, { at: from, rise: .0004 }); b.osc(phased(b.c, (hz * b.at) % 1), hz, 0, { free: true }).connect(g); g.connect(door.in); b.sources.push([door.first, Infinity]); return { g, door }; };
-  contacts(b.note).forEach((w, i) => { if (!bars[i]) return; const { door } = sound(w, db(-3 * (8 - bars[i])), b.at + late[i]); b.ends.push(when => door.close(when + late[i], .003)); });
-  if (strike && first) sound(contacts(b.note)[4], strike, b.at + .001).g.gain.setTargetAtTime(0, b.at + .002, fall); return mix; // percussion: the third harmonic, only when no other key is down
+function tonewheels(b, { bars = [8, 8, 8, 0, 0, 0, 0, 0, 0] }) {
+  const mix = b.gain(.12), late = [0, 1.7, .6, 3.1, 2.2, 4, 1.1, 2.9, 4.6].map(t => t * (1.5 - b.force) / 1000);
+  const sound = (w, loud, from) => { const hz = wheel(w), g = b.gain(loud), door = new Gate(b.c, mix, { at: from, rise: .0004 }); b.osc(phased(b.c, (hz * b.at) % 1), hz, 0, { free: true }).connect(g); g.connect(door.in); b.sources.push([door.first, Infinity]); return door; };
+  contacts(b.note).forEach((w, i) => { if (!bars[i]) return; const door = sound(w, db(-3 * (8 - bars[i])), b.at + late[i]); b.ends.push(when => door.close(when + late[i], .003)); });
+  return mix;
 }
 /** An FM sound that dies away. */
 const patch = (b, name, seconds = 3.6) => { const hit = clamp(Math.round(b.force * 5) / 5, .2, 1), low = clamp((261.6 / b.hz) ** .45, .3, 1.8); return b.play(keep(b.c, `${name}${b.hz.toFixed(2)},${hit}`, () => tape(b.c, fm({ hz: b.hz, rate: 32000, seconds: clamp(seconds * low, .8, seconds), ...PATCHES[name](hit, low) }).data, 32000))); };
@@ -344,9 +344,7 @@ export const electric = {
   },
   /** A neon tube makes a sawtooth, and two resonant circuits side by side color it. */
   trautonium(c, out, o) { const b = new Bench(c, out, o), { circuits = [[620, 5], [1750, 7]], direct = .16 } = o, { from, tied } = b.single('trautonium', 1.5), press = b.rise(tied ? .018 : .09), saw = b.osc('sawtooth'), mix = b.gain(1); b.glide(from, .04); b.sway(5.5, 13, b.pitch, { after: .3, grow: .5 }); for (const [hz, q] of circuits) b.chain(saw, b.filter('bandpass', hz, q), mix); b.chain(saw, b.gain(direct), mix); b.chain(mix, press, b.filter('lowpass', 5000, .7), b.gate); return b.end(.09); },
-  /** Tonewheels, drawbars, key click and percussion. */
-  hammond(c, out, o) { const b = new Bench(c, out, o); b.chain(tonewheels(b, o), b.shape(x => tanh(1.15 * x), 3, '2x'), b.filter('highpass', 45, .7), b.filter('lowpass', 5600, .7), b.gate); return b.end(.03); },
-  /** The same organ through the horn and the drum that turn. */
+  /** Tonewheels, drawbars and key click, through the horn and the drum that turn. */
   leslie(c, out, o) { const box = cabinet(c, out, o.at, o), b = new Bench(c, box.in, o), stop = b.end(.03); box.until = Infinity; for (const t of box.turns) t.stop(o.at + 1e6); b.chain(tonewheels(b, o), b.filter('lowpass', 6000, .7), b.gate); let mine = 1; box.held = (box.held || 0) + 1; return when => { const s = stop(when); box.held -= mine; mine = 0; if (box.held < 1) { box.until = when; for (const t of box.turns) t.stop(when + 5); } return s + .06; }; },
   /** Tubes that make a buzz, almost a square wave, with a filter and a strong vibrato. */
   clavioline(c, out, o) { const b = new Bench(c, out, o), { width = .3, vibrato = [6.3, 24] } = o, { tied } = b.single('clavioline', 0); b.sway(vibrato[0], vibrato[1], b.pitch, { grow: .02 }); const key = b.rise(tied ? .009 : .021); b.chain(b.osc(pulse(c, width)), b.filter('highpass', 520, .8), b.gain(1.6), b.shape(tube(1.6, .2), 4), b.filter('peaking', 1500, 1.2, 5), b.filter('lowpass', 4200, 1), key, b.gate); return b.end(.05); },

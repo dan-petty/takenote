@@ -8,13 +8,16 @@ import { recipes } from './recipes.js';
 /** The highest peak of a recording from each tenth of a second to its end. */
 function peaks(buffer) { const x = buffer.getChannelData(0), n = Math.round(buffer.sampleRate / 10), l = new Array(Math.ceil(x.length / n)).fill(0); let top = 0; for (let k = l.length - 1; k >= 0; k--) { for (let i = k * n; i < Math.min(x.length, k * n + n); i += 3) top = Math.max(top, x[i], -x[i]); l[k] = top; } return l; }
 
+/** Seconds until a recording is nearly silent: from there on it stays 20 dB below its highest peak. */
+export const lasts = buffer => { const l = peaks(buffer), k = l.findIndex(h => h < l[0] / 10); return (k < 0 ? l.length : k) / 10; };
+
 /** How a recorded instrument plays a note: the recording that is nearest, its speed, its loudness, the seconds until it is quiet, and the Hz above which it is dark: a soft note is also a darker one. */
 export function heard(s, note, force, bend = 0) {
   const near = s.files.list.reduce((a, b) => (Math.abs(b.note - note) < Math.abs(a.note - note) ? b : a));
   return { near, step: s.unpitched ? 1 : 2 ** ((note + bend - near.note - near.cents / 100) / 12), loud: (s.gain ?? 1) * force ** 1.4, fade: s.release ?? .18, hz: Math.min(20000, 1800 + 18000 * force ** 1.5) };
 }
 
-/** Bytes of recordings that the page keeps, and the milliseconds in which it lets none of them go. The largest piece needs 89 MB, and all instruments together have 480. */
+/** Bytes of recordings that the page keeps, and the milliseconds in which it lets none of them go. The largest piece needs 89 MB, and all instruments together about six times as much. */
 const MOST = 96e6, FRESH = 30000;
 /** The gain that makes room for notes that sound together, from the peak of each: six strings that are struck together are higher than the sound card can show. Measured: the peak of a chord is 1.2 to 1.4 times this sum. */
 export const fits = (highs, loudness) => Math.min(1, .88 / Math.max(.5, loudness) / (Math.min(1.3, .9 + .15 * highs.length) * Math.hypot(...highs)));

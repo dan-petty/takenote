@@ -13,6 +13,9 @@ export const reading = (text, was = '') => { const old = new Set(words(was)); re
 /** Seconds that a step stays: whole bars, and long enough for its text. */
 export const hold = (text = '', was = '') => Math.max(1, Math.ceil(reading(text, was) / BAR)) * BAR;
 
+/** When each one of some strokes begins, in seconds after the first one: one after the other, on the beat. lasts: seconds until each one is nearly silent. One that rings for long gets two bars at most. */
+export const inTurn = lasts => { let next = 0; return lasts.map(s => { const at = next; next += Math.min(2 * BAR, Math.max(1, Math.ceil(s / BEAT)) * BEAT); return at; }); };
+
 /** Joins neighbors of a list, so that a walk has at most `most` steps and does not last for ever. It joins first where cost(step, next step) is the smallest. */
 export function joined(list, most, cost = (a, b) => a.length + b.length) {
   const steps = list.map(x => [x]);

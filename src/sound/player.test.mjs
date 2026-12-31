@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { homes } from './gate.js'; import { Player } from './player.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { homes } from './gate.js'; import { lasts, Player } from './player.js';
 /** A sound card that only counts: it knows which parts are connected. */
 function card(t) {
   const param = () => ({ value: 1, fades: [], get now() { return this.value + this.fades.filter(s => s.to === this && !(c.currentTime >= s.over) /* a fade that is over holds the gain no longer */).reduce((sum, s) => sum + s.buffer.last, 0); }, setValueAtTime(v) { this.value = v; }, linearRampToValueAtTime(v) { this.value = v; }, setTargetAtTime(v) { this.value = v; }, cancelScheduledValues() {} }), node = more => ({ to: null, connect(n) { this.to = n; return n; }, disconnect() { this.to = null; }, ...more });
@@ -44,4 +44,8 @@ test('recordings that nobody has used for half a minute go when there are too ma
   const c = card(t); let now = 0, asked = 0; t.mock.method(performance, 'now', () => now); globalThis.fetch = async () => { asked++; return { ok: true, arrayBuffer: async () => null }; }; c.decodeAudioData = async () => ({ length: 1e7, sampleRate: 1000, numberOfChannels: 1 }); // 40 MB
   const items = Object.fromEntries(['a', 'b', 'c', 'd', 'e'].map(id => [id, { files: { 60: `${id}.mp3` } }])), p = new Player(async () => ({ items })), here = () => Object.keys(items).filter(id => p.buffers.has(items[id].files)).join('');
   for (const id of 'abc') { now += 1000; await p.ready(id); } assert.equal(here(), 'abc', 'all are fresh'); now = 40000; await p.ready('a'); await p.ready('d'); assert.equal(here(), 'ad'); await p.ready('b'); assert.equal(asked, 5, 'it is loaded again'); assert.ok(items.b.files.list);
+});
+
+test('a recording lasts until it is 20 dB softer, and what is a little softer in between does not end it', () => {
+  const tape = f => ({ sampleRate: 1000, getChannelData: () => Float32Array.from({ length: 2000 }, (_, i) => f(i / 1000)) }); assert.equal(lasts(tape(t => (t < .45 ? .8 : .05))), .5); assert.equal(lasts(tape(t => (t < .45 || (t > 1 && t < 1.15) ? .8 : .05))), 1.2); assert.equal(lasts(tape(() => .8)), 2);
 });
