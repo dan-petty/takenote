@@ -296,10 +296,10 @@
    "read": "2026-12-30"
   },
   {
-   "title": "Gumboot dance",
-   "publisher": "Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Gumboot_dance",
-   "read": "2026-12-30"
+   "title": "Janet Topp Fargion: British Library Sound Archive: South African Gumboots (2019)",
+   "publisher": "NTS, with the British Library",
+   "url": "https://www.nts.live/incoming/british-library-sound-archive-south-african-gumboots",
+   "read": "2026-12-31"
   },
   {
    "title": "International Body Music Festival",
@@ -584,10 +584,10 @@
    "read": "2026-12-30"
   },
   {
-   "title": "Orchestre Symphonique Kimbanguiste",
-   "publisher": "Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Orchestre_Symphonique_Kimbanguiste",
-   "read": "2026-12-30"
+   "title": "'Kinshasa Symphony': An Ode To Musical Joy In Central Africa (2012)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/blogs/deceptivecadence/2012/03/06/148075689/kinshasa-symphony-an-ode-to-musical-joy-in-central-africa",
+   "read": "2026-12-31"
   },
   {
    "title": "Figurenotes",
@@ -770,10 +770,10 @@
    "read": "2026-12-30"
   },
   {
-   "title": "Paul Wittgenstein",
-   "publisher": "Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Paul_Wittgenstein",
-   "read": "2026-12-30"
+   "title": "How Paul Wittgenstein mastered the piano with the use of just one hand (2025)",
+   "publisher": "Chicago Symphony Orchestra",
+   "url": "https://cso.org/experience/article/24838/how-paul-wittgenstein-mastered-the-piano-with",
+   "read": "2026-12-31"
   },
   {
    "title": "EyeHarp, music of the eyes",
@@ -842,10 +842,10 @@
    "read": "2026-12-30"
   },
   {
-   "title": "What is a Repair Café?",
-   "publisher": "Repair Café International",
-   "url": "https://www.repaircafe.org/en/about/",
-   "read": "2026-12-30"
+   "title": "Make do and mend: the rise of repair cafes",
+   "publisher": "Rapid Transition Alliance",
+   "url": "https://rapidtransition.org/stories/make-do-and-mend-the-rise-of-repair-cafes/",
+   "read": "2026-12-31"
   },
   {
    "title": "We support musicians and instrument repair technicians",
@@ -866,10 +866,10 @@
    "read": "2026-12-30"
   },
   {
-   "title": "Ardour",
-   "publisher": "Ardour project",
-   "url": "https://ardour.org/",
-   "read": "2026-12-30"
+   "title": "Download Ardour",
+   "publisher": "Ardour Community",
+   "url": "https://ardour.org/download.html",
+   "read": "2026-12-31"
   },
   {
    "title": "Frequently asked questions",
@@ -1080,6 +1080,12 @@
    "publisher": "Schink and others, Occupational and Environmental Medicine, 2014",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4078669/",
    "read": "2026-12-30"
+  },
+  {
+   "title": "Photography and sharing images guidance",
+   "publisher": "NSPCC Learning",
+   "url": "https://learning.nspcc.org.uk/research-resources/briefings/photography-sharing-images-guidance",
+   "read": "2026-12-31"
   }
  ],
  "ages": [
@@ -1365,7 +1371,7 @@
      "name": "New Zealand Choral Federation",
      "place": "New Zealand",
      "url": "https://nzcf.org.nz/about/",
-     "what": "Hundreds of choirs, from school choirs and gospel to kapa haka of the Maori.",
+     "what": "Hundreds of choirs, from school choirs and gospel to kapa haka of the Māori.",
      "ref": 25
     },
     {
@@ -1694,7 +1700,7 @@
   {
    "id": "body-music",
    "name": "Music with hands and feet",
-   "what": "You clap, snap, stamp, and slap your chest and thighs. No instrument, no cost, no notes. In Aceh rows of dancers do it in rhythms that change all the time. In South Africa miners who were not allowed to talk sent signs with the stamp of their boots.",
+   "what": "You clap, snap, stamp, and slap your chest and thighs. No instrument, no cost, no notes. In Aceh rows of dancers do it in rhythms that change all the time. In South Africa gold miners danced in rubber boots in their free hours, and the boots were their drums.",
    "first": "Stamp left, stamp right, clap. Repeat it for two minutes without a break. Then ask a friend to clap in the gaps. With thin walls, tap with two fingers on your chest and knees.",
    "for": {
     "ages": [
@@ -1740,8 +1746,8 @@
     {
      "name": "Gumboot dance",
      "place": "South Africa",
-     "url": "https://en.wikipedia.org/wiki/Gumboot_dance",
-     "what": "A dance in rubber boots that began in the gold mines.",
+     "url": "https://www.nts.live/incoming/british-library-sound-archive-south-african-gumboots",
+     "what": "Gold miners in Johannesburg shaped it in the early 20th century. A well-known story says that it began with signals in the mine, but we found no strong source.",
      "ref": 49
     },
     {
@@ -1755,7 +1761,7 @@
      "name": "Te Matatini",
      "place": "New Zealand",
      "url": "https://www.tematatini.co.nz/about-us/",
-     "what": "The national organization for kapa haka of the Maori. Its next national festival is in 2027.",
+     "what": "The national organization for kapa haka of the Māori. Its next national festival is in 2027.",
      "ref": 51
     }
    ],
@@ -2271,7 +2277,7 @@
     },
     {
      "who": "children",
-     "how": "Ask the band for its written rules that keep children safe, for the name of the person who looks after them, and how the adults are checked. In England the brass bands have a free tool that helps to write such rules. A photo needs a yes from the child and from the parents.",
+     "how": "Ask the band for its written rules that keep children safe, for the name of the person who looks after them, and how the adults are checked. In England the brass bands have a free tool that helps to write such rules. Ask the child and the parents before you take a photo.",
      "ref": 81
     },
     {
@@ -2318,7 +2324,8 @@
    "scene": "A village square. A band marches past a baker: [cornet], [tenor-horn], [euphonium], [tuba], [bass-drum]. Three players push a [steelpan] on wheels. The smallest figure carries the [triangle]. The player with the white hair keeps the step for all.",
    "ref": [
     84,
-    83
+    83,
+    180
    ]
   },
   {
@@ -2462,8 +2469,8 @@
     {
      "name": "Orchestre Symphonique Kimbanguiste",
      "place": "Kinshasa, DR Congo",
-     "url": "https://en.wikipedia.org/wiki/Orchestre_Symphonique_Kimbanguiste",
-     "what": "Twelve amateurs who shared instruments began in 1994. It grew to about 200 people.",
+     "url": "https://www.npr.org/blogs/deceptivecadence/2012/03/06/148075689/kinshasa-symphony-an-ode-to-musical-joy-in-central-africa",
+     "what": "It began in 1994 with twelve young people and five instruments that they shared. The manager learned to build instruments himself.",
      "ref": 97
     }
    ],
@@ -3197,8 +3204,8 @@
     {
      "name": "Repair Café",
      "place": "Netherlands and other countries",
-     "url": "https://www.repaircafe.org/en/about/",
-     "what": "Free meetings with tools and volunteers.",
+     "url": "https://www.repaircafe.org/en/",
+     "what": "Free meetings where volunteers help you to repair your things.",
      "ref": 140
     }
    ],
@@ -3448,7 +3455,7 @@
   {
    "id": "collect",
    "name": "Collect and describe music",
-   "what": "Somebody must write down who played what, where and when. You ask your grandmother for songs, you sort old records, or you check the names in an open encyclopedia. The oldest music archive of Africa holds the songs that one man, Hugh Tracey, recorded in many countries.",
+   "what": "Somebody must write down who played what, where and when. You ask your grandmother for songs, you sort old records, or you check the names in an open encyclopedia. The archive ILAM in South Africa holds the songs that one man, Hugh Tracey, recorded in many countries.",
    "first": "Ask an older neighbor for one song of her childhood. Ask if you may record it. Write down her name, the place and the year.",
    "for": {
     "ages": [
@@ -3487,7 +3494,7 @@
      "name": "International Library of African Music",
      "place": "Makhanda, South Africa",
      "url": "https://www.ru.ac.za/ilam/about/",
-     "what": "The oldest music archive of the African continent, founded in 1954. It also teaches African instruments to the public.",
+     "what": "Founded in 1954. It calls itself the oldest music archive of the African continent, and it teaches African instruments to the public.",
      "ref": 157
     },
     {

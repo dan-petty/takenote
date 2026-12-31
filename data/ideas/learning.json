@@ -200,10 +200,10 @@
    "read": "2026-12-30"
   },
   {
-   "title": "A Tale of Two Cultures, by Sumana Ramanan, 2015",
-   "publisher": "The Caravan",
-   "url": "https://caravanmagazine.in/reviews-essays/tale-two-cultures-hindustani-music",
-   "read": "2026-12-30"
+   "title": "Find A Helpline: free help lines in many countries",
+   "publisher": "ThroughLine",
+   "url": "https://findahelpline.com/",
+   "read": "2026-12-31"
   },
   {
    "title": "Informal learning, introduction",
@@ -438,6 +438,18 @@
    "publisher": "Europe PMC",
    "url": "https://europepmc.org/article/MED/17989970",
    "read": "2026-12-30"
+  },
+  {
+   "title": "The history of the Alexander Technique",
+   "publisher": "Society of Teachers of the Alexander Technique",
+   "url": "https://alexandertechnique.co.uk/alexander-technique/history",
+   "read": "2026-12-31"
+  },
+  {
+   "title": "About Moshe Feldenkrais",
+   "publisher": "Feldenkrais Guild of North America",
+   "url": "https://feldenkrais.com/about-moshe-feldenkrais/",
+   "read": "2026-12-31"
   }
  ],
  "topics": [
@@ -450,7 +462,7 @@
     {
      "name": "Like the mother tongue",
      "who": "Shinichi Suzuki",
-     "from": 1930,
+     "from": 1931,
      "place": "Japan",
      "says": "Every child learns to speak, because it hears the language all day long. Music can come in the same way: listen a lot, begin early, play first, and read later. No child is without talent, for \"what a child becomes depends entirely on how he is educated.\"",
      "does": "A child of four stands with a very small violin. A parent sits beside it and learns too. The teacher plays a short tune, the child plays it back, and there is no paper in the room. Once a week many children play the same tune together.",
@@ -750,7 +762,7 @@
      "who": "Jean-Jacques Rousseau, later the players of China",
      "from": 1742,
      "place": "Paris, later China",
-     "says": "Write 1 for home, 2 for the next step, and so on. You need no lines and no special paper, a typewriter is enough. In Europe the idea never became popular. In China most song books and scores of traditional music use it.",
+     "says": "Write 1 for home, 2 for the next step, and so on. You need no lines and no special paper, a typewriter is enough. Others in Europe had the same idea, but most musicians there stayed with the five lines. In China many song books and scores of traditional music use the numbers.",
      "does": "An evening class for the erhu, the fiddle with two strings. On the board stands: 1 2 3 5. All play. Then the teacher writes a new key above it, all move the hand, and the numbers stay.",
      "critics": "Many parts at once are hard to write in this way. The erhu player Patty Chan now asks her students to learn the five lines too, because new pieces no longer come in numbers.",
      "ref": [
@@ -854,7 +866,7 @@
      "place": "Japan",
      "says": "An art is like an old house. One person, the iemoto, answers for it. You climb rank by rank, and one day you receive a name of the house and may teach. So a piece for the koto or the shakuhachi stays what it was, and good teachers can live from it.",
      "does": "A quiet room with mats. A pupil kneels, plays the test piece, and bows. The head of the house hands over a paper with the new name. Behind him hang the names of those who came before.",
-     "critics": "Names cost money. For the koto in California, researcher Minako Waseda noted 400 to 5,000 dollars. Araki Kodo VI, himself the head of a line, defends the bond with the old masters, and still calls the money side an \"ugly nexus.\"",
+     "critics": "Names cost money. For the koto in California, researcher Minako Waseda noted 400 to 5,000 dollars. Araki Kodo VI, himself the head of a line, defends the bond with the old masters, but calls the money side of the old days an \"ugly nexus.\"",
      "ref": [
       29,
       30
@@ -880,14 +892,14 @@
      "ref": 32
     },
     {
-     "text": "The lesson of one teacher and one pupil is the heart of three of the four ways. 20 teachers of a British conservatoire were asked about it. They wanted free, independent pupils, but told of lessons that the teacher led. The study warns that so close a bond can also hold a pupil back.",
+     "text": "The lesson of one teacher and one pupil is the heart of three of the four ways. 20 teachers of a British conservatoire were asked about it. They wanted free, independent pupils, but told of lessons that the teacher led. The study warns that so close a bond can also hold a pupil back. If a teacher harms you, tell an adult you trust, the police, or the child protection service of your country, or find a help line at findahelpline.com.",
      "strength": "weak",
      "ref": 32
     },
     {
-     "text": "Schools opened the music of India to many people who had no master. But the historian Janaki Bakhle writes that the reformers also shut people out, and looked down on the old, mostly Muslim, families of musicians.",
+     "text": "Schools opened the music of India to many people who had no master. But the historian Janaki Bakhle writes that the reformer Bhatkhande looked down on the old, mostly Muslim, families of musicians. The scholar Max Katz shows that he also worked well with one of them, the sarod player Sakhawat Hussain Khan.",
      "strength": "mixed",
-     "ref": 33
+     "ref": 23
     }
    ],
    "try": [
@@ -930,6 +942,13 @@
      "year": 2024,
      "what": "A free book with recordings by the singer Vijay Rajput. One chapter tells what it is like to learn from a guru, with its good and its dark sides.",
      "ref": 23
+    },
+    {
+     "title": "Find A Helpline",
+     "by": "ThroughLine",
+     "year": 2026,
+     "what": "A worldwide list of free help lines, by phone, text, or chat. Abuse is one of the topics.",
+     "ref": 33
     }
    ]
   },
@@ -970,7 +989,7 @@
      "who": "Jazz musicians, told by Paul Berliner and Ratzo B Harris",
      "from": 1980,
      "place": "New York, United States",
-     "says": "More than 50 jazz players told Berliner how they had learned. Most had no school for it. They wrote down solos from records, met in small groups, found an older player who helped them, and went where the music was played. Your teacher is whoever plays better than you tonight.",
+     "says": "More than 50 jazz players told Berliner how they had learned, and much of it did not happen in a school. They wrote down solos from records, met in small groups, found an older player who helped them, and went where the music was played. Your teacher is whoever plays better than you tonight.",
      "does": "Late evening, a small stage. A young player with a saxophone stands beside the piano and waits. The drummer nods. She plays one round of the blues, the others answer, and an old trumpet player says two words to her at the bar.",
      "critics": "You need such a place near you, and the courage to go in. Today many learn jazz at a university. Harris regrets that some students there hardly listen to it.",
      "ref": [
@@ -1302,7 +1321,7 @@
    "id": "body",
    "question": "Is there one right way to sit and to move?",
    "short": "Schools of the body",
-   "why": "Pain ends many musical lives early. Every school of playing promises a free body, and they do not all say the same.",
+   "why": "Pain can end a musical life early. Every school of playing promises a free body, and they do not all say the same. If a pain stays, ask a doctor.",
    "views": [
     {
      "name": "The school of the fingers",
@@ -1348,16 +1367,18 @@
     {
      "name": "Stop and notice",
      "who": "F. M. Alexander, Moshé Feldenkrais",
-     "from": 1895,
-     "place": "London, England, and Tel Aviv, Israel",
+     "from": 1894,
+     "place": "Australia, England, and Israel",
      "says": "It is not the violin that hurts you, but the habit that you bring to it. First notice how you raise the shoulders before the first note. Stop. Choose something else. The head, the neck, and the back find their way, and then the hands do too.",
      "does": "A lesson with no music at first. The violin lies on the table. The pupil sits down and stands up, again and again, or lies on the floor and turns the head slowly. Then the pupil takes the violin, and waits one breath before the first note.",
-     "critics": "It is mostly taught in private lessons, and that costs. The health service of the United Kingdom says that some claims for the Alexander Technique went further than the proof. For the playing itself the proof is thin too.",
+     "critics": "It is mostly taught in private lessons, and that costs. The proof that it makes the playing better is thin.",
      "ref": [
       65,
       66,
       67,
-      68
+      68,
+      73,
+      74
      ]
     },
     {
