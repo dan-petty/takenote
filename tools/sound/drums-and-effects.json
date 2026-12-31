@@ -35,6 +35,7 @@
   "snare-drum": {
    "source": "vcsl",
    "what": "A modern snare drum: with snares, without snares, on the rim, and a roll",
+   "pads": [[38, "Snares on"], [40, "Snares off"], [37, "Rim click"], [39, "Roll"]],
    "kind": "hit",
    "sec": 4.5,
    "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Modern%202/",
@@ -48,6 +49,7 @@
   "field-drum": {
    "source": "vcsl",
    "what": "Snare drum with rope tension, tuned low: with snares, without snares, and on the rim",
+   "pads": [[38, "Snares on"], [40, "Snares off"], [37, "Rim click"]],
    "kind": "hit", "gain": 1.35,
    "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum,%20Rope%20Tension/",
    "notes": {
@@ -59,6 +61,7 @@
   "tenor-drum": {
    "source": "vcsl",
    "what": "Two tenor drums without snares: the lower one and the higher one",
+   "pads": [[45, "Lower drum"], [48, "Higher drum"]],
    "kind": "hit", "gain": 1.27,
    "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Toms/",
    "notes": {
@@ -69,6 +72,7 @@
   "bass-drum": {
    "source": "vcsl",
    "what": "Concert bass drum: a soft stroke and a loud one",
+   "pads": [[36, "Loud stroke"], [35, "Soft stroke"]],
    "kind": "hit",
    "sec": 6,
    "fade": 2,
@@ -90,6 +94,7 @@
   "drum-kit": {
    "source": "virtuosity",
    "what": "A jazz kit, played by Austin McMahon with sticks. It has two toms, so the high tom and the middle tom are the same drum",
+   "pads": [[36, "Bass drum"], [38, "Snare drum"], [42, "Closed hi-hat"], [46, "Open hi-hat"], [44, "Pedal hi-hat"], [37, "Side stick"], [50, "High tom"], [47, "Middle tom"], [43, "Floor tom"], [49, "Crash cymbal"], [51, "Ride cymbal"], [53, "Ride bell"]],
    "kind": "hit",
    "sec": 4,
    "base": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/",
@@ -118,6 +123,7 @@
   "congas": {
    "source": "virtuosity",
    "what": "A conga with an open tone and a muted one, and the lower tumba",
+   "pads": [[63, "Open tone"], [62, "Muffled tone"], [64, "Low drum"]],
    "kind": "hit",
    "base": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/perc/close/",
    "notes": {
@@ -129,6 +135,7 @@
   "bongos": {
    "source": "vcsl",
    "what": "The high bongo and the low one",
+   "pads": [[60, "High bongo"], [61, "Low bongo"]],
    "kind": "hit", "gain": 1.25,
    "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bongos/",
    "notes": {
@@ -139,6 +146,7 @@
   "timbales": {
    "source": "virtuosity",
    "what": "The high timbale and the low one",
+   "pads": [[65, "High timbale"], [66, "Low timbale"]],
    "kind": "hit",
    "base": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/HEAD/Samples/perc/oh/timbales/",
    "notes": {
@@ -149,6 +157,7 @@
   "djembe": {
    "source": "djembe-henning",
    "what": "Djembe, recorded by Michi Henning: bass, tone and slap",
+   "pads": [[64, "Bass"], [63, "Tone"], [62, "Slap"]],
    "kind": "hit",
    "base": "",
    "notes": {
@@ -160,6 +169,7 @@
   "cajon": {
    "source": "vcsl",
    "what": "Cajon: a low stroke and a bright one",
+   "pads": [[36, "Low stroke"], [38, "Bright stroke"]],
    "kind": "hit", "gain": 1.49,
    "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cajon/",
    "notes": {
@@ -170,6 +180,7 @@
   "frame-drum": {
    "source": "vcsl",
    "what": "A large frame drum: open and muted",
+   "pads": [[60, "Open stroke"], [62, "Muted stroke"]],
    "kind": "hit", "gain": 1.08,
    "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/",
    "notes": {
@@ -180,6 +191,7 @@
   "cymbals": {
    "source": "vcsl",
    "what": "Two orchestral cymbals clashed together, and a suspended cymbal: with a stick and a swell with soft mallets",
+   "pads": [[49, "Clash of the pair"], [57, "Hanging, with a stick"], [59, "Hanging, roll with mallets"]],
    "kind": "hit",
    "sec": 8,
    "fade": 2.5,
@@ -193,6 +205,7 @@
   "suspended-cymbal": {
    "source": "vcsl",
    "what": "Suspended cymbal: with a soft mallet, on the bell in its middle, and a swell with soft mallets",
+   "pads": [[49, "Soft mallet"], [53, "Bell in the middle"], [57, "Swell"]],
    "kind": "hit",
    "sec": 8,
    "fade": 2.5,
@@ -206,6 +219,7 @@
   "hi-hat": {
    "source": "vcsl",
    "what": "Hi-hat: closed, shut with the foot and open",
+   "pads": [[42, "Closed"], [44, "Shut with the foot"], [46, "Open"]],
    "kind": "hit", "gain": 1.1,
    "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/",
    "notes": {
@@ -228,6 +242,7 @@
   "tam-tam": {
    "source": "iowa",
    "what": "Tam-tam of 40 inches: a loud stroke and a softer one",
+   "pads": [[49, "Loud stroke"], [57, "Soft stroke"]],
    "kind": "hit", "gain": 0.9,
    "sec": 18,
    "fade": 8,
@@ -262,6 +277,7 @@
   "woodblock": {
    "source": "iowa",
    "what": "Two wood blocks: 6.5 inches and 10 inches",
+   "pads": [[76, "High block"], [77, "Low block"]],
    "kind": "hit", "gain": 1.76,
    "base": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Woodblocks/",
    "notes": {
@@ -272,6 +288,7 @@
   "temple-blocks": {
    "source": "iowa",
    "what": "Granite blocks: a modern set of five temple blocks made of plastic, not of wood",
+   "pads": [[60, "Lowest block"], [61, "Second block"], [62, "Third block"], [63, "Fourth block"], [64, "Highest block"]],
    "kind": "hit", "gain": 1.7,
    "base": "https://theremin.music.uiowa.edu/sound%20files/MIS%20Pitches%20-%202014/Percussion/Hand%20Percussion/Granite%20Blocks/",
    "notes": {
@@ -348,6 +365,7 @@
   "guiro": {
    "source": "vcsl",
    "what": "Guiro: a short scrape and a long one",
+   "pads": [[73, "Short scrape"], [74, "Long scrape"]],
    "kind": "hit",
    "base": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Guiro/",
    "notes": {
