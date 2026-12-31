@@ -1,6 +1,7 @@
 // Plays a piece from a tape that a worker mixes some seconds ahead. Forty voices that each change their pitch are too much for a phone, above all in Firefox: the sound crackles. The tape is one voice at its own pitch.
 import { hz } from '../core/music.js';
 import { makes } from './acoustic.js';
+import { Gate } from './gate.js';
 import { gainFor, USUAL } from './level.js';
 import { heard } from './player.js';
 import { familyOf, joint, shape } from './shape.js';
@@ -55,19 +56,22 @@ const copies = n => (n < 2 ? 1 : n < 4 ? 2 : n < 12 ? 3 : 4);
  * Returns the tape { rest, gain, lost, start(t0), stop() } when its first seconds are ready. gain: what the player must do with the notes of rest, so that they fit to the tape. lost: after a fault the second from which the tape is silent, else null. t0: when the music begins on the clock of the sound card.
  */
 export async function ahead(player, heard, { room = null, silent = [] } = {}) {
-  now?.stop(); now = null; clearTimeout(idle); /* the room of the last piece */ const list = [...heard, ...silent.map(n => ({ ...n, mute: true }))], c = player.ctx, rate = c.sampleRate, mine = ++turn, ids = [...new Set(list.map(e => e.id))], [to, ...all] = await Promise.all([open(), ...ids.map(id => player.about(id))]), { rest, notes, used, others } = sorted(list, new Map(ids.map((id, i) => [id, all[i]])), rate);
-  leave(to); if (!notes.length || mine !== turn) return { rest, gain: gainFor(others.filter(o => !o.mute).map(o => ({ ...o, p: USUAL }))), lost: null, start() {}, stop() {} };
-  const size = Math.round(PIECE * rate), ready = [], playing = new Set(), out = c.createGain(); let t0 = null, asked = 0, came = 0, gone = 0, over = false, wait = 0, go, no; const first = new Promise((yes, not) => { go = yes; no = not; });
-  /** Ends the sound at t without a corner. One time for all of it: between two looks at the clock a busy page can lose more than the fade is long. */
-  const fade = t => { out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(1, t); out.gain.linearRampToValueAtTime(0, t + .15); for (const s of playing) { s.onended = null; s.stop(t + .2); } playing.clear(); }, watch = () => { clearTimeout(wait); if (!over && asked > came) wait = setTimeout(() => to.fail?.(new Error('The mixer gives no answer.')), LATE); };
-  const ask = () => { while (!over && asked - came < 2 && asked - gone < FAR) { asked++; to.send({ next: size }); } watch(); leave(to); };
+  now?.stop(); now = null; clearTimeout(idle); /* the room of the last piece */ const list = [...heard, ...silent.map(n => ({ ...n, mute: true }))], c = player.ctx, rate = c.sampleRate, mine = ++turn, ids = [...new Set(list.map(e => e.id))], [to, ...all] = await Promise.all([open(), ...ids.map(id => player.about(id))]), about = new Map(ids.map((id, i) => [id, all[i]])), music = sorted(list, about, rate), { rest, notes, used, others } = music, reel = await player.reel?.(music, about); /* an <audio> element instead of Web Audio, see by-file.js */
+  leave(to); if (!notes.length || mine !== turn) return reel?.halt(), { rest, gain: gainFor(others.filter(o => !o.mute).map(o => ({ ...o, p: USUAL }))), lost: null, start() {}, stop() {} };
+  const far = reel ? 90 /* 13 MB; Firefox takes 20 */ : FAR, size = Math.round(PIECE * rate), ready = [], playing = new Set(), out = reel ? null : new Gate(c); let t0 = null, asked = 0, came = 0, gone = 0, since = 0 /* when the first piece came */, over = false, wait = 0, go, no; const first = new Promise((yes, not) => { go = yes; no = not; });
+  /** Ends the sound at t. One time for all of it: between two looks at the clock a busy page can lose more than the fade is long. */
+  const fade = t => { for (const s of playing) s.onended = null; out.close(t, .15, ...playing); playing.clear(); }, watch = () => { clearTimeout(wait); if (!over && asked > came) wait = setTimeout(() => to.fail?.(new Error('The mixer gives no answer.')), reel ? 4 * LATE : LATE); };
+  const ask = () => { while (!over && asked - came < 2 && (asked - gone < far || reel?.whole)) { to.send({ next: size, ...(reel && { at: reel.end + (asked - came) * size, frame: reel.frame }) }); asked++; } watch(); leave(to); };
+  /** Is there enough to begin? An element must not run dry in the middle. A slow phone mixes an orchestra slower than it plays: then the music begins later, so that the rest comes in time. */
+  const long = notes.reduce((t, n) => Math.max(t, n.at / rate + n.dur), 0), enough = () => { if (!reel || came < FIRST) return came >= FIRST; const pace = .8 * (came - 1) * PIECE / (performance.now() - since) * 1000; return !reel.whole && came >= Math.min(far - 2, long * (1 - pace) / PIECE); };
   const play = (data, k) => {
     const when = t0 + k * size / rate, late = c.currentTime - when; if (late >= PIECE || globalThis.document?.hidden) return void (gone++, ask()); /* a page that nobody sees is silent */ const b = c.createBuffer(2, size, rate), s = c.createBufferSource();
-    data.forEach((d, i) => b.copyToChannel(d, i)); s.buffer = b; /* in this order: Firefox takes the samples here, and what comes later stays silent */ s.connect(out); s.onended = () => { gone++; playing.delete(s); s.disconnect(); ask(); }; playing.add(s); if (late > 0) s.start(0, late); else s.start(when);
+    data.forEach((d, i) => b.copyToChannel(d, i)); s.buffer = b; /* in this order: Firefox takes the samples here, and what comes later stays silent */ s.connect(out.in); s.onended = () => { gone++; playing.delete(s); s.disconnect(); ask(); }; playing.add(s); if (late > 0) s.start(0, late); else s.start(when);
   };
-  const tape = (now = { rest, gain: 1, lost: null, start(at) { t0 = Math.ceil(at * rate) / rate; out.connect(player.way); for (const [d, k] of ready.splice(0)) play(d, k); ask(); }, stop() { over = true; clearTimeout(wait); go(); fade(c.currentTime + .01); setTimeout(() => out.disconnect(), 600); } });
-  to.take = m => { if (m.turn !== mine || over) return; const k = came++; over = m.over; tape.gain = m.gain; if (t0 === null) ready.push([m.out, k]); else play(m.out, k); if (over || came >= FIRST) go(); ask(); };
-  to.fail = e => { line = to.take = to.fail = null; to.end(); console.warn(e.message); if (over) return; over = true; clearTimeout(wait); tape.lost = came * PIECE; no(e); if (t0 !== null) fade(Math.max(c.currentTime + .01, t0 + tape.lost - .2)); };
+  const tape = (now = { rest, gain: 1, lost: null, reel, start(at) { t0 = Math.ceil(at * rate) / rate; if (reel) return reel.start(at); out.out.connect(player.way); for (const [d, k] of ready.splice(0)) play(d, k); ask(); }, stop() { over = true; clearTimeout(wait); go(); if (reel) return reel.halt(); fade(c.currentTime + .01); setTimeout(() => out.out.disconnect(), 1000); } });
+  to.take = m => { if (m.turn !== mine || over) return; const k = came++; since ||= performance.now(); over = m.over; tape.gain = m.gain; if (reel) { reel.add(m.out, size); if (over) reel.finish(); } else if (t0 === null) ready.push([m.out, k]); else play(m.out, k); if (over || enough()) go(); ask(); };
+  to.fail = e => { line = to.take = to.fail = null; to.end(); console.warn(e.message); if (over) return; over = true; clearTimeout(wait); tape.lost = came * PIECE; no(e); if (reel) { if (t0 === null) reel.halt(); else reel.finish(); } else if (t0 !== null) fade(Math.max(c.currentTime + .01, t0 + tape.lost - .2)); };
+  if (reel) reel.heard = t => { gone = Math.floor(t * rate / size); ask(); };
   const samples = [...used].filter(([key]) => !to.has.has(key)).map(([key, { buffer, loop }]) => ({ key, data: padded(buffer.getChannelData(0)), loop: loop && loop.map(t => t * rate) })); to.has = new Set(used.keys());
   to.send({ turn: mine, rate, room, notes, others, samples, keys: [...used.keys()] }, samples.map(s => s.data.buffer)); ask(); await first; return tape;
 }

@@ -97,7 +97,7 @@ export default {
       const c = {
         root, thing: 1.35, clear: true, rests: true, tick: () => show_?.look?.(), title: e.short, caption: `${e.short}. ${people(e)} people on the stage. ${e.led || ''}`.trim(), view: { ...view, az }, radius: R * 2.4,
         callouts: () => groups.filter(g => named.has(g)).map(g => { const q = seats[g.i], s = q[q.length >> 1]; return { n: g.i + 1, text: g.name.split(/[,(:]|\. /)[0].trim(), sub: g.n > 1 ? String(g.n) : null, inline: true, node: g.m, at: () => new T.Vector3(s.x, s.y + Math.min(1.25, g.high * .8), s.z) }; }), ...rows.ways,
-        keys: { id: 'violin', range: [...KEYS, 60] },
+        keys: { id: 'violin', many: true /* a key plays several instruments */, range: [...KEYS, 60] },
         note(n, on, force) {
           halt(); if (on) { const gs = having(n), some = choose(gs); for (const g of some) put(n, g, n, { force: force * (some.length > 3 ? .6 : .8) }); light(gs); says.textContent = gs.length ? `${pretty(n)}: ${gs.reduce((s, g) => s + g.n, 0)} of ${people(e)} have this note. You hear ${some.map(g => g.x.name.toLowerCase()).join(', ')}.` : `${pretty(n)}: nobody here has this note.`; }
           else { voices.get(n)?.forEach(v => v.stop()); voices.delete(n); if (!voices.size) light(null); }

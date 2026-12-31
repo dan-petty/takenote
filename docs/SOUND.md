@@ -57,6 +57,7 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 - Electronic instruments use nodes of the browser: they are close to the real circuit, so this is their true way.
 - Models of strings and tubes fill a `Float32Array` with plain arithmetic, in a function without browser code: `string({ hz, rate, seconds, ... }) => { data, loop }`. Then Node can test the pitch. `played()` plays the result. A note must be ready in less than 30 ms.
 - The parameters are real measures where possible: string length, place of the pluck, bore, tube length.
+- A gate has its first value before its first event, and a fade is a sound of its own: use `src/sound/gate.js`. Do not write a fade into a gain at `currentTime`: Firefox reads it some milliseconds late, the gain jumps into the middle of the fade, and one hears a click. `node tools/sound/clicks.mjs firefox --ids=violin` looks for such steps at the start, at the end and in the loop.
 - No random clicks, no note louder than a recording (about -20 LUFS), nothing that sounds on after `end`.
 - A filter that rings on after a short pulse needs `awake()` at its input: a browser may stop a filter whose input is silent, and only a live context shows it. Test such a sound with `app.sound.play`, not only in an `OfflineAudioContext`.
 
@@ -143,9 +144,29 @@ A light must come when the ear hears its note. The sound card is late by 10 to 5
 - A drawing with its own loop calls `look()` at the start of each picture. Then the light is in the same picture. `time()` is the time in the score for this picture.
 - Never use a timer or a count of pictures for what one sees. The timer of 40 ms only hands over the live notes.
 
+## Firefox on Android
+
+Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms, and a phone cannot fill it in time: all sound crackles ([bug 2087144](https://bugzilla.mozilla.org/show_bug.cgi?id=2087144)). An `<audio>` element is clean, but only while no `AudioContext` is open. So the page opens none there. `byFile()` in `src/sound/way.js` decides it. `?sound=file` takes this way in each browser, and `?sound=live` the normal one.
+
+| File | What it does |
+| --- | --- |
+| `src/sound/by-file.js` | `FilePlayer`: the same functions as `Player`, but each sound goes to an element |
+| `src/sound/reel.js` | One element. `MediaSource` takes the samples piece by piece and joins them without a gap |
+| `src/sound/flac.js` | The pieces: FLAC with 24 bits in MP4, without compression, so nothing has to be encoded. A WAV file, when the browser refuses that form |
+| `src/sound/takes.js` | The worker that mixes the notes of the hands. A piece of music comes from `mixer.js`, as in the normal way |
+| `src/sound/partials.js` | The tone of the page Sound, which changes while it sounds |
+
+- A piece is one element, with the same samples as in the normal way. A synthesizer is calculated before the start in an `OfflineAudioContext`: that opens no sound card.
+- Up to 45 seconds of a piece are ready ahead. A device that mixes slower than it plays begins later, so that the element does not run dry.
+- Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once.
+- A key that goes up pauses the element. Android fades a paused sound out in about 20 ms; a desktop cuts it. A note that dies away slowly gets its real end, up to half a second later.
+- Never set `volume` in a fade of a few steps: Firefox changes it with a jump between two blocks. `Reel.volume` goes there in many small steps.
+- `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last half second, as for the sound card.
+- `sound.wake().createGain()` and its like do not work there. The page then shows one line with a link to the bug.
+
 ## The pace
 
-A visitor listens and reads at the same time. So what plays by itself never hurries him. `src/core/pace.js` has the rule, and each player takes it from there:
+A visitor listens and reads at the same time. So what plays by itself never hurries them. `src/core/pace.js` has the rule, and each player takes it from there:
 
 - One pulse: a beat of 0.8 seconds, and a bar of four beats. Another instrument takes over after a whole bar at the earliest. Instruments of one step begin together, as a chord.
 - A step stays until its new words are read, in whole bars (`hold(text, was)`): 13 letters in a second, and one second to see that the words are new. Words change only with a step.

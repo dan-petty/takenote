@@ -8,6 +8,7 @@ import { room as leaves, column } from './core/room.js';
 import { library } from './core/library.js';
 import { modelOf } from './instruments/index.js';
 import { Player } from './sound/player.js';
+import { byFile, FAULT } from './sound/way.js';
 import { Keys, letters } from './keys.js';
 import { closer, cut, folded, keep } from './core/phone.js';
 import { picture, fileName, owed } from './core/picture.js';
@@ -25,8 +26,10 @@ const eng = start(), calls = new Callouts(stage, eng), cache = {}; eng.flat = q.
 const app = { eng, calls, kit, scene: null, style: null, content: null, explode: .7, arg: '', trail: [], still, shot };
 app.data = name => (cache[name] ??= (globalThis.early?.[name] || fetch(`data/${name}.json`)).then(r => { if (!r.ok) throw new Error(`data/${name}.json: ${r.status}`); return r.json(); }).catch(e => { delete cache[name]; delete globalThis.early?.[name]; /* the next try asks the server again */ throw e; }));
 
-app.sound = new Player(() => app.data('sounds'));
-app.keys = new Keys($('keys'), { down: (n, force) => app.content?.note?.(n, true, force), up: n => app.content?.note?.(n, false), sound: app.sound });
+app.sound = new (byFile(navigator.userAgent, location.search) ? (await import('./sound/by-file.js')).FilePlayer : Player)(() => app.data('sounds'));
+/** One line in place of the caption, when this browser cannot play something. */
+app.sound.tell = () => $('cap').replaceChildren('This sound does not work in Firefox on Android. The notes and the pieces do. ', Object.assign(document.createElement('a'), { href: FAULT, target: '_blank', rel: 'noopener', textContent: 'Mozilla knows the fault' }), '.');
+app.keys = new Keys($('keys'), { down: (n, force) => app.content?.note?.(n, true, force), up: n => app.content?.note?.(n, false), sound: app.sound, moved: () => app.sound.expect?.(app.content.keys?.many ? null : app.content.keys?.id, app.keys.notes) });
 
 const press = (box, id) => { for (const b of box.querySelectorAll('button')) { const on = b.dataset.id === id; b.setAttribute('aria-pressed', on); } bring(box); };
 /** On a narrow screen the scenes and the styles are rows that slide: bring the chosen one to the middle. */
@@ -89,7 +92,7 @@ function crumbs(all = false) {
 }
 /** How far the visitor has taken things apart. It holds for the next one too, unless a drawing uses the slider for something of its own. */ let apart = .7;
 /** Put new content on the stage; a scene may call this again after its input changed. */
-function show(content) { eng.highlight(null); calls.mark(null); if (app.content !== content) app.content?.end?.(); app.content = content; sources(content.credits); say(content.caption || ''); level.q = 0; app.keys.set(content.keys?.range, content.keys?.pads); if (content.keys) app.keys.ready = content.keys.id; fill(); /* first: the keyboard takes its room from the stage, and a drawing is planned for the stage that is left */ content.plan?.(!!eng.flat); app.explode = q.has('explode') ? +q.get('explode') : content.start ?? apart; $('explode').value = app.explode * 100; if (content.explode) content.explode(app.explode); app.low = app.under = 0; eng.wish = null; fold(false); eng.inset = room(); eng.setContent(content); above.tell(); near = eng.w <= 620 && !q.has('zoom') && !content.entire /* a comparison needs both sides */ ? content : null; if (near && still) { eng.ctl.update(); eng.cam.updateMatrixWorld(); const to = nearby(), at = eng.looks(); eng.cam.zoom = to.zoom; eng.ctl.target.copy(to.target); eng.place(...at); near = null; } if (q.has('az')) eng.place(+q.get('az') * Math.PI / 180, eng.ctl.getPolarAngle()); if (q.has('zoom')) eng.cam.zoom = +q.get('zoom'); refresh(); }
+function show(content) { eng.highlight(null); calls.mark(null); if (app.content !== content) app.content?.end?.(); app.content = content; sources(content.credits); say(content.caption || ''); level.q = 0; app.keys.set(content.keys?.range, content.keys?.pads); if (content.keys) app.keys.ready = content.keys.id; app.keys.moved(); fill(); /* first: the keyboard takes its room from the stage, and a drawing is planned for the stage that is left */ content.plan?.(!!eng.flat); app.explode = q.has('explode') ? +q.get('explode') : content.start ?? apart; $('explode').value = app.explode * 100; if (content.explode) content.explode(app.explode); app.low = app.under = 0; eng.wish = null; fold(false); eng.inset = room(); eng.setContent(content); above.tell(); near = eng.w <= 620 && !q.has('zoom') && !content.entire /* a comparison needs both sides */ ? content : null; if (near && still) { eng.ctl.update(); eng.cam.updateMatrixWorld(); const to = nearby(), at = eng.looks(); eng.cam.zoom = to.zoom; eng.ctl.target.copy(to.target); eng.place(...at); near = null; } if (q.has('az')) eng.place(+q.get('az') * Math.PI / 180, eng.ctl.getPolarAngle()); if (q.has('zoom')) eng.cam.zoom = +q.get('zoom'); refresh(); }
 /** A drawing can say which point of it belongs in the middle for each direction of the view. A pan by hand stays. */
 /** How much room the drawing needs from this side, at least that of the first view: a side that is longer is drawn smaller. */
 const need = az => Math.max(eng.need(eng.view), eng.need(app.content.size(az)));

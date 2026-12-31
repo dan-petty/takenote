@@ -1,5 +1,6 @@
-// The worker that mixes a piece. ahead.js talks to it: { turn, rate, room, notes, others, samples, keys } begins a piece, { next } asks for that many samples more of it, and the answer is { turn, out: [left, right], gain, over }.
+// The worker that mixes a piece. ahead.js talks to it: { turn, rate, room, notes, others, samples, keys } begins a piece, { next } asks for that many samples more of it, and the answer is { turn, out: [left, right], gain, over }. With { at, frame } too, out is [a piece from flac.js] that begins at that sample of its stream.
 import { makes, parts } from './acoustic.js';
+import { piece } from './flac.js';
 import { even, gainFor, hit, profile, TOP, USUAL } from './level.js';
 import { ROOMS } from './room.js';
 import { HALF, tail } from './sinc.js';
@@ -35,8 +36,8 @@ export function mixer(reply) {
     for (let j = 0; j < times; j++) {
       const { late, on, tone, side } = ROW[(j + n.first) % 4], v = n.turn % 3, src = n.sounds[(j + n.first + n.turn) % n.sounds.length], color = (times > 1 ? tone : 1) * (n.turn ? [1, .84, 1.12][v] : 1), wait = times > 1 ? Math.round((j ? late + .004 * roll() : 0) * rate) : 0, long = n.dur > .5;
       for (const p of n.make ? made(n.make, n.more) : [{ ...sample(src.key), gain: 1 }]) {
-        const free = p.free || !n.held, step = free && n.turn && !n.held ? src.step * (1 + [0, .0009, -.0009][v]) : src.step, own = free ? 0 : skip(n, p.speaks / step), early = free ? p.hit / step : n.enter ? 0 : Math.min(.03, .4 * (p.speaks / step - own)) /* a bow needs time to speak: it starts before the beat, as players do */, at = n.at + wait - Math.round(early * rate), into = free ? 0 : own + (times > 1 && (long || n.enter) ? on : 0) + (n.turn ? .02 * roll() : 0);
-        tape.add({ at: Math.max(0, at), sound: pitched(p, step), from: into * rate + Math.max(0, -at), gain: n.gain * p.gain * quiet, pan: Math.max(-.9, Math.min(.9, n.pan + (times > 1 ? side * n.spread : 0))), wet: .75 + .6 * n.far, tone: n.make ? (color < 1 ? 15000 * color : 0) : n.tone * color, rise: p.free ? 0 : n.rise || (into ? .002 * rate : 0), end: p.free ? Infinity : n.end + wait, fall: p.answers ? p.answers * 1.3 * rate : n.fall, bound: !!n.bound && !p.answers, swell: n.swell, slide: n.slide ?? null });
+        const free = p.free || !n.held, step = free && n.turn && !n.held ? src.step * (1 + [0, .0009, -.0009][v]) : src.step, own = free ? 0 : skip(n, p.speaks / step), early = n.exact ? 0 : free ? p.hit / step : n.enter ? 0 : Math.min(.03, .4 * (p.speaks / step - own)) /* a bow needs time to speak: it starts before the beat, as players do */, at = n.at + wait - Math.round(early * rate), into = free ? 0 : own + (times > 1 && (long || n.enter) ? on : 0) + (n.turn ? .02 * roll() : 0);
+        tape.add({ at: Math.max(0, at), sound: pitched(p, step), from: into * rate + Math.max(0, -at), gain: n.gain * p.gain * quiet, pan: Math.max(-.9, Math.min(.9, n.pan + (times > 1 ? side * n.spread : 0))), wet: .75 + .6 * n.far, tone: n.make ? (color < 1 ? 15000 * color : 0) : n.tone * color, rise: at < 0 || into ? Math.max(n.rise, .002 * rate) : p.free ? 0 : n.rise || (n.make ? 0 : .001 * rate) /* no recording begins exactly in silence */, end: p.free ? Infinity : n.end + wait, fall: p.answers ? p.answers * 1.3 * rate : n.fall, bound: !!n.bound && !p.answers, swell: n.swell, slide: n.slide ?? null });
       }
     }
   };
@@ -55,7 +56,7 @@ export function mixer(reply) {
       turn = m.turn; tape = new Tape(m.rate, { room: m.room }); wetness = m.room ? 1 + 10 ** (ROOMS[m.room].wet / 10) : 1; for (const [key, s] of samples) if (!m.keys.includes(key)) { samples.delete(key); sounds.delete(s.data); } for (const { key, data, loop } of m.samples) samples.set(key, { data, loop, ...profile(inside(data), m.rate, loop), hit: hit(inside(data), m.rate) });
       notes = m.notes.sort((a, b) => a.at - b.at); tape.gain = level(m.others ?? []);
     }
-    if (m.next) { const to = tape.reach(m.next) + .06 * tape.rate; while (notes.length && notes[0].at < to) chord(); const out = tape.next(m.next); tidy(); reply({ turn, out, gain: tape.gain, over: !notes.length && tape.quiet }, out.map(o => o.buffer)); }
+    if (m.next) { const to = tape.reach(m.next) + .06 * tape.rate; while (notes.length && notes[0].at < to) chord(); let out = tape.next(m.next); if (m.frame) out = [piece(...out, m.at, m.frame)]; tidy(); reply({ turn, out, gain: tape.gain, over: !notes.length && tape.quiet }, out.map(o => o.buffer)); }
   };
 }
 if (globalThis.WorkerGlobalScope && globalThis instanceof WorkerGlobalScope) { const take = mixer((m, over) => postMessage(m, over)); onmessage = e => take(e.data); postMessage('here'); }
