@@ -2,8 +2,10 @@
 import { M } from '../../core/materials.js';
 import { GROUPS } from '../../core/library.js';
 import { BODY, person } from '../build/player.js';
+/** The regional instruments of the world stand in files of their own. */
+const WORLD = ['world-plucked', 'world-strings', 'world-drums', 'world-bars-and-reeds', 'world-winds'];
 let all;
-export const smalls = () => (all ??= Promise.all(GROUPS.map(g => import(`./${g}.js`).then(m => m.default, e => (console.warn(`small/${g}: ${e.message}`), all = null, {})))).then(list => Object.assign({}, ...list)));
+export const smalls = () => (all ??= Promise.all([...GROUPS, ...WORLD].map(g => import(`./${g}.js`).then(m => m.default, e => (console.warn(`small/${g}: ${e.message}`), all = null, {})))).then(list => Object.assign({}, ...list)));
 /** Half the outline of a turned peg: foot, waist, collar and head. */
 const PEG = [[0, 0], [.08, 0], [.08, .03], [.065, .05], [.04, .13], [.028, .27], [.05, .29], [.05, .305], ...Array.from({ length: 9 }, (_, i) => 2.4 * (1 - i / 8)).map(a => [.055 * Math.sin(a), .355 + .055 * Math.cos(a)])];
 const made = (list, k, id, more) => { try { if (list[id]) return list[id].make(k, more); } catch (e) { console.error(`${id}: ${e.message}`); } return k.revolve(PEG, {}, M.maple, 32); };
