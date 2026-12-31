@@ -20,7 +20,7 @@
       "about": true,
       "to": null,
       "back": null,
-      "what": "The king of instruments. Wind blows through hundreds or thousands of pipes, and one player with two hands and two feet can fill a cathedral. The idea is more than 2,000 years old.",
+      "what": "Many call it the king of instruments. Wind blows through hundreds or thousands of pipes, and one player with two hands and two feet can fill a cathedral. The idea is more than 2,000 years old.",
       "how": "A blower or bellows fills a box with air under light pressure. A key opens a valve under a pipe, and the pipe sounds as long as you hold the key. Most pipes work like a recorder: air hits a sharp edge and the column of air in the pipe vibrates. Reed pipes have a metal tongue that buzzes, like a clarinet. Each pipe gives only one note. The player pulls knobs, the stops, to choose which rows of pipes join in.",
       "range": {
         "low": "C0",
@@ -91,8 +91,8 @@
           "ref": 0
         },
         {
-          "text": "By the 17th century the organ was the most complex thing people had ever built. It kept this title until the telephone exchange.",
-          "ref": 0
+          "text": "The organ and the clock have been called the most complex machines that people built before the age of factories.",
+          "ref": 164
         }
       ],
       "hear": [
@@ -136,7 +136,8 @@
         3,
         4,
         5,
-        6
+        6,
+        164
       ]
     },
     {
@@ -443,8 +444,9 @@
       ],
       "quirks": [
         {
-          "text": "It is the only keyboard with strings where you can make a vibrato after the note has started. You rock the key, and the string goes a little tighter. The Germans call it Bebung.",
-          "ref": 19
+          "text": "For centuries it was almost the only keyboard where you could make a vibrato after the note had started. You rock the key, and the string goes a little tighter. The Germans call it Bebung.",
+          "ref": 19,
+          "more": 165
         },
         {
           "text": "On older clavichords one pair of strings served two or three keys. Neighbor notes such as C and C sharp shared a string, so you could not play them together.",
@@ -471,7 +473,7 @@
           "work": "Book of Ways",
           "by": "Keith Jarrett",
           "year": 1986,
-          "what": "A whole album of improvised clavichord. Listen for the quick vibrato that no other old keyboard has.",
+          "what": "A whole album of improvised clavichord. Listen for the quick vibrato, a specialty of this keyboard.",
           "ref": 19
         }
       ],
@@ -494,7 +496,8 @@
         6,
         18,
         19,
-        20
+        20,
+        165
       ]
     },
     {
@@ -600,7 +603,7 @@
           "work": "Fitzwilliam Virginal Book",
           "by": "Byrd, Bull, Farnaby and others",
           "year": 1625,
-          "what": "The biggest collection of the time, 297 pieces, copied between about 1610 and 1625.",
+          "what": "The biggest English collection for keyboard that we still have from the time, 297 pieces, copied between about 1610 and 1625.",
           "ref": 152
         }
       ],
@@ -713,8 +716,8 @@
           "ref": 30
         },
         {
-          "text": "When the piano had won, nobody wanted the old harpsichords. The Conservatory in Paris burned some of them as firewood.",
-          "ref": 31
+          "text": "When the piano had won, few people wanted the old harpsichords. In the winter of 1816 the Conservatory in Paris burned 20 of them as firewood.",
+          "ref": 166
         },
         {
           "text": "Pascal Taskin made a harpsichord in 1786 that is only 1.8 m long, with very narrow keys. It was probably for a child or for an adult with tiny hands.",
@@ -776,7 +779,8 @@
         34,
         35,
         36,
-        37
+        37,
+        166
       ]
     },
     {
@@ -864,7 +868,7 @@
           "work": "Sonate da cimbalo di piano",
           "by": "Lodovico Giustini",
           "year": 1732,
-          "what": "The first music written just for this instrument. It came out more than 30 years after the first piano.",
+          "what": "The first known music written only for this instrument. It came out more than 30 years after the first piano.",
           "ref": 41
         },
         {
@@ -969,8 +973,9 @@
           "ref": 44
         },
         {
-          "text": "George Washington, Marie Antoinette and Jane Austen all owned square pianos.",
-          "ref": 45
+          "text": "George Washington bought a piano for his home, and it was a square one from New York. Nelly, the granddaughter of his wife, learned to play on it.",
+          "ref": 167,
+          "more": 168
         },
         {
           "text": "Steinway's last square grands had an iron frame and were more than two and a half times as big as the little box by Zumpe.",
@@ -1005,7 +1010,9 @@
         44,
         45,
         46,
-        47
+        47,
+        167,
+        168
       ]
     },
     {
@@ -1474,8 +1481,8 @@
           "ref": 74
         },
         {
-          "text": "All India Radio banned the harmonium from 1940 to 1971, because it cannot slide between notes. It is still widely played there.",
-          "ref": 75
+          "text": "All India Radio banned the harmonium from 1940 to 1971. British and Indian critics called it foreign, and said that it cannot play the fine slides of Indian music. It is still widely played there.",
+          "ref": 169
         },
         {
           "text": "Rossini wrote on his little mass with harmonium that it needs twelve singers of three sexes: men, women and castrati.",
@@ -1530,7 +1537,8 @@
         75,
         76,
         77,
-        78
+        78,
+        169
       ]
     },
     {
@@ -1622,7 +1630,7 @@
           "work": "Dance of the Sugar Plum Fairy, from The Nutcracker",
           "by": "Pyotr Ilyich Tchaikovsky",
           "year": 1892,
-          "what": "The most famous celesta solo of all. Listen for the quick high notes that sparkle like glass.",
+          "what": "Perhaps the most famous celesta solo of all. Listen for the quick high notes that sparkle like glass.",
           "ref": 82
         },
         {
@@ -1736,8 +1744,8 @@
       ],
       "quirks": [
         {
-          "text": "People said that it drove players and listeners mad. A German town is said to have banned it, and one book blamed it for fainting fits.",
-          "ref": 85
+          "text": "People once believed that it made players and listeners ill or mad, and some German towns banned it. But the papers of the time show that many people played it in an ordinary way.",
+          "ref": 170
         },
         {
           "text": "Franklin painted the rims in the colors of the rainbow so that you could find the notes: red for C, orange for D, yellow for E. The half steps were white.",
@@ -1799,7 +1807,8 @@
         88,
         89,
         154,
-        162
+        162,
+        170
       ]
     },
     {
@@ -1891,7 +1900,7 @@
           "work": "Suite for Toy Piano",
           "by": "John Cage",
           "year": 1948,
-          "what": "The first serious piece of music that anyone wrote for the toy piano.",
+          "what": "Often called the first serious piece for the toy piano.",
           "ref": 155
         },
         {
@@ -2125,8 +2134,8 @@
           "ref": 104
         },
         {
-          "text": "Zulu musicians in South Africa call it the squashbox.",
-          "ref": 104
+          "text": "In South Africa it is commonly called the squashbox. Zulu speakers sometimes say iBastari, after the Italian maker Bastari.",
+          "ref": 171
         }
       ],
       "hear": [
@@ -2159,7 +2168,8 @@
         104,
         105,
         106,
-        107
+        107,
+        171
       ]
     },
     {
@@ -2232,12 +2242,14 @@
       ],
       "quirks": [
         {
-          "text": "It carries the name of Heinrich Band, a music dealer in Krefeld. But Band did not build the instruments himself. He sold them.",
-          "ref": 109
+          "text": "It carries the name of Heinrich Band, a music dealer in Krefeld. He wanted more notes and sold it, but others probably built it for him. Experts still argue about who invented it.",
+          "ref": 172,
+          "more": 173
         },
         {
           "text": "By 1945 an estimated 30,000 to 60,000 bandoneons had gone to South America. Later Argentina put limits on the export of the old ones.",
-          "ref": 110
+          "ref": 110,
+          "more": 174
         },
         {
           "text": "The famous double A brand of Alfred Arnold comes from a small town in Saxony. The state took over the factory in 1948, and the last ones left it in 1964.",
@@ -2287,7 +2299,10 @@
         113,
         114,
         115,
-        122
+        122,
+        172,
+        173,
+        174
       ]
     },
     {
@@ -3790,6 +3805,72 @@
       "publisher": "Wikipedia (Italian)",
       "url": "https://it.wikipedia.org/wiki/Organo_positivo",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Organ Music: Pulling Out All the Stops",
+      "publisher": "NPR, copy at WUKY",
+      "url": "https://www.wuky.org/2006-06-05/organ-music-pulling-out-all-the-stops",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Finger vibrato",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Finger_vibrato",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The First Fleet Piano, Volume One, chapter 1, by Geoffrey Lancaster",
+      "publisher": "ANU Press, Australian National University",
+      "url": "https://press-files.anu.edu.au/downloads/press/p319281/html/ch01.xhtml?page=9",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Harpsichord Concerts, with the restored square piano",
+      "publisher": "George Washington's Mount Vernon",
+      "url": "https://www.mountvernon.org/library/library-events-programs/harpsichord-concerts",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Michael Cole's blog, 2019",
+      "publisher": "squarepianos.com",
+      "url": "https://www.squarepianos.com/blog-2019a.html",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "That Ban(e) of Indian Music: Hearing Politics in the Harmonium, Journal of Asian Studies, 2011",
+      "publisher": "Matt Rahaim, copy of the author",
+      "url": "https://www.matthewrahaim.com/that%20ban(e)%20of%20indian%20music.pdf",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Ghost Music: or, The Otherworldly Voice of the Glass Harmonica",
+      "publisher": "Annette Richards, Keyboard Perspectives VIII, Cornell University eCommons",
+      "url": "https://ecommons.cornell.edu/server/api/core/bitstreams/b07222b0-26c9-49e8-a363-9e9016057be5/content",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Black Concertina Tradition of South Africa",
+      "publisher": "International Concertina Association, PICA volume 2",
+      "url": "https://concertina.org/pica-volume-2-2005/the-black-concertina-tradition-of-south-africa/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Heinrich Band, Hall of Fame 2022",
+      "publisher": "World Concertina Congress",
+      "url": "https://concertinamusic.com/heinrich-band/",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Heinrich Band: Namesake, But Not Inventor of the Bandoneon, by Ulrich Schmülling",
+      "publisher": "Accordions Worldwide",
+      "url": "http://www.accordions.com/articles/bandoneon/index.htm",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Ley 26.531, export of bandoneons (in Spanish)",
+      "publisher": "Government of Argentina",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-26531-160433/texto",
+      "read": "2026-12-31"
     }
   ]
 }
