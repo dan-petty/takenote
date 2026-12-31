@@ -9,9 +9,10 @@
    "file": "accordion/50.mp3",
    "bytes": 9235,
    "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20D4.flac#cents=30",
-   "cents": 30
+   "cents": 28
   },
   "54": {
+   "cents": 6,
    "loop": [
     1.100136,
     1.505828
@@ -74,7 +75,7 @@
    "file": "accordion/71.mp3",
    "bytes": 11080,
    "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20B5.flac#cents=15",
-   "cents": 15
+   "cents": 14
   },
   "76": {
    "loop": [
@@ -85,7 +86,7 @@
    "file": "accordion/76.mp3",
    "bytes": 13706,
    "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20E6.flac#cents=20",
-   "cents": 20
+   "cents": 22
   },
   "79": {
    "loop": [
@@ -96,7 +97,7 @@
    "file": "accordion/79.mp3",
    "bytes": 9364,
    "url": "https://raw.githubusercontent.com/freepats/button-accordion-HN/HEAD/Button%20Accordion%20HN%20G6.flac#cents=8",
-   "cents": 8
+   "cents": 7
   }
  },
  "celesta": {
@@ -248,7 +249,7 @@
  },
  "glass-harp": {
   "75": {
-   "cents": 29,
+   "cents": 26,
    "loop": [
     1.406327,
     6.820975
@@ -270,7 +271,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Friction%20Idiophones/Wine%20Glasses/Sustains/Fast/glass2_F%234_Fast_1_Main.wav#t=3,12"
   },
   "83": {
-   "cents": -44,
+   "cents": -43,
    "loop": [
     1.212517,
     6.622744
@@ -281,7 +282,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Friction%20Idiophones/Wine%20Glasses/Sustains/Fast/glass3_A%234_Fast_1_Main.wav#t=2,11"
   },
   "86": {
-   "cents": 8,
+   "cents": 10,
    "loop": [
     1.100431,
     5.726054
@@ -628,6 +629,7 @@
  },
  "pipe-organ": {
   "36": {
+   "cents": 1,
    "loop": [
     1.413129,
     4.238889
@@ -638,6 +640,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_C1_rr1.wav"
   },
   "40": {
+   "cents": 0,
    "loop": [
     0.917642,
     4.90449
@@ -648,6 +651,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_E1_rr1.wav"
   },
   "44": {
+   "cents": 0,
    "loop": [
     1.4061,
     2.613311
@@ -658,6 +662,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_G%231_rr1.wav"
   },
   "48": {
+   "cents": 0,
    "loop": [
     1.303537,
     3.983265
@@ -668,6 +673,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_C2_rr1.wav"
   },
   "52": {
+   "cents": 0,
    "loop": [
     1.021859,
     2.817324
@@ -678,7 +684,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_E2_rr1.wav"
   },
   "56": {
-   "cents": 1,
+   "cents": 0,
    "loop": [
     1.109297,
     4.173288
@@ -689,7 +695,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_G%232_rr1.wav"
   },
   "60": {
-   "cents": 1,
+   "cents": 2,
    "loop": [
     1.11263,
     2.847438
@@ -700,6 +706,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_C3_rr1.wav"
   },
   "64": {
+   "cents": 0,
    "loop": [
     0.802834,
     4.415918
@@ -710,6 +717,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_E3_rr1.wav"
   },
   "68": {
+   "cents": -1,
    "loop": [
     0.801497,
     4.470295
@@ -731,6 +739,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_C4_rr1.wav"
   },
   "76": {
+   "cents": 0,
    "loop": [
     1.118889,
     2.606939
@@ -741,6 +750,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/Full/RenOrgan_Full_Room_E4_rr1.wav"
   },
   "80": {
+   "cents": 0,
    "loop": [
     1.400907,
     4.509819
@@ -753,7 +763,7 @@
  },
  "portative-organ": {
   "58": {
-   "cents": -1,
+   "cents": 0,
    "loop": [
     1.413583,
     2.623583
@@ -764,6 +774,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_A%232_rr1.wav"
   },
   "62": {
+   "cents": 0,
    "loop": [
     1.301633,
     2.752449
@@ -774,6 +785,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_D3_rr1.wav"
   },
   "66": {
+   "cents": 0,
    "loop": [
     1.313628,
     2.684172
@@ -784,6 +796,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_F%233_rr1.wav"
   },
   "70": {
+   "cents": 0,
    "loop": [
     0.809796,
     3.030159
@@ -794,7 +807,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_A%233_rr1.wav"
   },
   "74": {
-   "cents": -1,
+   "cents": 0,
    "loop": [
     1.005556,
     2.558503
@@ -816,6 +829,7 @@
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8'/RenOrgan_8foot_Room_F%234_rr1.wav"
   },
   "82": {
+   "cents": 0,
    "loop": [
     0.907528,
     2.466168

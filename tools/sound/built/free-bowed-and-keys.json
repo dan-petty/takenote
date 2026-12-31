@@ -37,8 +37,8 @@
   },
   "46": {
    "file": "beatboxing/46.mp3",
-   "bytes": 10584,
-   "url": "https://cdn.freesound.org/previews/70/70626_1031833-hq.ogg"
+   "bytes": 10688,
+   "url": "https://cdn.freesound.org/previews/70/70626_1031833-hq.ogg#after=.02"
   }
  },
  "carillon": {
@@ -57,14 +57,14 @@
   "69": {
    "cents": -2,
    "file": "carillon/69.mp3",
-   "bytes": 23587,
-   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2SXB2V3hVczA3ZFE&resourcekey=0-Afxs4ii07uL_oVK5nZxdVA#cents=-2"
+   "bytes": 23405,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2SXB2V3hVczA3ZFE&resourcekey=0-Afxs4ii07uL_oVK5nZxdVA#cents=-2&db=-.8"
   },
   "73": {
    "cents": -4,
    "file": "carillon/73.mp3",
-   "bytes": 22416,
-   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2Sk9Cd1M3LW03V0E&resourcekey=0-2VwkImntcMvJ19cWnWrK5Q#cents=-4"
+   "bytes": 22078,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2Sk9Cd1M3LW03V0E&resourcekey=0-2VwkImntcMvJ19cWnWrK5Q#cents=-4&db=-1.5"
   },
   "77": {
    "cents": -2,
@@ -75,14 +75,14 @@
   "81": {
    "cents": 0,
    "file": "carillon/81.mp3",
-   "bytes": 22858,
-   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2VERmdlBrV2lFdHc&resourcekey=0-4QcQAJmvpVw5sQBtfEH2lw#cents=0"
+   "bytes": 22624,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2VERmdlBrV2lFdHc&resourcekey=0-4QcQAJmvpVw5sQBtfEH2lw#cents=0&db=-1.5"
   },
   "85": {
    "cents": -2,
    "file": "carillon/85.mp3",
-   "bytes": 23847,
-   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2VHhNb05raTQ1U1k&resourcekey=0-mhcYsU7Flav9p5a0saU8VA#cents=-2"
+   "bytes": 23691,
+   "url": "https://drive.google.com/uc?export=download&id=0B7FOukXfHyl2VHhNb05raTQ1U1k&resourcekey=0-mhcYsU7Flav9p5a0saU8VA#cents=-2&db=-1"
   },
   "90": {
    "cents": -1,
@@ -142,8 +142,8 @@
   "61": {
    "cents": 4,
    "file": "clavichord/61.mp3",
-   "bytes": 14486,
-   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/D4_050_D3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg021.wav"
+   "bytes": 14356,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/D4_050_D3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg021.wav#db=-1.5"
   },
   "66": {
    "cents": 7,
@@ -160,8 +160,8 @@
   "76": {
    "cents": 8,
    "file": "clavichord/76.mp3",
-   "bytes": 19010,
-   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/F5_077_F5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg035.wav"
+   "bytes": 18854,
+   "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/F5_077_F5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg035.wav#db=-1.2"
   },
   "80": {
    "cents": 1,
@@ -176,229 +176,6 @@
    "url": "https://datashare.ed.ac.uk/server/api/core/bitstreams/64416ae6-0c5f-414a-b6ea-1d020266402a/content?f=clavichord.zip!/Unfretted_Clavicord_ca1740s/Unfretted-Clavichord_1740s_noVibrato_noiseReduced/pitches/D6_086_D6_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg044.wav"
   }
  },
- "electric-violin": {
-  "55": {
-   "cents": -18,
-   "loop": [
-    0.674218,
-    1.013424
-   ],
-   "match": 0.991,
-   "file": "electric-violin/55.mp3",
-   "bytes": 6971,
-   "url": "https://archive.org/download/ElectricViolinReiterSampleC/eviol_c.ogg#t=6.7,7.82&loop=.66,.9992"
-  },
-  "59": {
-   "cents": -12,
-   "loop": [
-    0.259433,
-    0.764875
-   ],
-   "match": 0.985,
-   "file": "electric-violin/59.mp3",
-   "bytes": 5438,
-   "url": "https://archive.org/download/ElectricViolinReiterSampleC/eviol_g.ogg#t=4.06,5.38&loop=.25,.7514"
-  },
-  "62": {
-   "cents": 4,
-   "loop": [
-    0.424218,
-    1.103741
-   ],
-   "match": 0.987,
-   "file": "electric-violin/62.mp3",
-   "bytes": 7049,
-   "url": "https://archive.org/download/ElectricViolinReiterSampleC/eviol_d.ogg#t=.88,2.24&loop=.41,1.0895"
-  },
-  "66": {
-   "cents": -7,
-   "loop": [
-    0.424331,
-    0.828435
-   ],
-   "match": 0.968,
-   "file": "electric-violin/66.mp3",
-   "bytes": 6087,
-   "url": "https://archive.org/download/ElectricViolinReiterSampleC/eviol_g.ogg#t=9.95,10.9&loop=.42,.8214"
-  },
-  "69": {
-   "cents": -1,
-   "loop": [
-    0.291361,
-    1.112177
-   ],
-   "match": 0.99,
-   "file": "electric-violin/69.mp3",
-   "bytes": 8401,
-   "url": "https://archive.org/download/ElectricViolinReiterSampleC/eviol_a.ogg#t=.4,1.65&loop=.29,1.1108"
-  },
-  "73": {
-   "cents": -9,
-   "loop": [
-    0.307098,
-    0.876236
-   ],
-   "match": 0.979,
-   "file": "electric-violin/73.mp3",
-   "bytes": 6477,
-   "url": "https://archive.org/download/ElectricViolinReiterSampleC/eviol_a.ogg#t=2.86,4&loop=.29,.8501"
-  },
-  "76": {
-   "cents": 11,
-   "loop": [
-    0.576757,
-    1.119297
-   ],
-   "match": 0.992,
-   "file": "electric-violin/76.mp3",
-   "bytes": 8765,
-   "url": "https://archive.org/download/ElectricViolinReiterSampleC/eviol_e.ogg#t=.36,1.65&loop=.57,1.105"
-  },
-  "80": {
-   "loop": [
-    0.1739,
-    0.899615
-   ],
-   "match": 0.989,
-   "file": "electric-violin/80.mp3",
-   "bytes": 7310,
-   "url": "https://archive.org/download/ElectricViolinReiterSampleC/eviol_a.ogg#t=7.74,8.75&loop=.16,.8785"
-  },
-  "85": {
-   "cents": 18,
-   "loop": [
-    0.165941,
-    0.563855
-   ],
-   "match": 0.963,
-   "file": "electric-violin/85.mp3",
-   "bytes": 5308,
-   "url": "https://archive.org/download/ElectricViolinReiterSampleC/eviol_e.ogg#t=6.4,7.36&loop=.16,.5606"
-  },
-  "88": {
-   "cents": 12,
-   "loop": [
-    0.464172,
-    0.985374
-   ],
-   "match": 0.985,
-   "file": "electric-violin/88.mp3",
-   "bytes": 8532,
-   "url": "https://archive.org/download/ElectricViolinReiterSampleC/eviol_e.ogg#t=8.52,9.78&loop=.45,.9712"
-  }
- },
- "harmonium": {
-  "41": {
-   "cents": 8,
-   "loop": [
-    0.915079,
-    2.186145
-   ],
-   "match": 0.99,
-   "file": "harmonium/41.mp3",
-   "bytes": 18512,
-   "url": "https://cdn.freesound.org/previews/523/523883_5450487-hq.ogg"
-  },
-  "45": {
-   "cents": 9,
-   "loop": [
-    1.315465,
-    3.173741
-   ],
-   "match": 0.989,
-   "file": "harmonium/45.mp3",
-   "bytes": 20701,
-   "url": "https://cdn.freesound.org/previews/523/523851_5450487-hq.ogg"
-  },
-  "48": {
-   "cents": 6,
-   "loop": [
-    0.81424,
-    3.035714
-   ],
-   "match": 0.995,
-   "file": "harmonium/48.mp3",
-   "bytes": 18699,
-   "url": "https://cdn.freesound.org/previews/523/523878_5450487-hq.ogg"
-  },
-  "51": {
-   "cents": 4,
-   "loop": [
-    1.411519,
-    3.171905
-   ],
-   "match": 0.994,
-   "file": "harmonium/51.mp3",
-   "bytes": 18074,
-   "url": "https://cdn.freesound.org/previews/523/523880_5450487-hq.ogg"
-  },
-  "54": {
-   "cents": 20,
-   "loop": [
-    1.313741,
-    3.411995
-   ],
-   "match": 0.991,
-   "file": "harmonium/54.mp3",
-   "bytes": 20051,
-   "url": "https://cdn.freesound.org/previews/523/523861_5450487-hq.ogg"
-  },
-  "58": {
-   "cents": 7,
-   "loop": [
-    1.114218,
-    2.854762
-   ],
-   "match": 0.992,
-   "file": "harmonium/58.mp3",
-   "bytes": 19348,
-   "url": "https://cdn.freesound.org/previews/523/523853_5450487-hq.ogg"
-  },
-  "62": {
-   "cents": 8,
-   "loop": [
-    0.809864,
-    3.267234
-   ],
-   "match": 0.995,
-   "file": "harmonium/62.mp3",
-   "bytes": 22000,
-   "url": "https://cdn.freesound.org/previews/523/523863_5450487-hq.ogg"
-  },
-  "66": {
-   "cents": 3,
-   "loop": [
-    0.808367,
-    2.539728
-   ],
-   "match": 0.994,
-   "file": "harmonium/66.mp3",
-   "bytes": 18022,
-   "url": "https://cdn.freesound.org/previews/523/523862_5450487-hq.ogg"
-  },
-  "70": {
-   "cents": 9,
-   "loop": [
-    0.915896,
-    3.351565
-   ],
-   "match": 0.995,
-   "file": "harmonium/70.mp3",
-   "bytes": 22597,
-   "url": "https://cdn.freesound.org/previews/523/523852_5450487-hq.ogg"
-  },
-  "74": {
-   "cents": 11,
-   "loop": [
-    1.204535,
-    2.967098
-   ],
-   "match": 0.995,
-   "file": "harmonium/74.mp3",
-   "bytes": 20076,
-   "url": "https://cdn.freesound.org/previews/523/523864_5450487-hq.ogg"
-  }
- },
  "player-piano": {
   "28": {
    "cents": 2,
@@ -407,10 +184,10 @@
    "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/E1.flac"
   },
   "38": {
-   "cents": 18,
+   "cents": 7,
    "file": "player-piano/38.mp3",
    "bytes": 20257,
-   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D2.flac"
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D2.flac#cents=7"
   },
   "45": {
    "cents": 22,
@@ -445,8 +222,8 @@
   "72": {
    "cents": -2,
    "file": "player-piano/72.mp3",
-   "bytes": 19842,
-   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/C5.flac"
+   "bytes": 19114,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/C5.flac#db=-3"
   },
   "77": {
    "cents": -7,
@@ -457,8 +234,8 @@
   "83": {
    "cents": 5,
    "file": "player-piano/83.mp3",
-   "bytes": 18257,
-   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/B5.flac"
+   "bytes": 18153,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/B5.flac#db=-1.5"
   },
   "90": {
    "cents": -1,
@@ -469,69 +246,8 @@
   "98": {
    "cents": -5,
    "file": "player-piano/98.mp3",
-   "bytes": 10248,
-   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D7.flac"
-  }
- },
- "roto-toms": {
-  "52": {
-   "cents": -16,
-   "file": "roto-toms/52.mp3",
-   "bytes": 10898,
-   "url": "https://cdn.freesound.org/previews/788/788849_7258681-hq.ogg#cents=-16"
-  },
-  "54": {
-   "cents": -22,
-   "file": "roto-toms/54.mp3",
-   "bytes": 10976,
-   "url": "https://cdn.freesound.org/previews/788/788855_7258681-hq.ogg#cents=-22"
-  },
-  "57": {
-   "cents": -49,
-   "file": "roto-toms/57.mp3",
-   "bytes": 10976,
-   "url": "https://cdn.freesound.org/previews/788/788838_7258681-hq.ogg#cents=-49"
-  },
-  "59": {
-   "cents": 1,
-   "file": "roto-toms/59.mp3",
-   "bytes": 11028,
-   "url": "https://cdn.freesound.org/previews/788/788843_7258681-hq.ogg#cents=1"
-  },
-  "61": {
-   "cents": -53,
-   "file": "roto-toms/61.mp3",
-   "bytes": 10976,
-   "url": "https://cdn.freesound.org/previews/788/788846_7258681-hq.ogg#cents=-53"
-  },
-  "63": {
-   "cents": -17,
-   "file": "roto-toms/63.mp3",
-   "bytes": 9625,
-   "url": "https://cdn.freesound.org/previews/788/788852_7258681-hq.ogg#cents=-17"
-  },
-  "65": {
-   "cents": -3,
-   "file": "roto-toms/65.mp3",
-   "bytes": 9468,
-   "url": "https://cdn.freesound.org/previews/788/788858_7258681-hq.ogg#cents=-3"
-  }
- },
- "thunder-sheet": {
-  "48": {
-   "file": "thunder-sheet/48.mp3",
-   "bytes": 34746,
-   "url": "https://cdn.freesound.org/previews/241/241777_4404173-hq.ogg#t=0,5.6"
-  },
-  "50": {
-   "file": "thunder-sheet/50.mp3",
-   "bytes": 28682,
-   "url": "https://cdn.freesound.org/previews/512/512923_11243724-hq.ogg"
-  },
-  "52": {
-   "file": "thunder-sheet/52.mp3",
-   "bytes": 32035,
-   "url": "https://cdn.freesound.org/previews/512/512921_11243724-hq.ogg"
+   "bytes": 10092,
+   "url": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/D7.flac#db=-2"
   }
  },
  "toy-piano": {
@@ -548,28 +264,28 @@
    "url": "https://cdn.freesound.org/previews/764/764701_2039537-hq.ogg#cents=2"
   },
   "66": {
-   "cents": 36,
+   "cents": 26,
    "file": "toy-piano/66.mp3",
    "bytes": 20469,
-   "url": "https://cdn.freesound.org/previews/764/764705_2039537-hq.ogg#cents=36"
+   "url": "https://cdn.freesound.org/previews/764/764705_2039537-hq.ogg#cents=26"
   },
   "69": {
    "cents": 25,
    "file": "toy-piano/69.mp3",
-   "bytes": 22186,
-   "url": "https://cdn.freesound.org/previews/764/764687_2039537-hq.ogg#cents=25"
+   "bytes": 21978,
+   "url": "https://cdn.freesound.org/previews/764/764687_2039537-hq.ogg#cents=25&db=-1"
   },
   "72": {
    "cents": 8,
    "file": "toy-piano/72.mp3",
-   "bytes": 22759,
-   "url": "https://cdn.freesound.org/previews/764/764696_2039537-hq.ogg#cents=8"
+   "bytes": 22445,
+   "url": "https://cdn.freesound.org/previews/764/764696_2039537-hq.ogg#cents=8&db=-1.5"
   },
   "75": {
    "cents": 20,
    "file": "toy-piano/75.mp3",
-   "bytes": 18543,
-   "url": "https://cdn.freesound.org/previews/764/764703_2039537-hq.ogg#cents=20"
+   "bytes": 18179,
+   "url": "https://cdn.freesound.org/previews/764/764703_2039537-hq.ogg#cents=20&db=-3.5"
   },
   "78": {
    "cents": -11,
@@ -580,8 +296,8 @@
   "81": {
    "cents": 20,
    "file": "toy-piano/81.mp3",
-   "bytes": 20832,
-   "url": "https://cdn.freesound.org/previews/764/764690_2039537-hq.ogg#cents=20"
+   "bytes": 20468,
+   "url": "https://cdn.freesound.org/previews/764/764690_2039537-hq.ogg#cents=20&db=-1.5"
   },
   "84": {
    "cents": 18,
@@ -591,71 +307,113 @@
   }
  },
  "viola-da-gamba": {
-  "37": {
-   "cents": -6,
+  "39": {
+   "cents": 1,
    "loop": [
-    0.341565,
-    0.74288
+    1.320068,
+    2.939184
    ],
-   "match": 0.982,
-   "file": "viola-da-gamba/37.mp3",
-   "bytes": 5749,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=258.33,259.75&loop=.34,.7413"
+   "match": 1.0,
+   "joints": 0.956,
+   "file": "viola-da-gamba/39.mp3",
+   "bytes": 20803,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=150.78,151.26;151.01,151.26"
   },
-  "44": {
-   "cents": 5,
+  "46": {
+   "cents": 0,
    "loop": [
-    0.142358,
-    0.440227
+    0.906259,
+    2.965578
    ],
-   "match": 0.953,
-   "file": "viola-da-gamba/44.mp3",
-   "bytes": 3773,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=148.55,149.3&loop=.14,.4476"
+   "match": 1.0,
+   "joints": 0.975,
+   "file": "viola-da-gamba/46.mp3",
+   "bytes": 17919,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=162.25,162.64;162.48,162.64"
   },
-  "47": {
-   "cents": 8,
+  "49": {
+   "cents": 0,
    "loop": [
-    0.31034,
-    0.66517
+    0.815986,
+    2.981179
    ],
-   "match": 0.98,
-   "file": "viola-da-gamba/47.mp3",
-   "bytes": 5855,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=69.72,70.85&loop=.3,.6549"
+   "match": 1.0,
+   "joints": 0.977,
+   "file": "viola-da-gamba/49.mp3",
+   "bytes": 19425,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=199.12,199.6;199.41,199.6"
   },
-  "51": {
-   "cents": -4,
+  "53": {
+   "cents": 0,
    "loop": [
-    0.159002,
-    0.971882
+    1.014535,
+    2.43458
    ],
-   "match": 0.952,
-   "file": "viola-da-gamba/51.mp3",
-   "bytes": 7440,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=225.05,226.45&loop=.14,.9464"
+   "match": 1.0,
+   "joints": 0.983,
+   "file": "viola-da-gamba/53.mp3",
+   "bytes": 16333,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=146.83,147.13;146.97,147.13"
   },
-  "56": {
-   "cents": -5,
+  "58": {
+   "cents": 0,
    "loop": [
-    0.520771,
-    1.037528
+    0.821519,
+    2.537279
    ],
-   "match": 0.996,
-   "file": "viola-da-gamba/56.mp3",
-   "bytes": 7986,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=300.68,302.2&loop=.52,1.0271"
+   "match": 1.0,
+   "joints": 0.987,
+   "file": "viola-da-gamba/58.mp3",
+   "bytes": 15864,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=167.41,167.68;167.52,167.68"
   },
-  "60": {
-   "cents": -8,
+  "63": {
+   "cents": 0,
    "loop": [
-    0.292993,
-    0.703946
+    1.103311,
+    2.838912
    ],
-   "match": 0.97,
-   "file": "viola-da-gamba/60.mp3",
-   "bytes": 6427,
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=212.04,213.2&loop=.28,.691"
+   "match": 1.0,
+   "joints": 0.957,
+   "file": "viola-da-gamba/63.mp3",
+   "bytes": 18983,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=178.02,178.41;178.25,178.41"
+  },
+  "68": {
+   "cents": 0,
+   "loop": [
+    1.411587,
+    3.005601
+   ],
+   "match": 1.0,
+   "joints": 0.963,
+   "file": "viola-da-gamba/68.mp3",
+   "bytes": 20492,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=118.78,119.95;118.92,119.95"
+  },
+  "70": {
+   "cents": 0,
+   "loop": [
+    1.0022,
+    2.761043
+   ],
+   "match": 1.0,
+   "joints": 0.975,
+   "file": "viola-da-gamba/70.mp3",
+   "bytes": 19347,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=117.48,117.75;117.59,117.75"
+  },
+  "73": {
+   "cents": 0,
+   "loop": [
+    0.807914,
+    2.250816
+   ],
+   "match": 1.0,
+   "joints": 0.933,
+   "file": "viola-da-gamba/73.mp3",
+   "bytes": 16151,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=127.46,127.76;127.6,127.76"
   }
  },
  "wind-machine": {

@@ -6,12 +6,6 @@
    "url": "https://freesound.org/people/nikerk/packs/42113/",
    "license": "CC0 1.0"
   },
-  "thirdnail-roto-toms": {
-   "title": "Roto-Toms",
-   "publisher": "Thirdnail on Freesound",
-   "url": "https://freesound.org/people/Thirdnail/packs/42828/",
-   "license": "CC0 1.0"
-  },
   "beskhu-beatbox": {
    "title": "Human beat box",
    "publisher": "beskhu on Freesound",
@@ -24,24 +18,10 @@
    "url": "https://freesound.org/people/YleArkisto/sounds/455592/",
    "license": "CC BY 4.0"
   },
-  "thunder-sheet-freesound": {
-   "title": "Thunder Sheet, and Thundersheet",
-   "publisher": "jfmcrae, and a user who left, on Freesound",
-   "url": "https://freesound.org/people/jfmcrae/packs/28805/",
-   "also": "https://freesound.org/s/241777/",
-   "license": "CC0 1.0"
-  },
   "freepats-player-piano": {
    "title": "Piano FB: a Francis Bacon player piano",
    "publisher": "Piotr Barcz and FreePats",
    "url": "https://github.com/freepats/old-piano-FB",
-   "license": "CC0 1.0"
-  },
-  "quick-harmonium": {
-   "title": "Harmonium Samples: All Keys and Drones, cut by cabled_mess",
-   "publisher": "donyaquick and cabled_mess on Freesound",
-   "url": "https://freesound.org/people/donyaquick/sounds/330410/",
-   "also": "https://freesound.org/people/cabled_mess/packs/29512/",
    "license": "CC0 1.0"
   },
   "lurie-carillon": {
@@ -56,23 +36,17 @@
    "url": "https://doi.org/10.7488/ds/8090",
    "license": "CC BY 4.0"
   },
-  "katzmann-electric-violin": {
-   "title": "Electric Violin Reiter Samples",
-   "publisher": "Reinhard Katzmann",
-   "url": "https://archive.org/details/ElectricViolinReiterSampleC",
-   "license": "CC BY-SA 3.0 DE"
-  },
-  "serna-viola-da-gamba": {
-   "title": "Allegro from 27 Pieces for Solo Viola da Gamba by Carl Friedrich Abel",
-   "publisher": "Phillip W. Serna on Wikimedia Commons",
-   "url": "https://commons.wikimedia.org/wiki/File:Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg",
-   "license": "CC BY-SA 4.0"
+  "kaiser-viola-da-gamba": {
+   "title": "Bass viola da gamba by Matthias and Augustinus Kaiser: Adagio from Sonata VI of L'Echo du Danube by Johannes Schenck",
+   "publisher": "University of Edinburgh, St Cecilia's Hall, played by Lucia Capellaro (Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm",
+   "license": "CC BY-SA 4.0, also for the notes made from it"
   }
  },
  "items": {
   "toy-piano": {
    "source": "nikerk-toy-piano",
-   "what": "A toy piano from Schoenhut: small hammers on thin steel rods",
+   "what": "A toy piano from Schoenhut: small hammers on thin steel rods. The lowest and the highest keys are C4 and C6, moved down and up",
    "kind": "ring",
    "sec": 4,
    "base": "https://cdn.freesound.org/previews/",
@@ -80,36 +54,19 @@
    "notes": {
     "60": "764/764692_2039537-hq.ogg#cents=30",
     "63": "764/764701_2039537-hq.ogg#cents=2",
-    "66": "764/764705_2039537-hq.ogg#cents=36",
-    "69": "764/764687_2039537-hq.ogg#cents=25",
-    "72": "764/764696_2039537-hq.ogg#cents=8",
-    "75": "764/764703_2039537-hq.ogg#cents=20",
+    "66": "764/764705_2039537-hq.ogg#cents=26",
+    "69": "764/764687_2039537-hq.ogg#cents=25&db=-1",
+    "72": "764/764696_2039537-hq.ogg#cents=8&db=-1.5",
+    "75": "764/764703_2039537-hq.ogg#cents=20&db=-3.5",
     "78": "764/764709_2039537-hq.ogg#cents=-11",
-    "81": "764/764690_2039537-hq.ogg#cents=20",
+    "81": "764/764690_2039537-hq.ogg#cents=20&db=-1.5",
     "84": "764/764699_2039537-hq.ogg#cents=18"
-   }
-  },
-  "roto-toms": {
-   "source": "thirdnail-roto-toms",
-   "what": "Roto-toms of a school band, struck with a drumstick and tuned to seven notes",
-   "kind": "ring",
-   "sec": 2.4,
-   "fade": 0.3,
-   "base": "https://cdn.freesound.org/previews/",
-   "checked": "The tones of a skin do not fit one note. The cents come from the lowest tone, which is 16 dB or more above all others half a second after the stroke.",
-   "notes": {
-    "52": "788/788849_7258681-hq.ogg#cents=-16",
-    "54": "788/788855_7258681-hq.ogg#cents=-22",
-    "57": "788/788838_7258681-hq.ogg#cents=-49",
-    "59": "788/788843_7258681-hq.ogg#cents=1",
-    "61": "788/788846_7258681-hq.ogg#cents=-53",
-    "63": "788/788852_7258681-hq.ogg#cents=-17",
-    "65": "788/788858_7258681-hq.ogg#cents=-3"
    }
   },
   "beatboxing": {
    "source": "beskhu-beatbox",
    "what": "A person makes drum sounds with the mouth: two kick drums, a rim shot, two snares, and closed and open hi-hats",
+   "pads": [[36, "Long kick"], [35, "Short kick"], [37, "Rim shot"], [38, "First snare"], [40, "Second snare"], [44, "Short closed hi-hat"], [42, "Long closed hi-hat"], [46, "Open hi-hat"]],
    "kind": "hit",
    "gain": 1.2,
    "sec": 1,
@@ -123,12 +80,13 @@
     "40": "70/70636_1031833-hq.ogg",
     "42": "70/70624_1031833-hq.ogg",
     "44": "70/70622_1031833-hq.ogg",
-    "46": "70/70626_1031833-hq.ogg"
+    "46": "70/70626_1031833-hq.ogg#after=.02"
    }
   },
   "wind-machine": {
    "source": "yle-wind-machine",
    "what": "The old wind machine of the Finnish radio: a hand turns wooden slats under a cloth. A short gust, a long one and a strong one. The wooden frame knocks a little",
+   "pads": [[60, "Short gust"], [62, "Long gust"], [64, "Strong gust"]],
    "kind": "hit",
    "sec": 6.5,
    "fade": 0.7,
@@ -140,57 +98,26 @@
     "64": "455/455592_4415905-hq.ogg#t=17.4,23.6"
    }
   },
-  "thunder-sheet": {
-   "source": "thunder-sheet-freesound",
-   "what": "Thunder sheets: one wobbles, a mallet strikes one at the corner, and soft mallets roll on it",
-   "kind": "hit",
-   "sec": 6,
-   "fade": 1.8,
-   "base": "https://cdn.freesound.org/previews/",
-   "notes": {
-    "48": "241/241777_4404173-hq.ogg#t=0,5.6",
-    "50": "512/512923_11243724-hq.ogg",
-    "52": "512/512921_11243724-hq.ogg"
-   }
-  },
   "player-piano": {
    "source": "freepats-player-piano",
-   "what": "An old player piano from Francis Bacon, played by hand on its keys. It is a little out of tune, as many of these pianos are",
+   "what": "An old player piano from Francis Bacon, played by hand on its keys. It is a little out of tune, as many of these pianos are. The lowest and the highest keys are E1 and D7, moved down and up",
    "kind": "ring",
    "damped": true,
    "sec": 4,
    "base": "https://raw.githubusercontent.com/freepats/old-piano-FB/HEAD/samples/",
    "notes": {
     "28": "E1.flac",
-    "38": "D2.flac",
+    "38": "D2.flac#cents=7",
     "45": "A2.flac",
     "52": "E3.flac",
     "57": "A3.flac",
     "62": "D4.flac",
     "67": "G4.flac",
-    "72": "C5.flac",
+    "72": "C5.flac#db=-3",
     "77": "F5.flac",
-    "83": "B5.flac",
+    "83": "B5.flac#db=-1.5",
     "90": "F%236.flac",
-    "98": "D7.flac"
-   }
-  },
-  "harmonium": {
-   "source": "quick-harmonium",
-   "what": "A harmonium from India with a bellows for one hand. It has free reeds of metal, as a harmonium with pedals has. Each key moves two of them, one octave apart. The notes above D5 are the sound of D5, moved up",
-   "kind": "hold",
-   "base": "https://cdn.freesound.org/previews/",
-   "notes": {
-    "41": "523/523883_5450487-hq.ogg",
-    "45": "523/523851_5450487-hq.ogg",
-    "48": "523/523878_5450487-hq.ogg",
-    "51": "523/523880_5450487-hq.ogg",
-    "54": "523/523861_5450487-hq.ogg",
-    "58": "523/523853_5450487-hq.ogg",
-    "62": "523/523863_5450487-hq.ogg",
-    "66": "523/523862_5450487-hq.ogg",
-    "70": "523/523852_5450487-hq.ogg",
-    "74": "523/523864_5450487-hq.ogg"
+    "98": "D7.flac#db=-2"
    }
   },
   "carillon": {
@@ -205,11 +132,11 @@
    "notes": {
     "61": "uc?export=download&id=0B7FOukXfHyl2NUttYmJJVjhWVGM&resourcekey=0-gYe0BY0KyxObij5wA7O5vQ#t=.079,6&cents=-5",
     "65": "uc?export=download&id=0B7FOukXfHyl2bzFVYm5vaTE0Ukk&resourcekey=0-6lwEpPd7GTNjLQNutm0TsQ#cents=-5",
-    "69": "uc?export=download&id=0B7FOukXfHyl2SXB2V3hVczA3ZFE&resourcekey=0-Afxs4ii07uL_oVK5nZxdVA#cents=-2",
-    "73": "uc?export=download&id=0B7FOukXfHyl2Sk9Cd1M3LW03V0E&resourcekey=0-2VwkImntcMvJ19cWnWrK5Q#cents=-4",
+    "69": "uc?export=download&id=0B7FOukXfHyl2SXB2V3hVczA3ZFE&resourcekey=0-Afxs4ii07uL_oVK5nZxdVA#cents=-2&db=-.8",
+    "73": "uc?export=download&id=0B7FOukXfHyl2Sk9Cd1M3LW03V0E&resourcekey=0-2VwkImntcMvJ19cWnWrK5Q#cents=-4&db=-1.5",
     "77": "uc?export=download&id=0B7FOukXfHyl2OUlVUkJkck5oaWs&resourcekey=0-CUezeMO7_VN92QQI2RtQyQ#cents=-2",
-    "81": "uc?export=download&id=0B7FOukXfHyl2VERmdlBrV2lFdHc&resourcekey=0-4QcQAJmvpVw5sQBtfEH2lw#cents=0",
-    "85": "uc?export=download&id=0B7FOukXfHyl2VHhNb05raTQ1U1k&resourcekey=0-mhcYsU7Flav9p5a0saU8VA#cents=-2",
+    "81": "uc?export=download&id=0B7FOukXfHyl2VERmdlBrV2lFdHc&resourcekey=0-4QcQAJmvpVw5sQBtfEH2lw#cents=0&db=-1.5",
+    "85": "uc?export=download&id=0B7FOukXfHyl2VHhNb05raTQ1U1k&resourcekey=0-mhcYsU7Flav9p5a0saU8VA#cents=-2&db=-1",
     "90": "uc?export=download&id=0B7FOukXfHyl2M3ZCUzY2MHp2ekU&resourcekey=0-WxQkRhQN8pxEbR5n0J8WCA#cents=-1",
     "95": "uc?export=download&id=0B7FOukXfHyl2dHdaejV6VFdlZWc&resourcekey=0-XDY6MeiPMYzZxSvnKbrKNg#cents=1",
     "100": "uc?export=download&id=0B7FOukXfHyl2ZG04eUNTVVhrSVk&resourcekey=0-oN3MEKpvyfwbqFJb2ATZiQ#cents=2",
@@ -218,7 +145,7 @@
   },
   "clavichord": {
    "source": "edinburgh-clavichord",
-   "what": "A clavichord of about 1740 in St Cecilia's Hall in Edinburgh, one key at a time. The museum took away some of the noise of the room",
+   "what": "A clavichord of about 1740 in St Cecilia's Hall in Edinburgh, one key at a time. The museum took away some of the noise of the room. The lowest and the highest keys are B1 and C6 sharp, moved down and up",
    "kind": "ring",
    "damped": true,
    "release": 0.1,
@@ -230,49 +157,34 @@
     "46": "B2_047_B2_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg010.wav",
     "51": "E3_049_C3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg014.wav",
     "56": "A3_057_A3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg017.wav",
-    "61": "D4_050_D3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg021.wav",
+    "61": "D4_050_D3_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg021.wav#db=-1.5",
     "66": "G4_067_G4_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg025.wav",
     "72": "Cs5_045_A2_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg031.wav",
-    "76": "F5_077_F5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg035.wav",
+    "76": "F5_077_F5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg035.wav#db=-1.2",
     "80": "A5_081_A5_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg039.wav",
     "85": "D6_086_D6_Unfretted-Clavichord_1740s_noVibrato_noiseReduced_seg044.wav"
    }
   },
-  "electric-violin": {
-   "source": "katzmann-electric-violin",
-   "what": "An electric violin with five strings from the maker Reiter. The notes above E6 are the sound of E6, moved up",
-   "kind": "hold",
-   "fade": 0.1,
-   "base": "https://archive.org/download/ElectricViolinReiterSampleC/",
-   "notes": {
-    "55": "eviol_c.ogg#t=6.7,7.82&loop=.66,.9992",
-    "59": "eviol_g.ogg#t=4.06,5.38&loop=.25,.7514",
-    "62": "eviol_d.ogg#t=.88,2.24&loop=.41,1.0895",
-    "66": "eviol_g.ogg#t=9.95,10.9&loop=.42,.8214",
-    "69": "eviol_a.ogg#t=.4,1.65&loop=.29,1.1108",
-    "73": "eviol_a.ogg#t=2.86,4&loop=.29,.8501",
-    "76": "eviol_e.ogg#t=.36,1.65&loop=.57,1.105",
-    "80": "eviol_a.ogg#t=7.74,8.75&loop=.16,.8785",
-    "85": "eviol_e.ogg#t=6.4,7.36&loop=.16,.5606",
-    "88": "eviol_e.ogg#t=8.52,9.78&loop=.45,.9712"
-   },
-   "even": 0.5
-  },
   "viola-da-gamba": {
-   "source": "serna-viola-da-gamba",
-   "what": "A bass viola da gamba. The notes were cut out of a piece for the instrument alone, so the strings also ring a little from the note before",
+   "source": "kaiser-viola-da-gamba",
+   "what": "A bass viola da gamba from Düsseldorf, made about 1700. The notes were cut out of a slow piece for this instrument alone. The ring of other strings was made softer, and each note was made longer out of parts of itself",
    "kind": "hold",
-   "fade": 0.08,
-   "base": "https://upload.wikimedia.org/wikipedia/commons/1/1b/",
+   "sec": 3.2,
+   "rise": 0.05,
+   "even": 0.7,
+   "clean": 0.25,
+   "base": "https://upload.wikimedia.org/wikipedia/commons/d/dd/",
    "notes": {
-    "37": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=258.33,259.75&loop=.34,.7413",
-    "44": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=148.55,149.3&loop=.14,.4476",
-    "47": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=69.72,70.85&loop=.3,.6549",
-    "51": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=225.05,226.45&loop=.14,.9464",
-    "56": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=300.68,302.2&loop=.52,1.0271",
-    "60": "Allegro_from_27_Pieces_for_Solo_Viola_da_Gamba_by_Carl_Friedrich_Abel.ogg#t=212.04,213.2&loop=.28,.691"
-   },
-   "even": 0.5
+    "39": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=150.78,151.26;151.01,151.26",
+    "46": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=162.25,162.64;162.48,162.64",
+    "49": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=199.12,199.6;199.41,199.6",
+    "53": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=146.83,147.13;146.97,147.13",
+    "58": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=167.41,167.68;167.52,167.68",
+    "63": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=178.02,178.41;178.25,178.41",
+    "68": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=118.78,119.95;118.92,119.95",
+    "70": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=117.48,117.75;117.59,117.75",
+    "73": "Bass_viola_da_gamba_by_Matthias_and_Augustinus_Kaiser.webm#t=127.46,127.76;127.6,127.76"
+   }
   }
  }
 }

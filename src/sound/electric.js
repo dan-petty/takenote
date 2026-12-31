@@ -1,5 +1,6 @@
 // The calculated voices of the electric and electronic instruments. Each one is built like its circuit: what the player of the real thing can turn, plug or press has its own number here or in tools/sound/electric.json.
 // The first half is plain arithmetic, so that node can test it. The second half joins the nodes of the browser. See docs/SOUND.md for the form of a recipe.
+import { Gate, homes, opening } from './gate.js';
 const TAU = 2 * Math.PI, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), db = v => 10 ** (v / 20);
 /** Noise that is the same each time: a function that gives numbers from -1 to 1. */
 export const dice = (seed = 1) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 2147483648 - 1; };
@@ -117,6 +118,8 @@ export function stroke([name, high = .5], { rate = 40000, tune = 1, long = 1, se
 }
 /** Numbers with few bits. law: the steps are fine for soft sounds and coarse for loud ones. */
 export function coarse(x, bits, law = 0) { const n = 2 ** (bits - 1) - 1; return Float32Array.from(x, v => { const a = Math.abs(v), s = Math.sign(v); return law ? s * ((1 + law) ** (Math.round(Math.log(1 + law * a) / Math.log(1 + law) * n) / n) - 1) / law : Math.round(v * n) / n; }); }
+/** The same for a sound that an amplifier lets fall behind the converter: the steps get smaller with it, and the sound does not end where it is softer than one step. dies: samples until it is at 37 percent. */
+export const falling = (x, dies, bits, law) => { const e = i => Math.exp(-i / dies); return coarse(x.map((v, i) => v / e(i)), bits, law).map((v, i) => v * e(i)); };
 /** Holds each number for a while, as a converter without a filter does. */
 const held = (x, times) => { const y = new Float32Array(x.length * times); for (let i = 0; i < y.length; i++) y[i] = x[(i / times) | 0]; return y; };
 
@@ -169,13 +172,13 @@ const strength = (level, note) => { if (!Array.isArray(level)) return level; con
 class Bench {
   constructor(c, out, { at, note, hz, force = .8, level = .2 }) {
     at = Math.max(at, c.currentTime + .008); // the parts need a moment. A start in the past would lose the blow of a drum
-    Object.assign(this, { c, at, hz, note, force, to: out, open: 0, sources: [], ends: [], quiet: false }); this.out = c.createGain(); this.out.gain.value = strength(level, note) * force ** 1.4; this.out.connect(out); this.gate = this.gain(1); this.gate.connect(this.out);
+    Object.assign(this, { c, at, hz, note, force, to: out, open: 0, sources: [], ends: [], quiet: false, late: 0 }); this.out = c.createGain(); this.out.gain.value = strength(level, note) * force ** 1.4; this.last = new Gate(c, out); /* for what still rings after the note */ this.out.connect(this.last.in); this.door = new Gate(c, this.out); this.gate = this.door.in;
     this.pitch = c.createGain(); // all that moves the pitch comes here, in cents, as on the one wire for the pitch in a synthesizer
   }
   gain(v = 1) { const g = this.c.createGain(); g.gain.value = v; return g; }
   filter(type, hz, q = .7, gain = 0) { const f = this.c.createBiquadFilter(); f.type = type; f.frequency.value = Math.min(hz, this.c.sampleRate * .46); f.Q.value = type === 'lowpass' || type === 'highpass' ? 20 * Math.log10(q) : q; f.gain.value = gain; return f; }
-  /** A part that bends the wave. most: the loudest input that its curve knows; what is louder is cut off. */
-  shape(f, most = 1, over = '4x') { const s = this.c.createWaveShaper(), g = this.gain(1 / most); s.curve = typeof f === 'function' ? curve(x => f(x * most)) : f; s.oversample = over; g.connect(s); return { in: g, out: s }; }
+  /** A part that bends the wave. most: the loudest input that its curve knows; what is louder is cut off. In Chromium the finer steps (over) hold the sound back by so many samples. An envelope that did not wait for it was open already when the sound came, and the note began with a click. */
+  shape(f, most = 1, over = '4x') { const s = this.c.createWaveShaper(), g = this.gain(1 / most); this.late = Math.max(this.late, { '2x': 128, '4x': 192 }[over] / this.c.sampleRate || 0); s.curve = typeof f === 'function' ? curve(x => f(x * most)) : f; s.oversample = over; g.connect(s); return { in: g, out: s }; }
   delay(s, most = 1) { const d = this.c.createDelay(most); d.delayTime.value = s; return d; }
   /** A place between the left (-1) and the right (1). */
   side(at) { const p = this.c.createStereoPanner(); p.pan.value = at; return p; }
@@ -188,10 +191,14 @@ class Bench {
   noise(from, to) { const s = this.c.createBufferSource(); s.buffer = keep(this.c, 'noise', () => { const r = dice(5); return tape(this.c, Float32Array.from({ length: this.c.sampleRate * 2 }, r)); }); s.loop = true; return this.run(s, from, to); }
   /** Plays calculated samples: once, or round a loop [from, to] in seconds. */
   play(buffer, { speed = 1, loop = null, from = this.at } = {}) { const s = this.c.createBufferSource(); s.buffer = buffer; s.playbackRate.value = speed; if (loop) { s.loop = true; [s.loopStart, s.loopEnd] = loop; } return this.run(s, from); }
-  /** An envelope as a control voltage from 0 to size: attack and decay in seconds, the level while the key is down, and the release. */
-  contour({ a = .005, d = .3, s = .5, r = .1 }, size = 1) { const v = this.steady(0), g = this.gain(size); v.offset.setValueAtTime(0, this.at); v.offset.linearRampToValueAtTime(1, this.at + a); v.offset.setTargetAtTime(s, this.at + a, d / 3); this.ends.push(when => g.gain.setTargetAtTime(0, when, r / 4)); v.connect(g); return g; }
-  /** An amplifier that an envelope opens. */
-  vca(env) { const g = this.gain(0); this.contour(env).connect(g.gain); return g; }
+  /** Opens in so many seconds, for a sound that begins with a bow, a breath or a slow hand. */
+  rise(seconds, at = this.at) { const { node, s } = opening(this.c, at, seconds); this.sources.push([s, Infinity]); return node; }
+  /** An envelope as a control voltage from 0 to size: attack and decay in seconds, the level while the key is down, and the release. An attack of 0 is open with its first sample, also when a busy page starts it late. late: seconds until it begins. */
+  contour({ a = .005, d = .3, s = .5, r = .1 }, size = 1, late = 0) { const v = this.steady(size), door = new Gate(this.c), at = this.at + late; v.offset.setTargetAtTime(s * size, at + a, d / 3); this.ends.push(when => door.close(when, r * 1.9)); this.chain(v, ...(a ? [this.rise(a, at)] : []), door.in); return door.out; }
+  /** An amplifier that an envelope opens. Make it after the shapers that the sound comes through. */
+  vca(env) { const g = this.gain(0); this.contour(env, 1, this.late).connect(g.gain); return g; }
+  /** An envelope for a filter behind a shaper. A slow one begins with the sound. A fast one is open before the sound comes, because Firefox moves a filter only every 3 ms, and such a step is a click. */
+  sweep(env, size) { return env.a < .005 ? this.contour({ ...env, a: 0 }, size) : this.contour(env, size, this.late); }
   /** The low-pass filter of a synthesizer. It listens to the envelopes that are joined with open(). hz: where it stands at rest. */
   ladder(kind, hz, peak) { const two = ladder(kind, peak).map(({ w, q }) => { const f = this.filter('lowpass', 1000, q); f.frequency.value = Math.min(hz * w, 12000); return f; }); two[0].connect(two[1]); const self = { in: two[0], out: two[1], open: n => { two.forEach(f => n.connect(f.detune)); return self; } }; return self; }
   /** A slow wave that moves something: its depth grows after a moment. */
@@ -205,18 +212,17 @@ class Bench {
     const all = state(this.c), old = all[name], now = { hz: this.hz, at: this.at, until: Infinity, hush: t => this.hush(t) }; if (!old || old.at <= this.at) all[name] = now; this.ends.push(when => { now.until = when; });
     if (!old || old.at > this.at || this.at - old.until > reach) return { from: null, tied: false }; const tied = old.until > this.at; if (tied) old.hush(this.at); return { from: old.hz, tied };
   }
-  hush(t) { if (this.quiet) return; this.quiet = true; const g = this.gate.gain; g.cancelScheduledValues(t); g.setTargetAtTime(0, t, .005); g.setValueAtTime(0, t + .04); for (const [s, to] of this.sources) s.stop(Math.min(to, t + .05)); if (this.tail) this.fade(t + .05, this.tail); }
-  /** Lets what still rings go out softly: springs, rooms, echoes. */
-  fade(from, s) { const o = this.out.gain; o.setTargetAtTime(0, from, s / 6); o.setValueAtTime(0, from + s); this.steady(0, this.at, from + s).connect(this.out); }
+  hush(t) { if (this.quiet) return; this.quiet = true; this.shut(t, .04, this.tail); }
+  /** Closes the note, and after it what still rings: springs, rooms, echoes. */
+  shut(t, release, tail = 0) { this.door.close(t, release); for (const [s, to] of this.sources) s.stop(Math.min(to, this.door.over)); if (tail) { this.last.close(t + release, tail * 1.25); this.steady(0, this.at, this.last.over).connect(this.out); } return release + tail; }
   /** What a recipe returns. release: how fast the note goes when the key comes up. tail: how long springs, rooms and echoes go on. */
   end(release = .05, tail = 0) {
     this.tail = tail; return when => {
-      if (this.quiet) return 0; for (const f of this.ends) f(when); const g = this.gate.gain; g.setTargetAtTime(0, when, release / 6); g.setValueAtTime(0, when + release);
-      for (const [s, to] of this.sources) s.stop(Math.min(to, when + release)); if (tail) this.fade(when + release, tail); return release + tail;
+      if (this.quiet) return 0; for (const f of this.ends) f(when); return this.shut(when, release * 1.25, tail);
     };
   }
   /** The end of a stroke that nobody can stop: it lasts so many seconds. */
-  hit(seconds) { const stop = this.at + seconds, o = this.gate.gain; o.setTargetAtTime(0, stop - seconds * .2, seconds * .035); o.setValueAtTime(0, stop); this.steady(0, this.at, stop).connect(this.out); return when => Math.max(0, stop - when); }
+  hit(seconds) { const stop = this.at + seconds; this.door.close(stop - seconds * .2, seconds * .2); this.steady(0, this.at, stop).connect(this.out); return when => Math.max(0, stop - when); }
   /** A short pulse. It is a recording, because that sounds in full also when it starts late. */
   tick(v, seconds, from = this.at) { const n = Math.max(1, Math.round(seconds * this.c.sampleRate)), g = this.gain(v); this.play(keep(this.c, `tick${n}`, () => tape(this.c, new Float32Array(n).fill(1))), { from }).connect(g); return g; }
   /** A constant value too small to hear, for a filter that rings on after its input. A browser may stop a filter whose input is silent: the bass drum of the TR-808 was then cut off or was not heard at all. */
@@ -225,8 +231,11 @@ class Bench {
   ring(hz, dies, loud = 1, from = this.at) { const w = Math.min(.001, .16 / hz), f = this.filter('bandpass', hz, Math.PI * hz * dies); this.tick(loud * dies / (2 * w), w, from).connect(f); this.awake(from, from + dies * 7).connect(f); return f; }
   /** Noise that dies away. */
   hiss(loud, dies, from = this.at, more = {}) { const g = this.gain(0); g.gain.setValueAtTime(loud, from); g.gain.setTargetAtTime(0, from + (more.stay || 0), dies); this.noise(from, from + (more.stay || 0) + dies * 8).connect(g); return g; }
-  /** Sends the note also into a tank of steel springs or a room. All notes share it, because a new one needs much time to start. */
-  space(kind, wet) { const all = state(this.c), id = `space ${kind}`; if (all[id]?.to !== this.to) { const v = this.c.createConvolver(); v.buffer = keep(this.c, kind, () => tape(this.c, SPACES[kind](this.c.sampleRate))); v.connect(this.to); all[id] = { to: this.to, v }; } this.chain(this.gate, this.gain(wet * this.out.gain.value), all[id].v); }
+  /** Sends the note also into a tank of steel springs or a room. All notes share it, because a new one needs much time to start. The room hears the note as it comes out: a note that fades away also fades there. */
+  space(kind, wet) {
+    const all = state(this.c), id = `space ${kind}`, { from, to } = homes.get(this.to) ?? { from: this.last.out, to: this.to };
+    if (all[id]?.to !== to) { const v = this.c.createConvolver(); v.buffer = keep(this.c, kind, () => tape(this.c, SPACES[kind](this.c.sampleRate))); v.connect(to); all[id] = { to, v }; } this.chain(from, this.gain(wet), all[id].v);
+  }
 }
 const SPACES = {
   /** Two springs. High tones need longer for the way than low ones, so each echo becomes a chirp. */
@@ -263,7 +272,7 @@ function amplifier(b, from, { gain = 6, treble = .7, middle = .5, bass = .3 }) {
 /** Oscillators, a mixer that is driven a little, the ladder, and an amplifier: the plan of most synthesizers after 1964. waves: [[wave, cents, share, pitch], ...]. */
 function subtract(b, { waves, drive = 1, kind = 'moog', cut = 600, follow = .4, peak = .3, sweep = 3000, filter = {}, loud = {} }) {
   const mix = b.gain(drive); for (const [type, cents, share = 1, times = 1] of waves) b.chain(typeof type === 'string' ? b.osc(type, b.hz * times, cents) : type.width ? b.pulse(b.hz * times, cents, type.width, type.depth, type.speed) : b.osc(type, b.hz * times, cents), b.gain(share), mix);
-  const f = b.ladder(kind, cut * (b.hz / 261.6) ** follow, peak); f.open(b.contour(filter, sweep * (.4 + .75 * b.force))); return { mix, filter: f, vca: b.chain(mix, b.shape(tanh, 4, '2x'), f, b.vca(loud)) };
+  const f = b.ladder(kind, cut * (b.hz / 261.6) ** follow, peak), tone = b.chain(mix, b.shape(tanh, 4, '2x'), f); f.open(b.sweep(filter, sweep * (.4 + .75 * b.force))); return { mix, filter: f, vca: b.chain(tone, b.vca(loud)) };
 }
 /** A pulse wave as partials. */
 const pulse = (c, width, turn = 0) => keep(c, `pulse${width}`, () => wave(c, Array.from({ length: 80 }, (_, i) => 1.4 * Math.sin((i + 1) * Math.PI * width) / (i + 1)), turn));
@@ -279,8 +288,8 @@ function cabinet(c, out, at, { horn = [50, 400], drum = [40, 340], radius = .18,
 /** The nine contacts of one Hammond key. They close one after the other within a few thousandths of a second: this is the key click. bars: the drawbars from 0 to 8, about 3 dB for each step. */
 function tonewheels(b, { bars = [8, 8, 8, 0, 0, 0, 0, 0, 0] }) {
   const mix = b.gain(.12), late = [0, 1.7, .6, 3.1, 2.2, 4, 1.1, 2.9, 4.6].map(t => t * (1.5 - b.force) / 1000);
-  const sound = (w, loud, from) => { const hz = wheel(w), g = b.gain(0); b.osc(phased(b.c, (hz * b.at) % 1), hz, 0, { free: true }).connect(g); g.gain.setValueAtTime(0, from); g.gain.linearRampToValueAtTime(loud, from + .0004); g.connect(mix); return g; };
-  contacts(b.note).forEach((w, i) => { if (!bars[i]) return; const g = sound(w, db(-3 * (8 - bars[i])), b.at + late[i]); b.ends.push(when => g.gain.setTargetAtTime(0, when + late[i], .0004)); });
+  const sound = (w, loud, from) => { const hz = wheel(w), g = b.gain(loud), door = new Gate(b.c, mix, { at: from, rise: .0004 }); b.osc(phased(b.c, (hz * b.at) % 1), hz, 0, { free: true }).connect(g); g.connect(door.in); b.sources.push([door.first, Infinity]); return door; };
+  contacts(b.note).forEach((w, i) => { if (!bars[i]) return; const door = sound(w, db(-3 * (8 - bars[i])), b.at + late[i]); b.ends.push(when => door.close(when + late[i], .003)); });
   return mix;
 }
 /** An FM sound that dies away. */
@@ -314,7 +323,7 @@ const KITS = {
     rim: [.12, b => { const o = b.gain(1); for (const [hz, a] of [[221, .5], [500, .7], [1010, 1]]) b.ring(hz, .009, a).connect(o); return b.chain(o, b.gain(3), b.shape(tanh, 4), b.filter('highpass', 300, .7)); }],
     clap: [.6, b => claps(b, 1050, 1, [0, .011, .022, .033], .1)],
     tom: [.9, (b, high) => { const hz = 84 * 2.35 ** high, o = b.gain(1); for (const [t, a] of [[1, .8], [1.5, .25], [1.93, .12]]) drop(b, 'triangle', hz * t, 1.7, .028, .15, a).connect(o); b.chain(b.hiss(.12, .03), b.filter('lowpass', 2500, .7), o); return o; }],
-    bits: 6, rate: 32000, taped: ['closed', 'open', 'crash', 'ride'], // its hats and cymbals were recordings of 6 bits
+    bits: 6, rate: 32000, taped: ['closed', 'open', 'crash', 'ride'], falls: { closed: .03, open: .24, crash: .66, ride: .6 }, // its hats and cymbals were recordings of 6 bits, always at full strength. An amplifier behind them made the fall: its seconds until 37 percent
   },
   simmons: {
     kick: [.8, b => { const o = b.gain(1); drop(b, 'triangle', 52, 3, .035, .13).connect(o); b.chain(b.hiss(.5, .006), b.filter('lowpass', 2500, .8), o); return o; }],
@@ -329,26 +338,28 @@ const OTHER = { ride: 'crash', tambourine: 'closed', shaker: 'closed', cowbell: 
 
 export const electric = {
   /** Rotors with teeth: each partial is a dynamo of its own. There was no amplifier, only a telephone receiver with a paper horn. */
-  telharmonium(c, out, o) { const b = new Bench(c, out, o), mix = b.gain(0), { stops = [1, .5, .35, .22, .12, .1, .05] } = o; [0, 12, 19, 24, 28, 31, 36].forEach((s, i) => { const hz = o.hz * 2 ** (s / 12); if (i && hz > 4000) return; b.chain(b.osc('sine', hz), b.gain(stops[i]), mix); }); mix.gain.setTargetAtTime(1, b.at, .008); b.chain(mix, b.filter('highpass', 190, .7), b.filter('peaking', 1100, 1.2, 7), b.filter('lowpass', 3900, 1), b.gate); return b.end(.06); },
+  telharmonium(c, out, o) { const b = new Bench(c, out, o), mix = b.rise(.024), { stops = [1, .5, .35, .22, .12, .1, .05] } = o; [0, 12, 19, 24, 28, 31, 36].forEach((s, i) => { const hz = o.hz * 2 ** (s / 12); if (i && hz > 4000) return; b.chain(b.osc('sine', hz), b.gain(stops[i]), mix); }); b.chain(mix, b.filter('highpass', 190, .7), b.filter('peaking', 1100, 1.2, 7), b.filter('lowpass', 3900, 1), b.gate); return b.end(.06); },
   /** Two radio circuits: the ear hears the difference. The hand glides from the last note and shakes a little. */
-  theremin(c, out, o) { const b = new Bench(c, out, o), { partials = [1, .4, .2, .08, .03], reach = 2, vibrato = [5.6, 22] } = o, { from, tied } = b.single('theremin', reach), hand = b.gain(0); b.glide(from, tied ? .055 : .04); b.sway(vibrato[0], vibrato[1], b.pitch, { after: .35, grow: .6 }); hand.gain.setTargetAtTime(1, b.at, tied ? .006 : .06); b.chain(b.osc(keep(c, 'theremin', () => wave(c, partials))), hand, b.filter('lowpass', 3200, .7), b.gate); return b.end(.22); },
+  theremin(c, out, o) { const b = new Bench(c, out, o), { partials = [1, .4, .2, .08, .03], reach = 2, vibrato = [5.6, 22] } = o, { from, tied } = b.single('theremin', reach), hand = b.rise(tied ? .018 : .18); b.glide(from, tied ? .055 : .04); b.sway(vibrato[0], vibrato[1], b.pitch, { after: .35, grow: .6 }); b.chain(b.osc(keep(c, 'theremin', () => wave(c, partials))), hand, b.filter('lowpass', 3200, .7), b.gate); return b.end(.22); },
   /** The ribbon glides, the left hand makes the loudness, and the strings of the Palme speaker ring on. */
   ondes(c, out, o) {
-    const b = new Bench(c, out, o), { glide = .035, strings = .5 } = o, { from, tied } = b.single('ondes', 1.5), touch = b.gain(0), mix = b.gain(1), after = b.gain(strings); b.glide(from, glide); b.sway(5.8, 11, b.pitch, { after: .4, grow: .5 }); touch.gain.setTargetAtTime(1, b.at, tied ? .006 : .045);
-    b.chain(b.osc('triangle'), b.gain(.8), b.shape(x => clamp(x, -.62, .62)), mix); b.chain(b.osc(pulse(c, .5)), b.gain(.07), mix); b.chain(b.osc('sine', o.hz * 2), b.gain(.1), mix); b.chain(mix, touch, b.filter('lowpass', 3400, .8), b.gate); for (const [k, a] of [[1, 1], [2, .7], [3, .5]]) b.chain(b.gate, b.filter('bandpass', o.hz * k, Math.PI * o.hz * k * .4), b.gain(a), after); after.connect(b.out); return b.end(.12, 1.1);
+    const b = new Bench(c, out, o), { glide = .035, strings = .5 } = o, { from, tied } = b.single('ondes', 1.5), mix = b.gain(1), after = b.gain(strings); b.glide(from, glide); b.sway(5.8, 11, b.pitch, { after: .4, grow: .5 });
+    b.chain(b.osc('triangle'), b.gain(.8), b.shape(x => clamp(x, -.62, .62)), mix); b.chain(b.osc(pulse(c, .5)), b.gain(.07), mix); b.chain(b.osc('sine', o.hz * 2), b.gain(.1), mix); b.chain(mix, b.rise(tied ? .018 : .14, b.at + b.late), b.filter('lowpass', 3400, .8), b.gate); for (const [k, a] of [[1, 1], [2, .7], [3, .5]]) b.chain(b.gate, b.filter('bandpass', o.hz * k, Math.PI * o.hz * k * .4), b.gain(a), after); after.connect(b.out); return b.end(.12, 1.1);
   },
   /** A neon tube makes a sawtooth, and two resonant circuits side by side color it. */
-  trautonium(c, out, o) { const b = new Bench(c, out, o), { circuits = [[620, 5], [1750, 7]], direct = .16 } = o, { from, tied } = b.single('trautonium', 1.5), press = b.gain(0), saw = b.osc('sawtooth'), mix = b.gain(1); b.glide(from, .04); b.sway(5.5, 13, b.pitch, { after: .3, grow: .5 }); press.gain.setTargetAtTime(1, b.at, tied ? .006 : .03); for (const [hz, q] of circuits) b.chain(saw, b.filter('bandpass', hz, q), mix); b.chain(saw, b.gain(direct), mix); b.chain(mix, press, b.filter('lowpass', 5000, .7), b.gate); return b.end(.09); },
+  trautonium(c, out, o) { const b = new Bench(c, out, o), { circuits = [[620, 5], [1750, 7]], direct = .16 } = o, { from, tied } = b.single('trautonium', 1.5), press = b.rise(tied ? .018 : .09), saw = b.osc('sawtooth'), mix = b.gain(1); b.glide(from, .04); b.sway(5.5, 13, b.pitch, { after: .3, grow: .5 }); for (const [hz, q] of circuits) b.chain(saw, b.filter('bandpass', hz, q), mix); b.chain(saw, b.gain(direct), mix); b.chain(mix, press, b.filter('lowpass', 5000, .7), b.gate); return b.end(.09); },
   /** Tonewheels, drawbars and key click, through the horn and the drum that turn. */
-  leslie(c, out, o) { const box = cabinet(c, out, o.at, o), b = new Bench(c, box.in, o), stop = b.end(.03); box.until = Infinity; for (const t of box.turns) t.stop(o.at + 1e6); b.chain(tonewheels(b, o), b.filter('lowpass', 6000, .7), b.gate); state(c).inBox = (state(c).inBox || 0) + 1; return when => { const s = stop(when); state(c).inBox--; if (state(c).inBox < 1) { box.until = when; for (const t of box.turns) t.stop(when + 5); } return s + .06; }; },
+  leslie(c, out, o) { const box = cabinet(c, out, o.at, o), b = new Bench(c, box.in, o), stop = b.end(.03); box.until = Infinity; for (const t of box.turns) t.stop(o.at + 1e6); b.chain(tonewheels(b, o), b.filter('lowpass', 6000, .7), b.gate); let mine = 1; box.held = (box.held || 0) + 1; return when => { const s = stop(when); box.held -= mine; mine = 0; if (box.held < 1) { box.until = when; for (const t of box.turns) t.stop(when + 5); } return s + .06; }; },
   /** Tubes that make a buzz, almost a square wave, with a filter and a strong vibrato. */
-  clavioline(c, out, o) { const b = new Bench(c, out, o), { width = .3, vibrato = [6.3, 24] } = o, { tied } = b.single('clavioline', 0); b.sway(vibrato[0], vibrato[1], b.pitch, { grow: .02 }); const key = b.gain(0); key.gain.setTargetAtTime(1, b.at, tied ? .003 : .007); b.chain(b.osc(pulse(c, width)), b.filter('highpass', 520, .8), b.gain(1.6), b.shape(tube(1.6, .2), 4), b.filter('peaking', 1500, 1.2, 5), b.filter('lowpass', 4200, 1), key, b.gate); return b.end(.05); },
+  clavioline(c, out, o) { const b = new Bench(c, out, o), { width = .3, vibrato = [6.3, 24] } = o, { tied } = b.single('clavioline', 0); b.sway(vibrato[0], vibrato[1], b.pitch, { grow: .02 }); b.chain(b.osc(pulse(c, width)), b.filter('highpass', 520, .8), b.gain(1.6), b.shape(tube(1.6, .2), 4), b.filter('peaking', 1500, 1.2, 5), b.filter('lowpass', 4200, 1), b.rise(tied ? .009 : .021, b.at + b.late), b.gate); return b.end(.05); },
+  /** A string and a pickup, clean. */
+  guitar(c, out, o) { const b = new Bench(c, out, o); b.chain(pickup(b, o), b.gate); return b.end(o.damp ?? .14); },
   /** A steel bar on the string: it slides from the last note and shakes. swell: the foot opens the loudness after the pluck. */
   steel(c, out, o) {
     const b = new Bench(c, out, o), all = state(c), old = all.steel, { swell = 0, scoop = 1, vibrato = [5.2, .006] } = o, near = old && b.at - old.until < 1.5 && old.at <= b.at && Math.abs(Math.log2(old.hz / o.hz)) < .45, from = near ? old.hz / o.hz : 2 ** (-scoop / 12), now = (all.steel = { hz: o.hz, at: b.at, until: Infinity }); b.ends.push(when => { now.until = when; });
     const s = pickup(b, o, { from, tau: near ? .05 : .035, wait: .015 }), foot = b.gain(swell ? .12 : 1); if (swell) foot.gain.setTargetAtTime(1, b.at + .01, swell); const g = b.gain(0); g.gain.setValueAtTime(0, b.at + .35); g.gain.linearRampToValueAtTime(vibrato[1], b.at + .8); b.osc('sine', vibrato[0], 0, { free: true, to: b.at + 6 }).connect(g); g.connect(b.string.playbackRate); b.chain(s, foot, b.filter('lowpass', 5200, .7), b.gate); return b.end(.2);
   },
-  /** A string and a pickup through tubes, tone knobs and a speaker. */
+  /** The same string through tubes, tone knobs and a speaker. */
   amplifier(c, out, o) { const b = new Bench(c, out, o); b.chain(amplifier(b, pickup(b, o), o), b.gate); return b.end(.12); },
   /** Two transistors that are far too loud for themselves: the wave becomes almost square, but not the same above and below. */
   fuzz(c, out, o) { const b = new Bench(c, out, o); speaker(b, b.chain(pickup(b, o), b.gain(28), b.shape(x => (x > 0 ? tanh(3 * x) : .62 * tanh(5 * x)) * Math.min(1, Math.abs(x) * 90)), b.filter('highpass', 110, .7), b.filter('lowpass', 3600, .8)), 4200).connect(b.gate); return b.end(.1); },
@@ -363,26 +374,26 @@ export const electric = {
   },
   /** Three violins on a strip of tape. A tape does not run evenly, it hisses, and after eight seconds it is over. */
   mellotron(c, out, o) {
-    const b = new Bench(c, out, o), { seconds = 8 } = o, mix = b.gain(0), stop = b.at + seconds, rnd = dice(Math.round(o.hz)); b.sway(.9 + .2 * rnd(), 5, b.pitch, { grow: .05 }); b.sway(7.3 + rnd(), 3.5, b.pitch, { grow: .05 }); mix.gain.setValueAtTime(0, b.at); mix.gain.linearRampToValueAtTime(1, b.at + .05); mix.gain.setTargetAtTime(0, stop - .03, .006); mix.gain.setValueAtTime(0, stop);
-    for (const cents of [-7, 1, 6]) { const v = b.osc('sawtooth', o.hz, cents); b.sway(5.4 + .5 * rnd(), 11, v.detune, { after: .15 + .1 * rnd(), grow: .4 }); b.chain(v, b.gain(.3), mix); } b.chain(b.noise(), b.gain(.006), mix); const body = b.chain(mix, b.filter('highpass', 210, .8), b.filter('peaking', 480, 2, 4), b.filter('peaking', 1100, 1.5, -5), b.filter('peaking', 2700, 1.2, 5), b.filter('lowpass', 5200, .8)); body.connect(b.gate); return b.end(.07);
+    const b = new Bench(c, out, o), { seconds = 8 } = o, mix = b.gain(1), stop = b.at + seconds, rnd = dice(Math.round(o.hz)); b.sway(.9 + .2 * rnd(), 5, b.pitch, { grow: .05 }); b.sway(7.3 + rnd(), 3.5, b.pitch, { grow: .05 }); mix.gain.setTargetAtTime(0, stop - .03, .004); mix.gain.setValueAtTime(0, stop);
+    for (const cents of [-7, 1, 6]) { const v = b.osc('sawtooth', o.hz, cents); b.sway(5.4 + .5 * rnd(), 11, v.detune, { after: .15 + .1 * rnd(), grow: .4 }); b.chain(v, b.gain(.3), mix); } b.chain(b.noise(), b.gain(.006), mix); const body = b.chain(mix, b.filter('highpass', 210, .8), b.filter('peaking', 480, 2, 4), b.filter('peaking', 1100, 1.5, -5), b.filter('peaking', 2700, 1.2, 5), b.filter('lowpass', 5200, .8)); b.chain(body, b.rise(.05), b.gate); return b.end(.07);
   },
   /** A tine and a magnet. */
   tine(c, out, o) { const b = new Bench(c, out, o), hit = clamp(Math.round(o.force * 6) / 6, .15, 1), data = keep(c, `tine${o.hz.toFixed(2)},${hit}`, () => tape(c, tine({ hz: o.hz, rate: c.sampleRate, seconds: 4.5, force: hit }).data)); b.chain(b.play(data), b.filter('lowpass', 4500, .7), b.gate); b.chain(b.hiss(.05, .008), b.filter('lowpass', 500, .7), b.gate); return b.end(.14); },
 
   /** Tuning forks and tubes make a sawtooth, two resonators color it, and relays that read the paper switch each note on and off. */
-  rca(c, out, o) { const b = new Bench(c, out, o), { resonators = [[500, 3], [2100, 5]] } = o, mix = b.gain(1), saw = b.osc('sawtooth'), low = b.osc('square', o.hz), key = b.gain(0); [1, .82, .67, .55, .45, .37, .3].forEach((v, i) => key.gain.setTargetAtTime(v, b.at + i * .1, .004)); for (const [hz, q] of resonators) b.chain(saw, b.filter('bandpass', hz, q), mix); b.chain(low, b.filter('lowpass', 900, .8), b.gain(.25), mix); b.chain(mix, key, b.gate); return b.end(.1); },
+  rca(c, out, o) { const b = new Bench(c, out, o), { resonators = [[500, 3], [2100, 5]] } = o, mix = b.gain(1), saw = b.osc('sawtooth'), low = b.osc('square', o.hz), key = b.gain(1); [.82, .67, .55, .45, .37, .3].forEach((v, i) => key.gain.setTargetAtTime(v, b.at + (i + 1) * .1, .004)); for (const [hz, q] of resonators) b.chain(saw, b.filter('bandpass', hz, q), mix); b.chain(low, b.filter('lowpass', 900, .8), b.gain(.25), mix); b.chain(mix, key, b.rise(.012), b.gate); return b.end(.1); },
   /** Three oscillators, the ladder and two envelopes, joined with cords. */
   modular(c, out, o) { const b = new Bench(c, out, o), { cents = [-4, 0, 5] } = o, { from, tied } = b.single('modular', 1); b.glide(from, .03); const s = subtract(b, { waves: [['sawtooth', cents[0], .4], ['sawtooth', cents[2], .4], [pulse(c, .35), cents[1], .3]], cut: 420, follow: .55, peak: .22, sweep: 3300, filter: { a: tied ? .02 : .07, d: .9, s: .45, r: .2 }, loud: { a: tied ? .004 : .025, d: .6, s: .8, r: .2 } }); b.chain(s.vca, b.gate); return b.end(.2); },
   /** The Minimoog: the same plan in one box, with a mixer that growls. */
   minimoog(c, out, o) { const b = new Bench(c, out, o), { cents = [-5, 0, 6], cut = 330, peak = .45, glide = .02 } = o, { from, tied } = b.single('minimoog', .5); b.glide(from, glide); const s = subtract(b, { waves: [['sawtooth', cents[0], .55], ['sawtooth', cents[1], .5], [pulse(c, .22), cents[2], .4]], drive: 1.5, cut, follow: .5, peak, sweep: 4200, filter: { a: .003, d: .45, s: .22, r: .1 }, loud: { a: tied ? .003 : .004, d: .7, s: .75, r: .1 } }); b.chain(s.vca, b.gate); return b.end(.1); },
   /** Buchla: no filter that cuts, but a sine that is folded and shaken, and a gate with a lamp inside that closes the loudness and the brightness together. */
-  buchla(c, out, o) { const b = new Bench(c, out, o), { fold = 3.2, index = .9, ratio = 2 } = o, voice = b.osc('sine'), other = b.osc('sine', o.hz * ratio, 3), env = { a: .008, d: .55, s: .3, r: .4 }, shake = b.gain(0), size = b.gain(.12); b.chain(other, shake, voice.frequency); b.contour(env, index * o.hz).connect(shake.gain); b.contour(env, .75 * (.4 + .7 * o.force)).connect(size.gain); const lamp = b.filter('lowpass', 260, .7); b.contour(env, 4700).connect(lamp.detune); b.chain(voice, size, b.shape(x => Math.sin(fold * Math.PI * .5 * x)), lamp, b.vca({ ...env, s: .4 }), b.gate); return b.end(.35); },
+  buchla(c, out, o) { const b = new Bench(c, out, o), { fold = 3.2, index = .9, ratio = 2 } = o, voice = b.osc('sine'), other = b.osc('sine', o.hz * ratio, 3), env = { a: .008, d: .55, s: .3, r: .4 }, shake = b.gain(0), size = b.gain(.12); b.chain(other, shake, voice.frequency); b.contour(env, index * o.hz).connect(shake.gain); b.contour(env, .75 * (.4 + .7 * o.force)).connect(size.gain); const lamp = b.filter('lowpass', 260, .7); b.chain(voice, size, b.shape(x => Math.sin(fold * Math.PI * .5 * x)), lamp, b.vca({ ...env, s: .4 }), b.gate); b.sweep(env, 4700).connect(lamp.detune); return b.end(.35); },
   /** ARP 2600: oscillators with a moving pulse, the filter, and a tank of springs. */
   arp(c, out, o) { const b = new Bench(c, out, o), s = subtract(b, { waves: [['sawtooth', -3, .45], [{ width: .3, depth: .16, speed: .7 }, 4, .4]], cut: 380, follow: .5, peak: .5, sweep: 3600, filter: { a: .01, d: .7, s: .3, r: .25 }, loud: { a: .006, d: .5, s: .75, r: .2 } }); b.chain(s.vca, b.gate); b.space('springs', o.springs ?? .35); return b.end(.18, 1.25); },
   /** VCS 3: two oscillators also multiply each other, the filter is a ladder of diodes, and an envelope that repeats by itself moves it. */
   vcs3(c, out, o) {
-    const b = new Bench(c, out, o), { every = .52 } = o, mix = b.gain(1), one = b.osc('sine', o.hz, -2), two = b.osc(pulse(c, .5), o.hz * 2, 3), ring = b.gain(0), f = b.ladder('vcs3', 420 * (o.hz / 261.6) ** .5, .62), trap = b.steady(0); b.chain(one, b.gain(.5), mix); b.chain(one, ring); b.chain(two, b.gain(.7), ring.gain); b.chain(ring, mix); b.chain(b.osc('sawtooth', o.hz, -2), b.gain(.35), mix); // the ring modulator, and the other wave of oscillator 1
-    trap.offset.setValueAtTime(0, b.at); for (let i = 0; i < 40; i++) { const t = b.at + i * every; trap.offset.linearRampToValueAtTime(1, t + .07); trap.offset.setValueAtTime(1, t + .15); trap.offset.linearRampToValueAtTime(0, t + every * .85); trap.offset.setValueAtTime(0, t + every); } const deep = b.gain(3300 * (.5 + .6 * o.force)), loud = b.vca({ a: .01, d: .3, s: .7, r: .1 }), pump = b.gain(.25); trap.connect(deep); trap.connect(pump); pump.connect(loud.gain); f.open(deep); b.chain(mix, b.shape(tanh, 4, '2x'), f, loud, b.gate); b.space('springs', o.springs ?? .3); return b.end(.12, 1.25);
+    const b = new Bench(c, out, o), { every = .52 } = o, mix = b.gain(1), one = b.osc('sine', o.hz, -2), two = b.osc(pulse(c, .5), o.hz * 2, 3), ring = b.gain(0), f = b.ladder('vcs3', 420 * (o.hz / 261.6) ** .5, .62), trap = b.steady(0), grit = b.shape(tanh, 4, '2x'); b.chain(one, b.gain(.5), mix); b.chain(one, ring); b.chain(two, b.gain(.7), ring.gain); b.chain(ring, mix); b.chain(b.osc('sawtooth', o.hz, -2), b.gain(.35), mix); // the ring modulator, and the other wave of oscillator 1
+    trap.offset.setValueAtTime(0, b.at); for (let i = 0; i < 40; i++) { const t = b.at + i * every; trap.offset.linearRampToValueAtTime(1, t + .07); trap.offset.setValueAtTime(1, t + .15); trap.offset.linearRampToValueAtTime(0, t + every * .85); trap.offset.setValueAtTime(0, t + every); } const deep = b.gain(3300 * (.5 + .6 * o.force)), loud = b.vca({ a: .01, d: .3, s: .7, r: .1 }), pump = b.gain(.25); trap.connect(deep); trap.connect(pump); pump.connect(loud.gain); f.open(deep); b.chain(mix, grit, f, loud, b.gate); b.space('springs', o.springs ?? .3); return b.end(.12, 1.25);
   },
   /** Vocoder: filters measure how loud a voice is in each band, and the same bands of a synthesizer open as much. Hiss goes to the high bands, for the s. */
   vocoder(c, out, o) {
@@ -406,8 +417,8 @@ export const electric = {
   synclavier(c, out, o) { const b = new Bench(c, out, o), { partials = [1, 0, .35, 0, .16, 0, .1, .06], index = 2.4 } = o, mix = b.gain(1); for (const [cents, ratio, share] of [[-2, 1, .55], [3, 3, .35]]) { const v = b.osc(keep(c, 'synclavier', () => wave(c, partials)), o.hz, cents), m = b.osc('sine', o.hz * ratio, cents), g = b.gain(0); b.contour({ a: .002, d: .5, s: .16, r: .3 }, index * o.hz * Math.min(1, (420 / o.hz) ** .7) * (.3 + .8 * o.force)).connect(g.gain); b.chain(m, g, v.frequency); b.chain(v, b.gain(share), mix); } b.chain(mix, b.filter('highpass', 25, .7) /* FM at one frequency also makes a constant part */, b.vca({ a: .002, d: .9, s: .4, r: .3 }), b.filter('lowpass', 11000, .7), b.gate); return b.end(.28); },
   /** Drum machines, by the numbers of General MIDI. kit: which one. */
   drums(c, out, o) {
-    const [name, high = .5] = pad(o.note), kit = KITS[o.kit], { levels = {} } = o, has = n => n && (kit[n] || (kit.bits && (!kit.taped || kit.taped.includes(n)))), called = [name, OTHER[name], 'snare'].find(has), { bits, law, rate, tune, long, seed } = kit;
-    const buffer = kit[called] ? null : keep(c, `${o.kit}${called}${high}`, () => tape(c, held(coarse(stroke([called, high], { rate, tune, long, seed }), bits, law), 3), Math.min(rate * 3, 96000))), b = new Bench(c, out, { ...o, level: levels[called] ?? .5 }); if (called === 'closed' || called === 'open') b.single(`hat ${o.kit}`, 0); // a closed hat stops an open one
+    const [name, high = .5] = pad(o.note), kit = KITS[o.kit], { levels = {} } = o, has = n => n && (kit[n] || (kit.bits && (!kit.taped || kit.taped.includes(n)))), called = [name, OTHER[name], 'snare'].find(has), { bits, law, rate, tune, long, seed, falls } = kit;
+    const buffer = kit[called] ? null : keep(c, `${o.kit}${called}${high}`, () => { const x = stroke([called, high], { rate, tune, long, seed }); return tape(c, held(falls ? falling(x, falls[called] * rate, bits, law) : coarse(x, bits, law), 3), Math.min(rate * 3, 96000)); }), b = new Bench(c, out, { ...o, level: levels[called] ?? .5 }); if (called === 'closed' || called === 'open') b.single(`hat ${o.kit}`, 0); // a closed hat stops an open one
     if (!buffer) { const [seconds, make] = kit[called]; b.chain(make(b, high), b.gate); return b.hit(seconds); } b.chain(b.play(buffer), b.filter('lowpass', o.top ?? 14000, .7), b.gate); return b.hit(buffer.duration);
   },
   /** TB-303: one oscillator, a ladder of diodes, a short envelope. A key that is played before the last one is up slides. A strong stroke is an accent: louder, sharper and shorter. */
@@ -426,7 +437,7 @@ export const electric = {
   /** Eurorack: folded waves, a filter that random steps move, and echoes. */
   eurorack(c, out, o) {
     const b = new Bench(c, out, o), { every = .16 } = o, mix = b.gain(1), f = b.filter('lowpass', 520 * (o.hz / 261.6) ** .5, 3.2), steps = b.play(keep(c, 'steps', () => { const r = dice(77), x = new Float32Array(16 * 500); for (let i = 0; i < 16; i++) x.fill(r(), i * 500, i * 500 + 500); return tape(c, x, 8000); }), { speed: 500 / 8000 / every, loop: [0, 1] }), size = b.gain(.45); b.sway(.31, .22, size.gain, { grow: .05 }); b.chain(steps, b.filter('lowpass', 22, .6), b.gain(1100), f.detune);
-    for (const cents of [-4, 4]) b.osc('triangle', o.hz, cents).connect(mix); b.contour({ a: .004, d: .4, s: .45, r: .3 }, 2600).connect(f.detune); b.chain(mix, b.gain(.5), size, b.shape(x => Math.sin(2.6 * Math.PI * x)), f, b.vca({ a: .004, d: .6, s: .6, r: .25 }), b.gate); let last = b.gate; for (let i = 1; i < 5; i++) { const echo = b.chain(last, b.delay(.24), b.gain(.42)); b.chain(echo, b.side(i % 2 ? -.7 : .7), b.out); last = echo; } return b.end(.25, 1.2);
+    for (const cents of [-4, 4]) b.osc('triangle', o.hz, cents).connect(mix); b.chain(mix, b.gain(.5), size, b.shape(x => Math.sin(2.6 * Math.PI * x)), f, b.vca({ a: .004, d: .6, s: .6, r: .25 }), b.gate); b.sweep({ a: .004, d: .4, s: .45, r: .3 }, 2600).connect(f.detune); let last = b.gate; for (let i = 1; i < 5; i++) { const echo = b.chain(last, b.delay(.24), b.gain(.42)); b.chain(echo, b.side(i % 2 ? -.7 : .7), b.out); last = echo; } return b.end(.25, 1.2);
   },
   /** A loop pedal: it plays the last bar again and again, and with each turn one more note lies on top. */
   looper(c, out, o) {
@@ -434,9 +445,9 @@ export const electric = {
     layers.forEach((s, i) => { const hz = o.hz * 2 ** (s / 12), turn = keep(c, `bar${hz.toFixed(2)}`, () => { const a = strung(c, { ...o, hz, note: o.note + s, ring: 5 }), rate = a.sampleRate, x = Float32Array.from(a.getChannelData(0).subarray(0, Math.round(bar * rate))), n = Math.round(.03 * rate); for (let k = 0; k < n; k++) x[x.length - 1 - k] *= k / n; return tape(c, x, rate); }); b.chain(b.play(turn, { loop: [0, turn.duration], from: b.at + i * bar }), b.gain(i ? .55 : 1), mix); }); return b.end(.12);
   },
   /** A wind controller: breath opens the filter and the loudness together. */
-  breath(c, out, o) { const b = new Bench(c, out, o), { from, tied } = b.single('breath', .25), air = b.gain(0), f = b.ladder('moog', 300 * (o.hz / 261.6) ** .6, .15); b.glide(from, .018); b.sway(5.2, 12, b.pitch, { after: .45, grow: .5 }); air.gain.setValueAtTime(tied ? .8 : 0, b.at); air.gain.setTargetAtTime(1, b.at, .05); const blow = b.steady(0), lift = b.gain(3000 * (.45 + .7 * o.force)); blow.offset.setValueAtTime(tied ? .8 : 0, b.at); blow.offset.setTargetAtTime(1, b.at, .07); blow.connect(lift); f.open(lift); b.sway(5.2, 160, [f.in.detune, f.out.detune], { after: .45, grow: .5 }); const mix = b.gain(.5); b.osc('sawtooth', o.hz, -3).connect(mix); b.chain(b.osc(pulse(c, .45), o.hz, 3), b.gain(.6), mix); b.chain(b.noise(), b.gain(.03), mix); b.chain(mix, f, air, b.gate); return b.end(.12); },
+  breath(c, out, o) { const b = new Bench(c, out, o), { from, tied } = b.single('breath', .25), air = b.rise(tied ? .012 : .15), f = b.ladder('moog', 300 * (o.hz / 261.6) ** .6, .15); b.glide(from, .018); b.sway(5.2, 12, b.pitch, { after: .45, grow: .5 }); const blow = b.steady(0), lift = b.gain(3000 * (.45 + .7 * o.force)); blow.offset.setValueAtTime(tied ? .8 : 0, b.at); blow.offset.setTargetAtTime(1, b.at, .07); blow.connect(lift); f.open(lift); b.sway(5.2, 160, [f.in.detune, f.out.detune], { after: .45, grow: .5 }); const mix = b.gain(.5); b.osc('sawtooth', o.hz, -3).connect(mix); b.chain(b.osc(pulse(c, .45), o.hz, 3), b.gain(.6), mix); b.chain(b.noise(), b.gain(.03), mix); b.chain(mix, f, air, b.gate); return b.end(.12); },
   /** A soft keyboard: the finger presses, rolls and swells after the key is down. */
-  seaboard(c, out, o) { const b = new Bench(c, out, o), mix = b.gain(.4), f = b.ladder('moog', 380 * (o.hz / 261.6) ** .5, .2), press = b.steady(.25), deep = b.gain(2900); b.sway(4.6, 16, b.pitch, { after: .5, grow: .7 }); press.offset.setTargetAtTime(.55, b.at, .05); press.offset.setTargetAtTime(1, b.at + .35, .4); press.connect(deep); f.open(deep); b.osc('sawtooth', o.hz, -6).connect(mix); b.osc('sawtooth', o.hz, 6).connect(mix); b.chain(b.osc('sine', o.hz), b.gain(.8), mix); const v = b.gain(0); v.gain.setTargetAtTime(.6, b.at, .03); v.gain.setTargetAtTime(1, b.at + .35, .4); b.chain(mix, f, v, b.gate); return b.end(.35); },
+  seaboard(c, out, o) { const b = new Bench(c, out, o), mix = b.gain(.4), f = b.ladder('moog', 380 * (o.hz / 261.6) ** .5, .2), press = b.steady(.25), deep = b.gain(2900); b.sway(4.6, 16, b.pitch, { after: .5, grow: .7 }); press.offset.setTargetAtTime(.55, b.at, .05); press.offset.setTargetAtTime(1, b.at + .35, .4); press.connect(deep); f.open(deep); b.osc('sawtooth', o.hz, -6).connect(mix); b.osc('sawtooth', o.hz, 6).connect(mix); b.chain(b.osc('sine', o.hz), b.gain(.8), mix); const v = b.gain(.6); v.gain.setTargetAtTime(1, b.at + .35, .4); b.chain(mix, f, v, b.rise(.09), b.gate); return b.end(.35); },
   /** A field of a grid starts a short sound of the program behind it. */
   grid(c, out, o) { const b = new Bench(c, out, o), s = subtract(b, { waves: [['sawtooth', -7, .4], ['sawtooth', 7, .4], [pulse(c, .5), 0, .25]], cut: 420, follow: .5, peak: .4, sweep: 3600, filter: { a: .002, d: .3, s: .12, r: .15 }, loud: { a: .002, d: .6, s: .25, r: .15 } }); b.chain(s.vca, b.gate); b.space('room', .25); return b.end(.15, .95); },
   /** A computer has no sound of its own. Seven sawtooth waves that are out of tune and spread from left to right are its most common one. */
@@ -445,5 +456,5 @@ export const electric = {
     spread.forEach((cents, i) => { const v = b.osc('sawtooth', o.hz, cents); sides.forEach((f, k) => { if (!cents || i % 2 === k) b.chain(v, b.gain(cents ? .24 : .17), f); }); }); loud.connect(b.gate); b.space('room', o.room ?? .3); return b.end(.28, .95);
   },
   /** Auto-Tune: a voice whose pitch can only stand on the steps of the scale. */
-  autotune(c, out, o) { const b = new Bench(c, out, o), jump = b.steady(0), v = b.osc(keep(c, 'glottis', () => wave(c, Array.from({ length: 60 }, (_, i) => 1 / (i + 1) ** 1.25)))), said = [[0, 'aw'], [.08, 'ah'], [.7, 'eh'], [1.3, 'ah'], [2.4, 'aw'], [3.4, 'ah']], air = b.gain(0); jump.connect(b.pitch); for (const [t, s] of tuned()) jump.offset.setValueAtTime(100 * s, b.at + t); air.gain.setTargetAtTime(1, b.at, .02); const size = clamp((o.hz / 160) ** .25, .9, 1.3), m = mouth(b, v, said, size); b.chain(v, b.gain(.12), m); b.chain(m, air, b.filter('lowpass', 7000, .7), b.gate); return b.end(.09); },
+  autotune(c, out, o) { const b = new Bench(c, out, o), jump = b.steady(0), v = b.osc(keep(c, 'glottis', () => wave(c, Array.from({ length: 60 }, (_, i) => 1 / (i + 1) ** 1.25)))), said = [[0, 'aw'], [.08, 'ah'], [.7, 'eh'], [1.3, 'ah'], [2.4, 'aw'], [3.4, 'ah']], air = b.rise(.06); jump.connect(b.pitch); for (const [t, s] of tuned()) jump.offset.setValueAtTime(100 * s, b.at + t); const size = clamp((o.hz / 160) ** .25, .9, 1.3), m = mouth(b, v, said, size); b.chain(v, b.gain(.12), m); b.chain(m, air, b.filter('lowpass', 7000, .7), b.gate); return b.end(.09); },
 };

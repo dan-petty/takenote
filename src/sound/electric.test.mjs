@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GM, PATCHES, coarse, contacts, dice, dust, electric, fm, fretted, ladder, paula, scratch, speech, string, stroke, tine, toneStack, tuned, wheel } from './electric.js';
+import { GM, PATCHES, coarse, contacts, dice, dust, electric, falling, fm, fretted, ladder, paula, scratch, speech, string, stroke, tine, toneStack, tuned, wheel } from './electric.js';
 
 const RATE = 48000, close = (a, b, by, text = '') => assert.ok(Math.abs(a - b) <= by, `${text} ${a} is not within ${by} of ${b}`), hz = n => 440 * 2 ** ((n - 69) / 12), cents = (a, b) => 1200 * Math.log2(a / b), sane = (x, most = 1.05) => { let top = 0; for (const v of x) { assert.ok(Number.isFinite(v)); top = Math.max(top, Math.abs(v)); } assert.ok(top <= most && top > .05, `the peak is ${top}`); };
 /** How strong one frequency is in a part of the sound. */
@@ -53,7 +53,27 @@ test('drums: each number of General MIDI has a sound with a clean end', () => {
   assert.deepEqual(stroke(['snare']), stroke(['snare']));
 });
 test('few bits: 8 bits with a bent scale keep soft sounds', () => { const steps = new Set(coarse(Float32Array.from({ length: 9999 }, (_, i) => i / 5000 - 1), 6)); assert.ok(steps.size <= 64); const soft = coarse(Float32Array.of(.004, 1, -1), 8, 255); close(soft[0], .004, 3e-4); close(soft[1], 1, 1e-6); assert.equal(coarse(Float32Array.of(.003), 8)[0], 0); });
+test('few bits: a sound that an amplifier lets fall gets smaller steps with it, and dies away to the end', () => {
+  const dies = 1000, x = Float32Array.from({ length: 7000 }, (_, i) => Math.exp(-i / dies) * Math.sin(i * .3)), old = coarse(x, 6), now = falling(x, dies, 6), top = (y, a) => y.slice(a, a + 100).reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  assert.equal(top(old, 5000), 0, 'steps of one size: silent too early'); for (const a of [0, 2000, 5000, 6900]) close(top(now, a) / Math.exp(-a / dies), 1, .06, `at ${a}`); const steps = new Set(Array.from(now, (v, i) => (v * Math.exp(i / dies)).toFixed(4))); assert.ok(steps.size <= 64, `${steps.size} steps`);
+});
 test('Amiga: the divided clock is a little off, but less than 5 cents', () => { for (let n = 36; n <= 84; n++) { const p = paula(hz(n)); close(cents(p.hz, hz(n)), 0, 5, `note ${n}`); assert.ok(p.period >= 113); } });
 test('Auto-Tune: only whole semitones, and it ends on the note', () => { const t = tuned(); assert.ok(t.every(([, s]) => Number.isInteger(s))); assert.ok(t.length > 4); assert.equal(t.at(-1)[1], 0); assert.ok(t.at(-1)[0] < .6); });
 test('voice, records and noise are finite and the same each time', () => { sane(speech(16000), 1); sane(dust(RATE, 1), 2); for (const move of ['push', 'pull', 'baby', 'transform', 'stop']) { const x = scratch({ rate: RATE, move, seconds: 1 }); sane(x, 3); } const a = dice(4), b = dice(4); for (let i = 0; i < 99; i++) { const v = a(); assert.equal(v, b()); assert.ok(v >= -1 && v <= 1); } });
 test('each voice of the list has a recipe', async () => { const { readFileSync } = await import('node:fs'), { items, sources } = JSON.parse(readFileSync(new URL('../../tools/sound/electric.json', import.meta.url))); for (const [id, s] of Object.entries(items)) { assert.ok(electric[s.recipe], id); assert.ok(s.what && s.basis, id); assert.ok(!s.source || sources[s.source], id); const l = s.with?.level; if (Array.isArray(l)) assert.deepEqual(l, [...l].sort((a, b) => a[0] - b[0]), `${id}: the levels must go up by note`); } });
+
+/** A stand-in for the audio context of a browser that knows only what is joined to what, and when each source starts. */
+const wires = () => {
+  const all = [], param = () => { const p = { value: 0, ins: [] }; for (const k of ['setTargetAtTime', 'setValueAtTime', 'linearRampToValueAtTime', 'exponentialRampToValueAtTime', 'setValueCurveAtTime', 'cancelScheduledValues']) p[k] = () => p; return p; };
+  const make = kind => () => { const n = { kind, ins: [], to: [], connect(t) { n.to.push(t); t.ins.push(n); return t; }, disconnect() {}, start(t = 0) { n.from = t; }, stop() {}, setPeriodicWave() {} }; for (const k of ['gain', 'frequency', 'detune', 'Q', 'offset', 'delayTime', 'pan', 'playbackRate']) n[k] = param(); all.push(n); return n; };
+  return { all, sampleRate: RATE, currentTime: 0, destination: make('end')(), createPeriodicWave: () => ({}), createBuffer: (_, n, rate) => { const x = new Float32Array(n); return { length: n, duration: n / rate, copyToChannel: d => x.set(d), getChannelData: () => x }; }, ...Object.fromEntries(['BiquadFilter', 'BufferSource', 'ChannelMerger', 'ChannelSplitter', 'ConstantSource', 'Convolver', 'Delay', 'DynamicsCompressor', 'Gain', 'IIRFilter', 'Oscillator', 'StereoPanner', 'WaveShaper'].map(k => [`create${k}`, make(k)])) };
+};
+test('an envelope behind a shaper waits for the samples that Chromium holds back', async () => {
+  const { readFileSync } = await import('node:fs'), { items } = JSON.parse(readFileSync(new URL('../../tools/sound/electric.json', import.meta.url))), bad = []; let seen = 0; const walk = (n, next, f, been = new Set()) => { if (been.has(n)) return; been.add(n); f(n); for (const m of next(n)) walk(m, next, f, been); };
+  for (const [id, { recipe, with: w }] of Object.entries(items)) for (const note of [40, 60]) {
+    const c = wires(), out = c.createGain(); out.connect(c.destination); electric[recipe](c, out, { note, hz: hz(note), at: 1, force: .8, ...w }); for (const s of c.all) if (s.kind === 'WaveShaper' && s.oversample !== 'none') walk(s, n => n.to ?? [], g => {
+      for (const p of [...g.gain.ins, ...g.detune.ins]) walk(p, n => [...n.ins, ...n.gain.ins], q => { const x = q.kind === 'BufferSource' && q.loop && q.buffer.getChannelData(0); if (!x || x[0] !== 0 || x.at(-1) !== 1) return; seen++; const late = { '2x': 128, '4x': 192 }[s.oversample] / RATE; if (q.from < 1 + late - 1e-9) bad.push(`${id} ${note}: ${((q.from - 1) * RATE).toFixed()} samples after a shaper with ${s.oversample}`); });
+    });
+  }
+  assert.deepEqual([...new Set(bad)], []); assert.ok(seen > 10, `${seen} envelopes`);
+});

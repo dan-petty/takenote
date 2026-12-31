@@ -1,58 +1,4 @@
 {
- "archtop-guitar": {
-  "40": {
-   "file": "archtop-guitar/40.mp3",
-   "bytes": 18620,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/e2_vl3_rr1_1.wav"
-  },
-  "45": {
-   "cents": 4,
-   "file": "archtop-guitar/45.mp3",
-   "bytes": 19505,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/a2_vl3_rr1_1.wav"
-  },
-  "51": {
-   "file": "archtop-guitar/51.mp3",
-   "bytes": 19764,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/eb3_vl3_rr1_1.wav"
-  },
-  "57": {
-   "cents": -2,
-   "file": "archtop-guitar/57.mp3",
-   "bytes": 19634,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/a3_vl3_rr1_1.wav"
-  },
-  "63": {
-   "cents": 1,
-   "file": "archtop-guitar/63.mp3",
-   "bytes": 20233,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/eb4_vl3_rr1_1.wav"
-  },
-  "69": {
-   "cents": -1,
-   "file": "archtop-guitar/69.mp3",
-   "bytes": 20857,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/a4_vl3_rr1_1.wav"
-  },
-  "75": {
-   "cents": 5,
-   "file": "archtop-guitar/75.mp3",
-   "bytes": 20675,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/eb5_vl3_rr1_1.wav"
-  },
-  "78": {
-   "cents": 3,
-   "file": "archtop-guitar/78.mp3",
-   "bytes": 20597,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/gb5_vl3_rr1_1.wav"
-  },
-  "84": {
-   "cents": -2,
-   "file": "archtop-guitar/84.mp3",
-   "bytes": 18648,
-   "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/HEAD/Samples/acoustic/c6_vl3_rr1_1.wav"
-  }
- },
  "electric-bass": {
   "29": {
    "cents": -4,
@@ -99,66 +45,6 @@
    "file": "electric-bass/65.mp3",
    "bytes": 21505,
    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.fashionbass/HEAD/notes/f4_mf_rr1.wav"
-  }
- },
- "electric-guitar": {
-  "40": {
-   "cents": 2,
-   "file": "electric-guitar/40.mp3",
-   "bytes": 20205,
-   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/E2_s1_01.flac"
-  },
-  "45": {
-   "cents": 6,
-   "file": "electric-guitar/45.mp3",
-   "bytes": 20595,
-   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/A2_s2_01.flac"
-  },
-  "50": {
-   "cents": -1,
-   "file": "electric-guitar/50.mp3",
-   "bytes": 20622,
-   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/D3_s3_01.flac"
-  },
-  "55": {
-   "cents": -6,
-   "file": "electric-guitar/55.mp3",
-   "bytes": 22806,
-   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/G3_s4_01.flac"
-  },
-  "61": {
-   "file": "electric-guitar/61.mp3",
-   "bytes": 21245,
-   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/C%234_s5_01.flac"
-  },
-  "67": {
-   "file": "electric-guitar/67.mp3",
-   "bytes": 22311,
-   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/G4_s6_01.flac"
-  },
-  "71": {
-   "cents": 1,
-   "file": "electric-guitar/71.mp3",
-   "bytes": 21947,
-   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/B4_s6_01.flac"
-  },
-  "77": {
-   "cents": 2,
-   "file": "electric-guitar/77.mp3",
-   "bytes": 21194,
-   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/F5_s6_01.flac"
-  },
-  "82": {
-   "cents": 4,
-   "file": "electric-guitar/82.mp3",
-   "bytes": 20595,
-   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/A%235_s6_01.flac"
-  },
-  "85": {
-   "cents": -1,
-   "file": "electric-guitar/85.mp3",
-   "bytes": 20127,
-   "url": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/main/samples/bridge/C%236_s6_01.flac"
   }
  },
  "pickup": {
@@ -280,42 +166,6 @@
    "file": "triple-harp/84.mp3",
    "bytes": 14174,
    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C5_v3_RR1.wav"
-  }
- },
- "twelve-string-guitar": {
-  "39": {
-   "file": "twelve-string-guitar/39.mp3",
-   "bytes": 22052,
-   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=0.1,7.4"
-  },
-  "46": {
-   "file": "twelve-string-guitar/46.mp3",
-   "bytes": 21765,
-   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=7.46,14.85"
-  },
-  "51": {
-   "cents": 1,
-   "file": "twelve-string-guitar/51.mp3",
-   "bytes": 23040,
-   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=14.87,22.15"
-  },
-  "55": {
-   "cents": 7,
-   "file": "twelve-string-guitar/55.mp3",
-   "bytes": 23118,
-   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=22.21,26.95"
-  },
-  "58": {
-   "cents": 13,
-   "file": "twelve-string-guitar/58.mp3",
-   "bytes": 23585,
-   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=27,33.9"
-  },
-  "63": {
-   "cents": 2,
-   "file": "twelve-string-guitar/63.mp3",
-   "bytes": 27200,
-   "url": "https://cdn.freesound.org/previews/669/669114_14604416-hq.mp3#t=33.98,39.4"
   }
  }
 }
