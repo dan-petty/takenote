@@ -13,13 +13,14 @@ export const wanted = { get on() { return kept; }, set on(v) { kept = !!v; try {
 export function leader({ eng, kit, still }, { box = true, size = 1 } = {}) {
   const man = gnome(kit, { box }), node = kit.group(man.node); node.scale.setScalar(size); node.userData.label = { name: 'The MetroGnome', note: 'He beats the time of this piece.' }; let score = null, beats = [], show = null, last = pose([], 0).at, sink = null, lit = 0; man.put(last);
   const put = at => { if (Math.hypot(at[0] - last[0], at[1] - last[1]) < 1e-4) return; man.put(last = at); eng.stir(...man.moves); }, light = v => { v = Math.round(v * 12) / 12; if (!box || v === lit) return; man.light(lit = v, true); eng.stir(man.lamp); };
+  const sunk = to => { if (!sink) return to; const sec = (performance.now() - sink.at) / 1000, at = sinkAt(sink.from, sec, to); if (sec >= SINK) sink = null; return at; };
   return {
-    node, room: () => { const { x, y, z } = node.position, { high, left, right } = SIZE; return new kit.T.Box3(new kit.T.Vector3(x + left * size, y, z - .2 * size), new kit.T.Vector3(x + right * size, y + high * size, z + .2 * size)); },
+    node, room: () => { const { x, y, z } = node.position, { high, left, right, front } = SIZE; return new kit.T.Box3(new kit.T.Vector3(x + left * size, y, z - .2 * size), new kit.T.Vector3(x + right * size, y + high * size, z + front * size)); },
     lead(next, from = 0, speed = 1) { if (next !== score) { score = next; beats = follow(next); } if (still || !node.visible || !beats.length) return 0; const first = beats[0], one = Math.min(1, Math.max(.3, first.usual)); return (from > .05 ? one : one - first.t) / speed; },
     follow(play) { if (!play && show) { sink = { from: last, at: performance.now() }; } show = play; },
     tick() {
-      if (still || !node.visible) return; if (show) { const p = pose(beats, show.time(true)); put(p.at); return light(p.beat ? (p.beat.k ? .7 : 1) * Math.exp(-p.since / .13) : 0); }
-      if (sink) { const sec = (performance.now() - sink.at) / 1000; put(sinkAt(sink.from, sec)); light(0); if (sec >= SINK) sink = null; }
+      if (still || !node.visible) return; if (show) { const p = pose(beats, show.time(true)); put(sunk(p.at)); return light(p.beat ? (p.beat.k ? .7 : 1) * Math.exp(-p.since / .13) : 0); }
+      if (sink) { put(sunk()); light(0); }
     },
   };
 }

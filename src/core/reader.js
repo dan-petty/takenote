@@ -133,12 +133,12 @@ function poolOf(step, player, clef) {
 const MINUTE = 6e4, DAY = 864e5;
 /** How long a thing rests after so many right answers, in milliseconds. A longer rest after each success is the idea of spaced repetition. */
 export const RESTS = [0, 10 * MINUTE, DAY, 3 * DAY, 7 * DAY, 21 * DAY, 60 * DAY];
-/** An answer that comes later than this shows that the visitor had to count. Then the thing comes back after the same time. */
-export const QUICK = 5;
+/** An answer that comes later than this shows that the visitor had to count. It is as right as a quick one, and he does not hear of it: the thing only rests for a day at most, so that he meets it more often. */
+export const QUICK = 5; const SLOWLY = 2;
 /** A clean memory from what the device has kept: { notes: { id: [box, due] }, steps: { id: [stars, rounds] } }. Another version of this page can have written it. */
 export function memoryOf(old) { const pair = v => Array.isArray(v) && v.length === 2 && v.every(n => Number.isFinite(n) && n >= 0), clean = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, v]) => pair(v))); return { notes: Object.fromEntries(Object.entries(clean(old?.notes)).map(([k, [b, d]]) => [k, [Math.min(RESTS.length - 1, Math.round(b)), d]])), steps: Object.fromEntries(Object.entries(clean(old?.steps)).map(([k, [s, n]]) => [k, [Math.min(3, Math.round(s)), Math.round(n)]])) }; }
 /** Keeps the first answer to a thing. right, quick: true or false. now: milliseconds. A right answer before its time changes nothing: ten answers in one minute are not ten days. */
-export function learn(memory, id, { right, quick = true }, now) { const [box, due] = memory.notes[id] || [0, 0]; if (!right) memory.notes[id] = [0, now]; else if (due <= now) { const next = Math.min(RESTS.length - 1, quick ? box + 1 : Math.max(1, box)); memory.notes[id] = [next, now + RESTS[next]]; } }
+export function learn(memory, id, { right, quick = true }, now) { const [box, due] = memory.notes[id] || [0, 0]; if (!right) memory.notes[id] = [0, now]; else if (due <= now) { const next = Math.min(RESTS.length - 1, quick ? box + 1 : Math.max(box, Math.min(SLOWLY, box + 1))); memory.notes[id] = [next, now + RESTS[next]]; } }
 /** Which things of a pool come in a round, n of them. First what is due or was wrong, then at most `fresh` new ones in the order of teaching, then what is known. In a small pool a thing comes again, but never twice in a row. */
 export function choose(pool, memory, now, n, random, fresh = 4) {
   const box = p => memory.notes[p.id], due = pool.filter(p => box(p) && box(p)[1] <= now).sort((a, b) => box(a)[0] - box(b)[0] || box(a)[1] - box(b)[1]), new_ = pool.filter(p => !box(p)).slice(0, fresh), rest = shuffled(pool.filter(p => box(p) && box(p)[1] > now), random), base = [...due, ...new_, ...rest].slice(0, n), out = shuffled(base, random); if (!base.length) return out;
@@ -187,6 +187,8 @@ export function round(step, { player, clef, memory, now, random = Math.random, p
   const pool = poolOf(step, player, clef), own = new Set(pool.map(p => p.id)), old = step.kind !== 'name' ? [] : COURSE.slice(0, COURSE.indexOf(step)).filter(s => s.kind === 'name').flatMap(s => poolOf(s, player, clef)).filter((p, i, all) => !own.has(p.id) && memory.notes[p.id]?.[1] <= now && all.findIndex(q => q.id === p.id) === i).slice(0, 3);
   const list = choose(pool, memory, now, n - old.length, random); old.forEach((p, i) => list.splice(2 + 3 * i, 0, p)); return list.map(p => p.make(random));
 }
+/** How far a tap may be beside its note and still be in time, as a part of a beat. Children of 8 scatter by about 9 percent of a beat (Thompson and others, 2015), adults without training by 4 to 8, and musicians by about 5 or less. The first steps have room for a child, and the last ones for an amateur with some practice. */
+export const roomOf = step => .2 - .02 * step.floor;
 /** What the teacher shows before a round: a question without an answer, and the names under its notes. */
 export function cardOf(step, player, clef, names) {
   const all = notesOf(step.id, player, clef), words = list => list.map(w => wordOf(w, names)), low = marksOf(player, clef)[0], room = steps(player, clef, -1, 9), a = room.includes(low + 2) ? low : low - 2;
@@ -200,6 +202,18 @@ export function cardOf(step, player, clef, names) {
 export const seeded = seed => { let n = seed * 7919 + 1; return () => (n = (n * 16807) % 2147483647) / 2147483647; };
 
 // ---- the result ----
+/** The share from which a line in time is fine: a bead moves, and the MetroGnome lifts his hat. */
+export const FINE = .8;
+/** What the teacher says after a line in time: first what was right, then one thing to do. r: from result() in timing.js. */
+export function praise({ of, good, near, early, missed, extra, slips, share }) {
+  const hit = good + near, all = `All ${of} notes`, some = n => `${n} note${n > 1 ? 's' : ''}`, names = slips ? ` ${slips > 1 ? `${slips} names were` : 'One name was'} another one.` : '';
+  if (!hit) return extra ? 'Your taps came at other places. Hear the line, and then try it once more.' : 'No tap came. Hear the line, and then tap where each note begins.';
+  if (missed && extra) return `${some(hit)} of ${of} came at the right place. Hear the line, and then try it once more.${names}`;
+  if (missed) return `${share >= FINE ? 'Good. ' : ''}${some(hit)} of ${of} came at the right place, and ${missed > 1 ? `${missed} had` : 'one had'} no tap.${names}`;
+  if (extra) return `${share >= FINE ? 'Good. ' : ''}${all} are there, and ${extra > 1 ? `${extra} taps were` : 'one tap was'} too many.${names}`;
+  if (near && share < 1) return `The rhythm is right. ${some(good)} came in time, and ${near} a little beside it. Listen to the clicks.${names}`;
+  return `Very good. ${all} are right${near ? `, and ${near > 1 ? `${near} came a little beside the beat` : `one came a little ${early ? 'early' : 'late'}`}` : ' and in time'}.${names}`;
+}
 /** Stars for a round. share: the part that was right at the first try, 0 to 1. One star opens the way, and nothing closes it. */
 const starsOf = share => (share >= .97 ? 3 : share >= .8 ? 2 : share >= .6 ? 1 : 0);
 /** Where the progress of a step is kept. A rhythm is the same in each clef. */

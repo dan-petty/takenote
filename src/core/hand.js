@@ -1,6 +1,6 @@
 // Finds the beats in the movement of a hand that conducts. The beat is the lowest point, where the movement turns up again: Gehrkens, Essentials in Conducting (1919). No imports, so that node can test it.
 /** Parts of the height of the place where the hand moves. RISE: so far it must come up again before the turn counts, and no trembling does that. FALL: so far it must have come down before. EDGE: the turn is timed between two points so far above the lowest one. */
-const RISE = .016, FALL = .05, EDGE = .008;
+const RISE = .016, FALL = .035, EDGE = .008;
 /** A turn after less than this part of the usual time is the rebound of the beat before it. */
 const SOON = .45;
 /** A turn that comes sooner than DUE of the usual time must be a good part of the usual movement, or it is a rebound or a loop. Later each turn is a beat, because a soft place can begin at once. FIRST: the same in seconds, while there is no usual time. */
