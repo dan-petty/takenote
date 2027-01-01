@@ -152,6 +152,7 @@ Ideas and Take part show small groups of figures, and under each group the text 
 - The address is `practice-<id>`, or `practice-<id>-<rest>`. The room gets only the rest in `arg`, and `setArg(rest)` writes the whole address. `practice-metrognome-96-3.4` opens the MetroGnome with 96 beats a minute in 3/4.
 - `side` already has the buttons of the rooms. Add the box `part-panel` with the class `practice` for the look of `src/scenes/practice.css`: `.fields` for labels with a list or a switch, `.lamps` for the row of beats.
 - `practice-read-violin-treble-lines` opens the note-reading game for a violin, in the treble clef, at the step "The five lines". The clef and the step can be missing.
+- `practice-play-clarinet-band-joy` opens "Play along" with the clarinet and the "Ode to Joy". One of the two can be missing: then the last choice of the visitor stays.
 - Results may stay in `localStorage` of the device, inside `try`. Nothing is sent.
 
 These parts are for each scene, for example for a game or for the studies of a guide:
@@ -162,7 +163,7 @@ These parts are for each scene, for example for a game or for the studies of a g
 | `src/core/arm.js` | The arm that holds the baton: `armAt(place)` gives his elbow, his hand and the point of the baton for each place of `pose`. Plain arithmetic, tested in Node |
 | `src/instruments/build/gnome.js` | The figure: `gnome(kit, { box })` returns `{ node, put, light, moves, lamp }` |
 | `src/core/calm.js` | "No flashing", one choice for the whole page: `calm.on`, and the switch `noFlashing()` for each room in which he beats. With it his lamp rests, and a line under the number shows the beat (`:root[data-calm]` in `practice.css`). It is on from the start when the system asks for less motion. A new sign of the beat must obey it, and nothing may flash the whole picture |
-| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and the stage use it. `stand(x, y, high)` puts him at a place of the screen, in pixels: call it in `pin()` |
+| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page, the stage and "Play along" use it. `stand(x, y, high)` puts him at a place of the screen, in pixels: call it in `pin()`. `look` says from where one sees him there. `lead({ beats })` takes beats that are ready, such as a count of one bar |
 | `src/core/passing.js` | Music that goes by: which notes have a body (`Passing`), how fast it goes (`paceOf`), how large the drawing can be (`largest`), and the pages for a visitor who wants no motion (`turned`). Plain arithmetic, tested in Node |
 | `src/core/timing.js` | For a visitor who plays in time: the count before a line (`countIn`), the judge of each tap, who learns what is usual for the visitor (`judge`), and the delay of a device from taps with a click (`delayOf`). Plain arithmetic, tested in Node |
 | `src/core/delay.js`, `src/scenes/practice/measure.js` | The sound delay of this visitor: the value for the whole page (`delayOn`), and the short test that finds it (`measure`). See [The sound delay](#the-sound-delay) |
@@ -211,6 +212,23 @@ The note-reading game:
 const board = new Board(eng, [topLeft, topRight, bottomLeft]); // three points of the drawing
 await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(sign, 'yes', 'G'); board.point(sign); board.place(); // board.place() in tick(), and board.end() at the end
 ```
+
+"Play along", for a visitor who has a real instrument in his hands:
+
+| File | What it does |
+| --- | --- |
+| `data/band/` | The pieces, each with a file for the band and one with the tune for all. See [DATA.md](DATA.md#pieces-to-play-along) |
+| `src/core/band.js` | Who can play which part and in which octave (`partOf`), what he reads (`pageOf`), what sounds when (`program`), and which lines stand on the page at each second (`placeAt`). Plain arithmetic, tested in Node |
+| `src/core/stand.js` | The large notes: how large and how many (`arranged`), and the place that moves in them (`Stand`) |
+| `src/scenes/practice/play.js` | The room |
+
+- All lines are engraved before the music begins. While it plays, only the column and one note change, so that a slow phone has its time for the sound.
+- Nobody turns a page, because both hands are on the instrument. The page has two halves. While one of them is played, the other one shows what comes next. It changes one beat after the place has left it.
+- The lines do not go as one band that moves to the left: a beginner then loses the place where he looks. They stand still, as on paper.
+- `arranged()` takes as many bars as possible in a size that one can read from one arm away. On a small phone eight bars ahead count more than a few pixels.
+- To give one more instrument the tune, add a line to `TUNE` in `band.js`: so many half steps from the trumpet. `node tools/check.mjs` and `node --test src/core/band.test.mjs` then say whether these notes are in its range, whether they stand near the staff, and whether there is a sound for them.
+- In "Play" the band leaves out each note that the visitor has in the same moment. Else he hears the band and thinks that it was he.
+- Nothing in this room hears the visitor. So no text may say that he played well.
 
 The conducting game:
 

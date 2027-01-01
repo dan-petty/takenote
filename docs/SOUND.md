@@ -91,7 +91,7 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 | `strokes` | Clicks of the MetroGnome, `{ role, start }`, exact to the sample | |
 | `patience` | Milliseconds until the next recording must be there. While they arrive, the music waits for all of them | 6000, in the way for Firefox on Android 20000 |
 
-A game that counts the beat must not set `free`.
+A game that counts the beat must not set `free`. "Play along" gives the clicks of its first bar as `strokes` and moves the music behind them with `program()` of `src/core/band.js`, so both have the same clock.
 
 A phone cannot play forty voices at once. Firefox needs about nine times as much work for a voice that plays at another pitch than its recording, and each calculated note stops the page while it is made. So the player mixes the piece ahead of time:
 
@@ -273,7 +273,7 @@ Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms,
 
 A visitor can report a sound with a form on GitHub or by email. `src/core/report.js` writes both, with the same lines: the page, the sounds that it has asked for (at most 8, the newest one first), the way of the sound, and the browser. To hear what the visitor heard, put the way into the address of the page before the `#`: `?sound=file` for “by file” and `?sound=live` for “live”. A sound that is new on the page needs no work for this, because `about()` of the player remembers it.
 
-When a recording does not load, the player calls `failed()`, and the line under the title says it with the same links. MetroGnome and Conduct say it in their own line. A sound that is no instrument, such as the soft click, tells its name with `remember()`.
+When a recording does not load, the player calls `failed()`, and the line under the title says it with the same links. MetroGnome and Conduct say it in their own line. In "Play along" one sees the line under the title after the music. A sound that is no instrument, such as the soft click, tells its name with `remember()`.
 
 ## The pace
 
