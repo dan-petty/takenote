@@ -2,10 +2,9 @@
 // It lies along +y: his hand is at 0, the point at BATON, the lower end at -HEEL. A place on it is a height and a turn: 0 is above while he leads, .25 looks to who stands in front of him, .5 is below. No library and no chance: it is the same staff each time.
 import { M, shade } from '../../core/materials.js';
 import { BATON, HEEL } from '../../core/arm.js';
+import { GRIP } from './hands.js';
 import { pipe, skin, widthOf } from './shapes.js';
 const TAU = 2 * Math.PI, WOOD = M.silvered, WORN = M.walnut, NEW = M.spruce, BARK = shade(M.leather, .02);
-/** How far his fist is from his wrist: there the wood goes through it. */
-export const GRIP = .028;
 /** The middle of the wood, [height, below, to the front]: straight where he holds it, then one large bend up to the first knot and one down to the second, and the rest runs out to the point. */
 const LINE = [[-HEEL, .052, .004], [-.112, .046, .003], [-.07, .036, -.002], [-.03, .03, 0], [0, GRIP, 0], [.05, .026, 0], [.1, .027, 0], [.16, .029, .002], [.2, .02, .012], [.235, -.008, .022], [.27, -.027, .018], [.305, -.022, 0], [.345, .002, -.022], [.39, .03, -.03], [.435, .049, -.018], [.475, .052, .006], [.51, .038, .02], [.555, .01, .018], [.61, -.007, .004], [.66, -.008, -.004], [.72, -.004, -.002], [.8, -.001, 0], [BATON, 0, 0]];
 /** Its half width: a swell at the lower end, so that it does not slip out of a hand, and two knots. */
@@ -23,11 +22,6 @@ const dull = m => { const n = m.geometry.attributes.normal; for (let i = 0; i < 
 /** The point takes the light as if all of it looked up and ahead, from whatever side one sees it: it must be clear at each moment of a beat. */
 const lit = m => { const n = m.geometry.attributes.normal; for (let i = 0; i < n.count; i++) { const v = [n.getX(i) * .4 + .3, n.getY(i) * .4 + .7, n.getZ(i) * .4 - .35], l = Math.hypot(...v); n.setXYZ(i, ...v.map(q => q / l)); } return m; };
 
-/** His right hand around it, closed as one closes a hand around a handle: the back of the hand at the wrist, four fingers that go around the wood from outside, and the thumb on it, toward the point. */
-export const fist = hint => {
-  const palm = row(0, Math.PI, 7, a => Array.from({ length: 10 }, (_, j) => [.044 * Math.max(.02, Math.sin(a)) * Math.sin(j / 10 * TAU), -.044 * Math.cos(a), .002 + .046 * Math.max(.02, Math.sin(a)) * Math.cos(j / 10 * TAU)])), KNUCKLES = [[-.042, .016], [-.037, .031], [-.028, .0345], [-.0205, .0315], [-.018, .0315], [-.0095, .0355], [-.001, .0325], [.0015, .0325], [.01, .036], [.018, .033], [.0205, .033], [.0285, .035], [.0365, .031], [.041, .016]];
-  return [skin(palm, hint, { around: true, flip: true }), skin(KNUCKLES.map(([y, r]) => row(-2.6, 1.5, 7, (a, f) => { const k = r - (f === 1 ? .012 : 0); return [k * Math.sin(a), y + .004 * Math.cos(a), GRIP + k * Math.cos(a)]; })), hint, { flip: true }), pipe([[.02, -.02, -.006], [.034, .004, .002], [.034, .034, .01], [.026, .058, .016], [.021, .07, .019]], t => [.012, .0165, .0155, .0135, .006][Math.round(4 * t)], hint, { sides: 6 })];
-};
 /**
  * Its parts: { near, far }, two lists of meshes. far is the same staff for a small picture, in the same place and with the same point, as his face has a simpler drawing too: there the bends, the dark strip on the gray wood, the twig at the first knot and the new wood of the point carry it alone, without the furrows.
  */
