@@ -1,4 +1,4 @@
-/* The pages that one reads: "Ideas" and "Join in". See src/core/reading.js, which knows the same sizes. A wide page has three rows: the words above, the drawing, and the texts, each under its own group of figures. */
+/* The pages that one reads: "Questions" and "Join in". See src/core/reading.js, which knows the same sizes. A wide page has three rows: the words above, the drawing, and the texts, each under its own group of figures. */
 :root[data-reads] :is(.turn,#home,#labels){display:none!important}:root[data-reads] #view{cursor:default;touch-action:auto}:root[data-reads] #stage[style*=pointer] #view{cursor:pointer}
 .lead h2{margin:0;font-weight:600;line-height:1.15;text-wrap:balance}.lead p{margin:0}.lead p span{color:var(--soft)}
 #part-panel.reads{margin:0;border:0;padding:0 24px 28px;font-size:15px;line-height:1.42;outline-offset:-2px}#part-panel.reads h3{margin:0 0 2px;font-size:18px;line-height:1.2}#part-panel.reads h4{margin:0 0 1px;font-size:.93em;font-weight:600;color:var(--soft)}#part-panel.reads .when{margin:0;font-size:.93em}#part-panel.reads .who{font-size:.96em}#part-panel.reads li{margin:0 0 2px}

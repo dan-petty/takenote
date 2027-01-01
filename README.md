@@ -17,12 +17,12 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 | Workshop | Instruments and mechanisms that you can take apart, with a list of their parts. Play a note, and the drawing shows what moves and what swings |
 | World | A map like a board game, with each instrument at its home. Choose a region to come closer, move a slider through the years, or follow a family of instruments from land to land. Each region has a short story with its sources |
 | Join in | 33 ways to make music, at any age and any level. You complete a sentence about yourself, and the page shows what fits, with a first step. It also tells what comes near and what is in the way |
-| How to play | A jointed wooden figure shows how one sits or stands with an instrument, and what to practice from the first weeks to a player of many years. It moves through exercises for the body, and the page tells when to rest and when to see a doctor |
+| Learn | A jointed wooden figure shows how one sits or stands with an instrument, and what to practice from the first weeks to a player of many years. It moves through exercises for the body, and the page tells when to rest and when to see a doctor |
 | Practice | The MetroGnome beats the time like a conductor. You choose the tempo, the meter and what clicks between the beats. He can get faster step by step, or be silent for some bars while you keep the time. In another game you stand in front of nine ensembles, from Mantua in 1607 to Munich in 1910, and the players follow your hand. A third one teaches you to read notes, from the first landmark to a line of a real piece in time. And you can play along with an instrument, or hum, sing or whistle: a beginner band plays five pieces with you, and large notes show the place. Under each note stands how your hands make it: the holes, the valves, the strings or the keys. If you want, the page listens: a dot under each note shows if you are high or low, soft or loud, and right notes get a check mark |
 | Score | Short pieces as a score that you can play. You can change the text of the score, or write your own |
 | Range | One keyboard from the lowest to the highest note of music, and above it the notes that each instrument can play |
 | Sound | Why things make tones, and why a flute does not sound like a clarinet. Large strings, tubes, bars and skins swing in slow motion, and you change them |
-| Ideas | 42 questions on which people do not agree, for example how a child should begin, or if music can heal. Three to five views stand side by side, each with its critics and its sources. The page does not say who is right |
+| Questions | 42 questions on which people do not agree, for example how a child should begin, or if music can heal. Three to five views stand side by side, each with its critics and its sources. The page does not say who is right |
 
 | | | |
 | --- | --- | --- |
@@ -142,9 +142,9 @@ If the site gets another address, change the `canonical` link, `og:url` and `og:
 - A range is the usual one. Good players go further.
 - The map counts the instruments of this page and not the music of a region. The page began with the orchestra and the studio, so Europe and North America still have the most.
 - We wrote about the instruments of many peoples from books, archives and pages on the web. No member of the communities has read these texts yet. If something is wrong, please tell us.
-- The page How to play gives general information. It is no medical advice, and it does not take the place of a teacher, a doctor or a physiotherapist.
+- The page "Learn" gives general information. It is no medical advice, and it does not take the place of a teacher, a doctor or a physiotherapist.
 - We seldom know exactly where each player sat. If a source tells it, the page of the ensemble says so.
-- Ideas shows the views that we found, and not all that exist. The pages "Ideas" and "Join in" give general information. They do not replace a doctor or a therapist.
+- The page "Questions" shows the views that we found, and not all that exist. The pages "Questions" and "Join in" give general information. They do not replace a doctor or a therapist.
 - TakeNote is an independent project. The makers of the instruments have no part in it and do not endorse it. Their names and trademarks belong to them.
 
 ## License

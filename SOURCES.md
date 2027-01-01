@@ -288,8 +288,8 @@ The texts were written for this project. Each fact has a link to its source, on 
 - Instruments: 423 instruments with 2785 sources, in `data/instruments/`.
 - Parts of the models: 72 models with 542 sources, in `data/parts/`.
 - Ensembles: 24 ensembles with 94 sources, in `data/ensembles.json`.
-- How to play: the guides and 32 exercises with 912 sources, in `data/play/`.
-- Ideas: 42 questions with 420 sources, in `data/ideas/`.
+- Learn: the guides and 32 exercises with 912 sources, in `data/play/`.
+- Questions: 42 questions with 420 sources, in `data/ideas/`.
 - Tips for somebody who plays along: 12 tips with 12 sources, in `data/tips.json`.
 - Fingerings for who plays along: 62 players with 101 sources, in `data/fingers.json`.
 - Join in: 33 ways with 187 sources, in `data/ideas/take-part.json`.

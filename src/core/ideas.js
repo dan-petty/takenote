@@ -1,4 +1,4 @@
-// The questions of "Ideas": their fields, their addresses and the order of their views. Without three.js, for the page, the tools and the tests.
+// The page "Questions": their fields, their addresses and the order of their views. Without three.js, for the page, the tools and the tests.
 /** The fields in the order of the page. id: the file in data/ideas/. */
 export const FIELDS = [['learning', 'Learning'], ['appreciating', 'Listening'], ['culture', 'Culture'], ['science', 'Science'], ['education', 'School']].map(([id, name]) => ({ id, name }));
 /** "start.3" is the question start and its third view on the page: { id, view }. */

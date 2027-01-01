@@ -10,10 +10,10 @@ export const scenes = [
   { id: 'workshop', name: 'Workshop', suits: 'copper', look: arg => of((modelOf(arg) || catalogue[0]).era), load: () => import('./workshop.js') },
   { id: 'world', name: 'World', suits: 'chromo', far: true, load: () => Promise.all([import('./world.js'), sheet('world')]).then(([m]) => m) },
   { id: 'join', name: 'Join in', suits: 'chromo', load: () => import('./join.js') },
-  { id: 'play', name: 'How to play', suits: 'poster', load: () => import('./play.js') },
+  { id: 'play', name: 'Learn', suits: 'poster', load: () => import('./play.js') },
   { id: 'practice', name: 'Practice', suits: 'chromo', load: () => import('./practice.js') },
   { id: 'score', name: 'Score', suits: 'chromo', look: arg => of(eraOfPiece(arg)), load: () => import('./score.js') },
   { id: 'range', name: 'Range', suits: 'sleeve', load: () => import('./range.js') },
   { id: 'sound', name: 'Sound', suits: 'chromo', look: arg => of(arg === 'circuit' ? 6 : 3), load: () => import('./sound.js') }, // Helmholtz explained the partials of a tone in 1863, so the scene looks like a book of his time. Only the circuit is younger
-  { id: 'ideas', name: 'Ideas', suits: 'chromo', load: () => import('./ideas.js') },
+  { id: 'ideas', name: 'Questions', suits: 'chromo', load: () => import('./ideas.js') },
 ];

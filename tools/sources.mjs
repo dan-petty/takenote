@@ -32,7 +32,7 @@ The texts were written for this project. Each fact has a link to its source, on 
 - Instruments: ${lib.size} instruments with ${refs(facts)} sources, in \`data/instruments/\`.
 - Parts of the models: ${parts.length} models with ${refs(parts)} sources, in \`data/parts/\`.
 - Ensembles: ${ensembles.items.length} ensembles with ${refs([ensembles])} sources, in \`data/ensembles.json\`.
-${plays.length ? `- How to play: the guides and ${plays.reduce((n, f) => n + (f.exercises?.length || 0), 0)} exercises with ${refs(plays)} sources, in \`data/play/\`.\n` : ''}- Ideas: ${questions.length} questions with ${refs(fields)} sources, in \`data/ideas/\`.
+${plays.length ? `- Learn: the guides and ${plays.reduce((n, f) => n + (f.exercises?.length || 0), 0)} exercises with ${refs(plays)} sources, in \`data/play/\`.\n` : ''}- Questions: ${questions.length} questions with ${refs(fields)} sources, in \`data/ideas/\`.
 - Tips for somebody who plays along: ${Object.values(tips.tips).flatMap(Object.values).length} tips with ${refs([tips])} sources, in \`data/tips.json\`.
 - Fingerings for who plays along: ${Object.keys(hands.players).length} players with ${Object.keys(hands.sources).length} sources, in \`data/fingers.json\`.
 - Join in: ${join.ways.length} ways with ${refs([join])} sources, in \`data/ideas/take-part.json\`.

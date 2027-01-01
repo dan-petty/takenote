@@ -41,7 +41,7 @@ export default {
 | `pin()` | After each move of the camera, for a thing that keeps its place on the screen. Give it `userData.loose = true`: then a view from above does not try to fit it |
 | `grab({ x, y })` | A finger or the left mouse button goes down there. Return a function `(dx, dy) => …` that takes the movement, or null, and then the drawing moves as always |
 | `rests` | `true` for a drawing in which nothing moves by itself, also no line. A scene in which only the music moves something gives a getter, such as the score: it rests while nothing plays. The page then draws only after `eng.touch()`, `eng.tune()` or a move of the camera. `tick` still runs, and after `eng.stir()` the page draws the small part without the labels |
-| `reads` | `true` for a page that one reads: [Ideas and Join in](#pages-that-one-reads). The camera then stands still, and a wheel or a finger over the drawing moves nothing in it |
+| `reads` | `true` for a page that one reads: ["Questions" and "Join in"](#pages-that-one-reads). The camera then stands still, and a wheel or a finger over the drawing moves nothing in it |
 | `room()` | What covers the stage, for a page that lays itself out: `[right, bottom, top, margin]` in pixels. Leave it out, and the page measures the text beside the drawing |
 | `print()` | What a saved picture shows besides the drawing: `{ texts: [element], bottom }`. `bottom` is the height that the picture leaves out below |
 | `keys` | `{ id, range: [low, high, middle], pads, shift, tone }`: shows the keyboard for the instrument `id`: three octaves, or two or one in a narrow window, around the usual note `middle`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes. `tone(n)`: for an instrument with a scale of its own, the key that sounds for the key `n` and how far it bends, as `{ note, bend }` from `src/core/tuning.js`. The other keys are pale |
@@ -103,11 +103,11 @@ A whole section of a piece has named places. `Chapters` in `src/core/chapters.js
 
 ## The row of scenes
 
-`src/scenes/index.js` has the eleven scenes in the order of the menu: Stage, Instruments, Workshop, World, Join in, How to play, Practice, Score, Range, Sound, Ideas. The rule: first what one looks at, then what one does, then what explains it.
+`src/scenes/index.js` has the eleven scenes in the order of the menu: Stage, Instruments, Workshop, World, Join in, Learn, Practice, Score, Range, Sound, Questions. The rule: first what one looks at, then what one does, then what explains it.
 
 - Stage, Instruments, Workshop and World are the drawings that most people come for. The files of the World are large, so nothing loads them before somebody opens it or points at a door to it (`far`): not the first page, not the scenes that the page gets ahead of time, and `tools/preload.mjs` does not name them.
-- "Join in", "How to play" and "Practice" stand together, because they help a person to begin and to go on. "Join in" is the first of them: a phone shows only the start of the row, and a shy beginner must see that this page is there. Score is the last thing that one does.
-- Range, Sound and Ideas explain what one saw and did.
+- "Join in", "Learn" and "Practice" stand together, because they help a person to begin and to go on. "Join in" is the first of them: a phone shows only the start of the row, and a shy beginner must see that this page is there. Score is the last thing that one does.
+- Range, Sound and Questions explain what one saw and did.
 
 A new scene goes to the end of its group. The keys `1` to `9` and `0` count along the row, so the names behind it get other keys, and the last name has none. The search and the text pages have their own orders, because people type and read there: see `lists()` in `tools/search.mjs` and `KIND` in `tools/pages.mjs`.
 
@@ -118,7 +118,7 @@ A new scene goes to the end of its group. The keys `1` to `9` and `0` count alon
 | 915x412 | The eleven names in one row |
 | 486x825 | Stage, Instruments, Workshop, World and Join in, complete. A stroke to the side brings the others |
 
-Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 396 px in the style with the widest letters. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or a twelfth scene needs a new measure in all styles.
+Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 399 px in the style with the widest letters. When "Learn" does not fit there, it goes to the second row, and that row has room for it. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or a twelfth scene needs a new measure in all styles.
 
 ## Text pages and their links
 
@@ -143,7 +143,7 @@ A chat shows a picture beside a link: `assets/share/<folder>-<id>.jpg`, from `no
 
 ## Pages that one reads
 
-"Ideas" and "Join in" show small groups of figures, and under each group the text that belongs to it. `reading(app, { ... })` of `src/core/reading.js` makes such a page and returns the content of the scene. Its look is in `src/scenes/ideas.css`.
+"Questions" and "Join in" show small groups of figures, and under each group the text that belongs to it. `reading(app, { ... })` of `src/core/reading.js` makes such a page and returns the content of the scene. Its look is in `src/scenes/ideas.css`.
 
 | Name | Meaning |
 | --- | --- |

@@ -44,7 +44,7 @@ function numbers(x, { cite }) {
   for (const s of x.sizes) rows.push([s.name, `${number(s.value)} ${esc(s.unit)}${cite(s.ref)}`]); if (x.materials?.length) rows.push(['Made of', esc(x.materials.join(', '))]); if (x.hs) rows.push(['Hornbostel-Sachs number', esc(x.hs)]); return table(rows);
 }
 
-/** The pages of the scene How to play. All statements stand in the order in which the scene shows them, with the kind of their evidence and their sources. */
+/** The pages of the scene "Learn". All statements stand in the order in which the scene shows them, with the kind of their evidence and their sources. */
 const proof = (x, { cite }) => `${x.evidence ? ` <small>(${PROOF[x.evidence]})</small>` : ''}${[x.ref, ...(x.also || [])].map(cite).join('')}`, under = (title, body) => (body ? `<h3>${title}</h3>\n${body}\n` : ''), inOrder = l => (l.length ? `<ol>\n${l.map(x => `<li>${x}</li>`).join('\n')}\n</ol>` : ''), HURTS = `<p class="soft">Stop when something hurts. <a href="${up}${pageOf('play', 'rest')}#when-to-stop">When to stop, and who helps</a>.</p>`, warned = `<p><b>${CARE}</b></p>\n`;
 const ways = (l, s) => (l.length ? `<dl>\n${l.map(t => `<dt>${esc(t.name)}</dt><dd>${p(t.how, proof(t, s))}${t.try || t.dose ? `<p>Try: ${esc(t.try || t.dose)}</p>` : ''}${t.care ? `<p>Care: ${esc(t.care)}</p>` : ''}</dd>`).join('\n')}\n</dl>` : '');
 /** The guide of an instrument, step by step from the first weeks to a player of many years. */
@@ -95,7 +95,7 @@ export function things() {
   out.push(...asked(), ...taking()); return out;
 }
 const WHERE = { home: 'At home', room: 'In a room with others', out: 'Outside or in a hall' }, SOUND = { silent: 'Nobody else hears it', quiet: 'Quiet', loud: 'Loud' }, cap = s => s[0].toUpperCase() + s.slice(1);
-/** A page of "Ideas" or "Join in" in the form of things(). */
+/** A page of "Questions" or "Join in" in the form of things(). */
 const entry = (scene, arg, name, what, body) => ({ path: pageOf(scene, arg), scene, arg, name, title: name, what, body, about: { '@type': 'Thing', name }, image: null });
 /** The names of all doors, as the search box has them, and a row of links to them. */
 const names = new Map(lists().flatMap(k => k.items.map(([arg, name]) => [`${k.scene}:${arg}`, name]))), row = (title, doors) => (doors?.length ? `<p><b>${title}</b> ${doors.map(d => link(d, names.get(d) || cap(go(d).arg.replaceAll('-', ' ')))).join(', ')}</p>` : ''), to = (scene, ids = []) => ids.map(id => `${scene}:${id}`);

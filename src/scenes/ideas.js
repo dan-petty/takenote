@@ -1,4 +1,4 @@
-// Ideas: 42 questions about music on which people do not agree. The list shows all of them, and the page of a question shows its views beside each other, the oldest first, each with its critics and its sources. The page does not say who is right.
+// Questions: 42 questions about music on which people do not agree. The list shows all of them, and the page of a question shows its views beside each other, the oldest first, each with its critics and its sources. The page does not say who is right.
 // An address is the id of a question, and after a point the number of a view on the page: start.3.
 import { button, cite, credits, el } from '../core/notes.js';
 import { yearText } from '../core/ages.js';

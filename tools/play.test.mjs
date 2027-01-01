@@ -1,4 +1,4 @@
-// The figure of the scene How to play with each small model, as src/scenes/play.js puts them together. The tests in src/core/ know no model.
+// The figure of the scene Learn with each small model, as src/scenes/play.js puts them together. The tests in src/core/ know no model.
 import test from 'node:test'; import assert from 'node:assert/strict'; import { kit, list } from './crowd.mjs'; import { guides, lib } from './data.mjs';
 import { faults, state } from '../src/core/figure.js'; import { playing } from '../src/core/poses.js';
 test('each player reaches the instrument with the hands that its model asks for, turns no joint too far, and has no arm in the body', () => {
