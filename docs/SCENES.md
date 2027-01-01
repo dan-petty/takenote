@@ -64,7 +64,7 @@ In a small window the title, the buttons and the panel need the corners of the d
 
 - A floor of the kind `KIND.ground` may reach behind the buttons and the panel. Behind the title it may not, or only a little.
 - What has `userData.loose = true` may reach behind the buttons, but not behind the title or the panel. In the World this is the sea.
-- When the labels find no room for all names there, the page tries a few smaller sizes, down to three quarters, and takes the best one. A name is worth a tenth of the size. A turned phone tries only one.
+- When the labels find no room for all names there, the page tries a few smaller sizes, down to three quarters, and takes the best one. A name is worth a tenth of the size. A turned phone tries only one. No line goes through the words of another name: there one of the two names goes too.
 - A view that the visitor moved or made larger stays where it is. A narrow phone and a drawing with `fits()` have their own rules.
 - Write short words under the title: each line takes height from the drawing.
 

@@ -1,6 +1,6 @@
 // Numbered callouts: leader lines and text on top of the canvas. labels.js finds the places, this file draws them and moves them.
 import { Vector3 } from 'three';
-import { solve, faults, fit, below, cross } from './labels.js';
+import { solve, surplus, faults, fit, below, cross } from './labels.js';
 import { wrap } from '../graph/letters.js';
 const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; };
 export class Callouts {
@@ -76,7 +76,7 @@ export class Callouts {
     const place = () => { set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 }); }, fill = () => {
       place();
       for (let k = 0; k < 30 && list.length > 1; k++) {
-        const all = set.map((c, j) => ({ j, cost: c.cost, keep: !!list[j].o.i.keep })).sort((a, b) => a.keep - b.keep || b.cost - a.cost || b.j - a.j); let bad = all.filter(b => b.cost > 1200); if (bad[0]?.keep) bad = all.slice(0, 1); // where a main name has no room, the dearest of the others goes
+        let bad = surplus(set, j => !!list[j].o.i.keep);
         if (!bad.length && parts.size) bad = set.map((c, j) => ({ j, c })).filter(({ j, c }) => (long(c) && !list[j].o.i.keep) || set.some((d, i) => i < j && meet(c, d, shelf))).slice(-1); // between many countries, a crossing or a line across the whole map leads the eye to the wrong one
         if (!bad.length) break; const out = new Set(bad.slice(0, Math.max(1, bad.length >> 2)).map(b => b.j)); /* many at once when many have no room: each round takes time */ for (const j of out) list[j].o.i.off = null; list = list.filter((_, j) => !out.has(j)); place();
       } // no room: one label less is better than two on top of each other

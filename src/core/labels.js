@@ -93,9 +93,16 @@ export function solve({ items, ink, bounds, avoid = [], shelf = SHELF, least = 0
   for (let round = 0; round < 6; round++) { let moved = false; for (let i = 0; i < N; i++) { const c = win[i], tries = []; if (c.firm || c.flat) continue; for (const d of [-12, -6, -3, 3, 6, 12]) tries.push([c.e.x + d, c.e.y], [c.e.x, c.e.y + d]); for (let j = 0; j < N; j++) if (j !== i && win[j].right === c.right && Math.abs(win[j].e.x - c.e.x) < 60) tries.push([win[j].e.x, c.e.y], [win[j].e.x, c.e.y - 8], [win[j].e.x, c.e.y + 8]); let best = c, m = trouble(c, win, i) - .05; for (const [x, y] of tries) { const q = make(i, c.t, x, y, c.right), s = trouble(q, win, i); if (s < m) { m = s; best = q; } } if (best !== c) { win[i] = best; moved = true; } } if (!moved) break; }
   return win.map((c, i) => ({ ...c, cost: trouble(c, win, i) }));
 }
+/** Does the line of one label go through the words of the other one? */
+const struck = (a, b) => through(a.t, a.e, b.box) || through(b.t, b.e, a.box);
+/** Which labels of solve() must go, [{ j }], the dearest first: all that have no room, or else one of two where a line goes through words. keep(j): a main name stays, and where it has no room the dearest of the others goes. */
+export function surplus(set, keep = () => false) {
+  const all = set.map((c, j) => ({ j, cost: c.cost, keep: keep(j) })).sort((a, b) => a.keep - b.keep || b.cost - a.cost || b.j - a.j), bad = all.filter(b => b.cost > 1200);
+  if (bad.length) return bad[0].keep ? all.slice(0, 1) : bad; return all.filter(({ j, keep }) => !keep && set.some((d, i) => i !== j && struck(set[j], d))).slice(0, 1);
+}
 /** What is wrong with a set of places: the numbers that a check compares. */
 export function faults(set, ink) {
   const f = { labels: set.length, overlaps: 0, crossings: 0, struck: 0, onInk: 0, length: 0 };
-  set.forEach((a, i) => { f.length += Math.hypot(a.e.x - a.t.x, a.e.y - a.t.y) / set.length; if (ink && ink.mean(a.box) > .06) f.onInk++; for (let j = 0; j < i; j++) { const b = set[j]; if (hits(a.box, b.box, 0, 0)) f.overlaps++; if (cross(a.t, a.e, b.t, b.e)) f.crossings++; if (through(a.t, a.e, b.box) || through(b.t, b.e, a.box)) f.struck++; } });
+  set.forEach((a, i) => { f.length += Math.hypot(a.e.x - a.t.x, a.e.y - a.t.y) / set.length; if (ink && ink.mean(a.box) > .06) f.onInk++; for (let j = 0; j < i; j++) { const b = set[j]; if (hits(a.box, b.box, 0, 0)) f.overlaps++; if (cross(a.t, a.e, b.t, b.e)) f.crossings++; if (struck(a, b)) f.struck++; } });
   f.length = Math.round(f.length); return f;
 }

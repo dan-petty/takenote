@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { solve, inkMap, faults, fit, below, through } from './labels.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { solve, surplus, inkMap, faults, fit, below, through } from './labels.js';
 const W = 1400, H = 790, cell = 5, cols = W / cell, rows = H / cell, bounds = { l: 14, t: 14, r: W - 14, b: H - 14 };
 /** A picture on white paper: filled boxes [x, y, w, h] in black. */
 const picture = (...shapes) => { const rgb = new Uint8Array(cols * rows * 4).fill(255); for (const [x, y, w, h] of shapes) for (let j = y / cell | 0; j < (y + h) / cell; j++) for (let i = x / cell | 0; i < (x + w) / cell; i++) rgb.fill(0, (j * cols + i) * 4, (j * cols + i) * 4 + 3); return inkMap({ cols, rows, cell, rgb, paper: [255, 255, 255] }); };
@@ -47,6 +47,11 @@ test('a text without a place on its country does not stand on another one', () =
   const [f] = solve({ items: [label(700, 400, { bar, spot: { x: 690, y: 380 } })], ink, bounds }); assert.ok(f.flat); assert.deepEqual([f.box.x, f.box.y], [630, 363]);
 });
 test('through finds a line across a box', () => { const q = { x: 10, y: 10, w: 10, h: 10 }; assert.ok(through({ x: 0, y: 0 }, { x: 30, y: 30 }, q)); assert.ok(!through({ x: 0, y: 0 }, { x: 30, y: 5 }, q)); assert.ok(through({ x: 0, y: 8 }, { x: 30, y: 8 }, q, 3)); });
+test('no line goes through the words of another name: one of the two goes, and a main name stays', () => {
+  const at = (t, e, x, cost) => ({ t, e, box: { x, y: e.y - 10, w: 80, h: 20 }, cost }), flutes = at({ x: 400, y: 104 }, { x: 110, y: 100 }, 20, 740), main = at({ x: 330, y: 150 }, { x: 260, y: 100 }, 170, 780), far = at({ x: 400, y: 300 }, { x: 420, y: 300 }, 430, 20), set = [flutes, main, far], left = keep => { const rest = [...set]; for (let out; (out = surplus(rest, j => rest[j] === keep)).length;) rest.splice(out[0].j, 1); return rest; };
+  assert.deepEqual(left(main), [main, far]); assert.deepEqual(left(), [flutes, far]); // without a main name the dearer one goes
+  const full = { ...far, cost: 1300 }; assert.equal(surplus([flutes, main, full])[0].j, 2, 'first the one that has no room'); assert.equal(surplus([flutes, main, full], j => j === 2)[0].j, 1, 'but not a main name');
+});
 test('twenty labels take far less than a second', () => { // about 60 ms on a quiet computer; the wide limit keeps a busy one from failing
   const ink = picture([300, 150, 800, 500]), items = Array.from({ length: 20 }, (_, i) => label(330 + i * 97 % 740, 180 + i * 61 % 440)), ms = [1, 2, 3].map(() => { const t = process.cpuUsage(); solve({ items, ink, bounds }); return process.cpuUsage(t).user / 1000; });
   assert.ok(Math.min(...ms) < 1000, `${ms.map(Math.round)} ms`);
