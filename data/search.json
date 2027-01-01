@@ -940,7 +940,7 @@
 ["phone-or-teacher","Can a phone replace a music teacher?","A teacher must be in the room, A helper in every pocket, Both together, The machine is an instrument",["Phone or teacher?","Melissa Bremmer","Luc Nijs","Young learners with films","Researchers in China","Perry Cook","Dan Trueman"]],
 ["close-and-strict","How close, and how strict, may a teacher be?","A hand can show it fastest, Ask first, Show it, do not touch, A strict master forms the pupil, Step down from the throne",["Close and strict?","Abuse","Help line","Touch","Melissa Bremmer","Luc Nijs","Bienen School of Music","Musicians' Union","Youth Music","The houses of the goze","T. M. Krishna","Ramaa Venugopalan"]]
 ]},
-{"name":"Way to take part","scene":"join","items":[
+{"name":"Way to join in","scene":"join","words":"join in, take part, participate, community, get involved","items":[
 ["lullaby","Sing to a small child","deaf, hard of hearing",["parents","family","kids","Baby","Lullaby","Low mood"]],
 ["rhyme-time","Songs and rhymes in a library","at home, housebound, in bed, blind, low vision, baby, toddler, small child, kids",["parents","family","kids","Baby"]],
 ["open-choir","A choir without audition","deaf, hard of hearing, blind, low vision, pain, injury, dementia, Alzheimer, child, kids, teenager, adult, senior, retired, late starter, old age, care home",["Sing","Singing","Hearing aid"]],

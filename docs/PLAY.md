@@ -17,7 +17,7 @@ The address is `play-<style>-violin`, `violin.2` for the second step, `violin.4.
 
 The warning (`CARE`) is in sight on each page, and also when all its rows are closed. The row "When to stop" is there at each step. Keep it so when you change the page.
 
-Below a guide stand its links to the pages Ideas and Take part. They come from `data/ideas/`, and a guide names no question itself: see [the text pages](SCENES.md#text-pages-and-their-links).
+Below a guide stand its links to the pages "Ideas" and "Join in". They come from `data/ideas/`, and a guide names no question itself: see [the text pages](SCENES.md#text-pages-and-their-links).
 
 ## A guide
 

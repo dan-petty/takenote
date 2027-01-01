@@ -9,7 +9,7 @@ export const scenes = [
   { id: 'field', name: 'Instruments', suits: 'ages', load: () => import('./field.js') },
   { id: 'workshop', name: 'Workshop', suits: 'copper', look: arg => of((modelOf(arg) || catalogue[0]).era), load: () => import('./workshop.js') },
   { id: 'world', name: 'World', suits: 'chromo', far: true, load: () => Promise.all([import('./world.js'), sheet('world')]).then(([m]) => m) },
-  { id: 'join', name: 'Take part', suits: 'chromo', load: () => import('./join.js') },
+  { id: 'join', name: 'Join in', suits: 'chromo', load: () => import('./join.js') },
   { id: 'play', name: 'How to play', suits: 'poster', load: () => import('./play.js') },
   { id: 'practice', name: 'Practice', suits: 'chromo', load: () => import('./practice.js') },
   { id: 'score', name: 'Score', suits: 'chromo', look: arg => of(eraOfPiece(arg)), load: () => import('./score.js') },

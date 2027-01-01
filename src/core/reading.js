@@ -1,4 +1,4 @@
-// A page that one reads: a row of small groups of figures, and under each group the text that belongs to it. "Ideas" and "Take part" are such pages. The camera stands still, and the text has most of the room.
+// A page that one reads: a row of small groups of figures, and under each group the text that belongs to it. "Ideas" and "Join in" are such pages. The camera stands still, and the text has most of the room.
 // On a wide screen the drawing is a band above the text, and each column of the text stands under its own group. On a small screen one group fills the band, and it is always the one that the visitor reads.
 import { el } from './notes.js';
 /** The band above the text needs this much room. The CSS of the page asks the same, in src/scenes/ideas.css. */

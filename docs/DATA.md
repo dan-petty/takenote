@@ -110,7 +110,7 @@ The five files `learning`, `appreciating`, `culture`, `science` and `education` 
 - A statement about health says how it was tested, how many people took part, and what is not certain.
 - No dash as a sign between two thoughts. Write two sentences.
 
-## Ways to take part
+## Ways to join in
 
 `data/ideas/take-part.json` holds the ways, seven parts of a life (`ages`), twelve moments at which people stop (`stay`), and eight sentences that keep people away (`myths`). `src/core/join.js` chooses the ways for one person.
 

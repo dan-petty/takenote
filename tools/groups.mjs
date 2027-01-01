@@ -1,4 +1,4 @@
-// Measures the small groups of figures of "Ideas" and "Take part" without a browser: who goes through whom, who is hidden, and which group is too wide for its text. For the person who changes the lines of a group.
+// Measures the small groups of figures of "Ideas" and "Join in" without a browser: who goes through whom, who is hidden, and which group is too wide for its text. For the person who changes the lines of a group.
 // usage: node tools/groups.mjs [start practice ...]      all pages, or only these
 import { model, pairs, seen } from './crowd.mjs'; /* first: it also tells Node where three.js is */ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), json = f => JSON.parse(fs.readFileSync(path.join(root, `data/ideas/${f}.json`), 'utf8'));

@@ -1,4 +1,4 @@
-// Take part: which ways to make music fit a person, why, and what is in the way of the others. No DOM and no three.js, so a test can ask it for everybody. Text: data/ideas/take-part.json.
+// Join in: which ways to make music fit a person, why, and what is in the way of the others. No DOM and no three.js, so a test can ask it for everybody. Text: data/ideas/take-part.json.
 /** The menus of the sentence: [value, words], and for a small child a third entry with the words of the grown-up who asks. An empty value says nothing. */
 export const MENUS = {
   age: [['', 'I am any age'], ['baby', 'My child is 0 to 2 years old'], ['before-school', 'My child is 3 to 5 years old'], ['school', 'I am 6 to 12 years old'], ['teens', 'I am 13 to 19 years old'], ['adults', 'I am 20 to 59 years old'], ['sixty', 'I am 60 to 79 years old'], ['eighty', 'I am 80 or older']],
