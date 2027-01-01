@@ -10,7 +10,7 @@ const VOICE = { low: 42, high: 100 } /* who sings may also whistle, and that is 
 
 /** How the ear must be made for an instrument of the library, or for a voice. midis: the notes that it plays. */
 export function earFor(x, midis) {
-  if (x.section === 'voice') return { ...VOICE, sways: true, family: 'voice' }; const { family, open } = familyOf(x);
+  if (x.section === 'voice') return { ...VOICE, sways: true, pure: x.id === 'whistling', family: 'voice' }; const { family, open } = familyOf(x);
   return { low: Math.min(...midis) - LOW, high: Math.max(Math.max(...midis) + HIGH, /clarinet|saxophone/.test(family) ? SQUEAK : 0), family, open };
 }
 /** A note of the piece for the ear: a voice may sing it in each octave, and all of them are right. */
@@ -23,7 +23,7 @@ const octaves = ({ low, high, sways }, { t, midi }) => { if (!sways) return [{ t
  * { block, at }: the next samples of the microphone. Before the ear knows where the piece begins it only keeps them.
  * { begin: { zero, clicks, notes } }: zero is the second of the microphone at which the piece stood at 0, as the page knows it. clicks: when the clicks of the count come, or none of them, then the delay is 0. notes: [{ t, d, midi }], without rests. A later one counts when the first one still waits for the last click.
  * { end }: nothing comes any more, and all sound is forgotten.
- * The answer: { delay, events: [{ t, midi, sure, same, instead }], problems: [{ at, kind, sure, note, by }], looks: [{ t, midi, sure, level, band, full }], cost }. full: the microphone was too loud. delay comes once, with the first answer after the last click: see echo.js. midi has its cents, and is null without a tone. cost: milliseconds.
+ * The answer: { delay, events: [{ t, midi, sure, same, instead }], problems: [{ at, kind, sure, note, by }], looks: [{ t, midi, sure, level, band, noise, full }], cost }. level, band, noise: see `now` in ear.js, all in dB. full: the microphone was too loud. delay comes once, with the first answer after the last click: see echo.js. midi has its cents, and is null without a tone. cost: milliseconds.
  */
 export function hearing() {
   let make = null, own = null, other = null, kept = [], tape = [], beat = 0, begin = null, by = 0, way = 0 /* the delay as far as one can guess it, for the tape alone: when the guess is wrong, the band stays in as it would without one */, known = false /* is that more than a guess? */, from = 0 /* the ear hears from this second of the microphone on */, next = Infinity /* the second of the next look at the delay */, last = 0 /* the second of the piece that it told of */, full = 0, out;
@@ -35,7 +35,7 @@ export function hearing() {
   const told = l => { for (const p of l) out.problems.push({ ...p, at: toPiece(p.at) }); };
   const heard = l => { for (const { at, note, cents, ...e } of l) out.events.push({ ...e, t: toPiece(at), midi: note + cents / 100 }); };
   function push({ at, block }) {
-    let cut = 0; for (const v of block) if (v > TOP || v < -TOP) cut++; full += cut; heard(own.push(block, tape[0] && played(at - begin.zero - way, block.length, make.rate))); const { note, cents, sure, level, band } = own.now; const t = toPiece(own.time - own.window / 2); if (t > last) out.looks.push({ t: last = t, midi: note === null ? null : note + cents / 100, sure, level, band, full: cut > CUT });
+    let cut = 0; for (const v of block) if (v > TOP || v < -TOP) cut++; full += cut; heard(own.push(block, tape[0] && played(at - begin.zero - way, block.length, make.rate))); const { note, cents, sure, level, band, noise } = own.now; const t = toPiece(own.time - own.window / 2); if (t > last) out.looks.push({ t: last = t, midi: note === null ? null : note + cents / 100, sure, level, band, noise, full: cut > CUT });
   }
   /** A busy device loses a piece of sound or plays it late, and from then on the delay is another one. Then the ear would take the wrong sound away, and the page would hear the band as a player. */
   function follow(end) { const t = end - SPAN, { by: more, clear } = moved(record(t, SPAN), played(t - begin.zero - way, Math.round(SPAN * make.rate), make.rate), make.rate); next = end + AGAIN; if (clear > SURE && Math.abs(more) > STEP) { way += more; if (known) by += more; own.learn(); } }
