@@ -1,4 +1,5 @@
 // How well somebody plays in time: the count before a line of music, the judge of each tap, and the delay of a device. Times are seconds. No page and no clock, so that node can test it.
+import { lastOf } from './beat.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /**
@@ -11,10 +12,35 @@ export function countIn(beats, from, to, speed = 1) {
   return { beats: [...Array.from({ length: n }, (_, i) => ({ ...first, k: i % first.of, bar: Math.floor(i / first.of) - bars, t: i * first.usual, end: (i + 1) * first.usual, count: true, held: false })), ...own.map(b => ({ ...b, t: at(b.t), end: at(b.end) }))], lead, length: at(to), at };
 }
 
-/** Who plays slowly needs more beats: a bar of 3/8 that a conductor beats as one becomes three. A beat that lasts more than SLOW seconds in the tempo of the visitor falls into two parts, or into three where three notes make a beat. beats: from follow(), and MOST is the most that a baton can show in a bar. A beat that cannot fall into more has `parts`: so many soft clicks belong to it. most: 1 keeps the beats of the meter, for a rhythm that teaches them. */
+/** Who plays slowly needs more beats: a bar of 3/8 that a conductor beats as one becomes three. A beat that lasts more than SLOW seconds in the tempo of the visitor falls into two parts, or into three where three notes make a beat. beats: from follow(), and MOST is the most that a baton can show in a bar. A beat that cannot fall into more has `parts`: so many soft clicks belong to it. most: 1 keeps the beats of the meter, for a rhythm that teaches them, and a function says it for each beat. */
 const SLOW = 1.05, MOST = 6;
 export function finer(beats, speed = 1, most = MOST) {
-  return beats.flatMap((b, i) => { const z = beats[i + 1], long = z && z.bar === b.bar ? z.w - b.w : i && beats[i - 1].bar === b.bar ? b.w - beats[i - 1].w : z ? z.w - b.w : i ? b.w - beats[i - 1].w : 0, n = Number.isInteger(+(long * 16 / 3).toFixed(4)) ? 3 : 2; if (b.usual / speed <= SLOW) return [b]; if (b.of * n > most) return [{ ...b, parts: b.usual / speed / n > SLOW ? 2 * n : n }]; const part = (b.end - b.t) / n; return Array.from({ length: n }, (_, k) => ({ ...b, t: b.t + k * part, end: b.t + (k + 1) * part, w: b.w + k * long / n, usual: b.usual / n, k: b.k * n + k, of: b.of * n })); });
+  return beats.flatMap((b, i) => { const z = beats[i + 1], long = z && z.bar === b.bar ? z.w - b.w : i && beats[i - 1].bar === b.bar ? b.w - beats[i - 1].w : z ? z.w - b.w : i ? b.w - beats[i - 1].w : 0, n = Number.isInteger(+(long * 16 / 3).toFixed(4)) ? 3 : 2; if (b.usual / speed <= SLOW) return [b]; if (b.of * n > (most.call ? most(b) : most)) return [{ ...b, parts: b.usual / speed / n > SLOW ? 2 * n : n }]; const part = (b.end - b.t) / n; return Array.from({ length: n }, (_, k) => ({ ...b, t: b.t + k * part, end: b.t + (k + 1) * part, w: b.w + k * long / n, usual: b.usual / n, k: b.k * n + k, of: b.of * n })); });
+}
+
+/** One never counts more numbers than the meter has: a slow 6/8 gets six and a slow 3/8 three, but a slow 3/4 stays in three, with soft clicks between. For finer(). */
+export const numbered = b => Math.min(MOST, b.num ?? MOST);
+/** How long a count is, in seconds. CLEAR: with three clicks in so much time one has found the tempo. SHORT: this must do with two clicks, where the next longer count would take more than LONGEST, or than BAR when it is a single bar. */
+const CLEAR = 1.6, SHORT = 1.4, LONGEST = 4.05, BAR = 5.05;
+/** A click that would come so soon before the music stays away, because it would cover the first note. The first beat of a bar is so much stronger. */
+const FREE = .12, FIRST = 1.25;
+/** The mixer gives each piece the same loudness, so a click fits when it follows the first FELT seconds beside the loud parts: NEAR dB below its usual height before a loud beginning, and for each dB that the piece begins more softly FOLLOWS dB less, but never less than LEAST, so that a phone still plays it. */
+const FELT = 2.5, NEAR = -2, FOLLOWS = .8, LEAST = -10, STEP = .4, mean = l => l.reduce((a, b) => a + b, 0) / Math.max(1, l.length);
+/** The gain of the clicks before second `from` of a piece. events: those of parse(). The power of a note grows with its force as in the mixer, and quiet parts do not count, as in the loudness of a piece. */
+export function fitting(events, from = 0) {
+  const all = [], end = e => e.start + Math.max(.1, e.dur || 0); let begins = Infinity; for (const e of events) { if (end(e) > from + .02) begins = Math.min(begins, Math.max(from, e.start)); for (let i = Math.floor(e.start / STEP); i * STEP < end(e); i++) all[i] = (all[i] || 0) + e.force ** 2.8 * (Math.min(end(e), (i + 1) * STEP) - Math.max(e.start, i * STEP)) / STEP; }
+  if (begins === Infinity) return 1; const l = Array.from(all, v => v || 0), usual = mean(l), here = Math.floor(begins / STEP), now = mean(l.slice(here, here + Math.ceil(FELT / STEP))), loud = mean(l.filter(v => v > usual / 10)); return 10 ** (clamp(NEAR + FOLLOWS * 10 * Math.log10(now / loud), LEAST, 0) / 20);
+}
+/**
+ * He counts a whole piece in, or the rest of it, as the leader of a band does. beats: from follow(), for all of it, and best from finer(). events: those of parse(), for the loudness of the clicks. from: where the visitor wants to hear it. The music then begins with the beat that sounds there: nobody can come in between two beats.
+ * He counts up to the next beat of the music, in its tempo: one bar or more of them, and before an upbeat only what the bar still has before it, or a bar more. A bar that takes too long loses its first half. Bars of a single beat are counted up to four.
+ * Returns null where nothing can be counted, or { from, lead, beats, strokes }. beats: those of the count, with count: true and the number to say. strokes: for perform(), before `from`, in the seconds of the score. lead: the seconds of the visitor from the first click to the music.
+ */
+export function countTo(beats, from = 0, speed = 1, events = []) {
+  const E = 1e-3; from = from < .05 ? 0 : Math.max(0, beats[Math.max(0, lastOf(beats, from + E))]?.t); const first = beats.find(b => b.t >= from - E) ?? beats[0], one = first?.usual / speed; if (!(one <= BAR)) return null;
+  const { k, of, usual, parts = 1 } = first, half = Math.ceil(of / 2), fits = Math.max(1, Math.floor(LONGEST / one)), list = (k ? [0, 1, 2, 3].map(i => k + i * of) : [1, 2, 4, 8].map(i => i * of)).filter(n => n * one <= (n <= of ? BAR : LONGEST)), n = list.find(n => n * parts > 2 && n * one >= CLEAR) ?? list.find(n => n * parts > 1 && n * one >= SHORT) ?? (!k && half <= fits ? half : fits);
+  const level = fitting(events, from), count = Array.from({ length: n }, (_, i) => { const j = k - n + i, at = ((j % of) + of) % of, t = first.t - (n - i) * usual; return { ...first, k: at, bar: first.bar + Math.floor(j / of), t, end: t + usual, count: true, held: false, say: of > 1 ? at + 1 : (i % 4) + 1 }; });
+  return { from, lead: (from - count[0].t) / speed, beats: count, strokes: count.flatMap(b => Array.from({ length: parts }, (_, i) => ({ role: i ? 'between' : 'beat', start: b.t + i * usual / parts, gain: level * (i || b.say > 1 ? 1 : FIRST) }))).filter(s => (from - s.start) / speed >= FREE) };
 }
 
 /** How near a tap must come. beat: the seconds from click to click. room: the part of a beat that a tap may be beside its note and still be in time, see roomOf() in reader.js. A short note leaves less room: good is never more than a third of the way to the next note. Within reach a tap belongs to a note at all, and that is never more than .45 of the way, so that no tap has two notes, nor than a third of a beat, because there another note of a triplet could stand. */

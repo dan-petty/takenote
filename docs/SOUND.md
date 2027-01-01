@@ -113,10 +113,10 @@ An instrument of a living tradition gets single notes and single strokes only. N
 | `lead` | Seconds before the first note, for an upbeat. `time(true)` counts them too, and `time()` stands at the start until the first note | |
 | `until` | It does not end before this second | It ends with the last note |
 | `loud` | A gain for all notes, for players behind the visitor | 1 |
-| `strokes` | Clicks of the MetroGnome, `{ role, start }`, exact to the sample | |
+| `strokes` | Clicks of the MetroGnome, `{ role, start, gain }`, exact to the sample. Those of a count have a `start` before `from`, and `lead` must have room for them | |
 | `patience` | Milliseconds until the next recording must be there. While they arrive, the music waits for all of them | 6000, in the way for Firefox on Android 20000 |
 
-A game that counts the beat must not set `free`. "Play along" gives the clicks of its first bar as `strokes` and moves the music behind them with `program()` of `src/core/band.js`, so both have the same clock.
+The MetroGnome counts each piece in that he leads: `begin()` of `src/core/leader.js` gives `from`, `lead` and `strokes`, see [The count before a piece](SCENES.md#the-count-before-a-piece). A game that counts the beat must not set `free`. "Play along" gives the clicks of its first bar as `strokes` and moves the music behind them with `program()` of `src/core/band.js`, so both have the same clock.
 
 A phone cannot play forty voices at once. Firefox needs about nine times as much work for a voice that plays at another pitch than its recording, and each calculated note stops the page while it is made. So the player mixes the piece ahead of time:
 
@@ -245,7 +245,7 @@ Nobody knows the tempo of such a piece before. `led(score, sound, { group, group
 
 - It hands over the clicks .45 seconds ahead, so a page that stands still for a third of a second makes no click late. A new tempo counts at once, also in the middle of a beat, and the baton does not jump. In an `<audio>` element it counts .3 seconds later, because what is in the element stays there. A click that has begun there rings out.
 - `clicks(sound, id)` in `src/sound/click.js` gets the three clicks of a kind ready. The woodblock and the drum are the recordings of the page, cut so that one knows the sample of the stroke. The soft click is calculated. Each click begins on a whole sample, so that all sound the same.
-- Clicks that belong to a piece are `strokes` of `perform()`. They go onto its tape, each with the height that `click.js` gives it. Do not give a click to `perform()` as a note of the woodblock: its loudness would follow that of the piece.
+- Clicks that belong to a piece are `strokes` of `perform()`. They go onto its tape, each with the height that `click.js` gives it. Do not give a click to `perform()` as a note of the woodblock: its loudness would follow that of the piece. In a count, `gain` makes them fit to a soft beginning: `fitting()` in `src/core/timing.js` compares the first 2.5 seconds with the loud parts of the piece. In recordings of the page, the peak of the first beat is 7 to 15 dB above the average level of the music that follows, and a tenth of a second after a click hardly anything is left of it.
 - `kit(sound)` in the setup takes other sounds for the clicks, and `score(bar, k)` says for each beat which of them come, where in the beat (`at`, from 0 to 1), how loud (`gain`), and how large the baton beats (`size`). The tale of the MetroGnome plays so, with sounds of up to 11 seconds.
 - Such a sound can begin long before its stroke: `at` of the kit says how many seconds. It comes at the right sample all the same. When the page stood still for too long, it begins in its middle, softly, and the rest is at its time.
 - The metronome reads the score some beats ahead. When the score has changed, call `change({})`, or one hears the old beats. `open` is the first bar that still changes as a whole.

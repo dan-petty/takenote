@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clear, largest, most, paceOf, Passing, placeOf, spot, turned } from './passing.js';
+import { clear, largest, most, nearest, paceOf, Passing, placeOf, spot, turned } from './passing.js';
 
 const row = (n, gap, long) => Array.from({ length: n }, (_, i) => ({ start: i * gap, long }));
 
@@ -69,6 +69,12 @@ test('beside the names of a page he stands where he always stands, or else lower
   assert.deepEqual(spot([], { ...him, edge: 4 }), { x: 16, y: 100, high: 80 }); assert.deepEqual(spot([{ l: 200, r: 300, t: 0, b: 600 }], him), { x: 16, y: 100, high: 80 }); assert.equal(spot(names(90, 20), him), null, 'no room between lines of text');
   for (const boxes of [names(100, 60), names(150, 20), names(90, 20, 9), names(112, 75), [...names(90, 20, 6), ...names(290, 20)]]) { const q = spot(boxes, him); assert.ok(q && q.high >= 36 && q.high <= 80 && clear([at(q)], boxes) && at(q).b <= 600, JSON.stringify(q)); }
   const { high, y } = spot(names(150, 20), him); assert.ok(high < 80 && Math.abs(y - 100) < 20, 'a little smaller is better than far away'); assert.ok(spot(names(90, 20, 9), him).y > 250); const wall = [{ l: 46, r: 90, t: 0, b: 600 }]; assert.equal(spot(wall, him), null); assert.equal(spot(wall, { ...him, edge: 4 }).x, 4, 'nearer to the edge of the page he has room');
+});
+
+test('a small thing finds the free place that is nearest, and none where there is none', () => {
+  const size = [26, 36], page = { l: 4, t: 90, r: 320, b: 500 }, boxOf = ({ x, y }) => ({ l: x - 13, r: x + 13, t: y - 18, b: y + 18 }), names = Array.from({ length: 12 }, (_, i) => ({ l: 40, r: 100, t: 100 + i * 24, b: 116 + i * 24 })), at = { x: 80, y: 200 };
+  assert.deepEqual(nearest([], size, at, page), at); for (const gap of [0, 4, -3]) { const q = nearest(names, size, at, page, gap), all = []; for (let y = 108; y <= 482; y++) for (let x = 17; x <= 307; x++) if (clear([boxOf({ x, y })], names, gap)) all.push(Math.hypot(x - at.x, y - at.y)); assert.ok(clear([boxOf(q)], names, gap)); assert.ok(Math.hypot(q.x - at.x, q.y - at.y) <= Math.min(...all) + 2, `${JSON.stringify(q)} and not ${Math.min(...all)}`); }
+  assert.equal(nearest([{ l: 0, r: 400, t: 0, b: 600 }], size, at, page), null); assert.equal(nearest([], size, at, { ...page, b: 120 }), null, 'the page is too low');
 });
 
 test('two boxes that only touch are clear of each other, and a gap keeps them apart', () => { const a = [{ l: 0, r: 10, t: 0, b: 10 }], b = [{ l: 50, r: 60, t: 0, b: 9 }, { l: 10, r: 20, t: 0, b: 10 }]; assert.ok(clear(a, b) && !clear(a, b, 2) && clear([{ l: 5, r: 14, t: 0, b: 9 }], b, -5) && !clear([{ l: 5, r: 14, t: 0, b: 9 }], b)); });

@@ -32,6 +32,16 @@ export function spot(boxes, { x, y, high, least, part: [l, t, r, b], low, edge =
   return best && { x: best.x, y: best.y, high: best.high };
 }
 
+/** The free place nearest to `at` for a thing of w x h pixels: its middle { x, y }, or null. within: a box that it may not leave. */
+export function nearest(boxes, [w, h], at, { l, r, t, b }, gap = 0) {
+  let best = null, far = Infinity; const rows = Array.from({ length: Math.max(0, Math.floor((b - t - h) / 2) + 1) }, (_, i) => t + h / 2 + 2 * i).sort((p, q) => Math.abs(p - at.y) - Math.abs(q - at.y)), off = w / 2 + gap + .01;
+  for (const y of rows) {
+    const up = Math.abs(y - at.y), row = { t: y - h / 2, b: y + h / 2 }; if (up >= far) break; const near = boxes.filter(q => meets(q, { l, r, ...row }, gap)), d = x => Math.hypot(x - at.x, up); // the nearest place in a row is beside one of its boxes
+    for (const x of [clamp(at.x, l + w / 2, r - w / 2), ...near.flatMap(q => [q.l - off, q.r + off])].filter(x => x >= l + w / 2 && x <= r - w / 2 && d(x) < far).sort((p, q) => d(p) - d(q))) if (clear([{ l: x - w / 2, r: x + w / 2, ...row }], near, gap)) { far = d(x); best = { x, y }; break; }
+  }
+  return best;
+}
+
 /** Without motion the music goes on in pages. page: the second at which this page begins, t: now, span: the seconds on a page. A bar that does not fit is the first one of the next page. */
 export function turned(bars, page, t, span) { const i = Math.max(0, bars.findLastIndex(b => b.at <= t + .001)), { at } = bars[i], end = bars[i + 1]?.at ?? t; return t < page - .001 || t > page + span || (at > page + .001 && end > page + span) ? at : page; }
 

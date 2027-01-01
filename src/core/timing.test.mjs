@@ -1,5 +1,5 @@
 // node --test src/core/timing.test.mjs
-import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import { follow } from './beat.js'; import { countIn, delayOf, finer, judge, windowsOf } from './timing.js';
+import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import { follow } from './beat.js'; import { countIn, countTo, delayOf, finer, fitting, judge, numbered, windowsOf } from './timing.js'; import fs from 'node:fs';
 const { parse } = await import('./score.js'), near = (a, b, d = 1e-6) => assert.ok(Math.abs(a - b) <= d, `${a} is not ${b}`), rhythm = (body, more = 'M:4/4\nQ:1/4=60') => parse(`X:1\n${more}\nL:1/4\nK:C\n${body}\n`);
 /** The same noise each time. */
 const noise = seed => () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - .5) * 2;
@@ -19,6 +19,35 @@ test('who plays slowly gets more beats, on the same places of the music', () => 
 
 test('a passage from the middle of a piece has its own beats and nothing else', () => { const s = rhythm('c c c c|d d d d|e e e e|f4|]'), line = countIn(follow(s), 4, 12), own = line.beats.filter(b => !b.count); assert.deepEqual(own.map(b => b.bar), [2, 2, 2, 2, 3, 3, 3, 3]); near(line.at(4), 4); near(line.length, 12, 1e-3);
   const slow = countIn(follow(s), 4, 12, .5); assert.deepEqual(slow.beats.map(b => +b.t.toFixed(2)), Array.from({ length: 12 }, (_, i) => i * 2)); near(slow.at(5), 10); });
+// ---- he counts a piece in ----
+const DATA = new URL('../../data/scores/', import.meta.url), all = fs.readdirSync(DATA).filter(f => f.endsWith('.abc')).map(f => { const s = parse(fs.readFileSync(new URL(f, DATA), 'utf8')); return { id: f.slice(0, -4), s, beats: follow(s) }; }), SPEEDS = Array.from({ length: 21 }, (_, i) => .5 + i * .05);
+/** The count of a piece from a text: its numbers, and the knocks as seconds before the music. */
+const said = (body, more, from = 0, speed = 1) => { const c = countTo(finer(follow(rhythm(body, more)), speed, numbered), from, speed); return { ...c, numbers: c.beats.map(b => b.say).join(' '), strong: c.strokes.filter(k => k.role === 'beat').map(k => +((c.from - k.start) / speed).toFixed(2)), soft: c.strokes.filter(k => k.role === 'between').length }; };
+test('he counts each piece in, from each place and at each speed: the last beat of the count is one beat before the next one of the music, no knock lies on a note, and nobody waits long', () => {
+  for (const { id, s, beats } of all) for (const speed of SPEEDS) {
+    const own = finer(beats, speed, numbered), places = [0, s.events[0].start, ...[.1, .37, .5, .62, .83, .97].map(k => k * s.length), ...s.bars.filter((_, i) => i % 9 === 0).map(b => Math.max(0, b.at))];
+    for (const ask of places) {
+      const c = countTo(own, ask, speed), say = `${id} x${speed.toFixed(2)} from ${ask.toFixed(2)}`, next = own.find(b => b.t >= c.from - 1e-3) ?? own[0], one = next.usual; assert.ok(c.beats.length, say); assert.ok(c.from <= ask + 1e-6 && ask - c.from <= Math.max(.06, ...own.map(b => b.end - b.t)) + 1e-3, `${say}: the music begins at ${c.from}`);
+      near(next.t - c.beats.at(-1).t, one, 1e-6); c.beats.slice(1).forEach((b, i) => near(b.t - c.beats[i].t, one, 1e-6)); assert.ok(c.beats.every(b => b.t < c.from - 1e-3 && b.of === next.of && b.count), say); c.beats.forEach((b, i) => assert.equal(b.k, (((next.k - c.beats.length + i) % b.of) + b.of) % b.of, say));
+      for (const k of c.strokes) assert.ok((c.from - k.start) / speed >= .12, `${say}: a knock ${((c.from - k.start) / speed).toFixed(3)} s before the music`); near(c.lead, (c.from - c.beats[0].t) / speed); assert.ok(c.lead >= 1.1 && c.lead <= 5.1, `${say}: ${c.lead.toFixed(2)} s`); assert.ok(c.strokes.length > 1, say);
+    }
+  }
+});
+test('what he counts is what musicians count', () => {
+  assert.equal(said('c c c c|]', 'M:4/4\nQ:1/4=100').numbers, '1 2 3 4'); assert.equal(said('c c c c|]', 'M:4/4\nQ:1/4=180').numbers, '1 2 3 4 1 2 3 4'); assert.equal(said('c c|]', 'M:2/4\nQ:1/4=100').numbers, '1 2 1 2'); assert.equal(said('c c c|]', 'M:3/4\nQ:1/4=90').numbers, '1 2 3');
+  const six = said('c/c/c/ c/c/c/|]', 'M:6/8\nQ:3/8=84'); assert.equal(six.numbers, '1 2 1 2'); assert.equal(said('c/c/c/ c/c/c/|]', 'M:6/8\nQ:3/8=60', 0, .6).numbers, '1 2 3 4 5 6', 'a slow 6/8 in six'); assert.equal(said('c/c/c/|c3/2|]', 'M:3/8\nQ:3/8=60', 0, .6).numbers, '1 2 3', 'a slow 3/8 in three'); assert.equal(said('c/c/c/|c3/2|]', 'M:3/8\nQ:3/8=100').numbers, '1 2 3 4', 'four fast bars');
+  const waltz = said('c c c|]', 'M:3/4\nQ:1/4=80', 0, .5); assert.equal(waltz.numbers, '1 2 3', 'a slow 3/4 stays in three'); assert.equal(waltz.soft, 3, 'and between its beats there is a soft knock');
+});
+test('a piece that begins with an upbeat is counted through to it', () => {
+  const quarter = said('c|c c c c|]', 'M:4/4\nQ:1/4=120'); assert.equal(quarter.numbers, '1 2 3 4 1 2 3'); assert.deepEqual(quarter.strong.slice(-1), [.5]); const eighth = said('c/|c c c c|]', 'M:4/4\nQ:1/4=120'); assert.equal(eighth.numbers, '1 2 3 4'); assert.deepEqual(eighth.strong, [1.75, 1.25, .75, .25], 'the note is the second half of four');
+  assert.equal(said('c|c c c c|]', 'M:4/4\nQ:1/4=72').numbers, '1 2 3', 'the rest of a slow bar is enough'); const hair = said('c/8|c c c c|]', 'M:4/4\nQ:1/4=100'); assert.equal(hair.numbers, '1 2 3 4'); assert.equal(said('z/ c/ c c c|]', 'M:4/4\nQ:1/4=100').from, 0, 'a rest at the beginning is a part of the music');
+});
+test('from the middle he counts to the beat that sounds there, and who has no meter gets no count', () => { const s = 'c c c c|d d d d|e e e e|f4|]', c = said(s, 'M:4/4\nQ:1/4=120', 3.2); assert.equal(c.from, 3); assert.equal(c.numbers, '1 2 3 4 1 2'); assert.equal(said(s, 'M:4/4\nQ:1/4=120', .03).from, 0); assert.equal(countTo([], 0), null); });
+test('the knocks are as loud as the piece begins: softer before a quiet beginning, but never lost and never louder than in the practice rooms', () => {
+  const db = (id, from = 0) => 20 * Math.log10(fitting(all.find(p => p.id === id).s.events, from)); for (const { id, s } of all) for (let t = 0; t < s.length; t += s.length / 7) assert.ok(db(id, t) >= -10 - 1e-9 && db(id, t) <= 0, `${id} from ${t}: ${db(id, t)}`);
+  assert.ok(db('vienna-1824') < db('bayreuth-1876') - 6, 'the symphony begins very softly'); near(db('bolero'), db('bayreuth-1876'), 2.5); /* all of this piece is soft, and the mixer makes it as loud as the others */ assert.ok(db('ode-to-joy-grows') < db('ode-to-joy-grows', all.find(p => p.id === 'ode-to-joy-grows').s.length * .9) - 3, 'at the end all play'); assert.equal(fitting([]), 1);
+  const c = countTo(all.find(p => p.id === 'paris-1830').beats, 0, 1, []); near(c.strokes[0].gain / c.strokes[1].gain, 1.25); near(c.strokes[2].gain, c.strokes[0].gain);
+});
 test('no tap can belong to two notes, also when they are very fast', () => { for (const gap of [.08, .15, .3, 1, 3]) for (const room of [.12, .2]) { const times = [0, gap, 3 * gap, 3.5 * gap], w = windowsOf(times, .8, room); w.forEach((a, i) => { assert.ok(a.good < a.reach); if (i) assert.ok(times[i - 1] + w[i - 1].reach < times[i] - a.reach); }); } });
 /** A judge who knows already that this visitor has no offset. */
 const plain = (notes, o) => judge(notes, { from: 0, ...o });
