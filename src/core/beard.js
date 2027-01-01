@@ -2,8 +2,8 @@
 // It goes to one side for each beat and back with the next, like a metronome upside down, but as hair does it: the chin leads, the middle follows and passes the center on the beat, and the tip comes last. So it is a C at each side and an S on the way.
 // A swing is [now, next, late]: how far the middle is to his left, from -1 to 1, the same a quarter of the whole way later, and how much the tip comes after the chin. Two swings can be added, and none of the numbers jumps when the tempo changes.
 const mix = (a, b, f) => a + (b - a) * f, smooth = f => f * f * (3 - 2 * f), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-/** Soft and fast beats swing less. Only the size of a beat counts: it stays the same when the visitor changes the tempo in the middle of it. */
-const wide = b => (b ? Math.min(1.15, b.size ** 2) : 0), late = b => clamp(2 - 1.4 * b.size, .45, 1.25);
+/** Soft and fast beats swing less. Only the size of a beat counts: it stays the same when the visitor changes the tempo in the middle of it. hair: another size for the beard alone, as in the tale, where it hangs still at first. */
+const wide = b => (b ? Math.min(1.15, (b.hair ?? b.size) ** 2) : 0), late = b => clamp(2 - 1.4 * b.size, .45, 1.25);
 /** The swing in a beat. was: the beat before it, or null at the start, where the swing grows. f: how far the beat has gone, 0 to 1. held: it waits, and the beard hangs still in the middle of it. n: the number of the beat, one side for the even ones and the other for the odd ones. */
 export function swing(was, beat, f, held = false, n = 0) { const k = smooth(f), a = Math.PI * (n + f), w = mix(wide(was), wide(beat), k) * (held ? Math.cos(Math.PI * f) ** 2 : 1); return [w * Math.sin(a), w * Math.cos(a), mix(late(was || beat), late(beat), k)]; }
 /** Seconds until it hangs still after the last beat, and what is left of a swing `sec` seconds after it: it goes on by itself, each time less far. */

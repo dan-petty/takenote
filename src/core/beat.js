@@ -58,17 +58,17 @@ export function tapper() {
 // ---- counting ----
 /**
  * What the MetroGnome counts. bpm: the tempo at the start. lead: bars of the count-in. by, every, goal: faster by so many beats after so many bars, up to the goal, or slower down to it. play, rest: so many bars with clicks, then so many in silence.
- * from: the bar from which the training counts: a new tempo of the visitor begins it again.
+ * from: the bar from which the training counts: a new tempo of the visitor begins it again. score(bar, k): for a tale or a game that is no usual metronome, what is different in this beat, such as { size, clicks }.
  */
 export const SETUP = { bpm: 80, meter: '4/4', between: 'none', strong: true, lead: 0, by: 0, every: 4, goal: 120, play: 0, rest: 0, from: 0 };
 /** The tempo of a bar. The count-in has the numbers below 0 and the tempo of the start. */
 export const tempoAt = ({ bpm, by, every, goal, from }, bar) => { const steps = Math.max(0, Math.floor((bar - from) / Math.max(1, every))), to = bpm + Math.abs(by) * steps * Math.sign(goal - bpm); return by ? (goal < bpm ? Math.max(goal, to) : Math.min(goal, to)) : bpm; };
 /** Is this one of the bars in which the visitor keeps the time alone? */
 export const silentAt = ({ play, rest }, bar) => play > 0 && rest > 0 && bar >= 0 && bar % (play + rest) >= play;
-/** One beat, for the clicks and for the baton. k: its number in the bar, from 0. usual: its seconds. clicks: [{ at: the part of the beat, role }]. */
+/** One beat, for the clicks and for the baton. k: its number in the bar, from 0. usual: its seconds. clicks: [{ at: the part of the beat, role, gain }]. */
 export function beatAt(setup, bar, k) {
   const m = meterOf(setup.meter), i = Math.min(k, m.beats.length - 1), bpm = tempoAt(setup, bar), silent = silentAt(setup, bar), short = clamp((bpm / m.beats[i] - 60) / 120, 0, 1);
-  return { bar, k: i, of: m.beats.length, bpm, usual: m.beats[i] * 60 / bpm, silent, lead: bar < 0, size: sizeAt(m.beats[i] * 60 / bpm), short: .25 + .5 * short, clicks: silent ? [] : [{ at: 0, role: i || !setup.strong ? 'beat' : 'first' }, ...betweenOf(setup.between, m).places(m.parts[i]).map(at => ({ at, role: 'between' }))] };
+  return { bar, k: i, of: m.beats.length, bpm, usual: m.beats[i] * 60 / bpm, silent, lead: bar < 0, size: sizeAt(m.beats[i] * 60 / bpm), short: .25 + .5 * short, clicks: silent ? [] : [{ at: 0, role: i || !setup.strong ? 'beat' : 'first' }, ...betweenOf(setup.between, m).places(m.parts[i]).map(at => ({ at, role: 'between' }))], ...setup.score?.(bar, i) };
 }
 /** The beat after this one. */
 export function after(setup, { bar, k }) { const n = meterOf(setup.meter).beats.length; return k + 1 < n ? beatAt(setup, bar, k + 1) : beatAt(setup, bar + 1, 0); }

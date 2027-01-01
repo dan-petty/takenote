@@ -12,7 +12,7 @@ import { lin } from './tone.js';
 
 const TENTH = RATE / 10, READY = [1.5, .5] /* seconds of a note that waits for its key. The second is for a note that dies away slowly after the key */, FIRST = .3 /* of a note that nobody waited for: it should sound at once */, AHEAD = [1.2, .2] /* that are ready later, the second beside those in the element */;
 const MOST = 12 /* elements that sound at the same time */, KEPT = 26 /* notes that wait for a key: two octaves and one, from the middle of the keyboard */, MANY = 32 /* beginnings of notes that stay, .4 to 1.6 MB each: a note that comes again needs no mixer */, SILENCE = .2 * RATE /* before a piece: the clock of the element needs some steps until it is exact */;
-const PART = RATE / 50 /* samples that are made at once for an element that is filled while it plays */, MIX = .08 /* seconds that the mixer has for a part of a conducted piece */, EASE = .001 /* and so much less after each part that came in time */, PIECE = .7 /* more seconds in the element of a piece than in that of a note: nobody plays with it, and a slow phone that draws can stand still for half a second. A hole there is worse than an end that comes later */, OUT = .15 /* of the fade of a piece that is stopped */;
+const PART = RATE / 50 /* samples that are made at once for an element that is filled while it plays */, MIX = .08 /* seconds that the mixer has for a part of a conducted piece */, EASE = .001 /* and so much less after each part that came in time */, PIECE = .7 /* more seconds in the element of a piece than in that of a note: nobody plays with it, and a slow phone that draws can stand still for half a second. A hole there is worse than an end that comes later */, OUT = .15 /* of the fade of a piece that is stopped, and of a sound of the tale */;
 const SLOW = .55; // with the shape of the tape a slow end is then as long as in player.js
 const PLAIN = .8, SOFT = .5; // the two forces that color a note of the hands. How loud it is follows the force exactly.
 const color = force => (force < .6 ? SOFT : PLAIN), loud = force => force ** 1.4, sleep = ms => new Promise(r => setTimeout(r, ms)), keyOf = ({ id, note, dur }) => `${id} ${note} ${dur ?? ''}`;
@@ -150,9 +150,9 @@ export class FilePlayer extends Player {
   ticker(fill, gone) {
     const reel = new Reel(RATE, { whole: false }), line = new Set(); reel.cut = gone; reel.more = () => {
       const from = reel.end, out = [0, 1].map(() => new Float32Array(PART)); fill((from + PART) / RATE + .01 /* the sound of a click begins before its stroke */);
-      for (const click of line) { const { data, at } = click, n = data[0].length; out.forEach((x, side) => { const d = data[side] ?? data[0]; for (let i = Math.max(0, at - from), to = Math.min(PART, at - from + n); i < to; i++) x[i] += d[i + from - at]; }); if (at + n <= from + PART) line.delete(click); } return out;
-    }; const voice = this.run(reel);
-    return { clock: { get currentTime() { return reel.time; } }, go: () => reel.feed(), get soon() { return reel.end / RATE + .005; }, stop: voice.stop, put({ data, at }, when) { const click = { data, at: Math.round((when - at) * RATE) }; line.add(click); return () => { if (click.at >= reel.end) line.delete(click); /* else it has begun, and it rings out */ }; } };
+      for (const click of line) { const { data, at, gain } = click, n = data[0].length; out.forEach((x, side) => { const d = data[side] ?? data[0]; for (let i = Math.max(0, at - from), to = Math.min(PART, at - from + n); i < to; i++) x[i] += gain * d[i + from - at]; }); if (at + n <= from + PART) line.delete(click); } return out;
+    }; this.run(reel);
+    return { clock: { get currentTime() { return reel.time; } }, go: () => reel.feed(), get soon() { return reel.end / RATE + .005; }, stop: () => reel.close(OUT), put({ data, at }, when, gain = 1) { const click = { data, gain, at: Math.round((when - at) * RATE) }; line.add(click); return () => { if (click.at >= reel.end) line.delete(click); /* else it has begun, and it rings out */ }; } };
   }
   /** The way of a piece that somebody conducts, see live.js. The element runs before the first beat, in silence: then its clock is exact when the hand begins. ready: it runs. rest: it still takes the parts that were ordered before stop(), because the end is made of them. */
   flow({ late, gone }) {
