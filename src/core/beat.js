@@ -114,12 +114,12 @@ export function phase(b, t) {
 /** The index of the last thing that has begun at t, or -1. */
 export function lastOf(list, t) { let a = 0, z = list.length; while (a < z) { const m = (a + z) >> 1; if (list[m].t <= t) a = m + 1; else z = m; } return a - 1; }
 /**
- * Where the baton is at a moment. beats: [{ t, end, usual, k, of, size, short }] in the order of time; end is the time of the next beat. Before the first beat he lifts the baton, and after the last one he lets it sink.
+ * Where the baton is at a moment. beats: [{ t, end, usual, k, of, size, short }] in the order of time; end is the time of the next beat. Before the first beat he lifts the baton, for `rise` seconds if it has that, and after the last one he lets it sink.
  * Returns { at, beat, since, beats, i, f }. at: [x, y] of the baton and then the swing of the beard, see beard.js. beat is the present one, or null, and since how many seconds ago it was. i, f: its number in the list `beats` and how far it has gone, for acting.js; -1 in the upbeat.
  */
 export function pose(beats, t) {
   const i = lastOf(beats, t), a = beats[i], next = beats[i + 1], first = beats[0]; if (!first) return { at: [...REST], beat: null, since: Infinity, beats, i: -1, f: 0 };
-  if (!a) { const long = clamp(first.usual, .3, 1), f = 1 - (first.t - t) / long; return { at: f <= 0 ? [...REST] : [...stroke(null, first, f), ...REST.slice(2)], beat: null, since: Infinity, beats, i: -1, f: Math.max(0, f) }; }
+  if (!a) { const long = first.rise ?? clamp(first.usual, .3, 1), f = 1 - (first.t - t) / long; return { at: f <= 0 ? [...REST] : [...stroke(null, first, f), ...REST.slice(2)], beat: null, since: Infinity, beats, i: -1, f: Math.max(0, f) }; }
   const since = t - a.t, sway = f => swing(beats[i - 1], a, f, waits(a), a.n ?? i); if (!next && t > a.end) return { at: [...REST.slice(0, 2), ...fade(sway(1), t - a.end)], beat: null, since, beats, i, f: 1 };
   const f = phase(a, t); return { at: [...stroke(a, next, f, waits(a)), ...sway(f)], beat: a, since, beats, i, f };
 }
@@ -151,7 +151,7 @@ export function follow({ events, bars, tune, at, clock }) {
     for (let p = -from, k = 0; p < has - E && (i < bars.length - 1 || p < E /* also a bar that is silent */ || time(w + p) < over - .02); p += beats[k], k = (k + 1) % beats.length) {
       const s = w + p; if (p + beats[k] <= E || (p < -E && i)) continue; const t = time(s), stop = time(s + Math.min(beats[k], has - p)), usual = Math.max(.05, beats[k] * rate), last = out.at(-1);
       if (last?.held && stands(s) && stands(s - 3 * E) && !new_.has(t.toFixed(3))) { last.end = stop; continue; } // the same hold goes on
-      out.push({ t, end: stop, w: s, usual, k, of: beats.length, bar: n, held: stop - t > usual * 1.25 });
+      out.push({ t, end: stop, w: s, usual, k, of: beats.length, num: m.num, bar: n, held: stop - t > usual * 1.25 });
     }
   });
   // How loud and how short the notes of a beat are. A beat without a new note goes on like the one before.
