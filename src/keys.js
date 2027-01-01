@@ -41,8 +41,8 @@ export class Keys {
   }
   near(n) { return this.tone?.(n).note ?? n; }
   shift(by) { const to = shifted(this.at, this.range, by); if (to.first === this.at.first && to.home === this.at.home) return; this.release(); this.at = to; this.draw(); this.moved(); }
-  /** The notes that a hand can reach now, from the middle to the ends. */
-  get notes() { if (!this.range) return []; if (this.pads) return this.pads.map(p => p.note); const [a, b] = this.range, { first, keys } = this.at, mid = first + keys / 2; return Array.from({ length: keys }, (_, i) => first + i).filter(n => n >= a && n <= b && this.near(n) === n).sort((p, q) => Math.abs(p - mid) - Math.abs(q - mid)); }
+  /** The notes that a hand can reach now: first those with a letter, from their middle to the ends. */
+  get notes() { if (!this.range) return []; if (this.pads) return this.pads.map(p => p.note); const [a, b] = this.range, { first, keys, home } = this.at, mid = home + LETTERS.length / 2; return Array.from({ length: keys }, (_, i) => first + i).filter(n => n >= a && n <= b && this.near(n) === n).sort((p, q) => Math.abs(p - mid) - Math.abs(q - mid)); }
   draw() {
     const had = this.row.contains(document.activeElement), n = this.pads?.length; this.row.setAttribute('aria-label', n ? 'Sounds. The letters on the fields play them.' : 'Keyboard. The letters A to K play notes, Z and X move by an octave.'); this.row.style.setProperty('--row', n > 7 ? Math.ceil(n / 2) : n || 1); /* two full rows and not one and a rest */ if (n) return void this.row.replaceChildren(...this.pads.map(({ note, name: text }, i) => { const k = el('button', { type: 'button', className: 'pad', title: text }, el('span', {}, text)); k.dataset.note = note; if (PADS[i]) k.append(el('i', { 'aria-hidden': 'true' }, PADS[i].toUpperCase())); return k; }));
     const [a, b] = this.range, { first, keys, home } = this.at, all = Array.from({ length: keys }, (_, i) => first + i), whites = all.filter(n => !isBlack(n)); let w = 0;

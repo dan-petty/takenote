@@ -65,7 +65,7 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 ```
 
 - Electronic instruments use nodes of the browser: they are close to the real circuit, so this is their true way.
-- Models of strings and tubes fill a `Float32Array` with plain arithmetic, in a function without browser code: `string({ hz, rate, seconds, ... }) => { data, loop }`. Then Node can test the pitch. `played()` plays the result. A note must be ready in less than 30 ms.
+- Models of strings and tubes fill a `Float32Array` with plain arithmetic, in a function without browser code: `string({ hz, rate, seconds, ... }) => { data, loop }`. Then Node can test the pitch. `played()` plays the result. A note must be ready in less than 30 ms. Those of the world may need longer, because a worker makes them: see below.
 - The parameters are real measures where possible: string length, place of the pluck, bore, tube length.
 - A gate has its first value before its first event, and a fade is a sound of its own: use `src/sound/gate.js`. Do not write a fade into a gain at `currentTime`: Firefox reads it some milliseconds late, the gain jumps into the middle of the fade, and one hears a click. `node tools/sound/clicks.mjs firefox --ids=violin` looks for such steps at the start, at the end and in the loop.
 - Chromium gives the sound out of a `WaveShaper` with `oversample` 3 to 4 ms late. An envelope that opens at once is then half open when the sound comes, and the note begins with a click. In `electric.js` make the `vca()` after the `shape()`: it waits. A filter behind a shaper opens with `sweep()`: Firefox moves a filter only every 3 ms, so a fast one is open before the sound comes. A test checks each instrument.
@@ -91,6 +91,8 @@ An instrument of a living tradition gets single notes and single strokes only. N
 - What two of these files need is in `tone.js`, `sinc.js` or `strings.js`. Look there first: `smooth`, `keyOf`, `nearest`, `shut`, `bent`, `MADE`.
 - `tones` in `with`: `[[69, 43], [71, 6]]` are the only notes that the instrument has, as key and cents. The recipe plays the nearest one. The recipes of `world-air.js`, `world-strings-1.js` and `world-recorded-1.js` know it. In `world-struck.js` the same name means the partials of a bar or a bowl.
 - `recipe()` in `acoustic.js` keeps these names in `with` for itself: `at`, `force`, `free`, `release`, `answers`, `hum`, `buzz`. A voice sees `force` only in a few steps, and the others not at all. So give a number of your own another name.
+- A note of the world needs 25 ms on a fast computer, the slowest one 100 ms, and a phone four times as long. So the page never calculates it while somebody plays. `expect()` in `player.js` hears which keys are in reach. `early.js` gives these notes to the worker in `calculate.js`, one after the other, up to 5 million samples, and keeps them. On a page with a processor four times slower the notes of a scale then begin 7 to 9 ms after their keys. Before, it was 30 to 370 ms.
+- Each note has three or four versions, and the worker makes only one of them ahead. When another one is its turn, the one that is there plays, and the worker makes the other one for the next time. So give a new voice the parameter `take`, and no values that change with each note.
 - A new recipe that dies away belongs into `STRUCK` in `src/core/pace.js`. Otherwise the players hold it like a flute, and the instrument falls silent in the middle of a step. A test finds a recipe that was forgotten.
 
 ## A piece of music

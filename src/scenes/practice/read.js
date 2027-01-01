@@ -124,7 +124,7 @@ export default {
 
     // ---- a round ----
     async function begin(step) {
-      if (timed(step) && delay.asks) return test(() => begin(step), () => intro(step)); const mine = ++job; halt(); sound.wake(); sound.ready(player.id).catch(() => {}); if (sound.expect && timed(step)) sound.play(player.id, tone() + player.shift, { dur: .3, force: .002 }); /* an element tells only while it plays how late it is: a note that nobody hears, 70 dB down */
+      if (timed(step) && delay.asks) return test(() => begin(step), () => intro(step)); const mine = ++job; halt(); sound.wake(); sound.ready(player.id).catch(() => {}); if (sound.reel && timed(step)) sound.play(player.id, tone() + player.shift, { dur: .3, force: .002 }); /* an element tells only while it plays how late it is: a note that nobody hears, 70 dB down */
       try { if (step.music) await music(); } catch (e) { return fail(e); } if (mine !== job) return; const queue = R.round(step, { ...ground(), phrases }), signed = ['signs', 'keys'].includes(step.id) || queue.some(q => Array.isArray(q.want) && q.want.some(w => w.acc));
       run = { step, queue, n: queue.length, i: 0, j: 0, right: 0, fine: 0, missed: [], sign: 0, signed, small: !step.music && (await Promise.all(queue.map(paperOf))).map(p => p.one) }; if (mine !== job) return; count(run.n, 0); keyboard(s.by === 'keys' && ['name', 'time'].includes(step.kind)); fill('round', pad(step)); if (run.first) run.first.focus({ preventScroll: true }); ask();
     }

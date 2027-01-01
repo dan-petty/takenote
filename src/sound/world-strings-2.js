@@ -175,7 +175,7 @@ const over = new WeakMap();
 /** A tune on one string, and the others hum along: each stroke meets them too. They can swing only once, so a new stroke ends their old tone. The strings are those of course() when they come in bundles, or else that of strung(). hum: { low: the lowest note that they go along with, gap: seconds after the tune, all else as in the recipe of the strings }. */
 const strummed = (() => { const [bundled, single] = [[course, -20], [strung, -16.5]].map(([make, lufs]) => ({ tune: lively(make), drone: recipe(make), lufs })); return (c, out, { hum, ...o }) => {
   const { tune, drone, lufs } = o.bundles ? bundled : single, end = tune(c, out, o); if (!hum || o.note < hum.low) return end; const { low, gap = .012, db = -8, ...more } = hum, at = o.at + gap, before = over.get(out); if (before && before.at < at) before.end(at - .002);
-  const length = hum.longest ?? o.longest ?? 4, stop = drone(c, out, { ...o, touch: null, shake: null, lengths: null, ...more, hz: 440 * 2 ** ((more.note - 69) / 12), lufs: lufs + db, at, release: .03 }); over.set(out, { at, end: stop }); return when => Math.max(end(when), at + length - when);
+  const length = hum.longest ?? o.longest ?? 4, stop = drone(c, out, { ...o, take: 0, touch: null, shake: null, lengths: null, ...more, hz: 440 * 2 ** ((more.note - 69) / 12), lufs: lufs + db, at, release: .03 }); over.set(out, { at, end: stop }); return when => Math.max(end(when), at + length - when);
 }; })();
 
 /** The voices behind the recipes: each one calculates samples. */
