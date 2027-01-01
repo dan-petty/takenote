@@ -18,8 +18,8 @@ test('he looks like a conductor: the elbow below the shoulder and bent, the staf
 const wide = y => { const i = BODY.findIndex((b, i) => i > 1 && b[1] >= y); if (i < 0) return 0; const [[a, p], [b, q]] = [BODY[i - 1], BODY[i]]; return a + (b - a) * (y - p) / (q - p); };
 /** The lower end of the staff: behind the hand, and a little to the side that looks away from the forearm. */
 const heel = (elbow, hand, tip) => { const way = less(tip, hand).map(v => v / BATON), f = less(hand, elbow), k = f.reduce((s, v, i) => s + v * way[i], 0), low = f.map((v, i) => v - k * way[i]); return hand.map((v, i) => v - HEEL * way[i] + .05 * low[i] / long(low)); };
-/** How far the staff of build/staff.js reaches to a side, with its bends, its knots and the leaves. */
-const STAFF = .15;
+/** How far the staff of build/staff.js reaches to a side, with its bends, its knots and the broken twigs. */
+const STAFF = .115;
 test('the arm and the staff go through nothing: not through the body, the head, the hat or the ground', () => {
   each(({ elbow, hand, tip }, at) => { for (const [a, b, thick] of [[elbow, hand, .037], [hand, tip, STAFF], [hand, heel(elbow, hand, tip), .032]]) for (const f of [0, .25, .5, .75, 1]) { const [x, y, z] = a.map((v, i) => v + (b[i] - v) * f); ok(Math.hypot(x, z) - wide(y) > thick, at, 'through the body'); ok(-x - thick > (y > .4 ? .2 : .15), at, 'through the head, the hat or the beard'); ok(y > .07, at, 'into the ground'); } });
 });

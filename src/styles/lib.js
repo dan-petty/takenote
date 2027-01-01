@@ -58,7 +58,7 @@ bool glossy(G g){ return g.mat == M_VARNISH || g.mat == M_ROSEWOOD || g.mat == M
 vec3 stuff(G g){
   int m = g.mat; float t = g.tone;
   if (m == M_BRASS) return vec3(.85, .65, .32) * (.38 + .93 * t); if (m == M_SILVER) return vec3(.90, .90, .89) * (.3 + .8 * t); if (m == M_COPPER) return vec3(.76, .42, .28) * (.5 + t);
-  if (m == M_IVORY) return vec3(.94, .91, .83); if (m == M_SKIN) return vec3(.95, .89, .77); if (m == M_FELT) return mix(vec3(.17, .32, .24), vec3(.93, .91, .85), smoothstep(.45, .85, t));
+  if (m == M_IVORY) return vec3(.94, .91, .83); if (m == M_SKIN) return vec3(.95, .89, .77); if (m == M_TAN) return mix(vec3(.93, .70, .52), vec3(1., .86, .69), smoothstep(.7, .8, t)); if (m == M_FELT) return mix(vec3(.17, .32, .24), vec3(.93, .91, .85), smoothstep(.45, .85, t));
   if (m == M_GUT) return mix(vec3(.84, .68, .36), vec3(.95, .92, .85), smoothstep(.82, .96, t)); if (m == M_PAINT) return vec3(.36, .72, 1.) * t; if (m == M_RED) return vec3(.74, .24, .15) * (.45 + 1.1 * t); if (m == M_SILVERED) return vec3(.84, .79, .71) * (.3 + .9 * t); if (m == M_SCREEN) return t < .3 ? vec3(.05, .11, .12) : vec3(.2, .75, .42) * t;
   if (m == M_EBONY) return vec3(.022, .02, .022) + .34 * t; if (!wood(m)) return mix(vec3(.05), vec3(.93, .92, .90), t);
   return m == M_SPRUCE ? mix(vec3(.78, .52, .22), vec3(.88, .72, .47), smoothstep(.74, .84, t)) : m == M_VARNISH ? vec3(.58, .25, .12) * (.3 + 1.4 * t) : m == M_ROSEWOOD ? vec3(.31, .18, .12) * (.6 + 1.7 * t) : mix(vec3(.48, .26, .14), vec3(.90, .73, .50), smoothstep(.35, .85, t));

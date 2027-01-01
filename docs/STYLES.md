@@ -65,7 +65,7 @@ A new style keeps this. Look at it beside the others with "Compare styles", and 
 
 Models use the names of `src/core/materials.js`. The accent and the tone of a part arrive in the shader as `g.mat`: `M_SPRUCE`, `M_VARNISH`, `M_BRASS` and so on. A part without an accent and with a tone below .2 is `M_EBONY` (ebony, black plastic, lacquer). Other parts without an accent are 0: use the tone. `M_SCREEN` below .3 is a display, above it a circuit board. Painted copies (`kit.paint`) keep all this. There is no second number for the material.
 
-`M_RED` is for a red thing that is no wood, such as a toadstool: varnish is brown in some styles. It is a warm red, never the color of sound, and it gets no block, wash or brown of wood. `M_SILVERED` is dead wood that the weather has turned gray. It is a warm gray, and no metal.
+`M_RED` is for a red thing that is no wood, such as a toadstool: varnish is brown in some styles. It is a warm red, never the color of sound, and it gets no block, wash or brown of wood. `M_SILVERED` is dead wood that the weather has turned gray. It is a warm gray, and no metal. `M_TAN` is the skin of somebody who works outside: a light, warm tan. A tone below .8 is a place that gets more sun, such as the nose. It is never brown, which is for wood, and never red. `M_GRIZZLED` is hair that turns gray. Small parts have both, so each style needs them as one clear tone: a tint of its paper, a few more lines, or a flat stone without dots.
 
 `g.grain` is the long axis of the part. The engine finds it from the points of the mesh. `userData.grain = [x, y, z]` sets another one.
 

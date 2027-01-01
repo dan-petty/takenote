@@ -11,7 +11,7 @@ export default {
   float dark(G g){
     float s = thrown(g) ? .65 + .2 * (1. - g.ao) : (1. - g.ao) * .8; if (g.kind == GROUND) return g.ndl < .3 ? .5 : s;
     float d = .5 - .72 * g.ndl + (thrown(g) ? .42 : 0.) + (1. - g.ao) * .55; int m = g.mat; if (m == M_MARK) return 1.2; if (jet(g)) return d + .5; if (metal(g)) return mix(d, 1. - env(g), .62) + (m == M_COPPER ? .14 : .06);
-    if (m == M_SKIN || m == M_IVORY || m == M_GUT) return d * .8 - .22; return d + (m == M_SPRUCE ? -.2 : m == M_VARNISH ? .16 : m == M_ROSEWOOD ? .26 : m == M_BOXWOOD ? .02 : m == M_RED ? .3 : (.62 - g.tone) * .75);
+    if (m == M_SKIN || m == M_IVORY || m == M_GUT) return d * .8 - .22; if (m == M_GRIZZLED) return max(d * .8, .42); if (m == M_TAN) return d * .85 - .13 + 1.5 * (.8 - g.tone); return d + (m == M_SPRUCE ? -.2 : m == M_VARNISH ? .16 : m == M_ROSEWOOD ? .26 : m == M_BOXWOOD ? .02 : m == M_RED ? .3 : (.62 - g.tone) * .75);
   }
   vec3 paint(G g, vec2 px){
     int by = beside(px, g, 2.6); if (by > 0) return by == 1 ? uInk : uPaper; E e = edges(px, g, true); float ink = max(e.sil, max(e.part, e.crease)) * uFaint; if (g.bg) return mix(uPaper, uInk, ink);

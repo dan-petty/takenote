@@ -20,7 +20,7 @@ export const SCENES = [
   { says: [['Then the head flew off my hammer. I swung without a sound,'], ['and the hill knocked back.', 10]], bars: [[all(-3, 'sTrBti'), 1], [all(-3, 'sTrBti'), 1], [all(-5, 'sTrBti') + ' h7', 1], [all(-5, 'sTrBti') + ' h7', 1]] },
   { says: [['I lifted the stick, and everybody grew loud. I lowered it, and everybody grew still.']], bars: [[all(1, 'hsTrBti'), 1.08], [all(4, 'hsTrBti'), 1.15], ['s-5 T-5 r-8 h-6', [.8, .6, .45, .3]], ['', still]] },
   { says: [['Down,', 0], ['across,', 1], ['back', 2], ['and up,', 3], ['and the old saw began to sing.', 4]], tune: 4, short: 0, bars: [['', 1.15], ['10', 1], ['~', 1], ['~', 1], ['~', 1]] },
-  { says: [['This is the stick that was the hammer that built our floor in the hill that knocked back. It rests now, so a vine moved in.'], ['Now you.', 20]], short: 0, bars: [['20', .9], ['~', .9], ['~', .9], ['~', .9], ['h3', still], ['', still]] },
+  { says: [['This is the stick that was the hammer that built our floor in the hill that knocked back. We have both turned a little gray.'], ['Now you.', 20]], short: 0, bars: [['20', .9], ['~', .9], ['~', .9], ['~', .9], ['h3', still], ['', still]] },
 ];
 /** So many times the last bar comes again before the sound goes away, and so many bars that takes. */
 const AGAIN = 16, AWAY = 4, SOFTER = 6;

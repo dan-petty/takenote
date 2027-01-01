@@ -9,10 +9,10 @@ const fastest = (f, from, to, dt = 1 / 25) => { const top = {}; let was = null, 
 /** Meters a second, and meters a second more in each second. The point of the staff stays the fastest of all: about 4 at the tempo of a piece, and 7 at 200, because it is far from his hand. His right hand goes at most 1.1. */
 const MOST = { crown: [1.4, 40], face: [1.4, 40], 'left hand': [2.9, 80], 'left elbow': [2.2, 65], 'right shoulder': [.8, 18] };
 export const calm = (say, f, from, to) => { for (const [k, { v, a, at }] of Object.entries(fastest(f, from, to))) assert.ok(v < MOST[k][0] && a < MOST[k][1], `${say}: ${k} goes ${v.toFixed(2)} m/s, change ${a.toFixed(0)}, near ${at.toFixed(1)} s`); };
-/** How far the staff of build/staff.js reaches to a side, with its bends, its knots and the leaves. While it stands beside him, the side with the vine looks away from him. */
-const STAFF = .15, STANDS = .05;
+/** How far the staff of build/staff.js reaches to a side, with its bends, its knots and the broken twigs. STANDS: the same toward him, while it stands beside him. */
+const STAFF = .115, STANDS = .08;
 /** The same at each height of the staff, for a staff that is turned round in his hand: [from, to, how far]. */
-const TURNED = [[-HEEL, .04, .08], [.04, .15, .055], [.15, .28, .14], [.28, .7, .105], [.7, BATON, .02]];
+const TURNED = [[-HEEL, .04, .08], [.04, .15, .055], [.15, .28, .075], [.28, .7, .105], [.7, BATON, .02]];
 /** How far apart two straight bones are, each from a to b, and how far inside the head or the trunk something would be. */
 const between = ([a, b], [c, d]) => { let best = 9; for (let i = 0; i <= 8; i++) { const p = a.map((v, k) => v + (b[k] - v) * i / 8), n = less(d, c), f = Math.max(0, Math.min(1, less(p, c).reduce((s, v, k) => s + v * n[k], 0) / (long(n) ** 2 || 1))); best = Math.min(best, long(less(p, c.map((v, k) => v + n[k] * f)))); } return best; };
 const wide = y => { const i = BODY.findIndex((b, i) => i > 1 && b[1] >= y); if (i < 0) return 0; const [[a, p], [b, q]] = [BODY[i - 1], BODY[i]]; return a + (b - a) * (y - p) / (q - p); };

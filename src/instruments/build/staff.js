@@ -1,10 +1,9 @@
-// The staff of the MetroGnome: old juniper, as long as he is tall without his hat. For a hundred years it was the handle of his hammer. Where his hand held it, the wood is dark and smooth. Where the iron sat, no sun has turned it gray: that part he has cut slim, down to new wood, and its point says the beat. Between them it is as it grew: dead silver wood that turns around itself, two knots at which it bends, a broken twig, and one strip of living bark. Since it stopped hammering a small vine grows on it.
+// The staff of the MetroGnome: old juniper, as long as he is tall without his hat. For a hundred years it was the handle of his hammer. Where his hand held it, the wood is dark and smooth. Where the iron sat, no sun has turned it gray: that part he has cut slim, down to new wood, and its point says the beat. Between them it is as it grew: dead silver wood that turns around itself, two knots at which it bends, a broken twig, and one strip of living bark.
 // It lies along +y: his hand is at 0, the point at BATON, the lower end at -HEEL. A place on it is a height and a turn: 0 is above while he leads, .25 looks to who stands in front of him, .5 is below. No library and no chance: it is the same staff each time.
-import { mergeGeometries, mesh } from '../../core/kit.js';
 import { M, shade } from '../../core/materials.js';
 import { BATON, HEEL } from '../../core/arm.js';
 import { pipe, skin, widthOf } from './shapes.js';
-const TAU = 2 * Math.PI, WOOD = M.silvered, WORN = M.walnut, NEW = M.spruce, BARK = shade(M.leather, .02), LEAF = shade(M.board, .1);
+const TAU = 2 * Math.PI, WOOD = M.silvered, WORN = M.walnut, NEW = M.spruce, BARK = shade(M.leather, .02);
 /** How far his fist is from his wrist: there the wood goes through it. */
 export const GRIP = .028;
 /** The middle of the wood, [height, below, to the front]: straight where he holds it, then one large bend up to the first knot and one down to the second, and the rest runs out to the point. */
@@ -20,7 +19,7 @@ const grain = y => .1 + 1.55 * Math.max(0, y - .1) ** .9;
 const along = list => y => { let i = list.findIndex(p => p[0] >= y); if (i < 1) i = i ? list.length - 1 : 1; const [p, q] = [list[i - 1], list[i]], a = list[i - 2] ?? p, b = list[i + 1] ?? q, h = q[0] - p[0], t = Math.min(1, Math.max(0, (y - p[0]) / h)); return [1, 2].map(k => { const m = (q[k] - a[k]) / (q[0] - a[0]) * h, n = (b[k] - p[k]) / (b[0] - p[0]) * h; return p[k] + t * (m + t * (3 * (q[k] - p[k]) - 2 * m - n + t * (2 * (p[k] - q[k]) + m + n))); }); };
 const heart = along(LINE), half = widthOf(THICK), row = (a, b, n, f) => Array.from({ length: n + 1 }, (_, i) => f(a + (b - a) * i / n, i / n)), hump = (y, at, wide) => Math.exp(-(((y - at) / wide) ** 2));
 /** A dark line looks down, away from the light of each style: a woodcut and a copperplate cut light strokes into a black that is lit. */
-const facing = (m, x, y, z) => { const n = m.geometry.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, x, y, z); return m; }, dull = m => facing(m, 0, 0, 1);
+const dull = m => { const n = m.geometry.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 0, 1); return m; };
 /** The point takes the light as if all of it looked up and ahead, from whatever side one sees it: it must be clear at each moment of a beat. */
 const lit = m => { const n = m.geometry.attributes.normal; for (let i = 0; i < n.count; i++) { const v = [n.getX(i) * .4 + .3, n.getY(i) * .4 + .7, n.getZ(i) * .4 - .35], l = Math.hypot(...v); n.setXYZ(i, ...v.map(q => q / l)); } return m; };
 
@@ -30,7 +29,7 @@ export const fist = hint => {
   return [skin(palm, hint, { around: true, flip: true }), skin(KNUCKLES.map(([y, r]) => row(-2.6, 1.5, 7, (a, f) => { const k = r - (f === 1 ? .012 : 0); return [k * Math.sin(a), y + .004 * Math.cos(a), GRIP + k * Math.cos(a)]; })), hint, { flip: true }), pipe([[.02, -.02, -.006], [.034, .004, .002], [.034, .034, .01], [.026, .058, .016], [.021, .07, .019]], t => [.012, .0165, .0155, .0135, .006][Math.round(4 * t)], hint, { sides: 6 })];
 };
 /**
- * Its parts: { near, far }, two lists of meshes. near has all that grows on it. far is the same staff for a small picture, in the same place and with the same point, as his face has a simpler drawing too: there the bends, the dark strip on the gray wood, one group of leaves and the new wood of the point carry it alone, and nothing else stands off the wood.
+ * Its parts: { near, far }, two lists of meshes. far is the same staff for a small picture, in the same place and with the same point, as his face has a simpler drawing too: there the bends, the dark strip on the gray wood, the twig at the first knot and the new wood of the point carry it alone, without the furrows.
  */
 export function juniper() {
   const build = far => {
@@ -47,21 +46,12 @@ export function juniper() {
     const bark = skin(row(.115, CUT - .01, far ? 18 : 24, strip), BARK, { around: true, ends: true });
     // The broken twig at the first knot.
     const a = on(.262, .56, -.012), b = on(.285, .55, .026), c = on(.3, .55, .046), stump = pipe([a, b, c], t => .0135 - .004 * t, WOOD, { sides: 5 }), spur = pipe([on(.47, .42, -.01), on(.478, .4, .012), on(.482, .4, .022)], t => .0115 - .004 * t, WOOD, { sides: 5 });
-    // The vine: a thin stem that goes round the other way, leaves in two groups, and one curl.
-    const vineTurn = y => 1.08 - 3.4 * (y - .2), vine = y => on(y, vineTurn(y), .0045 + .01 * hump(Math.cos(TAU * (vineTurn(y) - turn(y))), 1, .35)), stem = pipe(row(.205, .585, far ? 14 : 21, vine), t => (far ? .0062 : .0054) * (1 - .45 * t), LEAF, { sides: 3 });
-    /** A leaf from a place, l long, folded a little along its middle: one half looks up into the light, and the other half away from it. It has two faces, so that both sides do so. lean: where it points, 0 is up and more is to the point of the staff. tilt: to the front. */
-    const leaf = ([x, y, z], l, lean, tilt) => mesh(mergeGeometries([[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([face, side]) => {
-      const q = Math.cos(tilt), d = [Math.sin(tilt), Math.sin(lean) * q, -Math.cos(lean) * q], w = [0, Math.cos(lean), Math.sin(lean)], put = (k, s, h) => [x + l * (k * d[0] + h) + .001 * face, y + l * (k * d[1] + s * w[1]), z + l * (k * d[2] + s * w[2])];
-      return facing(skin([[0, 0, 0], [.1, .25, .05], [.3, .41, .09], [.62, .29, .07], [1.04, 0, -.05]].map(([k, s, h]) => [put(k, side * s, h), put(k + .05, 0, 0)]), LEAF, { flip: face * side > 0 }), ...(side > 0 ? [.6 * face, .4, -.6] : [.25 * face, -.75, -.35])).geometry;
-    })), LEAF);
-    const big = far ? 1.35 : 1, first = vine(.235), leaves = [[first, .07 * big, -.95, .3], [first, .088 * big, .25, .05], [first, .07 * big, 1.3, -.5]].map(l => leaf(...l)); if (far) return [...wood, bark, stump, stem, ...leaves];
-    const second = vine(.5); leaves.push(leaf(second, .054, -.6, .2), leaf(second, .064, .6, -.1));
-    const end = vine(.585), curl = pipe(row(0, 1, 11, k => { const q = -1.9 + 6.6 * k, r = .031 - .022 * k, s = Math.min(1, 3.5 * k); return [end[0] + .012 * k, end[1] + s * (.04 + r * Math.cos(q)), end[2] - s * (.04 + r * Math.sin(q))]; }), t => .0048 - .0018 * t, LEAF, { sides: 3 });
+    if (far) return [...wood, bark, stump];
     /** A point on the flat faces of the wood itself, and a hair above them. */
     const over = (y, turn) => { const i = Math.min(rows.length - 2, rows.findLastIndex(q => q <= y)), f = (y - rows[i]) / (rows[i + 1] - rows[i]), c = n * (turn - Math.floor(turn)), j = Math.floor(c), [a, b] = [rows[i], rows[i + 1]].map(q => { const [u, v] = [j, j + 1].map(k => on(q, k / n)); return u.map((p, k) => p + (v[k] - p) * (c - j)); }), p = a.map((q, k) => q + (b[k] - q) * f), [z, x] = heart(y), l = Math.hypot(p[0] - x, p[2] - z); return [p[0] + .0016 * (p[0] - x) / l, p[1], p[2] + .0016 * (p[2] - z) / l]; };
     /** A furrow of the dry wood: a dark line, thin at both ends, that turns with the grain and bends around a knot. Each is long: a round spot on a knot beside a twig would look like the head of a bird. */
     const furrow = (from, to, t, w) => dull(skin(row(from, to, 7, (y, f) => { const h = w * Math.sin(Math.PI * (.04 + .92 * f)) / wide(y) / TAU; return [-h, h].map(d => over(y, grain(y) + t + d)); }), M.hollow));
-    return [...wood, bark, stump, spur, stem, ...leaves, curl, ...[[.15, .34, 0, .0024], [.15, .26, .6, .002], [.215, .31, .36, .0024], [.28, .46, .5, .0026], [.34, .53, 0, .0024], [.44, .52, .78, .0022], [.5, .67, .55, .0022], [.55, .69, 0, .0018]].map(f => furrow(...f))];
+    return [...wood, bark, stump, spur, ...[[.15, .34, 0, .0024], [.15, .26, .6, .002], [.215, .31, .36, .0024], [.28, .46, .5, .0026], [.34, .53, 0, .0024], [.44, .52, .78, .0022], [.5, .67, .55, .0022], [.55, .69, 0, .0018]].map(f => furrow(...f))];
   };
   return { near: build(false), far: build(true) };
 }
