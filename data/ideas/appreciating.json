@@ -825,7 +825,7 @@
      "group": [
       "mat 0 .05",
       "sitar -.75 0 20 floor",
-      "drone .05 -.25 0 floor",
+      "tanpura .12 -.3 0",
       "ear .6 .2 -40 floor",
       "hand 1.05 0 -50 floor"
      ]
@@ -1333,7 +1333,7 @@
      ],
      "group": [
       "pluck -1.05 0 25 floor",
-      "blow 1.05 0 -30 floor"
+      "shakuhachi 1.05 0 -30 floor"
      ]
     },
     {
@@ -1413,7 +1413,8 @@
      "grand-piano",
      "zither",
      "flute",
-     "gong"
+     "gong",
+     "shakuhachi"
     ],
     "stage": [
      "vienna-1781"
@@ -1519,7 +1520,7 @@
      "group": [
       "low -.85 .6",
       "reach -.85 0 0 floor",
-      "blow .05 0 5 floor",
+      "putorino .05 0 5 floor",
       "lap .85 .1 -40 floor"
      ]
     }
@@ -1538,7 +1539,7 @@
      "learn": "Liking and knowing are two things. And the lower pitch changes the color a little, although hardly anybody can say what is different."
     }
    ],
-   "scene": "One sheet of music lies on a stand in the middle, with four places around it. View 1: a harpsichord, a viola da gamba and a cornett, players close together, an old book on the floor. View 2: the same players, and a mirror behind them shows people in clothes of today. View 3: a grand piano, a marimba and a minimoog in turn on the same spot. View 4: a player with a small flute in front of a carver's bench. The page has no taonga pūoro yet, so an ocarina or panpipes must not stand for them: show only the hands and the bench, or build a model first.",
+   "scene": "One sheet of music lies on a stand in the middle, with four places around it. View 1: a harpsichord, a viola da gamba and a cornett, players close together, an old book on the floor. View 2: the same players, and a mirror behind them shows people in clothes of today. View 3: a grand piano, a marimba and a minimoog in turn on the same spot. View 4: a player with a small flute in front of a carver's bench. The flute is the pūtōrino: an ocarina or panpipes must not stand for it.",
    "links": {
     "instruments": [
      "harpsichord",
@@ -1548,7 +1549,7 @@
      "cornett",
      "natural-trumpet",
      "baroque-oboe",
-     "violin"
+     "putorino"
     ],
     "stage": [
      "leipzig-1730",
@@ -1856,7 +1857,7 @@
      ],
      "group": [
       "lap -1.1 .1 45 sit",
-      "square -.4 0 10 floor",
+      "shamisen -.4 0 10",
       "desk .85 0",
       "stand .65 0 -10 y.75 baby",
       "dance 1.05 0 -20 y.75 baby"
@@ -1892,14 +1893,15 @@
      "learn": "What feels like nature may be a habit. Your ear grew up somewhere."
     }
    ],
-   "scene": "A listener with a lantern on a path. View 1: the path is a circle through a small room with two pianos, and the listener passes the same spot again and again, a little brighter each time. View 2: a glass laboratory with an rca-synthesizer, and the listener looks in from outside. View 3: two sheets on easels, a very dense plan and a simple drawing by ear. View 4: a dark garden where notes light up under the feet. View 5: a small puppet stage on the left and an orchestra with violins on the right, and the listener walks from right to left and back. The page has no shamisen, so the player there sits behind a screen.",
+   "scene": "A listener with a lantern on a path. View 1: the path is a circle through a small room with two pianos, and the listener passes the same spot again and again, a little brighter each time. View 2: a glass laboratory with an rca-synthesizer, and the listener looks in from outside. View 3: two sheets on easels, a very dense plan and a simple drawing by ear. View 4: a dark garden where notes light up under the feet. View 5: a small puppet stage on the left and an orchestra with violins on the right, and the listener walks from right to left and back.",
    "links": {
     "instruments": [
      "grand-piano",
      "rca-synthesizer",
      "gong",
      "sheng",
-     "prepared-piano"
+     "prepared-piano",
+     "shamisen"
     ],
     "stage": [
      "paris-1913",
