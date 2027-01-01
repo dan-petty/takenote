@@ -110,7 +110,10 @@
         4,
         114
       ],
-      "respect": "Some makers paint the Gaʼan, the Mountain Spirits, on a fiddle. They belong to Apache ceremony. The fiddle also has songs of love, of social dances and just for fun.",
+      "respect": {
+        "text": "Some makers paint the Gaʼan, the Mountain Spirits, on a fiddle. They belong to Apache ceremony. The fiddle also has songs of love, of social dances and just for fun.",
+        "ref": 114
+      },
       "silent": {
         "text": "We found no free recording and no measured pitch. You can hear Chesley Goseyun Wilson, who made and played this fiddle, in two songs here.",
         "ref": 114
@@ -427,7 +430,10 @@
         22,
         23
       ],
-      "respect": "Several peoples call the gusle their own, and some of its songs tell of wars between neighbors. UNESCO lists the gusle singing of Serbia and the lahuta of Albania."
+      "respect": {
+        "text": "Several peoples call the gusle their own, and some of its songs tell of wars between neighbors. UNESCO lists the gusle singing of Serbia and the lahuta of Albania.",
+        "ref": 17
+      }
     },
     {
       "id": "daxophone",
@@ -986,7 +992,10 @@
         51
       ],
       "respectRef": 71,
-      "respect": "The goje plays for dance and praise. It also plays for the bori, where spirits come to people, and that music belongs there."
+      "respect": {
+        "text": "The goje plays for dance and praise. It also plays for the bori, where spirits come to people, and that music belongs there.",
+        "ref": 47
+      }
     },
     {
       "id": "kamancheh",
@@ -1292,7 +1301,10 @@
         55,
         61
       ],
-      "respect": "In 1923 the Greeks of the Pontos had to leave their home on the Black Sea. Since then two countries share this fiddle. Greeks call it lyra, and Turks call it kemençe."
+      "respect": {
+        "text": "In 1923 the Greeks of the Pontos had to leave their home on the Black Sea. Since then two countries share this fiddle. Greeks call it lyra, and Turks call it kemençe.",
+        "ref": 65
+      }
     },
     {
       "id": "qyl-qobyz",
@@ -1433,7 +1445,10 @@
         75,
         76
       ],
-      "respect": "The qobyz was the instrument of the baqsy, the healers, and many Kazakhs still call it sacred. Today men and women play it in concerts, and Karakalpak singers of epics, the zhyrau, play it to their tales."
+      "respect": {
+        "text": "The qobyz was the instrument of the baqsy, the healers, and many Kazakhs still call it sacred. Today men and women play it in concerts, and Karakalpak singers of epics, the zhyrau, play it to their tales.",
+        "ref": 71
+      }
     },
     {
       "id": "morin-khuur",
@@ -1586,7 +1601,10 @@
         84,
         78
       ],
-      "respect": "In winter a player is called to a ceremony that scares the frost away, and herders play it to a camel so that she accepts her calf. It is also the national instrument of the concert stage."
+      "respect": {
+        "text": "In winter a player is called to a ceremony that scares the frost away, and herders play it to a camel so that she accepts her calf. It is also the national instrument of the concert stage.",
+        "ref": 77
+      }
     },
     {
       "id": "erhu",
@@ -1996,7 +2014,10 @@
         104,
         102
       ],
-      "respect": "By tradition only women play the imzad, and men sing to it. Tuareg women made this art, and they teach it to girls today in Algeria and Niger. It is also played to ease the pain of the sick.",
+      "respect": {
+        "text": "By tradition only women play the imzad, and men sing to it. Tuareg women made this art, and they teach it to girls today in Algeria and Niger. It is also played to ease the pain of the sick.",
+        "ref": 99
+      },
       "silent": {
         "text": "We found no free recording, and no source says how high its string is. A film of UNESCO shows the women who play it.",
         "ref": 99
@@ -2285,7 +2306,10 @@
         113,
         115
       ],
-      "respect": "By tradition this is an art of Xhosa and Mpondo women and girls, for feasts and for daily life. Around the village Ngqoko women have kept rare forms of it. Today some men play it too."
+      "respect": {
+        "text": "By tradition this is an art of Xhosa and Mpondo women and girls, for feasts and for daily life. Around the village Ngqoko women have kept rare forms of it. Today some men play it too.",
+        "ref": 110
+      }
     }
   ],
   "refs": [

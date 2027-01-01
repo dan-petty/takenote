@@ -109,7 +109,10 @@
         1,
         2
       ],
-      "respect": "Its messages use the names of real persons and clans, and they belong to a language with few speakers. That is why this page has no message to play."
+      "respect": {
+        "text": "Its messages use the names of real persons and clans, and they belong to a language with few speakers. That is why this page has no message to play.",
+        "ref": 0
+      }
     },
     {
       "id": "bombo-leguero",
@@ -492,7 +495,10 @@
         14,
         15
       ],
-      "respect": "Batá drums with the consecration of Añá are sacred. Only men who are sworn to them may touch and play them, and what is inside is secret. The drums here are of the other kind, aberikulá, for concerts and classes."
+      "respect": {
+        "text": "Batá drums with the consecration of Añá are sacred. Only men who are sworn to them may touch and play them, and what is inside is secret. The drums here are of the other kind, aberikulá, for concerts and classes.",
+        "ref": 13
+      }
     },
     {
       "id": "ipu-heke",
@@ -599,7 +605,10 @@
         16,
         19
       ],
-      "respect": "The ipu heke belongs to the chant of the hula, and people learn it from a teacher of hula. The pahu, a drum with a skin of shark, is sacred, and it is not shown here."
+      "respect": {
+        "text": "The ipu heke belongs to the chant of the hula, and people learn it from a teacher of hula. The pahu, a drum with a skin of shark, is sacred, and it is not shown here.",
+        "ref": 16
+      }
     },
     {
       "id": "kundu",
@@ -726,7 +735,10 @@
         26,
         196
       ],
-      "respect": "The kundu belongs to the singsing, the big feast with dance, all over the country. In some places its sound is also the voice of a spirit, or of a child who died.",
+      "respect": {
+        "text": "The kundu belongs to the singsing, the big feast with dance, all over the country. In some places its sound is also the voice of a spirit, or of a child who died.",
+        "ref": 23
+      },
       "silent": {
         "text": "We found no free recording, and in Bosavi the sound stands for a bird and a dead child, so we do not invent one. This film follows the sounds of one day in Bosavi.",
         "ref": 196
@@ -859,7 +871,10 @@
         33,
         35
       ],
-      "respect": "Rules differ from place to place. On some islands only men play. In the Sepik, some of these drums are sacred and stay in the house of the men. On the atolls south of Manus, women have their own way to play it.",
+      "respect": {
+        "text": "Rules differ from place to place. On some islands only men play. In the Sepik, some of these drums are sacred and stay in the house of the men. On the atolls south of Manus, women have their own way to play it.",
+        "ref": 32
+      },
       "silent": {
         "text": "We found no free recording, and the signals of these drums call real people, so we do not invent one. You can hear a group from Manus here.",
         "ref": 33
@@ -983,7 +998,10 @@
         36,
         39
       ],
-      "respect": "Social songs can be sung anywhere. Ceremonial songs stay in the longhouse, and nobody records there.",
+      "respect": {
+        "text": "Social songs can be sung anywhere. Ceremonial songs stay in the longhouse, and nobody records there.",
+        "ref": 36
+      },
       "silent": {
         "text": "We found no free recording, and the sources only say that it sounds high, clear and soft. The Onondaga Nation shows films of social dances and songs on its own page.",
         "ref": 36
@@ -1085,7 +1103,10 @@
         42,
         41
       ],
-      "respect": "This is the rattle of the social dances, and guests may see and hear it. The turtle rattle is sacred, and it is not shown here."
+      "respect": {
+        "text": "This is the rattle of the social dances, and guests may see and hear it. The turtle rattle is sacred, and it is not shown here.",
+        "ref": 36
+      }
     },
     {
       "id": "qilaat",
@@ -1207,7 +1228,10 @@
         43,
         46
       ],
-      "respect": "Drum dance and drum song belong to everybody in Greenland, whatever their age or gender. In the past the drum also helped the angakkoq, the spiritual guide.",
+      "respect": {
+        "text": "Drum dance and drum song belong to everybody in Greenland, whatever their age or gender. In the past the drum also helped the angakkoq, the spiritual guide.",
+        "ref": 49
+      },
       "silent": {
         "text": "We found no free recording of a drum from Greenland and no measured pitch. A film of UNESCO shows drum singers of the Inuit.",
         "ref": 49
@@ -1735,7 +1759,10 @@
         79,
         80
       ],
-      "respect": "Hindu tradition calls it a drum of the gods. The musician T. M. Krishna writes that the people who make it from hides are kept out of sight because of caste."
+      "respect": {
+        "text": "Hindu tradition calls it a drum of the gods. The musician T. M. Krishna writes that the people who make it from hides are kept out of sight because of caste.",
+        "ref": 76
+      }
     },
     {
       "id": "ghatam",
@@ -1989,7 +2016,10 @@
         90,
         91
       ],
-      "respect": "It belongs to the temple festivals of Kerala, and women are kept out of these rites. On stages and in the street women play it too."
+      "respect": {
+        "text": "It belongs to the temple festivals of Kerala, and women are kept out of these rites. On stages and in the street women play it too.",
+        "ref": 88
+      }
     },
     {
       "id": "madal",
@@ -2232,7 +2262,10 @@
         102
       ],
       "respectRef": 28,
-      "respect": "Drummers in Ayan families hand this art down. The drum really speaks Yoruba, and it also praises gods. For this reason it says no made-up words here."
+      "respect": {
+        "text": "Drummers in Ayan families hand this art down. The drum really speaks Yoruba, and it also praises gods. For this reason it says no made-up words here.",
+        "ref": 99
+      }
     },
     {
       "id": "sabar",
@@ -2354,7 +2387,10 @@
         110
       ],
       "respectRef": 18,
-      "respect": "Sabar drummers come from géwël families, who hand the art down. The drums rest at times of prayer and mourning."
+      "respect": {
+        "text": "Sabar drummers come from géwël families, who hand the art down.",
+        "ref": 109
+      }
     },
     {
       "id": "udu",
@@ -2493,7 +2529,10 @@
         115
       ],
       "respectRef": 38,
-      "respect": "In Igbo music this is an instrument of women, also for ceremonies. Today players in many countries use it."
+      "respect": {
+        "text": "In Igbo music this is an instrument of women, also for ceremonies. Today players in many countries use it.",
+        "ref": 111
+      }
     },
     {
       "id": "calabash-water-drum",
@@ -2607,7 +2646,10 @@
         120
       ],
       "respectRef": 43,
-      "respect": "Women play it. The Akan of Ghana have whole bands of women around it, and the Bambara of Mali also play it at weddings and when an old woman has died."
+      "respect": {
+        "text": "Women play it. The Akan of Ghana have whole bands of women around it, and the Bambara of Mali also play it at weddings and when an old woman has died.",
+        "ref": 120
+      }
     },
     {
       "id": "atumpan",
@@ -2746,7 +2788,10 @@
         127
       ],
       "respectRef": 46,
-      "respect": "For the Asante the atumpan is a sacred drum. Only chiefs of high rank may own it, and no blood, skull or jawbone may come near it."
+      "respect": {
+        "text": "For the Asante the atumpan is a sacred drum. Only chiefs of high rank may own it, and no blood, skull or jawbone may come near it.",
+        "ref": 121
+      }
     },
     {
       "id": "lokole",
@@ -2877,7 +2922,10 @@
         132
       ],
       "respectRef": 53,
-      "respect": "This drum speaks for real. Some of its phrases announce a death, and names on the drum belong to persons."
+      "respect": {
+        "text": "This drum speaks for real. Some of its phrases announce a death, and names on the drum belong to persons.",
+        "ref": 130
+      }
     },
     {
       "id": "daf",
@@ -3006,7 +3054,10 @@
         139,
         135
       ],
-      "respect": "For the Qaderi dervishes of Kurdistan the daf is sacred, and they play it in their zikr, a prayer. Today it is also a drum of concerts and festivals."
+      "respect": {
+        "text": "For the Qaderi dervishes of Kurdistan the daf is sacred, and they play it in their zikr, a prayer. Today it is also a drum of concerts and festivals.",
+        "ref": 135
+      }
     },
     {
       "id": "darbuka",
@@ -3402,7 +3453,10 @@
         158,
         159
       ],
-      "respect": "Many makers of these drums belong to the Burakumin, people who were treated as outcasts and still meet prejudice. A street in Osaka, the Taiko Road of Human Rights, honors their work."
+      "respect": {
+        "text": "Many makers of these drums belong to the Burakumin, people who were treated as outcasts and still meet prejudice. A street in Osaka, the Taiko Road of Human Rights, honors their work.",
+        "ref": 156
+      }
     },
     {
       "id": "janggu",
@@ -3650,7 +3704,10 @@
         172,
         173
       ],
-      "respect": "Enslaved people made this music, maloya. It began in the servis kabaré, a night for the ancestors, and such a night is not on this page. December 20, the day when slavery ended on the island, is its great day."
+      "respect": {
+        "text": "Enslaved people made this music, maloya. It began in the servis kabaré, a night for the ancestors, and such a night is not on this page. December 20, the day when slavery ended on the island, is its great day.",
+        "ref": 167
+      }
     },
     {
       "id": "ingoma",
@@ -3796,7 +3853,10 @@
         182,
         179
       ],
-      "respect": "Families of drummers hand this art down. Some drums were sacred. They stood for the king, and Karyenda, the greatest of Burundi, left its sanctuary only on rare days. The drum on this page is one for the stage."
+      "respect": {
+        "text": "Families of drummers hand this art down. Some drums were sacred. They stood for the king, and Karyenda, the greatest of Burundi, left its sanctuary only on rare days. The drum on this page is one for the stage.",
+        "ref": 178
+      }
     },
     {
       "id": "gong-ageng",
@@ -3942,7 +4002,10 @@
         188,
         189
       ],
-      "respect": "For many Javanese the spirit of the gamelan lives in this gong. It gets offerings, and nobody steps over it."
+      "respect": {
+        "text": "For many Javanese the spirit of the gamelan lives in this gong. It gets offerings, and nobody steps over it.",
+        "ref": 184
+      }
     },
     {
       "id": "kendang",
@@ -4081,7 +4144,10 @@
         194,
         195
       ],
-      "respect": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes."
+      "respect": {
+        "text": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes.",
+        "ref": 189
+      }
     }
   ],
   "refs": [

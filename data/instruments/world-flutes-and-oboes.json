@@ -253,7 +253,10 @@
         9,
         10
       ],
-      "respect": "The siku is living music of Aymara and Quechua communities, at their own feasts. Two people share the notes of one scale."
+      "respect": {
+        "text": "The siku is living music of Aymara and Quechua communities, at their own feasts. Two people share the notes of one scale.",
+        "ref": 6
+      }
     },
     {
       "id": "tarka",
@@ -414,7 +417,10 @@
         13,
         14
       ],
-      "respect": "Many communities play the tarka only from All Saints to Carnival, the time of rain. It is the sound of a group and not of one player."
+      "respect": {
+        "text": "Many communities play the tarka only from All Saints to Carnival, the time of rain. It is the sound of a group and not of one player.",
+        "ref": 14
+      }
     },
     {
       "id": "gaita-colombiana",
@@ -537,7 +543,10 @@
         17,
         145
       ],
-      "respect": "The older form, the kuisi, belongs to the Kogi and Ika peoples of the Sierra Nevada de Santa Marta and to their rites. This page shows the form of San Jacinto, which is for dance.",
+      "respect": {
+        "text": "The older form, the kuisi, belongs to the Kogi and Ika peoples of the Sierra Nevada de Santa Marta and to their rites. This page shows the form of San Jacinto, which is for dance.",
+        "ref": 16
+      },
       "silent": {
         "text": "We found no free recording of single notes, and no measured scale. You can hear Los Gaiteros de San Jacinto in a radio studio of the 1960s, in an archive of Colombia.",
         "ref": 145
@@ -696,7 +705,10 @@
         24,
         18
       ],
-      "respect": "The Māori call such an instrument a taonga, a treasure. The story of Hine Raukatauri is a part of it. Carvers and players brought its voices back, and it is heard again today."
+      "respect": {
+        "text": "The Māori call such an instrument a taonga, a treasure. The story of Hine Raukatauri is a part of it. Carvers and players brought its voices back, and it is heard again today.",
+        "ref": 19
+      }
     },
     {
       "id": "ohe-hano-ihu",
@@ -837,7 +849,10 @@
         29,
         30
       ],
-      "respect": "It is an instrument for one listener that you love, more than for a stage. Hawaiian teachers share it gladly, also with children."
+      "respect": {
+        "text": "It is an instrument for one listener that you love, more than for a stage. Hawaiian teachers share it gladly, also with children.",
+        "ref": 26
+      }
     },
     {
       "id": "are-are-panpipes",
@@ -1003,7 +1018,10 @@
         36,
         35
       ],
-      "respect": "People call this music the ornament of the feast. Many of these feasts are held for the dead. The Council of Chiefs agreed to the film of 1977 so that schools at home and people abroad can learn from it."
+      "respect": {
+        "text": "People call this music the ornament of the feast. Many of these feasts are held for the dead. The Council of Chiefs agreed to the film of 1977 so that schools at home and people abroad can learn from it.",
+        "ref": 35
+      }
     },
     {
       "id": "native-american-flute",
@@ -1180,7 +1198,10 @@
         38,
         39
       ],
-      "respect": "There is not one Native American flute but a flute of many nations, each with its own name and songs. In the United States, a law of 1990 says who may sell a flute as Native American: members of a recognized nation, and artisans whom such a nation certifies."
+      "respect": {
+        "text": "There is not one Native American flute but a flute of many nations, each with its own name and songs. In the United States, a law of 1990 says who may sell a flute as Native American: members of a recognized nation, and artisans whom such a nation certifies.",
+        "ref": 39
+      }
     },
     {
       "id": "uilleann-pipes",
@@ -1971,7 +1992,10 @@
         75,
         76
       ],
-      "respect": "In South India its sound belongs to temples and weddings, because people say that it brings good fortune. Players also bring it to the concert stage."
+      "respect": {
+        "text": "In South India its sound belongs to temples and weddings, because people say that it brings good fortune. Players also bring it to the concert stage.",
+        "ref": 69
+      }
     },
     {
       "id": "algaita",
@@ -2103,7 +2127,10 @@
         144
       ],
       "respectRef": 68,
-      "respect": "In Katsina and Zaria the algaita honors high officials. The kakaki, the long trumpet, honors the emir.",
+      "respect": {
+        "text": "In Katsina and Zaria the algaita honors high officials. The kakaki, the long trumpet, honors the emir.",
+        "ref": 78
+      },
       "silent": {
         "text": "We found no free recording, and no source gives its scale. You can hear one with a dance band of the Bura, from an album of 1971, in the Internet Archive.",
         "ref": 144
@@ -2415,7 +2442,10 @@
         96,
         97
       ],
-      "respect": "The ney has a leading part in the music of the Mevlevi order of Konya. Its turning ceremony, the sema, is a prayer and not a show. The ney is also at home in concerts without religion."
+      "respect": {
+        "text": "The ney has a leading part in the music of the Mevlevi order of Konya. Its turning ceremony, the sema, is a prayer and not a show. The ney is also at home in concerts without religion.",
+        "ref": 90
+      }
     },
     {
       "id": "duduk",
@@ -2557,7 +2587,10 @@
         103,
         105
       ],
-      "respect": "Armenians play the duduk at weddings, feasts and funerals. For many it also carries the memory of the genocide."
+      "respect": {
+        "text": "Armenians play the duduk at weddings, feasts and funerals. For many it also carries the memory of the genocide.",
+        "ref": 100
+      }
     },
     {
       "id": "dizi",
@@ -2822,7 +2855,10 @@
         117,
         118
       ],
-      "respect": "In the north of China the suona plays at weddings, and it also says goodbye to the dead."
+      "respect": {
+        "text": "In the north of China the suona plays at weddings, and it also says goodbye to the dead.",
+        "ref": 114
+      }
     },
     {
       "id": "shakuhachi",
@@ -2971,7 +3007,10 @@
         130,
         131
       ],
-      "respect": "The solo pieces called honkyoku come from the practice of Buddhist monks. For them, to play was to meditate."
+      "respect": {
+        "text": "The solo pieces called honkyoku come from the practice of Buddhist monks. For them, to play was to meditate.",
+        "ref": 123
+      }
     },
     {
       "id": "hichiriki",
@@ -3273,7 +3312,10 @@
         141,
         142
       ],
-      "respect": "A man played it alone in the evening for a woman that he loved, and in some places at funerals. Kalinga players teach it to everybody today."
+      "respect": {
+        "text": "A man played it alone in the evening for a woman that he loved, and in some places at funerals. Kalinga players teach it to everybody today.",
+        "ref": 140
+      }
     }
   ],
   "refs": [

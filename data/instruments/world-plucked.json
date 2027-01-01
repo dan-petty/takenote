@@ -264,7 +264,10 @@
         8,
         4
       ],
-      "respect": "Poets sing to it in two ways. One is about the world, with wit and contests. The other is about God, and it belongs to prayers through the night. Visitors hear the first one on stages."
+      "respect": {
+        "text": "Poets sing to it in two ways. One is about the world, with wit and contests. The other is about God, and it belongs to prayers through the night. Visitors hear the first one on stages.",
+        "ref": 7
+      }
     },
     {
       "id": "guitarron-mexicano",
@@ -658,7 +661,10 @@
         16,
         19
       ],
-      "respect": "A foreign missionary once called the sound of its love songs devil music. In the 1920s players were already hard to find. Hawaiian makers are bringing it back."
+      "respect": {
+        "text": "A foreign missionary once called the sound of its love songs devil music. In the 1920s players were already hard to find. Hawaiian makers are bringing it back.",
+        "ref": 16
+      }
     },
     {
       "id": "appalachian-dulcimer",
@@ -1098,7 +1104,10 @@
         34,
         35
       ],
-      "respect": "In the 1930s, under Stalin, the Soviet state persecuted the kobzars, the singers with a bandura. Today their songs are living music of Ukraine."
+      "respect": {
+        "text": "In the 1930s, under Stalin, the Soviet state persecuted the kobzars, the singers with a bandura. Today their songs are living music of Ukraine.",
+        "ref": 31
+      }
     },
     {
       "id": "bouzouki",
@@ -1722,7 +1731,10 @@
         70,
         68
       ],
-      "respect": "Pictures show the goddess Saraswati with this instrument. For many people it is more than an object."
+      "respect": {
+        "text": "Pictures show the goddess Saraswati with this instrument. For many people it is more than an object.",
+        "ref": 67
+      }
     },
     {
       "id": "tanpura",
@@ -2041,7 +2053,10 @@
         82,
         83
       ],
-      "respect": "The songs with the ektara are the living teaching of the Bauls, from teacher to pupil. They have authors, and singers name them."
+      "respect": {
+        "text": "The songs with the ektara are the living teaching of the Bauls, from teacher to pupil. They have authors, and singers name them.",
+        "ref": 80
+      }
     },
     {
       "id": "dranyen",
@@ -2187,7 +2202,10 @@
         96,
         93
       ],
-      "respect": "It plays for songs and dances at home. In Bhutan the monks also have a dance with it, the Dramyin Cham, and that music belongs there."
+      "respect": {
+        "text": "It plays for songs and dances at home. In Bhutan the monks also have a dance with it, the Dramyin Cham, and that music belongs there.",
+        "ref": 91
+      }
     },
     {
       "id": "kora",
@@ -2417,7 +2435,10 @@
         107
       ],
       "respectRef": 3,
-      "respect": "The kora is the art of the jali families, such as Diabaté, Cissoko, Konte and Jobarteh. They keep the history of their people in songs."
+      "respect": {
+        "text": "The kora is the art of the jali families, such as Diabaté, Cissoko, Konte and Jobarteh. They keep the history of their people in songs.",
+        "ref": 100
+      }
     },
     {
       "id": "ngoni",
@@ -2552,7 +2573,10 @@
         114
       ],
       "respectRef": 16,
-      "respect": "This is the instrument of families that keep history and praise for their people, such as the Kouyate."
+      "respect": {
+        "text": "This is the instrument of families that keep history and praise for their people, such as the Kouyate.",
+        "ref": 110
+      }
     },
     {
       "id": "mvet",
@@ -2677,7 +2701,10 @@
         302
       ],
       "respectRef": 58,
-      "respect": "There are two kinds of mvet. One is sacred, and a player learns it through a strict initiation. This is the other one, which plays for everybody at public feasts.",
+      "respect": {
+        "text": "There are two kinds of mvet. One is sacred, and a player learns it through a strict initiation. This is the other one, which plays for everybody at public feasts.",
+        "ref": 302
+      },
       "silent": {
         "text": "We found no free recording of single notes, and no source says how the strings are tuned. A film of UNESCO shows the art of its storytellers.",
         "ref": 302
@@ -2830,7 +2857,10 @@
         131
       ],
       "respectRef": 63,
-      "respect": "This is a harp of singers and poets, and people still play it. Only a few still know the old court patterns of the Nzakara."
+      "respect": {
+        "text": "This is a harp of singers and poets, and people still play it. Only a few still know the old court patterns of the Nzakara.",
+        "ref": 125
+      }
     },
     {
       "id": "qanun",
@@ -3953,7 +3983,10 @@
         148,
         158
       ],
-      "respect": "Alevis play the saz in the cem, their worship, together with sacred songs. It is also the folk lute of the whole country."
+      "respect": {
+        "text": "Alevis play the saz in the cem, their worship, together with sacred songs. It is also the folk lute of the whole country.",
+        "ref": 159
+      }
     },
     {
       "id": "dombra",
@@ -4349,7 +4382,10 @@
         184,
         185
       ],
-      "respect": "Nobles and scholars played this music in small, private rooms and not for the public. Today one also hears it in concerts."
+      "respect": {
+        "text": "Nobles and scholars played this music in small, private rooms and not for the public. Today one also hears it in concerts.",
+        "ref": 176
+      }
     },
     {
       "id": "pipa",
@@ -4857,7 +4893,10 @@
         217,
         218
       ],
-      "respect": "Its skin came from cats and dogs, and in some styles it still does. Many players have changed to other skins."
+      "respect": {
+        "text": "Its skin came from cats and dogs, and in some styles it still does. Many players have changed to other skins.",
+        "ref": 206
+      }
     },
     {
       "id": "tonkori",
@@ -5028,7 +5067,10 @@
         222,
         225
       ],
-      "respect": "This is living music of the Ainu. A small bead lies inside the body, and it is the soul of the instrument."
+      "respect": {
+        "text": "This is living music of the Ainu. A small bead lies inside the body, and it is the soul of the instrument.",
+        "ref": 222
+      }
     },
     {
       "id": "geomungo",
@@ -5549,7 +5591,10 @@
         246,
         247
       ],
-      "respect": "In a night of healing, the lila, the guembri calls spirits and leads people through trance. Such a night is not a show, and it is not on this page. The masters also bring their music to the stage and the street."
+      "respect": {
+        "text": "In a night of healing, the lila, the guembri calls spirits and leads people through trance. Such a night is not a show, and it is not on this page. The masters also bring their music to the stage and the street.",
+        "ref": 237
+      }
     },
     {
       "id": "begena",
@@ -5715,7 +5760,10 @@
         254,
         255
       ],
-      "respect": "The begena is for prayer. People hear it in Lent, also on the radio, but it is not part of the church service. One person plays it alone, slow and soft."
+      "respect": {
+        "text": "The begena is for prayer. People hear it in Lent, also on the radio, but it is not part of the church service. One person plays it alone, slow and soft.",
+        "ref": 249
+      }
     },
     {
       "id": "nyatiti",
@@ -5845,7 +5893,10 @@
         264,
         303
       ],
-      "respect": "The nyatiti plays at funerals, at days of remembrance and at feasts of the Luo. By tradition only men play it. Today some women do too, with a blessing from the elders.",
+      "respect": {
+        "text": "The nyatiti plays at funerals, at days of remembrance and at feasts of the Luo. By tradition only men play it. Today some women do too, with a blessing from the elders.",
+        "ref": 258
+      },
       "silent": {
         "text": "We found no free recording, and the only list of its notes does not agree with itself. You can hear Geda Osilo from Nairobi play it here.",
         "ref": 303
@@ -6046,7 +6097,10 @@
         272,
         268
       ],
-      "respect": "In the tromba ritual the valiha calls the spirits of ancestors, and each spirit has its own tune. Those tunes are not on this page."
+      "respect": {
+        "text": "In the tromba ritual the valiha calls the spirits of ancestors, and each spirit has its own tune. Those tunes are not on this page.",
+        "ref": 265
+      }
     },
     {
       "id": "inanga",
@@ -6165,7 +6219,10 @@
         279,
         304
       ],
-      "respect": "Its songs keep the history of the kings, the families and the battles of Burundi and Rwanda. Some belong to rituals, and those are not on this page.",
+      "respect": {
+        "text": "Its songs keep the history of the kings, the families and the battles of Burundi and Rwanda. Some belong to rituals, and those are not on this page.",
+        "ref": 273
+      },
       "silent": {
         "text": "We found no free recording of single notes, and no measured tuning. You can hear Sophie Nzayisenga and other players from Rwanda in this archive.",
         "ref": 304
@@ -6462,7 +6519,10 @@
         286,
         287
       ],
-      "respect": "It had its place in the music of weddings and in arak, the music for the spirits. Blind singers played it too."
+      "respect": {
+        "text": "It had its place in the music of weddings and in arak, the music for the spirits. Blind singers played it too.",
+        "ref": 285
+      }
     },
     {
       "id": "saung-gauk",
@@ -6852,7 +6912,10 @@
         295,
         296
       ],
-      "respect": "It comes from the island of Rote, where players call the older form sasandu. Sasando is its name in Indonesian."
+      "respect": {
+        "text": "It comes from the island of Rote, where players call the older form sasandu. Sasando is its name in Indonesian.",
+        "ref": 293
+      }
     },
     {
       "id": "sape",
@@ -7023,7 +7086,10 @@
         300,
         301
       ],
-      "respect": "This is the sape of the Kenyah and Kayan people for dances and parties. An older one with two strings belonged to rites for healing."
+      "respect": {
+        "text": "This is the sape of the Kenyah and Kayan people for dances and parties. An older one with two strings belonged to rites for healing.",
+        "ref": 299
+      }
     }
   ],
   "refs": [

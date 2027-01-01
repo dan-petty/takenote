@@ -1,6 +1,6 @@
 // Sorts the finished research on instruments of the world into data/instruments/world-<group>.json, see WORLD in src/core/library.js. It can run again when a file changes: an entry that it wrote before gets the new text.
 // usage: node tools/world.mjs [FOLDER]   FOLDER: .local/world, with files { items, refs } in the form of docs/DATA.md
-// FOLDER/sort/words.json holds what an editor adds: { "id": { "respect": "the words for a visitor", "home": { "region": "..." }, "links": { "earlier": ["..."], "not": ["..."] }, ... } }. A field there comes before the one of the research, and lists of links are added to it. "not": it did not grow out of these, or nobody knows, so they are only relatives: the map draws each "earlier" as a fact. For an instrument that was in the data before, only the links count.
+// FOLDER/sort/words.json holds what an editor adds: { "id": { "respect": { "text": "the words for a visitor", "ref": 3 }, "home": { "region": "..." }, "links": { "earlier": ["..."], "not": ["..."] }, ... } }. A field there comes before the one of the research, and lists of links are added to it. "not": it did not grow out of these, or nobody knows, so they are only relatives: the map draws each "earlier" as a fact. For an instrument that was in the data before, only the links count.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { WORLD } from '../src/core/library.js'; import { ROOT, faults } from './check.mjs';
 
@@ -23,7 +23,7 @@ export const regionAt = at => { let best = -2, id; for (const [r, l] of Object.e
 /** The same page with another ending is the same source. */
 const plain = url => url.replace(/^http:/, 'https:').replace(/#.*$/, '').replace(/\/$/, '');
 /** Every place of an entry that names a source: [the object, its key]. */
-function* cites(x) { for (const o of [x.range, x.home, x.tones, x.silent, ...(x.sizes || []), ...(x.quirks || []), ...(x.hear || [])]) for (const k of ['ref', 'more']) if (Number.isInteger(o?.[k])) yield [o, k]; for (const i of (x.refs || []).keys()) yield [x.refs, i]; }
+function* cites(x) { for (const o of [x.range, x.home, x.tones, x.silent, x.respect, ...(x.sizes || []), ...(x.quirks || []), ...(x.hear || [])]) for (const k of ['ref', 'more']) if (Number.isInteger(o?.[k])) yield [o, k]; for (const i of (x.refs || []).keys()) yield [x.refs, i]; }
 
 /** Links that an editor adds. not: these are no ancestors, only relatives. What an instrument grew out of is not also a relative. */
 export const link = (x, { not = [], ...more } = {}) => { for (const [k, l] of Object.entries({ ...more, relatives: [...(more.relatives || []), ...not] })) x.links[k] = [...new Set([...(x.links[k] || []), ...l])]; x.links.earlier = x.links.earlier.filter(i => !not.includes(i)); x.links.relatives = x.links.relatives.filter(i => !x.links.earlier.includes(i)); return x; };

@@ -64,6 +64,8 @@ export function voiced(ranges, chord = CHORDS[0], height = 62) {
   }
   return out;
 }
+/** Who plays the key of a visitor on a page with many instruments. list: those who have the note. was: who played last, or null. rest: seconds since then, 0 while a key is down. A tune stays on one instrument, and after a rest of a bar any one begins. */
+export const who = (list, was, rest, chance = Math.random()) => (rest < BAR && list.includes(was) ? was : list[Math.floor(chance * list.length)]);
 /** The force of each one of n instruments that sound together: a chord is as loud as one of them alone. */
 export const share = (n, force = .62) => force * Math.max(1, n) ** -.36;
 

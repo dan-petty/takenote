@@ -35,9 +35,9 @@ export class Keys {
     midi.onclick = async () => { said.textContent = await this.midi(); setTimeout(() => { said.textContent = ''; }, 6000); }; return el('div', { className: 'knobs' }, mute, loud, midi, said);
   }
   /** Shows the keyboard for an instrument with this range, or hides it with null. pads: [{ note, name }] for an instrument without a scale, such as a drum kit: each sound gets a field with its name. */
-  /** tone: for an instrument with a scale of its own, how it plays a key: { note, bend }, see tuning.js. The keys that it does not have are pale, and the nearest one sounds for them. */
+  /** tone: for an instrument with a scale of its own, how it plays a key: { note, bend }, see tuning.js. The keys that it does not have are pale, and the nearest one sounds for them. The keyboard goes from its first to its last note, and it opens where most of them are. */
   set(range, pads = null, tone = null) {
-    this.release(); this.tone = tone; this.range = range; this.pads = pads; this.box.hidden = !range; this.box.classList.toggle('pads', !!pads); this.less.hidden = this.more.hidden = !!pads; if (!range) return; if (pads) return this.draw(); this.room = octaves(this.row.clientWidth); this.at = keyboard(range, this.room); this.draw();
+    this.release(); this.tone = tone; const own = range && tone && Array.from({ length: range[1] - range[0] + 3 }, (_, i) => range[0] - 1 + i).filter(n => this.near(n) === n); if (own) range = [own[0], own.at(-1), range[2]]; this.range = range; this.pads = pads; this.box.hidden = !range; this.box.classList.toggle('pads', !!pads); this.less.hidden = this.more.hidden = !!pads; if (!range) return; if (pads) return this.draw(); this.room = octaves(this.row.clientWidth); this.at = keyboard(range, this.room, own); this.draw();
   }
   near(n) { return this.tone?.(n).note ?? n; }
   shift(by) { const to = shifted(this.at, this.range, by); if (to.first === this.at.first && to.home === this.at.home) return; this.release(); this.at = to; this.draw(); this.moved(); }

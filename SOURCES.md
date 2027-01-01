@@ -61,7 +61,7 @@ These recordings were changed for this project: cut into single notes, set to th
 | Balafon | [HK Balafon](https://hugokant.com/samples/balafon), Hugo Kant | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Bansuri | [Bansuri single note, lower and middle octave, and one note in three octaves](https://freesound.org/people/sankalp/sounds/179695/), sankalp, Freesound | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Berimbau | [Berimbau 01 to 04 (Freesound pack 10723) and Toque de Angola](https://freesound.org/people/Paulo_Gon%C3%A7alves/packs/10723/), Paulo Gonçalves, Freesound, and Andrew Archibald, Wikimedia Commons | [CC BY 4.0, and public domain for the second one](https://creativecommons.org/licenses/by/4.0/) |
-| Bombo legüero | [Bombo Legüero, Grave and Agudo](https://commons.wikimedia.org/wiki/File:Bombo_Leg%C3%BCero_Grave.ogg), ZappaMidiPF, Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Bombo legüero | [Bombo Legüero, Grave and Agudo](https://commons.wikimedia.org/wiki/File:Bombo_Leg%C3%BCero_Grave.ogg), ZappaMidiPF, Wikimedia Commons | [CC BY-SA 4.0, also for the notes made from it](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Bonang, Kendang, Saron | [Gamelan Music Dataset, first ensemble, single tones](https://zenodo.org/records/8333916), Dewi Nurdiyah, Eko Mulyanto Yuniarno, Sari Ayu Wulandari, Yoyon Kusnendar Suprapto and Mauridhi Hery Purnomo, Zenodo, 2023 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Cuíca | [Cuica (2), (3), (6), (9) and (13)](https://freesound.org/people/reinsamba/sounds/21721/), reinsamba, Freesound | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Darbuka | [Darbuka, VCSL](https://github.com/sgossner/VCSL/tree/master/Membranophones/Struck%20Membranophones/Darbuka), Versilian Studios | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -78,14 +78,14 @@ These recordings were changed for this project: cut into single notes, set to th
 | Ney | [Ney, three takes](https://freesound.org/people/avnonsen/sounds/440815/), avnonsen, Freesound | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Qanun | [kanun, moderate, chromatic](https://freesound.org/people/barisbozkurt/sounds/211133/), barisbozkurt, Freesound | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Quena | [Quena scale](https://freesound.org/people/MarleneAyni/sounds/569392/), MarleneAyni, Freesound | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Setar | [Setar, single notes of the first, second and fourth string](https://commons.wikimedia.org/wiki/File:Setar_1st_string_tuned_to_C,_open_string_note.ogg), Jacqke, Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Setar | [Setar, single notes of the first, second and fourth string](https://commons.wikimedia.org/wiki/File:Setar_1st_string_tuned_to_C,_open_string_note.ogg), Jacqke, Wikimedia Commons | [CC BY-SA 4.0, also for the notes made from it](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Shakuhachi | [Shakuhachi played by Markus Guhe](https://commons.wikimedia.org/wiki/File:Shakuhachi_played_by_Markus_Guhe.webm), St Cecilia's Hall, Edinburgh, Wikimedia Commons | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Tabla | [Tabla, single strokes](https://freesound.org/people/mmiron/sounds/130419/), mmiron, Freesound | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Taishogoto | [Taishogoto, all notes from C3 to D sharp 5](https://freesound.org/people/msx2plus/sounds/678381/), msx2plus, Freesound | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Tanpura | [Tanpura, single strings](https://freesound.org/people/MieliTietty/sounds/535123/), MieliTietty, Freesound | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Txalaparta | [Txalaparta](https://freesound.org/people/kushif/sounds/201160/), kushif, Freesound | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Udu | [Udu 1 to 7](https://freesound.org/people/iyankc/sounds/479250/), iyankc, Freesound | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Vuvuzela | [Vuvuzela harmonics 1 to 3](https://commons.wikimedia.org/wiki/File:Vuvuzela_harmonics_1_to_3.ogg), DisillusionedBitterAndKnackered, Wikimedia Commons | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Vuvuzela | [Vuvuzela harmonics 1 to 3](https://commons.wikimedia.org/wiki/File:Vuvuzela_harmonics_1_to_3.ogg), DisillusionedBitterAndKnackered, Wikimedia Commons | [CC BY-SA 3.0, also for the notes made from it](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Waterphone | [Waterphone sampler](https://freesound.org/people/mantrasonica/sounds/842361/), mantrasonica, Freesound | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## Calculated sounds

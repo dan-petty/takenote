@@ -316,6 +316,7 @@ A visitor listens and reads at the same time. So what plays by itself never hurr
 | --- | --- |
 | Instruments, Play the years | The new instruments of some years. Up to four of them hold a chord |
 | Instruments, a key that is held down | One instrument, then the next one that has this note. A tune with short notes stays on one instrument |
+| World, a key | The chosen instrument. Without one a tune stays on the instrument of its first key, and after a rest of a bar another one may begin (`who()` in `pace.js`) |
 | Stage, Play the years | One ensemble, without a sound |
 | Stage, Let them come in | A few related groups (`src/core/entrance.js`). At the end all play one chord. A player is lit while one hears him |
 | Range, Hear this note, by section | Up to six players of one section (`turns()` in `src/core/entrance.js`). A section that does not have the note joins in the nearest octave (`octave()` in `src/core/ranges.js`) |

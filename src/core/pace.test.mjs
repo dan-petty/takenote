@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { BAR, BEAT, CHORDS, dies, few, gentle, hold, inTurn, joined, listed, reading, share, spare, stroll, together, told, voiced, wordsAt } from './pace.js';
+import { BAR, BEAT, CHORDS, dies, few, gentle, hold, inTurn, joined, listed, reading, share, spare, stroll, together, told, voiced, who, wordsAt } from './pace.js';
 const near = (a, b, d = 1e-6) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`), rest = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
 /** Time passes only when the test says so. */
 const clock = t => { t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] }); return async sec => { await rest(); for (let k = 0; k < Math.round(sec * 20); k++) { t.mock.timers.tick(50); await rest(); } }; };
@@ -64,4 +64,8 @@ test('a walk rests at once, goes on where the page says, and does not wait for e
 });
 test('a slow connection: the first names appear together with their sound', async t => {
   const run = clock(t), log = []; let here = null; const w = stroll({ step: k => { log.push(k); return BAR; }, ready: k => (k ? null : new Promise(r => { here = r; })) }); w.start(); await run(8); assert.deepEqual(log, []); here(); await run(.1); assert.deepEqual(log, [0]); w.stop();
+});
+test('a tune stays on one instrument, and another one may begin after a rest', () => {
+  const all = ['oud', 'ney', 'kora']; assert.equal(who(all, null, Infinity, .5), 'ney'); for (const rest of [0, .3, BAR - .1]) assert.equal(who(all, 'oud', rest, .9), 'oud'); assert.equal(who(all, 'oud', BAR, .9), 'kora');
+  assert.equal(who(['ney'], 'oud', 0, 0), 'ney', 'one that does not have the note gives it to another one'); assert.equal(who([], 'oud', 0, .9), undefined);
 });

@@ -311,7 +311,10 @@
         8,
         7
       ],
-      "respect": "This is music of the Black communities of the Pacific coast. The marimba plays for dances and for the saints, but most songs for the dead do without it."
+      "respect": {
+        "text": "This is music of the Black communities of the Pacific coast. The marimba plays for dances and for the saints, but most songs for the dead do without it.",
+        "ref": 5
+      }
     },
     {
       "id": "marimba-de-tecomates",
@@ -422,7 +425,10 @@
         12,
         143
       ],
-      "respect": "It plays at rites and feasts of Maya communities and brotherhoods. Few people still play this form.",
+      "respect": {
+        "text": "It plays at rites and feasts of Maya communities and brotherhoods. Few people still play this form.",
+        "ref": 11
+      },
       "silent": {
         "text": "We found no free recording and no measured tuning of this old form with gourds. Tomás Morales Calgua plays music of Chichicastenango on one in his own film.",
         "ref": 143
@@ -759,7 +765,10 @@
         21,
         28
       ],
-      "respect": "The Hang grew out of the steelpan of Trinidad and Tobago. Its makers say so themselves: they had built and tuned steelpans for about 25 years."
+      "respect": {
+        "text": "The Hang grew out of the steelpan of Trinidad and Tobago. Its makers say so themselves: they had built and tuned steelpans for about 25 years.",
+        "ref": 19
+      }
     },
     {
       "id": "cristal-baschet",
@@ -1220,7 +1229,10 @@
         50
       ],
       "respectRef": 10,
-      "respect": "The Sosso-Bala, a very old balafon in Guinea, is a sacred object of the Mande peoples. Only the Balatigui, the head of the Dökala family, plays it. The balafon on this page is an ordinary one."
+      "respect": {
+        "text": "The Sosso-Bala, a very old balafon in Guinea, is a sacred object of the Mande peoples. Only the Balatigui, the head of the Dökala family, plays it. The balafon on this page is an ordinary one.",
+        "ref": 43
+      }
     },
     {
       "id": "santur",
@@ -1724,7 +1736,10 @@
         62,
         63
       ],
-      "respect": "The bells come from the grave of a marquis. Twenty-one women were buried there with him."
+      "respect": {
+        "text": "The bells come from the grave of a marquis. Twenty-one women were buried there with him.",
+        "ref": 61
+      }
     },
     {
       "id": "pyeongyeong",
@@ -1919,7 +1934,10 @@
         67,
         68
       ],
-      "respect": "The stones still sound in the rites for the kings at Jongmyo in Seoul and in the rites for Confucius."
+      "respect": {
+        "text": "The stones still sound in the rites for the kings at Jongmyo in Seoul and in the rites for Confucius.",
+        "ref": 65
+      }
     },
     {
       "id": "uhadi",
@@ -2073,7 +2091,10 @@
         73,
         74
       ],
-      "respect": "This is an art of Xhosa women. Players do not change the ritual songs, out of respect, and those songs are not on this page."
+      "respect": {
+        "text": "This is an art of Xhosa women. Players do not change the ritual songs, out of respect, and those songs are not on this page.",
+        "ref": 69
+      }
     },
     {
       "id": "mbira",
@@ -2292,7 +2313,10 @@
         81,
         80
       ],
-      "respect": "At a bira, a night of ceremony, this mbira calls the spirits of the ancestors. Such a night is not on this page. Masters also teach its pieces to people of all countries."
+      "respect": {
+        "text": "At a bira, a night of ceremony, this mbira calls the spirits of the ancestors. Such a night is not on this page. Masters also teach its pieces to people of all countries.",
+        "ref": 77
+      }
     },
     {
       "id": "timbila",
@@ -2468,7 +2492,10 @@
         87,
         88
       ],
-      "respect": "Whole villages of the Chopi own this art. Its songs mock and praise things that really happened there. The size called dole belongs above all to the time when boys become men."
+      "respect": {
+        "text": "Whole villages of the Chopi own this art. Its songs mock and praise things that really happened there. The size called dole belongs above all to the time when boys become men.",
+        "ref": 87
+      }
     },
     {
       "id": "dan-da",
@@ -2642,7 +2669,10 @@
         92,
         93
       ],
-      "respect": "Some peoples of the highlands keep sounding stones as holy heirlooms, and some bring them out only for great feasts. The first set of 1949 is in a museum in Paris."
+      "respect": {
+        "text": "Some peoples of the highlands keep sounding stones as holy heirlooms, and some bring them out only for great feasts. The first set of 1949 is in a museum in Paris.",
+        "ref": 91
+      }
     },
     {
       "id": "k-long-put",
@@ -2779,7 +2809,10 @@
         96,
         97
       ],
-      "respect": "In the villages only women play it, for the Rice Mother, at sowing time and at the feast of the new rice. Today it is also at home on the stage."
+      "respect": {
+        "text": "In the villages only women play it, for the Rice Mother, at sowing time and at the feast of the new rice. Today it is also at home on the stage.",
+        "ref": 98
+      }
     },
     {
       "id": "ranat-ek",
@@ -3254,7 +3287,10 @@
         110,
         111
       ],
-      "respect": "The same orchestra plays for concerts, for the theater and at the ceremonies for the spirits, the nat."
+      "respect": {
+        "text": "The same orchestra plays for concerts, for the theater and at the ceremonies for the spirits, the nat.",
+        "ref": 106
+      }
     },
     {
       "id": "bonang",
@@ -3432,7 +3468,10 @@
         112,
         120
       ],
-      "respect": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes."
+      "respect": {
+        "text": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes.",
+        "ref": 113
+      }
     },
     {
       "id": "saron",
@@ -3583,7 +3622,10 @@
         123,
         124
       ],
-      "respect": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes."
+      "respect": {
+        "text": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes.",
+        "ref": 113
+      }
     },
     {
       "id": "gender",
@@ -3770,7 +3812,10 @@
         130,
         131
       ],
-      "respect": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes."
+      "respect": {
+        "text": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes.",
+        "ref": 113
+      }
     },
     {
       "id": "angklung",
@@ -3912,7 +3957,10 @@
         136,
         137
       ],
-      "respect": "The older angklung belongs to the feasts of the rice and its goddess Dewi Sri. The angklung of the schools is for everybody, and each player shakes one note."
+      "respect": {
+        "text": "The older angklung belongs to the feasts of the rice and its goddess Dewi Sri. The angklung of the schools is for everybody, and each player shakes one note.",
+        "ref": 132
+      }
     },
     {
       "id": "kulintang",
@@ -4076,7 +4124,10 @@
         141,
         142
       ],
-      "respect": "Nobody may step over the frame with the gongs on it, and it is silent in mourning and in the daytime of Ramadan. One kind of its music, tagunggo, belongs to trance and ritual dance."
+      "respect": {
+        "text": "Nobody may step over the frame with the gongs on it, and it is silent in mourning and in the daytime of Ramadan. One kind of its music, tagunggo, belongs to trance and ritual dance.",
+        "ref": 139
+      }
     }
   ],
   "refs": [

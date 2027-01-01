@@ -9,7 +9,7 @@ export const again = f => { let last, answer; return v => { if (v !== last) { an
 /** Turns an object that was built in millimeters into meters. */
 export function toMeters(o) {
   const done = new Set(), k = .001;
-  o.traverse(m => { m.position.multiplyScalar(k); if (!m.geometry) return; if (!done.has(m.geometry)) { done.add(m.geometry); m.geometry.scale(k, k, k); } if (m.isInstancedMesh) { const a = m.instanceMatrix.array; for (let i = 0; i < a.length; i += 16) for (const j of [12, 13, 14]) a[i + j] *= k; } });
+  o.traverse(m => { m.position.multiplyScalar(k); if (!m.geometry) return; if (!done.has(m.geometry)) { done.add(m.geometry); m.geometry.scale(k, k, k); } if (m.isInstancedMesh) { m.boundingBox = m.boundingSphere = null; /* three.js keeps them, and who has measured the thing before would leave them in millimeters */ const a = m.instanceMatrix.array; for (let i = 0; i < a.length; i += 16) for (const j of [12, 13, 14]) a[i + j] *= k; } });
   return o;
 }
 /** A flat bar along a path in the plane, cut out of a plate: path [[x, y], ...], width: a number or t => width. */

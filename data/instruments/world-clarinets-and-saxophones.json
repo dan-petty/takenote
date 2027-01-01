@@ -358,7 +358,10 @@
         10,
         53
       ],
-      "respect": "A law of 1972 protects the wild animals of India, and the Kalbelia people lost their work with snakes. Many of them are musicians and dancers today."
+      "respect": {
+        "text": "A law of 1972 protects the wild animals of India, and the Kalbelia people lost their work with snakes. Many of them are musicians and dancers today.",
+        "ref": 4
+      }
     },
     {
       "id": "hulusi",
@@ -535,7 +538,10 @@
         14,
         15
       ],
-      "respect": "It comes from the villages of the Dai, Achang, De’ang and Wa peoples, where it went with dances and with courting. Today people play it in all of China."
+      "respect": {
+        "text": "It comes from the villages of the Dai, Achang, De’ang and Wa peoples, where it went with dances and with courting. Today people play it in all of China.",
+        "ref": 13
+      }
     },
     {
       "id": "sho",
@@ -893,7 +899,10 @@
         31,
         30
       ],
-      "respect": "It is the work and the joy of the herders of Lesotho. Boys must go to school today, so few of them learn it. Players call the pieces birds, not songs."
+      "respect": {
+        "text": "It is the work and the joy of the herders of Lesotho. Boys must go to school today, so few of them learn it. Players call the pieces birds, not songs.",
+        "ref": 29
+      }
     },
     {
       "id": "arghul",
@@ -1277,7 +1286,10 @@
         52,
         45
       ],
-      "respect": "It is the national instrument of Laos. UNESCO says that it brings families and villages together, and anyone may join in."
+      "respect": {
+        "text": "It is the national instrument of Laos. UNESCO says that it brings families and villages together, and anyone may join in.",
+        "ref": 41
+      }
     }
   ],
   "refs": [

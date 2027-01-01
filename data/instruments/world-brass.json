@@ -137,7 +137,10 @@
         1,
         2
       ],
-      "respect": "The trutruka has its place in the ngillatun, a large prayer of a Mapuche community. The instruments for that prayer are kept apart, and some players say that one has to be Mapuche to play it well."
+      "respect": {
+        "text": "The trutruka has its place in the ngillatun, a large prayer of a Mapuche community. The instruments for that prayer are kept apart, and some players say that one has to be Mapuche to play it well.",
+        "ref": 1
+      }
     },
     {
       "id": "vaksin",
@@ -249,7 +252,10 @@
         5,
         40
       ],
-      "respect": "Rara is joy and also religion. A band can walk to keep a promise to the spirits of Vodou, and some of its salutes belong only there.",
+      "respect": {
+        "text": "Rara is joy and also religion. A band can walk to keep a promise to the spirits of Vodou, and some of its salutes belong only there.",
+        "ref": 3
+      },
       "silent": {
         "text": "We found no free recording of single horns and no measured pitch. You can see and hear Rara bands of Haiti on the page of a scholar who walked with them.",
         "ref": 40
@@ -393,7 +399,10 @@
         10,
         12
       ],
-      "respect": "The yidaki belongs to the Yolŋu, and it is alive in their ceremonies. By their law and custom men play it. Yolŋu speakers say that it is a public instrument. About women from elsewhere they have different opinions, so ask first when you are in Arnhem Land."
+      "respect": {
+        "text": "The yidaki belongs to the Yolŋu, and it is alive in their ceremonies. By their law and custom men play it. Yolŋu speakers say that it is a public instrument. About women from elsewhere they have different opinions, so ask first when you are in Arnhem Land.",
+        "ref": 10
+      }
     },
     {
       "id": "dungchen",
@@ -530,7 +539,10 @@
         41,
         42
       ],
-      "respect": "This horn belongs to prayer and not to the concert hall. It sounds at rites and sacred dances, and it greets great teachers. So the page has one plain, calculated note of it, no recording of a rite and no melody."
+      "respect": {
+        "text": "This horn belongs to prayer and not to the concert hall. It sounds at rites and sacred dances, and it greets great teachers. So the page has one plain, calculated note of it, no recording of a rite and no melody.",
+        "ref": 16
+      }
     },
     {
       "id": "kakaki",
@@ -681,7 +693,10 @@
         25
       ],
       "respectRef": 68,
-      "respect": "The kakaki belongs to the emir. Only his musicians play it, or others with his permission."
+      "respect": {
+        "text": "The kakaki belongs to the emir. Only his musicians play it, or others with his permission.",
+        "ref": 21
+      }
     },
     {
       "id": "karnay",
@@ -822,7 +837,10 @@
         34,
         35
       ],
-      "respect": "Players honor the karnay. They never step over it, they keep it upright, and its mouthpiece never lies on the ground."
+      "respect": {
+        "text": "Players honor the karnay. They never step over it, they keep it upright, and its mouthpiece never lies on the ground.",
+        "ref": 29
+      }
     },
     {
       "id": "vuvuzela",
@@ -942,7 +960,10 @@
         38,
         39
       ],
-      "respect": "For football fans in South Africa it is a sign of pride. The Nazareth Baptist Church says that the horn goes back to its own customs."
+      "respect": {
+        "text": "For football fans in South Africa it is a sign of pride. The Nazareth Baptist Church says that the horn goes back to its own customs.",
+        "ref": 36
+      }
     }
   ],
   "refs": [

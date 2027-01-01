@@ -281,7 +281,10 @@
         14
       ],
       "respectRef": 87,
-      "respect": "This is the invention of Mingiedi Mawangu, from the music of the Zombo people. He died in 2015, and his family leads the band on."
+      "respect": {
+        "text": "This is the invention of Mingiedi Mawangu, from the music of the Zombo people. He died in 2015, and his family leads the band on.",
+        "ref": 8
+      }
     }
   ],
   "refs": [
