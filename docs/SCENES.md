@@ -96,7 +96,7 @@ One rule holds for players and segments, in the lists and in the drawing. Nothin
 
 - The choice goes along from the Stage to the Score and back. It ends with another piece. It is not in the address.
 - On the Score a press on an instrument chooses it, and the first press also starts the music. On the Stage a press on a player opens the text about the instrument, and a button there chooses the player. While the list "Who plays" is open, a press on a player in the drawing chooses too.
-- Who does not play is an empty shape: no color, no pattern, no shadow, and a pale name. `empty()` in `src/core/empty.js` does this. It changes only the tones of a shape, and only at the press, so it costs nothing while the music plays. The notes of this player are thin and flat.
+- Who does not play is an empty shape: no color, no pattern, no shadow, and a pale name. `empty()` in `src/core/empty.js` does this. It changes only the tones of a shape, and only at the press, so it costs nothing while the music plays. The plan of the labels still sees it as a shape, and not as free paper. The notes of this player are thin and flat.
 - A segment that is left out has a line at its edges and the words "Left out" on the ground. Its printed notes are pale (`only()` in `src/core/sheet.js`), and its name below the drawing is crossed out (`only()` in `src/core/chapters.js`).
 - A press never leads to silence. When all who play rest for more than 4 seconds, the music begins in the bar where one of them comes in: see `onward()` in `src/core/pace.js`. When nobody plays in a segment, the words say it.
 - The words say how long the choice is, and count only what one hears.
