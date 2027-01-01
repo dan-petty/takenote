@@ -37,7 +37,7 @@ export default {
 
 ## Two colors, and one for sound
 
-Each style has a pair of colors that no other style has. The **first** color is the ink: letters, buttons, lines, and the large things that somebody has painted (`M.paint`), such as the hat of the MetroGnome, and dark clothes. The **second** one stands beside it on other large things: cloth and leather (`M.leather`), light clothes, felt, the land on the map, the floor or the disc, and a strip below each button that is on. In a painting style `uFirst` is the first color as it looks on a thing, often lighter than the ink. Then there is one color for **sound**, which nothing else has.
+Each style has a pair of colors that no other style has. The **first** color is the ink: letters, buttons, lines, and the large things that somebody has painted (`M.paint`), such as the hat of the MetroGnome, and dark clothes. The **second** one stands beside it on other large things: cloth and leather (`M.leather`), light clothes, felt, the land on the map, the floor or the disc, and a strip below each button that is on. In a painting style `uFirst` is the first color and `uSecond` the second one as they look on a thing, often lighter than on the page. Then there is one color for **sound**, which nothing else has.
 
 | Style | First | Second | Sound | Paper | Brown |
 | --- | --- | --- | --- | --- | --- |

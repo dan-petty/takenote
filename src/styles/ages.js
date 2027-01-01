@@ -5,6 +5,6 @@ const ages = Object.fromEntries((await Promise.all(AGES.filter(a => a.style !== 
 const ink = '#0c444f', second = '#eea6b2';
 export default {
   ...studio, id: 'ages', name: 'Of its time', note: 'Each instrument in the drawing technique of its own time', ages, roles: roles(ink, studio.roles.sound.color, '#a8405c', '#fbfbfa'),
-  uniforms: { ...studio.uniforms, uInk: ink },
+  uniforms: { ...studio.uniforms, uInk: ink, uFirst: '#2b7f8e', uSecond: second },
   css: { ...studio.css, paper: '#dcdddc', ink, soft: '#3f5a5f', second, ...Object.fromEntries(Object.entries(ages).filter(([, s]) => s.scheme !== studio.scheme).map(([era, s]) => [`letters-${era}`, s.css.ink])) }, // names on a dark sheet
 };

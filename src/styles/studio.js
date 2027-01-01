@@ -5,7 +5,7 @@ export default {
   ...base, id: 'studio', name: 'Studio', scheme: 'light', note: 'Soft light on a gray sweep and true colors, from the object photographs of a museum', aoRadius: .1, reach: 85, fine: .7,
   css: { paper, ink, soft: '#5a4850', second, signal: '#7a1fd0', font: type('Instrument Sans', 'system-ui, sans-serif'), label: type('Instrument Sans', 'system-ui, sans-serif'), size: '14.5px', 'label-size': '14px', line: 1, display: '"Instrument Serif", "Instrument Sans", serif', 'head-weight': 400, 'key-white': '#f6f6f4', 'key-black': '#1b1c1e' },
   edge: { sil: .9, part: .7, crease: .6, creaseCos: .8, jump: 7 }, light: [-.45, .85, .4], roles: roles(ink, '#8b2bff', '#4f565d', '#fbfbfa'),
-  uniforms: { uTop: '#d2d4d5', uLow: '#e7e8e8', uInk: ink, uLamp: '#a445ff', uFirst: '#7c2848', uSecond: second, uMark: '#6e4a58', uWall: '#5d625e' },
+  uniforms: { uTop: '#d2d4d5', uLow: '#e7e8e8', uInk: ink, uLamp: '#a445ff', uFirst: '#7c2848', uSecond: '#78828c' /* on a thing: the gray of the letters would be black there */, uMark: '#6e4a58', uWall: '#5d625e' },
   paint: `${TAKE}${STUFF}
   // An angle for each pixel, spread so that neighbors differ much: a soft shadow of few samples then looks smooth, and not like sand.
   float spin(vec2 px){ return 6.2832 * fract(52.9829189 * fract(dot(floor(px), vec2(.06711056, .00583715)))); }
