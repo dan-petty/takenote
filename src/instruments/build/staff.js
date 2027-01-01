@@ -4,7 +4,7 @@ import { M, shade } from '../../core/materials.js';
 import { BATON, HEEL } from '../../core/arm.js';
 import { GRIP } from './hands.js';
 import { pipe, skin, widthOf } from './shapes.js';
-const TAU = 2 * Math.PI, WOOD = M.silvered, WORN = M.walnut, NEW = M.spruce, BARK = shade(M.leather, .02);
+const TAU = 2 * Math.PI, WOOD = M.silvered, WORN = M.walnut, NEW = M.spruce, BARK = shade(M.walnut, .08);
 /** The middle of the wood, [height, below, to the front]: straight where he holds it, then one large bend up to the first knot and one down to the second, and the rest runs out to the point. */
 const LINE = [[-HEEL, .052, .004], [-.112, .046, .003], [-.07, .036, -.002], [-.03, .03, 0], [0, GRIP, 0], [.05, .026, 0], [.1, .027, 0], [.16, .029, .002], [.2, .02, .012], [.235, -.008, .022], [.27, -.027, .018], [.305, -.022, 0], [.345, .002, -.022], [.39, .03, -.03], [.435, .049, -.018], [.475, .052, .006], [.51, .038, .02], [.555, .01, .018], [.61, -.007, .004], [.66, -.008, -.004], [.72, -.004, -.002], [.8, -.001, 0], [BATON, 0, 0]];
 /** Its half width: a swell at the lower end, so that it does not slip out of a hand, and two knots. */

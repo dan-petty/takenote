@@ -1,11 +1,11 @@
-// The front of a synthesizer, 1968 to 1999: matte black with thin printed lines, true colors in flat light, and only what sounds glows.
+// The front of a synthesizer, 1968 to 1999: matte black with thin printed lines, true colors in flat light, and only what sounds glows. Paint has the blue green of the buttons of 1983, and cloth and leather the light gray of a plastic case.
 import { STUFF, TAKE, base, roles, type } from './lib.js';
 const ink = '#ece6da', paper = '#1c1d1d', led = '#ff4326';
 export default {
-  ...base, id: 'panel', name: 'Panel', scheme: 'dark', note: 'Matte black with white print and red lights, from the synthesizers of the 1970s and 1980s', glow: 1.1, reach: 44, fine: .6,
-  css: { paper, ink, soft: '#aaa69c', signal: '#ff6a48', font: type('Barlow', 'system-ui, sans-serif'), label: type('Barlow', 'system-ui, sans-serif'), size: '15.5px', 'label-size': '15px', line: 1.1, display: '"Baumans", "Barlow", sans-serif', 'head-weight': 400, 'key-white': '#d9d5d2', 'key-black': '#0d0e0e' },
-  edge: { sil: 1.5, part: 1, crease: .8, creaseCos: .82, jump: 6 }, light: [-.35, .9, .3], roles: roles(ink, led, '#dcb65a', '#0d0e0e'),
-  uniforms: { uPaper: paper, uLine: ink, uMark: '#dcb65a', uLed: led, uWall: '#9cc2dc' },
+  ...base, id: 'panel', name: 'Panel', scheme: 'dark', note: 'Matte black with white print, turquoise buttons and red lights, from the synthesizers of the 1970s and 1980s', glow: 1.1, reach: 44, fine: .6,
+  css: { paper, ink, soft: '#a5aaa6', signal: '#ff6a48', font: type('Barlow', 'system-ui, sans-serif'), label: type('Barlow', 'system-ui, sans-serif'), size: '15.5px', 'label-size': '15px', line: 1.1, display: '"Baumans", "Barlow", sans-serif', 'head-weight': 400, 'key-white': '#d9d5d2', 'key-black': '#0d0e0e' },
+  edge: { sil: 1.5, part: 1, crease: .8, creaseCos: .82, jump: 6 }, light: [-.35, .9, .3], roles: roles(ink, led, '#4fcdb9', '#0d0e0e'),
+  uniforms: { uPaper: paper, uLine: ink, uMark: '#25b8a2', uLed: led, uOne: '#25b8a2', uTwo: '#c4c6c0', uBand: '#25b8a2', uChoir: '#c4c6c0', uFelt: '#2c5240', uWall: '#cfd3c6' },
   paint: `${TAKE}${STUFF}
   // A tube with one bright trace on its grid.
   vec3 tube(G g){
