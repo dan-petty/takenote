@@ -2145,7 +2145,7 @@
    "kind": "jazz",
    "what": "An \"orquesta típica\", the tango band of Buenos Aires: bandoneons, violins, piano and bass, and a singer. On 11 August 1939 the pianist Osvaldo Pugliese showed his new orchestra in a café on Corrientes Avenue.",
    "podium": false,
-   "led": "Nobody stands in front. Osvaldo Pugliese leads the band from the piano.",
+   "led": "Nobody conducts. Osvaldo Pugliese leads the band from the piano.",
    "ledRef": 66,
    "quirks": [
     {
