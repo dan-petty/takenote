@@ -1,7 +1,7 @@
 // node --test src/sound/alive.test.mjs   The parser of the scores comes from the network once, see tools/scores/cdn.mjs.
 import '../../tools/scores/cdn.mjs';
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { sorted } from './ahead.js'; import { Alive, alive, curves, doors, kindOf, seedFor } from './alive.js'; import { express } from './express.js'; import { placesOf } from './places.js'; import { padded } from './sinc.js'; import { dice, seedOf } from './tone.js'; const { parse } = await import('../core/score.js');
+import { sorted } from './ahead.js'; import { Alive, alive, curves, doors, kindOf, seedFor } from './alive.js'; import { express } from './express.js'; import { placesOf } from './places.js'; import { strength } from './shape.js'; import { padded } from './sinc.js'; import { dice, seedOf } from './tone.js'; const { parse } = await import('../core/score.js');
 const R = 48000, near = (a, b, d, what = '') => assert.ok(Math.abs(a - b) <= d, `${what} ${a} is not ${b}`), db = v => 20 * Math.log10(v), rms = a => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length), json = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}`, import.meta.url), 'utf8')), std = l => { const m = l.reduce((a, b) => a + b, 0) / l.length; return Math.sqrt(l.reduce((s, v) => s + (v - m) ** 2, 0) / l.length); };
 const ONE = ['violin', 'tenor', 'flute', 'clarinet', 'trumpet', 'trombone'], times = Array.from({ length: 1500 }, (_, i) => i * 256 / R), life = (id, seed, o = {}) => { const at = curves({ kind: kindOf(id), dur: 8, force: .6, roll: dice(seed), ...o }); return times.map(at); };
 /** The dips of the strength: seconds and dB below the sound beside them. */
@@ -34,6 +34,13 @@ test('a bow turns after a sensible time, sooner when it is loud, with a small di
   }
 });
 test('the middle of a breath is louder and brighter than its ends', () => { for (const id of ['flute', 'trumpet']) { const l = Array.from({ length: 80 }, (_, s) => life(id, s + 1, { swell: .2 })), mean = (i, k) => l.reduce((s, a) => s + (k === 'gain' ? db(a[i].gain) : a[i][k]), 0) / l.length; assert.ok(mean(750, 'gain') > mean(4, 'gain') + .4, id); assert.ok(mean(750, 'bright') > mean(4, 'bright') + 1, id); } });
+test('a crescendo of the score is heard in each life of a note, and it gets brighter without leaving the color of its neighbors', () => {
+  const mean = l => l.reduce((a, b) => a + b, 0) / l.length; for (const id of ONE) for (const [parts, to] of [[4, 2.2], [2, 1.36]]) {
+    const more = [], grow = [[0, 1], [8, to]]; for (let s = 1; s < 25; s++) {
+      const l = life(id, s, { grow }), part = (k, f) => mean(l.map(f).filter((_, i) => Math.floor(times[i] / 8 * parts) === k)), loud = Array.from({ length: parts }, (_, k) => part(k, (p, i) => db(p.gain * strength(times[i], 8, 0, grow)))); loud.forEach((v, k) => assert.ok(!k || v > loud[k - 1], `${id} ${s} ${loud}`)); more.push(part(parts - 1, p => p.bright) - part(0, p => p.bright));
+    } assert.ok(mean(more) > .5 && mean(more) < 5, `${id} ${to} ${mean(more)} dB brighter`);
+  }
+});
 
 test('only a held note of a second or more lives, and not the strings that answer', () => {
   const s = sound(tone(440), 2 * R, [R / 2, 1.5 * R]), n = { id: 'violin', note: 69, held: true, dur: 2, force: .5, enter: 0, swell: 0, slide: null }, roll = dice(1); assert.ok(alive(n, s, 1, R, roll) instanceof Alive);

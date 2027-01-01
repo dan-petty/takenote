@@ -19,14 +19,16 @@ export function tempo(length, bars, last) {
   return { at: s => { const x = Math.max(0, s) / GRID, i = Math.min(n - 2, Math.floor(x)); return t[i] + (x - i) * (t[i + 1] - t[i]); }, back: v => { const i = find(v); return (i + (v - t[i]) / (t[i + 1] - t[i])) * GRID; } };
 }
 
+/** The points of a held note that gets louder or softer, as gains. start and at: when it begins, and the time of the players. */
+const grown = (e, start, at) => e.grow && { grow: e.grow.map(([t, by]) => [Math.max(0, at(e.start + t) - start), by ** 1.4]) };
 /**
  * events: from parse(), in any order. bars: from parse(). free: false keeps everything as it is written: dances, drum machines and all that a sequencer plays.
- * Returns { notes, at, back }. notes: [{ e, start, dur, force, swell }], one for each event in the same order, in the time of the players. swell: how much louder the middle of a long note is, in dB.
+ * Returns { notes, at, back }. notes: [{ e, start, dur, force, swell, grow }], one for each event in the same order, in the time of the players. swell: how much louder the middle of a long note is, in dB. grow: [[seconds after its start, gain]] for a held note that the score makes louder or softer. Such a note has no swell of its own.
  */
 export const express = (events, how) => atOnce(playing(events, how));
 /** The same in small steps, for gently(). */
 export function* playing(events, { bars = [], free = true } = {}) {
-  if (!free || !events.length) return { notes: events.map(e => ({ e, start: e.start, dur: e.dur, force: e.force, swell: 0 })), at: s => s, back: s => s };
+  if (!free || !events.length) return { notes: events.map(e => ({ e, start: e.start, dur: e.dur, force: e.force, swell: 0, ...grown(e, e.start, s => s) })), at: s => s, back: s => s };
   const { at, back } = tempo(Math.max(...events.map(e => e.start + (e.dur || 0))), bars, Math.max(...events.map(e => e.start))), parts = new Map(), out = new Map(); for (const e of events) (parts.get(e.voice) ?? parts.set(e.voice, []).get(e.voice)).push(e);
   for (const [voice, own] of parts) {
     yield; const roll = dice((Number(voice) || 0) * 7919 + 17), chords = []; for (const e of own.sort((a, b) => a.start - b.start || a.note - b.note)) { const c = chords.at(-1); if (c && e.start - c.start < .005) c.list.push(e); else chords.push({ start: e.start, list: [e] }); }
@@ -37,7 +39,7 @@ export function* playing(events, { bars = [], free = true } = {}) {
       const shift = clamp((short ? Math.min(.011, .08 * gaps[i]) : 0) + (roll() + roll() - 1) * .004, -MOST, MOST); c.shift = i ? shift : Math.max(0, shift);
       for (const e of c.list) {
         const again = next && !e.slur && next.list.some(f => Math.abs(f.note - e.note) < .01), room = next ? next.start - e.start - (e.dur ?? 0) : 1, breath = e.dur == null || room > .03 ? 0 : ends[i] && i === to ? Math.min(.09, .2 * e.dur) : again ? clamp(.12 * e.dur, .015, .06) : 0;
-        const db = clamp(OCTAVE * (e.note - usual) / 12, -1.5, 1.5) + PHRASE * (arch(u) - .6) + (roll() - .5) * .7, start = Math.max(0, at(e.start) + c.shift); out.set(e, { e, start, dur: e.dur == null ? e.dur : Math.max(.03, at(e.start + e.dur - breath) - start), force: clamp(e.force * 10 ** (db / 28), .02, 1), swell: e.dur > .6 ? clamp(.8 + .5 * (e.dur - .6), 0, 1.8) : 0 });
+        const db = clamp(OCTAVE * (e.note - usual) / 12, -1.5, 1.5) + PHRASE * (arch(u) - .6) + (roll() - .5) * .7, start = Math.max(0, at(e.start) + c.shift); out.set(e, { e, start, dur: e.dur == null ? e.dur : Math.max(.03, at(e.start + e.dur - breath) - start), force: clamp(e.force * 10 ** (db / 28), .02, 1), swell: e.dur > .6 && !e.grow ? clamp(.8 + .5 * (e.dur - .6), 0, 1.8) : 0, ...grown(e, start, at) });
       }
     }
     // A note that goes on to the next one ends where that one really begins.
