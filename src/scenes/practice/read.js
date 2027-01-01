@@ -16,6 +16,7 @@ import * as R from '../../core/reader.js';
 import { natural, parse } from '../../core/score.js';
 import { countIn, finer, judge } from '../../core/timing.js';
 import { SIZE, gnome } from '../../instruments/build/gnome.js';
+import { afar } from '../../instruments/build/tower.js';
 import { letters } from '../../keys.js';
 import { perform } from '../../sound/perform.js';
 import { delayLine, measure } from './measure.js';
@@ -48,10 +49,10 @@ export default {
     if (ask_.who && ask_.who !== s.who) Object.assign(s, { who: ask_.who, clef: null }); if (ask_.clef) s.clef = ask_.clef; let player; const save = () => device.set({ ...s, ...memory }), who = () => { player = R.playerOf(lib.get(s.who)); if (!player.clefs.includes(s.clef)) s.clef = player.clefs[0]; /* the usual one comes first */ }; who();
 
     // ---- the drawing ----
-    const wood = M.maple, quiet_ = { cast: false }, man = gnome(kit, { box: false, sits: true }), he = mime({ eng, still }, man, { quiet: true }), hat = man.moves[2], brim = hat.position.y, frame_ = group(box(WIDE + 2 * EDGE, RAIL, .12, wood), at(box(WIDE + 2 * EDGE, EDGE, .12, wood), 0, TOP - EDGE, 0), at(box(EDGE, HIGH, .12, wood), -(WIDE + EDGE) / 2, RAIL, 0), at(box(EDGE, HIGH, .12, wood), (WIDE + EDGE) / 2, RAIL, 0), at(box(WIDE, HIGH, .04, M.white), 0, RAIL, 0));
+    const wood = M.maple, quiet_ = { cast: false }, man = gnome(kit, { box: false, sits: true }), he = mime({ eng, still }, man, { quiet: true }), hat = man.moves[2], frame_ = group(box(WIDE + 2 * EDGE, RAIL, .12, wood), at(box(WIDE + 2 * EDGE, EDGE, .12, wood), 0, TOP - EDGE, 0), at(box(EDGE, HIGH, .12, wood), -(WIDE + EDGE) / 2, RAIL, 0), at(box(EDGE, HIGH, .12, wood), (WIDE + EDGE) / 2, RAIL, 0), at(box(WIDE, HIGH, .04, M.white), 0, RAIL, 0));
     const feet = [-1.05, 1.05].map(x => at(box(.34, .07, .62, M.walnut), x, -.07, 0)), staff = Array.from({ length: 5 }, (_, i) => at(box(WIDE - .3, .012, .004, { ...M.ebony, ...quiet_ }), 0, RAIL + HIGH / 2 + (i - 2) * .16, .022)); // the page lies over these lines; the pictures of all styles show them
     const wire = kit.bar([-WIDE / 2, RAIL / 2, .13], [WIDE / 2, RAIL / 2, .13], .012, M.steel), pegs = [-1, 1].map(x => at(kit.cyl(.03, .03, .1, M.brass, 12).rotateX(Math.PI / 2), x * WIDE / 2, RAIL / 2, .04)), beads = Array.from({ length: BEADS }, () => { const b = at(kit.ball(.085, { ...M.varnish, ...quiet_ }, 18), 0, RAIL / 2, .13); b.scale.set(.72, 1, 1); return b; });
-    man.node.scale.setScalar(MAN); at(man.node, MAN_X, TOP, 0); man.node.userData.label = { name: 'The MetroGnome', note: 'He leads when you play in time.' }; const root = Object.assign(group(frame_, feet, staff, wire, pegs, beads, man.node), { userData: { era: 3 } });
+    const tower = afar({ eng, kit }), behind = at(group(tower.node), MAN_X, TOP - SIZE.box * MAN, 0) /* as if he stood on his box */; man.node.scale.setScalar(MAN); behind.scale.setScalar(MAN); at(man.node, MAN_X, TOP, 0); man.node.userData.label = { name: 'The MetroGnome', note: 'He leads when you play in time.' }; const root = Object.assign(group(frame_, feet, staff, wire, pegs, beads, man.node, behind), { userData: { era: 3 } });
     let board = null; const paper = () => { root.updateMatrixWorld(true); return [[-1, 1], [1, 1], [-1, 0]].map(([x, y]) => root.localToWorld(V(x * WIDE / 2, RAIL + y * HIGH, .024))); }, stir = (...o) => (still ? eng.touch() : eng.stir(...o));
     /** Beads on the wire, one for each question. A right answer moves one to the right. */
     const place = (n, k) => beads.map((_, i) => (i < n - k ? -WIDE / 2 + .1 + i * .13 : WIDE / 2 - .1 - (n - 1 - i) * .13)); let slides = [];
@@ -64,7 +65,7 @@ export default {
       if (!busy()) return he.tick(); const now = performance.now(); for (const r of rings) if (!r.on && r.since() >= 0) { r.on = true; if (r.good && !still) hop = now; } rings = rings.filter(r => r.since() < r.dur && now < r.page);
       show?.look(); /* the last note ends it */ if (show) { const heard = show.time(true), p = pose(beats, heard); he.tick(p); onBeat?.(p, heard); } else he.tick();
       board?.light([...new Set([...rings.filter(r => r.on && r.sign !== undefined).map(r => r.sign), ...lit])]);
-      if (hop !== null) { const k = Math.min(1, (now - hop) / 340); hat.position.y = brim + .16 * 4 * k * (1 - k); if (k === 1) hop = null; stir(hat); }
+      if (hop !== null) { if (!man.jump((now - hop) / 1000)) hop = null; stir(hat); }
       if (slides.length) { for (const x of slides) { const k = Math.min(1, (now - x.at) / 320); x.b.position.x = x.from + (x.to - x.from) * k * k * (3 - 2 * k); x.done = k === 1; stir(x.b); } slides = slides.filter(x => !x.done); }
       if (due && ((now > due.after && !rings.length) || now > due.page)) { const { act } = due; due = null; act(); }
     }, busy = () => rings.length || show || due || hop !== null || slides.length || lit.size;
@@ -249,7 +250,7 @@ export default {
       root, rests: true, thing: 1.1, title: 'Read music', caption: 'Name the note on the board, or tap the rhythm.', view: { ...whole, az, pol }, radius: 2.6, entire: true, credits: credits(Object.values(REFS)), hint: () => ' ', note, leave,
       /** From above, the board lies on its back. */
       plan(flat) { const h = TOP / 2; root.rotation.x = flat ? -Math.PI / 2 : 0; root.position.set(0, flat ? h : 0, flat ? h : 0); if (board) { board.corners = paper(); board.last = []; } eng.touch(); },
-      tick() { if (!still) frame(); queueMicrotask(() => board?.place()); /* after the picture is drawn, because the view can still move until then */ },
+      tick() { tower.dress(); if (!still) frame(); queueMicrotask(() => board?.place()); /* after the picture is drawn, because the view can still move until then */ },
       shown() { board = new Board(eng, paper()); board.node.onpointerdown = e => { if (game && run?.step.kind === 'tap') { e.stopPropagation(); press(e); } }; board.node.onpointerup = lift; if (ask_.step) intro(ask_.step); else home(); },
       end() { over = true; job++; halt(); lift(); for (const v of voices.values()) v.stop(); cancelAnimationFrame(loop); grown.disconnect(); board?.end(); removeEventListener('keydown', key, true); removeEventListener('keyup', up, true); document.removeEventListener('visibilitychange', away); },
     };

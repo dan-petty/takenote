@@ -8,7 +8,7 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 | `woodcut` | one set of black strokes around the form, a block of ochre for wood, one of red for sound | until 1649 |
 | `copper` | one set of fine lines along the form, never solid black, a wash of bistre on wood | 1650 to 1799 |
 | `chromo` | a flat yellow under red, blue and dark dots, which are brown only on wood | 1800 to 1899 |
-| `poster` | seven flat inks with hard borders, no outlines | 1900 to 1945 |
+| `poster` | flat inks with hard borders, no outlines | 1900 to 1945 |
 | `sleeve` | black halftone photograph and flat color | 1946 to 1967 |
 | `panel` | front of a synthesizer, true colors, red lights | 1968 to 1999 |
 | `studio` | photograph on a gray sweep, true colors | since 2000 |
@@ -31,6 +31,7 @@ export default {
 - Patterns stand in css pixels: `vec2 q = anchored(px)`. Then they do not slide when the view moves.
 - `finish(c, glow, px)` is optional and works on the whole picture, lines included. In the mixed style only the one of the base sheet runs.
 - `reach` says how many css pixels a thing changes around it, with its lines, its glow and the shadow that it throws on the paper. A part that moves in each picture, such as the arm of the MetroGnome, is drawn again with so much around it (`eng.stir()`), and the rest of the picture stays. Too small, and it leaves traces.
+- A style does nothing for what stands far behind (`userData.far`), such as the tower behind the MetroGnome. The engine paints the picture as if it were not there, and then it paints the far things over the paper with the same program, pale: `laid()` and `HAZE` in `src/core/glsl.js`. Strong colors get paler than quiet ones, `calm()` gives an even gray in place of a pattern, and the contour of what is near stays whole. What lies flat on the sheet (`userData.flat`) throws no shadow on it: `studio` reads that in the blue part of `tAO`.
 - `line` is how strong the style draws the thin lines of a small picture on the page, as of the fingers in "Play along": more than 1 for a woodcut, less for a copperplate.
 - Fonts: add the family to the list in `index.html` and end each stack with `type(name, rest)`: it adds Libertinus Serif for ♭, ♮ and ♯. The browser gets the file of a font only when a style uses it.
 
@@ -40,7 +41,7 @@ Most instruments are wood, so brown comes by itself. The paper, the ink, the but
 
 | Style | Paper | Ink | Brown |
 | --- | --- | --- | --- |
-| `woodcut` | pale rag paper | black | a flat block of ochre on wood, but not on spruce |
+| `woodcut` | pale rag paper | black | a flat block of ochre on wood, but not on spruce, and a darker one on the stump of the MetroGnome |
 | `copper` | white with a little blue | black | a pale wash on wood |
 | `chromo` | white card | dark blue | the dark dots on wood |
 | `poster` | night blue | cream | the dark side of wood, and dark wood |
@@ -66,7 +67,9 @@ A new style keeps this. Look at it beside the others with "Compare styles", and 
 
 Models use the names of `src/core/materials.js`. The accent and the tone of a part arrive in the shader as `g.mat`: `M_SPRUCE`, `M_VARNISH`, `M_BRASS` and so on. A part without an accent and with a tone below .2 is `M_EBONY` (ebony, black plastic, lacquer). Other parts without an accent are 0: use the tone. `M_SCREEN` below .3 is a display, above it a circuit board. Painted copies (`kit.paint`) keep all this. There is no second number for the material.
 
-`M_RED` is for a red thing that is no wood, such as a toadstool: varnish is brown in some styles. It is a warm red, never the color of sound, and it gets no block, wash or brown of wood. `M_SILVERED` is dead wood that the weather has turned gray. It is a warm gray, and no metal.
+`M_RED` is for a red thing that is no wood, such as a toadstool: varnish is brown in some styles. It is a warm red, never the color of sound, and it gets no block, wash or brown of wood. `M_SILVERED` is dead wood that the weather has turned gray. It is a warm gray, and no metal. `M_TAN` is the skin of somebody who works outside: a light, warm tan. A tone below .8 is a place that gets more sun, such as the nose. It is never brown, which is for wood, and never red. `M_GRIZZLED` is hair that turns gray. Small parts have both, so each style needs them as one clear tone: a tint of its paper, a few more lines, or a flat stone without dots.
+
+`M_WALL` is the walls of a fairy tower. Each style has one calm ink for them, `uWall`: ochre for the stump, gray for the stone column, and no brown in any other style. This ink is at least 15 steps of lightness (L*, from 0 to 100) from the paper and the floor of its style and from the sheet of `studio`, with a contrast of at least 1.5. So the tower is one clear body when it is only 40 pixels high, and also for a person who sees no colors. It is not the color of the players, and never the color of sound. Do not draw more lines on the walls to make them clear. `node --test tools/tower.test.mjs` checks the ink of each style.
 
 `g.grain` is the long axis of the part. The engine finds it from the points of the mesh. `userData.grain = [x, y, z]` sets another one.
 

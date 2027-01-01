@@ -93,19 +93,22 @@ const DOWN = .6; export const SINK = CALM, sinkAt = (from, sec, to = REST) => { 
 export const apart = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 /** How many beats a way can have. */
 export const MOST = 6;
-const spot = b => (b?.of ? WAYS[b.of][b.k].map(v => v * b.size) : REST), smooth = f => f * f * (3 - 2 * f), high = b => (b.k ? (b.of === 2 ? .52 : .42) : 1) * b.size;
+const smooth = f => f * f * (3 - 2 * f);
+/** The arm throws the point of a long staff farther than the usual way, by these parts of it: to the sides and where a beat stands, between two beats, and before the first beat of a bar, which comes from above his hat already. A beat of TIME seconds or more leaves room for all of that, and one of QUICK or less for nothing: there the point flies fast enough. */
+const WIDER = .32, HIGHER = .5, FIRST = .15, QUICK = .32, TIME = .6, throws = (b, arm) => (arm ? smooth(clamp((b.usual - QUICK) / (TIME - QUICK), 0, 1)) : 0);
+const spot = (b, arm) => (b?.of ? WAYS[b.of][b.k].map(v => v * b.size * (1 + WIDER * throws(b, arm))) : REST), high = (b, arm) => (b.k ? (b.of === 2 ? .52 : .42) * (1 + HIGHER * throws(b, arm)) : 1 + FIRST * throws(b, arm)) * b.size;
 /**
  * The place of the baton between two beats, f from 0 to 1. a or b is null at rest. At f = 0 and f = 1 stands the point of a beat: the lowest place, with a sharp turn when the notes are short and a rounder one when they are long.
- * After the rebound the baton waits at its highest place while a hold lasts (held), and what comes next begins from there. Returns [x, y].
+ * After the rebound the baton waits at its highest place while a hold lasts (held), and what comes next begins from there. arm: true for the way that his arm gives to the point of his staff. Returns [x, y].
  */
-export function stroke(a, b, f, held = false) {
-  const [ax, ay] = spot(a), [bx, by] = spot(b), short = b ? b.short : a.short, first = b?.k === 0, top = Math.max(b ? high(b) : .2, held ? .8 * (b || a).size : 0), round = 1.5 - .5 * short;
+export function stroke(a, b, f, held = false, arm = false) {
+  const [ax, ay] = spot(a, arm), [bx, by] = spot(b, arm), short = b ? b.short : a.short, first = b?.k === 0, top = Math.max(b ? high(b, arm) : .2, held ? .8 * (b || a).size : 0), round = 1.5 - .5 * short;
   const side = held ? smooth(clamp(f * 2, 0, 1)) * .5 + smooth(clamp(f * 2 - 1, 0, 1)) * .5 : smooth(first ? Math.min(1, f / .6) : f); // to the first beat he comes from straight above
   const hop = Math.sin(Math.PI * f), up = (f < .5 ? a : b) ? hop ** round : hop * hop; // out of the rest and into it he moves softly
   return [ax + (bx - ax) * side, ay + (by - ay) * smooth(f) + top * (b && !first && short > .6 ? .8 : 1) * up];
 }
-/** Does a beat last longer than it is written, as in a hold? zero: when it would have begun in the tempo that it has now, see sound/metronome.js. */
-const waits = b => b.end - (b.zero ?? b.t) > b.usual * 1.25;
+/** Does a beat last longer than it is written, as in a hold? The beats of a score say it themselves. zero: when it would have begun in the tempo that it has now, see sound/metronome.js. */
+export const waits = b => b.hold ?? b.held ?? b.end - (b.zero ?? b.t) > b.usual * 1.25;
 /** How far a beat has gone at t, from 0 to 1. A beat that waits goes up, stays there, and comes down in its own time. marks: [[time, part], ...] when its tempo has changed on the way. */
 export function phase(b, t) {
   const i = b.marks?.findLastIndex(m => m[0] <= t), [t0, f0] = b.marks?.[Math.max(0, i)] || [b.t, 0], next = b.marks?.[i + 1], held = waits(b), f = next ? f0 + (t - t0) / (next[0] - t0) * (next[1] - f0) : f0 + (t - t0) / (held || b.marks ? b.usual : b.end - b.t);
@@ -114,17 +117,17 @@ export function phase(b, t) {
 /** The index of the last thing that has begun at t, or -1. */
 export function lastOf(list, t) { let a = 0, z = list.length; while (a < z) { const m = (a + z) >> 1; if (list[m].t <= t) a = m + 1; else z = m; } return a - 1; }
 /**
- * Where the baton is at a moment. beats: [{ t, end, usual, k, of, size, short }] in the order of time; end is the time of the next beat. Before the first beat he lifts the baton, and after the last one he lets it sink.
+ * Where the baton is at a moment. beats: [{ t, end, usual, k, of, size, short }] in the order of time; end is the time of the next beat. Before the first beat he lifts the baton, for `rise` seconds if it has that, and after the last one he lets it sink.
  * Returns { at, beat, since, beats, i, f }. at: [x, y] of the baton and then the swing of the beard, see beard.js. beat is the present one, or null, and since how many seconds ago it was. i, f: its number in the list `beats` and how far it has gone, for acting.js; -1 in the upbeat.
  */
 export function pose(beats, t) {
   const i = lastOf(beats, t), a = beats[i], next = beats[i + 1], first = beats[0]; if (!first) return { at: [...REST], beat: null, since: Infinity, beats, i: -1, f: 0 };
-  if (!a) { const long = clamp(first.usual, .3, 1), f = 1 - (first.t - t) / long; return { at: f <= 0 ? [...REST] : [...stroke(null, first, f), ...REST.slice(2)], beat: null, since: Infinity, beats, i: -1, f: Math.max(0, f) }; }
+  if (!a) { const long = first.rise ?? clamp(first.usual, .3, 1), f = 1 - (first.t - t) / long; return { at: f <= 0 ? [...REST] : [...stroke(null, first, f), ...REST.slice(2)], beat: null, since: Infinity, beats, i: -1, f: Math.max(0, f) }; }
   const since = t - a.t, sway = f => swing(beats[i - 1], a, f, waits(a), a.n ?? i); if (!next && t > a.end) return { at: [...REST.slice(0, 2), ...fade(sway(1), t - a.end)], beat: null, since, beats, i, f: 1 };
   const f = phase(a, t); return { at: [...stroke(a, next, f, waits(a)), ...sway(f)], beat: a, since, beats, i, f };
 }
-/** The whole way of one bar as points, for a line in the air, and the place of each beat. beat: a list of the beats of a bar, from beatAt() or follow(). */
-export function wayOf(beats, steps = 24) { return { line: beats.flatMap((a, i) => Array.from({ length: steps }, (_, j) => stroke(a, beats[(i + 1) % beats.length], j / steps))).concat([spot(beats[0])]), beats: beats.map(spot) }; }
+/** The whole way of one bar as points, for a line in the air, and the place of each beat. beat: a list of the beats of a bar, from beatAt() or follow(). arm: as in stroke(). */
+export function wayOf(beats, steps = 24, arm = false) { return { line: beats.flatMap((a, i) => Array.from({ length: steps }, (_, j) => stroke(a, beats[(i + 1) % beats.length], j / steps, false, arm))).concat([spot(beats[0], arm)]), beats: beats.map(b => spot(b, arm)) }; }
 
 // ---- a real score ----
 /** The beats of a bar, as parts of a whole note. unit: the note that the line Q: counts, and quick(length): is a beat of this length too short for an arm? Then two or three beats become one. */
@@ -151,7 +154,7 @@ export function follow({ events, bars, tune, at, clock }) {
     for (let p = -from, k = 0; p < has - E && (i < bars.length - 1 || p < E /* also a bar that is silent */ || time(w + p) < over - .02); p += beats[k], k = (k + 1) % beats.length) {
       const s = w + p; if (p + beats[k] <= E || (p < -E && i)) continue; const t = time(s), stop = time(s + Math.min(beats[k], has - p)), usual = Math.max(.05, beats[k] * rate), last = out.at(-1);
       if (last?.held && stands(s) && stands(s - 3 * E) && !new_.has(t.toFixed(3))) { last.end = stop; continue; } // the same hold goes on
-      out.push({ t, end: stop, w: s, usual, k, of: beats.length, bar: n, held: stop - t > usual * 1.25 });
+      out.push({ t, end: stop, w: s, usual, k, of: beats.length, num: m.num, bar: n, held: stop - t > usual * 1.25 });
     }
   });
   // How loud and how short the notes of a beat are. A beat without a new note goes on like the one before.

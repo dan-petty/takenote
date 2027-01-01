@@ -5,7 +5,7 @@ export default {
   ...base, id: 'panel', name: 'Panel', scheme: 'dark', note: 'Matte black with white print and red lights, from the synthesizers of the 1970s and 1980s', glow: 1.1, reach: 44, fine: .6,
   css: { paper, ink, soft: '#aaa69c', signal: '#ff6a48', font: type('Barlow', 'system-ui, sans-serif'), label: type('Barlow', 'system-ui, sans-serif'), size: '15.5px', 'label-size': '15px', line: 1.1, display: '"Baumans", "Barlow", sans-serif', 'head-weight': 400, 'key-white': '#d9d5d2', 'key-black': '#0d0e0e' },
   edge: { sil: 1.5, part: 1, crease: .8, creaseCos: .82, jump: 6 }, light: [-.35, .9, .3], roles: roles(ink, led, '#dcb65a', '#0d0e0e'),
-  uniforms: { uPaper: paper, uLine: ink, uMark: '#dcb65a', uLed: led },
+  uniforms: { uPaper: paper, uLine: ink, uMark: '#dcb65a', uLed: led, uWall: '#9cc2dc' },
   paint: `${TAKE}${STUFF}
   // A tube with one bright trace on its grid.
   vec3 tube(G g){

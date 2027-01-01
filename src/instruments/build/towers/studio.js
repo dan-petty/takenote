@@ -3,7 +3,7 @@
 import { M, shade } from '../../../core/materials.js';
 import { TOWER, dice, parts, polar, row } from './parts.js';
 export function studio(kit) {
-  const { at, ball, bar, box, cyl, group, revolve, tube, turn } = kit, { disc, door, eye, hoop, moss, onto, place, skin, stone, taper, toadstool, whole } = parts(kit), OAK = M.maple, CASK = shade(M.felt, .135), PINE = M.spruce;
+  const { at, ball, bar, box, cyl, group, revolve, tube, turn } = kit, { disc, door, eye, hoop, moss, onto, place, skin, stone, taper, toadstool, whole } = parts(kit), OAK = M.maple, CASK = M.wall, PINE = M.spruce;
   // the cask: sixteen staves in worn green paint, two of them mended with bare oak, and hoops of brass
   const LOW = .15, HIGH = .8, girth = y => .235 + .06 * Math.sin(Math.PI * (y - LOW) / (HIGH - LOW)), N = 16, staves = Array.from({ length: N }, (_, i) => skin([0, .2, .4, .6, .8, 1].map(f => [0, .5, 1].map(g => polar(180 + (i + g) * 360 / N, girth(LOW + f * (HIGH - LOW)), LOW + f * (HIGH - LOW) + (f === 1 ? .012 * dice(i) : 0)))), i % 7 === 4 ? OAK : shade(CASK, .05 * dice(3 * i)), { flip: true }));
   const strap = y => { const h = .032; return revolve([[girth(y) - .01, y], [girth(y) + .007, y], [girth(y + h) + .007, y + h], [girth(y + h) - .01, y + h]], {}, M.brass, 32); }, cask = [staves, at(cyl(.225, .225, .01, OAK, 24), 0, HIGH - .02, 0), strap(.25), strap(.66)];

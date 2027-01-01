@@ -128,7 +128,7 @@ export class Sheet {
   name(turn) { const b = this.score.bars.findLast(b => b.w <= turn.w + TIED); return b?.n === 0 ? 'Upbeat' : `Bar ${b?.n ?? 1}`; }
   /** The music begins, or it is over: play is what perform() returns, or null, and from is where it began. The clock of the ear moves the light, once for each picture of the screen. */
   run(play, from = this.place) {
-    this.play = play; this.from = from; this.go?.show(!!play); if (!play) { this.loop = null; if (this.box) this.stale(); return this.at(from); }
+    this.play = play; this.from = from; this.go?.show(!!play); if (!play) { this.loop = null; if (this.box) this.stale(); return this.at(from); } if (Math.abs(from - this.place) > TIED) this.at(from); /* the mark waits there while somebody counts */
     const loop = (this.loop = () => { if (loop !== this.loop || !this.box) return; if (!play.going) return this.run(null); requestAnimationFrame(loop); const t = play.time(); if (t > from) this.at(t, true); /* until the first note reaches the ear, this clock stands at the start */ }); requestAnimationFrame(loop);
   }
 

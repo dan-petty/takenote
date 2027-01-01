@@ -10,7 +10,7 @@ const at = (beats, t) => { const p = pose(beats, t); return fields(act(beats, p.
 
 test('the same moment gives the same pose, in whatever order one asks, and the baton and the beard stay as beat.js has them', () => {
   const beats = played(pieces[3]), times = Array.from({ length: 60 }, (_, i) => i * .37 - .5), first = times.map(t => at(beats, t)); assert.deepEqual(times.toReversed().map(t => at(played(pieces[3]), t)).toReversed(), first);
-  times.forEach((t, i) => { const p = pose(beats, t).at; assert.deepEqual([first[i].place, first[i].beard, first[i].carry], [p.slice(0, 2), p.slice(2), 0]); });
+  times.forEach((t, i) => { const p = pose(beats, t).at; assert.deepEqual([first[i].beard, first[i].carry], [p.slice(2), 0]); });
 });
 test('nothing of him jumps or hurries, in each piece as it is played, at 40, at 100 and at 200, and with a metronome', () => {
   for (const p of pieces) for (const bpm of [0, 40, 100, 200]) { const beats = played(p, bpm); calm(`${p.id} at ${bpm || 'its tempo'}`, t => at(beats, t), beats[0].t - 1, beats.at(-1).end); }

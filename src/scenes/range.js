@@ -7,6 +7,7 @@ import { M } from '../core/materials.js';
 import { C_AIR, hz, pretty } from '../core/music.js';
 import { button, cite, credits, el, silence } from '../core/notes.js';
 import { turns } from '../core/entrance.js';
+import { signWide } from '../core/callouts.js';
 import { BEAT, dies, gentle, spare } from '../core/pace.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
 import { person } from '../instruments/build/player.js';
@@ -345,7 +346,7 @@ export default {
       for (const p of posts.filter(p => p !== one).sort((a, b) => first(a) - first(b))) if (left && [lines, []].some(more => onTop(p, more) || ((!phone || !p.wide) && climbs(p, more)))) left--; return out;
     }
     /** The width of a word on a sign, in the type of the present style. */
-    const pen = document.createElement('canvas').getContext('2d'), wide = (text, big = 1) => { const css = getComputedStyle(document.documentElement), v = name => css.getPropertyValue(name).trim(); pen.font = `${v('--sign-weight') || 600} 16px ${v('--sign') || v('--label') || 'sans-serif'}`; return pen.measureText(text).width / 16 * big; };
+    const wide = (text, big = 1) => signWide(text) * big;
 
     // The slider, and the two buttons that move it. The words change in the middle, the labels at the ends.
     const phase = t => (t < .02 ? 0 : t > .98 ? 2 : 1); let stage_ = null, kept = null, type = eng.style; // kept: the lit key, while the sizes are on view. type: the letters of another style have other widths

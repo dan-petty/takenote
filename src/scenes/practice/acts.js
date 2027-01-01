@@ -1,11 +1,11 @@
 // How the MetroGnome plays his tale: what his body, his face and his left hand do in the eight scenes of tale.js, beside the staff, which stays exactly on the beat. Pure arithmetic, so that node can test it: the same moment always gives the same pose.
 // Each scene is a row of poses, with the beat from its start at which he is in it. Between them he goes as acting.js lets him go: a pose that comes twice is a rest. What the beat does to his knees and his back is added.
-import { HANDS, K, STILL, blink, drag, ease, face, fields, height, mix, out, pose, standing, through, wait } from '../../core/acting.js';
+import { HANDS, K, STILL, blink, drag, ease, face, fields, height, mix, out, pose, standing, swings, through, wait } from '../../core/acting.js';
 import { SETUP, beatAt, pose as placeAt } from '../../core/beat.js';
 import { BPM, SCENES, course, score } from './tale.js';
 const BEAT = 60 / BPM; // seconds
 /** More places for his left hand, as HANDS of acting.js has them: the two ends of the way of a saw, a finger that says wait, an arm that flies out, one that shows something, and a thumb that points behind him. */
-const H = { ...HANDS, pull: [.37, .35, .05, 0, 0, .2, .9], push: [.27, .33, .31, 0, 0, .1, .6], wait: [.3, .53, .21, 0, 1, .1, .5], fling: [.48, .56, .06, 1, 1, -.3, -1], draw: [.28, .44, .29, .5, .7, .3, .3], drawn: [.47, .5, .12, .8, 1, .4, .2], floor: [.33, .24, .29, 0, 1, -.3, .2], staff: [.14, .275, .42, 0, 1, .1, .9], thumb: [.33, .56, .03, 0, 0, -.5, 1.5], flat: [.34, .24, .28, 1, 1, -.5, 0] };
+const H = { ...HANDS, pull: [.37, .35, .05, 0, 0, .1, -1], push: [.27, .33, .31, 0, 0, .1, -1.55], wait: [.3, .53, .21, 0, 1, -.4, -.2], fling: [.48, .56, .06, 1, 1, -.3, -.75], draw: [.28, .44, .29, .5, .7, .2, -.25], drawn: [.47, .5, .12, .8, 1, .2, .4], floor: [.33, .24, .29, 0, 1, .4, .1], staff: [.14, .275, .42, 0, 1, .1, -.8], thumb: [.33, .56, .03, 0, -1, -.2, -1.6], flat: [.34, .24, .28, 1, 1, -.5, .2] };
 /** A pose at a beat. who: where he looks, from -1 at his right, where his staff is, to 1 at his left, where Edda stands at her anvil. 0 is the visitor. */
 const at = (beat, who, o, hand) => { const p = pose(o, hand); face(p, who, .8 * who); return [beat, p]; }, again = (beat, [, p]) => [beat, p];
 /** The blow comes from his whole body: he is high before it, and then his knees give. */
@@ -32,7 +32,7 @@ function scene(n, x) {
 }
 /** What the beat alone does, f after beat i of the list: he falls into his knees and comes up again, and his trunk goes a little against the staff. */
 function carried(beats, i, f) {
-  const p = [...STILL], low = height(beats, i, f, 0), late = height(beats, i, f, .07), side = -.15 * out(beats, i, f); p[K.stand] = standing(i, f);
+  const p = [...STILL], low = height(beats, i, f, 0), late = height(beats, i, f, .07), side = -.15 * out(beats, i, f); swings(p, beats, i, f); p[K.stand] = standing(i, f);
   p[K.sink] = -.037 * low; p[K.ahead] = -.085 * height(beats, i, f, .03); p[K.nod] = -.1 * late; p[K.browL] = p[K.browR] = .25 * low; p[K.side] = side; p[K.tilt] = -.09 * out(beats, i, f, .1); return p;
 }
 /** From scene to scene he goes in so many beats. NOD: when the visitor wants to go on, he nods first, in so many beats. */
