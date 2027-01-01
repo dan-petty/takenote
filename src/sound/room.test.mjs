@@ -14,3 +14,6 @@ test('the ears hear two different rooms of the same strength, and no sound comes
 test('a room is as loud beside the players as the table says, and it never grows', () => {
   let a = 1, z = 0, own = 0; const x = Float32Array.from({ length: 6 * RATE }, () => { a = (a * 16807) % 2147483647; z += .1 * (a / 1073741823.5 - 1 - z); own += z * z / 6 / RATE; return z; }); /* as dark as music */ for (const [name, { wet }] of Object.entries(ROOMS)) { const [l] = ring(name, x, 6), on = (p, q) => rest(l, p, q) / (q - p) / own / RATE; const all = db(on(4, 6)); assert.ok(all < wet + .5 && all > wet - 2.5, `${name}: ${all}`); near(db(on(4, 5) / on(5, 6)), 0, .5); }
 });
+test('one even low tone is as strong in both ears, as with a head between them, and high ones are not alike', () => {
+  for (const name in ROOMS) { const sides = ring(name, click, 1.5), at = hz => { const [l, r] = sides.map(y => { let a = 0, b = 0; for (let i = 0; i < y.length; i++) { a += y[i] * Math.cos(2 * Math.PI * hz * i / RATE); b += y[i] * Math.sin(2 * Math.PI * hz * i / RATE); } return (1 + a) ** 2 + b ** 2; /* the player sits in the middle */ }); return Math.abs(db(l / r)); }; for (const hz of [41.2, 55, 98, 146.8, 220]) assert.ok(at(hz) < 1.5, `${name}, ${hz} Hz: ${at(hz)}`); assert.ok(Math.max(...[1760, 2093, 2637, 3136, 3520, 4186].map(at)) > 1, name); }
+});

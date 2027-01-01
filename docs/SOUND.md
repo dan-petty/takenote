@@ -218,7 +218,7 @@ A phone is 4 to 6 times slower than a computer. If the mixer is slower than the 
 
 ### The room
 
-The room has six early echoes for each ear and a net of eight delays (a feedback delay network). Its cost is the same for one voice and for eighty. Players at the back have a little more of it. Notes that the visitor plays have no room. The values are our choice:
+The room has six early echoes for each ear and a net of eight delays (a feedback delay network). Its cost is the same for one voice and for eighty. Players at the back have a little more of it. Each ear hears a room of its own, but below 800 Hz both hear the same one: a head is small beside such waves. With two rooms one even low tone was up to 10 dB louder in one ear. Notes that the visitor plays have no room. The values are our choice:
 
 | Room | Fades by 60 dB in | For |
 | --- | --- | --- |

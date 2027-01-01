@@ -7,6 +7,7 @@ export const ROOMS = {
   theater: { t60: 1.25, high: .5, size: .75, wet: -11, first: 15 }, hall: { t60: 1.9, high: .5, size: 1, wet: -10, first: 20 }, church: { t60: 2.8, high: .42, size: 1.3, wet: -8.5, first: 24 },
 };
 const MOST = 256, LINES = [1327, 1523, 1733, 1973, 2239, 2549, 2887, 3307], SPREAD = [113, 337, 241], ECHO = [[0, 1], [.31, -.8], [.57, .7], [.93, -.6], [1.41, .5], [1.87, -.42]]; // samples at 48,000 in a second, all of them prime numbers, so that their echoes never meet; place and strength of the early echoes
+const LOW = 800, LIFT = Math.SQRT2 - 1; // Hz: a head is small beside the waves of lower tones, so both ears hear them alike. Else one even tone of a clarinet was 10 dB louder in one ear for a moment. Half of their power goes away with the difference, and the lift brings it back
 
 /** A delay: its samples in a ring, and the place where the oldest one stands. */
 const delay = n => ({ x: new Float32Array(n), i: 0 });
@@ -32,15 +33,16 @@ export class Room {
   constructor(rate, name) {
     const { t60, high, size, wet, first } = ROOMS[name], k = rate / 48000, ms = rate / 1000;
     this.lines = LINES.map(n => { const d = delay(Math.max(MOST, Math.round(n * k * size))), g = -3 * d.x.length / rate / t60, a = 10 ** g, b = 10 ** (g / high) /* at the top */, keep = (a - b) / (a + b); return { ...d, gain: a * (1 - keep), keep, last: 0 }; });
-    this.spread = SPREAD.map(n => delay(Math.round(n * k * Math.sqrt(size)))); this.long = Math.round(rate * .16); this.early = new Float32Array(this.long + 32 * MOST); this.at = this.long; this.loud = 10 ** (wet / 20); this.into = new Float32Array(MOST);
+    this.spread = SPREAD.map(n => delay(Math.round(n * k * Math.sqrt(size)))); this.long = Math.round(rate * .16); this.early = new Float32Array(this.long + 32 * MOST); this.at = this.long; this.loud = 10 ** (wet / 20); this.into = new Float32Array(MOST); this.ears = [0, 1].map(() => new Float64Array(MOST)); this.low = 1 - Math.exp(-2 * Math.PI * LOW / rate); this.both = this.apart = 0;
     this.taps = [0, 1].map(e => ECHO.map(([t, g], i) => [Math.round(ms * (first + (t + .06 * ((i * 3 + e * 5) % 4)) * 22 * size)), .33 * this.loud * g * (e ? 1 : -1) ** i])); this.start = Math.round(ms * (first + 14 * size));
     this.tail = this.loud * Math.sqrt(1 - this.lines.reduce((s, l) => s + (l.gain / (1 - l.keep)) ** 2, 0) / 8) / 2.8; // a long decay adds up: this keeps the room as loud as it says
   }
   /** Adds the room of x to both sides. At most 256 samples at a time: that is less than the shortest delay of the net. */
   play(x, left, right) {
-    const { early, lines, spread, into, long, tail, start } = this, n = x.length; let { at } = this; if (at + n > early.length) { early.copyWithin(0, at - long, at); at = long; } early.set(x, at); this.at = at + n;
-    six(early, at, this.taps[0], left, n); six(early, at, this.taps[1], right, n); for (let j = 0, i = at - start; j < n; j++, i++) into[j] = early[i] + 1e-18; // the tiny number: silence must not become slow
+    const { early, lines, spread, into, long, tail, start, ears: [a, b], low } = this, n = x.length; let { at, both, apart } = this; a.fill(0); b.fill(0); if (at + n > early.length) { early.copyWithin(0, at - long, at); at = long; } early.set(x, at); this.at = at + n;
+    six(early, at, this.taps[0], a, n); six(early, at, this.taps[1], b, n); for (let j = 0, i = at - start; j < n; j++, i++) into[j] = early[i] + 1e-18; // the tiny number: silence must not become slow
     for (const s of spread) { const m = s.x; let i = s.i; for (let j = 0; j < n; j++) { const y = m[i], u = into[j] + .6 * y; m[i] = u; into[j] = y - .6 * u; if (++i === m.length) i = 0; } s.i = i; }
-    for (let j = 0; j < n;) { let to = n; for (const l of lines) to = Math.min(to, j + l.x.length - l.i); net(lines, into, left, right, tail, j, to); for (const l of lines) if ((l.i += to - j) === l.x.length) l.i = 0; j = to; }
+    for (let j = 0; j < n;) { let to = n; for (const l of lines) to = Math.min(to, j + l.x.length - l.i); net(lines, into, a, b, tail, j, to); for (const l of lines) if ((l.i += to - j) === l.x.length) l.i = 0; j = to; }
+    for (let j = 0; j < n; j++) { const p = a[j], q = b[j]; both += low * ((p + q) / 2 - both); apart += low * ((p - q) / 2 - apart); left[j] += p - apart + LIFT * both; right[j] += q + apart + LIFT * both; } this.both = both; this.apart = apart;
   }
 }
