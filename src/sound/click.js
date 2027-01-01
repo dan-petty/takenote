@@ -26,5 +26,5 @@ export async function clicks(sound, id) {
   for (const role of ['first', 'beat', 'between']) ready[role] = tone ? soft(tone[role][0], rate, tone[role][1]) : await sound.ready(from[role][0]).then(s => { const { buffer: b } = s.files.list.find(f => f.note === from[role][1]); return cut(Array.from({ length: b.numberOfChannels }, (_, c) => b.getChannelData(c)), rate, from[role][2]); });
   return ready;
 }
-/** Clicks that belong to a piece, as notes for its tape: sorted() in ahead.js says what `peak` is. */
-export const struck = role => { const [id, note, level] = CLICKS[0].from[role]; return { e: { id, note }, dur: null, force: level ** (1 / 1.4), peak: PEAK * level }; };
+/** Clicks that belong to a piece, as notes for its tape: sorted() in ahead.js says what `peak` is. gain: for a piece that begins softly. */
+export const struck = (role, gain = 1) => { const [id, note, full] = CLICKS[0].from[role], level = full * gain; return { e: { id, note }, dur: null, force: level ** (1 / 1.4), peak: PEAK * level }; };
