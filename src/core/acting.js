@@ -1,13 +1,13 @@
 // The acting of the MetroGnome: what his body, his head and his left arm do around the baton. Pure arithmetic, so that node can test it: the same moment of the same music always gives the same pose. build/gnome.js draws a pose, and leader.js knows which part of the play it is.
-// The baton and the beard come from beat.js and stay exactly as they are. All the rest moves around them as conductors do it (docs/SCENES.md names the sources) and as drawn figures do it: he gathers before he moves, slows down into a pose and out of it, one part leads and the others follow, and the point of the hat comes last.
-import { REST as DOWN, stroke } from './beat.js';
+// The beat of the baton and the beard come from beat.js. Only swings() makes the way of the point a little larger, and at each beat the point is at its lowest place as before. All the rest moves around them as conductors do it (docs/SCENES.md names the sources) and as drawn figures do it: he gathers before he moves, slows down into a pose and out of it, one part leads and the others follow, and the point of the hat comes last.
+import { REST as DOWN, stroke, waits } from './beat.js';
 import { LEFT } from './arm.js';
 import { entries } from './review.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dice = n => (Math.imul(n + 7, 2654435761) >>> 0) / 2 ** 32; // always the same number for the same n
 export const ease = f => { f = clamp(f, 0, 1); return f * f * f * (10 - 15 * f + 6 * f * f); };
 
 // ---- a pose is a list of numbers, so that poses can be added and mixed ----
-const FIELDS = ['sink', 'ahead', 'side', 'turn', 'nod', 'look', 'tilt', 'browL', 'browR', 'x', 'y', 'z', 'fingers', 'index', 'wrist', 'roll', 'carry', 'hat', 'about', 'tipSide', 'tipAhead', 'sway', 'shut', 'glad', 'stand', 'hop', 'drop', 'flip'];
+const FIELDS = ['sink', 'ahead', 'side', 'turn', 'nod', 'look', 'tilt', 'browL', 'browR', 'x', 'y', 'z', 'fingers', 'index', 'wrist', 'roll', 'carry', 'hat', 'about', 'tipSide', 'tipAhead', 'sway', 'shut', 'glad', 'stand', 'hop', 'drop', 'flip', 'farX', 'farY', 'lead'];
 /** The place of each number in a pose. */
 export const K = Object.fromEntries(FIELDS.map((f, i) => [f, i])); const HAND = K.x;
 /** His left hand in front of the body: x, y, z, fingers, index, wrist, roll, as `left` of REST in build/gnome.js. */
@@ -24,7 +24,7 @@ export const STILL = pose(), mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) *
 /** A brow rises only so far as the hat leaves room, and hardly sinks: a low brow looks angry or tired. */
 const brow = v => (v > 0 ? Math.tanh(v) : .3 * Math.tanh(v / .3));
 /** The same for pose() of build/gnome.js. at: the baton and the swing of the beard, from beat.js. */
-export const fields = (p, [x, y, now, ...swing]) => ({ place: [x, y], beard: [now + p[K.sway], ...swing], sink: p[0], lean: [p[1], p[2]], turn: p[3], head: [p[4], p[5], p[6]], brows: [brow(p[7]), brow(p[8])], eyes: [p[K.shut], p[K.glad]], left: { hand: p.slice(9, 12), fingers: p[12], index: p[13], wrist: p[14], roll: p[15] }, carry: p[K.carry], stand: p[K.stand], hop: p[K.hop], drop: p[K.drop], flip: p[K.flip], hat: p[K.hat], about: p[K.about], tip: [p[K.tipSide], p[K.tipAhead]] });
+export const fields = (p, [x, y, now, ...swing]) => ({ place: [x + p[K.farX], y + p[K.farY]], lead: p[K.lead], beard: [now + p[K.sway], ...swing], sink: p[0], lean: [p[1], p[2]], turn: p[3], head: [p[4], p[5], p[6]], brows: [brow(p[7]), brow(p[8])], eyes: [p[K.shut], p[K.glad]], left: { hand: p.slice(9, 12), fingers: p[12], index: p[13], wrist: p[14], roll: p[15] }, carry: p[K.carry], stand: p[K.stand], hop: p[K.hop], drop: p[K.drop], flip: p[K.flip], hat: p[K.hat], about: p[K.about], tip: [p[K.tipSide], p[K.tipAhead]] });
 /** He turns to somebody, from -1 at his right to 1 at his left: the head by `head` and the body by `body`. The chest turns less to his right, because the arm with the baton stays in its place, and the head only so far that the beard stays before the coat. Over his left shoulder he lifts the chin a little. */
 export const face = (p, head, body) => { const h = p[K.look] + .3 * head, most = h > 0 ? .12 : .21; p[K.turn] += body * (body > 0 ? .46 : .2); p[K.look] = most * Math.tanh(h / most); p[K.nod] -= .8 * Math.max(0, p[K.look]); };
 /** A slow blink, d seconds after the moment in which his eyes are closed. */
@@ -90,6 +90,12 @@ function mindAt(beats, i, f) {
 const cueAt = (d, wide) => { const x = d / wide, part = (a, b, c, e) => ease((x - a) / (b - a)) * (1 - ease((x - c) / (e - c))); return { eyes: part(-1.75, -1, .35, 1.3), gather: part(-1.3, -.5, -.42, .08), give: part(-.42, .08, .5, 1.7) }; };
 /** How far the baton is to his right, `lag` seconds before f after beat i. */
 export const out = (beats, i, f, lag = 0) => { const b = beatOf(beats, i); f -= lag / b.usual; return f < 0 ? stroke(beatOf(beats, i - 1), b, Math.max(0, 1 + f))[0] : stroke(b, beatOf(beats, i + 1), f)[0]; };
+/** What his arm does with the staff between two beats, written into a pose: how much farther than the baton of beat.js its point goes, to his right and up, and how the wrist leads. His hand is down and up AHEAD seconds before the point, or an eighth of a short beat, so the point comes last, as the end of a rope does. SNAP: so far the wrist bends for it at most. */
+const AHEAD = .07, SNAP = .25;
+export const swings = (p, beats, i, f) => {
+  const at = n => { const b = beatOf(beats, n); return b.none ? null : b; }, place = (n, f, arm) => { const a = at(n), b = at(n + 1); return a || b ? stroke(a, b, f, !!a && waits(a), arm) : DOWN; }, [x, y] = place(i, f), [X, Y] = place(i, f, true), { usual } = beatOf(beats, i), ahead = Math.min(AHEAD, usual / 8), over = (f - 1) * usual + ahead; // seconds of the next beat
+  p[K.farX] = X - x; p[K.farY] = Y - y; p[K.lead] = SNAP * Math.tanh(((over > 0 ? place(i + 1, over / beatOf(beats, i + 1).usual, true) : place(i, f + ahead / usual, true))[1] - Y) / SNAP);
+};
 /** So much of the upbeat he needs to take up the staff that stands beside him. From there on its point goes the way of beat.js. */
 const TAKEN = .62, gently = f => { f = Math.min(1, f); return f * f * (3 - 2 * f); };
 /** How far it still stands on the ground, in the upbeat. */
@@ -100,7 +106,7 @@ function body(beats, i, f) {
   const p = [...STILL], n = beats.length, h = height(beats, i, f, 0), late = height(beats, i, f, .07), sway = -.15 * calm(b) * (.55 + .6 * m.force), soft = (1 - m.force) ** 2, { grow = 0, ear = 0, loud = 0, hush = 0, open = 0 } = m.hands, hand = [...HANDS.hip]; let free = 1;
   /** Gives a part of what is left of his hand to a gesture. */
   const give = (to, w) => { w *= free; free -= w; to.forEach((v, k) => { hand[k] += w * (v - HANDS.hip[k]); }); };
-  p[K.stand] = b.none ? standing(i, f) : 0; p[K.sink] = -.037 * h + .022 * soft + .02 * ear; p[K.ahead] = -.085 * height(beats, i, f, .03) + .08 * soft - .03 * m.force; p[K.side] = sway * out(beats, i, f); p[K.nod] = -.1 * late; p[K.browL] = .45 * h + .5 * soft + .4 * m.seen; p[K.browR] = .45 * h + .4 * soft + 1.1 * m.seen; p[K.tilt] = .06 * m.seen + .6 * sway * out(beats, i, f, .1); // his head goes on where the trunk points to, a little later: so he is one curve and no stick
+  swings(p, beats, i, f); p[K.stand] = b.none ? standing(i, f) : 0; p[K.sink] = -.037 * h + .022 * soft + .02 * ear; p[K.ahead] = -.085 * height(beats, i, f, .03) + .08 * soft - .03 * m.force; p[K.side] = sway * out(beats, i, f); p[K.nod] = -.1 * late; p[K.browL] = .45 * h + .5 * soft + .4 * m.seen; p[K.browR] = .45 * h + .4 * soft + 1.1 * m.seen; p[K.tilt] = .06 * m.seen + .6 * sway * out(beats, i, f, .1); // his head goes on where the trunk points to, a little later: so he is one curve and no stick
   let look = m.look, turn = m.look, awake = 0; for (const cue of beats.cues || []) {
     if (at < cue.p - 3 || at > cue.p + 3) continue;
     const { eyes, gather, give: gives } = cueAt(at - cue.p, clamp(.5 / b.usual, 1, 1.6)), mine = ease((cue.x + .45) / .35); // who sits at his right gets the beat from his eyes and the baton: his left hand would lie before his beard

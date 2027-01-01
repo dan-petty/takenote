@@ -49,7 +49,7 @@ export default {
     /** done: the visitor has let go of it, so the address and the memory of the device change too. */
     const set = (more, done) => { if (more.meter) more.between = betweenOf(more.between ?? s.between, meterOf(more.meter)).id; Object.assign(s, more); const { way: _, shake: _s, ...time } = more; if (Object.keys(time).length) m.change(time).catch(quiet); if ('bpm' in more || 'meter' in more || 'way' in more) air(); words(); if (done) { memory.set(s); setArg(`${s.bpm}-${slug(s.meter)}`); } };
     /** The way of the baton as a thin line in the air, with a number at each beat. */
-    const air = own => { const all = own ?? meterOf(s.meter).beats.map((_, k) => beatAt(s, 0, k)), w = wayOf(all), at = p => V(...armAt(p).tip).add(V(0, SIZE.box, 0)); way.set(s.way ? [w.line.map(at)] : []); places = s.way && !own /* in his tale the planks count */ ? w.beats.map(at) : []; eng.touch(); refresh(); };
+    const air = own => { const all = own ?? meterOf(s.meter).beats.map((_, k) => beatAt(s, 0, k)), w = wayOf(all, 24, true), at = p => V(...armAt(p).tip).add(V(0, SIZE.box, 0)); way.set(s.way ? [w.line.map(at)] : []); places = s.way && !own /* in his tale the planks count */ ? w.beats.map(at) : []; eng.touch(); refresh(); };
 
     // ---- begin and stop ----
     const state = () => { const on = asked || m.going; go.textContent = on ? 'Stop' : 'Start'; go.classList.toggle('going', on); says.setAttribute('aria-live', on ? 'off' : 'polite'); /* the clicks are what one listens to */ if (!on) { says.textContent = ''; awake(false); show(null, 0); words(); } };

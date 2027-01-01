@@ -9,7 +9,7 @@ test('the measure finds a stand that somebody pushes into its player', () => { c
 const figure = (n, ids, size) => {
   const man = gnome(kit, { box: false }), eng = { touch() {} }, high = tower({ eng, kit }, man, 1, n), node = kit.group(high.node); node.scale.setScalar(size); for (const id of ids) { eng.style = { id }; high.dress(); } man.put([-.5, 1.1]); node.updateMatrixWorld(true); const { p } = model(kit.paint(node)), [, , , staff, , body] = man.moves, at = (o, ...v) => o.localToWorld(new kit.T.Vector3(...v)).toArray(), face = at(body, 0, .35, .16), hand = at(staff, 0, 0, 0), tip = at(staff, 0, BATON, 0), ways = []; man.put([0, 0]); node.updateMatrixWorld(true); const low = at(staff, 0, BATON, 0);
   const reach = () => { node.updateMatrixWorld(true); const a = staff.geometry.attributes.position, v = new kit.T.Vector3(); for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(staff.matrixWorld); ways.push(v.x, v.y, v.z); } };
-  for (const place of [[0, 0], [-.85, 0], [.8, 0], [-.85, .5], [.8, .5], [-.5, 1.1], [.4, 1.1], [0, 1.25]]) { man.put(place); reach(); } for (let t = 0; t < BOW(true); t += .3) { man.pose(fields(bow(t, true), REST)); reach(); }
+  for (const place of [[0, 0], [-.85, 0], [.95, 0], [-.8, .5], [.9, .5], [-.6, 1.1], [.6, 1.1], [0, 1.5]]) { man.put(place); reach(); } for (let t = 0; t < BOW(true); t += .3) { man.pose(fields(bow(t, true), REST)); reach(); }
   return { m: { p, own: p.length }, goes: { p: [...p, ...ways], own: 0 }, face, hand, tip, low };
 };
 /** Where he stands on a stage, with all seven towers as one shape: { at, others: all but the conductor, who goes away with his podium, players, he: the shape, point: a point of his figure on the stage }. */

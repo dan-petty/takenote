@@ -1,6 +1,6 @@
 // How the MetroGnome plays his tale: what his body, his face and his left hand do in the eight scenes of tale.js, beside the staff, which stays exactly on the beat. Pure arithmetic, so that node can test it: the same moment always gives the same pose.
 // Each scene is a row of poses, with the beat from its start at which he is in it. Between them he goes as acting.js lets him go: a pose that comes twice is a rest. What the beat does to his knees and his back is added.
-import { HANDS, K, STILL, blink, drag, ease, face, fields, height, mix, out, pose, standing, through, wait } from '../../core/acting.js';
+import { HANDS, K, STILL, blink, drag, ease, face, fields, height, mix, out, pose, standing, swings, through, wait } from '../../core/acting.js';
 import { SETUP, beatAt, pose as placeAt } from '../../core/beat.js';
 import { BPM, SCENES, course, score } from './tale.js';
 const BEAT = 60 / BPM; // seconds
@@ -32,7 +32,7 @@ function scene(n, x) {
 }
 /** What the beat alone does, f after beat i of the list: he falls into his knees and comes up again, and his trunk goes a little against the staff. */
 function carried(beats, i, f) {
-  const p = [...STILL], low = height(beats, i, f, 0), late = height(beats, i, f, .07), side = -.15 * out(beats, i, f); p[K.stand] = standing(i, f);
+  const p = [...STILL], low = height(beats, i, f, 0), late = height(beats, i, f, .07), side = -.15 * out(beats, i, f); swings(p, beats, i, f); p[K.stand] = standing(i, f);
   p[K.sink] = -.037 * low; p[K.ahead] = -.085 * height(beats, i, f, .03); p[K.nod] = -.1 * late; p[K.browL] = p[K.browR] = .25 * low; p[K.side] = side; p[K.tilt] = -.09 * out(beats, i, f, .1); return p;
 }
 /** From scene to scene he goes in so many beats. NOD: when the visitor wants to go on, he nods first, in so many beats. */
