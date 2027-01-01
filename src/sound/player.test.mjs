@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { clicks } from './click.js'; import { homes } from './gate.js'; import { lasts, Player } from './player.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { clicks } from './click.js'; import { homes } from './gate.js'; import { lasts, Player } from './player.js'; import { SIDE } from './sides.js';
 /** A sound card that only counts: it knows which parts are connected. */
 function card(t) {
   const param = () => ({ value: 1, fades: [], get now() { return this.value + this.fades.filter(s => s.to === this && !(c.currentTime >= s.over) /* a fade that is over holds the gain no longer */).reduce((sum, s) => sum + s.buffer.last, 0); }, setValueAtTime(v) { this.value = v; }, linearRampToValueAtTime(v) { this.value = v; }, setTargetAtTime(v) { this.value = v; }, cancelScheduledValues() {} }), node = more => ({ to: null, connect(n) { this.to = n; return n; }, disconnect() { this.to = null; }, ...more });
@@ -57,4 +57,9 @@ test('a recording lasts until it is 20 dB softer, and what is a little softer in
 test('the list of the world comes only for an instrument that the first list does not know', async () => {
   const asked = [], p = new Player(async world => { asked.push(world); return { items: world ? { kora: { recipe: 'strung', source: 'q' } } : { horn: { files: {} } }, sources: { q: { url: 'https://example.com' } } }; }); assert.ok(await p.about('horn')); assert.deepEqual(asked, [false]);
   assert.equal((await p.about('kora')).from.url, 'https://example.com'); assert.equal(await p.about('nobody'), null); await p.about('kora'); assert.deepEqual(asked, [false, true]); assert.deepEqual([...p.asked], [['horn', 'recording'], ['kora', 'calculated']]);
+});
+test('a live note of a piece has a seat: each side of its sound gets its own gain, both go into the same hands, and a note without a seat needs none of it', async t => {
+  const c = card(t), p = new Player(list), made = [], part = kind => () => { const to = [], n = { kind, to, connect(o, from = 0, side = 0) { to.push([o, from, side]); return o; }, disconnect() {} }; made.push(n); return n; }; c.createChannelSplitter = part('two'); c.createChannelMerger = part('both');
+  p.play('horn', 60); p.play('horn', 60, { pan: 0 }); await rest(); assert.equal(made.length, 0); p.play('horn', 60, { pan: SIDE }); p.play('horn', 60, { pan: SIDE }); await rest(); const [two, both] = made; assert.equal(made.length, 2, 'who sits there again takes the same seat'); assert.equal(both.to[0][0], p.open.hands);
+  const [l, r] = two.to.map(([g]) => g.gain.value ** 2); assert.deepEqual(two.to.map(([, from]) => from), [0, 1]); assert.ok(Math.abs(r / (l + r) - .75) < 1e-9); assert.ok(Math.abs(l + r - 2) < 1e-9, 'as loud as in the middle');
 });

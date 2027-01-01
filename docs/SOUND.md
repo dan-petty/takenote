@@ -108,7 +108,7 @@ An instrument of a living tradition gets single notes and single strokes only. N
 | `end` | The last note is over. The room still rings | |
 | `cut` | The phone has stopped the music, for a call or with a button | `end` comes |
 | `bars`, `free: true` | The players shape the music | All notes come as written |
-| `place` | `placesOf(voices, ensemble)`: the room and the seat of each voice | The instruments sit side by side |
+| `place` | `placesOf(voices, ensemble)`: the room and the seat of each voice | The instruments sit side by side. In both cases the mixer balances them: see [Left and right](#left-and-right) |
 | `late` | Seconds that this visitor hears the sound later than the browser says. The lights and `heard()` allow for them: see [The sound delay](SCENES.md#the-sound-delay) | 0 |
 | `lead` | Seconds before the first note, for an upbeat. `time(true)` counts them too, and `time()` stands at the start until the first note | |
 | `until` | It does not end before this second | It ends with the last note |
@@ -125,6 +125,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | --- | --- |
 | `src/sound/express.js` | Small changes of time, length and force. Pure arithmetic |
 | `src/sound/places.js` | The room, and the place and the number of the players of each voice |
+| `src/sound/sides.js` | The farthest seat, and the balance of left and right |
 | `src/sound/shape.js` | How each family begins, ends and binds its notes |
 | `src/sound/ahead.js` | Sends the notes to the worker, and plays its pieces of half a second one after the other. Up to 6 seconds are ready ahead |
 | `src/sound/mixer.js` | The worker. It has the recordings, calculates the calculated notes, and chooses the sound of each player |
@@ -141,7 +142,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 
 - What needs nodes of the browser (synthesizers) and drones that go on from note to note stay live: the player gets them one by one, at an exact time and with the gain of the tape.
 - Fill an `AudioBuffer` before you give it to a source. Firefox takes the samples at that moment, and what comes later is silent.
-- Without a worker the page mixes by itself. When the worker gives no answer for 9 seconds (36 in the way for Firefox on Android), all notes are played one by one.
+- Without a worker the page mixes by itself. When the worker gives no answer for 9 seconds (36 in the way for Firefox on Android), all notes are played one by one, from the middle.
 - The tape is made in blocks of 256 samples. So each size of its pieces gives the same tape.
 
 ### Clean
@@ -152,11 +153,27 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 - **Loops.** `even()` takes a slow swell out of a loop, because a loop repeats it. A change of .5 dB stays. A loop at another pitch has a cross-fade of 10 ms at its end.
 - **Time.** The music counts from the stroke of a recording and not from its first sample: `hit()` finds it.
 
+### Left and right
+
+A sound in one ear only is tiring, most of all a high one in headphones. In a room each ear hears each player. So there are two rules, and both are in `src/sound/sides.js`:
+
+- **Nobody sits farther out than `SIDE`.** There the near ear gets three quarters of the power and the other one a quarter, so 4.8 dB less. It is the only number for this limit. The stage is drawn as wide as before; in the sound all seats are nearer together in the same proportion.
+- **All who play together are as strong on the left as on the right.** `balance()` adds the power of all notes that one hears, over all of their time, as BS.1770 weighs it. It is the same power from which the mixer sets the loudness. Then all seats move together by the same part of the power. If somebody sits beyond `SIDE` after that, all come nearer to the middle together.
+
+So the order from left to right is always that of the stage. A player who is much louder than all others sits nearest to the middle, and one player alone sits in it. The mixer does this once, before the first note, so nobody moves while the music plays. Only what one hears counts: when some of the players are silent, the others are in balance without them. The gains of the left and the right side of the finished tape stay equal.
+
+- Give `perform()` the notes with `hears`, or `ahead()` the silent ones as `silent`, and there is nothing else to do. Who needs the seats without a tape calls `balance(list)` with `{ pan, spread, sum }` for each player who plays, and `seated(seat, balance)` for each seat.
+- What plays live beside the tape gets its seat from the answer of the mixer, and `pan` of `play()` takes it there. In the way with an `<audio>` element it is on the tape itself.
+- A sound that has two sides itself, such as that of a turning speaker, keeps both. Its far side gets softer.
+- The balance is for the whole piece. A solo of ten seconds sits where its player sits, so for that time one side can be up to 4.8 dB louder.
+- The seat is not all: the echoes of the room make one even high tone some dB louder or softer in each ear, as in a real room. It changes from note to note.
+- A new sound with two sides needs a look at each of them: over a note, in its loudest tenth of a second and in its ring. Echoes go to both sides in turn.
+
 ### Alive
 
 - **Start and end.** Held notes begin in 10 to 60 ms and end in 120 to 400 ms. It depends on the family, the force and the length. Plucked and struck notes keep their attack. A key that somebody plays by hand answers at once. Only the first key of an instrument waits for its recording. When that key is up again before, its short note still sounds, if the recording is there within 400 ms of the touch. Only a held note far above its recording gets a rise of 6 ms there, because its own rise becomes as short as its waves.
 - **Bound notes.** When the score has a slur, two notes cross in 30 to 70 ms, and the new one begins behind its attack. Voices, bows and trombones also slide a little. In a score without slurs, notes that touch each other bind for a shorter time.
-- **Sections.** Two to four players stand for a section. They differ a little in time, pitch, tone and place. Together they are as loud as one.
+- **Sections.** Two to four players stand for a section. They differ a little in time, pitch, tone and place, and they stand around the seat of their part. Together they are as loud as one.
 - **The same note again** takes the next recording or another pitch correction, another tone and another start point.
 - **Expression.** The rules are from the KTH rule system for musical performance. We read [A. Friberg, R. Bresin and J. Sundberg, Overview of the KTH rule system for musical performance, 2006](https://continuum-hypothesis.com/music/kth.pdf), and for the last bars [H. Honing, The final ritard, 2003](https://www.mcg.uva.nl/mmm-2003/papers/mmm-63.pdf), which gives the formula of Friberg and Sundberg (1999). The amounts are our own and small:
 
