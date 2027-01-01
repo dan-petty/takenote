@@ -13,7 +13,7 @@ const shapes = Object.entries(TOWERS).map(([id, make]) => {
   return { id, o, p, high };
 });
 
-test('each tower is three feet high, has a level place for his feet, and stays in the frame', () => {
+test('each tower has the height of the frame, has a level place for his feet, and stays in the frame', () => {
   for (const { id, o, p, high } of shapes) {
     const far = (list, f = Math.max) => list.reduce((m, [x, , z]) => f(m, Math.hypot(x, z)), f === Math.max ? 0 : 9), above = p.filter(q => q[1] > TOWER.high + .002); assert.ok(o.isMesh, `${id}: more than one draw call`);
     assert.ok(Math.min(...p.map(q => q[1])) > -.04, `${id} goes deep into the ground`); assert.ok(far(p) <= TOWER.foot, `${id}: ${mm(far(p))} at the foot`); assert.ok(far(p.filter(q => q[1] > .2)) <= TOWER.wide, `${id}: ${mm(far(p.filter(q => q[1] > .2)))} above the foot`);

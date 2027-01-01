@@ -1,10 +1,10 @@
 // What the seven towers of the MetroGnome have in common, so that one sees the same hands in each: how high they are, his doors, windows with light behind them, ladders, stones, moss, and the toadstool that stands by each house. Nothing is quite even, and always in the same way.
-// Units are meters, for somebody of .7 m with his hat. A tower looks to +z as he does, and its middle on the ground is 0, 0, 0. Angles are in degrees, from the front to his left side, +x.
+// The numbers of each tower are meters for somebody of .7 m with his hat, and TOWER.scale makes both larger. A tower looks to +z as he does, and its middle on the ground is 0, 0, 0. Angles are in degrees, from the front to his left side, +x.
 import { M, shade } from '../../../core/materials.js';
 import { longAxis } from '../../../core/engine.js';
 import { skin } from '../shapes.js';
-/** The frame of all towers. high: where he stands above the ground, 3 feet. size: how much larger he is than build/gnome.js, so he is .7 m tall with his hat. free: the radius of the level place for his feet and, in his bow, for the tails of his coat. wide: how far a tower goes from its middle; its steps, roots, stones and toadstools, up to .2 high, may go to foot. over: how much may rise above his floor, beside him or behind him. ahead: the same in front of him. */
-export const TOWER = { high: .91, size: .66, free: .205, wide: .43, foot: .5, over: .12, ahead: .04 };
+/** The frame of all towers. scale: so much larger both stand on the page, and then his hat ends about 1.96 m above the floor: nearly all players see him over the heads in front of them. tools/crowd.test.mjs measures it. All other numbers here and in the towers are without it. high: where he stands above the ground. size: how much larger he is than build/gnome.js, so he is .7 m tall with his hat. free: the radius of the level place for his feet and, in his bow, for the tails of his coat. wide: how far a tower goes from its middle; its steps, roots, stones and toadstools, up to .2 high, may go to foot. over: how much may rise above his floor, beside him or behind him. ahead: the same in front of him. */
+export const TOWER = { scale: 1.225, high: .91, size: .66, free: .205, wide: .43, foot: .5, over: .12, ahead: .04 };
 /** He paints his doors in the color of his hat. */
 export const DOOR = shade(M.paint, -.1), LIGHT = M.cane, IRON = M.lacquer;
 const DEG = Math.PI / 180;
