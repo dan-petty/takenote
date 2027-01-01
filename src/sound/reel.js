@@ -4,7 +4,7 @@
 import { Ear } from './clock.js';
 import { head, piece, TYPE, wav } from './flac.js';
 
-const PART = .04, LOOK = 20 /* seconds in one piece for the element, and the milliseconds between two looks at what it still has */, SOFT = .05, AFTER = .1 /* seconds of a short end, and of the silence behind it */, REST = .1, HOLE = .04 /* so much time a clock can only lose by a hole in the sound: its steps are smaller */, MOST = .8, BACK = .2;
+const PART = .04, LOOK = 20 /* seconds in one piece for the element, and the milliseconds between two looks at what it still has */, SURE = .1 /* seconds: see clock */, SOFT = .05, AFTER = .1 /* seconds of a short end, and of the silence behind it */, REST = .1, HOLE = .04 /* so much time a clock can only lose by a hole in the sound: its steps are smaller */, MOST = .8, BACK = .2;
 const bell = x => .5 - .5 * Math.cos(Math.PI * Math.min(1, Math.max(0, x)));
 let slow = 0, looked = 0; // seconds for which the page stood still lately
 /**
@@ -25,12 +25,14 @@ export class Reel {
   static get ready() { return Math.min(MOST, Reel.near + Math.max(0, slow * .5 ** ((performance.now() - looked) / 3000) - REST)); }
   static get can() { try { return MediaSource.isTypeSupported(TYPE); } catch { return false; } }
   /**
-   * rate: samples in a second. whole: the browser has no MediaSource for this form. Then the element gets one WAV file, and only when all of it is there. spare: seconds that are ready beside Reel.ready.
+   * rate: samples in a second. whole: the browser has no MediaSource for this form. Then the element gets one WAV file, and only when all of it is there. spare: seconds that are ready beside Reel.ready. after: seconds of silence behind the sound, see finish().
    * early: the element gets its beginning before one knows how loud it will be. Then its own volume is set when it starts, and stays.
    */
-  constructor(rate, { whole = !Reel.can, spare = 0, early = false } = {}) {
-    const el = new Audio(), reel = this; Object.assign(this, { rate, whole, spare, early, el, frame: 480 /* samples: 10 ms */, end: 0, given: 0 /* samples that are here, and those that the element has */, held: [], gone: 0 /* what is here and the element does not have, and how much of its first part is given */, tail: [] /* the last parts, BACK seconds or more */, line: [], more: null, fall: null, over: false, buffer: null, runs: false, quiet: false, cut: null, base: 1, room: 1, gain: 1, want: 1, best: -Infinity, lost: 0 }); el.preload = 'auto';
+  constructor(rate, { whole = !Reel.can, spare = 0, early = false, after = 0 } = {}) {
+    const el = new Audio(), reel = this; Object.assign(this, { rate, whole, spare, early, after, el, frame: 480 /* samples: 10 ms */, end: 0, given: 0 /* samples that are here, and those that the element has */, held: [], gone: 0 /* what is here and the element does not have, and how much of its first part is given */, tail: [] /* the last parts, BACK seconds or more */, line: [], more: null, fall: null, over: false, buffer: null, runs: false, quiet: false, cut: null, base: 1, room: 1, gain: 1, want: 1, best: -Infinity, lost: 0 }); el.preload = 'auto';
     this.ear = new Ear({ get currentTime() { return reel.time; } }); // the clock of the element moves in steps
+    /** For all that one sees with a piece or with clicks. In its first tenth of a second Firefox on Android does not know yet when one hears the sound, and it tells what the mixer of the phone has taken: that is .1 ahead (measured). Until then the element still gets ready. */
+    this.clock = { get currentTime() { const { time } = reel; return time > SURE ? time : -1; } };
     for (const e of ['pause', 'error']) el.addEventListener(e, () => { if (!this.quiet && !el.ended) this.halt(this.cut); }); // the phone ended it, not the page: the button in the notifications, a call, headphones that were pulled out
     el.addEventListener('ended', () => { if (this.quiet) return; this.quiet = true; clearInterval(this.timer); this.free(); this.done?.(); }); if (whole) return;
     const media = (this.media = new MediaSource()), url = URL.createObjectURL(media); this.line.push(head(rate, this.frame)); el.src = url;
@@ -44,9 +46,9 @@ export class Reel {
   }
   /** sides: left and right. Nobody may change them after that. */
   add(sides) { if (this.quiet || this.over) return; this.held.push(sides); this.tail.push(sides); this.end += sides[0].length; while (this.tail.slice(1).reduce((n, [x]) => n + x.length, 0) > BACK * this.rate) this.tail.shift(); this.feed(); }
-  /** Nothing comes after this. */
+  /** Nothing comes after this but the silence `after`. When an element has handed over its last samples, the clock of Firefox on Android jumps ahead by .1 to .2 seconds, and what one hears does not: with the silence no note is left then. */
   finish() {
-    if (this.over || this.quiet) return; this.over = true; if (!this.whole) return this.feed(); const [l, r] = [0, 1].map(s => { const x = new Float32Array(this.end); let at = 0; for (const p of this.held) { x.set(p[s], at); at += p[s].length; } return x; });
+    if (this.over || this.quiet) return; if (this.after) { const x = new Float32Array(this.after * this.rate); this.add([x, x]); } this.over = true; if (!this.whole) return this.feed(); const [l, r] = [0, 1].map(s => { const x = new Float32Array(this.end); let at = 0; for (const p of this.held) { x.set(p[s], at); at += p[s].length; } return x; });
     this.held = []; this.url = URL.createObjectURL(new Blob([wav(l, r, this.rate)], { type: 'audio/wav' })); this.el.src = this.url; if (this.wish) this.play();
   }
   /** Gives the element what it must have ready now. more(): who makes the sound while it plays gives the next samples here, or null when nothing comes any more. An end is final, so the element gets all of it at once, also when nobody looks at the page any more. */
