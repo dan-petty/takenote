@@ -204,8 +204,9 @@ A new tower goes into `src/instruments/build/towers/<style>.js` and into the lis
 | `tools/sound/tale.py` | How the sounds were made, see [SOUND.md](SOUND.md#a-metronome) |
 
 - The tale is his metronome with other sounds. So the staff, the planks, the words and the sounds have one clock, and nothing needs a second one. Do not add a timer for a picture that belongs to a sound.
-- He goes on only when the visitor does. The next scene begins with the next bar, and the tune ends first. Until then the last bar comes again, softer, and after 20 times only the staff is left.
-- The words take the place of the large buttons, and no other control moves. What one cannot use in that time is `inert`.
+- He goes on only when the visitor does. The next scene begins with the next bar, and the tune ends first. Until then the last bar comes again, softer, and after 20 times only the staff is left. His body repeats with it: each row of poses has its `ring`, the last beats that come again.
+- The buttons of the end do not react in their first second, because who goes on quickly still touches that place. A touch there would change the tempo of his metronome.
+- The words take the place of the large buttons, and no other control moves. On a low phone they take the row of the rooms too, so nothing lies over them. What one cannot use in that time is `inert`.
 - In scene 1 to 5 the staff is the handle of a hammer, so its thick end is in front. He turns it round when nothing sounds. `swung()` keeps the end that is in front exactly where the point was, so each blow is on the beat.
 - Without motion he stands in one pose for each scene, and the planks still show who plays. Without the sounds the line at the top says so, and he tells all the same. In a page that nobody sees he stops, and "Go on" begins the scene again.
 - Nothing in it flashes but his lamp, which obeys "No flashing".

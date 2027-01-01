@@ -21,6 +21,10 @@ test('the staff meets each beat exactly, with the one end or with the other, and
 test('he turns the staff round in his hand without a jump, and its two ends keep their distance', () => {
   for (const place of [[0, 0], [.1, .6], [-.4, .2], [.5, .3]]) { let was = null; for (let i = 0; i <= 100; i++) { const q = swung(grounded(armAt(place), 0), i / 100); assert.ok(Math.abs(long(q.wood) - 1) < 1e-9 && Math.abs(long(less(q.tip, q.hand)) - BATON) < 1e-9); if (was) for (const [k, most] of [['hand', .03], ['elbow', .03], ['wood', .09]]) assert.ok(long(less(q[k], was[k])) < most, `${place}, ${i / 100}: ${k}`); was = q; } }
 });
+test('who stays in the first scene sees him listen each time the hill knocks', () => {
+  const { at, way } = played(VISITORS['who stays']), hand = x => Object.values(at(x).left).flat().slice(0, 3), far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])), ear = hand(14.4); let heard = 0;
+  for (let bar = 4; way.at(bar).scene === 0; bar++, heard++) { assert.ok(far(hand(4 * bar + 2.4), ear) < .02, `bar ${bar}: his hand is at his ear`); assert.ok(far(hand(4 * bar + .2), ear) > .1, `bar ${bar}: and not when he knocks`); } assert.ok(heard > 1);
+});
 test('at the end he holds the staff out from his last pose on, and a picture that stands still has him with both feet on the ground', () => {
   const { at, end } = played(VISITORS['who waits']), a = at(end - .01), b = fields(offered(0), REST); for (const k of ['sink', 'turn', 'flip', 'stand']) assert.ok(Math.abs(a[k] - b[k]) < .03, `${k}: ${a[k]} and ${b[k]}`); assert.ok(offered(99).every((v, i) => Math.abs(v - wait(99, true)[i]) < 9) && offered(2)[K.flip] !== STILL[K.flip]);
   SCENES.forEach((_, i) => { const q = still(i); if (i !== 3 /* there he hops, and the picture shows it */) assert.equal(q.hop, 0); assert.ok(q.eyes[0] < .2 || i === 6, 'he looks at somebody'); });

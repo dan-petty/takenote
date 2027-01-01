@@ -6,8 +6,8 @@ import { metronome } from '../../sound/metronome.js';
 import { offered, still as picture, telling } from './acts.js';
 import { BPM, SCENES, course, floor, kit, score } from './tale.js';
 const NAME = 'And the Hill Knocked Back.', TRUE = ' This tale is made up. The sounds of work in it are real.', LOADS = ' The sounds are on their way.', MUTE = ' The sounds did not load. The planks show who plays, and when.';
-/** Milliseconds. LATE: for so long he waits for his sounds, and then he tells without them. SLOW: then the visitor reads why nothing happens. TWICE: a finger that touches again so soon has bounced, and what it hits can be a button that has just come. */
-const LATE = 10000, SLOW = 700, TWICE = 350;
+/** Milliseconds. LATE: for so long he waits for his sounds, and then he tells without them. SLOW: then the visitor reads why nothing happens. TWICE: a finger that touches again so soon has bounced, and what it hits can be a button that has just come. NEW: for so long the buttons of the end do not react, because who hurries through the tale still touches the place of "Go on". HEARD: a screen reader speaks only what comes into a line that it knows, so his first words come into it once more. */
+const LATE = 10000, SLOW = 700, TWICE = 350, NEW = 1000, HEARD = 100;
 
 /**
  * man, he: the figure and mime(). player: the part of the panel whose place his words take. rest: what nobody can use in that time. say(name, text): the line at the top. air(beats): the way of the staff in the air. light(level, sounds): the lamp. awake(on): the screen stays on.
@@ -31,14 +31,14 @@ export function teller({ eng, sound, still, man, he, player, rest, say, air, lig
   const load = s => { let t; return Promise.race([kit(s), new Promise((_, no) => { t = setTimeout(no, LATE, new Error('the sounds of the tale are late')); })]).catch(e => { console.warn(e.message); mute = MUTE; return null; }).finally(() => clearTimeout(t)); }; let mute = '';
   /** He begins with a scene, and the clock with it. */
   async function begin(n = 0) {
-    halt(); if (!on) { on = true; rest().forEach(e => { e.inert = true; }); player.classList.add('tells'); player.append(box); player.parentElement.scrollTop = 0; addEventListener('keydown', key, true); }
+    halt(); if (!on) { on = true; rest().forEach(e => { e.inert = true; }); player.classList.add('tells'); player.append(box); player.parentElement.scrollTop = 0; addEventListener('keydown', key, true); setTimeout(() => words.replaceChildren(...spans), HEARD); }
     over = false; asked = true; mute = ''; way = course(n); nods = []; play = telling({ at: bar => way.at(bar) }, nods); buttons.replaceChildren(go, button('Stop', () => stop())); go.focus({ preventScroll: true }); lay([]); show(n); say(NAME, TRUE);
     const mine = m = metronome(sound, { bpm: BPM, play: 0, rest: 0, kit: load, score: (bar, k) => { const at = way.at(bar); return score(at.scene, at.n, k); } }, { ended: halt }), slow = setTimeout(() => say(NAME, LOADS), SLOW);
     try { await m.start(); } catch (e) { console.warn(e.message); if (m === mine) halt(); mute = MUTE; } finally { clearTimeout(slow); } if (!on || m && m !== mine) return; asked = false; say(NAME, mute || TRUE); if (!m) return; awake(true); if (still) follow();
   }
   /** The clock stops, and he stays at his scene: also when the page went out of sight. "Go on" begins it again. */
   const halt = () => { m?.stop(); m = null; asked = false; seen = -Infinity; mark.hidden = true; cancelAnimationFrame(loop); light(0, false); awake(false); };
-  const end = () => { halt(); over = true; const had = box.contains(document.activeElement); read(Infinity); buttons.replaceChildren(button('Keep the beat', () => soon() || (stop(), keep()), 'line go'), button('Conduct', () => soon() || conduct()), button('Again', () => soon() || begin())); last = performance.now(); if (had) buttons.firstChild.focus({ preventScroll: true }); if (still) { man.pose(picture(SCENES.length - 1)); eng.touch(); } };
+  const end = () => { halt(); over = true; const had = box.contains(document.activeElement); read(Infinity); buttons.replaceChildren(button('Keep the beat', () => soon() || (stop(), keep()), 'line go'), button('Conduct', () => soon() || conduct()), button('Again', () => soon() || begin())); last = performance.now() + NEW - TWICE; if (had) buttons.firstChild.focus({ preventScroll: true }); if (still) { man.pose(picture(SCENES.length - 1)); eng.touch(); } };
   /** So soon after the last one a touch does not count. */
   const soon = () => { const now = performance.now(), yes = now - last < TWICE; if (!yes) last = now; return yes; };
   function next() {
