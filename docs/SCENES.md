@@ -46,6 +46,8 @@ export default {
 | `print()` | What a saved picture shows besides the drawing: `{ texts: [element], bottom }`. `bottom` is the height that the picture leaves out below |
 | `keys` | `{ id, range: [low, high, middle], pads, shift, tone }`: shows the keyboard for the instrument `id`: three octaves, or two or one in a narrow window, around the usual note `middle`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes. `tone(n)`: for an instrument with a scale of its own, the key that sounds for the key `n` and how far it bends, as `{ note, bend }` from `src/core/tuning.js`. The other keys are pale |
 | `full` | The drawing goes on behind the title and the buttons below, so the view leaves them their room |
+| `clear` | `true`: no floor at all may lie behind the title. An object: only this object must stay beside the title, the buttons and the panel, with its floor. See [the place of a drawing](#the-place-of-a-drawing) |
+| `words()` | The corners of what no label may cover and no line of a label may cross, such as the instruments of the field: `[[Vector3, Vector3, Vector3, Vector3]]` |
 | `seen()` | A `Box3`: what the view from above shows, when the scene shows only a part of a large drawing |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
 | `below` | An element between the drawing and the menus, such as the row with the places of a long piece. No rule with `:has()` or `~` may look at it: the browser would look at the whole page again with each note |
@@ -55,6 +57,16 @@ export default {
 | `end()` | The page closes: stop sounds and timers. The app itself ends all notes of `app.sound` when a new page opens |
 
 An object with `userData.part = { name, note, enter }` or `userData.label = { name, note, act }` answers to the pointer. When many things share one instanced mesh, `userData.stands = [{ mesh, at, n }]` on an object names the copies that belong to it.
+
+## The place of a drawing
+
+In a small window the title, the buttons and the panel need the corners of the drawing. The page looks at its own picture after each new plan of the labels (`behind()` in `src/app.js`). When a thing or a name lies under one of these boxes, `beside()` in `src/core/room.js` finds the largest size and the shortest way to a free place, and the picture goes there. A scene does nothing for this.
+
+- A floor of the kind `KIND.ground` may reach behind the buttons and the panel. Behind the title it may not, or only a little.
+- What has `userData.loose = true` may reach behind the buttons, but not behind the title or the panel. In the World this is the sea.
+- When the labels find no room for all names there, the page tries a few smaller sizes, down to three quarters, and takes the first one with the most names. A turned phone tries only one.
+- A view that the visitor moved or made larger stays where it is. A narrow phone and a drawing with `fits()` have their own rules.
+- Write short words under the title: each line takes height from the drawing.
 
 ## Lines
 
