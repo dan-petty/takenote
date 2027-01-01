@@ -33,7 +33,7 @@ export default {
 | `root` | The three.js object with everything. Only meshes of the kit and `Links` |
 | `title`, `caption` | The heading, and one or two short sentences that say what one can do here |
 | `view` | `{ target: [x, y, z], height, aspect }`: what must fit. Add `az` (radians, normally π/4) and `pol`. `kit.framing(boxes, az, pol, [side, over, under])` calculates it |
-| `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object |
+| `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object. `keep: true` marks a main name: without room for all, the other names go first |
 | `signs()` | Names that lie on the ground: `{ text, at, right, down, w, h, big, enter, align }`. `align` is `start` or `end`; without it the text stands in the middle. A sign that moves with the music has `say: () => text` for words that change and `dim: () => 0 to 1` for its strength. When `at()` returns null, the sign is not there |
 | `explode(t)`, `start`, `slide` | What the slider does, from 0 to 1, and its first value. Leave `explode` out if there is nothing to pull apart. `slide` is its name, if it is not "Take apart" |
 | `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`, or `eng.tune()` when only colors are new. Without a change do not call it: a still page must cost nothing. For a small thing that moves in every picture call `eng.stir(...objects)`: only the part of the picture around them is drawn again. Such objects need `cast: false`, because their shadow would stay |
@@ -64,7 +64,7 @@ In a small window the title, the buttons and the panel need the corners of the d
 
 - A floor of the kind `KIND.ground` may reach behind the buttons and the panel. Behind the title it may not, or only a little.
 - What has `userData.loose = true` may reach behind the buttons, but not behind the title or the panel. In the World this is the sea.
-- When the labels find no room for all names there, the page tries a few smaller sizes, down to three quarters, and takes the first one with the most names. A turned phone tries only one.
+- When the labels find no room for all names there, the page tries a few smaller sizes, down to three quarters, and takes the best one. A name is worth a tenth of the size. A turned phone tries only one.
 - A view that the visitor moved or made larger stays where it is. A narrow phone and a drawing with `fits()` have their own rules.
 - Write short words under the title: each line takes height from the drawing.
 
