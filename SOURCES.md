@@ -127,6 +127,7 @@ The composers died more than 70 years ago. The notes come from these sources and
 | Acid bass line | Written for this project | [MIT](LICENSE) |
 | Symphony No. 1 in C minor, Op. 68: IV, bars 30-38, Johannes Brahms | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Das Rheingold: the entry of the gods into Valhalla, the end, Richard Wagner | Typed for this project from [this source](https://www.digitale-sammlungen.de/en/view/bsb00069313?page=466) | Public domain |
+| Symphony No. 5 in C minor, Op. 67: I, bars 1-124 (the exposition), Ludwig van Beethoven | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Symphony No. 5 in C minor, Op. 67: I, bars 1-21, Ludwig van Beethoven | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Boléro: the snare drum, Maurice Ravel | Typed for this project from [this source](https://en.wikipedia.org/wiki/Bol%C3%A9ro) | Public domain in the European Union, and in the United States since 2025 |
 | Boogie-woogie in C | Written for this project | [MIT](LICENSE) |
@@ -143,6 +144,7 @@ The composers died more than 70 years ago. The notes come from these sources and
 | L'Orfeo: Toccata, Claudio Monteverdi | Typed for this project from [this source](https://archive.org/details/imslp-favola-in-musica-sv-318-monteverdi-claudio) | Public domain |
 | Maple Leaf Rag, upbeat and bars 1-16, Scott Joplin | Typed for this project and compared with [Mutopia](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/JoplinS/maple) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Symphony No. 8: I. Hymnus "Veni, creator spiritus", Gustav Mahler | Typed for this project from [this source](https://archive.org/details/imslp-no8-mahler-gustav) | Public domain |
+| Symphony No. 9 in D minor, Op. 125: IV, bars 92-187 (Ode to Joy, from the basses to the full orchestra), Ludwig van Beethoven | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Symphony No. 9 in D minor, Op. 125: IV, bars 92-99 (Ode to Joy), Ludwig van Beethoven | Typed for this project and compared with [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Symphonie fantastique, Op. 14: IV. March to the Scaffold, Hector Berlioz | Typed for this project from [this source](https://www.digitale-sammlungen.de/en/view/bsb11462728?page=91) | Public domain |
 | Mass in B minor, BWV 232: Quoniam, bars 1-13, Johann Sebastian Bach | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |

@@ -101,7 +101,7 @@ function clearest(rgb, colors) {
 }
 /** A name that lies on the ground of the drawing, in the type of the page: sharp in every style. { text, at: () => Vector3 of the middle of its upper edge, right, down: directions in the world, w, h: the space it may fill, big: largest letter height, align: 'start' or 'end' when at is that end of the line and not its middle, so that lines below each other share an edge, one: true to keep it on one line, say: () => a text that changes, dim: () => how strong it is, 0 to 1 }. Without a place (null) it is not there. */
 function measure(s) {
-  const { t } = s, put = lines => { t.replaceChildren(); lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); return t.getBBox().width; }; let best; t.style.display = '';
+  const { t } = s, put = lines => { while (t.childNodes.length > lines.length) t.lastChild.remove(); lines.forEach((l, i) => { const line = t.childNodes[i]; if (line) line.firstChild.data = l; /* no new node for a number that goes by, see say() in sheet.js */ else el('tspan', { x: 0, y: 14 + i * 18 }, t).append(l); }); return t.getBBox().width; }; let best; t.style.display = '';
   for (const max of s.one ? [99] : [30, 20, 15, 12, 9]) { const lines = wrap(s.text, max).split('\n'), k = Math.min(s.big / 16, s.w / Math.max(1, put(lines)), s.h / (lines.length * 18)); if (!best || k > best.k * 1.06) best = { k, lines }; }
   Object.assign(s, { k: best.k, high: best.lines.length * 18, wide: put(best.lines) });
 }

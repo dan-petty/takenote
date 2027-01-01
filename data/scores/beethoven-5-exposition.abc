@@ -1,0 +1,192 @@
+X:1
+T:Symphony No. 5 in C minor, Op. 67: I, bars 1-124 (the exposition)
+C:Ludwig van Beethoven
+% Notes: OpenScore Orchestra, after the score of Eulenburg, Leipzig 1938: https://github.com/MarkGotham/Hauptstimme, CC0 1.0.
+% Compared note by note with two encodings of the score of Breitkopf & Härtel, 1862: MuseData, https://bitbucket.org/musedata/beethoven, and Mutopia, https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=941
+% Where both agree against the file, their notes are here: bars 21, 33, 104, 110, 111, 113 and 114.
+% The print repeats these bars. Here they come once. Two players share a staff, as in the print, and notes with a stroke through the stem are written out.
+% What stands after loud is the balance, so that one hears the tune: how many dB a group plays louder or softer than its signs say, and from which bar on. It is our choice, and the print does not have it.
+M:2/4
+L:1/8
+Q:"Allegro con brio" 1/2=108
+V:Fl name="Flutes" clef=treble loud="-4 44:-8 56:-4 71:0 83:-4 94:-6 110:-1"
+V:Ob name="Oboes" clef=treble loud="-6 44:-9 56:-6 94:-7 110:-2"
+V:Cl name="Clarinets in B flat" clef=treble loud="-5 44:-8 56:-5 67:0 71:-5 94:-6 110:-2"
+V:Fg name="Bassoons" clef=bass loud="-6 44:-9 56:-6 67:-8 83:-6 94:-8 110:-3"
+V:Hn name="Natural horns in E flat" clef=treble loud="-5 44:-9 56:-5 59:0 62:-2 63:-5 94:-6 110:-2"
+V:Tr name="Natural trumpets in C" clef=treble loud=-7
+V:Ti name="Timpani" clef=bass loud="-6 52:-10 56:-7"
+V:V1 name="Violin I" clef=treble loud="0 44:3 56:0 94:2 110:0"
+V:V2 name="Violin II" clef=treble loud="-1 44:-5 48:-1 63:-4 83:-1 94:1 110:-1"
+V:Va name="Viola" clef=alto loud="-3 44:-6 56:-3 63:-5 83:-3 94:-5 110:-3"
+V:Vc name="Cello" clef=bass loud="-3 94:-5 110:-3"
+V:Cb name="Double bass" clef=bass loud="-3 94:-5 110:-3"
+K:Cm
+V:Fl
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z!p!!<(![d'g'] [d'g'][d'f']!<)! | !f![c'e']2 z2 | c'2 z2 |
+[=bg']2 !fermata!z2 | z!ff!a aa | f4- | !fermata!f4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | !sfz!c'2 z2 | !sfz!c'2 z2 |
+!sfz!c'2 z2 | !sfz!c'2 z2 | !sfz![=bd']2 z2 | !f![c'e']4- | [c'e']4- | [c'e']4- | [c'e']4 | [d'f']4- | [d'f']4- | [d'f']4- |
+[d'f']2 [c'e']2 | !ff![c'e']4- | [c'e']4- | [c'e']4- | [c'e']4 | [=a_g']2 z2 | z4 | b2 z2 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+!p!(b2 e'2 | d'2 e'2 | f'2 c'2) | (c'2 b2) | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+!<(!(e'2 f'2 | _g'2 f'2 | _g'2 g'2)!<)! | !ff![bf']4- | [bf']2 [bf']2 | [bg']2 z2 | [bf']2 z2 | [be']2 z2 | [c'e']2 z2 | [be']2 z2 |
+[bd']2 z2 | !ff![bf']4- | [bf']4 | [bg']2 [bg']2 | z2 [bd']2 | z2 [be']2 | z2 [ae']2 | z2 [be']2 | z2 [bd']2 | [be']g' g'g' |
+e'b bb | ge ee | B4- | Bg' g'g' | e'b bb | ge ee | B4- | B2 z2 | zb bb | b2 z2 |
+z[fd'] [fd'][fd'] | [ge']2 z2 | z4 | z4 |]
+V:Ob
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z!p!!<(![dg] [dg][df]!<)! | !f![ce]2 z2 | [c^f]2 z2 |
+[=Bg]2 !fermata!z2 | z!ff!a aa | f4- | !fermata!f4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z!p!f ff | e2 z2 | z4 | z4 | !<(![eg]4- | [eg]2!<)! z2 | !sfz![fa]2 z2 | !sfz![=eg]2 z2 | !sfz![fa]2 z2 |
+!sfz![gb]2 z2 | !sfz![fa]2 z2 | !sfz![fa]2 z2 | !f![eg]4- | [eg]4- | [eg]4- | [eg]4 | [fg]4- | [fg]4- | [fg]4- |
+[fg]2 [eg]2 | !ff![e_g]4- | [e_g]4- | [e_g]4- | [e_g]4 | [e_g]2 z2 | z4 | [Bf]2 z2 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | !p!!<(!c'4- | c'4 | b4- | b4 | =a4- | =a4- | =a4- |
+=a4- | =a2 a2 | =a2 a2!<)! | !ff![fa]4- | [fa]2 [fa]2 | [eg]2 z2 | a2 z2 | [eb]2 z2 | [ec']2 z2 | [eg]2 z2 |
+[df]2 z2 | !ff![fa]4- | [fa]4 | [eg]2 [eg]2 | z2 [df]2 | z2 [eg]2 | z2 [ef]2 | z2 [eg]2 | z2 [df]2 | [eg]g gg |
+eb bb | ge ee | B4- | Bg gg | eb bb | ge ee | B4- | B2 z2 | z[df] [df][df] | [eg]2 z2 |
+z[fb] [fb][fb] | [eg]2 z2 | z4 | z4 |]
+V:Cl
+z!ff!G GG | !fermata!E4 | zF FF | D4- | !fermata!D4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z!p!!<(![G,=B,] [B,D][DG]!<)! | !f![EG]2 z2 | [C^F]2 z2 |
+[=B,D]2 !fermata!z2 | z!ff!A AA | F4- | !fermata!F4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z!p!d dd | c2 z2 | z4 | z4 | z4 | z4 | !sfz![FA]2 z2 | !sfz![=EG]2 z2 | !sfz![FA]2 z2 |
+!sfz![GB]2 z2 | !sfz![FA]2 z2 | !sfz![DF]2 z2 | !f![EG]4- | [EG]4- | [EG]4- | [EG]4 | [DF]4- | [DF]4- | [DF]4- |
+[DF]2 [CE]2 | !ff![_Ge]4- | [_Ge]4- | [_Ge]4- | [_Ge]4 | [_Ge]2 z2 | z4 | B2 z2 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | !p!(B2 e2 | d2 e2 | f2 c2) | (c2 B2) |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | !p!!<(![ce]4- | [ce]4- | [ce]4 | [Be]4- | [Be]4 | [=Ae]4- | [=Ae]4- | [=Ae]4- |
+[=Ae]4- | [=Ae]2 [Ae]2 | [=Ae]2 [Ae]2!<)! | !ff![AB]4- | [AB]2 [FB]2 | [GB]2 z2 | [AB]2 z2 | [GB]2 z2 | [Fc]2 z2 | [GB]2 z2 |
+[FB]([=A=a] [Bb][Aa] | !ff![Bb][=A=a] [Bb][Aa]) | .[Bb].[cc'] .[Bb].[Aa] | [Gg]2 [Gg]2 | z2 [Fd]2 | z2 [Ge]2 | z2 [FA]2 | z2 [EG]2 | z2 [Fd]2 | [Ge]g gg |
+e[Bb] [Bb][Bb] | [Gg][Ee] [Ee][Ee] | [B,B]4- | [B,B]g gg | e[Bb] [Bb][Bb] | [Gg][Ee] [Ee][Ee] | [B,B]4- | [B,B]2 z2 | z[Fd] [Fd][Fd] | [Ge]2 z2 |
+z[df] [df][df] | [Ge]2 z2 | z4 | z4 |]
+V:Fg
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | !p!C4- | C4- | C4- | C4 |
+=B,4- | =B,4- | =B,4- | =B,4 | C4 | =B,4 | C4 | =B,!<(!B, B,B,!<)! | !f!C2 z2 | A,,2 z2 |
+G,,2 !fermata!z2 | z!ff!A,, A,,A,, | F,,4- | !fermata!F,,4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | !p!!<(![EG]4- | [EG]2!<)! z2 | !sfz!=B,2 z2 | !sfz![C,B,]2 z2 | !sfz![C,A,]2 z2 |
+!sfz![C,=E,]2 z2 | !sfz![C,F,]2 z2 | !sfz![C,C]2 z2 | !f![C,E,]4- | [C,E,]4- | [C,E,]4- | [C,E,]4 | [=B,,D,]4- | [=B,,D,]4- | [=B,,D,]4- |
+[=B,,D,]2 [C,E,]2 | !ff![E,=A,]4- | [E,=A,]4- | [E,=A,]4- | [E,=A,]4 | [E,=A,]2 z2 | z4 | [D,F,]2 z2 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | !p!([G,B,]4 | [F,A,]4) | ([B,,F,]4 | [E,G,]4) |
+([G,B,]4 | [F,A,]4) | ([B,,F,]4 | [E,G,]4) | ([G,B,]4 | [=E,G,]4) | ([C,=E,]4 | [F,A,]4) | ([A,_D]4 | [G,B,]4) |
+([E,G,]4 | [A,C]4) | !<(![A,,A,]4 | [=A,,=A,]4- | [=A,,=A,]4 | [B,,B,]4- | [B,,B,]4 | [_C,_C]4- | [_C,_C]4 | [C,C]4- |
+[C,C]4- | [C,C]2 [C,C]2 | [C,C]2 [C,C]2!<)! | !ff![D,D]4- | [D,D]2 [D,F,]2 | [E,G,]2 z2 | [F,A,]2 z2 | [G,B,]2 z2 | [A,C]2 z2 | B,2 z2 |
+B,,2 z2 | !ff![FA]4- | [FA]2 [B,F]2 | [EG]2 [EG]2 | z2 [B,F]2 | z2 [B,E]2 | z2 [A,C]2 | z2 [G,B,]2 | z2 [B,,B,]2 | [E,E]G GG |
+EB, B,B, | G,E, E,E, | B,,4- | B,,G GG | EB, B,B, | G,E, E,E, | B,,4- | B,,2 z2 | z[B,D] [B,D][B,D] | [B,E]2 z2 |
+zB,, B,,B,, | E,2 z2 | z4 | z4 |]
+V:Hn
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z!p!!<(!G GG!<)! | !f!G2 z2 | [E,E]2 z2 |
+[G,G]2 !fermata!z2 | z!ff!A AA | F4- | !fermata!F4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z!p![G,G] [G,G][G,G] | [G,G]2 z2 | [FA]4- | [FA]2 z2 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | !sfz![FA]2 z2 | !f![EG]4- | [EG]4- | [EG]4- | [EG]4 | [FG]4- | [FG]4- | [FG]4- |
+[FG]2 [EG]2 | !ff![E_G]4- | [E_G]4- | [E_G]4- | [E_G]4 | [E_G]2 z2 | z4 | [B,F]2 z2 | z!ff!B BB | !sfz!E4 |
+!sfz!F4 | !sfz!!>(!B,4-!>)! | !p!B,4- | B,4- | B,4- | B,4- | B,4- | B,4- | B,4- | B,4- |
+B,4- | B,4- | B,4- | B,4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | !p!!<(![E,E]4- | [E,E]4- | [E,E]4- | [E,E]4- | [E,E]4- | [E,E]4- | [E,E]4- | [E,E]4- |
+[E,E]4- | [E,E]2 [E,E]2 | [E,E]2 [E,E]2!<)! | !ff![B,F]4- | [B,F]2 [B,,B,]2 | [B,,B,]2 z2 | [B,,B,]2 z2 | [B,,B,]2 z2 | [E,E]2 z2 | [EG]2 z2 |
+[B,F]2 !ff![B,,B,]2- | [B,,B,]4- | [B,,B,]4- | [B,,B,]2 [B,,B,]2 | z2 [B,,B,]2 | z2 [E,E]2 | z2 [E,E]2 | z2 [E,E]2 | z2 [B,,B,]2 | [E,E]2 z2 |
+z[B,B] [B,B][B,B] | [G,G][E,E] [E,E][E,E] | [B,,B,]4- | [B,,B,]2 z2 | z[B,B] [B,B][B,B] | [G,G][E,E] [E,E][E,E] | [B,,B,]4- | [B,,B,]2 z2 | z[B,,B,] [B,,B,][B,,B,] | [E,E]2 z2 |
+z[B,F] [B,F][B,F] | [E,E]2 z2 | z4 | z4 |]
+V:Tr
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z!p!!<(![G,G] [G,G][G,G]!<)! | !f![Cc]2 z2 | [Cc]2 z2 |
+[G,G]2 !fermata!z2 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | !sfz![Cc]2 z2 | !f![Cc]2 z2 | z4 | z4 | z2 [Cc][Cc] | [G,G]2 z2 | z4 | z4 |
+z2 [Cc][Cc] | !ff![Cc]4- | [Cc]4- | [Cc]4- | [Cc]4 | [Cc]2 z2 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | !ff!f4- | f2 z2 | z4 | z4 | !f![G,G]2 z2 | [Cc]2 z2 | z4 |
+z4 | !ff!f4- | f4 | g2 [Gg]2 | z4 | z2 [G,G]2 | z2 [Cc]2 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |]
+V:Ti
+z4 | !fermata!z4 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z!p!!<(!G,, G,,G,,!<)! | !f!C,2 z2 | C,2 z2 |
+G,,2 !fermata!z2 | z4 | z4 | !fermata!z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | !sfz!C,2 z2 | !f!C,2 z2 | z4 | z4 | z2 C,C, | G,,2 z2 | z4 | z4 |
+z2 C,C, | !ff!C,C, C,C, | C,C, C,C, | C,C, C,C, | C,C, C,C, | C,2 z2 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | !f!G,,2 z2 | C,2 z2 | z4 |
+z4 | z4 | z4 | z2 G,,2 | z4 | z2 G,,2 | z2 C,2 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |]
+V:V1
+z!ff!G GG | !fermata!E4 | zF FF | D4- | !fermata!D4 | z4 | z4 | z!p!e ee | c4- | c2 z2 |
+z4 | zf ff | d4- | dg gf | (e4 | d)g gf | (e4 | !<(!d)g gf!<)! | !f!e2 z2 | [A,^Fc]2 z2 |
+[G,D=Bg-]2 !fermata!g2 | z!ff!A AA | F4- | !fermata!F4 | z!p!A AA | F4- | F4- | F4 | EA AA | F4- |
+F4- | F4 | EG cc | !<(!c4 | =BB Bd | d4 | cc ce!<)! | !sfz!(ed) .d.f | !sfz!(f=e) .e.g | !sfz!(gf) .f.a |
+!sfz!(ag) .g.b | !sfz!(ba) .a.c' | !sfz!(c'=b) .b.d' | !f!c'e' e'e' | c'g gg | ec GG | EC CC | =B,f' d'd' | =bg ff | d=B GF |
+D=B, CC | !ff!Ce' e'e' | c'=a aa | _ge ee | c[=A,=A] [A,A][A,A] | [=A,=A]2 z2 | z4 | [B,FB]2 z2 | z4 | z4 |
+z4 | z4 | !p!(B2 e2 | d2 e2 | f2 c2) | (c2 B2) | z4 | z4 | z4 | z4 |
+!p!(B2 e2 | d2 e2 | f2 c2) | (c2 B2) | (B2 c2 | _d2 c2) | (B2 c2 | B2 A2) | (_d2 e2 | f2 e2) |
+(_d2 e2 | _d2 c2) | (e2 f2 | !<(!_g2 f2 | e2 f2) | (_g2 f2 | e2 f2) | (_g2 f2 | e2 f2) | (_g2 f2 |
+e2 f2 | _g2 f2 | _g2 =a2)!<)! | !ff![Bb]4- | [Bb].c' .b.a | (ag) .f.e | (ed) .c.d | (fe) .B.G | (dc) .A.F | (cB) .G.E |
+B,(=a ba | !ff!b=a ba) | .b.c' .b.a | (ag) .f.e | (ed) .c.d | (fe) .B.G | (dc) .A.F | (cB) .G.E | B,B bb | e4- |
+e4- | e4- | ef ff | g4- | g4- | g4- | g[Bb] [Bb][Bb] | [Bb]2 z2 | z[Bb] [Bb][Bb] | [Bb]2 z2 |
+z[fd'] [fd'][fd'] | [ge']2 z2 | z4 | z4 |]
+V:V2
+z!ff!G GG | !fermata!E4 | zF FF | D4- | !fermata!D4 | z!p!G GG | E4- | E4- | E4- | EG GG |
+D4- | D4 | G4- | G4- | GE EF | G4- | GE EF | !<(!Gd dG!<)! | !f![CGe]2 z2 | [A,^Fc]2 z2 |
+[G,D=B]2 !fermata!z2 | z!ff!A AA | F4- | !fermata!F4 | z4 | z!p!D DD | =B,4- | =B,4 | C2 z2 | zD DD |
+=B,4- | =B,4 | CG GE | !<(!F4- | FA AF | G4- | GG GE!<)! | !sfz!AA AF | !sfz!BB BG | !sfz!cC CA, |
+!sfz!=EE EB, | !sfz!FF FC | !sfz!AA AF | !f!G[Ec] [Ec][Ec] | [Ec][Ec] [Ec][Ec] | [Ec][Ec] [Ec][Ec] | [Ec][Ec] [Ec][Ec] | [D=B]f dd | =BG FF | D=B, G,F |
+D=B, CC | !ff!ce ee | c=A AA | _GE EE | C[=A,=A] [A,A][A,A] | [=A,=A]2 z2 | z4 | [B,FB]2 z2 | z4 | z4 |
+z4 | z4 | !p!(G4 | A4) | (A4 | G4) | (G4 | A4) | (A4 | G4) |
+(G4 | A4) | (A4 | G4) | G4- | G4 | (G4 | F4) | (A4 | B4) |
+(B4 | A4) | (E2 F2 | !<(!_G2 F2 | E2 F2) | (_G2 F2 | E2 F2) | (_G2 F2 | E2 F2) | (_G2 F2 |
+E2 F2 | _G2 F2 | _G2 =A2)!<)! | !ff![Bb]4- | [Bb].c' .b.a | (ag) .f.e | (ed) .c.d | (fe) .B.G | (dc) .A.F | (cB) .G.E |
+B,(=A BA | !ff!B=A BA) | .B.c' .b.a | (ag) .f.e | (ed) .c.d | (fe) .B.G | (dc) .A.F | (cB) .G.E | B,B bb | E4- |
+E4- | E4- | ED DD | E4- | E4- | E4- | E[Fd] [Fd][Fd] | [Ge]2 z2 | z[Fd] [Fd][Fd] | [Ge]2 z2 |
+z[Bf] [Bf][Bf] | [EBg]2 z2 | z4 | z4 |]
+V:Va
+z!ff!G, G,G, | !fermata!E,4 | zF, F,F, | D,4- | !fermata!D,4 | z4 | z!p!A AA | G4- | G4- | G2 z2 |
+zA AA | G4 | D4- | D4 | EE EF | G4- | GE EF | !<(!G3D!<)! | !f!E2 z2 | A,2 z2 |
+G,2 !fermata!z2 | z!ff!A, A,A, | F,4- | !fermata!F,4 | z4 | z4 | z!p!A, A,A, | G,4- | G,2 z2 | z4 |
+z!p!A, A,A, | G,4- | G,E EC | !<(!D4- | DF FD | E4- | EE EC!<)! | !sfz!FF F=B, | !sfz!GG GB, | !sfz!AA, A,F, |
+!sfz!B,B, B,G, | !sfz!CC CA, | !sfz!FF FD | !f!E[C,E,] [C,E,][C,E,] | [C,E,][C,E,] [C,E,][C,E,] | [C,E,][C,E,] [C,E,][C,E,] | [C,E,][C,E,] [C,E,][C,E,] | [D,F,][D,F,] [D,F,][D,F,] | [D,F,][D,F,] [D,F,][D,F,] | [D,F,][D,F,] [D,F,][D,F,] |
+[D,F,][D,F,] [C,E,][C,E,] | !ff![C,E,][E,_G,] [E,G,][E,G,] | [E,_G,][E,G,] [E,G,][E,G,] | [E,_G,][E,G,] [E,G,][E,G,] | [E,_G,][E,G,] [E,G,][E,G,] | [E,_G,]2 z2 | z4 | F,2 z2 | z4 | z4 |
+z4 | z4 | !p!(E4 | F4) | (D4 | E4) | (E4 | F4) | (D4 | E4) |
+(E4 | F4) | (D4 | E4) | (E4 | =E4) | (=E4 | C4) | (F4 | G4) |
+(G4 | E4) | z4 | z!<(!=A, A,A, | =A,2 z2 | zB, B,B, | B,2 z2 | z_C CC | _C2 z2 | zC CC |
+C2 z2 | zC CC | C2 CC!<)! | !ff!D4- | D2 D,2 | E,2 z2 | F,2 z2 | G,2 z2 | A,2 z2 | B,2 z2 |
+B,2 z2 | !ff!F,F, B,B, | F,F, B,B, | G,G, B,B, | A,A, B,B, | (FE) .B,.G, | (DC) .A,.F, | (CB,) .G,.E, | D,[F,D] [A,F][F,D] | G,4- |
+G,4- | G,4- | G,B, B,B, | B,4- | B,4- | B,4- | B,B, B,B, | B,2 z2 | zB, B,B, | B,2 z2 |
+zB, B,B, | E2 z2 | z4 | z4 |]
+V:Vc
+z!ff!G,, G,,G,, | !fermata!E,,4 | zF,, F,,F,, | D,,4- | !fermata!D,,4 | z4 | !p!C4- | C4- | C4- | C4 |
+=B,4- | =B,4- | =B,4- | =B,4 | C4 | =B,4 | C4 | !<(!=B,B, B,B,!<)! | !f!C2 z2 | A,,2 z2 |
+G,,2 !fermata!z2 | z!ff!A,, A,,A,, | F,,4- | !fermata!F,,4 | z4 | z4 | z4 | z!p!G,, G,,G,, | C,2 z2 | z4 |
+z4 | z!p!G,, G,,G,, | C,2 z2 | z!<(!C, C,C, | C,2 z2 | zC, C,C, | C,2!<)! z2 | !sfz!C,2 z2 | !sfz!C,2 z2 | !sfz!C,2 z2 |
+!sfz!C,2 z2 | !sfz!C,2 z2 | !sfz!C,2 z2 | !f!C,4- | C,4- | C,4- | C,C, C,C, | G,,4- | G,,4- | G,,4- |
+G,,G,, C,C, | !ff!C,C, C,C, | C,C, C,C, | C,C, C,C, | C,C, C,C, | C,2 z2 | z4 | D,2 z2 | z4 | z4 |
+z4 | z4 | z4 | z4 | z!p!B,, B,,B,, | E,2 z2 | z4 | z4 | zB,, B,,B,, | E,2 z2 |
+z4 | z4 | zB,, B,,B,, | E,2 z2 | z4 | z4 | zC, C,C, | F,2 z2 | z4 | z4 |
+zE, E,E, | A,2 z2 | (E2 F2 | !<(!_G2 F2 | E2 F2) | (_G2 F2 | E2 F2) | (_G2 F2 | E2 F2) | (_G2 F2 |
+E2 F2 | _G2 F2 | _G2 C2)!<)! | !ff!D4- | D2 D,2 | E,2 z2 | F,2 z2 | G,2 z2 | A,2 z2 | B,2 z2 |
+B,,2 z2 | !ff!D,2 F,2 | D,2 F,2 | E,2 G,2 | F,2 A,2 | G,2 B,2 | A,2 C2 | B,2 B,,2 | B,2 B,,2 | E,4- |
+E,4- | E,4- | E,B,, B,,B,, | E,4- | E,4- | E,4- | E,B,, B,,B,, | E,2 z2 | zB,, B,,B,, | E,2 z2 |
+zB,, B,,B,, | E,2 z2 | z4 | z4 |]
+V:Cb
+z!ff!G,, G,,G,, | !fermata!E,,4 | zF,, F,,F,, | D,,4- | !fermata!D,,4 | z4 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z!p!!<(!=B,,, B,,,B,,,!<)! | !f!C,,2 z2 | A,,,2 z2 |
+G,,,2 !fermata!z2 | z!ff!A,,, A,,,A,,, | F,,,4- | !fermata!F,,,4 | z4 | z4 | z4 | z!p!G,,, G,,,G,,, | C,,2 z2 | z4 |
+z4 | z!p!G,,, G,,,G,,, | C,,2 z2 | z!<(!C,, C,,C,, | C,,2 z2 | zC,, C,,C,, | C,,2!<)! z2 | !sfz!C,,2 z2 | !sfz!C,,2 z2 | !sfz!C,,2 z2 |
+!sfz!C,,2 z2 | !sfz!C,,2 z2 | !sfz!C,,2 z2 | !f!C,,4- | C,,4- | C,,4- | C,,C,, C,,C,, | G,,,4- | G,,,4- | G,,,4- |
+G,,,G,,, C,,C,, | !ff!C,,C,, C,,C,, | C,,C,, C,,C,, | C,,C,, C,,C,, | C,,C,, C,,C,, | C,,2 z2 | z4 | D,,2 z2 | z4 | z4 |
+z4 | z4 | z4 | z4 | z!p!B,,, B,,,B,,, | E,,2 z2 | z4 | z4 | zB,,, B,,,B,,, | E,,2 z2 |
+z4 | z4 | zB,,, B,,,B,,, | E,,2 z2 | z4 | z4 | zC,, C,,C,, | F,,2 z2 | z4 | z4 |
+zE,, E,,E,, | A,,2 z2 | z4 | z!<(!=A,, A,,A,, | =A,,2 z2 | zB,, B,,B,, | B,,2 z2 | z_C, C,C, | _C,2 z2 | zC, C,C, |
+C,2 z2 | zC, C,C, | C,2 C,C,!<)! | !ff!D,4- | D,2 D,,2 | E,,2 z2 | F,,2 z2 | G,,2 z2 | A,,2 z2 | B,,2 z2 |
+B,,,2 z2 | !ff!D,,2 F,,2 | D,,2 F,,2 | E,,2 G,,2 | F,,2 A,,2 | G,,2 B,,2 | A,,2 C,2 | B,,2 B,,,2 | B,,2 B,,,2 | E,,4- |
+E,,4- | E,,4- | E,,B,,, B,,,B,,, | E,,4- | E,,4- | E,,4- | E,,B,,, B,,,B,,, | E,,2 z2 | zB,,, B,,,B,,, | E,,2 z2 |
+zB,,, B,,,B,,, | E,,2 z2 | z4 | z4 |]

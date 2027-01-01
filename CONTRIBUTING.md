@@ -64,6 +64,10 @@ The name of a part becomes a part of its address, after the `id` of the model. D
 
 Put the notes as [ABC notation](https://abcnotation.com) into `data/scores/your-id.abc`. The line `T:` is the title and the line `C:` is the composer. Give each voice the name of its instrument, for example `V:1 name="Violin I"`. Add a record to `data/scores/index.json`, in the order of the years: the page shows only the pieces in this list. Add its `id` to its period in `PIECES` of `src/core/ages.js`. Put the source of the notes into `tools/scores/recipes.json`.
 
+- A whole section is longer than 40 seconds. It then needs `places` in its record: three to five bars, each with a name and one sentence on what to listen to. The first one is the first bar. `of` is the id of the short piece from the same music, and `lasts` is the length in seconds: the page has a button from each one to the other.
+- `loud=-3` in a line `V:` makes a voice 3 dB softer than its signs say, so that one hears the tune. `loud="-3 63:0 71:-3"` changes that from bars 63 and 71 on.
+- When the file of the notes is not as in print, write the bar into `changes` of the recipe, with the reason. Do not change the text by hand: `tools/scores/from_musicxml.py` makes it again.
+
 ## Add a tour
 
 Add it to `data/tours.json`. Each stop has a door, such as `workshop:violin`, and a text of 40 to 250 letters. Use only facts that the drawing or its text page shows with a source.

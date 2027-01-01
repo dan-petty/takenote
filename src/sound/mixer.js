@@ -6,6 +6,7 @@ import { Answer } from './answer.js';
 import { Flow, highest } from './flow.js';
 import { even, gainFor, hit, profile, TOP, USUAL } from './level.js';
 import { ROOMS } from './room.js';
+import { along } from './shape.js';
 import { HALF, tail } from './sinc.js';
 import { BLOCK, OPEN, Pitched, Tape } from './tape.js';
 import { dice } from './tone.js';
@@ -41,7 +42,7 @@ export function mixer(reply) {
       const { late, on, tone, side } = ROW[(j + n.first) % 4], v = n.turn % 3, src = n.sounds[(j + n.first + n.turn) % n.sounds.length], color = (times > 1 ? tone : 1) * (n.turn ? [1, .84, 1.12][v] : 1), wait = times > 1 ? Math.round((j ? late + .004 * roll() : 0) * rate) : 0, long = n.dur > .5;
       for (const p of n.make ? made(n) : [{ ...sample(src.key), gain: 1 }]) {
         const free = p.free || !n.held, step = free && n.turn && !n.held ? src.step * (1 + [0, .0009, -.0009][v]) : src.step, own = free ? 0 : skip(n, p.speaks / step), early = n.exact ? 0 : free ? p.hit / step : n.enter ? 0 : Math.min(.03, .4 * (p.speaks / step - own)) /* a bow needs time to speak: it starts before the beat, as players do */, at = n.at + wait - Math.round(early * rate), into = free ? 0 : own + (times > 1 && (long || n.enter) ? on : 0) + (n.turn ? .02 * roll() : 0), over = Math.max(0, first - at);
-        const voice = tape.add({ at: at + over, sound: pitched(p, step), from: into * rate + over, gain: n.gain * p.gain * quiet, pan: Math.max(-.9, Math.min(.9, n.pan + (times > 1 ? side * n.spread : 0))), wet: .75 + .6 * n.far, tone: n.make ? (color < 1 ? 15000 * color : 0) : n.tone * color, rise: over || into ? Math.max(n.rise, .002 * rate) : p.free ? 0 : n.rise || (n.make ? 0 : .001 * rate) /* no recording begins exactly in silence */, end: p.free ? Infinity : n.end + wait, fall: p.answers ? p.answers * 1.3 * rate : n.fall, bound: !!n.bound && !p.answers, swell: n.swell, slide: n.slide ?? null, by, own: strung.has(n.id) || !!n.peak /* no string answers a click */, life: j < 2 && n.group === undefined ? alive(n, p, step, rate, life) : null /* two of a section change, and the others only add to it: less work for a phone */ }); if (!p.free) voices.push(voice);
+        const voice = tape.add({ at: at + over, sound: pitched(p, step), from: into * rate + over, gain: n.gain * p.gain * quiet, pan: Math.max(-.9, Math.min(.9, n.pan + (times > 1 ? side * n.spread : 0))), wet: .75 + .6 * n.far, tone: n.make ? (color < 1 ? 15000 * color : 0) : n.tone * color, rise: over || into ? Math.max(n.rise, .002 * rate) : p.free ? 0 : n.rise || (n.make ? 0 : .001 * rate) /* no recording begins exactly in silence */, end: p.free ? Infinity : n.end + wait, fall: p.answers ? p.answers * 1.3 * rate : n.fall, bound: !!n.bound && !p.answers, swell: n.swell, grow: n.grow && n.grow.map(([t, g]) => [t - over, g]), slide: n.slide ?? null, by, own: strung.has(n.id) || !!n.peak /* no string answers a click */, life: j < 2 && n.group === undefined ? alive(n, p, step, rate, life) : null /* two of a section change, and the others only add to it: less work for a phone */ }); if (!p.free) voices.push(voice);
       }
     } return voices;
   };
@@ -63,16 +64,18 @@ export function mixer(reply) {
   };
   /** Converts a sound of the line, at most so many samples at once. Returns true when it has all that the piece needs. */
   const fill = ({ p, to }, most = Infinity) => { p.fill(Math.min(to, p.have + most)); return p.have >= to; };
+  /** The gain of a note that gets louder or softer, over all of its length. */
+  const mean = (grow, long) => { let sum = 0; for (let k = 0; k < 32; k++) sum += along(grow, (k + .5) / 32 * long) ** 2; return Math.sqrt(sum / 32); };
   /** The gain of the whole piece, from what each note adds to it. */
   const level = others => {
-    const add = ns => ns.filter(n => !n.peak).map(n => { const s = !n.make && samples.get(n.sounds[0].key), r = tape.rate, long = n.end === Infinity ? 9 : (n.end - n.at + .3 * n.fall) / r; return { at: n.at / r, long, power: (n.gain * (1 + n.swell * 2 / 3)) ** 2 * (n.make ? n.more.force ** 2.8 : 1) * wetness, p: s ? s.p : USUAL, loop: s?.turn, into: s && n.held ? skip(n, s.speaks) : 0 }; }), rest = l => l.map(o => ({ p: USUAL, ...o }));
+    const add = ns => ns.filter(n => !n.peak).map(n => { const s = !n.make && samples.get(n.sounds[0].key), r = tape.rate, long = n.end === Infinity ? 9 : (n.end - n.at + .3 * n.fall) / r; return { at: n.at / r, long, power: (n.gain * (1 + n.swell * 2 / 3) * (n.grow ? mean(n.grow, n.end - n.at) : 1)) ** 2 * (n.make ? n.more.force ** 2.8 : 1) * wetness, p: s ? s.p : USUAL, loop: s?.turn, into: s && n.held ? skip(n, s.speaks) : 0 }; }), rest = l => l.map(o => ({ p: USUAL, ...o }));
     const now = [...add(notes), ...rest(others.filter(o => !o.mute))], solo = gainFor(now); return others.some(o => o.mute) ? Math.min(solo, 2 * gainFor([...now, ...rest(others)])) : solo; // one player alone is not blown up to an orchestra
   };
   return m => {
     if (m.some) { if (some.turn !== m.turn) some = { turn: m.turn, notes: [] }; some.notes.push(...m.some); return; }
     if (m.notes) {
       turn = m.turn; flow = null; line = []; strung = new Set(m.strings?.map(s => s.id)); tape = new Tape(m.rate, { room: m.room, free: m.strings && new Answer(m.rate, m.strings), ...(m.flow && { limiter: OPEN }) }); wetness = m.room ? 1 + 10 ** (ROOMS[m.room].wet / 10) : 1; for (const [key, s] of samples) if (!m.keys.includes(key)) { samples.delete(key); sounds.delete(s.data); } for (const { key, data, loop } of m.samples) samples.set(key, { data, loop, ...profile(inside(data), m.rate, loop), hit: hit(inside(data), m.rate) });
-      notes = [...(some.turn === turn ? some.notes : []), ...m.notes].sort((a, b) => a.at - b.at); some = {}; tape.gain = level(m.others ?? []) * (m.loud ?? 1); if (m.flow) conducted(m.flow, m.room);
+      notes = [...(some.turn === turn ? some.notes : []), ...m.notes].sort((a, b) => a.at - b.at); some = {}; tape.gain = level(m.others ?? []) * (m.loud ?? 1); notes = notes.filter(n => !n.past); if (m.flow) conducted(m.flow, m.room);
     }
     if (m.next) { const to = tape.reach(m.next) + .06 * tape.rate; while (notes.length && notes[0].at < to) for (const n of chord()) put(n); const out = flow ? flow.next(m) : tape.next(m.next); if (!flow) tidy(); /* a conductor can need each sound again, and then there is no time */ reply({ turn, out, gain: tape.gain, over: !notes.length && (flow ?? tape).quiet }, out.map(o => o.buffer)); for (const end = performance.now() + FREE; line.length && performance.now() < end;) if (fill(line[0], 16384)) line.shift(); }
   };

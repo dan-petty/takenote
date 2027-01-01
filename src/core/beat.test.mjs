@@ -62,6 +62,7 @@ test('a score: bars, an upbeat, a new tempo and a new meter', () => {
 test('a hold: he goes up in the time of the beat, waits, and comes down for the next note', () => {
   const b = B.follow(parse(`${head()}C D !fermata!E2 | F4 |]`)); assert.deepEqual(b.map(x => `${x.bar}.${x.k + 1}`), ['1.1', '1.2', '1.3', '2.1', '2.2', '2.3', '2.4']); const h = b[2]; near(h.end - h.t, 6, 1e-3); assert.ok(h.held); const y = t => B.pose(b, h.t + t).at[1]; for (const t of [.6, 2, 5.4]) near(y(t), y(3), 1e-9); assert.ok(y(3) > .6); assert.ok(y(5.99) < .2);
 });
+test('a silent bar at the end has its first beat too', () => { const b = B.follow(parse(`${head()}C4 | z4 | z4 |]`)); assert.deepEqual(b.map(x => `${x.bar}.${x.k + 1}`), ['1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1']); });
 test('all scores of the page have beats without a gap, and each bar begins with its first beat', () => {
   const root = new URL('../../data/scores/', import.meta.url); for (const f of fs.readdirSync(root).filter(f => f.endsWith('.abc'))) { const s = parse(fs.readFileSync(new URL(f, root), 'utf8')), b = B.follow(s); assert.ok(b.length >= s.bars.length, f); for (let i = 1; i < b.length; i++) near(b[i].t, b[i - 1].end, 1e-3, f); for (const x of s.bars.slice(1)) assert.ok(b.some(q => q.k === 0 && Math.abs(q.t - x.at) < 1e-3), `${f}: bar ${x.n}`); assert.ok(b.at(-1).end > s.length - .1 && b.at(-1).end < s.length + 2, f); }
 });
