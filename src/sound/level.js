@@ -47,6 +47,9 @@ export const USUAL = 10 ** ((-20 + .691) / 10);
 /** Keeps the peaks below full scale. It knows the next third of a second, so it is already low when a loud place comes: its gain moves slowly and smoothly, and nobody hears it work. */
 export class Limiter {
   constructor(size, rate) { const w = (this.half = Math.max(1, Math.round(.15 * rate / size))), h = Array.from({ length: 2 * w + 1 }, (_, i) => Math.cos(Math.PI * (i - w) / (2 * w + 2)) ** 2), sum = h.reduce((a, b) => a + b); this.window = h.map(v => v / sum); this.ahead = 2 * w + 1; /* blocks */ this.need = []; this.low = []; this.last = [null, null]; this.top = 0; this.seen = [0, 0].map(() => new Float32Array(size + TAPS)); }
+  /** The same one from here on. Both keep one list of what was before, because that does not change: again() takes away what came after the copy, before the copy goes on. */
+  copy() { return Object.assign(Object.create(Limiter.prototype), this, { seen: this.seen.map(x => x.slice()), had: [this.need.length, this.low.length] }); }
+  again() { [this.need.length, this.low.length] = this.had; }
   /** Looks at the next block. top: its highest sample. The true curve goes above the samples: it is looked at only where they are near the limit, and from the last 8 samples of the block before, which could not be seen to their end. */
   see(l, r, top) {
     const n = l.length, t = kernel(1), near = TOP * .55; for (const [c, x] of [l, r].entries()) { const y = this.seen[c]; y.copyWithin(0, n); y.set(x, TAPS); if (top > near || this.top > near) for (let q = HALF - 1; q < n + HALF - 1; q++) if (Math.abs(y[q]) > near || Math.abs(y[q + 1]) > near) for (const p of [.25, .5, .75]) top = Math.max(top, Math.abs(between(y, (q + p) * PHASES, t))); }

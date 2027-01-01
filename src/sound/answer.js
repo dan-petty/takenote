@@ -50,6 +50,12 @@ export class Answer {
     this.at = 0; this.step = 1 / (DAMP * rate); this.ear = new Float32Array(MOST); this.sum = new Float32Array(MOST);
     this.banks = banks.map(({ made, pan, far, strings: list }) => { const strings = list.map(s => string(s, MADE[made], rate)).filter(Boolean), gain = LOUD / Math.max(1, ...row(24, 108).map(n => strength(strings, 2 * Math.PI * hz(n) / rate))), a = (pan + 1) * Math.PI / 4; return { l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: gain * (.75 + .6 * far), strings }; });
   }
+  copy() { return Object.assign(Object.create(Answer.prototype), this, { banks: this.banks.map(b => ({ ...b, strings: b.strings.map(s => ({ ...s, x: s.x.slice() })) })) }); }
+  /** From sample x on other strings answer, because other players play: these are stopped there, and the new ones are free only then. */
+  turn(x, rate, banks) {
+    for (const b of this.banks) for (const s of b.strings) { const l = s.turns.filter(t => t < x), n = l.length - s.next; s.turns = (n % 2 ? !s.free : s.free) ? [...l, x] : l; }
+    const all = new Answer(rate, banks).banks; for (const b of all) for (const s of b.strings) { const n = s.turns.filter(t => t <= x).length, free = n % 2 ? !s.free : s.free; Object.assign(s, { free: false, open: 0, turns: [...(free ? [x] : []), ...s.turns.slice(n)] }); } this.banks = [...this.banks, ...all];
+  }
   /** Hears a block of the instruments without free strings, at most 256 samples. */
   hear(left, right) { for (let j = 0; j < left.length; j++) this.ear[j] = .5 * (left[j] + right[j]) + 1e-18; } // the tiny number: silence must not become slow
   /** Adds what the strings answer to that block to both sides and to what goes into the room. */

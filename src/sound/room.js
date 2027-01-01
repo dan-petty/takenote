@@ -36,6 +36,8 @@ export class Room {
     this.taps = [0, 1].map(e => ECHO.map(([t, g], i) => [Math.round(ms * (first + (t + .06 * ((i * 3 + e * 5) % 4)) * 22 * size)), .33 * this.loud * g * (e ? 1 : -1) ** i])); this.start = Math.round(ms * (first + 14 * size));
     this.tail = this.loud * Math.sqrt(1 - this.lines.reduce((s, l) => s + (l.gain / (1 - l.keep)) ** 2, 0) / 8) / 2.8; // a long decay adds up: this keeps the room as loud as it says
   }
+  /** A room in which the same sound still rings. */
+  copy() { const own = l => l.map(d => ({ ...d, x: d.x.slice() })); return Object.assign(Object.create(Room.prototype), this, { lines: own(this.lines), spread: own(this.spread), early: this.early.slice() }); }
   /** Adds the room of x to both sides. At most 256 samples at a time: that is less than the shortest delay of the net. */
   play(x, left, right) {
     const { early, lines, spread, into, long, tail, start } = this, n = x.length; let { at } = this; if (at + n > early.length) { early.copyWithin(0, at - long, at); at = long; } early.set(x, at); this.at = at + n;
