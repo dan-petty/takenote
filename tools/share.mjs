@@ -1,4 +1,4 @@
-// Makes the pictures that a chat shows beside a link: assets/share/ for each model and each ensemble, in the technique of its time, for some players of the scene How to play, and for the map of the world and each of its regions, and assets/periods.jpg for the README. Make them again when a drawing or a style has changed.
+// Makes the pictures that a chat shows beside a link: assets/share/ for each model and each ensemble, in the technique of its time, for some players of the scene Learn, and for the map of the world and each of its regions, and assets/periods.jpg for the README. Make them again when a drawing or a style has changed.
 // usage: node tools/share.mjs            all of them, about 20 minutes on a computer without a graphics card
 //        node tools/share.mjs violin     only the pictures of these ids; play-violin is the player, all is the map of the world, and periods is the one for the README
 import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process';

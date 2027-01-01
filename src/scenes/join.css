@@ -1,4 +1,4 @@
-/* "Take part": the sentence with its menus, and the lists below the ways. The frame of the page is in ideas.css. */
+/* "Join in": the sentence with its menus, and the lists below the ways. The frame of the page is in ideas.css. */
 .lead .sentence{max-width:none;line-height:1.6}.sentence .say{white-space:nowrap}
 #side .sentence select{display:inline-block;width:auto;max-width:100%;height:auto;min-height:32px;margin:0;padding:1px 0 1px 2px;font:inherit;font-weight:600;line-height:1.25;color:var(--ink);background-color:transparent;border:0;border-bottom:2px solid var(--signal);border-radius:0;field-sizing:content;cursor:pointer;text-overflow:ellipsis}
 #side .sentence select:hover{background-color:color-mix(in srgb,var(--signal) 12%,transparent)}#side .sentence option{font-size:16px;font-weight:400;color:var(--ink);background:var(--paper)}

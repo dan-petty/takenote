@@ -1,4 +1,4 @@
-// The small groups of figures above the texts of "Ideas" and "Take part", in words. This file knows the words and no three.js, so that the tests can read the data. src/instruments/build/groups.js draws them.
+// The small groups of figures above the texts of "Questions" and "Join in", in words. This file knows the words and no three.js, so that the tests can read the data. src/instruments/build/groups.js draws them.
 // One line is one figure: "violin -.95 0 40 child" is a child with a violin, 95 cm to the left, turned by 40 degrees to the right. The numbers are x, z (to the front) and the turn; a 0 at the end can be left out.
 // The first word is an instrument (somebody plays it), "=" and an instrument (nobody plays it), a pose, or a thing. Then come the size and the marks, in any order: "y.75" lifts a thing onto a table.
 /** How tall a person is, beside a grown-up. */

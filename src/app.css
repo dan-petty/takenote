@@ -66,7 +66,8 @@ input[type=range]{flex:1;accent-color:var(--ink);height:24px;min-width:120px}
 #grid span{padding:8px 12px}#grid button:focus-visible{outline:4px solid currentColor;outline-offset:-4px}body:has(#grid:not([hidden])) :is(#head,#side,#foot,#edges,#unfold){visibility:hidden}/* the keyboard does not go to what the grid covers */
 .picks{margin-top:8px}
 /* On a small laptop the three cells move closer, so that the names of the styles keep two rows. */
-@media(min-width:1241px) and (max-width:1330px){#block{grid-template-columns:408px minmax(0,1fr) auto}.cell{padding-inline:10px}.cell button{padding:0 4.5px}}
+@media(min-width:1241px){#scenes button{padding:0 4px}}
+@media(min-width:1241px) and (max-width:1330px){#block{grid-template-columns:408px minmax(0,1fr) auto}.cell{padding-inline:10px}.cell button{padding:0 4.5px}#scenes button{padding:0 3px}}
 @media(max-width:1240px){#scenes{max-width:none}#block{grid-template-columns:minmax(0,1fr)}.cell{border-left:0;padding:8px 12px;border-top:1px solid var(--soft)}.cell:first-child{border-top:0}#scenes,#styles,.row{flex-wrap:nowrap;overflow-x:auto}.cell .tag{flex:none;padding:0 4px 0 0}}
 @media(min-width:621px) and (max-width:1240px){#tools{flex-flow:row;gap:20px}.turn{flex:1 0 auto}}
 @media(min-width:621px){#cap:not(:has(a)){max-width:25vw}/* a narrow column: in a small window the drawing comes up beside it */#key:not(:focus-within){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#key:focus-within{position:absolute;pointer-events:auto;width:max-content;max-width:320px;max-height:46vh;overflow:auto;padding:8px 12px;background:var(--paper);border:1px solid var(--soft)}}

@@ -13,16 +13,16 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 | Scene | What it shows |
 | --- | --- |
 | Stage | Who played together in a year, from a duke's court in 1568 to an orchestra of today. Each player has the instrument of that time, and for nine of them you can hear and read a piece that they played |
-| Instruments | A walk through seven periods with more than 400 instruments from all parts of the world. Each period is drawn in the technique of its own time. Click an instrument to see its story, its player, what it grew out of and what came after it |
-| Workshop | Instruments and mechanisms that you can take apart, with a list of their parts. Play a note, and the drawing shows what moves and what swings |
-| World | A map like a board game, with each instrument at its home. Choose a region to come closer, move a slider through the years, or follow a family of instruments from land to land. Each region has a short story with its sources |
-| Take part | 33 ways to make music, at any age and any level. You complete a sentence about yourself, and the page shows what fits, with a first step. It also tells what comes near and what is in the way |
-| How to play | A jointed wooden figure shows how one sits or stands with an instrument, and what to practice from the first weeks to a player of many years. It moves through exercises for the body, and the page tells when to rest and when to see a doctor |
-| Practice | The MetroGnome beats the time like a conductor. You choose the tempo, the meter and what clicks between the beats. He can get faster step by step, or be silent for some bars while you keep the time. In another game you stand in front of nine ensembles, from Mantua in 1607 to Munich in 1910, and the players follow your hand. A third one teaches you to read notes, from the first landmark to a line of a real piece in time. And you can play along with an instrument, or hum, sing or whistle: a beginner band plays five pieces with you, and large notes show the place. Under each note stands how your hands make it: the holes, the valves, the strings or the keys. If you want, the page listens: a dot under each note shows if you are high or low, soft or loud, and right notes get a check mark |
 | Score | Short pieces as a score that you can play. You can change the text of the score, or write your own |
 | Range | One keyboard from the lowest to the highest note of music, and above it the notes that each instrument can play |
+| World | A map like a board game, with each instrument at its home. Choose a region to come closer, move a slider through the years, or follow a family of instruments from land to land. Each region has a short story with its sources |
+| Instruments | A walk through seven periods with more than 400 instruments from all parts of the world. Each period is drawn in the technique of its own time. Click an instrument to see its story, its player, what it grew out of and what came after it |
+| Workshop | Instruments and mechanisms that you can take apart, with a list of their parts. Play a note, and the drawing shows what moves and what swings |
+| Practice | The MetroGnome beats the time like a conductor. You choose the tempo, the meter and what clicks between the beats. He can get faster step by step, or be silent for some bars while you keep the time. In another game you stand in front of nine ensembles, from Mantua in 1607 to Munich in 1910, and the players follow your hand. A third one teaches you to read notes, from the first landmark to a line of a real piece in time. And you can play along with an instrument, or hum, sing or whistle: a beginner band plays five pieces with you, and large notes show the place. Under each note stands how your hands make it: the holes, the valves, the strings or the keys. If you want, the page listens: a dot under each note shows if you are high or low, soft or loud, and right notes get a check mark |
 | Sound | Why things make tones, and why a flute does not sound like a clarinet. Large strings, tubes, bars and skins swing in slow motion, and you change them |
-| Ideas | 42 questions on which people do not agree, for example how a child should begin, or if music can heal. Three to five views stand side by side, each with its critics and its sources. The page does not say who is right |
+| Learn | A jointed wooden figure shows how one sits or stands with an instrument, and what to practice from the first weeks to a player of many years. It moves through exercises for the body, and the page tells when to rest and when to see a doctor |
+| Join in | 33 ways to make music, at any age and any level. You complete a sentence about yourself, and the page shows what fits, with a first step. It also tells what comes near and what is in the way |
+| Questions | 42 questions on which people do not agree, for example how a child should begin, or if music can heal. Three to five views stand side by side, each with its critics and its sources. The page does not say who is right |
 
 | | | |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 
 ![Seven steps with small instruments. Each step is one period, in the drawing technique of that time](assets/periods.jpg)
 
-The guided tours go from drawing to drawing with a short text for each. The search also knows the German, French and Italian names of the instruments, and the names in the language of their players. Each instrument, model, ensemble, piece, region, tour, guide to play, question and way to take part also has a plain text page, which works without JavaScript: see [all pages](https://takenote.danielpetty.com/contents/).
+The guided tours go from drawing to drawing with a short text for each. The search also knows the German, French and Italian names of the instruments, and the names in the language of their players. Each instrument, model, ensemble, piece, region, tour, guide to play, question and way to join in also has a plain text page, which works without JavaScript: see [all pages](https://takenote.danielpetty.com/contents/).
 
 ## Recorded or calculated
 
@@ -79,7 +79,7 @@ The button "Help", or the key `?`, shows all keys on the page.
 
 - The page has no account, no cookies, no advertisements and no statistics.
 - Your browser keeps the loudness that you choose, and whether letters start commands and play notes. Until you close the tab, it also keeps whether the text is folded. The page Practice keeps your settings of the metronome, what you have learned in the note-reading game, which levels of the conducting game you have done, which instrument and piece you play along with, if the page listens to you there, and how late your device plays a sound. The page also keeps whether you want to see the MetroGnome beside a piece, and whether you want "No flashing". These values stay in your browser.
-- What you say about yourself on the page Take part stays there until you close the page. It is in no address, in no storage and in no report.
+- What you say about yourself on the page "Join in" stays there until you close the page. It is in no address, in no storage and in no report.
 - When you write your own score, the address holds its text after the `#`. The browser does not send that part to a server. Each person who has the link can read it.
 - The page asks for your MIDI keyboard only after you press "MIDI".
 - The page uses your microphone in one place only: in "Play along", when you choose "Listen to me". Your browser asks you first. The page then finds your notes in the sound by itself, in your browser. Nothing is saved or sent, and the page forgets the sound within seconds. A red sign stands on the page while the microphone is open. It closes when you leave that room, when the page is hidden, and when nobody plays for three minutes.
@@ -117,8 +117,8 @@ These files are made from others. A test fails when one of them is old:
 
 | Command | Writes | Run it after a change of |
 | --- | --- | --- |
-| `node tools/search.mjs` | `data/search.json`, the names that the search finds | An instrument, model, ensemble, piece, tour, guide, exercise, question or way to take part |
-| `node tools/ideas.mjs` | `data/ideas/index.json`, the list of all questions. It also names each fault in `data/ideas/` | A question or a way to take part |
+| `node tools/search.mjs` | `data/search.json`, the names that the search finds | An instrument, model, ensemble, piece, tour, guide, exercise, question or way to join in |
+| `node tools/ideas.mjs` | `data/ideas/index.json`, the list of all questions. It also names each fault in `data/ideas/` | A question or a way to join in |
 | `node tools/phrases.mjs` | `data/phrases.json`, the passages for the note-reading game | A piece |
 | `node tools/sources.mjs` | `SOURCES.md` | A source |
 | `node tools/preload.mjs` | The list in `index.html` of the files that the browser gets at once | An `import`, a style or a small model |
@@ -142,9 +142,9 @@ If the site gets another address, change the `canonical` link, `og:url` and `og:
 - A range is the usual one. Good players go further.
 - The map counts the instruments of this page and not the music of a region. The page began with the orchestra and the studio, so Europe and North America still have the most.
 - We wrote about the instruments of many peoples from books, archives and pages on the web. No member of the communities has read these texts yet. If something is wrong, please tell us.
-- The page How to play gives general information. It is no medical advice, and it does not take the place of a teacher, a doctor or a physiotherapist.
+- The page "Learn" gives general information. It is no medical advice, and it does not take the place of a teacher, a doctor or a physiotherapist.
 - We seldom know exactly where each player sat. If a source tells it, the page of the ensemble says so.
-- Ideas shows the views that we found, and not all that exist. Ideas and Take part give general information. They do not replace a doctor or a therapist.
+- The page "Questions" shows the views that we found, and not all that exist. The pages "Questions" and "Join in" give general information. They do not replace a doctor or a therapist.
 - TakeNote is an independent project. The makers of the instruments have no part in it and do not endorse it. Their names and trademarks belong to them.
 
 ## License

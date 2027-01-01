@@ -585,7 +585,7 @@
 ["read","Read music: a game that teaches notes","sight-reading, note names, staff, clef, rhythm, interval, chord, key signature, learn",["Sight-reading","Note reading","Solfège"]],
 ["play","Play along: a beginner band plays with you","play along, practice with a band, beginner, band, first pieces, backing track, hum, sing, whistle, without an instrument, listen to me, microphone, pitch, in tune, tuner, fingers, fingering chart, finger guide, where to put my fingers, which keys to press, tablature, valves, slide positions, Au clair de la lune, Ode to Joy, Morning, Sakura, Sakura, See, the Conquering Hero Comes",["Beginner band","Tuner","Fingering","Fingering chart","Tablature"]]
 ]},
-{"name":"How to play","scene":"play","words":"learn, lessons, hold, posture, technique, practice","items":[
+{"name":"Learn","scene":"play","words":"learn, lessons, hold, posture, technique, practice","items":[
 ["warm-up","Warm up before you play","warm-up, movement, cool down"],
 ["exercises","Exercises for players","posture, strength, stretching, neck, shoulder, back, hand, wrist, breath"],
 ["rest","Playing time, rest and pain","practice, pause, come back after a break, beginner, children, injury, signs, when to stop, doctor, physiotherapist, my arm hurts, pain in the arm, sore forearm, numb, tendinitis, tendonitis, carpal tunnel, dystonia, elbow, wrist, shoulder, neck, back, chair, sitting"],
@@ -896,7 +896,7 @@
 ["exercises.jaw-rest","Let the jaw rest","face, release"],
 ["exercises.jaw-press","Press the jaw against the hand","face, strength"]
 ]},
-{"name":"Question","scene":"ideas","items":[
+{"name":"Question","scene":"ideas","words":"ideas, views","items":[
 ["start","How should a child begin with music?","Like the mother tongue, Sing first, Play, speak, move, The body first, Grow into it",["First steps","Children","Kids","Shinichi Suzuki","Zoltán Kodály","Carl Orff","Gunild Keetman","Émile Jaques-Dalcroze","J. H. Kwabena Nketia"]],
 ["ear-or-page","Learn by ear first, or from the page?","Write it down, Sound before sign, See it, hear it, feel it, Carry it inside you, The page only reminds you",["Ear or page?","Guido of Arezzo","Edwin Gordon","Shinichi Suzuki","Steel bands","Mirza Abdollah"]],
 ["note-names","Is do a fixed place, or the home of the song?","Do is a place, Do is home, You choose where home is, Numbers are enough",["What is do?","Paris Conservatoire","Kurt Knecht","Sarah Glover","John Curwen","Zoltán Kodály","Singers of raga","Jean-Jacques Rousseau"]],
@@ -940,7 +940,7 @@
 ["phone-or-teacher","Can a phone replace a music teacher?","A teacher must be in the room, A helper in every pocket, Both together, The machine is an instrument",["Phone or teacher?","Melissa Bremmer","Luc Nijs","Young learners with films","Researchers in China","Perry Cook","Dan Trueman"]],
 ["close-and-strict","How close, and how strict, may a teacher be?","A hand can show it fastest, Ask first, Show it, do not touch, A strict master forms the pupil, Step down from the throne",["Close and strict?","Abuse","Help line","Touch","Melissa Bremmer","Luc Nijs","Bienen School of Music","Musicians' Union","Youth Music","The houses of the goze","T. M. Krishna","Ramaa Venugopalan"]]
 ]},
-{"name":"Way to take part","scene":"join","items":[
+{"name":"Way to join in","scene":"join","words":"join in, take part, participate, community, get involved","items":[
 ["lullaby","Sing to a small child","deaf, hard of hearing",["parents","family","kids","Baby","Lullaby","Low mood"]],
 ["rhyme-time","Songs and rhymes in a library","at home, housebound, in bed, blind, low vision, baby, toddler, small child, kids",["parents","family","kids","Baby"]],
 ["open-choir","A choir without audition","deaf, hard of hearing, blind, low vision, pain, injury, dementia, Alzheimer, child, kids, teenager, adult, senior, retired, late starter, old age, care home",["Sing","Singing","Hearing aid"]],
