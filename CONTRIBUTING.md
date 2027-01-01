@@ -34,6 +34,8 @@ node tools/serve.mjs
 
 Then open `http://localhost:8000`.
 
+You can also open the folder in its dev container, for example with Docker and VS Code. It has Node.js, Python with uv, and Podman for `tools/cam.mjs`, which takes pictures of the page. The dev container has full rights on your Docker host, because Podman starts containers in it. So open only a copy that you trust.
+
 ## Add an instrument
 
 1. Choose the file of its group in `data/instruments/`, for example `bowed.json`.
