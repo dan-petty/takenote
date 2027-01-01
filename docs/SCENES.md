@@ -292,7 +292,7 @@ await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(
 - With the fingers a small phone shows four bars in place of eight, and the notes keep their size (`SMALL` and `FEW` in `stand.js`).
 - Before the music each note of the piece has a card with its picture, and keys, bars and the harmonica have one picture of the whole place. A touch sounds the note. Its words and its other ways stand below. Beside the long note of the microphone its picture is large.
 - All pictures are drawn from the place of the player: the left hand and the mouthpiece are above. One language is for all: a filled dot is pressed, a ring is open, and half a dot is half open.
-- The box "Fingers under the notes" takes the line away, and then the notes stand as they do without a guide. The cards stay. After the piece there are no fingers, because the signs of what was heard need the room.
+- The box "Fingers under the notes" takes the line and the picture beside the long note away, and then the page with the music is as it is without a guide. The cards before the music stay. After the piece there are no fingers, because the signs of what was heard need the room.
 - The page says what is not certain: the usual way of a family, with words for who has another instrument. Who has no fingers to show, such as a singer, gets a kind sentence. Both come from the data.
 - Without `data/fingers.json` the room works, and only the finger guide is not there.
 - To give one more instrument the tune, add a line to `TUNE` in `band.js`: so many half steps from the trumpet. `node tools/check.mjs` and `node --test src/core/band.test.mjs` then say whether these notes are in its range, whether they stand near the staff, and whether there is a sound for them.

@@ -109,11 +109,11 @@ function keyboard(row, notes) {
   };
   return picture([-1, above - 1, whites(a, b + 1) * W + 2, HIGH - above + 2], [...all.filter(k => !isBlack(k)), ...all.filter(isBlack)].map(one).join(''));
 }
-/** The holes of a harmonica, hole 1 at the left. What one blows stands above, and what one draws in stands below. */
+/** The holes of a harmonica, hole 1 at the left. What one blows stands above, and what one draws in stands below. The holes of the notes have the larger numbers. */
 function harmonica(row, notes) {
   const W = 14, HIGH = 13, OUT = 10, holes = notes.map(n => n.f.hole), first = Math.max(1, Math.min(...holes) - 1), last = Math.min(row.holes, Math.max(...holes, first + 5) + 1), list = Array.from({ length: last - first + 1 }, (_, i) => first + i), x = h => (h - first) * W, middle = h => x(h) + W / 2;
   const spots = notes.map(n => noted(n, rect(x(n.f.hole), n.f.blow ? -18 : 0, W, HIGH + 18, 0, 'tint') + text(n.letter, middle(n.f.hole), n.f.blow ? -OUT : HIGH + OUT, 12)));
-  return picture([-13, -19, list.length * W + 14, HIGH + 38], [...list.map(h => rect(x(h) + .5, 0, W - 1, HIGH, 1, 'white') + text(h, middle(h), HIGH / 2, 8, 'plain')), arrow(-8, -OUT, -1), arrow(-8, HIGH + OUT, 1), ...spots].join(''));
+  return picture([-13, -19, list.length * W + 14, HIGH + 38], [...list.map(h => rect(x(h) + .5, 0, W - 1, HIGH, 1, 'white') + (holes.includes(h) ? text(h, middle(h), HIGH / 2, 10) : text(h, middle(h), HIGH / 2, 8, 'plain'))), arrow(-8, -OUT, -1), arrow(-8, HIGH + OUT, 1), ...spots].join(''));
 }
 
 // ---- which picture ----
