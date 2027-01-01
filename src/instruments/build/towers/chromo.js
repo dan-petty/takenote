@@ -1,6 +1,6 @@
 // The tower of the style chromo: the great toadstool of the picture books. The largest of its white spots lies on the crown, flat as a table, and that is where he stands: so the cap is under him and nothing of it is in front of him.
 import { M, shade } from '../../../core/materials.js';
-import { DOOR, IRON, TOWER, parts, polar, row } from './parts.js';
+import { CAP as YELLOW, DOOR, IRON, TOWER, parts, polar, row } from './parts.js';
 import { pipe, skin, smooth, widthOf } from '../shapes.js';
 const RAD = Math.PI / 180;
 /** The cap from its crown to its edge, as [radius, height], and the radius at a height. Its edge goes up and down a little, so it looks grown and not turned. */
@@ -10,8 +10,8 @@ const STEM = widthOf([[.185, 0], [.198, .05], [.182, .1], [.163, .17], [.15, .28
 /** A wart on the cap: a flat lump that follows it. at: the angle, the place between crown and edge as in CAP, and its size. */
 const spot = (deg, i, r) => { const at = (a, q) => { const u = q * Math.cos(a), v = q * Math.sin(a), i2 = Math.min(8.6, i + v / .062), [R] = cap(deg, i); return [deg + u / R / RAD, i2]; }; return skin([[1e-4, .017], [.6, .016], [.9, .009], [1, -.004]].map(([q, up]) => row(11, (_, f) => { const a = f * 2 * Math.PI, [d, i2] = at(a, r * q * (1 + .1 * Math.sin(3 * a + deg) + .07 * Math.sin(2 * a + i))), [R, y] = cap(d, i2); return polar(d, R + up, y + up * .7); }).slice(0, 10)), M.ivory, { around: true, flip: true }); };
 export function chromo(kit) {
-  const { at, cyl, extrude, group, turn } = kit, { door, doorstone, eye, onto, pane, place, toadstool, whole } = parts(kit), H = TOWER.high, red = shade(M.varnish, .2), white = M.ivory, green = M.felt, yellow = shade(M.cane, -.05), around = n => row(n + 1, i => i / n * 360).slice(0, n);
-  const dome = skin(row(19, i => around(40).map(deg => { const [r, y] = cap(deg, i / 2); return polar(deg, Math.max(.001, r), y); })), red, { around: true, flip: true });
+  const { at, cyl, extrude, group, turn } = kit, { door, doorstone, eye, onto, pane, place, toadstool, whole } = parts(kit), H = TOWER.high, white = M.ivory, green = M.felt, around = n => row(n + 1, i => i / n * 360).slice(0, n);
+  const dome = skin(row(19, i => around(40).map(deg => { const [r, y] = cap(deg, i / 2); return polar(deg, Math.max(.001, r), y); })), YELLOW, { around: true, flip: true });
   const gills = skin([around(48).map(deg => { const [r, y] = cap(deg, 9); return polar(deg, r, y); }), around(48).map((deg, i) => polar(deg, .25, .585 - (i % 2) * .018)), around(48).map(deg => polar(deg, .13, .6))], shade(M.gut, -.02), { around: true, flip: true });
   const stem = skin([0, .03, .06, .1, .15, .22, .32, .42, .52, .6].map(y => around(24).map(deg => { const p = polar(deg, STEM(y) * (1 + .02 * Math.sin(3 * deg * RAD + 5 * y)), y); p[0] += bend(y); return p; })), white, { around: true });
   const skirt = skin([[.148, .455, 0], [.175, .45, .2], [.21, .43, .6], [.23, .405, 1], [.222, .402, 1], [.15, .435, 0]].map(([r, y, k]) => around(48).map(deg => { const c = Math.abs(Math.sin(deg * RAD * 6)); return polar(deg, r + .012 * k * c, y - .024 * k * c); })), shade(white, -.02), { around: true, flip: true });
@@ -23,7 +23,7 @@ export function chromo(kit) {
   const dormer = group(at(extrude(hood(.12, .17, .03), .19, DOOR), 0, 0, -.05), at(pane(.12, .168, { frame: white, bars: [2, 3], deep: .04 }), 0, 0, .045), balcony);
   const pot = pipe(smooth([[0, 0, 0], [.004, .07, .004], [.03, .115, -.004], [.028, .175, 0]], 12), .024, M.copper, { sides: 10 }), chimney = group(pot, at(cyl(.031, .031, .012, IRON, 12), .028, .172, 0), at(cyl(.046, .004, .028, IRON, 12), .028, .19, 0));
   const mound = skin([[.02, .03], [.24, .03], [.33, .022], [.385, 0]].map(([r, y], i) => around(40).map(deg => polar(deg, r * (1 + (i > 1 ? .05 * Math.sin(deg * RAD * 4 + 1) + .035 * Math.sin(deg * RAD * 7) : 0)), y))), green, { around: true, flip: true });
-  return whole(dome, gills, stem, skirt, crown, spots, onto(eye({ r: .05, wide: .02, frame: white, deep: .05 }), 9, .325, .71, 0, .36), onto(dormer, 206, .313, .65, .03), place(chimney, 143, .3, .775), onto(door(.15, .34, { wall: white }), 0, .176, .02), at(doorstone(.085), 0, .012, .21), onto(pane(.085, .12, { bars: [2, 2], wall: white }), 222, .155, .2, -.04), place(toadstool(.15, .085, .1, yellow), 263, .328, .01), place(toadstool(.09, .055, -.12, yellow), 289, .352, .01), mound);
+  return whole(dome, gills, stem, skirt, crown, spots, onto(eye({ r: .05, wide: .02, frame: white, deep: .05 }), 9, .325, .71, 0, .36), onto(dormer, 206, .313, .65, .03), place(chimney, 143, .3, .775), onto(door(.15, .34, { wall: white }), 0, .176, .02), at(doorstone(.085), 0, .012, .21), onto(pane(.085, .12, { bars: [2, 2], wall: white }), 222, .155, .2, -.04), place(toadstool(.15, .085, .1), 263, .328, .01), place(toadstool(.09, .055, -.12), 289, .352, .01), mound);
 }
 /** The arched roof of a dormer: open below. */
 const hood = (w, h, rim) => { const y = h - w / 2, half = r => row(13, (_, f) => [r * Math.cos(f * Math.PI), y + r * Math.sin(f * Math.PI)]); return [[w / 2 + rim, y - .03], ...half(w / 2 + rim), [-w / 2 - rim, y - .03], [-w / 2, y - .03], ...half(w / 2 + .012).reverse(), [w / 2, y - .03]]; };

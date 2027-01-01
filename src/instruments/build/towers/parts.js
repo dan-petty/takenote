@@ -6,7 +6,7 @@ import { skin } from '../shapes.js';
 /** The frame of all towers. high: where he stands above the ground, 3 feet. size: how much larger he is than build/gnome.js, so he is .6 m tall with his hat. free: the radius of the place for his feet. wide: how far a tower goes from its middle; its steps, roots, stones and toadstools, up to .2 high, may go to foot. over: how much may rise above his floor, beside him or behind him. ahead: the same in front of him. */
 export const TOWER = { high: .91, size: .55, free: .17, wide: .43, foot: .5, over: .12, ahead: .04 };
 /** He paints his doors in the color of his hat. */
-export const DOOR = shade(M.paint, -.1), LIGHT = M.cane, IRON = M.lacquer;
+export const DOOR = shade(M.paint, -.1), LIGHT = M.cane, IRON = M.lacquer, CAP = shade(M.cane, -.05) /* a yellow toadstool: a red one has the material of varnished wood, and where a style prints wood in brown it would be a block of brown */;
 const DEG = Math.PI / 180;
 export const row = (n, f) => Array.from({ length: n }, (_, i) => f(i, i / (n - 1))), polar = (deg, r, y) => [r * Math.sin(deg * DEG), y, r * Math.cos(deg * DEG)];
 /** Always the same number from 0 to 1 for the same n. */
@@ -47,7 +47,7 @@ export function parts(kit) {
     /** A cushion of moss, r wide and h high. */
     moss(r, h, seed = 0) { const o = ball(1, shade(M.felt, [.03, -.04, 0][seed % 3]), 10); o.geometry.scale(r, h, r * (.8 + .3 * dice(seed))).rotateY(seed * 1.3); return o; },
     /** The toadstool that stands by each house: h high, with a cap of the radius r. */
-    toadstool: (h = .11, r = .055, tilt = .12, cap = M.varnish) => turn(group(cyl(r * .42, r * .28, h, M.white, 10), at(revolve([[0, 0], [r * .8, -.004], [r, .012], [r * .82, r * .55], [r * .4, r * .85], [0, r * .92]], { crease: .3 }, cap, 16), 0, h - .01, 0)), tilt, 0, -tilt),
+    toadstool: (h = .11, r = .055, tilt = .12, cap = CAP) => turn(group(cyl(r * .42, r * .28, h, M.white, 10), at(revolve([[0, 0], [r * .8, -.004], [r, .012], [r * .82, r * .55], [r * .4, r * .85], [0, r * .92]], { crease: .3 }, cap, 16), 0, h - .01, 0)), tilt, 0, -tilt),
     /** A stone of a field: round, with flat sides. It stands on y = 0. */
     stone(w, h, d, seed, tone = .55) { const g = new T.SphereGeometry(1, 12, 7), p = g.attributes.position, f = v => Math.sign(v) * Math.abs(v) ** .72; for (let i = 0; i < p.count; i++) { const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)], k = 1 + .1 * Math.sin(3.1 * x + seed) * Math.cos(2.7 * z + 2 * seed); p.setXYZ(i, f(x) * k * w / 2, (f(y) * k + .9) * h / 2, f(z) * k * d / 2); } g.computeVertexNormals(); return mesh(g, shade(M.grey, tone - .5)); },
     /** A leaf of a tree on y = 0: its stalk is at 0, 0 and its point at z = long. lobes: how deep its edge goes in and out, as on an oak. */
