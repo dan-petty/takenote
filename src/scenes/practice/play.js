@@ -7,7 +7,7 @@ import { noFlashing } from '../../core/calm.js';
 import { delayOn } from '../../core/delay.js';
 import { dataFile } from '../../core/files.js';
 import { kept } from '../../core/kept.js';
-import { leader } from '../../core/leader.js';
+import { NEAR, leader } from '../../core/leader.js';
 import { SECTIONS, library } from '../../core/library.js';
 import { M } from '../../core/materials.js';
 import { button, cite, credits, el, tellUs } from '../../core/notes.js';
@@ -31,7 +31,7 @@ export default {
     // ---- the drawing ----
     const wood = M.maple, plank = (w, h, y, more = 0) => at(box(w, h, .12 + more, wood), 0, y, more / 2), desk = group(plank(WIDE + 2 * EDGE, EDGE, FOOT), plank(WIDE + 2 * EDGE, EDGE, TOP - EDGE, .2) /* his shelf */, [-1, 1].map(i => at(box(EDGE, HIGH, .12, wood), i * (WIDE + EDGE) / 2, FOOT + EDGE, 0)), at(box(WIDE, HIGH, .04, M.white), 0, FOOT + EDGE, 0), [-1, 1].map(i => at(box(.12, FOOT, .5, M.walnut), i * 1.1, 0, 0)));
     const staff = Array.from({ length: 5 }, (_, i) => at(box(WIDE - .3, .012, .004, { ...M.ebony, cast: false }), 0, FOOT + EDGE + HIGH / 2 + (i - 2) * .16, .022)); desk.add(...staff); // the page lies over these lines; the pictures of all styles show them
-    const boss = leader({ eng, kit, still }, { look: [-.08, 1.42] }), root = Object.assign(group(desk, boss.node), { userData: { era: 3 } }), paper = () => { root.updateMatrixWorld(true); return [[-1, 1], [1, 1], [-1, 0]].map(([x, y]) => root.localToWorld(V(x * WIDE / 2, FOOT + EDGE + y * HIGH, .024))); };
+    const boss = leader({ eng, kit, still }, NEAR), root = Object.assign(group(desk, boss.node), { userData: { era: 3 } }), paper = () => { root.updateMatrixWorld(true); return [[-1, 1], [1, 1], [-1, 0]].map(([x, y]) => root.localToWorld(V(x * WIDE / 2, FOOT + EDGE + y * HIGH, .024))); };
     /** He stands on his shelf, or while the music plays at his place on the page. */
     const home_ = () => { boss.node.scale.setScalar(MAN); boss.node.quaternion.identity(); boss.node.position.set(MAN_X, TOP, .1); }; home_();
 
@@ -81,7 +81,7 @@ export default {
       const where = el('p', { className: 'where' }), lamps = el('div', { className: 'beats', 'aria-hidden': 'true' }, Array.from({ length: show.beats[0].of }, (_, i) => el('i', {}, String(i + 1)))), man = el('div', { className: 'man' }), paper = el('div', { className: 'notes', 'aria-hidden': 'true' }), stop = line('Stop', () => leave(), 'go halt'), node = el('section', { id: 'along', 'aria-label': `${p.name}, ${c.who.name}` }, where, lamps, man, paper, stop); document.body.insertBefore(node, document.getElementById('keys'));
       const stand = new Stand(paper, still); run = { mine, c, hear, show, count, blows, node, where, lamps, man, stand, last: null, from: performance.now(), play: null }; desk.visible = false; board.node.hidden = true; eng.touch(); stop.focus({ preventScroll: true }); awake();
       stand.show({ one: c.one, letters: s.letters && c.page.letters.size ? c.page.letters : null, at: show.at, linger: show.beats[0].usual }).then(ok => { if (ok === null) stopped(mine, 'The notes did not load. Look at your connection and try again.'); });
-      run.play = perform(show.events, sound, { strokes: show.strokes, late: delay.late, lead: boss.lead({ beats: show.beats }) || Math.min(1, show.beats[0].usual), until: show.until, end: () => done(), cut: () => leave() }); boss.follow(run.play); if (still) turn();
+      run.play = perform(show.events, sound, { strokes: show.strokes, late: delay.late, lead: boss.lead({ beats: show.beats, events: c.page.notes.map(e => ({ ...e, start: e.start / speed + show.from, dur: e.dur / speed })) /* he shows the visitor when to come in */ }) || Math.min(1, show.beats[0].usual), until: show.until, end: () => done(), cut: () => leave() }); boss.follow(run.play); if (still) turn();
       for (const { id } of new Map(show.events.map(e => [e.id, e])).values()) if (await sound.ready(id).then(s => !s || s.files, () => false)) return; /* one is enough for a band */ stopped(mine, 'The sounds did not load. Look at your connection and try again.');
     }
     /** Each picture: all of it by the clock of the ear. */
@@ -94,18 +94,18 @@ export default {
     const turn = () => { cancelAnimationFrame(loop); loop = requestAnimationFrame(() => { if (!run) return; frame(); turn(); }); };
     /** The screen stays on: nobody has a hand free to wake it. */
     const awake = async () => { try { const l = await navigator.wakeLock?.request('screen'); if (run && !lock) lock = l; else l?.release(); } catch { /* the screen may sleep then */ } };
-    const halt = () => { if (!run) return; const { play, node, stand } = run; run = null; play?.stop(); boss.follow(null); cancelAnimationFrame(loop); lock?.release().catch(() => {}); lock = null; stand.end(); node.remove(); desk.visible = true; if (board) board.node.hidden = false; home_(); eng.touch(); };
+    const halt = done => { if (!run) return; const { play, node, stand } = run; run = null; play?.stop(); boss.follow(null, done); cancelAnimationFrame(loop); lock?.release().catch(() => {}); lock = null; stand.end(); node.remove(); desk.visible = true; if (board) board.node.hidden = false; home_(); eng.touch(); };
     const leave = () => { if (!run) return; halt(); home(); }, stopped = (mine, text) => { if (run?.mine !== mine) return; halt(); home(true, { text }); };
     /** The piece is over. Nobody has heard the visitor, so the page asks and does not praise. */
     function done() {
-      const { hear } = run, p = piece(), next = pieces[pieces.indexOf(p) + 1], slow = s.pace === 'calm', other = line(slow ? 'Full tempo' : 'Slower', () => { s.pace = slow ? 'usual' : 'calm'; save(); start(hear); }); halt();
+      const { hear } = run, p = piece(), next = pieces[pieces.indexOf(p) + 1], slow = s.pace === 'calm', other = line(slow ? 'Full tempo' : 'Slower', () => { s.pace = slow ? 'usual' : 'calm'; save(); start(hear); }); halt(true); // and he bows
       home(true, hear ? { text: `That was ${p.name}. Now it is your turn, and the band plays with you.`, all: [row(line('Play', () => start(), 'go wide'), line('Hear it again', () => start(true)), other)] }
         : { text: `That was the whole piece. ${slow ? 'Was it easy? Then try the full tempo. If not, once more like this is best.' : 'Was it too fast? Then take it slower. Slow is a good way to learn.'}`, all: [row(line('Once more', () => start(), 'go wide'), other, next ? line(`Next: ${next.name}`, () => change({ piece: next.id })) : line('Hear it', () => start(true)))] });
     }
 
     /** The space bar begins and ends the music, and Escape ends it. On a button or in a list a key has its own work. The page hears them later: there Escape goes back to the last one. */
     const key = e => { if (e.ctrlKey || e.metaKey || e.altKey || eng.content !== content || e.target.closest?.('dialog') || !(run && e.key === 'Escape') && (e.key !== ' ' || e.repeat || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(e.target.tagName))) return; e.preventDefault(); e.stopPropagation(); if (run) leave(); else start(); }, away = () => { if (document.hidden && run) stopped(run.mine, 'The music stopped, because the page was hidden.'); };
-    const az = -.1, pol = 1.44, bounds = [new T.Box3(V(-WIDE / 2 - EDGE, 0, -.1), V(WIDE / 2 + EDGE, TOP, .25)), new T.Box3(V(MAN_X + SIZE.left * MAN * .8, TOP, -.1), V(MAN_X + SIZE.right * MAN, TOP + SIZE.high * MAN, .1))], phone = eng.w <= 620;
+    const az = -.1, pol = 1.44, bounds = [new T.Box3(V(-WIDE / 2 - EDGE, 0, -.1), V(WIDE / 2 + EDGE, TOP, .25)), new T.Box3(V(MAN_X, TOP, -.1), V(MAN_X, TOP + SIZE.high * MAN, .1)) /* he waits there, and the board is wider than his bow */], phone = eng.w <= 620;
     const content = {
       root, rests: true, thing: 1.1, title: 'Play along', caption: 'Play a tune on your own instrument, and a band plays with you.', view: { ...kit.framing(bounds, az, pol, phone ? [.02, .04, .1] : [.12, .1, .13]), az, pol }, radius: 2.7, entire: true, credits: credits(pieces.flatMap(p => p.sources)), hint: () => ' ', leave,
       /** While the music plays, no text and no panel cover the page. */

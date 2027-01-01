@@ -42,10 +42,10 @@ export function drag(at, against = 0) {
 const SOFT = .47, LOUD = .72, ALONE = 8, SHOWN = 1.6, force = l => clamp((l - .25) / .6, 0, 1);
 /**
  * Writes into each beat of follow() or written() what he has in mind there, `mind`: { force, look, left, up }, and into the list `cues`: [{ p, x, one }], who comes in after a rest and at which beat. side(voice): where its players sit, from -1 to 1, which is at his left.
- * A bar has one loudness, or he would bow to each accent. What grows over some bars he shows from the beginning, because he knows the piece.
+ * A bar has one loudness, or he would bow to each accent. What grows over some bars he shows from the beginning, because he knows the piece. While he counts before the music, see countIn() in timing.js, he looks at the visitor and hardly moves: then one counts with him.
  */
-export function learn(beats, events, side = () => 0) {
-  const bars = []; let j = 0; beats.forEach((b, i) => { if (!i || b.k === 0) bars.push({ from: i, sum: 0, sec: 0, who: new Set(), left: 'hip', up: 0 }); const r = bars.at(-1); r.to = i + 1; r.sum += b.loud; r.sec += b.usual; for (; j < events.length && events[j].start < b.end - 1e-3; j++) r.who.add(events[j].voice); r.loud = r.sum / (r.to - r.from); });
+export function learn(beats, events = [], side = () => 0) {
+  const bars = []; let j = 0; beats.forEach((b, i) => { if (b.count) { b.mind = { force: .35, look: 0, left: 'hip', up: 0, seen: 1 }; return; } if (!bars.length || b.k === 0) bars.push({ from: i, sum: 0, sec: 0, who: new Set(), left: 'hip', up: 0 }); const r = bars.at(-1); r.to = i + 1; r.sum += b.loud; r.sec += b.usual; for (; j < events.length && events[j].start < b.end - 1e-3; j++) r.who.add(events[j].voice); r.loud = r.sum / (r.to - r.from); });
   const last = (i, left, fits) => { bars[i].left = left; for (let q = i + 1, sec = bars[i].sec; sec < SHOWN && bars[q]?.left === 'hip' && fits(bars[q]); sec += bars[q++].sec) bars[q].left = left; };
   for (let i = 0; i < bars.length; i++) { let z = i; while (bars[z + 1] && bars[z + 1].loud > bars[z].loud + .015 && bars[z + 1].loud < bars[z].loud + .3) z++; if (z > i + 1 && bars[z].loud > bars[i].loud + .15) { for (let q = i; q <= z; q++) Object.assign(bars[q], { left: 'grow', up: (q - i) / (z - i) }); i = z; } }
   let quiet = 0; bars.forEach((r, i) => {

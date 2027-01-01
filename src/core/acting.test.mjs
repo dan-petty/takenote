@@ -1,6 +1,6 @@
 // node --test src/core/acting.test.mjs
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { BOW, HANDS, STILL, act, bow, fields, learn, wait } from './acting.js'; import { LEFT } from './arm.js'; import { REST, SETUP, beatAt, follow, meterOf, pose } from './beat.js'; import { mime } from './mime.js'; import { calm, less, long, parts, rooms } from '../../tools/limbs.mjs';
+import { BOW, HANDS, STILL, act, bow, fields, learn, wait } from './acting.js'; import { LEFT } from './arm.js'; import { REST, SETUP, beatAt, follow, meterOf, pose } from './beat.js'; import { mime } from './mime.js'; import { countIn } from './timing.js'; import { calm, less, long, parts, rooms } from '../../tools/limbs.mjs';
 const { parse } = await import('./score.js'), { placesOf } = await import('../sound/places.js'), read = f => fs.readFileSync(new URL(`../../data/${f}`, import.meta.url), 'utf8');
 /** Each piece of the page with the places of its players, and a metronome. played: bpm says how many beats a minute, and 0 is the tempo of the piece. */
 const pieces = JSON.parse(read('ensembles.json')).items.filter(e => e.piece?.score).map(e => { const s = parse(read(`scores/${e.piece.score}.abc`)), place = placesOf(s.voices, e); return { id: e.piece.score, s, side: v => Math.max(-1, Math.min(1, place.of(v).pan / .62)) }; });
@@ -31,6 +31,14 @@ test('he is larger where it is loud, listens where it gets soft, and shows from 
   assert.ok(span(3, 6) > 1.4 * span(11, 14)); assert.ok(of(12.6).lean[0] > of(4.6).lean[0] + .03, 'he leans in'); near(2.5, 'loud'); near(10, 'ear'); near(17.5, 'low', .12); near(30.5, 'high', .12); assert.ok(of(30.5).left.hand[1] > of(24).left.hand[1] && of(24).left.hand[1] > of(18).left.hand[1] + .03, 'the hand rises with the music');
 });
 test('without a reason the left hand rests on his hip, and the visitor gets a look every four bars', () => { const beats = room(80), of = p => fields(act(beats, Math.floor(p), p % 1), REST), away = i => Math.abs(of(i).head[1] + of(i).turn); for (let i = 2; i < 26; i++) assert.ok(long(less(of(i).left.hand, LEFT)) < .02, `beat ${i}`); assert.ok(away(14) < .05 && of(14).brows[1] > of(10).brows[1] + .4); assert.ok(away(6) > .08 && away(22) > .15); });
+test('who is counted in sees him breathe, count with small movements and look at him, and then he gets his entry, also after one short bar', () => {
+  for (const meter of ['4/4', '3/4']) {
+    const plain = room(80, meter, 8).map(b => ({ ...b, loud: .7 })), { beats, lead, at } = countIn(plain, 0, plain.at(-1).end), n = beats.filter(b => b.count).length, notes = plain.filter(b => b.bar !== 3 && b.bar !== 4).map(b => ({ voice: 0, start: at(b.t), dur: b.usual })); learn(beats, notes);
+    const of = p => fields(act(beats, Math.floor(p), p - Math.floor(p)), REST), span = (a, b) => { const l = Array.from({ length: 60 }, (_, i) => of(a + (b - a) * i / 60).sink); return Math.max(...l) - Math.min(...l); }, hand = p => of(p).left.hand; assert.equal(n, lead / beats[0].usual);
+    assert.ok(long(less(hand(-.25), HANDS.breath)) < .2, 'the breath'); for (let p = 1; p < n - 1.3; p += .25) { const { head, turn, eyes } = of(p); assert.ok(Math.abs(head[1] + turn) < .05 && long(less(hand(p), LEFT)) < .02, `${meter}, beat ${p}`); assert.ok(eyes[1] > .5); } assert.ok(span(0, n - 1) < .8 * span(n + 3, n + 6));
+    assert.deepEqual(beats.cues.map(c => c.p), [n, n + 5 * plain[0].of]); for (const { p } of beats.cues) assert.ok(hand(p + .15)[2] > .28, `${meter}: no hand at beat ${p}`);
+  }
+});
 test('he waits quietly from his pose at rest, strokes his beard once in a while, and stands still when nobody comes', () => {
   calm('he waits', t => rests(wait(t)), 0, 40); assert.ok(long(less(parts(rests(wait(0))).crown, parts(rests(STILL)).crown)) < .01); const strokes = quiet => { let n = 0, was = false; for (let t = 0; t < 60; t += .1) { const now = long(less(wait(t, quiet).slice(9, 12), HANDS.beard.slice(0, 3))) < .05; n += now && !was; was = now; } return n; }; assert.equal(strokes(false), 3); assert.equal(strokes(true), 0); assert.ok(wait(200).every((v, i) => Math.abs(v - STILL[i]) < 1e-9));
 });

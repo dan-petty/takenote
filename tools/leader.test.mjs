@@ -1,7 +1,7 @@
 // The MetroGnome as the leader of players, with a clock that the test moves on.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { ensembles, kit } from './crowd.mjs';
-const { before, leader } = await import('../src/core/leader.js'), { BATON } = await import('../src/core/arm.js'), { parse } = await import('../src/core/score.js'); // after crowd.mjs, which tells node where three.js is
+const { ABOVE, NEAR, before, leader } = await import('../src/core/leader.js'), { BATON } = await import('../src/core/arm.js'), { parse } = await import('../src/core/score.js'), { follow } = await import('../src/core/beat.js'), { countIn } = await import('../src/core/timing.js'); // after crowd.mjs, which tells node where three.js is
 const score = parse(fs.readFileSync(new URL(`../data/scores/${ensembles.find(e => e.id === 'vienna-1781').piece.score}.abc`, import.meta.url), 'utf8'));
 /** He leads two bars and the piece ends. shape: what one sees of him and his tower. */
 const part = (t, still) => {
@@ -17,5 +17,14 @@ test('no line of a label crosses the way of his staff or his tower, as one sees 
     boss.tick(); boss.node.updateMatrixWorld(true); cam.position.setFromSphericalCoords(9, .95, Math.PI / 4).add(V(0, 1, .6)); cam.up.set(0, 1, 0); cam.lookAt(0, 1, .6); cam.rotateY(Math.PI); /* an object looks along +z and a camera along -z */ cam.updateMatrixWorld(true);
     const flat = p => [V(1, 0, 0), V(0, 1, 0)].map(a => a.applyQuaternion(cam.quaternion).dot(p)), holds = (q, p, name) => { const l = q.map(flat), at = flat(p); for (let k = 0; k < 4; k++) { const [a, b] = [l[k], l[(k + 1) % 4]]; assert.ok((b[0] - a[0]) * (at[1] - a[1]) - (b[1] - a[1]) * (at[0] - a[0]) > 0, `picture ${i}: ${name} is at ${at.map(v => v.toFixed(2))}, outside of ${l.map(q => q.map(v => v.toFixed(2)).join(' ')).join(', ')}`); } }, [his, its] = boss.room();
     holds(his, staff.localToWorld(V(0, BATON, 0)), 'the point'); for (const y of [.1, .6, 1.1]) holds(its, V(0, y, .6), `his tower at ${y} m`);
+  }
+});
+test('where he stands on the page, all of him and the whole way of his staff stay in the place that the page gives him, and they fill it', t => {
+  let now = 5000; t.mock.method(performance, 'now', () => now); const V = (...q) => new kit.T.Vector3(...q), eng = { style: { id: 'poster' }, root: {}, pxW: 50, ss: 2, dpr: 1, scale: () => 1, cam: new kit.T.Object3D(), unproject: (x, y, z) => V(x, -y, z), index() {}, touch() {}, stir() {} }, read = id => parse(fs.readFileSync(new URL(`../data/${id}.abc`, import.meta.url), 'utf8')), band = JSON.parse(fs.readFileSync(new URL('../data/band/pieces.json', import.meta.url), 'utf8')).pieces;
+  const counted = ({ id, tempo }) => { const s = read(`band/${id}`), all = follow(s), c = countIn(all, 0, all.at(-1).end, tempo.calm / tempo.usual); return { beats: c.beats, events: s.events.filter(e => e.voice === 2).map(e => ({ ...e, start: c.at(e.start) })) }; }, v = V();
+  for (const [say, seen, pieces] of [['beside the notes', NEAR, band.map(counted)], ['beside a score', ABOVE, [score]]]) {
+    const boss = leader({ eng, kit }, seen), lo = [1, 1], hi = [0, 0], high = 100; boss.stand(20, 30, high);
+    for (const piece of pieces) { const up = boss.lead(piece), from = now; boss.follow({ time: () => (now - from) / 1000 - up }); for (let i = 0; i < 150; i++) { now += 1000 * (i % 7 ? .13 : .9); boss.tick(); boss.node.updateMatrixWorld(true); boss.node.traverse(o => { if (!o.isMesh) return; const a = o.geometry.attributes.position; for (let k = 0; k < a.count; k += 5) { v.fromBufferAttribute(a, k).applyMatrix4(o.matrixWorld); [(v.x - 20) / high / boss.wide, (-v.y - 30) / high].forEach((q, j) => { lo[j] = Math.min(lo[j], q); hi[j] = Math.max(hi[j], q); }); } }); } boss.follow(null); }
+    assert.ok(lo.every(q => q > -.01) && hi.every(q => q < 1.01), `${say}: from ${lo.map(q => q.toFixed(3))} to ${hi.map(q => q.toFixed(3))}`); if (seen === NEAR) assert.ok(hi.every((q, j) => q - lo[j] > .92), `${say}: there is empty room, from ${lo.map(q => q.toFixed(3))} to ${hi.map(q => q.toFixed(3))}`);
   }
 });
