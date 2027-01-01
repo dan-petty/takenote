@@ -8,7 +8,7 @@ import { mime } from './mime.js';
 const KEPT = 'takenote-gnome'; let kept = true; try { kept = localStorage.getItem(KEPT) !== 'off'; } catch { /* a private window can refuse it */ }
 export const wanted = { get on() { return kept; }, set on(v) { kept = !!v; try { localStorage.setItem(KEPT, v ? 'on' : 'off'); } catch { /* it holds until the page closes */ } } };
 /** On a stage he always faces the players, as everybody does who leads. His tower takes the place of the conductor `chief` and his podium, and it stands a little nearer to the audience, because then most players see him between the others. */
-export const before = (node, chief) => { node.rotation.y = Math.PI; node.position.set(0, 0, chief ? .4 : .6); return node; };
+export const before = (node, chief) => { node.rotation.y = Math.PI; node.position.set(0, 0, chief ? .4 : .5); return node; };
 
 /**
  * box: true when he stands on his own box. size: how much larger than one meter he is. era: he leads players on a stage, so he is tiny and stands on a fairy tower, see build/tower.js; this is the period of the ensemble, and people says how many play. turns: see mime(). Returns:

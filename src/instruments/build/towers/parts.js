@@ -1,10 +1,10 @@
 // What the seven towers of the MetroGnome have in common, so that one sees the same hands in each: how high they are, his doors, windows with light behind them, ladders, stones, moss, and the toadstool that stands by each house. Nothing is quite even, and always in the same way.
-// Units are meters, for somebody of .6 m with his hat. A tower looks to +z as he does, and its middle on the ground is 0, 0, 0. Angles are in degrees, from the front to his left side, +x.
+// Units are meters, for somebody of .7 m with his hat. A tower looks to +z as he does, and its middle on the ground is 0, 0, 0. Angles are in degrees, from the front to his left side, +x.
 import { M, shade } from '../../../core/materials.js';
 import { longAxis } from '../../../core/engine.js';
 import { skin } from '../shapes.js';
-/** The frame of all towers. high: where he stands above the ground, 3 feet. size: how much larger he is than build/gnome.js, so he is .6 m tall with his hat. free: the radius of the place for his feet. wide: how far a tower goes from its middle; its steps, roots, stones and toadstools, up to .2 high, may go to foot. over: how much may rise above his floor, beside him or behind him. ahead: the same in front of him. */
-export const TOWER = { high: .91, size: .55, free: .17, wide: .43, foot: .5, over: .12, ahead: .04 };
+/** The frame of all towers. high: where he stands above the ground, 3 feet. size: how much larger he is than build/gnome.js, so he is .7 m tall with his hat. free: the radius of the level place for his feet and, in his bow, for the tails of his coat. wide: how far a tower goes from its middle; its steps, roots, stones and toadstools, up to .2 high, may go to foot. over: how much may rise above his floor, beside him or behind him. ahead: the same in front of him. */
+export const TOWER = { high: .91, size: .66, free: .205, wide: .43, foot: .5, over: .12, ahead: .04 };
 /** He paints his doors in the color of his hat. */
 export const DOOR = shade(M.paint, -.1), LIGHT = M.cane, IRON = M.lacquer, CAP = shade(M.cane, -.05) /* a yellow toadstool: a red one has the material of varnished wood, and where a style prints wood in brown it would be a block of brown */;
 const DEG = Math.PI / 180;

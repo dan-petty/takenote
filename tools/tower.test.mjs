@@ -29,7 +29,7 @@ test('he touches no tower with a hand, the baton, the beard or his tails: in all
   for (const { id, beats: l } of B.METERS) for (const bpm of [40, 160]) { let t = 0; lead(`${id} at ${bpm}`, Array.from({ length: 2 * l.length }, (_, i) => { const q = B.beatAt({ ...B.SETUP, meter: id, bpm }, Math.floor(i / l.length), i % l.length); return { ...q, t, end: t += q.usual }; }), 4, 12); }
   for (const e of ensembles.filter(e => e.piece?.score)) { const s = parse(fs.readFileSync(new URL(`../data/scores/${e.piece.score}.abc`, import.meta.url), 'utf8')), place = placesOf(s.voices, e); lead(e.id, A.learn(B.follow(s), s.events, v => Math.max(-1, Math.min(1, -place.of(v).pan / .62))), 2, 48); }
   assert.ok(n > 900, `${n} poses`); assert.ok(feet < TOWER.free, `his feet reach ${mm(feet)}`);
-  for (const { id, high: tower } of shapes) low.forEach((y, i) => { const at = middle(i), least = Math.hypot(...at) < TOWER.free ? -.004 /* here is only the floor, and in his deepest bow the point of a tail lies on it */ : .015; assert.ok(tower[i] < 0 || y - tower[i] > least, `${id}: ${mm(y - tower[i])} of room in ${what[i]}, at x ${mm(at[0])}, z ${mm(at[1])}`); });
+  for (const { id, high: tower } of shapes) low.forEach((y, i) => { const at = middle(i), least = Math.hypot(...at) < TOWER.free ? -.0065 * TOWER.size /* here is only the floor, and in his deepest bow the point of a tail lies on it */ : .015; assert.ok(tower[i] < 0 || y - tower[i] > least, `${id}: ${mm(y - tower[i])} of room in ${what[i]}, at x ${mm(at[0])}, z ${mm(at[1])}`); });
 });
 
 test('each style has a tower of its own, and "Of its time" takes the one of the period', () => {

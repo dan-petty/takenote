@@ -4,7 +4,7 @@ import { TOWER, parts, polar, row } from './parts.js';
 import { pipe, skin, smooth } from '../shapes.js';
 /** The plates of the old bark: [from, to, how far the root of this plate goes out, how high it is broken]. Angles in degrees, 0 is the front. At the door the foot goes in instead. */
 const BARK = [[-29, 29, -.062, 0], [29, 70, .17, .008], [70, 96, .01, .016], [96, 146, .17, .01], [146, 206, .192, .036], [206, 236, .01, .018], [236, 288, .18, .034], [288, 331, .19, .006]];
-const trunk = y => .196 + .062 * Math.exp(-y / .13) + .11 * (y - .52) ** 2 + .012 * Math.max(0, y - .7), sway = y => .02 * Math.sin(5.2 * y) * Math.min(1, 6 * Math.max(0, TOWER.high - y)), twist = y => 12 * y;
+const trunk = y => .196 + .062 * Math.exp(-y / .13) + .11 * (y - .52) ** 2 + .055 * Math.max(0, y - .7), sway = y => .02 * Math.sin(5.2 * y) * Math.min(1, 6 * Math.max(0, TOWER.high - y)), twist = y => 12 * y;
 /** How far the bark is from the middle at an angle and a height, and a point at such a place. */
 const wall = (deg, y, off = 0) => { deg = ((deg - twist(y) + 389) % 360) - 29; const [a, b, root] = BARK.find(q => deg <= q[1] + 1e-6), s = 1 - ((2 * deg - a - b) / (b - a)) ** 2; return trunk(y) + s * (.013 + root * Math.exp(-y / (root < 0 ? .13 : .075))) + off; };
 const point = (deg, y, r) => { const p = polar(deg, r, y); p[0] += sway(y); return p; };
@@ -15,7 +15,7 @@ export function woodcut(kit) {
     return skin([...[0, .03, .07, .13, .22, .36, .54, .72, .86, 1].map(t => ring(f => t * top(f))), ring(f => top(f) - .002, trunk(H) - .016), ring(() => H - .03, trunk(H) - .018)], { ...shade(bark, [0, .05, -.04, .03, -.02][n % 5]), grain: polar((a + b) / 2 + 96, 1, 0) }); });
   const cracks = [[-20, .62, .11], [16, .72, .1], [-8, .44, .05], [24, .4, .09], [-38, .68, .12], [-52, .4, .14], [44, .6, .13], [214, .5, .1], [262, .52, .09]].map(([deg, y, l]) => skin([0, .3, .65, 1].map(t => [-1, 1].map(s => { const v = y + l * (t - .5), d = deg + s * 1.7 * Math.sin(Math.PI * (.04 + .92 * t)) + 3 * t; return point(d, v, wall(d, v, .002)); })), M.black));
   // The cut: the rings of its years, and none is quite round.
-  const rings = [.196, .132, .066].map((r, i) => at(turn(extrude(row(30, j => { const a = j / 15 * Math.PI, q = r * (1 + .025 * Math.sin(2 * a + i) + .015 * Math.sin(5 * a + 1)); return [q * Math.cos(a), q * Math.sin(a)]; }), .02, { ...shade(wood, [0, .06, -.02][i]), grain: [0, 1, 0] }), Math.PI / 2, 0, 0), .006 * i, H - .016 + i * .003, .008 * i));
+  const rings = [.205, .132, .066].map((r, i) => at(turn(extrude(row(30, j => { const a = j / 15 * Math.PI, q = r * (1 + .025 * Math.sin(2 * a + i) + .015 * Math.sin(5 * a + 1)); return [q * Math.cos(a), q * Math.sin(a)]; }), .02, { ...shade(wood, [0, .06, -.02][i]), grain: [0, 1, 0] }), Math.PI / 2, 0, 0), .006 * i, H - .016 + i * .003, .008 * i));
   const half = row(9, (_, f) => [.045 * Math.cos(-f * Math.PI), .04 * Math.sin(-f * Math.PI)]), stairs = row(10, i => { const deg = 52 + 26 * i, y = .115 + .077 * i; return onto(extrude(half, .17, wood), deg, wall(deg, y) + .055, y, .05 * Math.sin(i * 2.4)); });
   const limb = pipe(smooth([point(98, .6, .15), point(101, .64, .23), point(104, .72, .285), point(106, .8, .3)], 9), t => .036 - .02 * t, shade(bark, -.04), { sides: 9 });
   /** The leaves look up and back, so that one sees them from before, from behind and from above: from where, how far up the point goes, how far the leaf is turned about its stalk, and its length. */
