@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "items": [
     {
       "id": "west-africa",
@@ -107,7 +107,7 @@
       "id": "central-asia",
       "story": [
         {
-          "text": "The kobyz has two strings of horsehair, and it was once a sacred instrument of shamans.",
+          "text": "The kobyz has two strings of horsehair. It was once a sacred instrument of shamans, and Karakalpak bards still sing long epics to it.",
           "ref": 8
         },
         {
@@ -141,7 +141,7 @@
       "id": "southeast-asia",
       "story": [
         {
-          "text": "On Java, Bali and in Sunda, people play together in a gamelan, mostly on bars, gongs and drums.",
+          "text": "On Java and Bali, people play together in a gamelan, mostly on bars, gongs and drums.",
           "ref": 11
         },
         {
@@ -162,7 +162,7 @@
           "ref": 13
         },
         {
-          "text": "Old Chinese books sort instruments into eight groups by what they are made of, such as silk, bamboo and stone.",
+          "text": "In Seoul in 1978, four musicians brought the drums and gongs of Korean villages into a small theater, and samul nori was born.",
           "ref": 14
         },
         {
@@ -175,15 +175,15 @@
       "id": "oceania",
       "story": [
         {
-          "text": "Aboriginal peoples in the north of Australia made the didgeridoo, and nobody knows its exact age.",
+          "text": "Hirini Melbourne, Richard Nunns and others brought the taonga pūoro back, the instruments of the Māori, and today one hears them in chamber music, opera and hip hop.",
           "ref": 15
         },
         {
-          "text": "On some islands of Vanuatu, tall slit drums stand upright, with carvings that show spirits.",
+          "text": "In the middle islands of Vanuatu, tall slit drums stand upright, and carvings on them show spirits.",
           "ref": 16
         },
         {
-          "text": "The band Yothu Yindi put the yidaki, as the Yolŋu call it, beside guitars and drums, and its song Treaty was a hit in 1991.",
+          "text": "The band Yothu Yindi put the yidaki, as the Yolŋu call their didgeridoo, beside guitars and drums, and its song Treaty was a hit in 1991.",
           "ref": 40
         }
       ]
@@ -192,7 +192,7 @@
       "id": "north-america",
       "story": [
         {
-          "text": "The banjo comes from instruments that enslaved people from West and Central Africa made here and in the Caribbean, of split gourds with skins.",
+          "text": "The banjo comes from instruments that enslaved people from West and Central Africa made in North America and the Caribbean, of split gourds with skins.",
           "ref": 17
         },
         {
@@ -234,7 +234,7 @@
           "ref": 21
         },
         {
-          "text": "The cajón went the other way: Paco de Lucía took one from Peru to Spain about 1977, and flamenco uses it today.",
+          "text": "Black musicians of Peru made the cajón. Paco de Lucía took one from there to Spain in 1977, and flamenco uses it today.",
           "ref": 42
         }
       ]
@@ -285,7 +285,7 @@
           "ref": 26
         },
         {
-          "text": "On Sardinia, the launeddas, three reed pipes for one player, still sound at dances and in religious feasts.",
+          "text": "In the Balkans, singers of several peoples still tell long epic songs to a fiddle with one string, the gusle or lahuta.",
           "ref": 45
         }
       ]
@@ -294,7 +294,7 @@
       "id": "eastern-europe",
       "story": [
         {
-          "text": "In Ukraine, kobzars walked from place to place and sang to their own playing, and many of them were blind.",
+          "text": "In Ukraine, blind singers walked from place to place and sang to the kobza or the wheel lyre. Since the 1980s their guilds teach this art again.",
           "ref": 27
         },
         {
@@ -411,16 +411,16 @@
       "read": "2026-12-30"
     },
     {
-      "title": "List of Chinese musical instruments",
+      "title": "Samul nori",
       "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/List_of_Chinese_musical_instruments",
-      "read": "2026-12-30"
+      "url": "https://en.wikipedia.org/wiki/Samul_nori",
+      "read": "2027-01-01"
     },
     {
-      "title": "Didgeridoo",
+      "title": "Taonga pūoro",
       "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Didgeridoo",
-      "read": "2026-12-30"
+      "url": "https://en.wikipedia.org/wiki/Taonga_p%C5%ABoro",
+      "read": "2027-01-01"
     },
     {
       "title": "Slit drum",
@@ -489,10 +489,10 @@
       "read": "2026-12-30"
     },
     {
-      "title": "Kobzar",
-      "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Kobzar",
-      "read": "2026-12-30"
+      "title": "Safeguarding programme of kobza and wheel lyre tradition",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/BSP/safeguarding-programme-of-kobza-and-wheel-lyre-tradition-02136",
+      "read": "2027-01-01"
     },
     {
       "title": "Balalaika",
@@ -597,10 +597,10 @@
       "read": "2026-12-31"
     },
     {
-      "title": "Launeddas",
+      "title": "Gusle",
       "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Launeddas",
-      "read": "2026-12-31"
+      "url": "https://en.wikipedia.org/wiki/Gusle",
+      "read": "2027-01-01"
     },
     {
       "title": "Theremin",

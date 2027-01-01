@@ -1,7 +1,7 @@
 {
   "group": "drums-and-effects",
   "world": true,
-  "asOf": "2026-12-30",
+  "asOf": "2027-01-01",
   "items": [
     {
       "id": "manguare",
@@ -728,7 +728,7 @@
       ],
       "respect": "The kundu belongs to the singsing, the big feast with dance, all over the country. In some places its sound is also the voice of a spirit, or of a child who died.",
       "silent": {
-        "text": "We found no free recording, and in Bosavi the sound stands for a bird and a dead child, so we do not invent one. You can hear drummers from Bosavi here.",
+        "text": "We found no free recording, and in Bosavi the sound stands for a bird and a dead child, so we do not invent one. This film follows the sounds of one day in Bosavi.",
         "ref": 196
       }
     },
@@ -5262,10 +5262,10 @@
       "read": "2026-12-30"
     },
     {
-      "title": "Group Ceremonial Drumming with Ilib Kuwo, from Bosavi",
-      "publisher": "Smithsonian Folkways",
-      "url": "https://folkways.si.edu/costumed-dancing-drummers/group-ceremonial-drumming-ilib-kuwo/world/music/track/smithsonian",
-      "read": "2026-12-31"
+      "title": "Voices of the Rainforest: a day in the life of Bosavi, Papua New Guinea",
+      "publisher": "Steven Feld",
+      "url": "https://www.stevenfeld.net/voices-of-the-rainforest",
+      "read": "2027-01-01"
     }
   ]
 }

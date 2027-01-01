@@ -1,7 +1,7 @@
 {
   "group": "tuned-percussion",
   "world": true,
-  "asOf": "2026-12-30",
+  "asOf": "2027-01-01",
   "items": [
     {
       "id": "berimbau",
@@ -419,12 +419,13 @@
         13,
         10,
         11,
-        12
+        12,
+        143
       ],
       "respect": "It plays at rites and feasts of Maya communities and brotherhoods. Few people still play this form.",
       "silent": {
-        "text": "We found no free recording and no measured tuning of this old form with gourds. We also know no good recording that we can link to.",
-        "ref": null
+        "text": "We found no free recording and no measured tuning of this old form with gourds. Tomás Morales Calgua plays music of Chichicastenango on one in his own film.",
+        "ref": 143
       }
     },
     {
@@ -4936,6 +4937,12 @@
       "publisher": "Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:Sinulog_a_Kamamatuan_Ver._1.ogg",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Marimba de Tecomates",
+      "publisher": "Tomás Morales Calgua, on YouTube",
+      "url": "https://www.youtube.com/watch?v=Ms8TPzPa0zo",
+      "read": "2027-01-01"
     }
   ]
 }

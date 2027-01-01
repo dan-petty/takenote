@@ -1,7 +1,7 @@
 {
   "group": "brass",
   "world": true,
-  "asOf": "2026-12-30",
+  "asOf": "2027-01-01",
   "items": [
     {
       "id": "trutruka",
@@ -251,7 +251,7 @@
       ],
       "respect": "Rara is joy and also religion. A band can walk to keep a promise to the spirits of Vodou, and some of its salutes belong only there.",
       "silent": {
-        "text": "We found no free recording of single horns and no measured pitch. You can hear bands from Haiti here.",
+        "text": "We found no free recording of single horns and no measured pitch. You can see and hear Rara bands of Haiti on the page of a scholar who walked with them.",
         "ref": 40
       }
     },
@@ -393,7 +393,7 @@
         10,
         12
       ],
-      "respect": "The yidaki belongs to the Yolŋu, and it is alive in their ceremonies. By their custom men play it there. Yolŋu speakers say that the yidaki itself is public, and they ask people to remember who it comes from."
+      "respect": "The yidaki belongs to the Yolŋu, and it is alive in their ceremonies. By their law and custom men play it. Yolŋu speakers say that it is a public instrument. About women from elsewhere they have different opinions, so ask first when you are in Arnhem Land."
     },
     {
       "id": "dungchen",
@@ -414,7 +414,7 @@
       "about": true,
       "to": null,
       "back": null,
-      "what": "A copper horn that can be as long as a car. Monks play it in pairs, sometimes from a roof, and the notes are long, slow and very low. The oldest one we found was made in China between 1368 and 1644.",
+      "what": "A copper horn that can be as long as a car. Monks and nuns play it in pairs, sometimes from a roof, and the notes are long, slow and very low. The oldest one we found is in a museum in New York. It was made in China between 1368 and 1644.",
       "how": "The lips swing loosely in a broad, flat mouthpiece. The tube gets wider all the way to the bell. The players use only three notes, each about one octave from the next. For the lowest one, the lower lip covers the opening and moves back and forth. For the higher ones, the lips press together more and more. A tube this long needs a strong breath, so pupils begin on a shorter trumpet or a conch and get the long horn at about 13. A fixed pitch is not the aim.",
       "range": null,
       "written": null,
@@ -499,7 +499,7 @@
       "home": {
         "region": "south-asia",
         "place": "Tibet, Bhutan, Nepal, Ladakh",
-        "people": "Tibetan Buddhist monasteries",
+        "people": "Monks and nuns of Tibetan Buddhism",
         "at": [
           91.1,
           29.65
@@ -526,9 +526,11 @@
         16,
         17,
         18,
-        19
+        19,
+        41,
+        42
       ],
-      "respect": "This trumpet is for the prayers of Tibetan Buddhist monks and not for concerts."
+      "respect": "This horn belongs to prayer and not to the concert hall. It sounds at rites and sacred dances, and it greets great teachers. So the page has one plain, calculated note of it, no recording of a rite and no melody."
     },
     {
       "id": "kakaki",
@@ -1185,10 +1187,22 @@
       "read": "2026-12-30"
     },
     {
-      "title": "Caribbean Revels: Haitian Rara and Dominican Gaga",
-      "publisher": "Smithsonian Folkways",
-      "url": "https://folkways.si.edu/caribbean-revels-haitian-rara-and-dominican-gaga/latin-world/music/album/smithsonian",
-      "read": "2026-12-31"
+      "title": "Rara! Vodou, Power, and Performance in Haiti and its Diaspora, by Elizabeth McAlister",
+      "publisher": "Wesleyan University",
+      "url": "https://rara.research.wesleyan.edu/",
+      "read": "2027-01-01"
+    },
+    {
+      "title": "Learning and practicing the sacred arts of Tibet",
+      "publisher": "Tibetan Nuns Project",
+      "url": "https://tnp.org/learning-and-practicing-the-sacred-arts-of-tibet/",
+      "read": "2027-01-01"
+    },
+    {
+      "title": "The Kung Fu Nuns dance",
+      "publisher": "Tricycle: The Buddhist Review",
+      "url": "https://tricycle.org/article/kung-fu-nuns-dance/",
+      "read": "2027-01-01"
     }
   ]
 }

@@ -237,7 +237,7 @@
 "parts":[{"cents":10},{"cents":-21,"db":-1.5}],"breath":-32,"hiss":{"db":-46,"at":300},
 "attack":0.45,"scoop":120,"burst":1,"wobble":{"rate":1.4,"cents":9,"db":1.2},
 "drift":9,"alive":1.6,"pulse":0.7,"top":5000,"seconds":4,"release":0.45,"seed":307,"from":250,"tones":[[28,34]],"around":0},
-"basis":"Two horns of 4 m sound together, and the second is a little lower, so they beat slowly. A cone of this length has its lowest note at about 42 Hz. That is our estimate from the length, and no source gives it. How strong the harmonics are is an estimate too. The note starts slowly, and its pitch swings a little. This is an instrument for the prayers of Tibetan Buddhist monks. So the page plays one calculated note, no recording of a ceremony and no melody."},
+"basis":"Two horns of 4 m sound together, and the second is a little lower, so they beat slowly. A cone of this length has its lowest note at about 42 Hz. That is our estimate from the length, and no source gives it. How strong the harmonics are is an estimate too. The note starts slowly, and its pitch swings a little. This is an instrument for the prayers of Tibetan Buddhist monks and nuns. So the page plays one calculated note, no recording of a ceremony and no melody."},
 "ektara":{"source":"model-string","what":"Calculated: one steel string that stands straight up on a small drum","recipe":"strung","with":{"lengths":{"36":600,"90":600},
 "gauge":0.3,"made":"steel","place":210,"tip":9,"soft":8400,"pull":0.8,"body":{"skin":235,"mass":0.13,"air":[150,0],"q":7,"bright":0.44},
 "big":740,"dull":8100,"knock":-9,"hit":3,"click":-34,"longest":3,"free":true,"seed":116,"snap":-30,"fade":1.8,"rise":0.004},

@@ -1,7 +1,7 @@
 {
   "group": "plucked",
   "world": true,
-  "asOf": "2026-12-30",
+  "asOf": "2027-01-01",
   "items": [
     {
       "id": "charango",
@@ -3206,6 +3206,11 @@
           "text": "تار",
           "lang": "fa",
           "say": "tār"
+        },
+        {
+          "text": "թառ",
+          "lang": "hy",
+          "say": "tar"
         }
       ],
       "tones": {
@@ -3362,7 +3367,8 @@
         146,
         140,
         147,
-        148
+        148,
+        305
       ],
       "respect": null
     },
@@ -3771,7 +3777,7 @@
       "home": {
         "region": "west-asia",
         "place": "Sivas, the home of Âşık Veysel, and all of Turkey",
-        "people": "Turks, Alevis, Kurds and other peoples of Turkey",
+        "people": "Turks, Kurds and other peoples of Turkey. For Alevis it is sacred",
         "at": [
           37.02,
           39.75
@@ -6456,7 +6462,7 @@
         286,
         287
       ],
-      "respect": "It also plays in the music for the spirits. After the years of the Khmer Rouge hardly anyone could still play it, and Master Sok Duch taught it again."
+      "respect": "It had its place in the music of weddings and in arak, the music for the spirits. Blind singers played it too."
     },
     {
       "id": "saung-gauk",
@@ -8850,6 +8856,12 @@
       "publisher": "Global Music Archive, Vanderbilt University",
       "url": "https://www.globalmusicarchive.org/documentary.html",
       "read": "2026-12-31"
+    },
+    {
+      "title": "Թառ",
+      "publisher": "Wikipedia in Armenian",
+      "url": "https://hy.wikipedia.org/wiki/%D4%B9%D5%A1%D5%BC",
+      "read": "2027-01-01"
     }
   ]
 }

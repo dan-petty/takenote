@@ -267,7 +267,7 @@ The composers died more than 70 years ago. The notes come from these sources and
 
 The texts were written for this project. Each fact has a link to its source, on the page and in the file. No picture of a source is copied, and no sentence, but for short quotes in quotation marks.
 
-- Instruments: 423 instruments with 2779 sources, in `data/instruments/`.
+- Instruments: 423 instruments with 2785 sources, in `data/instruments/`.
 - Parts of the models: 72 models with 542 sources, in `data/parts/`.
 - Ensembles: 24 ensembles with 94 sources, in `data/ensembles.json`.
 - How to play: the guides and 32 exercises with 912 sources, in `data/play/`.

@@ -1,7 +1,7 @@
 {
   "group": "clarinets-and-saxophones",
   "world": true,
-  "asOf": "2026-12-30",
+  "asOf": "2027-01-01",
   "items": [
     {
       "id": "launeddas",
@@ -265,11 +265,11 @@
           "ref": 9
         },
         {
-          "work": "Authentic Music of the Snake Charmers of India",
+          "work": "The Passion of Pakistan",
           "by": "Iqbal Jogi and Party",
-          "year": 1994,
-          "what": "The real instrument, played by Iqbal Jogi and his group.",
-          "ref": 10
+          "year": 1997,
+          "what": "The real instrument, here under its name murli. Iqbal Jogi and his group from Pakistan play on a record that was made decades before this new edition.",
+          "ref": 53
         }
       ],
       "links": {
@@ -355,7 +355,8 @@
         7,
         8,
         9,
-        10
+        10,
+        53
       ],
       "respect": "A law of 1972 protects the wild animals of India, and the Kalbelia people lost their work with snakes. Many of them are musicians and dancers today."
     },
@@ -1597,6 +1598,12 @@
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Randy_Raine-Reusch",
       "read": "2026-12-30"
+    },
+    {
+      "title": "Iqbal Jogi and Party: The Passion of Pakistan",
+      "publisher": "JazzTimes",
+      "url": "https://www.jazztimes.com/archives/iqbal-jogi-and-party-the-passion-of-pakistan/",
+      "read": "2027-01-01"
     }
   ]
 }

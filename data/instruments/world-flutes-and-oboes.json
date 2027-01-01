@@ -1,7 +1,7 @@
 {
   "group": "flutes-and-oboes",
   "world": true,
-  "asOf": "2026-12-30",
+  "asOf": "2027-01-01",
   "items": [
     {
       "id": "quena",
@@ -539,7 +539,7 @@
       ],
       "respect": "The older form, the kuisi, belongs to the Kogi and Ika peoples of the Sierra Nevada de Santa Marta and to their rites. This page shows the form of San Jacinto, which is for dance.",
       "silent": {
-        "text": "We found no free recording of single notes, and no measured scale. You can hear Los Gaiteros de San Jacinto play a pair of them.",
+        "text": "We found no free recording of single notes, and no measured scale. You can hear Los Gaiteros de San Jacinto in a radio studio of the 1960s, in an archive of Colombia.",
         "ref": 145
       }
     },
@@ -2105,7 +2105,7 @@
       "respectRef": 68,
       "respect": "In Katsina and Zaria the algaita honors high officials. The kakaki, the long trumpet, honors the emir.",
       "silent": {
-        "text": "We found no free recording, and no source gives its scale. You can hear one with a dance band from the northeast of Nigeria.",
+        "text": "We found no free recording, and no source gives its scale. You can hear one with a dance band of the Bura, from an album of 1971, in the Internet Archive.",
         "ref": 144
       }
     },
@@ -4142,16 +4142,16 @@
       "read": "2026-12-30"
     },
     {
-      "title": "Music from the Villages of Northeastern Nigeria",
-      "publisher": "Smithsonian Folkways",
-      "url": "https://folkways.si.edu/music-from-the-villages-of-northeastern-nigeria/world/album/smithsonian",
-      "read": "2026-12-31"
+      "title": "Music From The Villages Of Northeastern Nigeria, 1971",
+      "publisher": "Internet Archive",
+      "url": "https://archive.org/details/lp_music-from-the-villages-of-northeastern-ni_various",
+      "read": "2027-01-01"
     },
     {
-      "title": "Un Fuego de Sangre Pura: Los Gaiteros de San Jacinto from Colombia",
-      "publisher": "Smithsonian Folkways",
-      "url": "https://folkways.si.edu/los-gaiteros-de-san-jacinto/un-fuego-de-sangre-pura-from-colombia/latin-world/music/album/smithsonian",
-      "read": "2026-12-31"
+      "title": "Gaiteros de San Jacinto y los Zapata Olivella: nuevos tiempos en la Radiodifusora",
+      "publisher": "Señal Memoria, the archive of the public radio and television of Colombia",
+      "url": "https://www.senalmemoria.co/articulos/gaiteros-de-san-jacinto-y-los-zapata-olivella-nuevos-tiempos-en-la-radiodifusora",
+      "read": "2027-01-01"
     }
   ]
 }

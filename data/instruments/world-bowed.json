@@ -1,7 +1,7 @@
 {
   "group": "bowed",
   "world": true,
-  "asOf": "2026-12-30",
+  "asOf": "2027-01-01",
   "items": [
     {
       "id": "apache-fiddle",
@@ -112,7 +112,7 @@
       ],
       "respect": "Some makers paint the Gaʼan, the Mountain Spirits, on a fiddle. They belong to Apache ceremony. The fiddle also has songs of love, of social dances and just for fun.",
       "silent": {
-        "text": "We found no free recording and no measured pitch. You can hear Chesley Goseyun Wilson, a maker and player of this fiddle, here.",
+        "text": "We found no free recording and no measured pitch. You can hear Chesley Goseyun Wilson, who made and played this fiddle, in two songs here.",
         "ref": 114
       }
     },
@@ -1996,9 +1996,9 @@
         104,
         102
       ],
-      "respect": "Only women play the imzad. Tuareg women made this art, and they teach it to girls today in Algeria and Niger. It is also played to ease the pain of the sick.",
+      "respect": "By tradition only women play the imzad, and men sing to it. Tuareg women made this art, and they teach it to girls today in Algeria and Niger. It is also played to ease the pain of the sick.",
       "silent": {
-        "text": "We found no free recording, and the source does not say how high its string is. By tradition only Tuareg women play it, and a film of UNESCO shows them.",
+        "text": "We found no free recording, and no source says how high its string is. A film of UNESCO shows the women who play it.",
         "ref": 99
       }
     },
@@ -2261,7 +2261,7 @@
       "home": {
         "region": "southern-africa",
         "place": "Eastern Cape, South Africa",
-        "people": "Xhosa and Mpondo women and girls",
+        "people": "Xhosa and Mpondo people, by tradition the women and girls",
         "at": [
           27.23,
           -31.79
@@ -2282,9 +2282,10 @@
         110,
         111,
         112,
-        113
+        113,
+        115
       ],
-      "respect": "This is an art of Xhosa and Mpondo women and girls. The songs belong to feasts and to daily life. Around the village Ngqoko women have kept rare forms of it."
+      "respect": "By tradition this is an art of Xhosa and Mpondo women and girls, for feasts and for daily life. Around the village Ngqoko women have kept rare forms of it. Today some men play it too."
     }
   ],
   "refs": [
@@ -2973,10 +2974,16 @@
       "read": "2026-12-30"
     },
     {
-      "title": "I'll Go with You, Chesley Goseyun Wilson",
-      "publisher": "Smithsonian Folkways",
-      "url": "https://folkways.si.edu/chesley-goseyun-wilson/ill-go-with-you/american-indian-world/music/track/smithsonian",
-      "read": "2026-12-31"
+      "title": "Chesley Goseyun Wilson, White Mountain Apache fiddle maker and player",
+      "publisher": "Masters of Traditional Arts",
+      "url": "http://www.mastersoftraditionalarts.org/artists/360",
+      "read": "2027-01-01"
+    },
+    {
+      "title": "uHadi",
+      "publisher": "Garland Magazine",
+      "url": "https://garlandmag.com/uhadi/",
+      "read": "2027-01-01"
     }
   ]
 }
