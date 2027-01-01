@@ -65,6 +65,23 @@ Each file in `data/instruments/` holds one group of instruments. The regional in
 | `silent` | `null`, or `{ "text": "...", "ref": 3 }`: the reason why the page has no sound of it, and the page where one can hear or see its players. `ref` can be `null`. Without it an instrument that has no entry in `data/sounds.json` or `data/sounds-world.json` says that the sound is not there yet |
 | `ref`, `refs` | Positions in the list `refs` of this file. The first one is 0 |
 
+## Segments of a piece
+
+`places` of a piece in `data/scores/index.json` are its segments. A visitor can choose one or more of them to hear. The first segment begins with the piece, each one ends where the next one begins, and the last one ends with the piece. Thus no note is left out, and no note is in two segments. A piece of one line, such as the melody of the Bolero, needs no `places`.
+
+| Field | What to write |
+|---|---|
+| `bar` | The number of the bar where the segment begins. This number must be in the score only one time, so it cannot be in a part that a repeat plays again |
+| `up` | Only for a segment with an upbeat: how many quarter notes before the bar line it begins. `0.5` is an eighth note. It is the same number for the players who rest there |
+| `name` | At most 20 letters, and not twice in a piece. Say what one hears or who plays: "Trumpet up high", "Violas and a bassoon". A person who did not read the sentence must understand it. Do not use "part", because that is also what one player has |
+| `listen` | One or two short sentences on what to listen to, which are true for these bars |
+
+- Begin a segment where the music begins something new: a new line, other players, or a change from soft to loud. Look at the phrases of the notes and not only at the numbers of the bars.
+- A segment of less than 2 seconds is too short, because the count before it takes as long.
+- A note that is held over the beginning sounds from there with the rest of its length. A short note before the beginning does not sound. When most players hold a note there, look for a better bar.
+
+`segmentsOf()` in `src/core/rehearsal.js` makes the seconds from these fields, and `src/core/rehearsal.test.mjs` tests all of them.
+
 ## Regions of the world
 
 `data/regions.json` has a story of two or three sentences for each region of the page World, each with its source. One of them is about music of today. The names and the places of the signs are in `src/core/world.js`. `UNREAD` there is the line which says that no member of the communities has read the texts yet. Take it away when it is no longer true.

@@ -212,7 +212,7 @@ export default {
       const framed = az => kit.framing([new T.Box3(V(left, 0, back - .1), V(P.end + far(), .3, front + P.letter)), new T.Box3(V(left / 2, 0, back), V(P.end, tall + .2, front))], az, ISO, [.4, .5, .5]), aim = az => (Math.abs(az - AZ) < 1e-3 ? { ...eng.view, target: eng.view.target.toArray() } : framed(az)), wall = new ResizeObserver(() => { if (!live()) return; eng.fit(); calls.replan(); }); wall.observe(document.getElementById('head')); // the words below the title can get another line
 
       /** A long piece has named places, and a row of their names. */
-      const spots = (piece?.places || []).map(p => ({ at: bars.find(b => b.n === p.bar).at, name: p.name, text: p.listen })), chapters = spots.length ? new Chapters({ places: spots, length, title: heading, toggle: () => toggle(), seek: t => start(t), still }) : null; st.words = spots;
+      const spots = (piece?.lasts ? piece.places : []).map(p => ({ at: bars.find(b => b.n === p.bar).at, name: p.name, text: p.listen })), chapters = spots.length ? new Chapters({ places: spots, length, title: heading, toggle: () => toggle(), seek: t => start(t), still }) : null; st.words = spots;
 
       // What the visitor sees and hears.
       // What sounds has the color of sound, the note and its player. What the pointer, the caret or a click chose has only a mark.

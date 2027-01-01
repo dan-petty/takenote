@@ -13,6 +13,23 @@
     "bass"
    ],
    "listen": "The soprano climbs one step with each wish, \"to see, to hear, to touch, to kiss\", and the lower voices answer. On \"to die\" she holds the highest note, and then the line falls back to rest.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Four calls",
+     "listen": "The soprano calls four times, and each call starts one step higher. The other voices answer when she rests."
+    },
+    {
+     "bar": 5,
+     "name": "The longest note",
+     "listen": "The soprano climbs to her highest note and holds it, and the other three move below it."
+    },
+    {
+     "bar": 8,
+     "name": "Down to the end",
+     "listen": "The soprano comes down little by little, and all four voices end together."
+    }
+   ],
    "left": "The book also has a part for a lute. It is not here.",
    "source": "Mutopia, after the First Booke of Songes, 1597",
    "url": "https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/DowlandJ/ALS17/ComeAgain",
@@ -44,6 +61,28 @@
     "regal"
    ],
    "listen": "A fanfare opens one of the first operas. The trumpets have no valves, so the lowest ones can only hold a note or two, and nearly all the running notes belong to the highest one.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "The first call",
+     "listen": "The highest trumpet runs up and walks down again. The two deepest players stay on one note each."
+    },
+    {
+     "bar": 4,
+     "name": "Trumpet up high",
+     "listen": "The highest trumpet returns to its high note again and again."
+    },
+    {
+     "bar": 9,
+     "name": "Everybody joins",
+     "listen": "Strings, a cornett and more players come in, and the music becomes fuller."
+    },
+    {
+     "bar": 14,
+     "name": "The last note",
+     "listen": "The highest trumpet stays on one note to the end, and the last chord is long."
+    }
+   ],
    "left": "The print asks for all the instruments and does not say who plays what. Here the others join in bar 9.",
    "source": "Typed from the print of 1615 and compared with the print of 1609",
    "url": "https://archive.org/details/imslp-favola-in-musica-sv-318-monteverdi-claudio",
@@ -66,6 +105,18 @@
     "cello"
    ],
    "listen": "One cello plays a tune, a middle voice and a bass, because the notes of each chord come one after the other. In all four bars the lowest note is the same open string, G, and it rings on under the others.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "One step up",
+     "listen": "The deep note comes back again and again, and in the second bar the notes above it move one step up."
+    },
+    {
+     "bar": 3,
+     "name": "Down again",
+     "listen": "The deep note stays, and at the end the highest note goes back to where it began."
+    }
+   ],
    "left": "The tempo is a choice of this page. Bach wrote none.",
    "source": "Typed from the Bach edition, volume 27, checked with a second edition",
    "url": "https://archive.org/details/bach-gesellschaft-ausgabe",
@@ -92,6 +143,28 @@
     "harpsichord"
    ],
    "listen": "Two recorders carry the tune side by side, and the strings only tap the first beat of a bar. From bar 13 on, the solo violin takes over with quick notes.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Two recorders",
+     "listen": "One recorder holds a long note, and the other one runs up and down beside it."
+    },
+    {
+     "bar": 7,
+     "name": "They change places",
+     "listen": "Now the second recorder holds the long note, and the first one runs."
+    },
+    {
+     "bar": 13,
+     "name": "Step by step",
+     "listen": "The two recorders hold long notes in turn, each one a step higher than the last."
+    },
+    {
+     "bar": 19,
+     "name": "Down again",
+     "listen": "The quick notes of the solo violin sink lower in each bar."
+    }
+   ],
    "left": "The harpsichord plays only its bass line here. A player adds the chords freely.",
    "source": "OpenScore Orchestra",
    "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Bach%2C_Johann_Sebastian/Brandenburg_Concerto_No.4%2C_BWV.1049/1",
@@ -121,6 +194,28 @@
     "bassoon"
    ],
    "listen": "The right hand of the organ runs and runs, nearly without a rest. Bach took this line from a prelude that he had written for a violin alone. The trumpets and drums only strike the chords.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Everybody together",
+     "listen": "The organ runs without a rest, and the whole orchestra strikes the chords with it."
+    },
+    {
+     "bar": 9,
+     "name": "High, then low",
+     "listen": "The first violins and an oboe play a short tune. Then more players answer with the same tune, much lower."
+    },
+    {
+     "bar": 13,
+     "name": "Organ and echoes",
+     "listen": "The organ is nearly alone. Three short answers come, and each one is lower than the one before."
+    },
+    {
+     "bar": 17,
+     "name": "One deep note",
+     "listen": "The basses repeat one note for twelve bars. Above it the violins climb, and then they sink step by step."
+    }
+   ],
    "source": "Typed from the edition of the Bach-Gesellschaft, 1855, and compared with a second encoding",
    "url": "https://archive.org/details/bach-gesellschaft-ausgabe",
    "license": "Public domain",
@@ -143,6 +238,23 @@
     "cello"
    ],
    "listen": "A hunting horn without valves leaps up a whole octave and shines above two bassoons and a cello. In the whole mass the horn plays only in this movement.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "The horn leaps",
+     "listen": "The horn leaps up a whole octave. Later it leaps again, from a deeper note."
+    },
+    {
+     "bar": 5,
+     "name": "Two bassoons",
+     "listen": "The two bassoons walk side by side, and the horn shakes one note very quickly."
+    },
+    {
+     "bar": 9,
+     "name": "The horn runs",
+     "listen": "The horn has many quick notes, and at the end it drops to its deepest note."
+    }
+   ],
    "left": "The solo singer enters later and is not here.",
    "source": "OpenScore Orchestra",
    "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Bach%2C_Johann_Sebastian/B_Minor_Mass%2C_BWV.232/09a",
@@ -169,6 +281,32 @@
     "contrabassoon"
    ],
    "listen": "Music for the open air: no strings, but trumpets, horns, drums and many oboes. The horns read the same notes as the lower trumpets and sound an octave deeper.",
+   "places": [
+    {
+     "bar": 1,
+     "up": 0.5,
+     "name": "The trumpets call",
+     "listen": "The first trumpet repeats one note like a signal. The same signal comes higher, and then higher again."
+    },
+    {
+     "bar": 5,
+     "up": 0.5,
+     "name": "Quick steps",
+     "listen": "Near the end the first trumpet goes quickly back and forth between two notes."
+    },
+    {
+     "bar": 9,
+     "up": 0.5,
+     "name": "Again, but higher",
+     "listen": "The first trumpet plays a short tune, and then nearly the same tune again, but higher."
+    },
+    {
+     "bar": 13,
+     "up": 0.5,
+     "name": "Down and up",
+     "listen": "The first trumpet comes down from a high note, step by step, and climbs back to it before the end."
+    }
+   ],
    "left": "The print asks for the piece three times: by the trumpets, by the horns and oboes, and by all together. This is the third time.",
    "source": "Typed from the edition of the German Handel Society, 1886. The first trumpet and the bass are compared with a second encoding",
    "url": "https://www.digitale-sammlungen.de/en/view/bsb00016884?page=134",
@@ -197,6 +335,28 @@
     "double-bass"
    ],
    "listen": "From bar 13 the music grows from soft to loud, a little more in each bar. The orchestra of Mannheim was famous for this. The violins have up to 16 notes in a bar.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Loud and soft",
+     "listen": "Everybody plays two loud bars. Then the violins and violas answer alone, and softly. Then all of it comes again."
+    },
+    {
+     "bar": 9,
+     "name": "Very soft",
+     "listen": "The oboes, clarinets and horns climb together, very softly. Two bars later they do it again."
+    },
+    {
+     "bar": 13,
+     "name": "Louder and louder",
+     "listen": "Each bar is louder than the one before, and the violins climb. The basses stay on one note."
+    },
+    {
+     "bar": 17,
+     "name": "The loudest bars",
+     "listen": "The whole orchestra is loud now. The second violins play 16 notes in a bar, and near the end nearly everybody steps down together."
+    }
+   ],
    "left": "The two flutes of the orchestra have no part here.",
    "source": "Typed from Denkmäler der Tonkunst in Bayern, 1902. The horns are compared with the first print of 1761",
    "url": "https://www.digitale-sammlungen.de/en/view/bsb00064300?page=74",
@@ -220,6 +380,26 @@
     "cello"
    ],
    "listen": "Is it over? The tune comes in pieces, with a silent bar after each one. Then come three silent bars, and people begin to clap. And then the first piece of the tune starts once more, very softly, and that is the end.",
+   "places": [
+    {
+     "bar": 141,
+     "up": 0.5,
+     "name": "The whole tune",
+     "listen": "The first violin plays the tune to its end. Keep it in your ear for what comes at the end."
+    },
+    {
+     "bar": 149,
+     "up": 0.25,
+     "name": "Slow and serious",
+     "listen": "Suddenly the music is slow. Two times a loud chord comes, and soft notes follow."
+    },
+    {
+     "bar": 153,
+     "up": 0.5,
+     "name": "Stops and starts",
+     "listen": "The tune comes back in pieces, with silence after each one. Wait for the end: it is very soft."
+    }
+   ],
    "source": "Typed from the parts printed in Paris, 1783, and compared with an edition of 1896",
    "url": "https://archive.org/details/sixquatuorspourd00hayd_0",
    "license": "Public domain",
@@ -242,6 +422,20 @@
     "cello"
    ],
    "listen": "The first violin sings a hymn, and the other three walk below it in calm steps. Four variations follow, and in each one another player has the tune.",
+   "places": [
+    {
+     "bar": 1,
+     "up": 2,
+     "name": "First line",
+     "listen": "The first violin sings the tune, and the other three stay below it."
+    },
+    {
+     "bar": 5,
+     "up": 2,
+     "name": "The same again",
+     "listen": "All four players repeat the line. Choose one of the lower players and follow only this one."
+    }
+   ],
    "source": "OpenScore String Quartets",
    "url": "https://github.com/OpenScore/StringQuartets",
    "license": "CC0 1.0",
@@ -272,6 +466,23 @@
     "double-bass"
    ],
    "listen": "Four notes, short short short long, and nearly the whole piece grows out of them. Only the strings and the clarinets play them at first; then they wander from group to group, until everybody stops and one long note of the violins is left.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Four notes",
+     "listen": "The strings and the clarinet play the four notes together, two times, and wait on the last one."
+    },
+    {
+     "bar": 6,
+     "name": "Player to player",
+     "listen": "Softly, the second violins begin with the four notes. The violas and the first violins follow, one after the other."
+    },
+    {
+     "bar": 18,
+     "name": "Three loud chords",
+     "listen": "The whole orchestra plays three loud chords, and then only the first violins hold the last note."
+    }
+   ],
    "source": "OpenScore Orchestra",
    "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.5%2C_Op.67/1",
    "license": "CC0 1.0",
@@ -362,6 +573,19 @@
     "clarinet"
    ],
    "listen": "The flute is a nightingale, the oboe a quail and the two clarinets a cuckoo: Beethoven wrote the names into the score. Look for the quail: one note, three times, again and again.",
+   "places": [
+    {
+     "bar": 129,
+     "name": "The nightingale",
+     "listen": "The flute sings alone. Its notes start slowly and become quicker and quicker."
+    },
+    {
+     "bar": 131,
+     "up": 0.5,
+     "name": "Three birds",
+     "listen": "The quail has one note, again and again. The cuckoo has two, first a high one and then a low one."
+    }
+   ],
    "source": "OpenScore Orchestra",
    "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.6%2C_Op.68/2",
    "license": "CC0 1.0",
@@ -383,6 +607,18 @@
     "double-bass"
    ],
    "listen": "One of the most famous tunes of all first comes as a whisper, from the lowest strings alone. Look how flat it lies: no note is more than one step away from the one before.",
+   "places": [
+    {
+     "bar": 92,
+     "name": "First line",
+     "listen": "The tune goes up a little and down a little, and it stops on a note that wants to go on."
+    },
+    {
+     "bar": 96,
+     "name": "Second line",
+     "listen": "It begins with the same notes, but this time it ends one step lower, and the tune is home."
+    }
+   ],
    "source": "Typed and checked with two editions: Breitkopf & Härtel and OpenScore Orchestra",
    "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.9%2C_Op.125/4",
    "license": "CC0 1.0",
@@ -482,6 +718,23 @@
     "double-bass"
    ],
    "listen": "After two hushed bars the whole choir sings the tune that everybody knows. The strings below never stand still: six quick notes in each bar, to the end.",
+   "places": [
+    {
+     "bar": 541,
+     "name": "Before the choir",
+     "listen": "The players are very quiet, and the choir waits."
+    },
+    {
+     "bar": 543,
+     "name": "The choir sings",
+     "listen": "The high voices of the choir sing the tune, loud and bright. The strings run on and never rest."
+    },
+    {
+     "bar": 551,
+     "name": "The tune again",
+     "listen": "The high voices sing the tune again, and this time it ends one step lower, at home."
+    }
+   ],
    "left": "Clarinets, trombones, the piccolo, the drums of the Turkish music and the four soloists rest in these bars.",
    "source": "OpenScore Orchestra, compared with a second encoding and with a print of 1862",
    "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.9%2C_Op.125/4",
@@ -504,6 +757,23 @@
     "fortepiano"
    ],
    "listen": "At the bottom of the left hand two notes sound again and again and never change, like the drone strings of a hurdy-gurdy. Above them a poor tune turns in circles, and the singer speaks more than he sings.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Two deep notes",
+     "listen": "The left hand plays two deep notes together. A short third note slips in just before them."
+    },
+    {
+     "bar": 3,
+     "name": "The tune",
+     "listen": "The right hand turns a small tune in circles, and the two deep notes sound on."
+    },
+    {
+     "bar": 9,
+     "name": "The singer",
+     "listen": "The singer begins, and the piano answers when he rests."
+    }
+   ],
    "source": "OpenScore Lieder",
    "url": "https://github.com/OpenScore/Lieder",
    "license": "CC0 1.0",
@@ -525,6 +795,18 @@
     "ophicleide"
    ],
    "listen": "Four bassoons and two ophicleides, huge brass horns with keys, play an old chant about the day of judgment. Nearly all notes have the same length, slow and heavy like steps.",
+   "places": [
+    {
+     "bar": 127,
+     "name": "Heavy steps",
+     "listen": "All play the same slow notes, and each one is as long as the one before."
+    },
+    {
+     "bar": 135,
+     "name": "Up high, then down",
+     "listen": "The chant climbs to its highest note, and then it sinks and rests on one long note."
+    }
+   ],
    "left": "The church bells are not here.",
    "source": "Typed from Wikipedia and compared with the medieval chant",
    "url": "https://en.wikipedia.org/wiki/Symphonie_fantastique",
@@ -562,6 +844,23 @@
     "double-bass"
    ],
    "listen": "Everybody marches, and then a clarinet is alone: the condemned man thinks of his love once more. One hard chord cuts him off. It is the blade. After it the drums roll for eight bars, and the brass cheers like a crowd.",
+   "places": [
+    {
+     "bar": 160,
+     "name": "Everybody marches",
+     "listen": "Nearly the whole orchestra plays, loud and bright. In the second bar the flutes and the violins run down."
+    },
+    {
+     "bar": 165,
+     "name": "The clarinet alone",
+     "listen": "All the others stop. One clarinet plays a soft tune."
+    },
+    {
+     "bar": 169,
+     "name": "The drums roll",
+     "listen": "One hard chord breaks in. Then the drums roll for eight bars, and the brass plays one chord again and again."
+    }
+   ],
    "source": "Typed from the first full score, Brandus, Paris, and compared with the piano score by Liszt",
    "url": "https://www.digitale-sammlungen.de/en/view/bsb11462728?page=91",
    "license": "Public domain",
@@ -602,6 +901,28 @@
     "double-bass"
    ],
    "listen": "Nearly every player of a huge orchestra is busy. The strings play nine notes on each beat and the winds three, so the chord shimmers. Under it the low brass strides in long notes.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "The brass climbs",
+     "listen": "The deep brass climbs in long notes and comes down again. All the others repeat one chord."
+    },
+    {
+     "bar": 5,
+     "name": "Higher",
+     "listen": "The deep brass starts from a higher note and climbs further."
+    },
+    {
+     "bar": 9,
+     "name": "Higher again",
+     "listen": "The same long tune starts once more, and now it reaches its highest note."
+    },
+    {
+     "bar": 13,
+     "name": "The last chord",
+     "listen": "The quick notes of the strings stop, and then the harps stop. The chord stays, with a roll of the drum."
+    }
+   ],
    "left": "Wagner wrote six different parts for six harps. Only the first one is here.",
    "source": "Typed from a handwritten score of about 1869 and compared with the concert version of about 1879",
    "url": "https://www.digitale-sammlungen.de/en/view/bsb00069313?page=466",
@@ -627,6 +948,18 @@
     "double-bass"
    ],
    "listen": "A horn calls as if across a valley, and the trombones lay a soft carpet under it. The two horns take turns: when the first one breathes, the second one holds the last note.",
+   "places": [
+    {
+     "bar": 30,
+     "name": "The horn calls",
+     "listen": "The first horn calls, and the second horn holds each last note for it. The trombones play softly below."
+    },
+    {
+     "bar": 34,
+     "name": "The highest note",
+     "listen": "The horn begins with its highest note. The trombones are silent and come back only for the last chord."
+    }
+   ],
    "left": "The trembling violins, the woodwinds and the soft drum roll are not here.",
    "source": "OpenScore Orchestra",
    "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Brahms%2C_Johannes/Symphony_No.1%2C_Op.68/4",
@@ -648,6 +981,18 @@
     "flute"
    ],
    "listen": "A flute alone slides down and up again in tiny steps, without a beat that you could count. Nobody knows yet in which key the piece will be.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Down and up",
+     "listen": "The flute slides down in tiny steps and comes up again. Then it does the same once more."
+    },
+    {
+     "bar": 3,
+     "name": "Higher",
+     "listen": "The flute climbs to its highest note, and then it sinks and becomes softer."
+    }
+   ],
    "left": "In bar 4 other instruments enter. They are not here.",
    "source": "Typed from the Jobert score, 1922, and checked with a second source",
    "url": "https://archive.org/details/prludelaprsmidid00debu",
@@ -669,6 +1014,31 @@
     "grand-piano"
    ],
    "listen": "The left hand marches, low note, chord, low note, chord. The right hand puts its accents between the steps: that is ragtime.",
+   "places": [
+    {
+     "bar": 1,
+     "up": 0.5,
+     "name": "The rag begins",
+     "listen": "The left hand steps, and the right hand plays between the steps. Then nearly the same comes again."
+    },
+    {
+     "bar": 5,
+     "up": 0.5,
+     "name": "Up the keyboard",
+     "listen": "In the middle it becomes soft, and the notes climb from very low to very high."
+    },
+    {
+     "bar": 9,
+     "name": "High up",
+     "listen": "Both hands play high on the piano, and the tune is loud and bright."
+    },
+    {
+     "bar": 13,
+     "up": 0.25,
+     "name": "Again, but lower",
+     "listen": "Both hands play the same again, one octave lower, and the piece ends."
+    }
+   ],
    "source": "Mutopia, after the first edition of 1899",
    "url": "https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/JoplinS/maple",
    "license": "CC0 1.0",
@@ -704,6 +1074,30 @@
     "double-bass"
    ],
    "listen": "The organ holds one chord, and the choirs call out: \"Veni, creator spiritus\", come, creator spirit. Trombones and trumpets answer, and for two bars nobody else moves.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "The choir calls",
+     "listen": "The organ begins with a great chord, and the choir calls out. Then the trombones and trumpets answer alone."
+    },
+    {
+     "bar": 8,
+     "name": "The violins join",
+     "listen": "The choir sings on, and now the violins play a tune of their own above it."
+    },
+    {
+     "bar": 14,
+     "up": 2,
+     "name": "To the top",
+     "listen": "The flutes and the violins climb to the highest note."
+    },
+    {
+     "bar": 18,
+     "up": 2,
+     "name": "The organ returns",
+     "listen": "The organ comes back, the drum rolls, and everybody ends on one great chord."
+    }
+   ],
    "left": "One voice stands here for both large choirs. The horns, the children and the soloists come later.",
    "source": "Typed from the first printed parts and compared with the first score, both of 1911",
    "url": "https://archive.org/details/imslp-no8-mahler-gustav",
@@ -747,6 +1141,23 @@
     "drum-kit"
    ],
    "listen": "The harmonica asks, repeats the question and then gives the answer, and it leaves room after each line. The bass shows the plan: four bars at home, two higher, two at home, then the highest step and back.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "First line",
+     "listen": "The harmonica plays a short line, and then it is silent and leaves room for the band."
+    },
+    {
+     "bar": 5,
+     "name": "The same again",
+     "listen": "The harmonica plays the same again, and the band below it goes to a higher step."
+    },
+    {
+     "bar": 9,
+     "name": "The last line",
+     "listen": "The harmonica goes higher than before, and the last chord closes the line."
+    }
+   ],
    "also": [
     [
      "Twelve-bar blues, Wikipedia",
@@ -768,6 +1179,23 @@
     "upright-piano"
    ],
    "listen": "The left hand walks up and down without a pause, eight notes in each bar. It has the same twelve bars as the blues, only much faster.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Four times the same",
+     "listen": "The left hand repeats one pattern four times. Listen to it until you can hum it."
+    },
+    {
+     "bar": 5,
+     "name": "Two bars higher",
+     "listen": "The left hand moves the same pattern to a higher place for two bars, and then it goes home."
+    },
+    {
+     "bar": 9,
+     "name": "Highest, then down",
+     "listen": "The pattern starts at its highest place, then one step lower, and then it is home."
+    }
+   ],
    "also": [
     [
      "Boogie-woogie, Wikipedia",
@@ -791,6 +1219,18 @@
     "drum-kit"
    ],
    "listen": "The bass guitar and the bass drum hold the ground, and the snare drum hits on two and four. The guitar plays only two different notes at a time, which stay clear when the sound is dirty.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "The groove",
+     "listen": "The guitar and the bass play the same short pattern. At the end the drummer runs down over the drums."
+    },
+    {
+     "bar": 5,
+     "name": "The long chords",
+     "listen": "The guitar changes to long chords, a little louder, and the last one fills a whole bar."
+    }
+   ],
    "also": []
   },
   {
@@ -807,6 +1247,28 @@
     "tr-808"
    ],
    "listen": "The bass drum begins alone, and every two bars another sound joins: hand clap, hi-hats, cowbell. Each sound has its own track here, as on the row of sixteen buttons of the machine.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Bass drum alone",
+     "listen": "One deep drum plays alone, and only some of its strokes are on the beat."
+    },
+    {
+     "bar": 3,
+     "name": "Clap joins",
+     "listen": "A hand clap answers the bass drum."
+    },
+    {
+     "bar": 5,
+     "name": "Hi-hats join",
+     "listen": "Thin, quick sounds fill the space between the beats."
+    },
+    {
+     "bar": 7,
+     "name": "Cowbell joins",
+     "listen": "Now all four sounds play together."
+    }
+   ],
    "also": [
     [
      "Roland TR-808, Wikipedia",
@@ -829,6 +1291,23 @@
     "tr-909"
    ],
    "listen": "A small silver box repeats the same two bars, sixteen quick steps in each, and a few notes jump up or shout. The drums join after two bars: the bass drum on every beat and an open hi-hat between the beats.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "The bass alone",
+     "listen": "The silver box plays its pattern alone. Some notes jump up high."
+    },
+    {
+     "bar": 3,
+     "name": "Bass drum joins",
+     "listen": "The pattern starts again, and now a bass drum plays on each beat."
+    },
+    {
+     "bar": 5,
+     "name": "The whole beat",
+     "listen": "A hand clap and a bright hi-hat join, and the pattern goes on below them."
+    }
+   ],
    "also": [
     [
      "Roland TB-303, Wikipedia",
