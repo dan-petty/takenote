@@ -146,7 +146,7 @@ export default {
       const over = rim + Math.max(0, Math.min(wide * .16, wide / (phone ? 1.35 : 2.1) - close.height)); // where the stage has height to spare, a sign finds its place above the heads
       return {
         root: c.root, fill, thing: 1.35, clear: true, rests: true, entire: true /* he must see each group to which he gives a sign */, title: 'Conduct', caption: `${e.short}. ${free ? 'Free conducting' : `Level ${level.id}: ${level.name}`}. Press Begin, and the players look at you.`, view: { ...kit.framing(boxes, 0, pol, [rim, over, rim]), az: 0, pol }, radius: c.radius * 2.4,
-        callouts: () => (run ? [] : c.callouts(eng.w <= 620 ? 8 : 14)), words: () => (boss.visible ? [around(eng, T, man)] : []) /* his bow */, leave, tick: () => { if (boss.visible) high.dress(); if (still) return he.tick(); picture(); if (boss.visible && !run?.pad) { he.tick(); if (!he.busy) hide(); } },
+        callouts: () => (run ? [] : c.callouts(eng.w <= 620 ? 8 : 14)), words: () => (boss.visible ? around(eng, T, man) : []) /* his bow */, leave, tick: () => { if (boss.visible) high.dress(); if (still) return he.tick(); picture(); if (boss.visible && !run?.pad) { he.tick(); if (!he.busy) hide(); } },
         credits: credits([...REFS, ...e.refs.map(r => file.refs[r])]), end() { removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', away); leave(); trial?.end(); },
       };
     }

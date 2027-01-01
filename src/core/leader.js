@@ -9,8 +9,11 @@ const KEPT = 'takenote-gnome'; let kept = true; try { kept = localStorage.getIte
 export const wanted = { get on() { return kept; }, set on(v) { kept = !!v; try { localStorage.setItem(KEPT, v ? 'on' : 'off'); } catch { /* it holds until the page closes */ } } };
 /** On a stage he always faces the players, as everybody does who leads. His tower takes the place of the conductor and his podium, and it stands a little nearer to the audience, because then most players see the point of his staff between the others, and the viewer sees more of it over the empty floor. */
 export const before = node => { node.rotation.y = Math.PI; node.position.set(0, 0, .6); return node; };
-/** Four corners around him and the way of his staff, as the viewer sees him: no line of a label may cross them. */
-export const around = (eng, T, man) => { const o = man.node.getWorldPosition(new T.Vector3()), k = man.node.getWorldScale(new T.Vector3()).y, right = new T.Vector3(1, 0, 0).applyQuaternion(eng.cam.quaternion), [l, r] = new T.Vector3(1, 0, 0).transformDirection(man.node.matrixWorld).dot(right) < 0 ? [-.6, 1.4] : [-1.4, .6] /* the staff is in his right hand */; return [[l, -.1], [r, -.1], [r, 1.5], [l, 1.5]].map(([x, y]) => o.clone().addScaledVector(right, x * k).add(new T.Vector3(0, y * k, 0))); };
+/** Where no line of a label may cross him, as the viewer sees him: four corners around him and the way of his staff, and on a stage four more around his tower. */
+export const around = (eng, T, man) => {
+  const o = man.node.getWorldPosition(new T.Vector3()), k = man.node.getWorldScale(new T.Vector3()).y, right = new T.Vector3(1, 0, 0).applyQuaternion(eng.cam.quaternion), [l, r] = new T.Vector3(1, 0, 0).transformDirection(man.node.matrixWorld).dot(right) < 0 ? [-.6, 1.4] : [-1.4, .6] /* the staff is in his right hand */, box = (l, r, low, high) => [[l, low], [r, low], [r, high], [l, high]].map(([x, y]) => o.clone().addScaledVector(right, x * k).add(new T.Vector3(0, y * k, 0)));
+  return [box(l, r, -.1, 1.5), ...(o.y > k ? [box(-.4, .4, -o.y / k, -.1)] : [])];
+};
 
 /**
  * box: true when he stands on his own box. size: how much larger than one meter he is. era: he leads players on a stage, so he is tiny and stands on a fairy tower, see build/tower.js; this is the period of the ensemble, and people says how many play. turns: see mime(). Returns:
