@@ -99,7 +99,7 @@ An instrument of a living tradition gets single notes and single strokes only. N
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend, grow }`. `bend` is how many half steps a note lies beside its key. `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes, echo })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend, grow }`. `bend` is how many half steps a note lies beside its key. `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
@@ -114,6 +114,7 @@ An instrument of a living tradition gets single notes and single strokes only. N
 | `until` | It does not end before this second | It ends with the last note |
 | `loud` | A gain for all notes, for players behind the visitor | 1 |
 | `strokes` | Clicks of the MetroGnome, `{ role, start }`, exact to the sample | |
+| `echo` | Gets what the loudspeaker plays, `(samples, second, rate)`, each half second as soon as it is mixed. See [The ear](#the-ear) | |
 | `patience` | Milliseconds until the next recording must be there. While they arrive, the music waits for all of them | 6000, in the way for Firefox on Android 20000 |
 
 A game that counts the beat must not set `free`. "Play along" gives the clicks of its first bar as `strokes` and moves the music behind them with `program()` of `src/core/band.js`, so both have the same clock.
@@ -273,9 +274,142 @@ sheet.show(); sheet.run(perform(events, sound, { from }), from); sheet.choose(2)
 - Between two changes the light does nothing. At a change only the signs that begin or end get another color. Nothing is measured or engraved then.
 - Where only one line has room, the start of the next line shows when the last bar begins, as when a player turns half a page.
 
+## The ear
+
+The page can listen to who plays along. It says which notes it heard, and it tells a few problems of the sound. Two rules stand above all others:
+
+- **No sound leaves the page, and none is kept.** The samples go to a thread of the page, which forgets them within seconds, and the last ones when the piece is over. The code has no recorder, no storage and no request for them, and it never asks which microphone it is. The microphone opens only after a press. It closes when one leaves the room, hides the page, or plays no note for three minutes.
+- **The page says what it heard, and not what somebody did.** It misses things: many short squeaks, and notes under a loud band. So it says "The page heard another note", and it never says "no squeaks".
+
+| File | What it does |
+| --- | --- |
+| `src/sound/microphone.js` | Asks for the microphone, and gives its samples with their seconds. `blocks.worklet.js` cuts them into blocks |
+| `src/sound/ears.js` | The ears of a room: the microphone, the thread and the clock, from the press of the visitor until he leaves |
+| `src/sound/hearing.js` | The whole ear in one function. `ear.worker.js` runs it in a thread, and `openEar()` opens it |
+| `src/sound/echo.js` | The way from the loudspeaker to the microphone in seconds, found with the clicks of the count, and later with the music itself |
+| `src/sound/ear.js` | Which note sounds, when it began, and how many cents it is high or low |
+| `src/sound/problems.js` | Squeaks, starts that crack, scratches of the bow, and more |
+| `src/core/marks.js` | The judge: which notes get a check mark, and which ones a sign |
+| `src/core/aid.js` | The picture: how near the sound is in pitch and in volume, while one plays and after it |
+| `src/core/advice.js`, `data/tips.json` | The words after the music |
+| `src/sound/fft.js` | The Fourier transform of [fft.js](https://github.com/indutny/fft.js) 4.0.4 |
+
+All but `microphone.js` and `ears.js` are plain arithmetic without a page and without a clock, so Node tests them. This is how a room puts them together. "Play along" does it, see [SCENES.md](SCENES.md):
+
+```js
+const ears = new Ears(changed), ok = await ears.open(); // only after a press: now the browser asks. changed(why): the microphone is open, or it was closed
+// player: from playerOf() of band.js. notes: [{ t, d, midi }] in seconds of the piece, and lead: the seconds of sound before second 0, as perform() gets it.
+const take = new Take(notes, { beat, kind: kindOf(player) }), heard = new Heard(take.tones, { kind: KINDS[kindOf(player)], db, tuned: () => take.tuned });
+const hear = a => { for (const e of take.hear(a)) if (e.kind === 'right') heard.mark(take.tones.indexOf(e.n)); for (const l of a.looks) heard.look(l); };
+const ear = ears.piece({ player, notes, clicks, lead, hear, off }), play = perform(events, sound, { strokes, lead, echo: ear.echo });
+ear.look(play); aid.place(play.heard(now)); // once in each picture. During the count it compares the clock of the music with the one of the microphone
+await ear.end(); ears.rest(); const words = report(take, { bar, name, family, tips }); // after the last note. ears.close() when one leaves the room
+```
+
+- **The thread is the only way.** The ear needs 1 to 2 ms for each block of 21 ms on a fast computer, and much more when it catches up with the count. On the thread of the page this would stop the picture. Without a worker, or when the answers come more than a second late for four seconds, the page says so, and the music goes on without the ear.
+- **It changes nothing in the music.** `perform()` gives the ear a copy of the samples that it plays anyway.
+- **The page takes the blame.** When a busy device loses more than a twentieth of the sound, the page does not say that it did not find the tune. It says that this is not about the playing.
+- **A few phones give nothing but zeros** when nobody cleans their sound. Then `Ears` asks once more, with the echo canceling of the phone.
+- **One clock.** `listen()` gives a time line without holes: lost samples become silence. A busy computer also lets the thread of the sound sleep, and its numbers do not show that. We saw a clock lose 1.5 s in a piece. So the time line looks at the clock of the computer, and it is right again after .4 s. The thread of the sound writes the time on each block itself: a page that is busy reads the block later, and that is no sleep.
+- **A noise that stands is no noise.** The ear follows the noise of the room, and a long even tone looks like one. So its level does not rise while a tone stands. Without this rule the ear lost 12 of 24 seconds of a beginner with a trumpet, and with it 2. The same is true for a tone that the band hides.
+- **No tone is too soft by itself.** The page asks the device not to make the microphone louder by itself. Such a microphone is quiet: for one that the phone does not change at all, Android wants -36 dB of full scale for a tone of 94 dB ([Android 9 Compatibility Definition, 5.11](https://android.googlesource.com/platform/compatibility/cdd/+/refs/tags/android-wear-p-preview-2/5_multimedia/5_11_unprocessed-audio.md)), and a whistle is much softer than that. So the ear compares a tone with the noise of the room (`noise` of a look), and it needs 7 dB more than that. In the long note before the piece the page asks the visitor to go closer below 12 dB, for there the ear begins to lose a tone.
+- **The band comes off.** The ear knows what the loudspeaker plays and takes its frequencies away. For this it needs the delay, and it finds it in the clicks of the count: at most 1 ms wrong in our trials. Talk in the count hides them from the ear of a person, but not here: places that lie within .2 ms of each other are no chance. When the page is not sure, its best guess takes the band out, but it moves no note: without that, the band got 22 of 40 marks for somebody who only talked. With headphones there are no clicks to hear. Then the way of the sound counts as lateness of the player, and that comes off too.
+- **A tone that stands alone is the player, also under a louder band.** The band is loud at some places of the spectrum, and at others it has nothing. So the ear also compares a tone with the band at the places of its own partials. When it is 10 dB louder there, and at most 10 dB softer than the whole band, it is the player. With less strict limits the page takes the rest of the band, or a loudspeaker that distorts, for a player. `band` of a look is then the band at these places, so the judge and the picture use the same number.
+- **A whistle is one partial.** With the rest of a band between them, two of its periods fit better than one, and the ear heard the octave below the whistle. So for a whistle (`pure` of `earFor()`) each octave down costs five times as much as for the others. More is wrong: with ten times as much, who hums although he chose the whistle loses one note in eight.
+- **The delay can change while the music plays.** In six trials with a busy browser it did so each time, by .02 to .12 s. Then the ear takes the wrong sound away, and the band looks like a player. So each second the ear looks for the whole band in the last 1.4 s. When one place fits twice as well as all others, it goes there, and it learns the loudness of the band again. In 48 pieces that nobody played, with a change of .03 to .2 s, the marks went from 22 to 2 in a hundred, and the praise from 24 pieces to none. Who plays keeps his marks when all comes .35 s later: 99 in a hundred, and 80 before.
+- **An octave is no mistake.** Who sings, hums or whistles sounds one or two octaves beside the written note.
+
+### The picture
+
+While one plays, a ring and a dot stand under the notes. The ring is what the music asks, and the dot is the sound: above the ring it is high, below it low, small is soft and large is loud. Near is good: up to `wide` the dot touches the ring, and the check mark comes at any place where the judge gives one. `src/core/aid.js` does it.
+
+- **One table.** The picture and the judge read the same row of `KINDS`, and the picture takes off the same tuning. After the piece a tone that was too short for the picture gets the pitch of the judge. So they cannot tell two stories.
+- **What stays is as large as the ring.** On a phone one meter away, and from the corner of the eye, one cannot see the check mark in a smaller dot.
+- **After the piece the words and the picture speak of the same notes.** A strong ring stands at the notes of the one sentence, and the button plays the bars with most of them.
+- **Volume has no right value.** A microphone does not know how far away somebody stands. So the one long note before the piece finds how loud he plays when it is comfortable, and the picture shows what is softer or louder than that: up to 8 dB is even, from 12 dB it is much. A good clarinet goes up and down by 6 to 9 dB in a tune by itself. The signs of the score for soft and loud do not count, and the page never says that somebody did not play softer.
+- **It says nothing when it is not sure**: for a sound shorter than .12 s, for a pitch far away that does not stand for .2 s, and for the volume while the band covers the microphone.
+- **It is calm.** The pitch is the middle of .18 s, and of .34 s for a voice, so a vibrato does not shake the dot. Nothing flashes and nothing but the dot moves. Who wants less motion gets five heights and three sizes, and a change each .4 s at most.
+- **No color says anything alone.** Place and size say it, and the long note and the list after the piece say it in words too.
+- **No sign is red.** The dots, the strong rings and the zigzag have the ink of the page. The check mark lies over the dot and the ring, because a ring in the same ink would cut it into pieces. The color of sound is red in most styles, and a person who plays reads red signs as mistakes.
+
+### The judge
+
+A person is tuned a little high or low, and late in his own way. Neither is a fault. So the judge finds both numbers from the notes of the player, and takes them off first. A rule that looks at each note alone takes marks away from tunes that are right in themselves.
+
+Then it asks whether a friendly teacher would say "yes, that is the tune". Nobody has to say how good he is: all limits are for a beginner with little practice. They stand in one table, `KINDS` in `marks.js`, and `kindOf(player)` finds the row:
+
+| | Keys, valves, holes, frets | Violin family, trombone | Hum, sing | Whistle |
+| --- | --- | --- | --- | --- |
+| `right`: the picture says "Right" up to | 25 cents | 30 cents | 40 cents | 45 cents |
+| `near`: a note may lie beside his tuning by | 50 cents | 50 cents | 60 cents | 60 cents |
+| `wide`: beside a sure note, by | 50 cents | 60 cents | 90 cents | 90 cents |
+| `own`: his tuning, at most | 45 cents | 45 cents | 80 cents | 80 cents |
+| `beat`: a start may lie beside it by | .25 of a beat | .25 of a beat | .35 of a beat | .35 of a beat |
+| `off`: "a little high" begins at | 35 cents | 45 cents | 60 cents | 75 cents |
+| `often`: and it must come | 2 times | 2 times | 3 times | 3 times |
+
+His lateness is .25 s or .4 of a beat at most, for all. The reasons:
+
+- **Keys, valves, holes, frets.** The instrument makes the pitch. In recordings of beginners with a clarinet, a flute and a trumpet, nine of ten notes lie within 18 cents of the tuning of the player. 50 cents is the middle between two keys, so more would take the next note for this one.
+- **Violin family, trombone.** The hand finds the pitch. A child with a violin: nine of ten notes within 53 cents.
+- **Hum, sing.** We measured ten people who hum tunes in time ([HumTrans](https://huggingface.co/datasets/dadinghh2/HumTrans), 2,242 notes; its license is CC BY-NC 4.0, so nothing of it is in this repository). Half of the notes lie within 17 cents, nine of ten within 58, and within 90 for the four people who are least exact. From one note to the next, one step in ten is more than 80 cents too large or too small.
+- **Whistle.** Lips and tongue have even less to hold on to, and the tone slides. We have no recordings of beginners here, so it has the limits of a voice.
+
+How the judge works:
+
+- A note is right when its pitch was there for .42 of its time and its start was near. Talk seldom stands still for so long.
+- A mark comes about half a second after the start of the note, and it never goes away. When the first notes of somebody who sings high show his tuning, they get their marks too.
+- A note is **sure** when it is within `near` and cannot be the band. One that is not sure gets its mark only when a sure one with another name is at most three notes away. So it is for a note between `near` and `wide`, and for one that the band covers.
+- **What is left of the band in the microphone** is the main cause of marks for nobody. It gives itself away: 97 of 100 such notes lie within 10 cents of the printed pitch, and they are less than 3 dB louder than the band in the same microphone. Notes of a beginner lie farther away, or they are louder. So a note that looks like the band is not sure, and a note more than 1 dB softer than the band is not sure at any pitch.
+- **"It was quiet"** comes only when the microphone was 12 dB softer there than it is when he plays. Under a loud band the page does not know it, and it says nothing.
+- Who plays all of it in another octave gets no sign for that, only one kind sentence. The octave comes from his right notes: another tune is in no octave of this one.
+- Who holds one note while the tune moves gets the marks of its first notes only.
+- One wrong note does not move the tuning: notes with the same name count as one, and the tuning stays near the band until others agree.
+- A tune that is right in itself but a half step or more beside the band gets one kind sentence and no row of signs (`take.beside`).
+- A voice never gets the sign for another note, and "early" and "late" also only when they came three times.
+- One thing to try comes only when a problem came again: two or three times for an instrument, and four or five times for the pitch or the time of a voice.
+
+We measured with 880 calculated rooms of 16 notes, with the band of this page 6 dB softer than the player. The players and singers are recordings, beginners among them, and the whistle is calculated. The limits were set with 420 of them, and the other 460 gave the same picture. The beginners in them are unsteady by 30 or 55 cents from note to note, sink by 40 to 70 cents, slide into their notes, come .05 to .2 s late and uneven by .06 s, breathe, leave two notes out, or do all of it at once:
+
+| | Keys, valves, holes, frets | Violin, trombone | Hum, sing | Whistle |
+| --- | --- | --- | --- | --- |
+| A beginner: notes with a mark | 95 % | 97 % | 99.7 % | 98 % |
+| Rounds with seven of eight marks | 97 of 108 | 67 of 72 | 108 of 108 | 72 of 72 |
+| Unsteady by 80 cents | 79 % | 81 % | 100 % | 99 % |
+| The ten people of HumTrans | | | 94 % | |
+| The loudspeaker as loud as the beginner | 91 % | 95 % | 97 % | 88 % |
+| The loudspeaker 3 dB louder | 84 % | 89 % | 84 % | 77 % |
+| A note that is a half step wrong | 21 % | 6 % | 42 % | 47 % |
+| A note that is a whole step wrong | 0 % | 0 % | 0 % | 0 % |
+| The band alone | 0 % | .4 % | .3 % | .4 % |
+| Somebody talks | 1 % | 1 % | 5 % | 1 % |
+| Another tune | 1 % | 0 % | 7 % | 11 % |
+
+We tried it again with whole pieces, other players and other rooms. Of the notes of people who play well, 5,564 of 5,570 got a mark. Nobody played in 88 rounds: marks for .9 % of the notes, and no kind word for it. Talk, also in the count: .4 %, and 5 % as a voice. Another tune from the first note on: 9 %, and 15 % when it was hummed, because each octave counts. Then the page says that it heard other notes in many bars.
+
+Three things cannot be had at once, and this is the choice:
+
+- **A wide limit takes wrong half steps too.** For a voice and a whistle the page is kind: nearly half of the wrong half steps get a mark, and a whole step never does. For an instrument a wrong key is a half step, so there the limit stays. Who plays one of them 80 cents beside the note, now high and now low, gets four of five marks.
+- **A loud loudspeaker covers the player.** Headphones help, or a softer loudspeaker. A player who is exactly on the pitch of the band and softer than it cannot be told from it, and gets few marks.
+- **A held note is right now and then.** When the tune begins with the same note three times, who holds it gets three marks.
+
+Do not set these limits with one person, and do not make those for instruments wider because of a voice. To try new ones, run players who are right, players who are wrong, and nobody.
+
+### Problems of the sound
+
+The trials used notes that professional players made badly on purpose ([Good-sounds](https://zenodo.org/records/4588740)), good notes of other collections, and recordings of beginners:
+
+| Sign | For | Found | False alarms |
+| --- | --- | --- | --- |
+| A squeak | Clarinet, saxophone | 28 of 28 up to F5, 35 of 44 up to the highest notes. Beside a band 14 dB softer 16 of 28, and 8 dB softer 5 of 28. Shorter than .1 s: few | None in about 4,800 good notes |
+| The start cracked | Winds | Trumpet 15 of 38 | None in 853, 3 in 2,624 of real chorales |
+| The bow scratched | Violin | 33 of 36 and 17 of 36 | 3 in 853 |
+
+`problems.js` finds more kinds: a pitch that sways or sinks, a slide, a note that stops early. They are for one long note. In a piece they are not sure enough for beginners. Nobody can hear air in the tone, or a harsh or weak tone, surely enough: good and bad notes look too much alike.
+
 ## Firefox on Android
 
-Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms, and a phone cannot fill it in time: all sound crackles ([bug 2087144](https://bugzilla.mozilla.org/show_bug.cgi?id=2087144)). An `<audio>` element is clean, but only while no `AudioContext` is open. So the page opens none there. `byFile()` in `src/sound/way.js` decides it. `?sound=file` takes this way in each browser, and `?sound=live` the normal one.
+Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms, and a phone cannot fill it in time: all sound crackles ([bug 2087144](https://bugzilla.mozilla.org/show_bug.cgi?id=2087144)). An `<audio>` element is clean, but only while no `AudioContext` plays. So the page plays nothing through one there. One that only listens to a microphone did no harm on a phone with Firefox 162. `byFile()` in `src/sound/way.js` decides it. `?sound=file` takes this way in each browser, and `?sound=live` the normal one.
 
 | File | What it does |
 | --- | --- |
@@ -299,7 +433,7 @@ Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms,
 - `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last quarter of a second, as for the sound card.
 - **The clock of an element is late there, and the page puts it right by 65 ms.** We measured it with the microphone of one phone, in Firefox 162. The sound was there 49 ms before its time on the clock. No sound can arrive before it is played, so the clock is 49 ms late or more. A sound through an `AudioContext` on the same phone shows how long the microphone can need at most. So the clock is 91 ms late at most, and 65 ms is the best guess. We do not know if other phones are the same. If the clock of a phone is right, the picture is 65 ms early there. Viewers of television notice a picture that is early only from about 125 ms on, and one that is late from 45 ms on ([ITU-R BT.1359-1](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf)).
 - `lateness()` in `way.js` has this number, for the same browsers in which `byFile()` takes the way of the element. `FilePlayer.delay` gives it to all that one sees with a sound, and to the moment of a tap. In each other browser it is 0, also with `?sound=file`.
-- The clock jumps at both ends of an element. In the first tenth of a second and after the last samples have been handed over, Firefox tells which samples the mixer of Android has read, and not which ones one hears ([`aaudio_stream_get_position`](https://github.com/mozilla-firefox/firefox/blob/FIREFOX-ANDROID_162_0_RELEASE/media/libcubeb/src/cubeb_aaudio.cpp)). On the phone the clock was 100 ms further ahead at the start than in the middle, and 150 to 170 ms further at the end. In the middle it is late, so that is less beside the sound: about 35 to 105 ms ahead. So `Reel.clock` begins only after .1 seconds, and a piece has .4 seconds of silence behind it (`after`). Use `Reel.clock` for a new picture, and not `Reel.time`. `Reel.time` and `Reel.now` say what the element still has, and there nothing is put right.
+- The clock jumps at both ends of an element. In the first tenth of a second and after the last samples have been handed over, Firefox tells which samples the mixer of Android has read, and not which ones one hears ([`aaudio_stream_get_position`](https://github.com/mozilla-firefox/firefox/blob/FIREFOX-ANDROID_162_0_RELEASE/media/libcubeb/src/cubeb_aaudio.cpp)). On the phone the clock was 100 ms further ahead at the start than in the middle, and 150 to 170 ms further at the end. In the middle it is late, so that is less beside the sound: about 35 to 105 ms ahead. So `Reel.clock` begins only after .1 seconds, and a piece has .4 seconds of silence behind it (`after`). Use `Reel.clock` for a new picture, and not `Reel.time`. `Reel.time` and `Reel.now` say what the element still has, and there nothing is put right. Who compares the microphone with the music finds its place once, between the start and the end, and keeps it.
 - `sound.wake().createGain()` and its like do not work there. The page then shows one line with a link to the bug.
 
 ## A report of a sound

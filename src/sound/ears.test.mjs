@@ -1,0 +1,43 @@
+// The ears of a room with a calculated microphone, band and player, on a clock that runs only when the test says so. node --test src/sound/ears.test.mjs
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { hz } from '../core/music.js'; import { Ears } from './ears.js'; import { hearing } from './hearing.js';
+const RATE = 48000, BEAT = .6, LEAD = .5, CLICKS = [0, .6, 1.2, 1.8], TUNE = [60, 62, 64, 65, 64, 62, 60, 60].map((midi, i) => ({ t: 2.4 + i * BEAT, d: BEAT, midi, sign: `${i}` })), LONG = 8, clarinet = { section: 'woodwind', id: 'clarinet' };
+const tone = (x, t, midi, len, loud) => { const o = Math.round(t * RATE), n = Math.round(len * RATE); for (let i = 0; i < n && o + i < x.length; i++) { const s = i / RATE, e = Math.min(1, s / .02, (len - s) / .04); for (let h = 1; h < 8; h++) x[o + i] += loud * e * .6 ** (h - 1) * Math.sin(2 * Math.PI * h * hz(midi) * s + h * h % 7); } };
+/** What the loudspeaker plays, and its first sample is LEAD seconds before second 0 of the piece. */
+const BAND = (() => { const x = new Float32Array(LONG * RATE); for (const t of CLICKS) { const o = Math.round((t + LEAD) * RATE); for (let i = 0; i < 2400; i++) { const s = i / RATE; x[o + i] += .3 * Math.exp(-s / .01) * Math.sin(2 * Math.PI * 1046 * s); } } for (const { t, d } of TUNE) tone(x, t + LEAD, 43, d - .04, .03); return x; })();
+
+/** A room: the sound x of its microphone, and each thing that the page opens or closes. slow: seconds that the thread needs for a block. */
+function room(t, x = new Float32Array(RATE * 12), { slow = 0, ask = async () => {}, zeros = () => false } = {}) {
+  let now = 1000, mic = null, free = 0; const log = [], sent = [], open = new Set(); t.mock.method(performance, 'now', () => now); t.mock.timers.enable({ apis: ['setTimeout'] });
+  const tools = {
+    ask: async echo => { log.push(`ask ${echo}`); await ask(); const track = { stop() { open.delete(track); } }; open.add(track); return { getTracks: () => [track], echo }; },
+    openEar: async () => { const answer = hearing(), jobs = []; log.push('ear'); return { jobs, send: m => { sent.push(m.tape ? 'tape' : Object.keys(m)[0]); const a = answer(m); if (!slow || !m.block) return Promise.resolve(a); free = Math.max(free, now) + slow * 1000; return new Promise(r => setTimeout(r, free - now, a)); }, end() { log.push('ear over'); } }; },
+    listen: async (stream, on) => { let i = 0; const from = now, track = stream.getTracks()[0], m = { rate: RATE, holes: 0, at: ms => (ms - from) / 1000, heard() { m.notes++; }, notes: 0, close() { track.stop(); if (mic === m) mic = null; }, step() { if (!open.has(track)) return; const b = zeros(stream.echo) ? new Float32Array(1024) : x.slice(i, i + 1024).map(v => v + 1e-5); i += 1024; on.on(b, (i - 1024) / RATE); if (zeros(stream.echo) && i > RATE) on.silent(); }, on }; mic = m; return m; },
+  };
+  const rest = async () => { for (let k = 0; k < 25; k++) await Promise.resolve(); }, told = [], ears = new Ears(why => told.push(why ?? 'open'), tools);
+  return { ears, log, sent, told, open, rest, get mic() { return mic; }, get now() { return now; }, async run(secs, each = () => {}) { for (let k = 0; k < secs * RATE / 1024; k++) { now += 1024 / RATE * 1000; t.mock.timers.tick(1024 / RATE * 1000); mic?.step(); each(); await rest(); } } };
+}
+const opened = async r => { const p = r.ears.open(); await r.rest(); await r.run(.05); assert.equal(await p, true); };
+
+test('a whole piece: the clock of the music and the one of the microphone become one, though single looks at it are wrong, and the band comes off', async t => {
+  const WAY = .11, FROM = 1.3, x = new Float32Array(RATE * 10); BAND.forEach((v, i) => { const k = i + Math.round((FROM - LEAD + WAY) * RATE); if (k < x.length) x[k] += .5 * v; }); for (const n of TUNE) tone(x, FROM + WAY + n.t, n.midi, n.d - .06, .05);
+  const r = room(t, x); await opened(r); const got = { events: [], delay: null }, zero = 1 + FROM, play = { get waiting() { return r.now / 1000 < zero - LEAD; }, heard: ms => ms / 1000 - zero + (Math.round(ms) % 7 ? 0 : .09) }; // the first sample of the microphone came at second 1 of the page
+  const one = r.ears.piece({ player: clarinet, notes: TUNE, clicks: CLICKS, lead: LEAD, hear: a => { got.events.push(...a.events); got.delay ??= a.delay; } }); for (let k = 0; k < BAND.length; k += RATE) one.echo(BAND.slice(k, k + RATE), k / RATE, RATE); await r.run(9, () => one.look(play)); await one.end();
+  assert.ok(got.delay?.ok && Math.abs(got.delay.by - WAY) < .03, `${got.delay?.by}`); for (const n of TUNE) assert.ok(got.events.some(e => Math.abs(e.midi - n.midi) < .3 && Math.abs(e.t - n.t) < .05), `note ${n.sign}`); assert.equal(r.sent.filter(m => m === 'begin').length, 1); assert.ok(r.mic.notes > 100); assert.ok(r.ears.on, 'it stays open for the next piece'); assert.equal(one.lost(), 0); r.mic.holes += 47; assert.ok(Math.abs(one.lost() - 1 / 9) < .02, 'one second of nine never came');
+});
+test('when nobody needs the sound, nothing of it goes to the thread, and what one piece still has to say does not reach the next one', async t => {
+  const x = new Float32Array(RATE * 9); tone(x, .1, 64, 8, .1); const r = room(t, x, { slow: .015 }); await opened(r); await r.run(1); assert.deepEqual(r.sent, []); const first = [], second = []; r.ears.note({ player: clarinet, midi: 64, hear: a => first.push(a), off() {} }); await r.run(1); assert.ok(first.length > 30 && first.at(-1).looks[0].midi > 63.9); const n = first.length; r.ears.note({ player: clarinet, midi: 64, hear: a => second.push(a), off() {} }); await r.run(1); assert.ok(second.length > 30); assert.equal(first.length, n); assert.ok(second.every(a => a.looks.every(l => l.t > -.1 && l.t < 1.1)), 'its seconds begin again'); r.ears.rest(); assert.equal(r.sent.at(-1), 'end', 'the thread forgets what it has'); const m = r.sent.length; await r.run(1); assert.equal(r.sent.length, m); const third = []; r.ears.note({ player: clarinet, midi: 64, hear: a => third.push(a), off() {} }); await r.run(1); assert.ok(third.length > 30, 'and it hears the next one');
+});
+test('a device that cannot follow: after four seconds the microphone closes and the room hears why. A moment of work after the count is no reason', async t => {
+  const r = room(t, undefined, { slow: .03 }); await opened(r); let why = null; r.ears.note({ player: clarinet, midi: 64, hear() {}, off: w => { why = w; } }); await r.run(4); assert.equal(why, null); await r.run(6); assert.equal(why, 'slow'); assert.deepEqual(r.told, ['open', 'slow']); assert.equal(r.open.size, 0); assert.ok(!r.ears.on);
+  const q = new Ears(); Object.assign(q, { mic: { at: () => 100 }, close() { assert.fail('too early'); } }); let now = 0; t.mock.method(performance, 'now', () => now); for (now = 0; now < 3000; now += 100) q.follow(98); q.follow(99.9); for (; now < 6000; now += 100) q.follow(98);
+});
+test('who says no, and who leaves before the browser has asked, has no open microphone', async t => {
+  const no = Object.assign(new Error('no'), { name: 'NotAllowedError' }), r = room(t, undefined, { ask: async () => { throw no; } }); await assert.rejects(r.ears.open(), no); assert.deepEqual([r.open.size, r.ears.on, r.log], [0, false, ['ask false']], 'and no thread for him');
+});
+test('who leaves while the browser still asks gets no microphone', async t => { let yes; const r = room(t, undefined, { ask: () => new Promise(done => { yes = done; }) }), p = r.ears.open(); r.ears.close(); yes(); assert.equal(await p, false); assert.deepEqual([r.open.size, r.ears.on, r.told], [0, false, []]); });
+test('the microphone goes away in the middle: the piece hears of it once, and the thread forgets all', async t => { const r = room(t); await opened(r); const why = []; r.ears.note({ player: clarinet, midi: 64, hear() {}, off: w => why.push(w) }); await r.run(.2); r.mic.on.off('lost'); await r.run(.2); assert.deepEqual([why, r.told, r.log.at(-1), r.ears.on], [['lost'], ['open', 'lost'], 'ear over', false]); });
+test('a phone that gives only zeros is asked once more with the other echo, and not a third time', async t => {
+  const r = room(t, undefined, { zeros: echo => !echo }), p = r.ears.open(); await r.rest(); await r.run(1.5); assert.equal(await p, true); assert.deepEqual(r.log, ['ask false', 'ear', 'ask true']); assert.equal(r.open.size, 1);
+});
+test('a microphone that gives nothing at all is closed again with an error', async t => { const r = room(t), p = r.ears.open().catch(e => e); await r.rest(); for (let k = 0; k < 11; k++) { t.mock.timers.tick(1000); await r.rest(); } assert.match((await p).message, /did not start/); assert.deepEqual([r.open.size, r.ears.on], [0, false]); });

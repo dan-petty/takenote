@@ -38,7 +38,7 @@ test('a stop ends the tape, also while it is mixed, and without a mixer all note
   t.mock.method(console, 'warn', () => {}); played.length = 0; sound.ahead = async () => { throw new Error('The mixer is too slow.'); }; perform(tune, sound, {}); await run(6); assert.deepEqual(played.map(v => v.note), [60, 61, 62, 63, 64]);
 });
 test('the player learns who is silent and in which room they play, and a live note fits to the tape', async t => {
-  const { sound, played, run } = studio(t), seen = mixing(sound); let ended = 0; perform(tune, sound, { hears: e => e.voice === 1, place: { room: 'church', of: () => ({ pan: .3 }) }, end: () => ended++ }); await run(6); assert.deepEqual(seen.list.map(n => n.note), [61, 63]); assert.deepEqual(seen.more.silent.map(n => n.note), [60, 62, 64]); assert.equal(seen.more.room, 'church'); assert.equal(seen.list[0].place.pan, .3);
+  const { sound, played, run } = studio(t), seen = mixing(sound); let ended = 0; perform(tune, sound, { hears: e => e.voice === 1, place: { room: 'church', of: () => ({ pan: .3 }) }, echo: sound.wake, end: () => ended++ }); await run(6); assert.equal(seen.more.echo, sound.wake, 'the ear that listens to the visitor gets the tape'); assert.deepEqual(seen.list.map(n => n.note), [61, 63]); assert.deepEqual(seen.more.silent.map(n => n.note), [60, 62, 64]); assert.equal(seen.more.room, 'church'); assert.equal(seen.list[0].place.pan, .3);
   assert.deepEqual(played.map(v => [v.note, v.gain]), [[61, .3], [63, .3]]); for (const v of played) near(v.when, seen.from + v.note - 60, 1e-9); assert.equal(ended, 1); assert.equal(seen.stopped, 0, 'the room rings on after the last note');
 });
 test('free players leave the beat a little, and the drawing still follows the score', async t => {
