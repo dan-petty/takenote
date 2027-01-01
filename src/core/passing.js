@@ -30,10 +30,10 @@ export function turned(bars, page, t, span) { const i = Math.max(0, bars.findLas
  * The largest picture of the tracks in a room of w x h pixels, for a viewer at the angles az and pol. x runs along the tracks, z to the viewer.
  * back, front: the depth of all tracks. foot(scale): the last line in front that must be seen. music: where the notes begin. long(scale): the longest track that is of use.
  * things(scale): the boxes of all that stands before and on the tracks, { l, t, r, b } in pixels from the place of the origin. blocks: boxes in the room that must stay free. bleed: the tracks go on beyond the right side of the room.
- * worth(scale): 0 to 1, what the picture is worth at this scale, because small things are hard to read.
+ * worth(scale): 0 to 1, what the picture is worth at this scale, because small things are hard to read. least: no picture has a smaller scale.
  * Returns { scale, long, x, y }: the pixels of a unit, the length of the tracks, and the place of the origin in the room; null if there is no room.
  */
-export function largest({ w, h, az, pol, back, front, foot, music, long, things, blocks = [], bleed = false, worth = () => 1, pad = 8, gap = 6 }) {
+export function largest({ w, h, az, pol, back, front, foot, music, long, things, blocks = [], bleed = false, worth = () => 1, least = 0, pad = 8, gap = 6 }) {
   const c = Math.cos(az), s = Math.sin(az), p = Math.cos(pol), side = (bleed ? front : back) * s / c, half = bleed ? (front - back) * s / c / 2 : 0; let best = null;
   const at = (scale, boxes, part) => {
     const low = Math.min(...boxes.map(b => b.t)), first = Math.min(...boxes.map(b => b.l)), use = long(scale); let x = pad - first;
@@ -42,6 +42,6 @@ export function largest({ w, h, az, pol, back, front, foot, music, long, things,
       const y = pad - low + free * part; let more = 0; for (const b of boxes) for (const q of blocks) if (b.l + x < q.r + gap && b.r + x > q.l - gap && b.t + y < q.b + gap && b.b + y > q.t - gap) more = Math.max(more, q.r + gap - b.l - x);
       if (more < .01) return { scale, long: len, x: x + (all - len) * scale * c / 2, y, area: scale * scale * (Math.min(len, all - half) - music) * worth(scale) }; x += more;
     } return null;
-  }, look = (from, to, n) => { for (let i = 0; i <= n; i++) { const scale = from * (to / from) ** (i / n), boxes = things(scale); for (const part of [.5, .75, 1, .25, 0]) { const f = at(scale, boxes, part); if (f && (!best || f.area > best.area * 1.002)) best = f; } } };
+  }, look = (from, to, n) => { to = Math.max(to, least); for (let i = 0; i <= n; i++) { const scale = from * (to / from) ** (i / n), boxes = things(scale); for (const part of [.5, .75, 1, .25, 0]) { const f = at(scale, boxes, part); if (f && (!best || f.area > best.area * 1.002)) best = f; } } };
   const top = h / ((front - back) * c * p); look(top, top * .15, 24); if (best) look(best.scale * 1.07, best.scale / 1.07, 14); return best;
 }

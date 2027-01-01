@@ -1,12 +1,14 @@
 // The MetroGnome who leads a piece that perform() plays, on the stage and beside a score: he gives the upbeat, follows the tempo with its holds, and knows who comes in when.
 import { gnome, SIZE } from '../instruments/build/gnome.js';
-import { tower } from '../instruments/build/tower.js';
+import { TOWER, tower } from '../instruments/build/tower.js';
 import { learn } from './acting.js';
 import { follow, pose } from './beat.js';
 import { mime } from './mime.js';
 /** A visitor can send him away. The choice stays on this device. */
 const KEPT = 'takenote-gnome'; let kept = true; try { kept = localStorage.getItem(KEPT) !== 'off'; } catch { /* a private window can refuse it */ }
 export const wanted = { get on() { return kept; }, set on(v) { kept = !!v; try { localStorage.setItem(KEPT, v ? 'on' : 'off'); } catch { /* it holds until the page closes */ } } };
+/** So much larger than elsewhere he is on the page The Stage, and his tower with him, and beside a score. */
+export const LARGE = 1.2;
 /** On a stage he always faces the players, as everybody does who leads. His tower takes the place of the conductor and his podium, and it stands a little nearer to the audience, because then most players see the point of his staff between the others, and the viewer sees more of it over the empty floor. */
 export const before = node => { node.rotation.y = Math.PI; node.position.set(0, 0, .6); return node; };
 /** Where no line of a label may cross him, as the viewer sees him: four corners around him and the way of his staff, and on a stage four more around his tower. */
@@ -25,10 +27,10 @@ export const ABOVE = { look: [.36, .95], reach: [[SIZE.left, 0, -.2], [.3, SIZE.
  * follow(show, done): show is what perform() gives back, or null at the end. done: it was played to its end, so he bows. busy: he leads, bows, or still lowers his arm. tick(): call it in each picture; it draws nothing when nothing moves.
  */
 export function leader({ eng, kit, still }, { box = true, size = 1, era = 0, people = 0, look = ABOVE.look, reach = ABOVE.reach, turns = false } = {}) {
-  if (era) box = false; const { T } = kit, man = gnome(kit, { box }), high = era ? tower({ eng, kit }, man, era, people) : null, node = kit.group(high?.node ?? man.node), he = mime({ eng, still }, man, { turns }), own = kit.framing([new T.Box3(...reach.map(p => new T.Vector3(...p)))], ...look), upright = new T.Quaternion().setFromEuler(new T.Euler(look[1] - Math.PI / 2, look[0], 0, 'YXZ')).invert(); node.scale.setScalar(size); node.userData.label = { name: 'The MetroGnome', note: `He beats the time of this piece.${era ? ' His tower is three feet high, and each style of drawing has another one.' : ''}` }; let score = null, beats = [], body = [], pace = 0, show = null, lit = 0;
+  if (era) box = false; const { T } = kit, man = gnome(kit, { box }), high = era ? tower({ eng, kit }, man, era, people) : null, node = kit.group(high?.node ?? man.node), he = mime({ eng, still }, man, { turns }), own = kit.framing([new T.Box3(...reach.map(p => new T.Vector3(...p)))], ...look), upright = new T.Quaternion().setFromEuler(new T.Euler(look[1] - Math.PI / 2, look[0], 0, 'YXZ')).invert(); node.scale.setScalar(size); node.userData.label = { name: 'The MetroGnome', note: `He beats the time of this piece.${era ? ` His tower is ${(TOWER.high * size).toFixed(1)} m (${(TOWER.high * size / .3048).toFixed(1)} feet) high, and each style of drawing has another one.` : ''}` }; const foot = (high?.foot ?? 0) * size; let score = null, beats = [], body = [], pace = 0, show = null, lit = 0;
   const light = v => { v = Math.round(v * 12) / 12; if (!box || v === lit) return; man.light(lit = v, true); eng.stir(man.lamp); };
   return {
-    node, wide: own.aspect, sign: { n: 'MetroGnome' /* in the place of the number, so a phone shows it too */, keep: true, under: () => { const down = new T.Vector3(0, -1, 0).applyQuaternion(eng.cam.quaternion).setY(0); return node.getWorldPosition(new T.Vector3()).add(down.setLength(down.length() > .01 ? high?.foot ?? 0 : 0)); }, near: 130 /* a longer line would run through all players, and so one finds him sooner without a name */, at: () => node.getWorldPosition(new T.Vector3()).add(new T.Vector3(-(high?.foot ?? 0), 0, 0).applyQuaternion(eng.cam.quaternion)) },
+    node, wide: own.aspect, sign: { n: 'MetroGnome' /* in the place of the number, so a phone shows it too */, keep: true, under: () => { const down = new T.Vector3(0, -1, 0).applyQuaternion(eng.cam.quaternion).setY(0); return node.getWorldPosition(new T.Vector3()).add(down.setLength(down.length() > .01 ? foot : 0)); }, near: 130 /* a longer line would run through all players, and so one finds him sooner without a name */, at: () => node.getWorldPosition(new T.Vector3()).add(new T.Vector3(-foot, 0, 0).applyQuaternion(eng.cam.quaternion)) },
     room: () => around(eng, T, man),
     stand(x, y, high) { const k = high / own.height / eng.scale(); node.scale.setScalar(k); node.quaternion.copy(eng.cam.quaternion).multiply(upright); node.position.copy(eng.unproject(x + high * own.aspect / 2, y + high / 2, -.8)).sub(new T.Vector3(...own.target).multiplyScalar(k).applyQuaternion(node.quaternion)); }, // close to the viewer, so nothing of the drawing stands before him
     lead(next, from = 0, speed = 1, seats = null) {

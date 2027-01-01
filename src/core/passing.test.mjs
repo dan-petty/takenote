@@ -58,3 +58,8 @@ test('no track is longer than it is of use, and where there is no room there is 
   assert.ok(largest({ ...view, w: 1400, h: 500, long: () => 20 }).long <= 20); assert.equal(largest({ ...view, w: 15, h: 15 }), null);
   const on = largest({ ...view, w: 486, h: 400, bleed: true }), off = largest({ ...view, w: 486, h: 400 }); assert.ok(corners(on, view)[1][0] >= 480, 'on a phone each track goes on to the side of the screen'); assert.ok(on.area >= off.area);
 });
+
+test('a limit keeps the drawing large, and a limit that is too large leaves no picture', () => {
+  const room = { ...view, w: 486, h: 400, blocks: [{ l: 0, t: 0, r: 200, b: 130 }] }, free = largest(room), kept = largest({ ...room, least: free.scale * 1.1 }); assert.ok(kept.scale >= free.scale * 1.1 && kept.long < free.long, `${kept.scale}`);
+  assert.equal(largest({ ...room, least: 400 }), null);
+});
