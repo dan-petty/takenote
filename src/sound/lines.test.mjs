@@ -94,3 +94,7 @@ test('the tape gets these lines, and the loudness of the piece knows the breath'
   const mine = [[0, 0]], [a] = sung([{ note: 60, at: 1 }]), [b] = sung([{ note: 60, at: 1, breath: mine }]); assert.ok(a.lead > 0 && a.lead <= .06); near(a.at, (1 - a.lead) * R, 1); near(a.w, R, 0); assert.equal(b.breath, mine); const first = sung([{ note: 60, at: 0 }])[0]; assert.equal(first.at, 0); near(first.lead, 0, 1e-9);
   const gain = d => { let g = 0; const mix = mixer(m => { g = m.gain; }), { notes } = sorted([{ id: 'tenor', note: 60, force: .7, voice: 0, at: 0, dur: 2, vibrato: [], breath: [[0, d]], place: { pan: 0, far: 0, players: 2, spread: 0 } }], about, R); mix({ turn: 1, rate: R, room: null, notes, others: [], samples: [{ key: 'tenor/60', data: padded(sine(261.6256, 2)), loop: [.5 * R, 1.5 * R] }], keys: ['tenor/60'] }); mix({ turn: 1, next: R / 2 }); return g; }; near(db(gain(-6) / gain(0)), 6, .1);
 });
+test('a breath can close a note early, in 35 ms and without a click', () => {
+  const n = { id: 'tenor', note: 69, held: true, dur: 1.5, force: .6, enter: 0, swell: 0, vibrato: [], breath: [[.4, 0], [.435, -60]] }, a = alive(n, sound(sine(440)), 1, R, dice(3), 0, 440), out = new Float32Array(256 * 120), one = new Float32Array(256); for (let i = 0; i < out.length; i += 256) { a.read(one, 0, 256, 2000); out.set(one, i); } const level = t => db(rms(out.slice(t * R, t * R + 218)));
+  near(level(.39), level(.3), 1); assert.ok(level(.445) < level(.3) - 40); assert.ok(above(out, 6000) < above(out.slice(0, .38 * R), 6000) + 3, `${above(out, 6000)} dB`);
+});

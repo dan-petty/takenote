@@ -133,7 +133,8 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | `src/sound/sinc.js` | Reads a sound between its samples |
 | `src/sound/simd.js` | The same sum in WebAssembly, for browsers that have it |
 | `src/sound/steps.js` | Cuts long work into small steps, so that the page does not stand |
-| `src/sound/alive.js` | Held notes that keep changing |
+| `src/sound/lines.js` | How long a player takes from one pitch to the next, and what a singer does by himself |
+| `src/sound/alive.js` | Held notes that keep changing, and that follow the lines of their pitch and their breath |
 | `src/sound/answer.js` | Strings that nobody plays: they answer and ring on |
 | `src/sound/room.js` | The room |
 | `src/sound/level.js` | The loudness of a piece, and the limiter |
@@ -156,7 +157,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 ### Alive
 
 - **Start and end.** Held notes begin in 10 to 60 ms and end in 120 to 400 ms. It depends on the family, the force and the length. Plucked and struck notes keep their attack. A key that somebody plays by hand answers at once. Only the first key of an instrument waits for its recording. When that key is up again before, its short note still sounds, if the recording is there within 400 ms of the touch. Only a held note far above its recording gets a rise of 6 ms there, because its own rise becomes as short as its waves.
-- **Bound notes.** When the score has a slur, two notes cross in 30 to 70 ms, and the new one begins behind its attack. Voices, bows and trombones also slide a little. In a score without slurs, notes that touch each other bind for a shorter time.
+- **Bound notes.** When the score has a slur, two notes cross in 30 to 70 ms, and the new one begins behind its attack. Up to seven half steps both follow one line from the old pitch to the new one, so nobody hears two pitches. Fingers need 20 to 40 ms for it. This is our guess: we measured none. In a score without slurs, notes that touch each other bind for a shorter time, and the pitch does not move. Sung notes always bind, see [singers](#strings-that-answer-and-notes-that-change).
 - **Sections.** Two to four players stand for a section. They differ a little in time, pitch, tone and place. Together they are as loud as one.
 - **The same note again** takes the next recording or another pitch correction, another tone and another start point.
 - **Expression.** The rules are from the KTH rule system for musical performance. We read [A. Friberg, R. Bresin and J. Sundberg, Overview of the KTH rule system for musical performance, 2006](https://continuum-hypothesis.com/music/kth.pdf), and for the last bars [H. Honing, The final ritard, 2003](https://www.mcg.uva.nl/mmm-2003/papers/mmm-63.pdf), which gives the formula of Friberg and Sundberg (1999). The amounts are our own and small:
@@ -175,7 +176,7 @@ One note moves at most 15 ms against the others. The curve of the tempo is the s
 
 ### Strings that answer and notes that change
 
-Two things happen in a piece. The first needs another instrument. They change pitch, strength and color, and never the time of a note. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once. We also let the players bend their notes to pure intervals, but in a comparison by ear all three pairs were better without it.
+Three things happen in a piece. The first needs another instrument. They change pitch, strength and color, and never the time of a note in the score. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once. We also let the players bend their notes to pure intervals, but in a comparison by ear all three pairs were better without it.
 
 **1. Free strings ring along** (`answer.js`).
 
@@ -188,6 +189,28 @@ Two things happen in a piece. The first needs another instrument. They change pi
 - *Fact.* A recording of a long note is a loop of .3 to 6 seconds, and each turn is the same. Players change all the time: in twelve long notes of free recordings we measured slow changes of about 1.8 cents and .8 dB. And a bow has an end: in whole notes of 4 seconds violinists draw it at about 15 cm/s, in half notes at 30 cm/s ([E. Schoonderwaldt, Mechanics and acoustics of violin bowing, 2009](https://www.speech.kth.se/publications/pdfs/schoonderwaldt_e.pdf)).
 - *Our choice.* In a note of a second or more the pitch wanders by 1 to 2 cents and the strength by about .5 dB. The strength also goes up by .7 dB to the middle of each bow or breath, and a stronger tone is brighter. Nothing of it is regular, so it is no vibrato, and each player has other changes. A loud bow lasts about 2.6 seconds and a soft one 5.5. A longer note has as many equal bows as come nearest to that, with a dip of 3 dB where the bow turns. Lips, reeds and voices start up to 5 cents off and settle at once. The sound goes back in its loop by another length each time, where the wave fits. In a section two players change like this. Organs and machines stay steady.
 - *When the score makes a held note louder or softer*, it leads the strength, and the bow and the breath have no middle of their own: that would work against it. The rest goes on. The brightness follows only 3 dB of the change, because our recordings are as bright with each force, and the next note is one of them.
+
+**3. A singer has one throat** (`lines.js`).
+
+- *Fact.* We measured 20 trained singers of [VocalSet](https://zenodo.org/records/1442513) (CC BY 4.0): 1078 steps from note to note, 1066 notes with vibrato and 261 first notes. For a half step up the pitch needs about 75 ms, for a whole one 95, for more 130, and down about 70. The sound goes on, 1 to 3 dB softer for a moment. The vibrato opens: its first half waves have 55, 70 and 90 % of the whole width after a rest, and 76, 80 and 96 % after a join. A first note rises in 70 to 220 ms and begins about 45 cents too high or too low. The last note before a rest falls in about .18 s. The notes of a song differ by 4.7 dB, and an octave higher is about 11 dB louder.
+- *All sung parts.* A singer never has two pitches at the same time. Notes that touch each other join along one line, and its time changes by up to 30 % from note to note. In the chords of a choir each voice goes to a near note, and no voice crosses another one: `throats()` finds the way with the shortest steps. The same note once more begins again.
+- *A singer who is alone* also gets a vibrato, a beginning, an end and a strength for each note, as in the numbers above. The vibrato goes on over a join. Each note has its own width and its own speed, and a note under .35 s has none. The width is that of our recordings of each voice. The movement in the recording itself is held still: `contour()` finds it once, when the recording arrives, in about a millisecond. An octave higher is 7 dB louder. That is less than the singers did, and it is our choice. All notes of the part together are as loud as before. In a section nobody hears one single singer, so a section gets none of this.
+- *Bows keep the movement of their recordings.* In our violin it is 8 to 21 cents, a quarter of that of a soprano, and the cello opens it by itself. We have no measure of a violinist in a phrase.
+
+A piece can also say it for each note. These keys go with a note in the list for `ahead()`, and what a note says counts more than what the singer does by himself:
+
+| Key | What it says |
+| --- | --- |
+| `path: [[second, cents], ...]` | Where the pitch goes beside the note. The seconds count from the start of the note |
+| `vibrato: [[second, cents], ...]` | The turns of the vibrato. An empty list holds the recording still |
+| `breath: [[second, dB], ...]` | The strength, not above 0. Softer is also darker |
+| `glide: [from, to]` | The pitch comes from the last note between these seconds around the start, and both notes are one breath. It also joins two notes of the same pitch |
+| `cross: seconds` | How long both sounds cross in a join. Without it: 42 to 70 ms |
+
+- All lines are smooth, and they turn only at their points. They are in real seconds, also when the music is slower. So a throat keeps its speed.
+- A line goes on through a change of the sung sound when the two notes have `glide`. Both sounds must belong to one id of `sounds.json`, because a part is one voice on one instrument.
+- A note that stops early, as before a consonant, needs no key of its own: `breath: [[.4, 0], [.435, -60]]` closes it in 35 ms.
+- `perform()` does not pass these keys on yet, because no score has them.
 
 All of it costs the mixer time: nearly nothing in a piece of short notes, and up to half as much again in a small piece of long ones. The next part says how the mixer saves that much elsewhere.
 
