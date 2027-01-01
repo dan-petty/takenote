@@ -8,6 +8,8 @@ export const BODY = { sit: body(1.045, [.2, .6, .09]), stand: body(1.385, [.22, 
 const UPPER = .29, LOWER = .3, HEAD = .112, SEAT = .46; // arm, forearm with the hand, the radius of the head, and the height of a bench
 /** The one sign of its time that a player on a stage has: a ruff, a wide coat with a collar, or only a collar. A pop group of today has none. kind: the kind of the ensemble, because a dance band wears a suit. */
 export const dressOf = (year, kind = '') => (/rock|electronic|studio/.test(kind) ? null : /jazz/.test(kind) ? 'suit' : year < 1640 ? 'doublet' : year < 1795 ? 'coat' : 'tails');
+/** What a cloth is made of, by its tone: dark ones have the first color of a style, the others the second one, and a light one is only white. */
+export const wearOf = tone => ({ ...(tone < .35 ? M.paint : tone < .75 && M.leather), tone });
 /** The elbow of an arm from the shoulder s to the hand h. out: where the elbow points. */
 export function elbow(s, h, out) {
   const S = new T.Vector3(...s), H = new T.Vector3(...h), d = H.clone().sub(S), l = Math.min(d.length(), (UPPER + LOWER) * .999); d.normalize(); const a = (UPPER ** 2 - LOWER ** 2 + l * l) / (2 * l), q = Math.sqrt(Math.max(0, UPPER ** 2 - a * a)), o = new T.Vector3(...out); o.addScaledVector(d, -o.dot(d)).normalize();
@@ -22,7 +24,7 @@ const profile = (up, from, wide, legs) => { const waist = Math.max(from + .1, up
  * bench: true when the player sits on a bench of the instrument, so that the body does not go through it. dress: the sign of the time, from dressOf(). foot: the radius at the floor. Returns an object with one material for each surface, ready for paint().
  */
 export function person(how = 'sit', { hands = [], elbows = [[-.7, -1, -.2], [.7, -1, -.2]], cloth = .2, skin: tone = .8, bench = false, dress, foot = dress === 'coat' ? .245 : .2 } = {}) {
-  const B = BODY[how], up = B.shoulderY, wear = cloth < .2 ? { tone: cloth } : { ...M.cloth, tone: cloth } /* black clothes are black in each style */, bare = { tone }, white = { tone: .97 }, disc = (r, high) => at(cyl(r, r, high, white, 20), 0, up + .035, .005);
+  const B = BODY[how], up = B.shoulderY, wear = wearOf(cloth), bare = { tone }, white = { tone: .97 }, disc = (r, high) => at(cyl(r, r, high, white, 20), 0, up + .035, .005);
   const trunk = skin(profile(up, bench ? SEAT : 0, foot, how === 'floor' && CROSSED).map(([y, r]) => Array.from({ length: 24 }, (_, i) => { const a = i / 12 * Math.PI; return [Math.sin(a) * r, y, Math.cos(a) * r * .88]; })), wear, { around: true, ends: true, flip: true });
   const arms = [-1, 1].map((s, i) => { const H = hands[i] || [s * B.hand[0], B.hand[1], B.hand[2]], E = elbow([s * B.shoulder, up - .03, 0], H, elbows[i]); return [pipe(smooth([[s * .12, up - .06, 0], E, H], 10), t => .04 - .013 * t, wear, { sides: 8 }), at(ball(.036, bare, 10), ...H)]; });
   return group(trunk, at(ball(HEAD, bare, 20), 0, B.mouth[1] + .05, .025), dress === 'doublet' ? disc(.135, .028) : dress ? disc(.07, .03) : null, ...arms.flat());

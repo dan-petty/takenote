@@ -1,11 +1,11 @@
-// A photograph for a museum of today: one large soft lamp above on the left, a gray sweep without a horizon, true colors, and no contour. The colors were measured in open photographs of the Metropolitan Museum of Art; varnish is a little redder than there and old spruce a little yellower, or all wood would be one brown. Paint is the dark wine red of a drum kit, and the musicians wear graphite.
+// A photograph for a museum of today: one large soft lamp above on the left, a gray sweep without a horizon, true colors, and no contour. The colors were measured in open photographs of the Metropolitan Museum of Art; varnish is a little redder than there and old spruce a little yellower, or all wood would be one brown. What people paint or sew is moss green and teal.
 import { STUFF, TAKE, base, roles, type } from './lib.js';
-const ink = '#1b1c1e', wine = '#56162f', paper = '#dcdddc';
+const ink = '#2f4c0c', paper = '#dcdddc', second = '#2a8583';
 export default {
-  ...base, id: 'studio', name: 'Studio', scheme: 'light', note: 'Soft light on a gray sweep, true colors, wine red and graphite, from the object photographs of a museum', aoRadius: .1, reach: 85, fine: .7,
-  css: { paper, ink: wine, soft: '#3e4246', signal: '#ad3600', font: type('Instrument Sans', 'system-ui, sans-serif'), label: type('Instrument Sans', 'system-ui, sans-serif'), size: '14.5px', 'label-size': '14px', line: 1, display: '"Instrument Serif", "Instrument Sans", serif', 'head-weight': 400, 'key-white': '#f6f6f4', 'key-black': ink },
-  edge: { sil: .9, part: .7, crease: .6, creaseCos: .8, jump: 7 }, light: [-.45, .85, .4], roles: roles(wine, '#e2500f', '#4b5157', '#fbfbfa'),
-  uniforms: { uTop: '#d2d4d5', uLow: '#e7e8e8', uInk: ink, uWarm: '#ff6a1f', uMark: '#7c2848', uOne: '#7c2848', uTwo: '#4b5157', uBand: '#565a60', uChoir: '#7c2848', uFelt: '#2c5240', uWall: '#426350' },
+  ...base, id: 'studio', name: 'Studio', scheme: 'light', note: 'Soft light on a gray sweep and true colors, from the object photographs of a museum', aoRadius: .1, reach: 85, fine: .7,
+  css: { paper, ink, soft: '#4c5636', second, signal: '#7a1fd0', font: type('Instrument Sans', 'system-ui, sans-serif'), label: type('Instrument Sans', 'system-ui, sans-serif'), size: '14.5px', 'label-size': '14px', line: 1, display: '"Instrument Serif", "Instrument Sans", serif', 'head-weight': 400, 'key-white': '#f6f6f4', 'key-black': '#1b1c1e' },
+  edge: { sil: .9, part: .7, crease: .6, creaseCos: .8, jump: 7 }, light: [-.45, .85, .4], roles: roles(ink, '#8b2bff', '#2f7a78', '#fbfbfa'),
+  uniforms: { uTop: '#d2d4d5', uLow: '#e7e8e8', uInk: ink, uLamp: '#a445ff', uFirst: '#7f9a34', uSecond: second, uMark: '#5c6b2a', uWall: '#5d625e' },
   paint: `${TAKE}${STUFF}
   // An angle for each pixel, spread so that neighbors differ much: a soft shadow of few samples then looks smooth, and not like sand.
   float spin(vec2 px){ return 6.2832 * fract(52.9829189 * fract(dot(floor(px), vec2(.06711056, .00583715)))); }
@@ -15,14 +15,14 @@ export default {
   float open(vec2 px, float lod){ return textureLod(tAO, px * .5 / vec2(textureSize(tAO, 0)), lod).b; }
   float thrownBack(vec2 px){ float r = 34. * uPx, lod = log2(r); px += vec2(-14., 34.) * uPx; if (open(px, ceil(lod)) > .999) return 0.; float s = open(px, lod - 2.); for (int i = 0; i < 8; i++) s += open(px + RING[i] * r * (i < 4 ? .72 : .45), lod - 2.); return 1. - s / 9.; }
   vec3 paint(G g, vec2 px){
-    int by = beside(px, g, 1.7); if (by > 0) return by == 1 ? vec3(.36, .11, .02) : vec3(1., .97, .93); vec3 back = mix(uLow, uTop, smoothstep(.25, 1.1, px.y / uRes.y));
+    int by = beside(px, g, 1.7); if (by > 0) return by == 1 ? vec3(.2, .05, .36) : vec3(1., .97, .93); vec3 back = mix(uLow, uTop, smoothstep(.25, 1.1, px.y / uRes.y));
     if (g.bg) return back * (1. - .18 * thrownBack(px));
     if (g.kind == GROUND) return g.ndl < .3 ? back * .93 : back * mix(.62, 1.02, soft(px, g)) * mix(.6, 1., g.ao);
-    int wire = string(px, g); if (wire > 2) return wire == 3 ? uWarm : vec3(1., .97, .93); E e = edges(px, g); int m = g.mat; bool black = m == M_EBONY && g.kind != CUT; vec3 b = m == M_MARK ? uMark : stuff(g), c;
+    int wire = string(px, g); if (wire > 2) return wire == 3 ? uLamp : vec3(1., .97, .93); E e = edges(px, g); int m = g.mat; bool black = m == M_EBONY && g.kind != CUT; vec3 b = m == M_MARK ? uMark : stuff(g), c;
     if (g.kind == CUT) c = mix(b, vec3(.95), .35) * mix(1., .72, hatch(anchored(px).x + anchored(px).y, .2, 6.));
     else if (metal(g)) { float t = env(g); if (m == M_SILVER) t = mix(t, 1., .38); c = (b * mix(.12, 1.12, pow(t, 1.5)) + .3 * smoothstep(.95, 1., t)) * mix(.72, 1., g.sun) * mix(.6, 1., g.ao); } // silver stands in a tent of light
     else { c = b * (.42 + .62 * max(0., g.ndl) * g.sun + .08 * max(0., -dot(g.n, uUp))); if (glossy(g)) c += shine(g, black ? 70. : 45.) * .42 * g.sun + pow(1. - max(0., dot(g.n, uView)), 4.) * .22; c *= mix(.4, 1., g.ao); }
-    if (g.sound > 0.) c = mix(c, uWarm * min(1.12, .78 + .75 * dot(c, vec3(.3, .55, .15))), min(.95, .4 + .6 * g.sound)); // the color of the lamp changes, and the form stays
+    if (g.sound > 0.) c = mix(c, uLamp * min(1.12, .78 + .75 * dot(c, vec3(.3, .55, .15))), min(.95, .4 + .6 * g.sound)); // the color of the lamp changes, and the form stays
     return pointed(mix(c, c * .45, max(e.part, e.crease * .4) * .55), uInk, px, g);
   }`,
 };

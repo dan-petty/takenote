@@ -5,22 +5,22 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 | Style | Technique | Period |
 | --- | --- | --- |
 | `ages` | Of its time: each part in the style of its period, on the sheet of `studio` | all |
-| `woodcut` | one set of black strokes around the form, a block of green for paint and cloth, one of ochre for wood, one of red for sound | until 1649 |
-| `copper` | one set of fine red lines along the form, never solid, a wash of slate blue on paint and leather, and of bistre on wood | 1650 to 1799 |
-| `chromo` | a flat yellow under red, violet, green and dark dots, which are brown only on wood | 1800 to 1899 |
-| `poster` | flat blue, coral and cream with hard borders, no outlines | 1900 to 1945 |
-| `sleeve` | black halftone photograph, flat green and a yellow disc | 1946 to 1967 |
-| `panel` | front of a synthesizer, true colors, turquoise paint, red lights | 1968 to 1999 |
-| `studio` | photograph on a gray sweep, true colors, wine red paint | since 2000 |
+| `woodcut` | one set of black strokes around the form, a block of vermilion for cloth, one of ochre for wood, one of verdigris for sound | until 1649 |
+| `copper` | one set of fine raspberry lines along the form, never solid, washes of sea green, and of bistre on wood | 1650 to 1799 |
+| `chromo` | flat yellow and violet under red, green and violet dots, and brown ones only on wood | 1800 to 1899 |
+| `poster` | flat inks with hard borders, no outlines | 1900 to 1945 |
+| `sleeve` | black halftone photograph, flat green and yellow | 1946 to 1967 |
+| `panel` | front of a synthesizer, true colors, yellow lights | 1968 to 1999 |
+| `studio` | photograph on a gray sweep, true colors | since 2000 |
 
 ## How a style is made
 
 ```js
 export default {
   id, name, note, scheme: 'light' /* or 'dark' */,
-  css: { paper, ink, soft, signal, font, label, size, 'label-size', line, display, 'head-weight', 'key-white', 'key-black' },
+  css: { paper, ink, soft, second, signal, font, label, size, 'label-size', line, display, 'head-weight', 'key-white', 'key-black' },
   light: [-.6, .7, .3], edge: { sil, part, crease, creaseCos, jump }, fine: .5, ss: 2, aoRadius: .05, glow: 0, reach: 12,
-  roles: roles(ink, sound, other, edge), uniforms: { uPaper: paper }, paint: `vec3 paint(G g, vec2 px){ ... }`,
+  roles: roles(ink, sound, other, edge), uniforms: { uPaper: paper, uFirst, uSecond: second }, paint: `vec3 paint(G g, vec2 px){ ... }`,
 };
 ```
 
@@ -35,38 +35,30 @@ export default {
 - `line` is how strong the style draws the thin lines of a small picture on the page, as of the fingers in "Play along": more than 1 for a woodcut, less for a copperplate.
 - Fonts: add the family to the list in `index.html` and end each stack with `type(name, rest)`: it adds Libertinus Serif for ♭, ♮ and ♯. The browser gets the file of a font only when a style uses it.
 
-## Paper and brown
+## Two colors, and one for sound
 
-Most instruments are wood, so brown comes by itself. The paper, the ink, the buttons and the shadows are therefore not brown, and brown stands only on wood (`wood(g.mat)`). Each style has a paper of its own, and only one of them is a warm cream:
+Each style has a pair of colors that no other style has. The **first** color is the ink: letters, buttons, lines, and the large things that somebody has painted (`M.paint`), such as the hat of the MetroGnome, and dark clothes. The **second** one stands beside it on other large things: cloth and leather (`M.leather`), light clothes, felt, the land on the map, the floor or the disc, and a strip below each button that is on. In a painting style `uFirst` is the first color as it looks on a thing, often lighter than the ink. Then there is one color for **sound**, which nothing else has.
 
-| Style | Paper | Ink | Brown |
-| --- | --- | --- | --- |
-| `woodcut` | pale rag paper | black | a flat block of ochre on wood, but not on spruce, and a darker one on the stump of the MetroGnome |
-| `copper` | pale blue | chalk red | a pale wash on wood |
-| `chromo` | white card | dark violet | the dark dots on wood |
-| `poster` | night blue | cream | the dark side of wood, and dark wood |
-| `sleeve` | cream | dark green | none: the photograph is black |
-| `panel` | black | white | the true colors of wood, varnish a little darker |
-| `studio` | gray | dark wine red (`ages`: black) | the true colors of wood |
+| Style | First | Second | Sound | Paper | Brown |
+| --- | --- | --- | --- | --- | --- |
+| `woodcut` | black | vermilion | verdigris, a blue green | pale rag paper | a flat block of ochre on wood, but not on spruce, and a darker one on the stump of the MetroGnome |
+| `copper` | raspberry red | sea foam, a pale green | violet | white with a little green | a pale wash on wood |
+| `chromo` | violet | leaf green | cold pink red | white card | the dark dots on wood |
+| `poster` | salmon pink | blue, also the paper | yellow | night blue | the dark side of wood, and dark wood |
+| `sleeve` | dark green | sun yellow | vermilion | warm cream | none: the photograph is black |
+| `panel` | turquoise | magenta | yellow light | black | the true colors of wood, varnish a little darker |
+| `studio` | moss green | teal | violet light | gray | the true colors of wood |
+| `ages` | petrol, a dark blue green | old rose, also the paper | as in the style of each part, and violet light | pale rose | as in the style of each part |
 
-## Two colors
+Some pairs have a source in the prints of their time. Books of the 16th and 17th centuries are printed in black and red. Gilles Demarteau printed [Pastorale](https://www.metmuseum.org/art/collection/search/414872), 18th century, "in red and black ink". The dark violet stands in [La Loïe Fuller](https://collections.lacma.org/object/60105) by Jules Chéret, 1893. Turquoise are the buttons of the Yamaha DX7, 1983. The other colors are our own choice.
 
-Each style has a pair of colors that no other style has, from the prints of its time, and one more for sound. The first color is the ink of the letters, the buttons and the lines, and it is on paint (`M_PAINT`), so also on the hat, the boots and the doors of the MetroGnome. The second one is on leather (`M_LEATHER`), so also on his coat and his trousers, and on other large things: the shadows of `chromo`, the disc of `sleeve`. The musicians wear one of the two (`M_CLOTH`), and the choir, whose cloth is darker than .4, the other one. Blue is the first color only of `poster` and the second one only of `copper`.
+- **Brown is for wood** (`wood(g.mat)`), and for nothing else. Most instruments are wood, so brown comes by itself. Leather, cloth and painted things are never drawn as varnish. The few instruments with brown leather all around them, such as the oboe da caccia, take the hint of a wood in their model.
+- Blue is the second color of `poster` and of no other style, and never the color of sound: blue notes beside wood are blue and brown again.
+- In `studio` and `panel` light and shadow make a color darker. A dark orange, yellow or rose is brown, so the two colors there are cool ones.
+- The hat of the MetroGnome is never red beside his white beard. So `copper` gives paint the second color, and cloth a light wash of the first one. In `woodcut` paint is nearly black, with many strokes.
+- The papers differ from each other, and only one of them is a warm cream.
 
-| Style | First | Second | Sound | Where it comes from |
-| --- | --- | --- | --- | --- |
-| `woodcut` | black | sage green | red | Ugo da Carpi, [David and Goliath](https://www.metmuseum.org/art/collection/search/632712), about 1520 to 1527, "from three blocks in green" |
-| `copper` | chalk red | slate blue | verdigris | Gilles Demarteau, [Pastorale](https://www.metmuseum.org/art/collection/search/414872), 18th century, "printed in red and black ink" |
-| `chromo` | violet | sea green | pink red | Jules Chéret, [La Loïe Fuller](https://collections.lacma.org/object/60105), 1893, "in vermilion, yellow, dark violet, and black"; the green is our own |
-| `poster` | blue | coral | yellow | two silkscreens of the Federal Music Project: [Brahms](https://www.loc.gov/item/97502884/), 1938, in blue, and [Symphony concerts](https://www.loc.gov/item/98515065/) in coral |
-| `sleeve` | dark green | yellow | orange red | one flat ink beside a black photograph, as in [The Thing to Do](https://collections.vam.ac.uk/item/O222660/record-sleeve-print-reid-miles/), 1964, in blue and black; the green and the yellow are our own |
-| `panel` | turquoise, with white print | light gray | red light | the green buttons of the [Yamaha DX7](https://review.wolfarchitects.design/yamaha-dx7-synthesizer-1983/), 1983 |
-| `studio` | wine red | graphite | orange | our own choice, no print |
-| `ages` | black | the colors of each time | orange | the sheet of `studio` |
-
-The hat of the MetroGnome is never red: with his beard he would be Santa. So in `woodcut` and `copper`, where the first color is only the line, his hat has the second one. His coat is black strokes in `woodcut` and the black photograph in `sleeve`. `node --test tools/colors.test.mjs` checks the contrast, and that the color of sound is far from both colors of its style, also for a person who does not see red and green well.
-
-A new style keeps this. Look at it beside the others with "Compare styles", and look at its color of sound beside wood and beside brass, also as a person sees it who does not see red and green well. On the paper, `ink` has a contrast of at least 7 to 1, and `soft` and `signal` of at least 4.5 to 1.
+A new style keeps this. Look at it beside the others with "Compare styles", and look at its color of sound beside wood, beside brass and beside both colors, also as a person sees it who does not see red and green well. Violet, blue green and a strong yellow stay clear there beside wood, red and orange do not. On the paper, `ink` has a contrast of at least 7 to 1, and `soft` and `signal` of at least 4.5 to 1. `node --test tools/colors.test.mjs` calculates it.
 
 ## Light patterns
 
@@ -84,11 +76,9 @@ A new style keeps this. Look at it beside the others with "Compare styles", and 
 
 Models use the names of `src/core/materials.js`. The accent and the tone of a part arrive in the shader as `g.mat`: `M_SPRUCE`, `M_VARNISH`, `M_BRASS` and so on. A part without an accent and with a tone below .2 is `M_EBONY` (ebony, black plastic, lacquer). Other parts without an accent are 0: use the tone. `M_SCREEN` below .3 is a display, above it a circuit board. Painted copies (`kit.paint`) keep all this. There is no second number for the material.
 
-`M_RED` is for a red thing that is no wood, such as a toadstool: varnish is brown in some styles. It is a warm red, never the color of sound, and it gets no block, wash or brown of wood. `M_SILVERED` is dead wood that the weather has turned gray. It is a warm gray, and no metal. `M_TAN` is the skin of somebody who works outside: a light, warm tan. A tone below .8 is a place that gets more sun, such as the nose. It is never brown, which is for wood, and never red. `M_GRIZZLED` is hair that turns gray. Small parts have both, so each style needs them as one clear tone: a tint of its paper, a few more lines, or a flat stone without dots.
+`M_PAINT` has the first color of the style and `M_CLOTH`, which is cloth and leather, the second one. Their tone says only how dark they are. `M_RED` is for a red thing that is no wood, such as a toadstool: varnish is brown in some styles. It is a warm red, never the color of sound, and it gets no block, wash or brown of wood. `M_SILVERED` is dead wood that the weather has turned gray. It is a warm gray, and no metal. `M_TAN` is the skin of somebody who works outside: a light, warm tan. A tone below .8 is a place that gets more sun, such as the nose. It is never brown, which is for wood, and never red. `M_GRIZZLED` is hair that turns gray. Small parts have both, so each style needs them as one clear tone: a tint of its paper, a few more lines, or a flat stone without dots.
 
-`M_LEATHER` is leather, and also the coat and the trousers of the MetroGnome. `M_CLOTH` is what the musicians wear; a cloth darker than .2 is `M_EBONY`, so a black suit is black in each style. Both have a color of the style and never brown, see "Two colors". In `panel` and `studio` the colors are `uOne` and `uTwo` for paint and leather, and `uBand` and `uChoir` for cloth.
-
-`M_WALL` is the walls of a fairy tower. Each style has one calm ink for them, `uWall`: ochre for the stump, slate for the stone column, and no brown in any other style. This ink is at least 15 steps of lightness (L*, from 0 to 100) from the paper and the floor of its style and from the sheet of `studio`, with a contrast of at least 1.5. So the tower is one clear body when it is only 40 pixels high, and also for a person who sees no colors. It is not the color of the players, and never the color of sound. Do not draw more lines on the walls to make them clear. `node --test tools/tower.test.mjs` checks the ink of each style.
+`M_WALL` is the walls of a fairy tower. Each style has one calm ink for them, `uWall`: ochre for the stump, gray for the stone column, and no brown in any other style. This ink is at least 15 steps of lightness (L*, from 0 to 100) from the paper and the floor of its style and from the sheet of `studio`, with a contrast of at least 1.5. So the tower is one clear body when it is only 40 pixels high, and also for a person who sees no colors. It is not the color of the players, and never the color of sound. Do not draw more lines on the walls to make them clear. `node --test tools/tower.test.mjs` checks the ink of each style.
 
 `g.grain` is the long axis of the part. The engine finds it from the points of the mesh. `userData.grain = [x, y, z]` sets another one.
 

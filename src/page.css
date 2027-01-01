@@ -1,5 +1,5 @@
 /* The text pages: /instrument/violin/, /model/violin/, /ensemble/paris-1830/ and so on. */
-:root{color-scheme:dark;--paper:#152046;--ink:#f0e6d2;--soft:#b9b6b4;--signal:#ffd23c}
+:root{color-scheme:dark;--paper:#152046;--ink:#ffc2b4;--soft:#c6a5b8;--signal:#ffe83a}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif}
 a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-color:var(--signal)}:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 header,main,footer{max-width:820px;margin:0 auto;padding:18px 20px}header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;font-weight:600}header a:first-child{display:flex;align-items:center;gap:8px;text-decoration:none}header a:not(:first-child){font-weight:400;color:var(--soft)}header b{color:var(--signal)}
