@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { largest, most, paceOf, Passing, placeOf, turned } from './passing.js';
+import { clear, largest, most, paceOf, Passing, placeOf, spot, turned } from './passing.js';
 
 const row = (n, gap, long) => Array.from({ length: n }, (_, i) => ({ start: i * gap, long }));
 
@@ -63,3 +63,12 @@ test('a limit keeps the drawing large, and a limit that is too large leaves no p
   const room = { ...view, w: 486, h: 400, blocks: [{ l: 0, t: 0, r: 200, b: 130 }] }, free = largest(room), kept = largest({ ...room, least: free.scale * 1.1 }); assert.ok(kept.scale >= free.scale * 1.1 && kept.long < free.long, `${kept.scale}`);
   assert.equal(largest({ ...room, least: 400 }), null);
 });
+
+test('beside the names of a page he stands where he always stands, or else lower or smaller, and never on a name', () => {
+  const him = { x: 16, y: 100, high: 80, least: 36, part: [0, .2, .9, .9], low: 600 }, at = ({ x, y, high }) => ({ l: x, r: x + .9 * high, t: y + .2 * high, b: y + .9 * high }), names = (from, gap, n = 30) => Array.from({ length: n }, (_, i) => ({ l: 40, r: 90, t: from + i * gap, b: from + i * gap + 14 }));
+  assert.deepEqual(spot([], { ...him, edge: 4 }), { x: 16, y: 100, high: 80 }); assert.deepEqual(spot([{ l: 200, r: 300, t: 0, b: 600 }], him), { x: 16, y: 100, high: 80 }); assert.equal(spot(names(90, 20), him), null, 'no room between lines of text');
+  for (const boxes of [names(100, 60), names(150, 20), names(90, 20, 9), names(112, 75), [...names(90, 20, 6), ...names(290, 20)]]) { const q = spot(boxes, him); assert.ok(q && q.high >= 36 && q.high <= 80 && clear([at(q)], boxes) && at(q).b <= 600, JSON.stringify(q)); }
+  const { high, y } = spot(names(150, 20), him); assert.ok(high < 80 && Math.abs(y - 100) < 20, 'a little smaller is better than far away'); assert.ok(spot(names(90, 20, 9), him).y > 250); const wall = [{ l: 46, r: 90, t: 0, b: 600 }]; assert.equal(spot(wall, him), null); assert.equal(spot(wall, { ...him, edge: 4 }).x, 4, 'nearer to the edge of the page he has room');
+});
+
+test('two boxes that only touch are clear of each other, and a gap keeps them apart', () => { const a = [{ l: 0, r: 10, t: 0, b: 10 }], b = [{ l: 50, r: 60, t: 0, b: 9 }, { l: 10, r: 20, t: 0, b: 10 }]; assert.ok(clear(a, b) && !clear(a, b, 2) && clear([{ l: 5, r: 14, t: 0, b: 9 }], b, -5) && !clear([{ l: 5, r: 14, t: 0, b: 9 }], b)); });

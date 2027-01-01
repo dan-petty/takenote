@@ -23,6 +23,15 @@ export class Passing {
 /** The largest number of notes that are in a window of so many seconds at the same time. */
 export function most(notes, seconds) { const ends = notes.map(n => n.start + n.long).sort((a, b) => a - b); let k = 0, top = 0; notes.forEach((n, i) => { while (ends[k] < n.start - seconds) k++; top = Math.max(top, i + 1 - k); }); return top; }
 
+const meets = (a, b, gap = 0) => a.l < b.r + gap && a.r > b.l - gap && a.t < b.b + gap && a.b > b.t - gap;
+/** True when no box of one list touches a box of the other. All boxes are { l, r, t, b } in pixels. */
+export const clear = (some, others, gap = 0) => !some.some(b => others.some(o => meets(b, o, gap)));
+/** The place between the boxes of a page for somebody who stands at its left side: { x, y, high }, or null. x, y: where he stands when all is free. edge: so far to the left he may go. high: how high his field is then. least: nobody sees him when it is smaller. part: what he needs of his field, [left, top, right, below] for a height of 1. low: the end of the page. He leaves his place only if he would be much smaller there. */
+export function spot(boxes, { x, y, high, least, part: [l, t, r, b], low, edge = x, gap = 3 }) {
+  let best = null; for (let h = high; h >= least; h -= 2) for (const u of new Set([x, edge])) for (const from of [y, y - t * h]) { let v = from; const on = () => boxes.filter(q => meets({ l: u + l * h, r: u + r * h, t: v + t * h, b: v + b * h }, q, gap)); for (let q = on(); q.length; q = on()) v = Math.max(...q.map(q => q.b)) + gap + .01 - t * h; const cost = high - h + .12 * Math.abs(v - y) + .25 * (x - u); if (v + b * h <= low && (!best || cost < best.cost)) best = { x: u, y: v, high: h, cost }; }
+  return best && { x: best.x, y: best.y, high: best.high };
+}
+
 /** Without motion the music goes on in pages. page: the second at which this page begins, t: now, span: the seconds on a page. A bar that does not fit is the first one of the next page. */
 export function turned(bars, page, t, span) { const i = Math.max(0, bars.findLastIndex(b => b.at <= t + .001)), { at } = bars[i], end = bars[i + 1]?.at ?? t; return t < page - .001 || t > page + span || (at > page + .001 && end > page + span) ? at : page; }
 

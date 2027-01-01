@@ -99,6 +99,11 @@ function clearest(rgb, colors) {
   const lum = c => c.map(v => ((v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((s, v, k) => s + v * [.2126, .7152, .0722][k], 0), of = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)), a = lum(rgb), ratio = h => { const b = lum(of(h)); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
   return colors.filter(Boolean).reduce((a, b) => (ratio(b) > ratio(a) ? b : a));
 }
+/** Names with lower letters, in pixels, are not drawn. */
+export const TINY = 6;
+/** The width of a word on a sign in the type of the present style, for letters of the height 1. */
+export function signWide(text) { const css = getComputedStyle(document.documentElement), v = name => css.getPropertyValue(name).trim(); pen ??= document.createElement('canvas').getContext('2d'); pen.font = `${v('--sign-weight') || 600} 16px ${v('--sign') || v('--label') || 'sans-serif'}`; return pen.measureText(text).width / 16; } let pen = null;
+
 /** A name that lies on the ground of the drawing, in the type of the page: sharp in every style. { text, at: () => Vector3 of the middle of its upper edge, right, down: directions in the world, w, h: the space it may fill, big: largest letter height, align: 'start' or 'end' when at is that end of the line and not its middle, so that lines below each other share an edge, one: true to keep it on one line, say: () => a text that changes, dim: () => how strong it is, 0 to 1 }. Without a place (null) it is not there. */
 function measure(s) {
   const { t } = s, put = lines => { while (t.childNodes.length > lines.length) t.lastChild.remove(); lines.forEach((l, i) => { const line = t.childNodes[i]; if (line) line.firstChild.data = l; /* no new node for a number that goes by, see say() in sheet.js */ else el('tspan', { x: 0, y: 14 + i * 18 }, t).append(l); }); return t.getBBox().width; }; let best; t.style.display = '';
@@ -108,7 +113,7 @@ function measure(s) {
 /** Put a sign on its plane: the view has no perspective, so one matrix is exact. It turns over when the view comes from behind. mid: in the middle of its height h. */
 function lay({ t, at, right, down, k, high, h, mid, align, dim }, E) {
   const o = at(); if (!o) { t.style.display = 'none'; return; } const p = E.project(o), a = E.project(o.clone().add(right)), b = E.project(o.clone().add(down)), f = a.x < p.x ? -1 : 1, m = [a.x - p.x, a.y - p.y, b.x - p.x, b.y - p.y].map(v => v * k * f), size = Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) * 16;
-  t.setAttribute('text-anchor', !align ? 'middle' : (align === 'start') === f > 0 ? 'start' : 'end'); t.style.display = size < 6 ? 'none' : ''; if (dim) t.style.opacity = dim(); const q = (f < 0 ? high * k : 0) + (mid ? (h - high * k) / 2 : 0); t.setAttribute('transform', `matrix(${m.map(v => v.toFixed(4)).join(' ')} ${p.x + (b.x - p.x) * q} ${p.y + (b.y - p.y) * q})`);
+  t.setAttribute('text-anchor', !align ? 'middle' : (align === 'start') === f > 0 ? 'start' : 'end'); t.style.display = size < TINY ? 'none' : ''; if (dim) t.style.opacity = dim(); const q = (f < 0 ? high * k : 0) + (mid ? (h - high * k) / 2 : 0); t.setAttribute('transform', `matrix(${m.map(v => v.toFixed(4)).join(' ')} ${p.x + (b.x - p.x) * q} ${p.y + (b.y - p.y) * q})`);
 }
 /** Good points of each object for a line to end on: inside its visible part, near its middle and near each side. list: [{ ids, p }]. One pass over the picture serves all objects. */
 function seen(ink, list) {

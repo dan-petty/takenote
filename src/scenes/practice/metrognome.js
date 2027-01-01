@@ -9,6 +9,7 @@ import { mime } from '../../core/mime.js';
 import { button, cite, credits, el, tellUs } from '../../core/notes.js';
 import { M } from '../../core/materials.js';
 import { SIZE, WAY, gnome } from '../../instruments/build/gnome.js';
+import { afar } from '../../instruments/build/tower.js';
 import { CLICKS } from '../../sound/click.js';
 import { metronome } from '../../sound/metronome.js';
 import { START, setupOf, slug, within } from './setup.js';
@@ -29,10 +30,10 @@ const FLOOR = .62; // half of the width of the plate under him
 
 export default {
   async build({ eng, kit, side, arg, setArg, open, refresh, sound, still }) {
-    const { T, Links } = kit, s = setupOf(memory.get(), arg), man = gnome(kit), he = mime({ eng, still }, man), root = Object.assign(new T.Group(), { userData: { era: 3 } }), way = new Links([], 'guide', { width: 1.6, alpha: .8 }), V = (x, y, z) => new T.Vector3(x, y, z), phone = eng.w <= 620;
+    const { T, Links } = kit, s = setupOf(memory.get(), arg), man = gnome(kit), home = afar({ eng, kit }), he = mime({ eng, still }, man), root = Object.assign(new T.Group(), { userData: { era: 3 } }), way = new Links([], 'guide', { width: 1.6, alpha: .8 }), V = (x, y, z) => new T.Vector3(x, y, z), phone = eng.w <= 620;
     const m = metronome(sound, s, { ended: () => state() }), tap = tapper(); let asked = false, lit = 0, beat = null, loop = 0, lock = null, places = [], told = 0, tale = null, gone = false;
     const hint = () => (tale?.on ? 'Click: he goes on with his tale.' : 'Click: he begins or stops.');
-    root.add(kit.at(kit.cyl(.6, FLOOR, .03, { ...M.spruce, tone: .9, kind: kit.KIND.ground }, 64), 0, -.03, 0), man.node, way); man.node.userData.label = { name: 'MetroGnome', get note() { return hint(); }, act: () => (tale?.on ? tale.next() : toggle()) };
+    root.add(kit.at(kit.cyl(.6, FLOOR, .03, { ...M.spruce, tone: .9, kind: kit.KIND.ground }, 64), 0, -.03, 0), man.node, way, home.node); man.node.userData.label = { name: 'MetroGnome', get note() { return hint(); }, act: () => (tale?.on ? tale.next() : toggle()) };
 
     // ---- what one can change ----
     const plus = d => set({ bpm: within(m.bpm + d) }, true), number = (o, on) => { const i = el('input', { type: 'number', inputMode: 'numeric', min: SLOWEST, max: FASTEST, step: 1, ...o }); i.onchange = () => { if (i.value) on(within(+i.value)); i.value = within(+i.value || s.bpm); }; return i; };
@@ -71,7 +72,7 @@ export default {
     };
     const light = (level, loud) => { const step = Math.round(level * 16) / 16; if (step !== lit) { lit = step; man.light(step, loud); eng.stir(man.lamp); } };
     const tick = () => {
-      if (!opener.isConnected) document.getElementById('head').append(opener); if (tale?.on) return tale.tick(); if (still) return he.tick(); const p = m.going ? m.pose() : null, now = p && m.now(); he.tick(p); light(p?.beat && !now?.silent ? (p.beat.k || !s.strong ? .7 : 1) * Math.exp(-p.since / .13) : 0, s.click !== 'none'); if (p) tell(p, now);
+      home.dress(); if (!opener.isConnected) document.getElementById('head').append(opener); if (tale?.on) return tale.tick(); if (still) return he.tick(); const p = m.going ? m.pose() : null, now = p && m.now(); he.tick(p); light(p?.beat && !now?.silent ? (p.beat.k || !s.strong ? .7 : 1) * Math.exp(-p.since / .13) : 0, s.click !== 'none'); if (p) tell(p, now);
     };
 
     // ---- his tale: its parts load when somebody asks for it ----
