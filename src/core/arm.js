@@ -21,6 +21,7 @@ export function armAt([x, y]) {
   const dip = Math.asin(BATON * Math.sin(bend) / far), along = FORE * Math.cos(dip) / far, below = FORE * Math.sin(dip) / far, level = along + below * dy / flat; // the hand is a little below the straight line from the elbow to the point
   return { elbow, hand: [elbow[0] + dx * level, elbow[1] + dy * along - flat * below, elbow[2] + dz * level], tip: [elbow[0] + dx, elbow[1] + dy, elbow[2] + dz] };
 }
+const unit = a => { const l = Math.hypot(...a); return a.map(v => v / l); }, toward = (a, b) => unit(b.map((v, i) => v - a[i])), /** From one direction to another, t from 0 to 1. */ arc = (a, b, t) => { const w = Math.acos(Math.min(1, Math.max(-1, a.reduce((s, v, i) => s + v * b[i], 0)))), k = Math.sin(w); return k < 1e-4 ? a : a.map((v, i) => (v * Math.sin((1 - t) * w) + b[i] * Math.sin(t * w)) / k); };
 /** Where the staff stands while he waits, [x, z]: its foot beside his boot, or beside his hip when he sits on an edge. Which way it goes up from there, a little away from his hat, and how high his hand is on it. */
 export const FOOT = [-.23, .127], SEAT = [-.27, -.005], UP = [-.07, 1, .03], HIGH = .3;
 /**
@@ -28,10 +29,22 @@ export const FOOT = [-.23, .127], SEAT = [-.27, -.005], UP = [-.07, 1, .03], HIG
  * Returns the three joints and `slide`: how far the hand has gone up along the wood.
  */
 export function grounded(was, by, shoulder = SHOULDER, foot = FOOT, ground = 0) {
-  if (!by) return { ...was, slide: 0 }; const mix = (a, b) => a.map((v, i) => v + (b[i] - v) * by), unit = a => { const l = Math.hypot(...a); return a.map(v => v / l); }, up = unit(UP), rise = Math.max(HIGH, ground + HEEL + .05) - ground, slide = by * (rise / up[1] - HEEL - .004);
+  if (!by) return { ...was, slide: 0 }; const mix = (a, b) => a.map((v, i) => v + (b[i] - v) * by), up = unit(UP), rise = Math.max(HIGH, ground + HEEL + .05) - ground, slide = by * (rise / up[1] - HEEL - .004);
   const hand = mix(was.hand, [foot[0] + up[0] / up[1] * rise, ground + rise, foot[1] + up[2] / up[1] * rise]); hand[1] += .24 * by * (1 - by); // he lifts it a little, so its lower end comes down from above
   const way = unit(mix(unit(was.tip.map((v, i) => v - was.hand[i])), up)), bent = mix(was.elbow, reach(shoulder, hand, [-.75, -.5, -.6]).elbow), fore = unit(bent.map((v, i) => v - hand[i]));
   return { elbow: hand.map((v, i) => v + FORE * fore[i]), hand, tip: hand.map((v, i) => v + (BATON - slide) * way[i]), slide };
+}
+/** He holds the staff out to the visitor, the handle first: where his hand is, and where the point of the staff goes from there, up and outside of his arm to the back. It is aslant, so that the visitor sees how long it is. */
+export const OFFER = { hand: [-.27, .44, .33], way: unit([-.45, .5, -.7]) };
+/** On the way there its point goes up over his hand, so that its lower end goes down in front of him and not through his coat. */
+const OVER = unit([-.3, .9, .3]), AWAY = [-.05, 0, .06];
+/**
+ * The staff turned round in his hand, after grounded(). flip: 0 = its point is in front. 1 = its thick end is, exactly where the point was, so he can strike with it as with a hammer. In the middle he holds it by its middle, out to the visitor. The hand goes along the wood, and its far end goes around him and not through him.
+ * Returns the joints, slide, and `wood`: which way the point of the staff goes from his hand. His fist stays in front of his arm.
+ */
+export function swung(was, flip, shoulder = SHOULDER) {
+  const front = toward(was.hand, was.tip); if (!flip) return { ...was, wood: front }; const back = front.map(v => -v), by = Math.sin(Math.PI * flip), free = Math.sin(2 * Math.PI * flip) ** 2, hand = was.hand.map((v, i) => v + (OFFER.hand[i] - v) * by + AWAY[i] * free), bent = reach(shoulder, hand, [-.75, -.5, -.6]).elbow.map((v, i) => was.elbow[i] + (v - was.elbow[i]) * by), fore = toward(hand, bent);
+  const t = 2 * flip, wood = t < 1 ? arc(arc(front, OVER, t), arc(OVER, OFFER.way, t), t) : arc(OFFER.way, back, t - 1), fist = arc(front, OFFER.way.map(v => -v), by); return { elbow: hand.map((v, i) => v + FORE * fore[i]), hand, tip: hand.map((v, i) => v + BATON * fist[i]), wood, slide: was.slide + (BATON - HEEL) * flip * flip * (3 - 2 * flip) };
 }
 /**
  * An arm whose hand goes to a place: { elbow, hand }. from: its shoulder. to: where the hand should be; it stops on the way to what is too far or too near for it. pole: the side to which the elbow points, here out, down and back for the left arm.

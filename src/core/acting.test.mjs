@@ -1,6 +1,6 @@
 // node --test src/core/acting.test.mjs
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { BOW, HANDS, STILL, act, bow, fields, learn, wait } from './acting.js'; import { BODY, LEFT, SHOULDER, armAt, grounded, reach } from './arm.js'; import { hang } from './beard.js'; import { REST, SETUP, beatAt, follow, meterOf, pose } from './beat.js'; import { mime } from './mime.js';
+import { BOW, HANDS, STILL, act, bow, fields, learn, wait } from './acting.js'; import { LEFT } from './arm.js'; import { REST, SETUP, beatAt, follow, meterOf, pose } from './beat.js'; import { mime } from './mime.js'; import { calm, less, long, parts, rooms } from '../../tools/limbs.mjs';
 const { parse } = await import('./score.js'), { placesOf } = await import('../sound/places.js'), read = f => fs.readFileSync(new URL(`../../data/${f}`, import.meta.url), 'utf8');
 /** Each piece of the page with the places of its players, and a metronome. played: bpm says how many beats a minute, and 0 is the tempo of the piece. */
 const pieces = JSON.parse(read('ensembles.json')).items.filter(e => e.piece?.score).map(e => { const s = parse(read(`scores/${e.piece.score}.abc`)), place = placesOf(s.voices, e); return { id: e.piece.score, s, side: v => Math.max(-1, Math.min(1, place.of(v).pan / .62)) }; });
@@ -8,14 +8,6 @@ const played = ({ s, side }, bpm) => { const beats = follow(s), k = bpm ? 60 / b
 const room = (bpm, meter = '4/4', bars = 9) => { const n = meterOf(meter).beats.length, out = []; let t = 0; for (let i = 0; i < bars * n; i++) { const b = beatAt({ ...SETUP, meter, bpm }, Math.floor(i / n), i % n); out.push({ ...b, t, end: t += b.usual }); } return out; };
 const at = (beats, t) => { const p = pose(beats, t); return fields(act(beats, p.i, p.f, p.at.slice(2)), p.at); }, rests = p => fields(p, REST);
 
-// ---- where the parts of him are, as pose() of build/gnome.js puts them ----
-const turned = ([x, y, z], [a, b, c]) => { [x, y] = [x * Math.cos(c) - y * Math.sin(c), x * Math.sin(c) + y * Math.cos(c)]; [y, z] = [y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)]; return [x * Math.cos(b) + z * Math.sin(b), y, z * Math.cos(b) - x * Math.sin(b)]; }, about = (p, y, turn) => { const [a, b, c] = turned([p[0], p[1] - y, p[2]], turn); return [a, b + y, c]; };
-const less = (a, b) => a.map((v, i) => v - b[i]), long = a => Math.hypot(...a), OTHER = [-SHOULDER[0], ...SHOULDER.slice(1)];
-const parts = q => { const [down, look, tilt] = q.head, inHead = p => about(p, .45, [down, look, -tilt]), out = p => { const [x, y, z] = about(p, .2, [q.lean[0], q.turn, -q.lean[1]]); return [x, y - q.sink, z]; }, { elbow, hand } = reach(OTHER, q.left.hand); return { crown: out(inHead([0, .69, 0])), face: out(inHead([0, .54, .19])), 'left hand': out(hand), 'left elbow': out(elbow), 'right shoulder': out(SHOULDER) }; };
-/** The largest speed and the largest change of speed of each part between two times, for a gnome of one meter. */
-const fastest = (f, from, to, dt = 1 / 25) => { const top = {}; let was = null, went = {}; for (let t = from; t <= to; t += dt) { const now = parts(f(t)); if (was) for (const k in now) { const v = less(now[k], was[k]).map(x => x / dt), q = (top[k] ??= { v: 0, a: 0, at: 0 }); if (long(v) > q.v) { q.v = long(v); q.at = t; } if (went[k]) q.a = Math.max(q.a, long(less(v, went[k])) / dt); went[k] = v; } was = now; } return top; };
-/** Meters a second, and meters a second more in each second. The point of the staff stays the fastest of all: about 4 at the tempo of a piece, and 7 at 200, because it is far from his hand. His right hand goes at most 1.1. */
-const MOST = { crown: [1.4, 40], face: [1.4, 40], 'left hand': [2.9, 80], 'left elbow': [2.2, 65], 'right shoulder': [.8, 18] }, calm = (say, f, from, to) => { for (const [k, { v, a, at }] of Object.entries(fastest(f, from, to))) assert.ok(v < MOST[k][0] && a < MOST[k][1], `${say}: ${k} goes ${v.toFixed(2)} m/s, change ${a.toFixed(0)}, near ${at.toFixed(1)} s`); };
 
 test('the same moment gives the same pose, in whatever order one asks, and the baton and the beard stay as beat.js has them', () => {
   const beats = played(pieces[3]), times = Array.from({ length: 60 }, (_, i) => i * .37 - .5), first = times.map(t => at(beats, t)); assert.deepEqual(times.toReversed().map(t => at(played(pieces[3]), t)).toReversed(), first);
@@ -64,24 +56,12 @@ test('he smiles with his eyes at the visitor and at the end, his lids sink a lit
   const soft = invented([], i => (i < 8 ? .85 : .3)), seen = p => fields(act(soft, Math.floor(p), p % 1), REST), open = [2, 10].map(p => Math.min(...[0, .5, 1, 1.5].map(d => seen(p + d).eyes[0]))); assert.ok(open[0] < .02 && open[1] > .1 && open[1] < .4, open.join(' ')); assert.ok(seen(39.99).eyes[1] > .5 && rests(bow(2.5)).eyes[1] > .8 && rests(bow(BOW())).eyes[1] === 0);
   for (const p of pieces) { const l = played(p); l.forEach((b, i) => { for (const f of [0, .4, .8]) { const { brows, eyes } = fields(act(l, i, f), REST); assert.ok(brows.every(v => v > -.31 && v < 1.01) && eyes.every(v => v > -1e-9 && v < 1 + 1e-9), `${p.id}, beat ${i + 1}: ${brows} ${eyes}`); } }); }
 });
-/** How far the staff of build/staff.js reaches to a side, with its bends, its knots and the leaves. While it stands beside him, the side with the vine looks away from him. */
-const STAFF = .15, STANDS = .05;
-/** How far apart two straight bones are, each from a to b, and how far inside the head or the trunk something would be. */
-const between = ([a, b], [c, d]) => { let best = 9; for (let i = 0; i <= 8; i++) { const p = a.map((v, k) => v + (b[k] - v) * i / 8), n = less(d, c), f = Math.max(0, Math.min(1, less(p, c).reduce((s, v, k) => s + v * n[k], 0) / (long(n) ** 2 || 1))); best = Math.min(best, long(less(p, c.map((v, k) => v + n[k] * f)))); } return best; };
-const wide = y => { const i = BODY.findIndex((b, i) => i > 1 && b[1] >= y); if (i < 0) return 0; const [[a, p], [b, q]] = [BODY[i - 1], BODY[i]]; return a + (b - a) * (y - p) / (q - p); };
 test('nothing goes through anything: not the baton, the arms, the head, the beard or the coat, in no piece and in no pause', () => {
-  const unturned = ([x, y, z], [a, b, c]) => { [x, z] = [x * Math.cos(b) - z * Math.sin(b), z * Math.cos(b) + x * Math.sin(b)]; [y, z] = [y * Math.cos(a) + z * Math.sin(a), z * Math.cos(a) - y * Math.sin(a)]; return [x * Math.cos(c) + y * Math.sin(c), y * Math.cos(c) - x * Math.sin(c), z]; }, low = {};
-  const look = (say, q, stroke = false) => {
-    const lean = [q.lean[0], q.turn, -q.lean[1]], inTrunk = p => { const [x, y, z] = unturned([p[0], p[1] + q.sink - .2, p[2]], lean); return [x, y + .2, z]; }, head = p => about(p, .45, [q.head[0], q.head[1], -q.head[2]]), { elbow, hand } = reach(OTHER, q.left.hand), shoulder = about([SHOULDER[0], SHOULDER[1], SHOULDER[2]], .2, [q.lean[0], q.turn, -q.lean[1]]), right = grounded(armAt(q.place), q.stand, [shoulder[0], shoulder[1] - q.sink, shoulder[2]]), thick = q.stand ? STANDS : STAFF, [e, h, tip] = [right.elbow, right.hand, right.tip].map(inTrunk), skull = head([0, .55, .006]), chin = less(head([0, .47, .12]), [0, .47, .12]);
-    const room = { 'the left forearm and the head': between([elbow, hand], [skull, skull]) - .138 - .04, 'the left upper arm and the head': between([OTHER.map((v, i) => v + (elbow[i] - v) * .4), elbow], [skull, skull]) - .138 - .045, 'the baton and the left arm': between([h, tip], [elbow, hand]) - .04 - thick, 'the baton and the head': between([h, tip], [skull, skull]) - .138 - thick };
-    for (const f of [0, .25, .5, .75, 1]) { const p = e.map((v, i) => v + (h[i] - v) * f), b = h.map((v, i) => v + (tip[i] - v) * f); room['the right forearm and the coat'] = Math.min(room['the right forearm and the coat'] ?? 9, Math.hypot(p[0], p[2]) - wide(p[1]) - .03); room['the baton and the coat'] = Math.min(room['the baton and the coat'] ?? 9, Math.hypot(b[0], b[2]) - wide(b[1]) - thick); }
-    if (!stroke) for (const lock of hang(q.beard, chin)) for (const [i, [x, y, z, half, angle]] of lock.entries()) if (i % 2 && y < .44) { const c = .5 * half * Math.cos(angle) / Math.hypot(x, z); for (const s of [-1, 1]) { const p = [x + s * c * z, y, z - s * c * x]; room['the beard and the left forearm'] = Math.min(room['the beard and the left forearm'] ?? 9, between([elbow, hand], [p, p]) - .5 * half - .042); } }
-    for (const [k, v] of Object.entries(room)) if (v < (low[k]?.[0] ?? 9)) low[k] = [v, say];
-  };
+  const { look, check } = rooms();
   for (const p of pieces) { const beats = played(p); beats.forEach((b, i) => { for (const f of [0, .3, .6, .8]) look(`${p.id}, beat ${i + 1}`, fields(act(beats, i, f), pose(beats, b.t + f * (b.end - b.t)).at)); }); }
   for (const bpm of [40, 100, 200]) { const beats = room(bpm); for (let t = -beats[0].usual; t < beats.at(-1).end; t += beats[0].usual / 5) look(`a metronome at ${bpm}, ${t.toFixed(1)} s`, at(beats, t)); }
   for (let t = 0; t < 40; t += .1) look(`waiting, ${t.toFixed(1)} s`, rests(wait(t)), t % 23 > 6 && t % 23 < 10); for (let t = 0; t < BOW(); t += .05) look(`the bow, ${t.toFixed(2)} s`, rests(bow(t)));
-  for (const [k, [v, say]] of Object.entries(low)) assert.ok(v > 0, `${say}: ${k}, ${(v * -1000).toFixed(0)} mm`);
+  check();
 });
 const SIZED = { fine: .002, node: { matrixWorld: { getMaxScaleOnAxis: () => 1 } } };
 test('mime() takes the lines of his age away while he is small on the screen, also without motion', () => { const seen = [], eng = { pxW: 80, ss: 1.33, dpr: 2, touch() {} }, he = mime({ eng, still: true }, { ...SIZED, pose({ far }) { seen.push(far); } }); he.tick(); he.tick(); eng.pxW = 400; he.tick(); assert.deepEqual(seen, [1, 0]); });

@@ -5,21 +5,21 @@ import { REST, SINK, sinkAt } from './beat.js';
 const INTO = { lead: .45, wait: .8, bow: .3 }, DOWN = 1.1, HAIR = 6e-4, JUMP = 1.5, far = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) d = Math.max(d, Math.abs(a[i] - b[i])); return d; };
 /**
  * Moves the figure `man` of build/gnome.js. quiet: he waits without the hand in his beard. turns: the visitor stands behind him, so he turns round for his bow. Without motion he stands still, but call tick() there too: it draws a simpler face where he is small.
- * tick(now): call it in each picture. now is what pose() of beat.js gives while he leads, and null while he waits. It draws only what one sees move. end(): the piece was played to its end, so he bows. busy: he leads, bows, or still lowers his arm after a stop in the middle; then a scene can send him away.
+ * tick(now, { play, rest }): call it in each picture. now is what pose() of beat.js gives while he leads, and null while he waits. It draws only what one sees move. play, rest: other poses than act() and wait() of acting.js, as in his tale. end(): the piece was played to its end, so he bows. busy: he leads, bows, or still lowers his arm after a stop in the middle; then a scene can send him away.
  */
 export function mime({ eng, still }, man, { quiet = false, turns = false } = {}) {
-  const clock = () => performance.now() / 1000; let small = 0, part = 'wait', since = clock(), from = null, sink = null, now = STILL, at = REST, last = null, was = 0, led = false, stands = 1;
+  const clock = () => performance.now() / 1000; let small = 0, rests = wait, part = 'wait', since = clock(), from = null, sink = null, now = STILL, at = REST, last = null, was = 0, led = false, stands = 1;
   const enter = next => { if (part === 'lead' && next !== 'lead') sink = { from: at, at: clock() }; led = part === 'lead'; part = next; since = clock(); from = now; };
   return {
     get busy() { return part !== 'wait' || (led && clock() - since < DOWN); }, end() { enter('bow'); },
-    tick(p = null) {
+    tick(p = null, { play = act, rest = wait } = {}) {
       const tiny = +(man.fine * man.node.matrixWorld.getMaxScaleOnAxis() * eng.pxW * eng.ss * eng.dpr < .85); if (tiny !== small) { man.pose({ far: small = tiny }); eng.touch(); } // the lines of his age would be specks there
-      if (still) return; const leads = !!p && (p.i >= 0 || p.f > 0), place = leads ? p.i + p.f : 0; if (leads ? part !== 'lead' || Math.abs(place - was) > JUMP : part === 'lead' || (part === 'bow' && clock() - since > BOW(turns))) enter(leads ? 'lead' : 'wait'); was = place;
-      const sec = clock() - since, sunk = sink && clock() - sink.at, to = leads ? act(p.beats, p.i, p.f, p.at.slice(2)) : part === 'bow' ? bow(sec, turns) : wait(sec, quiet), k = Math.min(1, sec / INTO[part]);
+      if (still) return; const leads = !!p && (p.i >= 0 || p.f > 0), place = leads ? p.i + p.f : 0; if (leads ? part !== 'lead' || Math.abs(place - was) > JUMP : part === 'lead' || (part === 'bow' && clock() - since > BOW(turns))) enter(leads ? 'lead' : 'wait'); else if (part === 'wait' && rest !== rests) enter('wait'); was = place; rests = rest;
+      const sec = clock() - since, sunk = sink && clock() - sink.at, to = leads ? play(p.beats, p.i, p.f, p.at.slice(2)) : part === 'bow' ? bow(sec, turns) : rest(sec, quiet), k = Math.min(1, sec / INTO[part]);
       now = from && k < 1 ? mix(from, to, k * k * (3 - 2 * k)) : to;
       if (leads) { const f = Math.min(1, sec / Math.min(INTO.lead, .8 * p.beats[Math.max(0, p.i)].usual)); now[STAND] = Math.min(stands, to[STAND] || 1 - f * f * (3 - 2 * f)); } stands = now[STAND]; // he has taken up the staff before the first beat that one sees, in the upbeat or, where he joins in the middle, in the first beat
       at = leads ? p.at : REST; if (sink) { at = sinkAt(sink.from, sunk, at); if (sunk >= SINK) sink = null; } // the baton and the beard come to rest in their own time, see beat.js
-      if (last && far(now, last.now) < HAIR && far(at, last.at) < HAIR / 6) return; const pose = fields(now, at); man.pose(pose); eng.stir(...man.moves); if (pose.about !== (last?.pose.about ?? 0)) eng.stir(man.feet); last = { now, at, pose };
+      if (last && far(now, last.now) < HAIR && far(at, last.at) < HAIR / 6) return; const pose = fields(now, at); man.pose(pose); eng.stir(...man.moves); if (pose.about !== (last?.pose.about ?? 0) || pose.hop !== (last?.pose.hop ?? 0)) eng.stir(man.feet); last = { now, at, pose };
     },
   };
 }

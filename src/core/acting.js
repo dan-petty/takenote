@@ -3,10 +3,13 @@
 import { REST as DOWN, stroke } from './beat.js';
 import { LEFT } from './arm.js';
 import { entries } from './review.js';
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = f => { f = clamp(f, 0, 1); return f * f * f * (10 - 15 * f + 6 * f * f); }, dice = n => (Math.imul(n + 7, 2654435761) >>> 0) / 2 ** 32; // dice: always the same number for the same n
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dice = n => (Math.imul(n + 7, 2654435761) >>> 0) / 2 ** 32; // always the same number for the same n
+export const ease = f => { f = clamp(f, 0, 1); return f * f * f * (10 - 15 * f + 6 * f * f); };
 
 // ---- a pose is a list of numbers, so that poses can be added and mixed ----
-const FIELDS = ['sink', 'ahead', 'side', 'turn', 'nod', 'look', 'tilt', 'browL', 'browR', 'x', 'y', 'z', 'fingers', 'index', 'wrist', 'roll', 'carry', 'hat', 'about', 'tipSide', 'tipAhead', 'sway', 'shut', 'glad', 'stand'], K = Object.fromEntries(FIELDS.map((f, i) => [f, i])), HAND = K.x;
+const FIELDS = ['sink', 'ahead', 'side', 'turn', 'nod', 'look', 'tilt', 'browL', 'browR', 'x', 'y', 'z', 'fingers', 'index', 'wrist', 'roll', 'carry', 'hat', 'about', 'tipSide', 'tipAhead', 'sway', 'shut', 'glad', 'stand', 'hop', 'drop', 'flip'];
+/** The place of each number in a pose. */
+export const K = Object.fromEntries(FIELDS.map((f, i) => [f, i])); const HAND = K.x;
 /** His left hand in front of the body: x, y, z, fingers, index, wrist, roll, as `left` of REST in build/gnome.js. */
 export const HANDS = {
   hip: [...LEFT, 0, 0, 0, 0], breath: [.33, .55, .2, 1, 1, .3, 1.2], loud: [.37, .53, .19, 0, 0, .2, 1], low: [.26, .29, .3, 1, 1, .2, -1.5], high: [.35, .6, .22, 1, 1, .2, -1.5], hush: [.27, .31, .3, 1, 1, -.5, 0], ear: [.225, .525, .07, 1, 1, .2, 0], open: [.37, .43, .25, 1, 1, .1, -1.5],
@@ -14,22 +17,22 @@ export const HANDS = {
   beard: [.12, .42, .27, .5, .5, .3, 1.5], combed: [.12, .24, .29, .5, .5, .3, 1.5], brim: [.19, .62, .1, .3, .3, .3, 1.5], up: [.26, .72, .1, .3, .3, .3, 1.5], aside: [.46, .52, .1, .3, .3, .5, 1.5], bow: [.42, .31, .2, .3, .3, .7, 1.5],
 };
 /** While he waits, his staff stands on the ground beside him (stand: 1), his hand on it. */
-const pose = (o = {}, hand = HANDS.hip) => { const p = FIELDS.map(f => o[f] ?? +(f === 'stand')); hand.forEach((v, i) => { p[HAND + i] = v; }); return p; };
+export const pose = (o = {}, hand = HANDS.hip) => { const p = FIELDS.map(f => o[f] ?? +(f === 'stand')); hand.forEach((v, i) => { p[HAND + i] = v; }); return p; };
 /** The place of `stand` in a pose, for mime.js. */
 export const STAND = K.stand;
 export const STILL = pose(), mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 /** A brow rises only so far as the hat leaves room, and hardly sinks: a low brow looks angry or tired. */
 const brow = v => (v > 0 ? Math.tanh(v) : .3 * Math.tanh(v / .3));
 /** The same for pose() of build/gnome.js. at: the baton and the swing of the beard, from beat.js. */
-export const fields = (p, [x, y, now, ...swing]) => ({ place: [x, y], beard: [now + p[K.sway], ...swing], sink: p[0], lean: [p[1], p[2]], turn: p[3], head: [p[4], p[5], p[6]], brows: [brow(p[7]), brow(p[8])], eyes: [p[K.shut], p[K.glad]], left: { hand: p.slice(9, 12), fingers: p[12], index: p[13], wrist: p[14], roll: p[15] }, carry: p[K.carry], stand: p[K.stand], hat: p[K.hat], about: p[K.about], tip: [p[K.tipSide], p[K.tipAhead]] });
+export const fields = (p, [x, y, now, ...swing]) => ({ place: [x, y], beard: [now + p[K.sway], ...swing], sink: p[0], lean: [p[1], p[2]], turn: p[3], head: [p[4], p[5], p[6]], brows: [brow(p[7]), brow(p[8])], eyes: [p[K.shut], p[K.glad]], left: { hand: p.slice(9, 12), fingers: p[12], index: p[13], wrist: p[14], roll: p[15] }, carry: p[K.carry], stand: p[K.stand], hop: p[K.hop], drop: p[K.drop], flip: p[K.flip], hat: p[K.hat], about: p[K.about], tip: [p[K.tipSide], p[K.tipAhead]] });
 /** He turns to somebody, from -1 at his right to 1 at his left: the head by `head` and the body by `body`. The chest turns less to his right, because the arm with the baton stays in its place, and the head only so far that the beard stays before the coat. Over his left shoulder he lifts the chin a little. */
-const face = (p, head, body) => { const h = p[K.look] + .3 * head, most = h > 0 ? .12 : .21; p[K.turn] += body * (body > 0 ? .46 : .2); p[K.look] = most * Math.tanh(h / most); p[K.nod] -= .8 * Math.max(0, p[K.look]); };
+export const face = (p, head, body) => { const h = p[K.look] + .3 * head, most = h > 0 ? .12 : .21; p[K.turn] += body * (body > 0 ? .46 : .2); p[K.look] = most * Math.tanh(h / most); p[K.nod] -= .8 * Math.max(0, p[K.look]); };
 /** A slow blink, d seconds after the moment in which his eyes are closed. */
-const blink = d => ease((d + .17) / .17) * (1 - ease((d - .05) / .33));
+export const blink = d => ease((d + .17) / .17) * (1 - ease((d - .05) / .33));
 /** He blinks about every PAUSE seconds. moment(n) is the n-th time: without an order, always the same, and 4 to 7 seconds after the one before. */
 const PAUSE = 5.5, moment = n => PAUSE * n + 1.5 * (dice(n + 3) - .5);
 /** The point of the hat comes last: it is still where the head was a moment ago, and then swings a little past its place. at(sec): the pose so many seconds earlier. against: how fast the beard goes to his left; the hat goes a little the other way. */
-function drag(at, against = 0) {
+export function drag(at, against = 0) {
   const p = at(0); let side = 0, ahead = 0; [-1, 1.2, -.2].forEach((w, i) => { const q = i ? at(i * .14) : p; side += w * (q[K.side] + .8 * q[K.tilt] + .25 * (q[K.turn] + q[K.look] + q[K.about])); ahead += w * (q[K.ahead] + q[K.nod]); });
   p[K.tipSide] = -.04 * against - .11 * Math.tanh(4 * side) * (1 - p[K.hat]); p[K.tipAhead] = -.11 * Math.tanh(4 * ahead) * (1 - p[K.hat]); return p;
 }
@@ -72,7 +75,7 @@ const weight = b => (b.k ? (b.of > 3 && b.k * 2 === b.of ? .42 : .3) : 1), calm 
 /** A beat of the list. Before the first one and after the last one there is nothing to carry. counts: he counts bars before the first one, as in the room Conduct. */
 const beatOf = (beats, i) => beats[i] || { ...beats[i < 0 ? 0 : beats.length - 1], ...(i < 0 && beats.counts ? { k: (((beats[0].k + i) % beats[0].of) + beats[0].of) % beats[0].of } : { none: true }) };
 /** His height from beat to beat, from -1 to 1: low a moment after the beat, because the weight falls into it and the knees catch it, and high in the second half, before the next one. lag: seconds by which a part of him follows. */
-function height(beats, i, f, lag) {
+export function height(beats, i, f, lag) {
   const at = (n, part) => part + Math.min(.2, lag / beatOf(beats, n).usual), low = n => { const b = beatOf(beats, n); return b.none ? 0 : -weight(b) * size(b); };
   const top = n => { const a = beatOf(beats, n), b = beatOf(beats, n + 1); return b.none ? (a.none ? 0 : .4 * size(a)) : (a.none ? 1.2 : .12 + .7 * weight(b)) * size(b); }, way = (a, b, from, to) => a + (b - a) * ease((f - from) / (to - from)), down = at(i, .12), up = at(i, .6);
   return f < down ? way(top(i - 1), low(i), at(i - 1, .6) - 1, down) : f < up ? way(low(i), top(i), down, up) : way(top(i), low(i + 1), up, 1 + at(i + 1, .12));
@@ -86,16 +89,18 @@ function mindAt(beats, i, f) {
 /** An entry, d beats after it: his eyes are with the players about one beat before, his hand gathers, and gives them the beat. Returns how much of each there is. */
 const cueAt = (d, wide) => { const x = d / wide, part = (a, b, c, e) => ease((x - a) / (b - a)) * (1 - ease((x - c) / (e - c))); return { eyes: part(-1.75, -1, .35, 1.3), gather: part(-1.3, -.5, -.42, .08), give: part(-.42, .08, .5, 1.7) }; };
 /** How far the baton is to his right, `lag` seconds before f after beat i. */
-const out = (beats, i, f, lag = 0) => { const b = beatOf(beats, i); f -= lag / b.usual; return f < 0 ? stroke(beatOf(beats, i - 1), b, Math.max(0, 1 + f))[0] : stroke(b, beatOf(beats, i + 1), f)[0]; };
+export const out = (beats, i, f, lag = 0) => { const b = beatOf(beats, i); f -= lag / b.usual; return f < 0 ? stroke(beatOf(beats, i - 1), b, Math.max(0, 1 + f))[0] : stroke(b, beatOf(beats, i + 1), f)[0]; };
 /** So much of the upbeat he needs to take up the staff that stands beside him. From there on its point goes the way of beat.js. */
 const TAKEN = .62, gently = f => { f = Math.min(1, f); return f * f * (3 - 2 * f); };
+/** How far it still stands on the ground, in the upbeat. */
+export const standing = (i, f) => (i < 0 ? 1 - gently(f / TAKEN) : 0);
 /** All of him but the point of the hat, f after beat i. Before the first beat i is -1, and he breathes in with the players. */
 function body(beats, i, f) {
   const b = beatOf(beats, i), at = i + f, ready = ease((at + 1) * Math.min(1, b.usual / .5)), m = mindAt(beats, i, f); for (const k in m.hands) m.hands[k] *= ready; // in the upbeat he breathes, and only then he shows what he wants
   const p = [...STILL], n = beats.length, h = height(beats, i, f, 0), late = height(beats, i, f, .07), sway = -.15 * calm(b) * (.55 + .6 * m.force), soft = (1 - m.force) ** 2, { grow = 0, ear = 0, loud = 0, hush = 0, open = 0 } = m.hands, hand = [...HANDS.hip]; let free = 1;
   /** Gives a part of what is left of his hand to a gesture. */
   const give = (to, w) => { w *= free; free -= w; to.forEach((v, k) => { hand[k] += w * (v - HANDS.hip[k]); }); };
-  p[K.stand] = i < 0 && b.none ? 1 - gently(f / TAKEN) : 0; p[K.sink] = -.037 * h + .022 * soft + .02 * ear; p[K.ahead] = -.085 * height(beats, i, f, .03) + .08 * soft - .03 * m.force; p[K.side] = sway * out(beats, i, f); p[K.nod] = -.1 * late; p[K.browL] = .45 * h + .5 * soft + .4 * m.seen; p[K.browR] = .45 * h + .4 * soft + 1.1 * m.seen; p[K.tilt] = .06 * m.seen + .6 * sway * out(beats, i, f, .1); // his head goes on where the trunk points to, a little later: so he is one curve and no stick
+  p[K.stand] = b.none ? standing(i, f) : 0; p[K.sink] = -.037 * h + .022 * soft + .02 * ear; p[K.ahead] = -.085 * height(beats, i, f, .03) + .08 * soft - .03 * m.force; p[K.side] = sway * out(beats, i, f); p[K.nod] = -.1 * late; p[K.browL] = .45 * h + .5 * soft + .4 * m.seen; p[K.browR] = .45 * h + .4 * soft + 1.1 * m.seen; p[K.tilt] = .06 * m.seen + .6 * sway * out(beats, i, f, .1); // his head goes on where the trunk points to, a little later: so he is one curve and no stick
   let look = m.look, turn = m.look, awake = 0; for (const cue of beats.cues || []) {
     if (at < cue.p - 3 || at > cue.p + 3) continue;
     const { eyes, gather, give: gives } = cueAt(at - cue.p, clamp(.5 / b.usual, 1, 1.6)), mine = ease((cue.x + .45) / .35); // who sits at his right gets the beat from his eyes and the baton: his left hand would lie before his beard
@@ -114,7 +119,7 @@ export function act(beats, i, f, swing = DOWN.slice(2)) { return drag(sec => { l
 
 // ---- before and after ----
 /** Poses at some seconds, and a soft way through them: he rests in a pose that comes twice, and goes on through the others. */
-const through = (keys, t) => { const i = Math.max(1, keys.findIndex(k => k[0] >= t)), z = keys.at(-1); if (t >= z[0]) return [...z[1]]; const [[ta, a], [tb, b]] = [keys[i - 1], keys[i]], d = tb - ta, f = clamp((t - ta) / d, 0, 1), was = keys[i - 2], next = keys[i + 1], slope = (l, m, r, dl, dr) => { const u = (m - l) / dl, v = (r - m) / dr; return u * v > 0 ? 2 * u * v / (u + v) : 0; }, g = f * f * (3 - 2 * f); return a.map((v, k) => v + (b[k] - v) * g + d * ((f ** 3 - 2 * f * f + f) * (was ? slope(was[1][k], v, b[k], ta - was[0], d) : 0) + (f ** 3 - f * f) * (next ? slope(v, b[k], next[1][k], d, next[0] - tb) : 0))); };
+export const through = (keys, t) => { const i = Math.max(1, keys.findIndex(k => k[0] >= t)), z = keys.at(-1); if (t >= z[0]) return [...z[1]]; const [[ta, a], [tb, b]] = [keys[i - 1], keys[i]], d = tb - ta, f = clamp((t - ta) / d, 0, 1), was = keys[i - 2], next = keys[i + 1], slope = (l, m, r, dl, dr) => { const u = (m - l) / dl, v = (r - m) / dr; return u * v > 0 ? 2 * u * v / (u + v) : 0; }, g = f * f * (3 - 2 * f); return a.map((v, k) => v + (b[k] - v) * g + d * ((f ** 3 - 2 * f * f + f) * (was ? slope(was[1][k], v, b[k], ta - was[0], d) : 0) + (f ** 3 - f * f) * (next ? slope(v, b[k], next[1][k], d, next[0] - tb) : 0))); };
 /** He strokes his beard at COMB seconds, and again after EACH. LONG: then nobody has come for a while, and he stands still, so that a phone can rest. */
 const COMB = 6, EACH = 23, LONG = 90, GAZE = 4.3, STROKE = [[0, pose()], [.75, pose({ nod: -.06, tilt: -.09, look: .06, browL: .7, sway: 0 }, HANDS.beard)], [1.15, pose({ nod: -.08, tilt: -.1, look: .06, browL: .8, sway: -.05 }, [.125, .4, .275, .4, .4, .3, 1.5])], [2.1, pose({ nod: .02, tilt: -.05, look: .03, browL: .5, sway: .16 }, HANDS.combed)], [2.6, pose({ nod: 0, tilt: -.02, sway: .1 }, [.2, .24, .27, .3, .3, .2, .8])], [3.3, pose({ sway: 0 })], [9, pose()]];
 /** He waits, `sec` seconds after he began to: breath, a look to one side and one with a smile at the visitor, a slow blink, the weight on the other leg, and once in a while the hand through the beard. quiet: without the hand, where somebody reads beside him. */
