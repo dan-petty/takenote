@@ -42,6 +42,12 @@ export function nearest(boxes, [w, h], at, { l, r, t, b }, gap = 0) {
   return best;
 }
 
+/** The tower of one who counts, and his number, between the boxes of a page: { near, at }, null for what has no room. ways: [{ near, tower, at }], the places for the tower, the best one first, each with its boxes and with the middle of the number beside it. own: his own box. air: see clear(). The number covers what is under its edge, so it touches no box. Where the page has no room for both together, the number stands at the free place that is nearest to him. */
+export function company(ways, boxes, own, size, page, air) {
+  const its = ({ x, y }) => ({ l: x - size[0] / 2, r: x + size[0] / 2, t: y - size[1] / 2, b: y + size[1] / 2 }), free = ways.filter(q => clear(q.tower, boxes, air)), both = free.find(({ at }) => its(at).b <= page.b && its(at).r <= page.r && clear([its(at)], boxes)); if (both) return { near: both.near, at: both.at };
+  const { near = null, tower = [] } = free[0] ?? {}, [airy, close] = [4, 0].map(gap => nearest([...boxes, ...tower, own], size, { x: own.r, y: (own.t + own.b) / 2 }, page, gap)); return { near, at: airy && Math.hypot(airy.x - close.x, airy.y - close.y) < 60 ? airy : close /* with some air, if that is not far away */ };
+}
+
 /** Without motion the music goes on in pages. page: the second at which this page begins, t: now, span: the seconds on a page. A bar that does not fit is the first one of the next page. */
 export function turned(bars, page, t, span) { const i = Math.max(0, bars.findLastIndex(b => b.at <= t + .001)), { at } = bars[i], end = bars[i + 1]?.at ?? t; return t < page - .001 || t > page + span || (at > page + .001 && end > page + span) ? at : page; }
 

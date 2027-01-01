@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clear, largest, most, nearest, paceOf, Passing, placeOf, spot, turned } from './passing.js';
+import { clear, company, largest, most, nearest, paceOf, Passing, placeOf, spot, turned } from './passing.js';
 
 const row = (n, gap, long) => Array.from({ length: n }, (_, i) => ({ start: i * gap, long }));
 
@@ -76,6 +76,13 @@ test('a small thing finds the free place that is nearest, and none where there i
   const size = [26, 36], page = { l: 4, t: 90, r: 320, b: 500 }, boxOf = ({ x, y }) => ({ l: x - 13, r: x + 13, t: y - 18, b: y + 18 }), names = Array.from({ length: 12 }, (_, i) => ({ l: 40, r: 100, t: 100 + i * 24, b: 116 + i * 24 })), at = { x: 80, y: 200 };
   assert.deepEqual(nearest([], size, at, page), at); for (const gap of [0, 4, -3]) { const q = nearest(names, size, at, page, gap), all = []; for (let y = 108; y <= 482; y++) for (let x = 17; x <= 307; x++) if (clear([boxOf({ x, y })], names, gap)) all.push(Math.hypot(x - at.x, y - at.y)); assert.ok(clear([boxOf(q)], names, gap)); assert.ok(Math.hypot(q.x - at.x, q.y - at.y) <= Math.min(...all) + 2, `${JSON.stringify(q)} and not ${Math.min(...all)}`); }
   assert.equal(nearest([{ l: 0, r: 400, t: 0, b: 600 }], size, at, page), null); assert.equal(nearest([], size, at, { ...page, b: 120 }), null, 'the page is too low');
+});
+
+test('the number stands beside the tower, and not even its edge is on a name. Without room there the tower comes closer, and then the number goes to the nearest free place', () => {
+  const size = [26, 36], page = { l: 4, t: 90, r: 320, b: 500 }, box = (l, t, w, h) => ({ l, r: l + w, t, b: t + h }), own = box(16, 100, 60, 80), ways = [0, 8, 16].map(near => ({ near, tower: [box(80 - near, 110, 30, 70)], at: { x: 124 - near, y: 140 } })), put = boxes => { const q = company(ways, boxes, own, size, page, -3); return { ...q, its: q.at && box(q.at.x - 13, q.at.y - 18, 26, 36) }; };
+  const free = put([]); assert.equal(free.near, 0); assert.deepEqual(free.at, ways[0].at);
+  for (const into of [-1, 0, 1, 2, 3, 9, 17, 30]) { const name = box(137 - into, 130, 90, 14), { near, at, its } = put([name]); assert.ok(clear([its], [name]), `a name ${into} pixels under the number`); assert.equal(near, into <= 0 ? 0 : into <= 8 ? 8 : into <= 16 ? 16 : 0); if (into <= 16) assert.equal(at.y, 140); else assert.ok(clear([its], [own, ...ways[0].tower]) && at.y !== 140); }
+  const wall = box(108, 0, 300, 600), shut = put([wall]); assert.deepEqual([shut.near, clear([shut.its], [wall, own])], [0, true], 'a tower may touch the empty corner of a box'); assert.deepEqual(company(ways, [box(0, 0, 400, 600)], own, size, page, -3), { near: null, at: null });
 });
 
 test('two boxes that only touch are clear of each other, and a gap keeps them apart', () => { const a = [{ l: 0, r: 10, t: 0, b: 10 }], b = [{ l: 50, r: 60, t: 0, b: 9 }, { l: 10, r: 20, t: 0, b: 10 }]; assert.ok(clear(a, b) && !clear(a, b, 2) && clear([{ l: 5, r: 14, t: 0, b: 9 }], b, -5) && !clear([{ l: 5, r: 14, t: 0, b: 9 }], b)); });
