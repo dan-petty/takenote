@@ -62,5 +62,5 @@ export function largest({ w, h, az, pol, back, front, foot, music, long, things,
       if (more < .01) return { scale, long: len, x: x + (all - len) * scale * c / 2, y, area: scale * scale * (Math.min(len, all - half) - music) * worth(scale) }; x += more;
     } return null;
   }, look = (from, to, n) => { to = Math.max(to, least); for (let i = 0; i <= n; i++) { const scale = from * (to / from) ** (i / n), boxes = things(scale); for (const part of [.5, .75, 1, .25, 0]) { const f = at(scale, boxes, part); if (f && (!best || f.area > best.area * 1.002)) best = f; } } };
-  const top = h / ((front - back) * c * p); look(top, top * .15, 24); if (best) look(best.scale * 1.07, best.scale / 1.07, 14); return best;
+  if (h <= 2 * pad) return null; /* a page can be lower than what covers it, for a moment */ const top = h / ((front - back) * c * p); look(top, top * .15, 24); if (best) look(best.scale * 1.07, best.scale / 1.07, 14); return best;
 }

@@ -56,6 +56,7 @@ test('a block makes the picture smaller and never larger, and a larger room neve
 
 test('no track is longer than it is of use, and where there is no room there is no picture', () => {
   assert.ok(largest({ ...view, w: 1400, h: 500, long: () => 20 }).long <= 20); assert.equal(largest({ ...view, w: 15, h: 15 }), null);
+  for (const h of [-40, -1e-9, 0, 1e-9]) assert.equal(largest({ ...view, w: 320, h, bleed: true, long: scale => 10 + 200 / scale }), null, `a page that is covered from top to bottom for a moment: ${h}`);
   const on = largest({ ...view, w: 486, h: 400, bleed: true }), off = largest({ ...view, w: 486, h: 400 }); assert.ok(corners(on, view)[1][0] >= 480, 'on a phone each track goes on to the side of the screen'); assert.ok(on.area >= off.area);
 });
 
