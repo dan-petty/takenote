@@ -12,14 +12,14 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 
 | Scene | What it shows |
 | --- | --- |
-| Stage | Who played together in a year, from a duke's court in 1568 to an orchestra of today. Each player has the instrument of that time, and for nine of them you can hear and read a piece that they played |
+| Stage | Who played together in a year, from a duke's court in 1568 to an orchestra of today. Each player has the instrument of that time, and for nine of them you can hear and read a piece that they played. The MetroGnome leads it and counts it in |
 | Instruments | A walk through seven periods with more than 400 instruments from all parts of the world. Each period is drawn in the technique of its own time. Click an instrument to see its story, its player, what it grew out of and what came after it |
 | Workshop | Instruments and mechanisms that you can take apart, with a list of their parts. Play a note, and the drawing shows what moves and what swings |
 | World | A map like a board game, with each instrument at its home. Choose a region to come closer, move a slider through the years, or follow a family of instruments from land to land. Each region has a short story with its sources |
 | Take part | 33 ways to make music, at any age and any level. You complete a sentence about yourself, and the page shows what fits, with a first step. It also tells what comes near and what is in the way |
 | How to play | A jointed wooden figure shows how one sits or stands with an instrument, and what to practice from the first weeks to a player of many years. It moves through exercises for the body, and the page tells when to rest and when to see a doctor |
 | Practice | The MetroGnome beats the time like a conductor. You choose the tempo, the meter and what clicks between the beats. He can get faster step by step, or be silent for some bars while you keep the time. In another game you stand in front of nine ensembles, from Mantua in 1607 to Munich in 1910, and the players follow your hand. A third one teaches you to read notes, from the first landmark to a line of a real piece in time. And if you have an instrument, you can play along: a beginner band plays five pieces with you, and large notes show the place |
-| Score | Short pieces as a score that you can play. You can change the text of the score, or write your own |
+| Score | Short pieces as a score that you can play. The MetroGnome counts them in. You can change the text of the score, or write your own |
 | Range | One keyboard from the lowest to the highest note of music, and above it the notes that each instrument can play |
 | Sound | Why things make tones, and why a flute does not sound like a clarinet. Large strings, tubes, bars and skins swing in slow motion, and you change them |
 | Ideas | 42 questions on which people do not agree, for example how a child should begin, or if music can heal. Three to five views stand side by side, each with its critics and its sources. The page does not say who is right |
