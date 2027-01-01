@@ -99,7 +99,7 @@ An instrument of a living tradition gets single notes and single strokes only. N
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes, echo })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend, grow }`. `bend` is how many half steps a note lies beside its key. `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes, blocks, turn, take, echo })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend, grow }`. `bend` is how many half steps a note lies beside its key. `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
@@ -114,6 +114,7 @@ An instrument of a living tradition gets single notes and single strokes only. N
 | `until` | It does not end before this second | It ends with the last note |
 | `loud` | A gain for all notes, for players behind the visitor | 1 |
 | `strokes` | Clicks of the MetroGnome, `{ role, start, gain }`, exact to the sample. Those of a count have a `start` before `from`, and `lead` must have room for them | |
+| `blocks`, `turn`, `take` | Some players, some segments, and a change while the music plays. They come from `begin()` of `src/core/leader.js`, see [A choice of the visitor](#a-choice-of-the-visitor) | The whole piece with everybody |
 | `echo` | Gets what the loudspeaker plays, `(samples, second, rate)`, each half second as soon as it is mixed. See [The ear](#the-ear) | |
 | `patience` | Milliseconds until the next recording must be there. While they arrive, the music waits for all of them | 6000, in the way for Firefox on Android 20000 |
 
@@ -212,6 +213,30 @@ The room has six early echoes for each ear and a net of eight delays (a feedback
 | `theater` | 1.25 s | Opera |
 | `hall` | 1.9 s | Orchestra |
 | `church` | 2.8 s | Church music, organ, choir |
+
+### A choice of the visitor
+
+The visitor can choose some of the players and some segments of the piece, also while the music plays. All of it is one tape and one list of notes. Two tapes never sound together.
+
+`rehearse()` in `src/core/rehearsal.js` makes a line of time from the choice. Segments that stand side by side are one block. Between two blocks there is a join:
+
+1. The music of the block ends at its edge. What sounds then gets quiet in one beat, or in .9 seconds when a beat is longer, and the room rings on.
+2. All breathe for 1.1 seconds or more, in whole beats.
+3. The MetroGnome counts the next block in, with the tempo of that block. Without him the breath has two beats.
+
+- The line has the seconds of the score. The first block stands at its own place, so for the whole piece the line and the score are the same. `line()` of `perform()` gives the second of the line, `time()` the second of the score.
+- A note that is held over the beginning of a block sounds with the rest of its length. A short note from before stays silent, also before an upbeat.
+- How loud, how soft and how fast a block is comes from the whole piece, before something is left out. So a block sounds as it does in the piece.
+- The mixer gets all notes. Those that nobody hears are `past`: they count for the loudness, and they decide which recording comes next.
+
+`change({ who, where })` says a new choice while the music plays:
+
+- It counts when the visitor has not pressed for .6 seconds. So many presses are one change.
+- Other players come after the next bar line. Another segment comes after the end of the one that sounds. In a count only the music after it changes.
+- The mixer keeps a copy of the tape from before every piece (in the way for Firefox on Android from before every third one). It goes back to one of them, and mixes again from there. Up to the change the new samples are the same as the old ones, so nobody can hear a seam. Do not try a cross-fade instead: the limiter, the room and the turns of the recordings must go on as they were.
+- The copies cost memory. In the way with an element they take up to 70 MB for the largest pieces.
+- When the page says it too late, the change comes a bar later. A phone that mixes slower than it plays cannot change its tape. There the music ends at the bar line, and the new choice gets a new tape.
+- A synthesizer that the page plays note by note stops at the same place.
 
 ### What one sees
 
