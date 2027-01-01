@@ -103,11 +103,11 @@ A whole section of a piece has named places. `Chapters` in `src/core/chapters.js
 
 ## The row of scenes
 
-`src/scenes/index.js` has the eleven scenes in the order of the menu: Stage, Instruments, Workshop, World, Join in, Learn, Practice, Score, Range, Sound, Questions. The rule: first what one looks at, then what one does, then what explains it.
+`src/scenes/index.js` has the eleven scenes in the order of the menu: Stage, Score, Range, World, Instruments, Workshop, Practice, Sound, Learn, Join in, Questions. The rule: first what one looks at and hears, then what one does, then what one reads.
 
-- Stage, Instruments, Workshop and World are the drawings that most people come for. The files of the World are large, so nothing loads them before somebody opens it or points at a door to it (`far`): not the first page, not the scenes that the page gets ahead of time, and `tools/preload.mjs` does not name them.
-- "Join in", "Learn" and "Practice" stand together, because they help a person to begin and to go on. "Join in" is the first of them: a phone shows only the start of the row, and a shy beginner must see that this page is there. Score is the last thing that one does.
-- Range, Sound and Questions explain what one saw and did.
+- Stage, Score, Range, World, Instruments and Workshop are the drawings that most people come for. The files of the World are large, so nothing loads them before somebody opens it or points at a door to it (`far`): not the first page, not the scenes that the page gets ahead of time, and `tools/preload.mjs` does not name them.
+- Practice is for what one does, and Sound explains what one heard.
+- Learn, "Join in" and Questions are mostly for reading. They stand at the end, so on a phone one gets to them with a stroke to the side.
 
 A new scene goes to the end of its group. The keys `1` to `9` and `0` count along the row, so the names behind it get other keys, and the last name has none. The search and the text pages have their own orders, because people type and read there: see `lists()` in `tools/search.mjs` and `KIND` in `tools/pages.mjs`.
 
@@ -116,9 +116,9 @@ A new scene goes to the end of its group. The keys `1` to `9` and `0` count alon
 | 1440x900 | The eleven names in two rows, beside the styles in two rows. The bar is 105 px high |
 | 1280x720 | The same. From 1241 to 1330 px the names stand closer together |
 | 915x412 | The eleven names in one row |
-| 486x825 | Stage, Instruments, Workshop, World and Join in, complete. A stroke to the side brings the others |
+| 486x825 | Stage, Score, Range, World, Instruments and Workshop, complete. A stroke to the side brings the others |
 
-Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 399 px in the style with the widest letters. When "Learn" does not fit there, it goes to the second row, and that row has room for it. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or a twelfth scene needs a new measure in all styles.
+Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 394 px in the style with the widest letters. For this the names of the scenes stand closer together than those of the styles. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or a twelfth scene needs a new measure in all styles.
 
 ## Text pages and their links
 
