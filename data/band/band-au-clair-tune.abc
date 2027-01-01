@@ -1,0 +1,87 @@
+X:1
+T:Au clair de la lune: the tune for each player
+C:French song
+% Tune: a French song of the 18th century, in the form of the print of 1883 (Widor and Boutet de Monvel, Paris). Only its first line, which needs three notes.
+% Arrangement: written for this page, MIT license.
+M:4/4
+L:1/4
+Q:1/4=84
+V:Fl name="Flute" clef=treble
+V:Ob name="Oboe" clef=treble
+V:Cl name="Clarinet" clef=treble
+V:As name="Alto saxophone" clef=treble
+V:Ts name="Tenor saxophone" clef=treble
+V:Tp name="Trumpet" clef=treble
+V:Hn name="Horn" clef=treble
+V:Tb name="Trombone" clef=bass
+V:Eu name="Euphonium" clef=bass
+V:Tu name="Tuba" clef=bass
+V:Gl name="Glockenspiel" clef=treble
+V:Sn name="Snare drum" clef=perc
+V:Bd name="Bass drum" clef=perc
+K:Bb
+V:Fl
+!mf!BBBc | d2!breath!c2 | Bdcc | !breath!B4 |
+BBBc | d2!breath!c2 | Bdcc | !breath!B4 |
+BBBc | d2!breath!c2 | Bdcc | !breath!B4 |
+BBBc | d2!breath!c2 | Bdcc | B4 |]
+V:Ob
+!mf!BBBc | d2!breath!c2 | Bdcc | !breath!B4 |
+BBBc | d2!breath!c2 | Bdcc | !breath!B4 |
+BBBc | d2!breath!c2 | Bdcc | !breath!B4 |
+BBBc | d2!breath!c2 | Bdcc | B4 |]
+V:Cl
+!mf!B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | B,4 |]
+V:As
+!mf!B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | B,4 |]
+V:Ts
+!mf!B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | B,4 |]
+V:Tp
+!mf!B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | B,4 |]
+V:Hn
+!mf!B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | !breath!B,4 |
+B,B,B,C | D2!breath!C2 | B,DCC | B,4 |]
+V:Tb
+!mf!B,,B,,B,,C, | D,2!breath!C,2 | B,,D,C,C, | !breath!B,,4 |
+B,,B,,B,,C, | D,2!breath!C,2 | B,,D,C,C, | !breath!B,,4 |
+B,,B,,B,,C, | D,2!breath!C,2 | B,,D,C,C, | !breath!B,,4 |
+B,,B,,B,,C, | D,2!breath!C,2 | B,,D,C,C, | B,,4 |]
+V:Eu
+!mf!B,,B,,B,,C, | D,2!breath!C,2 | B,,D,C,C, | !breath!B,,4 |
+B,,B,,B,,C, | D,2!breath!C,2 | B,,D,C,C, | !breath!B,,4 |
+B,,B,,B,,C, | D,2!breath!C,2 | B,,D,C,C, | !breath!B,,4 |
+B,,B,,B,,C, | D,2!breath!C,2 | B,,D,C,C, | B,,4 |]
+V:Tu
+!mf!B,,,B,,,B,,,C,, | D,,2!breath!C,,2 | B,,,D,,C,,C,, | !breath!B,,,4 |
+B,,,B,,,B,,,C,, | D,,2!breath!C,,2 | B,,,D,,C,,C,, | !breath!B,,,4 |
+B,,,B,,,B,,,C,, | D,,2!breath!C,,2 | B,,,D,,C,,C,, | !breath!B,,,4 |
+B,,,B,,,B,,,C,, | D,,2!breath!C,,2 | B,,,D,,C,,C,, | B,,,4 |]
+V:Gl
+!mf!b'b'b'c'' | d''2c''2 | b'd''c''c'' | b'4 |
+b'b'b'c'' | d''2c''2 | b'd''c''c'' | b'4 |
+b'b'b'c'' | d''2c''2 | b'd''c''c'' | b'4 |
+b'b'b'c'' | d''2c''2 | b'd''c''c'' | b'4 |]
+V:Sn
+[K:none] !mf!cccc | c2c2 | cccc | c4 |
+cccc | c2c2 | cccc | c4 |
+cccc | c2c2 | cccc | c4 |
+cccc | c2c2 | cccc | c4 |]
+V:Bd
+[K:none] !mf!FFFF | F2F2 | FFFF | F4 |
+FFFF | F2F2 | FFFF | F4 |
+FFFF | F2F2 | FFFF | F4 |
+FFFF | F2F2 | FFFF | F4 |]

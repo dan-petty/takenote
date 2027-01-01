@@ -1,0 +1,113 @@
+X:1
+T:See, the conquering hero comes
+C:George Frideric Handel
+% Tune: Handel, chorus of the oratorio Joshua, 1747, here in B flat and with our own chords. Handel counts it in half notes.
+% Arrangement: written for this page, MIT license.
+M:4/4
+L:1/4
+Q:1/4=108
+V:Fl name="Flute" clef=treble
+V:Ob name="Oboe" clef=treble
+V:Cl name="Clarinet" clef=treble
+V:As name="Alto saxophone" clef=treble
+V:Ts name="Tenor saxophone" clef=treble
+V:Tp name="Trumpet" clef=treble
+V:Hn name="Horn" clef=treble
+V:Tb name="Trombone" clef=bass
+V:Eu name="Euphonium" clef=bass
+V:Tu name="Tuba" clef=bass
+V:Gl name="Glockenspiel" clef=treble
+V:Sn name="Snare drum" clef=perc
+V:Bd name="Bass drum" clef=perc
+K:Bb
+V:Fl
+z4 | z4 | z4 | z4 |
+!p!f2ff | f2!breath!f2 | gfe2 | !breath!d4 |
+f4 | f2!breath!f2 | c2g2 | !breath!f4 |
+f4 | g2!breath!g2 | f2g2 | !breath!f4 |
+!f!f2d>e | f2!breath!B2 | c/d/e/f/ed | !breath!c4 |
+f/e/f/g/ff | b2!breath!f2 | edc2 | B4 |]
+V:Ob
+z4 | z4 | z4 | z4 |
+!p!f2ff | f2!breath!f2 | gfe2 | !breath!d4 |
+B4 | e2!breath!d2 | c4 | !breath!c4 |
+d4 | d2!breath!c2 | c2c2 | !breath!c4 |
+!f!f2d>e | f2!breath!B2 | c/d/e/f/ed | !breath!c4 |
+f/e/f/g/ff | b2!breath!f2 | edc2 | B4 |]
+V:Cl
+!p!D2B,>C | D2!breath!D2 | A,/B,/C/D/CB, | !breath!A,4 |
+D/C/D/E/DD | D2!breath!D2 | B,B,A,2 | !breath!B,4 |
+!mf!D/C/D/E/DD | C2!breath!B,2 | EDCB, | !breath!A,4 |
+!p!F4 | G2!breath!G2 | F2G2 | !breath!F4 |
+!mf!D2B,>C | D2!breath!D2 | A,/B,/C/D/CB, | !breath!A,4 |
+D/C/D/E/DD | D2!breath!D2 | B,B,A,2 | B,4 |]
+V:As
+!p!D2B,>C | D2!breath!D2 | A,/B,/C/D/CB, | !breath!A,4 |
+D/C/D/E/DD | D2!breath!D2 | B,B,A,2 | !breath!B,4 |
+!mf!D/C/D/E/DD | C2!breath!B,2 | EDCB, | !breath!A,4 |
+!p!D4 | D2!breath!C2 | C2C2 | !breath!C4 |
+!mf!D2B,>C | D2!breath!D2 | A,/B,/C/D/CB, | !breath!A,4 |
+D/C/D/E/DD | D2!breath!D2 | B,B,A,2 | B,4 |]
+V:Ts
+!p!F2FF | F2!breath!F2 | F2FF | !breath!F4 |
+F2FF | F2!breath!F2 | GFE2 | !breath!D4 |
+F4 | F2!breath!F2 | C2G2 | !breath!F4 |
+!mf!B,/A,/B,/C/B,B, | G2!breath!=E2 | FG/F/=E>F | !breath!F4 |
+F2FF | F2!breath!F2 | F2FF | !breath!F4 |
+F2FF | F2!breath!F2 | GFE2 | D4 |]
+V:Tp
+!mf!F2D>E | F2!breath!B,2 | C/D/E/F/ED | !breath!C4 |
+F/E/F/G/FF | B2!breath!F2 | EDC2 | !breath!B,4 |
+!p!B,4 | E2!breath!D2 | C4 | !breath!C4 |
+D4 | B,2!breath!B,2 | A,2B,2 | !breath!A,4 |
+!f!F2D>E | F2!breath!B,2 | C/D/E/F/ED | !breath!C4 |
+F/E/F/G/FF | B2!breath!F2 | EDC2 | B,4 |]
+V:Hn
+!p!F2FF | F2!breath!F2 | F2FF | !breath!F4 |
+F2FF | F2!breath!F2 | GFE2 | !breath!D4 |
+!mf!D/C/D/E/DD | C2!breath!B,2 | EDCB, | !breath!A,4 |
+!p!D4 | B,2!breath!B,2 | A,2B,2 | !breath!A,4 |
+!mf!F2FF | F2!breath!F2 | F2FF | !breath!F4 |
+F2FF | F2!breath!F2 | GFE2 | D4 |]
+V:Tb
+!p!B,,F,B,,F, | B,,F,!breath!D,2 | F,F,F,B,, | !breath!F,4 |
+B,,2D,2 | B,,2!breath!B,,2 | E,F,F,2 | !breath!B,,4 |
+B,,2B,,2 | A,,2!breath!B,,2 | C,2E,2 | !breath!F,4 |
+!mf!B,,/A,,/B,,/C,/B,,B,, | G,2!breath!=E,2 | F,G,/F,/=E,>F, | !breath!F,4 |
+B,,F,B,,F, | B,,F,!breath!D,2 | F,F,F,B,, | !breath!F,4 |
+B,,2D,2 | B,,2!breath!B,,2 | E,F,F,2 | B,,4 |]
+V:Eu
+!p!B,,F,B,,F, | B,,F,!breath!D,2 | F,F,F,B,, | !breath!F,4 |
+B,,2D,2 | B,,2!breath!B,,2 | E,F,F,2 | !breath!B,,4 |
+B,,2B,,2 | A,,2!breath!B,,2 | C,2E,2 | !breath!F,4 |
+!mf!B,,/A,,/B,,/C,/B,,B,, | G,2!breath!=E,2 | F,G,/F,/=E,>F, | !breath!F,4 |
+B,,F,B,,F, | B,,F,!breath!D,2 | F,F,F,B,, | !breath!F,4 |
+B,,2D,2 | B,,2!breath!B,,2 | E,F,F,2 | B,,4 |]
+V:Tu
+!p!B,,,F,,B,,,F,, | B,,,F,,!breath!D,,2 | F,,F,,F,,B,,, | !breath!F,,4 |
+B,,,2D,,2 | B,,,2!breath!B,,,2 | E,,F,,F,,2 | !breath!B,,,4 |
+B,,,2B,,,2 | A,,,2!breath!B,,,2 | C,,2E,,2 | !breath!F,,4 |
+!mf!B,,,/A,,,/B,,,/C,,/B,,,B,,, | G,,2!breath!=E,,2 | F,,G,,/F,,/=E,,>F,, | !breath!F,,4 |
+B,,,F,,B,,,F,, | B,,,F,,!breath!D,,2 | F,,F,,F,,B,,, | !breath!F,,4 |
+B,,,2D,,2 | B,,,2!breath!B,,,2 | E,,F,,F,,2 | B,,,4 |]
+V:Gl
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z4 |
+!p!f''4 | f''2f''2 | c''2g''2 | f''4 |
+f''4 | g''2g''2 | f''2g''2 | f''4 |
+!mp!f''2d''>e'' | f''2b'2 | c''/d''/e''/f''/e''d'' | c''4 |
+f''/e''/f''/g''/f''f'' | b''2f''2 | e''d''c''2 | b'4 |]
+V:Sn
+[K:none] !p!c2cc | c2c2 | c2cc | c2c2 |
+c2cc | c2c2 | c2cc | c2c2 |
+cc/c/cc | c2c2 | cc/c/cc | c2c2 |
+cc/c/cc | c2c2 | cc/c/cc | c/c/c/c/c/c/c/c/ |
+!f!cc/c/cc/c/ | cc/c/c2 | cc/c/cc/c/ | cc/c/c2 |
+cc/c/cc/c/ | cc/c/c2 | cc/c/cc/c/ | cccz |]
+V:Bd
+[K:none] !p!F2F2 | F2F2 | F2F2 | F4 |
+F2F2 | F2F2 | F2F2 | F4 |
+F4 | F4 | F4 | F4 |
+F4 | F4 | F4 | F4 |
+!mf!F2F2 | F2F2 | F2F2 | F2F2 |
+F2F2 | F2F2 | F2F2 | F2F2 |]

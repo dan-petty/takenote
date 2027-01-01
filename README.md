@@ -17,7 +17,7 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 | Workshop | Instruments and mechanisms that you can take apart, with a list of their parts. Play a note, and the drawing shows what moves and what swings |
 | Take part | 33 ways to make music, at any age and any level. You complete a sentence about yourself, and the page shows what fits, with a first step. It also tells what comes near and what is in the way |
 | How to play | A jointed wooden figure shows how one sits or stands with an instrument, and what to practice from the first weeks to a player of many years. It moves through exercises for the body, and the page tells when to rest and when to see a doctor |
-| Practice | The MetroGnome beats the time like a conductor. You choose the tempo, the meter and what clicks between the beats. He can get faster step by step, or be silent for some bars while you keep the time. In another game you stand in front of nine ensembles, from Mantua in 1607 to Munich in 1910, and the players follow your hand. A third one teaches you to read notes, from the first landmark to a line of a real piece in time |
+| Practice | The MetroGnome beats the time like a conductor. You choose the tempo, the meter and what clicks between the beats. He can get faster step by step, or be silent for some bars while you keep the time. In another game you stand in front of nine ensembles, from Mantua in 1607 to Munich in 1910, and the players follow your hand. A third one teaches you to read notes, from the first landmark to a line of a real piece in time. And if you have an instrument, you can play along: a beginner band plays five pieces with you, and large notes show the place |
 | Score | Short pieces as a score that you can play. You can change the text of the score, or write your own |
 | Range | One keyboard from the lowest to the highest note of music, and above it the notes that each instrument can play |
 | Sound | Why things make tones, and why a flute does not sound like a clarinet. Large strings, tubes, bars and skins swing in slow motion, and you change them |
@@ -77,7 +77,7 @@ The button "Help", or the key `?`, shows all keys on the page.
 ## What the page knows about you
 
 - The page has no account, no cookies, no advertisements and no statistics.
-- Your browser keeps the loudness that you choose, and whether letters start commands and play notes. Until you close the tab, it also keeps whether the text is folded. The page Practice keeps your settings of the metronome, what you have learned in the note-reading game, which levels of the conducting game you have done, and how late your device plays a sound. The page also keeps whether you want to see the MetroGnome beside a piece, and whether you want "No flashing". These values stay in your browser.
+- Your browser keeps the loudness that you choose, and whether letters start commands and play notes. Until you close the tab, it also keeps whether the text is folded. The page Practice keeps your settings of the metronome, what you have learned in the note-reading game, which levels of the conducting game you have done, which instrument and piece you play along with, and how late your device plays a sound. The page also keeps whether you want to see the MetroGnome beside a piece, and whether you want "No flashing". These values stay in your browser.
 - What you say about yourself on the page Take part stays there until you close the page. It is in no address, in no storage and in no report.
 - When you write your own score, the address holds its text after the `#`. The browser does not send that part to a server. Each person who has the link can read it.
 - The page asks for your MIDI keyboard only after you press "MIDI". It does not use the microphone.
@@ -95,6 +95,7 @@ The page is plain JavaScript modules, with three.js for the drawing.
 | `src/instruments/` | The models. Code makes each one from real dimensions. See [docs/MODELS.md](docs/MODELS.md) |
 | `src/sound/` | The player of the recordings, and the calculated sounds. See [docs/SOUND.md](docs/SOUND.md) |
 | `data/play/` | How one plays: the guides, the exercises and the studies. See [docs/PLAY.md](docs/PLAY.md) |
+| `data/band/` | The pieces for "Play along". See [docs/DATA.md](docs/DATA.md#pieces-to-play-along) |
 | `data/` | The facts with their sources, the questions, the scores and the tours. See [docs/DATA.md](docs/DATA.md) |
 | `assets/` | The recordings, the pictures for links, and the icon |
 | `tools/` | The local server, the checks, the scripts that write the search list, the text pages and the site, and the tools for pictures, sounds and scores |

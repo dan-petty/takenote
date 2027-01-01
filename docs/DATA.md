@@ -115,6 +115,26 @@ A moment of `stay` says when it comes (`when`), and what helps. `door` is a page
 
 A need is one of the choices in `MENUS` of `src/core/join.js`, for example `eyes`, `hand` or `money`, and also `walls` (the neighbors hear everything) and `back` (somebody who used to play). A test asks for the answer to each sentence that one can say: at least three ways must fit.
 
+## Pieces to play along
+
+`data/band/pieces.json` has the pieces of the room "Play along" in the order from easy to hard, with their sources. Each one has two files in ABC notation with the same 13 players and the same bars:
+
+- `<id>.abc`: the band. Each player has a part of his own.
+- `<id>-tune.abc`: each player has the whole tune, in his own octave.
+
+| Field | What to write |
+| --- | --- |
+| `name`, `by`, `year` | The piece. `from` names the larger work. Without a composer, `by` says what it is: "French song" |
+| `need` | What one must be able to play: "Five notes" |
+| `tempo` | Beats a minute: `usual` is the `Q:` of the files, and `calm` the slow one |
+| `tip`, `listen`, `learn` | One thing to do, one thing to hear in the band, and what one learns |
+| `part` | The same for a visitor who plays his own part and not the tune: a `tip` in place of the other one, and more that he learns |
+| `easier` | For one instrument: an easier way through a hard place of the tune |
+| `history`, `choice`, `care` | Where the tune comes from, which form of it we use, and what a visitor should know about its later use |
+| `free` | Why it is in the public domain, and what we took from the source |
+
+Take a tune from a print whose composer died more than 70 years ago, and write the arrangement yourself. `node tools/check.mjs` counts the beats of each bar. It also looks for a breath: no wind player of the band has more than 9.5 seconds at the slow tempo without a comma (`!breath!`) or a rest. And each instrument needs a sound near each of its notes.
+
 ## Experiments
 
 `data/ideas/tries.json` holds the tunes of the experiments that the page can play. `ask` and `n` name the question and the place in its list `try`, where the words stand.
