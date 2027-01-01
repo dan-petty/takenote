@@ -8,6 +8,7 @@ import { noFlashing } from '../../core/calm.js';
 import { delayOn } from '../../core/delay.js';
 import { dataFile } from '../../core/files.js';
 import { written } from '../../core/following.js';
+import { glow } from '../../core/glow.js';
 import { kept } from '../../core/kept.js';
 import { before } from '../../core/leader.js';
 import { mime } from '../../core/mime.js';
@@ -55,10 +56,10 @@ export default {
         const s = parse(abc, { lib }), of = whose(s.voices, groups), parts = groups.filter(g => of.includes(g)).map(g => ({ name: g.name, voices: s.voices.filter((_, i) => of[i] === g).map(v => v.index) })); s.of = of; s.place = placesOf(s.voices, e); s.sheet = new Sheet({ score: s, parts, lib, home: go, toggle: () => stop(), seek() {}, changed: () => { notes.checked = wanted.on; } }); s.wanted = wanted; return s; })().catch(q => { score = null; says.textContent = `The score did not load: ${q.message}`; return null; }));
 
       // ---- who plays now ----
-      const on = new Map(); let fresh = false; const change = (s, by) => q => { const g = s.of[q.voice], n = (on.get(g) || 0) + by; if (n > 0) on.set(g, n); else on.delete(g); fresh = true; }, light = () => { if (!fresh) return; fresh = false; eng.sounds(on.size ? [...on.keys()].map(g => g.m) : null); };
+      const lit = glow(), change = (s, by) => q => lit.turn(s.of[q.voice], by), light = () => lit.see(l => eng.sounds(l.length ? l.map(g => g.m) : null));
       const awake = async () => { try { lock = await navigator.wakeLock?.request('screen'); if (!run) lock?.release(); } catch { /* the screen may sleep then */ } };
       /** Puts all away that belongs to the music. */
-      const clear = done => { run?.pad?.end(); run?.desk?.end(); run?.sheet?.run(null, 0); run?.sheet?.close(); run = null; on.clear(); fresh = true; light(); eng.highlight(null); if (boss.visible && done) he.end(); lock?.release().catch(() => {}); lock = null; go.textContent = 'Begin'; go.classList.remove('going'); says.textContent = ''; says.setAttribute('aria-live', 'polite'); fold(false); refresh(); };
+      const clear = done => { run?.pad?.end(); run?.desk?.end(); run?.sheet?.run(null, 0); run?.sheet?.close(); run = null; lit.clear(); light(); eng.highlight(null); if (boss.visible && done) he.end(); lock?.release().catch(() => {}); lock = null; go.textContent = 'Begin'; go.classList.remove('going'); says.textContent = ''; says.setAttribute('aria-live', 'polite'); fold(false); refresh(); };
       const leave = () => { trial?.stop(); if (!run) return; run.who?.stop(); run.play?.stop(); clear(); };
       const stop = () => { const r = run; if (!r) return; r.who?.stop(); r.play?.stop(); clear(); go.focus({ preventScroll: true }); if (r.who) judge(r.who, null); };
       const open = (s, r) => { r.sheet = s.sheet; if (s.wanted.on) s.sheet.show(); fold(true); refresh(); awake(); if (still) loop(); };

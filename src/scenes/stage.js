@@ -6,6 +6,7 @@ import { library } from '../core/library.js';
 import { midi, pretty } from '../core/music.js';
 import { called, entrance } from '../core/entrance.js';
 import { dataFile } from '../core/files.js';
+import { glow } from '../core/glow.js';
 import { button, cite, cites, credits, el } from '../core/notes.js';
 import { dies, during, gentle, hold, listed, stroll, told, wordsAt } from '../core/pace.js';
 import { rowsOf } from '../core/rows.js';
@@ -94,8 +95,8 @@ export default {
       const ready = () => (score ??= read().catch(q => { score = null; says.textContent = `The score did not load: ${q.message}`; return null; })), follow = () => { const i = sheet?.parts.findIndex(p => p.g.i + 1 === part); sheet?.choose(i < 0 ? undefined : i); };
       const start = async (from = 0) => {
         hush(); piece.textContent = 'Stop'; says.textContent = READY; const going = (show_ = { stop() {} }), s = await ready(); if (show_ !== going) return; if (!s) { const why = says.textContent; hush(); says.textContent = why; return; }
-        const { events, bars: beats, length, of, wanted } = s, on = new Map(), place = placesOf(s.voices, e), words = told(beats, length, (from, to) => listed(groups.filter(g => [...during(events, from, to)].some(v => of[v] === g)).map(g => called(g.name)), 6) || 'silence'); gnome(going); if (wanted.on) sheet.show(); if (sheet.shown) fold(true); /* on a phone the text makes room for the players */ if (eng.w <= 620 && !eng.hand) eng.fly({ zoom: eng.view.zoom || 1, target: eng.view.target.clone() }, still ? 0 : 700); /* and one sees all of them, with the MetroGnome */
-        const draw = () => { if (show_ !== going) return; const text = wordsAt(words, going.time()); light([...on.keys()]); if (text !== says.textContent) says.textContent = text; }, turn = (v, by) => { const g = of[v]; if (!g) return; const n = (on.get(g) || 0) + by; if (n > 0) on.set(g, n); else on.delete(g); };
+        const { events, bars: beats, length, of, wanted } = s, lit = (going.lit = glow()), place = placesOf(s.voices, e), words = told(beats, length, (from, to) => listed(groups.filter(g => [...during(events, from, to)].some(v => of[v] === g)).map(g => called(g.name)), 6) || 'silence'); gnome(going); if (wanted.on) sheet.show(); if (sheet.shown) fold(true); /* on a phone the text makes room for the players */ if (eng.w <= 620 && !eng.hand) eng.fly({ zoom: eng.view.zoom || 1, target: eng.view.target.clone() }, still ? 0 : 700); /* and one sees all of them, with the MetroGnome */
+        const draw = () => { if (show_ !== going) return; const text = wordsAt(words, going.time()); lit.see(light); if (text !== says.textContent) says.textContent = text; }, turn = (v, by) => lit.turn(of[v], by);
         says.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ const play = perform(events, sound, { bars: beats, place, free: !place.steady, from, lead: boss.lead(s, from, 1, place), on: q => turn(q.voice, 1), off: q => turn(q.voice, -1), change: draw, end: () => { hush(true); sheet.run(null, 0); }, cut: hush }); Object.assign(going, { stop: play.stop, time: play.time, look: play.look }); sheet.run(play, from); gnome(play);
       };
       const piece = e.piece?.score && button(PLAY, () => (show_ ? hush() : start()), 'line enter'), notes = e.piece?.score && button(NOTES, async () => { const s = await ready(); if (!s || !notes.isConnected) return; if (sheet.shown) return sheet.away(); s.wanted.on = true; sheet.show(); fold(true); }, 'line enter'); if (notes) notes.setAttribute('aria-pressed', false);
@@ -108,7 +109,7 @@ export default {
 
       const far = casts.flatMap(({ s: { room }, where }) => where.filter((_, j, l) => l.length < 40 || j % 7 === 0).flatMap(([x, y, z, turn, tall]) => { const c = Math.cos(turn) * tall, d = Math.sin(turn) * tall; return [...room.tool, ...room.body].map(([a, b, q]) => { const at = new T.Vector3(x + a * c + q * d, y + b * tall, z + q * c - a * d); return { min: at, max: at }; }); })), az = viewOf(band), view = kit.framing([...far, new T.Box3(new T.Vector3(-1, 0, -1), new T.Vector3(1, 1, 1))], az, Math.acos(1 / Math.sqrt(3)), phone ? [.4, .3, .3] : [.1 + R * .16, .1 + R * .06, .1 + R * .05]); if (phone && people(e) < 12) view.height *= 1.5; // a phone comes closer by about so much: see all of a small group
       const c = {
-        root, thing: 1.35, clear: true, rests: true, get entire() { return !!show_; }, tick: () => { show_?.look?.(); boss?.tick(); if (!show_ && boss?.node.visible) gnome(); /* until his arm is down or his bow is over */ }, title: e.short, caption: `${e.short}. ${people(e)} people on the stage. ${e.led || ''}`.trim(), view: { ...view, az }, radius: R * 2.4,
+        root, thing: 1.35, clear: true, rests: true, get entire() { return !!show_; }, tick: () => { show_?.look?.(); show_?.lit?.see(light); boss?.tick(); if (!show_ && boss?.node.visible) gnome(); /* until his arm is down or his bow is over */ }, title: e.short, caption: `${e.short}. ${people(e)} people on the stage. ${e.led || ''}`.trim(), view: { ...view, az }, radius: R * 2.4,
         callouts: () => [...(boss?.node.visible ? [boss.sign] : []), ...c_.callouts(phone ? 8 : 14)], ...rows.ways,
         keys: { id: 'violin', many: true /* a key plays several instruments */, range: [...KEYS, 60] },
         note(n, on, force) {

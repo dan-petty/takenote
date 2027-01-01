@@ -1,7 +1,7 @@
 // The seats with the true shapes. The tests in src/core/ use boxes, and a box does not know that an elbow stands out.
-import test from 'node:test'; import assert from 'node:assert/strict';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { crowd, ensembles, kit, pairs, sees } from './crowd.mjs';
-const { before } = await import('../src/core/leader.js'), { gnome } = await import('../src/instruments/build/gnome.js'), { STEPS, TOWERS, tower } = await import('../src/instruments/build/tower.js'), { seatOf } = await import('../src/core/seating.js'); // after crowd.mjs, which tells node where three.js is
+const { before } = await import('../src/core/leader.js'), { gnome } = await import('../src/instruments/build/gnome.js'), { STEPS, TOWERS, tower } = await import('../src/instruments/build/tower.js'), { seatOf } = await import('../src/core/seating.js'), { calm } = await import('../src/core/calm.js'), { glow } = await import('../src/core/glow.js'), { parse } = await import('../src/core/score.js'), { people, whose } = await import('../src/scenes/stage.js'); // after crowd.mjs, which tells node where three.js is
 
 test('no player, instrument, music stand or step goes through another one', () => { for (const e of ensembles) assert.deepEqual(pairs(crowd(e).all).map(([a, b]) => `${a} and ${b}`), [], e.id); });
 test('the measure finds a stand that somebody pushes into its player', () => { const { all } = crowd(ensembles.find(e => e.id === 'vienna-1781')), stand = all.find(u => u.name === 'stand 1'); stand.at = [...all[0].at.slice(0, 3), stand.at[3], 1]; assert.deepEqual(pairs(all).map(([a, b]) => `${a} and ${b}`), ['violin 1 and stand 1']); });
@@ -23,4 +23,11 @@ test('nearly all players see his face, his hand and the point of his baton, wher
 });
 test('a singer who stands alone in front of a band looks at the audience, and not from the place of the one who leads', () => {
   for (const e of ensembles.filter(e => !e.podium)) for (const p of e.players) { if (p.n > 1 || seatOf(p.inst).layer !== 6) continue; const { at: [x, , z, turn] } = crowd(e).all.find(o => o.inst === p.inst); assert.ok(Math.abs(turn) < .5, `${e.id}: ${p.inst} turns ${turn}`); if (e.piece?.score) assert.ok(Math.hypot(x, z - .6) > .9 && Math.abs(x) > .8, `${e.id}: ${p.inst} stands at ${x}, ${z}`); }
+});
+test('no piece flashes the picture: a large part of the players never changes its light three times to and fro in a second', () => {
+  for (const on of [false, true]) for (const e of ensembles.filter(e => e.piece?.score)) {
+    calm.on = on; let now = 0; const s = parse(fs.readFileSync(new URL(`../data/scores/${e.piece.score}.abc`, import.meta.url), 'utf8')), groups = e.players.map(p => ({ ...p })), of = whose(s.voices, groups), all = people(e), lit = glow(() => now), notes = s.events.flatMap(q => [[q.start, of[q.voice], 1], [q.start + Math.max(.09, q.dur || 0), of[q.voice], -1]]).sort((a, b) => a[0] - b[0] || a[2] - b[2]);
+    let k = 0, n = 0, low = 0, high = 0, up = true; const turns = []; for (; k < notes.length; now += 1 / 60) { for (; k < notes.length && notes[k][0] <= now; k++) lit.turn(notes[k][1], notes[k][2]); lit.see(list => { n = list.reduce((m, g) => m + g.n, 0); if (up ? n < high - all / 4 : n > low + all / 4) { turns.push(now); up = !up; low = high = n; } low = Math.min(low, n); high = Math.max(high, n); }); }
+    for (let i = 5; i < turns.length; i++) assert.ok(turns[i] - turns[i - 5] > 1, `${e.id}: ${on ? 'with' : 'without'} "No flashing", at ${turns[i - 5].toFixed(1)} s`); if (on) assert.ok(turns.length < 16, `${e.id}: ${turns.length} changes with "No flashing"`);
+  } calm.on = false;
 });

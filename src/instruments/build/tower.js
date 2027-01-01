@@ -18,10 +18,10 @@ export const towerOf = (style, era) => (TOWERS[style] ? style : AGES[era - 1].st
 export const STEPS = { from: 12, high: .45, wide: .76, top: .56 };
 /**
  * Puts the figure `man` of build/gnome.js, without his box, on a tower. era: the period of the ensemble. people: how many play, see STEPS. Returns:
- * node: he and his tower. It looks to +z as he does. dress(): call it in each picture; when the style of the drawing is another one, the tower is too, and he goes on with what he does. A tower is made when it shows for the first time, and it goes away with the drawing.
+ * node: he and his tower. It looks to +z as he does. foot: how far the tower or its steps go from the middle on the ground. dress(): call it in each picture; when the style of the drawing is another one, the tower is too, and he goes on with what he does. A tower is made when it shows for the first time, and it goes away with the drawing.
  */
 export function tower({ eng, kit }, man, era, people = 0) {
   const { from, high, wide, top } = STEPS, up = people > from ? high : 0, place = kit.group(kit.at(man.node, 0, TOWER.high, 0)), node = up ? kit.group(kit.cyl(wide, wide, high * .45, M.lightGrey, 48), kit.cyl(top, top, high, M.ivory, 48), kit.at(place, 0, up, 0)) : place, made = {}; let now = ''; man.node.scale.setScalar(TOWER.size);
   const dress = () => { const id = towerOf(eng.style?.id, era); if (id === now) return; if (made[now]) made[now].visible = false; now = id; if (made[id]) { made[id].visible = true; eng.touch(); return; } place.add(made[id] = TOWERS[id](kit)); if (eng.root) eng.index(); };
-  return { node, dress };
+  return { node, foot: up ? wide : TOWER.wide, dress };
 }
