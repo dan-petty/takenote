@@ -14,6 +14,10 @@ test('the page says it when its script or a library does not come, and when the 
   const mixed = run({ supports: () => true }), late = run({ supports: () => true }), fault = { target: {}, error: new SyntaxError('The requested module does not provide an export') }; mixed.on.error(fault); told(mixed); mixed.on.error(fault); assert.equal(mixed.said.length, 3, 'it says it once'); late.root.dataset.ready = '1'; late.on.error(fault); assert.deepEqual(late.said, [], 'the drawing is there');
   for (const old of [{}, { supports: () => false }]) { const o = run(old); o.on.DOMContentLoaded(); told(o); }
 });
+test('the name of a button or a link that is read begins with the words that one sees on it, so that somebody can press it by voice', () => {
+  const plain = t => t.replace(/<svg.*?<\/svg>|<[^>]*>|&#?\w+;/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), all = [...page.matchAll(/<(button|a)\b[^>]*\baria-label="([^"]*)"[^>]*>(.*?)<\/\1>/gs)].map(([, , name, text]) => [plain(text), plain(name)]); assert.ok(all.filter(([text]) => text).length > 2);
+  assert.deepEqual(all.filter(([text, name]) => !`${name} `.startsWith(text)), []);
+});
 test('a zoom gesture does not zoom the window while the page loads, nor over the drawing', () => {
   const code = page.match(/<script>(\/\* A zoom gesture.*?)<\/script>/s)[1]; assert.ok(page.indexOf(code) < page.search(/<link rel="(stylesheet|preconnect|modulepreload)"/), 'it waits for another file');
   const turn = ({ data = { ready: '1' }, scale = 1, over = 'text', ctrlKey = true, deltaY = -5 }) => { let on, held = false, ended = false; const window = { visualViewport: { scale } }; Function('addEventListener', 'window', 'document', code)((_, f, o) => { assert.deepEqual(o, { passive: false, capture: true }); on = f; }, window, { documentElement: { dataset: data } }); on({ ctrlKey, deltaY, target: { closest: () => over === 'drawing' }, preventDefault() { held = true; }, stopImmediatePropagation() { ended = true; } }); return { held, ended }; };

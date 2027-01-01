@@ -235,7 +235,7 @@ def merge():
         if f.name.startswith('world'): far.update(man['items'])
         for inst, item in man['items'].items():
             if 'as' in item: same[inst] = item; continue
-            keep = {k: item[k] for k in ('source', 'what', 'gain', 'release', 'recipe', 'with', 'why', 'basis', 'pads') if k in item}
+            keep = {k: item[k] for k in ('source', 'what', 'gain', 'release', 'recipe', 'with', 'why', 'basis', 'pads', 'files') if k in item}
             if item.get('kind') == 'ring' and not item.get('damped'): keep['rings'] = True
             if item.get('kind') == 'hit': keep['unpitched'] = True; keep['rings'] = True
             if 'recipe' in item and 'pads' in item: keep['unpitched'] = True

@@ -8,10 +8,10 @@ const REST = 4, SPACE = 3, TOGETHER = 1.6;
 /** So many beats before the entry a sign counts, and so long after it. */
 export const BEFORE = 1.6, AFTER = .2;
 /**
- * The entries that need a sign: [{ p, groups: [g], rest }], in the order of time. events: those of parse(). group(event): the number of the group that plays it, or undefined. Groups that come in together share one sign. When two entries are too near, the longer rest wins.
+ * The entries that need a sign: [{ p, groups: [g], rest }], in the order of time. Who is counted in needs one too, see countIn() in timing.js. events: those of parse(). group(event): the number of the group that plays it, or undefined. Groups that come in together share one sign. When two entries are too near, the longer rest wins.
  */
 export function entries(events, beats, group) {
-  const until = new Map(), all = []; for (const e of events) { const g = group(e); if (g === undefined) continue; const p = placeOf(beats, e.start), rest = p - (until.get(g) ?? 0); if (rest >= REST) { const with_ = all.at(-1); if (with_ && p - with_.p < TOGETHER) { if (!with_.groups.includes(g)) with_.groups.push(g); with_.rest = Math.max(with_.rest, rest); } else all.push({ p, groups: [g], rest }); } until.set(g, Math.max(until.get(g) ?? 0, placeOf(beats, e.start + e.dur))); }
+  const until = new Map(), all = []; for (const e of events) { const g = group(e); if (g === undefined) continue; const p = placeOf(beats, e.start), rest = p - (until.get(g) ?? (beats[0].count ? -REST : 0)); if (rest >= REST) { const with_ = all.at(-1); if (with_ && p - with_.p < TOGETHER) { if (!with_.groups.includes(g)) with_.groups.push(g); with_.rest = Math.max(with_.rest, rest); } else all.push({ p, groups: [g], rest }); } until.set(g, Math.max(until.get(g) ?? 0, placeOf(beats, e.start + e.dur))); }
   const out = []; for (const e of [...all].sort((a, b) => b.rest - a.rest || a.p - b.p)) if (out.every(o => Math.abs(o.p - e.p) >= SPACE)) out.push(e); return out.sort((a, b) => a.p - b.p);
 }
 

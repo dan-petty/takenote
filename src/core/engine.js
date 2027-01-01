@@ -47,7 +47,7 @@ float lit(vec3 n){
 }
 void main(){
   vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; float ndl = dot(n, uLight), sun = ndl > 0. ? uPlain > .5 ? 1. : lit(n) : 0.;
-  float own = floor(vTone / 2.); /* a painted model: its colors are in its tones, see paint() */ o0 = vec4(clamp(vTone - own * 2., 0., 1.), ndl * .5 + .5, sun, (uKind * 16. + uAccent + own) / 255.);
+  float own = floor(vTone / 2.); /* a painted model: its colors are in its tones, see paint() */ o0 = vec4(clamp(vTone - own * 2., 0., 1.), ndl * .5 + .5, sun, (uKind * 32. + uAccent + own) / 255.);
   o1 = vec4(n, vGone); o3 = vec4(normalize(vGrain) * .5 + .5, uForm / 3.);
   float id = mod(vId, 65535.) + 1.;
   o2 = vec4(floor(id / 256.) / 255., mod(id, 256.) / 255., (max(uPlain, step(.01, vGone)) * 128. + uEra) / 255., 1.);
@@ -265,7 +265,7 @@ export class Engine {
       const form = o.geometry.attributes.aGrain ? { axis: [0, 0, 0] } : (o.geometry.userData.form ??= formOf(o.geometry)), grain = d.grain || form.axis;
       o.onBeforeRender = (_r, _s, _c, _g, m) => { const u = m.uniforms; if (u?.uRun && (d.run || u.uRun.value.z)) { u.uRun.value.set(...(d.run || [0, 0, 0])); m.uniformsNeedUpdate = true; } if (!u?.uId) return; u.uId.value = d.id; u.uTone.value = d.tone ?? .5; u.uKind.value = d.kind ?? 0; u.uAccent.value = d.accent ?? 0; u.uInst.value = d.eachId ? 1 : 0; u.uEra.value = era; u.uGrain.value.set(...grain);
         // A string that is thinner than a pixel would break into dots. It gets one pixel, and more while it sounds; far away it may vanish.
-        const wide = form.slim || (d.accent === ACCENT.sound && form.ribbon) /* a flat strip is often a printed sign, but a wave is a line */, r = wide && wide * o.matrixWorld.getMaxScaleOnAxis(), heard = [loud(d)].flat().some(s => s > .1), want = (heard ? 1.05 : .55) / this.pxW; u.uFat.value = form.slim ? Math.min(Math.max(want - r, 0), r * (heard ? 9 : 4)) : 0; u.uPlain.value = d.plain || (r && r < 1.5 / this.pxW) ? 1 : 0; u.uForm.value = (r && r < 1.5 / this.pxW ? 1 : 0) + (form.turned ? 2 : 0); m.uniformsNeedUpdate = true; };
+        const rod = d.slim || form.slim, wide = rod || (d.accent === ACCENT.sound && form.ribbon) /* a flat strip is often a printed sign, but a wave is a line */, r = wide && wide * o.matrixWorld.getMaxScaleOnAxis(), heard = [loud(d)].flat().some(s => s > .1), want = (heard ? 1.05 : d.slim ? .8 : .55) / this.pxW, line = r && r < (d.slim ? .25 : 1.5) / this.pxW /* a painted staff must be found from far: it is wider, and it keeps its colors until it is thinner than half a pixel */; u.uFat.value = rod ? Math.min(Math.max(want - r, 0), r * (heard ? 9 : 4)) : 0; u.uPlain.value = d.plain || line ? 1 : 0; u.uForm.value = (line ? 1 : 0) + (form.turned ? 2 : 0); m.uniformsNeedUpdate = true; };
     });
     this.touch();
   }

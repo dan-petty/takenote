@@ -9,7 +9,7 @@ export default {
   // Two inks for each material: a light one and a dark one. Brown is only for wood: its dark side, and dark wood.
   void inks(G g, out vec3 a, out vec3 b){
     int m = g.mat; float t = g.tone; a = uCream; b = uBlue; if ((m == M_EBONY || ((m == 0 || m == M_SILVER) && t < .32)) && g.kind != CUT) a = b = uBlack; else if (m == M_MARK) a = b = uTan; else if (display(g)) a = b = uBlue;
-    else if (m == M_ROSEWOOD) { a = uWood; b = uBlack; } else if (m == M_VARNISH) { a = uRed; b = uWood; } else if (m == M_COPPER) { a = uRed; b = uBlack; } else if (m == M_BRASS) { a = uTan; b = uRed; } else if ((m == M_SPRUCE && t < .78) || (m == M_BOXWOOD && t < .6)) { a = uTan; b = uWood; } else if (m == M_SPRUCE || m == M_BOXWOOD || m == M_GUT) b = uTan;
+    else if (m == M_ROSEWOOD) { a = uWood; b = uBlack; } else if (m == M_VARNISH) { a = uRed; b = uWood; } else if (m == M_COPPER || m == M_RED) { a = uRed; b = uBlack; } else if (m == M_BRASS) { a = uTan; b = uRed; } else if ((m == M_SPRUCE && t < .78) || (m == M_BOXWOOD && t < .6)) { a = uTan; b = uWood; } else if (m == M_SPRUCE || m == M_BOXWOOD || m == M_GUT) b = uTan;
     else if (m == M_PAINT || m == M_SCREEN || (m == M_FELT && t < .6) || ((m == 0 || m == M_SILVER) && t < .6)) { a = uBlue; b = uBlack; }
   }
   vec3 paint(G g, vec2 px){

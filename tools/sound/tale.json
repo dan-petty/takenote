@@ -1,0 +1,14 @@
+{
+ "sources": {
+  "wws-shoemaker": {"title": "WWS Shoemaker hammering wooden nails", "publisher": "Work With Sounds / Technical Museum of Slovenia, sound recordist Boštjan Troha (Wikimedia Commons). Cut, tuned and slowed down for the tale", "url": "https://commons.wikimedia.org/wiki/File:WWS_Shoemakerhammeringwoodennails.ogg", "license": "CC BY 4.0"},
+  "wws-wheelwright": {"title": "WWS Wheelwright wood saw", "publisher": "Work With Sounds / Museum of Municipal Engineering, sound recordist Monika Widzicka (Wikimedia Commons). Cut, tuned and slowed down for the tale. Under the falling plank are the cajón and the marimba of this page", "url": "https://commons.wikimedia.org/wiki/File:WWS_Wheelwrightwoodsaw.ogg", "license": "CC BY 4.0"},
+  "wws-smith": {"title": "WWS Blacksmith's anvil", "publisher": "Work With Sounds / La Fonderie, sound recordist Gaëlle Courtois (Wikimedia Commons). Cut, tuned and slowed down for the tale", "url": "https://commons.wikimedia.org/wiki/File:WWS_Blacksmith8217sanvil.ogg", "license": "CC BY 4.0"},
+  "juskiddink-saw": {"title": "Musical saw1 and Musical saw2", "publisher": "juskiddink on Freesound. Cut, tuned and slowed down to our own tune for the tale, and mixed with the other sounds of the tale", "url": "https://freesound.org/people/juskiddink/sounds/138147/", "also": "https://freesound.org/people/juskiddink/sounds/140092/", "license": "CC BY 4.0"}
+ },
+ "items": {
+  "hammer-in-the-tale": {"source": "wws-shoemaker", "what": "A shoemaker hammers wooden pegs into a sole. Slower and darker it is the hill that answers", "files": {"1": "tale/knock.mp3", "2": "tale/hill.mp3"}},
+  "saw-in-the-tale": {"source": "wws-wheelwright", "what": "A wheelwright pulls and pushes a saw, and a piece of wood falls", "files": {"1": "tale/hish-1.mp3", "2": "tale/hish-2.mp3", "3": "tale/hush-1.mp3", "4": "tale/hush-2.mp3", "5": "tale/boom.mp3"}},
+  "anvil-in-the-tale": {"source": "wws-smith", "what": "A smith strikes the iron, and his hammer hops on the anvil", "files": {"1": "tale/ting-1.mp3", "2": "tale/ting-2.mp3", "3": "tale/ting-3.mp3"}},
+  "old-saw-in-the-tale": {"source": "juskiddink-saw", "what": "A musical saw plays the tune of the tale, and the people at work go on", "files": {"1": "tale/line-1.mp3", "2": "tale/line-2.mp3"}}
+ }
+}

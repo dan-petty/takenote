@@ -1,26 +1,26 @@
 // The logic of the page World without 3D: the regions, the places of the pieces on the board, and the family of an instrument.
-/** The regions, from the west of Africa to the north of Europe. heart: where a region lies on the board, stand: where its sign stands in the view of all regions. Europe is small and full, so its signs stand around it. Both in units of the board, see globe.js.
+/** The regions, from the west of Africa to the north of Europe. heart: where a region lies on the board, stand: where its sign stands in the view of all regions, wide: for a long name. Europe is small and full, so its signs stand around it. Both in units of the board, see globe.js.
  *  tell: pieces that stand for the region, the best one first. The first ones that players used in the chosen year are shown. */
 export const REGIONS = [
   { id: 'west-africa', name: 'West Africa', heart: [-3.1, -2.4], stand: [-4.1, .9], tell: ['kora', 'djembe', 'balafon', 'talking-drum', 'ngoni'] },
   { id: 'central-africa', name: 'Central Africa', heart: [.8, -.2], stand: [1.05, .5], tell: ['kundi', 'lokole', 'mvet', 'electric-likembe'] },
   { id: 'east-africa', name: 'East Africa', heart: [3.3, -.2], stand: [7.4, .9], tell: ['ingoma', 'nyatiti', 'valiha', 'begena'] },
-  { id: 'southern-africa', name: 'Southern Africa', heart: [1.6, 4.8], stand: [2.4, 5.8], tell: ['mbira', 'timbila', 'uhadi', 'kalimba'] },
+  { id: 'southern-africa', name: 'Southern Africa', wide: 5.2, heart: [1.6, 4.8], stand: [2.4, 5.8], tell: ['mbira', 'timbila', 'uhadi', 'kalimba'] },
   { id: 'north-africa', name: 'North Africa', heart: [-.7, -5.9], stand: [-1.6, -4.9], tell: ['guembri', 'darbuka', 'imzad', 'pipe-organ'] },
-  { id: 'west-asia', name: 'West Asia', heart: [4.2, -6.5], stand: [4.9, -5.7], tell: ['oud', 'ney', 'santur', 'qanun', 'kamancheh'] },
+  { id: 'west-asia', name: 'West Asia', short: 'West\nAsia', heart: [4.2, -6.5], stand: [4.9, -5.7], tell: ['oud', 'ney', 'santur', 'qanun', 'kamancheh'] },
   { id: 'central-asia', name: 'Central Asia', heart: [6.8, -8.6], stand: [10.6, -9.2], tell: ['morin-khuur', 'dombra', 'karnay', 'overtone-singing'] },
-  { id: 'south-asia', name: 'South Asia and the Himalaya', short: 'South Asia, Himalaya', heart: [9.1, -4.4], stand: [10.5, -4.3], tell: ['sitar', 'tabla', 'mridangam', 'sarangi', 'bansuri'] },
-  { id: 'southeast-asia', name: 'Southeast Asia', heart: [13.6, -1.6], stand: [15.8, -1.4], tell: ['gong', 'gender', 'angklung', 'khaen', 'saung-gauk'] },
-  { id: 'east-asia', name: 'East Asia', heart: [13.7, -6.9], stand: [16.7, -8], tell: ['koto', 'pipa', 'erhu', 'guqin', 'sheng', 'shamisen'] },
+  { id: 'south-asia', name: 'South Asia and the Himalaya', short: 'South Asia', heart: [9.1, -4.4], stand: [10.5, -4.3], tell: ['sitar', 'tabla', 'mridangam', 'sarangi', 'bansuri'] },
+  { id: 'southeast-asia', name: 'Southeast Asia', wide: 5.4, heart: [13.6, -1.6], stand: [15.95, -1.4], tell: ['gong', 'gender', 'angklung', 'khaen', 'saung-gauk'] },
+  { id: 'east-asia', name: 'East Asia', short: 'East\nAsia', heart: [13.7, -6.9], stand: [16.7, -8], tell: ['koto', 'pipa', 'erhu', 'guqin', 'sheng', 'shamisen'] },
   { id: 'oceania', name: 'Oceania', heart: [20.1, 2.4], stand: [23.6, 2.4], tell: ['didgeridoo', 'kundu', 'ukulele', 'putorino'] },
   { id: 'north-america', name: 'North America', heart: [-14.7, -7.7], stand: [-14.6, -8.3], tell: ['electric-guitar', 'drum-kit', 'native-american-flute', 'appalachian-dulcimer'] },
-  { id: 'central-america-and-caribbean', name: 'Mexico, Central America and the Caribbean', short: 'Mexico, Caribbean, Central America', wide: 7 /* a long name */, heart: [-14, -3.4], stand: [-19.1, -2.4], tell: ['steelpan', 'congas', 'marimba', 'banjo'] },
+  { id: 'central-america-and-caribbean', name: 'Mexico, Central America and the Caribbean', short: 'Mexico, Caribbean, Central America', wide: 8.5, heart: [-14, -3.4], stand: [-18.7, -2.4], tell: ['steelpan', 'congas', 'marimba', 'banjo'] },
   { id: 'south-america', name: 'South America', heart: [-11.4, 2.8], stand: [-11.2, 4], tell: ['charango', 'panpipes', 'cajon', 'berimbau'] },
   { id: 'western-europe', name: 'Western Europe', heart: [-1.9, -9.3], stand: [-4, -11], tell: ['alto-saxophone', 'grand-piano', 'recorder', 'sackbut'] },
   { id: 'central-europe', name: 'Central Europe', heart: [-.2, -9.4], stand: [1.3, -10], tell: ['clarinet', 'harp', 'natural-trumpet', 'gothic-harp'] },
-  { id: 'southern-europe', name: 'Southern Europe', heart: [-.4, -8.1], stand: [-6.8, -6.9], tell: ['violin', 'classical-guitar', 'mandolin', 'harpsichord', 'kithara'] },
+  { id: 'southern-europe', name: 'Southern Europe', wide: 5.2, heart: [-.4, -8.1], stand: [-6.9, -6.9], tell: ['violin', 'classical-guitar', 'mandolin', 'harpsichord', 'kithara'] },
   { id: 'eastern-europe', name: 'Eastern Europe', heart: [2.5, -10], stand: [7.2, -13.6], tell: ['balalaika', 'theremin', 'bandura'] },
-  { id: 'northern-europe', name: 'Northern Europe', heart: [0, -11.1], stand: [.6, -15], tell: ['nyckelharpa', 'hardanger-fiddle', 'kantele', 'lur'] },
+  { id: 'northern-europe', name: 'Northern Europe', wide: 5.2, heart: [0, -11.1], stand: [.6, -15], tell: ['nyckelharpa', 'hardanger-fiddle', 'kantele', 'lur'] },
 ];
 /** A line for each page of the map, until it is no longer true. */
 export const UNREAD = 'No member of the communities behind these instruments has read our texts yet.';

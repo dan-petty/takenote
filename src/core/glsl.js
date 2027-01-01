@@ -14,7 +14,7 @@ uniform float uPx, uPxW, uSil, uPart, uCrease, uCreaseCos, uJump, uTime, uAoR, u
 #define SCREEN 6
 // Materials: the accents of core/materials.js, and the black things without an accent (ebony, plastic, lacquer).
 ${Object.entries(ACCENT).map(([k, n]) => `#define M_${k.toUpperCase()} ${n}`).join('\n')}
-#define M_EBONY 16
+#define M_EBONY 32
 
 // tone: 0 black .. 1 white, set by the model. ndl: -1..1. sun: 0 shadow .. 1 lit. n, w: world normal and position.
 // z: distance along the view, world units. ao: 1 open .. 0 closed. bg: no geometry here.
@@ -38,7 +38,7 @@ vec3 worldAt(vec2 px, float d01){ vec4 w = uInvVP * vec4(px / uRes * 2. - 1., d0
 // The paper needs one read. It has no material and no shadow, and it lies behind everything.
 G sampleG(vec2 px){
   ivec2 p = ivec2(px); vec2 tag = tagAt(p); G g = G(true, 1., 1., 1., uNearFar.y, 1., tag.x, 0., 0, 0, false, false, false, false, uView, vec3(0.), uUp); if (g.id < .5) return g;
-  vec4 a = texelFetch(t0, p, 0); g.bg = false; g.plain = tag.y > .5; g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 4; g.mat = k & 15; if (g.mat == 0 && g.tone < .2) g.mat = M_EBONY;
+  vec4 a = texelFetch(t0, p, 0); g.bg = false; g.plain = tag.y > .5; g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 5; g.mat = k & 31; if (g.mat == 0 && g.tone < .2) g.mat = M_EBONY;
   vec2 mark = partOf(g.id); g.marked = mark.r > .5; g.sound = mark.g; vec4 f = texelFetch(t3, p, 0); g.grain = f.xyz * 2. - 1.; int form = int(f.w * 3. + .5); g.slim = (form & 1) == 1; g.turned = form > 1; g.n = nAt(p); float d = texelFetch(tDepth, p, 0).r; g.z = mix(uNearFar.x, uNearFar.y, d); g.w = worldAt(px, d);
   vec2 h = .5 / vec2(textureSize(tAO, 0)); g.ao = .25 * (textureLod(tAO, (px + vec2(3., 1.)) * h, 0.).r + textureLod(tAO, (px + vec2(-1., 3.)) * h, 0.).r + textureLod(tAO, (px + vec2(-3., -1.)) * h, 0.).r + textureLod(tAO, (px + vec2(1., -3.)) * h, 0.).r);
   return g;
