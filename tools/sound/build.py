@@ -233,7 +233,7 @@ def merge():
         man = json.loads(f.read_text()); sources.update(man.get('sources', {})); b = HERE / 'built' / f.name; built = json.loads(b.read_text()) if b.exists() else {}
         for inst, item in man['items'].items():
             if 'as' in item: same[inst] = item; continue
-            keep = {k: item[k] for k in ('source', 'what', 'gain', 'release', 'recipe', 'with', 'why', 'basis', 'pads') if k in item}
+            keep = {k: item[k] for k in ('source', 'what', 'gain', 'release', 'recipe', 'with', 'why', 'basis', 'pads', 'files') if k in item}
             if item.get('kind') == 'ring' and not item.get('damped'): keep['rings'] = True
             if item.get('kind') == 'hit': keep['unpitched'] = True; keep['rings'] = True
             if 'notes' in item:
