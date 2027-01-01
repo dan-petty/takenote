@@ -128,7 +128,8 @@ A need is one of the choices in `MENUS` of `src/core/join.js`, for example `eyes
 | `need` | What one must be able to play: "Five notes" |
 | `tempo` | Beats a minute: `usual` is the `Q:` of the files, and `calm` the slow one |
 | `tip`, `listen`, `learn` | One thing to do, one thing to hear in the band, and what one learns |
-| `easier` | For one instrument: an easier way through a hard place |
+| `part` | The same for a visitor who plays his own part and not the tune: a `tip` in place of the other one, and more that he learns |
+| `easier` | For one instrument: an easier way through a hard place of the tune |
 | `history`, `choice`, `care` | Where the tune comes from, which form of it we use, and what a visitor should know about its later use |
 | `free` | Why it is in the public domain, and what we took from the source |
 

@@ -55,13 +55,18 @@
     "calm": 66,
     "usual": 96
    },
-   "tip": "Does your part begin with a rest? Count: 1 2 3 4, 2 2 3 4, 3 2 3 4, 4 2 3 4.",
-   "listen": "The low instruments begin alone and quietly, as in the symphony. Then more and more instruments come in.",
+   "tip": "Bars 1 to 3 come back two times. When you know them, you know more than half of the piece.",
+   "listen": "The low instruments begin, as in the symphony, and only soft clicks of the drummer go with them. Then more and more instruments come in.",
    "learn": [
     "five notes in a row",
-    "to count four bars of rest and then come in",
     "a long note with a dot and the short note after it"
    ],
+   "part": {
+    "tip": "Does your part begin with a rest? Count: 1 2 3 4, 2 2 3 4, 3 2 3 4, 4 2 3 4.",
+    "learn": [
+     "to begin the piece, or to count four bars of rest and then come in"
+    ]
+   },
    "history": "Beethoven finished his Symphony No. 9 in 1824, and this tune is from its last movement. In 1972 it also became the anthem of Europe.",
    "care": "Rhodesia also used this tune for its anthem, from 1974 to 1979.",
    "free": "Beethoven died in 1827.",
@@ -93,9 +98,14 @@
    "listen": "The tune goes from player to player, like the first light of the day. Can you hear who has it now?",
    "learn": [
     "to count three beats in a bar",
-    "to play softly under the tune of another player",
-    "to take the tune when it is your turn"
+    "four short notes in a row"
    ],
+   "part": {
+    "learn": [
+     "to play softly under the tune of another player",
+     "to take the tune when it is your turn"
+    ]
+   },
    "history": "Edvard Grieg from Norway wrote this music in 1875 for the play Peer Gynt by Henrik Ibsen. In the play, the sun rises over the desert in Morocco.",
    "free": "Grieg died in 1907. We took only his tune, and the chords of the band are our own.",
    "sources": [
@@ -121,7 +131,7 @@
    "name": "Sakura, Sakura",
    "by": "Japanese koto song",
    "year": "first print 1888",
-   "need": "New notes with flats, and very soft notes",
+   "need": "A scale from Japan, with half steps",
    "tempo": {
     "calm": 56,
     "usual": 72
@@ -130,9 +140,14 @@
    "listen": "This tune uses only five different notes. At the end it comes back very softly, like an echo.",
    "learn": [
     "a scale from Japan",
-    "flat notes",
-    "to play very softly"
+    "a bar that begins with a rest"
    ],
+   "part": {
+    "learn": [
+     "new notes with flats",
+     "to play very softly"
+    ]
+   },
    "history": "In Japan, beginners on the koto played this old tune, and nobody knows who made it. It was first printed in Tokyo in 1888, with new words. Sakura means cherry blossoms.",
    "choice": "The end of this song exists in more than one form. We use the first print, and then we add an echo.",
    "free": "The composer is unknown, and the first print is from 1888. We used that print and no later edition. The chords of the band are our own.",
@@ -173,7 +188,8 @@
     "four short notes in a row"
    ],
    "easier": {
-    "clarinet": "The highest note crosses the break. Is it too early for that? Play your G two times in bars 6 and 22."
+    "clarinet": "The highest note crosses the break. Is it too early for that? Play your G two times in bars 6 and 22.",
+    "bass-clarinet": "The highest note crosses the break. Is it too early for that? Play your G two times in bars 6 and 22."
    },
    "history": "Handel wrote this chorus in 1747 for Joshua, a long work for singers and orchestra. Brass bands often played it when a new railway line opened.",
    "care": "Handel later used this chorus in Judas Maccabaeus, a work that praised the Duke of Cumberland after the Battle of Culloden in 1746.",
