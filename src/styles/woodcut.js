@@ -1,6 +1,6 @@
 // A black-line woodcut, as in the plates of Michael Praetorius, 1619: a heavy contour, and one set of strokes around the form. Only a black thing is solid black, with light strokes where the light falls, and what somebody has painted is nearly black with strokes: so the hat of the MetroGnome is dark, and never red or white beside his beard. A second block prints ochre on wood, as in the chiaroscuro prints of that time, but not on pale spruce, and a darker ochre on the stump of the MetroGnome. A third one is vermilion, for cloth and leather, and a fourth one is verdigris, the blue green of copper, and prints what sounds. The paper is new rag paper, not the brown of an old book.
 import { TAKE, base, roles, type } from './lib.js';
-const ink = '#161412', paper = '#ece8dd', second = '#cf4529', sound = '#1a8f8a';
+const ink = '#161412', paper = '#ece8dd', second = '#a9bd94', sound = '#1a8f8a';
 export default {
   ...base, id: 'woodcut', name: 'Woodcut', scheme: 'light', note: 'Black lines after the plates of a book about instruments of 1619, with blocks of vermilion for cloth, of ochre for wood and of verdigris for sound', fine: .38,
   css: { paper, ink, soft: '#5a5449', second, signal: '#00655f', font: type('EB Garamond', 'Georgia, serif'), label: type('EB Garamond', 'Georgia, serif'), size: '17px', 'label-size': '17px', line: 1.45, display: '"Grenze Gotisch", "EB Garamond", serif', 'key-white': '#faf7f0', 'key-black': ink },
