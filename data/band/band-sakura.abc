@@ -62,7 +62,7 @@ z4 | z4 | z4 | z4 |
 F,4 | F,2!breath!C,2 | !pp!F,2C,2 | C,4 |]
 V:Eu
 !p!F,2C,2 | F,2!breath!C,2 | F,4 | !breath!F,4 |
-A,,4 | A,,2!breath!C,2 | C,4 | !breath!F,4 |
+A,4 | A,2!breath!G,2 | C,4 | !breath!F,4 |
 !mp!C,A,,C,D, | C,C,/A,,/!breath!G,,2 | F,2C,2 | F,2!breath!C,2 |
 F,4 | F,2!breath!C,2 | !pp!F,2C,2 | C,4 |]
 V:Tu

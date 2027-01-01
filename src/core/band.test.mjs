@@ -1,7 +1,7 @@
 // node --test src/core/band.test.mjs
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { lib } from '../../tools/data.mjs'; import { perform } from '../sound/perform.js'; import { midi } from './music.js'; import { printed, signOf } from './printed.js';
-const { BAND, OTHERS, asked, canPlay, hasPart, pageOf, partOf, placeAt, program, standing } = await import('./band.js'), { parse } = await import('./score.js'), { arranged } = await import('./stand.js');
+const { BAND, OTHERS, asked, canPlay, hasPart, pageOf, partOf, placeAt, program, standing } = await import('./band.js'), { parse } = await import('./score.js'), { arranged } = await import('./stand.js'), { print } = await import('./board.js'), { engrave } = await import('./engraver.js');
 const read = f => fs.readFileSync(new URL(`../../data/band/${f}`, import.meta.url), 'utf8'), { pieces } = JSON.parse(read('pieces.json')), texts = new Map(), file = name => { if (!texts.has(name)) { const score = parse(read(`${name}.abc`), { lib }); texts.set(name, { score, rows: printed(score.tune) }); } return texts.get(name); };
 const ALL = [...BAND, ...OTHERS], DRUMS = ['snare-drum', 'bass-drum'], ways = pieces.flatMap(({ id }) => ALL.flatMap(who => [false, ...(hasPart(who) ? [true] : [])].map(own => ({ who, id, own, why: `${who} ${id}${own ? ' own part' : ''}` }))));
 /** All that the room knows about one choice. */
@@ -24,11 +24,14 @@ test('each player reads notes that his instrument has, in the sound that the let
   }
   const first = (who, id = 'band-joy') => chosen({ who, id, own: false }).page.first; assert.deepEqual(first('clarinet'), { bar: 1, letter: 'E', piano: 'D' }); assert.deepEqual(first('alto-saxophone'), { bar: 1, letter: 'B', piano: 'D' }); assert.deepEqual(first('flute'), { bar: 1, letter: 'D', piano: '' }); assert.equal(chosen({ who: 'flute', id: 'band-hero', own: true }).page.first.bar, 5);
 });
-test('the band plays what the visitor does not: no other instrument has his note in the same moment', () => {
+test('the band leaves the notes to the visitor: from breath to breath a player plays all of his line or rests, and nobody plays mostly the notes of the visitor', () => {
   for (const way of each(p => [p.file, p.voice, p.move])) for (const hear of [false, true]) {
     const { events, notes, part, at, strokes, beats, from, band, x } = chosen(way, { speed: .75, hear }), mine = events.filter(e => e.voice === band.voices.length), others = events.filter(e => e.voice < band.voices.length), drum = DRUMS.includes(way.who), count = beats.filter(b => b.count);
     assert.equal(mine.length, hear ? notes.length : 0, way.why); assert.ok(others.length > 100, way.why); if (way.own && !part.move) assert.ok(!others.some(e => e.id === way.who), way.why);
-    const key = e => `${e.start.toFixed(2)} ${e.note}`, taken = new Set(notes.map(e => key({ start: at(0) + e.start / .75, note: e.note + part.move }))); if (!drum) assert.ok(!others.some(e => !DRUMS.includes(e.id) && taken.has(key(e))), way.why);
+    const bar = at(band.bars[1].w) - at(0), key = (t, note) => `${Math.round(t * 50)} ${note}`, taken = new Set(drum ? [] : notes.flatMap(e => [-1, 0, 1].map(d => key(at(0) + e.start / .75 + d / 50, e.note + part.move)))), all = new Map(), rows = new Map(); const two = t => Math.floor((t - at(0) + .01) / (2 * bar));
+    for (const e of band.events) { const k = `${e.voice} ${two(at(0) + e.start / .75)}`; all.set(k, (all.get(k) || 0) + 1); } for (const e of others) { const k = `${e.voice} ${two(e.start)}`; rows.set(k, [...(rows.get(k) || []), e]); }
+    for (const [k, l] of rows) { assert.equal(l.length, all.get(k), `${way.why}: ${l[0].id} goes out in the middle of ${k}`); if (!DRUMS.includes(l[0].id)) assert.ok(l.filter(e => taken.has(key(e.start, e.note))).length < l.length / 2, `${way.why}: ${l[0].id} plays the part of the visitor in ${k}`); }
+    for (let k = 0; k < band.bars.length; k++) assert.ok(events.some(e => e.start < at(0) + (k + 1) * bar - .01 && e.start + e.dur > at(0) + k * bar + .01), `${way.why}: nobody plays in bar ${k + 1}`);
     if (part.band) for (const e of others) if (!DRUMS.includes(e.id)) { const r = lib.get(e.id).range; assert.ok(e.note >= midi(r.low) && e.note <= midi(r.high), `${way.why}: ${e.id} ${e.note}`); }
     // The count is one bar with a click on each beat, and the music begins with the beat after it. Who only listens hears no clicks.
     assert.equal(strokes.length, count.length); assert.equal(strokes.length, hear ? 0 : beats.find(b => !b.count).of, way.why); const one = beats[0].usual; strokes.forEach((s, i) => near(s.start, i * one, way.why)); near(from, strokes.length * one, way.why); near(at(0), from, way.why); assert.ok(Math.min(...events.map(e => e.start)) >= from - 1e-6, way.why); assert.equal(x.id, way.who);
@@ -59,4 +62,15 @@ test('from one arm away one can read the notes: they stay large, all lines fit, 
   const least = {}; for (const way of each(p => [p.file, p.voice, p.to])) for (const [name, W, H, size] of [['360x740', 336, 505, 1.2], ['486x825', 462, 590, 1.4], ['915x412', 703, 396, 1.45], ['1440x900', 1100, 870, 1.45]]) {
     const { page } = chosen(way), n = page.row.bars.length, p = arranged(page.row, W, H, page.letters.size > 0); least[name] = Math.min(least[name] ?? 9, p.k); assert.ok(p.k >= size, `${way.why} ${name}: ${p.k}`); assert.ok(p.rows * p.high * p.k <= H + .5 && p.rows * p.bars >= Math.min(n, 8), `${way.why} ${name}: ${p.rows} lines of ${p.bars} bars`); assert.ok(p.rows % 2 === 0 || p.rows * p.bars >= n);
   } if (process.env.SAY) console.log(least);
+});
+test('a comma stands after its note and before the next sign, and no letter touches a stem or a beam', () => {
+  let commas = 0, near = 99; for (const way of each(p => [p.file, p.voice])) {
+    const { page, score } = chosen(way), letters = page.letters.size > 0, one = print(score, page.row), p = arranged(page.row, 336, 505, letters), bars = one.row.bars.map(b => ({ ...b, els: b.els.map(e => (e.decoration ? { ...e, decoration: e.decoration.filter(d => d === 'breath') } : e)) })), place = e => [e.currentTrackWholeNotes].flat()[0];
+    for (let from = 0; from < bars.length; from += p.bars) {
+      const mine = bars.slice(from, from + p.bars), els = mine.flatMap(b => b.els).filter(e => e.duration), breaths = els.filter(e => e.decoration?.length); if (!breaths.length && !els.some(e => e.pitches && e.duration < .25)) continue;
+      const s = engrave({ rows: [{ staff: 0, bars: mine }], fonts: one.fonts, from, names: null, number: null, letters: 9, width: p.wide }), paths = [...s.svg.join('').matchAll(/ d="([^"]*)"/g)].map(m => m[1]), x = new Map(s.moments), signs = breaths.length ? paths.slice(-breaths.length).map(d => d.match(/^M (\S+) ([\d.-]+)/).slice(1).map(Number)) : [];
+      breaths.forEach((e, i) => { const [at, y] = signs[i], own = x.get(place(e)), after = els[els.indexOf(e) + 1]; commas++; assert.ok(at > own + 8 && at + 4 < (after ? x.get(place(after)) : s.width) && y < s.top, `${way.why}: a comma at ${at}, ${y}, and its note at ${own}`); });
+      if (letters) for (const d of paths) if (/^M [\d.]+ [\d.]+L/.test(d) || /z$/.test(d)) for (const [, , y] of d.matchAll(/[ML] ?(-?[\d.]+) (-?[\d.]+)/g)) near = Math.min(near, s.top + p.down - .74 * 14.7 + 31 - y);
+    }
+  } assert.ok(commas > 100 && near > 1, `${commas} commas, and ${near} pixels below the notes`);
 });

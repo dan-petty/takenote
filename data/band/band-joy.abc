@@ -56,18 +56,18 @@ z4 | z4 | z4 | z4 |
 !mf!CCDB, | CD/E/D!breath!B, | CD/E/DC | B,C!breath!F2 |
 F4 | !breath!F4 | D2ED | E2D2 |]
 V:Tb
-!p!D,D,E,F, | F,E,D,!breath!C, | B,,B,,C,D, | D,>C,!breath!C,2 |
-B,,2C,D, | B,,2B,,!breath!F, | B,,2F,B,, | F,2!breath!B,,2 |
+!mf!D,D,E,F, | F,E,D,!breath!C, | B,,B,,C,D, | D,>C,!breath!C,2 |
+!p!B,,2C,D, | B,,2B,,!breath!F, | B,,2F,B,, | F,2!breath!B,,2 |
 F,4 | !breath!F,4 | F,4 | !breath!F,4 |
 !mf!B,,2C,D, | B,,2B,,!breath!F, | G,2F,B,, | F,2B,,2 |]
 V:Eu
-!p!D,D,E,F, | F,E,D,!breath!C, | B,,B,,C,D, | D,>C,!breath!C,2 |
-B,,2C,D, | B,,2B,,!breath!F, | B,,2F,B,, | F,2!breath!B,,2 |
+!mf!D,D,E,F, | F,E,D,!breath!C, | B,,B,,C,D, | D,>C,!breath!C,2 |
+!p!B,,2C,D, | B,,2B,,!breath!F, | B,,2F,B,, | F,2!breath!B,,2 |
 F,4 | !breath!F,4 | F,4 | !breath!F,4 |
 !mf!B,,2C,D, | B,,2B,,!breath!F, | G,2F,B,, | F,2B,,2 |]
 V:Tu
-!p!D,,D,,E,,F,, | F,,E,,D,,!breath!C,, | B,,,B,,,C,,D,, | D,,>C,,!breath!C,,2 |
-B,,,2C,,D,, | B,,,2B,,,!breath!F,, | B,,,2F,,B,,, | F,,2!breath!B,,,2 |
+!mf!D,,D,,E,,F,, | F,,E,,D,,!breath!C,, | B,,,B,,,C,,D,, | D,,>C,,!breath!C,,2 |
+!p!B,,,2C,,D,, | B,,,2B,,,!breath!F,, | B,,,2F,,B,,, | F,,2!breath!B,,,2 |
 F,,4 | !breath!F,,4 | F,,4 | !breath!F,,4 |
 !mf!B,,,2C,,D,, | B,,,2B,,,!breath!F,, | G,,2F,,B,,, | F,,2B,,,2 |]
 V:Gl
@@ -76,8 +76,8 @@ z4 | z4 | z4 | z4 |
 f''4 | f''4 | f''4 | f''4 |
 !mf!d''d''e''f'' | f''e''d''c'' | b'b'c''d'' | c''>b'b'2 |]
 V:Sn
-[K:none] z4 | z4 | z4 | z4 |
-z!p!czc | zczc | zczc | zcz2 |
+[K:none] !p!!style=x!^cz!style=x!^cz | !style=x!^cz!style=x!^cz | !style=x!^cz!style=x!^cz | !style=x!^cz!style=x!^cz |
+zczc | zczc | zczc | zcz2 |
 cc/c/cc | cc/c/cc | cc/c/cc | cccc |
 !mf!cc/c/cc | cc/c/cc | cc/c/cc | c>cc2 |]
 V:Bd

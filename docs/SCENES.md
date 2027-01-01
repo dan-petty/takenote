@@ -227,7 +227,11 @@ await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(
 - The lines do not go as one band that moves to the left: a beginner then loses the place where he looks. They stand still, as on paper.
 - `arranged()` takes as many bars as possible in a size that one can read from one arm away. On a small phone eight bars ahead count more than a few pixels.
 - To give one more instrument the tune, add a line to `TUNE` in `band.js`: so many half steps from the trumpet. `node tools/check.mjs` and `node --test src/core/band.test.mjs` then say whether these notes are in its range, whether they stand near the staff, and whether there is a sound for them.
-- In "Play" the band leaves out each note that the visitor has in the same moment. Else he hears the band and thinks that it was he.
+- In "Play" the band leaves the notes of the visitor to him. Else he hears the band and thinks that it was he. A player of the band rests for two whole bars, from breath to breath, when at least half of his notes there are those of the visitor. When only the single notes were silent, the clarinet went in and out of its line 46 times in one piece.
+- So a few notes of the visitor still sound in the band: on average one in fifteen, and one in three for a tuba that plays the tune. `program()` returns all events. A later step that listens to him must not judge these notes.
+- In "Play" the difference between soft and loud is half as large. Somebody who plays a trumpet beside a phone must also hear the soft bars.
+- A piece whose first bars have only low instruments needs something high there too, such as soft clicks of the snare drum. The speaker of a phone does not play low notes.
+- A comma for the breath stands after its note and above the staff. The engraver sets it over the head of the note, and there it says "breathe now".
 - Nothing in this room hears the visitor. So no text may say that he played well.
 
 The conducting game:

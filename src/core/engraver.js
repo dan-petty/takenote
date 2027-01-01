@@ -15,6 +15,8 @@ class Node_ {
 }
 globalThis.document ??= (body => ({ body, querySelector: () => body, createElement: n => new Node_(n), createElementNS: (_, n) => new Node_(n), createTextNode: t => Object.assign(new Node_('tspan'), { textContent: t }) }))(new Node_('body'));
 
+/** So far before the next sign, and above the staff, a comma for the breath begins. */
+const COMMA = [7, 11];
 /**
  * Engraves one line. rows: the voices, as printed() gives them, with only the bars of this line. from: the first of these bars. names: of the voices, or null. number: what stands over the first bar. letters: the size of names and numbers, and em: how wide a letter is, as a part of that. width: in pixels of the engraver, where the space between two staff lines is 7.75.
  * Returns { svg, width, high, top, bottom, bars, moments }. svg: the drawing as pieces of text, in which each note has data-sign, see signOf(). The page takes one piece after the other: an orchestra is a million letters. top, bottom: the outer staff lines. bars: [[bar, left, right]]. moments: [[place in whole notes, x]] for each moment of the music.
@@ -34,6 +36,7 @@ export function engrave({ rows, fonts, from, names, number, letters = 11, em: wi
     const e = a.abcelem, group = a.elemset?.[0], [w] = [e.currentTrackWholeNotes].flat(); if (!e.duration || !group) continue; if (w !== undefined && !(at.get(w) >= a.x)) at.set(w, a.x); if (!e.pitches) continue;
     const small = a.extra.filter(c => /^noteheads/.test(c.c)); mark(signOf(e.startChar), small.length ? a.children.filter(c => !a.extra.includes(c)).map(c => c.graphelem) : [group]); small.forEach((c, i) => mark(signOf(e.startChar, i + 1), [c.graphelem]));
   }
+  for (const v of g.voices) v.children.forEach(({ children: all }, i) => { const next = v.children[i + 1], comma = next && all.find(c => c.c === ',')?.graphelem; if (!comma) return; c.renderer.paper.svg.appendChild(comma); comma.setAttribute('d', comma.getAttribute('d').replace(/^M \S+ [^c]+/, `M ${next.x - COMMA[0]} ${v.staff.topLine - COMMA[1]}`)); }); // one breathes after the note. The engraver sets the comma over its head, and there it says: breathe now
   const lead = g.voices.map(v => v.children.slice(0, v.children.findIndex(a => !/^staff-extra/.test(a.type))).at(-1)).filter(Boolean), bars = []; let left = Math.max(...lead.map(a => a.x + a.w)) + 5;
   for (let k = from; k < from + rows[0].bars.length; k++) { const end = g.voices[0].children.findLast(a => a.type === 'bar' && a.abcelem.bar === k), x = end && end.x > left ? end.x : g.w; bars.push([k, left, x]); left = x; }
   return { svg: slim(c.renderer.paper.svg), width: Math.max(width, g.w + 14), high: c.renderer.y, top: g.staffs[0].topLine, bottom: g.staffs.at(-1).bottomLine, bars, moments: [...at].sort((a, b) => a[1] - b[1]) };
