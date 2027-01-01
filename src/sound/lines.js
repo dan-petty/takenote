@@ -32,7 +32,7 @@ const goes = (a, b) => a && Math.abs(a.note - b.note) > .01 && Math.abs(a.at + a
 function phrases(notes, from) { const of = new Map(); for (const e of notes) { const last = from.get(e), all = goes(last, e) ? of.get(last) : []; all.push(e); of.set(e, all); } return [...new Set(of.values())]; }
 
 /** Cents from the middle of a note to a turn of the vibrato, as in the recordings of each voice, and for a calculated voice as in its recipe. SHORT: seconds; a shorter note has no vibrato. */
-const WIDE = { soprano: 90, 'mezzo-soprano': 76, alto: 85, countertenor: 36, castrato: 42, 'boy-soprano': 12, tenor: 50, baritone: 40, 'bass-baritone': 25, bass: 45 }, HZ = 5.5, SHORT = .35, OCTAVE = 7 /* dB */;
+const WIDE = { soprano: 90, 'mezzo-soprano': 76, alto: 85, countertenor: 36, castrato: 42, 'boy-soprano': 12, tenor: 50, baritone: 40, 'bass-baritone': 25, bass: 45 }, HZ = 5.5, SHORT = .35, OCTAVE = 7 /* dB */, EARLY = .06 /* seconds, and no more: a change of the choice would come too late for the note, see REACH in ahead.js */;
 /**
  * The vibrato of notes that go into each other, as its turns: [[second, cents], ...]. It opens: after a rest the first halves of its waves have 55, 70 and 90 % of the whole width, and after a join 76, 80 and 96 %. This is the middle of 1066 notes of the same 20 singers.
  * Each note has its own width, up to 25 % more or less, and its own speed.
@@ -53,7 +53,7 @@ const during = (line, e) => { const a = line.findLastIndex(p => p[0] < e.at - .3
  */
 function blows({ dur }, first, last, roll) {
   const own = -3.5 * roll(), breath = [], note = { breath };
-  if (first) { const rise = Math.min(.24, Math.max(.06, (.06 + .2 * dur) * (.6 + .8 * roll()))) / .7, a = -(note.early = Math.min(.08, rise / 2)); breath.push([a, own - 20], [a + rise, own]); note.path = [[a, (24 + 46 * roll()) * (roll() < .5 ? -1 : 1)], [a + Math.min(.12 + .1 * roll(), .6 * dur), 0]]; } else breath.push([0, own]);
+  if (first) { const rise = Math.min(.22, .06 + .2 * dur) * (.65 + .44 * roll()) / .7, a = -(note.early = Math.min(EARLY, rise / 2)); breath.push([a, own - 20], [a + rise, own]); note.path = [[a, (24 + 46 * roll()) * (roll() < .5 ? -1 : 1)], [a + Math.min(.12 + .1 * roll(), .6 * dur), 0]]; } else breath.push([0, own]);
   if (last) { const fall = Math.min(2 * (.1 + .2 * roll()), .7 * dur), a = Math.max(breath.at(-1)[0] + .01, dur - .72 * fall); breath.push([a, own], [a + fall, own - 24]); }
   return note;
 }
