@@ -166,7 +166,7 @@ So the order from left to right is always that of the stage. A player who is muc
 - What plays live beside the tape gets its seat from the answer of the mixer, and `pan` of `play()` takes it there. In the way with an `<audio>` element it is on the tape itself.
 - A sound that has two sides itself, such as that of a turning speaker, keeps both. Its far side gets softer.
 - The balance is for the whole piece. A solo of ten seconds sits where its player sits, so for that time one side can be up to 4.8 dB louder.
-- The seat is not all: the echoes of the room make one even high tone some dB louder or softer in each ear, as in a real room. It changes from note to note.
+- The seat is not all. The ring of the room is as strong in both ears. But while a high tone still sounds, its echoes add to it in one ear and take from it in the other one, as in a real room. An even tone can then be some dB louder in one ear. It changes from note to note.
 - A new sound with two sides needs a look at each of them: over a note, in its loudest tenth of a second and in its ring. Echoes go to both sides in turn.
 
 ### Alive
@@ -218,7 +218,7 @@ A phone is 4 to 6 times slower than a computer. If the mixer is slower than the 
 
 ### The room
 
-The room has six early echoes for each ear and a net of eight delays (a feedback delay network). Its cost is the same for one voice and for eighty. Players at the back have a little more of it. Each ear hears a room of its own, but below 800 Hz both hear the same one: a head is small beside such waves. With two rooms one even low tone was up to 10 dB louder in one ear. Notes that the visitor plays have no room. The values are our choice:
+The room has six early echoes and a net of eight delays (a feedback delay network). Its cost is the same for one voice and for eighty. Players at the back have a little more of it. Both ears hear the same room, and each ear gets it through one more delay, shorter than a thousandth of a second, that feeds itself (an allpass). It changes the phase of a tone and not its strength. So each tone of the room is as loud in the left ear as in the right one, and above 1 kHz its phase differs, which makes the room wide. Before, each ear had a room of its own. Then about every third high tone rang on in one ear when it was over: more than 75 % of its ring was there, and sometimes 95 %. Notes that the visitor plays have no room. The values are our choice:
 
 | Room | Fades by 60 dB in | For |
 | --- | --- | --- |
