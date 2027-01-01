@@ -2,7 +2,9 @@
 // No browser code, so that node can test it.
 import { BAR, BEAT, CHORDS, hold, joined, listed, share, voiced } from './pace.js';
 
-const NAMES = /^(English|French|Wagner|E-flat|Orfeo|Joe)\b/, LONE = /^(Orfeo|Joe)$/, first = name => name.split(/[,(:]|\. /)[0].trim(), person = name => LONE.test(first(name)) || /^\S+ (\S+ )*[A-Z]\S*$/.test(first(name)); // a group of the lists has a small letter in its last word
+const NAMES = /^(English|French|Wagner|E-flat|T[BR]|Orfeo|Joe)\b/, LONE = /^(Orfeo|Joe)$/, first = name => name.split(/[,(:]|\. /)[0].trim();
+/** Is this the name of a musician? */
+export const person = name => LONE.test(first(name)) || /^\S+ (\S+ )*[A-Z]\S*$/.test(first(name)); // a group of the lists has a small letter in its last word
 /** The short name of a group inside a sentence: "violins", "English horn", "Miles Davis". */
 export const called = name => { const s = first(name); return NAMES.test(s) || person(name) ? s : s[0].toLowerCase() + s.slice(1); };
 /** Amplifiers stand there, but they are nobody. */
