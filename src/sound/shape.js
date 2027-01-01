@@ -20,5 +20,10 @@ export function shape(id, force, dur, fall) {
 export const joint = (slur, dur) => clamp((slur ? .07 : .04) * mix(.6, 1, clamp(dur / .4)), .03, .07);
 /** The height at x of a line through these points: [[x, height], ...]. */
 export function along(points, x) { const k = points.findIndex(p => p[0] > x); if (k < 1) return points.at(k)[1]; const [a, g] = points[k - 1], [b, h] = points[k]; return g + (h - g) * (x - a) / (b - a); }
+/** A smooth line through these points, as a function of x. Before the first point and after the last one it stays where it is, and it turns only at a point. */
+export function curved(points) {
+  const n = points.length, way = points.map(([x, y], i) => { const q = points[i + 1]; return q && q[0] > x ? (q[1] - y) / (q[0] - x) : 0; }), lean = points.map((_, i) => { const a = way[i - 1], b = way[i]; return i && i < n - 1 && a * b > 0 ? 2 * a * b / (a + b) : 0; });
+  return x => { const k = points.findIndex(p => p[0] > x); if (k < 1) return points.at(k)[1]; const [a, y] = points[k - 1], [b, z] = points[k], h = b - a, u = (x - a) / h, v = 1 - u; return v * v * ((1 + 2 * u) * y + u * h * lean[k - 1]) + u * u * ((1 + 2 * v) * z - v * h * lean[k]); };
+}
 /** How strong a held note is at x, beside its own force: `swell` makes its middle louder than its ends (.1 is 10 %), and `grow` leads it from point to point, as the score says. long: its length, counted as x. The tape makes a note so loud, and alive.js so bright. */
 export function strength(x, long, swell, grow) { const u = Math.min(1, x / long); return (1 + swell * 4 * u * (1 - u)) * (grow ? along(grow, x) : 1); }
