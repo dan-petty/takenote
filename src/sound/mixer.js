@@ -7,10 +7,10 @@ import { Answer } from './answer.js';
 import { Flow, highest } from './flow.js';
 import { even, gainFor, hit, profile, TOP, USUAL } from './level.js';
 import { ROOMS } from './room.js';
-import { along } from './shape.js';
+import { along, curved } from './shape.js';
 import { HALF, tail } from './sinc.js';
 import { BLOCK, OPEN, Pitched, Tape } from './tape.js';
-import { dice } from './tone.js';
+import { dice, lin } from './tone.js';
 
 const SOON = 8, FREE = 6; // seconds of a conducted piece that are ready before its first beat, and the milliseconds after each part in which the rest gets ready
 const HOLD = 6e6; // samples of converted sounds that stay in memory: 24 MB. With all of them a large piece needs 5 % less work
@@ -65,11 +65,11 @@ export function mixer(reply) {
   };
   /** Converts a sound of the line, at most so many samples at once. Returns true when it has all that the piece needs. */
   const fill = ({ p, to }, most = Infinity) => { p.fill(Math.min(to, p.have + most)); return p.have >= to; };
-  /** The gain of a note that gets louder or softer, over all of its length. */
-  const mean = (grow, long) => { let sum = 0; for (let k = 0; k < 32; k++) sum += along(grow, (k + .5) / 32 * long) ** 2; return Math.sqrt(sum / 32); };
+  /** The gain of a note that gets louder or softer, over all of its length. at(0 to 1): its gain there. */
+  const mean = at => { let sum = 0; for (let k = 0; k < 32; k++) sum += at((k + .5) / 32) ** 2; return Math.sqrt(sum / 32); }, blown = n => { const air = curved(n.breath); return mean(u => lin(air(u * n.dur))); };
   /** The gain of the whole piece, from what each note adds to it. */
   const level = (notes, others) => {
-    const add = ns => ns.filter(n => !n.peak).map(n => { const s = !n.make && samples.get(n.sounds[0].key), r = tape.rate, { end, fall } = n.whole ?? n, long = end === Infinity ? 9 : (end - n.at + .3 * fall) / r; return { at: n.at / r, long, power: (n.gain * (1 + n.swell * 2 / 3) * (n.grow ? mean(n.grow, n.end - n.at) : 1)) ** 2 * (n.make ? n.more.force ** 2.8 : 1) * wetness, p: s ? s.p : USUAL, loop: s?.turn, into: s && n.held ? skip(n, s.speaks) : 0 }; }), rest = l => l.map(o => ({ p: USUAL, ...o }));
+    const add = ns => ns.filter(n => !n.peak).map(n => { const s = !n.make && samples.get(n.sounds[0].key), r = tape.rate, { end, fall } = n.whole ?? n, long = end === Infinity ? 9 : (end - n.at + .3 * fall) / r; return { at: n.at / r, long, power: (n.gain * (1 + n.swell * 2 / 3) * (n.grow ? mean(u => along(n.grow, u * (n.end - n.at))) : 1) * (n.breath ? blown(n) : 1)) ** 2 * (n.make ? n.more.force ** 2.8 : 1) * wetness, p: s ? s.p : USUAL, loop: s?.turn, into: s && n.held ? skip(n, s.speaks) : 0 }; }), rest = l => l.map(o => ({ p: USUAL, ...o }));
     const now = [...add(notes), ...rest(others.filter(o => !o.mute))], solo = gainFor(now); return others.some(o => o.mute) ? Math.min(solo, 2 * gainFor([...now, ...rest(others)])) : solo; // one player alone is not blown up to an orchestra
   };
   /** A note of a block that stands later on the tape than in the piece. `was` is its place in the piece: there it sounds the same. */

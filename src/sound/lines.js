@@ -32,7 +32,7 @@ const goes = (a, b) => a && Math.abs(a.note - b.note) > .01 && Math.abs(a.at + a
 function phrases(notes, from) { const of = new Map(); for (const e of notes) { const last = from.get(e), all = goes(last, e) ? of.get(last) : []; all.push(e); of.set(e, all); } return [...new Set(of.values())]; }
 
 /** Cents from the middle of a note to a turn of the vibrato, as in the recordings of each voice, and for a calculated voice as in its recipe. SHORT: seconds; a shorter note has no vibrato. */
-const WIDE = { soprano: 90, 'mezzo-soprano': 76, alto: 85, countertenor: 36, castrato: 42, 'boy-soprano': 12, tenor: 50, baritone: 40, 'bass-baritone': 25, bass: 45 }, HZ = 5.5, SHORT = .35;
+const WIDE = { soprano: 90, 'mezzo-soprano': 76, alto: 85, countertenor: 36, castrato: 42, 'boy-soprano': 12, tenor: 50, baritone: 40, 'bass-baritone': 25, bass: 45 }, HZ = 5.5, SHORT = .35, OCTAVE = 7 /* dB */;
 /**
  * The vibrato of notes that go into each other, as its turns: [[second, cents], ...]. It opens: after a rest the first halves of its waves have 55, 70 and 90 % of the whole width, and after a join 76, 80 and 96 %. This is the middle of 1066 notes of the same 20 singers.
  * Each note has its own width, up to 25 % more or less, and its own speed.
@@ -48,9 +48,21 @@ function shakes(all, wide, roll) {
 /** The points of a line that one note needs, in its own time. */
 const during = (line, e) => { const a = line.findLastIndex(p => p[0] < e.at - .3), b = line.findIndex(p => p[0] > e.at + e.dur + .6); return line.slice(Math.max(0, a), b < 0 ? undefined : b + 1).map(([t, v]) => [t - e.at, v]); };
 /**
- * What a singer who is alone does by himself: Map(note -> { vibrato }), lines as in sorting() in ahead.js. In a section each one does it in another way, and nobody hears a single one.
+ * How he blows a note: { breath, path, early }. first: there is a rest before it. Then it comes from -20 dB, the longer the note the more slowly, and begins 24 to 70 cents too high or too low. `early`: so many seconds before its time, because one hears it later. last: there is a rest after it, and it falls around its end.
+ * Measured in 261 first notes of the same songs: 70 ms from -20 to -3 dB in notes under .3 s, 110 under .6, 190 under 1 and 220 in longer ones, and half of them began 24 to 70 cents beside the pitch and were there after .1 s. The last notes fell from -3 to -20 dB in .18 s, half of them in .1 to .3.
+ */
+function blows({ dur }, first, last, roll) {
+  const own = -3.5 * roll(), breath = [], note = { breath };
+  if (first) { const rise = Math.min(.24, Math.max(.06, (.06 + .2 * dur) * (.6 + .8 * roll()))) / .7, a = -(note.early = Math.min(.08, rise / 2)); breath.push([a, own - 20], [a + rise, own]); note.path = [[a, (24 + 46 * roll()) * (roll() < .5 ? -1 : 1)], [a + Math.min(.12 + .1 * roll(), .6 * dur), 0]]; } else breath.push([0, own]);
+  if (last) { const fall = Math.min(2 * (.1 + .2 * roll()), .7 * dur), a = Math.max(breath.at(-1)[0] + .01, dur - .72 * fall); breath.push([a, own], [a + fall, own - 24]); }
+  return note;
+}
+/**
+ * What a singer who is alone does by himself: Map(note -> { vibrato, breath, path, early, loud }), lines as in sorting() in ahead.js. loud: a gain. An octave higher is 7 dB louder, where the same singers had 11, and all notes together are as loud as they were. In a section each one does it in another way, and nobody hears a single one.
  * The bows keep the movement of their recordings. In the violin it is small, 8 to 21 cents, and the cello opens it by itself.
  */
 export function sing(notes, from, id, seed) {
-  const own = new Map(); phrases(notes, from).forEach((all, k) => { const vibrato = shakes(all, WIDE[id] ?? 0, dice(seedOf(seed, k))); for (const e of all) own.set(e, { vibrato: during(vibrato, e) }); }); return own;
+  const own = new Map(), next = new Set(from.values()), usual = notes.reduce((t, e) => t + e.note, 0) / notes.length; let sum = 0, long = 0;
+  phrases(notes, from).forEach((all, k) => { const vibrato = shakes(all, WIDE[id] ?? 0, dice(seedOf(seed, k))), roll = dice(seedOf(seed, k, 1)); for (const e of all) { const note = blows(e, !from.has(e), !next.has(e), roll), loud = 10 ** (OCTAVE * (e.note - usual) / 240); own.set(e, { vibrato: during(vibrato, e), ...note, loud }); sum += e.dur * (loud * 10 ** (Math.max(...note.breath.map(p => p[1])) / 20)) ** 2; long += e.dur; } });
+  const even = Math.sqrt(long / sum); for (const o of own.values()) o.loud *= even; return own;
 }

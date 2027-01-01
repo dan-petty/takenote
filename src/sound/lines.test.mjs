@@ -75,3 +75,22 @@ test('each note has its own width and speed, as wide as the recordings of the vo
   for (const n of pairs('soprano', .3).flat()) assert.deepEqual(turns(n), []); const all = [{ note: 60, at: 0, dur: 1 }, { note: 62, at: 1, dur: .3 }, { note: 64, at: 1.3, dur: 1 }], own = sing(all, throats(all), 'tenor', 0), f = curved(own.get(all[1]).vibrato); near(f(.12), 0, .01); near(f(.3), 0, .01); assert.ok(Math.abs(own.get(all[2]).vibrato.find(p => p[1])[1]) < 50);
 });
 test('in our scores singers who are alone have it, and a choir and all others have not', () => { for (const n of score('come-again')) assert.ok(Array.isArray(n.vibrato)); for (const id of ['munich-1910', 'emperor-quartet']) assert.ok(score(id).every(n => !n.vibrato)); const mine = [[0, 0], [.2, 30]]; for (const n of score('come-again', { vibrato: mine })) assert.equal(n.vibrato, mine); });
+/** When a line of breath passes a number of dB for the first time. */
+const passes = (l, d, from = -.1) => { const f = curved(l), up = f(from) < d; let t = from; while (t < 9 && f(t) < d === up) t += .001; return t; };
+test('a singer alone begins softly after a rest and a little beside the pitch, and fades before the next one', () => {
+  for (const [dur, rise] of [[.2, .085], [.45, .125], [1.5, .22]]) {
+    const [one, two] = pairs('alto', dur), up = one.map(n => { const top = Math.max(...n.breath.map(p => p[1])); return passes(n.breath, top - 3) - passes(n.breath, top - 19.9); }); near(middle(up), rise, .03, `${dur} s`); assert.ok(Math.min(...up) >= .055 && Math.max(...up) <= .25, `${Math.min(...up)} ${Math.max(...up)}`);
+    for (const n of one) { const off = n.path[0][1]; assert.ok(Math.abs(off) >= 24 && Math.abs(off) <= 70 && n.path.at(-1)[1] === 0 && n.path.at(-1)[0] < .2); assert.ok(n.early > 0 && n.early <= .08 && n.path[0][0] === -n.early && n.breath[0][0] === -n.early); } assert.ok(Math.abs(one.filter(n => n.path[0][1] > 0).length - 100) < 30);
+    for (const n of two) { const top = n.breath[0][1], f = curved(n.breath); assert.ok(!n.path && !n.early); near(f(0), top, .5); near(f(dur), top - 20, 3, 'at its end'); } if (dur > 1) near(middle(two.map(n => passes(n.breath, n.breath[0][1] - 20) - passes(n.breath, n.breath[0][1] - 3))), .2, .03);
+    for (const n of [...one, ...two]) { assert.ok(n.breath.every(([t, v], i) => v <= 0 && (!i || t > n.breath[i - 1][0]))); }
+  }
+  const same = [60, 60, 62].map((note, at) => ({ note, at, dur: 1 })), own = sing(same, throats(same), 'alto', 0); assert.ok(own.get(same[0]).early); for (const e of same.slice(1)) assert.ok(!own.get(e).early && !own.get(e).path, 'no rest before it'); assert.equal(own.get(same[1]).breath.length, 1);
+});
+test('he is louder where the song goes up, no two notes are the same, and all together he is as loud as before', () => {
+  const notes = Array.from({ length: 200 }, (_, i) => ({ note: i % 2 ? 72 : 60, at: i, dur: .9 })), own = sing(notes, throats(notes), 'tenor', 0), all = notes.map(e => db(own.get(e).loud) + Math.max(...own.get(e).breath.map(p => p[1]))), mean = l => l.reduce((a, b) => a + b, 0) / l.length, low = all.filter((_, i) => !(i % 2)), high = all.filter((_, i) => i % 2);
+  near(mean(high) - mean(low), 7, .4); near(10 * Math.log10(mean(all.map(d => lin(d) ** 2))), 0, .1); const sd = Math.sqrt(mean(low.map(v => (v - mean(low)) ** 2))); near(sd, 1, .3);
+});
+test('the tape gets these lines, and the loudness of the piece knows the breath', () => {
+  const mine = [[0, 0]], [a] = sung([{ note: 60, at: 1 }]), [b] = sung([{ note: 60, at: 1, breath: mine }]); assert.ok(a.lead > 0 && a.lead <= .08); near(a.at, (1 - a.lead) * R, 1); near(a.w, R, 0); assert.equal(b.breath, mine); const first = sung([{ note: 60, at: 0 }])[0]; assert.equal(first.at, 0); near(first.lead, 0, 1e-9);
+  const gain = d => { let g = 0; const mix = mixer(m => { g = m.gain; }), { notes } = sorted([{ id: 'tenor', note: 60, force: .7, voice: 0, at: 0, dur: 2, vibrato: [], breath: [[0, d]], place: { pan: 0, far: 0, players: 2, spread: 0 } }], about, R); mix({ turn: 1, rate: R, room: null, notes, others: [], samples: [{ key: 'tenor/60', data: padded(sine(261.6256, 2)), loop: [.5 * R, 1.5 * R] }], keys: ['tenor/60'] }); mix({ turn: 1, next: R / 2 }); return g; }; near(db(gain(-6) / gain(0)), 6, .1);
+});
