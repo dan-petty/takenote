@@ -976,7 +976,7 @@
 ["stay","When life gets in the way","You move to another place, A baby is born, Work eats the week, It hurts when you play, There is no group near you, You are afraid to play for others, Your hearing gets worse, There is no money, A hand or an arm no longer works, You leave the stage, A crisis, an illness, no work, Your voice changes",["Stopped playing","Begin again","Stage fright","Shy"]]
 ]},
 {"name":"Period","scene":"field","items":[
-["period-1","Renaissance and before","until 1649, the oldest instruments"],
+["period-1","Early instruments","until 1649, Renaissance and before, the oldest instruments"],
 ["period-2","Baroque and Classical","1650 to 1799"],
 ["period-3","Romantic","1800 to 1899"],
 ["period-4","Jazz age","1900 to 1945"],
