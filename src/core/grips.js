@@ -6,9 +6,9 @@ import { isBlack } from './music.js';
 /** What the pictures need in each tree that holds them. --line: how strong a style draws thin lines, see docs/STYLES.md. .on: the note that sounds now, as in stand.js, and .light is the layer where the stand colors it. */
 export const LOOK = `.fg{display:block;overflow:visible;color:var(--ink);font-family:var(--font)}.fg .open{fill:var(--paper);stroke:var(--soft);stroke-width:calc(1.1px*var(--line,1))}.fg .down{fill:currentColor;stroke:currentColor;stroke-width:calc(.8px*var(--line,1))}
 .fg .wood{fill:none;stroke:var(--soft);stroke-width:calc(1.1px*var(--line,1));stroke-linecap:round;stroke-linejoin:round}.fg .thin{fill:none;stroke:var(--soft);stroke-width:calc(.9px*var(--line,1))}.fg .tape{fill:none;stroke:var(--soft);stroke-width:2.6px;opacity:.38}.fg .his{stroke:currentColor;stroke-width:1.9px}
-.fg .key{fill:var(--paper);stroke:var(--soft);stroke-width:calc(.9px*var(--line,1))}.fg .black{fill:var(--soft);stroke:var(--paper);stroke-width:1px}.fg .place{fill:var(--soft)}.fg .tint{fill:var(--ink);opacity:0}.fg .on .tint{opacity:.2}
+.fg .white{fill:var(--paper);stroke:var(--soft);stroke-width:calc(.9px*var(--line,1))}.fg .black{fill:var(--soft);stroke:var(--paper);stroke-width:1px}.fg .place{fill:var(--soft)}.fg .tint{fill:var(--ink);opacity:0}.fg .on .tint{opacity:.2}
 .fg text{fill:currentColor;font-weight:700;text-anchor:middle}.fg .in{fill:var(--paper)}.fg .less{fill:var(--soft)}.fg .plain{fill:var(--soft);font-weight:400}.fg .clear{stroke:var(--paper);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
-.on>.fg,.light .fg{color:var(--signal)}.fg .spot.on{fill:var(--signal)}@media(forced-colors:active){.fg,.on>.fg{color:CanvasText}.light .fg{color:Highlight}.fg :is(.open,.key){fill:Canvas;stroke:CanvasText}.fg :is(.wood,.thin){stroke:CanvasText}.fg .his{stroke:currentColor}.fg :is(.place,.less,.plain){fill:CanvasText}.fg .in{fill:Canvas}}`;
+.on>.fg,.light .fg{color:var(--signal)}.fg .spot.on{fill:var(--signal)}@media(forced-colors:active){.fg,.on>.fg{color:CanvasText}.light .fg{color:Highlight}.fg :is(.open,.white){fill:Canvas;stroke:CanvasText}.fg :is(.wood,.thin){stroke:CanvasText}.fg .his{stroke:currentColor}.fg :is(.place,.less,.plain){fill:CanvasText}.fg .in{fill:Canvas}}`;
 
 // ---- the pens ----
 const PRESSED = 4.5, RING = 3.7 /* a little smaller than a pressed dot, so that the pressed ones make one dark shape: from the corner of the eye one sees how far down it goes */, OPEN = 0, DOWN = 1, HALF = 2;
@@ -103,7 +103,7 @@ const noted = (n, inner) => `<g class="spot" data-note="${n.note}">${inner}</g>`
 function keyboard(row, notes) {
   const bars = row.kind === 'bars', [a, b] = around(notes.map(n => n.note)), W = 20, HIGH = bars ? 24 : 51, BLACK = 24, above = bars ? -BLACK - 2 : 0, by = new Map(notes.map(n => [n.note, n])), all = Array.from({ length: b - a + 1 }, (_, i) => a + i), x = k => whites(a, k) * W;
   const one = k => {
-    const n = by.get(k), black = isBlack(k), dark = black && !bars, box = black ? [x(k) - .36 * W, above, .72 * W, BLACK, 1.4] : [x(k) + (bars ? .8 : 0), 0, W - (bars ? 1.6 : 0), HIGH, 1.4], key = rect(...box, dark ? 'black' : 'key'); if (!n) return key;
+    const n = by.get(k), black = isBlack(k), dark = black && !bars, box = black ? [x(k) - .36 * W, above, .72 * W, BLACK, 1.4] : [x(k) + (bars ? .8 : 0), 0, W - (bars ? 1.6 : 0), HIGH, 1.4], key = rect(...box, dark ? 'black' : 'white'); if (!n) return key;
     const middle = box[0] + box[2] / 2, foot = box[1] + box[3], look = dark ? 'in' : '', { finger } = n.f, number = !finger ? '' : black ? text(finger, middle, foot - 16, 8, look) : circle(middle, foot - 7, 5.2, 'down') + text(finger, middle, foot - 7, 8, 'in');
     return noted(n, key + rect(...box, 'tint') + text(n.letter, middle, foot - (finger && !black ? 19 : 7), black ? 9 : 11, look) + number);
   };
@@ -113,7 +113,7 @@ function keyboard(row, notes) {
 function harmonica(row, notes) {
   const W = 14, HIGH = 13, OUT = 10, holes = notes.map(n => n.f.hole), first = Math.max(1, Math.min(...holes) - 1), last = Math.min(row.holes, Math.max(...holes, first + 5) + 1), list = Array.from({ length: last - first + 1 }, (_, i) => first + i), x = h => (h - first) * W, middle = h => x(h) + W / 2;
   const spots = notes.map(n => noted(n, rect(x(n.f.hole), n.f.blow ? -18 : 0, W, HIGH + 18, 0, 'tint') + text(n.letter, middle(n.f.hole), n.f.blow ? -OUT : HIGH + OUT, 12)));
-  return picture([-13, -19, list.length * W + 14, HIGH + 38], [...list.map(h => rect(x(h) + .5, 0, W - 1, HIGH, 1, 'key') + text(h, middle(h), HIGH / 2, 8, 'plain')), arrow(-8, -OUT, -1), arrow(-8, HIGH + OUT, 1), ...spots].join(''));
+  return picture([-13, -19, list.length * W + 14, HIGH + 38], [...list.map(h => rect(x(h) + .5, 0, W - 1, HIGH, 1, 'white') + text(h, middle(h), HIGH / 2, 8, 'plain')), arrow(-8, -OUT, -1), arrow(-8, HIGH + OUT, 1), ...spots].join(''));
 }
 
 // ---- which picture ----

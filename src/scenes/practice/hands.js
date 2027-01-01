@@ -37,5 +37,5 @@ export function guide({ row, notes, moves }, sources, tone) {
 /** The first note, large, for the place beside the ring of the microphone, or null. */
 export function firstHand({ row, each: [first], notes }) {
   if (!first?.f || row.kind === 'drum') return null; const n = { ...notes.find(n => n.note === first.note), f: first.f };
-  return el('div', { className: `first-hand ${row.kind}${lies(row) ? ' lies' : ''}` }, look(), picture('', oneForAll(row) ? place(row, [n]) : grip(row, n.f, { all: notes.map(n => n.f).filter(Boolean), large: true }), say(row, n)));
+  return el('div', { className: `first-hand ${row.kind}${lies(row) ? ' lies' : ''}` }, look(), picture('', oneForAll(row) ? place(row, [n]) : grip(row, n.f, { all: notes.map(n => n.f).filter(Boolean), large: row.kind !== 'slide' /* seven numbers in a row are too small here */ }), say(row, n)));
 }
