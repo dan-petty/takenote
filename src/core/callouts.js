@@ -15,12 +15,12 @@ export class Callouts {
     this.items = items.map(it => { const halo = el('polyline', { class: 'halo' }, under), g = el('g', { class: 'call' }, this.svg), rim = it.ring ? el('circle', { class: 'case', r: 8 }, g) : null, line = el('polyline', { class: 'lead' }, g), end = el('circle', { class: it.ring ? 'end ring' : 'end', r: it.ring ? 8 : 3 }, g), t = el('text', {}, g), n = el('tspan', { class: 'num' }, t); n.textContent = it.n ?? ''; let sub; if (it.text) { const s = el('tspan', { class: 'txt', dx: it.n != null ? 7 : 0 }, t); s.textContent = it.text; } if (it.sub) { sub = it.inline ? el('tspan', { class: 'sub txt', dx: 9 }, t) : el('text', { class: 'sub' }, g); sub.textContent = it.sub; if (it.inline) sub = null; } return { ...it, from: it, note: it.note ?? it.sub, g, halo, casing: rim, line, end, t, sub, off: null }; });
     const hot = this.marked.map(m => m.from); this.marked = []; this.mark(hot); this.plan = true; // a label that was lit stays lit when the labels are made again
   }
-  /** The label at a point of the stage: its words, or with dot the end of its line. A name on the ground counts when it has a door of its own (enter). */
+  /** The label at a point of the stage: its words, or with dot the end of its line. A name on the ground counts when it leads somewhere (enter, act). */
   hit(x, y, dot) {
     if (this.level === 'off') return null; const short = this.svg.classList.contains('short'), m = short ? 8 : 4, live = this.items.filter(i => i.off && i.g.style.display !== 'none');
     if (dot) return live.find(i => Math.hypot(x - i.end.getAttribute('cx'), y - i.end.getAttribute('cy')) < 9) || null;
     const on = e => { const b = e.getBBox(); return x > b.x - m && x < b.x + b.width + m && y > b.y - m && y < b.y + b.height + m; };
-    return live.find(i => on(i.t) || (!short && i.sub && on(i.sub))) || this.signs.find(s => s.enter && s.t.style.display !== 'none' && inside(this.eng, corners(s), x, y)) || null;
+    return live.find(i => on(i.t) || (!short && i.sub && on(i.sub))) || this.signs.find(s => (s.enter || s.act) && s.t.style.display !== 'none' && inside(this.eng, corners(s), x, y)) || null;
   }
   /** Show that the pointer is on a label that leads somewhere. */
   /** Light up labels: one, a list, or null. Each is a label on the stage, or the one that a scene gave to set(). */

@@ -7,8 +7,8 @@ export const kit = await load('src/core/kit.js'), list = await (await load('src/
 const { company, viewOf } = await load('src/scenes/stage.js'), { ISO } = await load('src/core/engine.js'), shapes = new Map(), CELL = .02;
 export const ensembles = JSON.parse(fs.readFileSync(path.join(root, 'data/ensembles.json'), 'utf8')).items.sort((a, b) => a.year - b.year);
 
-/** p: the corners of a painted model. own: how many of these numbers belong to the instrument. */
-const model = (g, own = 0) => ({ p: g.attributes.position.array, own: own * 3 });
+/** g: a painted model, whose triangles share their points. own: how many of its points belong to the instrument; they come first. Returns { p: the corners of all triangles, own: how many of these numbers belong to the instrument }. */
+export const model = (g, own = 0) => { const { array: at } = g.attributes.position, { array: ix } = g.index, p = new Float32Array(3 * ix.length); ix.forEach((i, k) => { for (let c = 0; c < 3; c++) p[3 * k + c] = at[3 * i + c]; }); return { p, own: 3 * ix.filter(i => i < own).length }; };
 /** All that stands on a stage: { name, m: the model, at: [x, y, z, turn, size] }. A singer is all instrument. */
 export function crowd(e) {
   const { casts, desks, podium, band, raised } = company(kit, list, e, shapes), all = casts.flatMap(({ s, where }, i) => { const { inst } = e.players[i], m = model(s.g, s.own); return where.map((at, j) => ({ name: `${inst}${where.length > 1 ? ` ${j + 1}` : ''}`, inst, m, at })); });

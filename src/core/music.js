@@ -18,13 +18,13 @@ const KEY = 26;
 /** How many octaves a row of keys has room for: 3, 2 or 1. */
 export const octaves = width => [3, 2].find(n => width >= (7 * n + 1) * KEY) ?? 1;
 /**
- * What the keyboard shows of an instrument when it opens: { first, keys, home }. range: [low, high, middle]. room: how many octaves fit.
+ * What the keyboard shows of an instrument when it opens: { first, keys, home }. range: [low, high, middle]. room: how many octaves fit. own: the keys of an instrument that has only some notes.
  * home: the C on which the letters begin. It lies near the usual notes, but A to K play as many notes as they can. One white key without a note does no harm. A letter plays the same note on a small keyboard and on a large one.
  * A range that fits is there as a whole, from a C if that works. It gets no octave that has no note, but always two where they fit: eight keys over the whole row look like a toy.
  * Of a longer range three octaves have the letters in the middle. But up to three notes at the low end, as Bb1 and B1 of a bass clarinet, are not worth an octave.
  */
-export function keyboard([low, high, middle = (low + high) / 2], room) {
-  const near = down(middle - 5), plays = c => Math.min(10, Math.min(high, c + 12) - Math.max(low, c)), home = Array.from({ length: 10 }, (_, i) => i * 12).sort((c, d) => plays(d) - plays(c) || Math.abs(c - near) - Math.abs(d - near))[0];
+export function keyboard([low, high, middle = (low + high) / 2], room, own = null) {
+  const near = down(middle - 5), plays = c => (own ? own.filter(n => n >= c && n <= c + 12).length : Math.min(10, Math.min(high, c + 12) - Math.max(low, c))), home = Array.from({ length: 10 }, (_, i) => i * 12).sort((c, d) => plays(d) - plays(c) || Math.abs(c - near) - Math.abs(d - near))[0];
   for (let n = Math.min(2, room); n <= room; n++) for (const first of [down(low), Math.floor(low) - isBlack(Math.floor(low))]) if (high <= first + 12 * n) return { first, keys: 12 * n + 1, home };
   return { first: room < 3 ? home : Math.max(down(low + 3), home - 12), keys: 12 * room + 1, home };
 }

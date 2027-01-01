@@ -20,6 +20,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Hungary and Germany, after small paired drums of the Arab world",
+        "people": null,
+        "at": [
+          19.04,
+          47.5
+        ],
+        "ref": 0
+      },
       "what": "Big copper bowls with a skin on top that play exact notes. For more than three centuries they have been the heartbeat of the orchestra, from a far rumble to the last great blow.",
       "how": "The player strikes the skin near the rim, about 10 cm in. A plain round skin alone gives a jumble of tones. The air and the kettle pull its strongest tones close to the steps 2 to 3 to 4, and the ear then hears one clear note. Players usually stay away from the exact center, because it gives only a dull thud. A foot pedal pulls the skin tighter and the note goes up.",
       "range": {
@@ -150,6 +160,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Central Europe for this one. Asia and Africa had xylophones before",
+        "people": null,
+        "at": [
+          8.69,
+          49.41
+        ],
+        "ref": 6
+      },
       "what": "Two rows of hard wooden bars laid out like piano keys. Its notes are short, dry and bright, so it cuts through a whole orchestra.",
       "how": "A mallet makes a free wooden bar bend and swing. Its tones would clash, so the maker cuts an arch into the underside until the second tone is three times as fast as the first, or on some models four times. Each bar rests on a cord at the two places where it hardly moves. A metal tube under each bar makes the lowest tone louder.",
       "range": {
@@ -274,6 +294,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "Chiapas, Mexico, after instruments that Africans brought. Guatemala calls it its own too",
+        "people": "Musicians of Chiapas and Guatemala, such as Corazón de Jesús Borras",
+        "at": [
+          -92.56,
+          16.33
+        ],
+        "ref": 12
+      },
       "what": "The big, warm sister of the xylophone. Wide rosewood bars over long tubes give deep, round notes, and one player with four mallets can fill a hall. Its idea came from Africa with enslaved people. The form with two rows of bars grew in the 1890s in Chiapas in Mexico and in Guatemala.",
       "how": "The bars work like those of a xylophone, but they are wider and cut much thinner in the middle. The thin middle lowers the main tone until the second tone is about four times as fast, two octaves above. That makes the sound mellow. Under each bar hangs a closed tube. Its air column is tuned to the same note and makes it much stronger. Soft yarn heads keep the attack gentle.",
       "range": {
@@ -370,11 +400,14 @@
       ],
       "links": {
         "earlier": [
-          "xylophone"
+          "marimba-de-tecomates"
         ],
         "relatives": [
           "vibraphone",
-          "kalimba"
+          "kalimba",
+          "balafon",
+          "timbila",
+          "xylophone"
         ]
       },
       "scene": [
@@ -394,7 +427,7 @@
         13,
         14,
         116,
-        121
+        123
       ]
     },
     {
@@ -416,6 +449,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Indianapolis, Indiana, United States",
+        "people": "Hermann Winterhoff of the Leedy company",
+        "at": [
+          -86.16,
+          39.77
+        ],
+        "ref": 15
+      },
       "what": "Metal bars with long, silky notes that seem to breathe. It began as a trick for variety shows in the 1920s and became a great solo voice of jazz.",
       "how": "The bars are aluminum, so they ring for many seconds. Under each bar stands a tube that makes the note louder. At the top of the tubes small round plates turn on a long rod, driven by an electric motor. They open and close the tubes, the sound swells and fades, and this pulse gives the instrument its name. A foot pedal pulls a felt strip down from the bars and lets the notes ring.",
       "range": {
@@ -547,6 +590,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "The Netherlands, with an idea from East Asia",
+        "people": null,
+        "at": [
+          4.9,
+          52.37
+        ],
+        "ref": 20
+      },
       "what": "Small steel bars in a flat case, with a sound like tiny bells or drops of light. A few notes sparkle above the whole orchestra.",
       "how": "A hard mallet strikes a thin steel bar. Steel loses little energy, so the note rings long. The bars are all equally wide and thick, and only the length sets the pitch. The high extra tones do not fit the main one, but they die out quickly, so the ear gets one clear, bright note. Most have no tubes: the open case is the sound box.",
       "range": {
@@ -634,7 +687,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "carillon"
+        ],
         "relatives": [
           "celesta",
           "xylophone",
@@ -675,6 +730,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": null,
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 23
+      },
       "what": "Long metal tubes on a tall rack that stand in for church bells. A real bell of the same depth would weigh tons.",
       "how": "The player hits the edge at the top of a tube with a hammer of leather or plastic. The tube bends in many ways at once. Three of its tones stand close to the steps 2 to 3 to 4. The ear takes them for the overtones of a deeper note and hears that note, although the tube does not make it. A pedal lifts a damper so that the tubes can ring.",
       "range": {
@@ -809,6 +874,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France, after small cymbals of ancient times",
+        "people": "The composer Hector Berlioz",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 29
+      },
       "what": "Small thick discs of bronze, each tuned to one exact note. They ring like stars: very high, very clear and very long.",
       "how": "A crotale is a cymbal that is small and thick, so it does not splash. It rings with one clear note and dies away slowly. The disc hangs free or sits on a post, held only in the center, where it hardly moves. The player strikes the rim with a hard mallet, or draws a violin bow across the edge. The bow gives an eerie tone, like that of a glass armonica.",
       "range": {
@@ -918,7 +993,8 @@
         30,
         31,
         32,
-        96
+        96,
+        121
       ]
     },
     {
@@ -934,6 +1010,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Aldbourne, Wiltshire, England",
+        "people": "The brothers Robert and William Cor",
+        "at": [
+          -1.62,
+          51.48
+        ],
+        "ref": 35
+      },
       "what": "A set of small bronze bells that a whole team plays as one instrument. Each ringer owns only a few notes, and the melody runs from hand to hand.",
       "how": "The clapper inside a handbell swings in one plane only, on a hinge with a spring. A quick move of the arm throws it against the bell once, and the spring pulls it back so that the bell can ring. The maker of an English handbell shapes it so that the ear hears the main note and one clear tone an octave and a fifth above it. A touch of the hand, the body or a soft table top stops the sound.",
       "range": {
@@ -1066,6 +1152,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Campania, Italy, says a tradition. It is not proven",
+        "people": "Bishop Paulinus of Nola, in the tradition",
+        "at": [
+          14.53,
+          40.93
+        ],
+        "ref": 122
+      },
       "what": "A huge cup of bronze in a tower, heard over a whole town. For some fifteen hundred years bells have called the people of Europe to church.",
       "how": "The clapper strikes the thick rim, and the whole bell bends in and out like a ring. It gives many tones at once, and founders have fixed names for the lowest ones: hum, prime, tierce, quint and nominal. The founder cuts metal from the inside until they fit. The tierce is a minor third, and it gives a bell its sad color. The main note of a stroke is not really there: the ear builds it from three higher tones.",
       "range": null,
@@ -1110,7 +1206,7 @@
       "quirks": [
         {
           "text": "Big Ben is cracked. It happened within three months of its first strike in 1859. The foundry blamed the heavy hammer, and the designer blamed the foundry. Workers turned the bell and put in a lighter hammer, and it still rings with the crack.",
-          "ref": 122,
+          "ref": 124,
           "more": 38
         },
         {
@@ -1166,7 +1262,8 @@
         43,
         44,
         45,
-        122
+        122,
+        124
       ]
     },
     {
@@ -1187,6 +1284,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Budapest, Hungary",
+        "people": "The maker József Schunda",
+        "at": [
+          19.05,
+          47.5
+        ],
+        "ref": 47
+      },
       "what": "The concert dulcimer of Hungary: a grand piano without keys. The player strikes the strings with two light beaters, and the sound is wild, bright and full of echoes.",
       "how": "Two beaters wrapped in cotton strike steel strings that lie flat above a thin soundboard. Each note has three or four strings, all tuned alike. The bridges stand on the board and pass the shaking on to it. Some bridges divide a string, so that both parts give a different note. All strings ring on together until the player lifts a foot from the pedal and dampers press on them.",
       "range": {
@@ -1319,6 +1426,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "west-asia",
+        "place": "Not sure. An early picture was made in Jerusalem, about 1140",
+        "people": null,
+        "at": [
+          35.22,
+          31.78
+        ],
+        "ref": 54
+      },
       "what": "A flat box full of strings, played with two small wooden hammers. The notes run into each other like rain. Like a piano it makes its sound with hammers, but here the player holds them.",
       "how": "Light hammers bounce on pairs of steel strings. A bridge under each pair sends the shaking into the thin top, and the box makes it loud. The treble bridge stands where it divides the string in two parts, two to three. So one string gives two notes, a fifth apart, one on each side. Many have no dampers, so the old notes ring on under the new ones.",
       "range": {
@@ -1414,13 +1531,13 @@
         }
       ],
       "links": {
-        "earlier": [
-          "psaltery"
-        ],
+        "earlier": [],
         "relatives": [
           "cimbalom",
           "zither",
-          "square-piano"
+          "square-piano",
+          "santur",
+          "psaltery"
         ]
       },
       "scene": [
@@ -1455,6 +1572,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "Laventille, Trinidad and Tobago",
+        "people": "Drummers who took frying pans, bin lids and oil drums",
+        "at": [
+          -61.52,
+          10.65
+        ],
+        "ref": 61
+      },
       "what": "An oil drum that became an instrument with exact notes. It was born in Trinidad in the 1930s and 1940s and is now the national instrument of Trinidad and Tobago.",
       "how": "The bowl holds many flat ovals, one for each note. The steel around an oval curves, and the curve keeps the shaking inside, so each oval sounds for itself. The tuner hammers every oval until its first few tones fit together: main note, octave and double octave. The player lets short sticks with rubber tips bounce on the center of an oval.",
       "range": {
@@ -1511,8 +1638,8 @@
       "quirks": [
         {
           "text": "After riots in the 1880s the British rulers of Trinidad banned the skin drums of the African people, or allowed them only with a license. People then made music with bamboo, later with biscuit tins, and at last with empty oil drums.",
-          "ref": 123,
-          "more": 124
+          "ref": 125,
+          "more": 126
         },
         {
           "text": "The steel becomes hard and brittle from all the hammer blows. In the old way the maker softens it over a bonfire with worn car tires in it.",
@@ -1524,7 +1651,7 @@
         },
         {
           "text": "In 1951 a steelband from Trinidad came to the Festival of Britain. Its pans were rusty and had no paint. One player said later that people did not know what to expect, but they liked it.",
-          "ref": 124,
+          "ref": 126,
           "more": 63
         }
       ],
@@ -1568,10 +1695,10 @@
         62,
         63,
         64,
-        123,
-        124,
         125,
-        126
+        126,
+        127,
+        128
       ]
     },
     {
@@ -1593,6 +1720,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Perhaps the Ozark or Appalachian Mountains, United States",
+        "people": null,
+        "at": [
+          -92.5,
+          36.5
+        ],
+        "ref": 66
+      },
       "what": "A carpenter's saw played with a violin bow. Its voice slides from note to note like a ghost or a lonely soprano.",
       "how": "The player holds the handle between the knees and bends the blade into the shape of an S. At the place where the curve changes its direction, the steel can shake and the energy stays there. It does not leak away to the hand or the handle. The bow strokes the smooth back edge exactly at this sweet spot. More bend moves the spot to a narrower part of the blade, and the note goes up.",
       "range": {
@@ -1717,6 +1854,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Ireland. Persia had musical glasses long before",
+        "people": "The Irishman Richard Pockrich",
+        "at": [
+          -6.26,
+          53.35
+        ],
+        "ref": 74
+      },
       "what": "A table of wine glasses that sing when a wet finger rubs the rim. In the 1740s people in Dublin and London went to concerts to hear it, years before Benjamin Franklin turned the idea into a machine.",
       "how": "A wet finger does not slide evenly over glass. It sticks and slips hundreds of times each second and pushes the rim in and out. The glass answers at its own pitch, and the sound swells as long as the finger moves. The size and the thickness of the glass set the note. Water in the glass makes it lower. Some modern sets need no water, because each glass is ground or chosen for its own note.",
       "range": {
@@ -1833,6 +1980,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-africa",
+        "place": "Krugersdorp, South Africa, after the mbira of Zimbabwe",
+        "people": "Hugh Tracey, who learned from African players",
+        "at": [
+          27.77,
+          -26.1
+        ],
+        "ref": 80
+      },
       "what": "A little box with metal tongues that you play with your thumbs. Its family is more than a thousand years old in Africa. In 1954 Hugh Tracey built this form of it after African instruments and sold it around the world.",
       "how": "Each tongue is a strip of spring steel, held firmly near one end by a bar. The thumb pushes the free end down and lets it snap up. A long tongue shakes slowly and sounds low, a short one sounds high. Each tongue can slide under the bar, and this tunes it. The high extra tones die in a moment and leave an almost pure note. The wooden box makes it louder.",
       "range": {
@@ -1899,8 +2056,8 @@
         },
         {
           "text": "Among the Shona of Zimbabwe a buzz belongs to the sound. Bottle caps or shells rattle on the instrument, and many people believe that the sound draws the spirits of their ancestors closer.",
-          "ref": 128,
-          "more": 127
+          "ref": 130,
+          "more": 129
         }
       ],
       "hear": [
@@ -1920,7 +2077,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "mbira"
+        ],
         "relatives": [
           "marimba",
           "toy-piano"
@@ -1940,8 +2099,8 @@
         81,
         82,
         83,
-        127,
-        128
+        129,
+        130
       ]
     },
     {
@@ -1960,6 +2119,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Chicago, Illinois, United States",
+        "people": "The percussionist Al Payson and the composer Michael Colgrass",
+        "at": [
+          -87.7,
+          41.85
+        ],
+        "ref": 86
+      },
       "what": "Drums without a body. You turn the whole drum like a wheel, and the note climbs or falls while it sounds.",
       "how": "A drumhead sits in a ring on a light metal wheel, and the wheel sits on a long screw. When the drum turns, the wheel moves along the screw and pulls the head tighter, so the note goes up. There is no shell and no air chamber. This gives a clear and dry note, but not a loud one, so a microphone helps.",
       "range": null,
@@ -2027,7 +2196,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "bongos"
+        ],
         "relatives": [
           "timpani",
           "drum-kit",
@@ -2064,6 +2235,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Britain, and then New York",
+        "people": null,
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 91
+      },
       "what": "A small steel sheet that wails when you shake it. In cartoons it is the sound of ghosts and of things that slide.",
       "how": "Two wooden balls sit on springs, one on each side of a thin steel sheet. When the player shakes the frame, the balls hit the sheet from both sides in fast turns. The thumb pushes on the free end and bends the sheet. The more it bends, the higher the note. So the player steers the melody with one thumb, and it always slides.",
       "range": null,
@@ -2171,6 +2352,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Lindau, Germany, at the edge of the Alps",
+        "people": "Herders. Karlheinz Stockhausen took a tuned set into the concert hall",
+        "at": [
+          9.69,
+          47.55
+        ],
+        "ref": 98
+      },
       "what": "Cowbells with exact notes, hung in rows like the keys of a piano. Do not mix them up with the herd bells of Mahler and Strauss, which have no fixed notes and only paint the mountains.",
       "how": "Each bell has a round belly of metal: sheet steel with a skin of copper, or brass. The clapper is gone. The player hits the wall near the rim with a mallet, and the wall swings in several ways at once. The tones do not fit together like those of a string, so the note is clear but a little sour. A big bell sounds low, a small one high. Herd bells are another thing. They keep their clappers, and the score does not say which notes they have. Mahler wants them very discreet, like a herd that grazes far away.",
       "range": {
@@ -2220,7 +2411,7 @@
         {
           "text": "In the late 1840s American minstrel troupes already played tunes on cowbells. In these racist shows white performers painted their faces dark and made fun of Black people. They mocked the popular handbell choirs, too, and called themselves Cowbellogians.",
           "ref": 98,
-          "more": 129
+          "more": 131
         },
         {
           "text": "Cows do not seem to like them. In a Swiss study cows with a bell of 5.5 kg around the neck chewed the cud for more than two hours less a day, even if the bell made no sound.",
@@ -2279,7 +2470,7 @@
         101,
         102,
         103,
-        129
+        131
       ]
     },
     {
@@ -2302,6 +2493,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "Perhaps northern China: Shimao in Shaanxi",
+        "people": null,
+        "at": [
+          110.33,
+          38.57
+        ],
+        "ref": 108
+      },
       "what": "A small metal frame with a springy tongue that you hold to your teeth and pluck. Your own mouth is its body and picks the notes. It is one of the oldest instruments we know.",
       "how": "A finger plucks the bent end of the tongue. The tongue hums one deep note that never changes, and in it hide many high overtones. Your mouth is a small room. Shape it as if you wanted to say a, o or e, and it makes one overtone louder than the others. In this way you pull a tune out of the hum. Breath makes it stronger. The frame rests on parted teeth, so that the tongue can swing freely between them. For more chords players change quickly between two or more harps of different pitch.",
       "range": {
@@ -3137,6 +3338,18 @@
       "title": "Dampers",
       "publisher": "Dusty Strings",
       "url": "https://manufacturing.dustystrings.com/dulcimer-options/dampers",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Roméo et Juliette (Berlioz)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rom%C3%A9o_et_Juliette_(Berlioz)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Church bell",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Church_bell",
       "read": "2026-12-30"
     },
     {

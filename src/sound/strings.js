@@ -2,7 +2,7 @@
 import { clamp, curve, dice, hills, level, lin, mix, ringing, steady, tap } from './tone.js';
 
 /** What a string is made of. stiff: how much its high partials are too high, for a string of 650 mm. loss: [a, b], a partial of f kHz needs 1 / (a + b f) seconds to fade by 60 dB. Measured on recordings: gut on a harp, nylon on a guitar, wire on a harpsichord and a psaltery. */
-const MADE = { gut: { stiff: 5e-5, loss: [.16, .62] }, nylon: { stiff: 5e-5, loss: [.13, .3] }, wire: { stiff: 1.6e-5, loss: [.13, .14] }, steel: { stiff: 2.4e-5, loss: [.13, .2] }, wound: { stiff: 6e-5, loss: [.1, .3] } };
+export const MADE = { gut: { stiff: 5e-5, loss: [.16, .62] }, nylon: { stiff: 5e-5, loss: [.13, .3] }, wire: { stiff: 1.6e-5, loss: [.13, .14] }, steel: { stiff: 2.4e-5, loss: [.13, .2] }, wound: { stiff: 6e-5, loss: [.1, .3] } };
 
 /** Which string plays a note, and how long the part is that swings: { string, mm }. open: the notes of the open strings. An open string has its full length, and a finger shortens it. lengths: { note: mm } for instruments with a string for each note. */
 export function finger({ note, open, mm, lengths }) {

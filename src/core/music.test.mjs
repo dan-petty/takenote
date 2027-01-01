@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BAR, HEAD, head, hz, keyboard, midi, name, near, octaves, pipe, pipeLength, shifted, stretch, stop, wave, C_AIR, partial, mode } from './music.js'; import { lib } from '../../tools/data.mjs';
+import { BAR, HEAD, head, hz, keyboard, midi, name, near, octaves, pipe, pipeLength, shifted, stretch, stop, wave, C_AIR, partial, mode } from './music.js'; import { lib } from '../../tools/data.mjs'; import { keys } from './tuning.js';
 
 const close = (a, b, by) => assert.ok(Math.abs(a - b) <= by, `${a} is not within ${by} of ${b}`);
 
@@ -79,4 +79,8 @@ test('Z and X bring each note under the letters, and each key on the screen, and
     for (const by of [-12, 12]) { let k = keyboard(range, room), steps = 0; for (look(k); ; steps++) { const to = shifted(k, range, by); if (to.first === k.first && to.home === k.home) break; assert.equal(to.home - k.home, by, `${id}: each step moves the letters by an octave`); k = to; look(k); } assert.ok(steps < 10); }
     for (let n = a; n <= b; n++) assert.ok(typed.has(n) && seen.has(n), `${id}, room for ${room}: ${name(n)}`);
   }
+});
+test('with a scale of its own the keyboard opens where most of its keys are', () => {
+  for (const x of lib.values()) { const own = x.tones && [...keys(x).keys()].sort((a, b) => a - b); if (!own) continue; const at = c => own.filter(n => n >= c && n <= c + 12).length, { first } = keyboard([own[0], own.at(-1)], 1, own), most = Math.max(...Array.from({ length: 10 }, (_, i) => at(12 * i))); assert.ok(at(first) >= most, `${x.id}: ${at(first)} keys from ${name(first)} on, and ${most} elsewhere`); }
+  assert.equal(keyboard([48, 96], 1).first, 60); assert.equal(keyboard([48, 96], 1, [48, 84, 86, 88, 91, 96]).first, 84, 'one low note, and a gap after it');
 });

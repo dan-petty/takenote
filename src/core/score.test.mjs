@@ -111,3 +111,7 @@ test('a line that is only half typed gives no note without a length, and its mes
 for (const p of pieces) test(`the score of ${p.id}: no warning, 8 to 40 seconds or a whole section with its places, its instruments, and notes that they have`, () => {
   const { events, voices, warnings, length, bars } = parse(abcOf(p.id), { lib }); assert.deepEqual(warnings, []); assert.ok(Math.round(length) >= 8 && Math.round(length) <= (p.places ? 180 : 40), `${length} s`); for (const { bar } of p.places || []) assert.ok(bars.some(b => b.n === bar), `bar ${bar}`); assert.deepEqual(new Set(voices.map(v => v.id)), new Set(p.ids)); assert.ok(voices.every(v => v.known && v.name)); assert.ok(events.every(e => e.dur > 0 && e.force > 0 && e.force <= 1)); const abc = abcOf(p.id); for (const e of events) assert.match(abc.slice(...e.text), /^[^\s|][^|]*[^\s|]?$/, abc.slice(...e.text));
 });
+
+test('a staff cannot show a scale of its own: a piano plays these notes, and the page says why', () => {
+  const x = [...lib.values()].find(x => x.tones), r = parse(`${head(`V:1 name="${x.name}"\n`)}V:1\nC4 |]\n`, { lib }); assert.equal(r.voices[0].id, 'grand-piano'); assert.ok(r.events.every(e => e.id === 'grand-piano')); assert.match(r.warnings.join(), /staff cannot show the scale/); assert.ok(r.warnings.join().includes(x.name));
+});

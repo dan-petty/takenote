@@ -19,6 +19,16 @@
       "about": true,
       "to": 1800,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Nuremberg, Germany, for the oldest ones that are left",
+        "people": "Johann Christoph Denner",
+        "at": [
+          11.08,
+          49.45
+        ],
+        "ref": 2
+      },
       "what": "A small single reed pipe of the Baroque that looks like a recorder with a clarinet mouthpiece. It is the parent of the clarinet, and the low notes of the clarinet still carry its name.",
       "how": "The player blows, and a cane reed opens and closes against the mouthpiece. The tube is a cylinder that is shut at the reed end, so it sounds much lower than its short length suggests. Two keys sit right across from each other near the top. In that place they do not help the player jump to the higher register, so one pipe stays with its low, warm notes.",
       "range": {
@@ -133,6 +143,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Nuremberg, Germany",
+        "people": "Johann Christoph Denner",
+        "at": [
+          11.08,
+          49.45
+        ],
+        "ref": 0
+      },
       "what": "The standard clarinet in B flat, with a twin in A. It has one of the widest ranges of all the woodwinds and is at home in orchestras, bands, jazz and folk music.",
       "how": "A single cane reed beats against the mouthpiece and lets the air through in puffs. The tube is almost a plain cylinder, shut at the reed and open at the bell. Such a tube favors the odd harmonics, which gives the hollow low notes. It also sounds about an octave lower than an open tube of the same length. The register key makes it jump up a twelfth, not an octave, so the fingers must cover more notes than on a flute. That is why it has so many keys.",
       "range": {
@@ -278,6 +298,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Germany, in military bands from about 1805",
+        "people": null,
+        "at": [
+          10.45,
+          51.16
+        ],
+        "ref": 126
+      },
       "what": "The small, bright, sharp member of the clarinet family. One player can cut through a whole orchestra or band with it.",
       "how": "It works like the big clarinet: a single reed on a cylinder that is shut at one end. The tube is only 49 cm long, so every fingering sounds a fourth higher than on the B flat clarinet. The mouthpiece, the reed and the space between the keys are all smaller. The high notes are strong and piercing.",
       "range": {
@@ -389,7 +419,8 @@
         19,
         20,
         21,
-        115
+        115,
+        126
       ]
     },
     {
@@ -405,6 +436,16 @@
       "about": true,
       "to": 1800,
       "back": 1950,
+      "home": {
+        "region": "central-europe",
+        "place": "Vienna, Austria",
+        "people": "Theodor Lotz, for the player Anton Stadler",
+        "at": [
+          16.37,
+          48.21
+        ],
+        "ref": 22
+      },
       "what": "A clarinet in A with a longer tube and four extra low notes. Mozart wrote his Clarinet Concerto and Clarinet Quintet for it.",
       "how": "It is a normal clarinet with a longer lower end. Extra keys, mostly for the right thumb, close the added holes, so the scale goes on down to a written low C. The reed and the cylinder work as on every clarinet. On copies of the one that Mozart's friend Stadler played, the player can even get one more note by covering an open hole near the bell with the leg.",
       "range": {
@@ -524,6 +565,16 @@
       "about": true,
       "to": 1850,
       "back": 1909,
+      "home": {
+        "region": "central-europe",
+        "place": "Passau, Germany",
+        "people": "Anton and Michael Mayrhofer",
+        "at": [
+          13.45,
+          48.57
+        ],
+        "ref": 32
+      },
       "what": "A long, dark clarinet in F with extra low notes. It is not a horn at all. Mozart loved its soft and serious sound and put two of them in his Requiem.",
       "how": "A single reed drives the air in a narrow cylinder, as in a clarinet. The tube is much longer, so it sounds a fifth lower than written. The bore is only a little wider than that of a clarinet, and this mix of long and thin gives a veiled, quiet tone. Extra keys for the thumb, or on French models for the little finger, take the scale down to a written low C.",
       "range": {
@@ -654,6 +705,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Brussels, Belgium, for the modern form. Paris had an earlier one in 1772",
+        "people": "Adolphe Sax",
+        "at": [
+          4.35,
+          50.85
+        ],
+        "ref": 127
+      },
       "what": "A clarinet an octave below the normal one, with a silver neck and an upturned bell. Its soft, inky low notes can whisper more quietly than a bassoon.",
       "how": "A wide single reed beats against a big mouthpiece and shakes the air in a long, narrow cylinder. The tube acts like a stopped pipe, so it goes very deep for its length. A metal neck brings the mouthpiece to the player, and a peg carries the weight. Two register keys at the top help the notes jump up a twelfth.",
       "range": {
@@ -762,7 +823,8 @@
         38,
         39,
         94,
-        117
+        117,
+        127
       ]
     },
     {
@@ -783,6 +845,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France, for the modern kind",
+        "people": "the Fontaine-Besson company",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 40
+      },
       "what": "The giant of the clarinet family, two octaves below the normal clarinet. Its lowest note is as deep as the bottom B flat of a piano, and you feel it as much as you hear it.",
       "how": "A very large single reed sets the air in a tube of more than two and a half meters in motion. The tube is a cylinder that is shut at the reed, so it sounds as deep as an open tube of twice that length. To make it easy to hold, some makers fold the tube, and then it looks like a paper clip. Others build it straight, like a giant bass clarinet.",
       "range": {
@@ -906,6 +978,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax, a maker from Belgium",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 77
+      },
       "what": "The smallest of the four common saxophones, usually straight like a golden clarinet. It leads the saxophone quartet and has a sweet, piercing voice in jazz.",
       "how": "A single cane reed beats against the mouthpiece. The tube is a cone that grows wider all the way down. A cone lets all the harmonics sound, so the instrument jumps up a plain octave, and the fingers stay the same in both registers. The tube is brass, but the reed makes the tone, so it belongs to the woodwinds.",
       "range": {
@@ -1022,6 +1104,7 @@
         49,
         50,
         51,
+        77,
         113,
         118
       ]
@@ -1044,6 +1127,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax, a maker from Belgium",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 77
+      },
       "what": "The most common saxophone and the usual first one for beginners. It sings in jazz, in school bands and in most classical saxophone solos.",
       "how": "The reed opens and closes on the mouthpiece and shakes the air in a cone of thin brass. Keys close the big holes, because fingers are far too small for them. When all holes are shut, the whole tube sounds. A small hole near the neck opens for the upper octave. Many players say that the metal changes the tone. Scientists doubt it for woodwinds and look at the shape: the reed and the cone do the work.",
       "range": {
@@ -1175,9 +1268,10 @@
         60,
         61,
         62,
+        77,
         96,
-        126,
-        127
+        132,
+        133
       ]
     },
     {
@@ -1198,6 +1292,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax, a maker from Belgium",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 77
+      },
       "what": "The big, breathy voice of jazz, rhythm and blues and rock. It sounds an octave below the soprano saxophone.",
       "how": "A broad reed drives the air in a cone of almost one and a half meters. The cone starts narrow in the neck and opens to a wide bell, so the instrument is loud and rich in harmonics. The notes above the normal range are hard, because the tube no longer helps enough. For those notes players shape the mouth and throat so that this space resonates too.",
       "range": {
@@ -1302,6 +1406,7 @@
         50,
         63,
         64,
+        77,
         119,
         120,
         121
@@ -1325,6 +1430,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax, a maker from Belgium",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 77
+      },
       "what": "The deepest saxophone that is in everyday use. It is the bass of the saxophone quartet and gives big bands and funk bands their growl.",
       "how": "It plays an octave below the alto. The reed is large, and the cone is so long that the maker coils it once at the top like the tail of a pig. Without this loop it would be too tall to handle. The wide end of the cone sends a lot of sound into the room, so it is much louder than a bass clarinet of the same depth.",
       "range": {
@@ -1443,7 +1558,8 @@
         67,
         68,
         69,
-        70
+        70,
+        77
       ]
     },
     {
@@ -1464,6 +1580,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax, who came there from Brussels in 1842",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 77
+      },
       "what": "A huge saxophone, an octave below the tenor, and probably the first one that Adolphe Sax made. In the 1920s it was the bass and even a star soloist of jazz bands.",
       "how": "A very big reed and a wide brass cone move a lot of air. The cone must be about twice as long as that of the tenor to sound an octave lower. The keys need long levers, because the holes are far apart and the largest key cups are as wide as a hand. The low notes sound like thunder, and the instrument is very heavy to hold.",
       "range": {
@@ -1545,7 +1671,8 @@
       "links": {
         "earlier": [
           "clarinet",
-          "ophicleide"
+          "ophicleide",
+          "bass-clarinet"
         ],
         "relatives": [
           "baritone-saxophone",
@@ -1591,6 +1718,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Pierre-Louis Gautrot. The name honors the bandmaster Sarrus",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 128
+      },
       "what": "A brass tube with a double reed, a cross between a bassoon and a saxophone. The French maker Gautrot built it for military bands, and only the contrabass became popular.",
       "how": "Two blades of cane beat against each other, as on a bassoon. They drive the air in a metal cone. The cone is narrower than that of a saxophone and has nearly the same fingering. The double reed gives it a strong buzz. It sounds rougher and less clear than a saxophone, but it was built to carry in the open air.",
       "range": {
@@ -1696,7 +1833,8 @@
         79,
         80,
         81,
-        112
+        112,
+        128
       ]
     },
     {
@@ -1719,6 +1857,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Vienna, Austria, or a town in Germany. Nobody can prove who was first",
+        "people": null,
+        "at": [
+          16.37,
+          48.21
+        ],
+        "ref": 82
+      },
       "what": "A mouth organ with free reeds that fits in a pocket. It is the voice of the blues and folk music, and it also has concertos with orchestra.",
       "how": "Each hole leads to a small chamber with thin brass tongues. A tongue is fixed at one end over a slot that fits it closely. Breath makes it swing through the slot and cut the air into pulses. This is a free reed, because it does not hit anything. One reed sounds when you blow and another when you draw, so you play while you breathe in, too.",
       "range": {
@@ -1796,7 +1944,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "sheng"
+        ],
         "relatives": [
           "melodica",
           "accordion",
@@ -1825,7 +1975,8 @@
         87,
         88,
         122,
-        123
+        123,
+        129
       ]
     },
     {
@@ -1847,6 +1998,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Trossingen, Germany",
+        "people": "the Hohner company",
+        "at": [
+          8.64,
+          48.07
+        ],
+        "ref": 130
+      },
       "what": "A small piano keyboard that you blow into. It works with free reeds, like a harmonica. Many children learn on it in school, and reggae made it famous.",
       "how": "The player blows into a mouthpiece or a tube, and the air fills a box behind the keys. Each key opens a valve to one metal reed. The reed swings freely through its slot and cuts the air into pulses. It can play chords, as long as the breath lasts. More breath makes it louder, so it can swell like a voice.",
       "range": {
@@ -1951,7 +2112,8 @@
         92,
         93,
         124,
-        125
+        125,
+        130
       ]
     },
     {
@@ -1969,6 +2131,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Dresden, Germany",
+        "people": "Heinrich Grenser, and perhaps Iwan Müller",
+        "at": [
+          13.74,
+          51.05
+        ],
+        "ref": 131
+      },
       "what": "The clarinet between the normal one and the bass, in E flat. The composer Charles Koechlin gave it the job of the viola: the warm voice in the middle of a clarinet quartet.",
       "how": "A single reed beats against a mouthpiece and drives the air in a straight tube of even width. The tube is about half as long again as that of the B flat clarinet, so it sounds a fifth lower. A bent metal neck brings the mouthpiece to the lips, and a metal bell turns the last notes up and forward. The bore is wider than that of a basset horn, and that makes it louder. The fingers do the same as on every clarinet.",
       "range": {
@@ -2068,7 +2240,8 @@
         100,
         101,
         102,
-        103
+        103,
+        131
       ]
     },
     {
@@ -2086,6 +2259,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "China. Very old ones lay in a tomb in Hubei",
+        "people": null,
+        "at": [
+          113.37,
+          31.69
+        ],
+        "ref": 109
+      },
       "what": "The Chinese mouth organ: a small bowl with a ring of bamboo pipes. It plays chords, it needs no pause for breath, and pictures of its kind are 3,000 years old.",
       "how": "Each pipe that sounds has a small bronze tongue near its foot, inside the bowl. This free reed swings through a slot that fits it closely. You blow into the bowl or draw air out of it, and both give the same note. A pipe is silent until you close the small hole in its side with a finger. Then its air can swing together with the reed. Players like to add the fifth and the octave to a tune.",
       "range": {
@@ -2946,6 +3129,42 @@
       "title": "Pablo, Augustus",
       "publisher": "Encyclopedia.com",
       "url": "https://www.encyclopedia.com/education/news-wires-white-papers-and-books/pablo-augustus",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Clarinet choir",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clarinet_choir",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassklarinette",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Bassklarinette",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pierre-Louis Gautrot",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Pierre-Louis_Gautrot",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Khaen",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Khaen",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hohner",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hohner",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Altklarinette",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Altklarinette",
       "read": "2026-12-30"
     },
     {

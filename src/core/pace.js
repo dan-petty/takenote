@@ -18,8 +18,8 @@ export const inTurn = lasts => { let next = 0; return lasts.map(s => { const at 
 
 /** Joins neighbors of a list, so that a walk has at most `most` steps and does not last for ever. It joins first where cost(step, next step) is the smallest. */
 export function joined(list, most, cost = (a, b) => a.length + b.length) {
-  const steps = list.map(x => [x]);
-  while (steps.length > Math.max(1, most)) { let at = 1, low = Infinity; for (let i = 1; i < steps.length; i++) { const c = cost(steps[i - 1], steps[i]); if (c < low) { low = c; at = i; } } steps[at - 1].push(...steps.splice(at, 1)[0]); }
+  const steps = list.map(x => [x]), price = i => (i && steps[i] ? cost(steps[i - 1], steps[i]) : Infinity), prices = steps.map((_, i) => price(i)); // each is asked once, and again only when a neighbor has grown
+  while (steps.length > Math.max(1, most)) { const at = Math.max(1, prices.indexOf(Math.min(...prices))); steps[at - 1].push(...steps.splice(at, 1)[0]); prices.splice(at, 1); for (const i of [at - 1, at]) if (steps[i]) prices[i] = price(i); }
   return steps;
 }
 
@@ -71,11 +71,13 @@ export function voiced(ranges, chord = CHORDS[0], height = 62) {
   }
   return out;
 }
+/** Who plays the key of a visitor on a page with many instruments. list: those who have the note. was: who played last, or null. rest: seconds since then, 0 while a key is down. A tune stays on one instrument, and after a rest of a bar any one begins. */
+export const who = (list, was, rest, chance = Math.random()) => (rest < BAR && list.includes(was) ? was : list[Math.floor(chance * list.length)]);
 /** The force of each one of n instruments that sound together: a chord is as loud as one of them alone. */
 export const share = (n, force = .62) => force * Math.max(1, n) ** -.36;
 
 /** Calculated sounds that die away after the stroke, the pluck or the hammer, as measured. A recording says it itself: it has no loop. */
-const STRUCK = /^(plucked|guitar|steel|amplifier|fuzz|wah|echoes|talkbox|clavinet|tine|fm|m1|acid|grid|turntable|prepared|rung|cowbell|hammerBox|sheet|roar|drums|beatbox)$/;
+const STRUCK = /^(plucked|guitar|steel|amplifier|fuzz|wah|echoes|talkbox|clavinet|tine|fm|m1|acid|grid|turntable|prepared|rung|cowbell|hammerBox|sheet|roar|drums|beatbox|strung|tapped|likembe|grazed|course|soft|strummed|beaten|drumSkin|seedRattle|clappedTube|gourdBow)$/;
 export const dies = s => !!s && (s.files ? !s.loops : STRUCK.test(s.recipe));
 /** The beats after which a note is played again: never when it goes on by itself. alone: nothing else sounds. A recording of more than 3 seconds, such as a cymbal, rings long enough for a bar, and a tape of the Mellotron ends after 8 seconds. */
 const again = (s, alone) => (s?.recipe === 'mellotron' ? 8 : !dies(s) ? Infinity : alone && !(s.files?.list?.[0].buffer.duration > 3) ? 2 : 4);

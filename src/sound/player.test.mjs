@@ -42,7 +42,7 @@ test('notes that were planned and then stopped are not heard, and until they beg
   const c = card(t), p = new Player(list), l = [0, 1, 2, 3, 4, 5].map(i => p.play('horn', 60, { at: i, dur: .4, force: 1 })); await rest(); assert.equal(p.open.to, 1); c.currentTime = 1.5; for (const v of l) v.stop(); const now = c.sources.map(s => heard(c, s) > 0); assert.deepEqual(now.slice(2), [false, false, false, false]);
 });
 test('a room hears each note as it comes out, and all notes share the room', async t => {
-  const c = card(t), p = new Player(async () => ({ items: { synth: { recipe: 'none' } } })), outs = []; p.recipe = (s, note, at, force, bend, gain, voice, out) => { outs.push(homes.get(out)); return () => .1; }; const v = p.play('synth', 60, { fall: .5 }); p.play('synth', 62); await rest(); assert.equal(outs[0].to, outs[1].to); assert.notEqual(outs[0].from, outs[1].from);
+  const c = card(t), p = new Player(async () => ({ items: { synth: { recipe: 'plucked' } } })), outs = []; p.recipe = (s, note, at, force, bend, gain, voice, out) => { outs.push(homes.get(out)); return () => .1; }; const v = p.play('synth', 60, { fall: .5 }); p.play('synth', 62); await rest(); assert.equal(outs[0].to, outs[1].to); assert.notEqual(outs[0].from, outs[1].from);
   const loud = () => heard(c, { to: outs[0].from }); assert.ok(loud() > 0); v.stop(); assert.equal(loud(), 0);
 });
 test('recordings that nobody has used for half a minute go when there are too many, the oldest first', async t => {
@@ -53,4 +53,8 @@ test('recordings that nobody has used for half a minute go when there are too ma
 
 test('a recording lasts until it is 20 dB softer, and what is a little softer in between does not end it', () => {
   const tape = f => ({ sampleRate: 1000, getChannelData: () => Float32Array.from({ length: 2000 }, (_, i) => f(i / 1000)) }); assert.equal(lasts(tape(t => (t < .45 ? .8 : .05))), .5); assert.equal(lasts(tape(t => (t < .45 || (t > 1 && t < 1.15) ? .8 : .05))), 1.2); assert.equal(lasts(tape(() => .8)), 2);
+});
+test('the list of the world comes only for an instrument that the first list does not know', async () => {
+  const asked = [], p = new Player(async world => { asked.push(world); return { items: world ? { kora: { recipe: 'strung', source: 'q' } } : { horn: { files: {} } }, sources: { q: { url: 'https://example.com' } } }; }); assert.ok(await p.about('horn')); assert.deepEqual(asked, [false]);
+  assert.equal((await p.about('kora')).from.url, 'https://example.com'); assert.equal(await p.about('nobody'), null); await p.about('kora'); assert.deepEqual(asked, [false, true]); assert.deepEqual([...p.asked], [['horn', 'recording'], ['kora', 'calculated']]);
 });

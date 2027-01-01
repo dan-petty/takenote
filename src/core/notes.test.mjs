@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFile } from 'node:fs/promises';
 // The smallest page that el() needs: an element keeps its text and its address.
 globalThis.document = { createElement: () => ({ kids: [], append(...k) { this.kids.push(...k); }, setAttribute() {} }) };
-const { origin } = await import('./notes.js'), { sources, items } = JSON.parse(await readFile(new URL('../../data/sounds.json', import.meta.url), 'utf8'));
+const { origin } = await import('./notes.js'), lists = await Promise.all(['sounds', 'sounds-world'].map(async f => JSON.parse(await readFile(new URL(`../../data/${f}.json`, import.meta.url), 'utf8')))), items = Object.assign({}, ...lists.map(l => l.items)), sources = Object.assign({}, ...lists.map(l => l.sources));
 const words = id => origin({ ...items[id], from: sources[items[id].source] }).map(x => (typeof x === 'string' ? x : x.kids.join(''))).join('');
 
 test('each sound says what it is, and a calculated one never passes as a recording', () => {

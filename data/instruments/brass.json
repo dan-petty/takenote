@@ -18,6 +18,16 @@
       "about": true,
       "to": -500,
       "back": 1893,
+      "home": {
+        "region": "northern-europe",
+        "place": "Denmark. The most famous ones lay in a bog near Lynge",
+        "people": "people of the Bronze Age",
+        "at": [
+          12.28,
+          55.84
+        ],
+        "ref": 4
+      },
       "what": "A long S-shaped horn of cast bronze from the Bronze Age in Scandinavia and northern Germany. Many were found in matched pairs in bogs, and some lurs still play.",
       "how": "The player buzzes the lips in a cup at the thin end. The air in the long cone answers only at the notes of its harmonic series. There are no holes and no valves, so the lips do all the work and choose which note speaks.",
       "range": null,
@@ -102,6 +112,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "west-asia",
+        "place": "Ancient Israel",
+        "people": "the Jewish people",
+        "at": [
+          35.23,
+          31.78
+        ],
+        "ref": 8
+      },
       "what": "The horn of a ram or another animal, used in Jewish worship. It sounds at Rosh Hashanah, the new year, as it has since the days of the Bible.",
       "how": "The tip of the horn is cut or drilled open. The player buzzes the lips against that small hole, and the air in the hollow horn takes up the vibration. The hollow is short and uneven, so it gives only a few notes, and the distance between them can differ from horn to horn.",
       "range": null,
@@ -148,7 +168,7 @@
         {
           "text": "An echo does not count. Old rules say that you must hear the horn itself, so most modern authorities hold that a shofar on the radio or online does not fulfill the duty.",
           "ref": 8,
-          "more": 195
+          "more": 199
         },
         {
           "text": "By custom the congregation hears 100 or 101 blasts on each day of the new year feast. Only 30 of them are the strict duty. Many congregations do not blow the horn on a Sabbath.",
@@ -185,7 +205,7 @@
         9,
         10,
         190,
-        195
+        199
       ]
     },
     {
@@ -203,6 +223,16 @@
       "about": true,
       "to": 1800,
       "back": 1955,
+      "home": {
+        "region": "southern-europe",
+        "place": "Not known. San Marco in Venice, Italy, hired a lasting group of players in 1568",
+        "people": "Girolamo Dalla Casa and his two brothers",
+        "at": [
+          12.24,
+          45.49
+        ],
+        "ref": 195
+      },
       "what": "A curved wooden pipe with finger holes like a recorder and a cup mouthpiece like a trumpet. From about 1550 to 1650 it was a star solo instrument, prized because it sounded so much like a human voice.",
       "how": "The lips buzz in a tiny cup, as on a trumpet, but the player opens finger holes to make the tube shorter, as on a recorder. The bore is a cone, which gives a soft and singing tone. The short tube holds the lips only loosely, so the player must aim each note by ear.",
       "range": {
@@ -300,7 +330,8 @@
         15,
         16,
         17,
-        171
+        171,
+        195
       ]
     },
     {
@@ -318,6 +349,16 @@
       "about": true,
       "to": 1900,
       "back": 1953,
+      "home": {
+        "region": "western-europe",
+        "place": "Auxerre, France, as an old book says",
+        "people": "Edmé Guillaume, a clergyman",
+        "at": [
+          3.57,
+          47.8
+        ],
+        "ref": 13
+      },
       "what": "A bass horn of wood and leather, bent like a snake so that the hands can reach the finger holes. It carried the low voice in French churches for 200 years, and later in military bands and the first romantic orchestras.",
       "how": "The lips buzz in a cup the size of a trombone mouthpiece. Six finger holes sit where the fingers can reach, not where physics wants them, and the low ones are too small to shorten the air column well. So the player finds many notes mostly with the lips. The wide wooden cone gives a soft tone between bassoon and euphonium.",
       "range": {
@@ -447,6 +488,16 @@
       "about": false,
       "to": 1920,
       "back": 1965,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Jean Hilaire Asté, called Halary",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 23
+      },
       "what": "A tall brass bass horn with big padded keys. Its name is Greek for \"serpent with keys\", because it was made to replace the serpent. It was the low brass voice of Berlioz and Mendelssohn until the tuba pushed it out.",
       "how": "The lips buzz in a cup, and keys open large holes in the wide metal cone. Almost all holes rest closed, so each key makes the tube shorter and the note higher. One hole near the bell rests open, and its key closes it to go a half step lower. The open hole does the work of the bell.",
       "range": {
@@ -578,6 +629,16 @@
       "about": true,
       "to": 1850,
       "back": 1950,
+      "home": {
+        "region": "central-europe",
+        "place": "Nuremberg, Germany, the town of the great makers",
+        "people": null,
+        "at": [
+          11.08,
+          49.45
+        ],
+        "ref": 31
+      },
       "what": "A long folded trumpet with no valves, no keys and no slide. It gave signals on horseback, announced kings, and then became a glittering solo voice for Bach and Handel.",
       "how": "The lips buzz in a cup, and the long tube answers only at the notes of its harmonic series. Low down these notes lie far apart, so you get fanfares. From the eighth one up they lie side by side, so a player with strong lips can play real melodies there. The seventh, eleventh and thirteenth are out of tune, and the lips must bend them.",
       "range": {
@@ -710,6 +771,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Berlin, Germany, where valves for brass got a patent in 1818",
+        "people": "Heinrich Stölzel and Friedrich Blühmel",
+        "at": [
+          13.4,
+          52.52
+        ],
+        "ref": 119
+      },
       "what": "The highest standard brass instrument of the orchestra and the big band. Its three valves turned an old signal horn into an instrument that can play every note.",
       "how": "The lips buzz in a small cup and set the air in the tube swinging. Tighter lips jump to a higher note of the harmonic series. Each valve sends the air through an extra loop of tube, which makes the way longer and the note lower. Most of the tube is a cylinder, so the high overtones stay strong, and the bell throws them straight ahead.",
       "range": {
@@ -760,12 +831,12 @@
       "quirks": [
         {
           "text": "Trumpet playing was once a contest at the ancient Olympic Games, from 396 BC on. Nobody knows for sure how the judges chose the winner, but beautiful music was not the goal.",
-          "ref": 196,
-          "more": 197
+          "ref": 200,
+          "more": 201
         },
         {
           "text": "Two trumpets from the tomb of Tutankhamun were blown live on BBC radio in 1939, after 3,000 silent years. The presenter later told a story that the silver one had shattered at an earlier try.",
-          "ref": 198
+          "ref": 202
         },
         {
           "text": "Three valves give eight combinations, but only seven different lengths of tube. One pair of valves makes the same length as the third valve alone.",
@@ -831,10 +902,11 @@
         37,
         38,
         39,
+        119,
         177,
-        196,
-        197,
-        198
+        200,
+        201,
+        202
       ]
     },
     {
@@ -852,6 +924,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Brussels, Belgium",
+        "people": "Victor Mahillon",
+        "at": [
+          4.35,
+          50.85
+        ],
+        "ref": 196
+      },
       "what": "The smallest trumpet, half as long as the normal one and an octave higher. It was made to bring the sky-high trumpet parts of Bach back to life, and then it ended up on a Beatles record.",
       "how": "It works like any trumpet: buzzing lips, a tube, and valves that make the tube longer. Because the tube is only half as long, the notes of its series lie an octave higher and are easier to hit in the high range. A fourth valve adds enough tube to win back a few low notes.",
       "range": {
@@ -963,7 +1045,8 @@
         42,
         43,
         44,
-        45
+        45,
+        196
       ]
     },
     {
@@ -981,6 +1064,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Berlin, Germany",
+        "people": "Heinrich Stölzel, later the Moritz company for Richard Wagner",
+        "at": [
+          13.4,
+          52.52
+        ],
+        "ref": 48
+      },
       "what": "A trumpet with a tube about as long as that of a trombone, an octave below the normal one. Wagner put it into his Ring to give the trumpets a dark, heroic low voice, and few composers have dared to use it since.",
       "how": "It is a trumpet at twice the length: lips, a mostly cylindrical tube, and three or four valves that add loops. The long tube sets the notes an octave lower. The narrow bore keeps the sound harder and more metallic than that of a trombone.",
       "range": {
@@ -1106,6 +1199,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "the maker Halary",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 53
+      },
       "what": "A short, tightly wound cousin of the trumpet with a softer voice. It leads the British brass band, and the first jazz stars of New Orleans played it before the trumpet took over.",
       "how": "The lips buzz in a deep cup, and three valves add tube to lower the note. The pipe starts very narrow and widens little by little on its way to the bell. This cone and the deep cup soften the high overtones, so the sound is rounder than that of a trumpet of the same length, and fast runs come more easily.",
       "range": {
@@ -1170,7 +1273,7 @@
         },
         {
           "text": "Gustave Besson was only about 18 when he brought out a new cornet, around 1838. It had great success, and an old music dictionary calls it better than all earlier models.",
-          "ref": 200
+          "ref": 204
         },
         {
           "text": "Louis Armstrong began on the cornet. His change to the trumpet is often named as the moment when jazz left the cornet behind.",
@@ -1223,7 +1326,7 @@
         55,
         56,
         181,
-        200
+        204
       ]
     },
     {
@@ -1244,6 +1347,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Berlin, Germany, for the first ones with valves, in 1828",
+        "people": "Heinrich Stölzel",
+        "at": [
+          13.4,
+          52.52
+        ],
+        "ref": 57
+      },
       "what": "A fat, soft cousin of the trumpet with the wide cone of a bugle. Bands gave it the dark soprano part, and jazz players turned it into the instrument for slow and tender solos.",
       "how": "Lips, cup and three valves work as on a trumpet, and the fingering is the same. The difference is the tube. It starts to widen right after the valves and keeps growing to the bell. This long cone weakens the high overtones, so the tone comes out round and dark.",
       "range": {
@@ -1371,6 +1484,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Hanover, Germany",
+        "people": "the light infantry",
+        "at": [
+          9.73,
+          52.37
+        ],
+        "ref": 66
+      },
       "what": "A short horn of brass or copper with nothing to press. Its few notes have woken soldiers, sent them to eat and to fight, and said goodbye to the dead.",
       "how": "There are no valves and no holes. The player changes notes only with the lips and the breath, and the tube answers with the notes of its harmonic series. Nearly all calls use just five of them. The wide cone makes the sound round and dark, not sharp like that of a trumpet.",
       "range": {
@@ -1480,6 +1603,16 @@
       "about": true,
       "to": 1845,
       "back": 1990,
+      "home": {
+        "region": "central-europe",
+        "place": "Vienna, Austria. Other towns made some at the same time",
+        "people": "Anton Weidinger",
+        "at": [
+          16.37,
+          48.21
+        ],
+        "ref": 67
+      },
       "what": "A trumpet with holes in the tube and padded keys, like a saxophone. It lived for only about 60 years, but it got two of the most famous trumpet concertos, by Haydn and Hummel.",
       "how": "The lips buzz in a cup, as on any trumpet. When the player opens a key, air leaks out of a hole, so the tube acts shorter and the note rises. This fills the gaps between the natural notes. But a trumpet tube is a narrow cylinder, and a hole robs it of the bell, so the notes with open keys sound duller.",
       "range": {
@@ -1596,6 +1729,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Innsbruck, Austria, the start of a mail line to Mechelen in 1490",
+        "people": "the riders of the Taxis family",
+        "at": [
+          11.39,
+          47.27
+        ],
+        "ref": 197
+      },
       "what": "The horn that told a town that the mail was here. It still blows in Mozart and Mahler, and its picture stands on mailboxes and stamps in many countries.",
       "how": "A plain tube with a cup at one end. The player makes the lips buzz tighter or looser, and the tube jumps between the notes of its harmonic series. The first small coiled horns gave only one or two notes, often an octave apart. Later ones were longer, and their signals used four notes. The long straight horn of the English mail coach reaches the fifth harmonic.",
       "range": null,
@@ -1700,7 +1843,8 @@
         75,
         76,
         78,
-        186
+        186,
+        197
       ]
     },
     {
@@ -1721,6 +1865,16 @@
       "about": true,
       "to": 1900,
       "back": 1974,
+      "home": {
+        "region": "western-europe",
+        "place": "France, as many books say, for the hunting horn with a hoop",
+        "people": "the French makers of hunting horns",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 84
+      },
       "what": "The horn of Haydn, Mozart and Beethoven: a coil of tube, a wide bell, and no valves. The missing notes are made with the right hand inside the bell.",
       "how": "The lips buzz in a deep funnel, and the long narrow tube gives a rich series of natural notes. A hand pushed into the bell shifts them by up to a half step and makes the sound veiled and nasal. To change the key, the player pulls out one coil of tube, the crook, and plugs in a longer or shorter one.",
       "range": {
@@ -1828,6 +1982,7 @@
         79,
         80,
         81,
+        84,
         169
       ]
     },
@@ -1850,6 +2005,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Berlin, Germany, where valves for the horn got a patent in 1818",
+        "people": "Heinrich Stölzel, a horn player, and Friedrich Blühmel",
+        "at": [
+          13.4,
+          52.52
+        ],
+        "ref": 119
+      },
       "what": "Nearly four meters of tube rolled up like a snail, with a hand hidden in its bell. It can growl like a hunt, sing like a cello, or melt into the woodwinds.",
       "how": "The lips buzz in a small funnel at the end of a very long, narrow tube. The player mostly uses high harmonics, which lie close together, so a tiny slip of the lips gives the wrong note. A double horn has two horns in one: a thumb valve switches from the long F tube to the shorter B-flat tube, where the high notes are safer. The hand in the bell shades the sound and tunes it.",
       "range": {
@@ -1986,6 +2151,7 @@
         86,
         87,
         88,
+        119,
         165,
         166,
         173
@@ -2011,6 +2177,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Munich, Germany",
+        "people": "Richard Wagner and the maker Georg Ottensteiner",
+        "at": [
+          11.58,
+          48.14
+        ],
+        "ref": 92
+      },
       "what": "An oval brass instrument that Richard Wagner ordered for the castle of the gods in his Ring. It looks like a small tuba, but horn players play it, and under the skin it is a horn.",
       "how": "The player uses the same funnel mouthpiece as on the horn, and four rotary valves with the left hand. The tube is wider than that of a horn but narrower than that of a tuba. It points up and there is no hand in the bell, so the sound is more open, dark and solemn than that of a horn.",
       "range": {
@@ -2161,6 +2337,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Elkhart, Indiana, for the kind that marching bands use",
+        "people": "the C. G. Conn company",
+        "at": [
+          -85.98,
+          41.68
+        ],
+        "ref": 198
+      },
       "what": "The marching stand-in for the French horn: a trumpet with a giant bell that points the sound straight ahead. Older ones were round like a horn. The type with the bell in front began with a model of 1957.",
       "how": "The tube is only half as long as that of a horn in F. So its harmonics lie an octave higher and farther apart, and the player hits the right note more safely, even while walking. Three piston valves work with trumpet fingering. The tube is a cone and the cup is deep, which keeps the sound round, and the big bell throws it forward across the field.",
       "range": {
@@ -2255,7 +2441,8 @@
         100,
         101,
         102,
-        103
+        103,
+        198
       ]
     },
     {
@@ -2277,6 +2464,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Switzerland, first named at the abbey of St. Urban in 1527",
+        "people": "herders of the Alps",
+        "at": [
+          7.84,
+          47.23
+        ],
+        "ref": 105
+      },
       "what": "A wooden horn almost twice as long as its player is tall, with its bell resting on the grass. Herders in the Alps blew it to call cattle and to talk across valleys.",
       "how": "It is made of wood, but it works like a brass instrument: buzzing lips drive a long widening tube. There are no holes and no valves, so only the notes of the harmonic series come out. One of them, the eleventh, falls between two notes of the piano. This crooked note, the alphorn fa, is what makes the tunes sound like the mountains.",
       "range": {
@@ -2415,6 +2612,16 @@
       "about": true,
       "to": 1750,
       "back": 1976,
+      "home": {
+        "region": "western-europe",
+        "place": "Burgundy, now a part of France",
+        "people": null,
+        "at": [
+          5.04,
+          47.32
+        ],
+        "ref": 111
+      },
       "what": "The trombone of the Renaissance, slim and soft enough to sing with a choir. With its slide it could play the notes that a trumpet of its time had to skip.",
       "how": "The lips buzz in a cup, and the player pulls a U-shaped tube in and out. A longer tube gives a lower note, so the slide fills all the gaps between the natural notes. The narrow tube and the small bell keep the sound light, so it mixes with voices and cornetts and does not cover them.",
       "range": {
@@ -2471,7 +2678,7 @@
         },
         {
           "text": "The King James Bible names a sackbut in the Book of Daniel. Scholars say that the old word there meant a small harp, a very different instrument.",
-          "ref": 199
+          "ref": 203
         }
       ],
       "hear": [
@@ -2529,7 +2736,7 @@
         168,
         176,
         187,
-        199
+        203
       ]
     },
     {
@@ -2546,6 +2753,16 @@
       "about": true,
       "to": 1850,
       "back": 1980,
+      "home": {
+        "region": "central-europe",
+        "place": "Not known. In Vienna, Austria, it played solos in the 18th century",
+        "people": null,
+        "at": [
+          16.37,
+          48.21
+        ],
+        "ref": 184
+      },
       "what": "The small, high trombone with the light voice. It doubled the altos in church, played concertos long before the big trombone did, and has come back into orchestras.",
       "how": "It works like any trombone: buzzing lips and a slide. The tube is about a quarter shorter than that of the tenor trombone, so every note lies a fourth higher and the slide steps are smaller. High notes come on lower harmonics, which makes them easier to hit, and the narrow tube keeps them bright and light.",
       "range": {
@@ -2679,6 +2896,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Leipzig, Germany, for the wide form of today",
+        "people": "Christian Friedrich Sattler",
+        "at": [
+          12.37,
+          51.34
+        ],
+        "ref": 117
+      },
       "what": "The brass instrument with the long arm. Its slide can stop anywhere, so it can glide, growl and laugh, and it has gone from the Last Judgment to salsa and jazz.",
       "how": "The lips buzz in a cup and set the air in the tube swinging. The slide has seven places. Each one farther out makes the tube longer and the note a half step lower, and tighter lips jump to a higher harmonic. Nothing fixes the places, so the player finds them by ear and can slide smoothly from note to note. The tube is mostly a cylinder, which keeps the tone hard and brilliant.",
       "range": {
@@ -2840,6 +3067,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Leipzig, Germany",
+        "people": "Christian Friedrich Sattler",
+        "at": [
+          12.37,
+          51.34
+        ],
+        "ref": 117
+      },
       "what": "A trombone as long as the normal one, but wider in every part and with two valves for the left thumb. It gives the trombone section its floor.",
       "how": "The slide works as on the tenor trombone. The thumb valves add loops of tube, which bring the notes that the slide alone cannot reach. Both the bore and the bell are wider and the mouthpiece is bigger, so more air moves and the deep notes speak easily and sound broad.",
       "range": {
@@ -2968,6 +3205,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France, for the one with a double slide",
+        "people": "Jean Hilaire Asté, called Halary",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 129
+      },
       "what": "The deepest trombone. Wagner needed it for the spear of the god Wotan, then it stayed rare for a century, and now film and game studios cannot get enough of it.",
       "how": "The deeper the note, the longer the tube, and at this length no arm could reach the far end of a simple slide. Old models fold the slide twice: four tubes move together, so a pull of one hand width counts double. Modern ones are built in F, a bit shorter, and have two valves that add the rest.",
       "range": {
@@ -3103,6 +3350,16 @@
       "about": true,
       "to": 1910,
       "back": 1985,
+      "home": {
+        "region": "southern-europe",
+        "place": "Milan, Italy",
+        "people": "the Pelitti company, for Giuseppe Verdi",
+        "at": [
+          9.19,
+          45.46
+        ],
+        "ref": 134
+      },
       "what": "A bass trombone with valves that stands on the floor like a cello and shoots over the shoulder of the player. Verdi wanted it because he disliked the tuba, and loud film scores such as Inception made it popular again.",
       "how": "The lips buzz in a cup as large as that of a tuba. The tube is as long as that of a bass tuba, but it is mostly a narrow cylinder, not a wide cone, so the sound is warm and compact, closer to a trombone than to a tuba. Four or five valves add loops of tube and play fast runs that no slide could follow.",
       "range": {
@@ -3242,6 +3499,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 60
+      },
       "what": "The gentle middle voice of the British brass band, and the oom-pah chords of a Mexican banda. It looks like a small tuba that a child could carry.",
       "how": "The lips buzz in a deep cup, and three piston valves lengthen the tube. The tube is about two meters long and widens steadily, which gives a soft, round tone somewhere between a cornet and a French horn. Its harmonics are not as crowded as those of the French horn, so the right note is easier to hit.",
       "range": {
@@ -3378,6 +3645,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Adolphe Sax",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 60
+      },
       "what": "The slim sister of the euphonium. It has the same notes and the same fingering, but a narrower tube and a lighter, clearer voice in the middle of the brass band.",
       "how": "Lips, a cup and three or four valves, as on most saxhorns. The tube is about as long as that of a trombone and widens from the mouthpiece to the bell, but more slowly than that of a euphonium. That puts the tone halfway between a trombone and a euphonium.",
       "range": {
@@ -3511,6 +3788,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Weimar, Germany",
+        "people": "Ferdinand Sommer",
+        "at": [
+          11.33,
+          50.98
+        ],
+        "ref": 148
+      },
       "what": "The cello of the brass band. This small tuba with the big warm voice gets the love songs, the show pieces with a thousand notes, and now and then a solo in the orchestra.",
       "how": "The tube is as long as that of a trombone, but it is a wide cone that grows for most of its length. That makes the high overtones weak and the deep ones strong, so the sound is soft and full. Three valves lie under the right hand, and a fourth under the left opens the low notes. Good models send the air through extra little loops when the fourth valve is down, so that the low notes stay in tune.",
       "range": {
@@ -3649,6 +3936,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Berlin, Germany",
+        "people": "Wilhelm Wieprecht and Johann Gottfried Moritz",
+        "at": [
+          13.4,
+          52.52
+        ],
+        "ref": 154
+      },
       "what": "The deep voice at the bottom of the brass section, born in Berlin in 1835. It carries the whole orchestra on its back, and it can also sing, run and dance.",
       "how": "Slow, wide lip buzzes drive a very long tube, more than five meters on the big model in B-flat. The tube is a wide cone from end to end, so the sound is round and deep and not sharp. Three to six valves add more tube. So much air needs time to start swinging, so the player begins every note a moment early.",
       "range": {
@@ -3808,6 +4105,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Philadelphia, Pennsylvania",
+        "people": "James W. Pepper, for the bandmaster John Philip Sousa",
+        "at": [
+          -75.17,
+          39.95
+        ],
+        "ref": 161
+      },
       "what": "A tuba that you wear. The tube wraps around the body like a snake, the weight sits on the left shoulder, and a bell as wide as a bicycle wheel shines over the marching band.",
       "how": "It is a contrabass tuba in another shape: large cup, three piston valves, and more than five meters of wide conical tube. The circle around the body brings the weight close to the player, so that he can walk with it. The bell sits above the head and points forward, so the bass goes straight to the crowd.",
       "range": {
@@ -5086,6 +5393,30 @@
       "title": "Eufonio",
       "publisher": "Wikipedia (Italian)",
       "url": "https://it.wikipedia.org/wiki/Eufonio",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Girolamo Dalla Casa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Girolamo_Dalla_Casa",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Victor-Charles Mahillon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Victor-Charles_Mahillon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Franz von Taxis",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Franz_von_Taxis",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "C. G. Conn",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/C._G._Conn",
       "read": "2026-12-30"
     },
     {

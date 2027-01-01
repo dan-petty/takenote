@@ -1,0 +1,4199 @@
+{
+  "group": "flutes-and-oboes",
+  "world": true,
+  "asOf": "2027-01-01",
+  "items": [
+    {
+      "id": "quena",
+      "name": "Quena",
+      "also": {
+        "other": [
+          "kena",
+          "qina"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.111.12",
+      "from": -900,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A flute of the Andes, made of cane or wood, that is blown at the end. It has no mouthpiece, only a notch in the rim. People in Peru played flutes with a notch in the time of Chavín, between 900 and 200 before the common era.",
+      "how": "The lower lip almost closes the top of the tube, and the player blows a thin stream of air against the sharp edge of the notch. The lips shape the air, so the tone can be full of breath or clear. The notch is cut like a V or a U. Six finger holes and one hole for the thumb give the scale. A faster stream of air jumps to the next octave.",
+      "range": {
+        "low": "G4",
+        "high": "A6",
+        "note": "The common quena in G.",
+        "ref": 0
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 38.4,
+          "unit": "cm",
+          "ref": 2
+        },
+        {
+          "name": "Total length of a long one for groups, up to",
+          "value": 70,
+          "unit": "cm",
+          "ref": 3
+        }
+      ],
+      "materials": [
+        "cane",
+        "wood",
+        "bone in the oldest finds"
+      ],
+      "quirks": [
+        {
+          "text": "Eight quenas lay in a cave at Inca Cueva in the far north of Argentina. Seven are of cane and one is of bone. They are said to be about 4,000 years old.",
+          "ref": 1
+        },
+        {
+          "text": "The word stands in a dictionary of the Aymara language from 1612. The flute itself is much older than the book.",
+          "ref": 1
+        },
+        {
+          "text": "Aymara communities in Bolivia play long quenas of 50 to 70 cm together in a large group. The solo player with a short quena is a city style from the middle of the 20th century.",
+          "ref": 3
+        }
+      ],
+      "hear": [
+        {
+          "work": "Alturas de Machu Picchu",
+          "by": "Los Jaivas",
+          "year": 1981,
+          "what": "A rock group from Chile sets a poem by Pablo Neruda to music. In \"Águila sideral\" the quena sings above the band.",
+          "ref": 4
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "flute",
+          "tin-whistle",
+          "siku",
+          "shakuhachi"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "rock"
+      ],
+      "look": "A plain, straight tube of yellow-brown cane, 38 cm long (15 in) and about as thick as a thumb, open at both ends. There is no mouthpiece. The top rim is cut flat and smooth, and on the front it has one notch, a small U or V with a sharp lower edge, not wider than a fingertip. Below the middle six round finger holes lie in one line on the front. The hole for the thumb is on the back, a little above the highest front hole. On a tube of cane one sees a natural knot as a thin ring. Bands of wound thread, red or black, often sit below the notch and near the lower end, so that the cane does not split. A wooden one is smooth and dark brown.",
+      "home": {
+        "region": "south-america",
+        "place": "Ayacucho, Peru",
+        "people": "Quechua and Aymara people and their neighbors",
+        "at": [
+          -74.22,
+          -13.16
+        ],
+        "ref": 1
+      },
+      "own": [
+        {
+          "text": "qina",
+          "lang": "qu",
+          "say": "KEH-nah"
+        },
+        {
+          "text": "quena",
+          "lang": "es",
+          "say": "KEH-nah"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        0,
+        2,
+        3,
+        1,
+        4
+      ],
+      "respect": null
+    },
+    {
+      "id": "siku",
+      "name": "Siku",
+      "also": {
+        "fr": "zampoña",
+        "other": [
+          "zampoña",
+          "sicu"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.112.21",
+      "from": 400,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Panpipes of the Andes for two people. The tubes of one scale are divided between two players, so a melody needs both of them.",
+      "how": "Each tube gives one note. The player blows across the open top, and the lower end is closed. One player has the row called arka with seven tubes, and the other has the row called ira with six. The melody jumps from one to the other, note by note, so both must listen and breathe as one. A click of the tongue gives each note a hard start with a puff of air.",
+      "range": {
+        "low": "D4",
+        "high": "B5",
+        "note": "Worked out from the tubes of a practice siku, 29 to 9 cm, both rows together. Other sizes sound one or two octaves away.",
+        "ref": 5
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Longest tube of a practice siku",
+          "value": 29,
+          "unit": "cm",
+          "ref": 5
+        },
+        {
+          "name": "Shortest tube of a practice siku",
+          "value": 9,
+          "unit": "cm",
+          "ref": 5
+        },
+        {
+          "name": "Width of a tube",
+          "value": 1,
+          "unit": "cm",
+          "ref": 5
+        },
+        {
+          "name": "Longest tube of the largest size, the toyo",
+          "value": 200,
+          "unit": "cm",
+          "ref": 5
+        }
+      ],
+      "materials": [
+        "cane",
+        "cord"
+      ],
+      "quirks": [
+        {
+          "text": "Clay figures of the Moche people in Peru, about 1,600 years old, show two players who face each other. A cord joins their pipes.",
+          "ref": 7
+        },
+        {
+          "text": "So much breath goes into the tubes that a player without practice can get dizzy.",
+          "ref": 5
+        },
+        {
+          "text": "The largest siku is the toyo, with tubes up to 2 m long. A troop can have up to 100 players with several sizes.",
+          "ref": 5
+        },
+        {
+          "text": "In the video of the rock song \"Cuando pase el temblor\" from 1985, the bass player of Soda Stereo holds a siku among old walls in Tilcara. The sound on the record comes from a synthesizer.",
+          "ref": 8
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Double-Headed Serpent",
+          "by": "Inkuyo",
+          "year": 1993,
+          "what": "An album with sikuri music. Listen for the notes that hop from one side to the other.",
+          "ref": 9
+        },
+        {
+          "work": "Cuando pase el temblor",
+          "by": "Soda Stereo",
+          "year": 1985,
+          "what": "Argentine rock with the melody of a siku, copied on a synthesizer.",
+          "ref": 8
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "panpipes",
+          "quena",
+          "are-are-panpipes"
+        ]
+      },
+      "scene": [
+        "folk",
+        "dance",
+        "street",
+        "ceremony"
+      ],
+      "look": "Two separate small rafts of cane, one for each player. Each raft is one flat row of thin, yellow-brown tubes that stand close together, 1 cm wide each, and the row looks like a staircase. The tops lie in one straight line. The arka has seven tubes, from 29 cm (11 1/2 in) down to 9 cm (3 1/2 in). The ira has six, from 26.5 cm down to 12 cm. The lower ends are closed by the knot of the cane. Two thin strips of split cane run across the row, one in front and one behind, and dark or colored cord ties each tube to them in small crosses. Some have a second row of open tubes behind the first, cut to half the length. A cord can hang from one raft to the other. The toyo has the same form, but it is as tall as a person, and its tubes are as thick as a thumb.",
+      "home": {
+        "region": "south-america",
+        "place": "Puno, Peru, on Lake Titicaca",
+        "people": "Aymara and Quechua people",
+        "at": [
+          -70.02,
+          -15.84
+        ],
+        "ref": 6
+      },
+      "own": [
+        {
+          "text": "siku",
+          "lang": "ay",
+          "say": "SEE-koo"
+        },
+        {
+          "text": "zampoña",
+          "lang": "es",
+          "say": "sahm-POH-nyah"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "respect": {
+        "text": "The siku is living music of Aymara and Quechua communities, at their own feasts. Two people share the notes of one scale.",
+        "ref": 6
+      }
+    },
+    {
+      "id": "tarka",
+      "name": "Tarka",
+      "also": {
+        "other": [
+          "tarqa",
+          "anata"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.221.12",
+      "from": 1890,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A flute with square edges, cut from one piece of hard wood. Aymara people on the high plains of Bolivia play it in large groups in the rainy season, from All Saints in November to Carnival. Nobody knows its age. The first reports with a date are from the end of the 1800s.",
+      "how": "The player blows into a slot at the top, and a sharp edge in the window cuts the air, as in a recorder. The wanted tone has the name tara, a Quechua word for two things in one. It is hoarse and full, its harmonics flutter, and a band of hiss lies on top. A group plays one melody on flutes of two or three sizes. Even flutes of the same size differ by 45 to 80 cents, almost a half step, and together they throb.",
+      "range": {
+        "low": "F4",
+        "high": "F5",
+        "note": "The lower register of one measured flute. A stronger breath gives more notes above it.",
+        "ref": 11
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 58.4,
+          "unit": "cm",
+          "ref": 13
+        },
+        {
+          "name": "Width",
+          "value": 5.1,
+          "unit": "cm",
+          "ref": 13
+        },
+        {
+          "name": "Total length of a small one",
+          "value": 20,
+          "unit": "cm",
+          "ref": 12
+        }
+      ],
+      "materials": [
+        "mara wood",
+        "white tarko wood"
+      ],
+      "quirks": [
+        {
+          "text": "Buyers test a new tarka before they pay. If the tone is clean and does not flutter, they do not want it.",
+          "ref": 11
+        },
+        {
+          "text": "Some people say that the rough sound keeps the sajra away, a being like a devil.",
+          "ref": 11
+        },
+        {
+          "text": "The roar of the tarka is thought to stop the rain, and the pinkillo, another flute, is thought to call it. Groups often use both, to get the right mix of wet and dry weather before the harvest.",
+          "ref": 14
+        },
+        {
+          "text": "The flute has the holes for a full scale, but two of its notes are left out in the old tunes. Five notes are enough.",
+          "ref": 11
+        }
+      ],
+      "hear": [
+        {
+          "work": "Tarka y ocarina",
+          "by": "Los Jaivas",
+          "year": 1975,
+          "what": "A rock group from Chile puts the hoarse voice of the tarka in the title and in the middle of the music.",
+          "ref": 12
+        },
+        {
+          "work": "La poderosa muerte",
+          "by": "Los Jaivas",
+          "year": 1981,
+          "what": "A long piece on a poem by Pablo Neruda. Tarkas play in it, rough and in a group.",
+          "ref": 4
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "recorder",
+          "quena"
+        ]
+      },
+      "scene": [
+        "folk",
+        "dance",
+        "street",
+        "ceremony"
+      ],
+      "look": "A flute that looks like a carved wooden bar. It is one straight piece, 58 cm long (23 in) and 5 cm wide (2 in), with four flat sides and beveled edges. Often the sides curve in a little in the middle, so that the two ends look thicker. The wood is red-brown, or white and oval from Oruro. The top end is flat and has a small slot for the breath. A few centimeters below it is a rectangular window with a sharp edge. Six round finger holes follow in one line on the front, without any metal. The tube inside is round, about as wide as a finger. The front and the top are often carved with simple leaves, flowers or lines, some with bright paint. The middle size has two thirds of the sounding length of the large one.",
+      "home": {
+        "region": "south-america",
+        "place": "Oruro, Bolivia",
+        "people": "Aymara people",
+        "at": [
+          -67.11,
+          -17.97
+        ],
+        "ref": 12
+      },
+      "own": [
+        {
+          "text": "tarqa",
+          "lang": "ay",
+          "say": "TAR-kah"
+        }
+      ],
+      "tones": {
+        "what": "One large flute, called Taika 2, from a set of the workshop village Walata Grande in Bolivia. The eight notes of its lower register, measured by Arnaud Gérard. The third and the sixth note are not used in the old tunes.",
+        "notes": [
+          [
+            65,
+            -41
+          ],
+          [
+            67,
+            20
+          ],
+          [
+            69,
+            -20
+          ],
+          [
+            70,
+            29
+          ],
+          [
+            72,
+            -6
+          ],
+          [
+            74,
+            -18
+          ],
+          [
+            75,
+            29
+          ],
+          [
+            77,
+            -1
+          ]
+        ],
+        "ref": 11
+      },
+      "refs": [
+        4,
+        11,
+        12,
+        13,
+        14
+      ],
+      "respect": {
+        "text": "Many communities play the tarka only from All Saints to Carnival, the time of rain. It is the sound of a group and not of one player.",
+        "ref": 14
+      }
+    },
+    {
+      "id": "gaita-colombiana",
+      "name": "Colombian gaita",
+      "also": {
+        "other": [
+          "gaita",
+          "kuisi"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.221.12",
+      "from": 1800,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A pair of long flutes from the Caribbean side of Colombia, named female and male. Each head is a lump of beeswax and charcoal with the quill of a feather as the mouthpiece. A historian wrote in 1865 that Indigenous people in Cartagena danced to gaitas in the early 1800s. The flutes are older.",
+      "how": "The player blows through the quill, and the air meets an edge in the wax head. The female flute has five holes, and players mostly use four. It carries the melody. The male flute has two holes. One hand is enough for it, and the other hand shakes a maraca. The male flute marks the beat with a few notes, and drums drive the dance.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 80,
+          "unit": "cm",
+          "ref": 16
+        },
+        {
+          "name": "Total length of a short one",
+          "value": 70,
+          "unit": "cm",
+          "ref": 16
+        },
+        {
+          "name": "Total length of a Kogi one, up to",
+          "value": 60,
+          "unit": "cm",
+          "ref": 17
+        }
+      ],
+      "materials": [
+        "heart of the cardón cactus",
+        "cane",
+        "beeswax",
+        "charcoal powder",
+        "duck quill"
+      ],
+      "quirks": [
+        {
+          "text": "The charcoal in the wax is not there for the color. It keeps the head from melting in the heat.",
+          "ref": 17
+        },
+        {
+          "text": "The maker measures with the body. The flute is as long as an arm, and the holes are two fingers and half a thumb apart.",
+          "ref": 17
+        },
+        {
+          "text": "A maker in New York uses feathers of Canada geese from a park in the Bronx.",
+          "ref": 17
+        },
+        {
+          "text": "Los Gaiteros de San Jacinto won a Latin Grammy in 2007 and shared the stage of the show with the group Calle 13.",
+          "ref": 15
+        }
+      ],
+      "hear": [
+        {
+          "work": "Un fuego de sangre pura",
+          "by": "Los Gaiteros de San Jacinto",
+          "year": 2006,
+          "what": "The album that won the Latin Grammy. Two long flutes, a maraca and three drums, with nothing added.",
+          "ref": 15
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "recorder",
+          "pipe-and-tabor"
+        ]
+      },
+      "scene": [
+        "folk",
+        "dance",
+        "street"
+      ],
+      "look": "A long, thin, straight tube, 70 to 80 cm (28 to 31 in), with a black lump on top. The tube is pale brown, dry cactus wood, smooth and slightly thicker at the top, about as thick as two fingers. The head is a rounded, shiny black mass of wax and charcoal, as large as a small fist, that hugs the end of the tube. A short white quill, as thin as a drinking straw, comes out of the top of the wax at an angle toward the player. Just below it, the wax has a small square window with an edge. The female flute has five round finger holes in one line on the lower half. The male flute has the same length and only two holes near the lower end. The maraca that belongs to it is one round, dark gourd on a stick, as large as a grapefruit.",
+      "home": {
+        "region": "south-america",
+        "place": "San Jacinto, Bolívar, Colombia",
+        "people": "Country musicians of the Montes de María. The older kuisi belongs to the Kogi and Ika peoples",
+        "at": [
+          -75.12,
+          9.83
+        ],
+        "ref": 15
+      },
+      "own": [
+        {
+          "text": "gaita",
+          "lang": "es",
+          "say": "GUY-tah"
+        },
+        {
+          "text": "kuisi bunsi",
+          "lang": "kog",
+          "say": "KWEE-see BOON-see"
+        },
+        {
+          "text": "kuisi sigi",
+          "lang": "kog",
+          "say": "KWEE-see SEE-ghee"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        15,
+        16,
+        17,
+        145
+      ],
+      "respect": {
+        "text": "The older form, the kuisi, belongs to the Kogi and Ika peoples of the Sierra Nevada de Santa Marta and to their rites. This page shows the form of San Jacinto, which is for dance.",
+        "ref": 16
+      },
+      "silent": {
+        "text": "We found no free recording of single notes, and no measured scale. You can hear Los Gaiteros de San Jacinto in a radio studio of the 1960s, in an archive of Colombia.",
+        "ref": 145
+      }
+    },
+    {
+      "id": "putorino",
+      "name": "Pūtōrino",
+      "also": {
+        "other": [
+          "bugle flute",
+          "putorino"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 1770,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A carved wooden instrument of the Māori of Aotearoa New Zealand that is two instruments in one. With buzzing lips it is a small trumpet with a male voice. Blown softly across the edge of the same end, it is a flute with a female voice.",
+      "how": "For the male voice you buzz your lips at the mouth end, as on a trumpet. For the female voice you blow across the edge of the same end, as on the short flute kōauau. A forefinger that moves over the opening in the middle bends the note. The tube is widest in the middle and almost closed at the far end. It has only a few notes, but a player can change their color in many ways. From some instruments comes a third voice.",
+      "range": {
+        "low": "A4",
+        "high": "G5",
+        "note": "One of 41 centimeters in a museum in Salem in the United States, tried out for a study in 1945: A for the trumpet voice, F to G for the flute voice.",
+        "ref": 18
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length, one from the 19th century",
+          "value": 340,
+          "unit": "mm",
+          "ref": 20
+        },
+        {
+          "name": "Width, same one",
+          "value": 55,
+          "unit": "mm",
+          "ref": 20
+        },
+        {
+          "name": "Weight, same one",
+          "value": 81,
+          "unit": "g",
+          "ref": 20
+        },
+        {
+          "name": "Longest one known to a maker",
+          "value": 655,
+          "unit": "mm",
+          "ref": 19
+        },
+        {
+          "name": "Shortest one known to a maker",
+          "value": 227,
+          "unit": "mm",
+          "ref": 19
+        }
+      ],
+      "materials": [
+        "mataī wood",
+        "other hard woods",
+        "kiekie root",
+        "plant gum",
+        "pāua shell"
+      ],
+      "quirks": [
+        {
+          "text": "Its shape is the cocoon of a moth. In the tradition, Hine Raukatauri, the goddess of flute music, loved her flute so much that she went to live inside it. Now she is the moth.",
+          "ref": 19
+        },
+        {
+          "text": "The maker splits a stick along its whole length, hollows out both halves and closes them again. Wet strips of a climbing root go around it. They shrink when they dry and pull the halves tight.",
+          "ref": 19
+        },
+        {
+          "text": "The third voice has a name of its own: Wheke, the daughter of Raukatauri. She is sometimes heard, but never seen.",
+          "ref": 19
+        },
+        {
+          "text": "One of the finest old ones was collected by Captain Cook. Somebody wrote that it is as smooth and polished as the wood of an old violin.",
+          "ref": 19
+        }
+      ],
+      "hear": [
+        {
+          "work": "Te Kū Te Whē",
+          "by": "Hirini Melbourne and Richard Nunns",
+          "year": 1994,
+          "what": "An album of old and new pieces on taonga pūoro, the instruments of the Māori. It is widely seen as important for their return.",
+          "ref": 21
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "ohe-hano-ihu",
+          "flute"
+        ]
+      },
+      "scene": [
+        "solo",
+        "story",
+        "ceremony",
+        "studio"
+      ],
+      "look": "A slim wooden body like a long cocoon or a very thin boat, 34 cm long and 5.5 cm wide at the middle. It is widest at the center and becomes narrow at both ends. It has a flat oval section. The blowing end is a round opening of about 2 cm. The far end is almost closed, with a hole of 2 to 3 mm. In the middle of the front is an opening like an open mouth, about 2 cm wide. Often it has carved lips and a small face around it. A larger mask with raised brow stands at the blowing end, once with eyes of blue-green shell. A thin seam runs along both sides. Six flat bands of split root, each about 1 cm wide, hold the halves. Dark red-brown polished wood, with rows of fine notches and grooves near the bands.",
+      "home": {
+        "place": "Rotorua, Aotearoa New Zealand",
+        "region": "oceania",
+        "people": "Māori",
+        "at": [
+          176.25,
+          -38.14
+        ],
+        "ref": 19
+      },
+      "own": [
+        {
+          "text": "pūtōrino",
+          "lang": "mi",
+          "say": "putorino"
+        }
+      ],
+      "tones": {
+        "what": "The clear notes of one pūtōrino of 41 centimeters, found by blowing for a study in 1945. A is the trumpet voice. F, F sharp and G are the flute voice",
+        "notes": [
+          [
+            69,
+            0
+          ],
+          [
+            77,
+            0
+          ],
+          [
+            78,
+            0
+          ],
+          [
+            79,
+            0
+          ]
+        ],
+        "ref": 18
+      },
+      "refs": [
+        22,
+        20,
+        19,
+        21,
+        23,
+        24,
+        18
+      ],
+      "respect": {
+        "text": "The Māori call such an instrument a taonga, a treasure. The story of Hine Raukatauri is a part of it. Carvers and players brought its voices back, and it is heard again today.",
+        "ref": 19
+      }
+    },
+    {
+      "id": "ohe-hano-ihu",
+      "name": "Hawaiian nose flute",
+      "also": {
+        "other": [
+          "ʻohe hano ihu",
+          "hano",
+          "ʻohe"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.111.12",
+      "from": 1836,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A bamboo flute of Hawaiʻi that you play with your nose. People in love used it to send words to each other without speaking.",
+      "how": "You put the closed end under your nose and blow a gentle stream from one nostril across a small hole. The air in the bamboo begins to swing, as in a bottle. Two or three finger holes make the tube shorter and the note higher. The sound is soft, clear and round. One maker said that he did not measure the places of the holes. He put them where his fingers fell, so each flute has notes of its own.",
+      "range": {
+        "low": "F4",
+        "high": "C5",
+        "note": "The flute of one player in Honolulu. The book of 1909 gives the names of the notes. The octave is an estimate.",
+        "ref": 25
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length, flute of a player on the island of Hawaiʻi",
+          "value": 45.7,
+          "unit": "cm",
+          "ref": 27
+        },
+        {
+          "name": "Bore, same one",
+          "value": 35,
+          "unit": "mm",
+          "ref": 27
+        },
+        {
+          "name": "Nose hole, across, same one",
+          "value": 9.5,
+          "unit": "mm",
+          "ref": 27
+        }
+      ],
+      "materials": [
+        "bamboo"
+      ],
+      "quirks": [
+        {
+          "text": "It can talk. A girl once heard her grandfather play and asked if he was speaking. He was. A neighbor came over soon after, because she had understood his message.",
+          "ref": 27
+        },
+        {
+          "text": "In 1977 Keola Beamer played his nose flute in a duet with Mr. Snuffleupagus for Sesame Street. It was filmed on the island of Kauaʻi.",
+          "ref": 26
+        },
+        {
+          "text": "It almost fell silent. In 1836 it was still fairly common. In the 1920s a scholar searched on three islands and thought that only four or five players were left.",
+          "ref": 27
+        },
+        {
+          "text": "It came back through schools. In 2015 a magazine wrote that the maker Calvin Hoe helps students to build almost 2,000 Hawaiian instruments a year.",
+          "ref": 26
+        }
+      ],
+      "hear": [
+        {
+          "work": "Journey Across the Water",
+          "by": "Troy De Roche and Manu Josiah",
+          "year": 2011,
+          "what": "An album that brings a Hawaiian nose flute together with a Native American flute. Manu Josiah plays the nose flute.",
+          "ref": 26
+        },
+        {
+          "work": "Sesame Street duet with Mr. Snuffleupagus",
+          "by": "Keola Beamer",
+          "year": 1977,
+          "what": "A short scene for children, filmed on Kauaʻi. The nose flute plays a duet with a very large, furry friend.",
+          "ref": 26
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "putorino",
+          "flute"
+        ]
+      },
+      "scene": [
+        "solo",
+        "story",
+        "dance"
+      ],
+      "look": "One plain piece of bamboo, 46 cm long and about 4.5 cm thick, straight, with a wall of 3 to 4 mm. One end is closed by the natural wall of a bamboo knot. It is cut off just behind the knot, and the edge is shaved flat so that it can sit at the upper lip. The nose hole is round, about 1 cm wide, with its middle only 2 cm from the closed end. Two finger holes are on the same line, each 6 to 9 mm wide. The first is about 11 cm from the closed end. The second is far down, about 32 cm from that end. The other end is open. Pale straw to honey color with a soft shine, darker rims at the burned holes, a faint ring at the knot. No keys, no paint. Some have thin burned lines as decoration.",
+      "home": {
+        "place": "Hawaiʻi",
+        "region": "oceania",
+        "people": "Native Hawaiians",
+        "at": [
+          -155.09,
+          19.71
+        ],
+        "ref": 26
+      },
+      "own": [
+        {
+          "text": "ʻohe hano ihu",
+          "lang": "haw",
+          "say": "ohe hano ihu"
+        }
+      ],
+      "tones": {
+        "what": "The flute of the player Keaonaloa in Honolulu, from a book of 1909: all holes closed, lower hole open, both holes open. The octave is an estimate",
+        "notes": [
+          [
+            65,
+            0
+          ],
+          [
+            69,
+            0
+          ],
+          [
+            72,
+            0
+          ]
+        ],
+        "ref": 25
+      },
+      "refs": [
+        25,
+        28,
+        27,
+        26,
+        29,
+        30
+      ],
+      "respect": {
+        "text": "It is an instrument for one listener that you love, more than for a stage. Hawaiian teachers share it gladly, also with children.",
+        "ref": 26
+      }
+    },
+    {
+      "id": "are-are-panpipes",
+      "name": "ʻAreʻare panpipes",
+      "also": {
+        "other": [
+          "ʻau tahana",
+          "ʻau paina",
+          "ʻau"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 1880,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Bamboo panpipes that the ʻAreʻare of Malaita in the Solomon Islands play in teams of four to ten. In the oldest kind of team the octave has seven equal steps, so most notes fall between the piano keys. Two neighbor notes blown at once are a sound that people value.",
+      "how": "Each tube is closed at the lower end and gives one note. The player blows across the top of two neighbor tubes at the same time. The two notes are close, so they rub and shimmer. He does not hold a steady tone but lets his breath pulse. In the quartet two men play each part, one an octave above the other. The two pairs face each other.",
+      "range": {
+        "low": "C#4",
+        "high": "C#5",
+        "note": "One octave, near the pitch of a quartet recorded in 1975. A full set of large and small pipes goes lower and higher.",
+        "ref": 31
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Pipes of the eight-man ensemble, up to",
+          "value": 160,
+          "unit": "cm",
+          "ref": 33
+        },
+        {
+          "name": "Height, small set from the Solomon Islands, late 1800s",
+          "value": 22,
+          "unit": "cm",
+          "ref": 34
+        },
+        {
+          "name": "Width, same one",
+          "value": 11,
+          "unit": "cm",
+          "ref": 34
+        },
+        {
+          "name": "Depth, same one",
+          "value": 1.5,
+          "unit": "cm",
+          "ref": 34
+        }
+      ],
+      "materials": [
+        "bamboo",
+        "plant fiber",
+        "nut resin"
+      ],
+      "quirks": [
+        {
+          "text": "The ruler is the maker's arm. The first tube is as long as from his elbow to his fingertips, and the width of his fingers gives the rest. ʻIrisipau first kept this secret. When he showed it, the visitor had no film left. The real film came two years later.",
+          "ref": 35
+        },
+        {
+          "text": "An arm measures well. Scientists measured 52 steps of one ensemble, and half of them were right within a twentieth of a piano half step.",
+          "ref": 36
+        },
+        {
+          "text": "The music imitates life. There are pieces with the names \"Polishing Shell Beads\", \"The Cock\" and \"Drop by Drop\".",
+          "ref": 35
+        },
+        {
+          "text": "In their language, up is down. To go to a lower note is to climb. To go to a higher note is to go down.",
+          "ref": 36
+        }
+      ],
+      "hear": [
+        {
+          "work": "Paane ni Rokera",
+          "by": "Ooreana, Kinipaʻea, ʻIrisipau and Warahane",
+          "year": 1975,
+          "what": "Four men in a tight ring, recorded on February 10, 1975 in the village Raroasi. Listen for the pulse of the breath and for pairs of notes that seem to beat.",
+          "ref": 31
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "panpipes"
+        ]
+      },
+      "scene": [
+        "dance",
+        "ceremony",
+        "chamber"
+      ],
+      "look": "A flat raft of 14 bamboo tubes side by side, all in one row, sorted from long to short like the wing of a bird. All tops stand in one straight line. The longest tube of the large size is a forearm long, about 45 cm. The eighth is half of that, and the last is only about 12 cm. The small size is exactly half as long. The tubes are 1 to 2 cm thick. The two longest have an extra piece below the closed knot, like small feet. One long vine fiber, twined in front and behind, ties all tubes together across the upper third. There are no splints. They hang above the fire of the house, so the color is deep brown to black with a soft shine from smoke. The edges at the mouth holes are lighter. For the ensemble show two large and two small ones.",
+      "home": {
+        "place": "Malaita, Solomon Islands",
+        "region": "oceania",
+        "people": "ʻAreʻare",
+        "at": [
+          160.95,
+          -9.02
+        ],
+        "ref": 32
+      },
+      "own": [
+        {
+          "text": "ʻau tahana",
+          "lang": "alu",
+          "say": "au tahana"
+        },
+        {
+          "text": "ʻau paina",
+          "lang": "alu",
+          "say": "au paina"
+        }
+      ],
+      "tones": {
+        "what": "Seven equal steps in an octave, about 171 cents each, as measured on ʻAreʻare panpipes. The first note is close to the recording of 1975",
+        "notes": [
+          [
+            61,
+            0
+          ],
+          [
+            63,
+            -29
+          ],
+          [
+            64,
+            43
+          ],
+          [
+            66,
+            14
+          ],
+          [
+            68,
+            -14
+          ],
+          [
+            70,
+            -43
+          ],
+          [
+            71,
+            29
+          ],
+          [
+            73,
+            0
+          ]
+        ],
+        "ref": 31
+      },
+      "refs": [
+        31,
+        32,
+        33,
+        34,
+        36,
+        35
+      ],
+      "respect": {
+        "text": "People call this music the ornament of the feast. Many of these feasts are held for the dead. The Council of Chiefs agreed to the film of 1977 so that schools at home and people abroad can learn from it.",
+        "ref": 35
+      }
+    },
+    {
+      "id": "native-american-flute",
+      "name": "Native American flute",
+      "also": {
+        "other": [
+          "courting flute",
+          "love flute",
+          "Plains flute"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.23",
+      "from": 1090,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A wooden flute with two rooms and a small carved block on its back. Young men of the Plains nations played it to win a heart. Today makers and players of many nations carry it on.",
+      "how": "You blow into the end, into a first, short room. A wall stops the air. It must go up through a hole, along a thin flat channel under the tied-on block, and down again against a sharp edge. There the second, long room begins to sing. So nobody needs a special lip. The finger holes make the long room shorter.",
+      "range": {
+        "low": "E4",
+        "high": "D#5",
+        "note": "The oldest known wooden one, collected in 1823. Modern flutes reach an octave and a little more.",
+        "ref": 37
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length, flute collected in 1823",
+          "value": 66,
+          "unit": "cm",
+          "ref": 37
+        },
+        {
+          "name": "Sounding length, same one",
+          "value": 45.7,
+          "unit": "cm",
+          "ref": 37
+        },
+        {
+          "name": "Bore, across, same one",
+          "value": 2.86,
+          "unit": "cm",
+          "ref": 37
+        },
+        {
+          "name": "Bore, up and down, same one",
+          "value": 2.54,
+          "unit": "cm",
+          "ref": 37
+        }
+      ],
+      "materials": [
+        "red cedar",
+        "river cane",
+        "leather"
+      ],
+      "quirks": [
+        {
+          "text": "The oldest wooden one that still exists is in Bergamo in Italy. A traveler took it home in 1823, when he looked for the source of the Mississippi River.",
+          "ref": 37
+        },
+        {
+          "text": "In one story a woodpecker is the inventor. It pecked holes into a hollow branch to find termites, the wind blew over them, and people heard the first flute song.",
+          "ref": 39
+        },
+        {
+          "text": "A cane flute in a museum in Arkansas seems to have the two rooms already. Its cane grew between the years 1020 and 1160.",
+          "ref": 39
+        },
+        {
+          "text": "The Comanche flute player Doc Tate Nevaquaya taught himself. He was named Joyce after Dr. Joyce, who helped at his birth. Early on, the name became Doc.",
+          "ref": 38
+        }
+      ],
+      "hear": [
+        {
+          "work": "Canyon Trilogy",
+          "by": "R. Carlos Nakai",
+          "year": 1989,
+          "what": "One flute and a lot of echo. This album made the flute known to many new listeners.",
+          "ref": 39
+        },
+        {
+          "work": "Comanche Flute Music",
+          "by": "Doc Tate Nevaquaya",
+          "year": 1979,
+          "what": "One flute alone, recorded in July 1978. He tells about each song and then plays it: an eagle song, a riding song, a hymn, a round dance.",
+          "ref": 38
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "recorder",
+          "tin-whistle"
+        ]
+      },
+      "scene": [
+        "solo",
+        "folk",
+        "story",
+        "studio"
+      ],
+      "look": "A straight, round wooden tube, 66 cm long and about 4 cm thick. The blowing end is a plain open hole of about 2 cm. After the first quarter, a small wooden block sits on top like a bird on a branch. It is 5 to 7 cm long and 2 cm high. A thin leather cord goes around it and the tube several times. In front of the block is a small square opening with a sharp edge. Then come six or seven round finger holes in one line on the top, each 7 to 9 mm. Near the far end are two or four small holes that nobody covers. The old one from 1823 ends in the carved head of a fish with an open mouth. Reddish brown cedar, satin, with visible grain and a light leather tie. No metal.",
+      "home": {
+        "place": "Great Plains, United States",
+        "region": "north-america",
+        "people": "Lakota, Kiowa, Comanche and other nations",
+        "at": [
+          -98.24,
+          34.82
+        ],
+        "ref": 38
+      },
+      "own": [
+        {
+          "text": "Šiyótȟaŋka",
+          "lang": "lkt",
+          "say": "Siyotanka"
+        },
+        {
+          "text": "do'mba'",
+          "lang": "kio",
+          "say": "domba"
+        },
+        {
+          "text": "tâhpeno",
+          "lang": "chy",
+          "say": "tahpeno"
+        }
+      ],
+      "tones": {
+        "what": "The flute that was collected in 1823 and is now in Bergamo, measured from a recording. Most of its steps are not the steps of a piano",
+        "notes": [
+          [
+            64,
+            30
+          ],
+          [
+            65,
+            20
+          ],
+          [
+            67,
+            -40
+          ],
+          [
+            68,
+            10
+          ],
+          [
+            70,
+            -40
+          ],
+          [
+            71,
+            25
+          ],
+          [
+            73,
+            10
+          ],
+          [
+            75,
+            20
+          ]
+        ],
+        "ref": 37
+      },
+      "refs": [
+        37,
+        38,
+        39
+      ],
+      "respect": {
+        "text": "There is not one Native American flute but a flute of many nations, each with its own name and songs. In the United States, a law of 1990 says who may sell a flute as Native American: members of a recognized nation, and artisans whom such a nation certifies.",
+        "ref": 39
+      }
+    },
+    {
+      "id": "uilleann-pipes",
+      "name": "Uilleann pipes",
+      "also": {
+        "other": [
+          "Irish pipes",
+          "union pipes"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.122.2 and 422.221.1",
+      "from": 1750,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The bagpipe of Ireland. The player sits, and pumps the air with a bellows under one elbow. No breath goes into it. It has two octaves and can add chords. The oldest sets that survive are from the second half of the 1700s.",
+      "how": "The right elbow works a bellows and the left elbow presses the bag. The air goes to a double reed in the chanter, the pipe with the finger holes. A little more pressure makes the chanter jump to its second octave. Three drones hold one deep note in three octaves. Three more pipes, the regulators, are closed and silent. When the wrist or the edge of the hand presses their keys, they add short chords. The chanter can rest on the thigh, which closes its end. So the player can make a short silence between two notes.",
+      "range": {
+        "low": "D2",
+        "high": "D6",
+        "note": "The chanter plays D4 to D6. The low end is the bass drone of a set in D.",
+        "ref": 40
+      },
+      "written": {
+        "key": "D",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Chanter length, set in D",
+          "value": 362,
+          "unit": "mm",
+          "ref": 40
+        },
+        {
+          "name": "Chanter length, Scottish union pipe",
+          "value": 403,
+          "unit": "mm",
+          "ref": 42
+        },
+        {
+          "name": "Longer drone, Scottish union pipe",
+          "value": 521,
+          "unit": "mm",
+          "ref": 42
+        },
+        {
+          "name": "Shorter drone, Scottish union pipe",
+          "value": 432,
+          "unit": "mm",
+          "ref": 42
+        }
+      ],
+      "materials": [
+        "ebony or boxwood",
+        "brass keys",
+        "leather bag and bellows",
+        "cane reeds"
+      ],
+      "quirks": [
+        {
+          "text": "The bellows does the blowing. So the mouth stays free, and the reeds stay dry. The name tells it: uilleann comes from the Irish word for the elbow.",
+          "ref": 40
+        },
+        {
+          "text": "The clergyman James Goodman, who died in 1896, was buried with his pipes. Later a friend had them taken out of the grave, and they came to a piper in Cork.",
+          "ref": 40
+        },
+        {
+          "text": "In 1933 the pipe maker Leo Rowsome played on BBC television. He was also the first uilleann piper on Irish radio, and he led a quartet of four pipers.",
+          "ref": 43
+        },
+        {
+          "text": "Pipers say that there have never been so many players as now. In 1968 a small group of pipers founded a society to save the art. UNESCO put it on its list in 2017.",
+          "ref": 41
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Brendan Voyage",
+          "by": "Shaun Davey",
+          "year": 1980,
+          "what": "The pipes, played by Liam O'Flynn, are a small leather boat. The symphony orchestra is the Atlantic Ocean around it.",
+          "ref": 44
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "bagpipe",
+          "oboe"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "orchestra",
+        "dance"
+      ],
+      "look": "A set of dark pipes that lies across the lap of a seated player. A soft leather or velvet bag, about as large as a small cushion, sits under the left arm. A flat pair of wooden boards with leather folds, the bellows, is strapped under the right arm. A short tube joins the two. From the bag a thin dark pipe about 36 cm long, the chanter, hangs down to the right thigh. It has seven holes in front, one behind, and up to four or more brass keys. A thick wooden cylinder, the stock, leaves the bag to the right. Out of it come six pipes side by side, all over the right thigh: three thin drones, of which the longest is folded back in a brass loop, and three thicker regulators with rows of flat brass keys, five on one and four on each of the others. Black or yellow brown wood, white rings of ivory or its substitute, much bright brass.",
+      "home": {
+        "region": "western-europe",
+        "place": "Ireland",
+        "people": "Irish people, and Irish communities in other countries",
+        "at": [
+          -8,
+          53.3
+        ],
+        "ref": 41
+      },
+      "own": [
+        {
+          "text": "píb uilleann",
+          "lang": "ga",
+          "say": "peeb illin"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "respect": null
+    },
+    {
+      "id": "fujara",
+      "name": "Fujara",
+      "also": {},
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 1690,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The shepherd flute of Slovakia, as tall as its player. It has only three holes. Almost all its notes are overtones that the player picks out with the force of the breath.",
+      "how": "The player blows into a short side tube. The air runs up through it to the top of the long tube, where a slit and a sharp edge make the sound, as in a recorder. A soft breath gives the low notes. A stronger breath jumps to higher overtones, up to a shrill top. Three holes near the lower end fill the gaps between them. A piece often begins with the rozfuk: one hard blow, and the sound falls down through all overtones like water from a rock. Between two tunes the player sings.",
+      "range": {
+        "low": "G2",
+        "high": "G6",
+        "note": "A fujara in G. The lowest octave is very soft, and on some it does not speak at all. Most tunes stay between G3 and G5.",
+        "ref": 49
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of the long tube, about",
+          "value": 180,
+          "unit": "cm",
+          "ref": 52
+        },
+        {
+          "name": "Shortest ones",
+          "value": 160,
+          "unit": "cm",
+          "ref": 50
+        },
+        {
+          "name": "Longest ones",
+          "value": 200,
+          "unit": "cm",
+          "ref": 50
+        }
+      ],
+      "materials": [
+        "black elder in the old way",
+        "today also maple, mountain ash or walnut",
+        "leather straps"
+      ],
+      "quirks": [
+        {
+          "text": "It was the instrument of shepherds, who were alone with their sheep for months. Many of its songs are about highwaymen.",
+          "ref": 52
+        },
+        {
+          "text": "Today it is rarely a shepherd who plays it. Bankers, lawyers and computer people make and play fujaras, and a president of Slovakia gave them as gifts of state.",
+          "ref": 52
+        },
+        {
+          "text": "It was born near the end of the 1600s, and it grew. In the 1800s a fujara was about 90 cm long. In the 1900s it reached 170 to 180 cm.",
+          "ref": 52
+        },
+        {
+          "text": "Slovak players have a word for the first wild blast: rozfuk, which means to scatter by blowing.",
+          "ref": 53
+        }
+      ],
+      "hear": [
+        {
+          "work": "Lily",
+          "by": "Kate Bush",
+          "year": 1993,
+          "what": "Her brother Paddy Bush plays a fujara on this song.",
+          "ref": 54
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "recorder",
+          "bass-recorder",
+          "overtone-singing"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "story"
+      ],
+      "look": "A wooden tube as tall as a man, about 180 cm long and 4 to 5 cm thick, held straight up. A second, thinner tube, about 50 to 80 cm long, lies close along its upper part and is tied to it with two or three leather straps. The mouth hole is a small wooden or bone pipe at the lower end of this side tube. The two tubes join at the very top, where a wooden plug closes them. A little below the top the long tube has a square window with a sharp edge, on the side away from the player. Three round finger holes are far down on the lower third, spaced evenly. The surface is the showpiece: light yellow and red brown wood with dark carved or etched flowers, hearts, sheep and curls from top to bottom.",
+      "home": {
+        "region": "central-europe",
+        "place": "Central Slovakia, around Detva",
+        "people": "Slovaks",
+        "at": [
+          19.42,
+          48.56
+        ],
+        "ref": 50
+      },
+      "own": [
+        {
+          "text": "fujara",
+          "lang": "sk",
+          "say": "FOO-ya-ra"
+        }
+      ],
+      "tones": {
+        "what": "A fujara in G. The notes with a number of cents are pure overtones of G2 with all holes closed, calculated from the harmonic series. The other notes come from the three holes. The maker names them only by letter, so they stand at 0. On old instruments they are clearly off, by an amount that no source here measures.",
+        "notes": [
+          [
+            43,
+            0
+          ],
+          [
+            55,
+            0
+          ],
+          [
+            57,
+            0
+          ],
+          [
+            59,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            62,
+            2
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            66,
+            0
+          ],
+          [
+            67,
+            0
+          ],
+          [
+            69,
+            0
+          ],
+          [
+            71,
+            -14
+          ],
+          [
+            72,
+            0
+          ],
+          [
+            74,
+            2
+          ],
+          [
+            76,
+            0
+          ],
+          [
+            77,
+            -31
+          ],
+          [
+            78,
+            0
+          ],
+          [
+            79,
+            0
+          ],
+          [
+            81,
+            4
+          ],
+          [
+            83,
+            -14
+          ],
+          [
+            85,
+            -49
+          ],
+          [
+            86,
+            2
+          ],
+          [
+            87,
+            41
+          ],
+          [
+            89,
+            -31
+          ],
+          [
+            90,
+            -12
+          ],
+          [
+            91,
+            0
+          ]
+        ],
+        "ref": 51
+      },
+      "refs": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "respect": null
+    },
+    {
+      "id": "sea-organ",
+      "name": "Sea organ of Zadar",
+      "also": {},
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 2005,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A flight of stone steps at the shore of Zadar in Croatia that the sea plays. Waves push air through 35 pipes below the steps. The waves come at random, so nobody can write down what it will play.",
+      "how": "Tubes under the steps begin below the water. A wave runs in and presses the air in the tube upward. The air blows across the edge of an organ pipe, closed at its end, and the pipe sounds. A large wave gives a long, loud note, and a small one only a sigh. The pipes stand in seven groups of five. The notes of the neighbor groups fit together, so any mix of them is a chord. The sound comes out of openings in the upper steps. The waves of passing ships play too.",
+      "range": {
+        "low": "C2",
+        "high": "B3",
+        "note": "Nine different notes in 35 pipes.",
+        "ref": 58
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of the steps",
+          "value": 70,
+          "unit": "m",
+          "ref": 58
+        },
+        {
+          "name": "Distance between two pipes, about",
+          "value": 1.5,
+          "unit": "m",
+          "ref": 58
+        }
+      ],
+      "materials": [
+        "white stone steps",
+        "polyethylene tubes",
+        "stainless steel pipes",
+        "sea water"
+      ],
+      "quirks": [
+        {
+          "text": "The Second World War destroyed much of the city, and afterwards a long, dull wall of concrete stood at the sea. The architect Nikola Bašić turned a part of the shore into steps and gave it a voice.",
+          "ref": 59
+        },
+        {
+          "text": "You never hear all of it. At one place on the steps only five or six pipes reach your ear, so each seat has its own concert.",
+          "ref": 58
+        },
+        {
+          "text": "In 2006 it won the European Prize for Urban Public Space, together with another project.",
+          "ref": 59
+        },
+        {
+          "text": "Three weeks after the opening, an online poll asked the people of Zadar about it. About 78 of 100 were for it.",
+          "ref": 58
+        }
+      ],
+      "hear": [
+        {
+          "work": "The sea at the steps of Zadar",
+          "by": "Nikola Bašić, and the Adriatic Sea",
+          "year": 2005,
+          "what": "There is no piece and no player. The waves sound the notes of two chords that fit together.",
+          "ref": 58
+        }
+      ],
+      "links": {
+        "earlier": [
+          "pipe-organ"
+        ],
+        "relatives": [
+          "panpipes",
+          "wind-machine"
+        ]
+      },
+      "scene": [
+        "street",
+        "solo"
+      ],
+      "look": "Not an instrument to hold but a piece of the shore, 70 m long. Broad steps of white stone go down to the sea in seven blocks. Each block has a different number of steps, from eight at one end down to two at the other, so the line of the steps gets lower along the shore. Where the stone rises there are rows of small dark holes or slits, and one sees nothing else. For the model, cut the steps open: at the water line a wide plastic tube begins, bends up inside the wall and gets narrow. It leads to a square pipe of shiny steel with a slot like a whistle, which stands or lies in a dark tunnel behind the steps. Five such pipes, from about 30 cm to more than a meter long, sit behind each block. Blue water, white stone, gray concrete, bright steel. One small person on the steps gives the scale.",
+      "home": {
+        "region": "southern-europe",
+        "place": "Zadar, Croatia",
+        "people": null,
+        "at": [
+          15.22,
+          44.12
+        ],
+        "ref": 59
+      },
+      "own": [
+        {
+          "text": "Morske orgulje",
+          "lang": "hr",
+          "say": "MOR-skeh or-GOOL-yeh"
+        }
+      ],
+      "tones": {
+        "what": "Ivan Stamać chose the notes of the pipes and published them. Odd groups have D2, G2, D3, G3 and B3. Even groups have C2, G2, C3, E3 and A3. He gives names of notes and no cents, so all stand at 0.",
+        "notes": [
+          [
+            36,
+            0
+          ],
+          [
+            38,
+            0
+          ],
+          [
+            43,
+            0
+          ],
+          [
+            48,
+            0
+          ],
+          [
+            50,
+            0
+          ],
+          [
+            52,
+            0
+          ],
+          [
+            55,
+            0
+          ],
+          [
+            57,
+            0
+          ],
+          [
+            59,
+            0
+          ]
+        ],
+        "ref": 58
+      },
+      "refs": [
+        58,
+        59,
+        60
+      ],
+      "respect": null
+    },
+    {
+      "id": "bansuri",
+      "name": "Bansuri",
+      "also": {
+        "de": "Bansuri",
+        "fr": "bansurî",
+        "it": "bansuri",
+        "other": [
+          "venu",
+          "murali"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": -100,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A tube of bamboo with one hole for the breath and six or seven for the fingers. For centuries it was the flute of herders and of the god Krishna. In the 1900s one man made it long and deep enough for the concert stage.",
+      "how": "The air jet from the lips hits the edge of the hole and swings in and out of the tube. There are no keys. The flat parts of the fingers close the holes. To slide from note to note, a finger rolls off its hole little by little. Half open holes give the notes between. Harder breath jumps to the next octave. Stone pictures in central India from about the first century BC already show flutes. The big concert flute is less than 100 years old.",
+      "range": {
+        "low": "A#3",
+        "high": "D#6",
+        "note": "For the 81 cm concert flute with the home note D sharp and six holes: two and a half octaves. Small ones sound higher. The seventh hole extends the range.",
+        "ref": 61
+      },
+      "written": null,
+      "tuning": null,
+      "sizes": [
+        {
+          "name": "Length, concert flute of Pannalal Ghosh",
+          "value": 81.3,
+          "unit": "cm",
+          "ref": 61
+        },
+        {
+          "name": "Length, common concert size",
+          "value": 58,
+          "unit": "cm",
+          "ref": 62
+        },
+        {
+          "name": "Length, small ones, about",
+          "value": 30,
+          "unit": "cm",
+          "ref": 62
+        }
+      ],
+      "materials": [
+        "bamboo",
+        "silk or nylon thread",
+        "natural oil"
+      ],
+      "quirks": [
+        {
+          "text": "People could not believe that a hand could cover such a long flute. A rumor said that Pannalal Ghosh had the skin between his fingers cut. He had only practiced.",
+          "ref": 61
+        },
+        {
+          "text": "For his first big flutes Ghosh took bamboo from thrown away packing material at a port near Kolkata.",
+          "ref": 61
+        },
+        {
+          "text": "The holes are not drilled. The maker burns them with hot metal rods, because a drill is believed to hurt the fibers of the bamboo.",
+          "ref": 62
+        },
+        {
+          "text": "The home note is not at the end of the tube. It sounds with the first three holes closed, so the melody can also go below it.",
+          "ref": 62
+        }
+      ],
+      "hear": [
+        {
+          "work": "Call of the Valley",
+          "by": "Hariprasad Chaurasia, Brij Bhushan Kabra, Shivkumar Sharma",
+          "year": 1968,
+          "what": "One day of a shepherd in Kashmir, told by bansuri, guitar and santoor with the music for each hour.",
+          "ref": 63
+        },
+        {
+          "work": "The Inner Light",
+          "by": "The Beatles",
+          "year": 1968,
+          "what": "The young Hariprasad Chaurasia plays the soft bansuri behind the voice of George Harrison.",
+          "ref": 64
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "baroque-flute",
+          "flute",
+          "nadaswaram"
+        ]
+      },
+      "scene": [
+        "solo",
+        "folk",
+        "chamber",
+        "dance"
+      ],
+      "look": "A plain, straight tube of bamboo, 30 to 81 cm long and 2 to 3 cm thick. The color is honey yellow to light brown, smooth and a little shiny. One end is closed with a cork inside the tube. The other end is open. The rings of the bamboo are cut flat or do not show at all. An oval blowing hole sits a few centimeters from the closed end. Then comes a long, empty part. Then six round holes follow in one straight line, in two groups of three, each about 1 cm wide. The big concert flute has a seventh hole near the open end, turned a little to the side for the small finger. Bands of tightly wound thread, dark red, black or orange, go round the tube at both ends and between the holes. There is no metal, no key and no mouthpiece. The edges of the holes are dark from the hot rod.",
+      "home": {
+        "region": "south-asia",
+        "place": "India, Nepal, Bangladesh",
+        "people": null,
+        "at": [
+          88.36,
+          22.57
+        ],
+        "ref": 62
+      },
+      "own": [
+        {
+          "text": "बांसुरी",
+          "lang": "hi",
+          "say": "bansuri"
+        },
+        {
+          "text": "बाँसुरी",
+          "lang": "ne",
+          "say": "bansuri"
+        },
+        {
+          "text": "বাঁশি",
+          "lang": "bn",
+          "say": "banshi"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "respect": null
+    },
+    {
+      "id": "nadaswaram",
+      "name": "Nadaswaram",
+      "also": {
+        "de": "Nadaswaram",
+        "fr": "nâgasvaram",
+        "it": "nagasvaram",
+        "other": [
+          "nagaswaram"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 1450,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A long, dark wooden pipe with a wide bell and a double reed. It opens weddings and temple days in South India, and few instruments without brass are as loud. Inscriptions from the middle of the 1400s already name it.",
+      "how": "Two blades of river grass beat against each other in the mouth and send pulses of air into a cone almost one meter long. The cone gets wider all the way, so the tone is bright and full of high partials. Seven holes give seven notes. The half steps come from the lips and the breath, and so do the long slides. The player breathes in through the nose while the cheeks still push air out, so the sound does not stop.",
+      "range": {
+        "low": "A3",
+        "high": "D6",
+        "note": "Counted for a pipe with the home note D: two and a half octaves, with the lowest note a fourth below home. Pitch differs from pipe to pipe.",
+        "ref": 69
+      },
+      "written": null,
+      "tuning": null,
+      "sizes": [
+        {
+          "name": "Length, large kind, about",
+          "value": 95,
+          "unit": "cm",
+          "ref": 71
+        },
+        {
+          "name": "Width of the bell, large kind",
+          "value": 15,
+          "unit": "cm",
+          "ref": 71
+        },
+        {
+          "name": "Length, one from the 1900s",
+          "value": 78.8,
+          "unit": "cm",
+          "ref": 72
+        }
+      ],
+      "materials": [
+        "aacha wood",
+        "river grass for the reed",
+        "copper tube",
+        "brass or silver rings",
+        "beeswax in the tuning holes"
+      ],
+      "quirks": [
+        {
+          "text": "Makers love old wood. Some of the best pipes were beams of houses that were pulled down.",
+          "ref": 69
+        },
+        {
+          "text": "The reed grass dries for a year. Then the maker boils the pieces with rice, dries them in the sun and soaks them in sour rice water.",
+          "ref": 73
+        },
+        {
+          "text": "The reed maker ties a rope round his own waist and pulls on it to tighten the thread of the reed. In 2021 G. Muthuraman won a prize for makers. His father and his grandfather made reeds too.",
+          "ref": 73
+        },
+        {
+          "text": "Below the finger holes are five more holes that no finger touches. The player fills them with wax, more or less, to tune the pipe.",
+          "ref": 74
+        }
+      ],
+      "hear": [
+        {
+          "work": "Thillana Mohanambal, a film by A. P. Nagarajan",
+          "by": "Played by M. P. N. Sethuraman and M. P. N. Ponnusamy",
+          "year": 1968,
+          "what": "A proud nadaswaram player and a proud dancer compete and fall in love. The brothers play what the actor seems to play.",
+          "ref": 75
+        },
+        {
+          "work": "Kalamegam, a film",
+          "by": "T. N. Rajarathnam Pillai",
+          "year": 1940,
+          "what": "The man called the emperor of the nadaswaram plays the main role, a poet of the 1500s.",
+          "ref": 70
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "shawm",
+          "oboe",
+          "bansuri"
+        ]
+      },
+      "scene": [
+        "ceremony",
+        "dance",
+        "street",
+        "solo"
+      ],
+      "look": "A long, slim, straight pipe, 79 to 95 cm, that gets wider from top to bottom without a step. At the top it is as thin as a finger, near the bell about 4 cm. The wood is almost black and polished. A short metal tube stands at the top end and carries a small, flat, fan-shaped reed of straw color, 2 to 3 cm long. A flat ring or a thread holds it. Spare reeds and an ivory needle hang from the top on short strings, like a tassel. Seven round finger holes sit in a line in the middle part, on the front. There is no hole for the thumb. Below them comes a broad ring of brass, then five small tuning holes, some in front and some at the sides. At the end sits a wide bell, about 15 cm across, turned from wood of another color or made of shiny brass. It opens like a flower.",
+      "home": {
+        "region": "south-asia",
+        "place": "South India, Sri Lanka",
+        "people": "Tamil, Telugu, Kannada and Malayalam speakers",
+        "at": [
+          79.65,
+          11.1
+        ],
+        "ref": 70
+      },
+      "own": [
+        {
+          "text": "நாதஸ்வரம்",
+          "lang": "ta",
+          "say": "nadasvaram"
+        },
+        {
+          "text": "നാദസ്വരം",
+          "lang": "ml",
+          "say": "nadasvaram"
+        },
+        {
+          "text": "ನಾಗಸ್ವರ",
+          "lang": "kn",
+          "say": "nagasvara"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "respect": {
+        "text": "In South India its sound belongs to temples and weddings, because people say that it brings good fortune. Players also bring it to the concert stage.",
+        "ref": 69
+      }
+    },
+    {
+      "id": "algaita",
+      "name": "Algaita",
+      "also": {
+        "other": [
+          "alghaita",
+          "algheita"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "422.112-7",
+      "from": 1876,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A short, very loud oboe with a leather coat and a wide bell. Hausa, Kanuri and other musicians of Nigeria, Niger and Cameroon praise high officials with it. A Hausa dictionary of 1876 says that musicians play it before the king.",
+      "how": "The whole double reed sits inside the mouth, and the lips press on a round metal disk. The player fills the cheeks like a bag, breathes in through the nose, and the sound never stops. The reed is made of grass. Four finger holes, a wide cone and strong breath give a sharp tone that carries over drums and crowds.",
+      "range": null,
+      "written": null,
+      "tones": null,
+      "sizes": [
+        {
+          "name": "Total length with reed",
+          "value": 533,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Bore at the top",
+          "value": 13,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Diameter of the lower end",
+          "value": 64,
+          "unit": "mm",
+          "ref": 78
+        },
+        {
+          "name": "Length, a second instrument",
+          "value": 445,
+          "unit": "mm",
+          "ref": 79
+        }
+      ],
+      "materials": [
+        "daniya wood",
+        "leather",
+        "brass",
+        "grass reed"
+      ],
+      "quirks": [
+        {
+          "text": "The reed is cooked like a soup: the maker boils a stalk of grass with meat fat, onions and spices.",
+          "ref": 78
+        },
+        {
+          "text": "A Hausa joke about the player with his full cheeks: we will come and squeeze your nose, and then we will see if you can still breathe.",
+          "ref": 78
+        },
+        {
+          "text": "Another joke wants the instrument back as a kitchen tool: give us our funnel, we must give medicine to the horse.",
+          "ref": 78
+        },
+        {
+          "text": "The chief of Billiri in Nigeria wanted this music at his own court. So he sent a musician away to the Hausa to learn the algaita.",
+          "ref": 80
+        }
+      ],
+      "hear": [
+        {
+          "work": "Music from the Villages of Northeastern Nigeria, band 21",
+          "by": "Court musicians of Billiri",
+          "year": 1971,
+          "what": "One algaita and four drums praise the chief Iliyasu. The oboe goes on without a breath.",
+          "ref": 80
+        },
+        {
+          "work": "In Nigeria",
+          "by": "Yusef Lateef",
+          "year": 1983,
+          "what": "A jazz master from the United States plays the algaita that he met in Nigeria.",
+          "ref": 77
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "shawm",
+          "oboe",
+          "kakaki",
+          "bagpipe"
+        ]
+      },
+      "scene": [
+        "court",
+        "ceremony",
+        "dance",
+        "folk",
+        "jazz"
+      ],
+      "look": "A slim cone that ends in a wide funnel, 45 to 53 cm long. The wooden body is covered with dark brown or red leather that is sewn tight like a glove, sometimes with stamped lines. The top is as thin as a finger. Then the pipe gets wider slowly, and in the last quarter it opens quickly to a round bell, about 6.5 cm wide or more, like a trumpet. Four round finger holes stand in one line on the front. A thin brass tube, as long as a finger, sticks out of the top. It carries a flat brass disk as big as a large coin, and above the disk a tiny fan of pale reed. Small rings or a chain with a spare reed can hang from it.",
+      "home": {
+        "region": "west-africa",
+        "place": "Northern Nigeria, Niger, Cameroon",
+        "people": "Hausa, Kanuri, Bamum",
+        "at": [
+          7.7,
+          11.07
+        ],
+        "ref": 77
+      },
+      "own": [
+        {
+          "text": "algaita",
+          "lang": "ha",
+          "say": "algaita"
+        }
+      ],
+      "refs": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        144
+      ],
+      "respectRef": 68,
+      "respect": {
+        "text": "In Katsina and Zaria the algaita honors high officials. The kakaki, the long trumpet, honors the emir.",
+        "ref": 78
+      },
+      "silent": {
+        "text": "We found no free recording, and no source gives its scale. You can hear one with a dance band of the Bura, from an album of 1971, in the Internet Archive.",
+        "ref": 144
+      }
+    },
+    {
+      "id": "tambin",
+      "name": "Tambin (Fula flute)",
+      "also": {
+        "other": [
+          "serdu",
+          "fle",
+          "Fula flute"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 1966,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A side-blown flute from a hollow vine, with only three finger holes. The Fulbe of the Fouta Djallon hills in Guinea made it famous. The player sings and shouts into it while he blows. The oldest dated one that we found is from 1966, but the flute is older.",
+      "how": "The breath crosses a mouth hole with two walls of dark wax, one on each side. Three holes give only four notes. So the player blows harder and jumps up to the next set of natural notes, and the sets together make a full scale. The soft lowest set is hardly used. Many players hum, speak or sing at the same moment, and the voice and the flute rub against each other.",
+      "range": {
+        "low": "C5",
+        "high": "F6",
+        "note": "For the common flute called A flat. Good players reach higher. Makers build it with a bottom note from G to D.",
+        "ref": 82
+      },
+      "written": null,
+      "tones": {
+        "what": "Seven nearly equal steps in an octave, as makers of this flute describe it. An even model from C5, not one measured flute",
+        "notes": [
+          [
+            72,
+            0
+          ],
+          [
+            74,
+            -29
+          ],
+          [
+            75,
+            43
+          ],
+          [
+            77,
+            14
+          ],
+          [
+            79,
+            -14
+          ],
+          [
+            81,
+            -43
+          ],
+          [
+            82,
+            29
+          ],
+          [
+            84,
+            0
+          ],
+          [
+            86,
+            -29
+          ],
+          [
+            87,
+            43
+          ],
+          [
+            89,
+            14
+          ]
+        ],
+        "ref": 84
+      },
+      "sizes": [
+        {
+          "name": "Length, a flute measured in 1966",
+          "value": 686,
+          "unit": "mm",
+          "ref": 85
+        }
+      ],
+      "materials": [
+        "tambin vine",
+        "black beeswax",
+        "leather",
+        "cowrie shells"
+      ],
+      "quirks": [
+        {
+          "text": "The tube is a plant. The tambin vine has a natural hole inside and gets thinner toward one end, so nature drills half of the flute.",
+          "ref": 83
+        },
+        {
+          "text": "The mouthpiece is wax from tiny bees that cannot sting. In the heat the mouthpiece gets soft, so a flute must stay out of the heat.",
+          "ref": 84
+        },
+        {
+          "text": "An album of 2002 with the title Fula Flute made this flute known far away. Its pieces came into films and dance theater, and the national radio of Guinea plays them every day.",
+          "ref": 86
+        },
+        {
+          "text": "You have perhaps heard it in the cinema. It plays in the music of the film Black Panther from 2018.",
+          "ref": 87
+        }
+      ],
+      "hear": [
+        {
+          "work": "Fula Flute",
+          "by": "Bailo Bah and Sylvain Leroux",
+          "year": 2002,
+          "what": "The master Bailo Bah plays the tambin. Listen for the voice inside the flute.",
+          "ref": 86
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "flute",
+          "baroque-flute",
+          "renaissance-flute",
+          "panpipes"
+        ]
+      },
+      "scene": [
+        "folk",
+        "dance",
+        "story",
+        "solo",
+        "studio"
+      ],
+      "look": "A straight brown tube, about 69 cm long, a little thicker at the mouth end than at the far end, about as thick as two fingers. The surface is natural bark or wood, or a tight cover of dark leather. Near the thick end is the mouth hole, almost a rectangle. Two small walls of shiny black wax stand left and right of it like two little wings, so the lips go between them. Three round finger holes are close together in the far half of the tube. Small white cowrie shells, three to six of them, are often stuck into wax rings on the tube. Both the far end and the inside are open and dark.",
+      "home": {
+        "region": "west-africa",
+        "place": "Fouta Djallon, Guinea",
+        "people": "Fulbe and Malinke",
+        "at": [
+          -12.28,
+          11.32
+        ],
+        "ref": 83
+      },
+      "own": [
+        {
+          "text": "serdu",
+          "lang": "fuf",
+          "say": "serdu"
+        },
+        {
+          "text": "fle",
+          "lang": "man",
+          "say": "fle"
+        }
+      ],
+      "refs": [
+        82,
+        83,
+        84,
+        85,
+        87,
+        86,
+        88
+      ],
+      "respect": null
+    },
+    {
+      "id": "ney",
+      "name": "Ney",
+      "also": {
+        "other": [
+          "nay",
+          "nai"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": -2500,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A flute of Turkey, Iran and the Arab countries, cut from giant reed. The upper end is open. The player blows across its rim at a slant, and the sound is soft and full of breath.",
+      "how": "The player sets the rim against nearly closed lips, a little to one side, and sends a thin stream of air to the inner edge. Turkish and Arab neys have six holes in front and one behind, the Persian ney has five and one. A hole that is half open or a quarter open gives the fine steps of Turkish music, and so does a small turn of the head. More breath jumps to higher notes, so one tube reaches two and a half octaves. The deepest notes have the name dem, which means breath.",
+      "range": {
+        "low": "G3",
+        "high": "D6",
+        "note": "The mansur size of Turkey, 78 cm long. The source names the low note G without an octave, and the length puts it at G3. The top is worked out from the reach of two and a half octaves. Each size has its own lowest note.",
+        "ref": 89
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of a mansur ney",
+          "value": 780,
+          "unit": "mm",
+          "ref": 89
+        },
+        {
+          "name": "Length of a kız ney",
+          "value": 710,
+          "unit": "mm",
+          "ref": 89
+        },
+        {
+          "name": "Length of a bolahenk ney",
+          "value": 1040,
+          "unit": "mm",
+          "ref": 89
+        },
+        {
+          "name": "Length of a süpürde ney",
+          "value": 580,
+          "unit": "mm",
+          "ref": 89
+        }
+      ],
+      "materials": [
+        "giant reed",
+        "water buffalo horn",
+        "silver"
+      ],
+      "quirks": [
+        {
+          "text": "In Turkish you play every instrument with the verb çalmak, but not the ney. A ney is blown, üflemek. One guess is that the word points to the breath that gave life to Adam.",
+          "ref": 89
+        },
+        {
+          "text": "Beginners often need weeks before the tube gives a proper sound at all. A skilled player gets about 100 different tones out of the same seven holes.",
+          "ref": 89
+        },
+        {
+          "text": "There are twelve sizes, and each has a name. Classical musicians in Turkey use these names for the pitch of a whole concert. They say mansur or kız where others say A or B.",
+          "ref": 91
+        },
+        {
+          "text": "People have played flutes of this kind for more than 4,500 years, first in Egypt. The ney is one of the oldest instruments that are still in use.",
+          "ref": 92
+        }
+      ],
+      "hear": [
+        {
+          "work": "Meditation on the Ney",
+          "by": "Kudsi Erguner",
+          "year": 1978,
+          "what": "A solo record in a series of UNESCO. Erguner comes from Diyarbakır and is one of the best known players of today.",
+          "ref": 93
+        },
+        {
+          "work": "Passion",
+          "by": "Peter Gabriel, with Kudsi Erguner",
+          "year": 1989,
+          "what": "Film music with players from many countries. Erguner blows the ney, and two Armenian musicians play the duduk on the same album.",
+          "ref": 94
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "flute",
+          "shakuhachi",
+          "quena"
+        ]
+      },
+      "scene": [
+        "solo",
+        "chamber",
+        "ceremony",
+        "folk"
+      ],
+      "look": "A straight, thin tube of dry reed, about 78 cm long (31 in) and only as thick as a thumb, 1.5 to 2.5 cm across. The color is honey yellow with brown clouds and a silk shine. It has nine segments of nearly equal length. Between them stand dark, slightly thicker rings, the joints of the plant. At the top sits the bashpare, a small black ring of horn like a flat funnel with rounded edges, 2 to 3 cm high, a little wider than the tube. A narrow silver ring holds the reed just below it, and a second silver ring sits at the foot. Six small round holes go down the front in two groups of three, all in the lower half. One hole sits higher up on the back, a little off the center line. There are no keys and no mouth hole. The foot is simply open.",
+      "home": {
+        "region": "west-asia",
+        "place": "Istanbul and Konya, Turkey",
+        "people": "Players in Turkey, Iran and the Arab countries",
+        "at": [
+          32.49,
+          37.87
+        ],
+        "ref": 90
+      },
+      "own": [
+        {
+          "text": "ney",
+          "lang": "tr",
+          "say": "ney"
+        },
+        {
+          "text": "نی",
+          "lang": "fa",
+          "say": "ney"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "respect": {
+        "text": "The ney has a leading part in the music of the Mevlevi order of Konya. Its turning ceremony, the sema, is a prayer and not a show. The ney is also at home in concerts without religion.",
+        "ref": 90
+      }
+    },
+    {
+      "id": "duduk",
+      "name": "Duduk",
+      "also": {
+        "other": [
+          "tsiranapogh"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 450,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A short pipe of Armenia, made of old apricot wood, with a double reed nearly as wide as a thumb. It sings low and soft, like a voice in the next room. It has existed since the 5th century at least, and Armenians trace its music to a king of the 1st century BCE.",
+      "how": "The lips hold a large, soft reed, and the cheeks store air so that the player can breathe in without a stop. Eight holes in front and two behind give ten notes. A finger that covers half a hole gives the note between two notes. The lips press or relax to bend each tone. A second player holds one deep note, the dam, under the whole tune. The tube is a straight cylinder and the reed is slow and heavy, so the small pipe sounds as low as a much longer instrument.",
+      "range": {
+        "low": "F#3",
+        "high": "A4",
+        "note": "A duduk in A. Pressure of the lips and the tenth hole add a few notes.",
+        "ref": 98
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 35,
+          "unit": "cm",
+          "ref": 100
+        },
+        {
+          "name": "Shortest size",
+          "value": 28,
+          "unit": "cm",
+          "ref": 99
+        },
+        {
+          "name": "Longest size",
+          "value": 40,
+          "unit": "cm",
+          "ref": 99
+        }
+      ],
+      "materials": [
+        "apricot wood",
+        "cane"
+      ],
+      "quirks": [
+        {
+          "text": "The tenth hole sits on the back at the far end, where no finger can reach it. For the lowest note the player presses the pipe against the belly and closes the hole with it.",
+          "ref": 100
+        },
+        {
+          "text": "The wood dries for five to ten years before a maker touches it. A good duduk without keys then lives for 30 to 50 years.",
+          "ref": 100
+        },
+        {
+          "text": "A duduk tune is usually played by two. The second player holds a single note with circular breathing, and you never hear a gap.",
+          "ref": 99
+        },
+        {
+          "text": "The pipe in the music of the film Gladiator is not Roman. It is Armenian. Djivan Gasparyan played it. The duduk has since stood for deserts and far planets in many films.",
+          "ref": 101
+        }
+      ],
+      "hear": [
+        {
+          "work": "Duduk of the North",
+          "by": "Djivan Gasparyan and Sevak Sahakyan",
+          "year": 2001,
+          "what": "From the second album of the film Gladiator. Two duduks: one tune, one endless low note.",
+          "ref": 102
+        },
+        {
+          "work": "Passion",
+          "by": "Peter Gabriel, with Vatche Housepian and Antranik Askarian",
+          "year": 1989,
+          "what": "Two duduks play an Armenian melody, The Wind Subsides.",
+          "ref": 94
+        },
+        {
+          "work": "Endless Vision",
+          "by": "Hossein Alizadeh and Djivan Gasparyan",
+          "year": 2005,
+          "what": "A concert at the Niavaran Palace in Tehran in 2003. Persian strings meet the Armenian pipe.",
+          "ref": 103
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "shawm",
+          "aulos",
+          "oboe",
+          "hichiriki"
+        ]
+      },
+      "scene": [
+        "folk",
+        "chamber",
+        "solo",
+        "story",
+        "dance"
+      ],
+      "look": "A plain, straight pipe of apricot wood, 35 cm long (14 in) and 2 to 2.5 cm thick, warm orange brown with fine lines. It has no keys and no bell. At the top it swells a little like a small barrel. Eight round finger holes go down the front in an even row. One hole sits on the back near the top and one on the back near the foot. The reed is the most striking part: a pale yellow tube of cane, roughly a quarter as long as the pipe, round at the bottom and pressed flat at the top to a wide mouth of about 2.5 to 3 cm. A thin wooden or leather ring clamps the reed around its middle, and often a small wooden cap hangs from it on a string. The reed goes into the top of the pipe. The end of the pipe is cut straight, and the bore is an even cylinder.",
+      "home": {
+        "region": "west-asia",
+        "place": "Yerevan, Armenia",
+        "people": "Armenians. Neighbors play close relatives: mey in Turkey, balaban in Azerbaijan, duduki in Georgia",
+        "at": [
+          44.51,
+          40.18
+        ],
+        "ref": 99
+      },
+      "own": [
+        {
+          "text": "դուդուկ",
+          "lang": "hy",
+          "say": "duduk"
+        },
+        {
+          "text": "ծիրանափող",
+          "lang": "hy",
+          "say": "tsiranapogh"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        94,
+        98,
+        104,
+        100,
+        99,
+        101,
+        102,
+        103,
+        105
+      ],
+      "respect": {
+        "text": "Armenians play the duduk at weddings, feasts and funerals. For many it also carries the memory of the genocide.",
+        "ref": 100
+      }
+    },
+    {
+      "id": "dizi",
+      "name": "Dizi",
+      "also": {
+        "de": "Dizi",
+        "fr": "dizi",
+        "it": "dizi",
+        "other": [
+          "Chinese bamboo flute",
+          "di"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.121.12",
+      "from": -433,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The bamboo flute of China, held to the side. One extra hole is covered with a skin as thin as tissue, and it makes the flute shine and buzz. Side flutes of bamboo lay in a tomb of 433 BC, but the skin came later. The dizi leads the old kunqu opera in the south and dances and operas in the north.",
+      "how": "You blow across a hole like on any side flute. Between that hole and the six finger holes lies one more, closed with a tiny skin from the inside of a reed. The player glues it on with small wrinkles. When the air in the tube swings, the skin swings too and adds a bright buzz. Higher notes come from a harder and narrower stream of air. Players slide, flutter the tongue and play long tones without a pause.",
+      "range": {
+        "low": "G4",
+        "high": "G6",
+        "note": "The notes of one dizi in C in a free set of samples. Sizes in other keys lie higher or lower, and good players go a little higher.",
+        "ref": 106
+      },
+      "written": null,
+      "tuning": [],
+      "sizes": [
+        {
+          "name": "Length, one from the late 19th century",
+          "value": 67.3,
+          "unit": "cm",
+          "ref": 108
+        },
+        {
+          "name": "Thickness of the same one",
+          "value": 2.1,
+          "unit": "cm",
+          "ref": 108
+        }
+      ],
+      "materials": [
+        "bamboo",
+        "reed skin",
+        "horn or bone rings",
+        "brass joint"
+      ],
+      "quirks": [
+        {
+          "text": "The buzzing skin is a film from the inside of a reed. Players once glued it on with glue made from animal hide, and in need the juice of garlic also holds it.",
+          "ref": 107
+        },
+        {
+          "text": "The first flutes of this kind had no skin. A Chinese article thinks that somebody once drilled a hole by mistake, covered it, and liked the brighter sound.",
+          "ref": 109
+        },
+        {
+          "text": "A bamboo flute cannot be tuned after it is cut. In the 1920s Zheng Jinwen cut it in two and put a copper joint between the halves. Now it can grow a little longer.",
+          "ref": 107
+        },
+        {
+          "text": "The boy who became the famous Abing learned the dizi at the age of 12. To make his wrists strong, he had to play with weights on the end of the flute.",
+          "ref": 110
+        }
+      ],
+      "hear": [
+        {
+          "work": "Gusu Xing (A Trip to Suzhou)",
+          "by": "Jiang Xianwei",
+          "year": 1962,
+          "what": "A walk through the gardens of Suzhou for the large, soft qudi. Slow, then lively, then slow again, with small turns around the long notes.",
+          "ref": 111
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "flute",
+          "renaissance-flute",
+          "bansuri"
+        ]
+      },
+      "scene": [
+        "folk",
+        "opera",
+        "solo",
+        "orchestra",
+        "chamber"
+      ],
+      "look": "A straight tube of bamboo, 67 cm long and 2 cm thick (26 x 0.8 in). The color is warm yellow brown, or dark violet brown with spots. Black or red thread is tied around the tube in many narrow bands so that it does not split. Both ends have a white or black ring of bone or horn. Many have one shiny brass joint in the middle. All holes lie in one row on the upper side: a larger oval hole to blow into, one hole with a pale, wrinkled skin like tissue paper, six oval finger holes close together, and two to four small open holes near the far end, sometimes with a red silk tassel. The tube is closed inside just beyond the blowing hole.",
+      "home": {
+        "place": "Suzhou, China, home of the kunqu opera",
+        "people": "Folk, opera and concert players all over China",
+        "at": [
+          120.62,
+          31.3
+        ],
+        "region": "east-asia",
+        "ref": 107
+      },
+      "own": [
+        {
+          "text": "笛子",
+          "lang": "zh",
+          "say": "dízi"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "respect": null
+    },
+    {
+      "id": "suona",
+      "name": "Suona",
+      "also": {
+        "de": "Suona",
+        "other": [
+          "laba",
+          "haidi",
+          "corneta china"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 300,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The loud oboe of China with a loose metal bell. It leads weddings, funerals and village feasts in the open air. It probably came from Iran through Central Asia. A cave picture in Xinjiang from the third to fifth century shows a similar one.",
+      "how": "A tiny double reed of cane sits on a metal tube. The player takes the whole reed into the mouth and presses the lips on a small metal disk, so the reed swings free. Air goes in at the nose while the cheeks blow out, so a practiced player never has to stop the tone. The wooden tube grows wider like a cone, and the metal bell sends the sound over a whole village. The player bends the notes and can imitate the calls of many birds.",
+      "range": {
+        "low": "A4",
+        "high": "C7",
+        "note": "The greatest range of a common size. Most music needs one and a half octaves.",
+        "ref": 113
+      },
+      "written": null,
+      "tuning": [],
+      "sizes": [
+        {
+          "name": "Length, a common one",
+          "value": 45,
+          "unit": "cm",
+          "ref": 113
+        },
+        {
+          "name": "Length, one in New York",
+          "value": 44.2,
+          "unit": "cm",
+          "ref": 115
+        },
+        {
+          "name": "Width of its bell",
+          "value": 13.7,
+          "unit": "cm",
+          "ref": 115
+        },
+        {
+          "name": "Longest known one, in Chongqing",
+          "value": 144,
+          "unit": "cm",
+          "ref": 113
+        }
+      ],
+      "materials": [
+        "hardwood",
+        "brass bell",
+        "copper tube",
+        "cane reed"
+      ],
+      "quirks": [
+        {
+          "text": "A Chinese oboe sounds at the carnival of Santiago de Cuba. People from China brought the suona to the island. Since 1915 it has been one of the lead instruments of the conga there, under the name corneta china.",
+          "ref": 114
+        },
+        {
+          "text": "A general of the Ming dynasty, Qi Jiguang, put it into his book for soldiers. When the suona sounded, the officers had to come and get their orders.",
+          "ref": 116
+        },
+        {
+          "text": "In Japan the call of a small suona means noodles. Sellers of ramen soup play the charumera from their carts.",
+          "ref": 114
+        },
+        {
+          "text": "Saxophone player Dewey Redman played jazz on a suona. He called it a musette.",
+          "ref": 114
+        }
+      ],
+      "hear": [
+        {
+          "work": "Bai Niao Chao Feng (A Hundred Birds Greet the Phoenix)",
+          "by": "Folk tune, solo version by Ren Tongxiang",
+          "year": 1950,
+          "what": "From the 1950s. One loud oboe becomes a forest: listen for the calls of many birds over a dance tune.",
+          "ref": 116
+        },
+        {
+          "work": "Balls Under the Red Flag",
+          "by": "Cui Jian, with Liu Yuan",
+          "year": 1994,
+          "what": "Rock music from Beijing. Liu Yuan, the saxophone player of the band, was trained on the suona, and he plays it here.",
+          "ref": 114
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "shawm",
+          "oboe",
+          "algaita"
+        ]
+      },
+      "scene": [
+        "folk",
+        "ceremony",
+        "street",
+        "opera",
+        "orchestra",
+        "band"
+      ],
+      "look": "A slim wooden cone, 45 cm long (18 in) with its bell. The wood is dark red brown and turned with soft waves, so each finger hole lies in its own hollow. There are seven holes on the front and one for the thumb at the back. At the narrow top sits a thin brass tube with one or two small round balls and a flat round disk like a coin for the lips. On its tip is a very small, flat reed of pale cane, only as large as a fingernail. At the wide end hangs a bell of thin yellow brass, about 14 cm wide (5.5 in), like an open flower. It is only put on and can turn. Often a cord or a red ribbon hangs from the middle.",
+      "home": {
+        "place": "Shandong and Henan, China",
+        "people": "Village bands and opera musicians of northern China",
+        "at": [
+          116.59,
+          35.42
+        ],
+        "region": "east-asia",
+        "ref": 114
+      },
+      "own": [
+        {
+          "text": "嗩吶",
+          "lang": "zh-Hant",
+          "say": "suǒnà"
+        },
+        {
+          "text": "唢呐",
+          "lang": "zh-Hans",
+          "say": "suǒnà"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118
+      ],
+      "respect": {
+        "text": "In the north of China the suona plays at weddings, and it also says goodbye to the dead.",
+        "ref": 114
+      }
+    },
+    {
+      "id": "shakuhachi",
+      "name": "Shakuhachi",
+      "also": {
+        "de": "Shakuhachi",
+        "fr": "shakuhachi",
+        "it": "shakuhachi",
+        "other": [
+          "Japanese end-blown flute"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.111.12",
+      "from": 1500,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A flute made from the root end of a bamboo, blown over a sharp edge at the top. It has only five holes, but each note can be bent, shaded and filled with breath. The komuso monks blew it as a form of meditation, and groups in Kyoto keep this tradition alive.",
+      "how": "The lower lip almost closes the open top, and the breath hits the slanted edge. A nod of the head changes the angle: chin down makes the note lower and darker, chin up makes it higher. With half covered holes this gives all the notes between the five holes. There is no stroke of the tongue. To repeat a note, a finger flicks a hole for a moment. Wind noise, shakes of the head and sudden bursts belong to the music.",
+      "range": {
+        "low": "D4",
+        "high": "E6",
+        "note": "For the usual size. With the chin down the lowest note sinks to C4.",
+        "ref": 119
+      },
+      "written": null,
+      "tuning": [],
+      "sizes": [
+        {
+          "name": "Length of the usual size",
+          "value": 54.5,
+          "unit": "cm",
+          "ref": 119
+        },
+        {
+          "name": "Thickness",
+          "value": 4,
+          "unit": "cm",
+          "ref": 119
+        },
+        {
+          "name": "Bore at the top",
+          "value": 2,
+          "unit": "cm",
+          "ref": 121
+        },
+        {
+          "name": "Length, one from the 19th century",
+          "value": 55.2,
+          "unit": "cm",
+          "ref": 122
+        }
+      ],
+      "materials": [
+        "root end of madake bamboo",
+        "horn at the blowing edge",
+        "urushi lacquer inside"
+      ],
+      "quirks": [
+        {
+          "text": "The name is only its length: one shaku and eight (hachi) sun. That is 54.5 cm.",
+          "ref": 121
+        },
+        {
+          "text": "Monks called komuso played it with a basket over the whole head. The rulers let them travel freely, and some are said to have spied for them in return.",
+          "ref": 123
+        },
+        {
+          "text": "Difficult pieces became tests. A man in a basket hat who could not play Distant Call of the Deer was probably a spy, and that could cost him his life.",
+          "ref": 123
+        },
+        {
+          "text": "The hit song Sledgehammer by Peter Gabriel begins with a shakuhachi. It is a sound from a synthesizer.",
+          "ref": 124
+        }
+      ],
+      "hear": [
+        {
+          "work": "Sokaku Reibo (Cranes in Their Nest)",
+          "by": "Goro Yamaguchi, shakuhachi",
+          "year": 1967,
+          "what": "Almost five minutes of it fly through space on the Voyager record. Listen for the fluttering notes: wings.",
+          "ref": 125
+        },
+        {
+          "work": "November Steps",
+          "by": "Toru Takemitsu",
+          "year": 1967,
+          "what": "Shakuhachi and biwa against a whole orchestra. New York heard it first.",
+          "ref": 126
+        },
+        {
+          "work": "Haru no Umi (The Sea in Spring)",
+          "by": "Michio Miyagi",
+          "year": 1929,
+          "what": "Flute and koto, the music of the Japanese New Year.",
+          "ref": 127
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "panpipes",
+          "dizi",
+          "flute"
+        ]
+      },
+      "scene": [
+        "solo",
+        "chamber",
+        "street"
+      ],
+      "look": "A thick bamboo tube, 54.5 cm long and about 4 cm across (21 x 1.6 in), golden brown with a soft shine. Seven rings of bamboo joints run around it, wide apart above and close together below. The lower end is the root of the plant: it is thicker, bends a little forward and is covered with small round scars where the roots were cut. The top is open and cut flat, with one slanted cut on the front side. Into this edge a small piece of black horn is set, like a tiny tongue. Four finger holes stand in one line on the front, one thumb hole is on the back near the top. The holes are plain, round, without keys and as wide as a fingertip. The inside is smooth lacquer, red or black. Some have thin bands of binding around the tube.",
+      "home": {
+        "place": "Kyoto, Japan, home of the temple Myoan-ji of the flute monks",
+        "people": "Japanese shakuhachi players",
+        "at": [
+          135.77,
+          34.98
+        ],
+        "region": "east-asia",
+        "ref": 120
+      },
+      "own": [
+        {
+          "text": "尺八",
+          "lang": "ja",
+          "say": "shakuhachi"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131
+      ],
+      "respect": {
+        "text": "The solo pieces called honkyoku come from the practice of Buddhist monks. For them, to play was to meditate.",
+        "ref": 123
+      }
+    },
+    {
+      "id": "hichiriki",
+      "name": "Hichiriki",
+      "also": {
+        "de": "Hichiriki",
+        "fr": "hichiriki",
+        "it": "hichiriki",
+        "other": [
+          "Japanese short oboe"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": null,
+      "from": 600,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A bamboo pipe of only 18 cm, with a big flat reed and a very loud voice. It leads the melody of Japanese court music. Its story is traced to Kucha on the Silk Road. From there it went to China, and around the 6th century to Japan.",
+      "how": "The reed is a piece of cane pressed flat, wide and soft. The player takes it between the lips and changes the note with the lips and the breath alone, by up to a whole step. So the melody does not step but glides from note to note. This is called embai. There are seven holes in front and two behind. The range is small, hardly more than one octave, but the sound is very loud and fills the whole hall.",
+      "range": {
+        "low": "G4",
+        "high": "A5",
+        "note": "The usual notes. Each one can be bent far by the lips.",
+        "ref": 132
+      },
+      "written": null,
+      "tuning": [],
+      "sizes": [
+        {
+          "name": "Length without the reed",
+          "value": 18,
+          "unit": "cm",
+          "ref": 134
+        },
+        {
+          "name": "Length of the reed",
+          "value": 5.4,
+          "unit": "cm",
+          "ref": 134
+        },
+        {
+          "name": "Length with the reed, one from the 19th century",
+          "value": 21.6,
+          "unit": "cm",
+          "ref": 135
+        },
+        {
+          "name": "Thickness of the same one",
+          "value": 2.4,
+          "unit": "cm",
+          "ref": 135
+        }
+      ],
+      "materials": [
+        "smoked bamboo",
+        "cane reed",
+        "bindings of cherry bark",
+        "lacquer",
+        "paper"
+      ],
+      "quirks": [
+        {
+          "text": "The best bamboo comes from old farmhouses. It hung under the roof over the open fire and was smoked for 300 years and more.",
+          "ref": 132
+        },
+        {
+          "text": "Before the player starts, the reed goes into tea or hot water. The wet paper at its foot then sits tight in the pipe.",
+          "ref": 136
+        },
+        {
+          "text": "Three winds, three worlds: the sho is light from heaven, the flute is a dragon between heaven and earth, and the hichiriki is the voice of the people on the ground.",
+          "ref": 132
+        },
+        {
+          "text": "Old stories say that a hichiriki saved a life and that it made a robber turn good. Famous ones had their own names, and one was called Pirate.",
+          "ref": 132
+        }
+      ],
+      "hear": [
+        {
+          "work": "Senshuraku",
+          "by": "Musicians of the Imperial Household, Tokyo",
+          "year": 2023,
+          "what": "The strong, bending voice that leads the tune is the hichiriki.",
+          "ref": 137
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "duduk",
+          "suona",
+          "aulos",
+          "shawm"
+        ]
+      },
+      "scene": [
+        "court"
+      ],
+      "look": "A very small, thick bamboo pipe, 18 cm long and 2.4 cm thick (7 x 1 in), a little wider at the top than at the bottom. It is dark, almost black and glossy, because thin strips of cherry bark with lacquer are wound around it between the holes. Only the zone around each hole shows a lighter band. Seven round holes stand close together in a line on the front, two are on the back. From the wide top sticks out a large reed, about 5 cm long: a cane tube, round and wrapped in white paper at the foot, pressed flat like a duck bill at the tip, pale yellow, as wide as a thumb. A small ring of split cane sits around the reed and keeps it from opening. The whole thing is hardly longer than the hands that hold it.",
+      "home": {
+        "place": "Osaka and Nara, Japan, homes of old families of temple musicians",
+        "people": "Japanese court and temple musicians",
+        "at": [
+          135.52,
+          34.65
+        ],
+        "region": "east-asia",
+        "ref": 133
+      },
+      "own": [
+        {
+          "text": "篳篥",
+          "lang": "ja",
+          "say": "hichiriki"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138
+      ],
+      "respect": null
+    },
+    {
+      "id": "tongali",
+      "name": "Tongali",
+      "also": {
+        "other": [
+          "Kalinga nose flute",
+          "kalaleng",
+          "nose flute"
+        ]
+      },
+      "section": "winds",
+      "group": "flutes-and-oboes",
+      "hs": "421.111.12",
+      "from": 1915,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The nose flute of the Kalinga people in the mountains of Luzon. The player breathes through one nostril into a long, thin bamboo tube. The sound is soft, and it was meant for one listener.",
+      "how": "The upper end of the tube is closed by a natural wall of the bamboo, with one small hole in it. The player holds this hole at a slant against one nostril and breathes out gently. The air hits the far edge of the hole, and the long column of air in the tube begins to sing. Three finger holes in front and one for the thumb behind give the notes. With a little more breath the flute jumps up to a higher octave. The quiet breath gives a soft, dark tone.",
+      "range": {
+        "low": "D4",
+        "high": "D6",
+        "note": "One flute of 53 cm in a Tokyo collection. Longer flutes go lower.",
+        "ref": 139
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 57.5,
+          "unit": "cm",
+          "ref": 141
+        },
+        {
+          "name": "Diameter",
+          "value": 2,
+          "unit": "cm",
+          "ref": 141
+        },
+        {
+          "name": "Length of a shorter one",
+          "value": 53,
+          "unit": "cm",
+          "ref": 139
+        },
+        {
+          "name": "Diameter of the blow hole",
+          "value": 5,
+          "unit": "mm",
+          "ref": 140
+        }
+      ],
+      "materials": [
+        "thin walled mountain bamboo",
+        "woven rattan rings"
+      ],
+      "quirks": [
+        {
+          "text": "A young man played it outside the house of the woman he wanted to marry. The breath of his nose was his love letter.",
+          "ref": 140
+        },
+        {
+          "text": "The maker needs no ruler. The thumb hole is at half the length. The other holes follow at a distance of two fingers, three fingers and two fingers.",
+          "ref": 140
+        },
+        {
+          "text": "It works in a band too. Alex Tumapang played the tongali in the reggae band P'tune from Baguio, beside guitar, bass, drum kit and gongs.",
+          "ref": 140
+        },
+        {
+          "text": "In an old story of the Itneg, neighbors of the Kalinga, printed in 1915, a nose flute speaks to the boy who plays it. It tells him that his mother is in danger.",
+          "ref": 142
+        }
+      ],
+      "hear": [
+        {
+          "work": "Oynasi and Nan ani",
+          "by": "Benicio Sokkong, tongali",
+          "year": 2007,
+          "what": "Two old Kalinga melodies on the nose flute, recorded in Wellington for a study with the player.",
+          "ref": 140
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "flute",
+          "recorder"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "story"
+      ],
+      "look": "One straight, thin bamboo tube, about 58 cm long and only 2 cm thick, a little thinner at one end. It is pale yellow to honey brown, smooth and slightly shiny, like a walking stick for a child. The upper, thinner end is closed by the flat natural wall of the bamboo joint, with one small round hole of 5 mm in its middle. The lower end is cut straight and fully open. In the lower half there are three small round finger holes in one line in front. A single thumb hole is at the back, exactly at half of the length. Between the holes and near both ends sit narrow rings of woven rattan, red brown and black, flat on the tube. Some flutes have fine burned or cut lines, zigzags and small figures. There is no mouthpiece, no key and no reed.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "Kalinga, in the Cordillera mountains of Luzon, Philippines",
+        "people": "Kalinga people. Other peoples of the Cordillera know it as kalaleng and by other names",
+        "at": [
+          121.3,
+          17.45
+        ],
+        "ref": 140
+      },
+      "own": [
+        {
+          "text": "tongali",
+          "lang": "knb",
+          "say": "tong ah lee"
+        }
+      ],
+      "tones": {
+        "what": "Five notes in an octave, as the Kalinga flute maker Benicio Sokkong tunes his mouth flutes. The steps come from that sister flute and stand here on D. The second octave is the same with more breath. Each nose flute differs a little.",
+        "notes": [
+          [
+            62,
+            0
+          ],
+          [
+            65,
+            0
+          ],
+          [
+            67,
+            0
+          ],
+          [
+            69,
+            0
+          ],
+          [
+            71,
+            0
+          ],
+          [
+            74,
+            0
+          ],
+          [
+            77,
+            0
+          ],
+          [
+            79,
+            0
+          ],
+          [
+            81,
+            0
+          ],
+          [
+            83,
+            0
+          ],
+          [
+            86,
+            0
+          ]
+        ],
+        "ref": 140
+      },
+      "refs": [
+        139,
+        140,
+        143,
+        141,
+        142
+      ],
+      "respect": {
+        "text": "A man played it alone in the evening for a woman that he loved, and in some places at funerals. Kalinga players teach it to everybody today.",
+        "ref": 140
+      }
+    }
+  ],
+  "refs": [
+    {
+      "title": "Quena",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Quena",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Quena",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Quena",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bolivia: Quena flute",
+      "publisher": "Hartenberger World Musical Instrument Collection",
+      "url": "https://wmic.net/bolivia-quena-flute/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rethinking the Possibilities of a Notched Flute",
+      "publisher": "Cassandre Balosso-Bardin and others, proceedings of COST WoodMusICK, Barcelona 2016",
+      "url": "https://www.cassandrebalossobardin.com/uploads/3/2/1/7/32174019/proceedings_woodmusick_bcn-1_-_quena_article.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Alturas de Machu Picchu (álbum)",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Alturas_de_Machu_Picchu_(%C3%A1lbum)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Zampoña",
+      "publisher": "Wikipedia, French edition",
+      "url": "https://fr.wikipedia.org/wiki/Zampo%C3%B1a",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sikuri",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Sikuri",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Siku",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Siku",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cuando pase el temblor",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Cuando_pase_el_temblor",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sikuri",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sikuri",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Siku (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Siku_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Primera aproximación a la acústica de la tarka",
+      "publisher": "Arnaud Gérard, Revista Boliviana de Física 13, 2007",
+      "url": "http://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1562-38232007000000005",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tarka",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Tarka",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bolivia: Tarka flute",
+      "publisher": "Hartenberger World Musical Instrument Collection",
+      "url": "https://wmic.net/bolivia-tarka-flute/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Introducción a las tarkas",
+      "publisher": "Edgardo Civallero, El Zorro de Abajo Editora, Bogotá, 2025",
+      "url": "https://www.aacademica.org/edgardo.civallero/258/1.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Los Gaiteros de San Jacinto",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Los_Gaiteros_de_San_Jacinto",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Músicas ancestrales: instrumentos, sonidos y subjetividades en movimiento",
+      "publisher": "Eliana Isabel Bedoya Mejía, (pensamiento), (palabra)... Y obra 25, Universidad Pedagógica Nacional, 2021",
+      "url": "https://revistas.upn.edu.co/index.php/revistafba/article/download/12120/10708?inline=1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kuisi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kuisi",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The acoustics of three Maori flutes, 1945",
+      "publisher": "Ernest S. Dodge and Edwin T. Brewster, Journal of the Polynesian Society",
+      "url": "https://www.jps.auckland.ac.nz/document//Volume_54_1945/Volume_54,_No._1/The_acoustics_of_three_Maori_flutes,_by_Ernest_S._Dodge,_p_39-61/p1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Raukatauri",
+      "publisher": "Taonga Puoro, Brian Flintoff",
+      "url": "https://www.taongapuoro.nz/raukatauri",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pūtōrino (bugle flute), WE000887",
+      "publisher": "Museum of New Zealand Te Papa Tongarewa",
+      "url": "https://collections.tepapa.govt.nz/object/226862",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hirini Melbourne",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hirini_Melbourne",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rotorua",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rotorua",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pūtōrino",
+      "publisher": "Haumanu Collective",
+      "url": "https://www.haumanucollective.com/putorino/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Taonga pūoro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Taonga_p%C5%ABoro",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Unwritten Literature of Hawaii, 1909",
+      "publisher": "Nathaniel B. Emerson, Bureau of American Ethnology, at Project Gutenberg",
+      "url": "https://www.gutenberg.org/files/20299/20299-h/20299-h.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Voices of the Bamboo: The ʻohe hano ihu, Hawaiian Nose Flute",
+      "publisher": "Ke Ola Magazine",
+      "url": "https://keolamagazine.com/music/hawaiian-nose-flute/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ancient Hawaiian Music, Bulletin 29, 1926",
+      "publisher": "Helen H. Roberts, Bernice P. Bishop Museum",
+      "url": "https://www.musicandmore.info/music/_Books/Roberts_Ancient%20Hawaiian%20Music_1926.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hilo, Hawaii",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hilo,_Hawaii",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nose flute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nose_flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "ʻOhe hano ihu research",
+      "publisher": "Leilehua Yuen, at Kamehameha Schools",
+      "url": "https://blogs.ksbe.edu/brcourto/files/2017/11/%CA%BBOhe-hano-ihu-research.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Counterpoint and Formative Process in ʻAreʻare Cyclic Panpipe Music, Intégral 36, 2023",
+      "publisher": "Hei-Yeung (John) Lai, Intégral, Eastman School of Music",
+      "url": "https://theory.esm.rochester.edu/integral/36-2023/lai/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Malaita",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Malaita",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flautas de Pan, 2012",
+      "publisher": "Edgardo Civallero, Acta Académica",
+      "url": "https://www.aacademica.org/edgardo.civallero/294.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "File:Flute de pan MHNT ETH AC NH 31 Savès.jpg",
+      "publisher": "Wikimedia Commons, on an object of the Muséum de Toulouse",
+      "url": "https://commons.wikimedia.org/wiki/File:Flute_de_pan_MHNT_ETH_AC_NH_31_Sav%C3%A8s.jpg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "ʻAreʻare Music and Shaping Bamboo: study guide",
+      "publisher": "Hugo Zemp, Documentary Educational Resources",
+      "url": "https://www.der.org/resources/guides/are-are-music-study-guide.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Échelles équiheptaphoniques des flûtes de Pan chez les ʻAreʻare, 1973",
+      "publisher": "Hugo Zemp and Jean Schwarz, Yearbook of the International Folk Music Council",
+      "url": "https://www.cambridge.org/core/journals/yearbook-of-the-international-folk-music-council/article/abs/echelles-equiheptaphoniques-des-flutes-de-pan-chez-les-are-are-malaita-iles-salomon/062B1C72F8252C88BE0F861C09A2C4E9",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Beltrami Flutes: The Earliest Known Wooden Native American Flute",
+      "publisher": "Flutopedia, Clint Goss",
+      "url": "https://www.flutopedia.com/beltrami.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Comanche Flute Music played by Doc Tate Nevaquaya: booklet, 1979",
+      "publisher": "Folkways Records, Smithsonian Institution",
+      "url": "https://folkways-media.si.edu/docs/folkways/artwork/FW04328.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Native American flute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Native_American_flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Uilleann pipes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uilleann_pipes",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Uilleann piping",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/uilleann-piping-01264",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Union pipe",
+      "publisher": "The Metropolitan Museum of Art, open data",
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/502088",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Leo Rowsome",
+      "publisher": "Comhaltas",
+      "url": "https://comhaltas.ie/leo_rowsome/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Brendan Voyage",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Brendan_Voyage",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chanter design, by Geoff Wooff",
+      "publisher": "Sean Reid Society",
+      "url": "http://www.seanreidsociety.org/SRSJ2/chanter%20design.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shaun Davey",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Shaun_Davey",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Down the Back Lane, David Lim",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%22Down_the_Back_Lane%22,_David_Lim.webm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "me practicing uilleann pipes",
+      "publisher": "freesound.org",
+      "url": "https://freesound.org/people/luis_audp/sounds/268816/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Range of the fujara",
+      "publisher": "fujara.sk",
+      "url": "https://www.fujara.sk/faq/range.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fujara and its music",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/fujara-and-its-music-00099",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fingering technique",
+      "publisher": "fujara.sk",
+      "url": "https://fujara.sk/play/fingering_technique.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fujara, by Bernard Garaj",
+      "publisher": "Lithuanian Culture Research Institute",
+      "url": "https://www.llti.lt/failai/10%20garaj.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fujara",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fujara",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Red Shoes (album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Red_Shoes_(album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Playing technique",
+      "publisher": "fujara.sk",
+      "url": "https://www.fujara.sk/faq/playing_technique.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Wood fujara samples",
+      "publisher": "freesound.org",
+      "url": "https://freesound.org/people/Satoration/sounds/54799/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Slovak fujara, played by František Krstenik",
+      "publisher": "freesound.org",
+      "url": "https://freesound.org/people/ondrosik/sounds/372568/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nikola Basic, author of the Zadar sea organ, with a paper by Ivan Stamac",
+      "publisher": "croatia.org",
+      "url": "https://croatia.org/2007/11/29/nikola-basic-author-of-the-zadar-sea-organ/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sea organ",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sea_organ",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sea Organ Sonic Installation, Zadar, 01",
+      "publisher": "freesound.org",
+      "url": "https://freesound.org/people/Skjor1/sounds/321735/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pannalal Ghosh",
+      "publisher": "David Philipson",
+      "url": "http://davidphilipson.com/pannalal/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bansuri",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bansuri",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Call of the Valley",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Call_of_the_Valley",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Inner Light (song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Inner_Light_(song)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Bansuri",
+      "publisher": "David Philipson",
+      "url": "http://davidphilipson.com/music/bansuri/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bansuri",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Bansuri",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bansuri",
+      "publisher": "chandrakantha.com (David Courtney)",
+      "url": "https://chandrakantha.com/music-and-dance/instrumental-music/indian-instruments/bansuri/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sample2.ogg, bansuri in E, by Prithoo",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Sample2.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nadaswaram",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nadaswaram",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "T. N. Rajarathnam Pillai",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/T._N._Rajarathnam_Pillai",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nadaswaram",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Nadaswaram",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nagasvaram, 1900s",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503329",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A simple grass that brings out the mellifluous music of nagaswaram",
+      "publisher": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/a-simple-grass-that-brings-out-the-mellifluous-music-of-nagaswaram/article38000413.ece",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nagasvaram (bari)",
+      "publisher": "Hartenberger World Musical Instrument Collection",
+      "url": "https://wmic.net/india-nagasvaram-bari/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Thillana Mohanambal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Thillana_Mohanambal",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nagasvaram, late 1800s",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/504899",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Algaita",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Algaita",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Glossary of Hausa Music and Its Social Contexts (David W. Ames and Anthony V. King, 1971)",
+      "publisher": "Northwestern University Press, open copy in Arch",
+      "url": "https://arch.library.northwestern.edu/concern/generic_works/bz60cw358",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hausa 'Algaita'",
+      "publisher": "Hartenberger World Musical Instrument Collection",
+      "url": "https://wmic.net/hausa-algaita/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music from the Villages of Northeastern Nigeria, booklet (1971)",
+      "publisher": "Smithsonian Folkways Recordings",
+      "url": "https://folkways-media.si.edu/docs/folkways/artwork/FW04532.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "James Frederick Schön, Dictionary of the Hausa Language, 1876",
+      "publisher": "Internet Archive",
+      "url": "https://archive.org/details/schon-dictionary-of-the-hausa-language-with-appendix",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Chromatic Tambin (Sylvain Leroux)",
+      "publisher": "fulaflute.net",
+      "url": "https://www.fulaflute.net/images/the_chromatic_tambin.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dave Kobrenski: Music",
+      "publisher": "Dave Kobrenski",
+      "url": "https://davekobrenski.com/music",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About the Fula flute",
+      "publisher": "Kassa Flutes, Dave Kobrenski",
+      "url": "https://kassaflutes.com/about",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fula instrumental piece with serdu, recorded by Cootje van Oven, Freetown, 1 May 1966",
+      "publisher": "Sierra Leone Heritage",
+      "url": "https://www.sierraleoneheritage.org/item/CVO%3A203",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Fula Flute Music, the recordings",
+      "publisher": "fulaflute.net, Sylvain Leroux",
+      "url": "https://www.fulaflute.net/music.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tambin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tambin",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tambin",
+      "publisher": "fulaflute.net, Sylvain Leroux",
+      "url": "https://www.fulaflute.net/tambin.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Turkish ney",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Turkish_ney",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Konya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Konya",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ney or nay",
+      "publisher": "Turkish Music Portal, Turkish Cultural Foundation",
+      "url": "http://www.turkishmusicportal.org/en/instruments/turkish-classical-music-ney-or-nar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ney",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ney",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kudsi Erguner",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kudsi_Erguner",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Passion (Peter Gabriel album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Passion_(Peter_Gabriel_album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mevlevi Sema ceremony",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/mevlevi-sema-ceremony-00100",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Shakuhachi and the Ney: A Comparison of Two Flutes from the Far Reaches of Asia (Daniel B. Ribble)",
+      "publisher": "International Shakuhachi Society pages, shakuhachi.com",
+      "url": "https://www.shakuhachi.com/K-Ribble-ShakuhachiandNey.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ney guide: history, types, structure, playing, tuning and craftsmanship",
+      "publisher": "Sala Muzik, makers and sellers in Istanbul",
+      "url": "https://salamuzik.com/blogs/news/ney-history-structure-techniques-materials-tuning-and-craftsmanship",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Duduk Guide: Range, Dam Drone and Writing Tips",
+      "publisher": "Awakened Soul Productions",
+      "url": "https://awakenedsoulproductions.com/resources/world-instruments/duduk/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Duduk and its music",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/duduk-and-its-music-00092",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Duduk",
+      "publisher": "La Maison du Duduk, makers",
+      "url": "https://maisonduduk.com/en/blogs/articles-about-the-duduk/the-duduk",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Duduk",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Duduk",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gladiator (2000 soundtrack)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gladiator_(2000_soundtrack)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Endless Vision",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Endless_Vision",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Yerevan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yerevan",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "What makes the duduk special",
+      "publisher": "HAL open archive",
+      "url": "https://hal.science/hal-04908129v1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sound 384960 by Hypnotriod",
+      "publisher": "Freesound",
+      "url": "https://freesound.org/people/Hypnotriod/sounds/384960/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dizi (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dizi_%28instrument%29",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Dizi, Chinese, late 19th century (object 500630)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/500630",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "笛子 (Dizi)",
+      "publisher": "Wikipedia (Chinese)",
+      "url": "https://zh.wikipedia.org/wiki/%E7%AC%9B%E5%AD%90",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Abing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Abing",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "姑蘇行 (Gusu Xing)",
+      "publisher": "Wikipedia (Chinese)",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A7%91%E8%98%87%E8%A1%8C",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "DiZi Chinese Flute Sample.ogg (sound or video file)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:DiZi_Chinese_Flute_Sample.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Suona",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Suona",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Suona",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Suona",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Suona, Chinese, 19th century (object 500597)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/500597",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "嗩吶 (Suona)",
+      "publisher": "Wikipedia (Chinese)",
+      "url": "https://zh.wikipedia.org/wiki/%E5%94%A2%E5%91%90",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Suona.ogg (sound or video file)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Suona.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sound 514114 by jiemojiemo",
+      "publisher": "Freesound",
+      "url": "https://freesound.org/people/jiemojiemo/sounds/514114/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "尺八 (Shakuhachi)",
+      "publisher": "Wikipedia (Japanese)",
+      "url": "https://ja.wikipedia.org/wiki/%E5%B0%BA%E5%85%AB",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Komuso",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Komus%C5%8D",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shakuhachi",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Shakuhachi",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shakuhachi, Japanese, 19th century (object 500684)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/500684",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shakuhachi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Shakuhachi",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sledgehammer (Peter Gabriel song)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sledgehammer_%28Peter_Gabriel_song%29",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contents of the Voyager Golden Record",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Contents_of_the_Voyager_Golden_Record",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "November Steps",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/November_Steps",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Haru no Umi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Haru_no_Umi",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shakuhachi-flute-440Hz.ogg (sound or video file)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Shakuhachi-flute-440Hz.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sound 878205 by tarane468",
+      "publisher": "Freesound",
+      "url": "https://freesound.org/people/tarane468/sounds/878205/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shakuhachi, Traditional Music Digital Library",
+      "publisher": "Senzoku Gakuen College of Music",
+      "url": "https://www.senzoku-online.jp/TMDL/e/03-shaku8.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Shakuhachi played by Markus Guhe.webm (sound or video file)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Shakuhachi_played_by_Markus_Guhe.webm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "篳篥 (Hichiriki)",
+      "publisher": "Wikipedia (Japanese)",
+      "url": "https://ja.wikipedia.org/wiki/%E7%AF%B3%E7%AF%A5",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "雅楽 (Gagaku)",
+      "publisher": "Wikipedia (Japanese)",
+      "url": "https://ja.wikipedia.org/wiki/%E9%9B%85%E6%A5%BD",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "雅楽: the wind instruments, kinds",
+      "publisher": "Japan Arts Council, Cultural Digital Library",
+      "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc22/naritachi/gakki/ka1.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hichiriki, Japanese, 19th century (object 503038)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503038",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "雅楽: how to play the hichiriki, and its part",
+      "publisher": "Japan Arts Council, Cultural Digital Library",
+      "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc22/naritachi/gakki/ka2.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Autumn gagaku concert, 22 October 2023",
+      "publisher": "Imperial Household Agency of Japan",
+      "url": "https://www.kunaicho.go.jp/about/gokomu/odemashi/activity/gagakuensoukai.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "宮内庁楽部秋季雅楽演奏会 千秋楽.webm (sound or video file)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%AE%AE%E5%86%85%E5%BA%81%E6%A5%BD%E9%83%A8%E7%A7%8B%E5%AD%A3%E9%9B%85%E6%A5%BD%E6%BC%94%E5%A5%8F%E4%BC%9A_%E5%8D%83%E7%A7%8B%E6%A5%BD.webm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "357 tongali",
+      "publisher": "Koizumi Fumio Memorial Archives, Tokyo University of the Arts",
+      "url": "https://www.geidai.ac.jp/labs/koizumi/gcat0/english/html-text/357.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A. Prior: Na Suklit. Benicio Sokkong and the Bamboo Musical Instruments of the Kalinga, 2011",
+      "publisher": "Victoria University of Wellington",
+      "url": "https://openaccess.wgtn.ac.nz/articles/thesis/Na_Suklit_Benicio_Sokkong_and_the_Bamboo_Musical_Instruments_of_the_Kalinga/16999252",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tongali",
+      "publisher": "Kipas collection",
+      "url": "https://www.kipas.nl/Instruments/Tongali.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "F.-C. Cole: Traditions of the Tinguian, 1915",
+      "publisher": "Project Gutenberg",
+      "url": "https://www.gutenberg.org/cache/epub/12545/pg12545.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "354 tongali",
+      "publisher": "Koizumi Fumio Memorial Archives, Tokyo University of the Arts",
+      "url": "https://www.geidai.ac.jp/labs/koizumi/gcat0/english/html-text/354.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music From The Villages Of Northeastern Nigeria, 1971",
+      "publisher": "Internet Archive",
+      "url": "https://archive.org/details/lp_music-from-the-villages-of-northeastern-ni_various",
+      "read": "2027-01-01"
+    },
+    {
+      "title": "Gaiteros de San Jacinto y los Zapata Olivella: nuevos tiempos en la Radiodifusora",
+      "publisher": "Señal Memoria, the archive of the public radio and television of Colombia",
+      "url": "https://www.senalmemoria.co/articulos/gaiteros-de-san-jacinto-y-los-zapata-olivella-nuevos-tiempos-en-la-radiodifusora",
+      "read": "2027-01-01"
+    }
+  ]
+}

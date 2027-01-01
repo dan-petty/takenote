@@ -1,0 +1,4999 @@
+{
+  "group": "tuned-percussion",
+  "world": true,
+  "asOf": "2027-01-01",
+  "items": [
+    {
+      "id": "berimbau",
+      "name": "Berimbau",
+      "also": {},
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1826,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A bow with one steel string and a gourd. It leads the circle of capoeira in Brazil, a game between fight and dance. Its family comes from Angola.",
+      "how": "A thin stick strikes the wire. The other hand presses a coin or a stone against the wire and lifts the tone by a little less than a whole step, or touches it only lightly, and then it buzzes. The gourd is open at the back. When the player moves it to the belly and away again, the tone closes and opens like a mouth. A small basket rattle in the hand with the stick adds a dry shake.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 136,
+          "unit": "cm",
+          "ref": 1
+        },
+        {
+          "name": "Length of the wood of a long modern one",
+          "value": 150,
+          "unit": "cm",
+          "ref": 0
+        }
+      ],
+      "materials": [
+        "wood",
+        "steel wire",
+        "gourd",
+        "cord",
+        "coin or stone"
+      ],
+      "quirks": [
+        {
+          "text": "The steel wire of many berimbaus comes out of an old car tire.",
+          "ref": 0
+        },
+        {
+          "text": "The little finger carries the weight of the whole bow, just below the cord that holds the gourd.",
+          "ref": 0
+        },
+        {
+          "text": "In capoeira Angola three of them play together: gunga, médio and viola. The names tell how deep the tone is and not how large the bow is. The deepest one, the gunga, often leads.",
+          "ref": 0
+        },
+        {
+          "text": "A drawing by Jean-Baptiste Debret from 1826 shows an old African player with such a bow. It joined capoeira only in the early 20th century.",
+          "ref": 0
+        }
+      ],
+      "hear": [
+        {
+          "work": "O Berimbau",
+          "by": "Naná Vasconcelos",
+          "year": 1980,
+          "what": "Almost 19 minutes for one string and a large orchestra. Listen how the gourd opens and closes the tone.",
+          "ref": 2
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "uhadi",
+          "jews-harp"
+        ]
+      },
+      "scene": [
+        "folk",
+        "dance",
+        "street",
+        "jazz",
+        "solo"
+      ],
+      "look": "A wooden stick 136 cm long (4 1/2 ft), round, as thick as a thumb and bent to a flat arc by one steel wire that runs from end to end. The upper end of the stick has a round piece of leather, and the wire goes over it. The lower end has a small peg, and a cord ties the wire there. About a hand's width above the lower end sits a round gourd, brown and shiny, as large as a grapefruit or a small melon. A loop of cord goes through the gourd and around both the wood and the wire, and it pulls them together. The gourd has a wide round opening on the side away from the wood, toward the player. Many bows are painted with rings in bright colors, others are plain wood. The striking stick is thin, about as long as a forearm. The rattle is a small closed cone of woven cane with a flat bottom from a gourd.",
+      "home": {
+        "region": "south-america",
+        "place": "Salvador, Bahia, Brazil",
+        "people": "Brazilians of African descent, players of capoeira",
+        "at": [
+          -38.5,
+          -12.97
+        ],
+        "ref": 0
+      },
+      "own": [
+        {
+          "text": "berimbau",
+          "lang": "pt",
+          "say": "beh-reem-BOW, the end as in cow"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "respect": null
+    },
+    {
+      "id": "marimba-de-chonta",
+      "name": "Marimba de chonta",
+      "also": {},
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.222.22",
+      "from": 1743,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The marimba of the Pacific coast of Colombia and Ecuador, played in communities of African descent. Its bars of palm wood follow the voices of the women who sing and not the piano.",
+      "how": "Bars of hard chonta palm lie over tubes of giant cane, and the air in each tube makes its bar louder. The sticks have tips of raw rubber. Often two people share one marimba. One keeps a low pattern going, and the other plays the tune and its changes above. In the old way seven almost equal steps fill about an octave, so many notes lie between the keys of a piano.",
+      "range": {
+        "low": "E3",
+        "high": "G#6",
+        "note": "A marimba with 24 bars from Tumaco. Only a few of its notes are close to a piano.",
+        "ref": 3
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 180,
+          "unit": "cm",
+          "ref": 5
+        }
+      ],
+      "materials": [
+        "chonta palm",
+        "guadua cane",
+        "raw rubber",
+        "plant fiber"
+      ],
+      "quirks": [
+        {
+          "text": "Makers tune it to the voices of the cantaoras, the women who lead the songs. Some tune three or five bars first, from a song that they remember.",
+          "ref": 6
+        },
+        {
+          "text": "On older marimbas the octave is smaller than on a piano. The upper bar swings 1.94 times as fast as the lower one and not twice as fast.",
+          "ref": 3
+        },
+        {
+          "text": "Some young players file the bars until they match a piano. Researchers warn that the old tunings may disappear.",
+          "ref": 6
+        },
+        {
+          "text": "In 1743 a friar had thirty marimbas burned in Barbacoas, because the church called them devilish. The music lived on. UNESCO listed it for Colombia in 2010 and for Ecuador too in 2015.",
+          "ref": 7
+        }
+      ],
+      "hear": [
+        {
+          "work": "Tambó",
+          "by": "Herencia de Timbiquí",
+          "year": 2011,
+          "what": "Dance music by a band from the Pacific coast with a marimba de chonta among electric instruments and drums.",
+          "ref": 8
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "marimba",
+          "marimba-de-tecomates",
+          "balafon",
+          "timbila"
+        ]
+      },
+      "scene": [
+        "folk",
+        "dance",
+        "church",
+        "band"
+      ],
+      "look": "A long, low row of 23 or 24 dark wooden bars, 180 cm long (71 in). All bars lie in one single row, with no second row like the black keys of a piano. The bars are nearly black palm wood with fine light stripes, slightly round on top, and they get shorter from left to right. Each bar rests on two soft ropes of plant fiber, and thin cord holds it in place. Under each bar hangs one upright tube of giant cane, pale yellow-green, as thick as a wrist on the left. The tubes also get shorter from left to right, and together they form a slanted lower edge like the pipes of an organ. The frame is two long rough poles with short cross pieces. It hangs by ropes from the roof beams of the house, at the height of the hips, or it stands on simple wooden legs. The four sticks have thick, dark balls of raw rubber.",
+      "home": {
+        "region": "south-america",
+        "place": "Guapi, Cauca, Colombia",
+        "people": "Communities of African descent on the Pacific coast of Colombia and Ecuador",
+        "at": [
+          -77.89,
+          2.57
+        ],
+        "ref": 4
+      },
+      "own": [
+        {
+          "text": "marimba de chonta",
+          "lang": "es",
+          "say": "mah-REEM-bah deh CHOHN-tah"
+        }
+      ],
+      "tones": {
+        "what": "All 24 bars of a marimba by Francisco Tenorio from Tumaco, built in 2014 and 2015, measured by Useche, Hurtado and Demmer.",
+        "notes": [
+          [
+            52,
+            32
+          ],
+          [
+            54,
+            33
+          ],
+          [
+            56,
+            16
+          ],
+          [
+            57,
+            -7
+          ],
+          [
+            59,
+            -38
+          ],
+          [
+            61,
+            -14
+          ],
+          [
+            62,
+            29
+          ],
+          [
+            64,
+            7
+          ],
+          [
+            66,
+            0
+          ],
+          [
+            68,
+            -8
+          ],
+          [
+            69,
+            2
+          ],
+          [
+            71,
+            -25
+          ],
+          [
+            73,
+            -48
+          ],
+          [
+            74,
+            -5
+          ],
+          [
+            76,
+            -40
+          ],
+          [
+            78,
+            -6
+          ],
+          [
+            80,
+            -36
+          ],
+          [
+            81,
+            -7
+          ],
+          [
+            83,
+            -3
+          ],
+          [
+            85,
+            35
+          ],
+          [
+            87,
+            -28
+          ],
+          [
+            88,
+            26
+          ],
+          [
+            90,
+            -8
+          ],
+          [
+            92,
+            -19
+          ]
+        ],
+        "ref": 3
+      },
+      "refs": [
+        3,
+        4,
+        5,
+        6,
+        9,
+        8,
+        7
+      ],
+      "respect": {
+        "text": "This is music of the Black communities of the Pacific coast. The marimba plays for dances and for the saints, but most songs for the dead do without it.",
+        "ref": 5
+      }
+    },
+    {
+      "id": "marimba-de-tecomates",
+      "name": "Marimba de tecomates",
+      "also": {
+        "other": [
+          "gourd marimba",
+          "marimba de arco"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1680,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A marimba of Maya players in Guatemala, with one gourd under every bar and a wide wooden arc for the player. A thin skin on each gourd adds a buzz to every note. Its roots are in Africa.",
+      "how": "Each bar hangs on cords above a gourd, and the air inside the gourd answers the tone. Every gourd has a small hole with a piece of pig gut over it, held by a ring of beeswax. The gut trembles and gives the buzz, called charleo. Bits of wax help to tune. The player sits inside the arc, which keeps the instrument away from the body, and strikes the bars with rubber sticks.",
+      "range": null,
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length",
+          "value": 1.5,
+          "unit": "m",
+          "ref": 11
+        },
+        {
+          "name": "Height",
+          "value": 48,
+          "unit": "cm",
+          "ref": 11
+        }
+      ],
+      "materials": [
+        "hormigo wood",
+        "gourds",
+        "pig gut",
+        "beeswax",
+        "plant cords"
+      ],
+      "quirks": [
+        {
+          "text": "The first record in Guatemala is from 1680. Indigenous players with marimbas were there when the cathedral of today's Antigua Guatemala opened.",
+          "ref": 12
+        },
+        {
+          "text": "The body has no nails and no glue. Plant cords and wooden pegs hold everything together.",
+          "ref": 11
+        },
+        {
+          "text": "The word marimba is usually traced to the Bantu languages of Africa: ma stands for many, and rimba for a xylophone.",
+          "ref": 13
+        },
+        {
+          "text": "Guatemala made the marimba its national instrument in 1978. But as late as 1981 the government still banned musical gatherings of Indigenous people.",
+          "ref": 11
+        }
+      ],
+      "hear": [
+        {
+          "work": "Chapinlandia: Marimba Music of Guatemala",
+          "by": "Chapinlandia",
+          "year": 2007,
+          "what": "A large modern marimba with a full scale, played by several people. The buzz of the gourds lives on in its wooden boxes.",
+          "ref": 10
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "marimba",
+          "xylophone",
+          "balafon",
+          "timbila"
+        ]
+      },
+      "scene": [
+        "folk",
+        "dance",
+        "ceremony",
+        "solo"
+      ],
+      "look": "A low, long marimba, 1.5 m long (5 ft) and 48 cm high (19 in). It has 24 flat bars of red-brown wood in a single row, wide and long on the left, small on the right. A cord runs through or under the bars and small pegs stand between them. Under each bar hangs one real gourd with its neck up, like a long drop: big ones as large as a head on the left, small ones like a pear on the right, all in light and dark brown. Low on the side of each gourd sits a short, dark ring of wax, as wide as a coin, with a thin, pale skin across it. A strong branch, bent to a half circle, is fixed to both ends of the frame and reaches far out toward the player, like the handle of a huge basket laid flat. One or two short legs hold up the front. The two or more sticks are thin and have small balls of dark rubber.",
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "Chichicastenango, Guatemala",
+        "people": "Maya communities of the highlands of Guatemala",
+        "at": [
+          -91.11,
+          14.94
+        ],
+        "ref": 10
+      },
+      "own": [
+        {
+          "text": "marimba de tecomates",
+          "lang": "es",
+          "say": "mah-REEM-bah deh teh-koh-MAH-tehs"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        13,
+        10,
+        11,
+        12,
+        143
+      ],
+      "respect": {
+        "text": "It plays at rites and feasts of Maya communities and brotherhoods. Few people still play this form.",
+        "ref": 11
+      },
+      "silent": {
+        "text": "We found no free recording and no measured tuning of this old form with gourds. Tomás Morales Calgua plays music of Chichicastenango on one in his own film.",
+        "ref": 143
+      }
+    },
+    {
+      "id": "marimbula",
+      "name": "Marímbula",
+      "also": {
+        "other": [
+          "rumba box",
+          "marimbol"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1850,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A wooden box with steel tongues that plays the bass. It comes from the east of Cuba, from the 1800s, and has African roots. The player sits on top and plucks between the knees or at the side.",
+      "how": "Strips of steel are clamped over a hole in the box, and one end of each strip is free. A finger pulls the end and lets go. Long strips give low notes, and short ones give higher notes. The box makes the thump loud. Between the notes the player slaps the wood with the hand, so one person is the bass and also a drummer.",
+      "range": {
+        "low": "C2",
+        "high": "C3",
+        "note": "A marimbol of Veracruz with eight tongues. The pitches of others differ.",
+        "ref": 14
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of the box",
+          "value": 44,
+          "unit": "cm",
+          "ref": 16
+        },
+        {
+          "name": "Width of the box",
+          "value": 26,
+          "unit": "cm",
+          "ref": 16
+        },
+        {
+          "name": "Height of the box",
+          "value": 19,
+          "unit": "cm",
+          "ref": 16
+        },
+        {
+          "name": "Free part of the longest tongue",
+          "value": 8,
+          "unit": "cm",
+          "ref": 16
+        },
+        {
+          "name": "Length of a large box in Veracruz, almost",
+          "value": 1,
+          "unit": "m",
+          "ref": 14
+        }
+      ],
+      "materials": [
+        "wood",
+        "steel from clock springs or saw blades"
+      ],
+      "quirks": [
+        {
+          "text": "Makers used what they had: springs, the blades of metal saws and the wood of packing crates.",
+          "ref": 15
+        },
+        {
+          "text": "In Jamaica it is the rumba box. The Jolly Boys of Port Antonio play with one. Their name is said to come from the film star Errol Flynn, who gave parties there.",
+          "ref": 17
+        },
+        {
+          "text": "Its start in Mexico has a date. On March 7, 1928, the group Son Cuba de Marianao came to Veracruz by ship and had one in its band.",
+          "ref": 14
+        },
+        {
+          "text": "The oldest Cuban recordings with a marímbula that still exist are from 1925.",
+          "ref": 15
+        }
+      ],
+      "hear": [
+        {
+          "work": "Great Expectation",
+          "by": "The Jolly Boys",
+          "year": 2010,
+          "what": "Rock songs in the mento style of Jamaica. The round, short bass notes come from a rumba box.",
+          "ref": 17
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "mbira",
+          "electric-likembe",
+          "kalimba",
+          "cajon"
+        ]
+      },
+      "scene": [
+        "folk",
+        "dance",
+        "band",
+        "street"
+      ],
+      "look": "A plain wooden box to sit on, 44 cm long, 26 cm deep and 19 cm high (17 by 10 by 7 1/2 in), with sharp edges and a flat top. Large ones in Mexico reach almost 1 m. The front has one round or square sound hole near the center. Just below the hole, two thin metal rods lie across the front. A thicker rod over them presses 8 to 12 flat steel tongues down in the middle. The tongues stand side by side, dark gray or blue like old springs, 0.5 to 2.5 cm wide. Their free ends reach over the hole and bend a little away from the box. The free part is 3 to 8 cm long. On Cuban ones the tongues grow in length and width from right to left, in Mexico the lowest is in the center. The wood is raw or painted in one strong color, and the corners are worn from hands and heels.",
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "Guantánamo, Cuba",
+        "people": "Country musicians of eastern Cuba, of African descent",
+        "at": [
+          -75.21,
+          20.14
+        ],
+        "ref": 15
+      },
+      "own": [
+        {
+          "text": "marímbula",
+          "lang": "es",
+          "say": "mah-REEM-boo-lah"
+        },
+        {
+          "text": "rumba box",
+          "lang": "en",
+          "say": "RUM-ba box"
+        }
+      ],
+      "tones": {
+        "what": "The eight tongues of a marimbol in Veracruz: a scale of C major. The lowest C is in the center, two octaves below the middle C of a piano, as a player of the instrument writes.",
+        "notes": [
+          [
+            36,
+            0
+          ],
+          [
+            38,
+            0
+          ],
+          [
+            40,
+            0
+          ],
+          [
+            41,
+            0
+          ],
+          [
+            43,
+            0
+          ],
+          [
+            45,
+            0
+          ],
+          [
+            47,
+            0
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "ref": 14
+      },
+      "refs": [
+        15,
+        16,
+        14,
+        17
+      ],
+      "respect": null
+    },
+    {
+      "id": "handpan",
+      "name": "Handpan (Hang)",
+      "also": {
+        "other": [
+          "Hang"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.24",
+      "from": 2000,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "Two steel shells that make a soft, singing sound under bare hands. Two makers in Bern invented the first one, the Hang, in 2000, and stopped making it in 2013. Many others now build their own kind.",
+      "how": "The upper shell has a dome in the middle and seven or eight shallow dents around it. Each dent is a separate note, hammered so that three of its vibrations agree: the note, its octave, and the fifth above that. A light tap with a finger is enough. The steel is hardened with nitrogen in an oven, which makes it stiff and gives a long tone. The lower shell has a round hole. The air in the body hums there like in a bottle, and the hand can close it a little to bend this deep note.",
+      "range": {
+        "low": "D3",
+        "high": "A4",
+        "note": "The Integral Hang of 2008. The air in the body can add a D2. Other makers use other scales.",
+        "ref": 18
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Diameter",
+          "value": 52,
+          "unit": "cm",
+          "ref": 18
+        },
+        {
+          "name": "Height",
+          "value": 24,
+          "unit": "cm",
+          "ref": 18
+        },
+        {
+          "name": "Playing shell without its rim",
+          "value": 50,
+          "unit": "cm",
+          "ref": 19
+        }
+      ],
+      "materials": [
+        "nitrided steel sheet, about 0.9 mm",
+        "brass ring"
+      ],
+      "quirks": [
+        {
+          "text": "A percussionist showed the makers a ghatam, a clay pot from South India that people play with the hands. He dreamed of a body like that with the sound of their steel. That was the start.",
+          "ref": 19
+        },
+        {
+          "text": "Two people made about 7,000 of them by hand, and it was never enough. When prices became absurd in 2007, buyers had to sign that they would not sell the instrument at a profit.",
+          "ref": 20
+        },
+        {
+          "text": "Hang is the word for hand in the dialect of Bern. The makers ask people not to call it a drum. To them the word is simply wrong.",
+          "ref": 18
+        },
+        {
+          "text": "A court in Bern ruled that the Hang is a work protected by copyright, and in 2026 that most of the handpans it looked at copy it. Both sides have appealed. The highest Swiss court has the last word.",
+          "ref": 21
+        }
+      ],
+      "hear": [
+        {
+          "work": "Knee-Deep in the North Sea",
+          "by": "Portico Quartet",
+          "year": 2007,
+          "what": "Four young men from London play jazz with a Hang in the middle. One of them had first seen one at a festival.",
+          "ref": 22
+        }
+      ],
+      "links": {
+        "earlier": [
+          "steelpan"
+        ],
+        "relatives": [
+          "gong",
+          "kalimba"
+        ]
+      },
+      "scene": [
+        "solo",
+        "street",
+        "jazz",
+        "studio"
+      ],
+      "look": "A flying saucer of steel: two shallow bowls glued rim to rim, 52 cm across and 24 cm high. The rim is a narrow flat ring, on many models with a band of brass or rubber. On the top, in the middle, a round dome about as large as an orange half stands out. Around it in a ring lie seven or eight oval dents, each about as long as a hand, the largest near the player and then smaller in turn left and right. Each oval is a shallow bowl with a smaller, flatter oval in its center. The underside is smooth, with one round hole in the middle, wide enough for a hand, whose edge goes inward like a short neck. No strings, no parts that move. The steel is matte, gray brown to bronze with blue and violet clouds from the heat. Note: model a general handpan and not an exact copy of the Hang.",
+      "home": {
+        "region": "central-europe",
+        "place": "Bern, Switzerland",
+        "people": null,
+        "at": [
+          7.45,
+          46.95
+        ],
+        "ref": 19
+      },
+      "own": [
+        {
+          "text": "Hang",
+          "lang": "gsw",
+          "say": "hung"
+        }
+      ],
+      "tones": {
+        "what": "The Integral Hang of 2008 in D minor, as its notes are named. The dome is D3. Seven notes lie around it. The makers give no cents here, and since 2010 they tune by ear without 440 Hz.",
+        "notes": [
+          [
+            50,
+            0
+          ],
+          [
+            57,
+            0
+          ],
+          [
+            58,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            62,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            65,
+            0
+          ],
+          [
+            69,
+            0
+          ]
+        ],
+        "ref": 18
+      },
+      "refs": [
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        21,
+        28
+      ],
+      "respect": {
+        "text": "The Hang grew out of the steelpan of Trinidad and Tobago. Its makers say so themselves: they had built and tuned steelpans for about 25 years.",
+        "ref": 19
+      }
+    },
+    {
+      "id": "cristal-baschet",
+      "name": "Cristal Baschet",
+      "also": {
+        "fr": "Cristal Baschet"
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1952,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Glass rods that sing under wet fingers, with big metal leaves in place of a loudspeaker. The brothers Bernard and François Baschet from Paris made it. Most sources say 1952. François wrote that they first tried glass rods on 27 December 1955.",
+      "how": "The player dips the fingers in water and strokes a glass rod from front to back. The skin sticks and slips many times in a second, as a bow does on a string. The glass itself does not ring. It passes the push to a metal rod, and the length and the weight of that metal set the pitch. All rods stand on a heavy metal plate. From there the vibration goes to large cones and to a tall folded sheet of metal, which throw it into the room.",
+      "range": {
+        "low": "G2",
+        "high": "G5",
+        "note": "The instrument at Yale, with 36 rods. Concert models have 56 rods and about four and a half octaves.",
+        "ref": 29
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble",
+          "bass"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Width of its two metal leaves together, about",
+          "value": 183,
+          "unit": "cm",
+          "ref": 29
+        },
+        {
+          "name": "Height of its metal leaves",
+          "value": 140,
+          "unit": "cm",
+          "ref": 29
+        },
+        {
+          "name": "Length of a glass rod",
+          "value": 229,
+          "unit": "mm",
+          "ref": 29
+        }
+      ],
+      "materials": [
+        "glass rods",
+        "steel rods and plate",
+        "fiberglass cones",
+        "stainless steel sheet",
+        "water"
+      ],
+      "quirks": [
+        {
+          "text": "It sounds electronic, but it has no plug. That is why the composer of the film Conclave chose it. He wanted a sound that is not church music and not classical.",
+          "ref": 30
+        },
+        {
+          "text": "People from Yale rescued their Cristal from the garage of a welder in 2006. François Baschet himself said that its loud metal voice sounds like an elephant in heat.",
+          "ref": 29
+        },
+        {
+          "text": "British children knew it well. From 1966 to 1990 its music opened the television program Picture Box.",
+          "ref": 31
+        },
+        {
+          "text": "Thin metal wires stick out at its right side. They are called whiskers, and they make the high notes stronger.",
+          "ref": 32
+        }
+      ],
+      "hear": [
+        {
+          "work": "Conclave",
+          "by": "Volker Bertelmann",
+          "year": 2024,
+          "what": "Film music. Marc Chouarain plays the Cristal, and it is the main sound of the score.",
+          "ref": 30
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "glass-armonica",
+          "glass-harp",
+          "musical-saw"
+        ]
+      },
+      "scene": [
+        "studio",
+        "chamber",
+        "solo",
+        "electronic"
+      ],
+      "look": "A sculpture as wide as a sofa, about 180 cm, that a player can stand or sit behind. In front, at table height, is a row of thin glass rods, clear or frosted, each 23 cm long and as thick as a pencil. They lie side by side like the keys of a piano and point at the player. At the back end each one is fixed to an upright threaded steel rod, which carries a small metal weight. The rods stand in a long heavy steel bar on legs. Above and behind rises the show: one or two huge sheets of shiny steel, cut and folded like flames or the petals of a flower, 140 cm high. Beside them stand big white or pale cones of fiberglass, open to the front, in a frame of wood or metal. A bundle of long thin wires sticks out at one side. A little bowl of water stands within reach.",
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": null,
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 29
+      },
+      "own": [
+        {
+          "text": "Cristal Baschet",
+          "lang": "fr",
+          "say": "krees-TAHL bah-SHAY"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        29,
+        33,
+        30,
+        31,
+        32,
+        34,
+        35
+      ],
+      "respect": null
+    },
+    {
+      "id": "jal-tarang",
+      "name": "Jal tarang",
+      "also": {
+        "de": "Jaltarang",
+        "fr": "jal tarang",
+        "it": "jal tarang",
+        "other": [
+          "jalatharangam"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.242.11",
+      "from": 1600,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A half circle of china bowls with water in them. Two thin bamboo sticks turn them into bells. Before the concert the player tunes every note with a little more or a little less water. A Persian poem of the early 1600s describes a set of four.",
+      "how": "The stick strikes the rim, and the wall of the bowl swings like a bell. Water makes the wall heavier, so more water gives a lower note. A small bowl sounds higher than a big one. The bowls stand from low to high around the player. Some players can even make the slides and shakes of Indian song on the bowls. A critic called this amazing. A bowl by itself has only one note.",
+      "range": {
+        "low": "C6",
+        "high": "F7",
+        "note": "One set in the collection of the American percussionist Emil Richards. A concert set of 25 bowls covers three octaves.",
+        "ref": 36
+      },
+      "written": null,
+      "tuning": null,
+      "sizes": [
+        {
+          "name": "Width of the largest bowl, about",
+          "value": 22.9,
+          "unit": "cm",
+          "ref": 37
+        },
+        {
+          "name": "Width of the smallest bowl, about",
+          "value": 5.1,
+          "unit": "cm",
+          "ref": 37
+        }
+      ],
+      "materials": [
+        "china bowls",
+        "water",
+        "bamboo sticks"
+      ],
+      "quirks": [
+        {
+          "text": "In the cool mountain town of Ooty the bowls gave wrong notes. Anayampatti S. Ganesan filled them with steaming hot water and played.",
+          "ref": 37
+        },
+        {
+          "text": "The bowls that Ganesan plays were a gift to his father from his teacher in 1890. In 2018 the family still had all of them in one piece.",
+          "ref": 37
+        },
+        {
+          "text": "At a concert a bucket of water stood on the stage. It took the player 15 minutes to tune the set.",
+          "ref": 38
+        },
+        {
+          "text": "Seetha Doraiswamy chose it at the age of ten because the bowls looked like toy dishes. She won a gold medal, raised ten children and began to perform again at 41.",
+          "ref": 39
+        }
+      ],
+      "hear": [
+        {
+          "work": "Pakkala Nilabadi, a song by Tyagaraja",
+          "by": "Anayampatti S. Ganesan",
+          "year": 2010,
+          "what": "A famous South Indian song on china bowls, in a concert with violin, mridangam and jaw harp.",
+          "ref": 38
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "glass-harp",
+          "glass-armonica"
+        ]
+      },
+      "scene": [
+        "solo",
+        "court",
+        "chamber"
+      ],
+      "look": "About 15 to 25 round bowls of white china stand on the floor in a wide half circle, open to the player. The largest is at the left, about 23 cm across, like a salad bowl. Each next one is a little smaller, down to about 5 cm at the right, like a tea cup. All have a small foot, thin walls and a smooth rim that opens a little to the outside. Many are painted with fine blue lines, flowers or a dragon. The rims almost touch. Clear water stands in each bowl at a different level, from nearly full to nearly empty, and moves in rings when a bowl is struck. The bowls stand on a flat cloth or a low board. Two thin sticks of bamboo, about 25 cm long, belong to the set. A jug, a bucket of water and a spoon stand beside the player.",
+      "home": {
+        "region": "south-asia",
+        "place": "India",
+        "people": null,
+        "at": [
+          80.27,
+          13.08
+        ],
+        "ref": 37
+      },
+      "own": [
+        {
+          "text": "जलतरंग",
+          "lang": "hi",
+          "say": "jaltarang"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "respect": null
+    },
+    {
+      "id": "balafon",
+      "name": "Balafon",
+      "also": {
+        "fr": "balafon",
+        "other": [
+          "bala",
+          "balo"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.212",
+      "from": 1352,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A xylophone of West Africa with a gourd under each bar and a buzz in every note. Families of musicians in Guinea, Mali and their neighbors have played it at courts and feasts for many centuries.",
+      "how": "Two sticks with rubber heads strike bars of hard rosewood. The maker dries the wood slowly over a small fire. He takes wood from the middle of a bar to make it lower, or from its ends to make it higher. Under each bar hangs a gourd of the right size, which makes this one note louder. The gourd has a small hole with a thin film over it. The film shakes with the sound and adds a buzz.",
+      "range": {
+        "low": "C#3",
+        "high": "F#5",
+        "note": "The span of the measured scale below, with a first note that is our choice. Each maker chooses the pitch.",
+        "ref": 42
+      },
+      "written": null,
+      "tones": {
+        "what": "Seven nearly equal steps in an octave, measured on one Malinke xylophone of Guinea. The source gives only the distances, so the first note is our choice",
+        "notes": [
+          [
+            49,
+            0
+          ],
+          [
+            51,
+            -26
+          ],
+          [
+            53,
+            -44
+          ],
+          [
+            54,
+            33
+          ],
+          [
+            56,
+            -8
+          ],
+          [
+            58,
+            -34
+          ],
+          [
+            59,
+            34
+          ],
+          [
+            61,
+            3
+          ],
+          [
+            63,
+            -34
+          ],
+          [
+            64,
+            43
+          ],
+          [
+            66,
+            5
+          ],
+          [
+            68,
+            -12
+          ],
+          [
+            70,
+            -37
+          ],
+          [
+            71,
+            26
+          ],
+          [
+            73,
+            -4
+          ],
+          [
+            75,
+            -24
+          ],
+          [
+            76,
+            38
+          ],
+          [
+            78,
+            31
+          ]
+        ],
+        "ref": 42
+      },
+      "sizes": [
+        {
+          "name": "Length, Malinke bala of the 19th century",
+          "value": 86.5,
+          "unit": "cm",
+          "ref": 44
+        },
+        {
+          "name": "Width",
+          "value": 45.5,
+          "unit": "cm",
+          "ref": 44
+        },
+        {
+          "name": "Height",
+          "value": 22,
+          "unit": "cm",
+          "ref": 44
+        },
+        {
+          "name": "Length of the Sosso-Bala",
+          "value": 1.5,
+          "unit": "m",
+          "ref": 43
+        }
+      ],
+      "materials": [
+        "African rosewood",
+        "gourds",
+        "bamboo or wood frame",
+        "hide lacing",
+        "spider egg film or thin paper",
+        "rubber"
+      ],
+      "quirks": [
+        {
+          "text": "The buzz once came from spiders. Makers put the thin film from a spider egg case over the hole in each gourd. Today cigarette paper or a piece of plastic bag does the job.",
+          "ref": 45
+        },
+        {
+          "text": "The village of Nyagassola in Guinea keeps a very old bala, the Sosso-Bala. Only its guardian, the head of the Dökala family, plays it, on great days such as the Muslim New Year and at burials.",
+          "ref": 43
+        },
+        {
+          "text": "The Sambla of Burkina Faso can speak with it. The notes follow the tones of their language, and listeners understand the words.",
+          "ref": 45
+        },
+        {
+          "text": "It crossed the ocean early. A newspaper of Virginia wrote in 1776 about a \"barrafoo\" that African Americans played.",
+          "ref": 45
+        }
+      ],
+      "hear": [
+        {
+          "work": "Kenedougou Foly",
+          "by": "Neba Solo",
+          "year": 1996,
+          "what": "After he heard reggae as a teenager, he gave his balafon three more bass bars. Listen to the low end.",
+          "ref": 46
+        },
+        {
+          "work": "Sandiya",
+          "by": "Kélétigui Diabaté",
+          "year": 2004,
+          "what": "He plays two balafons at once. One is tuned a half step away from the other, so he can reach the notes between.",
+          "ref": 47
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "marimba",
+          "xylophone",
+          "vibraphone"
+        ]
+      },
+      "scene": [
+        "folk",
+        "court",
+        "dance",
+        "story",
+        "solo"
+      ],
+      "look": "A low trapezoid frame of light brown sticks tied with hide, 86.5 cm long, 45.5 cm wide and 22 cm high. About 18 flat bars of dark reddish brown wood lie across it, close together, tied down with thin cord. The bars get shorter and narrower from the low end to the high end, so the outline is a wedge. Each bar is thinner in the middle of its underside. Below hang round yellow brown gourds in two rows, the largest as big as a melon under the low bars and the smallest as big as a lemon under the high ones. Each gourd is open at the top and has a hole as big as a coin in its side with a pale thin film glued over it. The two sticks are as long as a forearm, with a ball or a wrapping of raw dark rubber at the end.",
+      "home": {
+        "region": "west-africa",
+        "place": "Guinea, Mali and neighbors",
+        "people": "Malinke and other Mande peoples, Senufo",
+        "at": [
+          -9.12,
+          12.32
+        ],
+        "ref": 43
+      },
+      "own": [
+        {
+          "text": "bala",
+          "lang": "man",
+          "say": "bala"
+        }
+      ],
+      "refs": [
+        48,
+        43,
+        42,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50
+      ],
+      "respectRef": 10,
+      "respect": {
+        "text": "The Sosso-Bala, a very old balafon in Guinea, is a sacred object of the Mande peoples. Only the Balatigui, the head of the Dökala family, plays it. The balafon on this page is an ordinary one.",
+        "ref": 43
+      }
+    },
+    {
+      "id": "santur",
+      "name": "Santur",
+      "also": {
+        "other": [
+          "santoor",
+          "santir"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 950,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A trapezoid box of Iran and Iraq with four strings for each note. The player strikes them with two very light wooden hammers. The notes ring on and mix into a shimmering cloud. The scholar al-Masudi names the santur in the 10th century, among the instruments of an older time.",
+      "how": "Each hammer lies between the index finger and the middle finger and jumps from the wrist. Low strings of brass run over the bridges on the right. Steel strings run over the bridges on the left, and there each string gives two notes, one on each side of its bridge, an octave apart. Fast strokes of both hands make a long tone. All 18 bridges can move, so the player shifts a bridge by hand to tune a neutral note.",
+      "range": {
+        "low": "C3",
+        "high": "F6",
+        "note": "A santur with nine bridges on each side. The lowest course is usually tuned down to C3.",
+        "ref": 51
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Long parallel side",
+          "value": 90.5,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Short parallel side",
+          "value": 34.8,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Slanted side",
+          "value": 38.9,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Distance between top and back",
+          "value": 6.4,
+          "unit": "cm",
+          "ref": 51
+        },
+        {
+          "name": "Diameter of a string",
+          "value": 0.35,
+          "unit": "mm",
+          "ref": 51
+        }
+      ],
+      "materials": [
+        "hardwood such as walnut",
+        "brass strings",
+        "steel strings",
+        "felt on the hammers"
+      ],
+      "quirks": [
+        {
+          "text": "The white notes and the yellow notes are metal, not paint. Players call the steel strings sefid, white, and the brass strings zard, yellow.",
+          "ref": 51
+        },
+        {
+          "text": "Some writers see an early relative on Assyrian stone reliefs of 669 BCE. There the box hangs from the neck of the player.",
+          "ref": 52
+        },
+        {
+          "text": "Faramarz Payvar put felt on the tips of the hammers in the 20th century. It made the sound softer, and it started a quarrel among players.",
+          "ref": 53
+        },
+        {
+          "text": "The bridges are not fixed. Only the strings press them down. A small push with a finger retunes one note between two pieces.",
+          "ref": 51
+        }
+      ],
+      "hear": [
+        {
+          "work": "Concertino for Santur and Orchestra",
+          "by": "Hossein Dehlavi and Faramarz Payvar",
+          "year": 1958,
+          "what": "The santur stands in front of an orchestra like the soloist of a piano concerto.",
+          "ref": 54
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "hammered-dulcimer",
+          "cimbalom",
+          "qanun",
+          "psaltery"
+        ]
+      },
+      "scene": [
+        "chamber",
+        "solo",
+        "court",
+        "orchestra"
+      ],
+      "look": "A flat box in the form of a wide trapezoid. The long side near the player is 90 cm (35 in), the far side is 35 cm (14 in), the slanted sides are 39 cm and the box is about 8 cm high. The wood is dark walnut brown with a plain face. Two small round holes, 5 cm wide and cut like a flower, sit in the top. Eighteen little wooden bridges, each like a chess pawn 2.3 cm high with a thin metal rod on top, stand in two slanted rows of nine. 72 thin strings cross the box from side to side, four for each bridge. The strings of the right row are yellow brass and those of the left row are white steel, and the two groups cross each other in the middle. At the right edge 72 short steel pins stand in four rows. The two hammers are thin, light wooden sticks with a grip for the fingers and a curved tip, often with a bit of felt.",
+      "home": {
+        "region": "west-asia",
+        "place": "Tehran and all of Iran, and Iraq",
+        "people": "Persian and Iraqi players",
+        "at": [
+          51.39,
+          35.69
+        ],
+        "ref": 52
+      },
+      "own": [
+        {
+          "text": "سنتور",
+          "lang": "fa",
+          "say": "santur"
+        },
+        {
+          "text": "سنطور",
+          "lang": "ar",
+          "say": "santūr"
+        }
+      ],
+      "tones": {
+        "what": "Table for a Persian santur with twelve bridges, from the thesis of a santur player. Its neutral notes are set exactly on the quarter tone. Real players move them for each mode.",
+        "notes": [
+          [
+            49,
+            0
+          ],
+          [
+            50,
+            0
+          ],
+          [
+            52,
+            0
+          ],
+          [
+            54,
+            -50
+          ],
+          [
+            55,
+            0
+          ],
+          [
+            57,
+            0
+          ],
+          [
+            59,
+            -50
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            61,
+            0
+          ],
+          [
+            62,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            65,
+            0
+          ],
+          [
+            66,
+            -50
+          ],
+          [
+            66,
+            0
+          ],
+          [
+            67,
+            0
+          ],
+          [
+            68,
+            0
+          ],
+          [
+            69,
+            0
+          ],
+          [
+            71,
+            -50
+          ],
+          [
+            71,
+            0
+          ],
+          [
+            72,
+            0
+          ],
+          [
+            73,
+            -50
+          ],
+          [
+            73,
+            0
+          ],
+          [
+            74,
+            0
+          ],
+          [
+            76,
+            0
+          ],
+          [
+            77,
+            0
+          ],
+          [
+            78,
+            -50
+          ],
+          [
+            79,
+            0
+          ],
+          [
+            81,
+            0
+          ],
+          [
+            83,
+            0
+          ],
+          [
+            84,
+            0
+          ],
+          [
+            86,
+            0
+          ],
+          [
+            88,
+            0
+          ],
+          [
+            89,
+            0
+          ]
+        ],
+        "ref": 51
+      },
+      "refs": [
+        51,
+        55,
+        52,
+        53,
+        54,
+        56
+      ],
+      "respect": null
+    },
+    {
+      "id": "bianzhong",
+      "name": "Bianzhong",
+      "also": {
+        "de": "Bianzhong",
+        "other": [
+          "chime bells",
+          "Zeng bells"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": -900,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A great frame of tuned bronze bells from the courts of old China. Each bell gives two notes, one from the middle and one from the side. Tuned sets are known from about 900 BC. The set of the Marquis Yi of Zeng has 65 bells, and one of them carries the date 433 BC.",
+      "how": "The bells are not round. From below, the mouth has the shape of an almond, and this gives two notes. A stroke at the middle makes the four corners swing, and you hear the low note. A stroke between the middle and the edge makes the bell swing in another way, a minor or a major third higher. The flat shape also stops the sound soon, so a tune stays clear. Three players strike the middle row with mallets, and two push long poles at the great bells below.",
+      "range": {
+        "low": "C2",
+        "high": "D7",
+        "note": "The whole set of the Marquis Yi of Zeng. All twelve steps are there only in the middle.",
+        "ref": 57
+      },
+      "written": null,
+      "tuning": [],
+      "sizes": [
+        {
+          "name": "Height of the frame",
+          "value": 2.75,
+          "unit": "m",
+          "ref": 59
+        },
+        {
+          "name": "Long side of the frame",
+          "value": 7.48,
+          "unit": "m",
+          "ref": 57
+        },
+        {
+          "name": "Short side of the frame",
+          "value": 3.35,
+          "unit": "m",
+          "ref": 57
+        },
+        {
+          "name": "Height of the largest bell",
+          "value": 153.4,
+          "unit": "cm",
+          "ref": 57
+        },
+        {
+          "name": "Weight of the largest bell",
+          "value": 203.6,
+          "unit": "kg",
+          "ref": 57
+        },
+        {
+          "name": "Height of the smallest bell",
+          "value": 20.4,
+          "unit": "cm",
+          "ref": 57
+        }
+      ],
+      "materials": [
+        "bronze",
+        "lacquered wood beams",
+        "bronze figures",
+        "wooden mallets and poles"
+      ],
+      "quirks": [
+        {
+          "text": "The bells carry their own music lesson. Gold letters beside each strike point name its note and explain the scales of other states. You can read a note from 433 BC and then hear it.",
+          "ref": 60
+        },
+        {
+          "text": "Water saved the music. The tomb filled up soon after it was closed. No air came in, so lacquered bamboo flutes, zithers, mallets and even the poles of the bell players survived.",
+          "ref": 60
+        },
+        {
+          "text": "Nobody was looking for the bells. In 1977 soldiers removed a hill to build a factory and found the tomb by accident.",
+          "ref": 61
+        },
+        {
+          "text": "Founders in China could cast bells with two notes from about 1200 to 200 BC. Then the skill was lost.",
+          "ref": 59
+        }
+      ],
+      "hear": [
+        {
+          "work": "Heaven Earth Mankind: Symphony 1997",
+          "by": "Tan Dun",
+          "year": 1997,
+          "what": "A symphony with Yo-Yo Ma on the cello, from the year when Hong Kong went back to China. For that event the real bells were played, only the third time since they were found.",
+          "ref": 62
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "pyeongyeong",
+          "almglocken",
+          "carillon",
+          "handbells"
+        ]
+      },
+      "scene": [
+        "court",
+        "ceremony",
+        "orchestra"
+      ],
+      "look": "A frame like the corner of a room: a long side of 7.5 m and a short side of 3.4 m (25 and 11 ft), 2.7 m high, with bells in three rows. The beams are thick, black wood with red and yellow patterns and bronze caps at the ends. Bronze men with swords stand below and hold the beams on their heads and hands. The top row has small plain bells. The middle row has 33 bells, and the lowest row has twelve great bells, up to 1.5 m high. The bells hang at a slant from a long shank. Seen from the front, each is like a flat sack that gets wider toward the mouth, and the lower edge is cut in a curve, so both corners are long points. From below the mouth is an almond. Rows of short, thick studs cover the upper half. New bronze shines like gold, old bronze is dark green.",
+      "home": {
+        "place": "Suizhou, Hubei, China",
+        "people": "The court of Zeng then. Museum and concert players in Wuhan now",
+        "at": [
+          113.38,
+          31.69
+        ],
+        "region": "east-asia",
+        "ref": 57
+      },
+      "own": [
+        {
+          "text": "編鐘",
+          "lang": "zh-Hant",
+          "say": "biānzhōng"
+        },
+        {
+          "text": "编钟",
+          "lang": "zh-Hans",
+          "say": "biānzhōng"
+        }
+      ],
+      "tones": {
+        "what": "The measured notes of ten bells in the middle row (set III) of the Zeng bells, each with its middle and its side note. The Shanghai Museum measured them. The steps are not those of a piano. The side note of the highest bell but one is left out here, because it lies between two keys.",
+        "notes": [
+          [
+            55,
+            -32
+          ],
+          [
+            57,
+            -21
+          ],
+          [
+            59,
+            -18
+          ],
+          [
+            60,
+            -26
+          ],
+          [
+            61,
+            -24
+          ],
+          [
+            62,
+            -50
+          ],
+          [
+            63,
+            -28
+          ],
+          [
+            64,
+            -50
+          ],
+          [
+            65,
+            -22
+          ],
+          [
+            67,
+            -42
+          ],
+          [
+            69,
+            -41
+          ],
+          [
+            72,
+            -15
+          ],
+          [
+            74,
+            -24
+          ],
+          [
+            76,
+            -39
+          ],
+          [
+            77,
+            -15
+          ],
+          [
+            78,
+            -38
+          ],
+          [
+            79,
+            -16
+          ],
+          [
+            81,
+            -25
+          ],
+          [
+            84,
+            -38
+          ]
+        ],
+        "ref": 58
+      },
+      "refs": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "respect": {
+        "text": "The bells come from the grave of a marquis. Twenty-one women were buried there with him.",
+        "ref": 61
+      }
+    },
+    {
+      "id": "pyeongyeong",
+      "name": "Pyeongyeong",
+      "also": {
+        "de": "Pyeongyeong",
+        "fr": "pyeongyeong",
+        "other": [
+          "stone chimes",
+          "pyongyong"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1116,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "Sixteen stones in the shape of an L hang in two rows on a carved frame, and a hammer of horn makes them ring. Heat, cold and rain do not change their notes. So in the music of the Korean court the others tune to the stones.",
+      "how": "The player strikes the long arm of a stone near its end with a hammer that has a head of cow horn. The sound is clear and cool, one octave higher than that of the bronze bells in the same music. All stones have nearly the same size, and the thickness makes the note: the thick ones sound high and the thin ones low. One player strikes one stone at a time, today with the right hand.",
+      "range": {
+        "low": "C5",
+        "high": "D#6",
+        "note": "All sixteen half steps.",
+        "ref": 64
+      },
+      "written": null,
+      "tuning": [],
+      "sizes": [
+        {
+          "name": "Long arm of a stone, largest",
+          "value": 25,
+          "unit": "cm",
+          "ref": 65
+        },
+        {
+          "name": "Short arm of a stone, largest",
+          "value": 20,
+          "unit": "cm",
+          "ref": 65
+        },
+        {
+          "name": "Thickness of the lowest stone",
+          "value": 2.5,
+          "unit": "cm",
+          "ref": 65
+        },
+        {
+          "name": "Thickness of the highest stone",
+          "value": 6,
+          "unit": "cm",
+          "ref": 65
+        }
+      ],
+      "materials": [
+        "stone from Namyang",
+        "carved and painted wood",
+        "cords",
+        "cow horn"
+      ],
+      "quirks": [
+        {
+          "text": "In 1433 King Sejong heard that one new stone was a little too high. The maker looked again: a line of ink was still on it, so it was not yet ground down to the end. He ground it, and the note was right.",
+          "ref": 66
+        },
+        {
+          "text": "For a long time good stone had to come from China. In 1425 it was found in Namyang, and in three years 528 stones were cut.",
+          "ref": 65
+        },
+        {
+          "text": "When the army of the Red Turbans came, an old musician threw the bells and the stones into a pond. So they were saved. The annals of King Sejong tell this story.",
+          "ref": 66
+        },
+        {
+          "text": "A law book was strict: anyone who broke a pyeongyeong got a hundred strokes and three years of hard labor.",
+          "ref": 64
+        }
+      ],
+      "hear": [
+        {
+          "work": "Yeominrak (Joy with the People)",
+          "by": "Court of King Sejong",
+          "year": 1449,
+          "what": "Very slow music for a large ensemble. The stones ring through at the great steps of the melody.",
+          "ref": 67
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "bianzhong",
+          "glockenspiel",
+          "gong"
+        ]
+      },
+      "scene": [
+        "court"
+      ],
+      "look": "A high, wide wooden frame with two bars one above the other. On each bar hang eight flat gray stones on cords. Each stone has the shape of a wide L or a boomerang: a long arm of up to 25 cm, a short arm of up to 20 cm, 2.5 cm thick or more, smooth and matte, pale gray green. The bend points up, and a hole near it holds the cord. All stones look nearly the same, and only the thickness is different. The frame is painted in red, green, blue and gold. It stands on the backs of two white wooden geese that lie on square blocks. Carved phoenix heads look out from both ends of the top bar, with long tassels hanging from their beaks. Five small wooden peacocks stand in a row on top. The hammer is a thin stick with a pointed piece of horn.",
+      "home": {
+        "place": "Seoul, South Korea, in the music of the royal court",
+        "people": "Koreans",
+        "at": [
+          126.99,
+          37.57
+        ],
+        "region": "east-asia",
+        "ref": 65
+      },
+      "own": [
+        {
+          "text": "편경",
+          "lang": "ko",
+          "say": "pyeongyeong"
+        }
+      ],
+      "tones": {
+        "what": "Sixteen stones in half steps from C5 to D#6, as the source names them. These are the twelve notes of the court system and four more above. No measured cents were found, so the page should not call them exact.",
+        "notes": [
+          [
+            72,
+            0
+          ],
+          [
+            73,
+            0
+          ],
+          [
+            74,
+            0
+          ],
+          [
+            75,
+            0
+          ],
+          [
+            76,
+            0
+          ],
+          [
+            77,
+            0
+          ],
+          [
+            78,
+            0
+          ],
+          [
+            79,
+            0
+          ],
+          [
+            80,
+            0
+          ],
+          [
+            81,
+            0
+          ],
+          [
+            82,
+            0
+          ],
+          [
+            83,
+            0
+          ],
+          [
+            84,
+            0
+          ],
+          [
+            85,
+            0
+          ],
+          [
+            86,
+            0
+          ],
+          [
+            87,
+            0
+          ]
+        ],
+        "ref": 64
+      },
+      "refs": [
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "respect": {
+        "text": "The stones still sound in the rites for the kings at Jongmyo in Seoul and in the rites for Confucius.",
+        "ref": 65
+      }
+    },
+    {
+      "id": "uhadi",
+      "name": "Uhadi",
+      "also": {
+        "other": [
+          "Gourd bow"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1815,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A big bow with one wire and an open gourd, played by Xhosa women in South Africa. A thin stalk of grass strikes the wire, and the body of the player shapes the tone. The traveler John Campbell described such a bow in a book of 1815.",
+      "how": "The left hand holds the lower end of the bow. The gourd is near it, with its round opening at the chest. When the player moves the gourd to the skin or away from it, the opening closes or opens, and other high tones step forward. With thumb and forefinger she pinches the wire and gets a second deep tone, a whole tone higher. The right hand strikes the wire near its lower end with light, dancing strokes. She sings the answer to her own bow.",
+      "range": {
+        "low": "F2",
+        "high": "B4",
+        "note": "An example. The two deep tones are a whole tone apart, and the partials 3 to 5 make the tune. The height is our choice, because each player tunes by ear.",
+        "ref": 69
+      },
+      "written": null,
+      "tones": {
+        "what": "The two deep tones of the wire, a whole tone apart, and the partials 3 to 5 of each. The steps are from the player and scholar Tandile Mandela, and we worked out the cents by the law of the string. We set them on F and G. That is our choice, because each player tunes by ear.",
+        "notes": [
+          [
+            41,
+            0
+          ],
+          [
+            43,
+            0
+          ],
+          [
+            60,
+            2
+          ],
+          [
+            62,
+            2
+          ],
+          [
+            65,
+            0
+          ],
+          [
+            67,
+            0
+          ],
+          [
+            69,
+            -14
+          ],
+          [
+            71,
+            -14
+          ]
+        ],
+        "ref": 69
+      },
+      "sizes": [
+        {
+          "name": "Length of the string, longest",
+          "value": 130,
+          "unit": "cm",
+          "ref": 70
+        },
+        {
+          "name": "Length of the string, shortest",
+          "value": 115,
+          "unit": "cm",
+          "ref": 70
+        }
+      ],
+      "materials": [
+        "wooden stave",
+        "dried gourd",
+        "brass or iron wire",
+        "pad of cloth",
+        "stalk of tambookie grass"
+      ],
+      "quirks": [
+        {
+          "text": "The arm of the player is the ruler. The maker measures the bow by it, so each uhadi fits one woman.",
+          "ref": 70
+        },
+        {
+          "text": "Nofinishi Dywili made her wire out of ankle bangles. She heated them in the fire and pulled them straight.",
+          "ref": 70
+        },
+        {
+          "text": "Her name means Mother Finish. She was over 50 years old when she first played in a city. In 1999 she played in Cape Town for the Queen of the United Kingdom.",
+          "ref": 71
+        },
+        {
+          "text": "In Lesotho the sister of this bow is called thomo. If no gourd is at hand, a can or a hard pumpkin shell does the work.",
+          "ref": 72
+        }
+      ],
+      "hear": [
+        {
+          "work": "Performance at the home of Nofinishi Dywili",
+          "by": "Nofinishi Dywili and her singers",
+          "year": 1998,
+          "what": "A film from her own house, kept by the International Library of African Music. The bow begins and the women join in.",
+          "ref": 71
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "berimbau",
+          "umrhubhe",
+          "lesiba"
+        ]
+      },
+      "scene": [
+        "folk",
+        "story",
+        "solo",
+        "dance"
+      ],
+      "look": "A long, slim bow of bare brown wood, longer than an arm and a shoulder, bent only a little. One thin brass wire runs from tip to tip, 115 to 130 cm long. Near the lower end a round, dry gourd, as big as a large melon, is tied to the outside of the stave with cord. A small ring or pad of cloth lies between the gourd and the wood, so that nothing rattles. On the side away from the stave the gourd has a round opening as wide as a palm, with a smooth, clean edge. Its skin is yellow to brown and shiny from hands. The wire is on the other side of the stave, not touching the gourd. The beater is one thin, stiff stalk of straw-colored grass, about as long as the forearm. There are no pegs, and many bows have no decoration.",
+      "home": {
+        "region": "southern-africa",
+        "place": "Eastern Cape, South Africa, around Lady Frere",
+        "people": "Xhosa and Thembu women",
+        "at": [
+          27.23,
+          -31.79
+        ],
+        "ref": 70
+      },
+      "own": [
+        {
+          "text": "uhadi",
+          "lang": "xh",
+          "say": "uhadi"
+        }
+      ],
+      "respectRef": 58,
+      "fromRef": 61,
+      "refs": [
+        70,
+        71,
+        72,
+        69,
+        73,
+        74
+      ],
+      "respect": {
+        "text": "This is an art of Xhosa women. Players do not change the ritual songs, out of respect, and those songs are not on this page.",
+        "ref": 69
+      }
+    },
+    {
+      "id": "mbira",
+      "name": "Mbira dzavadzimu",
+      "also": {
+        "other": [
+          "Mbira of the ancestors"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "122.1",
+      "from": 1586,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A small board with 22 to 28 metal keys, played by the Shona in Zimbabwe. The name means mbira of the ancestral spirits. Its patterns turn like a wheel, and each round shows another tune. A friar who came to the region in 1586 describes a smaller one with nine iron keys.",
+      "how": "Both thumbs press the keys down and let them go. The right forefinger lifts its keys from below. The little finger of the right hand sits in a hole in the board and holds it. The left thumb serves two rows, and the lowest keys are in the middle. Shells or bottle tops on the board rattle with each note. Two players often interlock: one starts a little later and fills the gaps of the other. The board is wedged into half a calabash that makes it loud.",
+      "range": {
+        "low": "A#2",
+        "high": "B5",
+        "note": "The mbira of Mubayiwa Bandambira. Its lowest key has 114 Hz. Other mbira are higher or lower, and each covers 3 octaves or a little more.",
+        "ref": 75
+      },
+      "written": null,
+      "tones": {
+        "what": "The 22 keys of the mbira of the master Mubayiwa Bandambira, measured. The octaves are not exact, and the steps are not the steps of a piano. Each family and each village has its own tuning.",
+        "notes": [
+          [
+            46,
+            -38
+          ],
+          [
+            49,
+            17
+          ],
+          [
+            51,
+            16
+          ],
+          [
+            52,
+            12
+          ],
+          [
+            54,
+            -9
+          ],
+          [
+            55,
+            44
+          ],
+          [
+            57,
+            31
+          ],
+          [
+            60,
+            -38
+          ],
+          [
+            61,
+            -7
+          ],
+          [
+            63,
+            -6
+          ],
+          [
+            64,
+            12
+          ],
+          [
+            66,
+            0
+          ],
+          [
+            68,
+            -31
+          ],
+          [
+            70,
+            -38
+          ],
+          [
+            70,
+            -23
+          ],
+          [
+            72,
+            -38
+          ],
+          [
+            74,
+            -34
+          ],
+          [
+            76,
+            -30
+          ],
+          [
+            77,
+            33
+          ],
+          [
+            79,
+            -9
+          ],
+          [
+            80,
+            28
+          ],
+          [
+            83,
+            -21
+          ]
+        ],
+        "ref": 75
+      },
+      "sizes": [
+        {
+          "name": "Total length of the board",
+          "value": 25,
+          "unit": "cm",
+          "ref": 77
+        },
+        {
+          "name": "Width of the board",
+          "value": 15,
+          "unit": "cm",
+          "ref": 77
+        }
+      ],
+      "materials": [
+        "hard wood of the mubvamaropa tree",
+        "steel keys, once iron from ore",
+        "bottle tops or shells",
+        "half calabash or fiberglass"
+      ],
+      "quirks": [
+        {
+          "text": "Many keys were once something else: bed springs, spokes of a bicycle or springs of a car seat.",
+          "ref": 78
+        },
+        {
+          "text": "The rattle of the bottle tops is no fault. It clears the mind of worries, and some listeners hear voices, rain or wind in it.",
+          "ref": 78
+        },
+        {
+          "text": "Stella Chiweshe learned it from 1966 to 1969, when other women did not play it and the colonial government forbade the ceremonies. Later she took it to stages all over the world.",
+          "ref": 79
+        },
+        {
+          "text": "The friar João dos Santos wrote that players let their thumb nails grow long for such iron keys. He found them more musical than the xylophone, but so soft that they were mostly played in the palace of the king.",
+          "ref": 80
+        }
+      ],
+      "hear": [
+        {
+          "work": "Ambuya?",
+          "by": "Stella Chiweshe",
+          "year": 1987,
+          "what": "The first album on her list. Follow one pattern and notice how each round lets another tune step forward.",
+          "ref": 79
+        },
+        {
+          "work": "Kasahwa",
+          "by": "Stella Chiweshe",
+          "year": 1974,
+          "what": "Her first single. It came out years before her country was free.",
+          "ref": 79
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "kalimba",
+          "electric-likembe",
+          "marimbula",
+          "timbila"
+        ]
+      },
+      "scene": [
+        "ceremony",
+        "folk",
+        "dance",
+        "solo"
+      ],
+      "look": "A thick, flat board of dark brown hardwood, 25 cm high and 15 cm wide, about as big as a book. Its lower part is thinner and hollowed like a shallow tray. Across the upper part 22 to 28 flat, dark steel keys lie side by side in rows. The longest are as long as a finger or more, narrow at the root and hammered wide and smooth at the free end. A strong metal bar with loops of wire presses them down between two bridges. The left side has two rows, one above the other, and the right side has one row of shorter keys. The longest keys are near the middle. In the lower right corner is a round hole for the little finger. Below the keys a metal plate carries five or more shells or bottle tops. The board can stand inside a big half calabash, much wider than the board, with more bottle tops around its rim, held by a small stick.",
+      "home": {
+        "region": "southern-africa",
+        "place": "Zimbabwe",
+        "people": "Shona",
+        "at": [
+          31.05,
+          -17.83
+        ],
+        "ref": 76
+      },
+      "own": [
+        {
+          "text": "mbira dzavadzimu",
+          "lang": "sn",
+          "say": "mbira dzavadzimu"
+        }
+      ],
+      "respectRef": 83,
+      "fromRef": 82,
+      "refs": [
+        76,
+        48,
+        75,
+        77,
+        78,
+        79,
+        81,
+        80
+      ],
+      "respect": {
+        "text": "At a bira, a night of ceremony, this mbira calls the spirits of the ancestors. Such a night is not on this page. Masters also teach its pieces to people of all countries.",
+        "ref": 77
+      }
+    },
+    {
+      "id": "timbila",
+      "name": "Timbila",
+      "also": {
+        "other": [
+          "Mbila (one instrument)"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1562,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The great xylophones of the Chopi in Mozambique, for whole orchestras with dancers. One is called mbila, many are timbila. Seven even steps fill the octave, so no scale of a piano fits. A priest who had lived near there wrote in 1562 of instruments of many gourds.",
+      "how": "The player kneels in front of the bars and strikes with two sticks that have balls of rubber. Each hand often has its own rhythm. Below each bar hangs a hollow shell, tuned to the bar, with a thin skin over a small hole. The skin buzzes and carries the sound far over a field. From 10 to 20 timbila in several sizes play together for about an hour, in a suite of ten or more parts with songs and dances. The words are full of humor.",
+      "range": {
+        "low": "B3",
+        "high": "B4",
+        "note": "Only the middle octave, from the tone hombe up. Real instruments go lower and higher. We found no table of all bars.",
+        "ref": 82
+      },
+      "written": null,
+      "tones": {
+        "what": "One octave of a Chopi xylophone that A. M. Jones published in 1960: seven steps of 162 to 177 cents, all nearly equal. We set it on hombe, the common tone of the orchestras, which Hugh Tracey measured at about 252 Hz.",
+        "notes": [
+          [
+            59,
+            35
+          ],
+          [
+            61,
+            -3
+          ],
+          [
+            63,
+            -34
+          ],
+          [
+            64,
+            43
+          ],
+          [
+            66,
+            17
+          ],
+          [
+            68,
+            -7
+          ],
+          [
+            70,
+            -39
+          ],
+          [
+            71,
+            35
+          ]
+        ],
+        "ref": 84
+      },
+      "sizes": [
+        {
+          "name": "Total length, instrument in New York",
+          "value": 93,
+          "unit": "cm",
+          "ref": 85
+        },
+        {
+          "name": "Total length of the large sanje",
+          "value": 180,
+          "unit": "cm",
+          "ref": 86
+        },
+        {
+          "name": "Total length of the bass, chinzumana",
+          "value": 150,
+          "unit": "cm",
+          "ref": 86
+        },
+        {
+          "name": "Length of one bass bar",
+          "value": 90,
+          "unit": "cm",
+          "ref": 86
+        }
+      ],
+      "materials": [
+        "bars of mwenje wood",
+        "shells of wild fruit or gourds",
+        "black beeswax",
+        "skin from the belly of cattle",
+        "rubber",
+        "wooden frame"
+      ],
+      "quirks": [
+        {
+          "text": "Players like the early morning and the late evening. The hot sun changes the tuning of the shells more than that of the bars.",
+          "ref": 86
+        },
+        {
+          "text": "In the gold mines near Johannesburg Chopi workers built timbila from soft pine wood and tin cans. Pieces of rubber hose protected the small buzzing skins.",
+          "ref": 86
+        },
+        {
+          "text": "An orchestra makes a new suite about every two years, and the old one is often forgotten.",
+          "ref": 87
+        },
+        {
+          "text": "A boy learned it while he sat between the legs of his father. He held on to the sticks in the hands of the father and felt every stroke.",
+          "ref": 87
+        }
+      ],
+      "hear": [
+        {
+          "work": "Southern Mozambique, 1943 to 1963",
+          "by": "Chopi orchestras and other musicians, recorded by Hugh Tracey",
+          "year": 2003,
+          "what": "Field recordings from 20 years. The buzz sounds like extra singers.",
+          "ref": 86
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "balafon",
+          "marimba",
+          "xylophone",
+          "marimba-de-tecomates",
+          "mbira"
+        ]
+      },
+      "scene": [
+        "dance",
+        "ceremony",
+        "court",
+        "story",
+        "folk"
+      ],
+      "look": "A long, low xylophone close to the ground. Ten to nineteen flat bars of heavy, dark red brown wood lie side by side. The wide, long ones are on the left of the player and the short ones on the right. Each bar gets a little narrower at its two ends. Two strips of hide go across all bars and hold them. After every second bar a thin, pale slat of wood stands between the bars, with small notches along its edge. One board runs along the middle under the bars, with a round hole below each. Under each hole hangs a round brown shell, stuck on with black wax, as large as a melon at the low end and as small as an orange at the high end. On its side a ring of wax holds a small thin skin. A pale wooden rail goes in one big arc from end to end on the side of the player. The two sticks have balls of dark rubber. The bass has only four bars, each 90 cm long, with gourds up to 38 cm wide.",
+      "home": {
+        "region": "southern-africa",
+        "place": "Zavala in the province of Inhambane, Mozambique",
+        "people": "Chopi",
+        "at": [
+          34.67,
+          -24.68
+        ],
+        "ref": 83
+      },
+      "own": [
+        {
+          "text": "timbila",
+          "lang": "cce",
+          "say": "timbila"
+        },
+        {
+          "text": "mbila",
+          "lang": "cce",
+          "say": "mbila"
+        }
+      ],
+      "respectRef": 88,
+      "fromRef": 91,
+      "refs": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "respect": {
+        "text": "Whole villages of the Chopi own this art. Its songs mock and praise things that really happened there. The size called dole belongs above all to the time when boys become men.",
+        "ref": 87
+      }
+    },
+    {
+      "id": "dan-da",
+      "name": "Dan da",
+      "also": {
+        "other": [
+          "lithophone of Ndut Lieng Krak",
+          "stone chime",
+          "goong lu"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": -1000,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Long bars of chipped stone that ring like iron. People in what is now southern Vietnam made such sets about 3,000 years ago, and players bring them to the stage again.",
+      "how": "The stone bar lies flat on two supports. A mallet makes it bend up and down, as a wooden bar of a xylophone does. The makers chipped the middle thinner than the ends. In a bar, a thinner middle gives a lower note. The stone is so hard that the sound has a clear, metallic ring. Even a finger can start it.",
+      "range": {
+        "low": "E3",
+        "high": "G4",
+        "note": "The seven stones of the first set, from 170 to 380 Hz.",
+        "ref": 89
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Stone 1, length",
+          "value": 100.5,
+          "unit": "cm",
+          "ref": 89
+        },
+        {
+          "name": "Stone 1, width in the middle",
+          "value": 14.3,
+          "unit": "cm",
+          "ref": 89
+        },
+        {
+          "name": "Stone 1, thickness in the middle",
+          "value": 3.1,
+          "unit": "cm",
+          "ref": 89
+        },
+        {
+          "name": "Stone 1, weight",
+          "value": 10.44,
+          "unit": "kg",
+          "ref": 89
+        },
+        {
+          "name": "Stone 7, length",
+          "value": 68.8,
+          "unit": "cm",
+          "ref": 89
+        },
+        {
+          "name": "Stone 7, weight",
+          "value": 6.87,
+          "unit": "kg",
+          "ref": 89
+        }
+      ],
+      "materials": [
+        "hornfels, a hard dark stone, in the first set",
+        "volcanic stone (rhyolite porphyry) in the set of Khanh Son",
+        "bamboo or wood for the stand of today"
+      ],
+      "quirks": [
+        {
+          "text": "In February 1949 workers on a road in the highlands dug up eleven long stones. The anthropologist Georges Condominas heard of them two days later, by chance, over a jar of rice beer in the village where he lived.",
+          "ref": 89
+        },
+        {
+          "text": "Georges Condominas told the old Mnong Gar man Baap Can that the stones sound like metal. Baap Can could explain it: long ago they were iron, and then they became stone.",
+          "ref": 89
+        },
+        {
+          "text": "One Ma family in the highlands had kept six sounding stones for seven generations when researchers came to see them in 1980.",
+          "ref": 90
+        },
+        {
+          "text": "Some peoples of the highlands keep sounding stones as holy heirlooms, some bring them out for great feasts, and others use them in the fields to guard the crop.",
+          "ref": 91
+        }
+      ],
+      "hear": [
+        {
+          "work": "Concerts on the stones of Khanh Son, Hanoi and Ho Chi Minh City",
+          "by": "Vietnamese musicians, with the stones of the family of Bo Bo Ren",
+          "year": 1979,
+          "what": "Stones that may be 2,500 years old or more, played for a modern audience. The year is that of the public report.",
+          "ref": 92
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "marimba",
+          "xylophone"
+        ]
+      },
+      "scene": [
+        "folk",
+        "solo",
+        "ceremony"
+      ],
+      "look": "Seven long, narrow bars of chipped stone, side by side with a hand of space between them, like the bars of a giant xylophone. The longest is about 100 cm long, 14 cm wide and 10 kg heavy, and the shortest about 69 cm. No bar is a clean block. Each has a rough, chipped skin with hundreds of small shell shaped scars, uneven edges and blunt, rounded ends. Seen from the side each bar is thick at both ends, 5 to 6 cm, and thin in the middle, about 3 cm. A thin old skin covers the stone, cream to light brown, and the rock inside is dark. For today: the bars rest on two low rails of round wood or bamboo with a soft cord or straw on top, at a quarter of the length from each end. The rails come closer together at the side of the short stones. Two wooden mallets with round heads lie on the bars.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "Ndut Lieng Krak, Dak Lak, Central Highlands of Vietnam",
+        "people": "Raglai people keep the sets of Khanh Son and are seen as their makers. Ma and Koho families kept others. The makers of the first set are not known",
+        "at": [
+          108.2,
+          12.2
+        ],
+        "ref": 89
+      },
+      "own": [
+        {
+          "text": "đàn đá",
+          "lang": "vi",
+          "say": "dan dah"
+        },
+        {
+          "text": "goong lu",
+          "lang": "mkh",
+          "say": "goong loo"
+        }
+      ],
+      "tones": {
+        "what": "Seven stones that lay in the ground together, five steps and then two more of the next octave. Jaap Kunst measured them, and the numbers were published in 1952. The end of the fifth stone is broken, so its note is not the first one.",
+        "notes": [
+          [
+            53,
+            -46
+          ],
+          [
+            54,
+            28
+          ],
+          [
+            58,
+            -1
+          ],
+          [
+            62,
+            -28
+          ],
+          [
+            64,
+            -30
+          ],
+          [
+            65,
+            -26
+          ],
+          [
+            66,
+            46
+          ]
+        ],
+        "ref": 89
+      },
+      "refs": [
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "respect": {
+        "text": "Some peoples of the highlands keep sounding stones as holy heirlooms, and some bring them out only for great feasts. The first set of 1949 is in a museum in Paris.",
+        "ref": 91
+      }
+    },
+    {
+      "id": "k-long-put",
+      "name": "K'long put",
+      "also": {
+        "other": [
+          "clapped bamboo tubes",
+          "dinh pol",
+          "dinh put",
+          "dding but"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1965,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "A row of big bamboo tubes that nobody touches. A woman claps her cupped hands in front of the open ends, and the push of air makes each tube sing a soft, deep note. Its age is not known.",
+      "how": "Two hollow hands come together about 10 cm in front of the mouth of a tube. They press a small cloud of air into it. The air in the tube swings back and forth for a moment and gives a round, breathy note. A long tube gives a low note and a short tube a high one. A tube that is closed at the far end sounds about an octave lower than an open tube of the same length. The player moves fast from tube to tube, and two players can share one set.",
+      "range": {
+        "low": "G2",
+        "high": "G4",
+        "note": "For the stage type with all half steps. The village type has fewer tubes, between about C3 and G4.",
+        "ref": 94
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Longest tube of the village type",
+          "value": 120,
+          "unit": "cm",
+          "ref": 94
+        },
+        {
+          "name": "Shortest tube of the village type",
+          "value": 60,
+          "unit": "cm",
+          "ref": 94
+        },
+        {
+          "name": "Diameter of a tube, up to",
+          "value": 8,
+          "unit": "cm",
+          "ref": 95
+        },
+        {
+          "name": "Distance from the hands to the tube",
+          "value": 10,
+          "unit": "cm",
+          "ref": 94
+        }
+      ],
+      "materials": [
+        "bamboo tubes",
+        "rattan or cord",
+        "wood or bamboo stand"
+      ],
+      "quirks": [
+        {
+          "text": "Nobody knows how old it is. The first dated note that we found tells of sets with a dozen tubes in 1965, and with twenty-one in 1968.",
+          "ref": 96
+        },
+        {
+          "text": "In the villages it belongs to women. They say that the Rice Mother lives in the tubes, and they play for her when they sow the fields and when the new rice comes in.",
+          "ref": 95
+        },
+        {
+          "text": "The musician Y Sinh from Đắk Tô tells that Xơ Đăng women first played it while they cleared the fields. When it sounded, birds and mice did not dare to harm the crop.",
+          "ref": 97
+        },
+        {
+          "text": "Two girls can play one set together. One claps a deep, steady ground, and the other one claps the tune.",
+          "ref": 94
+        }
+      ],
+      "hear": [
+        {
+          "work": "Giã gạo đêm trăng (Pounding Rice on a Moonlit Night)",
+          "by": "Y Sinh, musician from Kon Tum",
+          "year": 2018,
+          "what": "A group piece for the clapped tubes, on the page of a museum in Vietnam. Watch the hands: they never touch the bamboo. The year is that of the page with the film.",
+          "ref": 98
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "panpipes",
+          "angklung"
+        ]
+      },
+      "scene": [
+        "folk",
+        "ceremony",
+        "solo"
+      ],
+      "look": "A set for the stage: ten straight bamboo tubes that lie side by side like a raft on a low, open frame. The tubes are 5 to 8 cm thick. The longest is about 120 cm and the shortest about 60 cm. On the side of the player all mouths end in one straight line, open and dark inside, with a thin, clean cut wall. On the far side the ends are uneven, because each tube has its own length, and the raft rises a little toward them. The bamboo is gray brown to honey yellow, smooth, with a dark, slightly raised ring at each joint. The frame is four short bamboo posts, one at each corner, joined by thin round poles. One pole lies under the mouths and one under the far part of the tubes. Dark rattan or cord goes over and under the tubes in a row and ties each one to the poles. In a village the tubes may also lie on two logs. There is no mallet: leave the air in front of the mouths empty for the hands.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "Kon Tum, Central Highlands of Vietnam",
+        "people": "Xơ Đăng, Ba Na, Gia Rai and Hrê people",
+        "at": [
+          108,
+          14.35
+        ],
+        "ref": 95
+      },
+      "own": [
+        {
+          "text": "K'lông pút",
+          "lang": "sed",
+          "say": "klong poot"
+        },
+        {
+          "text": "Kong Kră",
+          "lang": "sed"
+        },
+        {
+          "text": "đinh pơl",
+          "lang": "bdq"
+        },
+        {
+          "text": "đinh pút",
+          "lang": "jra"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        94,
+        95,
+        98,
+        96,
+        97
+      ],
+      "respect": {
+        "text": "In the villages only women play it, for the Rice Mother, at sowing time and at the feast of the new rice. Today it is also at home on the stage.",
+        "ref": 98
+      }
+    },
+    {
+      "id": "ranat-ek",
+      "name": "Ranat ek",
+      "also": {
+        "other": [
+          "ranad ek",
+          "Thai xylophone"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1826,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "The leading xylophone of the classical music of Thailand. Its bars hang on two cords over a wooden body in the shape of a boat, and the player runs over them in fast octaves. The oldest description that is known is from 1826.",
+      "how": "Two mallets hit two bars with the same note name, one octave apart, most of the time together. The bar bends and the hollow boat below makes it louder. The cords hold the bars at their quiet points, so they can ring. Under both ends of each bar sits a lump of beeswax with lead. More wax makes the bar heavier and the note lower. Hard mallets give a sharp, bright sound for fast pieces. Soft mallets give a round, mellow sound for slow songs.",
+      "range": {
+        "low": "E3",
+        "high": "F6",
+        "note": "Twenty-two bars, tuned by the Fine Arts Department in Bangkok.",
+        "ref": 99
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Length of the body",
+          "value": 123.9,
+          "unit": "cm",
+          "ref": 101
+        },
+        {
+          "name": "Height with the foot",
+          "value": 52.6,
+          "unit": "cm",
+          "ref": 101
+        },
+        {
+          "name": "Width",
+          "value": 41.6,
+          "unit": "cm",
+          "ref": 101
+        },
+        {
+          "name": "Longest bar",
+          "value": 38,
+          "unit": "cm",
+          "ref": 100
+        },
+        {
+          "name": "Shortest bar",
+          "value": 30,
+          "unit": "cm",
+          "ref": 100
+        }
+      ],
+      "materials": [
+        "rosewood or bamboo bars",
+        "hardwood body",
+        "beeswax and lead shavings",
+        "two cords",
+        "mallets with cloth and thread"
+      ],
+      "quirks": [
+        {
+          "text": "The seven steps of the Thai scale are nearly equal. A step is wider than a half tone and narrower than a whole one, so most notes fall between the keys of a piano.",
+          "ref": 99
+        },
+        {
+          "text": "It is said to have begun as a set of wooden clappers. Somebody put them in a row on a cord over a stand, then cut them to different sizes, and later stuck beeswax with lead shavings under them.",
+          "ref": 100
+        },
+        {
+          "text": "The film The Overture, from 2004, is about a ranat ek player and his great rival, Khun In. The rival is played by a real master of the instrument, Narongrit Tosa-nga.",
+          "ref": 102
+        },
+        {
+          "text": "In the same film a son brings a piano home. The old master does not send it away. He sits down at his ranat ek and plays along.",
+          "ref": 102
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Overture (Hom rong), film music",
+          "by": "Chatchai Pongprapaphan and Chaibhuk Bhutrachinda, with the Korphai Ensemble",
+          "year": 2004,
+          "what": "Two masters meet in a contest. Listen for the octaves: the tune is there twice, high and low.",
+          "ref": 102
+        },
+        {
+          "work": "Rotchanasangtaung, on Music of Thailand",
+          "by": "A pi phat orchestra, recorded by Howard K. Kaufman",
+          "year": 1960,
+          "what": "Music for a dance drama. Men from several countries come to win the daughter of the king, and the music changes its style for each of them.",
+          "ref": 103
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "xylophone",
+          "marimba"
+        ]
+      },
+      "scene": [
+        "court",
+        "chamber",
+        "solo",
+        "story"
+      ],
+      "look": "A wooden boat on one square foot. The body is about 124 cm long and seen from the side it is a wide smile: both ends rise in a strong curve and end in flat, upright boards. The body is a hollow, narrow trough, dark red or brown, polished, often with a line of pale inlay or gold along the edge. It stands on one low, square foot with small steps, right under the middle, so the ends float in the air. The end boards have a pointed top like a leaf. Twenty-two bars hang over the trough on two cords, from end board to end board, so the row of bars makes the same smile. The bars are dark brown rosewood, 5 cm wide, 38 cm long at the left and 30 cm at the right, a little arched on top. The short bars are thicker. Each bar has two cord holes, and black lumps of wax below both ends. Two thin sticks, about as long as the forearm, have thick round heads of white cloth and thread, or hard black ones.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "Bangkok and central Thailand",
+        "people": "Thai people",
+        "at": [
+          100.5,
+          13.75
+        ],
+        "ref": 100
+      },
+      "own": [
+        {
+          "text": "ระนาดเอก",
+          "lang": "th",
+          "say": "ranat ek"
+        }
+      ],
+      "tones": {
+        "what": "Thai tuning with seven steps in an octave that are nearly the same size. These are the pitches of the Fine Arts Department in Bangkok. Other groups tune a little differently.",
+        "notes": [
+          [
+            52,
+            -25
+          ],
+          [
+            54,
+            30
+          ],
+          [
+            56,
+            0
+          ],
+          [
+            58,
+            -30
+          ],
+          [
+            59,
+            40
+          ],
+          [
+            61,
+            10
+          ],
+          [
+            63,
+            -10
+          ],
+          [
+            65,
+            -30
+          ],
+          [
+            66,
+            35
+          ],
+          [
+            68,
+            5
+          ],
+          [
+            70,
+            -25
+          ],
+          [
+            71,
+            45
+          ],
+          [
+            73,
+            15
+          ],
+          [
+            75,
+            -5
+          ],
+          [
+            77,
+            -25
+          ],
+          [
+            78,
+            40
+          ],
+          [
+            80,
+            10
+          ],
+          [
+            82,
+            -20
+          ],
+          [
+            84,
+            -50
+          ],
+          [
+            85,
+            20
+          ],
+          [
+            87,
+            0
+          ],
+          [
+            89,
+            -20
+          ]
+        ],
+        "ref": 99
+      },
+      "refs": [
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "respect": null
+    },
+    {
+      "id": "pat-waing",
+      "name": "Pat waing",
+      "also": {
+        "other": [
+          "Burmese drum circle",
+          "hsaing waing drums"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1650,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Twenty-one tuned drums hang inside a golden ring, and the player sits in the middle. With bare hands he plays whole melodies over three octaves. It leads the big orchestra of Myanmar. The first pictures of such an orchestra are from the 1600s.",
+      "how": "Each drum has its own note. The musician puts a lump of soft paste, the drum food, on the skin. More paste makes the skin heavier and the note deeper. Palms play the large drums and fingertips the small ones. A drum has a clear pitch, a soft start and a short tail. So the tune turns into quick, broken lines. The player turns the upper body half around to reach both ends of the ring.",
+      "range": {
+        "low": "G2",
+        "high": "C6",
+        "note": "Twenty-one drums, from the largest to the smallest.",
+        "ref": 105
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Height of a ring in New York (listed as Thai)",
+          "value": 63.5,
+          "unit": "cm",
+          "ref": 107
+        },
+        {
+          "name": "Diameter of that ring",
+          "value": 134.6,
+          "unit": "cm",
+          "ref": 107
+        },
+        {
+          "name": "Its largest drum, height",
+          "value": 40.6,
+          "unit": "cm",
+          "ref": 107
+        },
+        {
+          "name": "Its largest drum, diameter",
+          "value": 21.6,
+          "unit": "cm",
+          "ref": 107
+        },
+        {
+          "name": "Its smallest drum, height",
+          "value": 20.3,
+          "unit": "cm",
+          "ref": 107
+        },
+        {
+          "name": "Its smallest drum, diameter",
+          "value": 8.9,
+          "unit": "cm",
+          "ref": 107
+        }
+      ],
+      "materials": [
+        "carved wood with gold leaf or gilded stucco",
+        "colored glass",
+        "wooden drum bodies",
+        "skin heads with laces",
+        "tuning paste, once of ashes and rice or of wax"
+      ],
+      "quirks": [
+        {
+          "text": "Drummers feed their drums. The tuning paste is called pat sa, drum food. In earlier days it was made of ashes and rice, or of wax.",
+          "ref": 106
+        },
+        {
+          "text": "The only way in is a low door in the ring, the king's entrance. The player has to bend to get through. So he bowed to the royal family before the first note.",
+          "ref": 106
+        },
+        {
+          "text": "At the age of four Kyaw Kyaw Naing learned his first pieces by watching his older brother at his lesson. In 2003 he led the first full Burmese orchestra in New York for almost 30 years.",
+          "ref": 108
+        },
+        {
+          "text": "The ring told whether the group played at court. Glass mosaic in gilded wood was for the royal court. The ring of a common group was plain red lacquer.",
+          "ref": 109
+        }
+      ],
+      "hear": [
+        {
+          "work": "Burmese Drum Circle, Pat Waing, on Burmese Folk and Traditional Music",
+          "by": "A drummer whom the notes do not name",
+          "year": 1953,
+          "what": "The drums alone. The same record also has the full orchestra of Sein Be Dar, who had been a court musician of the last two kings of Burma.",
+          "ref": 105
+        },
+        {
+          "work": "Bang on a Can Meets Kyaw Kyaw Naing",
+          "by": "Kyaw Kyaw Naing and the Bang on a Can All-Stars",
+          "year": 2004,
+          "what": "The drum circle meets a group for new music from New York.",
+          "ref": 108
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "roto-toms",
+          "timpani",
+          "congas"
+        ]
+      },
+      "scene": [
+        "court",
+        "story",
+        "dance"
+      ],
+      "look": "A round golden fence, about 135 cm across and 64 cm high, with a person in the middle. The fence is made of curved panels that stand side by side. Each panel is carved wood or stucco, all leaves and curls, covered with gold, with many small pieces of colored glass. A row of short, pointed posts, like flames, stands on the top edge. One panel is a low door. Inside, just below the edge, 21 drums hang side by side on straps from a rail, all around, with the skin up. The largest is as long as a forearm, about 41 cm, and 22 cm wide. They get smaller step by step to a drum of 20 cm that is only 9 cm wide. Each drum is a slim barrel that is narrower at the bottom, dark red or black, with fine upright leather laces. The skins are pale, and in the middle of each one sits a flat round spot of dark paste, larger on the large drums.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "Yangon and Mandalay, Myanmar",
+        "people": "Bamar people",
+        "at": [
+          96.16,
+          16.8
+        ],
+        "ref": 106
+      },
+      "own": [
+        {
+          "text": "ပတ်ဝိုင်း",
+          "lang": "my",
+          "say": "pat waing"
+        }
+      ],
+      "tones": {
+        "what": "Burmese scale with seven steps, on 21 drums. The notes come from a staff of 1953. Its Burmese author says that the fourth lies half way between the third and the fifth, and the seventh half way between the sixth and the octave. These two are calculated from his words.",
+        "notes": [
+          [
+            43,
+            0
+          ],
+          [
+            47,
+            -50
+          ],
+          [
+            48,
+            0
+          ],
+          [
+            52,
+            0
+          ],
+          [
+            54,
+            -50
+          ],
+          [
+            55,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            62,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            66,
+            -50
+          ],
+          [
+            67,
+            0
+          ],
+          [
+            69,
+            0
+          ],
+          [
+            71,
+            -50
+          ],
+          [
+            72,
+            0
+          ],
+          [
+            74,
+            0
+          ],
+          [
+            76,
+            0
+          ],
+          [
+            78,
+            -50
+          ],
+          [
+            79,
+            0
+          ],
+          [
+            81,
+            0
+          ],
+          [
+            83,
+            -50
+          ],
+          [
+            84,
+            0
+          ]
+        ],
+        "ref": 105
+      },
+      "refs": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111
+      ],
+      "respect": {
+        "text": "The same orchestra plays for concerts, for the theater and at the ceremonies for the spirits, the nat.",
+        "ref": 106
+      }
+    },
+    {
+      "id": "bonang",
+      "name": "Bonang",
+      "also": {
+        "other": [
+          "bonang barung",
+          "gong chime"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1817,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Two rows of bronze pots, face down on cords, played with two long wrapped sticks. In the gamelan of Java the bonang runs ahead and tells the others which note comes next.",
+      "how": "Each pot is a small gong with a deep rim and a knob. The player hits the knob, and one round, clear note comes out. One row is an octave above the other one. The player can hit the same note in both rows at once, or play the notes of the tune before they are due. Two bonang, a large and a small one, also fill each other's gaps so that one fast line appears that neither of them plays.",
+      "range": {
+        "low": "C#4",
+        "high": "D#6",
+        "note": "A bonang barung with 12 pots in slendro, of a gamelan at the Institut Teknologi Bandung.",
+        "ref": 112
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of the stand",
+          "value": 109.2,
+          "unit": "cm",
+          "ref": 114
+        },
+        {
+          "name": "Width of the stand",
+          "value": 53.3,
+          "unit": "cm",
+          "ref": 114
+        },
+        {
+          "name": "Height of the stand",
+          "value": 25.4,
+          "unit": "cm",
+          "ref": 114
+        },
+        {
+          "name": "Diameter of the largest pot",
+          "value": 22.6,
+          "unit": "cm",
+          "ref": 115
+        }
+      ],
+      "materials": [
+        "bronze, ten parts copper to three parts tin",
+        "carved wooden frame",
+        "cords",
+        "sticks wrapped with cord"
+      ],
+      "quirks": [
+        {
+          "text": "The bonang plays the future. It sounds the next notes of the tune, two by two, before the others get there.",
+          "ref": 113
+        },
+        {
+          "text": "In the scale pelog the player may change two pots between two pieces, the first tone and the seventh. Another mood, or pathet, needs the other note in the best place for the hand.",
+          "ref": 113
+        },
+        {
+          "text": "A book of 1817 already tells of a bonang with sometimes only ten and sometimes fourteen notes. It is still so: slendro sets have ten or twelve pots, pelog sets fourteen.",
+          "ref": 116
+        }
+      ],
+      "hear": [
+        {
+          "work": "Bubaran Hudan Mas, on Javanese Court Gamelan",
+          "by": "Court gamelan of the Pura Paku Alaman, recorded by Robert E. Brown",
+          "year": 1971,
+          "what": "The best known piece of its kind. A bubaran is for the end, while the guests go home. Listen for the bright pots above the slow gongs.",
+          "ref": 117
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "kulintang",
+          "gong",
+          "handbells"
+        ]
+      },
+      "scene": [
+        "court",
+        "dance",
+        "story"
+      ],
+      "look": "A low, wide wooden bed with two rows of bronze pots. The frame is about 110 cm long for ten pots, longer for fourteen, about 55 cm wide and 25 cm high. It is dark red brown, with carved side boards, curls and leaves in gold. Inside, cords run the long way and across, like a net with one open square for each pot. In each square sits a pot, upside down, with its open side below. A pot is about 22 cm wide, with a steep wall, a sloping shoulder and a knob on top like half a ball, as large as a plum. The pots of the lower row, near the player, have a flat top around the knob. Those of the far row are higher and more arched. The bronze shines in yellow gold on top and is dull and brown on the wall. Two thick, straight sticks, about as long as a forearm, lie across the pots. Two thirds of each stick is wrapped tightly with red or white cord.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "Central Java, Indonesia",
+        "people": "Javanese people. Kin of it are at home in Sunda, Bali and Sumatra",
+        "at": [
+          110.36,
+          -7.8
+        ],
+        "ref": 113
+      },
+      "own": [
+        {
+          "text": "bonang",
+          "lang": "jv",
+          "say": "boh nahng"
+        }
+      ],
+      "tones": {
+        "what": "Slendro, a Javanese scale with five nearly equal steps in an octave. Each gamelan has its own version, and no two sets agree. These notes are measured from the free recordings of a gamelan at the Institut Teknologi Bandung.",
+        "notes": [
+          [
+            61,
+            -19
+          ],
+          [
+            63,
+            25
+          ],
+          [
+            66,
+            -43
+          ],
+          [
+            68,
+            3
+          ],
+          [
+            70,
+            27
+          ],
+          [
+            73,
+            -23
+          ],
+          [
+            75,
+            -4
+          ],
+          [
+            78,
+            -29
+          ],
+          [
+            80,
+            10
+          ],
+          [
+            82,
+            44
+          ],
+          [
+            85,
+            2
+          ],
+          [
+            87,
+            46
+          ]
+        ],
+        "ref": 112
+      },
+      "refs": [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        112,
+        120
+      ],
+      "respect": {
+        "text": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes.",
+        "ref": 113
+      }
+    },
+    {
+      "id": "saron",
+      "name": "Saron",
+      "also": {
+        "other": [
+          "saron barung",
+          "demung",
+          "peking"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 825,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Thick bronze bars over a wooden trough, hit with a hard mallet. In a gamelan of Java a family of three sizes sounds in three octaves. The two larger ones carry the main tune, bright and firm.",
+      "how": "A blow of the wooden mallet makes the bronze bar bend and ring for a long time. The hollow frame below makes the sound louder. The next note must not swim in the old one. So the left hand grips each bar in the very moment when the right hand hits the next one. The big demung sounds low, the barung in the middle, and the small peking, with a mallet of buffalo horn, on top.",
+      "range": {
+        "low": "A#4",
+        "high": "C#6",
+        "note": "A saron barung with seven bars in slendro, of a gamelan at the Institut Teknologi Bandung.",
+        "ref": 112
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length of a saron barung",
+          "value": 83.2,
+          "unit": "cm",
+          "ref": 122
+        },
+        {
+          "name": "Length of the large demung",
+          "value": 97.5,
+          "unit": "cm",
+          "ref": 123
+        },
+        {
+          "name": "Length of the small panerus",
+          "value": 64.3,
+          "unit": "cm",
+          "ref": 124
+        }
+      ],
+      "materials": [
+        "bronze bars",
+        "carved wooden trough",
+        "iron pins",
+        "wooden mallet, buffalo horn for the smallest one"
+      ],
+      "quirks": [
+        {
+          "text": "The left hand is always one note behind. It chokes the old bar at the same instant as the right hand strikes the new one.",
+          "ref": 113
+        },
+        {
+          "text": "A bar instrument like this is already cut in stone on the temple of Borobudur, from the 800s.",
+          "ref": 121
+        },
+        {
+          "text": "The two larger sizes share one tune, an octave apart. The smallest plays each note twice or four times. Its mallet is of buffalo horn, harder than wood.",
+          "ref": 113
+        }
+      ],
+      "hear": [
+        {
+          "work": "Gending Mandulpati and Ladrang Agun-Agun, on Javanese Court Gamelan",
+          "by": "Court gamelan of the Pura Paku Alaman, recorded by Robert E. Brown",
+          "year": 1971,
+          "what": "Find the plain, steady tune in the middle of the sound. That is the saron.",
+          "ref": 117
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "gender",
+          "glockenspiel",
+          "vibraphone"
+        ]
+      },
+      "scene": [
+        "court",
+        "dance",
+        "story"
+      ],
+      "look": "A short, heavy wooden trough on the floor with seven thick bronze bars across the top. The whole is about 83 cm long, 25 cm wide and 20 cm high. The wood is one solid, red brown block, hollow in the middle. The two ends curl outward like the scrolls of a couch, with carved leaves and touches of gold. The bars lie side by side over the hollow part, with a thin gap between them. Each bar is a hand and a half long and three fingers wide, flat below and rounded on top like the back of a loaf, a little narrower toward the ends. They shine yellow gold in the middle and are darker at the ends. At each end of a bar an iron pin stands up through a hole and holds it. A soft strip of cloth or rattan lies under the ends. The bars get smaller and thicker from left to right. The mallet is all wood: a round stick with a head like a small barrel, set at a right angle.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "Java, Indonesia",
+        "people": "Javanese people. Sunda and Bali have their own forms",
+        "at": [
+          110.2,
+          -7.61
+        ],
+        "ref": 121
+      },
+      "own": [
+        {
+          "text": "saron",
+          "lang": "jv",
+          "say": "sah ron"
+        }
+      ],
+      "tones": {
+        "what": "Slendro, a Javanese scale with five nearly equal steps in an octave. Each gamelan has its own version, and no two sets agree. These notes are measured from the free recordings of a gamelan at the Institut Teknologi Bandung.",
+        "notes": [
+          [
+            70,
+            27
+          ],
+          [
+            73,
+            -24
+          ],
+          [
+            75,
+            23
+          ],
+          [
+            78,
+            -31
+          ],
+          [
+            80,
+            14
+          ],
+          [
+            82,
+            47
+          ],
+          [
+            85,
+            -3
+          ]
+        ],
+        "ref": 112
+      },
+      "refs": [
+        113,
+        117,
+        112,
+        121,
+        122,
+        123,
+        124
+      ],
+      "respect": {
+        "text": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes.",
+        "ref": 113
+      }
+    },
+    {
+      "id": "gender",
+      "name": "Gendèr",
+      "also": {
+        "other": [
+          "gender",
+          "gendèr barung"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1817,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Thin bronze bars float on two cords over a row of tubes. Two soft, round mallets and two busy hands make one of the most tender and most difficult parts of the gamelan of Java. A book of 1817 already describes its thin plates that hang on strings.",
+      "how": "Each thin bar hangs free over its own tube. The air in the tube is tuned to the bar and makes the soft note long and warm. The mallets are flat discs with a padded edge. Each hand plays its own line, and each hand must also stop its own old notes. The side of the hand, the thumb or the little finger touches a bar while the mallet is already on its way to the next one.",
+      "range": {
+        "low": "A2",
+        "high": "F5",
+        "note": "A gender barung with 14 bars in slendro.",
+        "ref": 125
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Length",
+          "value": 107,
+          "unit": "cm",
+          "ref": 126
+        },
+        {
+          "name": "Length of another one",
+          "value": 115,
+          "unit": "cm",
+          "ref": 119
+        }
+      ],
+      "materials": [
+        "thin bronze bars",
+        "tubes of tin or bamboo",
+        "carved wooden frame",
+        "two cords",
+        "wooden mallets with a padded disc"
+      ],
+      "quirks": [
+        {
+          "text": "One pattern for the two hands is called puthut gelut, two disciples who fight, because the hands come so close together.",
+          "ref": 127
+        },
+        {
+          "text": "In the shadow theater the gender hardly ever rests. While the puppet player speaks, it goes on with quiet, free notes under the voice.",
+          "ref": 113
+        },
+        {
+          "text": "There were no regular lessons. A future player often played another instrument in the group, listened, watched the hands of the gender player, and one day tried it.",
+          "ref": 127
+        },
+        {
+          "text": "On the CD Flowers the gender opens the famous piece Puspawarna. That is unusual, because the fiddle of the gamelan is there too, and then the fiddle normally begins.",
+          "ref": 128
+        }
+      ],
+      "hear": [
+        {
+          "work": "Ketawang Puspawarna, on the CD Flowers",
+          "by": "Ibu Pringga on the gender, with musicians of the arts school STSI Surakarta",
+          "year": 2002,
+          "what": "The gender begins alone. Listen for two lines, one for each hand.",
+          "ref": 128
+        },
+        {
+          "work": "Ketawang Puspawarna, on Javanese Court Gamelan",
+          "by": "Court gamelan of the Pura Paku Alaman, recorded by Robert E. Brown",
+          "year": 1971,
+          "what": "The same piece at a court in Yogyakarta. It flies through space on the golden record of both Voyager probes.",
+          "ref": 129
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "saron",
+          "vibraphone"
+        ]
+      },
+      "scene": [
+        "court",
+        "chamber",
+        "story",
+        "dance"
+      ],
+      "look": "A long, narrow, upright box with a row of thin golden bars on top. It is about 107 cm long, near 60 cm high and only 20 cm deep. At each end stands a carved wooden post. Between them are a carved board below and a narrow carved rail above, red brown with golden leaves. Between rail and board one sees 14 round tubes side by side, like organ pipes, painted blue or left in metal or bamboo. Over the tubes hang 14 bars, one for each tube, in a slight arch. Each bar is a thin bronze strip, 4 to 5 cm wide, longer at the left and shorter at the right, with a low ridge along both sides of its middle. Two cords, often red, run from post to post through holes in the bars. Between the bars small upright holders of metal or horn carry the cords. The two mallets are short sticks with a flat round disc at the end, like a small wheel, with a padded red edge.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "Surakarta and Central Java, Indonesia",
+        "people": "Javanese people. Bali has its own gender with other hands and other music",
+        "at": [
+          110.82,
+          -7.57
+        ],
+        "ref": 113
+      },
+      "own": [
+        {
+          "text": "ꦒꦼꦤ꧀ꦢꦺꦂ",
+          "lang": "jv",
+          "say": "gen dair"
+        }
+      ],
+      "tones": {
+        "what": "Slendro, a Javanese scale with five nearly equal steps in an octave. Each gamelan has its own version, and no two sets agree. These notes are measured from the sound library of the Javanese gamelan of Casa da Música in Porto.",
+        "notes": [
+          [
+            45,
+            37
+          ],
+          [
+            48,
+            -12
+          ],
+          [
+            50,
+            38
+          ],
+          [
+            53,
+            -41
+          ],
+          [
+            55,
+            22
+          ],
+          [
+            57,
+            46
+          ],
+          [
+            60,
+            -4
+          ],
+          [
+            62,
+            44
+          ],
+          [
+            65,
+            -28
+          ],
+          [
+            67,
+            27
+          ],
+          [
+            69,
+            46
+          ],
+          [
+            72,
+            -2
+          ],
+          [
+            74,
+            46
+          ],
+          [
+            77,
+            -29
+          ]
+        ],
+        "ref": 125
+      },
+      "refs": [
+        125,
+        113,
+        116,
+        119,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131
+      ],
+      "respect": {
+        "text": "Nobody steps over an instrument of a gamelan. People walk around it with care, and players take off their shoes.",
+        "ref": 113
+      }
+    },
+    {
+      "id": "angklung",
+      "name": "Angklung",
+      "also": {
+        "other": [
+          "shaken bamboo rattle",
+          "angklung padaeng"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": "111.232",
+      "from": 1650,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Bamboo tubes that hang loose in a bamboo frame and sing one note when somebody shakes them. One person has one note, so a melody needs a whole group that listens to each other. The oldest one that is left is from the 1600s.",
+      "how": "The frame holds two to four tubes. Each tube has a closed foot with two small teeth that sit in a slot of the bottom rail. A shake makes the feet hit the ends of the slot, many times in a second. Above the foot one side of the tube is cut away like a long tongue, and the closed part below is an air space with the same note. The tubes of one angklung sound the same note in different octaves, or a chord.",
+      "range": {
+        "low": "G2",
+        "high": "C6",
+        "note": "The whole family. One angklung has only one note or one chord.",
+        "ref": 132
+      },
+      "written": {
+        "key": "C",
+        "shift": 0,
+        "clefs": [
+          "treble"
+        ]
+      },
+      "sizes": [
+        {
+          "name": "Height of one in New York (listed as Thai)",
+          "value": 51.2,
+          "unit": "cm",
+          "ref": 134
+        },
+        {
+          "name": "Its width",
+          "value": 27,
+          "unit": "cm",
+          "ref": 134
+        },
+        {
+          "name": "Its longest tube",
+          "value": 48.5,
+          "unit": "cm",
+          "ref": 134
+        },
+        {
+          "name": "Its middle tube",
+          "value": 28.4,
+          "unit": "cm",
+          "ref": 134
+        },
+        {
+          "name": "Its shortest tube",
+          "value": 16.9,
+          "unit": "cm",
+          "ref": 134
+        },
+        {
+          "name": "Diameter of its longest tube",
+          "value": 4,
+          "unit": "cm",
+          "ref": 134
+        }
+      ],
+      "materials": [
+        "black and white bamboo",
+        "rattan cord"
+      ],
+      "quirks": [
+        {
+          "text": "The bamboo is cut only in the two weeks of the year when the cicadas sing, and at least three joints above the ground, so that the plant can grow again.",
+          "ref": 133
+        },
+        {
+          "text": "Nobody can play a tune alone. Each person holds one note. So people in Indonesia use the angklung to teach how to work together.",
+          "ref": 133
+        },
+        {
+          "text": "In August 2023 more than 15,000 people played angklung together in the Bung Karno Stadium in Jakarta. It is a Guinness World Record.",
+          "ref": 132
+        },
+        {
+          "text": "Daeng Soetigna heard an old beggar play an angklung, bought the set from him and used it for music lessons, because violins cost too much. So the school angklung began. Nobody wrote down the name of the beggar.",
+          "ref": 135
+        }
+      ],
+      "hear": [
+        {
+          "work": "Angklung orchestra at the Bandung Conference",
+          "by": "Musicians of Bandung",
+          "year": 1955,
+          "what": "One of the first times that angklung played as an orchestra, at the meeting of the leaders of Asia and Africa.",
+          "ref": 132
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "handbells",
+          "k-long-put"
+        ]
+      },
+      "scene": [
+        "folk",
+        "street",
+        "ceremony",
+        "band"
+      ],
+      "look": "A light, open frame of thin bamboo, about 51 cm high and 27 cm wide, with three hanging tubes. An angklung for a melody in West Java has only two. The frame is higher at the left and lower at the right: three or four thin upright sticks, two or three thin cross sticks, and a thicker bamboo tube as the bottom rail, with a long slot for each tube. Narrow bands of rattan tie all joints. Each tube hangs upright from a cross stick. The left one is the longest, about 48 cm, the middle one about 28 cm, the right one about 17 cm. The lower quarter of each tube is a full round pipe, closed at its foot by the joint. Above that, half of the wall is cut away, so the tube goes on as an open, pointed tongue. At the foot two small teeth stick down into the slot. The bamboo is straw yellow, or dark brown with spots. In a set for a whole scale many of them hang side by side on a long wooden bar.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "West Java and Banten, Indonesia",
+        "people": "Sundanese people",
+        "at": [
+          107.6,
+          -6.9
+        ],
+        "ref": 133
+      },
+      "own": [
+        {
+          "text": "ᮃᮀᮊᮣᮥᮀ",
+          "lang": "su",
+          "say": "ahng kloong"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        132,
+        133,
+        134,
+        135,
+        136,
+        137
+      ],
+      "respect": {
+        "text": "The older angklung belongs to the feasts of the rice and its goddess Dewi Sri. The angklung of the schools is for everybody, and each player shakes one note.",
+        "ref": 132
+      }
+    },
+    {
+      "id": "kulintang",
+      "name": "Kulintang",
+      "also": {
+        "other": [
+          "kulintangan",
+          "kolintang",
+          "gong row"
+        ]
+      },
+      "section": "percussion",
+      "group": "tuned-percussion",
+      "hs": null,
+      "from": 1550,
+      "about": true,
+      "to": null,
+      "back": null,
+      "what": "Eight small bronze gongs lie in a row on two cords and play the melody. In the south of the Philippines and in Borneo it leads a whole family of gongs. By tradition women play it, and today men do too. European travelers saw gong rows like it in the 1500s.",
+      "how": "The gongs lie with the knob up on two tight cords over a wooden frame. The player hits the knobs with two light sticks. The knob makes one clear note much stronger than all others. The cords let the metal ring, and the frame gives the sound some body. The large gong is at one end and the small one at the other. No two sets have the same notes. The player makes up the piece while playing, on a few rhythms that everybody knows.",
+      "range": {
+        "low": "G#4",
+        "high": "Eb6",
+        "note": "One measured set of eight iron gongs, bought at a market in Kundasang in Sabah. Other sets differ.",
+        "ref": 138
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Largest gong of an old set from Borneo, diameter",
+          "value": 202,
+          "unit": "mm",
+          "ref": 140
+        },
+        {
+          "name": "Its height",
+          "value": 89,
+          "unit": "mm",
+          "ref": 140
+        },
+        {
+          "name": "Its weight",
+          "value": 860,
+          "unit": "g",
+          "ref": 140
+        },
+        {
+          "name": "Smallest gong of that set, diameter",
+          "value": 187.5,
+          "unit": "mm",
+          "ref": 140
+        }
+      ],
+      "materials": [
+        "bronze or brass gongs, sometimes iron",
+        "carved wooden frame",
+        "two cords",
+        "two light wooden sticks"
+      ],
+      "quirks": [
+        {
+          "text": "In old Maguindanao houses an unmarried daughter was kept out of sight. When she played the kulintang at a feast, young men could see her at last. The gongs were one of the few ways for young women and men to meet.",
+          "ref": 139
+        },
+        {
+          "text": "Nobody may step over the frame while the gongs lie on it. That is taboo.",
+          "ref": 139
+        },
+        {
+          "text": "It is thought dull to copy another player. A good musician takes a known rhythm and invents something new on the spot, each time.",
+          "ref": 139
+        },
+        {
+          "text": "There is no fixed tuning. Each set has its own notes, so a piece sounds different in the next village.",
+          "ref": 139
+        }
+      ],
+      "hear": [
+        {
+          "work": "The Music of the Magindanao in the Philippines",
+          "by": "Musicians of Dulawan, recorded by José Maceda in 1955",
+          "year": 1961,
+          "what": "The full family of gongs: small ones with the tune, big ones that answer each other, and one drum.",
+          "ref": 141
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "bonang",
+          "gong",
+          "handbells"
+        ]
+      },
+      "scene": [
+        "folk",
+        "dance",
+        "court",
+        "solo"
+      ],
+      "look": "A long, low wooden rack with eight small pot gongs in one straight row. The rack is about as long as a bed and as high as a knee. Its two side boards are carved and painted in bright red, yellow, blue, green and white, with curling fern leaves, the okir pattern, and the ends may rise like the bow of a boat. Two cords run along the open top of the rack. The gongs lie on them, close together, face up. Each gong is as wide as a dinner plate, about 19 to 20 cm, and 8 to 9 cm deep. The face is nearly flat, with a round knob in the middle, as large as half a small egg. The rim bends down and a little inward, so from the side it is a flat pot upside down. The metal is dull brown gold with dark stains, and the knobs shine from the blows. The gongs get only a little smaller from left to right. Two plain light sticks, as long as a forearm, lie across them.",
+      "home": {
+        "region": "southeast-asia",
+        "place": "Mindanao and Sulu, Philippines, also Sabah, Brunei and eastern Indonesia",
+        "people": "Maguindanao, Maranao, Tausug and other peoples",
+        "at": [
+          124.4,
+          7
+        ],
+        "ref": 139
+      },
+      "own": [
+        {
+          "text": "kulintang",
+          "lang": "mdh",
+          "say": "koo lin tahng"
+        }
+      ],
+      "tones": {
+        "what": "The notes of one real set of eight iron gongs, bought at a market in Sabah in Borneo, measured in a laboratory and published in 2023. They follow no piano scale. A set from Mindanao has other notes again.",
+        "notes": [
+          [
+            68,
+            28
+          ],
+          [
+            70,
+            29
+          ],
+          [
+            75,
+            5
+          ],
+          [
+            77,
+            16
+          ],
+          [
+            79,
+            18
+          ],
+          [
+            82,
+            3
+          ],
+          [
+            84,
+            14
+          ],
+          [
+            87,
+            -6
+          ]
+        ],
+        "ref": 138
+      },
+      "refs": [
+        138,
+        139,
+        140,
+        141,
+        142
+      ],
+      "respect": {
+        "text": "Nobody may step over the frame with the gongs on it, and it is silent in mourning and in the daytime of Ramadan. One kind of its music, tagunggo, belongs to trance and ritual dance.",
+        "ref": 139
+      }
+    }
+  ],
+  "refs": [
+    {
+      "title": "Berimbau",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Berimbau",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Berimbau, 4203.2010",
+      "publisher": "Yale Collection of Musical Instruments",
+      "url": "https://music.yale.edu/browse-collection/berimbau-42032010",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saudades (Naná Vasconcelos album)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saudades_(Nan%C3%A1_Vasconcelos_album)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Interplay between musical practices and tuning in the marimba de chonta music",
+      "publisher": "Useche, Hurtado and Demmer, arXiv 1802.10162",
+      "url": "https://arxiv.org/pdf/1802.10162",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "José Antonio Torres Solís",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Antonio_Torres_Sol%C3%ADs",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Note 034, marimba de chonta",
+      "publisher": "Edgardo Civallero, Instru-mentarium",
+      "url": "https://www.instru-mentarium.org/eng/blog/note034.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "La física y los sonidos ancestrales de la marimba de chonta",
+      "publisher": "Agencia de Noticias, Universidad Nacional de Colombia",
+      "url": "https://agenciadenoticias.unal.edu.co/detalle/la-fisica-y-los-sonidos-ancestrales-de-la-marimba-de-chonta",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marimba",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Marimba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Herencia de Timbiquí",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Herencia_de_Timbiqu%C3%AD",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marimba music, traditional chants and dances from the Colombia South Pacific region and Esmeraldas Province of Ecuador",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/marimba-music-traditional-chants-and-dances-from-the-colombia-south-pacific-region-and-esmeraldas-province-of-ecuador-01099",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music of Guatemala",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Music_of_Guatemala",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marimba (2019.0012)",
+      "publisher": "Musical Instruments Museum, Brussels",
+      "url": "https://www.mim.be/en/collection-piece/marimba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Diccionario de la música en Guatemala: música popular y música popular tradicional",
+      "publisher": "Igor de Gandarias, Universidad de San Carlos de Guatemala, 2010",
+      "url": "https://digi.usac.edu.gt/bvirtual/informes/cultura/INF-2010-014.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marimba",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Marimba",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marimbol",
+      "publisher": "Wikipedia, Spanish edition",
+      "url": "https://es.wikipedia.org/wiki/Marimbol",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marímbula",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mar%C3%ADmbula",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marímbula",
+      "publisher": "EcuRed",
+      "url": "https://www.ecured.cu/Mar%C3%ADmbula",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Jolly Boys",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Jolly_Boys",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hang (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hang_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "History, development and tuning of the Hang, by F. Rohner and S. Schärer",
+      "publisher": "PANArt, for the ISMA meeting of 2007",
+      "url": "https://www.hangblog.org/panart/Paper-Hang-2007.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hang, the book of the makers",
+      "publisher": "PANArt",
+      "url": "https://panart.ch/files/documents/PANArt_Buch_EN_110522.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The copyright case about the Hang, December 2026 (in German)",
+      "publisher": "PANArt",
+      "url": "https://panart.ch/de/urheberrecht/urheberrechtsstreit-hang-dezember-2026",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Portico Quartet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Portico_Quartet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Handpan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Handpan",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The sound of the Hang, by A. Morrison and T. Rossing",
+      "publisher": "Archives of Acoustics",
+      "url": "https://acoustics.ippt.pan.pl/index.php/aa/article/download/709/627/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Hang is a work of applied art",
+      "publisher": "PANArt",
+      "url": "https://panart.ch/de/urheberrecht/das-hang-ist-ein-werk-der-angewandten-kunst-die-entscheidung-des-obergerichts-des-kantons-bern",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hang 2007 vertical.ogg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hang_2007_vertical.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hang 2005 horizontal.ogg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hang_2005_horizontal.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Decision of the commercial court of the canton of Bern, 16 June 2026 (in German)",
+      "publisher": "PANArt",
+      "url": "https://panart.ch/de/urheberrecht/entscheids-des-handelsgerichts-des-kantons-bern-vom-16-juni-2026",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "From baroque to moonscape",
+      "publisher": "Yale Alumni Magazine",
+      "url": "https://www.yalealumnimagazine.com/articles/5005-from-baroque-to-moonscape",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Conclave (soundtrack)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Conclave_(soundtrack)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Les Structures Sonores",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Les_Structures_Sonores",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cristal Baschet",
+      "publisher": "Thomas Bloch",
+      "url": "https://www.thomasbloch.net/en_cristal-baschet.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Cristal Baschet, by F. Gautier and others",
+      "publisher": "ISMA 2010, Laboratoire d'Acoustique Musicale",
+      "url": "https://www.lam.jussieu.fr/Publications/Conferences/ISMA2010_Gautier.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cristal Baschet",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cristal_Baschet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cristal Baschet",
+      "publisher": "Wikipedia",
+      "url": "https://fr.wikipedia.org/wiki/Cristal_Baschet",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Jal tarang (from Emil Richards Collection).jpg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Jal_tarang_(from_Emil_Richards_Collection).jpg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Water play: Tamil Nadu's lone jalatharangam artiste",
+      "publisher": "The Hindu",
+      "url": "https://www.thehindu.com/entertainment/music/tamil-nadus-lone-jalatharangam-artiste-anayamapatti-s-ganesan-talks-about-the-art-of-creating-music-with-water-filled-bowls/article24772039.ece",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cup full of melody, by H. Ramakrishnan",
+      "publisher": "The Hindu",
+      "url": "https://www.thehindu.com/features/friday-review/music/Cup-full-of-melody/article16837638.ece",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Seetha Doraiswamy",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Seetha_Doraiswamy",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Jal tarang",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jal_tarang",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Jaltarang",
+      "publisher": "Wikipedia (German)",
+      "url": "https://de.wikipedia.org/wiki/Jaltarang",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Malinke xylophone, Guinea, measured by Gilbert Rouget and Jean Schwarz (1969)",
+      "publisher": "Scale Library, Database of Musical Scales (DaMuSc)",
+      "url": "https://scalelibrary.org/scales/damusc/Guinea_Malinke_01/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cultural space of Sosso-Bala",
+      "publisher": "UNESCO",
+      "url": "https://ich.unesco.org/en/RL/cultural-space-of-sosso-bala-00009",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bala, Malinke, 19th century",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/501109",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Balafon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Balafon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Neba Solo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Neba_Solo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kélétigui Diabaté",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/K%C3%A9l%C3%A9tigui_Diabat%C3%A9",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Versilian Community Sample Library, folders Balafon and Slit Drum",
+      "publisher": "Versilian Studios, GitHub",
+      "url": "https://github.com/sgossner/VCSL",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Balafon sample library",
+      "publisher": "Hugo Kant",
+      "url": "https://hugokant.com/samples/balafon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Le son du balafon traditionnel, by KONE IF",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Le_son_du_balafon_traditionnel.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Automatic Recognition of Persian Musical Modes in Audio Musical Signals (PhD thesis by the santur player Peyman Heydarian, pages 27 to 33)",
+      "publisher": "London Metropolitan University",
+      "url": "https://repository.londonmet.ac.uk/1190/1/HeydarianPeyman%20-%20%20PhD%20Full%20Thesis.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Santur",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Santur",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Faramarz Payvar",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Faramarz_Payvar",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hossein Dehlavi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hossein_Dehlavi",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tehran",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tehran",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Iran xi. Music (Bruno Nettl)",
+      "publisher": "Encyclopaedia Iranica",
+      "url": "https://www.iranicaonline.org/articles/iran-xi-persian-music/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bianzhong of Marquis Yi of Zeng",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bianzhong_of_Marquis_Yi_of_Zeng",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Zeng bells: table of the measured strike tones",
+      "publisher": "Neuroscience of Music",
+      "url": "https://www.neuroscience-of-music.de/Bellstab.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bell tuning in ancient China, by Martin Braun",
+      "publisher": "Neuroscience of Music",
+      "url": "http://www.neuroscience-of-music.de/Zengbells.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Prehistory of Chinese Music Theory, by Robert Bagley",
+      "publisher": "Proceedings of the British Academy 131",
+      "url": "https://www.thebritishacademy.ac.uk/documents/2010/pba131p041.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tomb of Marquis Yi of Zeng",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tomb_of_Marquis_Yi_of_Zeng",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tan Dun",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tan_Dun",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bianzhong",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bianzhong",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "편경 (Pyeongyeong)",
+      "publisher": "Wikipedia (Korean)",
+      "url": "https://ko.wikipedia.org/wiki/%ED%8E%B8%EA%B2%BD",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "편경 (Pyeongyeong)",
+      "publisher": "National Gugak Center, Encyclopedia of Korean Music",
+      "url": "https://www.gugak.go.kr/ency/topic/view/86",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Annals of King Sejong, 1 January of his 15th year (1433), third entry",
+      "publisher": "National Institute of Korean History",
+      "url": "https://sillok.history.go.kr/id/kda_11501001_003",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "종묘 제례악 (Jongmyo jeryeak)",
+      "publisher": "Wikipedia (Korean)",
+      "url": "https://ko.wikipedia.org/wiki/%EC%A2%85%EB%AC%98%EC%A0%9C%EB%A1%80%EC%95%85",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "여민락 (Yeominrak)",
+      "publisher": "Wikipedia (Korean)",
+      "url": "https://ko.wikipedia.org/wiki/%EC%97%AC%EB%AF%BC%EB%9D%BD",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tandile Mandela: The Revival and Revitalization of Musical Bow Practice in South Africa, 2005",
+      "publisher": "University of Cape Town",
+      "url": "https://open.uct.ac.za/bitstreams/e505fc47-0085-4429-8fd9-31e05b3b8cb3/download",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Uhadi musical bow",
+      "publisher": "Wikipedia, the free encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Uhadi_musical_bow",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Nofinishi Dywili",
+      "publisher": "Wikipedia, the free encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Nofinishi_Dywili",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pusetso Nyabela: Re-appropriating Seven of Lesotho’s Musical Instruments, 2022",
+      "publisher": "Morija Museum & Archives, Lesotho",
+      "url": "https://www.morijamuseum.org/_files/ugd/eedfa1_dd243f2a08bf4fe7a6ef58f6e3b78e6f.pdf?index=true",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lady Frere",
+      "publisher": "Wikipedia, the free encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Lady_Frere",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "John Campbell: Travels in South Africa, 1815",
+      "publisher": "Internet Archive",
+      "url": "https://archive.org/stream/travelsinsouthaf00camp/travelsinsouthaf00camp_djvu.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Scala scale archive: mbira_banda2.scl, the mbira of Mubayiwa Bandambira",
+      "publisher": "Huygens-Fokker Foundation",
+      "url": "https://www.huygens-fokker.org/docs/scales.zip",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mbira",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mbira",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Perminus Matiure: Archiving the cultural legacy of mbira dzavadzimu, 2013",
+      "publisher": "University of KwaZulu-Natal",
+      "url": "https://researchspace.ukzn.ac.za/server/api/core/bitstreams/41d05d21-4cde-48af-abb9-9df6297779cc/content",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The mbira instrument",
+      "publisher": "MBIRA, the non-profit organization",
+      "url": "https://mbira.org/what-is-mbira/mbira-music/the-mbira-instrument/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Stella Chiweshe",
+      "publisher": "Wikipedia, the free encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Stella_Chiweshe",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "João dos Santos: Ethiopia Oriental, 1609, in Records of South-Eastern Africa, volume 7",
+      "publisher": "Internet Archive",
+      "url": "https://archive.org/stream/recordsofsouthea07theaiala/recordsofsouthea07theaiala_djvu.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "How to tune your mbira",
+      "publisher": "MBIRA, the non-profit organization",
+      "url": "https://mbira.org/learn-mbira/how-to-tune-your-mbira/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "E. Oliveira and V. Debut: Geometry and tuning assessment of timbilas through non-destructive reverse engineering techniques",
+      "publisher": "Sociedad Española de Acústica",
+      "url": "https://www.sea-acustica.es/archivo/publicaciones/ID90.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Chopi Timbila",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/chopi-timbila-00133",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "DaMuSc, a database of measured musical scales",
+      "publisher": "J. M. McBride and others",
+      "url": "https://github.com/jomimc/DaMuSc",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mbila, object 501108",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/501108",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Timbila",
+      "publisher": "Wikipedia, die freie Enzyklopädie",
+      "url": "https://de.wikipedia.org/wiki/Timbila",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Brian Hogan: Locating the Chopi Xylophone Ensembles of Southern Mozambique, 2006",
+      "publisher": "Ethnomusicology Review, UCLA",
+      "url": "https://ethnomusicologyreview.ucla.edu/journal/volume/11/piece/513",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Letter of André Fernandes of December 5, 1562, in Records of South-Eastern Africa, volume 2",
+      "publisher": "Internet Archive",
+      "url": "https://archive.org/stream/recordsofsouthea02theaiala/recordsofsouthea02theaiala_djvu.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "G. Condominas: Le lithophone préhistorique de Ndut Lieng Krak, BEFEO 45, 1952",
+      "publisher": "École française d'Extrême-Orient, copy at OpenArchaeoBib",
+      "url": "https://os.pennds.org/archaeobib_filestore/pdf_articles/BEFEO/1952_45_2_Condominas.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Đàn đá",
+      "publisher": "Wikipedia in Vietnamese",
+      "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Đàn đá, lithophone",
+      "publisher": "Vietnam National Authority of Tourism",
+      "url": "https://vietnamtourism.vn/index.php/about/items/1889",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Đàn đá Khánh Sơn",
+      "publisher": "Wikipedia in Vietnamese",
+      "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1_Kh%C3%A1nh_S%C6%A1n",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lithophone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lithophone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "K'lông pút",
+      "publisher": "Wikipedia in Vietnamese",
+      "url": "https://vi.wikipedia.org/wiki/K%27l%C3%B4ng_p%C3%BAt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "K'lông pút",
+      "publisher": "Vietnam National Authority of Tourism",
+      "url": "https://vietnamtourism.vn/index.php/about/items/1886",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Tran Quang Hai: Music of the Montagnards of Vietnam",
+      "publisher": "BWW Society",
+      "url": "https://bwwsociety.org/feature/montagnards.htm",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Âm điệu Klông-pút mãi vang vọng trong đời sống người Xơ Đăng, 2023",
+      "publisher": "Dân tộc và Phát triển, VietNamNet",
+      "url": "https://dantocphattrien.vietnamnet.vn/am-dieu-klong-put-mai-vang-vong-trong-doi-song-nguoi-xo-dang-49121.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hòa tấu đàn K'lông pút: Giã gạo đêm trăng",
+      "publisher": "Bảo tàng Văn hóa các dân tộc Việt Nam, disanso.vn",
+      "url": "http://disanso.vn/vidman/video/259/hoa-tau-dan-k-long-put-gia-gao-dem-trang",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "N. Wisuttipat: Relative Nature of Thai Traditional Music through its Tuning System, 2015",
+      "publisher": "International Journal of Creative and Arts Studies",
+      "url": "https://distantreader.org/stacks/journals/ijcas/ijcas-1441.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ranat ek",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ranat_ek",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ranat ek, 20th century",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/503306",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Overture",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Overture",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Music of Thailand, booklet of FE 4463, notes by Howard K. Kaufman, 1960",
+      "publisher": "Smithsonian Folkways Recordings",
+      "url": "https://folkways-media.si.edu/docs/folkways/artwork/FW04463.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "File:Thai classical music scale.ogg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Thai_classical_music_scale.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Burmese Folk and Traditional Music, booklet of FE 4436, notes by Maung Than Myint, 1953",
+      "publisher": "Smithsonian Folkways Recordings",
+      "url": "https://folkways-media.si.edu/docs/folkways/artwork/FW04436.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "L. Chiarofonte: Music for Spirit Possession Cults in Burma, Myanmar",
+      "publisher": "Fondazione Giorgio Cini",
+      "url": "https://www.cini.it/wp-content/uploads/2026/01/1_Chiarofonte-Birmania_ENG05.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hsaing waing, late 19th century",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/501804",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kyaw Kyaw Naing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kyaw_Kyaw_Naing",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Traditional Burmese Musical Instruments",
+      "publisher": "Asia Society",
+      "url": "https://asiasociety.org/traditional-burmese-musical-instruments",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hsaing waing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hsaing_waing",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Pat waing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pat_waing",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gamelan Music Dataset, 2023",
+      "publisher": "Zenodo",
+      "url": "https://zenodo.org/records/8333916",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sumarsam: Introduction to Javanese Gamelan",
+      "publisher": "Wesleyan University",
+      "url": "https://sumarsam.faculty.wesleyan.edu/files/2023/01/1_Introduction_to_Javanese_Gamelan.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bonang barung, late 19th century",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/501379",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "084 bonang barung",
+      "publisher": "Koizumi Fumio Memorial Archives, Tokyo University of the Arts",
+      "url": "https://www.geidai.ac.jp/labs/koizumi/gcat0/english/html-text/084.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "T. S. Raffles: The History of Java, 1817",
+      "publisher": "Project Gutenberg",
+      "url": "https://www.gutenberg.org/cache/epub/49843/pg49843.txt",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Javanese Court Gamelan (album, 1971)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Javanese_Court_Gamelan",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bonang",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bonang",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A Javanese Gamelan Sound Library, booklet",
+      "publisher": "gamelan.gs",
+      "url": "https://gamelan.gs/booklet/a-javanese-gamelan-sound-library/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gendhing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gendhing",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Saron (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saron_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "048 saron barung",
+      "publisher": "Koizumi Fumio Memorial Archives, Tokyo University of the Arts",
+      "url": "https://www.geidai.ac.jp/labs/koizumi/gcat0/english/html-text/048.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "047 saron demung",
+      "publisher": "Koizumi Fumio Memorial Archives, Tokyo University of the Arts",
+      "url": "https://www.geidai.ac.jp/labs/koizumi/gcat0/english/html-text/047.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "049 saron panerus",
+      "publisher": "Koizumi Fumio Memorial Archives, Tokyo University of the Arts",
+      "url": "https://www.geidai.ac.jp/labs/koizumi/gcat0/english/html-text/049.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "CDM gamelan sample library: recordings of the Javanese gamelan of Casa da Música, Porto",
+      "publisher": "Digitópia, Casa da Música",
+      "url": "https://github.com/Digitopia/CDM-GAMELAN-SAMPLE-LIBRARY",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "051 gendèr barung",
+      "publisher": "Koizumi Fumio Memorial Archives, Tokyo University of the Arts",
+      "url": "https://www.geidai.ac.jp/labs/koizumi/gcat0/english/html-text/051.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sumarsam: Learning gendèr",
+      "publisher": "Wesleyan University",
+      "url": "https://sumarsam.faculty.wesleyan.edu/files/2023/01/5_Learning_Gender.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Flowers, CD booklet with notes by Sumarsam",
+      "publisher": "Yantra Productions, gamelan.to",
+      "url": "http://www.gamelan.to/flowers/flowersBOOKLET.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Puspawarna",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Puspawarna",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gendèr",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gend%C3%A8r",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "gender: Javanese",
+      "publisher": "Wiktionary",
+      "url": "https://en.wiktionary.org/wiki/gender",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Angklung",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Angklung",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Indonesian Angklung",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/indonesian-angklung-00393",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Angklung, first half of the 20th century",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/505675",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Daeng Soetigna",
+      "publisher": "Wikipedia in Indonesian",
+      "url": "https://id.wikipedia.org/wiki/Daeng_Soetigna",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "File:Manuk dadali (angklung).ogg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Manuk_dadali_(angklung).ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Angklung Sound, Freddie I. Hofman, 2005",
+      "publisher": "Internet Archive",
+      "url": "https://archive.org/details/angklung_Sdo1",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "S. Hamdan et al.: modes of vibration and sound of eight kulintangan gongs, 2023",
+      "publisher": "Pertanika Journal of Science and Technology",
+      "url": "http://journals-jd.upm.edu.my/resources/files/Pertanika%20PAPERS/JST%20Vol.%2031%20(2)%20Mar.%202023/24%20JST-3613-2022.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kulintang",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kulintang",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kulintang, nine gongs, Borneo, 19th century",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/501420",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "The Music of the Magindanao in the Philippines, booklet of FE 4536, notes by José Maceda, 1961",
+      "publisher": "Smithsonian Folkways Recordings",
+      "url": "https://folkways-media.si.edu/docs/folkways/artwork/FW04536.pdf",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "File:Sinulog a Kamamatuan Ver. 1.ogg",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Sinulog_a_Kamamatuan_Ver._1.ogg",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Marimba de Tecomates",
+      "publisher": "Tomás Morales Calgua, on YouTube",
+      "url": "https://www.youtube.com/watch?v=Ms8TPzPa0zo",
+      "read": "2027-01-01"
+    }
+  ]
+}

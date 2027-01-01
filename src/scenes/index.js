@@ -1,11 +1,14 @@
-// The scenes, in the order of the menu: first what one looks at, then what one does, then what explains it. docs/SCENES.md tells more about this order. suits: the style in which a scene opens until the visitor picks one. look: the same for one page, by its address: the technique of the time that the page shows.
+// The scenes, in the order of the menu: first what one looks at, then what one does, then what explains it. docs/SCENES.md tells more about this order. suits: the style in which a scene opens until the visitor picks one. look: the same for one page, by its address: the technique of the time that the page shows. far: its files are large, so nobody gets them ahead of time.
 import { AGES, eraOf, eraOfPiece } from '../core/ages.js';
 import { catalogue, modelOf } from '../instruments/index.js';
 const of = era => AGES[era - 1]?.style;
+/** The style sheet of a scene that index.html does not name. Nobody sees the scene without it. */
+const sheets = {}, sheet = name => (sheets[name] ??= new Promise(r => document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL(`${name}.css`, import.meta.url), onload: r, onerror: r }))));
 export const scenes = [
   { id: 'stage', name: 'Stage', suits: 'copper', look: arg => { const year = +/(\d{4})$/.exec(arg)?.[1]; return year && of(eraOf(year)); }, load: () => import('./stage.js') },
   { id: 'field', name: 'Instruments', suits: 'ages', load: () => import('./field.js') },
   { id: 'workshop', name: 'Workshop', suits: 'copper', look: arg => of((modelOf(arg) || catalogue[0]).era), load: () => import('./workshop.js') },
+  { id: 'world', name: 'World', suits: 'chromo', far: true, load: () => Promise.all([import('./world.js'), sheet('world')]).then(([m]) => m) },
   { id: 'join', name: 'Take part', suits: 'chromo', load: () => import('./join.js') },
   { id: 'play', name: 'How to play', suits: 'poster', load: () => import('./play.js') },
   { id: 'practice', name: 'Practice', suits: 'chromo', load: () => import('./practice.js') },

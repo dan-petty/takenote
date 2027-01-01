@@ -1,7 +1,7 @@
 // Runs in the browser for tools/sound/clicks.mjs. It plays notes with the player of the page and looks for steps that the instrument does not make.
 // A step is a corner in the line of samples: the third difference shows it. A real stroke has corners too, so each place is compared with the same note in a second recording that has perfect gates and no end.
 import { Player } from '../../src/sound/player.js';
-const RATE = 48000, root = new URL('../../', import.meta.url), sounds = await (await fetch(new URL('data/sounds.json', root))).json(), buffers = new Map(), rest = (ms = 0) => new Promise(r => setTimeout(r, ms)), db = v => (v > 1e-7 ? +(20 * Math.log10(v)).toFixed(1) : -140);
+const RATE = 48000, root = new URL('../../', import.meta.url), sounds = { items: Object.assign({}, ...await Promise.all(['sounds', 'sounds-world'].map(async f => (await (await fetch(new URL(`data/${f}.json`, root))).json()).items))) }, buffers = new Map(), rest = (ms = 0) => new Promise(r => setTimeout(r, ms)), db = v => (v > 1e-7 ? +(20 * Math.log10(v)).toFixed(1) : -140);
 export const list = () => sounds.items;
 
 // ---- What the sources do ----

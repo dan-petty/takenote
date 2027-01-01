@@ -2,7 +2,7 @@
 
 Each sound says what it is: **a recording**, with its source and license, or **calculated**, with the model and the measures behind it. The page never calls a calculated sound "the sound of a serpent". It says "calculated from a tube of 2.4 m".
 
-`data/sounds.json` has one entry for each instrument id. The tool writes this file: `python tools/sound/build.py --merge` joins the manifests `tools/sound/<group>.json`.
+`data/sounds.json` has one entry for each instrument id, and `data/sounds-world.json` the same for the regional instruments of the world. The player asks for the second file when the first one does not know the instrument. The tool writes both: `python tools/sound/build.py --merge` joins the manifests `tools/sound/<group>.json`, and those with the name `world-<group>.json` make the list of the world.
 
 ## Recordings
 
@@ -28,11 +28,12 @@ Each sound says what it is: **a recording**, with its source and license, or **c
 - `clean` (0 to 1) also turns down what lies between the partials of a note: other strings that still ring, the room, breath. It is the share that stays, for example .25.
 - A bowed note from a piece of music, with the key `woven`: the first piece has the start of the note, and the others are more bows of the same note. The tool brings all of them to one pitch, joins them so that no partial is lost, and lets them go round. Each bow keeps its own movement, so the note stays alive. Take bows of .3 seconds or more, and three or more of them for each note. `clean` is needed too. `keep` (0 to 1, normally 1) is the share of the movement in the pitch that stays, `calm` (normally .6) the share of the swell that goes away, and `joint` (normally .2) the seconds from one bow to the next. `"14.2,15.1,58"` is a piece that was played on the nearby key 58. Say in `what` that the notes were joined.
 - The sound of a video (`.webm`) needs `ffmpeg`. Nothing else does.
-- One file in a large zip: `"https://.../archive.zip!/folder/a.wav"`. The server must send pieces (HTTP range).
+- One file in a large zip: `"https://.../archive.zip!/folder/a.wav"`. The server must send pieces (HTTP range). Write a `#` in the name of a file as `%23`: after a `#` the tool reads the piece of the recording.
+- `low`: takes away rumble below this pitch in hertz, for example 30, and a middle line that is not at zero. For one note only: `"a.wav#t=1,3&low=30"`. Choose a value well below the note.
 - Voices together: `["bass 60", "tenor 60"]` mixes notes that are already built. The match of the loop is low there, because the voices do not move together: check the loudness over the cross-fade instead.
 - One note each 3 to 4 semitones, 6 to 12 for each instrument. A shift of more than 3 semitones changes the character of the sound.
 - `kind`: `hold` (a loop goes on while the key is down), `ring` (it dies away by itself; add `"damped": true` if it stops with the key, as on a piano), `hit` (no pitch, played as it is; the numbers are those of the pads).
-- `pads`, for `hit` with more than one recording: `[[36, "Long kick"], [46, "Open hi-hat"]]`. The page of the instrument shows a field with this name for each one, and "Hear it" plays them in this order. The usual stroke comes first. Without a field nobody can hear the recording.
+- `pads`, for `hit` with more than one recording, and for a calculated drum or rattle with more than one stroke: `[[36, "Long kick"], [46, "Open hi-hat"]]`. The page of the instrument shows a field with this name for each one, and "Hear it" plays them in this order. The usual stroke comes first. Without a field nobody can hear the recording.
 - `what`: what one hears, in a few words: the instrument, how it is played, the player or the maker if the source tells.
 - `sec`, `fade` (the longest cross-fade in the loop, .25 s; the tool takes a shorter one when the pitch moves and the loudness gets a hole there), `even` (0 to 1, how much of a slow swell goes away), `gain` (1 is normal; it needs no new build, only `--merge`), `release` (seconds), `lufs` (loudness, normally -20), `pack` (0 to 1, normally .6: how hard the MP3 is packed; .45 for a low string, because at .6 one hears more noise between its partials), `checked`: why the pitch cannot be measured (bells, timpani), and how you made sure.
 - A recording is not always better. Compare it by ear with the sound that is there, and hide which is which. In such a comparison the calculated sound was better for the archtop guitar, combo organ, electric guitar, electric violin, English horn, flugelhorn, harmonium, roto-toms, sheng, thunder sheet, tin whistle and twelve-string guitar. Compare again before you give one of these a recording.
@@ -64,17 +65,40 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 ```
 
 - Electronic instruments use nodes of the browser: they are close to the real circuit, so this is their true way.
-- Models of strings and tubes fill a `Float32Array` with plain arithmetic, in a function without browser code: `string({ hz, rate, seconds, ... }) => { data, loop }`. Then Node can test the pitch. `played()` plays the result. A note must be ready in less than 30 ms.
+- Models of strings and tubes fill a `Float32Array` with plain arithmetic, in a function without browser code: `string({ hz, rate, seconds, ... }) => { data, loop }`. Then Node can test the pitch. `played()` plays the result. A note must be ready in less than 30 ms. Those of the world may need longer, because a worker makes them: see below.
 - The parameters are real measures where possible: string length, place of the pluck, bore, tube length.
 - A gate has its first value before its first event, and a fade is a sound of its own: use `src/sound/gate.js`. Do not write a fade into a gain at `currentTime`: Firefox reads it some milliseconds late, the gain jumps into the middle of the fade, and one hears a click. `node tools/sound/clicks.mjs firefox --ids=violin` looks for such steps at the start, at the end and in the loop.
 - Chromium gives the sound out of a `WaveShaper` with `oversample` 3 to 4 ms late. An envelope that opens at once is then half open when the sound comes, and the note begins with a click. In `electric.js` make the `vca()` after the `shape()`: it waits. A filter behind a shaper opens with `sweep()`: Firefox moves a filter only every 3 ms, so a fast one is open before the sound comes. A test checks each instrument.
 - A converter of few bits makes a soft tail silent too early. In a drum machine such as the TR-909 the sound falls behind the converter: use `falling()`.
+- What sounds electric can be measured: harmonics that all lie on one smooth curve and never move, and no noise between them. In recordings of reed pipes and fiddles each harmonic moves by 3 to 4 dB in a held note. In recordings of plucked strings the partials lie 6 to 10 dB off the curve. `near()` in `world-air.js`, `stirred()` in `world-strings-2.js` and `hill` in a body do this. Compare with a real recording, for there are exceptions: a mouth organ hardly moves, and a santur is bright.
 - No random clicks, no note louder than a recording (about -20 LUFS), nothing that sounds on after `end`.
 - A filter that rings on after a short pulse needs `awake()` at its input: a browser may stop a filter whose input is silent, and only a live context shows it. Test such a sound with `app.sound.play`, not only in an `OfflineAudioContext`.
 
+### Instruments of the whole world
+
+An instrument of a living tradition gets single notes and single strokes only. No words on a talking drum, no signal, no melody and no ritual music. A near relative is never called the instrument itself: `what` names it. When there is no free recording, and no source gives the pitch, the instrument stays silent, and the page says why and where one can hear its players (`silent` in [DATA.md](DATA.md)).
+
+| File | What it calculates |
+| --- | --- |
+| `world.js` | Nothing: it joins the others. `there()` in `recipes.js` gets it when the first of these sounds is to play, so no other page loads them |
+| `world-air.js` | Flutes, reeds, mouth organs and long trumpets |
+| `world-strings-1.js` | Plucked strings on a skin or a thin board, from the size and the weight of both. Also a likembe with an amplifier, a Chapman Stick and an Otamatone |
+| `world-strings-2.js` | Fiddles, bows at the mouth, and lutes and zithers whose strings come in bundles, hum along, or bend |
+| `world-struck.js` | Drums, bars, gongs, rattles, tubes that are struck or shaken, and the uhadi, a bow that is struck |
+| `early.js`, `calculate.js` | No sound: they make the notes of the files above before a hand plays them, in a worker |
+| `world-recorded-1.js` | Strings that touch the bridge while they swing, and a bow that wakes other strings |
+
+- A fiddle is a sawtooth that goes through a filter of its body. Where a free recording exists, the filter was measured there. No sound of the recording is in the result, and `basis` names the measure.
+- What two of these files need is in `tone.js`, `sinc.js` or `strings.js`. Look there first: `smooth`, `keyOf`, `nearest`, `shut`, `bent`, `MADE`.
+- `tones` in `with`: `[[69, 43], [71, 6]]` are the only notes that the instrument has, as key and cents. The recipe plays the nearest one. The recipes of `world-air.js`, `world-strings-1.js` and `world-recorded-1.js` know it. In `world-struck.js` the same name means the partials of a bar or a bowl.
+- `recipe()` in `acoustic.js` keeps these names in `with` for itself: `at`, `force`, `free`, `release`, `answers`, `hum`, `buzz`. A voice sees `force` only in a few steps, and the others not at all. So give a number of your own another name.
+- A note of the world needs 25 ms on a fast computer, the slowest one 100 ms, and a phone four times as long. So the page never calculates it while somebody plays. `expect()` in `player.js` hears which keys are in reach. `early.js` gives these notes to the worker in `calculate.js`, one after the other, up to 5 million samples, and keeps them. On a page with a processor four times slower the notes of a scale then begin 7 to 9 ms after their keys. Before, it was 30 to 370 ms.
+- Each note has three or four versions, and the worker makes only one of them ahead. When another one is its turn, the one that is there plays, and the worker makes the other one for the next time. So give a new voice the parameter `take`, and no values that change with each note.
+- A new recipe that dies away belongs into `STRUCK` in `src/core/pace.js`. Otherwise the players hold it like a flute, and the instrument falls silent in the middle of a step. A test finds a recipe that was forgotten.
+
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, grow }`. `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend, grow }`. `bend` is how many half steps a note lies beside its key. `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
@@ -264,6 +288,7 @@ Since version 151 Firefox gives each `AudioContext` on Android a buffer of 6 ms,
 - A piece has 1 second in its element (`PIECE` in `by-file.js` is what comes on top). Nobody plays with it, and the page draws a lot while it sounds. With a processor that is 4 to 6 times slower, the page stood still for .3 to .8 seconds then. In a recording with such a page, .6 seconds had two holes of .8 seconds, and 1 second had none. So a piece ends about a second after Stop, and a new volume takes as long. The next piece waits until that end, because two pieces at once are noise.
 - With a smaller `Reel.near` the sound answers faster, but it can get holes. In Firefox 159 on Linux they begin between .15 and .2 seconds, and a slower sound server needs more. `waiting` events do not tell it. A clock that loses .04 seconds does: then `Reel.near` grows by .1, up to .8. A page that stood still for more than .1 second keeps more ready for some seconds.
 - Notes that begin in the same task are one element. At most 12 elements sound. The notes on the keys wait in elements of their own (at most 26), so a key has its sound at once. `expect(id, notes, { dur, force })` does the same for a note that the page will play as an answer.
+- An instrument with an own scale (`tones` in its data) gives each note as `{ note, bend }`, with `bend` in half steps, from `tone()` of `src/core/tuning.js`. The two ways to play and the tape of a piece take it, and a note that waits is kept under its key and its `bend`.
 - When a key goes up, the note fades in .04 to .1 seconds, as its instrument does. A note that dies away slowly gets its real end from the worker, up to half a second later.
 - The clicks of a metronome, the tone of the page Sound and a piece that somebody conducts are written into an element that already plays: `Reel.more` makes the next samples when the element needs them.
 - `currentTime` moves in steps of about 40 ms. `Ear` in `clock.js` takes the highest of the last quarter of a second, as for the sound card.
@@ -292,6 +317,7 @@ A visitor listens and reads at the same time. So what plays by itself never hurr
 | --- | --- |
 | Instruments, Play the years | The new instruments of some years. Up to four of them hold a chord |
 | Instruments, a key that is held down | One instrument, then the next one that has this note. A tune with short notes stays on one instrument |
+| World, a key | The chosen instrument. Without one a tune stays on the instrument of its first key, and after a rest of a bar another one may begin (`who()` in `pace.js`) |
 | Stage, Play the years | One ensemble, without a sound |
 | Stage, Let them come in | A few related groups (`src/core/entrance.js`). At the end all play one chord. A player is lit while one hears him |
 | Range, Hear this note, by section | Up to six players of one section (`turns()` in `src/core/entrance.js`). A section that does not have the note joins in the nearest octave (`octave()` in `src/core/ranges.js`) |
@@ -301,5 +327,6 @@ In the Range the visitor chooses what comes after a step. "One at a time": the s
 
 - Up to 24 instruments sound at once, and up to 3 synthesizers of them. Then the first ones make room: their light goes out, and the words say so. We measured the mixer on a busy computer: 24 held tones need 7 % of the time that they sound, 48 need 15 %, and a slow phone is about ten times slower.
 - `spare(sound, noteOf)` in `pace.js` loads one recording of each instrument, the nearest one to the note. For A4 on 150 instruments these are 1.2 MB of 11.5 MB.
+- An instrument with its own scale plays only by itself: one at a time, by instrument.
 
 Test a new player with the ear and with a watch: note when each sound begins, who plays it, and how long each text stands.

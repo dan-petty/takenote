@@ -16,7 +16,7 @@ test('a page that the visitor opens is a step of the Back button, and nothing el
 });
 test('the help box names each key of the page', async () => {
   const { KEYS } = await import('../help.js'), line = text('src/app.js').split('\n').find(l => l.startsWith("addEventListener('keydown'")), used = new Set([...line.matchAll(/k === '([^']+)'/g)].map(m => m[1])), keys = KEYS.flatMap(k => k[0]); assert.ok(line.includes('/^arrow/')); used.add('arrow');
-  assert.deepEqual(keys.filter(k => !/[1-9]/.test(k)).sort(), [...used].sort()); assert.deepEqual([keys.filter(k => /[1-9]/.test(k)), scenes.length], [['1', '9'], 10], 'one number for each scene, and 0 for the tenth');
+  assert.deepEqual(keys.filter(k => !/[1-9]/.test(k)).sort(), [...used].sort()); assert.deepEqual([keys.filter(k => /[1-9]/.test(k)), scenes.length], [['1', '9'], 11], 'one number for each of the first nine scenes, 0 for the tenth, and none for the last one');
 });
 test('a visitor can switch off the commands of single keys', async () => {
   const kept = new Map(); globalThis.localStorage = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) }; const { letters } = await import('../keys.js'); assert.equal(letters.on, true); letters.on = false; assert.equal(letters.on, false); assert.deepEqual([...kept.values()], ['off']);

@@ -15,6 +15,11 @@ export function skin(rows, hint, { around = false, ends = false, flip = false } 
   const tri = [...cap(rows[0], !flip), ...cap(rows[n - 1], flip)], out = new T.BufferGeometry(); out.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); out.setIndex([...idx, ...tri]); out.computeVertexNormals(); return mesh(out, hint);
 }
 
+/** Flat faces with sharp edges between them, for what is carved or folded. */
+export const facets = m => { m.geometry = m.geometry.toNonIndexed(); m.geometry.computeVertexNormals(); return m; };
+/** Straight rods as one mesh: [[from, to, radius], ...]. Four sides are enough for a thing that is thin. */
+export const beams = (k, list, hint, sides = 4) => k.weld(k.group(list.map(([a, b, r]) => k.bar(a, b, r, {}, sides))), hint);
+
 /** Points along a chain of cubic Bezier curves in the plane. from: [x, y]; each part: [c1, c2, to]. */
 export function curve(from, parts, n = 12) {
   const out = [from]; let p = from;

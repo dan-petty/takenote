@@ -5,13 +5,14 @@ import { library } from '../core/library.js';
 import { modelOf } from '../instruments/index.js';
 import { M } from '../core/materials.js';
 import { C_AIR, hz, pretty } from '../core/music.js';
-import { button, cite, credits, el } from '../core/notes.js';
+import { button, cite, credits, el, silence } from '../core/notes.js';
 import { turns } from '../core/entrance.js';
 import { BEAT, dies, gentle, spare } from '../core/pace.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
 import { person } from '../instruments/build/player.js';
 import { ofNodes } from '../sound/acoustic.js';
 import { perform } from '../sound/perform.js';
+import { tone } from '../core/tuning.js';
 import * as R from '../core/ranges.js';
 
 // One unit is the width of a white key, 23.5 mm on a piano. LONG, TALL: a white key. RISE: how far a black one stands above it. DIP: how far a key goes down.
@@ -37,11 +38,11 @@ let last = null; // the note that was lit stays lit from one visit to the next
 export default {
   async build({ eng, calls, kit, data, side, refresh, arg = '', setArg, open, sound, still }) {
     const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), phone = eng.w <= 620, root = new T.Group(), o = new T.Object3D();
-    const [lib, small, sounds] = await Promise.all([library(data), smalls(), data('sounds').catch(() => ({ items: {} }))]), all = [...lib.values()], rows = R.pitched(all), index = new Map(rows.map((r, i) => [r.id, i])), sizes = rows.map(r => R.measure(r.x));
+    const list = f => data(f).then(d => d.items, () => ({})), [lib, small, near, far] = await Promise.all([library(data), smalls(), list('sounds'), list('sounds-world')]), sounds = { ...near, ...far }, all = [...lib.values()], rows = R.pitched(all), index = new Map(rows.map((r, i) => [r.id, i])), sizes = rows.map(r => R.measure(r.x));
     // s: what the page shows. filter: a family or 'all' or 'orchestra'. one: the chosen instrument. note: the lit key. own: the visitor has pressed it. hover: what the pointer is on. t: the slider. tour: who plays by itself.
     const from = R.parse(arg, lib), first = index.get(from.one) ?? null, s = { filter: from.filter || (first == null ? 'all' : R.homeOf(rows[first])), one: first, note: null, own: false, hover: null, t: from.size ? 1 : 0, tour: null }; if (arg && !from.filter && !from.size && !from.one) setArg(''); // an address must name what the page shows
     if (first != null && !R.chosen(rows[first], s.filter)) s.filter = R.homeOf(rows[first]);
-    const shown = () => rows.map((_, i) => i).filter(i => R.chosen(rows[i], s.filter)), family = f => R.FAMILIES.find(([k]) => k === f)?.[1], live = () => eng.content === c, can = (n, i) => R.reaches(rows[i], n), sings = i => !!sounds.items[rows[i].id];
+    const shown = () => rows.map((_, i) => i).filter(i => R.chosen(rows[i], s.filter)), family = f => R.FAMILIES.find(([k]) => k === f)?.[1], live = () => eng.content === c, can = (n, i) => R.reaches(rows[i], n), sings = i => !!sounds[rows[i].id];
     /** How many of the choice have no range in the data: they are not counted, because nobody knows if they have a note. */
     const without = () => all.filter(x => R.chosen({ x, section: x.section }, s.filter)).length - lay.list.length;
     /** Many equal boxes in one mesh, each with its own number and its own material. */
@@ -129,8 +130,8 @@ export default {
     let memo = {};
     /** Where a note is in each section, from the front to the back: [{ f: the floor, name, can: how many have it, out: where it lies when nobody has it, see beside(), at: the note on which the section plays: the nearest octave when nobody has the note, or null, who: those who can play it so that one can hear them }]. By instrument only those play who have the note. */
     function spots(n) {
-      if (memo.n !== n || memo.lay !== lay || memo.by !== by) memo = { n, lay, by, list: lay.floors.map(f => {
-        const own = lay.list.filter(i => rows[i].section === f.section), able = own.filter(i => can(n, i)), plays = own.filter(sings), at = plays.some(i => can(n, i)) ? n : bySection() ? R.octave(plays.map(i => rows[i]), n) : null; return { f, name: family(f.section), can: able.length, out: able.length ? null : R.beside(m => own.some(i => can(m, i)), n), at, who: at == null ? [] : plays.filter(i => can(at, i)) };
+      const alone = how === 'one' && !bySection(); if (memo.n !== n || memo.lay !== lay || memo.ask !== how + by) memo = { n, lay, ask: how + by, list: lay.floors.map(f => {
+        const own = lay.list.filter(i => rows[i].section === f.section), able = own.filter(i => can(n, i)), plays = own.filter(i => sings(i) && (alone || !rows[i].x.tones)) /* a scale of its own is out of tune beside others */, at = plays.some(i => can(n, i)) ? n : bySection() ? R.octave(plays.map(i => rows[i]), n) : null; return { f, name: family(f.section), can: able.length, out: able.length ? null : R.beside(m => own.some(i => can(m, i)), n), at, who: at == null ? [] : plays.filter(i => can(at, i)) };
       }) }; return memo.list;
     }
     /** How high something must stand at a place to be seen over the keys and the mountains in front of it, in the usual view. */
@@ -244,7 +245,7 @@ export default {
       const tells = el('p', {}, ...(size && n != null ? [el('b', {}, `${R.tell(n)}. `), ofWave(n)] : size && !r ? ['Each beam is as tall as its instrument is long. An open tube must hold half a wave, and a tube with one closed end a quarter. Strings and voices know other tricks: they stay far below the curves. ', cite(PIPES)] : n == null ? ['Press a key of the great keyboard.'] : [el('b', {}, `${R.tell(n)}. `), R.reach(list.length, lay.list.length, R.NOUN[s.filter]), ...(!out.length ? [] : [' ', some ? R.missing(out.map(({ name, out, at }) => ({ name, side: out.side, joins: at && at - n }))) : `It is ${R.distance(out[0].out, 'their')}`])])); if (tells.textContent !== now.textContent) now.replaceChildren(...tells.childNodes); /* a screen reader says them only when they are new */ now.style.minHeight = ''; now.hidden = n == null && !!r; more.textContent = size ? !names || lay.list.length > MANY ? 'These are only the best known ones. Choose a family to see more.' : '' : (n != null && R.about(n)) || ''; more.hidden = !more.textContent;
       play.hidden = !all.length || !(steps[0] || some || list[0] != null); hear.hidden = !steps[0]; hear.textContent = round() ? 'Stop' : list.length ? 'Hear this note' : 'Hear it in other octaves'; hows.hidden = steps.length < 2; whos.hidden = !some; const units = steps.filter(s => s.group).length; takes.textContent = units > 1 ? `${units} ${bySection() ? 'sections' : 'instruments'}, ${R.lasting(long)}` : steps[0] ? steps[0].list[0].name : list[0] != null ? 'There is no sound for it yet.' : 'Nobody has this note.'; idea.hidden = !out.some(o => o.at != null);
       const each = n == null || size ? lay.list.filter(i => !size || next[0][i].v) : list; which.hidden = !each.length; which.replaceChildren(el('summary', {}, each === list ? 'Which ones?' : `${each.length} names`), el('ul', {}, ...[...each].reverse().map(i => el('li', {}, button(rows[i].name, () => pick(i, true))))), ...(without() > 0 && !size ? [el('p', { className: 'when' }, `${without()} more are not counted, because they have no fixed range: many drums, and machines that can play any note.`)] : []));
-      card.hidden = !r; if (r) card.replaceChildren(button('Close', () => pick(null), 'close'), el('h2', {}, r.name), el('p', { className: 'when' }, `${say(r)}. ${r.x.range.note ? `${r.x.range.note.replace(/\.?$/, '.')} ` : ''}`, cite(r.x.range.ref)), el('div', { className: 'three', role: 'group', 'aria-label': 'Play' }, ...R.three(r).map(k => button(pretty(k === r.low ? r.x.range.low : k === r.high ? r.x.range.high : k), () => { quiet(); sing(r, [k]); }))), !size && n != null && !can(n, s.one) && away(r, n), el('p', {}, ...(size ? why(r) : [r.x.what])), ...(modelOf(r.id)?.id === r.id ? [button('Take it apart', () => open({ scene: 'workshop', arg: r.id }))] : []), button('Read about it', () => open({ scene: 'field', arg: r.id })));
+      card.hidden = !r; if (r) card.replaceChildren(button('Close', () => pick(null), 'close'), el('h2', {}, r.name), el('p', { className: 'when' }, `${say(r)}. ${r.x.range.note ? `${r.x.range.note.replace(/\.?$/, '.')} ` : ''}`, cite(r.x.range.ref)), !sings(s.one) ? el('p', { className: 'when' }, ...silence(r.x)) : el('div', { className: 'three', role: 'group', 'aria-label': 'Play' }, ...R.three(r).map(k => button(pretty(k === r.low ? r.x.range.low : k === r.high ? r.x.range.high : k), () => { quiet(); sing(r, [k]); }))), !size && n != null && !can(n, s.one) && away(r, n), el('p', {}, ...(size ? why(r) : [r.x.what])), ...(modelOf(r.id)?.id === r.id ? [button('Take it apart', () => open({ scene: 'workshop', arg: r.id }))] : []), button('Read about it', () => open({ scene: 'field', arg: r.id })));
     }
     /** The chosen instrument does not have the lit note: how far it is, and the octave of it that the instrument has. */
     const away = (r, n) => { const at = R.octave([r], n, 1); return el('p', {}, `${pretty(n)}: ${R.distance(R.beside(k => R.reaches(r, k), n))}${at == null ? '' : ` ${R.nearest(n, at)}`}`, ...(at != null && sings(s.one) ? [el('br'), button(`Hear ${pretty(at)}`, () => { quiet(); sing(r, [at]); })] : [])); };
@@ -256,26 +257,27 @@ export default {
     /** The choice has changed: new places, a new view, new words. */
     function settle() { plan(); s.hover = null; front = goal = back(); go(); fill(); measures(); travel(); refresh(); write(); tellAll(); mark(); show(); }
     /** An instrument is chosen. loud: it also plays. From the mountains the way goes to the rows of its family. */
-    function pick(i, loud) { quiet(); land(); s.one = i; s.hover = null; if (i != null) s.note = null; if (i != null && (piles || !lay.list.includes(i))) { s.filter = R.homeOf(rows[i]); settle(); } else { if (names) label(); if (s.t > .98) fill(); else guest(null); refresh(); write(); mark(); show(); } if (loud && i != null) sing(rows[i]); }
+    function pick(i, loud) { quiet(); land(); s.one = i; s.hover = null; if (i != null) s.note = null; if (i != null && (piles || !lay.list.includes(i))) { s.filter = R.homeOf(rows[i]); settle(); } else { if (names) label(); if (s.t > .98) fill(); else guest(null); refresh(); write(); mark(); show(); } if (loud && i != null && sings(i)) sing(rows[i]); }
     let timers = []; const after = (ms, f) => timers.push(setTimeout(f, ms)), voices = new Map();
     function quiet() { timers.forEach(clearTimeout); timers = []; const t = s.tour; if (!t) return; s.tour = null; t.voice?.stop(); for (const n of [...down]) if (!voices.has(n)) press(n, false); front = goal = back(); if (t.way) { guest(null); write(); } show(); }
+    const strike = (id, n, o) => { const t = tone(lib.get(id), n); return sound.play(id, t.note, { ...o, bend: t.bend }); }; // a scale of its own has other steps than the keys
     /** Waits for the recordings of an instrument, but not for long: then the light on the key and its sound come together. The click that asks for it wakes the sound, because a browser listens to a click only. */
     const load = id => Promise.race([sound.ready(id).catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
     /** An instrument plays notes with its own sound, one after the other: normally its lowest, its middle and its highest one. Each note starts when its time has come, and not before: a note that is planned ahead cannot be called back. */
     function sing(r, list = R.three(r)) {
       const i = index.get(r.id), mine = (s.tour = { row: i, note: null, voice: null }), step = k => {
         if (s.tour !== mine) return; const n = list[k]; if (n == null) { s.tour = s.note = null; front = goal = back(); return show(); }
-        mine.voice = sound.play(r.id, n); mine.note = s.note = n; front = goal = body[i].z; press(n, true); show(); after(2000 * BEAT - 110, () => { mine.voice.stop(); press(n, false); show(); }); after(2000 * BEAT, () => step(k + 1));
+        mine.voice = strike(r.id, n); mine.note = s.note = n; front = goal = body[i].z; press(n, true); show(); after(2000 * BEAT - 110, () => { mine.voice.stop(); press(n, false); show(); }); after(2000 * BEAT, () => step(k + 1));
       }; sound.wake?.(); show(); load(r.id).then(() => step(0));
     }
     /** Who comes in when the note is played now, and when. all: from spots(). For a whole section some of its players come in: the best known ones, and as different ones as there are. */
     function comeIn(all) {
-      const known = i => { const k = KNOWN.indexOf(rows[i].id) + 1; return k || (Object.values(SIGN).includes(rows[i].id) ? KNOWN.length : 99); }, who = o => (!bySection() ? o.who : R.band(o.who.map(i => ({ i, kind: `${R.rule(rows[i].x)} ${String(rows[i].x.hs).slice(0, 3)} ${dies(sounds.items[rows[i].id])}`, rank: known(i) < 99 ? 0 : sounds.items[rows[i].id].files ? 1 : 2 })).sort((a, b) => known(a.i) - known(b.i)), SOME).map(x => x.i));
-      return turns(all.filter(o => o.who.length).map(o => ({ o, name: o.name, of: lay.list.filter(i => rows[i].section === o.f.section && can(o.at, i)).length, joins: o.at !== s.note && `${R.shift(o.at - s.note)}, on ${pretty(o.at)}`, list: who(o).map(i => ({ i, id: rows[i].id, name: rows[i].name, notes: true, short: dies(sounds.items[rows[i].id]), heavy: !sounds.items[rows[i].id].files && ofNodes(sounds.items[rows[i].id]), note: o.at })) })), { keep: how === 'keep', each: !bySection() });
+      const known = i => { const k = KNOWN.indexOf(rows[i].id) + 1; return k || (Object.values(SIGN).includes(rows[i].id) ? KNOWN.length : 99); }, who = o => (!bySection() ? o.who : R.band(o.who.map(i => ({ i, kind: `${R.rule(rows[i].x)} ${String(rows[i].x.hs).slice(0, 3)} ${dies(sounds[rows[i].id])}`, rank: known(i) < 99 ? 0 : sounds[rows[i].id].files ? 1 : 2 })).sort((a, b) => known(a.i) - known(b.i)), SOME).map(x => x.i));
+      return turns(all.filter(o => o.who.length).map(o => ({ o, name: o.name, of: lay.list.filter(i => rows[i].section === o.f.section && can(o.at, i)).length, joins: o.at !== s.note && `${R.shift(o.at - s.note)}, on ${pretty(o.at)}`, list: who(o).map(i => ({ i, id: rows[i].id, name: rows[i].name, notes: true, short: dies(sounds[rows[i].id]), heavy: !sounds[rows[i].id].files && ofNodes(sounds[rows[i].id]), ...tone(rows[i].x, o.at) })) })), { keep: how === 'keep', each: !bySection() });
     }
     /** All sections or all instruments that have the note play it, in the way that the visitor has chosen. The light and the words come with the sound: the clock of the sound card says when. */
     function tour() {
-      land(); const n = s.note, all = spots(n), way = comeIn(all), { steps } = way, each = !bySection(), notes = new Map(steps.flatMap(q => q.list.map(x => [x.i, x.note]))), ids = new Map(way.events.map(e => [e.id, e.note]));
+      land(); const n = s.note, all = spots(n), way = comeIn(all), { steps } = way, each = !bySection(), notes = new Map(steps.flatMap(q => q.list.map(x => [x.i, x.bend ? n : x.note]))), ids = new Map(way.events.map(e => [e.id, e.note]));
       const mine = (s.tour = { way, step: -1, row: null, rows: [], notes, come: new Map(), lit: new Map(), note: n, end: 0, look: null, voice: { stop: () => play.stop() } }), enter = k => {
         if (s.tour !== mine || k <= mine.step) return; mine.step = k; const { list, on, group, title, more } = steps[k], f = group?.o.f; mine.rows = on.map(x => x.i); mine.row = each ? list[0]?.i ?? null : null;
         if (f) { mine.end = !piles && each ? body[mine.row].z : f.far + .01; mine.come.set(f, (mine.come.get(f) ?? 0) + list.length); }
@@ -287,7 +289,7 @@ export default {
     }
     /** Who sounds when a key is pressed: the chosen instrument if it can, the piano, or below and above it the pipe organ. */
     const voice = n => (s.one != null && can(n, s.one) ? rows[s.one].id : inPiano(n) ? 'grand-piano' : 'pipe-organ');
-    function note(n, on, force = .8) { if (on) { sweep = null; quiet(); voices.get(n)?.stop(); voices.set(n, sound.play(voice(n), n, { force })); s.hover = null; s.own = true; press(n, true); shine(n); write(); } else { voices.get(n)?.stop(); voices.delete(n); press(n, false); show(); } toward(n); }
+    function note(n, on, force = .8) { if (on) { sweep = null; quiet(); voices.get(n)?.stop(); voices.set(n, strike(voice(n), n, { force })); s.hover = null; s.own = true; press(n, true); shine(n); write(); } else { voices.get(n)?.stop(); voices.delete(n); press(n, false); show(); } toward(n); }
 
     // A finger or the mouse on the great keyboard plays it. Whoever slides on plays the next keys, and the drawing stays where it is.
     const stage = eng.canvas.parentElement, spot = e => { const r = stage.getBoundingClientRect(), k = eng.w / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; }, under = e => { const h = eng.pick(...spot(e)); return h?.mesh === keys ? R.LOW + h.index : null; }, hands = new Map(), stop = new AbortController(), { signal } = stop;

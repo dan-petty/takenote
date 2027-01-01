@@ -52,18 +52,30 @@ export const bar = (a, b, r, hint, sides = 6) => { const A = new T.Vector3(...a)
 export const helix = (R, pitch, turns, r, hint) => { const p = []; for (let i = 0; i <= turns * 16; i++) { const t = i / 16; p.push([Math.cos(t * 2 * Math.PI) * R, t * pitch, Math.sin(t * 2 * Math.PI) * R]); } return tube(p, r, hint, turns * 24, 8); };
 /** Many copies of one geometry. where: [[x,y,z, ry?, sx?, sy?, sz?], ...]. eachId draws a border between copies. */
 export function many(g, where, hint = {}) { const m = new T.InstancedMesh(g.isMesh ? g.geometry : g, null, where.length), o = new T.Object3D(); where.forEach(([x, y, z, ry = 0, sx = 1, sy = sx, sz = sx], i) => { o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.set(sx, sy, sz); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.frustumCulled = false; Object.assign(m.userData, { eachId: true, ...hint }); return m; }
+/**
+ * The meshes of an object as one geometry. The numbers go straight into arrays of the right size, and neighbors share their points as before: hundreds of models are made at once, and a phone holds all of them.
+ * list: [{ g, at }], a geometry and its place, a matrix. flip: a mirrored piece must not turn inside out. more(points, i, from, to): what else the points of the piece i need, and their numbers.
+ */
+function joined(list, { flip, more } = {}) {
+  const count = g => g.attributes.position.count, n = list.reduce((s, { g }) => s + count(g), 0), P = new Float32Array(n * 3), Q = new Float32Array(n * 3), X = new (n > 65535 ? Uint32Array : Uint16Array)(list.reduce((s, { g }) => s + (g.index?.count ?? count(g)), 0)), N = new T.Matrix3(); let a = 0, x = 0;
+  list.forEach(({ g, at: { elements: e }, at }, i) => {
+    const { position: { array: A }, normal: { array: B } } = g.attributes, f = N.getNormalMatrix(at).elements, ix = g.index?.array, m = count(g), corners = ix?.length ?? m, first = a, back = flip && at.determinant() < 0;
+    for (let v = 0; v < m * 3; v += 3, a++) {
+      const w = 3 * a, p = A[v], q = A[v + 1], r = A[v + 2], b = B[v], c = B[v + 1], d = B[v + 2], h = f[0] * b + f[3] * c + f[6] * d, k = f[1] * b + f[4] * c + f[7] * d, l = f[2] * b + f[5] * c + f[8] * d, s = Math.sqrt(h * h + k * k + l * l) || 1;
+      P[w] = e[0] * p + e[4] * q + e[8] * r + e[12]; P[w + 1] = e[1] * p + e[5] * q + e[9] * r + e[13]; P[w + 2] = e[2] * p + e[6] * q + e[10] * r + e[14]; Q[w] = h / s; Q[w + 1] = k / s; Q[w + 2] = l / s;
+    }
+    for (let c = 0; c < corners; c++) { const at = back && c % 3 ? c + (c % 3 === 1 ? 1 : -1) : c; X[x++] = first + (ix ? ix[at] : at); } more?.(P.subarray(3 * first, 3 * a), i, first, a);
+  });
+  return new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(P, 3)).setAttribute('normal', new T.BufferAttribute(Q, 3)).setIndex(new T.BufferAttribute(X, 1));
+}
 /** Merge the meshes of an object into one mesh (one id, one tone). */
-export function weld(o, hint = {}) { o.updateMatrixWorld(true); const inv = o.matrixWorld.clone().invert(), gs = []; o.traverse(m => { if (m.isMesh && !m.isLinks && !m.isInstancedMesh) { const g = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()).applyMatrix4(inv.clone().multiply(m.matrixWorld)); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); gs.push(g); } }); return mesh(mergeGeometries(gs), hint); }
+export function weld(o, hint = {}) { o.updateMatrixWorld(true); const inv = o.matrixWorld.clone().invert(), list = []; o.traverse(m => { if (m.isMesh && !m.isLinks && !m.isInstancedMesh) list.push({ g: m.geometry, at: inv.clone().multiply(m.matrixWorld) }); }); return mesh(joined(list), hint); }
 /** Merge the meshes of an object into one geometry that keeps the tone, the accent and the grain of each, for many small copies in more than one color. Repeated pieces of many() count one by one. The mesh that shows it needs the tone 0 and no accent. */
 export function paint(o) {
-  o.updateMatrixWorld(true); const gs = [], at = new T.Matrix4(), one = new T.Matrix4();
-  o.traverse(m => { if (!m.isMesh || m.isLinks) return; const own = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry, { tone = .5, accent = 0 } = m.userData;
-    for (let i = 0; i < (m.isInstancedMesh ? m.count : 1); i++) {
-      at.copy(m.matrixWorld); if (m.isInstancedMesh) { m.getMatrixAt(i, one); at.multiply(one); } const g = own.clone().applyMatrix4(at); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
-      if (at.determinant() < 0) for (const { array: a } of Object.values(g.attributes)) for (let t = 0; t < a.length; t += 9) for (let q = 3; q < 6; q++) [a[t + q], a[t + q + 3]] = [a[t + q + 3], a[t + q]]; // a mirrored piece must not turn inside out
-      const n = g.attributes.position.count, grain = longAxis(g.attributes.position.array); gs.push(g.setAttribute('aTone', new T.BufferAttribute(new Float32Array(n).fill(Math.min(1, tone) + 2 * accent), 1)).setAttribute('aGrain', new T.BufferAttribute(Int8Array.from({ length: 4 * n }, (_, i) => 127 * (grain[i & 3] || 0)), 4, true)));
-    } });
-  return mergeGeometries(gs);
+  o.updateMatrixWorld(true); const list = []; let n = 0;
+  o.traverse(m => { if (!m.isMesh || m.isLinks) return; const { tone = .5, accent = 0 } = m.userData, g = m.geometry, hue = Math.min(1, tone) + 2 * accent, copies = m.isInstancedMesh ? m.count : 1; n += copies * g.attributes.position.count; for (let i = 0; i < copies; i++) list.push({ g, hue, at: m.isInstancedMesh ? m.getMatrixAt(i, new T.Matrix4()).premultiply(m.matrixWorld) : m.matrixWorld }); });
+  const tones = new Float32Array(n), grains = new Int32Array(n), g = joined(list, { flip: true, more(points, i, from, to) { tones.fill(list[i].hue, from, to); grains.fill(new Int32Array(Int8Array.from([...longAxis(points), 0], v => 127 * v).buffer)[0] /* four bytes at once */, from, to); } });
+  return g.setAttribute('aTone', new T.BufferAttribute(tones, 1)).setAttribute('aGrain', new T.BufferAttribute(new Int8Array(grains.buffer), 4, true));
 }
 
 /** The innermost object that holds all of a part. A wrapper around it stands still while the part moves. */

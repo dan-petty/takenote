@@ -2,7 +2,7 @@
 // A note is a solid body: as long as it lasts, as tall as it is high, as thick as it is loud. The slider takes the printed score apart: the bodies stand up, and the tracks move away to their players.
 import { button, cite, credits, el, tag } from '../core/notes.js';
 import { dataFile } from '../core/files.js';
-import { library } from '../core/library.js';
+import { library, mutes } from '../core/library.js';
 import { pretty } from '../core/music.js';
 import { eraOfPiece } from '../core/ages.js';
 import { M } from '../core/materials.js';
@@ -59,7 +59,9 @@ CLEF.tenor = CLEF.alto.map(l => l.map(([x, y]) => [x, y + 2])); CLEF.soprano = C
 
 export default {
   async build({ eng, calls, kit, data, side, rebuild, refresh, fold, arg = '', setArg, open, sound, still, taken }) {
-    const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), [lib, small, { pieces }] = await Promise.all([library(data), smalls(), data('scores/index')]), byId = new Map(pieces.map(p => [p.id, p])), texts = new Map(); let bands = []; /* who plays the piece on the stage, and where they sit */ data('ensembles').then(d => { bands = d.items; }, () => {});
+    const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z); let [lib, small, { pieces }] = await Promise.all([library(data, []), smalls([]), data('scores/index')]), bands = []; const byId = new Map(pieces.map(p => [p.id, p])), texts = new Map(); /* who plays the piece on the stage, and where they sit */ data('ensembles').then(d => { bands = d.items; }, () => {});
+    /** The text of a visitor may name each instrument of the world. */
+    const all = async () => { [lib, small] = await Promise.all([library(data), smalls()]); };
     const load = async id => { if (!texts.has(id)) texts.set(id, await (await dataFile(`scores/${id}.abc`)).text()); return texts.get(id); };
 
     /** A body of the music: four cross-sections of a box, without the floor that nobody sees. The shader puts them in their places, see RUN in engine.js. */
@@ -327,7 +329,7 @@ export default {
         caret(i) { const e = at_(i); if (e === st.caret) return; st.caret = e; s.mark = null; if (e && !st.show) tell(e); glow(); },
         /** The words beside the drawing, when it comes on the stage. */
         words() {
-          row(); explain(); idle(); play.textContent = 'Play'; says.textContent = score.warnings.slice(0, 3).join(' '); const own = !tracks.some(t => t.wr?.shift); reads.hidden = own;
+          row(); explain(); idle(); play.textContent = 'Play'; says.textContent = score.warnings.slice(0, 3).join(' '); mutes([...new Set(groups.map(g => g.x).filter(Boolean))], sound).then(m => { if (m.size && s.now === me) says.append(` There is no sound of ${[...m].map(x => x.name).join(', ')} here, so you see these notes and do not hear them.`); }, () => {}); const own = !tracks.some(t => t.wr?.shift); reads.hidden = own;
           other.to = piece?.of ?? pieces.find(p => p.of && p.of === piece?.id)?.id; other.hidden = !other.to; other.textContent = piece?.of ? 'Only the beginning' : `The whole section, ${clock(byId.get(other.to)?.lasts ?? 0)}`;
           listen.replaceChildren(...(piece ? [el('p', { className: 'listen' }, piece.listen), ...(piece.left ? [el('p', { className: 'left' }, piece.left)] : [])] : [el('p', { className: 'listen' }, 'Your own score. The address of this page holds its text, so you can send it to a friend.')]));
           source.replaceChildren(...(piece ? (piece.own ? ['Written for this page. You may use it freely.', ...piece.also.flatMap(([t, url]) => [' ', el('a', { href: url, target: '_blank', rel: 'noopener' }, t), '.'])] : ['Notes: ', el('a', { href: piece.url, target: '_blank', rel: 'noopener' }, piece.source), `. ${piece.license}.`, ...piece.also.flatMap(([t, url]) => [' ', el('a', { href: url, target: '_blank', rel: 'noopener' }, t), '.'])]) : []));
@@ -346,17 +348,17 @@ export default {
     }
     const fill = t => { area.value = t; toNotes(); };
     sel.onchange = async () => {
-      const id = sel.value; clearTimeout(typing); try { const abc = id === OWN ? s.mine ?? STARTER : await load(id); if (sel.value !== id || !sel.isConnected) return; fill(abc); if (id === OWN) editor.open = true; /* what is wrong in it stands there too */ const c = make(abc, byId.get(id)); if (c) { rebuild(c); if (id === OWN) share(abc); else setArg(id); } } catch (e) { says.textContent = e.message; editor.open = true; }
+      const id = sel.value; clearTimeout(typing); try { if (id === OWN) await all(); const abc = id === OWN ? s.mine ?? STARTER : await load(id); if (sel.value !== id || !sel.isConnected) return; fill(abc); if (id === OWN) editor.open = true; /* what is wrong in it stands there too */ const c = make(abc, byId.get(id)); if (c) { rebuild(c); if (id === OWN) share(abc); else setArg(id); } } catch (e) { says.textContent = e.message; editor.open = true; }
     };
     let typing = 0, sent = 0;
     /** The text goes into the address, so that a link brings the same score. A long one has no link. */
     const share = async abc => { const my = ++sent; try { const a = await pack(abc); if (my === sent && sel.value === OWN) setArg(a.length <= LONG && abc.length <= LETTERS ? a : OWN); } catch { setArg(OWN); } };
-    area.oninput = () => { under([]); s.mine = area.value; if (sel.value !== OWN) sel.value = OWN; clearTimeout(typing); typing = setTimeout(() => { if (!area.isConnected) return; /* the visitor went to another page */ const c = make(area.value, null); if (c) { rebuild(c); share(area.value); s.now.hear(area.selectionStart); } else s.now?.stop(); }, WAIT); };
+    area.oninput = () => { under([]); s.mine = area.value; if (sel.value !== OWN) sel.value = OWN; clearTimeout(typing); typing = setTimeout(async () => { await all(); if (!area.isConnected) return; /* the visitor went to another page */ const c = make(area.value, null); if (c) { rebuild(c); share(area.value); s.now.hear(area.selectionStart); } else s.now?.stop(); }, WAIT); };
     const caret = () => { if (area.isConnected && document.activeElement === area) return s.now?.caret(area.selectionStart); document.removeEventListener('selectionchange', caret); if (area.isConnected) s.now?.caret(null); }; area.onfocus = () => { document.addEventListener('selectionchange', caret); caret(); }; area.onblur = caret; // only while the visitor is in the text
 
     // The first drawing: a piece by its name, or a text from the address.
     let first = byId.has(arg) ? arg : FIRST, abc = null, lost = ''; if (packed(arg)) { try { abc = await unpack(arg); first = OWN; } catch { lost = 'The link is damaged: a part of the score is missing. Here is another piece. '; setArg(FIRST); } } else if (arg === OWN) { first = OWN; abc = STARTER; } else if (arg && !byId.has(arg)) setArg(FIRST); // an address must name what the page shows
-    sel.value = first; if (abc != null) { s.mine = abc; editor.open = true; } abc ??= await load(first); fill(abc); let content = make(abc, byId.get(first)); if (!content) { const wrong = says.textContent; content = make(STARTER, null); says.textContent = wrong; } content.caption = lost + content.caption; // at the top, where a visitor looks for the score of a friend
+    sel.value = first; if (abc != null) { s.mine = abc; editor.open = true; await all(); } abc ??= await load(first); fill(abc); let content = make(abc, byId.get(first)); if (!content) { const wrong = says.textContent; content = make(STARTER, null); says.textContent = wrong; } content.caption = lost + content.caption; // at the top, where a visitor looks for the score of a friend
     return content;
   },
 };

@@ -15,7 +15,7 @@ export default {
 | Name | Meaning |
 | --- | --- |
 | `kit` | The model kit, `src/core/kit.js`. `kit.T` is three.js. Units are meters or any unit that suits the drawing |
-| `data(name)` | The promise of `data/<name>.json`. `library(data)` from `src/core/library.js` gives all instruments as a Map. For another kind of file use `dataFile('scores/bolero.abc')` from `src/core/files.js`: a path from the place of the page does not work on the public site, where each release has a folder of its own |
+| `data(name)` | The promise of `data/<name>.json`. `library(data)` from `src/core/library.js` gives all instruments as a Map, and `library(data, ids)` does not wait for the files of the world when these are elsewhere. `smalls(ids)` does the same for the small models. For another kind of file use `dataFile('scores/bolero.abc')` from `src/core/files.js`: a path from the place of the page does not work on the public site, where each release has a folder of its own |
 | `side` | The element for the text panel at the right. Fill it with `el()`, `tag()`, `button()`, `cite()` from `src/core/notes.js`. Where a text says where a sound comes from, `tellUs('sound')` adds the links for a report. Boxes with text need the id `part-panel` for their look; lists that open one row at a time come from `src/core/rows.js` |
 | `arg`, `setArg(a)` | What the scene shows, from the address `#scene-style-arg`. `setArg` changes the address without a new page. Use only small letters, digits, hyphens and points in it. A visitor can type anything there: look `arg` up in a list or a Map, and show something else if it is not there |
 | `open({ scene, arg })` | Goes to another page. The way back stays |
@@ -44,7 +44,9 @@ export default {
 | `reads` | `true` for a page that one reads: [Ideas and Take part](#pages-that-one-reads). The camera then stands still, and a wheel or a finger over the drawing moves nothing in it |
 | `room()` | What covers the stage, for a page that lays itself out: `[right, bottom, top, margin]` in pixels. Leave it out, and the page measures the text beside the drawing |
 | `print()` | What a saved picture shows besides the drawing: `{ texts: [element], bottom }`. `bottom` is the height that the picture leaves out below |
-| `keys` | `{ id, range: [low, high, middle], pads, shift }`: shows the keyboard for the instrument `id`: three octaves, or two or one in a narrow window, around the usual note `middle`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes |
+| `keys` | `{ id, range: [low, high, middle], pads, shift, tone }`: shows the keyboard for the instrument `id`: three octaves, or two or one in a narrow window, around the usual note `middle`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes. `tone(n)`: for an instrument with a scale of its own, the key that sounds for the key `n` and how far it bends, as `{ note, bend }` from `src/core/tuning.js`. The other keys are pale |
+| `full` | The drawing goes on behind the title and the buttons below, so the view leaves them their room |
+| `seen()` | A `Box3`: what the view from above shows, when the scene shows only a part of a large drawing |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
 | `below` | An element between the drawing and the menus, such as the row with the places of a long piece. No rule with `:has()` or `~` may look at it: the browser would look at the whole page again with each note |
 | `folded` | On a phone, an element that stands in the bar of the folded text, in place of the title. Give it a fixed height: the drawing takes the rest |
@@ -89,22 +91,22 @@ A whole section of a piece has named places. `Chapters` in `src/core/chapters.js
 
 ## The row of scenes
 
-`src/scenes/index.js` has the ten scenes in the order of the menu: Stage, Instruments, Workshop, Take part, How to play, Practice, Score, Range, Sound, Ideas. The rule: first what one looks at, then what one does, then what explains it.
+`src/scenes/index.js` has the eleven scenes in the order of the menu: Stage, Instruments, Workshop, World, Take part, How to play, Practice, Score, Range, Sound, Ideas. The rule: first what one looks at, then what one does, then what explains it.
 
-- Stage, Instruments and Workshop are the drawings that most people come for.
+- Stage, Instruments, Workshop and World are the drawings that most people come for. The files of the World are large, so nothing loads them before somebody opens it or points at a door to it (`far`): not the first page, not the scenes that the page gets ahead of time, and `tools/preload.mjs` does not name them.
 - Take part, How to play and Practice stand together, because they help a person to begin and to go on. Take part is the first of them: a phone shows only the start of the row, and a shy beginner must see that this page is there. Score is the last thing that one does.
 - Range, Sound and Ideas explain what one saw and did.
 
-A new scene goes to the end of its group. The keys `1` to `9` and `0` count along the row, so the names behind it get other keys. The search and the text pages have their own orders, because people type and read there: see `lists()` in `tools/search.mjs` and `KIND` in `tools/pages.mjs`.
+A new scene goes to the end of its group. The keys `1` to `9` and `0` count along the row, so the names behind it get other keys, and the last name has none. The search and the text pages have their own orders, because people type and read there: see `lists()` in `tools/search.mjs` and `KIND` in `tools/pages.mjs`.
 
 | Window | What must fit, in each style |
 | --- | --- |
-| 1440x900 | The ten names in two rows, beside the styles in two rows. The bar is 105 px high |
+| 1440x900 | The eleven names in two rows, beside the styles in two rows. The bar is 105 px high |
 | 1280x720 | The same. From 1241 to 1330 px the names stand closer together |
-| 915x412 | The ten names in one row |
-| 486x825 | Stage, Instruments, Workshop and Take part, complete. A stroke to the side brings the others |
+| 915x412 | The eleven names in one row |
+| 486x825 | Stage, Instruments, Workshop, World and Take part, complete. A stroke to the side brings the others |
 
-Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 396 px in the style with the widest letters. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or an eleventh scene needs a new measure in all styles.
+Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 396 px in the style with the widest letters. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or a twelfth scene needs a new measure in all styles.
 
 ## Text pages and their links
 
@@ -114,6 +116,7 @@ Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 
 | --- | --- |
 | `instrument/<id>/` | What the instrument is: its story, its range, its player, its sound and music for it |
 | `how-to-play/<id>/` | How one holds and plays it, step by step, what can hurt, and how long to practice |
+| `region/<id>/`, `region/all/` | The story of a region and its instruments, and a list of all regions |
 | `question/<id>/` | What people think about one question, with their critics and their sources. It does not say who is right |
 | `way/<id>/` | One way to make music with others or alone: the first step, for whom it is, and what it costs |
 
@@ -123,6 +126,8 @@ The pages lead to each other, here and in the drawings, where the data already s
 - A guide leads to two questions about learning at most, and to one way to take part.
 - A question about learning leads back to the guides of its first two instruments. The other questions lead to instruments, tours and drawings.
 - A way leads to the guide of its first instrument. An answer to "When life gets in the way" leads to the guide page on pain or on hearing, if it has a `door`.
+
+A chat shows a picture beside a link: `assets/share/<folder>-<id>.jpg`, from `node tools/share.mjs`. An instrument shows its model, and an instrument of the whole world without a model shows its region. A guide to play without a picture shows the violinist, and each other page the big band of 1940. The picture of a region holds the names of its instruments, so make it again when one comes or gets another name: `node tools/share.mjs oceania`. `all` is the whole map.
 
 ## Pages that one reads
 
