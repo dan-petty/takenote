@@ -98,7 +98,7 @@ export default {
     air(); words();
     const boxes = [new T.Box3(V(-FLOOR, 0, SIZE.back), V(Math.max(SIZE.right, FLOOR), SIZE.high, FLOOR)), new T.Box3(...WAY.map(p => V(...p)))], az = .05, pol = 1.4;
     const page = {
-      root, rests: true, thing: 1.1, title: 'MetroGnome', caption: CAPTION, view: { ...kit.framing(boxes, az, pol, phone ? [.03, .02, .02] : [.08, .12, .12]), az, pol }, radius: 2.2, entire: true,
+      root, rests: true, thing: 1.1, title: 'MetroGnome', caption: CAPTION, view: { ...kit.framing(boxes, az, pol, phone ? [.03, .02, .02] : [.08, eng.h < 640 ? .24 : .12 /* in a low window his staff and its way would go through the words at the top */, .12]), az, pol }, radius: 2.2, entire: true,
       tick, credits: credits([...REFS, ...TALE.filter(r => !REFS.includes(r))]), signs: () => { const k = places.length > 5 ? .8 : 1; /* six stand close together */ return places.map((at, i) => ({ text: String(i + 1), at: () => V(at.x, at.y - .05, at.z), right: V(1, 0, 0), down: V(0, -1, 0), w: .1 * k, h: .085 * k, big: .08 * k, bare: true })); }, hint: d => (d.act ? hint() : ' '),
       leave() { if (asked || m.going) toggle(); tale?.stop(); }, end() { gone = true; tale?.stop(); m.stop(); clearTimeout(told); cancelAnimationFrame(loop); lock?.release().catch(() => {}); removeEventListener('keydown', key); opener.remove(); },
     };
