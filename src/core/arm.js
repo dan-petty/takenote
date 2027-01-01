@@ -1,23 +1,37 @@
-// The arms of the MetroGnome: armAt() for the right one, an upper arm, a forearm, and the baton that goes on from it, and reach() for the left one. No imports, so that node can test it. build/gnome.js draws it.
+// The arms of the MetroGnome: armAt() for the right one, an upper arm, a forearm, and the staff that goes on from it, grounded() for the same arm while the staff stands beside him, and reach() for the left one. No imports, so that node can test it. build/gnome.js draws it.
 // After the rules of Karl W. Gehrkens, Essentials in Conducting (1919), chapter 3, https://www.gutenberg.org/ebooks/22392: the elbow stays well away from the body, the wrist is loose, the whole arm moves in the first beat, and mostly the forearm and the wrist in the others.
 // Units are meters for a gnome of about one meter. He looks to +z, so his right side is -x.
-/** From the shoulder to the elbow, from there to the hand, and from the hand to the point of the baton. */
-export const SHOULDER = [-.13, .39, .03], UPPER = .18, FORE = .2, BATON = .46;
+/** From the shoulder to the elbow, from there to the hand, from the hand to the point of the staff that is his baton, and from the hand back to its lower end. From end to end the staff is about as long as he is tall without his hat, and most of it is in front of the hand, so that one sees the beat from far away. */
+export const SHOULDER = [-.13, .39, .03], UPPER = .18, FORE = .2, BATON = .9, HEEL = .14;
 /** Where his left hand rests: on his hip. */
 export const LEFT = [.21, .227, .086];
 /** The outline around his body and his clothes from the floor to the neck, as [radius, height]. The arm must stay outside. */
 export const BODY = [[0, 0], [.215, 0], [.232, .025], [.222, .1], [.185, .24], [.155, .36], [.118, .43], [.06, .46], [0, .46]];
 /**
- * The joints for a place of core/beat.js: { elbow, hand, tip }, each [x, y, z]. The place is [x, y]: x to the right of the conductor, y up, and the first beat falls to y = 0.
- * It begins at the elbow, which hangs beside the body and moves little: it rises with the baton, and it comes forward when the baton goes out. The wrist holds the baton a little above the line of the forearm, and lets it fall near the beat.
- * Forearm and baton are one long line, so its length says how far in front of him the point is: far when the baton lies low, near when it stands up. There is nothing to choose in this sum, so no joint can jump or turn over.
+ * The joints for a place of core/beat.js: { elbow, hand, tip }, each [x, y, z]. The place is [x, y]: x to the right of the conductor, y up, and the first beat falls to y = 0. Only here a place gets its size in meters: when the point is where comes from beat.js, whatever the staff is.
+ * It begins at the elbow, which hangs beside the body and moves little: it rises with the staff, and it comes forward when the staff goes out. A long lever needs little from the arm: the forearm and the wrist turn it, and the hand goes only a fifth of the way of the point.
+ * A fist holds a handle at an angle to the forearm. So the lower end of the staff has its place under the forearm, and near the beat the wrist lets the point fall.
+ * Forearm and staff have one length together, which says how far in front of him the point is: far when the staff lies low, near when it stands up. There is nothing to choose in this sum, so no joint can jump or turn over.
  */
 export function armAt([x, y]) {
-  const lift = .67 + .4 * y, out = .35 + .4 * x - .2 * y, side = UPPER * Math.sin(lift), elbow = [SHOULDER[0] - side * Math.cos(out), SHOULDER[1] - UPPER * Math.cos(lift), SHOULDER[2] + side * Math.sin(out)];
-  const bend = .08 + .2 * Math.tanh((y - .2) / .3), far = Math.sqrt(FORE ** 2 + BATON ** 2 + 2 * FORE * BATON * Math.cos(bend)); // from the elbow to the point
-  const dx = -.67 - .23 * x + .02 * y - elbow[0], dy = .19 + .56 * y / (1 + .22 * y) - elbow[1], dz = Math.sqrt(far ** 2 - dx * dx - dy * dy), flat = Math.hypot(dx, dz);
+  const lift = .76 + .36 * y, out = .25 + .2 * x - .15 * y, side = UPPER * Math.sin(lift), elbow = [SHOULDER[0] - side * Math.cos(out), SHOULDER[1] - UPPER * Math.cos(lift), SHOULDER[2] + side * Math.sin(out)];
+  const bend = .47 + .15 * Math.tanh((y - .2) / .3), far = Math.sqrt(FORE ** 2 + BATON ** 2 + 2 * FORE * BATON * Math.cos(bend)); // from the elbow to the point
+  const high = 1.15 * y / (y > 0 ? 1 + .47 * y : 1 - 9 * y); // a loud first beat goes not much higher than his hat, and below the beats there is only the way into the rest, just above the ground
+  const dx = -.99 - .385 * x + .13 * y - elbow[0], dy = .16 + high - elbow[1], dz = Math.sqrt(far ** 2 - dx * dx - dy * dy), flat = Math.hypot(dx, dz);
   const dip = Math.asin(BATON * Math.sin(bend) / far), along = FORE * Math.cos(dip) / far, below = FORE * Math.sin(dip) / far, level = along + below * dy / flat; // the hand is a little below the straight line from the elbow to the point
   return { elbow, hand: [elbow[0] + dx * level, elbow[1] + dy * along - flat * below, elbow[2] + dz * level], tip: [elbow[0] + dx, elbow[1] + dy, elbow[2] + dz] };
+}
+/** Where the staff stands while he waits, [x, z]: its foot beside his boot, or beside his hip when he sits on an edge. Which way it goes up from there, a little away from his hat, and how high his hand is on it. */
+export const FOOT = [-.23, .127], SEAT = [-.27, -.005], UP = [-.07, 1, .03], HIGH = .3;
+/**
+ * The same arm while the staff stands on the ground at his side. was: what armAt() gave. by: 0 = exactly that, for the beat; 1 = it stands; between them he takes it up or puts it down. shoulder: where his shoulder is now, for his body moves and the staff does not. foot, ground: where it stands, and how high the ground is there.
+ * Returns the three joints and `slide`: how far the hand has gone up along the wood.
+ */
+export function grounded(was, by, shoulder = SHOULDER, foot = FOOT, ground = 0) {
+  if (!by) return { ...was, slide: 0 }; const mix = (a, b) => a.map((v, i) => v + (b[i] - v) * by), unit = a => { const l = Math.hypot(...a); return a.map(v => v / l); }, up = unit(UP), rise = Math.max(HIGH, ground + HEEL + .05) - ground, slide = by * (rise / up[1] - HEEL - .004);
+  const hand = mix(was.hand, [foot[0] + up[0] / up[1] * rise, ground + rise, foot[1] + up[2] / up[1] * rise]); hand[1] += .24 * by * (1 - by); // he lifts it a little, so its lower end comes down from above
+  const way = unit(mix(unit(was.tip.map((v, i) => v - was.hand[i])), up)), bent = mix(was.elbow, reach(shoulder, hand, [-.75, -.5, -.6]).elbow), fore = unit(bent.map((v, i) => v - hand[i]));
+  return { elbow: hand.map((v, i) => v + FORE * fore[i]), hand, tip: hand.map((v, i) => v + (BATON - slide) * way[i]), slide };
 }
 /**
  * An arm whose hand goes to a place: { elbow, hand }. from: its shoulder. to: where the hand should be; it stops on the way to what is too far or too near for it. pole: the side to which the elbow points, here out, down and back for the left arm.

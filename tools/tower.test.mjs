@@ -5,9 +5,11 @@ const load = f => import(`../src/${f}.js`), { TOWER, TOWERS, tower, towerOf } = 
 const { T } = kit, CELL = .01, N = 110, mm = v => `${(1000 * v).toFixed(0)} mm`, cell = v => Math.floor(v / CELL) + N / 2, middle = i => [i % N, Math.floor(i / N)].map(v => (v + .5 - N / 2) * CELL);
 /** All corners in the drawing, three for each triangle: f(x, y, z). */
 const corners = (o, f) => { const v = new T.Vector3(); o.traverse(({ isMesh, geometry: g, matrixWorld }) => { if (!isMesh) return; const p = g.attributes.position, n = g.index?.count ?? p.count; for (let i = 0; i < n; i++) { v.fromBufferAttribute(p, g.index ? g.index.getX(i) : i).applyMatrix4(matrixWorld); f(v.x, v.y, v.z); } }); };
+/** Places on the faces between these corners, not more than a cell apart. */
+const faces = (p, f) => { for (let i = 0; i < p.length; i += 3) { const [a, b, c] = p.slice(i, i + 3), m = Math.max(1, Math.ceil(Math.max(...[[a, b], [b, c], [c, a]].map(([q, r]) => Math.hypot(q[0] - r[0], q[2] - r[2]))) / CELL * 1.5)); for (let j = 0; j <= m; j++) for (let k = 0; k <= m - j; k++) f(...a.map((v, l) => v + (b[l] - v) * j / m + (c[l] - v) * k / m)); } };
 /** A tower: its corners, and the map of its heights from above. */
 const shapes = Object.entries(TOWERS).map(([id, make]) => {
-  const o = make(kit), p = [], high = new Float32Array(N * N).fill(-1); o.updateMatrixWorld(true); corners(o, (...q) => p.push(q)); for (let i = 0; i < p.length; i += 3) { const [a, b, c] = p.slice(i, i + 3), m = Math.max(1, Math.ceil(Math.max(...[[a, b], [b, c], [c, a]].map(([q, r]) => Math.hypot(q[0] - r[0], q[2] - r[2]))) / CELL * 1.5)); for (let j = 0; j <= m; j++) for (let k = 0; k <= m - j; k++) { const [x, y, z] = a.map((v, l) => v + (b[l] - v) * j / m + (c[l] - v) * k / m), q = cell(z) * N + cell(x); if (y > high[q]) high[q] = y; } }
+  const o = make(kit), p = [], high = new Float32Array(N * N).fill(-1); o.updateMatrixWorld(true); corners(o, (...q) => p.push(q)); faces(p, (x, y, z) => { const q = cell(z) * N + cell(x); if (y > high[q]) high[q] = y; });
   return { id, o, p, high };
 });
 
@@ -20,10 +22,10 @@ test('each tower is three feet high, has a level place for his feet, and stays i
   }
 });
 
-test('he touches no tower with a hand, the baton, the beard or his tails: in all pieces, meters and bows, and while he waits', () => {
+test('he touches no tower with a hand, the staff from end to end, the beard or his tails: in all pieces, meters and bows, and while he waits', () => {
   const low = new Float32Array(N * N).fill(9), what = [], man = gnome(kit, { box: false }), high = kit.group(kit.at(man.node, 0, TOWER.high, 0)); man.node.scale.setScalar(TOWER.size); let n = 0, feet = 0, now = '';
-  const see = (x, y, z) => { if (y > TOWER.high + .15 || Math.max(Math.abs(x), Math.abs(z)) >= N / 2 * CELL) return; const i = cell(z) * N + cell(x); if (y < low[i]) { low[i] = y; what[i] = now; } }, a = new T.Vector3(), b = new T.Vector3(), stick = man.moves[3], body = [man.moves[1], stick, man.moves[4]];
-  const look = (name, pose) => { now = name; n++; man.pose(pose); high.updateMatrixWorld(true); for (const o of body) corners(o, see); corners(man.feet, (x, y, z) => { feet = Math.max(feet, Math.hypot(x, z)); }); stick.localToWorld(a.set(0, .05, 0)); stick.localToWorld(b.set(0, .46, 0)); for (let i = 0; i <= 40; i++) see(...a.clone().lerp(b, i / 40).toArray()); /* it is long and has few corners */ };
+  const see = (x, y, z) => { if (y > TOWER.high + .15 || Math.max(Math.abs(x), Math.abs(z)) >= N / 2 * CELL) return; const i = cell(z) * N + cell(x); if (y < low[i]) { low[i] = y; what[i] = now; } }, [, fore, , staff, grasp, torso] = man.moves;
+  const look = (name, pose) => { now = name; n++; man.pose(pose); high.updateMatrixWorld(true); for (const o of [fore, grasp, torso]) corners(o, see); const long = []; corners(staff, (...q) => long.push(q)); faces(long, see); corners(man.feet, (x, y, z) => { feet = Math.max(feet, Math.hypot(x, z)); }); };
   const lead = (name, beats, steps, most) => { for (let i = -2; i < Math.min(beats.length, most) * steps; i++) { const k = Math.max(0, Math.floor(i / steps)), q = beats[k], t = q.t + (i / steps - k) * (i < 0 ? q.usual : q.end - q.t), p = B.pose(beats, t); look(name, A.fields(A.act(beats, p.i, p.f, p.at.slice(2)), p.at)); } };
   for (const turns of [false, true]) for (let t = 0; t < A.BOW(turns); t += .15) look(turns ? 'his bow to the visitor' : 'his bow', A.fields(A.bow(t, turns), B.REST)); for (let t = 0; t < 36; t += .9) look('he waits', A.fields(A.wait(t), B.REST));
   for (const { id, beats: l } of B.METERS) for (const bpm of [40, 160]) { let t = 0; lead(`${id} at ${bpm}`, Array.from({ length: 2 * l.length }, (_, i) => { const q = B.beatAt({ ...B.SETUP, meter: id, bpm }, Math.floor(i / l.length), i % l.length); return { ...q, t, end: t += q.usual }; }), 4, 12); }

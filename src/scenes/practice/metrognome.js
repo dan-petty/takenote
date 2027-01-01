@@ -7,7 +7,7 @@ import { kept } from '../../core/kept.js';
 import { mime } from '../../core/mime.js';
 import { button, cite, credits, el, tellUs } from '../../core/notes.js';
 import { M } from '../../core/materials.js';
-import { SIZE, gnome } from '../../instruments/build/gnome.js';
+import { SIZE, WAY, gnome } from '../../instruments/build/gnome.js';
 import { CLICKS } from '../../sound/click.js';
 import { metronome } from '../../sound/metronome.js';
 import { START, setupOf, slug, within } from './setup.js';
@@ -71,13 +71,13 @@ export default {
       fold('Faster step by step', s.by > 0, pick('Faster by', 'by', [[0, 'Off'], ...[1, 2, 3, 4, 5, 8, 10].map(n => [n, some(n, 'beat')])]), pick('After', 'every', [1, 2, 4, 8, 16].map(n => [n, some(n)])), el('label', {}, el('span', {}, 'Up to'), goal), el('p', {}, 'If the goal is slower than the tempo, he gets slower.')),
       fold('Silent bars', s.rest > 0, pick('Silent', 'rest', [[0, 'Off'], ...[1, 2, 4].map(n => [n, some(n)])]), pick('After', 'play', [1, 2, 3, 4, 8].map(n => [n, some(n)])), el('p', {}, 'The clicks stop, and he waits with his baton above. Go on alone. When he comes back, you hear if you kept the time.')),
       fold('Count-in', s.lead > 0, pick('Before bar 1', 'lead', [[0, 'Off'], ...[1, 2].map(n => [n, some(n)])])),
-      el('section', { className: 'why' }, el('h3', {}, 'How to read the baton'), el('p', {}, 'Each beat is at the lowest place of the baton. There it turns with a small rebound. The first beat of a bar goes straight down, and the last one goes up ', cite(REFS[0]), '. For loud music the way gets larger. For short notes the turn gets sharper ', cite(REFS[1]), '.'), el('p', {}, 'You see him from the front, so his right hand is at your left. The thin line shows his way as you see it.'), el('h3', {}, 'The Italian names'), el('p', {}, 'The numbers for these names are only usual ranges, and they overlap. That is why one tempo can have two or three names ', cite(REFS[2]), '.'), el('p', {}, 'The sound card of your device is the clock. The baton follows what you hear, also with wireless headphones, if they tell the device how late they are.'), button('Warm up, exercises and rest', () => open({ scene: 'play', arg: 'warm-up' })))));
+      el('section', { className: 'why' }, el('h3', {}, 'How to read the baton'), el('p', {}, 'Each beat is at the lowest place of the baton. There it turns with a small rebound. The first beat of a bar goes straight down, and the last one goes up ', cite(REFS[0]), '. For loud music the way gets larger. For short notes the turn gets sharper ', cite(REFS[1]), '.'), el('p', {}, 'You see him from the front, so his right hand is at your left. His baton is a staff of old juniper, about as long as he is tall, so that you see the beat from far away. Follow its point. The thin line shows the way of the point as you see it.'), el('h3', {}, 'The Italian names'), el('p', {}, 'The numbers for these names are only usual ranges, and they overlap. That is why one tempo can have two or three names ', cite(REFS[2]), '.'), el('p', {}, 'The sound card of your device is the clock. The baton follows what you hear, also with wireless headphones, if they tell the device how late they are.'), button('Warm up, exercises and rest', () => open({ scene: 'play', arg: 'warm-up' })))));
     /** The space bar, as on a music program. On a button or in a field it has its own work. */
     const key = e => { if (e.key !== ' ' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(e.target.tagName)) return; e.preventDefault(); toggle(); }; addEventListener('keydown', key);
     air(); words();
-    const box = new T.Box3(V(SIZE.left, 0, SIZE.back), V(Math.max(SIZE.right, FLOOR), SIZE.high, Math.max(SIZE.front, FLOOR))), az = .05, pol = 1.4;
+    const boxes = [new T.Box3(V(-FLOOR, 0, SIZE.back), V(Math.max(SIZE.right, FLOOR), SIZE.high, FLOOR)), new T.Box3(...WAY.map(p => V(...p)))], az = .05, pol = 1.4;
     return {
-      root, rests: true, thing: 1.1, title: 'MetroGnome', caption: 'He beats the time, and you see each beat before you hear it. Press him, or press Start.', view: { ...kit.framing([box], az, pol, phone ? [.03, .02, .02] : [.2, .12, .12]), az, pol }, radius: 2.2, entire: true,
+      root, rests: true, thing: 1.1, title: 'MetroGnome', caption: 'He beats the time, and you see each beat before you hear it. Press him, or press Start.', view: { ...kit.framing(boxes, az, pol, phone ? [.03, .02, .02] : [.08, .12, .12]), az, pol }, radius: 2.2, entire: true,
       tick, credits: credits(REFS), signs: () => { const k = places.length > 5 ? .8 : 1; /* six stand close together */ return places.map((at, i) => ({ text: String(i + 1), at: () => V(at.x, at.y - .05, at.z), right: V(1, 0, 0), down: V(0, -1, 0), w: .1 * k, h: .085 * k, big: .08 * k, bare: true })); }, hint: d => (d.act ? 'Click: he begins or stops.' : ' '),
       leave() { if (asked || m.going) toggle(); }, end() { m.stop(); clearTimeout(told); cancelAnimationFrame(loop); lock?.release().catch(() => {}); removeEventListener('keydown', key); },
     };

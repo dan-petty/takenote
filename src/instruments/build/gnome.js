@@ -3,19 +3,22 @@
 import { M, shade } from '../../core/materials.js';
 import { calm } from '../../core/calm.js';
 import { HANDS } from '../../core/acting.js';
-import { BATON, BODY, FORE, LEFT, SHOULDER, UPPER, armAt, reach } from '../../core/arm.js';
+import { BODY, FOOT, FORE, LEFT, SEAT, SHOULDER, UPPER, armAt, grounded, reach } from '../../core/arm.js';
 import { LOCKS, RINGS, hang } from '../../core/beard.js';
 import { pipe, skin as sheet, smooth, widthOf } from './shapes.js';
-/** How high the box is, how high he is on it, and how wide both are with the way of the baton, of the beard and of the left hand, also to the front and to the back. Only the hat goes farther for a moment, in the bow. */
-export const SIZE = { box: .3, high: 1.38, left: -.86, right: .58, front: .67, back: -.4 };
+import { GRIP, fist, juniper } from './staff.js';
+/** How high the box is, how high he is on it, and how wide both are with the way of the staff, of the beard and of the left hand, also to the front and to the back. Only the hat goes farther for a moment, in the bow. */
+export const SIZE = { box: .3, high: 1.39, left: -1.26, right: .58, front: 1.04, back: -.4 };
+/** The way of the point with the numbers below it, from one corner to the other, on his box: a view that knows it can come nearer, because nothing else of him is so far outside. */
+export const WAY = [[SIZE.left, .36, .46], [-.68, SIZE.high, SIZE.front]];
 /**
  * He stands and does nothing. pose() changes only what it is told. Angles are in radians, places in meters, the others go from -1 to 1 or from 0 to 1.
- * place: the baton, as armAt() of core/arm.js takes it. carry: 0 = the right arm stays exactly there, whatever the body does, for the beat; 1 = the body carries it along, for a bow.
+ * place: the point of his staff, as armAt() of core/arm.js takes it. carry: 0 = the right arm stays exactly there, whatever the body does, for the beat; 1 = the body carries it along. stand: 1 = the staff stands on the ground beside him, see grounded() there, and place does not count.
  * sink: how deep he is in his knees; below 0 he stands on his toes. lean: [to the front, to his left], from the hips. turn: to his left. head: [down, to his left, tilted to his left].
  * brows: how high the left and the right one are. eyes: [how far they are closed, how much they smile]. far: 1 = he is small on the screen, see `fine` of gnome(). left: his left arm. hand: its place in front of the body. fingers: 1 = open. index: 1 = it points. wrist, roll: how the hand is bent and turned.
  * tip: how far the point of the hat has stayed back, [to his left, to the front]. beard: a swing, see core/beard.js. hat: 1 = it is in his left hand; that must be at the brim when this changes, see HANDS.brim of core/acting.js. about: how far he has turned round on his feet.
  */
-export const REST = { place: [.05, -.22], carry: 0, sink: 0, lean: [0, 0], turn: 0, head: [0, 0, 0], brows: [0, 0], eyes: [0, 0], far: 0, left: { hand: LEFT, fingers: 0, index: 0, wrist: 0, roll: 0 }, tip: [0, 0], beard: [0, 0, 1], hat: 0, about: 0 };
+export const REST = { place: [.05, -.22], carry: 0, stand: 1, sink: 0, lean: [0, 0], turn: 0, head: [0, 0, 0], brows: [0, 0], eyes: [0, 0], far: 0, left: { hand: LEFT, fingers: 0, index: 0, wrist: 0, roll: 0 }, tip: [0, 0], beard: [0, 0, 1], hat: 0, about: 0 };
 const HIP = .2, NECK = .45, CHIN = [0, .47, .12], OTHER = [-SHOULDER[0], ...SHOULDER.slice(1)] /* his left shoulder */, RAD = Math.PI / 180, girth = widthOf(BODY.slice(1)), wide = y => girth(y) - .014 /* room for the arm */;
 /** How low the coat hangs, by the angle from his front in degrees: open in front, short at the hips, and behind with two tails, one a little longer. */
 const HEM = widthOf([[.21, 0], [.2, 40], [.195, 90], [.2, 112], [.185, 128], [.05, 163], [.052, 168], [.262, 179], [.262, 181], [.085, 192], [.08, 198], [.19, 230], [.205, 248], [.195, 270], [.205, 320], [.21, 360]]);
@@ -25,7 +28,7 @@ const row = (n, f) => Array.from({ length: n }, (_, j) => f(j, j / (n - 1))), ro
  * pose(more): some fields of REST, and the others stay as they are. put(place): he only beats the time; place comes from pose() of core/beat.js, the place of the baton and the swing of the beard. light(level): how bright the lamp of the box is, 0 to 1, and it rests while the visitor wants no flashing; sounds: true when a click sounds, for then it has the color of sound. moves: what eng.stir() needs, and feet too while he turns round. fine: how wide the lines of his age are. Where a pixel is clearly larger, they are only specks, and pose({ far: 1 }) takes them away.
  */
 export function gnome(kit, { box = true, sits = false } = {}) {
-  const { T, at, ball, cyl, group, turn } = kit, { skin, paint: HAT, leather: COAT, cane: HAIR, white: SHIRT, cork: BOOT, spruce: PINE } = M, PANTS = shade(HAT, -.12), loose = { cast: false }; // what moves casts no shadow, see eng.stir()
+  const { T, at, ball, cyl, group, turn } = kit, { skin, paint: HAT, leather: COAT, cane: HAIR, white: SHIRT, cork: BOOT, spruce: PINE } = M, PANTS = shade(HAT, -.12), ground = sits ? .125 : 0 /* who sits has his boots so far below the edge */, loose = { cast: false }; // what moves casts no shadow, see eng.stir()
   const oval = (o, x, y, z) => { o.scale.set(x, y, z); return o; }, taper = (pts, n, r, hint, sides = 8) => pipe(smooth(pts, n), r, hint, { sides }), part = (o, hint) => kit.mesh(o.geometry, { ...hint, ...loose });
   /** One mesh for shapes of many materials: each keeps its color and its line. */
   const one = (cast, ...list) => { const g = group(...list); g.traverse(({ userData: d, isMesh }) => { if (isMesh) Object.assign(d, { tone: Math.min(1, d.tone) + 2 * (d.accent ?? 0), accent: 0, cast }); }); return kit.pack(g).children[1]; };
@@ -105,34 +108,37 @@ export function gnome(kit, { box = true, sits = false } = {}) {
     } spot.needsUpdate = slope.needsUpdate = true;
   };
 
-  // ---- the arms: a sleeve that is rolled above the elbow, a strong forearm, and a hand. The baton has the handle of an old tool. ----
+  // ---- the arms: a sleeve that is rolled above the elbow, a strong forearm, and a hand. His baton is a staff, see staff.js: its fist is a mesh of its own, because it goes up along the wood when the staff stands on the ground. ----
   const upper = () => one(false, kit.revolve([[0, -UPPER], [.043, -UPPER], [.05, -.1], [.053, -.02], [.05, .02], [.034, .043], [0, .052]], { crease: .2 }, SHIRT, 14)), lower = () => one(false, ball(.043, SHIRT, 14), kit.revolve([[0, .004], [.044, .004], [.05, .012], [.05, .04], [.044, .05], [0, .05]], { crease: .3 }, shade(SHIRT, -.1), 14), at(cyl(.041, .03, FORE - .04, skin, 14), 0, .04, 0));
-  const arm = upper(), fore = lower(), stick = one(false, oval(ball(.047, skin, 14), 1, .95, 1), taper([[.03, -.02, .025], [.03, .02, .034], [.008, .055, .022]], 6, t => .017 - .004 * t, skin), kit.revolve([[0, -.06], [.012, -.06], [.021, -.045], [.02, -.03], [.013, .03], [.012, .085], [0, .085]], { crease: .3 }, COAT, 10), at(cyl(.0105, .006, BATON - .08, M.white, 8), 0, .08, 0));
+  const arm = upper(), fore = lower(), grasp = one(false, ...fist(skin)), cut = juniper(), corners = list => list.reduce((n, m) => n + m.geometry.index.count, 0), near = corners(cut.near), staff = one(false, ...cut.near, ...cut.far), grown = far => staff.geometry.setDrawRange(far ? near : 0, far ? Infinity : near); // one of its two forms is drawn
   const arm2 = upper(), fore2 = lower(), palm = one(false, oval(ball(.047, skin, 14), .92, 1, .72), taper([[.028, -.012, .012], [.048, .012, .024], [.05, .042, .028]], 6, t => .0165 - .005 * t, skin)), index = at(part(taper([[.026, 0, 0], [.028, .03, .001], [.026, .062, 0]], 6, t => .0145 - .003 * t, skin), skin), 0, .034, .002);
   const fingers = at(part(sheet([[-.016, .02, .01], [-.008, .032, .018], [.004, .037, .021], [.02, .038, .021], [.045, .036, .018], [.064, .027, .014], [.072, .008, .006]].map(([y, w, d], i) => round(14, a => [-.008 + w * Math.sin(a), y + (i > 4 ? .008 * Math.cos(2 * a) : 0), d * Math.cos(a)])), skin, { around: true, ends: true, flip: true }), skin), 0, .034, 0), left = group(palm, fingers, index);
 
   // ---- together. Inside him stands a smaller body that throws the shadow: because it is smaller, the shadow of a moment ago never falls on his coat. ----
   const heart = kit.revolve([[0, .2], [.12, .2], [.115, .28], [.08, .4], [0, .44]], {}, COAT, 14), mind = taper([[0, .45, -.03], [0, .56, -.045], [0, .63, -.045]], 6, t => [.04, .07, .08, .085, .08, .065, .03][Math.round(t * 6)], COAT, 12);
-  const joint = (y, ...list) => at(group(at(group(...list), 0, -y, 0)), 0, y, 0), neck = joint(NECK, head, lids, brows, hat, mind), torso = joint(HIP, trunk, heart, neck, hair, arm2, fore2, left), man = group(feet, torso, arm, fore, stick);
+  const joint = (y, ...list) => at(group(at(group(...list), 0, -y, 0)), 0, y, 0), neck = joint(NECK, head, lids, brows, hat, mind), torso = joint(HIP, trunk, heart, neck, hair, arm2, fore2, left), man = group(feet, torso, arm, fore, staff, grasp);
   // The box: a tool chest of four boards with two feet, a lid and a rope at each side, and it has the outline of a metronome.
   const lamp = box && at(turn(cyl(.075, .075, .02, { ...M.white, ...loose, tone: .12 }, 32), Math.PI / 2, 0, 0), 0, .15, .191), board = i => { const y = .035 + i * .058, w = q => .3 - .19 * (q - .035) + [.002, 0, .003, -.001][i]; return kit.extrude([[-w(y), y], [w(y), y], [w(y + .057), y + .057], [-w(y + .057), y + .057]], .37 + [0, .008, 0, .005][i], shade(PINE, [0, .05, -.03, .03][i])); };
   const rope = s => taper([[s * .262, .205, -.07], [s * .3, .17, -.055], [s * .315, .15, 0], [s * .3, .17, .055], [s * .262, .205, .07]], 14, .011, M.gut), chest = box && kit.pack(group([-.23, .23].map(x => at(kit.box(.13, .04, .4, shade(PINE, -.12)), x)), row(4, board), kit.extrude([[-.283, .266], [.287, .266], [.283, SIZE.box], [-.28, SIZE.box]], .4, PINE), rope(-1), rope(1)));
-  const node = group(chest, lamp, at(man, 0, box ? SIZE.box : sits ? -.125 : 0, 0));
+  const node = group(chest, lamp, at(man, 0, box ? SIZE.box : -ground, sits ? .055 : 0) /* so the lower end of his staff goes down in front of the edge */);
 
   // ---- how he moves. This runs for each picture, so it makes no shape again but the beard and the point of the hat. ----
   const up = V(0, 1, 0), down = V(0, -1, 0), way = V(), chin = V(), from = V(), [elbow, hand, tip, was] = [V(), V(), V(), V()], frame = new T.Matrix4(), inside = o => { o.updateMatrix(); return frame.multiplyMatrices(o.matrix, o.children[0].matrix); }; for (const o of [neck, torso]) o.children[0].updateMatrix();
   const point = (o, along, a, b) => { o.position.copy(a); o.quaternion.setFromUnitVectors(along, way.copy(b).sub(a).normalize()); }, bones = (sleeve, low, a, b, c) => { point(sleeve, down, a, b); sleeve.scale.y = a.distanceTo(b) / UPPER; point(low, up, b, c); };
   const home = [hat.position.clone(), hat.quaternion.clone()], grip = new T.Matrix4(), over = new T.Matrix4(), spin = new T.Quaternion(), worn = () => { left.updateMatrix(); hat.updateMatrix(); return over.copy(inside(neck)); }; let held = 0; // grip: how the hat hangs in his hand
+  /** The staff goes from a place to its point, and its lower side is the one that lies away from the forearm. While it stands, that side looks away from him. side: where the lower side is. */
+  const wood = V(), below = V(), beside = V(), aside = V(.75, 0, .5) /* so the vine is outside, where one sees it, and a quarter of a turn brings it up when he takes the staff */, turned = (o, side) => { below.copy(side).addScaledVector(wood, -side.dot(wood)).normalize(); o.quaternion.setFromRotationMatrix(over.makeBasis(beside.crossVectors(wood, below), wood, below)); };
+  const grasps = (slide, stand) => { wood.copy(tip).sub(hand).normalize(); way.copy(hand).sub(elbow).normalize(); turned(grasp, way); grasp.position.copy(hand); if (stand) way.lerp(aside, stand); hand.addScaledVector(below, GRIP); turned(staff, way); staff.position.copy(hand).addScaledVector(below, -GRIP).addScaledVector(wood, -slide); };
   let now = REST; const pose = more => {
-    now = { ...now, ...more, left: { ...now.left, ...more.left } }; const { place, sink, lean, head: [nod, look, tilt], left: l } = now;
-    neck.rotation.set(nod, look, -tilt, 'YXZ'); chin.set(...CHIN).applyMatrix4(inside(neck)); comb(now.beard, CHIN.map((v, i) => chin.getComponent(i) - v), Math.max(0, lean[0])); flop(now.tip); mien(...now.eyes, (now.brows[0] + now.brows[1]) / 2, now.far); brows.forEach((b, i) => { b.position.y = BROWS[i][4] + .011 * now.brows[i] + .004 * now.far; b.userData.plain = now.far > .5; b.rotation.z = (i ? .12 : -.12) * now.brows[i]; });
+    now = { ...now, ...more, left: { ...now.left, ...more.left } }; const { place, stand, sink, lean, head: [nod, look, tilt], left: l } = now;
+    neck.rotation.set(nod, look, -tilt, 'YXZ'); chin.set(...CHIN).applyMatrix4(inside(neck)); comb(now.beard, CHIN.map((v, i) => chin.getComponent(i) - v), Math.max(0, lean[0])); flop(now.tip); mien(...now.eyes, (now.brows[0] + now.brows[1]) / 2, now.far); grown(now.far > .5); brows.forEach((b, i) => { b.position.y = BROWS[i][4] + .011 * now.brows[i] + .004 * now.far; b.userData.plain = now.far > .5; b.rotation.z = (i ? .12 : -.12) * now.brows[i]; });
     const free = reach(OTHER, l.hand); bones(arm2, fore2, from.set(...OTHER), elbow.set(...free.elbow), hand.set(...free.hand)); left.position.copy(hand); left.quaternion.copy(fore2.quaternion); left.rotateX(l.wrist); left.rotateY(l.roll); fingers.rotation.x = 2.3 * (1 - l.fingers); index.rotation.x = 2.2 * (1 - Math.max(l.fingers, l.index));
     if (now.hat || held) { held = now.hat; worn().invert().multiply(left.matrix).multiply(grip).decompose(way, spin, hand); hat.position.lerpVectors(home[0], way, held); hat.quaternion.slerpQuaternions(home[1], spin, held); }
-    man.rotation.y = now.about; torso.position.y = HIP - (sits ? Math.min(0, sink) - .12 * Math.hypot(...lean) /* who sits and leans rolls over the edge of his trousers and not into the wood */ : sink); torso.rotation.set(lean[0], now.turn, -lean[1], 'YXZ'); inside(torso); const beat = armAt(place); [elbow, hand, tip].forEach((v, i) => { v.set(...beat[['elbow', 'hand', 'tip'][i]]); if (now.carry) v.lerp(was.copy(v).applyMatrix4(frame), now.carry); }); bones(arm, fore, from.set(...SHOULDER).applyMatrix4(frame), elbow, hand); point(stick, up, hand, tip);
+    man.rotation.y = now.about; torso.position.y = HIP - (sits ? Math.min(0, sink) - .12 * Math.hypot(...lean) /* who sits and leans rolls over the edge of his trousers and not into the wood */ : sink); torso.rotation.set(lean[0], now.turn, -lean[1], 'YXZ'); inside(torso); from.set(...SHOULDER).applyMatrix4(frame); const beat = grounded(armAt(place), stand, from.toArray(), sits ? SEAT : FOOT, ground); [elbow, hand, tip].forEach((v, i) => { v.set(...beat[['elbow', 'hand', 'tip'][i]]); if (now.carry) v.lerp(was.copy(v).applyMatrix4(frame), now.carry); }); bones(arm, fore, from, elbow, hand); grasps(beat.slide, stand);
   }; { const [x, y, z, fingers, index, wrist, roll] = HANDS.brim; pose({ head: [-.04, 0, 0], left: { hand: [x, y, z], fingers, index, wrist, roll } }); worn(); grip.copy(left.matrix).invert().multiply(over).multiply(hat.matrix); } pose(REST);
   return {
-    node, lamp, pose, feet, fine: FINE, moves: [arm, fore, hat, stick, torso], // the hat is the third: it jumps in the room Read music
-    put([x, y, now = 0, next = 0, late = 1]) { const k = y - .4; pose({ place: [x, y], beard: [now, next, late], sink: -.018 * k, head: [-.05 * k, 0, 0], brows: [k, k], tip: [-.05 * next, -.05 * k] }); },
+    node, lamp, pose, feet, fine: FINE, moves: [arm, fore, hat, staff, grasp, torso], // the hat is the third: it jumps in the room Read music
+    put([x, y, now = 0, next = 0, late = 1]) { const k = y - .4; pose({ place: [x, y], stand: 0, beard: [now, next, late], sink: -.018 * k, head: [-.05 * k, 0, 0], brows: [k, k], tip: [-.05 * next, -.05 * k] }); },
     light(level, sounds) { if (calm.on) level = 0; lamp.traverse(m => Object.assign(m.userData, { tone: .12 + .88 * level, sound: sounds ? level : 0 })); },
   };
 }
