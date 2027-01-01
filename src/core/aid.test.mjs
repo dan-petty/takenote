@@ -1,7 +1,7 @@
 // node --test src/core/aid.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Heard, LOUD, Long, PITCH, drawn, fades, high, lift, loud, swell, told, volumeOf } from './aid.js';
+import { AID, Heard, LOUD, Long, PITCH, drawn, fades, high, lift, loud, swell, told, volumeOf } from './aid.js';
 import { KINDS } from './marks.js';
 
 const LOOK = 1024 / 48000, NOTES = [60, 62, 64, 65, 67, 65, 64, 62].map((midi, i) => ({ t: i, d: 1, midi }));
@@ -54,11 +54,12 @@ test('the long note: one calm word, and what it finds', () => {
   const b = run([{ t: 1, d: 1.5, midi: 67 }, { t: 2.5, d: 1.5, midi: 66.6 }]); assert.deepEqual(b.words, ['Right', 'A little low']); assert.equal(run([{ t: 1, d: .9, midi: 67 }]).long.result, null);
 });
 test('the long note: each tone that is long enough is measured, and of a plucked string the stroke', () => {
-  const far = new Long(67, KINDS.fixed); looks([{ t: 1, d: 3, midi: 67, db: -45 }, { t: 5, d: 3, midi: 67, db: -20 }]).forEach(x => far.look(x)); assert.ok(Math.abs(far.result.db + 20) < .5, 'he came closer');
+  const far = new Long(67, KINDS.fixed); looks([{ t: 1, d: 3, midi: 67, db: -45 }, { t: 5, d: 3, midi: 67, db: -20 }]).forEach(x => far.look(x)); assert.ok(Math.abs(far.result.db + 20) < .5, 'he came closer'); const room = new Long(67, KINDS.fixed); looks([{ t: 1, d: 3, midi: 67, db: -65 }]).forEach(x => room.look({ ...x, noise: -85 })); assert.ok(Math.abs(room.result.over - 20) < .5, 'so much louder than the noise of the room');
   const words = new Set(), string = new Long(67, KINDS.fixed, true); looks([{ t: 1, d: 1.5, midi: 67 }]).map(x => ({ ...x, level: x.midi ? -25 - 20 * (x.t - 1) : -70 })).forEach(x => words.add(string.look(x))); assert.ok(Math.abs(string.result.db + 25) < 1); assert.deepEqual([...words], ['', 'Right']);
 });
 test('after the piece: one picture, with the ring, the dot and the signs', () => {
   const n = { k: 0, yes: true, heard: { c: 30, v: -12, long: 1 } }, o = { kind: KINDS.fixed, seen: 30 }; assert.match(drawn(n, o), /class="o".*|class="c"/); assert.match(drawn(n, o), /class="c"/); assert.match(drawn(n, o), /translate\(0 -0.6\)/); assert.doesNotMatch(drawn({ ...n, yes: false }, o), /class="c"/);
-  assert.match(drawn(n, { ...o, sign: 'squeak' }), /class="z"/); assert.match(drawn(n, { ...o, sign: 'other', letter: 'A' }), />A</); assert.match(drawn({ ...n, yes: false }, { ...o, sign: 'late' }), /translate\(1 /); assert.match(drawn({ ...n, yes: false }, { ...o, sign: 'early' }), /translate\(-1 /); assert.equal(drawn({ k: 1, yes: false, heard: null }, o), '<circle class="o" r="1"/>');
+  assert.match(drawn(n, { ...o, sign: 'squeak' }), /class="z"/); assert.match(drawn(n, { ...o, sign: 'other', letter: 'A' }), />A</); assert.match(drawn({ ...n, yes: false }, { ...o, sign: 'late' }), /translate\(1 /); assert.match(drawn({ ...n, yes: false }, { ...o, sign: 'early' }), /translate\(-1 /); assert.equal(drawn({ k: 1, yes: false, heard: null }, o), '<circle class="o" r="1"/>'); const last = c => drawn(n, { ...o, sign: 'high' }).lastIndexOf(`class="${c}"`); assert.ok(last('o') > last('d') && last('c') > last('o'), 'ring and dot have the same ink, so the check mark lies over both');
 });
+test('no sign after the piece has the color of sound: it is red in most styles, and red looks like a mistake', () => { assert.match(AID, /\.end/); assert.doesNotMatch(AID, /--signal/); });
 test('in words', () => { const kind = KINDS.fixed, n = (c, v, yes = true) => ({ yes, heard: { c, v } }); assert.equal(told(n(0, 0), { kind }), 'right'); assert.equal(told(n(40, -13), { kind }), 'right, a little high, soft'); assert.equal(told(n(-90, 13, false), { kind }), 'low, loud'); assert.equal(told({ yes: false, heard: null }, { kind, words: { missed: 'the page heard no tone' } }), 'the page heard no tone'); assert.equal(told(n(0, 0), { kind, sign: 'squeak', words: { squeak: 'a squeak' } }), 'a squeak'); });

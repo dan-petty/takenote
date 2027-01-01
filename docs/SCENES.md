@@ -245,6 +245,7 @@ const show = perform(events, sound, { late: delay.late }), at = show.heard(e.tim
 - `late` is `by` and `own` together, and never less than 0. All that one sees goes by it, and so do the players who follow a hand. Who taps before the click hears nothing sooner.
 - The sound card and the `<audio>` element of Firefox on Android have a value each. In a recording of what one hears, beside the moment that `Ear` says, Firefox on a computer was 20 to 25 ms later with the sound card than with the element. In Chromium both were equal within 10 ms.
 - When the taps do not agree, he can try again or go on without it. Then nobody asks again in this visit. `far` in the result of `judge()` says that all taps are suddenly at another place, as with other headphones. Then the room offers the test once.
+- In Firefox on Android the page puts the clock of the element right, see [Firefox on Android](SOUND.md#firefox-on-android). The store keeps the value as it is without that, and `delayOn()` adds the difference. So a value from before is still right, and nobody has to do the test again. `by` and `late` are always for the clock that `heard()` uses.
 - The value stays in `localStorage` as `takenote-delay`. If you change a number of `delayOf()` or of the clicks, run the tests of `timing.js` and `measure.js`. There a child and somebody whose hand trembles measure it, and headphones are up to .45 seconds late.
 
 The note-reading game:
