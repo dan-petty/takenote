@@ -1,0 +1,113 @@
+X:1
+T:Morning, from Peer Gynt
+C:Edvard Grieg
+% Tune: Grieg, Peer Gynt, 1875, Suite No. 1, Op. 46, 1888. Here in B flat and in quarter notes: one bar of Grieg in 6/8 is two bars. His small ornaments and slurs are left out.
+% Arrangement: written for this page, MIT license.
+M:3/4
+L:1/4
+Q:1/4=104
+V:Fl name="Flute" clef=treble
+V:Ob name="Oboe" clef=treble
+V:Cl name="Clarinet" clef=treble
+V:As name="Alto saxophone" clef=treble
+V:Ts name="Tenor saxophone" clef=treble
+V:Tp name="Trumpet" clef=treble
+V:Hn name="Horn" clef=treble
+V:Tb name="Trombone" clef=bass
+V:Eu name="Euphonium" clef=bass
+V:Tu name="Tuba" clef=bass
+V:Gl name="Glockenspiel" clef=treble
+V:Sn name="Snare drum" clef=perc
+V:Bd name="Bass drum" clef=perc
+K:Bb
+V:Fl
+!p!fdc | Bc!breath!d | fdc | Bc/d/c/!breath!d/ |
+d3 | !breath!d3 | d2e | !breath!d3 |
+d3 | !breath!f3 | d3 | g2!breath!c |
+d3 | !breath!d3 | d2e | !breath!d3 |
+d3 | !breath!f3 | d3 | !breath!f3 |
+!f!fdf | gd!breath!g | fdc | B3 |]
+V:Ob
+z3 | z3 | z3 | z3 |
+!p!fdf | gd!breath!g | fdc | !breath!B3 |
+B3 | !breath!B3 | B3 | B2!breath!A |
+B3 | !breath!B3 | B2A | !breath!B3 |
+B3 | !breath!B3 | B3 | !breath!B3 |
+!f!fdf | gd!breath!g | fdc | B3 |]
+V:Cl
+!p!B,3 | !breath!B,3 | B,3 | !breath!B,3 |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+B,3 | !breath!B,3 | B,3 | B,2!breath!A, |
+B,3 | !breath!B,3 | B,2A, | !breath!B,3 |
+B,3 | !breath!B,3 | B,3 | !breath!B,3 |
+!f!FDF | GD!breath!G | FDC | B,3 |]
+V:As
+!p!D3 | !breath!D3 | D3 | !breath!D3 |
+D3 | !breath!D3 | D2E | !breath!D3 |
+!mf!FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+!p!D3 | !breath!D3 | D2E | !breath!D3 |
+D3 | !breath!D3 | D3 | !breath!D3 |
+D3 | !breath!D3 | D2E | D3 |]
+V:Ts
+!p!D3 | !breath!D3 | D3 | !breath!D3 |
+D3 | !breath!D3 | D2E | !breath!D3 |
+B,3 | !breath!B,3 | B,3 | B,2!breath!A, |
+!mf!FDF | GD!breath!G | FDC | !breath!B,3 |
+!p!B,3 | !breath!B,3 | B,3 | !breath!B,3 |
+!mf!B,3 | !breath!B,3 | B,2A, | B,3 |]
+V:Tp
+z3 | z3 | z3 | z3 |
+!p!B,3 | !breath!B,3 | B,2A, | !breath!B,3 |
+!mf!FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+!p!B,3 | !breath!B,3 | B,2A, | B,3 |
+z3 | z3 | z3 | z3 |
+!f!FDF | GD!breath!G | FDC | B,3 |]
+V:Hn
+!p!B,3 | !breath!B,3 | B,3 | !breath!B,3 |
+B,3 | !breath!B,3 | B,2A, | !breath!B,3 |
+D3 | !breath!F3 | D3 | G2!breath!C |
+!mf!FDF | GD!breath!G | FDC | !breath!B,3 |
+!p!B,3 | !breath!B,3 | B,3 | !breath!B,3 |
+B,3 | !breath!B,3 | B,2A, | B,3 |]
+V:Tb
+z3 | z3 | z3 | z3 |
+!p!B,,3 | !breath!B,,3 | F,3 | !breath!B,,3 |
+B,,3 | !breath!B,,3 | B,,3 | B,,2!breath!A,, |
+B,,3 | !breath!B,,3 | B,,2A,, | !breath!B,,3 |
+!mf!F,D,C, | B,,C,!breath!D, | F,D,C, | B,,C,/D,/C,/!breath!D,/ |
+B,,3 | !breath!B,,3 | F,3 | B,,3 |]
+V:Eu
+!p!B,,3 | !breath!B,,3 | B,,3 | !breath!B,,3 |
+B,,3 | !breath!B,,3 | F,3 | !breath!B,,3 |
+D,3 | !breath!F,3 | D,3 | G,2!breath!C, |
+D,3 | !breath!D,3 | D,2E, | !breath!D,3 |
+!mf!F,D,C, | B,,C,!breath!D, | F,D,C, | B,,C,/D,/C,/!breath!D,/ |
+B,,3 | !breath!B,,3 | F,3 | B,,3 |]
+V:Tu
+!p!B,,,3 | !breath!B,,,3 | B,,,3 | !breath!B,,,3 |
+B,,,3 | !breath!B,,,3 | F,,3 | !breath!B,,,3 |
+B,,,3 | !breath!D,,3 | B,,,3 | E,,2!breath!F,, |
+B,,,3 | !breath!B,,,3 | F,,3 | !breath!B,,,3 |
+!mf!F,,D,,C,, | B,,,C,,!breath!D,, | F,,D,,C,, | B,,,C,,/D,,/C,,/!breath!D,,/ |
+B,,,3 | !breath!B,,,3 | F,,3 | B,,,3 |]
+V:Gl
+z3 | z3 | z3 | z3 |
+z3 | z3 | z3 | z3 |
+!p!d''3 | f''3 | d''3 | g''2c'' |
+d''3 | d''3 | d''2e'' | d''3 |
+d''3 | f''3 | d''3 | f''3 |
+!mf!f''d''f'' | g''d''g'' | f''d''c'' | b'3 |]
+V:Sn
+[K:none] z3 | z3 | z3 | z3 |
+z!p!cc | zcc | zcc | cz2 |
+zcc | zcc | zcc | zcc |
+zcc | zcc | zcc | cz2 |
+z3 | z3 | z3 | zcc |
+cc/c/c | cc/c/c | cc/c/c | cz2 |]
+V:Bd
+[K:none] !p!F3 | z3 | F3 | z3 |
+F3 | F3 | F3 | F3 |
+F3 | F3 | F3 | F3 |
+F3 | F3 | F3 | F3 |
+z3 | z3 | z3 | F3 |
+F3 | F3 | F3 | F3 |]

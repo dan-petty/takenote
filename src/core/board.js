@@ -17,7 +17,8 @@ export function print(score, row = printed(score.tune)[0], from = 0, n = row.bar
   const bars = row.bars.slice(from, from + n), meter = row.bars.slice(0, from + 1).flatMap(b => [...b.signs, ...b.els]).findLast(e => e.el_type === 'meter'), [first] = bars; if (meter && first && !first.signs.some(e => e.el_type === 'meter')) bars[0] = { ...first, signs: [...first.signs, meter] };
   return { row: { staff: 0, bars }, fonts: Object.fromEntries(Object.entries(score.tune.formatting).filter(([k]) => /font$|^(percmap|graceSlurs|flatbeams)$/.test(k))) };
 }
-const head = ({ bars: [b] }) => CLEF + SIGN * (b.key?.accidentals?.length || 0) + (b.signs.some(e => e.el_type === 'meter') ? METER : 0) + END;
+/** The room of the clef, the key and the meter at the beginning of a line. */
+export const head = ({ bars: [b] }) => CLEF + SIGN * (b.key?.accidentals?.length || 0) + (b.signs.some(e => e.el_type === 'meter') ? METER : 0) + END;
 /** The largest print with which all the rows have room on a board of W x H pixels: { k, up, high, wide, split }. up: from the upper edge of a line to its highest staff line. split: the lines of each row, [[first bar, bar after the last]]. So the staff stays in its place from question to question. */
 export function plan(rows, W, H) {
   W -= 14; // the engraver can need a little more than wide() says
