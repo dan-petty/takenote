@@ -22,3 +22,9 @@ test('what the judge learns stands beside the value, and a new measurement begin
 });
 test('who taps before the click hears nothing sooner', () => { const d = delays(box(), box())(live); d.set(-.06); assert.deepEqual([d.by, d.late], [-.06, 0]); });
 test('it holds until the page closes where the browser keeps nothing', () => { const page = delays(closed, closed); page(live).set(.1); assert.deepEqual([page(live).by, page(live).asks], [.1, false]); });
+test('where the page puts the clock of an element right, a value from before stays right, and what it writes an older page can read', () => {
+  const right = { tone: true, delay: -.065 }, store = box({ file: { by: -.05, own: -.02 }, live: { by: .03, own: .01 } }), d = delays(store, box())(right), near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`); assert.deepEqual([d.asks, d.known, d.own], [false, true, -.02]); near(d.by, .015); assert.equal(d.late, 0);
+  d.learn(.04); near(d.late, .055); d.set(.1); near(d.by, .1); assert.deepEqual(store.all, { file: { by: .035, own: 0 }, live: { by: .03, own: .01 } }); near(delays(store, box())(right).by, .1); near(delays(store, box())(file).by, .035);
+  for (const by of [-.2, .5]) { d.set(by); const next = delays(store, box())(right); assert.equal(next.asks, false, 'each value that one can measure is there in the next visit'); near(next.by, by); } const old = delays(box(), box({ delay: .15, own: -.03 }))(right); near(old.by, .215); assert.equal(old.own, -.03); assert.equal(delays(box(), box())(right).by, 0);
+});
+test('the clock of the sound card has a delay of its own, and a value for it stays as it is', () => { const store = box({ live: { by: .12, own: 0 } }), d = delays(store, box())({ delay: .006 }); assert.equal(d.by, .12); d.set(.2); assert.deepEqual(store.all.live, { by: .2, own: 0 }); });

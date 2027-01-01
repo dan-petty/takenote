@@ -10,13 +10,13 @@ export const LEAST = -.2, MOST = .5; const OWN = .2, within = (v, a, b) => typeo
  */
 export function delays(store = kept('takenote-delay'), before = kept('takenote-read')) {
   let all = null, skipped = false;
-  const read = () => { const out = {}, now = store.get(); for (const way of ['file', 'live']) { const v = now[way]; if (within(v?.by, LEAST, MOST)) out[way] = { by: v.by, own: within(v.own, -OWN, OWN) ? v.own : 0 }; } return out; };
+  const read = off => { const out = {}, now = store.get(); for (const way of ['file', 'live']) { const v = now[way], o = way === 'file' ? off : 0; if (within(v?.by, LEAST + o, MOST + o)) out[way] = { by: v.by, own: within(v.own, -OWN, OWN) ? v.own : 0 }; } return out; };
   return sound => {
-    const way = sound.tone ? 'file' : 'live', save = v => { all = { ...all, [way]: v }; store.set(all); };
-    if (!all) { all = read(); const { delay, own } = before.get(); if (!all.file && !all.live && within(delay, LEAST, MOST)) save({ by: delay, own: within(own, -OWN, OWN) ? own : 0 }); }
+    const way = sound.tone ? 'file' : 'live', off = (sound.tone && sound.delay) || 0 /* what is kept for an element counts from its clock as the browser tells it, and `by` from the clock that the page has put right, see lateness() in sound/way.js: so a value from before that stays right */, save = v => { all = { ...all, [way]: v }; store.set(all); };
+    if (!all) { all = read(off); const { delay, own } = before.get(); if (!all.file && !all.live && within(delay, LEAST + off, MOST + off)) save({ by: delay, own: within(own, -OWN, OWN) ? own : 0 }); }
     return {
-      get known() { return all[way]?.by !== undefined; }, get asks() { return !this.known && !skipped; }, get by() { return all[way]?.by ?? 0; }, get own() { return all[way]?.own; }, get late() { return Math.max(0, this.by + (this.own ?? 0)); },
-      set(by) { save({ by: +Math.min(MOST, Math.max(LEAST, by)).toFixed(3), own: 0 }); }, learn(own) { save({ ...all[way], own: +own.toFixed(3) }); }, skip() { skipped = true; },
+      get known() { return all[way]?.by !== undefined; }, get asks() { return !this.known && !skipped; }, get by() { return this.known ? all[way].by - off : 0; }, get own() { return all[way]?.own; }, get late() { return Math.max(0, this.by + (this.own ?? 0)); },
+      set(by) { save({ by: +(Math.min(MOST, Math.max(LEAST, by)) + off).toFixed(3), own: 0 }); }, learn(own) { save({ ...all[way], own: +own.toFixed(3) }); }, skip() { skipped = true; },
     };
   };
 }
