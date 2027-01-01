@@ -14,7 +14,7 @@ const figure = (n, ids) => {
 };
 /** Where he stands on a stage, with all seven towers as one shape: { at, others: all but the conductor, who goes away with his podium, players, he: the shape, point: a point of his figure on the stage }. */
 const shapes = {}, stage = e => {
-  const { all } = crowd(e), others = all.filter(o => o.name !== 'conductor'), players = others.filter(o => o.inst && !/amplifier/.test(o.inst)), n = players.length, { position: { x, z }, rotation: { y: turn } } = before(kit.group(), e.podium), he = shapes[n > STEPS.from] ??= figure(n, Object.keys(TOWERS)), c = Math.cos(turn), s = Math.sin(turn), at = [x, 0, z, turn]; return { at, others, players, he, point: ([a, b, d]) => [x + a * c + d * s, b, z - a * s + d * c] };
+  const { all } = crowd(e), others = all.filter(o => o.name !== 'conductor'), players = others.filter(o => o.inst && !/amplifier/.test(o.inst)), n = players.length, { position: { x, z }, rotation: { y: turn } } = before(kit.group()), he = shapes[n > STEPS.from] ??= figure(n, Object.keys(TOWERS)), c = Math.cos(turn), s = Math.sin(turn), at = [x, 0, z, turn]; return { at, others, players, he, point: ([a, b, d]) => [x + a * c + d * s, b, z - a * s + d * c] };
 };
 test('the MetroGnome points his staff at the players on each stage, and he, his staff on its whole way and his tower, in each style, touch nobody', () => {
   for (const e of ensembles) {
