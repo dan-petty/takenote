@@ -16,7 +16,7 @@ export default {
     if (beside(px, g, 2.2) > 0) return uPaper * .25; vec2 q = anchored(px); if (g.bg) { vec2 f = abs(fract(q / 96. + .5) - .5) * 96.; return mix(uPaper, uLine, min(f.x, f.y) < .5 && max(f.x, f.y) < 4. ? .2 : 0.); } // small printed crosses
     if (g.kind == GROUND) { // the front plate, with a printed scale of thin lines that belongs to the ground
       if (g.ndl < .5) return uPaper * .7; float a = rule(g.w.x, slide(g, vec3(1, 0, 0)), 64., 1.), b = rule(g.w.z, slide(g, vec3(0, 0, 1)), 64., 1.); return mix(uPaper * mix(1.25, 1.62, g.sun) * mix(.55, 1., g.ao), uLine, .16 * max(a, b) * g.sun); }
-    if (string(px, g) == 4) return uPaper * .25; E e = edges(px, g); vec3 b = g.mat == M_MARK ? uMark : stuff(g), c; if (g.mat == M_VARNISH) b *= vec3(.82, 1.08, 1.1); /* walnut, like the case of a synthesizer: the red light must stand out from it */ bool black = g.mat == M_EBONY && g.kind != CUT;
+    if (string(px, g) == 4) return uPaper * .25; E e = edges(px, g); vec3 b = g.mat == M_MARK ? uMark : stuff(g), c; if (g.mat == M_VARNISH) b *= vec3(.82, 1.08, 1.1); /* walnut, like the case of a synthesizer */ else if (g.mat == M_RED) b *= .85; /* the red light must stand out from both */ bool black = g.mat == M_EBONY && g.kind != CUT;
     if (g.kind == CUT) c = mix(b * .5 + .12, uLine, .5 * hatch(q.x + q.y, .24, 6.)); else if (display(g)) c = tube(g);
     else if (metal(g)) { float t = env(g); if (g.mat == M_SILVER) t = mix(t, 1., .22); c = b * mix(.14, 1.12, t * t) * mix(.75, 1., g.sun) + .35 * smoothstep(.93, 1., t); }
     else c = b * (.34 + .72 * max(0., g.ndl) * mix(.35, 1., g.sun) + .12 * max(0., dot(g.n, uView))) * mix(.45, 1., g.ao) + (glossy(g) ? shine(g, black ? 60. : 30.) * (black ? .55 : .28) : .05 * shine(g, 20.)) * g.sun;

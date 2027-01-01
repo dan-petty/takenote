@@ -6,7 +6,7 @@ import { KIND, Links, longAxis } from './engine.js';
 import { seams, place } from './seams.js';
 
 export { T, KIND, Links, mergeGeometries };
-/** hints: { tone 0..1, kind KIND.*, accent 0..15, cast, eachId } */
+/** hints: { tone 0..1, kind KIND.*, accent 0..31, cast, eachId } */
 export const mesh = (g, h = {}) => { const m = new T.Mesh(g, null); Object.assign(m.userData, h); return m; };
 export const group = (...c) => { const g = new T.Group(); for (const o of c.flat()) if (o) g.add(o); return g; };
 export const at = (o, x = 0, y = 0, z = 0) => { o.position.set(x, y, z); return o; };

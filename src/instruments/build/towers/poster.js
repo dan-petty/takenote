@@ -6,7 +6,7 @@ const FLOOR = TOWER.high, DOOR = 200, girth = y => .182 + .085 * (1 - Math.min(1
 /** Hands have built it: between the ground and the floor it stands a little out of line. */
 const lean = y => .032 * Math.sin(Math.PI * Math.min(1, y / .86));
 export function poster(kit) {
-  const { at, box, cyl, extrude, group, mesh, revolve, turn, weld } = kit, { disc, hoop, onto, place, skin, toadstool } = parts(kit), CREAM = M.white, RED = M.varnish, plate = (R, y, h, hint) => revolve([[0, y], [R, y], [R, y + h], [0, y + h]], {}, hint, 48);
+  const { at, box, cyl, extrude, group, mesh, revolve, turn, weld } = kit, { disc, hoop, onto, place, skin, toadstool } = parts(kit), CREAM = M.white, RED = M.red, plate = (R, y, h, hint) => revolve([[0, y], [R, y], [R, y + h], [0, y + h]], {}, hint, 48);
   // ---- two steps at the foot, a plain tower, and steps again under the floor ----
   const body = revolve([[0, .09], ...[.09, .19, .3, .42, .55, .68, .8].map(y => [girth(y), y]), [0, .8]], {}, CREAM, 48), base = [plate(.405, 0, .045, BLUE), plate(.3, .045, .045, CREAM)], head = [plate(.215, .775, .035, RED), plate(.25, .81, .035, CREAM), plate(.252, FLOOR - .01, .01, M.spruce)];
   // ---- a low wall behind him, also in steps. It is open to the players and where the slide begins. ----

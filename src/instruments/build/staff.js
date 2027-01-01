@@ -4,7 +4,7 @@ import { mergeGeometries, mesh } from '../../core/kit.js';
 import { M, shade } from '../../core/materials.js';
 import { BATON, HEEL } from '../../core/arm.js';
 import { pipe, skin, widthOf } from './shapes.js';
-const TAU = 2 * Math.PI, WOOD = { tone: .66, accent: 0 }, WORN = { tone: .36, accent: 0 }, NEW = M.spruce, BARK = shade(M.leather, .02), LEAF = shade(M.board, .1);
+const TAU = 2 * Math.PI, WOOD = M.silvered, WORN = M.walnut, NEW = M.spruce, BARK = shade(M.leather, .02), LEAF = shade(M.board, .1);
 /** How far his fist is from his wrist: there the wood goes through it. */
 export const GRIP = .028;
 /** The middle of the wood, [height, below, to the front]: straight where he holds it, then one large bend up to the first knot and one down to the second, and the rest runs out to the point. */

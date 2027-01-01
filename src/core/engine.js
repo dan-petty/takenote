@@ -47,7 +47,7 @@ float lit(vec3 n){
 }
 void main(){
   vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; float ndl = dot(n, uLight), sun = ndl > 0. ? uPlain > .5 ? 1. : lit(n) : 0.;
-  float own = floor(vTone / 2.); /* a painted model: its colors are in its tones, see paint() */ o0 = vec4(clamp(vTone - own * 2., 0., 1.), ndl * .5 + .5, sun, (uKind * 16. + uAccent + own) / 255.);
+  float own = floor(vTone / 2.); /* a painted model: its colors are in its tones, see paint() */ o0 = vec4(clamp(vTone - own * 2., 0., 1.), ndl * .5 + .5, sun, (uKind * 32. + uAccent + own) / 255.);
   o1 = vec4(n, vGone); o3 = vec4(normalize(vGrain) * .5 + .5, uForm / 3.);
   float id = mod(vId, 65535.) + 1.;
   o2 = vec4(floor(id / 256.) / 255., mod(id, 256.) / 255., (max(uPlain, step(.01, vGone)) * 128. + uEra) / 255., 1.);

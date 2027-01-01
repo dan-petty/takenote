@@ -10,7 +10,7 @@ export default {
   float dark(G g){
     if (g.kind == GROUND) return thrown(g) ? .52 : g.ndl < .3 ? .4 : max(0., (1. - g.ao) * .7);
     float d = .46 - .55 * g.ndl + (thrown(g) ? .5 : 0.) + (1. - g.ao) * .5; int m = g.mat; if (jet(g)) return d + .5; if (metal(g)) return mix(d, 1. - env(g), .75) * .95;
-    if (m == M_SKIN || m == M_IVORY || m == M_GUT) return d * .8 - .12; return m == M_SPRUCE ? max(d, .17) : m == M_VARNISH ? max(d + .1, .25) : m == M_ROSEWOOD ? max(d + .2, .4) : m == M_BOXWOOD ? max(d, .14) : d + (.7 - g.tone) * .5;
+    if (m == M_SKIN || m == M_IVORY || m == M_GUT) return d * .8 - .12; return m == M_SPRUCE ? max(d, .17) : m == M_VARNISH ? max(d + .1, .25) : m == M_ROSEWOOD ? max(d + .2, .4) : m == M_BOXWOOD ? max(d, .14) : m == M_RED ? max(d + .15, .3) : d + (.7 - g.tone) * .5;
   }
   vec3 paint(G g, vec2 px){
     int by = beside(px, g, 1.7); if (by > 0) return by == 1 ? uInk : uPaper; E e = edges(px, g); float ink = max(e.sil, max(e.part * .9, e.crease * .75)) * uFaint; if (g.bg) return mix(uPaper, uInk, ink);
