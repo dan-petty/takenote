@@ -106,6 +106,7 @@ Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 
 | --- | --- |
 | `instrument/<id>/` | What the instrument is: its story, its range, its player, its sound and music for it |
 | `how-to-play/<id>/` | How one holds and plays it, step by step, what can hurt, and how long to practice |
+| `region/<id>/`, `region/all/` | The story of a region and its instruments, and a list of all regions |
 | `question/<id>/` | What people think about one question, with their critics and their sources. It does not say who is right |
 | `way/<id>/` | One way to make music with others or alone: the first step, for whom it is, and what it costs |
 
@@ -115,6 +116,8 @@ The pages lead to each other, here and in the drawings, where the data already s
 - A guide leads to two questions about learning at most, and to one way to take part.
 - A question about learning leads back to the guides of its first two instruments. The other questions lead to instruments, tours and drawings.
 - A way leads to the guide of its first instrument. An answer to "When life gets in the way" leads to the guide page on pain or on hearing, if it has a `door`.
+
+A chat shows a picture beside a link: `assets/share/<folder>-<id>.jpg`, from `node tools/share.mjs`. An instrument shows its model, and an instrument of the whole world without a model shows its region. A guide to play without a picture shows the violinist, and each other page the big band of 1940. The picture of a region holds the names of its instruments, so make it again when one comes or gets another name: `node tools/share.mjs oceania`. `all` is the whole map.
 
 ## Pages that one reads
 

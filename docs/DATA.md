@@ -43,6 +43,7 @@ Each file in `data/instruments/` holds one group of instruments. The regional in
 | Field | Rule |
 | --- | --- |
 | `id` | Small letters, digits and hyphens. It never changes, because addresses use it |
+| `name` | The English name, or the one of its players if that is how people know it. Keep the marks: Pūtōrino, not Putorino. `MARKS` in `src/graph/letters.js` has those that the drawing knows, and a test names a missing one |
 | `also` | The names in German, French and Italian, as they stand in scores. Leave out a language that you did not find in a source. `other` is a list |
 | `section` | `strings`, `keyboards`, `winds`, `brass`, `percussion`, `electronic` or `voice` |
 | `hs` | The number in the Hornbostel-Sachs classification, if a source gives it. Otherwise `null` |

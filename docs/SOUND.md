@@ -85,6 +85,7 @@ An instrument of a living tradition gets single notes and single strokes only. N
 | `world-strings-1.js` | Plucked strings on a skin or a thin board, from the size and the weight of both. Also a likembe with an amplifier, a Chapman Stick and an Otamatone |
 | `world-strings-2.js` | Fiddles, bows at the mouth, and lutes and zithers whose strings come in bundles, hum along, or bend |
 | `world-struck.js` | Drums, bars, gongs, rattles, tubes that are struck or shaken, and the uhadi, a bow that is struck |
+| `early.js`, `calculate.js` | No sound: they make the notes of the files above before a hand plays them, in a worker |
 | `world-recorded-1.js` | Strings that touch the bridge while they swing, and a bow that wakes other strings |
 
 - A fiddle is a sawtooth that goes through a filter of its body. Where a free recording exists, the filter was measured there. No sound of the recording is in the result, and `basis` names the measure.
