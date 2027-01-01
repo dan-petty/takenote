@@ -155,7 +155,8 @@ These parts are for each scene, for example for a game or for the studies of a g
 | `src/core/mime.js` | One call for each room: `mime(app, man)` moves the figure through his part. Call `tick(pose(beats, now))` in each picture while he leads and `tick()` while he waits, also without motion: where he is small on the screen, it takes away the lines of his age, which would be specks there. Call `end()` when a piece was played to its end |
 | `src/instruments/build/gnome.js` | The figure: `gnome(kit, { box, sits })` returns `{ node, put, pose, light, moves, feet, lamp }`. `pose({ … })` sets a gesture: the knees, the trunk, the head, the brows, the eyes (how far they are closed, and how much they smile), the left arm, the hat, the beard, and how far he has turned round. The table `REST` in the file names each field. `put(pose(beats, now).at)` only beats the time, without acting |
 | `src/core/calm.js` | "No flashing", one choice for the whole page: `calm.on`, and the switch `noFlashing()` for each room in which he beats. With it his lamp rests, and a line under the number shows the beat (`:root[data-calm]` in `practice.css`). It is on from the start when the system asks for less motion. A new sign of the beat must obey it, and nothing may flash the whole picture |
-| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and the stage use it. `stand(x, y, high)` puts him at a place of the screen, in pixels: call it in `pin()` |
+| `src/instruments/build/tower.js`, `src/instruments/build/towers/` | The fairy tower on which he stands while he leads players, three feet high. Each style has its own, and `tower({ eng, kit }, man, era, people)` returns `{ node, dress }`. Where more than 12 people play, it stands on two round steps (`STEPS`), or the rows at the back do not see him. Call `dress()` in each picture: it changes the tower when the visitor changes the style. In his own room he stands on his box, beside a score too, and on the board of notes in the room Read music |
+| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page uses it: `stand(x, y, high)` puts him at a place of the screen, in pixels, and is called in `pin()`. The stage uses it with the options `era` and `people`, which put him on his tower. `sign` is his name for the labels, for he is small in a large orchestra |
 | `src/core/passing.js` | Music that goes by: which notes have a body (`Passing`), how fast it goes (`paceOf`), how large the drawing can be (`largest`), and the pages for a visitor who wants no motion (`turned`). Plain arithmetic, tested in Node |
 | `src/core/timing.js` | For a visitor who plays in time: the count before a line (`countIn`), the judge of each tap, who learns what is usual for the visitor (`judge`), and the delay of a device from taps with a click (`delayOf`). Plain arithmetic, tested in Node |
 | `src/core/delay.js`, `src/scenes/practice/measure.js` | The sound delay of this visitor: the value for the whole page (`delayOn`), and the short test that finds it (`measure`). See [The sound delay](#the-sound-delay) |
@@ -163,7 +164,7 @@ These parts are for each scene, for example for a game or for the studies of a g
 | `src/sound/metronome.js`, `src/sound/click.js`, `src/sound/clock.js` | The clicks and the clock, see [SOUND.md](SOUND.md) |
 
 ```js
-const boss = leader({ eng, kit, still }, { size: .8 }); root.add(boss.node); // on a stage: root.add(before(boss.node, chief)) and turns: true, for he faces the players and turns round to the visitor for his bow
+const boss = leader({ eng, kit, still }, { size: .8 }); root.add(boss.node); // on a stage: { era, people, turns: true } and root.add(before(boss.node, chief)), for he stands on a tower, faces the players, and turns round to the visitor for his bow
 const up = boss.lead(score, from, speed, placesOf(score.voices, ensemble)), show = perform(score.events, sound, { from, speed, lead: up }); boss.follow(show); // boss.tick() in tick()
 boss.follow(null, done); // done: the piece was played to its end, so he bows. He can leave when boss.busy is false
 ```
@@ -175,6 +176,8 @@ How he acts comes from two sources: Karl W. Gehrkens, [Essentials in Conducting]
 - His usual look is calm. He blinks slowly every 4 to 7 seconds, but never on a first beat and never at an entry. He smiles with his eyes at the visitor and at the end of a piece.
 - The same moment gives the same pose. No random numbers, and nothing that depends on the pictures a second.
 - `node --test src/core/acting.test.mjs` checks all pieces of the page for jumps, for hurry, and for parts that go through each other.
+
+A new tower goes into `src/instruments/build/towers/<style>.js` and into the list `TOWERS`. A style without one gets the tower of the period. `TOWER` in `towers/parts.js` is the frame of all of them: the height, the footprint, the free place for his feet, and how much may rise beside him. `parts(kit)` has what makes them a family: his door in the color of his hat, a window with light, ladders, stones and the toadstool. A tower is one mesh, looks to +z as he does, and has something to see from both sides: the players see its front and the visitor its back. `node --test tools/tower.test.mjs` puts him on each tower in all that he does, and measures the room around his feet, his arms and his baton.
 
 ### The sound delay
 

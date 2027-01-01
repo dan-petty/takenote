@@ -3,6 +3,7 @@
 import { swing } from '../../core/beard.js';
 import { apart, stroke } from '../../core/beat.js';
 import { learn } from '../../core/acting.js';
+import { eraOf } from '../../core/ages.js';
 import { noFlashing } from '../../core/calm.js';
 import { delayOn } from '../../core/delay.js';
 import { dataFile } from '../../core/files.js';
@@ -14,10 +15,11 @@ import { library } from '../../core/library.js';
 import { button, cite, credits, el, tellUs } from '../../core/notes.js';
 import { entries, passed, review, shown, wish } from '../../core/review.js';
 import { gnome } from '../../instruments/build/gnome.js';
+import { STEPS, tower } from '../../instruments/build/tower.js';
 import { led } from '../../sound/led.js';
 import { perform } from '../../sound/perform.js';
 import { placesOf } from '../../sound/places.js';
-import { whose } from '../stage.js';
+import { people, whose } from '../stage.js';
 import { desk } from './desk.js';
 import { breath, hall, invite } from './hall.js';
 import { HELP, LEVELS, addressOf, slugOf } from './levels.js';
@@ -44,7 +46,7 @@ export default {
 
     async function make(level, piece) {
       const e = all.find(x => x.id === piece), c = await hall(kit, lib, e, models), { groups, seats, chief } = c, V = (x, y, z) => new T.Vector3(x, y, z), free = level.id === 'free'; await breath();
-      const man = gnome(kit, { box: false }), boss = before(kit.group(man.node), chief), he = mime({ eng, still }, man, { turns: true }), hide = () => { boss.visible = false; if (chief) chief.visible = true; eng.touch(); }; boss.scale.setScalar(chief ? 1.5 : .9); boss.visible = false; c.root.add(boss);
+      const man = gnome(kit, { box: false }), high = tower({ eng, kit }, man, eraOf(e.year), people(e)), boss = before(high.node, chief), he = mime({ eng, still }, man, { turns: true }), hide = () => { boss.visible = false; if (chief) chief.visible = true; eng.touch(); }; boss.visible = false; if (people(e) <= STEPS.from) boss.position.x = -.75; /* the line of the first beat is drawn over the middle, and there a quartet leaves him no other room */ c.root.add(boss);
       let run = null, again = null, lock = null, score = null, trial = null; // run: what sounds now. again: the performance that can be heard once more. trial: the test of the delay
       const help = () => HELP.find(h => h.id === memory.help[level.id]) || HELP[free ? 2 : 0], shows = () => !still && help().part > 0, says = el('p', { className: 'now', role: 'status' }), go = button('Begin', () => (run ? stop() : begin()), 'line go'), result = el('section', { className: 'result', hidden: true }), notes = el('input', { type: 'checkbox', checked: true }); import('../../core/sheet.js').then(({ wanted }) => { notes.checked = wanted.on; notes.onchange = () => { wanted.on = notes.checked; }; });
 
@@ -143,7 +145,7 @@ export default {
       const over = rim + Math.max(0, Math.min(wide * .16, wide / (phone ? 1.35 : 2.1) - close.height)); // where the stage has height to spare, a sign finds its place above the heads
       return {
         root: c.root, fill, thing: 1.35, clear: true, rests: true, entire: true /* he must see each group to which he gives a sign */, title: 'Conduct', caption: `${e.short}. ${free ? 'Free conducting' : `Level ${level.id}: ${level.name}`}. Press Begin, and the players look at you.`, view: { ...kit.framing(boxes, 0, pol, [rim, over, rim]), az: 0, pol }, radius: c.radius * 2.4,
-        callouts: () => (run ? [] : c.callouts(eng.w <= 620 ? 8 : 14)), leave, tick: () => { if (still) return he.tick(); picture(); if (boss.visible && !run?.pad) { he.tick(); if (!he.busy) hide(); } },
+        callouts: () => (run ? [] : c.callouts(eng.w <= 620 ? 8 : 14)), leave, tick: () => { if (boss.visible) high.dress(); if (still) return he.tick(); picture(); if (boss.visible && !run?.pad) { he.tick(); if (!he.busy) hide(); } },
         credits: credits([...REFS, ...e.refs.map(r => file.refs[r])]), end() { removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', away); leave(); trial?.end(); },
       };
     }

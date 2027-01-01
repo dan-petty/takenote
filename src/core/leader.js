@@ -1,25 +1,26 @@
 // The MetroGnome who leads a piece that perform() plays, on the stage and beside a score: he gives the upbeat, follows the tempo with its holds, and knows who comes in when.
 import { gnome, SIZE } from '../instruments/build/gnome.js';
+import { tower } from '../instruments/build/tower.js';
 import { learn } from './acting.js';
 import { follow, pose } from './beat.js';
 import { mime } from './mime.js';
 /** A visitor can send him away. The choice stays on this device. */
 const KEPT = 'takenote-gnome'; let kept = true; try { kept = localStorage.getItem(KEPT) !== 'off'; } catch { /* a private window can refuse it */ }
 export const wanted = { get on() { return kept; }, set on(v) { kept = !!v; try { localStorage.setItem(KEPT, v ? 'on' : 'off'); } catch { /* it holds until the page closes */ } } };
-/** On a stage he always faces the players, as everybody does who leads. chief: the conductor whose podium he takes, or without one he stands in front of all: a singer can stand in the middle. */
-export const before = (node, chief) => { node.rotation.y = Math.PI; if (chief) node.position.copy(chief.position); else node.position.set(0, 0, 1.1); return node; };
+/** On a stage he always faces the players, as everybody does who leads. His tower takes the place of the conductor `chief` and his podium, and it stands a little nearer to the audience, because then most players see him between the others. */
+export const before = (node, chief) => { node.rotation.y = Math.PI; node.position.set(0, 0, chief ? .4 : .6); return node; };
 
 /**
- * box: true when he stands on his own box, false on a podium. size: how much larger than one meter he is. turns: see mime(). Returns:
- * node: what goes into the drawing. The scene shows and hides it. wide: how wide he is with the way of his baton, of his beard and of his left hand, for a height of 1. stand(x, y, high): he stands on the page and not in the drawing, with his upper left corner at x, y of the stage, in css pixels. Call it after each move of the camera, see `pin` in docs/SCENES.md.
+ * box: true when he stands on his own box. size: how much larger than one meter he is. era: he leads players on a stage, so he is tiny and stands on a fairy tower, see build/tower.js; this is the period of the ensemble, and people says how many play. turns: see mime(). Returns:
+ * node: what goes into the drawing. The scene shows and hides it. sign: a label for core/callouts.js, because in a large orchestra he is as small as a button. It ends at his feet, or the dot would hide him. wide: how wide he is with the way of his baton, of his beard and of his left hand, for a height of 1. stand(x, y, high): he stands on the page and not in the drawing, with his upper left corner at x, y of the stage, in css pixels. Call it after each move of the camera, see `pin` in docs/SCENES.md.
  * lead(score, from, speed, seats): learns the beats of a score from parse(), and from placesOf() of sound/places.js where the players sit. Returns the seconds of his upbeat, for the option `lead` of perform().
  * follow(show, done): show is what perform() gives back, or null at the end. done: it was played to its end, so he bows. busy: he leads, bows, or still lowers his arm. tick(): call it in each picture; it draws nothing when nothing moves.
  */
-export function leader({ eng, kit, still }, { box = true, size = 1, turns = false } = {}) {
-  const { T } = kit, man = gnome(kit, { box }), node = kit.group(man.node), he = mime({ eng, still }, man, { turns }), LOOK = [.36, .95] /* so far to the side and above he is seen on the page */, own = kit.framing([new T.Box3(new T.Vector3(SIZE.left, 0, -.2), new T.Vector3(.3, SIZE.high, .66))], ...LOOK) /* seen from there the corners of the whole box are empty: this smaller one holds his gestures too, and only the hat goes out of it in the bow */, upright = new T.Quaternion().setFromEuler(new T.Euler(LOOK[1] - Math.PI / 2, LOOK[0], 0, 'YXZ')).invert(); node.scale.setScalar(size); node.userData.label = { name: 'The MetroGnome', note: 'He beats the time of this piece.' }; let score = null, beats = [], body = [], pace = 0, show = null, lit = 0;
+export function leader({ eng, kit, still }, { box = true, size = 1, era = 0, people = 0, turns = false } = {}) {
+  if (era) box = false; const { T } = kit, man = gnome(kit, { box }), high = era ? tower({ eng, kit }, man, era, people) : null, node = kit.group(high?.node ?? man.node), he = mime({ eng, still }, man, { turns }), LOOK = [.36, .95] /* so far to the side and above he is seen on the page */, own = kit.framing([new T.Box3(new T.Vector3(SIZE.left, 0, -.2), new T.Vector3(.3, SIZE.high, .66))], ...LOOK) /* seen from there the corners of the whole box are empty: this smaller one holds his gestures too, and only the hat goes out of it in the bow */, upright = new T.Quaternion().setFromEuler(new T.Euler(LOOK[1] - Math.PI / 2, LOOK[0], 0, 'YXZ')).invert(); node.scale.setScalar(size); node.userData.label = { name: 'The MetroGnome', note: `He beats the time of this piece.${era ? ' His tower is three feet high, and each style of drawing has another one.' : ''}` }; let score = null, beats = [], body = [], pace = 0, show = null, lit = 0;
   const light = v => { v = Math.round(v * 12) / 12; if (!box || v === lit) return; man.light(lit = v, true); eng.stir(man.lamp); };
   return {
-    node, wide: own.aspect,
+    node, wide: own.aspect, sign: { n: 'MetroGnome' /* in the place of the number, so a phone shows it too */, keep: true, at: () => node.getWorldPosition(new T.Vector3()) },
     stand(x, y, high) { const k = high / own.height / eng.scale(); node.scale.setScalar(k); node.quaternion.copy(eng.cam.quaternion).multiply(upright); node.position.copy(eng.unproject(x + high * own.aspect / 2, y + high / 2, -.8)).sub(new T.Vector3(...own.target).multiplyScalar(k).applyQuaternion(node.quaternion)); }, // close to the viewer, so nothing of the drawing stands before him
     lead(next, from = 0, speed = 1, seats = null) {
       if (next !== score) { score = next; beats = follow(next); pace = 0; } const side = v => Math.max(-1, Math.min(1, (turns ? -1 : 1) * (seats?.of(v).pan ?? 0) / .62));
@@ -27,6 +28,6 @@ export function leader({ eng, kit, still }, { box = true, size = 1, turns = fals
       if (still || !node.visible || !beats.length) return 0; const first = beats[0], one = Math.min(1, Math.max(.3, first.usual)); return (from > .05 ? one : one - first.t) / speed;
     },
     get busy() { return he.busy; }, follow(play, done) { if (!play && show && done) he.end(); show = play; },
-    tick() { if (!node.visible) return; if (still) return he.tick(); const p = show && pose(beats, show.time(true)); he.tick(p && { ...p, beats: body }); light(p?.beat ? (p.beat.k ? .7 : 1) * Math.exp(-p.since / .13) : 0); },
+    tick() { if (!node.visible) return; high?.dress(); if (still) return he.tick(); const p = show && pose(beats, show.time(true)); he.tick(p && { ...p, beats: body }); light(p?.beat ? (p.beat.k ? .7 : 1) * Math.exp(-p.since / .13) : 0); },
   };
 }

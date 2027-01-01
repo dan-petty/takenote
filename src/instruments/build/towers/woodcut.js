@@ -1,0 +1,26 @@
+// The tower of the style woodcut: a hollow stump. Gnomes have put a door between two roots, floors inside, and a stair of half logs that goes around it to the top. It still has leaves, and an owl lives in the upper room.
+import { M, shade } from '../../../core/materials.js';
+import { TOWER, parts, polar, row } from './parts.js';
+import { pipe, skin, smooth } from '../shapes.js';
+/** The plates of the old bark: [from, to, how far the root of this plate goes out, how high it is broken]. Angles in degrees, 0 is the front. At the door the foot goes in instead. */
+const BARK = [[-29, 29, -.062, 0], [29, 70, .17, .008], [70, 96, .01, .016], [96, 146, .17, .01], [146, 206, .192, .036], [206, 236, .01, .018], [236, 288, .18, .034], [288, 331, .19, .006]];
+const trunk = y => .196 + .062 * Math.exp(-y / .13) + .11 * (y - .52) ** 2 + .012 * Math.max(0, y - .7), sway = y => .02 * Math.sin(5.2 * y) * Math.min(1, 6 * Math.max(0, TOWER.high - y)), twist = y => 12 * y;
+/** How far the bark is from the middle at an angle and a height, and a point at such a place. */
+const wall = (deg, y, off = 0) => { deg = ((deg - twist(y) + 389) % 360) - 29; const [a, b, root] = BARK.find(q => deg <= q[1] + 1e-6), s = 1 - ((2 * deg - a - b) / (b - a)) ** 2; return trunk(y) + s * (.013 + root * Math.exp(-y / (root < 0 ? .13 : .075))) + off; };
+const point = (deg, y, r) => { const p = polar(deg, r, y); p[0] += sway(y); return p; };
+export function woodcut(kit) {
+  const { T, at, ball, cyl, extrude, group, mesh, turn } = kit, { door, doorstone, foliage, onto, pane, place, toadstool, whole } = parts(kit), H = TOWER.high, bark = shade(M.grey, .2), wood = M.spruce, oval = (o, x, y, z) => { o.scale.set(x, y, z); return o; };
+  // Lines go along the bark and not around it: so its grain lies across.
+  const plates = BARK.map(([a, b, , jag], n) => { const top = f => H - .012 + jag * (.55 + .45 * Math.sin(n * 2 + 7 * f)) * Math.sin(Math.PI * f) ** .4, ring = (y, r) => row(7, (_, f) => { const v = y(f); return point(a + (b - a) * f + twist(v), v, r ?? wall(a + (b - a) * Math.min(.9999, Math.max(1e-4, f)) + twist(v), v)); });
+    return skin([...[0, .03, .07, .13, .22, .36, .54, .72, .86, 1].map(t => ring(f => t * top(f))), ring(f => top(f) - .002, trunk(H) - .016), ring(() => H - .03, trunk(H) - .018)], { ...shade(bark, [0, .05, -.04, .03, -.02][n % 5]), grain: polar((a + b) / 2 + 96, 1, 0) }); });
+  const cracks = [[-20, .62, .11], [16, .72, .1], [-8, .44, .05], [24, .4, .09], [-38, .68, .12], [-52, .4, .14], [44, .6, .13], [214, .5, .1], [262, .52, .09]].map(([deg, y, l]) => skin([0, .3, .65, 1].map(t => [-1, 1].map(s => { const v = y + l * (t - .5), d = deg + s * 1.7 * Math.sin(Math.PI * (.04 + .92 * t)) + 3 * t; return point(d, v, wall(d, v, .002)); })), M.black));
+  // The cut: the rings of its years, and none is quite round.
+  const rings = [.196, .132, .066].map((r, i) => at(turn(extrude(row(30, j => { const a = j / 15 * Math.PI, q = r * (1 + .025 * Math.sin(2 * a + i) + .015 * Math.sin(5 * a + 1)); return [q * Math.cos(a), q * Math.sin(a)]; }), .02, { ...shade(wood, [0, .06, -.02][i]), grain: [0, 1, 0] }), Math.PI / 2, 0, 0), .006 * i, H - .016 + i * .003, .008 * i));
+  const half = row(9, (_, f) => [.045 * Math.cos(-f * Math.PI), .04 * Math.sin(-f * Math.PI)]), stairs = row(10, i => { const deg = 52 + 26 * i, y = .115 + .077 * i; return onto(extrude(half, .17, wood), deg, wall(deg, y) + .055, y, .05 * Math.sin(i * 2.4)); });
+  const limb = pipe(smooth([point(98, .6, .15), point(101, .64, .23), point(104, .72, .285), point(106, .8, .3)], 9), t => .036 - .02 * t, shade(bark, -.04), { sides: 9 });
+  /** The leaves look up and back, so that one sees them from before, from behind and from above: from where, how far up the point goes, how far the leaf is turned about its stalk, and its length. */
+  const leaves = [[106, .8, .3, .95, -.7, .13], [105, .77, .295, .08, -.7, .135], [103, .71, .28, -.75, -.65, .13]].map(([d, y, r, up, roll, long]) => at(turn(turn(turn(foliage(long, long * .8, shade(M.felt, .08), .17), 0, 0, roll), 0, Math.PI / 2, 0), 0, .25, up), ...point(d, y, r)));
+  // The owl, who hears everything: a dark hole, a light face with two dark eyes, and no more of her than one needs
+  const disc = (r, x, y, z, hint) => at(turn(cyl(r, r * .9, .007, hint, 14), Math.PI / 2, 0, 0), x, y, z), owl = group(at(mesh(new T.CircleGeometry(.066, 20), M.hollow), 0, 0, .004), mesh(new T.TorusGeometry(.068, .015, 7, 22), shade(bark, .14)), oval(at(ball(.05, shade(M.cane, -.04), 16), 0, -.018, .004), .96, 1.02, .4), [-1, 1].flatMap(s => [at(turn(cyl(.011, .001, .03, shade(M.cane, -.04), 6), 0, 0, -s * .5), s * .03, .02, .01), disc(.0225, s * .019, .003, .02, M.ivory), disc(.0105, s * .017, .002, .0255, M.black)]), at(turn(cyl(.008, .001, .024, M.pear, 5), Math.PI - .25, 0, 0), 0, -.005, .031));
+  return whole(plates, cracks, rings, stairs, limb, leaves, onto(door(.17, .36, { wall: bark }), 0, .222, 0), at(doorstone(), 0, 0, .27), onto(pane(.1, .13, { bars: 'lead', lead: M.ebony, wall: bark }), 3, .207, .6, -.05), onto(owl, 172, .222, .68), onto(pane(.1, .15, { bars: 'lead', lead: M.ebony, shutters: true, deep: .06, wall: bark }), 248, .214, .24, .04), place(toadstool(.1, .056), 219, .36), place(toadstool(.055, .034, -.15), 210, .43));
+}
