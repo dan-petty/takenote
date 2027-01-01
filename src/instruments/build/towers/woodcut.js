@@ -9,7 +9,7 @@ const trunk = y => .196 + .062 * Math.exp(-y / .13) + .11 * (y - .52) ** 2 + .05
 const wall = (deg, y, off = 0) => { deg = ((deg - twist(y) + 389) % 360) - 29; const [a, b, root] = BARK.find(q => deg <= q[1] + 1e-6), s = 1 - ((2 * deg - a - b) / (b - a)) ** 2; return trunk(y) + s * (.013 + root * Math.exp(-y / (root < 0 ? .13 : .075))) + off; };
 const point = (deg, y, r) => { const p = polar(deg, r, y); p[0] += sway(y); return p; };
 export function woodcut(kit) {
-  const { T, at, ball, cyl, extrude, group, mesh, turn } = kit, { door, doorstone, foliage, onto, pane, place, toadstool, whole } = parts(kit), H = TOWER.high, bark = shade(M.grey, .2), wood = M.spruce, oval = (o, x, y, z) => { o.scale.set(x, y, z); return o; };
+  const { T, at, ball, cyl, extrude, group, mesh, turn } = kit, { door, doorstone, foliage, onto, pane, place, toadstool, whole } = parts(kit), H = TOWER.high, bark = M.wall, wood = M.spruce, oval = (o, x, y, z) => { o.scale.set(x, y, z); return o; };
   // Lines go along the bark and not around it: so its grain lies across.
   const plates = BARK.map(([a, b, , jag], n) => { const top = f => H - .012 + jag * (.55 + .45 * Math.sin(n * 2 + 7 * f)) * Math.sin(Math.PI * f) ** .4, ring = (y, r) => row(7, (_, f) => { const v = y(f); return point(a + (b - a) * f + twist(v), v, r ?? wall(a + (b - a) * Math.min(.9999, Math.max(1e-4, f)) + twist(v), v)); });
     return skin([...[0, .03, .07, .13, .22, .36, .54, .72, .86, 1].map(t => ring(f => t * top(f))), ring(f => top(f) - .002, trunk(H) - .016), ring(() => H - .03, trunk(H) - .018)], { ...shade(bark, [0, .05, -.04, .03, -.02][n % 5]), grain: polar((a + b) / 2 + 96, 1, 0) }); });

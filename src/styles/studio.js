@@ -5,7 +5,7 @@ export default {
   ...base, id: 'studio', name: 'Studio', scheme: 'light', note: 'Soft light on a gray sweep and true colors, from the object photographs of a museum', aoRadius: .1, reach: 85, fine: .7,
   css: { paper, ink, soft: '#3e4246', signal: '#ad3600', font: type('Instrument Sans', 'system-ui, sans-serif'), label: type('Instrument Sans', 'system-ui, sans-serif'), size: '14.5px', 'label-size': '14px', display: '"Instrument Serif", "Instrument Sans", serif', 'head-weight': 400, 'key-white': '#f6f6f4', 'key-black': ink },
   edge: { sil: .9, part: .7, crease: .6, creaseCos: .8, jump: 7 }, light: [-.45, .85, .4], roles: roles(ink, '#e2500f', '#4a6f8c', '#fbfbfa'),
-  uniforms: { uTop: '#d2d4d5', uLow: '#e7e8e8', uInk: ink, uWarm: '#ff6a1f', uMark: '#3c566a' },
+  uniforms: { uTop: '#d2d4d5', uLow: '#e7e8e8', uInk: ink, uWarm: '#ff6a1f', uMark: '#3c566a', uWall: '#426350' },
   paint: `${TAKE}${STUFF}
   // An angle for each pixel, spread so that neighbors differ much: a soft shadow of few samples then looks smooth, and not like sand.
   float spin(vec2 px){ return 6.2832 * fract(52.9829189 * fract(dot(floor(px), vec2(.06711056, .00583715)))); }

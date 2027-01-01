@@ -8,7 +8,7 @@ const lean = y => .032 * Math.sin(Math.PI * Math.min(1, y / .86));
 export function poster(kit) {
   const { at, box, cyl, extrude, group, mesh, revolve, turn, weld } = kit, { disc, hoop, onto, place, skin, toadstool } = parts(kit), CREAM = M.white, RED = M.red, plate = (R, y, h, hint) => revolve([[0, y], [R, y], [R, y + h], [0, y + h]], {}, hint, 48);
   // ---- two steps at the foot, a plain tower, and steps again under the floor ----
-  const body = revolve([[0, .09], ...[.09, .19, .3, .42, .55, .68, .8].map(y => [girth(y), y]), [0, .8]], {}, CREAM, 48), base = [plate(.405, 0, .045, BLUE), plate(.3, .045, .045, CREAM)], head = [plate(.215, .775, .035, RED), plate(.25, .81, .035, CREAM), plate(.252, FLOOR - .01, .01, M.spruce)];
+  const body = revolve([[0, .09], ...[.09, .19, .3, .42, .55, .68, .8].map(y => [girth(y), y]), [0, .8]], {}, M.wall, 48), base = [plate(.405, 0, .045, BLUE), plate(.3, .045, .045, CREAM)], head = [plate(.215, .775, .035, RED), plate(.25, .81, .035, CREAM), plate(.252, FLOOR - .01, .01, M.spruce)];
   // ---- a low wall behind him, also in steps. It is open to the players and where the slide begins. ----
   const low = (a, b, h) => { const n = Math.round((b - a) / 8), arc = (r, y) => row(n + 1, (_, f) => polar(a + (b - a) * f, r, y)), [o, p, q, s] = [arc(.285, FLOOR), arc(.285, FLOOR + h), arc(.254, FLOOR + h), arc(.254, FLOOR)], end = i => skin([[o[i], p[i]], [s[i], q[i]]], RED, { flip: !i }); return group(skin([o, p], RED), skin([p, q], RED), skin([q, s], RED), end(0), end(n)); };
   const gallery = [revolve([[0, .845], [.285, .845], [.285, FLOOR], [.252, FLOOR], [.252, .89], [0, .89]], {}, RED, 48), low(70, 106, .035), low(106, 214, .07), low(214, 244, .035)];
