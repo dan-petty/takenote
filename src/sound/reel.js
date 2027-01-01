@@ -33,10 +33,10 @@ export class Reel {
     this.ear = new Ear({ get currentTime() { return reel.time; } }); // the clock of the element moves in steps
     /** For all that one sees with a piece or with clicks. In its first tenth of a second Firefox on Android does not know yet when one hears the sound, and it tells what the mixer of the phone has taken: that is .1 further ahead than later on (measured). Until then the element still gets ready. */
     this.clock = { get currentTime() { const { time } = reel; return time > SURE ? time : -1; } };
-    if (before) this.add([0, 1].map(() => new Float32Array(before)));
+    if (!whole) this.line.push(head(rate, this.frame)); if (before) this.add([0, 1].map(() => new Float32Array(before)));
     for (const e of ['pause', 'error']) el.addEventListener(e, () => { if (!this.quiet && !el.ended) this.halt(this.cut); }); // the phone ended it, not the page: the button in the notifications, a call, headphones that were pulled out
     el.addEventListener('ended', () => { if (this.quiet) return; this.quiet = true; clearInterval(this.timer); this.free(); this.done?.(); }); if (whole) return;
-    const media = (this.media = new MediaSource()), url = URL.createObjectURL(media); this.line.push(head(rate, this.frame)); el.src = url;
+    const media = (this.media = new MediaSource()), url = URL.createObjectURL(media); el.src = url;
     media.addEventListener('sourceopen', () => { URL.revokeObjectURL(url); media.duration = 0; /* it grows with the pieces. Else it has no end, and the phone shows each key that is pressed as music in its notifications */ const b = media.addSourceBuffer(TYPE); b.addEventListener('updateend', () => this.next()); this.buffer = b; this.next(); }, { once: true });
   }
   /** All that waits goes in at once: between two pieces the page has to get its turn, and a busy page has few of them. While the store of the browser is full it takes nothing: then it gets the same a little later, when it has played some. */
