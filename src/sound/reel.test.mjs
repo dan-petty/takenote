@@ -1,6 +1,6 @@
 // node --test src/sound/reel.test.mjs   An element whose clock the test moves, and that gives back the samples that it got. It is as strict as Firefox on a phone: what it has it plays, and a pause or another volume while it sounds is a crackle.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { onward, Reel } from './reel.js';
+import { Ear } from './clock.js'; import { onward, Reel } from './reel.js'; import { lateness } from './way.js';
 const R = 48000, F = 480, near = (a, b, d, what = '') => assert.ok(Math.abs(a - b) <= d, `${what} ${a} is not ${b}`), wave = (n, from = 0) => Float32Array.from({ length: n }, (_, i) => .5 * Math.sin((from + i) * .03));
 /** The samples of the left side in a piece from flac.js: each frame has a head of 7 bytes and its number, and keeps the samples as they are. */
 const unpack = x => { const v = new DataView(x.buffer), out = []; let at = v.getUint32(0) + 8; while (at < x.length) { const n = x[at + 4] < 0x80 ? 1 : Math.clz32(~(x[at + 4] << 24)), from = at + 8 + n; for (let i = 0; i < F; i++) { const o = from + 3 * i; out.push((v.getInt8(o) << 16 | x[o + 1] << 8 | x[o + 2]) / 8388607); } at = from + 3 * F + 1 + 3 * F + 2; } return out; };
@@ -11,7 +11,10 @@ function studio(t) {
   let now = 1000; const all = []; t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] }); t.mock.method(performance, 'now', () => now); Object.assign(URL, { createObjectURL: () => 'blob:x', revokeObjectURL() {} }); t.after(() => { Reel.near = NEAR; });
   globalThis.Audio = class extends EventTarget {
     constructor() { super(); Object.assign(this, { paused: true, ended: false, got: [], lost: 0, crackles: 0, loud: 1 }); all.push(this); } get sounds() { return !this.paused && this.currentTime > 0 && Math.abs(this.got[Math.round(this.currentTime * R)] ?? 0) > 1e-4; }
-    get currentTime() { return this.from == null ? 0 : Math.min(this.got.length / R, Math.max(0, Math.floor(((this.paused ? this.stopped : now) - this.from - 60) / 40) * .04 - this.lost)); } /* it begins after 60 ms, and its clock has steps of 40 ms */ get volume() { return this.loud; } set volume(v) { if (this.sounds) this.crackles++; this.loud = v; }
+    /** The second that one hears. */ get heard() { return (now - this.from - 60) / 1000 - this.lost; }
+    /** Audio.late: seconds. Then the clock is that of Firefox on Android, as measured and as read in its source. In its first tenth of a second and after the last samples have been handed over it tells what the mixer of the phone has taken, and that is ahead of the ear. In between it is late. */
+    get phone() { const h = Math.floor((now - this.from - 60) / 40) * .04 - this.lost, end = this.got.length / R; return (this.said = h + this.lost < 0 ? 0 : Math.max(this.said ?? 0, .08, h > end - .28 && this.reel.media.readyState === 'ended' ? Math.min(end, h + .1) : h - Audio.late)); }
+    get currentTime() { if (Audio.late && this.from != null) return this.phone; return this.from == null ? 0 : Math.min(this.got.length / R, Math.max(0, Math.floor(((this.paused ? this.stopped : now) - this.from - 60) / 40) * .04 - this.lost)); } /* it begins after 60 ms, and its clock has steps of 40 ms */ get volume() { return this.loud; } set volume(v) { if (this.sounds) this.crackles++; this.loud = v; }
     async play() { this.paused = false; this.from ??= now; } pause() { if (this.paused) return; if (this.sounds) this.crackles++; this.stopped = now; this.paused = true; this.dispatchEvent(new Event('pause')); } removeAttribute() { this.src = ''; } load() {}
   };
   globalThis.MediaSource = class extends EventTarget { static isTypeSupported() { return true; } constructor() { super(); this.readyState = 'open'; const el = all.at(-1); this.el = el; setTimeout(() => this.dispatchEvent(new Event('sourceopen')), 0); }
@@ -51,3 +54,13 @@ test('what nobody has heard ends at once, and what the phone has ended cannot be
   const { run, reel } = studio(t), r = reel(); add(r, 1); r.close(); assert.equal(r.ends, 1); const p = reel(); let cut = 0; p.cut = () => cut++; add(p, 3); p.play(); run(1); p.el.pause(); assert.equal(cut, 1); assert.equal(p.ends, 1); p.close(); run(1); assert.equal(p.ends, 1); assert.equal(p.el.src, '');
 });
 test('a sound that is one file begins when all of it is there, and ends when it is told to', t => { const { run, reel } = studio(t), r = reel({ whole: true }); r.play(); add(r, 1); assert.ok(r.el.paused); r.finish(); assert.ok(!r.el.paused); run(.3); r.close(); assert.equal(r.ends, 1); assert.ok(r.el.paused); });
+test('Firefox on Android tells the time of an element late, and jumps ahead at both ends: what one sees stays with what one hears', t => {
+  const { run, reel, stand } = studio(t), put = lateness('Mozilla/5.0 (Android 17; Mobile; rv:162.0) Gecko/162.0 Firefox/162.0'); t.after(() => { delete Audio.late; });
+  /** What happens after two seconds, and the seconds until the clock must be right again. The sound of a device that runs dry stands still. */
+  const all = { nothing: [() => {}, 0], 'the page stands still': [() => stand(.8), .05], 'nobody sees the page': [() => run(1.5), .05], 'the device runs dry for a moment': [r => { for (let i = 0; i < 10; i++) { r.el.lost += .01; run(.01); } }, .3], 'the device runs dry': [r => { for (let i = 0; i < 40; i++) { r.el.lost += .01; run(.01); } }, .3] };
+  for (const late of [.049, .065, .09]) for (const [what, [happens, calm]] of Object.entries(all)) {
+    Audio.late = late; const r = reel({ spare: .7, after: .4 }), ear = new Ear(r.clock, -put); add(r, 4); r.finish(); r.play(); let was = -Infinity, done = false, free = 0, n = 0;
+    while (r.el.from == null || r.el.heard < 4) { run(.01); const h = r.el.heard, sees = ear.at(); if (sees > 0 && h < 2) { assert.ok(sees >= was, `${late}, second ${h}: the picture goes back`); was = sees; } if (h >= .5 && h > free) { near(sees, h, .03, `${what}, ${late}:`); n++; } if (h > 2 && !done) { done = true; happens(r); free = r.el.heard + calm; } }
+    assert.ok(n > 150); assert.ok(!r.quiet, 'the element ends only when nothing sounds any more'); run(1); assert.equal(r.ends, 1); assert.equal(r.el.crackles, 0); near(r.el.got.length, 4.4 * R, 1); assert.ok(r.el.got.slice(4 * R).every(v => !v)); Reel.near = NEAR;
+  }
+});
