@@ -29,7 +29,7 @@ const eng = start(), calls = new Callouts(stage, eng), cache = {}; eng.flat = q.
 const app = { eng, calls, kit, scene: null, style: null, content: null, explode: .7, arg: '', trail: [], still, shot };
 app.data = name => (cache[name] ??= (globalThis.early?.[name]?.then(r => (r.ok ? r : dataFile(`${name}.json`))) || dataFile(`${name}.json`)).then(r => r.json()).catch(e => { delete cache[name]; delete globalThis.early?.[name]; /* the next try asks the server again */ throw e; }));
 
-const file = byFile(navigator.userAgent, location.search); app.sound = new (file ? (await import('./sound/by-file.js')).FilePlayer : Player)(() => app.data('sounds'));
+const file = byFile(navigator.userAgent, location.search); app.sound = new (file ? (await import('./sound/by-file.js')).FilePlayer : Player)(world => app.data(world ? 'sounds-world' : 'sounds'));
 /** One line in place of the caption, when this browser cannot play something. */
 app.sound.tell = () => $('cap').replaceChildren('This sound does not work in Firefox on Android. The notes and the pieces do. ', Object.assign(document.createElement('a'), { href: FAULT, target: '_blank', rel: 'noopener', textContent: 'Mozilla knows the fault' }), '.');
 app.sound.failed = () => $('cap').querySelector('[data-report]') || $('cap').replaceChildren('A sound did not load. ', ...tellUs('sound')); // once, also when each note of a piece fails

@@ -2,7 +2,7 @@
 
 Each sound says what it is: **a recording**, with its source and license, or **calculated**, with the model and the measures behind it. The page never calls a calculated sound "the sound of a serpent". It says "calculated from a tube of 2.4 m".
 
-`data/sounds.json` has one entry for each instrument id. The tool writes this file: `python tools/sound/build.py --merge` joins the manifests `tools/sound/<group>.json`.
+`data/sounds.json` has one entry for each instrument id, and `data/sounds-world.json` the same for the regional instruments of the world. The player asks for the second file when the first one does not know the instrument. The tool writes both: `python tools/sound/build.py --merge` joins the manifests `tools/sound/<group>.json`, and those with the name `world-<group>.json` make the list of the world.
 
 ## Recordings
 

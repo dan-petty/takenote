@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { acoustic } from './acoustic.js'; import { recipes, there } from './recipes.js'; import { world } from './world.js'; import { dies } from '../core/pace.js';
 
-const items = Object.entries(JSON.parse(fs.readFileSync(new URL('../../data/sounds.json', import.meta.url))).items).filter(([, s]) => s.recipe);
+const items = ['sounds', 'sounds-world'].flatMap(f => Object.entries(JSON.parse(fs.readFileSync(new URL(`../../data/${f}.json`, import.meta.url))).items)).filter(([, s]) => s.recipe);
 const param = () => new Proxy({ value: 0 }, { get: (o, k) => k in o ? o[k] : () => param() });
 const node = o => new Proxy({ connect: to => to, disconnect() {}, start() {}, stop() {}, addEventListener() {}, ...o }, { get: (t, k) => k in t ? t[k] : t[k] = param() });
 /** An audio context that only counts: the sources of one note, each with its loop or without. */

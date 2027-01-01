@@ -38,11 +38,11 @@ let last = null; // the note that was lit stays lit from one visit to the next
 export default {
   async build({ eng, calls, kit, data, side, refresh, arg = '', setArg, open, sound, still }) {
     const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), phone = eng.w <= 620, root = new T.Group(), o = new T.Object3D();
-    const [lib, small, sounds] = await Promise.all([library(data), smalls(), data('sounds').catch(() => ({ items: {} }))]), all = [...lib.values()], rows = R.pitched(all), index = new Map(rows.map((r, i) => [r.id, i])), sizes = rows.map(r => R.measure(r.x));
+    const list = f => data(f).then(d => d.items, () => ({})), [lib, small, near, far] = await Promise.all([library(data), smalls(), list('sounds'), list('sounds-world')]), sounds = { ...near, ...far }, all = [...lib.values()], rows = R.pitched(all), index = new Map(rows.map((r, i) => [r.id, i])), sizes = rows.map(r => R.measure(r.x));
     // s: what the page shows. filter: a family or 'all' or 'orchestra'. one: the chosen instrument. note: the lit key. own: the visitor has pressed it. hover: what the pointer is on. t: the slider. tour: who plays by itself.
     const from = R.parse(arg, lib), first = index.get(from.one) ?? null, s = { filter: from.filter || (first == null ? 'all' : R.homeOf(rows[first])), one: first, note: null, own: false, hover: null, t: from.size ? 1 : 0, tour: null }; if (arg && !from.filter && !from.size && !from.one) setArg(''); // an address must name what the page shows
     if (first != null && !R.chosen(rows[first], s.filter)) s.filter = R.homeOf(rows[first]);
-    const shown = () => rows.map((_, i) => i).filter(i => R.chosen(rows[i], s.filter)), family = f => R.FAMILIES.find(([k]) => k === f)?.[1], live = () => eng.content === c, can = (n, i) => R.reaches(rows[i], n), sings = i => !!sounds.items[rows[i].id];
+    const shown = () => rows.map((_, i) => i).filter(i => R.chosen(rows[i], s.filter)), family = f => R.FAMILIES.find(([k]) => k === f)?.[1], live = () => eng.content === c, can = (n, i) => R.reaches(rows[i], n), sings = i => !!sounds[rows[i].id];
     /** How many of the choice have no range in the data: they are not counted, because nobody knows if they have a note. */
     const without = () => all.filter(x => R.chosen({ x, section: x.section }, s.filter)).length - lay.list.length;
     /** Many equal boxes in one mesh, each with its own number and its own material. */
@@ -272,8 +272,8 @@ export default {
     }
     /** Who comes in when the note is played now, and when. all: from spots(). For a whole section some of its players come in: the best known ones, and as different ones as there are. */
     function comeIn(all) {
-      const known = i => { const k = KNOWN.indexOf(rows[i].id) + 1; return k || (Object.values(SIGN).includes(rows[i].id) ? KNOWN.length : 99); }, who = o => (!bySection() ? o.who : R.band(o.who.map(i => ({ i, kind: `${R.rule(rows[i].x)} ${String(rows[i].x.hs).slice(0, 3)} ${dies(sounds.items[rows[i].id])}`, rank: known(i) < 99 ? 0 : sounds.items[rows[i].id].files ? 1 : 2 })).sort((a, b) => known(a.i) - known(b.i)), SOME).map(x => x.i));
-      return turns(all.filter(o => o.who.length).map(o => ({ o, name: o.name, of: lay.list.filter(i => rows[i].section === o.f.section && can(o.at, i)).length, joins: o.at !== s.note && `${R.shift(o.at - s.note)}, on ${pretty(o.at)}`, list: who(o).map(i => ({ i, id: rows[i].id, name: rows[i].name, notes: true, short: dies(sounds.items[rows[i].id]), heavy: !sounds.items[rows[i].id].files && ofNodes(sounds.items[rows[i].id]), ...tone(rows[i].x, o.at) })) })), { keep: how === 'keep', each: !bySection() });
+      const known = i => { const k = KNOWN.indexOf(rows[i].id) + 1; return k || (Object.values(SIGN).includes(rows[i].id) ? KNOWN.length : 99); }, who = o => (!bySection() ? o.who : R.band(o.who.map(i => ({ i, kind: `${R.rule(rows[i].x)} ${String(rows[i].x.hs).slice(0, 3)} ${dies(sounds[rows[i].id])}`, rank: known(i) < 99 ? 0 : sounds[rows[i].id].files ? 1 : 2 })).sort((a, b) => known(a.i) - known(b.i)), SOME).map(x => x.i));
+      return turns(all.filter(o => o.who.length).map(o => ({ o, name: o.name, of: lay.list.filter(i => rows[i].section === o.f.section && can(o.at, i)).length, joins: o.at !== s.note && `${R.shift(o.at - s.note)}, on ${pretty(o.at)}`, list: who(o).map(i => ({ i, id: rows[i].id, name: rows[i].name, notes: true, short: dies(sounds[rows[i].id]), heavy: !sounds[rows[i].id].files && ofNodes(sounds[rows[i].id]), ...tone(rows[i].x, o.at) })) })), { keep: how === 'keep', each: !bySection() });
     }
     /** All sections or all instruments that have the note play it, in the way that the visitor has chosen. The light and the words come with the sound: the clock of the sound card says when. */
     function tour() {

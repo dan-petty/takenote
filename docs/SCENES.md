@@ -91,12 +91,12 @@ A new scene goes to the end of its group. The keys `1` to `9` and `0` count alon
 
 | Window | What must fit, in each style |
 | --- | --- |
-| 1440x900 | The ten names in two rows, beside the styles in two rows. The bar is 105 px high |
+| 1440x900 | The eleven names in two rows, beside the styles in two rows. The bar is 105 px high |
 | 1280x720 | The same. From 1241 to 1330 px the names stand closer together |
-| 915x412 | The ten names in one row |
-| 486x825 | Stage, Instruments, Workshop and Take part, complete. A stroke to the side brings the others |
+| 915x412 | The eleven names in one row |
+| 486x825 | Stage, Instruments, Workshop, World and Take part, complete. A stroke to the side brings the others |
 
-Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 396 px in the style with the widest letters. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or an eleventh scene needs a new measure in all styles.
+Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 396 px in the style with the widest letters. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or a twelfth scene needs a new measure in all styles.
 
 ## Text pages and their links
 

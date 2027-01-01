@@ -1,7 +1,7 @@
 """Makes the sound files of the page from free recordings. It needs only numpy and soundfile. Only the sound of a video (.webm) needs ffmpeg too:
   uv venv .local/venv && uv pip install --python .local/venv/bin/python numpy soundfile
 usage: python tools/sound/build.py GROUP [instrument or instrument:note ...]   reads tools/sound/GROUP.json, writes assets/sound/<instrument>/<note>.mp3 and tools/sound/built/GROUP.json
-       python tools/sound/build.py --merge                  writes data/sounds.json from all groups
+       python tools/sound/build.py --merge                  writes data/sounds.json from all groups, and data/sounds-world.json from those with a name that begins with world
 A manifest: { "sources": { "vsco": { "title", "publisher", "url", "license" } }, "items": { "violin": { "source": "vsco", "what": "Solo violin with vibrato", "kind": "hold", "base": "https://.../", "notes": { "55": "file.wav" } } } }
 notes: the MIDI number that SOUNDS (the A of 440 Hz is 69) and the file. The tool measures each note and stops when the file has another pitch: names of files are often one octave off. A piece of a longer recording: "file.wav#t=12.3,15.8" (seconds). After it can follow "&loop=.41,.98" (this loop in the piece, for a voice with vibrato: the tool only finds the best end within 12 ms) and "&cents=-12" (the mean pitch, measured by hand). "&db=-1.5" makes one note softer than the tool would, when it is louder than its neighbors; it cannot make a note louder, because the peaks have no room. "&after=.02": so many seconds of silence after the end, when one hears the encoder there. "&up=5": the file is a note of a larger instrument of the same family, five keys lower, and the tool plays it that much faster (t counts in the file, loop in the result). Several pieces of one note, for a note that is short: "file.ogg#t=.47,.8;13.6,14.2;1.3,1.5" (see grown; it needs the key clean). "&low=30" takes away what is below so many Hz, such as the rumble of a room. A file in a zip on a server that sends pieces: "https://.../archive.zip!/folder/file.wav", with %23 for a # in its name. A list of notes that are built already, ["bass 60", "tenor 60"], gives these voices together: a choir.
 kind: hold (a loop goes on while the key is down), ring (it dies away by itself), hit (no pitch). More keys: sec, fade (the longest cross-fade at the end of the loop in seconds, normally .25; the tool takes a shorter one when the pitch moves a little and a long one makes a hole in the loudness), least (the shortest loop, normally 1.2 s; for short notes with a steady tone), even (0 to 1: how much of a slow swell the tool takes away, as a hand on the loudness knob would), rise (seconds until a piece is at full loudness, normally .003), low (Hz: takes away what is below, for all notes), pack (0 to 1, how hard the encoder packs, normally .6; less for low notes with many close partials, where .6 leaves noise between them), clean (for notes out of a piece of music: the share that stays of what lies between the partials, see tuned), fade (seconds at the end; for a gong that rings longer than its file), woven (with clean, for a held note: several bows of the same note become one long note that goes round, see woven; the first piece has the start, "a,b,k" is a piece that was played on the nearby key k. With it keep: the share of the player's own movement of the pitch that stays, normally 1; calm: the share of the swells that goes away, normally .6; joint: seconds from one bow to the next, normally .2), gain, release, damped (a ring that stops with the key), checked (a reason why the pitch cannot be measured, for bells), pads (for hit: [[36, "Long kick"], [46, "Open hi-hat"]], the recordings that a visitor can play, each with its name; the first one is the usual stroke. A calculated drum has them too).
@@ -229,9 +229,10 @@ def build(group, only):
     to.parent.mkdir(exist_ok=True); to.write_text(json.dumps({i: dict(sorted(v.items(), key=lambda q: int(q[0]))) for i, v in sorted(done.items())}, indent=1) + '\n'); print(f"{len(jobs) - bad} notes, {bad} faults"); return bad
 
 def merge():
-    sources, items, same = {}, {}, {}
+    sources, items, same, far = {}, {}, {}, set() # far: the ids of the world. Their list loads only for a page that shows them
     for f in sorted(HERE.glob('*.json')):
         man = json.loads(f.read_text()); sources.update(man.get('sources', {})); b = HERE / 'built' / f.name; built = json.loads(b.read_text()) if b.exists() else {}
+        if f.name.startswith('world'): far.update(man['items'])
         for inst, item in man['items'].items():
             if 'as' in item: same[inst] = item; continue
             keep = {k: item[k] for k in ('source', 'what', 'gain', 'release', 'recipe', 'with', 'why', 'basis', 'pads') if k in item}
@@ -246,7 +247,10 @@ def merge():
                     if any(name in v for v in notes.values()): keep[f'{name}s' if name == 'loop' else name] = {k: v[name] for k, v in notes.items() if name in v}
             items[inst] = keep
     for inst, item in same.items(): items[inst] = {**items[item['as']], 'what': item['what']}  # one key, one valve or one pipe has the sound of its whole instrument
-    out = ROOT / 'data/sounds.json'; out.write_text(json.dumps(dict(sources=sources, items=dict(sorted(items.items()))), ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + '\n'); size = sum(p.stat().st_size for p in (ROOT / 'assets/sound').rglob('*.mp3')); print(f"{len(items)} instruments, {sum('files' in i for i in items.values())} with recordings, {size / 1e6:.1f} MB of sound")
+    for name, own in ('sounds', items.keys() - far), ('sounds-world', far & items.keys()):
+        mine = {i: items[i] for i in sorted(own)}; used = {i.get('source') for i in mine.values()}
+        (ROOT / f'data/{name}.json').write_text(json.dumps(dict(sources={k: v for k, v in sources.items() if k in used}, items=mine), ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + '\n')
+    size = sum(p.stat().st_size for p in (ROOT / 'assets/sound').rglob('*.mp3')); print(f"{len(items)} instruments, {sum('files' in i for i in items.values())} with recordings, {size / 1e6:.1f} MB of sound")
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['--merge']: merge()

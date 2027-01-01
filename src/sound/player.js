@@ -26,8 +26,8 @@ export const LATE = 400;
 export const fits = (highs, loudness) => Math.min(1, .88 / Math.max(.5, loudness) / (Math.min(1.3, .9 + .15 * highs.length) * Math.hypot(...highs)));
 
 export class Player {
-  /** list: () => the promise of data/sounds.json. root: the folder of the recordings. */
-  constructor(list, root = 'assets/sound/') { this.list = list; this.root = root; this.buffers = new Map(); this.used = new Map(); /* when each of them was asked for */ this.voices = new Set(); this.asked = new Map(); /* what each sound is that this page has asked for, the newest one last: for a report */ this.loudness = .8; this.muted = false; this.turn = 0; }
+  /** list: world => the promise of data/sounds.json, or of data/sounds-world.json. root: the folder of the recordings. */
+  constructor(list, root = 'assets/sound/') { this.list = list; this.root = root; this.buffers = new Map(); this.used = new Map(); /* when each of them was asked for */ this.voices = new Set(); this.known = []; this.asked = new Map(); /* what each sound is that this page has asked for, the newest one last: for a report */ this.loudness = .8; this.muted = false; this.turn = 0; }
   /** The audio context. The first call must come from a click or a key. */
   get ctx() {
     if (this.context) return this.context;
@@ -49,8 +49,10 @@ export class Player {
   wake() { const c = this.ctx; if (c.state !== 'running') c.resume().catch(() => {}); /* Safari on a phone says 'interrupted' after a look at another page */ return c; }
   set volume(v) { this.loudness = v; if (this.context) this.out.gain.setTargetAtTime(this.muted ? 0 : v, this.context.currentTime + .02, .02); }
   mute(on) { this.muted = on; this.volume = this.loudness; }
-  /** What the list says about an instrument: { kind, ... } or null. */
-  async about(id) { const d = await (this.known ??= this.list().catch(e => { this.known = null; /* the next note asks for the list again */ throw e; })); const s = d.items[id]; if (!s) return null; this.remember(id, s.files ? 'recording' : 'calculated'); return { ...s, from: d.sources?.[s.source] }; }
+  /** What the lists say about an instrument: { kind, ... } or null. The world has a list of its own, which comes when the first one does not know the instrument. */
+  async about(id) {
+    for (const world of [0, 1]) { const d = await (this.known[world] ??= this.list(!!world).catch(e => { this.known[world] = null; /* the next note asks for the list again */ throw e; })), s = d.items[id]; if (s) { this.remember(id, s.files ? 'recording' : 'calculated'); return { ...s, from: d.sources?.[s.source] }; } } return null;
+  }
   /** Remembers a sound for a report. kind: 'recording' or 'calculated'. */
   remember(id, kind) { this.asked.delete(id); this.asked.set(id, kind); }
   /** A note stays silent, because its recording did not load or its recipe has a fault. failed(): the page says it. turn: when the note was asked for. After silence() nobody waits for it, and the visitor may be on another page. */

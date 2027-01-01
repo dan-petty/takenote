@@ -27,7 +27,7 @@ test('pieces of any size make the same tape, with a room and with the limiter', 
   const whole = mix([60000]); assert.ok(rms(whole[0]) > .05); assert.ok(Math.max(...whole[0], ...whole[1]) < .88); assert.deepEqual(mix(Array(60).fill(1000)), whole); assert.deepEqual(mix([1, 7, 992, 30000, 29000]), whole);
 });
 
-const S = JSON.parse(fs.readFileSync(new URL('../../data/sounds.json', import.meta.url), 'utf8')).items, ids = Object.keys(S), about = new Map(ids.map(id => [id, S[id].files ? { ...S[id], files: Object.assign({ ...S[id].files }, { list: Object.keys(S[id].files).map(n => ({ note: +n, cents: 0, loop: S[id].loops?.[n], buffer: { getChannelData: () => new Float32Array(9) } })) }) } : S[id]]));
+const S = Object.assign({}, ...['sounds', 'sounds-world'].map(f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}.json`, import.meta.url), 'utf8')).items)), ids = Object.keys(S), about = new Map(ids.map(id => [id, S[id].files ? { ...S[id], files: Object.assign({ ...S[id].files }, { list: Object.keys(S[id].files).map(n => ({ note: +n, cents: 0, loop: S[id].loops?.[n], buffer: { getChannelData: () => new Float32Array(9) } })) }) } : S[id]]));
 const sort = l => sorted(l.map(e => ({ force: .5, dur: 1, voice: 0, ...e })), about, RATE);
 test('a page that asks for slow ends gets them also from a bow and a breath', () => {
   const soft = new Map([...about].map(([id, s]) => [id, { ...s, release: .9, soft: true }])), end = (id, about) => sorted([{ id, note: 60, at: 0, dur: 3, force: .5, voice: 0 }], about, RATE).notes[0].fall / RATE; for (const id of ['violin', 'french-horn', 'grand-piano']) { assert.ok(end(id, soft) > 1, id); assert.ok(end(id, about) < .5, id); }
