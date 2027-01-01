@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { solve, inkMap, faults, fit, through } from './labels.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { solve, inkMap, faults, fit, below, through } from './labels.js';
 const W = 1400, H = 790, cell = 5, cols = W / cell, rows = H / cell, bounds = { l: 14, t: 14, r: W - 14, b: H - 14 };
 /** A picture on white paper: filled boxes [x, y, w, h] in black. */
 const picture = (...shapes) => { const rgb = new Uint8Array(cols * rows * 4).fill(255); for (const [x, y, w, h] of shapes) for (let j = y / cell | 0; j < (y + h) / cell; j++) for (let i = x / cell | 0; i < (x + w) / cell; i++) rgb.fill(0, (j * cols + i) * 4, (j * cols + i) * 4 + 3); return inkMap({ cols, rows, cell, rgb, paper: [255, 255, 255] }); };
@@ -35,6 +35,12 @@ test('a text finds a free place inside its own country, near the middle', () => 
   const n = cols * rows, id = new Uint16Array(n), shut = new Uint8Array(n), put = (m, x, y, w, h, v) => { for (let j = y / cell; j < (y + h) / cell; j++) for (let i = x / cell; i < (x + w) / cell; i++) m[j * cols + i] = v; }, ink = { cols, rows, cell, id }, on = (p, w, h, v) => { for (let y = p.y - h / 2; y <= p.y + h / 2; y += 2) for (let x = p.x - w / 2; x <= p.x + w / 2; x += 2) if (id[Math.floor(y / cell) * cols + Math.floor(x / cell)] !== v) return false; return true; };
   put(id, 300, 200, 400, 200, 7); put(id, 450, 250, 100, 100, 9); const p = fit(ink, 7, 90, 36, { x: 500, y: 300 }); assert.ok(on(p, 90, 36, 7), 'not on the country inside'); assert.ok(Math.hypot(p.x - 500, p.y - 300) < 110);
   assert.equal(fit(ink, 9, 120, 36, { x: 500, y: 300 }), null, 'too small'); assert.equal(fit(ink, 5, 10, 10, { x: 0, y: 0 }), null, 'not in the picture'); put(shut, 300, 200, 400, 200, 1); assert.equal(fit(ink, 7, 90, 36, { x: 500, y: 300 }, shut), null, 'behind a panel');
+});
+test('a name stands right under its figure when the place there is free, and the other labels go around it', () => {
+  const at = { x: 700, y: 400 }, ink = picture([690, 300, 20, 100]), p = below(ink, at, 100, 14, bounds); assert.ok(p.x === 700 && p.y - 7 > at.y && p.y < at.y + 20);
+  const aside = below(picture([720, 400, 60, 40]), at, 100, 14, bounds); assert.ok(aside.x < 700 && aside.x > 650, 'a player stands on one side');
+  assert.equal(below(picture([500, 400, 400, 40]), at, 100, 14, bounds), null, 'players all around'); assert.equal(below(ink, { x: 700, y: H - 20 }, 100, 14, bounds), null, 'the edge of the picture'); assert.equal(below(ink, at, 100, 14, bounds, [{ x: 600, y: 410, w: 200, h: 30 }]), null, 'a button');
+  const set = solve({ items: [label(700, 400, { w: 100, h: 14, spot: p, firm: true }), label(700, 380, { dir: Math.PI / 2 })], ink, bounds }); assert.ok(set[0].flat); assert.deepEqual([faults(set).overlaps, faults(set).struck], [0, 0]);
 });
 test('a text without a place on its country does not stand on another one', () => {
   const ink = picture(), land = { x: 500, y: 200, w: 400, h: 400 }, bar = q => q.x < land.x + land.w && q.x + q.w > land.x && q.y < land.y + land.h && q.y + q.h > land.y, [g] = solve({ items: [label(700, 400, { bar })], ink, bounds }); assert.ok(!bar(g.box)); assert.ok(g.cost < 1200);
