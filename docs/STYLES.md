@@ -31,6 +31,7 @@ export default {
 - Patterns stand in css pixels: `vec2 q = anchored(px)`. Then they do not slide when the view moves.
 - `finish(c, glow, px)` is optional and works on the whole picture, lines included. In the mixed style only the one of the base sheet runs.
 - `reach` says how many css pixels a thing changes around it, with its lines, its glow and the shadow that it throws on the paper. A part that moves in each picture, such as the arm of the MetroGnome, is drawn again with so much around it (`eng.stir()`), and the rest of the picture stays. Too small, and it leaves traces.
+- A style does nothing for what stands far behind (`userData.far`), such as the tower behind the MetroGnome. The engine paints the picture as if it were not there, and then it paints the far things over the paper with the same program, pale: `laid()` and `HAZE` in `src/core/glsl.js`. Strong colors get paler than quiet ones, `calm()` gives an even gray in place of a pattern, and the contour of what is near stays whole. What lies flat on the sheet (`userData.flat`) throws no shadow on it: `studio` reads that in the blue part of `tAO`.
 - Fonts: add the family to the list in `index.html` and end each stack with `type(name, rest)`: it adds Libertinus Serif for ♭, ♮ and ♯. The browser gets the file of a font only when a style uses it.
 
 ## Paper and brown

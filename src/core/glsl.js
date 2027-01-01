@@ -3,7 +3,7 @@ import { ACCENT } from './materials.js';
 export const LIB = `
 precision highp float; precision highp int; precision highp sampler2D;
 uniform sampler2D t0, t1, t2, t3, tDepth, tAO; uniform vec2 uRes, uNearFar, uAnchor; uniform vec3 uMiddle; uniform mat4 uInvVP; // uMiddle: the middle of the drawing and its height, in pixels
-uniform float uPx, uPxW, uSil, uPart, uCrease, uCreaseCos, uJump, uTime, uAoR, uFine, uFaint, uLoud; uniform vec3 uLight, uView, uRight, uUp; uniform sampler2D tHot; // uFine: 1, or less when the things are small on the screen: lines and dots get finer with it. uFaint: a line cannot be finer than a pixel, so among tiny things (the whole field of instruments on a phone) the ink of the contours gets lighter instead: 1, down to .35. uLoud: how strong the loudest part sounds, 0 to 1
+uniform float uPx, uPxW, uSil, uPart, uCrease, uCreaseCos, uJump, uTime, uAoR, uFine, uFaint, uLoud; uniform vec3 uLight, uView, uRight, uUp, uSheet; uniform int uAway; uniform sampler2D tHot; // uFine: 1, or less when the things are small on the screen: lines and dots get finer with it. uFaint: a line cannot be finer than a pixel, so among tiny things (the whole field of instruments on a phone) the ink of the contours gets lighter instead: 1, down to .35. uLoud: how strong the loudest part sounds, 0 to 1
 
 #define SOLID 0
 #define CUT 1
@@ -24,12 +24,15 @@ ${Object.entries(ACCENT).map(([k, n]) => `#define M_${k.toUpperCase()} ${n}`).jo
 struct G { bool bg; float tone, ndl, sun, z, ao, id, sound; int kind, mat; bool plain, marked, slim, turned; vec3 n, w, grain; };
 // 0..1 each. sil: outer contour and big depth steps. part: border between two parts. crease: fold inside a part.
 struct E { float sil, part, crease; };
+// How much of its ink a thing far behind keeps, and how much a strong color loses against a quiet one.
+#define HAZE vec2(.4, .5)
 
 // tHot has one point for each id. r: the pointer marks this part. g: how strong it sounds.
 vec2 partOf(float id){ int i = int(id + .5); return texelFetch(tHot, ivec2(i & 255, i >> 8), 0).rg; }
 
-float idAt(ivec2 p){ vec2 v = texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).rg * 255.; return floor(v.x + .5) * 256. + floor(v.y + .5); }
-vec2 tagAt(ivec2 p){ vec3 v = texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).rgb; return vec2(floor(v.x * 255. + .5) * 256. + floor(v.y * 255. + .5), v.z); } // id, plain
+// What stands far behind (userData.far) is paper for all that is near, and when it is painted itself (uAway is then 64) the near things are paper for it.
+float idAt(ivec2 p){ vec3 v = texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).rgb * 255.; return (int(v.z + .5) & 64) == uAway ? floor(v.x + .5) * 256. + floor(v.y + .5) : 0.; }
+vec2 tagAt(ivec2 p){ vec3 v = texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).rgb; return (int(v.z * 255. + .5) & 64) == uAway ? vec2(floor(v.x * 255. + .5) * 256. + floor(v.y * 255. + .5), v.z) : vec2(0.); } // id, plain
 float zAt(ivec2 p){ return mix(uNearFar.x, uNearFar.y, texelFetch(tDepth, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).r); }
 vec3 nAt(ivec2 p){ return texelFetch(t1, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).xyz; }
 float goneAt(ivec2 p){ return texelFetch(t1, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).a; } // a note that goes by: how much of it is gone, see RUN in engine.js
@@ -68,6 +71,12 @@ E edges(vec2 px, G g, bool strip){
 }
 E edges(vec2 px, G g){ return edges(px, g, false); }
 
+// The ink on the sheet. What stands far behind is pale: its colors go toward the paper of the style, the strong ones more than the quiet ones, so nothing in it is a strong line. Where a near thing has its contour there is nothing of it.
+vec4 laid(vec3 c, vec2 px){
+  if (uAway == 0) return vec4(c, 1.); for (int i = 0; i < 8; i++) { vec3 v = texelFetch(t2, clamp(off(px, RING[i], uSil * .5), ivec2(0), ivec2(uRes) - 1), 0).rgb * 255.; if (v.x + v.y > .5 && (int(v.z + .5) & 64) == 0) return vec4(0.); }
+  return vec4(c, HAZE.x / (1. + HAZE.y * distance(c, uSheet)));
+}
+
 float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 // Screen patterns are anchored to the world origin, so they do not slide when the view pans.
 vec2 anchored(vec2 px){ return (px - uAnchor) / uPx; } // css pixels
@@ -75,10 +84,12 @@ vec2 anchored(vec2 px){ return (px - uAnchor) / uPx; } // css pixels
 float hatch(float s, float dark, float gap){ float w = gap * clamp(dark, 0., 1.); if (w < .15) return 0.; float d = abs(fract(s / gap) - .5) * gap; return smoothstep(w * .5 + .5 / uPx, w * .5 - .5 / uPx, d); }
 
 // r: 1 open .. 0 closed. g: is this paper?
+// In green: how much is paper. In blue the same, but what lies flat on the sheet (userData.flat) counts as paper too: it throws no shadow on it.
+float lies(ivec2 p){ return float(int(texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).b * 255. + .5) >> 5 & 1); }
 vec4 occlusion(vec2 px){
-  ivec2 p = ivec2(px); if (idAt(p) < .5) return vec4(1., idAt(p - 1) < .5, 1., 1.); vec3 n = nAt(p), w = worldAt(px, texelFetch(tDepth, p, 0).r);
+  ivec2 p = ivec2(px); if (idAt(p) < .5) { float sheet = idAt(p - 1) < .5 ? 1. : 0.; return vec4(1., sheet, max(sheet, lies(p - 1)), 1.); } vec3 n = nAt(p), w = worldAt(px, texelFetch(tDepth, p, 0).r);
   float R = uAoR, rp = clamp(R * uPxW, 6., 160. * uPx), rot = hash(floor(px * .5)) * 6.2832, o = 0.;
   for (int i = 0; i < 16; i++) { float f = (float(i) + .5) / 16., a = rot + f * 6.2832 * 3.; vec2 q = px + vec2(cos(a), sin(a)) * f * rp; float z = texelFetch(tDepth, clamp(ivec2(q), ivec2(0), ivec2(uRes) - 1), 0).r; if (z == 1.) continue; vec3 v = worldAt(q, z) - w; float d = length(v); o += max(0., dot(n, v) / max(d, 1e-6) - .08) * smoothstep(R * 1.6, 0., d); }
-  return vec4(clamp(1. - o / 16. * 2.6, 0., 1.), 0., 0., 1.);
+  return vec4(clamp(1. - o / 16. * 2.6, 0., 1.), 0., lies(p), 1.);
 }
 `;

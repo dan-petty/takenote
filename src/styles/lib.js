@@ -23,7 +23,7 @@ vec2 lattice(vec2 px, float size){ vec2 a = (px - uAnchor) * 1.5708 / max(2., fl
 // cover: how much of the paper has ink. At one half the dots become a chessboard, and holes above it.
 float dots(float f, float cover, float size){ float s = 1.8 / (size * uPx); return smoothstep(-s, s, f + (2. * cover - 1.) * (1. + s)); }
 // Among tiny things, and on the strings of a piano that lie side by side, a pattern passes into the grey that it stands for.
-float calm(G g, float grey, float pattern){ return g.slim ? grey : mix(grey, pattern, smoothstep(.5, 1., uFaint)); }
+float calm(G g, float grey, float pattern){ return g.slim || uAway > 0 ? grey : mix(grey, pattern, smoothstep(.5, 1., uFaint)); }
 
 // A plain studio reflected in polished metal: bright ceiling, dark horizon, one window on the left, one black flag on the right. A simple ramp from light to dark never looks like brass.
 float env(G g){

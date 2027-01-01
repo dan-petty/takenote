@@ -36,7 +36,7 @@ void main(){
 const gFrag = `
 precision highp float; precision highp sampler2D;
 layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2; layout(location=3) out vec4 o3;
-uniform float uKind, uAccent, uPlain, uEra, uForm, uShadowTexel, uShadowBias; uniform vec3 uLight; uniform mat4 uShadowM; uniform sampler2D tShadow;
+uniform float uKind, uAccent, uPlain, uFar, uEra, uForm, uShadowTexel, uShadowBias; uniform vec3 uLight; uniform mat4 uShadowM; uniform sampler2D tShadow;
 in vec3 vN; in vec3 vW; in float vGone; flat in vec3 vGrain; flat in float vId; flat in float vTone;
 float lit(vec3 n){
   vec4 p = uShadowM * vec4(vW + n * uShadowBias, 1.); vec3 q = p.xyz * .5 + .5;
@@ -50,7 +50,7 @@ void main(){
   float own = floor(vTone / 2.); /* a painted model: its colors are in its tones, see paint() */ o0 = vec4(clamp(vTone - own * 2., 0., 1.), ndl * .5 + .5, sun, (uKind * 32. + uAccent + own) / 255.);
   o1 = vec4(n, vGone); o3 = vec4(normalize(vGrain) * .5 + .5, uForm / 3.);
   float id = mod(vId, 65535.) + 1.;
-  o2 = vec4(floor(id / 256.) / 255., mod(id, 256.) / 255., (max(uPlain, step(.01, vGone)) * 128. + uEra) / 255., 1.);
+  o2 = vec4(floor(id / 256.) / 255., mod(id, 256.) / 255., (max(uPlain, step(.01, vGone)) * 128. + uFar + uEra) / 255., 1.);
 }`;
 const quadVert = `out vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 const lineVert = `
@@ -188,10 +188,10 @@ export class Engine {
       #endif
       gl_Position = projectionMatrix * viewMatrix * (uRun.z > uRun.x ? vec4(run(m, position).xyz, 1.) : m * vec4(position,1.)); }`, fragmentShader: `out vec4 o; void main(){ o = vec4(1.); }` });
     this.gMat = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: gVert, fragmentShader: gFrag, side: T.DoubleSide,
-      uniforms: { uRun: { value: new T.Vector3() }, uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uGrain: { value: V() }, uFat: { value: 0 }, uForm: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
+      uniforms: { uRun: { value: new T.Vector3() }, uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uGrain: { value: V() }, uFat: { value: 0 }, uForm: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uFar: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
     this.moved = new Set(); this.places = new WeakMap(); this.near = new T.OrthographicCamera(); this.near.matrixWorldAutoUpdate = false; // for stir()
     this.made = new Map(); this.time = 0; this.w = this.h = 1; this.hot = []; this.names = []; this.loud = new Set();
-    this.u = { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, tDepth: { value: null }, tAO: { value: null }, uRes: { value: new T.Vector2() }, uFaint: { value: 1 }, uPx: { value: 1 }, uPxW: { value: 1 }, uInvVP: { value: new T.Matrix4() }, uNearFar: { value: new T.Vector2() }, uAnchor: { value: new T.Vector2() }, uMiddle: { value: V() }, uLight: { value: this.light }, uView: { value: V() }, uRight: { value: V() }, uUp: { value: V() }, tHot: { value: new T.DataTexture(new Uint8Array(131072), 256, 256, T.RGFormat) }, uTime: { value: 0 }, uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: .8 }, uJump: { value: 5 }, uAoR: { value: 1 }, uLoud: { value: 0 } };
+    this.u = { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, tDepth: { value: null }, tAO: { value: null }, uRes: { value: new T.Vector2() }, uFaint: { value: 1 }, uPx: { value: 1 }, uPxW: { value: 1 }, uInvVP: { value: new T.Matrix4() }, uNearFar: { value: new T.Vector2() }, uAnchor: { value: new T.Vector2() }, uMiddle: { value: V() }, uLight: { value: this.light }, uView: { value: V() }, uRight: { value: V() }, uUp: { value: V() }, tHot: { value: new T.DataTexture(new Uint8Array(131072), 256, 256, T.RGFormat) }, uTime: { value: 0 }, uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: .8 }, uJump: { value: 5 }, uAoR: { value: 1 }, uLoud: { value: 0 }, uAway: { value: 0 }, uSheet: { value: new T.Color() } };
     this.ao = pass(LIB + `layout(location=0) out vec4 o; void main(){ o = occlusion(gl_FragCoord.xy * 2.); }`, this.u);
     // Average color of a cell, and in alpha how much its pixels differ: that finds lines that are much thinner than a cell.
     this.sift = pass(`precision highp float; uniform sampler2D t; uniform vec2 uCell; in vec2 vUv; out vec4 o; void main(){ vec3 a = vec3(0.), lo = vec3(1.), hi = vec3(0.); for (int i = 0; i < 64; i++) { vec3 c = texture(t, vUv + ((vec2(i % 8, i / 8) + .5) / 8. - .5) * uCell).rgb; a += c / 64.; lo = min(lo, c); hi = max(hi, c); } vec3 d = hi - lo; o = vec4(a, max(d.r, max(d.g, d.b))); }`, { t: { value: null }, uCell: { value: new T.Vector2() } });
@@ -203,10 +203,10 @@ export class Engine {
     const made = this.made.get(s); if (made) return made; const e = { sil: 1.6, part: .9, crease: .7, creaseCos: .8, jump: 5, ...s.edge }, u = { ...this.u, uFine: { value: 1 }, ...uniformsOf(s.uniforms) }; let layers = null;
     if (s.ages) { // a picture in several techniques: each period is painted by the style of its time
       const own = q => { const z = { sil: 1.6, part: .9, crease: .7, creaseCos: .8, jump: 5, ...q.edge }, v = { ...this.u, uFine: { value: 1 } }; Object.assign(v, { uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: z.creaseCos }, uJump: { value: z.jump } }); return { z, v }; };
-      layers = Object.entries(s.ages).map(([era, q]) => { const { z, v } = own(q); Object.assign(v, uniformsOf(q.uniforms)); return { era: +era, z, v, fine: q.fine, pass: tiled(+era, LIB + declare(q.uniforms) + q.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ivec2 p = ivec2(px); if ((int(texelFetch(t2, p, 0).b * 255. + .5) & 7) != ${era} || idAt(p) < .5) discard; else o = vec4(paint(sampleG(px), px), 1.); }`, v) }; });
+      layers = Object.entries(s.ages).map(([era, q]) => { const { z, v } = own(q); Object.assign(v, uniformsOf(q.uniforms)); return { era: +era, z, v, fine: q.fine, pass: tiled(+era, LIB + declare(q.uniforms) + q.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ivec2 p = ivec2(px); if ((int(texelFetch(t2, p, 0).b * 255. + .5) & 7) != ${era} || idAt(p) < .5) discard; else o = laid(paint(sampleG(px), px), px); }`, v) }; });
     }
-    const decl = declare(s.uniforms), other = s.ages ? `int era = int(texelFetch(t2, ivec2(px), 0).b * 255. + .5) & 7; if (${Object.keys(s.ages).map(e => `era == ${e}`).join(' || ')}) discard; else ` : ''; // the base sheet leaves out what the others paint
-    const paint = pass(LIB + decl + s.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ${other}o = vec4(paint(sampleG(px), px), 1.); }`, u);
+    const decl = declare(s.uniforms), other = s.ages ? `int tag = int(texelFetch(t2, ivec2(px), 0).b * 255. + .5), era = tag & 7; if ((tag & 64) == uAway && (${Object.keys(s.ages).map(e => `era == ${e}`).join(' || ')})) discard; else ` : ''; // the base sheet leaves out what the others paint
+    const paint = pass(LIB + decl + s.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ${other}if (uAway > 0 && idAt(ivec2(px)) < .5) discard; else o = laid(paint(sampleG(px), px), px); }`, u);
     const final = pass(LIB + decl + (s.finish || 'vec3 finish(vec3 c, vec3 glow, vec2 px){ return c; }') + `
       uniform sampler2D tInk; uniform float uGlow; in vec2 vUv; layout(location=0) out vec4 o;
       void main(){ vec3 c = texture(tInk, vUv).rgb, gl = vec3(0.);
@@ -230,7 +230,7 @@ export class Engine {
   }
   setStyle(s) {
     const was = this.style?.pol ?? ISO; this.style = s; if (this.root && (s.pol ?? ISO) !== was && Math.abs(this.ctl.getPolarAngle() - was) < .02) this.place(this.ctl.getAzimuthalAngle(), s.pol ?? ISO);
-    this.light.set(...(s.light || [-.45, .8, .35])).normalize(); const { edge, fine, paint, final, layers } = this.passes(s); Object.assign(this, { edge, uFine: fine, paint, final, layers });
+    this.light.set(...(s.light || [-.45, .8, .35])).normalize(); this.u.uSheet.value.set(s.css.paper); const { edge, fine, paint, final, layers } = this.passes(s); Object.assign(this, { edge, uFine: fine, paint, final, layers });
     this.resize(true); this.touch();
   }
   /** sharp: pixels for each css pixel, for a picture that is saved; without it the screen decides. */
@@ -256,16 +256,16 @@ export class Engine {
   }
   /** (Re)assign ids after meshes were added or removed. */
   index() {
-    let id = 0; this.names = []; this.eras = new Set(); // the periods in this drawing
+    let id = 0; this.names = []; this.eras = new Set(); /* the periods in this drawing */ this.away = []; // what stands far behind
     this.root.traverse(o => {
       if (o.isLinks || !o.isMesh) return;
       const d = o.userData, span = d.idSpan || (o.isInstancedMesh && d.eachId ? o.count : 1);
-      d.id = id; this.names.push([id, id + span, o]); id += span; o.material = this.gMat; o.layers.set(LAYER.solid); if (d.cast !== false) o.layers.enable(LAYER.cast);
-      let era = 0; for (let q = o; q && !era; q = q.parent) era = q.userData.era || 0; this.eras.add(era); // the period of a part can sit on any parent
+      d.id = id; this.names.push([id, id + span, o]); id += span; o.material = this.gMat; o.layers.set(LAYER.solid); if (d.cast !== false && !d.far) o.layers.enable(LAYER.cast);
+      let era = 0; for (let q = o; q && !era; q = q.parent) era = q.userData.era || 0; this.eras.add(era); /* the period of a part can sit on any parent */ if (d.far) this.away.push({ o, era });
       const form = o.geometry.attributes.aGrain ? { axis: [0, 0, 0] } : (o.geometry.userData.form ??= formOf(o.geometry)), grain = d.grain || form.axis;
       o.onBeforeRender = (_r, _s, _c, _g, m) => { const u = m.uniforms; if (u?.uRun && (d.run || u.uRun.value.z)) { u.uRun.value.set(...(d.run || [0, 0, 0])); m.uniformsNeedUpdate = true; } if (!u?.uId) return; u.uId.value = d.id; u.uTone.value = d.tone ?? .5; u.uKind.value = d.kind ?? 0; u.uAccent.value = d.accent ?? 0; u.uInst.value = d.eachId ? 1 : 0; u.uEra.value = era; u.uGrain.value.set(...grain);
         // A string that is thinner than a pixel would break into dots. It gets one pixel, and more while it sounds; far away it may vanish.
-        const rod = d.slim || form.slim, wide = rod || (d.accent === ACCENT.sound && form.ribbon) /* a flat strip is often a printed sign, but a wave is a line */, r = wide && wide * o.matrixWorld.getMaxScaleOnAxis(), heard = [loud(d)].flat().some(s => s > .1), want = (heard ? 1.05 : d.slim ? .8 : .55) / this.pxW, line = r && r < (d.slim ? .25 : 1.5) / this.pxW /* a painted staff must be found from far: it is wider, and it keeps its colors until it is thinner than half a pixel */; u.uFat.value = rod ? Math.min(Math.max(want - r, 0), r * (heard ? 9 : 4)) : 0; u.uPlain.value = d.plain || line ? 1 : 0; u.uForm.value = (line ? 1 : 0) + (form.turned ? 2 : 0); m.uniformsNeedUpdate = true; };
+        const rod = d.slim || form.slim, wide = rod || (d.accent === ACCENT.sound && form.ribbon) /* a flat strip is often a printed sign, but a wave is a line */, r = wide && wide * o.matrixWorld.getMaxScaleOnAxis(), heard = [loud(d)].flat().some(s => s > .1), want = (heard ? 1.05 : d.slim ? .8 : .55) / this.pxW, line = r && r < (d.slim ? .25 : 1.5) / this.pxW /* a painted staff must be found from far: it is wider, and it keeps its colors until it is thinner than half a pixel */; u.uFat.value = rod ? Math.min(Math.max(want - r, 0), r * (heard ? 9 : 4)) : 0; u.uPlain.value = d.plain || d.far || line ? 1 : 0; u.uFar.value = d.far ? 64 : d.flat ? 32 : 0; u.uForm.value = (line ? 1 : 0) + (form.turned ? 2 : 0); m.uniformsNeedUpdate = true; };
     });
     this.touch();
   }
@@ -276,7 +276,7 @@ export class Engine {
   }
   /** The view straight from above, with the sides of the drawing parallel to the screen: { az, pol, target, height, aspect, plan: [width, depth] }. What has the mark userData.loose does not count. A drawing that shows only a part of a large board says which: seen() gives its box. */
   above() {
-    const own = this.content.seen?.(), b = own || new T.Box3(), one = new T.Box3(); this.root.updateMatrixWorld(true); if (!own) this.root.traverseVisible(o => { if (o.isMesh && !o.isLinks && !o.userData.loose && !b.containsBox(one.setFromObject(o))) b.union(one); }); if (b.isEmpty()) return {};
+    const own = this.content.seen?.(), b = own || new T.Box3(), one = new T.Box3(); this.root.updateMatrixWorld(true); if (!own) this.root.traverseVisible(o => { if (o.isMesh && !o.isLinks && !o.userData.loose && !o.userData.far && !b.containsBox(one.setFromObject(o))) b.union(one); }); if (b.isEmpty()) return {};
     const s = b.getSize(V(0, 0, 0)), w = s.x * 1.06 + .4, d = s.z * 1.06 + .4; return { az: d > 2.5 * w ? Math.PI / 2 : 0 /* a long row runs from left to right */, pol: TOP, target: b.getCenter(V(0, 0, 0)).toArray(), height: d, aspect: w / d, zoom: 1, plan: [w, d] };
   }
   /** From above a turned drawing needs another width and height. */
@@ -347,9 +347,12 @@ export class Engine {
   stir(...list) { for (const o of list) this.moved.add(o); }
   /** That part, [x, y, width, height] in pixels of the buffers, or null when all must be drawn. pxW, px: pixels of a unit of the world and of a css pixel. */
   patch(pxW, px) {
-    const all = new T.Box3(), v = V(); let known = true; for (const o of this.moved) { const was = this.places.get(o), now = new T.Box3().setFromObject(o); this.places.set(o, now); if (was) all.union(was).union(now); else known = false; } this.moved.clear();
-    if (!known) this.dirty = true; if (this.dirty || all.isEmpty()) return null; const far = this.style.reach * px + this.u.uAoR.value * pxW, lo = [1e9, 1e9], hi = [-1e9, -1e9]; // so far a thing changes what is beside it
-    for (let i = 0; i < 8; i++) { v.set(i & 1 ? all.max.x : all.min.x, i & 2 ? all.max.y : all.min.y, i & 4 ? all.max.z : all.min.z).project(this.cam); [[v.x, this.W], [v.y, this.H]].forEach(([q, n], k) => { const p = (q * .5 + .5) * n; lo[k] = Math.min(lo[k], p - far); hi[k] = Math.max(hi[k], p + far); }); }
+    const all = new T.Box3(); let known = true; for (const o of this.moved) { const was = this.places.get(o), now = new T.Box3().setFromObject(o); this.places.set(o, now); if (was) all.union(was).union(now); else known = false; } this.moved.clear();
+    if (!known) this.dirty = true; if (this.dirty || all.isEmpty()) return null; return this.pixels(all, this.style.reach * px + this.u.uAoR.value * pxW); // so far a thing changes what is beside it
+  }
+  /** The pixels of the buffers in which a box of the world stands, and so many around it. */
+  pixels(all, far = 2) {
+    const v = V(), lo = [1e9, 1e9], hi = [-1e9, -1e9]; for (let i = 0; i < 8; i++) { v.set(i & 1 ? all.max.x : all.min.x, i & 2 ? all.max.y : all.min.y, i & 4 ? all.max.z : all.min.z).project(this.cam); [[v.x, this.W], [v.y, this.H]].forEach(([q, n], k) => { const p = (q * .5 + .5) * n; lo[k] = Math.min(lo[k], p - far); hi[k] = Math.max(hi[k], p + far); }); }
     const [x, y] = lo.map(p => 2 * Math.floor(Math.max(0, p) / 2)), w = Math.min(this.W, Math.ceil(hi[0])) - x, h = Math.min(this.H, Math.ceil(hi[1])) - y; return w > 0 && h > 0 ? [x, y, w, h] : null;
   }
   /** Draw into a buffer, or on the canvas (null): all of it, or only this part. */
@@ -378,7 +381,7 @@ export class Engine {
   render(dt = 0) {
     if (!this.root || !this.style) return; const r = this.r, u = this.u, c = this.cam;
     this.time += dt * FLOW; if (this.anim && !this.anim(performance.now())) this.anim = null;
-    this.ctl.update(); c.updateMatrixWorld(); c.updateProjectionMatrix(); this.content.pin?.(); this.scene.updateMatrixWorld();
+    this.ctl.update(); c.updateMatrixWorld(); c.updateProjectionMatrix(); this.content.pin?.(); for (const { o } of this.away) if (shown(o)) o.userData.far(); this.scene.updateMatrixWorld();
     const pxW = this.H * c.zoom / (c.top - c.bottom), px = this.ss * this.dpr; // buffer pixels per world unit, per css pixel
     this.pxW = pxW / px; this.refine();
     const moved = this.moved.size ? this.patch(pxW, px) : null, shapes = this.dirty, part = shapes || this.tuned ? null : moved; if (shapes || moved || this.tuned) this.hear();
@@ -396,7 +399,7 @@ export class Engine {
       u.tAO.value = null; u.uAoR.value = (this.style.aoRadius || .06) * this.view.height;
       this.into(this.aoT); r.render(this.ao.s, cam0); u.tAO.value = this.aoT.texture;
     } else if (moved) this.shapesIn(moved);
-    if (shapes || moved || this.tuned) { this.tuned = false; this.into(this.ink, part); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px); }
+    if (shapes || moved || this.tuned) { this.tuned = false; this.into(this.ink, part); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px); this.paintFar(px, part); }
     u.uTime.value = this.time; this.into(this.out, part); this.out.texture.mipmapsAutoUpdate = false; /* once is enough, after the lines */ this.copy.u.t.value = this.ink.texture; r.render(this.copy.s, cam0); this.out.texture.mipmapsAutoUpdate = true;
     const lines = o => { if (!o.isLinks) return; const s = { color: '#888', width: 1, alpha: 1, dash: [0, 0], hidden: 0, ...(this.style.roles[o.role] || (o.role === 'guide' ? { ...this.style.roles.assembly, width: 1, dash: [1.5, 5], alpha: .55, hidden: 0 } : this.style.roles.ink)), ...o.opt }, q = o.material.uniforms, p = s.pulse || [0, 0, 0]; q.tDepth.value = this.gb.depthTexture; q.uRes.value.set(this.W, this.H); q.uDash.value.set(s.dash[0] * px, s.dash[1] * px); q.uColor.value.set(s.color); q.uPulseColor.value.set(s.pulseColor || s.color); const few = Math.min(1, Math.max(.5, Math.min(this.w, this.h) / 700)); /* a small picture has short lines */ q.uPulse.value.set(p[0] * px * few, p[1] * px * few, p[2] * px * few, p[3] || 0); const wide = s.width > 2 ? Math.max(2, s.width * few) : s.width; q.uRound.value = s.round ? 1 : 0; q.uEdgeW.value = (s.width < 4 ? 0 : (s.edgeWidth || 0) * wide / s.width) * px; if (s.edge) q.uEdgeColor.value.set(s.edge); q.uWidth.value = Math.max(1, wide * px); q.uAlpha.value = s.alpha; q.uRun.value.set(...(s.run || [0, 0, 0])); q.uHidden.value = s.hidden; q.uPxW.value = pxW; q.uTime.value = this.time; q.uBias.value = this.radius * .0012 / (c.far - c.near); }; this.root.traverseVisible(lines);
     c.layers.set(LAYER.line); r.render(this.scene, c); c.layers.set(LAYER.solid);
@@ -404,6 +407,11 @@ export class Engine {
   }
   /** least: how much finer the lines of a style may get. Below that they close up or vanish. */
   fineOf(least = 1) { return Math.min(1, Math.max(least, this.line)); }
+  /** What stands far behind (userData.far), such as the tower of the MetroGnome in his room. The picture is painted as if it were not there, and then it comes over the paper, pale, with the same program: see laid() in glsl.js. So all styles have one rule, and the lines of what is near stay as they are. */
+  paintFar(px, part) {
+    const all = this.away.filter(q => shown(q.o)); if (!all.length) return; const own = this.layers?.map(l => l.era) ?? [], box = part ?? this.pixels(all.reduce((b, q) => b.expandByObject(q.o), new T.Box3())), list = [...(all.some(q => !own.includes(q.era)) ? [this.paint] : []), ...(this.layers ?? []).filter(l => all.some(q => q.era === l.era)).map(l => l.pass)]; if (!box) return;
+    this.u.uAway.value = 64; this.into(this.ink, box); for (const { m, s } of list) { m.transparent = true; this.r.render(s, cam0); m.transparent = false; } this.u.uAway.value = 0; this.ink.scissorTest = false;
+  }
   /** Paint each period over the base picture. */
   paintAges(px) {
     const r = this.r, { width, height, textures } = this.gb, w = Math.ceil(width / TILE), h = Math.ceil(height / TILE), t = (this.tiles ??= new T.WebGLRenderTarget(w, h, { depthBuffer: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter }));
