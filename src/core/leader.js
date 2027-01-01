@@ -27,7 +27,7 @@ export function leader({ eng, kit, still }, { box = true, size = 1, era = 0, peo
       if (speed !== pace) { pace = speed; body = learn(beats.map(b => ({ ...b, usual: b.usual / speed })), next.events, side); } // a faster piece needs smaller gestures. Once for each speed: a press on Play must be quick
       if (still || !node.visible || !beats.length) return 0; const first = beats[0], one = Math.min(1, Math.max(.3, first.usual)); return (from > .05 ? one : one - first.t) / speed;
     },
-    get busy() { return he.busy; }, follow(play, done) { if (!play && show && done) he.end(); show = play; },
+    get busy() { return he.busy; }, follow(play, done) { if (!play && show && done && !still) he.end(); show = play; },
     tick() { if (!node.visible) return; high?.dress(); if (still) return he.tick(); const p = show && pose(beats, show.time(true)); he.tick(p && { ...p, beats: body }); light(p?.beat ? (p.beat.k ? .7 : 1) * Math.exp(-p.since / .13) : 0); },
   };
 }
