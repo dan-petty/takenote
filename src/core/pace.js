@@ -44,6 +44,8 @@ export function told(bars, length, who, speed = 1) {
   }
   return out.map(({ at, text }) => ({ at, text }));
 }
+/** The same for some stretches of it, [{ edge, to }] in seconds, from second `from` on: no text goes over the edge of a stretch. */
+export const stretches = (blocks, bars, from, who, speed) => blocks.filter(b => b.to > from + .05).flatMap(b => { const at = Math.max(b.edge, from), i = Math.max(0, bars.findLastIndex(q => q.at <= at + .02)); return told([{ ...bars[i], at }, ...bars.slice(i + 1).filter(q => q.at < b.to - .02)], b.to, who, speed); });
 /** The voices that sound from one time to another, for the words about this part. */
 export const during = (events, from, to) => new Set(events.filter(e => e.start < to - .02 && e.start + e.dur > from + .05).map(e => e.voice));
 /** The words of the named places of a long piece. places: [{ at, text }] in seconds. Each text comes with its place and stays until it is read, so after a short place the next one is late. What is over when its turn comes is left out. from: where the music begins. */
@@ -58,8 +60,6 @@ export function onward(blocks, t, events = [], bars = []) {
   const on = t => { const b = blocks.find(b => t < b.to - .05); return b ? Math.max(t, b.edge) : blocks[0]?.edge; }, own = events.filter(e => blocks.some(b => e.start >= b.edge - .01 && e.start < b.to - .01)), at = on(t), next = own.find(e => e.start + e.long > at + .05), e = next ?? own[0];
   return !e || (next && e.start < at + 4) ? at : Math.max(blocks.find(b => e.start < b.to - .01).edge, bars.findLast(b => b.at <= e.start + .001)?.at ?? 0);
 }
-/** For as long as perform() plays one stretch at a time: { list: the notes up to the end of the one in which second t stands, next: the beginning of the one after it, or null }. */
-export const today = (events, blocks, t) => { const k = blocks.findIndex(b => t < b.to - .05); return { list: events.filter(e => e.start < blocks[k].to - .01), next: blocks[k + 1]?.edge ?? null }; };
 /** A place in the music as on a clock: 2:25. */
 export const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 /** The same in words: "24 seconds", "1 minute 3 seconds". */

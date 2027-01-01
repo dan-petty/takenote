@@ -7,7 +7,7 @@ import { pretty } from '../core/music.js';
 import { eraOfPiece } from '../core/ages.js';
 import { M } from '../core/materials.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
-import { clock, during, guided, heard as time, lasting, listed, onward, reading as toRead, today, told, wordsAt } from '../core/pace.js';
+import { clock, during, guided, heard as time, lasting, listed, onward, reading as toRead, stretches, wordsAt } from '../core/pace.js';
 import { Chapters } from '../core/chapters.js';
 import { Choice } from '../core/choice.js';
 import { empty } from '../core/empty.js';
@@ -250,12 +250,11 @@ export default {
       const seats = placesOf(voices, piece && bands.find(b => b.piece?.score === piece.id)); // before the press on Play, which must be quick
       const next = (t, ...more) => onward(heard_.blocks, t, ...more), mine_ = () => notes.filter(e => hears(groupOf(e.voice)));
       /** What one reads while the music plays: what there is to hear, or who plays. */
-      const words = from => (!choice.who.size && (chapters || choice.what.size) ? guided(spots.filter((_, i) => choice.sounds(i)), from, s.speed) : told(bars, length, (a, b) => { const on = during(events, a, b); return listed(groups.filter(g => hears(g) && g.voices.some(v => on.has(v))).map(g => g.name)) || 'silence'; }, s.speed));
+      const words = from => (!choice.who.size && (chapters || choice.what.size) ? guided(spots.filter((_, i) => choice.sounds(i)), from, s.speed) : stretches(heard_.blocks, bars, from, (a, b) => { const on = during(events, a, b); return listed(groups.filter(g => hears(g) && g.voices.some(v => on.has(v))).map(g => g.name)) || 'silence'; }, s.speed));
       function start(from = 0, same, goes = boss.goes) { // same: it goes on where it is, only the speed or the players are new, so a picture that the visitor turned stays
         st.show?.stop(); st.on.clear(); s.mark = null; const was = !!st.show; from = same ? next(from) : next(from, mine_(), bars); if (from == null) { if (was) { st.show = null; stopped(); } return idle(); } /* nobody plays in what is chosen, and the words say it */
         shows(); const count = boss.begin(score, from, s.speed, seats, goes, wish()) /* ask also when the music only goes on: at a new speed his gestures get another size */, up = same && !count.says ? 0 : Math.max(EARLY, count.lead) /* the notes go to their places meanwhile */; st.at = from = count.from; st.counts = count.says; const x0 = st.x, x1 = count.says ? from : held(from), t0 = performance.now(); said.setAttribute('aria-live', 'off'); /* a screen reader must not talk over the music */ play.textContent = 'Pause'; choice.going(true); st.said = null; st.free = 0; chapters?.at(from); if (!lock) awake(); st.words = words(from);
-        const now = count.blocks ? { list: events, next: null } : today(events, heard_.blocks, from), all = !!count.blocks; /* without `blocks` the music knows no choice yet, and one stretch comes after the other */
-        st.show = perform(now.list, sound, { bars, place: seats, free: !piece?.own && !seats.steady, ...count, speed: s.speed, lead: up, hears: e => all || hears(groupOf(e.voice)), on: e => { const g = groupOf(e.voice); if (!all && !hears(g)) return; st.on.add(e); g.hop = Math.max(g.hop, e.force); }, off: e => st.on.delete(e), change: glow, end: () => (now.next == null ? stop(true) : start(now.next, true, false)), cut: () => stop() });
+        st.show = perform(events, sound, { bars, place: seats, free: !piece?.own && !seats.steady, ...count, speed: s.speed, lead: up, on: e => { const g = groupOf(e.voice); st.on.add(e); g.hop = Math.max(g.hop, e.force); }, off: e => st.on.delete(e), change: glow, end: () => stop(true), cut: () => stop() });
         st.move = (same && !count.says) || still ? null : glide(x0, x1); st.since = t0; boss.follow(st.show); light(); rules(true); chapters?.go.show(true); if (wanted.on && roomy()) sheet.show(); if ((sheet.shown || chapters) && !same) fold(true); /* on a phone the text makes room */ sheet.run(st.show, from); if (!was) refresh(); eng.touch();
       }
       function stop(done) { if (!st.show) return; const now = st.show.time(); st.show.stop(); st.show = null; stopped(done ? next(0) ?? 0 : Math.min(now, length), done); }
@@ -285,7 +284,7 @@ export default {
       /** The visitor has chosen. What he sees is new at once. The music goes on with it at the end of a bar, or at once as long as it cannot wait. quiet: it starts at another place in the same moment. */
       const chose = (kind, quiet) => {
         heard_ = plan(); marked(); if (kind === 'who') dress();
-        if (quiet) ; else if (st.show && !heard_.blocks.length) stop(); /* nobody plays there, and the words say it */ else if (st.show?.change) { st.show.change(wish()); if (st.show.rests) st.words = words(st.at); /* else the old ones play on to the end of a bar, and the words wait too */ } else if (st.show) again(); else { const t = next(0) ?? 0; if (kind === 'what' && (next(st.at) !== st.at || st.at === 0 || spots.some(p => Math.abs(p.at - st.at) < .05))) { st.at = t; chapters?.at(t); sheet.at(t); if (still) go(held(t)); else { st.since = performance.now(); st.move = glide(st.x, held(t)); } light(); } idle(); } /* who rests at the beginning of a place goes to the first one that he hears */
+        if (quiet) ; else if (st.show && !heard_.blocks.length) stop(); /* nobody plays there, and the words say it */ else if (st.show) { st.show.change(wish()); if (st.show.rests) st.words = words(st.at); /* else the old ones play on to the end of a bar, and the words wait too */ } else { const t = next(0) ?? 0; if (kind === 'what' && (next(st.at) !== st.at || st.at === 0 || spots.some(p => Math.abs(p.at - st.at) < .05))) { st.at = t; chapters?.at(t); sheet.at(t); if (still) go(held(t)); else { st.since = performance.now(); st.move = glide(st.x, held(t)); } light(); } idle(); } /* who rests at the beginning of a place goes to the first one that he hears */
         renew(); if (low()) fold(true); /* its bar says the choice */ if (!st.move) refresh(); /* or when the notes are there: the labels stay meanwhile */ eng.touch();
       }, low = () => side.classList.contains('low');
       /** The visitor pressed a player. The first one is heard at once. */
@@ -370,7 +369,7 @@ export default {
       };
       const at_ = i => (i == null ? null : events.find(e => i >= e.text[0] && i <= e.text[1] && (i < e.text[1] || !events.some(q => q.text[0] === i))) || null); // the note at a place of the text
       const me = {
-        content: c, toggle, stop, again, glow, roomy, lead: () => { const counts = boss.counting; shows(); if (counts) start(st.at); /* without him nobody counts */ else st.show?.change?.(wish()); /* and he counts the next places in, or not */ eng.touch(); }, read: () => { explain(); refresh(); sheet.asRead(s.reads); },
+        content: c, toggle, stop, again, glow, roomy, lead: () => { const counts = boss.counting; shows(); if (counts) start(st.at); /* without him nobody counts */ else st.show?.change(wish()); /* and he counts the next places in, or not */ eng.touch(); }, read: () => { explain(); refresh(); sheet.asRead(s.reads); },
         print: on => { if (on) { wanted.on = true; sheet.show(); } else sheet.away(); },
         /** The visitor changed this note: it sounds. */
         hear(i) { const e = at_(i); if (e) ring(e); },
