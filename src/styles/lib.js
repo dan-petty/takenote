@@ -31,7 +31,7 @@ float env(G g){
   t = mix(t, .62, smoothstep(-.2, -.7, e)); t *= 1. - .9 * exp(-pow((e + .02) / .13, 2.)) * smoothstep(1., .5, abs(a));
   t = mix(t, .1, smoothstep(.13, .07, abs(a - .42))); t = mix(t, 1., smoothstep(.14, .09, abs(a + .5))); return mix(t, .12, smoothstep(.93, .995, length(vec2(e, a)) * step(dot(r, uView), 0.)));
 }
-float shine(G g, float p){ return pow(max(0., dot(g.n, normalize(uLight + uView))), p); }
+float shine(G g, float p){ return g.soft > 0 ? 0. : pow(max(0., dot(g.n, normalize(uLight + uView))), p); }
 
 // The second sign of a part that sounds: a strip of r css pixels around it, on the thing that lies behind. A color alone is not enough. 1: strip, 2: strip beside a string or a wire. Ink there would hide the string, so it gets a gap.
 int beside(vec2 px, G g, float r){
@@ -62,6 +62,12 @@ vec3 stuff(G g){
   if (m == M_GUT) return mix(vec3(.84, .68, .36), vec3(.95, .92, .85), smoothstep(.82, .96, t)); if (m == M_PAINT) return vec3(.36, .72, 1.) * t; if (m == M_RED) return vec3(.74, .24, .15) * (.45 + 1.1 * t); if (m == M_SILVERED) return vec3(.84, .79, .71) * (.3 + .9 * t); if (m == M_SCREEN) return t < .3 ? vec3(.05, .11, .12) : vec3(.2, .75, .42) * t;
   if (m == M_WALL) return uWall * (.3 + t); if (m == M_EBONY) return vec3(.022, .02, .022) + .34 * t; if (!wood(m)) return mix(vec3(.05), vec3(.93, .92, .90), t);
   return m == M_SPRUCE ? mix(vec3(.78, .52, .22), vec3(.88, .72, .47), smoothstep(.74, .84, t)) : m == M_VARNISH ? vec3(.58, .25, .12) * (.3 + 1.4 * t) : m == M_ROSEWOOD ? vec3(.31, .18, .12) * (.6 + 1.7 * t) : mix(vec3(.48, .26, .14), vec3(.90, .73, .50), smoothstep(.35, .85, t));
+}
+// What is soft or old, see SOFT in core/materials.js, in the place of all gloss. Light goes into wool, linen, hair and skin and comes out beside, so it reaches a little around the edge of the form, and the dark side begins slowly. The short fibres at the outline of wool and hair catch some of it. g.nap is the thing itself: spots in felt and leather, lines along hair. Skin has none, and its dark side is a little redder.
+// base, lamp, dark: how bright this is without the lamp, how much the lamp adds, and how much of that is left in the shadow of another part.
+vec3 supple(G g, vec3 b, float base, float lamp, float dark){
+  float l = max(0., (g.ndl + .3) / 1.3) * mix(1., mix(dark, 1., g.sun), smoothstep(0., .25, g.ndl)), rim = 1. - max(0., dot(g.n, uView)); vec3 c = b * (base + lamp * l); if (g.mat == M_TAN) return c * mix(vec3(1.07, .96, .9), vec3(1.), smoothstep(0., .5, l));
+  c *= 1. + (g.soft == S_HAIR ? .12 : g.soft == S_WORN ? .06 : g.tone > .8 ? .03 /* white linen: a spot there is dirt */ : .085) * g.nap; return g.soft == S_WORN ? c : c + mix(b, vec3(.8), .25) * .21 * rim * rim * (.3 + .7 * l);
 }
 `;
 

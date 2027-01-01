@@ -10,5 +10,11 @@ export const M = {
 };
 /** For a line of current or a sheet of air that is always there: it has the color of sound only while a note lasts. */
 export const sounding = (m, on) => { Object.assign(m.userData, on ? M.sound : M.grey); };
+/** How light lies on a soft or an old thing. The accent says its color, and this says that nothing on it shines, see supple() in styles/lib.js. */
+export const SOFT = { wool: 1 /* and linen, a rope and moss */, worn: 2 /* leather and wood that hands have used for long, and skin */, hair: 3 }; // below 4, see o2 in engine.js
+/** The same color in each style, but soft: soft(M.paint, 'wool') is cloth and not lacquer. */
+export const soft = (m, how) => ({ ...m, accent: (m.accent ?? 0) % 32 + 32 * SOFT[how] });
+/** All materials, and some of them soft: softly({ wool: ['paint'] }).paint is the felt of a hat. */
+export const softly = how => ({ ...M, ...Object.fromEntries(Object.entries(how).flatMap(([s, all]) => all.map(k => [k, soft(M[k], s)]))) });
 /** The same material a little lighter or darker: shade(M.brass, -.1). */
 export const shade = (m, by) => ({ ...m, tone: Math.min(1, Math.max(0, m.tone + by)) });
