@@ -17,6 +17,47 @@ test('at a fermata the time stands still for all voices', () => {
   const { events } = parse(`${head('V:1 name="Flute"\nV:2 name="Oboe"\n')}V:1\nC2 !fermata!D2 | E4 |]\nV:2\nz4 | F4 |]\n`), at = v => events.filter(e => e.voice === v && e.note > 63)[0].start; near(at(0), 8); near(at(1), 8);
   near(parse(`${head()}C2 !fermata!D2 | E4 |]`, { hold: 1 }).events[2].start, 4);
 });
+test('a hold on a short note in a fast piece waits as long as a hold on a beat, and a hold on a rest is as it was', () => {
+  const at = (music, tempo = '1/2=60', hold) => parse(`${head(`[Q:${tempo}]`).replace(/^Q:.*\n\[(.*)\]/m, '$1\n')}${music}`, { hold }).events.at(-1).start; near(at('C !fermata!D z2 | E4 |]'), 2 + 2); near(at('C !fermata!z z2 | E4 |]'), 2 + 1); near(at('C4 | !fermata!D4 | E4 |]'), 4 + 4); near(at('C !fermata!D z2 | E4 |]', '1/2=60', 1), 2);
+  near(at('C4 [Q:1/4=60] | C !fermata!D z2 | E4 |]'), 2 + 4 + 2); // the beat of the tempo that counts there
+});
+test('a tie in a chord ends at its own note, and a sign on a tied note counts for the rest of the bar', () => {
+  const says = music => parse(`X:1\nM:4/4\nL:1/4\nQ:1/4=60\nK:Cm\n${music} |]`).events.map(e => `${e.note} ${e.start} ${e.long}`); assert.deepEqual(says('[G,=Bg-]2 g2 | z4 | g4'), ['55 0 2', '71 0 2', '79 0 4', '79 8 4']); assert.deepEqual(says('[ce-g]2 [ce]2 | g4'), ['72 0 2', '75 0 4', '79 0 2', '72 2 2', '79 4 4']);
+  assert.deepEqual(says('=a4- | =a2 a a | a4'), ['81 0 6', '81 6 1', '81 7 1', '80 8 4']); assert.deepEqual(says('=a4- | =a2 _a a'), ['81 0 6', '80 6 1', '80 7 1']); assert.deepEqual(says('|: c3 a- |1 a4 :|2 a4'), ['72 0 3', '80 3 5', '72 8 3', '80 11 5']);
+});
+test('a sforzando is louder than the notes around it, and in any strength at most as loud as possible', () => {
+  const f = music => parse(`${head()}${music} |]`).events.map(e => e.force), [soft, hit, after] = f('!p!C4 | !sfz!C4 | C4'); near(hit, 1.5 * soft); near(after, soft); assert.equal(f('!ff!C4 | !sfz!C4')[1], 1); near(f('!p!C4 | L!sfz!C4')[1], 1.5 * soft, .01);
+});
+test('loud= makes a voice softer than its signs, by so many dB of the sound', () => {
+  const force = more => parse(`${head(`V:1 name="Violin I"\nV:2 name="Horn"${more}\n`)}V:1\n!f!c4 |]\nV:2\n!f!C4 |]\n`, { lib }), a = force(''), b = force(' loud=-4'); assert.deepEqual(b.warnings, []); assert.equal(a.events[0].force, b.events.find(e => e.voice === 0).force); const [p, q] = [a, b].map(s => s.events.find(e => e.voice === 1).force); near(20 * Math.log10((q / p) ** 1.4), -4, .01);
+});
+test('a crescendo that falls back to p grows on its way, and one that leads to f stays as the parser has it', () => {
+  const f = music => parse(`${head()}${music} |]`).events.map(e => Math.round(e.force * 127)), flat = f('!p!CDEF GABc | c4'), up = f('!p!C!<(!DEF GAB!<)!c | !p!c4'); assert.deepEqual(up.map((v, i) => v - flat[i]), [0, 0, 5, 10, 15, 20, 25, 30, 0]);
+  const loud = f('!p!!<(!CDEF GAB!<)!c | !f!c4'); assert.ok(loud[7] > flat[7] + 30); assert.equal(loud[8], 105);
+});
+test('loud= can change from a bar on, when the tune goes to another voice', () => {
+  const at = more => parse(`${head(`V:1 name="Violin I"\nV:2 name="Cello" clef=bass${more}\n`).replace('M:', '%%setbarnb 140\nM:')}V:1\nc4 | c4 | c4 |]\nV:2\n!f!C,4 | C,4 | C,4 |]\n`, { lib }), a = at(''), b = at(' loud="-1 141:-4 142:0"'); assert.deepEqual(b.warnings, []);
+  const by = [0, 1, 2].map(n => { const of = s => s.events.filter(e => e.voice === 1)[n].force; return 28 * Math.log10(of(b) / of(a)); }); by.forEach((dB, i) => near(dB, [-1, -4, 0][i], .01)); near(at(' loud="9 141:0"').events.filter(e => e.voice === 1)[1].force, a.events.filter(e => e.voice === 1)[1].force); /* also after a bar that has reached the full force */ assert.deepEqual(a.events.filter(e => !e.voice), b.events.filter(e => !e.voice).map((e, i) => ({ ...e, text: a.events.filter(e => !e.voice)[i].text, sign: a.events.filter(e => !e.voice)[i].sign })));
+});
+test('a hairpin that ends at the bar line leads to the last note before it, and a held note falls back to p there', () => {
+  const v = parse(`${head()}!p!c4 | !<(!(d e A) f-!<)! | !p!f g2 a |]`).events; assert.deepEqual(v.map(e => Math.round(e.force * 127)), [60, 60, 60, 70, 80, 50, 50]); near(v[4].grow.at(-1)[1], 50 / 80);
+});
+test('the same sign once more at a tied note changes nothing, wherever the note began in the bar', () => { for (const music of ['!p!c3 d- | !p!d4', '!p!c4- | !p!c4', '!p!c3 z/ d/- | !p!d4']) { const e = parse(`${head()}${music} |]`).events.at(-1); near(e.grow.at(-1)[1], 1); } });
+test('loud= changes at its bar also within a held note', () => {
+  const [e] = parse(`${head(`V:1 name="Horn" loud="0 2:-6"\n`)}V:1\n!f!C4- | !f!C4 |]\n`, { lib }).events; near(28 * Math.log10(e.grow.at(-1)[1]), -6, .01); near(e.grow[1][1], 1); near(e.force, 105 / 127);
+});
+test('a held note goes on in the strength of a new sign, at once or along a hairpin', () => {
+  const [e] = parse(`${head()}!f!!>(!C4-!>)! | !p!C4- | C4 |]`).events; near(e.long, 12); assert.deepEqual(e.grow, [[0, 1], [4, 60 / 105]]);
+  const [s] = parse(`${head()}!p!C4- | !f!C4 |]`).events; assert.deepEqual(s.grow.map(([t, by]) => [+t.toFixed(2), +by.toFixed(2)]), [[0, 1], [4, 1], [4.08, 1.75]]); assert.equal(parse(`${head()}!p!C4- | C4 | !f!C4 |]`).events[0].grow, undefined);
+});
+test('a held note in a longer hairpin grows as far as the note after it, also when loud= changes on the way', () => {
+  for (const [from, sign, to, way] of [['p', '<', 'ff', 1], ['f', '>', 'pp', -1]]) for (const loud of ['', ' loud="-3 3:-9"']) {
+    const [e, next] = parse(`${head(`V:1 name="Horn"${loud}\n`)}V:1\n!${from}!!${sign}(!C4- | C4- | C4 | D4 | E4!${sign})! | !${to}!E4 |]\n`, { lib }).events, end = e.grow.at(-1); near(end[0], e.long); near(e.force * end[1], next.force); if (!loud) e.grow.forEach(([, g], i) => assert.ok(!i || way * (g - e.grow[i - 1][1]) > 0));
+  }
+});
+test('the notes of a natural trumpet go down with its key', () => {
+  const says = name => parse(`${head(`V:1 name="${name}"\n`)}V:1\nG,4 |]`, { lib }).warnings.join(); assert.equal(says('Natural trumpet in C'), ''); assert.match(says('Natural trumpet in D'), /too low.*A3/); assert.match(says('Natural trumpet'), /too low/);
+});
 test('rows of voices belong to the right player, also when one has more lines than the other', () => {
   const { events, warnings } = parse(`${head('V:1 name="Flute"\nV:2 name="Cello" clef=bass\n')}V:1\nc4 |\nd4 |\ne4 |]\nV:2\nC,4 | D,4 | E,4 |]\n`); assert.deepEqual(events.map(e => [e.voice, e.start, e.note]), [[0, 0, 72], [1, 0, 48], [0, 4, 74], [1, 4, 50], [0, 8, 76], [1, 8, 52]]); assert.deepEqual(warnings, []);
 });
@@ -54,7 +95,10 @@ test('a good player goes above the usual range, but a key that is not there is a
 });
 test('the list of pieces is complete and in the order of time', () => {
   assert.ok(pieces.length >= 16); assert.equal(new Set(pieces.map(p => p.id)).size, pieces.length); const years = pieces.map(p => p.year); assert.deepEqual(years, [...years].sort((a, b) => a - b)); for (const p of pieces) assert.ok(fs.existsSync(path.join(data, `scores/${p.id}.abc`)), p.id);
-  for (const p of pieces) { for (const k of ['name', 'composer', 'bars', 'listen', 'source', 'license']) assert.ok(p[k], `${p.id}: ${k}`); assert.ok(p.own || /^https:/.test(p.url), p.id); assert.ok(!/[\u2013\u2014]| - /.test(p.listen + (p.left || '')), p.id); }
+  for (const p of pieces) { for (const k of ['name', 'composer', 'bars', 'listen', 'source', 'license']) assert.ok(p[k], `${p.id}: ${k}`); assert.ok(p.own || /^https:/.test(p.url), p.id); assert.ok(!/[\u2013\u2014]| - /.test([p.listen, p.left, ...(p.places || []).flatMap(q => [q.name, q.listen])].join(' ')), p.id); if (p.places) { assert.ok(p.places.length >= 3 && p.places.length <= 5 && p.places.every(q => q.name && q.listen), p.id); assert.ok(p.places.every((q, i, l) => !i || q.bar > l[i - 1].bar), p.id); } }
+});
+test('a whole section and its short piece lead to each other', () => {
+  const long = pieces.filter(p => p.places); assert.ok(long.length); for (const p of long) { const short = pieces.find(q => q.id === p.of), { bars, length } = parse(abcOf(p.id), { lib }); assert.ok(short && !short.of && !short.places, p.id); assert.equal(short.composer, p.composer); assert.equal(pieces.filter(q => q.of === p.of).length, 1); assert.equal(p.places[0].bar, bars[0].n, 'the first place is the beginning'); assert.ok(Math.abs(p.lasts - length) < 1.5, `${p.id}: ${length} s`); }
 });
 test('a number that would stop the page is refused at once, and a long rest is not', () => {
   for (const abc of [`${head()}C z999999999 | C`, `${head()}Z99999999 | C`, `${head()}C`.replace('M:4/4', 'M:99999999/4'), `${head()}${'TC999 |'.repeat(5000)}`, `${head()}C|`.replace('M:4/4', 'M:4/0'), `${head()}C [M:4/0] D|`, `${head()}|:C|1-9999 D:|2 E|`, `${head()}${'C&'.repeat(1000)}C|`, `${head()}[${'C'.repeat(5000)}]|`, `${head()}${Array.from({ length: 1000 }, (_, i) => `V:${i}\nC|`).join('\n')}`]) { const from = performance.now(), r = parse(abc); assert.equal(r.events.length, 0); assert.match(r.warnings[0], /too long/); assert.ok(performance.now() - from < 5000); }
@@ -64,8 +108,8 @@ test('a number that would stop the page is refused at once, and a long rest is n
 test('a line that is only half typed gives no note without a length, and its message has no code in it', () => {
   for (const line of ['M:3', 'M:0/0', 'M:3/', 'M:x', 'Q:1/4=', 'Q:1/0=80', 'K:C clef=']) { const r = parse(`X:1\nM:4/4\nL:1/8\nQ:1/4=80\nK:C\nC D E |`.replace(new RegExp(`^${line[0]}:.*`, 'm'), line)); assert.ok(r.events.every(e => Number.isFinite(e.start) && e.long > 0), line); assert.ok(r.warnings.length && !r.warnings.some(w => /<|TypeError|NaN/.test(w)), `${line}: ${r.warnings}`); }
 });
-for (const p of pieces) test(`the score of ${p.id}: no warning, 8 to 40 seconds, its instruments, and notes that they have`, () => {
-  const { events, voices, warnings, length } = parse(abcOf(p.id), { lib }); assert.deepEqual(warnings, []); assert.ok(Math.round(length) >= 8 && Math.round(length) <= 40, `${length} s`); assert.deepEqual(new Set(voices.map(v => v.id)), new Set(p.ids)); assert.ok(voices.every(v => v.known && v.name)); assert.ok(events.every(e => e.dur > 0 && e.force > 0 && e.force <= 1)); const abc = abcOf(p.id); for (const e of events) assert.match(abc.slice(...e.text), /^[^\s|][^|]*[^\s|]?$/, abc.slice(...e.text));
+for (const p of pieces) test(`the score of ${p.id}: no warning, 8 to 40 seconds or a whole section with its places, its instruments, and notes that they have`, () => {
+  const { events, voices, warnings, length, bars } = parse(abcOf(p.id), { lib }); assert.deepEqual(warnings, []); assert.ok(Math.round(length) >= 8 && Math.round(length) <= (p.places ? 180 : 40), `${length} s`); for (const { bar } of p.places || []) assert.ok(bars.some(b => b.n === bar), `bar ${bar}`); assert.deepEqual(new Set(voices.map(v => v.id)), new Set(p.ids)); assert.ok(voices.every(v => v.known && v.name)); assert.ok(events.every(e => e.dur > 0 && e.force > 0 && e.force <= 1)); const abc = abcOf(p.id); for (const e of events) assert.match(abc.slice(...e.text), /^[^\s|][^|]*[^\s|]?$/, abc.slice(...e.text));
 });
 
 test('a staff cannot show a scale of its own: a piano plays these notes, and the page says why', () => {

@@ -283,6 +283,74 @@
    ]
   },
   {
+   "id": "beethoven-5-exposition",
+   "name": "Fifth Symphony, the whole first part",
+   "composer": "Ludwig van Beethoven",
+   "year": 1808,
+   "bars": "First movement, bars 1 to 124, the exposition",
+   "of": "beethoven-5",
+   "lasts": 72,
+   "ids": [
+    "flute",
+    "oboe",
+    "clarinet",
+    "bassoon",
+    "natural-horn",
+    "natural-trumpet",
+    "timpani",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "Four notes, short short short long, open the piece, and they hardly ever stop. A call of two horns leads to a second tune, soft and singing, and the low strings still knock below it with the same four notes.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Four notes",
+     "listen": "The strings and the clarinets play the four notes together, two times, and wait on the last one."
+    },
+    {
+     "bar": 25,
+     "name": "From group to group",
+     "listen": "The four notes jump between the violins and the violas, until the whole orchestra is loud."
+    },
+    {
+     "bar": 59,
+     "name": "Horn call",
+     "listen": "All others stop, and the two horns play three short notes and three long ones."
+    },
+    {
+     "bar": 63,
+     "name": "Second tune",
+     "listen": "The first violins begin a soft tune, a clarinet has it next, and then a flute plays it with the violins."
+    },
+    {
+     "bar": 94,
+     "name": "Down the stairs",
+     "listen": "The violins run down in quick notes, two times, and then the four notes end this part."
+    }
+   ],
+   "left": "The print repeats these bars, and here they come once. The last two bars are silent. The tempo is the number of Beethoven, 108 half notes in a minute. Orchestras choose their own: in 36 recordings that two researchers measured, the middle one has about 96. How long the players wait on a hold is a choice too.",
+   "source": "OpenScore Orchestra, compared note by note with two encodings of the print of Breitkopf & Härtel, 1862",
+   "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.5%2C_Op.67/1",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Symphony No. 5, Wikipedia",
+     "https://en.wikipedia.org/wiki/Symphony_No._5_(Beethoven)"
+    ],
+    [
+     "The tempo in 36 recordings, PLOS ONE, 2020",
+     "https://doi.org/10.1371/journal.pone.0243616"
+    ],
+    [
+     "The same movement after the print of 1862, Mutopia",
+     "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=941"
+    ]
+   ]
+  },
+  {
    "id": "three-birds",
    "name": "Pastoral Symphony, three birds",
    "composer": "Ludwig van Beethoven",
@@ -322,6 +390,75 @@
     [
      "Symphony No. 9, Wikipedia",
      "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+    ]
+   ]
+  },
+  {
+   "id": "ode-to-joy-grows",
+   "name": "Ninth Symphony, the Ode to Joy grows",
+   "composer": "Ludwig van Beethoven",
+   "year": 1824,
+   "bars": "Fourth movement, bars 92 to 187",
+   "of": "ode-to-joy",
+   "lasts": 145,
+   "ids": [
+    "flute",
+    "oboe",
+    "clarinet",
+    "bassoon",
+    "contrabassoon",
+    "natural-horn",
+    "natural-trumpet",
+    "timpani",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "The same tune comes four times. The low strings start it alone and quietly, more players join each time, and at last the whole orchestra plays.",
+   "places": [
+    {
+     "bar": 92,
+     "name": "Low strings alone",
+     "listen": "Only the cellos and basses play the tune, and quietly. Later it gets much louder."
+    },
+    {
+     "bar": 103,
+     "name": "One beat early",
+     "listen": "The players grow louder for a moment, and the tune is back one beat early, and quiet again."
+    },
+    {
+     "bar": 116,
+     "name": "Violas and a bassoon",
+     "listen": "The violas join the cellos in the tune, and a bassoon sings a melody of its own."
+    },
+    {
+     "bar": 140,
+     "name": "First violins",
+     "listen": "The first violins lift the tune up high, and the other strings and a bassoon move around it."
+    },
+    {
+     "bar": 164,
+     "name": "The whole orchestra",
+     "listen": "The winds play the tune, loud and bright, and the strings and drums play short notes with it."
+    }
+   ],
+   "left": "In the piece the music runs on at once in bar 187, and here everybody holds the last chord. A little later the wild beginning of the movement comes back, and then a singer enters. The tempo is the number of Beethoven, 80 half notes in a minute; orchestras choose their own, and many are slower. In some editions a second bassoon joins the basses the second and the third time, and here it rests.",
+   "source": "OpenScore Orchestra, compared with a second encoding and with a print of 1862, from which the clarinets are typed",
+   "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.9%2C_Op.125/4",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Symphony No. 9, Wikipedia",
+     "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+    ],
+    [
+     "The print of 1862, Internet Archive",
+     "https://archive.org/details/gb-lam_13147-2001"
+    ],
+    [
+     "The tempo in 36 recordings, PLOS ONE, 2020",
+     "https://doi.org/10.1371/journal.pone.0243616"
     ]
    ]
   },

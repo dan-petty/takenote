@@ -98,7 +98,7 @@ An instrument of a living tradition gets single notes and single strokes only. N
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend }`. The scores, the stage and the range use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend, grow }`. `bend` is how many half steps a note lies beside its key. `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
@@ -145,7 +145,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 ### Clean
 
 - **Pitch.** 14 samples and a sinc under a Kaiser window make each new sample. The error is 84 dB below the tone up to 12 kHz. A held note that changes all the time has 73 dB there, and 81 dB up to 4 kHz. When the pitch goes up, the cut goes down. The worker converts each pair of recording and pitch once and keeps it (at most 24 MB, and all of them when somebody conducts).
-- **Loudness.** The worker adds the power of all notes before it mixes, and sets one gain for the piece: -16.5 LUFS, as BS.1770 measures it. A stroke or a chord that is too high gets lower itself. So the limiter has work in few pieces. It sees .3 seconds ahead and moves slowly. No peak is above -1.2 dB, also between the samples. A synthesizer plays beside the tape, and its notes differ: a bass drum of the TR-808 has thirty times the power of the closed hi-hat. So `weigh()` in `ahead.js` makes each different note once in the background and measures it. For our scores this takes .1 to .4 seconds.
+- **Loudness.** The worker adds the power of all notes before it mixes, and sets one gain for the piece: -16.5 LUFS, as BS.1770 measures it. When the visitor begins in the middle, the notes before that place go along: nobody hears them, but the gain is almost the same from each place, within .1 dB in both ways of sound. A stroke or a chord that is too high gets lower itself. So the limiter has work in few pieces. It sees .3 seconds ahead and moves slowly. No peak is above -1.2 dB, also between the samples. A synthesizer plays beside the tape, and its notes differ: a bass drum of the TR-808 has thirty times the power of the closed hi-hat. So `weigh()` in `ahead.js` makes each different note once in the background and measures it. For our scores this takes .1 to .4 seconds.
 - **Keys.** Notes that the visitor plays together share the room below full scale, see `share()` in `player.js`. The compressor at the end is only a guard: its threshold is -1 dB.
 - **Loops.** `even()` takes a slow swell out of a loop, because a loop repeats it. A change of .5 dB stays. A loop at another pitch has a cross-fade of 10 ms at its end.
 - **Time.** The music counts from the stroke of a recording and not from its first sample: `hit()` finds it.
@@ -184,6 +184,7 @@ Two things happen in a piece. The first needs another instrument. They change pi
 
 - *Fact.* A recording of a long note is a loop of .3 to 6 seconds, and each turn is the same. Players change all the time: in twelve long notes of free recordings we measured slow changes of about 1.8 cents and .8 dB. And a bow has an end: in whole notes of 4 seconds violinists draw it at about 15 cm/s, in half notes at 30 cm/s ([E. Schoonderwaldt, Mechanics and acoustics of violin bowing, 2009](https://www.speech.kth.se/publications/pdfs/schoonderwaldt_e.pdf)).
 - *Our choice.* In a note of a second or more the pitch wanders by 1 to 2 cents and the strength by about .5 dB. The strength also goes up by .7 dB to the middle of each bow or breath, and a stronger tone is brighter. Nothing of it is regular, so it is no vibrato, and each player has other changes. A loud bow lasts about 2.6 seconds and a soft one 5.5. A longer note has as many equal bows as come nearest to that, with a dip of 3 dB where the bow turns. Lips, reeds and voices start up to 5 cents off and settle at once. The sound goes back in its loop by another length each time, where the wave fits. In a section two players change like this. Organs and machines stay steady.
+- *When the score makes a held note louder or softer*, it leads the strength, and the bow and the breath have no middle of their own: that would work against it. The rest goes on. The brightness follows only 3 dB of the change, because our recordings are as bright with each force, and the next note is one of them.
 
 All of it costs the mixer time: nearly nothing in a piece of short notes, and up to half as much again in a small piece of long ones. The next part says how the mixer saves that much elsewhere.
 
@@ -310,7 +311,7 @@ A visitor listens and reads at the same time. So what plays by itself never hurr
 - What dies away, such as a harp, sounds again softly once in a bar (`together(sound, notes, long)`), or at every second beat when nobody holds a tone.
 - A walk does not last for ever: `joined(list, most, cost)` makes one step of near neighbors.
 - `stroll({ step, ready, changed })` goes from step to step. It loads the next recordings ahead and waits for them. What the visitor does comes first: Pause rests at once, Play goes on from there, and the slider, a bar or a key ends the walk. It also rests when nobody sees the page, because the page is silent then.
-- A piece of music keeps its own tempo, and the light follows each note. Only the words are calm: `told(bars, length, who, speed)` gives words for some bars together, and they change at a bar line.
+- A piece of music keeps its own tempo, and the light follows each note. Only the words are calm: `told(bars, length, who, speed)` gives words for some bars together, and they change at a bar line. In a piece with named places, `guided(places, from, speed)` gives the sentence of each place. It begins with its place and stays until it is read, so the sentence after a short place comes later than its music.
 
 | Player | A step |
 | --- | --- |

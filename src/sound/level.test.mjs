@@ -6,6 +6,7 @@ const RATE = 48000, near = (a, b, d) => assert.ok(Math.abs(a - b) <= d, `${a} is
 test('the measure is the one of the standard: a full tone of 997 Hz on one side has -3 LUFS', () => { const { p, top } = profile(sine(997, RATE), RATE); near(10 * Math.log10(p[20]) - .691, -3.01, .1); near(top, 1, .01); });
 test('the gain brings a piece to the wanted loudness, whatever its number of voices, and silence does not count', () => {
   const { p } = profile(sine(997, 2 * RATE, .1), RATE), note = at => ({ at, long: 2, power: 1, p }), one = gainFor([note(0)]); near(db(one), LOUD + 20, .4); /* the ends of the piece count a little */ near(db(gainFor([note(0), note(0), note(0), note(0)])), db(one) - 6.02, .1); near(db(gainFor([note(0), note(60)])), db(one), .2); assert.equal(gainFor([]), 1);
+  near(db(gainFor([note(-6), note(-2), note(1)])), db(gainFor([note(0), note(4), note(7)])), 1e-9);
 });
 test('a slow swell of a loop gets even, without a step, and a loop that is even stays as it is', () => {
   const loop = [.5 * RATE, 2 * RATE], swell = d => sine(400, 2.02 * RATE, .3).map((v, i) => v * 10 ** (d * Math.sin(2 * Math.PI * (i / RATE - .5) / 1.5) / 20)), rough = x => { const l = []; for (let i = loop[0]; i < loop[1]; i += 2400) { let s = 0; for (let k = i; k < i + 2400; k++) s += x[k] ** 2; l.push(10 * Math.log10(s)); } return Math.max(...l) - Math.min(...l); };

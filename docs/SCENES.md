@@ -48,6 +48,8 @@ export default {
 | `full` | The drawing goes on behind the title and the buttons below, so the view leaves them their room |
 | `seen()` | A `Box3`: what the view from above shows, when the scene shows only a part of a large drawing |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
+| `below` | An element between the drawing and the menus, such as the row with the places of a long piece. No rule with `:has()` or `~` may look at it: the browser would look at the whole page again with each note |
+| `folded` | On a phone, an element that stands in the bar of the folded text, in place of the title. Give it a fixed height: the drawing takes the rest |
 | `point(d)`, `hint(d)`, `choose(d)`, `click()` | The pointer is on a thing; a word for it; a click on it; Escape. `rowsOf()` makes them for a list |
 | `leave()` | The visitor has chosen another page. What moves with the sound stops now: to build the next page can hold the pictures for some tenths of a second, and the sound would go on |
 | `end()` | The page closes: stop sounds and timers. The app itself ends all notes of `app.sound` when a new page opens |
@@ -65,6 +67,14 @@ On the score page the notes go by, and the players, the clefs and the camera sta
 - `Passing` in `src/core/passing.js` gives a seat in one instanced mesh to each note near the gate, and gives the seat to another note later. So a piece of three minutes costs the same as a short one.
 - `userData.run = [clef, gate, end]` on the mesh: three places on the x axis of the world. Behind the gate a body gets thinner and lower, and at the clef nothing is left. The shader does it, so nothing is transparent, and the edges and the shadow go along. There the body has one thin outline, and the strip around a note that sounds gets narrower with it. The geometry needs four cross-sections, at x = 0, 1/3, 2/3 and 1.
 - `run` with the same list in the options of `Links`: lines get pale there.
+
+A whole section of a piece has named places. `Chapters` in `src/core/chapters.js` shows them in a row below the drawing, on each screen: Play or Pause, the time, and a button for each place. The names also lie on the ground, where the music comes from.
+
+- One sentence tells what to listen for. It stands beside Play, and on a phone in the bar of the folded text. `guided()` in `src/core/pace.js` says when it changes.
+- All sentences lie in one place of the bar, and only one of them shows. So the bar always has the height of the longest one, and nothing moves while the music plays.
+- After a pause in the middle there are no labels, so the drawing keeps its size.
+- A player alone may rest for more than a minute. So "Hear it alone" begins in the bar where this player comes in, and the words then name the bars and not the place.
+- On a small phone, and on a phone on its side, there is no room for the printed notes too. There they come only when the visitor asks for them.
 
 ## Rules
 

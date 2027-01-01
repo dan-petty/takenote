@@ -1,7 +1,7 @@
 // Held notes that keep changing. A recording of a long note is a loop of .3 to 6 seconds, and the ear soon knows it. Here the bow turns, the breath swells, pitch, strength and brightness wander a little, and the loop goes back by another length each time.
 // The sizes are our own choice, a little smaller than what we measured in twelve long notes of free recordings: 1.8 cents and .8 dB in the middle. We measured no voice. The same roll gives the same note. No browser code, so that node can test it.
 import { hz } from '../core/music.js';
-import { familyOf } from './shape.js';
+import { familyOf, strength } from './shape.js';
 import { HALF, kernel, read, TAPS } from './sinc.js';
 import { clamp, dice, lin, mix, seedOf } from './tone.js';
 
@@ -16,7 +16,7 @@ const KINDS = new Map(Object.entries({
 /** How an instrument lives, or undefined: organs, wheels and machines are steady, and so is a bag that gives the wind. */
 export const kindOf = id => (/bagpipe|regal|clavioline|^tape/.test(id) ? undefined : KINDS.get(familyOf(id)));
 
-const LEAST = 1 /* seconds: in a shorter note nothing has the time to change */, EACH = .9 /* seconds between two turning points of a slow change */, ARCH = .7 /* dB from the ends of a bow or a breath to its middle */, DEEP = .3, DOWN = .06, UP = .09 /* what the turn of a bow takes from the strength, and its seconds */, HIGH = 1800 /* Hz: above it is what makes a sound bright, but for a high note it is above three times its pitch */;
+const LEAST = 1 /* seconds: in a shorter note nothing has the time to change */, EACH = .9 /* seconds between two turning points of a slow change */, ARCH = .7 /* dB from the ends of a bow or a breath to its middle */, SHINE = 3 /* dB of strength that a note can follow with its brightness. Our recordings are as bright with each force, so a note that grows a lot must not become brighter than the notes after it */, DEEP = .3, DOWN = .06, UP = .09 /* what the turn of a bow takes from the strength, and its seconds */, HIGH = 1800 /* Hz: above it is what makes a sound bright, but for a high note it is above three times its pitch */;
 const FADE = .05, LOOK = .1 /* seconds of a cross-fade, and of the sound that must fit */, FIT = .92 /* how well: 1 is the same wave, and the loops of the recordings have .9 to 1 */, WAYS = 3 /* at each of two places */, EARLY = .37 /* of a loop: how long before its end the other place is */;
 const known = new WeakMap(), ease = u => u * u * (3 - 2 * u);
 /** How well n samples from a on fit to those from b on, -1 to 1. A place that is much louder or softer does not fit. each: one of so many samples is enough. */
@@ -45,15 +45,15 @@ function wander(roll, size) { let a = 0, b = 0, from = 0, to = 0; return t => { 
 
 /**
  * The slow curves of one held note: at(seconds) gives { cents, bright } and gain, which has the turns of the bow in it. Ask for the times in their order.
- * kind: from kindOf(). dur: seconds. force: 0 to 1. bound: it goes on from the note before, so nothing has to settle. swell: how much louder the tape makes the middle, .1 is 10 %: that is also brighter.
+ * kind: from kindOf(). dur: seconds. force: 0 to 1. bound: it goes on from the note before, so nothing has to settle. swell, grow: how the tape changes the strength, see strength() in shape.js, with grow in seconds: that is also brighter or darker. In a note that the score makes louder or softer no bow and no breath has its own middle: it would work against the score.
  */
-export function curves({ kind: k, dur, force, roll, bound = false, swell = 0 }) {
+export function curves({ kind: k, dur, force, roll, bound = false, swell = 0, grow = null }) {
   const bows = k.bow ? Math.max(1, Math.round(dur / mix(...k.bow, clamp(force)))) : 1, turns = Array.from({ length: bows + 1 }, (_, i) => dur * (i + (i % bows && (roll() - .5) * .3)) / bows);
-  const off = bound ? 0 : (2 * roll() - 1) * k.settle, pitch = wander(roll, k.cents), loud = wander(roll, k.db), color = wander(roll, .5); let now = 0;
+  const arch = grow ? 0 : ARCH, off = bound ? 0 : (2 * roll() - 1) * k.settle, pitch = wander(roll, k.cents), loud = wander(roll, k.db), color = wander(roll, .5); let now = 0;
   return t => {
-    while (now < bows - 1 && t > turns[now + 1]) now++; const u = clamp((t - turns[now]) / (turns[now + 1] - turns[now])), level = loud(t) + ARCH * (4 * u * (1 - u) - 2 / 3), w = clamp(t / dur);
+    while (now < bows - 1 && t > turns[now + 1]) now++; const u = clamp((t - turns[now]) / (turns[now + 1] - turns[now])), level = loud(t) + arch * (4 * u * (1 - u) - 2 / 3);
     let hole = 0; for (let i = 1; i < bows; i++) { const x = t - turns[i]; hole = Math.max(hole, ease(clamp(1 - (x < 0 ? -x / DOWN : x / UP)))); }
-    return { cents: pitch(t) + off * Math.exp(-t / .15), bright: color(t) + k.bright * (level + 20 * Math.log10(1 + swell * 4 * w * (1 - w))) - 1.5 * hole, gain: lin(level) * (1 - DEEP * hole) };
+    return { cents: pitch(t) + off * Math.exp(-t / .15), bright: color(t) + k.bright * (level + clamp(20 * Math.log10(strength(t, dur, swell, grow)), -SHINE, SHINE)) - 1.5 * hole, gain: lin(level) * (1 - DEEP * hole) };
   };
 }
 
@@ -86,5 +86,5 @@ export const seedFor = n => seedOf(n.who, n.note, n.turn, Math.round(n.at));
 /** The life of a note for the tape, or null for one that stays as it is. n: a note from sorted() in ahead.js. sound: { data, loop }, and free or answers for the parts of a calculated note that ring by themselves. roll: from dice(). */
 export function alive(n, sound, step, rate, roll) {
   const kind = kindOf(n.id); if (!kind || !n.held || !sound.loop || sound.free || sound.answers || n.dur < LEAST) return null; const own = dice(roll() * 2 ** 32);
-  return new Alive(sound, step, rate, { roll: own, curve: curves({ kind, dur: n.dur, force: n.force, roll: own, bound: !!n.enter, swell: n.swell }), high: Math.max(HIGH, 3 * hz(n.note)), slide: n.slide });
+  return new Alive(sound, step, rate, { roll: own, curve: curves({ kind, dur: n.dur, force: n.force, roll: own, bound: !!n.enter, swell: n.swell, grow: n.grow && n.grow.map(([t, g]) => [t / rate, g]) }), high: Math.max(HIGH, 3 * hz(n.note)), slide: n.slide });
 }
