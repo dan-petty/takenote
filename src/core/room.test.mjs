@@ -1,5 +1,19 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { room, column } from './room.js'; import { AGES } from './ages.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { room, column, beside, moved } from './room.js'; import { AGES } from './ages.js';
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 test('the text takes the room that the expanded drawing leaves, with little free space beside it', () => { assert.equal(room(1600, 1000), 528); assert.deepEqual(column(528), { width: 480, pad: 24 }); });
 test('a wide drawing leaves enough for a list, and a narrow one keeps most of the screen', () => { assert.equal(room(1600, 1590), 408); assert.equal(room(1600, 200), 592); assert.ok(column(room(1280, 1270)).width >= 340); });
 test('the styles of the periods stand in the order of the periods', () => { const menu = read('styles/index.js').match(/const ids = \[(.*?)\]/s)[1].match(/[\w-]+/g), ages = AGES.map(a => a.style); assert.deepEqual(menu.filter(i => ages.includes(i)), ages.filter(i => menu.includes(i))); });
+/** A stage of 400 x 300 pixels in cells of 5, with a picture of some boxes in it, and where a cell of it stands after a way. */
+const grid = { cols: 80, rows: 60, cell: 5 }, mid = [200, 150], inside = (q, x, y) => x > q.x && x < q.x + q.w && y > q.y && y < q.y + q.h, picture = (...list) => i => list.some(q => inside(q, (i % 80 + .5) * 5, (Math.floor(i / 80) + .5) * 5));
+const after = (on, { k, x, y }) => Array.from({ length: 4800 }, (_, i) => i).filter(on).map(i => [((i % 80 + .5) * 5 - mid[0]) * k + mid[0] + x, ((Math.floor(i / 80) + .5) * 5 - mid[1]) * k + mid[1] + y]), TITLE = { x: 10, y: 10, w: 150, h: 60 }, PANEL = { x: 300, y: 20, w: 90, h: 260 };
+test('a picture that lies under no box stays where it is', () => assert.equal(beside(grid, picture({ x: 100, y: 100, w: 150, h: 150 }), [TITLE, PANEL], mid), null));
+test('a picture goes beside the boxes and stays in the window, and it gets smaller only where it must', () => {
+  const small = picture({ x: 120, y: 40, w: 120, h: 120 }), big = picture({ x: 20, y: 20, w: 340, h: 260 }); for (const on of [small, big]) { const way = beside(grid, on, [TITLE, PANEL], mid); for (const [x, y] of after(on, way)) { assert.ok(!inside(TITLE, x, y) && !inside(PANEL, x, y), `${x}, ${y}`); assert.ok(x > 0 && x < 400 && y > 0 && y < 300); } assert.equal(way.k === 1, on === small); }
+  const { x, y } = beside(grid, small, [TITLE], mid); assert.ok(Math.hypot(x, y) < 50, 'the short way is down or to the right');
+});
+test('where there is no place, the picture stays', () => assert.equal(beside(grid, picture({ x: 20, y: 20, w: 340, h: 260 }), [{ x: 0, y: 100, w: 400, h: 100 }, { x: 150, y: 0, w: 100, h: 300 }], mid, { least: .7 }), null));
+test('what does not count for the picture can still count for a box', () => { const on = picture({ x: 200, y: 100, w: 60, h: 60 }), sea = picture({ x: 180, y: 80, w: 130, h: 100 }); assert.equal(beside(grid, on, [PANEL], mid), null); const way = beside(grid, on, [{ ...PANEL, on: sea }], mid); assert.ok(after(sea, way).every(([x, y]) => !inside(PANEL, x, y))); });
+test('a picture that had to go and may be smaller comes back to the middle', () => { const on = picture({ x: 180, y: 100, w: 100, h: 100 }), way = beside(grid, on, [TITLE], mid, { most: .9, been: [60, 0] }); assert.equal(way.k, .9); assert.ok(way.x < 0); });
+test('the free room of a picture on its way has its middle there, and the height that gives its size', () => {
+  const [w, h] = [1000, 600], room = [300, 40, 20, 24], way = { k: .8, x: 30, y: -15 }, [r, b, t, gap] = moved(room, w, h, way); assert.equal((w - r) / 2, (w - room[0]) / 2 + 30); assert.equal((h + t - b) / 2, (h + room[2] - room[1]) / 2 - 15); assert.ok(Math.abs(h - b - t - .8 * (h - 60)) < 1e-9); assert.ok(Math.abs(w - r - gap - .8 * (w - 324)) < 1e-9); assert.deepEqual(moved(room, w, h, { k: 1, x: 0, y: 0 }), room);
+});

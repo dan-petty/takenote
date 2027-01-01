@@ -76,7 +76,7 @@ export class Callouts {
     const place = () => { set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 }); }, fill = () => {
       place();
       for (let k = 0; k < 30 && list.length > 1; k++) {
-        let bad = set.map((c, j) => ({ j, cost: c.cost, keep: !!list[j].o.i.keep })).filter(b => b.cost > 1200).sort((a, b) => a.keep - b.keep || b.cost - a.cost || b.j - a.j);
+        const all = set.map((c, j) => ({ j, cost: c.cost, keep: !!list[j].o.i.keep })).sort((a, b) => a.keep - b.keep || b.cost - a.cost || b.j - a.j); let bad = all.filter(b => b.cost > 1200); if (bad[0]?.keep) bad = all.slice(0, 1); // where a main name has no room, the dearest of the others goes
         if (!bad.length && parts.size) bad = set.map((c, j) => ({ j, c })).filter(({ j, c }) => (long(c) && !list[j].o.i.keep) || set.some((d, i) => i < j && meet(c, d, shelf))).slice(-1); // between many countries, a crossing or a line across the whole map leads the eye to the wrong one
         if (!bad.length) break; const out = new Set(bad.slice(0, Math.max(1, bad.length >> 2)).map(b => b.j)); /* many at once when many have no room: each round takes time */ for (const j of out) list[j].o.i.off = null; list = list.filter((_, j) => !out.has(j)); place();
       } // no room: one label less is better than two on top of each other
@@ -108,7 +108,7 @@ function measure(s) {
 /** Put a sign on its plane: the view has no perspective, so one matrix is exact. It turns over when the view comes from behind. mid: in the middle of its height h. */
 function lay({ t, at, right, down, k, high, h, mid, align, dim }, E) {
   const o = at(); if (!o) { t.style.display = 'none'; return; } const p = E.project(o), a = E.project(o.clone().add(right)), b = E.project(o.clone().add(down)), f = a.x < p.x ? -1 : 1, m = [a.x - p.x, a.y - p.y, b.x - p.x, b.y - p.y].map(v => v * k * f), size = Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) * 16;
-  t.setAttribute('text-anchor', !align ? 'middle' : (align === 'start') === f > 0 ? 'start' : 'end'); t.style.display = size < 6.5 ? 'none' : ''; if (dim) t.style.opacity = dim(); const q = (f < 0 ? high * k : 0) + (mid ? (h - high * k) / 2 : 0); t.setAttribute('transform', `matrix(${m.map(v => v.toFixed(4)).join(' ')} ${p.x + (b.x - p.x) * q} ${p.y + (b.y - p.y) * q})`);
+  t.setAttribute('text-anchor', !align ? 'middle' : (align === 'start') === f > 0 ? 'start' : 'end'); t.style.display = size < 6 ? 'none' : ''; if (dim) t.style.opacity = dim(); const q = (f < 0 ? high * k : 0) + (mid ? (h - high * k) / 2 : 0); t.setAttribute('transform', `matrix(${m.map(v => v.toFixed(4)).join(' ')} ${p.x + (b.x - p.x) * q} ${p.y + (b.y - p.y) * q})`);
 }
 /** Good points of each object for a line to end on: inside its visible part, near its middle and near each side. list: [{ ids, p }]. One pass over the picture serves all objects. */
 function seen(ink, list) {
