@@ -5,7 +5,7 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 | Style | Technique | Period |
 | --- | --- | --- |
 | `ages` | Of its time: each part in the style of its period, on the sheet of `studio` | all |
-| `woodcut` | one set of black strokes around the form, a block of vermilion for cloth, one of ochre for wood, one of verdigris for sound | until 1649 |
+| `woodcut` | one set of black strokes around the form, a block of soft green for paint and cloth, one of ochre for wood, one of red for sound | until 1649 |
 | `copper` | one set of fine raspberry lines along the form, never solid, washes of sea green, and of bistre on wood | 1650 to 1799 |
 | `chromo` | flat yellow and violet under red, green and violet dots, and brown ones only on wood | 1800 to 1899 |
 | `poster` | flat inks with hard borders, no outlines | 1900 to 1945 |
@@ -41,24 +41,24 @@ Each style has a pair of colors that no other style has. The **first** color is 
 
 | Style | First | Second | Sound | Paper | Brown |
 | --- | --- | --- | --- | --- | --- |
-| `woodcut` | black | vermilion | verdigris, a blue green | pale rag paper | a flat block of ochre on wood, but not on spruce, and a darker one on the stump of the MetroGnome |
+| `woodcut` | black | soft green | red | pale rag paper | a flat block of ochre on wood, but not on spruce, and a darker one on the stump of the MetroGnome |
 | `copper` | raspberry red | sea foam, a pale green | violet | white with a little green | a pale wash on wood |
 | `chromo` | violet | leaf green | cold pink red | white card | the dark dots on wood |
 | `poster` | salmon pink | blue, also the paper | yellow | night blue | the dark side of wood, and dark wood |
 | `sleeve` | dark green | sun yellow | vermilion | warm cream | none: the photograph is black |
 | `panel` | turquoise | magenta | yellow light | black | the true colors of wood, varnish a little darker |
-| `studio` | moss green | teal | violet light | gray | the true colors of wood |
-| `ages` | petrol, a dark blue green | old rose, also the paper | as in the style of each part, and violet light | pale rose | as in the style of each part |
+| `studio` | wine red | dark gray | violet light | gray | the true colors of wood |
+| `ages` | petrol, a dark blue green | old rose | as in the style of each part, and violet light | gray, the sweep of `studio` | as in the style of each part |
 
-Some pairs have a source in the prints of their time. Books of the 16th and 17th centuries are printed in black and red. Gilles Demarteau printed [Pastorale](https://www.metmuseum.org/art/collection/search/414872), 18th century, "in red and black ink". The dark violet stands in [La Loïe Fuller](https://collections.lacma.org/object/60105) by Jules Chéret, 1893. Turquoise are the buttons of the Yamaha DX7, 1983. The other colors are our own choice.
+Some pairs have a source in the prints of their time. Books of the 16th and 17th centuries are printed in black and red, so there red is what sounds. Gilles Demarteau printed [Pastorale](https://www.metmuseum.org/art/collection/search/414872), 18th century, "in red and black ink". The dark violet stands in [La Loïe Fuller](https://collections.lacma.org/object/60105) by Jules Chéret, 1893. Turquoise are the buttons of the Yamaha DX7, 1983. The other colors are our own choice.
 
 - **Brown is for wood** (`wood(g.mat)`), and for nothing else. Most instruments are wood, so brown comes by itself. Leather, cloth and painted things are never drawn as varnish. The few instruments with brown leather all around them, such as the oboe da caccia, take the hint of a wood in their model.
 - Blue is the second color of `poster` and of no other style, and never the color of sound: blue notes beside wood are blue and brown again.
 - In `studio` and `panel` light and shadow make a color darker. A dark orange, yellow or rose is brown, so the two colors there are cool ones.
-- The hat of the MetroGnome is never red beside his white beard. So `copper` gives paint the second color, and cloth a light wash of the first one. In `woodcut` paint is nearly black, with many strokes.
+- The hat of the MetroGnome is never red beside his white beard. So `copper` gives paint the second color, and cloth a light wash of the first one. In `woodcut` it is soft green.
 - The papers differ from each other, and only one of them is a warm cream.
 
-A new style keeps this. Look at it beside the others with "Compare styles", and look at its color of sound beside wood, beside brass and beside both colors, also as a person sees it who does not see red and green well. Violet, blue green and a strong yellow stay clear there beside wood, red and orange do not. On the paper, `ink` has a contrast of at least 7 to 1, and `soft` and `signal` of at least 4.5 to 1. `node --test tools/colors.test.mjs` calculates it.
+A new style keeps this. Look at it beside the others with "Compare styles", and look at its color of sound beside wood, beside brass and beside both colors, also as a person sees it who does not see red and green well. Violet, blue green and a strong yellow stay clear there beside wood, and red and orange less so: the red of `woodcut` beside ochre is the nearest pair. On the paper, `ink` has a contrast of at least 7 to 1, and `soft` and `signal` of at least 4.5 to 1. `node --test tools/colors.test.mjs` calculates it.
 
 ## Light patterns
 
