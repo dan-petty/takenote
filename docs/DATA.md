@@ -152,6 +152,12 @@ A need is one of the choices in `MENUS` of `src/core/join.js`, for example `eyes
 
 Take a tune from a print whose composer died more than 70 years ago, and write the arrangement yourself. `node tools/check.mjs` counts the beats of each bar. It also looks for a breath: no wind player of the band has more than 9.5 seconds at the slow tempo without a comma (`!breath!`) or a rest. And each instrument needs a sound near each of its notes.
 
+## Tips for who plays along
+
+`data/tips.json` has one tip for each family of instruments and each problem that the ear of the page hears often enough: `tips.<family>.<problem>` with a `text` and its `refs`. The families are those of `src/sound/problems.js`. `up` and `down` are for a tone that is an octave too high or too low, `lip` for another note that brass can make with the same valves, and `high` and `low` for the tuning. See [The ear](SOUND.md#the-ear).
+
+Write a question or one thing to try, in the words of a friendly teacher, and take it from a teacher or a maker. Without a source there is no tip here: then the page has plain words of its own, in `src/core/advice.js`. After a round the page shows one tip at most.
+
 ## Experiments
 
 `data/ideas/tries.json` holds the tunes of the experiments that the page can play. `ask` and `n` name the question and the place in its list `try`, where the words stand.

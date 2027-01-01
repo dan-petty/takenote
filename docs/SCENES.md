@@ -218,26 +218,33 @@ const board = new Board(eng, [topLeft, topRight, bottomLeft]); // three points o
 await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(sign, 'yes', 'G'); board.point(sign); board.place(); // board.place() in tick(), and board.end() at the end
 ```
 
-"Play along", for a visitor who has a real instrument in his hands:
+"Play along", for a visitor who has a real instrument in his hands, or who hums, sings or whistles:
 
 | File | What it does |
 | --- | --- |
 | `data/band/` | The pieces, each with a file for the band and one with the tune for all. See [DATA.md](DATA.md#pieces-to-play-along) |
-| `src/core/band.js` | Who can play which part and in which octave (`partOf`), what he reads (`pageOf`), what sounds when (`program`), and which lines stand on the page at each second (`placeAt`). Plain arithmetic, tested in Node |
+| `src/core/band.js` | Who can play which part and in which octave (`partOf`, `playerOf`), what he reads (`pageOf`), what sounds when (`program`), and which lines stand on the page at each second (`placeAt`). Plain arithmetic, tested in Node |
 | `src/core/stand.js` | The large notes: how large and how many (`arranged`), and the place that moves in them (`Stand`) |
-| `src/scenes/practice/play.js` | The room |
+| `src/core/aid.js` | The ring and the dot under the notes, when the page listens. See [SOUND.md](SOUND.md#the-picture) |
+| `src/scenes/practice/play.js`, `listen.js` | The room, and its words when it listens |
 
 - All lines are engraved before the music begins. While it plays, only the column and one note change, so that a slow phone has its time for the sound.
 - Nobody turns a page, because both hands are on the instrument. The page has two halves. While one of them is played, the other one shows what comes next. It changes one beat after the place has left it.
 - The lines do not go as one band that moves to the left: a beginner then loses the place where he looks. They stand still, as on paper.
-- `arranged()` takes as many bars as possible in a size that one can read from one arm away. On a small phone eight bars ahead count more than a few pixels.
+- `arranged()` takes as many bars as possible in a size that one can read from one arm away. On a small phone eight bars ahead count more than a few pixels. When the page listens, the rings have their own room between two lines. No stem and no beam goes up into it.
 - To give one more instrument the tune, add a line to `TUNE` in `band.js`: so many half steps from the trumpet. `node tools/check.mjs` and `node --test src/core/band.test.mjs` then say whether these notes are in its range, whether they stand near the staff, and whether there is a sound for them.
+- Who has no instrument is in `ALONE` of `band.js`: "Hum or sing" and "Whistle". `playerOf(lib, id)` gives him an entry like one of the library. `like` is the instrument whose sound and place he borrows when the page plays his notes for him.
 - In "Play" the band leaves the notes of the visitor to him. Else he hears the band and thinks that it was he. A player of the band rests for two whole bars, from breath to breath, when at least half of his notes there are those of the visitor. When only the single notes were silent, the clarinet went in and out of its line 46 times in one piece.
-- So a few notes of the visitor still sound in the band: on average one in fifteen, and one in three for a tuba that plays the tune. `program()` returns all events. A later step that listens to him must not judge these notes.
+- So a few notes of the visitor still sound in the band: on average one in fifteen, and one in three for a tuba that plays the tune. `program()` returns all events. The judge needs no list of them: a note that can be the band gets a mark only beside one that is surely the visitor. See [SOUND.md](SOUND.md#the-judge).
 - In "Play" the difference between soft and loud is half as large. Somebody who plays a trumpet beside a phone must also hear the soft bars.
 - A piece whose first bars have only low instruments needs something high there too, such as soft clicks of the snare drum. The speaker of a phone does not play low notes.
 - A comma for the breath stands after its note and above the staff. The engraver sets it over the head of the note, and there it says "breathe now".
-- Nothing in this room hears the visitor. So no text may say that he played well.
+- The room hears the visitor only when he wants it: "Listen to me" is off at first, and the browser asks only after "Play". A red sign stands in the room while the microphone is open. `Ears` in `src/sound/ears.js` has it, and [SOUND.md](SOUND.md#the-ear) says how the ear works.
+- One long note comes first. There he sees the picture large and with words, and the page finds how loud he plays. He can skip it. Who hums, sings or whistles hears the note first, because he has no key that gives it to him.
+- "Turn off" is for good: it also takes the mark from "Listen to me", and the next "Play" asks for nothing.
+- The piece never waits for the ear. When the microphone goes away, or the device is too slow, one line says why, and the band plays on.
+- After the piece the page shows all check marks, but only the signs of the notes that its one sentence speaks of, and one thing to try. "All signs" shows the rest. When the page heard less than a third of it, it shows no signs and says that this is not about his playing.
+- A text says what the page heard, and never what somebody did wrong. Without the microphone no text may say that he played well.
 
 The conducting game:
 

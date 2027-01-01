@@ -286,6 +286,7 @@ The texts were written for this project. Each fact has a link to its source, on 
 - Ensembles: 24 ensembles with 94 sources, in `data/ensembles.json`.
 - How to play: the guides and 32 exercises with 912 sources, in `data/play/`.
 - Ideas: 42 questions with 420 sources, in `data/ideas/`.
+- Tips for somebody who plays along: 12 tips with 12 sources, in `data/tips.json`.
 - Take part: 33 ways with 187 sources, in `data/ideas/take-part.json`.
 - Regions of the world: 19 stories with 51 sources, in `data/regions.json`.
 - The map of the page World: the shapes of the land come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain. `node tools/land.mjs` made them simpler. The projection is Equal Earth by B. Šavrič, T. Patterson and B. Jenny, [The Equal Earth map projection](https://doi.org/10.1080/13658816.2018.1504949), 2018.
@@ -296,5 +297,7 @@ The 3D models were made for this project from measures. No photo and no model of
 ## Fonts and libraries
 
 The page loads [three.js](https://github.com/mrdoob/three.js) and [abcjs](https://github.com/paulrosen/abcjs) from jsDelivr. Both have the MIT license. The fonts come from [Google Fonts](https://fonts.google.com/) and have the [SIL Open Font License](https://openfontlicense.org/).
+
+The ear of the page uses the Fourier transform [fft.js](https://github.com/indutny/fft.js) 4.0.4 by Fedor Indutny, with the MIT license. A copy is in `src/sound/fft.js`, with the license at its end.
 
 The letters inside the drawings are the Hershey letters, from the package [hershey](https://www.npmjs.com/package/hershey) with the MIT license. The Hershey Fonts were originally created by Dr. A. V. Hershey while working at the U. S. National Bureau of Standards. The format of the font data was originally created by James Hurt, Cognition, Inc.

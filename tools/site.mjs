@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process'; import { createHash } from 'node:crypto'; import { existsSync, realpathSync } from 'node:fs'; import { cp, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { pages, TOPS } from './pages.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url)), files = ['index.html', 'assets', 'LICENSE', 'SOURCES.md', 'src/page.css' /* the text pages have one address for it: a search engine keeps such a page for a long time */], parts = ['src', 'data'], tops = new Set([...files.map(f => f.split('/')[0]), ...parts, 'release', ...TOPS]), skip = /\.test\.mjs$/;
+const root = fileURLToPath(new URL('..', import.meta.url)), files = ['index.html', 'assets', 'LICENSE', 'SOURCES.md', 'src/page.css' /* the text pages have one address for it: a search engine keeps such a page for a long time */], parts = ['src', 'data'], tops = new Set([...files.map(f => f.split('/')[0]), ...parts, 'release', ...TOPS]), skip = /\.test\.(mjs|json)$/;
 /** What only an earlier site has: the first module and the data, at their old places or in the folder of a release. */
 const sign = ['src/app.js', 'data/ensembles.json'], mine = have => ['', ...new Set(have.map(f => f.match(/^release\/[0-9a-f]{12}\//)?.[0]).filter(Boolean))].some(at => sign.every(f => have.includes(at + f)));
 /** So many releases before this one stay on the site. A release is each commit of the first line of main, and has about 8 MB. */
