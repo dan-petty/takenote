@@ -39,21 +39,21 @@ const readsOf = (who, part, page) => page.notes.map(n => ({ note: n.note + part.
 /** The name of a part in the lines of the data: "joy tune" or "joy own". */
 export const wayOf = (piece, own) => `${piece.replace('band-', '')} ${own ? 'own' : 'tune'}`;
 /**
- * What the hands do in one piece: { row, each: [{ sign, letter, f }], one for each note that he reads, notes: each different note one time, from low to high, [{ note, letter, place, f, also, why }], moves: his hand changes its place on the keys }.
+ * What the hands do in one piece: { row, way: from wayOf(), each: [{ sign, letter, f }], one for each note that he reads, notes: each different note one time, from low to high, [{ note, letter, place, f, also, why }], moves: his hand changes its place on the keys, words: what is special for the hand in this part, or '' }.
  * place: "low" or "high" when a letter is there two times. also: other ways, [{ f, when }]. f is null where the data has nothing, and why says the reason when the instrument does not have this note.
  * facts: data/fingers.json. piece: its id. own: he plays his own part and not the tune.
  */
 export function handsOf(facts, { who, part, page }, piece, own) {
-  const row = rowOf(facts, who), { kind } = row, way = wayOf(piece, own), reads = readsOf(who, part, page); if (!kind) return { row, each: [], notes: [], moves: false };
-  const line = signsOf(row.lines?.[way] ?? ''), fits = line.length === reads.length /* a line for other notes is no help */, hand = row.positions?.[row.in?.[way]] /* some parts lie better with the hand in another place */;
-  const each = reads.map((r, i) => { if (!READ[kind]) return { ...r, f: fits ? line[i] : kind === 'drum' ? null : {} }; const name = named(r), v = found(hand, name) ?? found(row.notes, name); return { ...r, f: v ? readOne(kind, v) : null }; });
-  const by = new Map(); if (kind !== 'drum') for (const r of each) by.set(r.note, [...(by.get(r.note) ?? []), r]); const fingers = l => [...new Set(l.map(r => r.f.finger))].sort(), moves = kind === 'piano' && [...by.values()].some(l => fingers(l).length > 1); // then a note has two fingers, and the picture of all keys has no numbers
+  const row = rowOf(facts, who), { kind } = row, way = wayOf(piece, own), reads = readsOf(who, part, page); if (!kind) return { row, way, each: [], notes: [], moves: false, words: '' };
+  const line = signsOf(row.lines?.[way] ?? ''), fits = line.length === reads.length /* a line for other notes is no help */, hand = row.positions?.[row.in?.[way]] /* some parts lie better with the hand in another place */, of = name => (found(hand?.notes, name) ? hand : row) /* where the ways for this note stand */;
+  const each = reads.map((r, i) => { if (!READ[kind]) return { ...r, f: fits ? line[i] : kind === 'drum' ? null : {} }; const name = named(r), v = found(of(name).notes, name); return { ...r, f: v ? readOne(kind, v) : null }; });
+  const by = new Map(); if (kind !== 'drum') for (const r of each) by.set(r.note, [...(by.get(r.note) ?? []), r]); const fingers = l => [...new Set(l.map(r => r.f.finger))].sort(), moves = kind === 'piano' && (each.some(r => r.f.move) || [...by.values()].some(l => fingers(l).length > 1)); // then one finger has two keys, or a note has two fingers, and the picture of all keys has no numbers
   const once = l => (moves ? { fingers: fingers(l) } : kind === 'bars' ? { hands: new Set(l.map(r => r.f.hand)) } : l[0].f), list = [...by.values()].sort((a, b) => a[0].note - b[0].note);
   const notes = list.map(l => {
-    const [{ note, letter }] = l, name = named(l[0]), same = list.filter(([r]) => r.letter === letter).map(([r]) => r.note), more = found(hand, name) ? [] : found(row.other, name) ?? [];
+    const [{ note, letter }] = l, name = named(l[0]), same = list.filter(([r]) => r.letter === letter).map(([r]) => r.note), more = found(of(name).other, name) ?? [];
     return { note, letter, place: same.length < 2 ? '' : note === same[0] ? 'low' : 'high', f: once(l), also: more.map(([v, when]) => ({ f: readOne(kind, v), when })), why: found(row.why, name) ?? '' };
   });
-  return { row, each, notes, moves };
+  return { row, way, each, notes, moves, words: hand?.words ?? '' };
 }
 
 // ---- the words ----
@@ -78,8 +78,12 @@ const WORDS = {
 export const say = (row, n) => `${spoken(n.letter)}${n.place && `, the ${n.place} one`}, ${n.f ? WORDS[row.kind](row, n.f) : n.why || 'no picture for this note yet'}`;
 /** Another way, for the picture or the sentence below the cards: "valve 3 (quick change)". */
 export const sayAlso = (row, { f, when }) => `${WORDS[row.kind](row, f)} (${when})`;
-/** The sentence for instruments that makers build in different ways, and for fingers that teachers choose in different ways: what the page shows is the usual way of this family, or ''. usual.notes: only these notes are not certain. */
-export function usualWay({ row: { usual }, notes }) {
-  if (!usual) return ''; const open = usual.notes?.map(midi), letters = open && [...new Set(notes.filter(n => open.includes(n.note)).map(n => n.letter))]; if (letters && !letters.length) return '';
-  return `${letters ? `${and(letters)}: the` : 'The'} usual way for ${usual.family}. ${usual.words}`;
+/** The name of a note in a sentence: "G", or "the high G" when the piece has two of them. */
+const called = ({ letter, place }) => (place ? `the ${place} ${letter}` : letter);
+/** The sentence for instruments that makers build in different ways, and for fingers that teachers choose in different ways: what the page shows is the usual way of this family, or ''. usual.notes: only these notes are not certain. usual.except: but not in these parts. */
+export function usualWay({ row: { usual }, way, notes }) {
+  if (!usual || usual.except?.includes(way)) return ''; const open = usual.notes?.map(midi), names = open && notes.filter(n => open.includes(n.note)).map(called); if (names && !names.length) return '';
+  return `${names ? `${and(names).replace(/^t/, 'T')}: the` : 'The'} usual way for ${usual.family}. ${usual.words}`;
 }
+/** Where his hand begins on the keys: "Begin with your fifth finger on G." */
+export function begins({ each: [first], notes }) { const { finger } = first?.f ?? {}; return finger ? `Begin with your ${finger === 1 ? 'thumb' : `${NTH[finger]} finger`} on ${called(notes.find(n => n.note === first.note))}.` : ''; }
