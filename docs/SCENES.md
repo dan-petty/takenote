@@ -276,7 +276,9 @@ await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(
 | `src/core/band.js` | Who can play which part and in which octave (`partOf`, `playerOf`), what he reads (`pageOf`), what sounds when (`program`), and which lines stand on the page at each second (`placeAt`). Plain arithmetic, tested in Node |
 | `src/core/stand.js` | The large notes: how large and how many (`arranged`), and the place that moves in them (`Stand`) |
 | `src/core/aid.js` | The ring and the dot under the notes, when the page listens. See [SOUND.md](SOUND.md#the-picture) |
-| `src/scenes/practice/play.js`, `listen.js` | The room, and its words when it listens |
+| `data/fingers.json` | What the hands of each player do for each note. See [DATA.md](DATA.md#fingers-for-who-plays-along) |
+| `src/core/fingers.js`, `grips.js` | The finger guide: the fingerings of a piece and their words (`handsOf`, `say`), and their pictures and signs (`grip`, `place`, `under`). Plain arithmetic and text, tested in Node |
+| `src/scenes/practice/play.js`, `hands.js`, `listen.js` | The room, its finger guide, and its words when it listens |
 
 - All lines are engraved before the music begins. While it plays, only the column and one note change, so that a slow phone has its time for the sound.
 - The MetroGnome stands above the large notes, in a place of his own: nothing that one reads may lie under him. In the first bar he counts small and looks at the visitor, then he shows him when to come in. At the end he bows.
@@ -285,6 +287,14 @@ await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(
 - Nobody turns a page, because both hands are on the instrument. The page has two halves. While one of them is played, the other one shows what comes next. It changes one beat after the place has left it.
 - The lines do not go as one band that moves to the left: a beginner then loses the place where he looks. They stand still, as on paper.
 - `arranged()` takes as many bars as possible in a size that one can read from one arm away. On a small phone eight bars ahead count more than a few pixels. When the page listens, the rings have their own room between two lines. No stem and no beam goes up into it.
+- The fingers stand under each note, below the letter, where the eyes are. A large picture beside the notes would change too late: a beginner reads about one second ahead. They do not move, and the note that sounds is colored with its letter and its fingers.
+- Each family has the sign of its own books: a small picture of the holes, the numbers of the valves, the place of the slide, the finger and the string, a tablature, the hole of a harmonica, or R and L. A drum has no letters, so its hands stand in their place.
+- With the fingers a small phone shows four bars in place of eight, and the notes keep their size (`SMALL` and `FEW` in `stand.js`).
+- Before the music each note of the piece has a card with its picture, and keys, bars and the harmonica have one picture of the whole place. A touch sounds the note. Its words and its other ways stand below. Beside the long note of the microphone its picture is large.
+- All pictures are drawn from the place of the player: the left hand and the mouthpiece are above. One language is for all: a filled dot is pressed, a ring is open, and half a dot is half open.
+- The box "Fingers under the notes" takes the line away, and then the notes stand as they do without a guide. The cards stay. After the piece there are no fingers, because the signs of what was heard need the room.
+- The page says what is not certain: the usual way of a family, with words for who has another instrument. Who has no fingers to show, such as a singer, gets a kind sentence. Both come from the data.
+- Without `data/fingers.json` the room works, and only the finger guide is not there.
 - To give one more instrument the tune, add a line to `TUNE` in `band.js`: so many half steps from the trumpet. `node tools/check.mjs` and `node --test src/core/band.test.mjs` then say whether these notes are in its range, whether they stand near the staff, and whether there is a sound for them.
 - Who has no instrument is in `ALONE` of `band.js`: "Hum or sing" and "Whistle". `playerOf(lib, id)` gives him an entry like one of the library. `like` is the instrument whose sound and place he borrows when the page plays his notes for him.
 - In "Play" the band leaves the notes of the visitor to him. Else he hears the band and thinks that it was he. A player of the band rests for two whole bars, from breath to breath, when at least half of his notes there are those of the visitor. When only the single notes were silent, the clarinet went in and out of its line 46 times in one piece.

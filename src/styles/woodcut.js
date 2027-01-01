@@ -3,7 +3,7 @@ import { TAKE, base, roles, type } from './lib.js';
 const ink = '#161412', paper = '#ece8dd';
 export default {
   ...base, id: 'woodcut', name: 'Woodcut', scheme: 'light', note: 'Black lines after the plates of a book about instruments of 1619, with a block of ochre for wood and one of red for sound', fine: .38,
-  css: { paper, ink, soft: '#5a5449', signal: '#a92617', font: type('EB Garamond', 'Georgia, serif'), label: type('EB Garamond', 'Georgia, serif'), size: '17px', 'label-size': '17px', display: '"Grenze Gotisch", "EB Garamond", serif', 'key-white': '#faf7f0', 'key-black': ink },
+  css: { paper, ink, soft: '#5a5449', signal: '#a92617', font: type('EB Garamond', 'Georgia, serif'), label: type('EB Garamond', 'Georgia, serif'), size: '17px', 'label-size': '17px', line: 1.45, display: '"Grenze Gotisch", "EB Garamond", serif', 'key-white': '#faf7f0', 'key-black': ink },
   edge: { sil: 3.6, part: 2.2, crease: 1.5, creaseCos: .8, jump: 5 }, light: [-.6, .7, .3], roles: roles(ink, '#c22c18', '#5a5449', paper),
   uniforms: { uPaper: paper, uInk: ink, uRed: '#c22c18', uTone: '#deac6c' },
   paint: `${TAKE}

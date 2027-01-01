@@ -9,6 +9,7 @@ import { Board, plan, print } from '../../core/board.js';
 import { noFlashing } from '../../core/calm.js';
 import { delayOn } from '../../core/delay.js';
 import { dataFile } from '../../core/files.js';
+import { handsOf } from '../../core/fingers.js';
 import { kept } from '../../core/kept.js';
 import { NEAR, leader } from '../../core/leader.js';
 import { SECTIONS, library } from '../../core/library.js';
@@ -24,6 +25,7 @@ import { Ears } from '../../sound/ears.js';
 import { words as refused } from '../../sound/microphone.js';
 import { perform } from '../../sound/perform.js';
 import { familyOf } from '../../sound/problems.js';
+import { beneath, boxOf, firstHand, guide } from './hands.js';
 import { HELP, OFF, PICTURE, PROMISE, asks, canHear, howWell, legend, words } from './listen.js';
 /** What the visitor has chosen stays on this device. */
 const device = kept('takenote-play'), PACES = [['calm', 'Slow'], ['usual', 'Full tempo']], HALF = 1 / 120 /* seconds, half a picture. So the picture that is nearest to a note shows it, and not the first one after it */, SLOWLY = .75 /* of the slow tempo, for two bars alone */, NOBODY = 8000, OWN = 3200 /* milliseconds: so long the page waits for a tone, and so long it does not listen to its own */;
@@ -33,7 +35,7 @@ const WIDE = 3, HIGH = 1.7, EDGE = .09, FOOT = .16, TOP = FOOT + HIGH + 2 * EDGE
 export default {
   async build({ eng, kit, data, side, arg, setArg, sound, still, fold, open }) {
     const { T, at, box, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), [lib, { pieces }] = await Promise.all([library(data), data('band/pieces')]), delay = delayOn(sound), known = device.get(), want = asked(arg, pieces);
-    const s = { who: 'clarinet', piece: pieces[0].id, pace: 'calm', letters: true, own: false, listen: false }; for (const [k, ok] of Object.entries({ who: canPlay, piece: v => pieces.some(p => p.id === v), pace: v => PACES.some(p => p[0] === v), letters: v => v === false, own: v => v === true, listen: v => v === true })) if (ok(known[k])) s[k] = known[k];
+    const s = { who: 'clarinet', piece: pieces[0].id, pace: 'calm', letters: true, fingers: true, own: false, listen: false }; for (const [k, ok] of Object.entries({ who: canPlay, piece: v => pieces.some(p => p.id === v), pace: v => PACES.some(p => p[0] === v), letters: v => v === false, fingers: v => v === false, own: v => v === true, listen: v => v === true })) if (ok(known[k])) s[k] = known[k];
     if (want.who) s.who = want.who; if (want.piece) s.piece = want.piece; const good = [want.who, want.piece].filter(Boolean).join('-'); if (arg !== good) setArg(good); const save = () => device.set(s), x = () => playerOf(lib, s.who), piece = () => pieces.find(p => p.id === s.piece), own = () => s.own && hasPart(s.who);
 
     // ---- the drawing ----
@@ -45,8 +47,10 @@ export default {
 
     // ---- what is ready to be played ----
     const files = new Map(), file = name => { if (!files.has(name)) files.set(name, dataFile(`band/${name}.abc`).then(r => r.text()).then(t => { const score = parse(t, { lib }); return { score, rows: printed(score.tune) }; }).catch(e => { files.delete(name); throw e; })); return files.get(name); };
-    /** All that the room knows about the choice of the visitor: { part, page, score, one: for the print, band, usual: the tempo of the file }. */
-    const chosen = async () => { const who = x(), part = partOf(who, s.piece, own()), [{ score, rows }, band] = await Promise.all([file(part.file), file(s.piece)]), page = pageOf(score, rows, part, who); return { who, part, page, score, one: print(score, page.row), band: band.score, bars: page.row.bars.length }; };
+    /** The fingers of all players. Without this file the room works as well, and only the finger guide is not there. */
+    const fingers = () => data('fingers').catch(e => { console.warn(e.message); return null; });
+    /** All that the room knows about the choice of the visitor: { part, page, score, one: for the print, band, usual: the tempo of the file, hands: from handsOf(), or null, sources: of the fingers }. */
+    const chosen = async () => { const who = x(), part = partOf(who, s.piece, own()), [{ score, rows }, band, facts] = await Promise.all([file(part.file), file(s.piece), fingers()]), page = pageOf(score, rows, part, who); return { who, part, page, score, hands: facts && handsOf(facts, { who, part, page }, s.piece, own()), sources: facts?.sources, one: print(score, page.row), band: band.score, bars: page.row.bars.length }; };
     let job = 0, now = null, board = null, run = null, loop = 0, lock = null, over = false;
 
     // ---- the ear ----
@@ -66,13 +70,15 @@ export default {
 
     /** The page before the music. said: { text, all }, a sentence, and after a piece also its buttons. */
     async function home(first = true, said = null) {
-      const mine = ++job, who = x(), p = piece(), notes = el('p', { className: 'first' }), play = line('Play', () => start(), 'go wide'), hear = line('Hear it', () => start(true)); pace = paces(); beats = el('p', { className: 'late' }); for (const b of pace.children) b.setAttribute('aria-pressed', b.value === s.pace); tell_();
+      const mine = ++job, who = x(), p = piece(), notes = el('p', { className: 'first' }), yours = el('div'), under = el('div'), play = line('Play', () => start(), 'go wide'), hear = line('Hear it', () => start(true)); pace = paces(); beats = el('p', { className: 'late' }); for (const b of pace.children) b.setAttribute('aria-pressed', b.value === s.pace); tell_();
       const head = [said && says, ...(said?.all ?? [row(play, hear)])]; if (said) says.textContent = said.text;
-      panel.replaceChildren(el('section', { className: 'player' }, el('div', { className: 'fields' }, choice('You play', people, s.who, who => change({ who })), choice('Piece', [[null, pieces.map((p, i) => [p.id, `${i + 1}. ${p.name}`])]], s.piece, piece => change({ piece }))), ...head, sign, canHear(who) && check('Listen to me', s.listen, on => { if (on) hears(true); else deaf(); }, `See how near your notes are. ${PROMISE}`, c => { wish = c; }), !said?.all && pace /* after a piece the buttons say it */, beats, notes),
-        el('section', { className: 'fields' }, hasPart(s.who) && choice('My notes', [[null, [['tune', 'The tune'], ['own', 'My own part']]]], own() ? 'own' : 'tune', v => change({ own: v === 'own' })), who.written && check('Letters under the notes', s.letters, v => change({ letters: v })), noFlashing(), row(!who.like && line(`How to ${verb(who)}: ${who.name}`, () => open({ scene: 'play', arg: s.who })), line('Learn to read notes', () => open({ scene: 'practice', arg: 'read' })))),
+      panel.replaceChildren(el('section', { className: 'player' }, el('div', { className: 'fields' }, choice('You play', people, s.who, who => change({ who })), choice('Piece', [[null, pieces.map((p, i) => [p.id, `${i + 1}. ${p.name}`])]], s.piece, piece => change({ piece }))), ...head, yours, sign, canHear(who) && check('Listen to me', s.listen, on => { if (on) hears(true); else deaf(); }, `See how near your notes are. ${PROMISE}`, c => { wish = c; }), !said?.all && pace /* after a piece the buttons say it */, beats, notes),
+        el('section', { className: 'fields' }, hasPart(s.who) && choice('My notes', [[null, [['tune', 'The tune'], ['own', 'My own part']]]], own() ? 'own' : 'tune', v => change({ own: v === 'own' })), who.written && check('Letters under the notes', s.letters, v => change({ letters: v })), under, noFlashing(), row(!who.like && line(`How to ${verb(who)}: ${who.name}`, () => open({ scene: 'play', arg: s.who })), line('Learn to read notes', () => open({ scene: 'practice', arg: 'read' })))),
         why(p)); if (first) panel.scrollTop = 0; fold(false); if (first && home.used) panel.querySelector('.go').focus({ preventScroll: true }); home.used = true;
-      try { const c = await chosen(); if (mine !== job) return; now = c; notes.replaceChildren(...about(c)); await begin(c, mine); } catch (e) { if (mine === job) fail(e); }
+      try { const c = await chosen(); if (mine !== job) return; now = c; notes.replaceChildren(...about(c)); if (c.hands) hands(c, yours, under); await begin(c, mine); } catch (e) { if (mine === job) fail(e); }
     }
+    /** The finger guide of the page before the music: the cards after the buttons, and the box for the line under the notes. Nothing else on this page changes with that box. */
+    const hands = ({ who, hands: h, sources }, yours, under) => { const name = boxOf(h); yours.replaceChildren(guide(h, sources, note => tone(who, note + (who.written?.shift ?? 0)))); if (name) under.replaceChildren(check(name, s.fingers, v => { s.fingers = v; save(); })); };
     /** The first bars stand on the board: eight, or four where eight do not fit. After the music the page is smaller again, and a phone can turn: then it chooses once more. */
     async function begin(c, mine) {
       if (mine !== job || over) return; const { W, H } = board, { page } = c, few = [8, 4].map(n => print(c.score, page.row, 0, n)).find((o, i) => { const p = plan([o.row], W, H); return i || p.split[0].length * p.high * p.k <= H; }); if (!await board.show(few) || mine !== job) return; if (board.W !== W) return begin(c, mine);
@@ -81,9 +87,9 @@ export default {
     const check = (label, on, done, more, made) => { const c = el('input', { type: 'checkbox', checked: on }); c.onchange = () => done(c.checked); made?.(c); return el('label', { className: 'check' }, c, el('span', {}, label, more && el('small', {}, more))); };
     const fail = e => { console.warn(e.message); panel.querySelector('.first')?.replaceChildren('The notes did not load. Look at your connection and try again.'); };
     /** What he needs to know before the first bar. */
-    const about = ({ who, part, page: { letters, notes, first }, bars }) => {
+    const about = ({ who, part, page: { letters, notes, first }, bars, hands }) => {
       const low = [...new Map(notes.map(e => [letters.get(String(e.sign)), e.note]))].sort((a, b) => a[1] - b[1]).map(([t]) => t), later = first.bar > 1 ? ` You rest first, and you begin in bar ${first.bar}.` : ''; if (!first.letter) return [`You play the rhythm, ${bars} bars.${later}`];
-      return [`Your notes: ${low.join(' ')}. ${bars} bars.${later} The first note is ${first.letter}${first.piano ? `. A piano calls it ${first.piano}` : ''}. `, button('Hear this note', () => tone(who, notes[0].note + part.move), 'inline')];
+      return [`${hands?.notes.length ? '' /* the cards say it */ : `Your notes: ${low.join(' ')}. `}${bars} bars.${later} The first note is ${first.letter}${first.piano ? `. A piano calls it ${first.piano}` : ''}. `, button('Hear this note', () => tone(who, notes[0].note + part.move), 'inline')];
     };
     /** One note of his instrument, if he is still on the same page when it is there. */
     const tone = (who, note, begins) => { sound.wake(); const mine = job, id = who.like ?? who.id; sound.ready(id).then(() => { if (mine !== job) return; begins?.(); sound.play(id, note, { dur: 2, force: .7 }); }).catch(e => sound.fail(e)); };
@@ -101,7 +107,7 @@ export default {
       try { if (!ears.on && !await ears.open()) return; } catch (e) { if (mine !== job) return; console.warn(e.message); title.textContent = 'The microphone is off'; tell.textContent = refused(e); says.textContent = e.name === 'NotAllowedError' ? 'To turn it on, press the sign beside the address of this page.' : ''; without.classList.add('go'); return is(without, line('Try again', () => hold(bars)), back); }
       let c; try { c = await chosen(); } catch { return mine === job && stopped(mine, 'The notes did not load. Look at your connection and try again.'); } if (mine !== job) return; if (levels.has(s.who)) return start(false, bars);
       const { part, page: { notes, letters, first } } = c, midi = notes[0].note + part.move, name = namesOf(notes.map(n => ({ midi: n.note + part.move, sign: String(n.sign) })), letters, -(who.written?.shift ?? 0)), kind = KINDS[kindOf(who)], long = new Long(midi, kind, fades(who)), { title: t, text } = asks(who, first.letter), pic = new Large(paper, long, still), watch = new ResizeObserver(() => { pic.fit(); eng.touch(); /* the words changed, and the MetroGnome goes to his new place */ }), go = line('Skip this', () => { levels.set(s.who, long.result); start(false, bars); }, 'wide'), sing = () => tone(who, midi, () => { not = performance.now() + OWN; });
-      let last = performance.now(), not = 0, loud = []; title.textContent = t; tell.textContent = `${text} ${PICTURE}`; for (const e of [paper, man]) watch.observe(e); Object.assign(run, { draw: () => pic.place(performance.now() / 1000), go: () => go.onclick(), close: () => watch.disconnect() }); if (still) turn(); is(go, line('Hear this note', sing), back); if (who.section === 'voice') sing(); /* he has no key that gives him this note */
+      let last = performance.now(), not = 0, loud = []; title.textContent = t; tell.textContent = `${text} ${PICTURE}`; for (const e of [paper, man]) watch.observe(e); const hand = c.hands && firstHand(c.hands); if (hand) node.insertBefore(hand, says); Object.assign(run, { draw: () => pic.place(performance.now() / 1000), go: () => go.onclick(), close: () => watch.disconnect() }); if (still) turn(); is(go, line('Hear this note', sing), back); if (who.section === 'voice') sing(); /* he has no key that gives him this note */
       ears.note({ player: who, midi, hear({ looks }) {
         const now = performance.now(); if (now < not) { last = now; return; } for (const l of looks) { long.look(l); if (l.midi !== null) { last = now; loud = [...loud.slice(-93), l.full]; } }
         const say = howWell(who, { result: long.result, loud: loud.filter(Boolean).length / loud.length, silent: now - last > NOBODY, want: name(midi), name: cents => name(midi + Math.round(cents / 100)) }); if (says.textContent !== say) says.textContent = say; if (long.result && !go.classList.contains('go')) { go.textContent = 'Start the piece'; go.classList.add('go'); }
@@ -115,8 +121,8 @@ export default {
       const mine = ++job; halt(); sound.wake(); let c; try { c = await chosen(); } catch (e) { return fail(e); } if (mine !== job || over) return;
       const p = piece(), speed = (bars ? SLOWLY * p.tempo.calm : p.tempo[s.pace]) / p.tempo.usual, show = program({ band: c.band, score: c.score, notes: c.page.notes, part: c.part, x: c.who, lib, speed, hear, bars }), count = show.beats.filter(b => b.count).length, blows = /^(winds|brass|voice)$/.test(c.who.section), lead = boss.lead({ beats: show.beats, events: show.tones.map(n => ({ start: n.t, dur: n.d, voice: 0 })) /* he shows the visitor when to come in */ }) || Math.min(1, show.beats[0].usual);
       const where = el('p', { className: 'where' }), lamps = el('div', { className: 'beats', 'aria-hidden': 'true' }, Array.from({ length: show.beats[0].of }, (_, i) => el('i', {}, String(i + 1)))), man = el('div', { className: 'man' }), paper = el('div', { className: 'notes', 'aria-hidden': 'true' }), stop = line('Stop', () => leave(), 'go halt'), node = page('', `${p.name}, ${c.who.name}`, where, lamps, man, paper, stop, sign);
-      const stand = new Stand(paper, still); run = { mine, c, hear, bars, show, count, blows, node, where, lamps, man, paper, stand, last: null, from: performance.now(), play: null, ear: null }; stop.focus({ preventScroll: true }); awake(); const ear = (run.ear = listens && ears.on ? listening(run, lead) : null);
-      stand.show({ one: bars ? print(c.score, c.page.row, bars[0] - 1, bars[1] - bars[0] + 1) : c.one, from: bars ? bars[0] - 1 : 0, letters: s.letters && c.page.letters.size ? c.page.letters : null, at: show.at, linger: show.beats[0].usual, ...(ear && { lane: true, look: AID, drawn: () => { if (ear.aid) ear.aid.fit(); else ear.aid = new Aid(stand, ear.heard, still); } }) }).then(ok => { if (ok === null) stopped(mine, 'The notes did not load. Look at your connection and try again.'); });
+      const stand = new Stand(paper, still), letters = s.letters && c.page.letters.size ? c.page.letters : null; run = { mine, c, hear, bars, show, count, blows, node, where, lamps, man, paper, stand, last: null, from: performance.now(), play: null, ear: null }; stop.focus({ preventScroll: true }); awake(); const ear = (run.ear = listens && ears.on ? listening(run, lead) : null);
+      stand.show({ one: bars ? print(c.score, c.page.row, bars[0] - 1, bars[1] - bars[0] + 1) : c.one, from: bars ? bars[0] - 1 : 0, ...(c.hands && s.fingers ? beneath(c.hands, letters) : { letters }), at: show.at, linger: show.beats[0].usual, ...(ear && { lane: true, look: AID, drawn: () => { if (ear.aid) ear.aid.fit(); else ear.aid = new Aid(stand, ear.heard, still); } }) }).then(ok => { if (ok === null) stopped(mine, 'The notes did not load. Look at your connection and try again.'); });
       run.play = perform(show.events, sound, { strokes: show.strokes, late: delay.late, lead, until: show.until, echo: ear?.echo, end: () => done(), cut: () => leave() }); boss.follow(run.play); if (still) turn();
       for (const { id } of new Map(show.events.map(e => [e.id, e])).values()) if (await sound.ready(id).then(s => !s || s.files, () => false)) return; /* one is enough for a band */ stopped(mine, 'The sounds did not load. Look at your connection and try again.');
     }
@@ -155,7 +161,7 @@ export default {
       const [first, ...rest] = !t.heard ? [['One long note', () => { hears(true); levels.delete(s.who); start(false, bars); }], again, without] : bars ? (t.kind ? [again, whole] : [whole, again]) : a ? [[`Bars ${a} and ${Math.min(a + 1, c.bars)}, slowly`, () => start(false, [a, Math.min(a + 1, c.bars)])], again, on] : t.thing ? [again, on] : s.pace === 'calm' ? [full, again, on] : on ? [on, again] : [again];
       const sheet = el('div', { className: 'sheet' }, paper), ways = el('div', { className: 'ways-on' }, line(...first, 'go wide'), ...rest.filter(Boolean).map(b => line(...b)), t.heard && t.signs.some(v => v && v !== t.kind) && signs, line('Back', () => leave())), { good, rest: more, foot } = words(t, heard.notes, c.who, { bar, name }), watch = new ResizeObserver(() => eng.touch()); good.tabIndex = -1; r.go = first[1];
       for (const e of [sheet, man]) watch.observe(e); r.close = () => watch.disconnect(); node.onscroll = () => eng.touch(); // he bows beside the words, and goes with them when somebody moves the page
-      node.className = 'after'; node.replaceChildren(sheet, man, el('div', { className: 'told' }, good, ...more, key, ways, ...foot, sign)); draw(); good.focus({ preventScroll: true }); const { drawn } = stand.what; stand.show({ ...stand.what, all: true, drawn() { drawn(); if (a) sheet.scrollTop = stand.down(a) - 6; /* also when the lines are drawn once more for a new width */ } });
+      node.className = 'after'; node.replaceChildren(sheet, man, el('div', { className: 'told' }, good, ...more, key, ways, ...foot, sign)); draw(); good.focus({ preventScroll: true }); const { drawn } = stand.what; stand.show({ ...stand.what, hands: null /* the signs of what was heard need their room */, all: true, drawn() { drawn(); if (a) sheet.scrollTop = stand.down(a) - 6; /* also when the lines are drawn once more for a new width */ } });
     }
 
     /** The space bar begins and ends the music, and Escape ends it. On a button or in a list a key has its own work. The page hears them later: there Escape goes back to the last one. */
