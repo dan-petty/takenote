@@ -46,6 +46,10 @@ test('where the clock of an element is behind the ear, all that one sees goes by
     const v = p.play('cornett', 60, { dur: 1 }), w = p.play('cornett', 64, { at: .3, dur: .5 }); await until(() => v.since > .3, 'two notes sound'); near(() => v.since, () => hears(v.of.reel), 'a note'); near(() => w.since, () => hears(v.of.reel) - .3, 'the note after it');
   } finally { Audio.late = 0; }
 });
+test('in the first tenth of a second no picture goes by the clock of an element, because it is ahead there: not the clicks, not a hand that conducts, and not a piece', () => {
+  const p = studio(), waits = (reel, clock, from = 0) => { try { for (const [t, says] of [[.05, -1], [.12, .12]]) { Object.defineProperty(reel.el, 'currentTime', { value: t, configurable: true }); assert.equal(clock.currentTime, says + from); } } finally { delete reel.el.currentTime; } }, last = () => [...p.tones].at(-1);
+  const beats = p.ticker(() => {}, () => {}); waits(last(), beats.clock); beats.stop(); const flow = p.flow({ late() {}, gone() {} }); waits(last(), flow.clock); flow.stop(); p.film = Object.assign(new Reel(48000), { from: 5 }); waits(p.film, p.wake(), 5);
+});
 test('behind a piece there is silence, so that no note is left when the clock of its element jumps at the end', async () => {
   const p = studio(), tape = await p.ahead([{ id: 'lute', note: 60, force: .7, at: 0, dur: .5, voice: 0, place: { pan: 0, far: .2, players: 1, spread: 0 } }], { room: 'studio' }), { reel } = tape; await until(() => reel.over, 'all of it is mixed'); const had = [reel.end / 48000, reel.tail.at(-1)[0]]; assert.ok(had[1].length >= .4 * 48000 && had[1].every(x => !x)); tape.stop();
 });
