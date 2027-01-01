@@ -19,6 +19,7 @@ export default {
     if (string(px, g) == 4) return uPaper * .25; E e = edges(px, g); vec3 b = g.mat == M_MARK ? uMark : stuff(g), c; if (g.mat == M_VARNISH) b *= vec3(.82, 1.08, 1.1); /* walnut, like the case of a synthesizer */ else if (g.mat == M_RED) b *= .85; /* the red light must stand out from both */ bool black = g.mat == M_EBONY && g.kind != CUT;
     if (g.kind == CUT) c = mix(b * .5 + .12, uLine, .5 * hatch(q.x + q.y, .24, 6.)); else if (display(g)) c = tube(g);
     else if (metal(g)) { float t = env(g); if (g.mat == M_SILVER) t = mix(t, 1., .22); c = b * mix(.14, 1.12, t * t) * mix(.75, 1., g.sun) + .35 * smoothstep(.93, 1., t); }
+    else if (g.soft > 0) c = supple(g, b, .34 + .12 * max(0., dot(g.n, uView)), .72, .35) * mix(.45, 1., g.ao);
     else c = b * (.34 + .72 * max(0., g.ndl) * mix(.35, 1., g.sun) + .12 * max(0., dot(g.n, uView))) * mix(.45, 1., g.ao) + (glossy(g) ? shine(g, black ? 60. : 30.) * (black ? .55 : .28) : .05 * shine(g, 20.)) * g.sun;
     if (g.sound > 0.) c = mix(c, uLed * min(1.2, .6 + .95 * dot(c, vec3(.3, .55, .15))), min(1., g.sound * .97)); // it glows, and the form stays
     float light = e.sil * smoothstep(-.35, .5, dot(g.n, uUp) - .35 * dot(g.n, uRight)); // a printed line only on the upper left side

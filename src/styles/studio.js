@@ -21,6 +21,7 @@ export default {
     int wire = string(px, g); if (wire > 2) return wire == 3 ? uWarm : vec3(1., .97, .93); E e = edges(px, g); int m = g.mat; bool black = m == M_EBONY && g.kind != CUT; vec3 b = m == M_MARK ? uMark : stuff(g), c;
     if (g.kind == CUT) c = mix(b, vec3(.95), .35) * mix(1., .72, hatch(anchored(px).x + anchored(px).y, .2, 6.));
     else if (metal(g)) { float t = env(g); if (m == M_SILVER) t = mix(t, 1., .38); c = (b * mix(.12, 1.12, pow(t, 1.5)) + .3 * smoothstep(.95, 1., t)) * mix(.72, 1., g.sun) * mix(.6, 1., g.ao); } // silver stands in a tent of light
+    else if (g.soft > 0) c = supple(g, b, .42 + .08 * max(0., -dot(g.n, uUp)), .62, 0.) * mix(.4, 1., g.ao);
     else { c = b * (.42 + .62 * max(0., g.ndl) * g.sun + .08 * max(0., -dot(g.n, uUp))); if (glossy(g)) c += shine(g, black ? 70. : 45.) * .42 * g.sun + pow(1. - max(0., dot(g.n, uView)), 4.) * .22; c *= mix(.4, 1., g.ao); }
     if (g.sound > 0.) c = mix(c, uWarm * min(1.12, .78 + .75 * dot(c, vec3(.3, .55, .15))), min(.95, .4 + .6 * g.sound)); // the color of the lamp changes, and the form stays
     return pointed(mix(c, c * .45, max(e.part, e.crease * .4) * .55), uInk, px, g);
