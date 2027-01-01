@@ -1,9 +1,9 @@
-// A photograph for a museum of today: one large soft lamp above on the left, a gray sweep without a horizon, true colors, and no contour. The colors were measured in open photographs of the Metropolitan Museum of Art.
+// A photograph for a museum of today: one large soft lamp above on the left, a gray sweep without a horizon, true colors, and no contour. The colors were measured in open photographs of the Metropolitan Museum of Art; varnish is a little redder than there and old spruce a little yellower, or all wood would be one brown.
 import { STUFF, TAKE, base, roles, type } from './lib.js';
 const ink = '#1b1c1e', paper = '#dcdddc';
 export default {
   ...base, id: 'studio', name: 'Studio', scheme: 'light', note: 'Soft light on a gray sweep and true colors, from the object photographs of a museum', aoRadius: .1, reach: 85, fine: .7,
-  css: { paper, ink, soft: '#3e4246', signal: '#983003', font: type('Instrument Sans', 'system-ui, sans-serif'), label: type('Instrument Sans', 'system-ui, sans-serif'), size: '14.5px', 'label-size': '14px', display: '"Instrument Serif", "Instrument Sans", serif', 'head-weight': 400, 'key-white': '#f6f6f4', 'key-black': ink },
+  css: { paper, ink, soft: '#3e4246', signal: '#ad3600', font: type('Instrument Sans', 'system-ui, sans-serif'), label: type('Instrument Sans', 'system-ui, sans-serif'), size: '14.5px', 'label-size': '14px', display: '"Instrument Serif", "Instrument Sans", serif', 'head-weight': 400, 'key-white': '#f6f6f4', 'key-black': ink },
   edge: { sil: .9, part: .7, crease: .6, creaseCos: .8, jump: 7 }, light: [-.45, .85, .4], roles: roles(ink, '#e2500f', '#4a6f8c', '#fbfbfa'),
   uniforms: { uTop: '#d2d4d5', uLow: '#e7e8e8', uInk: ink, uWarm: '#ff6a1f', uMark: '#3c566a' },
   paint: `${TAKE}${STUFF}
@@ -22,7 +22,7 @@ export default {
     if (g.kind == CUT) c = mix(b, vec3(.95), .35) * mix(1., .72, hatch(anchored(px).x + anchored(px).y, .2, 6.));
     else if (metal(g)) { float t = env(g); if (m == M_SILVER) t = mix(t, 1., .38); c = (b * mix(.12, 1.12, pow(t, 1.5)) + .3 * smoothstep(.95, 1., t)) * mix(.72, 1., g.sun) * mix(.6, 1., g.ao); } // silver stands in a tent of light
     else { c = b * (.42 + .62 * max(0., g.ndl) * g.sun + .08 * max(0., -dot(g.n, uUp))); if (glossy(g)) c += shine(g, black ? 70. : 45.) * .42 * g.sun + pow(1. - max(0., dot(g.n, uView)), 4.) * .22; c *= mix(.4, 1., g.ao); }
-    if (g.sound > 0.) c = mix(c, uWarm * min(1.12, .66 + .85 * dot(c, vec3(.3, .55, .15))), min(.95, .4 + .6 * g.sound)); // the color of the lamp changes, and the form stays
+    if (g.sound > 0.) c = mix(c, uWarm * min(1.12, .78 + .75 * dot(c, vec3(.3, .55, .15))), min(.95, .4 + .6 * g.sound)); // the color of the lamp changes, and the form stays
     return pointed(mix(c, c * .45, max(e.part, e.crease * .4) * .55), uInk, px, g);
   }`,
 };
