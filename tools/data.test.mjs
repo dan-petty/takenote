@@ -1,6 +1,6 @@
 // The data as a whole: each file keeps the rules, each door leads somewhere, and the files that tools write are fresh.
 import test from 'node:test'; import assert from 'node:assert/strict'; import path from 'node:path';
-import { bandFaults, faults, load, partFaults, regionFaults } from './check.mjs'; import { ensembles, lib, models, names, pieces, read, sounds, there, tours, guides } from './data.mjs'; import { lists, text, topics } from './search.mjs'; import { text as sources } from './sources.mjs'; import { faults as ideaFaults, index, part, questions, text as ideas } from './ideas.mjs';
+import { bandFaults, bandParts, faults, fingerFaults, load, partFaults, regionFaults } from './check.mjs'; import { ensembles, json, lib, models, names, pieces, read, sounds, there, tours, guides } from './data.mjs'; import { lists, text, topics } from './search.mjs'; import { text as sources } from './sources.mjs'; import { faults as ideaFaults, index, part, questions, text as ideas } from './ideas.mjs';
 import { GROUPS, WORLD } from '../src/core/library.js'; import { go, slug } from '../src/core/doors.js'; import { address, parse } from '../src/core/ranges.js'; import { readYear } from '../src/core/years.js'; import { regionOf } from '../src/core/world.js'; import { beside, place, rings, within } from '../src/core/globe.js'; import { AGES } from '../src/core/ages.js'; import { readIdea } from '../src/core/ideas.js'; import { catalogue, modelOf } from '../src/instruments/index.js'; import { recipes, there as fetched } from '../src/sound/recipes.js'; import { ROOMS } from '../src/scenes/practice.js'; import { read as howTo, write as wayTo, hasGuide } from '../src/core/play.js'; import { EXERCISES } from '../src/core/poses.js';
 const none = (list, why) => assert.deepEqual(list, [], why);
 
@@ -56,6 +56,11 @@ test('a tour has a name for the address, no stop twice, texts that fit in the bo
 });
 
 test('each piece of "Play along" keeps the rules of docs/DATA.md: full bars, a place to breathe, and a sound for each note of each instrument', async () => none(await bandFaults(lib, sounds)));
+test('each player of "Play along" has a fingering for each note of each piece, and who adds a piece or a player reads what is missing', async () => {
+  const parts = await bandParts(lib), facts = json('fingers'), { players } = facts, less = (id, row) => fingerFaults(parts.filter(p => p.who.id === id), { ...facts, players: { ...players, [id]: { ...players[id], ...row } } }).faults; none(fingerFaults(parts, facts).faults);
+  const { G4, ...notes } = players.trumpet.notes, { 'joy tune': line, ...lines } = players.marimba.lines; assert.ok(less('trumpet', { notes }).includes('band-joy: trumpet: no fingering for the written note G4 in data/fingers.json, and no word why')); assert.ok(less('marimba', { lines }).includes('band-joy: marimba: needs a line "joy tune" in data/fingers.json')); assert.deepEqual(less('marimba', { lines: { ...lines, 'joy tune': line.slice(1) } }), ['band-joy: marimba: bar 1 has 4 notes, and 3 signs in data/fingers.json']);
+  assert.match(less('trumpet', { notes: { ...notes, G4: '1' } }).join(), /trumpet: not all its notes are in one tube/); assert.match(less('violin', { notes: { ...players.violin.notes, E4: [1, 3, 1] } }).join(), /violin: E4: place 3 on string 2 is another note/); const { cornet, ...others } = players; assert.deepEqual(fingerFaults(parts, { ...facts, players: others }).family, ['cornet'], 'the usual way of his family stands in for him');
+});
 test('the questions and the ways to take part keep the rules of docs/DATA.md, and each of their doors leads to a page', () => none(ideaFaults(exists)));
 test('data/ideas/index.json is fresh', () => assert.ok(read('data/ideas/index.json') === ideas(index()), 'run: node tools/ideas.mjs'));
 

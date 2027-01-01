@@ -1,11 +1,12 @@
 // The words after a piece that somebody played with the band: one good thing and one thing to try. Each sentence has its number from the take of marks.js, and a problem is a hint only when it came again. No page, so that node can test it.
 // The page tells what it heard, and never that somebody was wrong. It hears many short squeaks not at all, so no sentence says that there were none.
 import { median } from './marks.js';
+import { spoken } from './music.js';
 const NUMBER = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'], count = (n, one, many) => `${NUMBER[n] ?? n} ${n === 1 ? one : many}`, LETTER = ['C', 'C sharp', 'D', 'E flat', 'E', 'F', 'F sharp', 'G', 'A flat', 'A', 'B flat', 'B'];
 /** The name of a note as this player reads it. read: half steps from the sound to the written note, 2 for a clarinet in B flat. */
 export const nameOf = (midi, read = 0) => LETTER[(((midi + read) % 12) + 12) % 12];
 /** The same names, but a note of the piece is called as the page calls it: D flat there is no C sharp here. tones: of program() in band.js, letters: of pageOf(). */
-export const namesOf = (tones, letters, read) => { const by = new Map(tones.map(n => [n.midi % 12, letters.get(n.sign)?.replace('\u266f', ' sharp').replace('\u266d', ' flat')])); return midi => by.get(midi % 12) ?? nameOf(midi, read); };
+export const namesOf = (tones, letters, read) => { const by = new Map(tones.map(n => [n.midi % 12, letters.get(n.sign)])); return midi => { const letter = by.get(midi % 12); return letter ? spoken(letter) : nameOf(midi, read); }; };
 /** A name as a sign for a small ring. */
 export const short = name => name.replace(' sharp', '\u266f').replace(' flat', '\u266d');
 const list = l => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`), most = l => [...new Set(l)].map(x => [x, l.filter(y => y === x).length]).sort((a, b) => b[1] - a[1]);

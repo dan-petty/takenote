@@ -4,7 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SPOTS } from '../src/core/figure.js';
+import { handsOf, named, readOne, rowOf, signsOf, wayOf } from '../src/core/fingers.js';
+import { TUBES } from '../src/core/grips.js';
+import { partial } from '../src/core/music.js';
 import { STEPS, guide } from '../src/core/play.js';
+import { signOf } from '../src/core/printed.js';
 import { REGIONS } from '../src/core/world.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -130,6 +134,41 @@ export async function bandFaults(lib, sounds) {
   for (const f of files) out.push(`${f}: pieces.json does not know it`); return out;
 }
 
+/** What each player reads in each piece of data/band/: [{ who, piece, own, part, page }], as the room "Play along" has it. lib: a Map of the instruments. */
+export async function bandParts(lib) {
+  await import('./scores/cdn.mjs'); const { parse } = await import('../src/core/score.js'), { printed } = await import('../src/core/printed.js'), { BAND, OTHERS, hasPart, pageOf, partOf, playerOf } = await import('../src/core/band.js'), dir = path.join(ROOT, 'data/band'), { pieces } = JSON.parse(fs.readFileSync(path.join(dir, 'pieces.json'), 'utf8')), files = new Map();
+  const file = name => { if (!files.has(name)) { const score = parse(fs.readFileSync(path.join(dir, `${name}.abc`), 'utf8'), { lib }); files.set(name, { score, rows: printed(score.tune) }); } return files.get(name); };
+  return pieces.flatMap(({ id }) => [...BAND, ...OTHERS].flatMap(i => (hasPart(i) ? [false, true] : [false]).map(own => { const who = playerOf(lib, i), part = partOf(who, id, own), { score, rows } = file(part.file); return { who, piece: id, own, part, page: pageOf(score, rows, part, who) }; })));
+}
+const VALVES = [0, 2, 1, 3, 5] /* so many half steps lower goes a tube with each valve */, TRIGGER = 5 /* and with the valve of a bass trombone */;
+/** How many half steps a tube of brass is longer than at rest. */
+const longer = (kind, f) => (kind === 'valves' ? f.down.reduce((n, v) => n + VALVES[v], 0) : f.at - 1 + (f.valve ? TRIGGER : 0));
+/** Is there one tube whose own tones are all of these? They are its first twelve, without the seventh one and the eleventh one, which are too far off for a fingering. */
+const oneTube = notes => Array.from({ length: 48 }, (_, i) => i + 12).some(base => notes.every(n => { const k = partial(n, base); return n > base && k <= 12 && Math.abs(base + 12 * Math.log2(k) - n) < .2; }));
+/**
+ * The faults of data/fingers.json, and who has no line of his own there: { faults, family }. Each player needs a fingering for each note of each piece in data/band/, or a word why there is none.
+ * parts: from bandParts(). facts: data/fingers.json.
+ */
+export function fingerFaults(parts, facts) {
+  const { players, families, sources } = facts, out = new Set(), say = (who, text) => out.add(`${who}: ${text}`), everybody = new Map(parts.map(p => [p.who.id, p.who])), ways = new Set(parts.map(p => wayOf(p.piece, p.own))), rows = [...Object.entries(players), ...Object.entries(families)], used = new Set(rows.flatMap(([, r]) => r.sources ?? []));
+  const walk = (v, where) => { if (typeof v === 'string') { if (/[\u2014\u2013]/.test(v)) say(where, 'there is a dash: write two sentences'); } else if (v && typeof v === 'object') for (const [k, w] of Object.entries(v)) walk(w, `${where}.${k}`); };
+  for (const [id, r] of Object.entries(sources)) { if (!r.title || !r.publisher || !/^https?:\/\/\S+$/.test(r.url || '')) say(`sources.${id}`, 'needs title, publisher and url'); if (!used.has(id)) say(`sources.${id}`, 'nobody uses it'); }
+  for (const [id, r] of rows) {
+    walk(r, id); for (const s of r.sources ?? []) if (!sources[s]) say(id, `there is no source ${s}`); if (r.as && !players[r.as]) { say(id, `it has the fingers of ${r.as}, which is not there`); continue; } const full = rowOf({ players: { ...players, [id]: r }, families }, { id }), { kind, words, usual } = full;
+    if (!full.sources?.length) say(id, 'needs a source'); if (!kind && !words) say(id, 'needs "words", because it has no fingers to show'); if (usual && !(usual.family && usual.words)) say(id, '"usual" needs the family and the words'); for (const way of [...Object.keys(r.lines ?? {}), ...Object.keys(r.in ?? {})]) if (!ways.has(way)) say(id, `there is no piece for "${way}"`);
+    const all = [r.notes, ...Object.values(r.positions ?? {})].filter(Boolean).flatMap(list => Object.entries(list)).concat(Object.entries(r.other ?? {}).flatMap(([name, more]) => more.map(([v]) => [name, v]))).map(([name, v]) => ({ name, note: midi(name), f: readOne(kind, v) })); for (const { name, note } of all) if (Number.isNaN(note)) say(id, `${name} is no name of a note`);
+    if (kind === 'tube') for (const { name, f } of all) for (const k of [...f.down, ...f.half]) if (!TUBES[full.tube]?.parts[k]) say(id, `${name}: this tube has no hole and no key "${k}"`);
+    if (kind === 'strings') for (const { name, note, f } of all) { const sounds = midi(full.open[f.on]) + f.at; if (sounds !== note) say(id, `${name}: place ${f.at} on string ${f.on + 1} is another note`); }
+    if (/^(valves|slide)$/.test(kind) && all.length && !oneTube(all.map(({ note, f }) => note + longer(kind, f)))) say(id, 'not all its notes are in one tube: look at the valves or at the places of the slide');
+  }
+  for (const { who, piece, own, page, part } of parts) {
+    const h = handsOf(facts, { who, page, part }, piece, own), { lines, kind, usual } = h.row, why = `${piece}: ${who.id}${own ? ', own part' : ''}`; if (!players[who.id] && kind && !usual) say(who.id, 'it has only the fingers of its family, and no word says so');
+    if (/^(piano|bars|drum)$/.test(kind)) { const line = lines?.[wayOf(piece, own)]; if (!line) { say(why, `needs a line "${wayOf(piece, own)}" in data/fingers.json`); continue; } const bars = line.split(' '), signs = new Set(page.notes.map(n => String(n.sign))); page.row.bars.forEach((b, i) => { const n = b.els.filter(e => e.pitches && signs.has(signOf(e.startChar))).length, m = signsOf(bars[i] ?? '').length; if (n !== m) say(why, `bar ${i + 1} has ${n} notes, and ${m} signs in data/fingers.json`); }); }
+    else for (const n of h.notes) if (!n.f && !n.why) say(why, `no fingering for the written note ${named(n)} in data/fingers.json, and no word why`);
+  }
+  return { faults: [...out], family: [...everybody.keys()].filter(id => !players[id]) };
+}
+
 /** All files of the folder: [{ name, file }]. */
 export const load = (names = fs.existsSync(FOLDER) ? fs.readdirSync(FOLDER).filter(f => f.endsWith('.json')).map(f => path.join(FOLDER, f)) : []) => names.map(n => ({ name: path.basename(n), file: JSON.parse(fs.readFileSync(n, 'utf8')) }));
 
@@ -139,7 +178,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const BANDS = path.join(ROOT, 'data/ensembles.json'), isBands = f => path.resolve(f) === BANDS; if (fs.existsSync(BANDS) && (!named.length || named.some(isBands))) { const all = new Set(load().flatMap(f => f.file.items.map(i => i.id))), notes = path.join(ROOT, 'data/scores'), bad = ensembleFaults(JSON.parse(fs.readFileSync(BANDS, 'utf8')), all, new Set(fs.existsSync(notes) ? fs.readdirSync(notes).filter(f => f.endsWith('.abc')).map(f => f.slice(0, -4)) : [])); for (const x of bad) console.log(`ensembles: ${x}`); m += bad.length; if (!bad.length) console.log('ensembles, no faults'); }
   const PLAY = path.join(ROOT, 'data/play'), isPlay = f => path.dirname(path.resolve(f)) === PLAY, guides = named.length ? named.filter(isPlay) : fs.existsSync(PLAY) ? fs.readdirSync(PLAY).map(f => path.join(PLAY, f)) : [];
   if (guides.length) { const all = new Set(load().flatMap(f => f.file.items.map(i => i.id))), moves = new Set(JSON.parse(fs.readFileSync(path.join(PLAY, 'body.json'), 'utf8')).exercises.map(e => e.id)); let k = 0; for (const f of guides) for (const x of playFaults(JSON.parse(fs.readFileSync(f, 'utf8')), all, moves)) { console.log(`play/${path.basename(f)}: ${x}`); k++; } console.log(k ? `${k} faults in the guides` : `${guides.length} files of guides, no faults`); m += k; }
-  const BAND = path.join(ROOT, 'data/band'), isBand = f => path.dirname(path.resolve(f)) === BAND; if (!named.length || named.some(isBand)) { const bad = await bandFaults(new Map(load().flatMap(f => f.file.items.map(i => [i.id, i]))), JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sounds.json'), 'utf8'))); for (const x of bad) console.log(`band: ${x}`); m += bad.length; if (!bad.length) console.log('the pieces for a band, no faults'); }
+  const BAND = path.join(ROOT, 'data/band'), FINGERS = path.join(ROOT, 'data/fingers.json'), isBand = f => path.dirname(path.resolve(f)) === BAND || path.resolve(f) === FINGERS; if (!named.length || named.some(isBand)) { const all = new Map(load().flatMap(f => f.file.items.map(i => [i.id, i]))), bad = await bandFaults(all, JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sounds.json'), 'utf8'))); for (const x of bad) console.log(`band: ${x}`); m += bad.length; if (!bad.length) console.log('the pieces for a band, no faults');
+    const { faults: wrong, family } = fingerFaults(await bandParts(all), JSON.parse(fs.readFileSync(FINGERS, 'utf8'))); for (const x of wrong) console.log(`fingers: ${x}`); for (const id of family) console.log(`fingers: ${id} has no line of its own, so the page shows the usual way of its family`); m += wrong.length; if (!wrong.length) console.log('the fingers of all players in all pieces, no faults'); }
   const other = f => !isPart(f) && !isBands(f) && !isPlay(f) && !isBand(f); if (named.length && !named.some(other)) process.exit(m ? 1 : 0);
   const LANDS = path.join(ROOT, 'data/regions.json'); if (!named.length) { const bad = regionFaults(JSON.parse(fs.readFileSync(LANDS, 'utf8')), new Map(load().flatMap(f => f.file.items.map(i => [i.id, i.home?.region])))); for (const x of bad) console.log(`regions: ${x}`); m += bad.length; if (!bad.length) console.log('regions, no faults'); }
   const own = named.filter(other), files = load(own.length ? own : undefined), ids = new Set([...files, ...(own.length ? load() : [])].flatMap(f => f.file.items.map(i => i.id)));

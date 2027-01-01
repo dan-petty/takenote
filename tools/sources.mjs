@@ -18,7 +18,7 @@ export function text() {
     const at = Object.keys(SCORES).find(k => u.includes(`/${k}/`)); if (!at) throw new Error(`tools/scores/recipes.json: ${q.id} comes from a source without a known license`);
     return `| ${cell(q.name)}, ${cell(q.by)} | ${by === 'hand' ? 'Typed for this project and compared with ' : ''}${link(SCORES[at], `https://github.com/${at.replace('/master/', '/tree/master/')}`)} | ${license('CC0 1.0')} |`; }).filter(Boolean);
   const along = json('band/pieces', { pieces: [] }).pieces.map(p => `| ${cell(p.name)}, ${cell(p.by)} | ${p.sources.map(r => `${link(r.title, r.url)}, ${cell(r.publisher)}`).join('; ')} | [MIT](LICENSE) |`);
-  const refs = l => new Set(l.flatMap(d => (d.refs || []).map(r => r.url))).size, plays = names('data/play').map(f => json(`play/${f.slice(0, -5)}`, {})), facts = [...GROUPS, ...WORLD].map(g => json(`instruments/${g}`, {})), stories = json('regions', { items: [] }), tips = json('tips', { tips: {} }), parts = names('data/parts').map(f => json(`parts/${f.slice(0, -5)}`, {})), heard = rows(true), made = rows(false), part = (title, words, head, l) => (l.length ? `## ${title}\n\n${words}\n\n| ${head.join(' | ')} |\n| ${head.map(() => '---').join(' | ')} |\n${l.join('\n')}\n\n` : '');
+  const refs = l => new Set(l.flatMap(d => (d.refs || []).map(r => r.url))).size, plays = names('data/play').map(f => json(`play/${f.slice(0, -5)}`, {})), facts = [...GROUPS, ...WORLD].map(g => json(`instruments/${g}`, {})), stories = json('regions', { items: [] }), tips = json('tips', { tips: {} }), hands = json('fingers', { players: {}, sources: {} }), parts = names('data/parts').map(f => json(`parts/${f.slice(0, -5)}`, {})), heard = rows(true), made = rows(false), part = (title, words, head, l) => (l.length ? `## ${title}\n\n${words}\n\n| ${head.join(' | ')} |\n| ${head.map(() => '---').join(' | ')} |\n${l.join('\n')}\n\n` : '');
   return `# Sources
 
 \`node tools/sources.mjs\` writes this file from the sources in \`data/\`. Do not edit it by hand.
@@ -34,6 +34,7 @@ The texts were written for this project. Each fact has a link to its source, on 
 - Ensembles: ${ensembles.items.length} ensembles with ${refs([ensembles])} sources, in \`data/ensembles.json\`.
 ${plays.length ? `- How to play: the guides and ${plays.reduce((n, f) => n + (f.exercises?.length || 0), 0)} exercises with ${refs(plays)} sources, in \`data/play/\`.\n` : ''}- Ideas: ${questions.length} questions with ${refs(fields)} sources, in \`data/ideas/\`.
 - Tips for somebody who plays along: ${Object.values(tips.tips).flatMap(Object.values).length} tips with ${refs([tips])} sources, in \`data/tips.json\`.
+- Fingerings for who plays along: ${Object.keys(hands.players).length} players with ${Object.keys(hands.sources).length} sources, in \`data/fingers.json\`.
 - Take part: ${join.ways.length} ways with ${refs([join])} sources, in \`data/ideas/take-part.json\`.
 - Regions of the world: ${stories.items.length} stories with ${refs([stories])} sources, in \`data/regions.json\`.
 - The map of the page World: the shapes of the land come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain. \`node tools/land.mjs\` made them simpler. The projection is Equal Earth by B. Šavrič, T. Patterson and B. Jenny, [The Equal Earth map projection](https://doi.org/10.1080/13658816.2018.1504949), 2018.

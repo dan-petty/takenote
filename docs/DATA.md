@@ -152,11 +152,50 @@ A need is one of the choices in `MENUS` of `src/core/join.js`, for example `eyes
 
 Take a tune from a print whose composer died more than 70 years ago, and write the arrangement yourself. `node tools/check.mjs` counts the beats of each bar. It also looks for a breath: no wind player of the band has more than 9.5 seconds at the slow tempo without a comma (`!breath!`) or a rest. And each instrument needs a sound near each of its notes.
 
+A new piece also needs its [fingers](#fingers-for-who-plays-along).
+
 ## Tips for who plays along
 
 `data/tips.json` has one tip for each family of instruments and each problem that the ear of the page hears often enough: `tips.<family>.<problem>` with a `text` and its `refs`. The families are those of `src/sound/problems.js`. `up` and `down` are for a tone that is an octave too high or too low, `lip` for another note that brass can make with the same valves, and `high` and `low` for the tuning. See [The ear](SOUND.md#the-ear).
 
 Write a question or one thing to try, in the words of a friendly teacher, and take it from a teacher or a maker. Without a source there is no tip here: then the page has plain words of its own, in `src/core/advice.js`. After a round the page shows one tip at most.
+
+## Fingers for who plays along
+
+`data/fingers.json` says what the hands of each player of "Play along" do for each note: `players.<id>` has one line for each of them. `{ "as": "flute" }` has the same fingers as the flute, and only what is different stands beside it. All notes are the written ones, those that the player reads.
+
+| Field | What to write |
+| --- | --- |
+| `kind` | `tube` (holes and keys), `valves`, `slide`, `strings`, `harmonica`, `piano`, `bars` or `drum`. `null` is for who has no fingers to show, such as a singer |
+| `notes` | One fingering for each note. Its form is in the table below |
+| `other` | More ways for a note, each with the words when it is good: `"E4": [["3", "quick change"]]`. The visitor sees them when he touches the card |
+| `why` | Why the instrument does not have a note: `"F#5": "not on this harmonica"` |
+| `lines` | For `piano`, `bars` and `drum`: one line for each piece and part, such as `"joy tune"` and `"joy own"` |
+| `usual` | For a fingering that is not certain: the `family` whose usual way it is, and the `words` for who has another instrument. With `notes` it counts only for these notes |
+| `words` | One kind sentence for who has no fingers to show |
+| `sources` | The names of its sources in `sources` of the same file |
+
+| Kind | One fingering | More fields |
+| --- | --- | --- |
+| `tube` | `"T 1 2 3/"`: what is pressed. `3/` is a hole that is half open, and `"open"` is no finger | `tube`: its drawing in `TUBES` of `src/core/grips.js`, which has the names of all holes and keys |
+| `valves` | `"1 3"` or `"open"` | `valves`: how many |
+| `slide` | `"4"`, or `"T 1"` with the valve of the left thumb | `places`: how many |
+| `strings` | `[1, 4, 2, "high"]`: the string (0 is the lowest one), the half steps above the open string, the finger, and a word if it needs one | `strings`, `open`: the names and the notes of the open strings. `frets`, `tapes` (where teachers stick them), `short` (the string of a banjo that begins at a fret). `positions` and `in`: another place of the hand for some parts |
+| `harmonica` | `"4 blow"` or `"4 draw"` | `holes`: how many |
+
+A line for keys, bars and drums has one sign for each note, and a space between two bars: `"3345 >5432 ."`. 1 is the thumb and 5 the little finger. On bars and drums it is `R` or `L`. `>` means that the hand moves to a new place, and a point is a bar without a note.
+
+Write a fingering only with a source, and look for a second one. Where good teachers differ, take the way of most books for beginners, and write the other way in `other`. No way is called wrong.
+
+Makers build some instruments in different ways: an ocarina, or a recorder with German holes. Then show the usual way of the family and say so in `usual`. The page writes "The usual way for an ocarina with eleven or twelve holes. Yours can differ: see the sheet that came with it."
+
+A player without a line of his own gets the usual way of his family. `families` has them. Its keys are a group of the library, such as `bowed`, or the beginning of a number in the classification of instruments, such as `421.221`. Without a family too, the page says that it has no pictures yet.
+
+`node tools/check.mjs` says in plain words what is missing:
+
+- **A new piece:** for who has notes, it names each written note that has no fingering yet. Keys, bars and drums need two new lines, or one if they have no part of their own. It also names each bar where the line has another number of signs.
+- **A new player:** it says that the page shows the usual way of his family. Write a line for him, and take away what is not certain.
+- It also finds a string and a fret that give another note, and valves that do not fit in one tube.
 
 ## Experiments
 
