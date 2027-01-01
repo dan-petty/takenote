@@ -51,8 +51,16 @@ export function guided(places, from = 0, speed = 1) {
   const out = []; let free = from; for (const [i, { at, text }] of places.entries()) { const begin = Math.max(at, free); if (begin >= (places[i + 1]?.at ?? Infinity)) continue; free = begin + reading(text, out.at(-1)?.text) * speed; out.push({ at: begin, text }); }
   return out;
 }
+/** How much of some stretches of the music, [{ edge, to }] in seconds, one has heard at second t. */
+export const heard = (blocks, t = Infinity) => blocks.reduce((n, b) => n + Math.max(0, Math.min(t, b.to) - b.edge), 0);
+/** Where one hears these stretches from second t on: there, at the beginning of the next stretch, or of the first one. Without a stretch there is nothing to hear, and no such second. */
+export const onward = (blocks, t) => { const b = blocks.find(b => t < b.to - .05); return b ? Math.max(t, b.edge) : blocks[0]?.edge; };
+/** For as long as perform() plays one stretch at a time: { list: the notes up to the end of the one in which second t stands, next: the beginning of the one after it, or null }. */
+export const today = (events, blocks, t) => { const k = blocks.findIndex(b => t < b.to - .05); return { list: events.filter(e => e.start < blocks[k].to - .01), next: blocks[k + 1]?.edge ?? null }; };
 /** A place in the music as on a clock: 2:25. */
 export const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+/** The same in words: "24 seconds", "1 minute 3 seconds". */
+export const lasting = t => { const n = Math.max(1, Math.round(t)), some = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`; return n < 60 ? some(n, 'second') : `${some(Math.floor(n / 60), 'minute')}${n % 60 ? ` ${some(n % 60, 'second')}` : ''}`; };
 /** The words at a time. */
 export const wordsAt = (list, time) => (list.findLast(w => w.at <= time + .02) ?? list[0])?.text ?? '';
 

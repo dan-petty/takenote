@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { BAR, BEAT, CHORDS, clock as shown, dies, few, gentle, guided, hold, inTurn, joined, listed, reading, share, spare, stroll, together, told, voiced, who, wordsAt } from './pace.js';
+import { BAR, BEAT, CHORDS, clock as shown, dies, few, gentle, guided, heard, hold, inTurn, joined, lasting, listed, onward, reading, share, spare, stroll, together, told, voiced, who, wordsAt } from './pace.js';
 const near = (a, b, d = 1e-6) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`), rest = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
 /** Time passes only when the test says so. */
 const clock = t => { t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] }); return async sec => { await rest(); for (let k = 0; k < Math.round(sec * 20); k++) { t.mock.timers.tick(50); await rest(); } }; };
@@ -75,3 +75,7 @@ test('the words of a place come with it and stay until they are read', () => {
   assert.deepEqual(guided(places, 21).map(w => w.text), says.slice(1), 'a jump begins with the words of its place'); assert.equal(at(21)[0], 21); assert.deepEqual(guided(places, 19).map(w => w.text), [says[0], says[2]], 'a place that is over before anyone could read on is left out'); assert.deepEqual(guided(places, 30), [{ at: 30, text: says[2] }]);
 });
 test('a place in the music reads as on a clock', () => assert.deepEqual([0, 9.99, 42, 60, 145.1].map(shown), ['0:00', '0:09', '0:42', '1:00', '2:25']));
+test('some stretches of a piece: how much of them one has heard, and where one goes on', () => {
+  const two = [{ edge: 10, to: 14 }, { edge: 30, to: 45 }]; assert.deepEqual([0, 12, 20, 33, 99].map(t => heard(two, t)), [0, 2, 4, 7, 19]); assert.equal(heard(two), 19); assert.equal(heard([]), 0);
+  assert.deepEqual([0, 12, 13.98, 20, 31, 60].map(t => onward(two, t)), [10, 12, 30, 30, 31, 10]); assert.equal(onward([], 3), undefined, 'nobody plays, and there is no such second'); assert.deepEqual([.2, 1.4, 24.4, 60, 145].map(lasting), ['1 second', '1 second', '24 seconds', '1 minute', '2 minutes 25 seconds']);
+});
