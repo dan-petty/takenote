@@ -151,7 +151,7 @@ export class Aid {
 /** One note after the piece, around 0 0, and the ring has the radius 1. The ring is what the music asks, the dot is the sound: up and down is the pitch, its size is the volume, left is early and right is late. A ring without a dot: the page heard no tone, or is not sure. */
 export function drawn(n, { sign = null, kind, seen = 0, letter = '' }) {
   const ring = '<circle class="o" r="1"/>', f = v => +v.toFixed(3); if (/squeak|split|scratch/.test(sign)) return ZIGZAG; /* no ring: it would hide the points */ if (/other|octave/.test(sign)) return `${ring}<text y=".45">${letter}</text>`; if (!n.heard || /missed|unsure/.test(sign)) return ring;
-  const v = swell(n.heard.v), e = n.yes ? least(v) : v, x = sign === 'early' ? -1 : sign === 'late' ? 1 : 0, y = -held(lift(seen, kind), e); return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(e)})"><circle class="d" r="1"/>${n.yes ? CHECK : ''}</g>${ring}`;
+  const v = swell(n.heard.v), e = n.yes ? least(v) : v, x = sign === 'early' ? -1 : sign === 'late' ? 1 : 0, y = -held(lift(seen, kind), e), dot = inner => `<g transform="translate(${f(x)} ${f(y)}) scale(${f(e)})">${inner}</g>`; return `${dot('<circle class="d" r="1"/>')}${ring}${n.yes ? dot(CHECK) : ''}`; /* the check mark lies over the ring, which would cut it into pieces */
 }
 
 /** The same picture for the one long note, alone and large, with one word below it. node: its size is the picture. */

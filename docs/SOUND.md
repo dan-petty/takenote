@@ -330,7 +330,7 @@ While one plays, a ring and a dot stand under the notes. The ring is what the mu
 - **It says nothing when it is not sure**: for a sound shorter than .12 s, for a pitch far away that does not stand for .2 s, and for the volume while the band covers the microphone.
 - **It is calm.** The pitch is the middle of .18 s, and of .34 s for a voice, so a vibrato does not shake the dot. Nothing flashes and nothing but the dot moves. Who wants less motion gets five heights and three sizes, and a change each .4 s at most.
 - **No color says anything alone.** Place and size say it, and the long note and the list after the piece say it in words too.
-- **No sign is red.** The dots, the strong rings and the zigzag have the ink of the page. The color of sound is red in most styles, and a person who plays reads red signs as mistakes.
+- **No sign is red.** The dots, the strong rings and the zigzag have the ink of the page. The check mark lies over the dot and the ring, because a ring in the same ink would cut it into pieces. The color of sound is red in most styles, and a person who plays reads red signs as mistakes.
 
 ### The judge
 
