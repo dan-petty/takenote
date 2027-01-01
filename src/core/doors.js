@@ -9,7 +9,7 @@ export const says = ({ scene, arg }, title) => {
     field: arg ? `Click to read about it${it ? `: ${it}` : ''}.` : 'Click to see all instruments.',
     workshop: it ? `Click to take apart and play: ${it}.` : 'Click to take it apart and play it.',
     play: it ? `Click to see how one plays: ${it}.` : 'Click to see how one plays it.',
-    stage: 'Click to go to the stage.', range: 'Click to see it on the great keyboard.', sound: 'Click to see how the sound is made.', score: 'Click to open the score.', practice: 'Click to practice.',
+    stage: 'Click to go to the stage.', world: arg ? `Click to see it on the map${it ? `: ${it}` : ''}.` : 'Click to see the map of the world.', range: 'Click to see it on the great keyboard.', sound: 'Click to see how the sound is made.', score: 'Click to open the score.', practice: 'Click to practice.',
     ideas: 'Click to read the views.', join: 'Click to see this way.',
   }[scene];
 };

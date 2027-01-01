@@ -1,0 +1,636 @@
+{
+  "asOf": "2027-01-01",
+  "items": [
+    {
+      "id": "west-africa",
+      "story": [
+        {
+          "text": "In many peoples of West Africa, griots are singers who know the history of their people by heart.",
+          "ref": 0
+        },
+        {
+          "text": "Some families have done this work for generations, and each teaches the next one.",
+          "ref": 0
+        },
+        {
+          "text": "Bassekou Kouyate of Mali comes from such a family, and in 2013 he and his band played the ngoni at the Proms in London.",
+          "ref": 31
+        }
+      ]
+    },
+    {
+      "id": "central-africa",
+      "story": [
+        {
+          "text": "In the Congo region, a slit drum such as the lokole plays music and also carries messages.",
+          "ref": 1
+        },
+        {
+          "text": "It can tell the villages around that somebody has died.",
+          "ref": 1
+        },
+        {
+          "text": "In Kinshasa, the band Konono Nº1 made the likembe electric, with the magnet of a car part in its microphone.",
+          "ref": 32
+        }
+      ]
+    },
+    {
+      "id": "east-africa",
+      "story": [
+        {
+          "text": "In Burundi the great drums are sacred, and they stood for the king. Fathers teach their sons to play them.",
+          "ref": 2
+        },
+        {
+          "text": "The kings are gone, but the drums still sound at national and local feasts and for important guests.",
+          "ref": 48
+        },
+        {
+          "text": "In Kenya, the electric guitars of a benga band play in the manner of the nyatiti, the lyre of the Luo.",
+          "ref": 33
+        }
+      ]
+    },
+    {
+      "id": "southern-africa",
+      "story": [
+        {
+          "text": "Near the Zambezi, people made instruments with tongues of metal for the thumbs about 1,300 years ago.",
+          "ref": 3
+        },
+        {
+          "text": "The San of the Kalahari can turn a hunting bow into a musical one.",
+          "ref": 4
+        },
+        {
+          "text": "Thomas Mapfumo of Zimbabwe put the mbira on the stage beside electric guitars, drums and horns.",
+          "ref": 3
+        }
+      ]
+    },
+    {
+      "id": "north-africa",
+      "story": [
+        {
+          "text": "The Gnawa music of Morocco comes from West Africans who were brought there into slavery.",
+          "ref": 5
+        },
+        {
+          "text": "It is played through the night at a lila, a gathering for prayer and healing.",
+          "ref": 5
+        },
+        {
+          "text": "Each year its masters play with jazz and rock musicians at a large festival in Essaouira.",
+          "ref": 34
+        }
+      ]
+    },
+    {
+      "id": "west-asia",
+      "story": [
+        {
+          "text": "The oldest stringed instruments that we still have are lyres and a harp from graves at Ur in Iraq, more than 4,500 years old.",
+          "ref": 6
+        },
+        {
+          "text": "The lutes of Europe grew out of the oud.",
+          "ref": 7
+        },
+        {
+          "text": "Today three brothers from Nazareth play as Le Trio Joubran, each of them with an oud.",
+          "ref": 35
+        }
+      ]
+    },
+    {
+      "id": "central-asia",
+      "story": [
+        {
+          "text": "The kobyz has two strings of horsehair. It was once a sacred instrument of shamans, and Karakalpak bards still sing long epics to it.",
+          "ref": 8
+        },
+        {
+          "text": "The fiddle with the head of a horse, the morin khuur, is a sign of Mongolia.",
+          "ref": 9
+        },
+        {
+          "text": "The metal band The Hu from Ulaanbaatar plays it today, together with throat singing.",
+          "ref": 36
+        }
+      ]
+    },
+    {
+      "id": "south-asia",
+      "story": [
+        {
+          "text": "The Natya Shastra, a book of India that is about 2,000 years old, is about theater, dance and music.",
+          "ref": 10
+        },
+        {
+          "text": "Seven of its chapters explain scales, singing and instruments.",
+          "ref": 10
+        },
+        {
+          "text": "Each December, halls all over Chennai are full of music: one season had more than 1,200 concerts and dances.",
+          "ref": 37
+        }
+      ]
+    },
+    {
+      "id": "southeast-asia",
+      "story": [
+        {
+          "text": "On Java and Bali, people play together in a gamelan, mostly on bars, gongs and drums.",
+          "ref": 11
+        },
+        {
+          "text": "A bronze drum from northern Vietnam shows what looks like groups of gongs, more than 2,000 years ago.",
+          "ref": 12
+        },
+        {
+          "text": "In 2023, 15,110 people played the angklung together in a stadium in Jakarta.",
+          "ref": 38
+        }
+      ]
+    },
+    {
+      "id": "east-asia",
+      "story": [
+        {
+          "text": "At Jiahu in China, people played flutes made of the wing bones of cranes more than 7,000 years ago.",
+          "ref": 13
+        },
+        {
+          "text": "In Seoul in 1978, four musicians brought the drums and gongs of Korean villages into a small theater, and samul nori was born.",
+          "ref": 14
+        },
+        {
+          "text": "Kawai, Roland and Yamaha, makers of pianos and synthesizers, all have their main offices in Hamamatsu in Japan.",
+          "ref": 39
+        }
+      ]
+    },
+    {
+      "id": "oceania",
+      "story": [
+        {
+          "text": "Hirini Melbourne, Richard Nunns and others brought the taonga pūoro back, the instruments of the Māori, and today one hears them in chamber music, opera and hip hop.",
+          "ref": 15
+        },
+        {
+          "text": "In the middle islands of Vanuatu, tall slit drums stand upright, and carvings on them show spirits.",
+          "ref": 16
+        },
+        {
+          "text": "The band Yothu Yindi put the yidaki, as the Yolŋu call their didgeridoo, beside guitars and drums, and its song Treaty was a hit in 1991.",
+          "ref": 40
+        }
+      ]
+    },
+    {
+      "id": "north-america",
+      "story": [
+        {
+          "text": "The banjo comes from instruments that enslaved people from West and Central Africa made in North America and the Caribbean, of split gourds with skins.",
+          "ref": 17
+        },
+        {
+          "text": "Many Native American flutes have two rooms for the air inside: one for the breath and one for the tone.",
+          "ref": 18
+        },
+        {
+          "text": "In New York, DJ Kool Herc used two copies of one record to make its drum part longer, and hip hop grew out of that.",
+          "ref": 41
+        }
+      ]
+    },
+    {
+      "id": "central-america-and-caribbean",
+      "story": [
+        {
+          "text": "Steelpans were born in Trinidad in the 1930s and 1940s, after bands that beat sticks of bamboo on the ground, and they are played at Carnival.",
+          "ref": 19
+        },
+        {
+          "text": "The marimba has its roots in Africa, and in 1978 Guatemala made it its national instrument.",
+          "ref": 49
+        },
+        {
+          "text": "On the Plaza Garibaldi in Mexico City, mariachi bands play by day and by night.",
+          "ref": 50
+        }
+      ]
+    },
+    {
+      "id": "south-america",
+      "story": [
+        {
+          "text": "Around Lake Titicaca, two players share one melody on the siku, a panpipe in two halves.",
+          "ref": 20
+        },
+        {
+          "text": "The charango came after Spanish string instruments had arrived in the Andes, and it was often made with the shell of an armadillo.",
+          "ref": 21
+        },
+        {
+          "text": "Black musicians of Peru made the cajón. Paco de Lucía took one from there to Spain in 1977, and flamenco uses it today.",
+          "ref": 42
+        }
+      ]
+    },
+    {
+      "id": "western-europe",
+      "story": [
+        {
+          "text": "Adolphe Sax from Belgium moved to Paris in 1842.",
+          "ref": 22
+        },
+        {
+          "text": "Four years later he patented the saxophone, in sizes from very high to very low.",
+          "ref": 22
+        },
+        {
+          "text": "In Ireland, players of the uilleann pipes fill the bag with a small bellows below the arm, and some of them talk or sing while they play.",
+          "ref": 43
+        }
+      ]
+    },
+    {
+      "id": "central-europe",
+      "story": [
+        {
+          "text": "Many people say that Johann Christoph Denner of Nuremberg invented the clarinet, but this is not proved.",
+          "ref": 23
+        },
+        {
+          "text": "In and around Markneukirchen in Germany, people have made instruments for four centuries.",
+          "ref": 24
+        },
+        {
+          "text": "Shepherds in Slovakia played the fujara, a flute as tall as a person, and today it is on the stages of festivals.",
+          "ref": 44
+        }
+      ]
+    },
+    {
+      "id": "southern-europe",
+      "story": [
+        {
+          "text": "Since the 16th century, families such as the Amati and later Antonio Stradivari made violins in Cremona.",
+          "ref": 25
+        },
+        {
+          "text": "Bartolomeo Cristofori, who worked for a prince in Florence, invented the piano.",
+          "ref": 26
+        },
+        {
+          "text": "In the Balkans, singers of several peoples still tell long epic songs to a fiddle with one string, the gusle or lahuta.",
+          "ref": 45
+        }
+      ]
+    },
+    {
+      "id": "eastern-europe",
+      "story": [
+        {
+          "text": "In Ukraine, blind singers walked from place to place and sang to the kobza or the wheel lyre. Since the 1980s their guilds teach this art again.",
+          "ref": 27
+        },
+        {
+          "text": "The balalaika of Russia has a body with three corners, and mostly two of its three strings have the same note.",
+          "ref": 28
+        },
+        {
+          "text": "In 1920 the Russian physicist Leon Theremin invented an instrument that one plays without touching it.",
+          "ref": 46
+        }
+      ]
+    },
+    {
+      "id": "northern-europe",
+      "story": [
+        {
+          "text": "The Finnish kantele has sisters around the Baltic Sea: the kannel, the kokles, the kanklės and the gusli.",
+          "ref": 29
+        },
+        {
+          "text": "Horns of the Bronze Age, called lurs, were found in bogs of Denmark and Germany, often two and two.",
+          "ref": 30
+        },
+        {
+          "text": "In Sweden, a network of players and makers keeps the nyckelharpa alive, and in 2023 UNESCO named it as a good example.",
+          "ref": 47
+        }
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "Griot",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Griot",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lokole",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lokole",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Royal Drummers of Burundi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Royal_Drummers_of_Burundi",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Mbira",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mbira",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Musical bow",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Musical_bow",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gnawa music",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gnawa_music",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lyres of Ur",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lyres_of_Ur",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oud",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oud",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kobyz",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kobyz",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Morin khuur",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Morin_khuur",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Natya Shastra",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Natya_Shastra",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gamelan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gamelan",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Gong",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gong",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Jiahu",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jiahu",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Samul nori",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Samul_nori",
+      "read": "2027-01-01"
+    },
+    {
+      "title": "Taonga pūoro",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Taonga_p%C5%ABoro",
+      "read": "2027-01-01"
+    },
+    {
+      "title": "Slit drum",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Slit_drum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Banjo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Banjo",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Native American flute",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Native_American_flute",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Steelpan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Steelpan",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Siku (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Siku_(instrument)",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Charango",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Charango",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Adolphe Sax",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Adolphe_Sax",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Johann Christoph Denner",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Johann_Christoph_Denner",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Markneukirchen",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Markneukirchen",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Cremona",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cremona",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bartolomeo Cristofori",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bartolomeo_Cristofori",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Safeguarding programme of kobza and wheel lyre tradition",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/BSP/safeguarding-programme-of-kobza-and-wheel-lyre-tradition-02136",
+      "read": "2027-01-01"
+    },
+    {
+      "title": "Balalaika",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Balalaika",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Kantele",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kantele",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lur",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lur",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassekou Kouyate",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bassekou_Kouyate",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Konono Nº1",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Konono_N%C2%BA1",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Benga music",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Benga_music",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Gnaoua World Music Festival",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gnaoua_World_Music_Festival",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Le Trio Joubran",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Le_Trio_Joubran",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "The Hu",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Hu",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Madras Music Season",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Madras_Music_Season",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Angklung",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Angklung",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Hamamatsu",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hamamatsu",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Yothu Yindi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yothu_Yindi",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "DJ Kool Herc",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/DJ_Kool_Herc",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Cajón",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Caj%C3%B3n",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Uilleann pipes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uilleann_pipes",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Fujara",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fujara",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Gusle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gusle",
+      "read": "2027-01-01"
+    },
+    {
+      "title": "Theremin",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Theremin",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Nyckelharpa",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nyckelharpa",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Ritual dance of the royal drum",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/ritual-dance-of-the-royal-drum-00989",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Marimba",
+      "publisher": "Musical Instruments Museum, Brussels",
+      "url": "https://www.mim.be/en/collection-piece/marimba",
+      "read": "2026-12-31"
+    },
+    {
+      "title": "Plaza Garibaldi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Plaza_Garibaldi",
+      "read": "2026-12-31"
+    }
+  ]
+}

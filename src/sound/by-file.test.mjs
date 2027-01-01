@@ -25,6 +25,10 @@ test('a short touch is a short note, and a note that waits needs no mixer', asyn
   const p = studio(); await p.expect('cornett', [60, 62]); assert.equal(made.length, 2); const mix = p.mixer, seen = []; p.mixer = mix.then(send => (m, over) => { seen.push(m); return send(m, over); }); const v = p.play('cornett', 60); await sleep(.15); v.stop(); await over(v);  assert.ok(!seen.some(m => m.notes));
   await until(() => made.length === 3, 'the same note waits again'); p.silence();
 });
+test('a tone of a scale of its own waits for its key like each other, and it sounds at its own pitch', async () => {
+  const p = studio(), low = { note: 62, bend: -.4 }, seen = [], parts = p.parts.bind(p); p.parts = async (s, n) => { const l = await parts(s, n); seen.push(...l.map(q => q.more.hz)); return l; }; await p.expect('cornett', [low, 62]); assert.equal(made.length, 2, 'the two pitches of one key are two sounds'); assert.ok(Math.abs(seen[0] - 440 * 2 ** ((61.6 - 69) / 12)) < 1e-6);
+  const [el] = made, v = p.play('cornett', 62, { bend: -.4 }); await sleep(.01); assert.ok(!el.paused, 'its element was there'); await until(() => made.length === 3, 'the same tone waits again'); assert.ok(p.first.has('cornett 62 -0.4 ')); p.silence(); await over(v);
+});
 test('an answer that was expected begins at once, ends by itself after its length, and waits again', async () => {
   const p = studio(), o = { dur: .3, force: .75 }; await p.expect('cornett', [60], o); const [el] = made, v = p.play('cornett', 60, o); await sleep(.005); assert.ok(!el.paused, 'its element was there'); assert.equal(sounding().length, 1); const { tops } = v.of; assert.ok(tops[1] > .02 && tops.length > 10 && tops.slice(7).every(t => t < .001), `${tops}`);
   await until(() => made.length === 2, 'the same answer waits again'); p.play('cornett', 60, { ...o, dur: .6 }); await until(() => made.length === 3, 'another length is another sound'); p.silence();

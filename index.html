@@ -38,7 +38,7 @@ if (!HTMLScriptElement.supports?.('importmap')) addEventListener('DOMContentLoad
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&family=Grenze+Gotisch:wght@600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Petit+Formal+Script&family=Besley:wght@400..900&family=Vast+Shadow&family=League+Spartan:wght@400..700&family=Limelight&family=Libre+Franklin:wght@400..900&family=Barlow:wght@400;500;600&family=Baumans&family=Instrument+Sans:wght@400..700&family=Instrument+Serif&family=Source+Code+Pro:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Serif&text=%E2%99%AD%E2%99%AE%E2%99%AF&display=swap">
 <link rel="stylesheet" href="src/app.css" onerror="this.onerror=null;this.href='src/app.css?again'">
-<link rel="stylesheet" href="src/scenes/range.css"><link rel="stylesheet" href="src/scenes/sound.css"><link rel="stylesheet" href="src/scenes/score.css"><link rel="stylesheet" href="src/scenes/practice.css"><link rel="stylesheet" href="src/scenes/play.css"><link rel="stylesheet" href="src/scenes/practice/conduct.css"><link rel="stylesheet" href="src/scenes/ideas.css"><link rel="stylesheet" href="src/scenes/join.css"><link rel="stylesheet" href="src/core/sheet.css">
+<link rel="stylesheet" href="src/scenes/range.css"><link rel="stylesheet" href="src/scenes/sound.css"><link rel="stylesheet" href="src/scenes/score.css"><link rel="stylesheet" href="src/scenes/practice.css"><link rel="stylesheet" href="src/scenes/play.css"><link rel="stylesheet" href="src/scenes/practice/conduct.css"><link rel="stylesheet" href="src/scenes/practice/play.css"><link rel="stylesheet" href="src/scenes/ideas.css"><link rel="stylesheet" href="src/scenes/join.css"><link rel="stylesheet" href="src/core/sheet.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
 <!-- preload: made by tools/preload.mjs -->
 <link rel="modulepreload" href="src/app.js">
@@ -87,11 +87,11 @@ if (!HTMLScriptElement.supports?.('importmap')) addEventListener('DOMContentLoad
 <link rel="modulepreload" href="src/sound/way.js">
 <link rel="modulepreload" href="src/keys.js">
 <link rel="modulepreload" href="src/core/notes.js">
-<link rel="modulepreload" href="src/core/report.js">
-<link rel="modulepreload" href="src/core/pages.js">
 <link rel="modulepreload" href="src/core/phone.js">
 <link rel="modulepreload" href="src/core/picture.js">
+<link rel="modulepreload" href="src/core/pages.js">
 <link rel="modulepreload" href="src/core/files.js">
+<link rel="modulepreload" href="src/core/report.js">
 <link rel="modulepreload" href="src/styles/ages.js">
 <link rel="modulepreload" href="src/styles/studio.js">
 <link rel="modulepreload" href="src/styles/lib.js">
@@ -103,7 +103,7 @@ if (!HTMLScriptElement.supports?.('importmap')) addEventListener('DOMContentLoad
 <link rel="modulepreload" href="src/styles/panel.js">
 <script>/* the first page is the scene stage: ask for its files too */
 if (/^(#stage(-.*)?)?$/.test(location.hash) && !/[?&](scene=(?!stage)|tour=)/.test(location.search)) {
-  for (const href of ["src/scenes/stage.js","src/core/charts.js","src/core/entrance.js","src/core/pace.js","src/core/glow.js","src/core/calm.js","src/core/rows.js","src/sound/perform.js","src/sound/click.js","src/sound/express.js","src/sound/steps.js","src/sound/places.js","src/core/bandstand.js","src/core/seating.js","src/instruments/small/index.js","src/instruments/build/player.js","src/instruments/build/shapes.js","src/instruments/small/bowed.js","src/instruments/build/crank-and-harp.js","src/instruments/small/brass.js","src/instruments/build/trumpets.js","src/instruments/build/bent-tubes.js","src/instruments/small/clarinets-and-saxophones.js","src/instruments/small/drums-and-effects.js","src/instruments/small/electric.js","src/instruments/build/electric.js","src/instruments/build/old-keys.js","src/instruments/small/electronic.js","src/instruments/small/flutes-and-oboes.js","src/instruments/build/doublereeds.js","src/instruments/small/keyboards.js","src/instruments/build/pianos.js","src/instruments/small/plucked.js","src/instruments/build/plucked.js","src/instruments/small/tuned-percussion.js","src/instruments/small/voice.js"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }));
+  for (const href of ["src/scenes/stage.js","src/core/charts.js","src/core/entrance.js","src/core/pace.js","src/core/glow.js","src/core/calm.js","src/core/rows.js","src/sound/perform.js","src/sound/click.js","src/sound/express.js","src/sound/steps.js","src/sound/places.js","src/core/bandstand.js","src/core/seating.js","src/instruments/small/index.js","src/instruments/build/player.js","src/instruments/build/shapes.js","src/instruments/small/bowed.js","src/instruments/build/crank-and-harp.js","src/instruments/small/plucked.js","src/instruments/build/plucked.js","src/instruments/small/keyboards.js","src/instruments/build/pianos.js","src/instruments/build/old-keys.js","src/instruments/small/flutes-and-oboes.js","src/instruments/build/doublereeds.js","src/instruments/small/clarinets-and-saxophones.js","src/instruments/small/brass.js","src/instruments/build/trumpets.js","src/instruments/build/bent-tubes.js","src/instruments/small/tuned-percussion.js","src/instruments/small/drums-and-effects.js","src/instruments/small/electric.js","src/instruments/build/electric.js","src/instruments/small/electronic.js","src/instruments/small/voice.js"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }));
   window.early = {}; /* app.data takes the answers from here: Safari would load a file twice for <link rel="preload" as="fetch"> */
   for (const f of ["ensembles","instruments/bowed","instruments/plucked","instruments/keyboards","instruments/flutes-and-oboes","instruments/clarinets-and-saxophones","instruments/brass","instruments/tuned-percussion","instruments/drums-and-effects","instruments/electric","instruments/electronic","instruments/voice"]) (early[f] = fetch(`data/${f}.json`)).catch(() => {});
 }

@@ -1,0 +1,222 @@
+{
+ "license": "MIT",
+ "about": "First pieces for a school band, each in two files: the band, in which each of the 13 players has a part of his own, and -tune.abc, in which each of them has the whole tune in his own octave. Both have the same bars. Tunes in the public domain. Arrangements: written for this page.",
+ "pieces": [
+  {
+   "id": "band-au-clair",
+   "name": "Au clair de la lune",
+   "by": "French song",
+   "year": "18th century",
+   "need": "Three notes",
+   "tempo": {
+    "calm": 60,
+    "usual": 84
+   },
+   "tip": "Play long, calm notes. A comma above the notes shows where you can breathe.",
+   "listen": "The low instruments ask a question, and the high instruments answer it. When does everybody play again?",
+   "learn": [
+    "three notes",
+    "quarter notes, half notes and a whole note",
+    "to breathe at the commas, after each second bar"
+   ],
+   "history": "This French song is from the 18th century, and nobody knows who wrote it. Édouard-Léon Scott recorded it in 1860, and nobody has found an older clear recording of a voice.",
+   "free": "The composer is unknown, and the tune was in print in Paris in 1811 (La Clé du Caveau, No. 46). The form that we use is in a book of 1883. We took only the tune from it, and the chords of the band are our own.",
+   "sources": [
+    {
+     "title": "La Clé du Caveau, No. 46 (scan of the print of 1811)",
+     "publisher": "Wikisource",
+     "url": "https://fr.wikisource.org/wiki/La_Cl%C3%A9_du_Caveau/46"
+    },
+    {
+     "title": "Vieilles chansons pour les petits enfants, 1883 (scan)",
+     "publisher": "Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Vieilles_Chansons_pour_les_petits_enfants,_,_avec_accompagnements_de_Ch.-M._Widor._Illustrations_(en_coul.)_par_M._B._de_Monvel_-_bpt6k9242773_(10_of_56).jpg"
+    },
+    {
+     "title": "Au clair de la lune",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Au_clair_de_la_lune"
+    },
+    {
+     "title": "The phonautograms of Édouard-Léon Scott de Martinville",
+     "publisher": "First Sounds",
+     "url": "http://www.firstsounds.org/sounds/scott.php"
+    }
+   ]
+  },
+  {
+   "id": "band-joy",
+   "name": "Ode to Joy",
+   "from": "Symphony No. 9, fourth movement",
+   "by": "Ludwig van Beethoven",
+   "year": "1824",
+   "need": "Five notes",
+   "tempo": {
+    "calm": 66,
+    "usual": 96
+   },
+   "tip": "Bars 1 to 3 come back two times. When you know them, you know more than half of the piece.",
+   "listen": "The low instruments begin, as in the symphony, and only soft clicks of the drummer go with them. Then more and more instruments come in.",
+   "learn": [
+    "five notes in a row",
+    "a long note with a dot and the short note after it"
+   ],
+   "part": {
+    "tip": "Does your part begin with a rest? Count: 1 2 3 4, 2 2 3 4, 3 2 3 4, 4 2 3 4.",
+    "learn": [
+     "to begin the piece, or to count four bars of rest and then come in"
+    ]
+   },
+   "history": "Beethoven finished his Symphony No. 9 in 1824, and this tune is from its last movement. In 1972 it also became the anthem of Europe.",
+   "choice": "In the symphony, bar 12 ends with a low note, and the next line begins one beat early. Ours stays in five notes and on the beat.",
+   "care": "Rhodesia also used this tune for its anthem, from 1974 to 1979.",
+   "free": "Beethoven died in 1827.",
+   "sources": [
+    {
+     "title": "Ode to Joy",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ode_to_Joy"
+    },
+    {
+     "title": "Symphony No. 9, a score from the Hauptstimme project (CC0)",
+     "publisher": "GitHub",
+     "url": "https://github.com/MarkGotham/Hauptstimme"
+    }
+   ]
+  },
+  {
+   "id": "band-morning",
+   "name": "Morning",
+   "from": "Peer Gynt",
+   "by": "Edvard Grieg",
+   "year": "1875",
+   "need": "Six notes, and three beats in a bar",
+   "tempo": {
+    "calm": 76,
+    "usual": 104
+   },
+   "tip": "Feel one big step in each bar: ONE two three.",
+   "listen": "The tune goes from player to player, like the first light of the day. Can you hear who has it now?",
+   "learn": [
+    "to count three beats in a bar",
+    "four short notes in a row"
+   ],
+   "part": {
+    "learn": [
+     "to play softly under the tune of another player",
+     "to take the tune when it is your turn"
+    ]
+   },
+   "history": "Edvard Grieg from Norway wrote this music in 1875 for the play Peer Gynt by Henrik Ibsen. In the play, the sun rises over the desert in Morocco.",
+   "free": "Grieg died in 1907. We took only his tune, and the chords of the band are our own.",
+   "sources": [
+    {
+     "title": "Peer Gynt Suite No. 1, piano score by Grieg (scan)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/31761045200615"
+    },
+    {
+     "title": "Morning Mood",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Morning_Mood"
+    },
+    {
+     "title": "Peer Gynt (Grieg)",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Peer_Gynt_(Grieg)"
+    }
+   ]
+  },
+  {
+   "id": "band-sakura",
+   "name": "Sakura, Sakura",
+   "by": "Japanese koto song",
+   "year": "first print 1888",
+   "need": "A scale from Japan, with half steps",
+   "tempo": {
+    "calm": 56,
+    "usual": 72
+   },
+   "tip": "The rests are music too. Let each long note ring to its end.",
+   "listen": "This tune uses only five different notes. At the end it comes back very softly, like an echo.",
+   "learn": [
+    "a scale from Japan",
+    "a bar that begins with a rest"
+   ],
+   "part": {
+    "learn": [
+     "new notes with flats",
+     "to play very softly"
+    ]
+   },
+   "history": "In Japan, beginners on the koto played this old tune, and nobody knows who made it. It was first printed in Tokyo in 1888, with new words. Sakura means cherry blossoms.",
+   "choice": "The end of this song exists in more than one form. We use the first print, and then we add an echo.",
+   "free": "The composer is unknown, and the first print is from 1888. We used that print and no later edition. The chords of the band are our own.",
+   "sources": [
+    {
+     "title": "Sōkyokushū, 1888, No. 2 (scan)",
+     "publisher": "National Diet Library, Tokyo",
+     "url": "https://dl.ndl.go.jp/pid/857651"
+    },
+    {
+     "title": "The changes of Sakura Sakura (in Japanese)",
+     "publisher": "ONTOMO, Ongaku no Tomo",
+     "url": "https://ontomo-mag.com/article/column/sakurasakura/"
+    },
+    {
+     "title": "Sakura Sakura",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sakura_Sakura"
+    }
+   ]
+  },
+  {
+   "id": "band-hero",
+   "name": "See, the Conquering Hero Comes",
+   "from": "Joshua",
+   "by": "George Frideric Handel",
+   "year": "1747",
+   "need": "Eight notes, one octave",
+   "tempo": {
+    "calm": 72,
+    "usual": 108
+   },
+   "tip": "Walk in place while you listen. Your feet show you the beat.",
+   "listen": "The first tune comes back at the end, with the full band and all the drums.",
+   "learn": [
+    "one octave",
+    "to march: even steps, one after the other",
+    "four short notes in a row"
+   ],
+   "easier": {
+    "clarinet": "The highest note crosses the break. Is it too early for that? Play your G two times in bars 6 and 22.",
+    "bass-clarinet": "The highest note crosses the break. Is it too early for that? Play your G two times in bars 6 and 22."
+   },
+   "history": "Handel wrote this chorus in 1747 for Joshua, a long work for singers and orchestra. Brass bands often played it when a new railway line opened.",
+   "care": "Handel later used this chorus in Judas Maccabaeus, a work that praised the Duke of Cumberland after the Battle of Culloden in 1746.",
+   "free": "Handel died in 1759. We took only his tune, and the chords of the band are our own.",
+   "sources": [
+    {
+     "title": "Joshua, vocal score, No. 59 (scan of the edition of Novello)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/31761034100388"
+    },
+    {
+     "title": "Joshua (Handel)",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Joshua_(Handel)"
+    },
+    {
+     "title": "Judas Maccabaeus (Handel)",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Judas_Maccabaeus_(Handel)"
+    },
+    {
+     "title": "Thine Be the Glory",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Thine_Be_the_Glory"
+    }
+   ]
+  }
+ ]
+}

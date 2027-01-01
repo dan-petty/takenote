@@ -37,6 +37,8 @@ export function guide(id, file) {
   const form = { ...base?.form, ...own.form, points: [...(own.form?.points || []), ...(base?.form?.points || []).filter(p => !own.form?.points?.some(q => q.at === p.at))] };
   return { ...(raw.as && { as: raw.as }), form, first: own.first || base?.first || [], ...Object.fromEntries(['technique', 'faults', 'grow', 'strong', 'special', 'watch'].map(k => [k, both(k)])), studies: sourced(file.studies || [], file.refs).filter(s => s.for.includes(id)) };
 }
+/** Is there a guide for it? The regional instruments of the world have none yet, so no button leads there. tools/data.test.mjs fails when that changes. */
+export const hasGuide = x => !x.world;
 /** Can one begin with it? Nobody begins with a siren or as a castrato: a guide without a time for the first weeks has no words for a child, and none for a way back. */
 export const begins = g => g.grow.some(x => x.when === STEPS[0][0]);
 /** A voice has no pads that grow old, and nobody can take it along to the doctor (`thing`). */

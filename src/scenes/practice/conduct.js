@@ -41,7 +41,7 @@ const mod = (a, n) => ((a % n) + n) % n, short = name => name.split(/[,(:]|\. /)
 
 export default {
   async build(app) {
-    const { eng, kit, side, sound, still, fold, data, setArg, rebuild, refresh, arg } = app, delay = delayOn(sound), models = new Map() /* the musicians that are ready: each level needs some of them again */, { T } = kit, [lib, file] = await Promise.all([library(data), data('ensembles')]), all = file.items.filter(e => e.piece?.score).sort((a, b) => a.year - b.year), ids = all.map(e => e.id), want = addressOf(arg, ids), memory = { done: {}, help: {}, ...device.get() }; if (!want.known) setArg('');
+    const { eng, kit, side, sound, still, fold, data, setArg, rebuild, refresh, arg } = app, delay = delayOn(sound), models = new Map() /* the musicians that are ready: each level needs some of them again */, { T } = kit, [lib, file] = await data('ensembles').then(f => Promise.all([library(data, f.items.flatMap(e => e.players.map(p => p.inst))), f])), all = file.items.filter(e => e.piece?.score).sort((a, b) => a.year - b.year), ids = all.map(e => e.id), want = addressOf(arg, ids), memory = { done: {}, help: {}, ...device.get() }; if (!want.known) setArg('');
     const panel = el('div', { id: 'part-panel', className: 'parts plain practice conduct' }); side.append(panel);
     let turn = 0; const show = async (level, piece) => { const mine = ++turn, says = panel.querySelector('.now'); setArg(slugOf(level, piece)); panel.inert = true; says.textContent = 'The players take their seats\u2026'; panel.scrollTop = 0; try { const c = await make(level, piece); if (mine === turn) { c.fill(); rebuild(c); } else c.end(); } finally { if (mine === turn) { panel.inert = false; says.textContent = ''; } } };
 

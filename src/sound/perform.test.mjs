@@ -57,3 +57,8 @@ test('the strokes of the MetroGnome go onto the tape with the notes, each with i
   const clicks = seen.list.filter(n => n.peak); assert.deepEqual(clicks.map(n => n.at), [.5, 2]); assert.ok(clicks[0].peak > clicks[1].peak); assert.deepEqual(on, [60, 61, 62, 63, 64]); assert.ok(seen.list.every(n => n.peak || n.note % 2)); assert.ok(seen.more.silent.every(n => !n.peak)); assert.ok(played.length > 0);
 });
 test('until: a line that ends in a rest goes on to its last beat', async t => { const { sound, run } = studio(t); let ended = 0; perform(tune, sound, { until: 7, end: () => ended++ }); await run(6.5); assert.equal(ended, 0); await run(1); assert.equal(ended, 1); });
+
+test('a note beside its key keeps its cents, on the tape and one by one', async t => {
+  const { sound, played, run } = studio(t), slendro = [{ id: 'a', note: 60, bend: .4, start: 0, dur: .5, force: .7, voice: 0 }]; perform(slendro, sound, {}); await run(1); assert.deepEqual(played.map(v => [v.note, v.bend]), [[60, .4]]);
+  let tape = null; sound.ahead = async list => { tape = list; return { rest: [], gain: 1, lost: null, start() {}, stop() {} }; }; perform(slendro, sound, {}); await run(1); assert.deepEqual(tape.map(n => [n.note, n.bend]), [[60, .4]]);
+});

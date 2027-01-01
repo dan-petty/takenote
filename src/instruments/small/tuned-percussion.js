@@ -2,11 +2,9 @@
 // The player stands behind it, at -z, so the low notes on the player's left are at +x. The sizes are those of data/instruments/tuned-percussion.json.
 import { M, shade } from '../../core/materials.js';
 import { hz, isBlack, midi, pipeLength } from '../../core/music.js';
-import { skin } from '../build/shapes.js';
+import { beams, skin } from '../build/shapes.js';
 
 const mix = (a, b, t) => a + (b - a) * t, row = (n, f) => Array.from({ length: n }, (_, i) => f(i)), PI = Math.PI;
-/** Straight pieces [from, to, radius] in one mesh, such as a frame. Four sides are enough for a thing that is thin. */
-const beams = (k, list, hint, sides = 4) => k.weld(k.group(list.map(([a, b, r]) => k.bar(a, b, r, {}, sides))), hint);
 /** Two or four mallets from the hands to the points that they strike. */
 const mallets = (k, hands, tips, r, head, stick = M.maple) => [beams(k, tips.map((t, i) => [hands[Math.floor(i * hands.length / tips.length)], t, .0045]), stick, 5), k.many(k.ball(1, {}, 8), tips.map(t => [...t, 0, r]), head)].map(m => (m.userData.held = true, m)); // smallOf() leaves them out when nobody plays
 /** A tube without ends, hanging from y = 0, with radius 1 and length 1: for many(). */

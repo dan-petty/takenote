@@ -21,6 +21,16 @@
       "about": true,
       "to": 1800,
       "back": 1900,
+      "home": {
+        "region": "southern-europe",
+        "place": "Sicily and Spain, from the oud of the Arabs",
+        "people": null,
+        "at": [
+          13.36,
+          38.05
+        ],
+        "ref": 0
+      },
       "what": "A light, round-backed instrument with gut strings in pairs. It was the leading solo instrument of the 1500s, and songs were sung to it all over Europe.",
       "how": "A fingertip plucks a pair of gut strings. The bridge is glued to a thin spruce top, and the strings make the top move. The top is only 1.5 to 2 mm thick and the whole body is very light, so it answers to a soft touch. The bowl of thin ribs holds the air that adds warmth to the low notes.",
       "range": {
@@ -162,6 +172,16 @@
       "about": true,
       "to": 1750,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Florence, Italy",
+        "people": "The Camerata, a circle of poets and musicians",
+        "at": [
+          11.26,
+          43.77
+        ],
+        "ref": 7
+      },
       "what": "A giant bass lute with a second pegbox at the end of a very long neck. It was made to stand under a solo voice in the first operas.",
       "how": "Low notes need long strings, and lute strings were nearly always made of gut. So the theorbo sends its bass strings past the fingerboard to a second pegbox, and the player only plucks them open. The fingered strings are also so long that the top two would break at lute pitch. They are tuned an octave lower, and the third string is the highest.",
       "range": {
@@ -281,6 +301,16 @@
       "about": true,
       "to": 1600,
       "back": 1936,
+      "home": {
+        "region": "southern-europe",
+        "place": "Aragon, Spain",
+        "people": null,
+        "at": [
+          -0.88,
+          41.65
+        ],
+        "ref": 11
+      },
       "what": "The Spanish answer to the lute: tuned the same, but with the waist and flat body of a guitar. Spain printed seven books of music for it between 1536 and 1576.",
       "how": "Fingertips pluck six pairs of gut strings. The bridge is glued to a thin top, which moves the air in a shallow box with a waist. Tied gut frets set the notes. The tuning is the one of the lute, so a player can use the same music on both.",
       "range": {
@@ -403,6 +433,16 @@
       "about": true,
       "to": 1750,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Spain",
+        "people": null,
+        "at": [
+          -3.7,
+          40.42
+        ],
+        "ref": 22
+      },
       "what": "A slim guitar with five pairs of gut strings, but the highest pair is often just one string. In the 1600s it was the fashion of the courts, and the kings of France and England both learned to play it.",
       "how": "The hand strums whole chords or plucks single notes. The strings are thin gut, most of them in pairs, fixed to a low bridge glued on a light top, which moves the air. On many of these guitars the lowest pairs are strung high instead of low. The instrument has almost no bass, and a strummed chord sounds close and bright. Tied loops of gut are the frets.",
       "range": {
@@ -514,9 +554,10 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "vihuela"
+        ],
         "relatives": [
-          "vihuela",
           "lute",
           "classical-guitar"
         ]
@@ -537,6 +578,7 @@
         20,
         21,
         22,
+        26,
         159
       ]
     },
@@ -560,6 +602,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Seville, Spain",
+        "people": "The maker Antonio de Torres",
+        "at": [
+          -5.98,
+          37.39
+        ],
+        "ref": 160
+      },
       "what": "The six-string guitar with soft nylon strings, played with the bare fingers. The Spanish maker Antonio de Torres gave it the shape that builders still copy.",
       "how": "A fingertip or nail plucks the string. The bridge passes the motion to a spruce or cedar top about 2.5 mm thick, and the top moves the air. Thin wooden bars spread like a fan under the top. They make it strong, so that it can be thin and light. The air in the box swings through the sound hole and supports the lowest notes.",
       "range": {
@@ -632,8 +684,8 @@
         },
         {
           "text": "Where did the maker Albert Augustine find nylon for his first strings in the 1940s? His company says that it was fishing line. Others say that it came from an army surplus store. The guitarist Andrés Segovia helped him to make the strings better, and they took the place of gut.",
-          "ref": 162,
-          "more": 163
+          "ref": 166,
+          "more": 167
         }
       ],
       "hear": [
@@ -680,8 +732,8 @@
         28,
         29,
         160,
-        162,
-        163
+        166,
+        167
       ]
     },
     {
@@ -699,6 +751,16 @@
       "about": true,
       "to": 1750,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Northern Italy, where Brescia had famous makers",
+        "people": null,
+        "at": [
+          10.22,
+          45.54
+        ],
+        "ref": 31
+      },
       "what": "A small, flat, wire-strung instrument played with a pick. It was the easy, cheerful sound of the barber shop and the tavern in the years of Shakespeare.",
       "how": "A quill or pick strikes thin pairs of brass and steel strings. They are bright and ring for a long time. The bridge is loose and stands on the top, held only by the strings. Fixed metal frets keep the sound clear. The strings do not go up in order, and the lowest note is in the middle, so simple chords are easy to grip.",
       "range": {
@@ -819,6 +881,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Naples, Italy",
+        "people": "The Vinaccia family of makers",
+        "at": [
+          14.25,
+          40.85
+        ],
+        "ref": 39
+      },
       "what": "A small instrument with four pairs of metal strings, tuned like a violin and played with a pick. It went from Naples to the concert halls of Europe, and then to bluegrass.",
       "how": "A pick strikes two strings at once. The small body gives a short, bright note, so players repeat the stroke very fast to hold a long tone. This is called tremolo. The two strings of a pair are never in perfect tune with each other, and that adds a shimmer. The bridge is loose and presses on the top.",
       "range": {
@@ -955,6 +1027,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Donauwörth, Bavaria, Germany, where the harp got its pedals",
+        "people": "The maker Jakob Hochbrucker",
+        "at": [
+          10.78,
+          48.72
+        ],
+        "ref": 162
+      },
       "what": "The tall, often golden shape at the edge of the orchestra. It has 47 strings, and seven pedals that change the notes of the strings while the player goes on.",
       "how": "The fingers pluck strings that pull straight up from a thin wooden soundboard. Each of seven pedals works on one note name, in all octaves at once. A rod inside the column turns small disks with two pins at the top of the strings. One step of the pedal shortens its strings, and the note rises by a half step. A second step does it again.",
       "range": {
@@ -1079,7 +1161,8 @@
         42,
         43,
         44,
-        155
+        155,
+        162
       ]
     },
     {
@@ -1098,6 +1181,16 @@
       "about": true,
       "to": 1700,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Europe of the Middle Ages. An old one is from the Tyrol",
+        "people": null,
+        "at": [
+          11.4,
+          47.27
+        ],
+        "ref": 46
+      },
       "what": "The slim, tall-headed harp in the hands of painted angels. Small wooden pins make its gut strings buzz on purpose.",
       "how": "A plucked gut string shakes a narrow soundbox made of hard maple, which alone gives a small sound. So each string has a bray pin, a small wooden hook that just touches it near the soundbox. The string rattles against the hook, and the buzz carries much farther. If the player turns the hook away, the harp sounds clear and soft.",
       "range": {
@@ -1214,6 +1307,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Naples, Italy, and perhaps Rome. Wales kept it alive",
+        "people": null,
+        "at": [
+          14.25,
+          40.85
+        ],
+        "ref": 49
+      },
       "what": "A large harp with three rows of strings and no pedals. The middle row holds the sharps and flats, like the black keys of a piano. It became the national harp of Wales.",
       "how": "The two outer rows play the same scale, one row for each hand. To play a sharp or a flat, a finger reaches between two outer strings and plucks the middle row. The two outer rows can also play one note twice in turn, so a note can repeat fast while the first one still rings.",
       "range": {
@@ -1340,6 +1443,16 @@
       "about": true,
       "to": 200,
       "back": 1978,
+      "home": {
+        "region": "southern-europe",
+        "place": "Ancient Greece",
+        "people": null,
+        "at": [
+          23.73,
+          37.98
+        ],
+        "ref": 55
+      },
       "what": "The big concert lyre of ancient Greece, the instrument of the god Apollo and of the star singers at public contests. The word guitar goes back to its name, by way of Arabic.",
       "how": "A pick in the right hand sweeps over the strings, usually seven. The fingers of the left hand touch the strings that should not sound and mute them. The strings are all about the same length, so thickness and pull set the pitch. A bridge carries the motion to a deep, hollow wooden box.",
       "range": null,
@@ -1376,7 +1489,7 @@
         {
           "text": "Aristotle wrote that this instrument was not for schools, because it needs great skill. Beginners learned music on the simple lyre.",
           "ref": 55,
-          "more": 165
+          "more": 169
         }
       ],
       "hear": [
@@ -1412,8 +1525,8 @@
         54,
         55,
         56,
-        164,
-        165
+        168,
+        169
       ]
     },
     {
@@ -1432,6 +1545,16 @@
       "about": true,
       "to": 1500,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Europe of the Middle Ages, here Spain. Perhaps from the Near East",
+        "people": null,
+        "at": [
+          -4.02,
+          39.86
+        ],
+        "ref": 59
+      },
       "what": "A flat box with open metal strings, held to the chest or on the lap and plucked. Put a keyboard on it, and you have the first idea of a harpsichord.",
       "how": "A quill or a finger plucks a wire string. There are no frets and no neck, so each string gives just one note, and often two or more strings share it. The strings run over a thin wooden box with a sound hole, and nothing stops them. All notes blend into a silver cloud.",
       "range": {
@@ -1534,6 +1657,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "The Alps: Salzburg in Austria and Mittenwald in Bavaria",
+        "people": null,
+        "at": [
+          11.26,
+          47.44
+        ],
+        "ref": 60
+      },
       "what": "A flat box of strings that lies on a table: half guitar, half harp. It is the sound of the Alps, of Vienna and of the film The Third Man.",
       "how": "The left hand presses five strings on a fretted board, and the right thumb plucks the tune there. At the same time the other fingers of the right hand pluck about 30 open strings for chords and bass. The flat wooden box under the strings makes them louder, and the table joins in. All strings ring on until a hand stops them.",
       "range": {
@@ -1650,6 +1783,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "eastern-europe",
+        "place": "Russia. It is first named in Moscow, in 1688",
+        "people": null,
+        "at": [
+          37.62,
+          55.75
+        ],
+        "ref": 68
+      },
       "what": "The Russian folk instrument with a triangle for a body and three strings. In the 1880s it grew into a full family, from a tiny piccolo to a bass that stands on the floor.",
       "how": "The first finger strums all three strings down and up, very fast. The notes die away quickly, so players keep the finger moving to hold a tone. The top is a flat triangle of spruce, and the back is made of a few flat sections of maple or beech.",
       "range": {
@@ -1711,7 +1854,7 @@
       "quirks": [
         {
           "text": "The oldest known paper that names it is a report of 1688. Two men on a cart sang, played the balalaika and shouted at the guards of a Moscow gate, and the guards took them in.",
-          "ref": 166
+          "ref": 170
         },
         {
           "text": "Two of its three strings are tuned to the very same note.",
@@ -1761,7 +1904,7 @@
         67,
         68,
         93,
-        166
+        170
       ]
     },
     {
@@ -1783,6 +1926,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "The Caribbean, and then North America",
+        "people": "Enslaved Africans and their children",
+        "at": [
+          -61.02,
+          14.64
+        ],
+        "ref": 69
+      },
       "what": "A drum with a neck. Enslaved Africans in the Caribbean and North America made the first ones from gourds and skin. The five-string banjo now drives bluegrass and old-time music.",
       "how": "The bridge stands on a tight skin, like the skin of a drum. A skin is very light and moves easily, so it takes the energy out of the string at once. That makes a loud, sharp note that dies away fast. Players fill the gaps with quick rolling patterns. The short fifth string starts at the fifth fret and rings as a high drone.",
       "range": {
@@ -1847,7 +2000,7 @@
       "quirks": [
         {
           "text": "In 1678 the council of Martinique told planters not to allow dances of enslaved people. A history from 1847 says that they danced to a drum and a banza, an early banjo.",
-          "ref": 168
+          "ref": 172
         },
         {
           "text": "Many players tap tiny spikes made for model railroads into the neck. They hook the short string under a spike to raise its note.",
@@ -1875,7 +2028,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "ngoni"
+        ],
         "relatives": [
           "ukulele",
           "lute",
@@ -1899,8 +2054,9 @@
         73,
         92,
         158,
-        167,
-        168
+        165,
+        171,
+        172
       ]
     },
     {
@@ -1921,6 +2077,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "oceania",
+        "place": "Honolulu, Hawaii",
+        "people": "Hawaiians, and makers who came from the island of Madeira",
+        "at": [
+          -157.98,
+          21.47
+        ],
+        "ref": 76
+      },
       "what": "The small four-string guitar of Hawaii. It grew out of little guitars that workers from Madeira brought to Honolulu in 1879.",
       "how": "The fingers strum or pluck four soft strings. The bridge is glued to a thin top, and the little box makes the sound bright and short. On most ukuleles the string nearest the face of the player is not the lowest one. It sounds higher than its neighbor, and this gives chords their light, close sound.",
       "range": {
@@ -1977,7 +2143,7 @@
       "quirks": [
         {
           "text": "The Hawaiian word meant flea long before the instrument came. Nobody is sure how the name jumped over. The player Ernest Kaai wrote in 1910 that the fingers skip over the strings like a flea.",
-          "ref": 169
+          "ref": 173
         },
         {
           "text": "Sam Kamaka made an oval ukulele, and his friends said that it looked like a pineapple. An artist painted one as the fruit, and in 1928 Kamaka got a patent for the shape.",
@@ -2032,7 +2198,7 @@
         77,
         78,
         79,
-        169
+        173
       ]
     },
     {
@@ -2052,6 +2218,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Chicago, Illinois, United States",
+        "people": "The makers August and Carl Larson",
+        "at": [
+          -87.7,
+          41.85
+        ],
+        "ref": 163
+      },
       "what": "The acoustic guitar of folk, country and songwriters. Steel strings and a strong X-shaped frame under the top make it louder and brighter than a classical guitar.",
       "how": "The string shakes the bridge, and the bridge shakes the thin spruce top. The top moves enough air for us to hear. Steel strings pull much harder than nylon ones, so the top needs heavy wooden bars inside, laid out for strength. The air in the box also swings in and out of the sound hole and lifts the low notes.",
       "range": {
@@ -2164,7 +2340,8 @@
         83,
         84,
         85,
-        86
+        86,
+        163
       ]
     },
     {
@@ -2184,6 +2361,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Los Angeles, California, United States",
+        "people": "John Dopyera, for the player George Beauchamp",
+        "at": [
+          -118.25,
+          34.05
+        ],
+        "ref": 87
+      },
       "what": "A guitar with thin metal cones inside, like loudspeakers without electricity. It was invented to be heard over horns and drums, and it became a voice of the blues and of bluegrass.",
       "how": "The strings press on a bridge that stands on one or three cones of thin spun aluminum. The cones are very light and move easily, like the cone of a loudspeaker, so the sound comes out louder than from a wooden top. In the first models the cones face the back, and the sound flows out through openings in the front. The Dobro turned its single cone around to face the listener.",
       "range": {
@@ -2300,6 +2487,16 @@
       "about": false,
       "to": 1860,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Naples, Italy",
+        "people": "The maker Gaetano Vinaccia",
+        "at": [
+          14.25,
+          40.85
+        ],
+        "ref": 97
+      },
       "what": "The small, light guitar of the early 1800s. It was the first guitar with six single strings, and players such as Fernando Sor made it a concert instrument.",
       "how": "A fingertip plucks a gut string, and the bridge passes the shaking on to a thin spruce top. The strings are shorter than today and are pulled less hard. The body is small and light, so notes start fast and clear. The strings lie low over the metal frets, which makes quick runs easy.",
       "range": {
@@ -2447,6 +2644,16 @@
       "about": true,
       "to": 1800,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Padua, Italy",
+        "people": "Alessandro Piccinini, who said that he invented it",
+        "at": [
+          11.88,
+          45.41
+        ],
+        "ref": 104
+      },
       "what": "A lute with a second pegbox for long bass strings. It keeps the high strings of the lute, so one player can have the tune and a deep bass.",
       "how": "The six pairs of strings over the fingerboard are tuned like a lute. Eight long strings run past it to a second pegbox. The thumb plucks them open, one string for each bass note. The body is smaller than the one of a theorbo and the strings are shorter. So the top string can stand at full lute pitch without breaking.",
       "range": {
@@ -2573,6 +2780,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Ireland and Scotland",
+        "people": null,
+        "at": [
+          -6.26,
+          53.35
+        ],
+        "ref": 113
+      },
       "what": "The small harp of Ireland, Scotland and Brittany, and the national symbol of Ireland. It has no pedals. The modern one has a small lever for each string.",
       "how": "The strings run from the neck straight down into the soundboard, and each one pulls the board up and down when it is plucked. The hollow body behind it makes the sound fuller. The old harps had metal strings, plucked with long fingernails, so they rang on like bells. Modern ones have gut or nylon. A lever at the top of a string shortens it a little and raises it by a half step.",
       "range": {
@@ -2644,12 +2861,12 @@
       "quirks": [
         {
           "text": "The harp of the Irish state looks to the left. The harp on a Guinness looks to the right, and it was there first. State papers show that the government feared a quarrel over the trademark of the beer. So in 1984 it registered only harps that look to the left.",
-          "ref": 170,
-          "more": 171
+          "ref": 174,
+          "more": 175
         },
         {
           "text": "Visitors in Dublin wonder why the real harp is so much wider than the one on the coins. The coins show it after a repair of the 1800s. In 1961 experts of the British Museum took the harp apart and gave it the wider shape that they thought was right.",
-          "ref": 172
+          "ref": 176
         },
         {
           "text": "The harper Turlough O'Carolan lost his sight to smallpox at 18. At 21 he got a horse and a guide, and for almost fifty years he rode through Ireland and made tunes for the people who took him in.",
@@ -2696,9 +2913,9 @@
         118,
         119,
         120,
-        170,
-        171,
-        172
+        174,
+        175,
+        176
       ]
     },
     {
@@ -2721,6 +2938,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "west-asia",
+        "place": "Perhaps Persia. It grew up in the Arab world, around Baghdad",
+        "people": null,
+        "at": [
+          44.37,
+          33.31
+        ],
+        "ref": 122
+      },
       "what": "The pear-shaped lute of the Arab world, Turkey, Iran and their neighbors. An early form of it came to Europe and became the lute. It has no frets, so the player can slide to notes between the notes.",
       "how": "A long, thin pick strikes pairs of strings, and the bridge on the top passes the shaking to the thin wood. The bowl behind it is large and light, which gives a dark, warm tone. The neck is smooth. A finger can stop the string anywhere, not only at a fret. Notes fade fast, so players often repeat them in a quick tremolo.",
       "range": {
@@ -2779,7 +3006,7 @@
       "quirks": [
         {
           "text": "The same note is not the same in Cairo and Damascus. The third note of one scale is a little higher in Syria, and an expert hears from it where a player learned. A fret would have to pick a side.",
-          "ref": 174
+          "ref": 178
         },
         {
           "text": "The star player Ziryab is said to have plucked it with the quill of an eagle. The story goes that he dyed its four strings to match the four humors of old medicine, and added a fifth one for the soul.",
@@ -2827,8 +3054,8 @@
         124,
         125,
         126,
-        173,
-        174
+        177,
+        178
       ]
     },
     {
@@ -2846,6 +3073,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "south-asia",
+        "place": "India, at the court of the Mughal emperors",
+        "people": "The musician Khusrau Khan",
+        "at": [
+          77.21,
+          28.61
+        ],
+        "ref": 131
+      },
       "what": "The best-known instrument of North Indian classical music. A long, hollow neck stands on a dried gourd, and a second set of strings rings along by itself.",
       "how": "A wire pick on one finger plucks the main string. The bridge is wide and almost flat, so the string grazes it as it moves. This makes the famous buzz. Eleven to thirteen thin strings lie below the frets. Nobody has to touch them. They ring when their own note sounds above them. The curved frets leave room to pull a string sideways, so one plucked note can climb and fall like a voice.",
       "range": {
@@ -2924,7 +3161,7 @@
           "by": "The Beatles",
           "year": 1965,
           "what": "The sitar doubles the tune. It was one of the first Western pop songs with a sitar. Harrison had bought a cheap one in a shop in London.",
-          "ref": 175
+          "ref": 179
         },
         {
           "work": "Within You Without You",
@@ -2935,7 +3172,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "setar"
+        ],
         "relatives": [
           "lute",
           "oud"
@@ -2958,7 +3197,7 @@
         133,
         134,
         135,
-        175
+        179
       ]
     },
     {
@@ -2978,6 +3217,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "United States, about 1900. Nobody knows the first maker",
+        "people": null,
+        "at": [
+          -95,
+          39
+        ],
+        "ref": 139
+      },
       "what": "A steel-string guitar with every string doubled. The four low pairs have a thin string an octave higher, so one chord sounds like a whole shining band.",
       "how": "The two strings of a pair lie so close that one finger holds both and the pick hits both. No two strings swing in exactly the same way. They drift in and out of step, and the sound shimmers. The octave strings add brightness that a normal guitar does not have. Twelve steel strings pull very hard, so the neck and the top need extra strength.",
       "range": {
@@ -3049,7 +3298,7 @@
       "quirks": [
         {
           "text": "Lead Belly made the 12-string famous. Before that he sat in a prison in Texas. He wrote a song that asked the governor for his freedom, and in 1925 the governor let him go.",
-          "ref": 176
+          "ref": 180
         },
         {
           "text": "A Hard Day's Night opens with a 12-string chord so odd that mathematicians took it apart. In 2004 one of them found an important piano in it. In 2012 another one used the same math and gave more weight to a second guitar.",
@@ -3108,7 +3357,7 @@
         143,
         144,
         145,
-        176
+        180
       ]
     },
     {
@@ -3128,6 +3377,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Kalamazoo, Michigan, United States",
+        "people": "The maker Orville Gibson",
+        "at": [
+          -85.59,
+          42.29
+        ],
+        "ref": 164
+      },
       "what": "A guitar that is built like a violin, with a carved, arched top and two f-holes. In the big bands it took over from the banjo and kept the beat.",
       "how": "The strings run over a loose bridge to a metal tailpiece at the end of the body. So they do not pull at the top. They press down on it, as on a violin. The arched top is stiff and moves fast. That gives a strong, short note with a bark, which cuts through the horns of a band. Since the 1930s many have a pickup and an amplifier.",
       "range": {
@@ -3221,11 +3480,11 @@
       ],
       "links": {
         "earlier": [
-          "steel-string-guitar"
+          "steel-string-guitar",
+          "violin"
         ],
         "relatives": [
           "electric-guitar",
-          "violin",
           "mandolin"
         ]
       },
@@ -3247,7 +3506,8 @@
         151,
         152,
         153,
-        154
+        154,
+        164
       ]
     }
   ],
@@ -4222,6 +4482,30 @@
       "title": "Mozart Variations, Op. 9, composed by Fernando Sor",
       "publisher": "University of Strathclyde",
       "url": "https://strathprints.strath.ac.uk/28522/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Jakob Hochbrucker",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jakob_Hochbrucker",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Larson Brothers Guitars",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Larson_Brothers_Guitars",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Orville Gibson",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Orville_Gibson",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Ngoni (instrument)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ngoni_(instrument)",
       "read": "2026-12-30"
     },
     {

@@ -51,7 +51,7 @@ const CROWD = 24;
 /** And so many of those that the browser plays with parts of its own, beside the tape: one needs 1 to 14 % of the time that it sounds. The way by file makes all their sounds before the start. */
 const HEAVY = 3;
 /**
- * All who have one note play it, in four ways. groups: the sections, [{ name, of: how many of it can play the note, joins: the words for the octave in which it plays, or nothing, list: [{ id, name, note, short, heavy }] }]. each: the instruments come in one by one, and not a whole section at once. keep: who has come in goes on until all play together. Else each one ends before the next.
+ * All who have one note play it, in four ways. groups: the sections, [{ name, of: how many of it can play the note, joins: the words for the octave in which it plays, or nothing, list: [{ id, name, note, bend, short, heavy }] }]. each: the instruments come in one by one, and not a whole section at once. keep: who has come in goes on until all play together. Else each one ends before the next.
  * Returns { steps: [{ at, long, list, group, title, more, on, text }], events, long } for perform(). title says who comes in, more says how many there are, and on is who sounds.
  */
 export function turns(groups, { keep = true, each = false } = {}) {
@@ -64,7 +64,7 @@ export function turns(groups, { keep = true, each = false } = {}) {
   }
   const long = timed(steps, 2 * BAR), fresh = k => share(steps[k].list.length, .7), old = k => steps[k].on.length - steps[k].list.length;
   const loud = { in: fresh, on: k => Math.min(.87 * fresh(k), share(2 ** Math.round(Math.log2(Math.max(1, old(k)))), .64)) /* few different ones: a synthesizer needs its sound only once */, all: k => share(steps[k].on.length, .88) }; // so who comes in is a little louder than all the others together, and the whole grows by 3 dB
-  return { steps, long, events: sounds(steps, who, (what, short, k) => loud[what](k) * (short ? .8 : 1)).map(q => ({ ...q, id: q.g.id, note: q.g.note, voice: at.get(q.g) })) };
+  return { steps, long, events: sounds(steps, who, (what, short, k) => loud[what](k) * (short ? .8 : 1)).map(q => ({ ...q, id: q.g.id, note: q.g.note, bend: q.g.bend, voice: at.get(q.g) })) };
 }
 /** Who plays for a section, with as many names as one can read in two bars, together with what follows and after the words that were there. */
 function section({ name, of, joins, list }, more, was) {

@@ -20,6 +20,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France: the third and highest part of church songs in the 1200s",
+        "people": null,
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 22
+      },
       "what": "The highest type of voice, and the usual high voice of women. Composers often give it the leading role in an opera and the melody in a choir.",
       "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. The throat, mouth and lips make some parts of that sound louder. High in the range, a soprano opens her mouth wider and so tunes this space to the note itself. That makes the note loud without a microphone.",
       "range": {
@@ -91,9 +101,11 @@
         1,
         2,
         3,
+        22,
         40,
+        42,
         62,
-        42
+        70
       ]
     },
     {
@@ -111,6 +123,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Italy and France, in the opera of about 1750",
+        "people": null,
+        "at": [
+          11.34,
+          44.49
+        ],
+        "ref": 71
+      },
       "what": "The voice between soprano and contralto. It goes almost as high as a soprano but sounds darker.",
       "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. A mezzo-soprano sings most easily a little below a soprano, and her tone is darker. For high notes she too can tune her throat to the note. For loud middle notes some singers tune it to the second harmonic of the note.",
       "range": {
@@ -151,7 +173,7 @@
         {
           "text": "Bizet did not invent this famous tune for a mezzo. He took it for a folk song. The Habanera in \"Carmen\" is based on \"El arreglito\", a song by the Spanish composer Sebastián Yradier.",
           "ref": 5,
-          "more": 70
+          "more": 72
         }
       ],
       "hear": [
@@ -164,9 +186,10 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "soprano"
+        ],
         "relatives": [
-          "soprano",
           "alto",
           "choir"
         ]
@@ -185,7 +208,8 @@
         40,
         41,
         62,
-        70
+        71,
+        72
       ]
     },
     {
@@ -207,6 +231,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "The Low Countries and northern France, about 1450",
+        "people": "Composers such as Johannes Ockeghem and Jacob Obrecht",
+        "at": [
+          3.23,
+          50.17
+        ],
+        "ref": 6
+      },
       "what": "The low voice of women. In a choir the alto sings the part below the soprano. A true contralto, the lowest and darkest kind, is rare.",
       "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. For low and loud notes, nearly the whole mass of the folds vibrates. Singers call this the chest register. Higher up only a part of each fold vibrates, and the tone is lighter. An alto must hide the change between the two.",
       "range": {
@@ -243,7 +277,7 @@
         {
           "text": "On Easter Sunday 1939 the contralto Marian Anderson sang on the steps of the Lincoln Memorial for 75,000 people. It was a protest. The owners of Constitution Hall in Washington, the Daughters of the American Revolution, let only white artists on their stage at that time.",
           "ref": 7,
-          "more": 71
+          "more": 73
         },
         {
           "text": "Contraltos joke that opera gives them only witches, villains and men in trousers. A real contralto is so rare that a mezzo-soprano with a dark voice often gets the part.",
@@ -294,8 +328,8 @@
         9,
         40,
         62,
-        71,
-        72
+        73,
+        74
       ]
     },
     {
@@ -316,6 +350,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "England, where the singers of Henry Purcell made it famous",
+        "people": null,
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 6
+      },
       "what": "A man who sings as high as a woman with an alto voice. Today he often sings the opera roles that were written for castrati.",
       "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. Most countertenors use falsetto: only the edges of the folds vibrate, over about two thirds of their length, so the note is high and clear. For the lowest notes they change to the voice that they speak with, and they try to hide the change.",
       "range": {
@@ -427,6 +471,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France: the slow part that holds the tune in church songs",
+        "people": "The composers of Notre-Dame",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 12
+      },
       "what": "The high voice of men without falsetto. In opera the tenor is usually the hero and the lover.",
       "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. A trained tenor lowers his larynx and narrows the space just above it. This makes a strong band of sound between 2 and 4 kHz. The ear is very sensitive there and an orchestra is weak there, so one man can be heard over a full orchestra.",
       "range": {
@@ -463,7 +517,7 @@
         {
           "text": "Before Gilbert Duprez (1806 to 1896), tenors sang the high C on stage with a light head sound. He became famous as the first to sing it there with full chest voice.",
           "ref": 12,
-          "more": 73
+          "more": 75
         },
         {
           "text": "Bellini wrote an F5 for the tenor in \"I puritani\". It is so high that very few tenors sing the role without moving the music down.",
@@ -513,7 +567,8 @@
         14,
         40,
         64,
-        73
+        70,
+        75
       ]
     },
     {
@@ -531,6 +586,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "France, in church music of the late 1400s",
+        "people": null,
+        "at": [
+          0.69,
+          47.39
+        ],
+        "ref": 15
+      },
       "what": "The voice between tenor and bass, and the most common voice of men. In opera it is often the father, the rival or the villain, and sometimes the clever barber.",
       "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. In a baritone the whole mass of the folds vibrates for most of the range. His notes are low enough that one of their many harmonics is always close to a resonance of the throat. So he needs little special tuning, only a lowered larynx to carry over an orchestra.",
       "range": {
@@ -607,8 +672,8 @@
       ],
       "look": "A man with an open chest and a relaxed, low jaw. The mouth is a medium oval. The larynx sits low in the front of the neck. In a cut through the head: thick pale folds in a V, a bent tube of about 17 cm behind the tongue, then the lips. For a costume, take Figaro the barber: short jacket, sash, a comb and a razor in the belt, arms wide.",
       "refs": [
-        15,
         1,
+        15,
         16,
         17,
         40,
@@ -635,6 +700,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "The Low Countries and northern France, about 1450",
+        "people": "Composers such as Johannes Ockeghem and Jacob Obrecht",
+        "at": [
+          3.22,
+          51.18
+        ],
+        "ref": 6
+      },
       "what": "The lowest human voice. In a choir it carries the harmony, and in opera it is the wise man, the old king or the ferryman of the dead.",
       "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. Long, thick and loose folds vibrate slowly, about 80 times a second for a low E. A low note has many harmonics close together, so some of them always meet a resonance of the throat. That is why a bass sounds rich without special tuning.",
       "range": {
@@ -710,11 +785,12 @@
       "refs": [
         0,
         1,
+        6,
+        14,
         18,
         19,
         20,
         21,
-        14,
         40,
         42
       ]
@@ -735,6 +811,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Leipzig, Germany, with a choir of boys since 1212",
+        "people": "The choir of St. Thomas",
+        "at": [
+          12.37,
+          51.34
+        ],
+        "ref": 23
+      },
       "what": "A boy who sings the soprano part before his voice breaks. For centuries women could not sing in many churches, so boys sang the high parts.",
       "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. The folds and the throat of a child are smaller than those of an adult. So the notes are high and the tone is clear and light. When the larynx grows, the voice breaks and drops.",
       "range": {
@@ -803,14 +889,14 @@
       ],
       "look": "A boy of nine to 13 years in the clothes of a church choir: a long red or black gown to the ankles, over it a loose white shirt to the knees with wide sleeves, and often a white pleated collar. He holds an open music folder at chest height. The mouth is a clear round O. He stands in a row with other boys in wooden choir stalls, under candle lamps.",
       "refs": [
+        21,
         22,
         23,
         24,
-        21,
         25,
         40,
         42,
-        74
+        76
       ]
     },
     {
@@ -831,6 +917,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Delphi, Greece, with the oldest choir music that we can still read",
+        "people": null,
+        "at": [
+          22.5,
+          38.48
+        ],
+        "ref": 29
+      },
       "what": "Many voices that sing as one instrument. The usual choir has four parts: soprano, alto, tenor and bass.",
       "how": "Each singer makes sound with the folds in the larynx and shapes it with the throat and mouth. Many singers on one part never match exactly. The tiny differences in pitch and timing blend into a wide, soft sound. Singers take breaths at different times, so a choir can hold a note without a gap.",
       "range": {
@@ -941,6 +1037,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-asia",
+        "place": "The Altai Mountains: western Mongolia and Tuva",
+        "people": "Mongolian and Tuvan herders",
+        "at": [
+          91.64,
+          48.01
+        ],
+        "ref": 35
+      },
       "what": "One person sings two notes at once: a low drone and a high whistle above it that plays a melody. The best-known styles come from Tuva and Mongolia. A paper read in Paris in 1840 already speaks of the art among the Bashkirs, and there are hints from the 16th century.",
       "how": "The folds in the larynx make one low note, which contains many higher harmonics. The singer shapes the mouth and tongue so that two resonances of the throat join into one very narrow peak. This makes a single harmonic so loud that we hear it as a second note. Move the tongue a little, and the peak jumps to the next harmonic.",
       "range": {
@@ -1005,8 +1111,8 @@
       ],
       "look": "A singer who sits or stands with a straight back, often in a long silk robe with a sash and a pointed hat, as in Tuva and Mongolia. The lips are pushed forward into a small, slightly crooked opening. The face hardly moves. In a cut through the head the tongue rises like a wall and almost touches the roof of the mouth just behind the teeth. A second narrow place is at the back of the throat. Draw the drone as one thick line and the whistle as a thin bright line high above it.",
       "refs": [
-        32,
         1,
+        32,
         33,
         34,
         35,
@@ -1031,6 +1137,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "New York, United States",
+        "people": "Young hip hop artists such as Doug E. Fresh",
+        "at": [
+          -73.9,
+          40.89
+        ],
+        "ref": 39
+      },
       "what": "Drums, bass lines and scratches made only with the mouth, throat and voice. It grew up with hip hop in New York in the 1980s.",
       "how": "Most sounds do not use the folds as a voice does. For a kick drum the performer closes the larynx and the lips, pushes the larynx up like a piston, and lets the air pop out. Hi-hats are hissed air behind the teeth. Snares and rim shots are often clicks of the tongue, which pull air in.",
       "range": null,
@@ -1072,10 +1188,11 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "tr-808"
+        ],
         "relatives": [
           "overtone-singing",
-          "tr-808",
           "linndrum",
           "drum-kit",
           "turntable"
@@ -1113,6 +1230,16 @@
       "about": true,
       "to": 1903,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Rome, Italy, in the choir of the pope. Constantinople had such singers before",
+        "people": null,
+        "at": [
+          12.48,
+          41.9
+        ],
+        "ref": 45
+      },
       "what": "A man with the high voice of a boy and the lungs of an adult. Boys were cut before their voice could change, so that they would go on to sing high. It was done to children, it was cruel, and it is over.",
       "how": "When a boy grows up, his larynx grows and his voice drops. Without the hormones of the testicles this does not happen, so the vocal folds stay short and light. But the body still grows. The arms, the legs and the ribs even become longer than usual. So small folds got the air of a big chest and the wide throat of a man. After years of hard training this gave a high voice with great power and very long phrases.",
       "range": {
@@ -1150,12 +1277,12 @@
       "quirks": [
         {
           "text": "Most boys who were cut never became stars. Only a few of them had a career in opera. Others sang in church choirs, and some children did not survive the operation.",
-          "ref": 78,
-          "more": 79
+          "ref": 80,
+          "more": 81
         },
         {
           "text": "In the 18th century the English writer Charles Burney asked all over Italy where it was done. Milan named Venice, Venice named Bologna, and so on down to Naples. He wrote that it was against the law in all these places, and that the Italians were ashamed of it.",
-          "ref": 75
+          "ref": 77
         },
         {
           "text": "In 1737 Farinelli, the most famous of them, came to Madrid. The queen hoped that his voice would help her husband, who suffered from a deep depression. Farinelli sang for the king every night for nine years.",
@@ -1208,21 +1335,21 @@
       ],
       "look": "A very tall, slim man with long arms and legs and a broad chest, in the costume of a hero in an opera of about 1730. On his head is a helmet with three high ostrich feathers, over a white wig with curls and a tail at the back. He wears a tight, embroidered coat like a Roman breastplate, a stiff wide skirt that ends above the knee and stands out at the sides like a bell, tight breeches, white stockings and shoes with a buckle. A long cloak falls from the shoulders to the floor behind him. One arm reaches out to the side with an open hand, and the other hand rests on the hip. The mouth is small and round.",
       "refs": [
+        1,
+        10,
         45,
         46,
         47,
-        10,
         48,
-        1,
         49,
         50,
         51,
         52,
-        75,
-        76,
         77,
         78,
-        79
+        79,
+        80,
+        81
       ]
     },
     {
@@ -1244,6 +1371,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Dresden, Germany",
+        "people": "The composer Richard Wagner",
+        "at": [
+          13.74,
+          51.05
+        ],
+        "ref": 59
+      },
       "what": "A man's voice with the dark low notes of a bass and the strong high notes of a baritone. Richard Wagner needed it for his gods, his ghosts and his shoemaker.",
       "how": "The vocal folds are two small bands of tissue in the larynx. Air from the lungs makes them vibrate, and they let puffs of air into the throat. This singer has rather long, thick folds, so the low notes are full. But he sings most of the time in the upper half of his voice, where the folds are stretched. A low larynx and a wide throat keep the dark color there and make a strong band of overtones that carries over a big orchestra.",
       "range": {
@@ -1328,10 +1465,10 @@
       ],
       "look": "A big man with a full beard, as Wotan, the king of the gods, on his way through the world. He wears a hat with a very wide, floppy brim that hides one eye, and a patch covers this eye. A long, heavy cloak of blue gray falls from the shoulders to the ground in deep folds. In one hand he holds a spear that is taller than he is, with a leaf-shaped blade. The other hand is a little raised with an open palm. The mouth is a wide oval and the chin is low. In a cut through the neck the folds are long and rather thick.",
       "refs": [
+        1,
         53,
         54,
         55,
-        1,
         56,
         57,
         58,
@@ -1760,6 +1897,18 @@
       "title": "Mahler, Kindertotenlieder V",
       "publisher": "Classical Net",
       "url": "http://www.classical.net/music/comp.lst/works/mahler/kindertotenlieder/ktl5.php",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Notre-Dame school",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Notre-Dame_school",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Voice classification: system or art?",
+      "publisher": "Oxford University Press blog",
+      "url": "https://blog.oup.com/2018/03/voice-classification-system-singing/",
       "read": "2026-12-30"
     },
     {

@@ -1,6 +1,7 @@
 // The logic of the great keyboard: where each key lies, which instruments reach a note, and what the size of an instrument has to do with its lowest one. No three.js, so that node can test it.
 import { C_AIR, hz, isBlack, midi, pretty } from './music.js';
 import { listed } from './pace.js';
+import { keys } from './tuning.js';
 /** The keys of the great keyboard, C0 to C9, and those of a piano. */
 export const LOW = 12, HIGH = 120, PIANO = [21, 108];
 /** What a young person can hear, in Hz. */
@@ -37,7 +38,7 @@ export function series(id, low, high) { const base = SERIES[id]; return base == 
 /** The instruments with a range, sorted by family. In each family the lowest one comes last: it stands at the back, because it is the largest one: [{ x, id, name, section, low, high }]. */
 export function pitched(all) {
   const order = new Map(FAMILIES.map(([s], i) => [s, i])), out = [];
-  for (const x of all) { const low = midi(x.range?.low), high = midi(x.range?.high); if (!Number.isNaN(low) && !Number.isNaN(high) && high >= low) out.push({ x, id: x.id, name: x.name, section: x.section, low, high, only: series(x.id, low, high) }); }
+  for (const x of all) { const low = midi(x.range?.low), high = midi(x.range?.high); if (!Number.isNaN(low) && !Number.isNaN(high) && high >= low) out.push({ x, id: x.id, name: x.name, section: x.section, low, high, only: series(x.id, low, high) || (x.tones ? new Set(keys(x).keys()) : null) }); }
   return out.sort((a, b) => order.get(a.section) - order.get(b.section) || b.low - a.low || b.high - a.high || (a.name < b.name ? -1 : 1));
 }
 /** Large families in two halves, so that each row has room for its name: the group of the data file, its family and its name. */
@@ -100,8 +101,8 @@ export function about(n) {
 }
 /** "A4, 440 Hz" */
 export const tell = n => { const f = hz(n); return `${pretty(n)}, ${f < 100 ? f.toFixed(1) : Math.round(f).toLocaleString('en-US')} Hz`; };
-/** The low, the middle and the high note of a range. */
-export const three = ({ low, high, only }) => { const mid = Math.round((low + high) / 2); return high - low < 2 ? [low] : [low, only ? [...only].reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a)) : mid, high]; };
+/** The low, the middle and the high note of a range, or of the few notes that the instrument has. */
+export const three = ({ low, high, only }) => { if (only) [low, high] = [Math.min(...only), Math.max(...only)]; const mid = Math.round((low + high) / 2); return high - low < 2 ? [low] : [low, only ? [...only].reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a)) : mid, high]; };
 
 /** The address of what the page shows: a family, "size", and an instrument, in this order and each one optional. ids: a Set or Map of the instruments. */
 export function parse(arg = '', ids = new Map()) {
@@ -164,20 +165,21 @@ export function spaced(at, far, rank) {
 
 // Size against pitch.
 const METERS = { mm: .001, cm: .01, m: 1 }, meters = s => s.value * (METERS[s.unit] ?? NaN), isLong = s => s.unit in METERS;
-/** The measure that belongs to the lowest note: { value in meters, what, ref, folded }. The tube comes first: a bassoon is a tube of 2.6 m that is folded once. Then the longest pipe of an organ, then the whole length or height. */
+/** The measure that belongs to the lowest note: { value in meters, what, ref, folded }. The tube comes first: a bassoon is a tube of 2.6 m that is folded once. Then the longest pipe of an organ or of panpipes, then the whole length or height. */
 export function measure(x) {
   const all = (x.sizes || []).filter(isLong), find = (yes, no) => all.find(s => yes.test(s.name) && !no?.test(s.name)), it = (s, folded = false) => s && { value: meters(s), what: s.name.replace(/, about$/, ''), ref: s.ref, folded };
   const more = find(/^extra length/i); if (more) { const rest = find(/without/i); if (rest) return { value: meters(more) + meters(rest), what: 'Overall length', ref: rest.ref, folded: false }; }
+  const pipe = find(/longest (pipe|tube)|^drone\b/i); if (pipe) return it(pipe);
   if (/^(speaker|bar|reed)$/.test(rule(x))) { // no tube and no string gives it its length, so its longest side counts. Of each side the first one: it belongs to the same instrument as the range
     const no = /\b(stand|bars?|lever|note|keyboard|tubes?|cut side|bell|speaker|loudspeaker|shaft|reeds?|roll|tongue|bowl|drum of|folding|back|handle|tip)\b/i, big = ['length', 'height', 'width', 'diameter'].map(k => find(new RegExp(`^(overall )?${k}\\b`, 'i'), no)).filter(Boolean); if (big.length) return it(big.reduce((a, b) => (meters(b) > meters(a) ? b : a)));
   }
-  const tract = find(/vocal tract/i), pipe = find(/longest pipe/i), tube = find(/(length.*\btube|\btube.*length|length along the bore|length around the curve)/i, /valve|slide|without (?!the crook)/i), whole = find(/^(total|overall|greatest)?\s*(length|height)\b/i, /(keyboard|crook|neck$|lever|string|case\b|shaft|generator|reed|speaker)/i) || find(/^(total|overall)?\s*(length|height)\b/i, /(crook|reed|lever|string|shaft|speaker)/i);
-  if (tract) return it(tract); if (pipe) return it(pipe); if (tube && (!whole || meters(tube) > meters(whole) * 1.05)) return it(tube, !!whole); return it(whole || find(/^(side length|string length|vibrating string|body length|length|width|diameter|largest (width|diameter))/i, /speaker|reed/i)) || null;
+  const tract = find(/vocal tract/i), tube = find(/(length.*\btube|\btube.*length|length along the bore|length around the curve)/i, /valve|slide|without (?!the crook)/i), whole = find(/^(total|overall|greatest|full|standard)?\s*(length|height)\b/i, /(keyboard|crook|neck$|lever|string|case\b|shaft|generator|reed|speaker|steps|\b(bow|bowl|box|stick)\b)/i) || find(/^(total|overall)?\s*(length|height)\b/i, /(crook|reed|lever|string|shaft|speaker|steps)/i);
+  if (tract) return it(tract); if (tube && (!whole || meters(tube) > meters(whole) * 1.05)) return it(tube, !!whole); return it(whole || find(/^(side length|string length|vibrating string|body length|long parallel side|length|width|diameter|largest (width|diameter))/i, /speaker|reed|steps|of a string/i)) || null;
 }
 /** How the thing that swings sets the pitch: 'open' (a tube that is open at both ends), 'cone' (a reed on a tube that gets wider: it counts as an open one), 'high' (an open pipe that is only used from its second tone on), 'closed' (a tube that is closed at one end), 'brass', 'string', 'bar', 'voice', 'speaker', 'pipes' (an organ), 'lids' (an organ with a lid on its pipes), 'reed', 'hollow' (a body of air that is no tube) or 'other'. */
 export function rule({ id = '', section, group, hs }) {
-  const h = String(hs || ''); if (section === 'voice') return 'voice'; if (section === 'electronic') return /guitar|bass|violin|stick|pedal-steel|lap-steel/.test(id) ? 'string' : /rhodes|wurlitzer/.test(id) ? 'bar' : id === 'clavinet' ? 'string' : 'speaker'; if (/^(pipe|portative)-organ$/.test(id)) return 'pipes'; if (id === 'positive-organ') return 'lids'; if (id === 'pipe-and-tabor') return 'high'; if (id === 'ocarina') return 'hollow'; if (section === 'strings' || h.startsWith('3') || /dulcimer/.test(id)) return 'string';
-  if (/^(412|413)/.test(h) || /harmonica|melodica|accordion|concertina|bandoneon|harmonium|regal/.test(id)) return 'reed'; if (section === 'brass') return 'brass'; if (/clarinet|chalumeau|basset-horn|crumhorn|rackett|aulos|panpipe|slide-whistle/.test(id)) return 'closed'; if (section === 'winds') return /^422/.test(h) || id === 'dulcian' ? 'cone' : 'open';
+  const h = String(hs || ''); if (section === 'voice') return 'voice'; if (section === 'electronic') return /guitar|bass|violin|stick|pedal-steel|lap-steel/.test(id) ? 'string' : /rhodes|wurlitzer/.test(id) ? 'bar' : id === 'clavinet' ? 'string' : 'speaker'; if (/^(pipe|portative)-organ$/.test(id)) return 'pipes'; if (id === 'positive-organ') return 'lids'; if (id === 'pipe-and-tabor') return 'high'; if (id === 'ocarina') return 'hollow'; if (section === 'strings' || h.startsWith('3') || /dulcimer|santur|berimbau|uhadi/.test(id)) return 'string';
+  if (/^(412|413)/.test(h) || /harmonica|melodica|accordion|concertina|bandoneon|harmonium|regal|khaen|hulusi/.test(id)) return 'reed'; if (section === 'brass') return 'brass'; if (/^422\.[12][12]1/.test(h) || /clarinet|chalumeau|basset-horn|crumhorn|rackett|aulos|panpipe|siku|pungi|duduk|hichiriki|slide-whistle/.test(id)) return 'closed'; /* a reed on a tube of one width counts as a lid */ if (section === 'winds') return /^422/.test(h) || id === 'dulcian' ? 'cone' : 'open';
   if (section === 'keyboards' && !/celesta|glass|glockenspiel|toy|carillon/.test(id)) return 'string'; return section === 'percussion' || section === 'keyboards' ? 'bar' : 'other';
 }
 /** How much of a wave stands in the tube at the lowest note, or null when a length of tube does not set the pitch. */

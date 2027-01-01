@@ -1,0 +1,87 @@
+X:1
+T:Ode to Joy, from Symphony No. 9: the tune for each player
+C:Ludwig van Beethoven
+% Tune: Beethoven, Symphony No. 9, fourth movement, 1824, here a third lower. The last note of bar 12 is an octave higher than his, and the early entry before bar 13 is left out: so five notes are enough.
+% Arrangement: written for this page, MIT license.
+M:4/4
+L:1/4
+Q:1/4=96
+V:Fl name="Flute" clef=treble
+V:Ob name="Oboe" clef=treble
+V:Cl name="Clarinet" clef=treble
+V:As name="Alto saxophone" clef=treble
+V:Ts name="Tenor saxophone" clef=treble
+V:Tp name="Trumpet" clef=treble
+V:Hn name="Horn" clef=treble
+V:Tb name="Trombone" clef=bass
+V:Eu name="Euphonium" clef=bass
+V:Tu name="Tuba" clef=bass
+V:Gl name="Glockenspiel" clef=treble
+V:Sn name="Snare drum" clef=perc
+V:Bd name="Bass drum" clef=perc
+K:Bb
+V:Fl
+!mf!ddef | fed!breath!c | BBcd | d>c!breath!c2 |
+ddef | fed!breath!c | BBcd | c>B!breath!B2 |
+ccdB | cd/e/d!breath!B | cd/e/dc | Bc!breath!f2 |
+ddef | fed!breath!c | BBcd | c>BB2 |]
+V:Ob
+!mf!ddef | fed!breath!c | BBcd | d>c!breath!c2 |
+ddef | fed!breath!c | BBcd | c>B!breath!B2 |
+ccdB | cd/e/d!breath!B | cd/e/dc | Bc!breath!f2 |
+ddef | fed!breath!c | BBcd | c>BB2 |]
+V:Cl
+!mf!DDEF | FED!breath!C | B,B,CD | D>C!breath!C2 |
+DDEF | FED!breath!C | B,B,CD | C>B,!breath!B,2 |
+CCDB, | CD/E/D!breath!B, | CD/E/DC | B,C!breath!F2 |
+DDEF | FED!breath!C | B,B,CD | C>B,B,2 |]
+V:As
+!mf!DDEF | FED!breath!C | B,B,CD | D>C!breath!C2 |
+DDEF | FED!breath!C | B,B,CD | C>B,!breath!B,2 |
+CCDB, | CD/E/D!breath!B, | CD/E/DC | B,C!breath!F2 |
+DDEF | FED!breath!C | B,B,CD | C>B,B,2 |]
+V:Ts
+!mf!DDEF | FED!breath!C | B,B,CD | D>C!breath!C2 |
+DDEF | FED!breath!C | B,B,CD | C>B,!breath!B,2 |
+CCDB, | CD/E/D!breath!B, | CD/E/DC | B,C!breath!F2 |
+DDEF | FED!breath!C | B,B,CD | C>B,B,2 |]
+V:Tp
+!mf!DDEF | FED!breath!C | B,B,CD | D>C!breath!C2 |
+DDEF | FED!breath!C | B,B,CD | C>B,!breath!B,2 |
+CCDB, | CD/E/D!breath!B, | CD/E/DC | B,C!breath!F2 |
+DDEF | FED!breath!C | B,B,CD | C>B,B,2 |]
+V:Hn
+!mf!DDEF | FED!breath!C | B,B,CD | D>C!breath!C2 |
+DDEF | FED!breath!C | B,B,CD | C>B,!breath!B,2 |
+CCDB, | CD/E/D!breath!B, | CD/E/DC | B,C!breath!F2 |
+DDEF | FED!breath!C | B,B,CD | C>B,B,2 |]
+V:Tb
+!mf!D,D,E,F, | F,E,D,!breath!C, | B,,B,,C,D, | D,>C,!breath!C,2 |
+D,D,E,F, | F,E,D,!breath!C, | B,,B,,C,D, | C,>B,,!breath!B,,2 |
+C,C,D,B,, | C,D,/E,/D,!breath!B,, | C,D,/E,/D,C, | B,,C,!breath!F,2 |
+D,D,E,F, | F,E,D,!breath!C, | B,,B,,C,D, | C,>B,,B,,2 |]
+V:Eu
+!mf!D,D,E,F, | F,E,D,!breath!C, | B,,B,,C,D, | D,>C,!breath!C,2 |
+D,D,E,F, | F,E,D,!breath!C, | B,,B,,C,D, | C,>B,,!breath!B,,2 |
+C,C,D,B,, | C,D,/E,/D,!breath!B,, | C,D,/E,/D,C, | B,,C,!breath!F,2 |
+D,D,E,F, | F,E,D,!breath!C, | B,,B,,C,D, | C,>B,,B,,2 |]
+V:Tu
+!mf!D,,D,,E,,F,, | F,,E,,D,,!breath!C,, | B,,,B,,,C,,D,, | D,,>C,,!breath!C,,2 |
+D,,D,,E,,F,, | F,,E,,D,,!breath!C,, | B,,,B,,,C,,D,, | C,,>B,,,!breath!B,,,2 |
+C,,C,,D,,B,,, | C,,D,,/E,,/D,,!breath!B,,, | C,,D,,/E,,/D,,C,, | B,,,C,,!breath!F,,2 |
+D,,D,,E,,F,, | F,,E,,D,,!breath!C,, | B,,,B,,,C,,D,, | C,,>B,,,B,,,2 |]
+V:Gl
+!mf!d''d''e''f'' | f''e''d''c'' | b'b'c''d'' | d''>c''c''2 |
+d''d''e''f'' | f''e''d''c'' | b'b'c''d'' | c''>b'b'2 |
+c''c''d''b' | c''d''/e''/d''b' | c''d''/e''/d''c'' | b'c''f''2 |
+d''d''e''f'' | f''e''d''c'' | b'b'c''d'' | c''>b'b'2 |]
+V:Sn
+[K:none] !mf!cccc | cccc | cccc | c>cc2 |
+cccc | cccc | cccc | c>cc2 |
+cccc | cc/c/cc | cc/c/cc | ccc2 |
+cccc | cccc | cccc | c>cc2 |]
+V:Bd
+[K:none] !mf!FFFF | FFFF | FFFF | F>FF2 |
+FFFF | FFFF | FFFF | F>FF2 |
+FFFF | FF/F/FF | FF/F/FF | FFF2 |
+FFFF | FFFF | FFFF | F>FF2 |]

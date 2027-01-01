@@ -5,6 +5,7 @@ export const ROOMS = [
   { id: 'metrognome', name: 'MetroGnome', load: () => import('./practice/metrognome.js') },
   { id: 'conduct', name: 'Conduct', load: () => import('./practice/conduct.js') },
   { id: 'read', name: 'Read music', load: () => import('./practice/read.js') },
+  { id: 'play', name: 'Play along', load: () => import('./practice/play.js') },
 ];
 /** The room of an address and the rest of it. */
 export const roomOf = arg => { const room = ROOMS.find(r => arg === r.id || arg?.startsWith(`${r.id}-`)); return { room: room || ROOMS[0], rest: room ? arg.slice(room.id.length + 1) : '' }; };

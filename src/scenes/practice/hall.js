@@ -6,7 +6,7 @@ import { company, drawn } from '../stage.js';
 export const breath = () => new Promise(r => setTimeout(r));
 /** Gets the musicians ready, one kind after the other. models: those that are ready already; what comes is put there. goes(): false stops it, because the music has begun. The first one is always there, so that a choir finds a row to stand behind. */
 export async function invite(kit, e, models, goes = () => true) {
-  const list = await smalls(), [first] = e.players; for (const p of e.players) { if (!goes()) return; company(kit, list, { ...e, players: p === first ? [p] : [first, p], podium: p === first && e.podium }, models); await breath(); }
+  const list = await smalls(e.players.map(p => p.inst)), [first] = e.players; for (const p of e.players) { if (!goes()) return; company(kit, list, { ...e, players: p === first ? [p] : [first, p], podium: p === first && e.podium }, models); await breath(); }
 }
 /** All in their seats, as drawn() of scenes/stage.js gives them. */
-export async function hall(kit, lib, e, models) { await invite(kit, e, models); return drawn(kit, lib, await smalls(), e, models); }
+export async function hall(kit, lib, e, models) { await invite(kit, e, models); return drawn(kit, lib, await smalls(e.players.map(p => p.inst)), e, models); }

@@ -4,7 +4,7 @@ import { hz } from '../core/music.js';
 import { Ear } from './clock.js';
 import { clean, Gate, homes } from './gate.js';
 import { hit } from './level.js';
-import { recipes } from './recipes.js';
+import { ofWorld, recipes, there } from './recipes.js';
 
 /** The highest peak of a recording from each tenth of a second to its end. */
 function peaks(buffer) { const x = buffer.getChannelData(0), n = Math.round(buffer.sampleRate / 10), l = new Array(Math.ceil(x.length / n)).fill(0); let top = 0; for (let k = l.length - 1; k >= 0; k--) { for (let i = k * n; i < Math.min(x.length, k * n + n); i += 3) top = Math.max(top, x[i], -x[i]); l[k] = top; } return l; }
@@ -25,9 +25,12 @@ export const LATE = 400;
 /** The gain that makes room for notes that sound together, from the peak of each: six strings that are struck together are higher than the sound card can show. Measured: the peak of a chord is 1.2 to 1.4 times this sum. */
 export const fits = (highs, loudness) => Math.min(1, .88 / Math.max(.5, loudness) / (Math.min(1.3, .9 + .15 * highs.length) * Math.hypot(...highs)));
 
+/** The rate of the sound card before the first sound. A context tells it, and a browser lets a page make one only after the first click or key: until then most have 48000. */
+const rateOf = () => { if (!globalThis.navigator?.userActivation?.hasBeenActive) return 48000; const c = new AudioContext(), { sampleRate } = c; c.close(); return sampleRate; };
+
 export class Player {
-  /** list: () => the promise of data/sounds.json. root: the folder of the recordings. */
-  constructor(list, root = 'assets/sound/') { this.list = list; this.root = root; this.buffers = new Map(); this.used = new Map(); /* when each of them was asked for */ this.voices = new Set(); this.asked = new Map(); /* what each sound is that this page has asked for, the newest one last: for a report */ this.loudness = .8; this.muted = false; this.turn = 0; }
+  /** list: world => the promise of data/sounds.json, or of data/sounds-world.json. root: the folder of the recordings. */
+  constructor(list, root = 'assets/sound/') { this.list = list; this.root = root; this.buffers = new Map(); this.used = new Map(); /* when each of them was asked for */ this.voices = new Set(); this.known = []; this.asked = new Map(); /* what each sound is that this page has asked for, the newest one last: for a report */ this.loudness = .8; this.muted = false; this.turn = 0; }
   /** The audio context. The first call must come from a click or a key. */
   get ctx() {
     if (this.context) return this.context;
@@ -49,15 +52,17 @@ export class Player {
   wake() { const c = this.ctx; if (c.state !== 'running') c.resume().catch(() => {}); /* Safari on a phone says 'interrupted' after a look at another page */ return c; }
   set volume(v) { this.loudness = v; if (this.context) this.out.gain.setTargetAtTime(this.muted ? 0 : v, this.context.currentTime + .02, .02); }
   mute(on) { this.muted = on; this.volume = this.loudness; }
-  /** What the list says about an instrument: { kind, ... } or null. */
-  async about(id) { const d = await (this.known ??= this.list().catch(e => { this.known = null; /* the next note asks for the list again */ throw e; })); const s = d.items[id]; if (!s) return null; this.remember(id, s.files ? 'recording' : 'calculated'); return { ...s, from: d.sources?.[s.source] }; }
+  /** What the lists say about an instrument: { kind, ... } or null. The world has a list of its own, which comes when the first one does not know the instrument. */
+  async about(id) {
+    for (const world of [0, 1]) { const d = await (this.known[world] ??= this.list(!!world).catch(e => { this.known[world] = null; /* the next note asks for the list again */ throw e; })), s = d.items[id]; if (s) { this.remember(id, s.files ? 'recording' : 'calculated'); return { ...s, from: d.sources?.[s.source] }; } } return null;
+  }
   /** Remembers a sound for a report. kind: 'recording' or 'calculated'. */
   remember(id, kind) { this.asked.delete(id); this.asked.set(id, kind); }
   /** A note stays silent, because its recording did not load or its recipe has a fault. failed(): the page says it. turn: when the note was asked for. After silence() nobody waits for it, and the visitor may be on another page. */
   fail(e, turn = this.turn) { console.warn(e.message); if (turn === this.turn) this.failed?.(); }
   /** Loads the recordings of an instrument. Safe to call again. */
   async ready(id) {
-    const s = await this.about(id); if (!s?.files) return s; const key = s.files; this.used.set(key, performance.now()); if (this.buffers.has(key)) return this.buffers.get(key).then(() => s);
+    const s = await this.about(id); await there(s?.recipe); if (!s?.files) return s; const key = s.files; this.used.set(key, performance.now()); if (this.buffers.has(key)) return this.buffers.get(key).then(() => s);
     const c = this.ctx, all = Promise.all(Object.entries(s.files).map(async ([n, f]) => { const r = await fetch(this.root + f); if (!r.ok) throw new Error(`${f}: ${r.status}`); return { note: +n, cents: s.cents?.[n] || 0, buffer: await c.decodeAudioData(await r.arrayBuffer()), loop: s.loops?.[n] }; })).then(list => (key.list = list.sort((a, b) => a.note - b.note)));
     this.buffers.set(key, all); all.catch(() => this.buffers.delete(key)); await all; this.used.set(key, performance.now()); this.tidy(); return s;
   }
@@ -71,10 +76,11 @@ export class Player {
    * A note waits for its recordings, and when it is stopped before they are here: see LATE.
    */
   play(id, note, { at = 0, when = null, dur = null, force = .8, bend = 0, gain = 1, rise = 0, fall = 0 } = {}) {
-    const c = this.wake(), asked = performance.now(), t = when ?? c.currentTime + Math.max(0, at) + .004, ear = (this.ear ??= new Ear(c, this.delay)), voice = { id, note, ended: false, high: () => 0, get since() { return begins === null ? -1 : ear.seen() - begins; } }, turn = this.turn; let held = null /* seconds, when it is stopped before it begins */, begins = null, finish = null, due = Infinity, timer = 0;
+    const c = this.wake(), { near } = this; if (near?.rate && near.rate !== c.sampleRate) this.expect(near.id, near.notes); /* the guess was wrong */ const asked = performance.now(), t = when ?? c.currentTime + Math.max(0, at) + .004, ear = (this.ear ??= new Ear(c, this.delay)), voice = { id, note, ended: false, high: () => 0, get since() { return begins === null ? -1 : ear.seen() - begins; } }, turn = this.turn; let held = null /* seconds, when it is stopped before it begins */, begins = null, finish = null, due = Infinity, timer = 0;
     voice.stop = (later = 0) => { const end = c.currentTime + later; if (!finish) held ??= (performance.now() - asked) / 1000 + later; else if (end < due) finish(end); }; if (globalThis.document?.hidden) return voice; // a page that nobody sees is silent, also when it plays by itself
-    this.ready(id).then(s => {
-      if (!s || turn !== this.turn) return; /* an instrument without a sound stays silent: another sound in its place would be wrong */ if (held != null && (held <= at || dur != null || when != null || performance.now() - asked > LATE)) return; const from = Math.max(t, c.currentTime + .002), hand = new Gate(c, this.open.hands, { at: from, rise }), out = hand.in; homes.set(out, { from: hand.out, to: this.open.hands });
+    const over = () => turn !== this.turn || (held != null && (held <= at || dur != null || when != null));
+    this.ready(id).then(s => s && !over() && !(held != null && performance.now() - asked > LATE) && (ofWorld(s.recipe) ? this.early(s, { note, bend, force }, c.sampleRate) : s)).then(s => {
+      if (!s /* an instrument without a sound stays silent: another sound in its place would be wrong */ || over()) return; const from = Math.max(t, c.currentTime + .002), hand = new Gate(c, this.open.hands, { at: from, rise }), out = hand.in; homes.set(out, { from: hand.out, to: this.open.hands });
       const end = s.files?.list ? this.sample(s, note, from, force, bend, gain, voice, out) : this.recipe(s, note, from, force, bend, gain, voice, out);
       begins = from; let quiet = 0; const { high } = voice; voice.high = t => (t < from - .05 || t > due + quiet ? 0 : high(t)); this.voices.add(voice); this.share(from);
       finish = at => {
@@ -85,6 +91,13 @@ export class Player {
       }; if (dur != null) finish(from + dur); else if (held != null) finish(from + held - Math.max(0, at));
     }).catch(e => this.fail(e, turn));
     return voice;
+  }
+  /** An instrument of the world is slow to calculate: see early.js. Gives s back when this note is ready. */
+  async early(s, note, rate) { await (await import('./early.js')).early(s, note, rate); return s; }
+  /** An instrument has opened. The notes of the world that the visitor can reach are calculated now, and then a key has its sound at once. notes: from the most likely one on, each a key or { note, bend }. */
+  async expect(id, notes = []) {
+    const near = (this.near = { id, notes }), go = () => this.near === near; await new Promise(r => setTimeout(r, 400)); /* the drawing comes first */ const s = id && go() ? await this.about(id).catch(() => null) : null; if (!s?.recipe || !ofWorld(s.recipe)) return;
+    near.rate = this.context?.sampleRate ?? (this.card ??= rateOf()); await there(s.recipe); await (await import('./early.js')).reach(s, notes, near.rate, go);
   }
   /** A sound that is calculated. Returns the function that ends it. */
   recipe(s, note, at, force, bend, gain, voice, out) {

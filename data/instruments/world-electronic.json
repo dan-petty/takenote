@@ -1,0 +1,176 @@
+{
+  "group": "electronic",
+  "world": true,
+  "asOf": "2026-12-30",
+  "items": [
+    {
+      "id": "otamatone",
+      "name": "Otamatone",
+      "also": {},
+      "section": "electronic",
+      "group": "electronic",
+      "hs": null,
+      "from": 2009,
+      "about": false,
+      "to": null,
+      "back": null,
+      "what": "A small electronic singer in the shape of an eighth note with a face. One hand slides along the tail for the pitch, and the other hand squeezes the cheeks. The art group Maywa Denki from Tokyo invented it together with the toy company CUBE.",
+      "how": "The black strip on the tail is one long switch. Where a finger pinches it, a circuit makes a buzzing tone. At the top it is low, and at the bottom, near the head, it is high. There are no marks for the notes, and the high ones are closer together, so the ear must find them. The tone comes out of a speaker in the round head. When the other hand squeezes the cheeks, the mouth opens and the dark sound gets bright, like a person who says wah. A shake of the tail makes a vibrato.",
+      "range": {
+        "low": "F#1",
+        "high": "F#8",
+        "note": "One Deluxe model, measured from a recording. Its switch gives three ranges: low, middle and high.",
+        "ref": 0
+      },
+      "written": null,
+      "sizes": [
+        {
+          "name": "Total length, about",
+          "value": 27,
+          "unit": "cm",
+          "ref": 2
+        },
+        {
+          "name": "Width, about",
+          "value": 67,
+          "unit": "mm",
+          "ref": 3
+        },
+        {
+          "name": "Depth, about",
+          "value": 133,
+          "unit": "mm",
+          "ref": 3
+        },
+        {
+          "name": "Total length, Deluxe model, about",
+          "value": 44,
+          "unit": "cm",
+          "ref": 2
+        }
+      ],
+      "materials": [
+        "plastic case",
+        "soft silicone head",
+        "ribbon switch",
+        "three batteries"
+      ],
+      "quirks": [
+        {
+          "text": "In 2021 a man played the opera song Nessun dorma on this toy in the Spanish talent show. Two judges came to try it themselves, and then he got the golden buzzer.",
+          "ref": 4
+        },
+        {
+          "text": "It is a toy and an instrument at once. It won a grand prize at the Japan Toy Award in 2010, and it was the first electronic instrument of its makers.",
+          "ref": 1
+        },
+        {
+          "text": "It looks like an eighth note, and it looks like a tadpole. The Japanese word for a tadpole is otamajakushi.",
+          "ref": 4
+        }
+      ],
+      "hear": [
+        {
+          "work": "Nessun dorma, at Got Talent España",
+          "by": "Juanjo Monserrat",
+          "year": 2021,
+          "what": "The song is by Puccini. Watch the hand at the mouth: it sings the vowels, while the other hand makes all the notes.",
+          "ref": 4
+        }
+      ],
+      "links": {
+        "earlier": [],
+        "relatives": [
+          "theremin",
+          "ondes-martenot",
+          "talk-box"
+        ]
+      },
+      "scene": [
+        "solo",
+        "electronic",
+        "street"
+      ],
+      "look": "An eighth note that became a person. A soft round head, about as large as a tennis ball, sits at the bottom. It has a simple face of its own: two small dots as eyes and a wide mouth, which is only a straight cut in the silicone. Squeezed at both sides, the cut opens into an oval black mouth. From the top of the head a straight flat stem goes up, 27 cm in all, about 2 cm wide, with a matte black strip along its whole front. At the top the stem bends to the right in a curved flag, like the flag of an eighth note. A small switch for the volume and one for high, middle and low sit on the back of the head. The head is white, black, yellow, blue or pink, the stem has the same color, and only the strip is always black. The Deluxe model has the same shape and is 44 cm long.",
+      "home": {
+        "region": "east-asia",
+        "place": "Tokyo, Japan",
+        "people": null,
+        "at": [
+          139.7,
+          35.65
+        ],
+        "ref": 1
+      },
+      "own": [
+        {
+          "text": "オタマトーン",
+          "lang": "ja",
+          "say": "otamatone"
+        }
+      ],
+      "tones": null,
+      "refs": [
+        1,
+        3,
+        5,
+        4,
+        6,
+        7,
+        0,
+        2
+      ],
+      "respect": null
+    }
+  ],
+  "refs": [
+    {
+      "title": "OtamatoneDeluxe.wav",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:OtamatoneDeluxe.wav",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Otamatone",
+      "publisher": "Maywa Denki",
+      "url": "https://www.maywadenki.com/products/goods/otamatone%E3%80%80/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Lineup",
+      "publisher": "Otamatone, official page",
+      "url": "https://otamatone.jp/lineup/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Otamatone",
+      "publisher": "Piano Plaza",
+      "url": "https://www.pianoplazawebshop.com/maker/otamatone/otamatone.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Otamatone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Otamatone",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Otamatone Deluxe",
+      "publisher": "Piano Plaza",
+      "url": "https://pianoplazawebshop.com/maker/otamatone/otamatone_dx.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "A test of the Otamatone",
+      "publisher": "Kaden Watch",
+      "url": "https://kaden.watch.impress.co.jp/docs/column_review/yajreview/382395.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "About the Otamatone",
+      "publisher": "Otamatone, official page",
+      "url": "https://otamatone.jp/about/",
+      "read": "2026-12-30"
+    }
+  ]
+}

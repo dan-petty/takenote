@@ -1,6 +1,6 @@
 // The seven periods of this project. An instrument belongs to the period of its first year, and each period has a style: the technique in which its own time made such pictures.
 export const AGES = [
-  { era: 1, name: 'Renaissance and before', years: 'until 1649', from: -50000, style: 'woodcut', look: 'woodcut' },
+  { era: 1, name: 'Renaissance and before', all: 'Early instruments' /* beside instruments of the whole world, which had no Renaissance */, years: 'until 1649', from: -50000, style: 'woodcut', look: 'woodcut' },
   { era: 2, name: 'Baroque and Classical', years: '1650 to 1799', from: 1650, style: 'copper', look: 'copperplate' },
   { era: 3, name: 'Romantic', years: '1800 to 1899', from: 1800, style: 'chromo', look: 'color lithograph' },
   { era: 4, name: 'Jazz age', years: '1900 to 1945', from: 1900, style: 'poster', look: 'silkscreen poster' },

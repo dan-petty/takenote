@@ -27,7 +27,7 @@ class Swings {
 
 export default {
   async build({ eng, calls, kit, data, side, rebuild, refresh, arg = '', setArg, open, sound, still }) {
-    const lib = await library(data), first = modelOf(arg) || catalogue[0]; let want = arg.slice(first.id.length + 1); if (!modelOf(arg)) setArg(''); // an address must name what the page shows
+    const lib = await library(data, []), first = modelOf(arg) || catalogue[0]; let want = arg.slice(first.id.length + 1); if (!modelOf(arg)) setArg(''); // an address must name what the page shows
     const panel = el('div', { id: 'part-panel', className: 'parts' }), sel = el('select', { id: 'part' }), tiers = [...new Set(catalogue.map(c => c.tier))];
     sel.append(...tiers.map(t => { const g = el('optgroup', { label: t }); g.append(...catalogue.filter(c => c.tier === t).map(c => el('option', { value: c.id }, c.name))); return g; })); sel.value = first.id;
     sel.onchange = async () => { const c = await make(sel.value); if (c) { rebuild(c); setArg(sel.value); } }; side.append(tag('part', 'Instrument'), sel, panel);

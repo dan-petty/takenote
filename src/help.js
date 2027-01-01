@@ -3,7 +3,7 @@ import { tellUs } from './core/notes.js'; import { letters } from './keys.js';
 const el = (t, text, o, ...kids) => { const e = Object.assign(document.createElement(t), text != null && { textContent: text }, o); e.append(...kids); return e; };
 /** Each row: the keys as app.js reads them, how they look on a keyboard, and what they do. */
 export const KEYS = [
-  [['/'], '/', 'Search'], [['t'], 'T', 'Guided tours'], [['s'], 'S', 'Share this drawing'], [['p'], 'P', 'Save the drawing as a PNG picture'], [['m'], 'M', 'Sound on or off'], [['1', '9', '0'], '1 to 9, 0', 'Change the scene, in the order of the row'], [['[', ']'], '[ and ]', 'Change the style'],
+  [['/'], '/', 'Search'], [['t'], 'T', 'Guided tours'], [['s'], 'S', 'Share this drawing'], [['p'], 'P', 'Save the drawing as a PNG picture'], [['m'], 'M', 'Sound on or off'], [['1', '9', '0'], '1 to 9, 0', 'Change to one of the first ten scenes, in the order of the row'], [['[', ']'], '[ and ]', 'Change the style'],
   [['c'], 'C', 'Compare all styles'], [['l'], 'L', 'Show or hide the labels'], [['q', 'e'], 'Q and E', 'Turn to the left or right'], [['v'], 'V', 'View from above, or in perspective'], [['arrow'], 'Arrow keys', 'Turn in small steps'], [['+', '=', '-'], '+ and \u2212', 'Come closer or go away'], [['h'], 'H', 'Reset the view'], [['escape'], 'Esc', 'Close what is open, or go back one page'], [['?'], '?', 'This help'],
 ];
 /** With a keyboard on the screen, the letters play. The commands above then need Shift. */

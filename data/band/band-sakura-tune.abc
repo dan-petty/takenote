@@ -1,0 +1,87 @@
+X:1
+T:Sakura, Sakura: the tune for each player
+C:Japanese koto song
+% Tune: Japanese koto music for beginners, in the form of its first print, 1888 (Sokyokushu, No. 2, Tokyo), here a third lower. Bar 15 is an echo, and bar 16 a last long note.
+% Arrangement: written for this page, MIT license.
+M:4/4
+L:1/4
+Q:1/4=72
+V:Fl name="Flute" clef=treble
+V:Ob name="Oboe" clef=treble
+V:Cl name="Clarinet" clef=treble
+V:As name="Alto saxophone" clef=treble
+V:Ts name="Tenor saxophone" clef=treble
+V:Tp name="Trumpet" clef=treble
+V:Hn name="Horn" clef=treble
+V:Tb name="Trombone" clef=bass
+V:Eu name="Euphonium" clef=bass
+V:Tu name="Tuba" clef=bass
+V:Gl name="Glockenspiel" clef=treble
+V:Sn name="Snare drum" clef=perc
+V:Bd name="Bass drum" clef=perc
+K:Fm
+V:Fl
+!mf!ffg2 | ff!breath!g2 | fgag | fg/f/!breath!d2 |
+cAcd | cc/A/!breath!G2 | fgag | fg/f/!breath!d2 |
+cAcd | cc/A/!breath!G2 | ffg2 | ffg2 |
+zcd2 | g/f/d!breath!c2 | g/f/dc2 | c4 |]
+V:Ob
+!mf!ffg2 | ff!breath!g2 | fgag | fg/f/!breath!d2 |
+cAcd | cc/A/!breath!G2 | fgag | fg/f/!breath!d2 |
+cAcd | cc/A/!breath!G2 | ffg2 | ffg2 |
+zcd2 | g/f/d!breath!c2 | g/f/dc2 | c4 |]
+V:Cl
+!mf!FFG2 | FF!breath!G2 | FGAG | FG/F/!breath!D2 |
+CA,CD | CC/A,/!breath!G,2 | FGAG | FG/F/!breath!D2 |
+CA,CD | CC/A,/!breath!G,2 | FFG2 | FFG2 |
+zCD2 | G/F/D!breath!C2 | G/F/DC2 | C4 |]
+V:As
+!mf!FFG2 | FF!breath!G2 | FGAG | FG/F/!breath!D2 |
+CA,CD | CC/A,/!breath!G,2 | FGAG | FG/F/!breath!D2 |
+CA,CD | CC/A,/!breath!G,2 | FFG2 | FFG2 |
+zCD2 | G/F/D!breath!C2 | G/F/DC2 | C4 |]
+V:Ts
+!mf!FFG2 | FF!breath!G2 | FGAG | FG/F/!breath!D2 |
+CA,CD | CC/A,/!breath!G,2 | FGAG | FG/F/!breath!D2 |
+CA,CD | CC/A,/!breath!G,2 | FFG2 | FFG2 |
+zCD2 | G/F/D!breath!C2 | G/F/DC2 | C4 |]
+V:Tp
+!mf!FFG2 | FF!breath!G2 | FGAG | FG/F/!breath!D2 |
+CA,CD | CC/A,/!breath!G,2 | FGAG | FG/F/!breath!D2 |
+CA,CD | CC/A,/!breath!G,2 | FFG2 | FFG2 |
+zCD2 | G/F/D!breath!C2 | G/F/DC2 | C4 |]
+V:Hn
+!mf!FFG2 | FF!breath!G2 | FGAG | FG/F/!breath!D2 |
+CA,CD | CC/A,/!breath!G,2 | FGAG | FG/F/!breath!D2 |
+CA,CD | CC/A,/!breath!G,2 | FFG2 | FFG2 |
+zCD2 | G/F/D!breath!C2 | G/F/DC2 | C4 |]
+V:Tb
+!mf!F,F,G,2 | F,F,!breath!G,2 | F,G,A,G, | F,G,/F,/!breath!D,2 |
+C,A,,C,D, | C,C,/A,,/!breath!G,,2 | F,G,A,G, | F,G,/F,/!breath!D,2 |
+C,A,,C,D, | C,C,/A,,/!breath!G,,2 | F,F,G,2 | F,F,G,2 |
+zC,D,2 | G,/F,/D,!breath!C,2 | G,/F,/D,C,2 | C,4 |]
+V:Eu
+!mf!F,F,G,2 | F,F,!breath!G,2 | F,G,A,G, | F,G,/F,/!breath!D,2 |
+C,A,,C,D, | C,C,/A,,/!breath!G,,2 | F,G,A,G, | F,G,/F,/!breath!D,2 |
+C,A,,C,D, | C,C,/A,,/!breath!G,,2 | F,F,G,2 | F,F,G,2 |
+zC,D,2 | G,/F,/D,!breath!C,2 | G,/F,/D,C,2 | C,4 |]
+V:Tu
+!mf!F,,F,,G,,2 | F,,F,,!breath!G,,2 | F,,G,,A,,G,, | F,,G,,/F,,/!breath!D,,2 |
+C,,A,,,C,,D,, | C,,C,,/A,,,/!breath!G,,,2 | F,,G,,A,,G,, | F,,G,,/F,,/!breath!D,,2 |
+C,,A,,,C,,D,, | C,,C,,/A,,,/!breath!G,,,2 | F,,F,,G,,2 | F,,F,,G,,2 |
+zC,,D,,2 | G,,/F,,/D,,!breath!C,,2 | G,,/F,,/D,,C,,2 | C,,4 |]
+V:Gl
+!mf!f''f''g''2 | f''f''g''2 | f''g''a''g'' | f''g''/f''/d''2 |
+c''a'c''d'' | c''c''/a'/g'2 | f''g''a''g'' | f''g''/f''/d''2 |
+c''a'c''d'' | c''c''/a'/g'2 | f''f''g''2 | f''f''g''2 |
+zc''d''2 | g''/f''/d''c''2 | g''/f''/d''c''2 | c''4 |]
+V:Sn
+[K:none] !mf!ccc2 | ccc2 | cccc | cc/c/c2 |
+cccc | cc/c/c2 | cccc | cc/c/c2 |
+cccc | cc/c/c2 | ccc2 | ccc2 |
+zcc2 | c/c/cc2 | c/c/cc2 | c4 |]
+V:Bd
+[K:none] !mf!FFF2 | FFF2 | FFFF | FF/F/F2 |
+FFFF | FF/F/F2 | FFFF | FF/F/F2 |
+FFFF | FF/F/F2 | FFF2 | FFF2 |
+zFF2 | F/F/FF2 | F/F/FF2 | F4 |]

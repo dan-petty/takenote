@@ -2903,8 +2903,9 @@
      "ref": 90
     }
    ],
-   "tries": "Choose three winds and hear them: clarinet, alto saxophone, euphonium. Then see on the long keyboard which notes each one can play.",
+   "tries": "Choose three winds and hear them: clarinet, alto saxophone, euphonium. Then see on the long keyboard which notes each one can play. If you have an instrument, play an easy tune with a beginner band.",
    "doors": [
+    "practice:play",
     "field:clarinet",
     "field:euphonium",
     "range:alto-saxophone"

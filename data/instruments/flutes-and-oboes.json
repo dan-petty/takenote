@@ -20,6 +20,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "south-america",
+        "place": "Chilca, Peru, for the oldest known ones. Other continents have old ones too",
+        "people": null,
+        "at": [
+          -76.73,
+          -12.52
+        ],
+        "ref": 8
+      },
       "what": "A row of pipes of different lengths, one pipe for each note. People on several continents have made it for thousands of years, from cane, clay, silver and even chewing gum.",
       "how": "You blow across the open end of a pipe, as you do with a bottle. The lower end is closed, so the wave has to run down and back up twice. That makes the note one octave lower than an open pipe of the same length would give. A pipe half as long sounds one octave higher. Tilt the pipes and the note bends down by a half step.",
       "range": {
@@ -140,6 +150,16 @@
       "about": true,
       "to": 400,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Greece",
+        "people": "the ancient Greeks",
+        "at": [
+          23.73,
+          37.98
+        ],
+        "ref": 12
+      },
       "what": "The loud double pipe of ancient Greece. One player blew two reed pipes at the same time, for wrestlers, rowers, soldiers, wild parties and the theater.",
       "how": "Each pipe has its own reed, two blades of cane that beat against each other in the mouth, as in an oboe. Each hand plays its own pipe, so one player can make two notes at once. The bore is an even cylinder, which gives low notes from short pipes. Old pictures show a strap around the head that held the lips and cheeks.",
       "range": {
@@ -252,6 +272,16 @@
       "about": true,
       "to": 1750,
       "back": 1919,
+      "home": {
+        "region": "western-europe",
+        "place": "Northern Europe. One of the oldest lay near Dordrecht, the Netherlands",
+        "people": null,
+        "at": [
+          4.71,
+          51.82
+        ],
+        "ref": 16
+      },
       "what": "The flute that you blow into at the end, like a whistle. It was a star of the Renaissance and the Baroque, slept through the age of the big orchestra, and came back as the instrument of the classroom.",
       "how": "You blow into a narrow slot. It aims the air at a sharp edge below a small window, and the air stream flips from one side of the edge to the other. That shakes the air inside the tube. Seven finger holes and a thumb hole make the tube shorter or longer. A thumb hole that is open by a crack makes the note jump up to the higher register.",
       "range": {
@@ -354,6 +384,16 @@
       "about": true,
       "to": 1750,
       "back": 1919,
+      "home": {
+        "region": "western-europe",
+        "place": "France, for the form of the Baroque time",
+        "people": "perhaps the Hotteterre family of makers",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 20
+      },
       "what": "The recorder of the Baroque masters. This size was so normal around 1700 that in most languages the plain word for flute meant this instrument.",
       "how": "It works like every recorder. A slot aims your breath at a sharp edge, and the air in the tube starts to swing. The bore gets narrower toward the foot. That baroque shape gives a clear sound and helps the high notes.",
       "range": {
@@ -472,6 +512,16 @@
       "about": true,
       "to": 1750,
       "back": 1919,
+      "home": {
+        "region": "central-europe",
+        "place": "Basel, Switzerland, where a book first described it in 1511",
+        "people": null,
+        "at": [
+          7.59,
+          47.56
+        ],
+        "ref": 170
+      },
       "what": "The low voice of the recorder family. It is as long as a walking stick, and its soft sound is more like a breath than a bass.",
       "how": "The air goes over a sharp edge, as in every recorder, but the tube is twice as long as that of the alto, so each note is one octave lower. The lowest hole is too far away for the little finger. A key closes it. On many models the breath first goes through a cap or a bent metal pipe.",
       "range": {
@@ -561,7 +611,8 @@
         24,
         25,
         26,
-        27
+        27,
+        170
       ]
     },
     {
@@ -582,6 +633,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Manchester, England, for the kind made of tin",
+        "people": "Robert Clarke. The whistle is most at home in the music of Ireland",
+        "at": [
+          -2.24,
+          53.48
+        ],
+        "ref": 28
+      },
       "what": "A thin metal pipe with six holes and a whistle at the top. It costs little, fits in a pocket and is the most popular instrument in Irish traditional music.",
       "how": "The mouthpiece aims your breath at a sharp edge, as in a recorder. Lift the fingers one by one and the part of the tube that sounds gets shorter, so the scale goes up. Blow harder and the same fingers give the next octave. There is no thumb hole and there are no keys.",
       "range": {
@@ -631,7 +692,7 @@
         },
         {
           "text": "Old whistles can be bad for you. Many had a plug of lead in the mouthpiece, and lead is poisonous, above all for children. Look at an old one, but do not blow it.",
-          "ref": 170
+          "ref": 178
         },
         {
           "text": "An inventor from Pennsylvania made a whistle in 1921 with a spring lever that bends each note down by a half step. Popular Mechanics printed an article about it.",
@@ -664,12 +725,12 @@
       "look": "A thin straight pipe, about 30 cm long for the usual size and as thick as a finger. Two types. The Clarke type is a sheet of tin rolled into a cone, wider at the top, with a seam along the back and a block of wood in the flat mouth end. The common type is a plain brass or nickel tube of the same width everywhere, with a molded plastic mouthpiece, often green, blue or red, pushed over the top. The mouthpiece is a flat beak with a small window. Six round finger holes in one line on the front. Nothing on the back.",
       "refs": [
         7,
+        14,
         28,
         29,
         30,
         155,
-        14,
-        170
+        178
       ]
     },
     {
@@ -689,6 +750,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Budrio, near Bologna, Italy",
+        "people": "Giuseppe Donati",
+        "at": [
+          11.53,
+          44.54
+        ],
+        "ref": 34
+      },
       "what": "A flute without a tube. The concert ocarina is a clay vessel in the shape of an egg or a sweet potato, invented by an Italian teenager.",
       "how": "A duct aims the breath at a sharp edge. The air inside the hollow body then bounces like a spring, all of it together, so there is no tube length that counts. The pitch depends on how much hole is open in total. Each finger that you lift makes the note higher. Blow harder and the note goes sharp, so loud and soft are hard to play in tune.",
       "range": {
@@ -810,6 +881,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "France, most likely Paris",
+        "people": "perhaps the Hotteterre family of makers",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 39
+      },
       "what": "The wooden flute of Bach and of Frederick the Great, with six open holes and usually just one key. It is softer and warmer than the metal flute that replaced it.",
       "how": "You blow across a hole in the side. The jet of air flips in and out of the hole and drives the air in the tube. The tube gets narrower toward the foot, which helps the higher register to be in tune. The key gives D sharp. The other notes outside the scale of D need crossed fingers, and each one has its own color, often soft and veiled.",
       "range": {
@@ -921,6 +1002,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Munich, Germany",
+        "people": "Theobald Boehm",
+        "at": [
+          11.58,
+          48.14
+        ],
+        "ref": 119
+      },
       "what": "The silver soprano of the woodwinds. Theobald Boehm, a goldsmith and flute player in Munich, designed it anew in 1847, and it has hardly changed since.",
       "how": "You blow across a hole, not into it. The thin jet of air wobbles in and out of the hole and keeps the air in the open tube swinging. Keys cover large holes along the tube, and each hole that opens makes the tube shorter. A faster jet makes the note jump to the next octave.",
       "range": {
@@ -1020,8 +1111,8 @@
         46,
         47,
         48,
-        118,
         117,
+        118,
         119
       ]
     },
@@ -1043,6 +1134,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France, where the opera used it by 1735",
+        "people": null,
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 52
+      },
       "what": "A flute of half the size, one octave higher. It is the highest voice of the orchestra and can be heard above everybody else.",
       "how": "It works like the big flute: a jet of air across a hole, and a tube that keys make shorter. The tube is only half as long, so the air swings twice as fast. Most piccolos still have a body that gets narrower toward the end, as old flutes did. Our ears are most sensitive to such high notes, so it cuts through with little effort.",
       "range": {
@@ -1159,6 +1260,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Munich, Germany",
+        "people": "Theobald Boehm",
+        "at": [
+          11.58,
+          48.14
+        ],
+        "ref": 119
+      },
       "what": "A longer and wider flute that sounds a fourth lower. Its low notes are rich and mellow, and composers use it for mystery.",
       "how": "A jet of air across the lip hole makes the air in the tube swing, as on every flute. The tube is about a third longer and also wider, so the notes are lower and the bottom octave is full. It needs more air, but slower air. The fingers do the same as on the normal flute, and the notes come out a fourth lower.",
       "range": {
@@ -1254,6 +1365,7 @@
         57,
         58,
         59,
+        119,
         157,
         158
       ]
@@ -1269,6 +1381,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "London, England, for a patent of 1810. A French book has one in 1637",
+        "people": "Malcolm Macgregor",
+        "at": [
+          -0.11,
+          51.51
+        ],
+        "ref": 122
+      },
       "what": "A flute one octave below the normal one, with a tube so long that it has to turn back on itself. The sound is huge in color and tiny in volume.",
       "how": "The tube is twice as long as that of the concert flute, so each note is one octave lower. The player blows across a lip hole as usual. The low notes carry a lot of breath and little power, so in a large group it often needs a microphone. The J-shaped head brings the lip hole back to within reach of the hands.",
       "range": {
@@ -1331,12 +1453,13 @@
       ],
       "links": {
         "earlier": [
-          "baroque-flute"
+          "renaissance-flute"
         ],
         "relatives": [
           "alto-flute",
           "flute",
-          "bass-recorder"
+          "bass-recorder",
+          "baroque-flute"
         ]
       },
       "scene": [
@@ -1351,6 +1474,7 @@
         58,
         60,
         122,
+        133,
         159,
         166
       ]
@@ -1376,6 +1500,16 @@
       "about": true,
       "to": 1700,
       "back": 1955,
+      "home": {
+        "region": "western-europe",
+        "place": "Western Europe, after older pipes from the eastern Mediterranean",
+        "people": null,
+        "at": [
+          2.4,
+          46.6
+        ],
+        "ref": 66
+      },
       "what": "The loudspeaker of the old town. This wooden reed pipe with a wide bell led parades, dances and feasts for some 500 years, and then it turned into the oboe.",
       "how": "A broad double reed beats when you blow. The lips rest on a small wooden cup around the reed, called a pirouette, which saves them from getting tired. The bore is a wide cone that opens into a big bell, so the sound is strong and carries far outdoors. Extra open holes below the finger holes help the tone and the power.",
       "range": {
@@ -1506,6 +1640,16 @@
       "about": true,
       "to": 1650,
       "back": 1953,
+      "home": {
+        "region": "central-europe",
+        "place": "Probably Germany",
+        "people": null,
+        "at": [
+          10.45,
+          51.16
+        ],
+        "ref": 171
+      },
       "what": "A wooden pipe that curves up like an umbrella handle and buzzes like a bee in a box. It was a favorite of Renaissance courts and was usually played in families of different sizes.",
       "how": "A double reed sits inside a wooden cap, so your lips never touch it. You blow into a slot in the cap and the reed starts to beat, as in a bagpipe. The bore is an even cylinder, which keeps the sound low and rather soft. You cannot squeeze the reed, so there is no loud and soft, and the notes stop after one octave and one step.",
       "range": {
@@ -1597,7 +1741,8 @@
         70,
         71,
         72,
-        123
+        123,
+        171
       ]
     },
     {
@@ -1620,6 +1765,16 @@
       "about": true,
       "to": 1700,
       "back": 1955,
+      "home": {
+        "region": "southern-europe",
+        "place": "Perhaps Italy. Venice made short bass pipes in 1559",
+        "people": "the Bassano family of makers",
+        "at": [
+          12.24,
+          45.49
+        ],
+        "ref": 172
+      },
       "what": "The grandfather of the bassoon. Two bores run side by side through one block of wood, so one person can carry a deep bass instrument with ease.",
       "how": "Your lips press a double reed on a curved metal pipe. The air goes down one bore, turns around at the bottom and comes back up the other. The tube is thus twice as long as the wood, and it gets wider all the way. The lips hold the reed directly, so the player can play softly enough for a choir or loudly enough for the street.",
       "range": {
@@ -1703,7 +1858,8 @@
         76,
         77,
         78,
-        123
+        123,
+        172
       ]
     },
     {
@@ -1726,6 +1882,16 @@
       "about": true,
       "to": 1700,
       "back": 1955,
+      "home": {
+        "region": "central-europe",
+        "place": "Württemberg, Germany, for the first list that names it, in 1576",
+        "people": null,
+        "at": [
+          9.18,
+          48.78
+        ],
+        "ref": 79
+      },
       "what": "A bass instrument that fits in a coat pocket. Nine narrow channels run up and down inside a small wooden drum, so a tin-can shape can sing as low as a bassoon.",
       "how": "A double reed sends the air into a thin channel in the middle. At the bottom it turns into the next channel, goes up, turns again, and so on through all nine channels. All the channels make one long narrow tube, so the note is very low. The holes lie where the channels happen to pass, all around the body, so the fingers must learn a strange pattern.",
       "range": {
@@ -1833,6 +1999,16 @@
       "about": true,
       "to": 1800,
       "back": 1950,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "the Hotteterre and Philidor families",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 88
+      },
       "what": "A shawm that learned manners. Musicians at the court of Louis XIV made it soft and flexible enough to go indoors, and in the 1670s it found a place in the orchestra.",
       "how": "Two blades of cane beat against each other between the lips. The bore is a cone that widens to the bell, so the tone has strong overtones and jumps by an octave when you blow harder. There are six open finger holes and only two or three keys. For the notes in between, the fingers cross, and those notes sound veiled.",
       "range": {
@@ -1953,6 +2129,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "the Triébert family and the Lorée company",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 88
+      },
       "what": "The voice that gives the orchestra its A. It is a slim black pipe with a tiny double reed and a clear, singing tone. The modern key system came from Paris in 1872.",
       "how": "Two thin blades of cane, tied together, beat against each other when you blow between them. The gap is tiny, so very little air goes in and much pressure is needed. The bore is a cone, so blowing harder makes the note jump by an octave, and the tone is rich in high overtones that cut through an orchestra.",
       "range": {
@@ -2069,6 +2255,16 @@
       "about": true,
       "to": 1780,
       "back": 1901,
+      "home": {
+        "region": "central-europe",
+        "place": "Probably Leipzig, Germany",
+        "people": null,
+        "at": [
+          12.37,
+          51.34
+        ],
+        "ref": 173
+      },
       "what": "The \"oboe of love\", a little larger, lower and calmer than the normal one. Bach wrote many pieces for it, and then the world forgot it for about a century.",
       "how": "It works like the oboe: a double reed beats and the air in a cone-shaped tube follows. The tube is longer, so each note sounds a minor third lower. A short metal pipe holds the reed. The bell is shaped like a pear and closes a little at the end, and the tone is less sharp and more quiet than that of the oboe.",
       "range": {
@@ -2166,7 +2362,8 @@
         91,
         92,
         93,
-        94
+        94,
+        173
       ]
     },
     {
@@ -2188,6 +2385,16 @@
       "about": true,
       "to": 1760,
       "back": 1973,
+      "home": {
+        "region": "central-europe",
+        "place": "Leipzig, Germany, most likely",
+        "people": "Johann Heinrich Eichentopf",
+        "at": [
+          12.37,
+          51.34
+        ],
+        "ref": 95
+      },
       "what": "An oboe dressed up as a hunting horn. It is bent like a bow and covered in leather, and some of them end in a bell of shiny brass. Bach used it in Leipzig, and soon after him it was gone.",
       "how": "The sound comes from a double reed and a cone-shaped tube, as in the oboe. The tube is half as long again, so the notes are a fifth lower. The curve is for the hands and the looks. The wide bell does not make it a horn: the tone is mellow and supple.",
       "range": {
@@ -2308,6 +2515,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Wrocław, Poland, then Breslau in Silesia",
+        "people": "the Weigel family",
+        "at": [
+          17.03,
+          51.11
+        ],
+        "ref": 100
+      },
       "what": "The big sister of the oboe, a fifth lower, with a bell like a pear. When an orchestra needs loneliness or distance, it often gets the solo.",
       "how": "A double reed on a short bent metal pipe beats when you blow into it. The tube is a cone, half as long again as that of the oboe, so everything sounds a fifth lower. The bell bulges and then closes a little. The fingers do the same as on the oboe, so one player can change between the two.",
       "range": {
@@ -2423,6 +2640,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Biebrich, now part of Wiesbaden, Germany",
+        "people": "the Heckel family",
+        "at": [
+          8.23,
+          50.04
+        ],
+        "ref": 102
+      },
       "what": "The giant of the oboe family, one octave below the oboe, with a ball for a bell. Richard Wagner asked for such an instrument, but he did not live to hear it.",
       "how": "A double reed almost as large as that of the bassoon beats on a bent metal pipe. The tube is a cone about twice as long as that of the oboe and clearly wider, so it sounds one octave lower and with much more power. The sound leaves the ball at the bottom through small holes in its side.",
       "range": {
@@ -2525,6 +2752,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Perhaps Paris, France",
+        "people": "perhaps Martin Hotteterre",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 174
+      },
       "what": "The bass and the clown and the old storyteller of the woodwinds. It is a 2.5 m tube of maple, folded in half so that one person can hold it.",
       "how": "A wide double reed on a curved metal pipe beats between the lips. The air goes down one bore, through a metal U at the bottom and up the long side to the bell above the head of the player. The bore is a very slim cone. Some finger holes are drilled at a slant through thick wood, because hands could not reach the places where the holes should be.",
       "range": {
@@ -2636,7 +2873,8 @@
         105,
         106,
         162,
-        163
+        163,
+        174
       ]
     },
     {
@@ -2657,6 +2895,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Nordhausen, Germany, for the oldest one that is left, from 1714",
+        "people": "Andreas Eichentopf",
+        "at": [
+          10.79,
+          51.51
+        ],
+        "ref": 175
+      },
       "what": "The basement of the woodwinds, one octave below the bassoon. Its tube is more than 5 m long and folds several times, and its low notes are felt as much as heard.",
       "how": "A large double reed opens and closes and sends pulses of air into a very long cone. The tube is about twice as long as that of the bassoon, so everything sounds one octave lower. The holes would be far out of reach, so keys cover all of them. At the lowest notes the pulses are so slow that the ear can almost pick out each one.",
       "range": {
@@ -2751,7 +2999,8 @@
         76,
         107,
         108,
-        164
+        164,
+        175
       ]
     },
     {
@@ -2774,6 +3023,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "The Highlands of Scotland, for these pipes. Pipes with a bag are far older",
+        "people": "the pipers of the Highlands",
+        "at": [
+          -4.22,
+          57.48
+        ],
+        "ref": 112
+      },
       "what": "Reed pipes with a spare lung. The player fills a bag with air and squeezes it with the arm, so the music never has to stop for a breath. The Scottish one is only the most famous of many.",
       "how": "The bag feeds air to several pipes at once. The chanter has finger holes and plays the tune. The drones have none, and each one hums a single low note without end. The reeds sit hidden inside the pipes, so the lips never touch them. The sound cannot stop or get softer, so players put quick extra notes between two equal ones.",
       "range": {
@@ -2905,6 +3164,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France",
+        "people": "Charles Bizey, later François Lorée",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 176
+      },
       "what": "An oboe of double size, one octave lower, with a slim body and a deep, full voice. Holst used it in The Planets, best of all in Saturn, the Bringer of Old Age.",
       "how": "A double reed of its own size, larger than that of the oboe, sits on a bent metal tube. The two blades beat when you blow, and the air in a long narrow cone answers. The cone is about twice as long as that of the oboe, so all notes sound one octave lower. A heckelphone has a wider cone and is stronger. The fingers do almost the same as on the oboe.",
       "range": {
@@ -3017,7 +3286,8 @@
         132,
         151,
         152,
-        153
+        153,
+        176
       ]
     },
     {
@@ -3037,6 +3307,16 @@
       "about": true,
       "to": 1670,
       "back": 1972,
+      "home": {
+        "region": "central-europe",
+        "place": "Switzerland and the south of Germany. Flutes held to the side came from Asia",
+        "people": "the foot soldiers of Switzerland",
+        "at": [
+          7.45,
+          46.95
+        ],
+        "ref": 40
+      },
       "what": "The plain wooden flute of the 1500s: one stick with six finger holes and no key. Four of them together, large and small, made a soft choir without words. Only about fifty old ones are left.",
       "how": "You hold it to the side and blow across a hole. The breath flips in and out at the sharp edge of the hole and makes the air in the tube swing. The bore is a simple cylinder, and the finger holes are small. The sound is soft and a little airy. For most half steps there is no hole and no key, so the player covers the holes in a mixed order or changes the angle of the breath.",
       "range": {
@@ -3154,6 +3434,16 @@
       "about": true,
       "to": 1750,
       "back": 1930,
+      "home": {
+        "region": "southern-europe",
+        "place": "Mantua, Italy, for the opera Orfeo of 1607, most probably",
+        "people": null,
+        "at": [
+          10.79,
+          45.16
+        ],
+        "ref": 177
+      },
       "what": "The small high recorder, not much longer than a hand. Handel used it for birds, Bach for a bright star, and Vivaldi probably for three wild concertos.",
       "how": "It works like every recorder. A slot aims your breath at a sharp edge, and the air in the tube starts to swing. The tube is only about 24 cm long, half as long as that of an alto recorder, so even the lowest note is high. The finger holes are very close together. You play it with the fingers of an alto recorder, and it sounds one octave higher.",
       "range": {
@@ -3254,7 +3544,8 @@
         142,
         154,
         165,
-        169
+        169,
+        177
       ]
     },
     {
@@ -3277,6 +3568,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "England, for the modern kind. Africa, Asia and the Pacific have older ones",
+        "people": "the Distin family",
+        "at": [
+          -0.12,
+          51.51
+        ],
+        "ref": 145
+      },
       "what": "A whistle with a piston in its tube. Pull the rod and the note slides down, push it and the note shoots up. Cartoons love it, and Ravel put it into an opera.",
       "how": "The mouthpiece is like that of a recorder: a slot aims your breath at a sharp edge. The tube has no finger holes. A piston on a rod closes its far end. Pull the rod, and the air column gets longer and the note lower. A closed tube sounds one octave lower than an open one of the same length. Blow harder and it does not jump one octave, but an octave and a fifth.",
       "range": {
@@ -4407,6 +4708,54 @@
       "title": "Flauto dolce",
       "publisher": "Wikipedia (Italian)",
       "url": "https://it.wikipedia.org/wiki/Flauto_dolce",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sebastian Virdung",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Sebastian_Virdung",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Traditional Music in the Time of Vermeer: The Crumhorn",
+      "publisher": "Essential Vermeer",
+      "url": "https://www.essentialvermeer.com/folk_music/crumhorn.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Traditional Music in the Time of Vermeer: The Dulcian",
+      "publisher": "Essential Vermeer",
+      "url": "https://www.essentialvermeer.com/folk_music/dulcian.html",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Oboe d'amore",
+      "publisher": "Rijksmuseum",
+      "url": "https://www.rijksmuseum.nl/en/collection/BK-2018-11",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Bassoon",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bassoon",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Contra Bassoon: A. Eichentopf",
+      "publisher": "P. de Koningh Bassoons",
+      "url": "https://peterdekoningh.nl/a-eichentopf/",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "F. Lorée",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/F._Lor%C3%A9e",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "L'Orfeo",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/L'Orfeo",
       "read": "2026-12-30"
     },
     {

@@ -11,9 +11,9 @@ export function bars({ items, now, go, root = false, say = i => i.n }) {
   add('line', { class: 'base', x1: 0, x2: W, y1: 60, y2: 60 }); if (go) { svg.style.cursor = 'pointer'; svg.onclick = e => { const b = svg.getBoundingClientRect(); go(items[Math.min(items.length - 1, Math.max(0, Math.floor((e.clientX - b.left) / b.width * items.length)))]); }; } return svg;
 }
 const LOW = 12, HIGH = 120, whites = Array.from({ length: HIGH - LOW + 1 }, (_, i) => LOW + i).filter(n => !isBlack(n));
-/** A small keyboard with the notes from low to high in ink, middle C with a dot, and a ring on each open string. play: a click on a key. */
-export function strip({ low, high, strings = [], play }) {
-  const W = 320, w = W / whites.length, at = n => { const i = whites.indexOf(isBlack(n) ? n - 1 : n); return isBlack(n) ? (i + 1) * w - w * .3 : i * w; }, [svg, add] = sheet(W, 58, 'strip keys', `From ${pretty(low)} to ${pretty(high)}`), on = n => n >= Math.floor(low) && n <= Math.ceil(high);
+/** A small keyboard with the notes from low to high in ink, middle C with a dot, and a ring on each open string. own: the keys of an instrument that has only some notes. play: a click on a key. */
+export function strip({ low, high, strings = [], own, play }) {
+  const W = 320, w = W / whites.length, at = n => { const i = whites.indexOf(isBlack(n) ? n - 1 : n); return isBlack(n) ? (i + 1) * w - w * .3 : i * w; }, [svg, add] = sheet(W, 58, 'strip keys', `From ${pretty(low)} to ${pretty(high)}`), on = n => (own ? own.has(n) : n >= Math.floor(low) && n <= Math.ceil(high));
   for (const black of [false, true]) for (let n = LOW; n <= HIGH; n++) if (isBlack(n) === black) { const k = add('rect', { class: `${black ? 'black' : 'white'}${on(n) ? ' in' : ''}`, x: at(n), y: 8, width: black ? w * .6 : w, height: black ? 19 : 32 }); k.dataset.note = n; }
   add('circle', { class: 'middle', cx: at(60) + w / 2, cy: 35, r: 1.6 }); for (const n of strings) add('circle', { class: 'open', cx: at(n) + (isBlack(n) ? w * .3 : w / 2), cy: 4, r: 2.4 });
   const mid = (x, room) => Math.min(W - room, Math.max(room, x)), a = mid(at(low), 12), b = mid(at(high) + w, 12); if (b - a < 30) add('text', { x: mid((a + b) / 2, 20), y: 54, 'text-anchor': 'middle' }, high - low < 1 ? pretty(low) : `${pretty(low)} to ${pretty(high)}`); else { add('text', { x: a, y: 54, 'text-anchor': 'middle' }, pretty(low)); add('text', { x: b, y: 54, 'text-anchor': 'middle' }, pretty(high)); }

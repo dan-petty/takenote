@@ -1,0 +1,798 @@
+{
+ "balafon": {
+  "58": {
+   "cents": 11,
+   "file": "balafon/58.mp3",
+   "bytes": 8923,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_04_A%232_100_127.aif#cents=11"
+  },
+  "60": {
+   "cents": 28,
+   "file": "balafon/60.mp3",
+   "bytes": 8975,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_08_C3_100_127.aif#cents=28"
+  },
+  "62": {
+   "cents": 21,
+   "file": "balafon/62.mp3",
+   "bytes": 8065,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_12_D3_100_127.aif#cents=21"
+  },
+  "63": {
+   "cents": 7,
+   "file": "balafon/63.mp3",
+   "bytes": 7570,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_16_D%233_100_127.aif#cents=7"
+  },
+  "65": {
+   "cents": 34,
+   "file": "balafon/65.mp3",
+   "bytes": 6842,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_B_20_F3_100_127.aif#cents=34"
+  },
+  "67": {
+   "cents": 17,
+   "file": "balafon/67.mp3",
+   "bytes": 6999,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_24_G3_100_127.aif#cents=17"
+  },
+  "69": {
+   "cents": 46,
+   "file": "balafon/69.mp3",
+   "bytes": 6790,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_C_28_A3_100_127.aif#cents=46"
+  },
+  "70": {
+   "cents": 26,
+   "file": "balafon/70.mp3",
+   "bytes": 8949,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_32_A%233_100_127.aif#cents=26"
+  },
+  "72": {
+   "cents": 43,
+   "file": "balafon/72.mp3",
+   "bytes": 7676,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_36_C4_100_127.aif#cents=43"
+  },
+  "74": {
+   "cents": 60,
+   "file": "balafon/74.mp3",
+   "bytes": 7519,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_40_D4_100_127.aif#cents=60"
+  },
+  "75": {
+   "cents": 47,
+   "file": "balafon/75.mp3",
+   "bytes": 6921,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_44_D%234_100_127.aif#cents=47"
+  },
+  "77": {
+   "cents": 44,
+   "file": "balafon/77.mp3",
+   "bytes": 6297,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_B_48_F4_100_127.aif#cents=44"
+  },
+  "79": {
+   "cents": 38,
+   "file": "balafon/79.mp3",
+   "bytes": 5361,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_C_52_G4_100_127.aif#cents=38&low=250"
+  },
+  "81": {
+   "cents": 54,
+   "file": "balafon/81.mp3",
+   "bytes": 5231,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_C_56_A4_100_127.aif#cents=54&low=300"
+  },
+  "82": {
+   "cents": 48,
+   "file": "balafon/82.mp3",
+   "bytes": 6141,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_60_A%234_100_127.aif#cents=48&low=300"
+  },
+  "85": {
+   "cents": -36,
+   "file": "balafon/85.mp3",
+   "bytes": 5777,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_64_C5_100_127.aif#cents=-36&low=350"
+  },
+  "87": {
+   "cents": -27,
+   "file": "balafon/87.mp3",
+   "bytes": 5907,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_68_D5_100_127.aif#cents=-27&low=450"
+  },
+  "88": {
+   "cents": -10,
+   "file": "balafon/88.mp3",
+   "bytes": 7337,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_72_D%235_100_127.aif#cents=-10&low=500"
+  },
+  "90": {
+   "cents": -7,
+   "file": "balafon/90.mp3",
+   "bytes": 5439,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_B_76_F5_100_127.aif#cents=-7&low=600"
+  },
+  "92": {
+   "cents": -22,
+   "file": "balafon/92.mp3",
+   "bytes": 5803,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_A_80_G5_100_127.aif#cents=-22&low=700"
+  },
+  "93": {
+   "cents": 43,
+   "file": "balafon/93.mp3",
+   "bytes": 5127,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_C_84_A5_100_127.aif#cents=43&low=800"
+  },
+  "95": {
+   "cents": -18,
+   "file": "balafon/95.mp3",
+   "bytes": 5283,
+   "url": "https://hugokant.com/samples/downloads/zip/HK%20Balafon.zip!/HK Balafon/Balafon_C_88_A%235_100_127.aif#cents=-18&low=900"
+  }
+ },
+ "berimbau": {
+  "50": {
+   "file": "berimbau/50.mp3",
+   "bytes": 23613,
+   "url": "https://cdn.freesound.org/previews/177/177068_1446493-hq.mp3#db=-4"
+  },
+  "52": {
+   "file": "berimbau/52.mp3",
+   "bytes": 23769,
+   "url": "https://cdn.freesound.org/previews/177/177004_1446493-hq.mp3"
+  },
+  "53": {
+   "file": "berimbau/53.mp3",
+   "bytes": 20573,
+   "url": "https://cdn.freesound.org/previews/177/177003_1446493-hq.mp3#db=-5"
+  },
+  "55": {
+   "file": "berimbau/55.mp3",
+   "bytes": 23456,
+   "url": "https://cdn.freesound.org/previews/177/177067_1446493-hq.mp3"
+  },
+  "57": {
+   "file": "berimbau/57.mp3",
+   "bytes": 3931,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Toque-de-angola.ogg#t=14.305,14.74&db=-2"
+  },
+  "59": {
+   "file": "berimbau/59.mp3",
+   "bytes": 4399,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Toque-de-angola.ogg#t=3.060,3.53&db=-2"
+  },
+  "60": {
+   "file": "berimbau/60.mp3",
+   "bytes": 3412,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Toque-de-angola.ogg#t=13.777,14.02&after=.05&db=-2"
+  }
+ },
+ "bombo-leguero": {
+  "36": {
+   "file": "bombo-leguero/36.mp3",
+   "bytes": 4267,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Bombo_Leg%C3%BCero_Grave.ogg"
+  },
+  "38": {
+   "file": "bombo-leguero/38.mp3",
+   "bytes": 3072,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Bombo_Leg%C3%BCero_Agudo.ogg#db=-2"
+  }
+ },
+ "bonang": {
+  "61": {
+   "cents": -20,
+   "file": "bonang/61.mp3",
+   "bytes": 15863,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/1 low.wav#cents=-20"
+  },
+  "63": {
+   "cents": 24,
+   "file": "bonang/63.mp3",
+   "bytes": 16254,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/2 low.wav#cents=24"
+  },
+  "66": {
+   "cents": -43,
+   "file": "bonang/66.mp3",
+   "bytes": 16150,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/3 low.wav#cents=-43"
+  },
+  "68": {
+   "cents": 3,
+   "file": "bonang/68.mp3",
+   "bytes": 15915,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/5 low.wav#cents=3"
+  },
+  "70": {
+   "cents": 27,
+   "file": "bonang/70.mp3",
+   "bytes": 16357,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/6 low.wav#cents=27"
+  },
+  "73": {
+   "cents": -24,
+   "file": "bonang/73.mp3",
+   "bytes": 15968,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/1 middle.wav#cents=-24"
+  },
+  "75": {
+   "cents": -4,
+   "file": "bonang/75.mp3",
+   "bytes": 15941,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/2 middle.wav#cents=-4"
+  },
+  "78": {
+   "cents": -29,
+   "file": "bonang/78.mp3",
+   "bytes": 16436,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/3 middle.wav#cents=-29"
+  },
+  "80": {
+   "cents": 10,
+   "file": "bonang/80.mp3",
+   "bytes": 17372,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/5 middle.wav#cents=10"
+  },
+  "82": {
+   "cents": 44,
+   "file": "bonang/82.mp3",
+   "bytes": 16254,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/6 middle.wav#cents=44"
+  },
+  "85": {
+   "cents": 2,
+   "file": "bonang/85.mp3",
+   "bytes": 16697,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/1 high.wav#cents=2"
+  },
+  "87": {
+   "cents": 46,
+   "file": "bonang/87.mp3",
+   "bytes": 16748,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Bonang Barung/2 high.wav#cents=46"
+  }
+ },
+ "cuica": {
+  "59": {
+   "file": "cuica/59.mp3",
+   "bytes": 3384,
+   "url": "https://cdn.freesound.org/previews/21/21719_18799-hq.mp3#t=.62,1.09&db=-4"
+  },
+  "60": {
+   "file": "cuica/60.mp3",
+   "bytes": 4164,
+   "url": "https://cdn.freesound.org/previews/21/21724_18799-hq.mp3#t=.53,1.06"
+  },
+  "62": {
+   "file": "cuica/62.mp3",
+   "bytes": 2890,
+   "url": "https://cdn.freesound.org/previews/21/21727_18799-hq.mp3#t=.455,.8"
+  },
+  "67": {
+   "file": "cuica/67.mp3",
+   "bytes": 6088,
+   "url": "https://cdn.freesound.org/previews/21/21721_18799-hq.mp3#t=.86,1.66"
+  },
+  "68": {
+   "file": "cuica/68.mp3",
+   "bytes": 5282,
+   "url": "https://cdn.freesound.org/previews/21/21720_18799-hq.mp3#t=1.335,1.98"
+  }
+ },
+ "darbuka": {
+  "36": {
+   "file": "darbuka/36.mp3",
+   "bytes": 6452,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_1_hit_vl2_rr1.wav#db=-2"
+  },
+  "38": {
+   "file": "darbuka/38.mp3",
+   "bytes": 3800,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav"
+  },
+  "40": {
+   "file": "darbuka/40.mp3",
+   "bytes": 4555,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_4_hit_vl2_rr1.wav#db=-1"
+  },
+  "41": {
+   "file": "darbuka/41.mp3",
+   "bytes": 3618,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_3_hit_vl2_rr1.wav#db=-2"
+  },
+  "43": {
+   "file": "darbuka/43.mp3",
+   "bytes": 4244,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_5_hit_vl2_rr1.wav#db=-5"
+  }
+ },
+ "daxophone": {
+  "48": {
+   "file": "daxophone/48.mp3",
+   "bytes": 7180,
+   "url": "https://cdn.freesound.org/previews/133/133205_31097-hq.mp3"
+  },
+  "52": {
+   "file": "daxophone/52.mp3",
+   "bytes": 9550,
+   "url": "https://cdn.freesound.org/previews/133/133123_31097-hq.mp3#db=-1"
+  },
+  "55": {
+   "file": "daxophone/55.mp3",
+   "bytes": 5229,
+   "url": "https://cdn.freesound.org/previews/133/133592_31097-hq.mp3"
+  },
+  "57": {
+   "file": "daxophone/57.mp3",
+   "bytes": 8249,
+   "url": "https://cdn.freesound.org/previews/133/133574_31097-hq.mp3"
+  },
+  "64": {
+   "file": "daxophone/64.mp3",
+   "bytes": 5256,
+   "url": "https://cdn.freesound.org/previews/133/133157_31097-hq.mp3"
+  }
+ },
+ "kendang": {
+  "36": {
+   "file": "kendang/36.mp3",
+   "bytes": 5775,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Kendhang/sound of dah.wav#db=-1"
+  },
+  "43": {
+   "file": "kendang/43.mp3",
+   "bytes": 5645,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Kendhang/sound of tung.wav#db=-3"
+  },
+  "45": {
+   "file": "kendang/45.mp3",
+   "bytes": 6322,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Kendhang/sound of tak.wav"
+  }
+ },
+ "kotsuzumi": {
+  "60": {
+   "file": "kotsuzumi/60.mp3",
+   "bytes": 4034,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Kotsuzumi_demonstration_2019.webm#t=21.98,22.45"
+  },
+  "64": {
+   "file": "kotsuzumi/64.mp3",
+   "bytes": 4502,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Kotsuzumi_demonstration_2019.webm#t=33.462,34&db=-6"
+  },
+  "65": {
+   "file": "kotsuzumi/65.mp3",
+   "bytes": 4216,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Kotsuzumi_demonstration_2019.webm#t=27.951,28.5&db=-1"
+  },
+  "67": {
+   "file": "kotsuzumi/67.mp3",
+   "bytes": 3514,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Kotsuzumi_demonstration_2019.webm#t=23.392,23.81"
+  },
+  "69": {
+   "file": "kotsuzumi/69.mp3",
+   "bytes": 5308,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Kotsuzumi_demonstration_2019.webm#t=34.047,34.76"
+  }
+ },
+ "mbira": {
+  "47": {
+   "cents": 17,
+   "file": "mbira/47.mp3",
+   "bytes": 13370,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_A%231_14_50_100_rr1.wav#cents=17"
+  },
+  "51": {
+   "cents": -20,
+   "file": "mbira/51.mp3",
+   "bytes": 17692,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_D%232_12_50_100_rr2.wav#cents=-20"
+  },
+  "52": {
+   "cents": 16,
+   "file": "mbira/52.mp3",
+   "bytes": 19070,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_E2_10_50_100_rr3.wav#cents=16"
+  },
+  "54": {
+   "cents": 12,
+   "file": "mbira/54.mp3",
+   "bytes": 17867,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_F%232_8_50_100_rr2.wav#cents=12"
+  },
+  "56": {
+   "cents": -7,
+   "file": "mbira/56.mp3",
+   "bytes": 16229,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_G%232_6_50_100_rr1.wav#cents=-7"
+  },
+  "57": {
+   "cents": 20,
+   "file": "mbira/57.mp3",
+   "bytes": 15996,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_A2_4_50_100_rr2.wav#cents=20"
+  },
+  "59": {
+   "cents": 30,
+   "file": "mbira/59.mp3",
+   "bytes": 18881,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_B2_13_50_100_rr3.wav#cents=30"
+  },
+  "61": {
+   "cents": -8,
+   "file": "mbira/61.mp3",
+   "bytes": 18285,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_C%233_2_50_100_rr5.wav#cents=-8"
+  },
+  "63": {
+   "cents": 8,
+   "file": "mbira/63.mp3",
+   "bytes": 17373,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_D%233_15_50_100_rr1.wav#cents=8"
+  },
+  "64": {
+   "cents": 11,
+   "file": "mbira/64.mp3",
+   "bytes": 18335,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_E3_9_50_100_rr4.wav#cents=11"
+  },
+  "66": {
+   "cents": 15,
+   "file": "mbira/66.mp3",
+   "bytes": 18180,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_F%233_11_50_100_rr2.wav#cents=15"
+  },
+  "68": {
+   "cents": 12,
+   "file": "mbira/68.mp3",
+   "bytes": 18752,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_G%233_7_50_100_rr2.wav#cents=12"
+  },
+  "69": {
+   "cents": 20,
+   "file": "mbira/69.mp3",
+   "bytes": 17867,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_A3_5_50_100_rr1.wav#cents=20"
+  },
+  "71": {
+   "cents": 12,
+   "file": "mbira/71.mp3",
+   "bytes": 15397,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_B3_3_50_100_rr2.wav#cents=12"
+  },
+  "73": {
+   "cents": 3,
+   "file": "mbira/73.mp3",
+   "bytes": 16670,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_C%234_1_50_100_rr1.wav#cents=3"
+  },
+  "75": {
+   "cents": 8,
+   "file": "mbira/75.mp3",
+   "bytes": 16436,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_D%234_18_50_100_rr5.wav#cents=8"
+  },
+  "76": {
+   "cents": 10,
+   "file": "mbira/76.mp3",
+   "bytes": 17035,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_E4_19_50_100_rr2.wav#cents=10"
+  },
+  "78": {
+   "cents": 4,
+   "file": "mbira/78.mp3",
+   "bytes": 14877,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_F%234_20_50_100_rr3.wav#cents=4"
+  },
+  "80": {
+   "cents": 54,
+   "file": "mbira/80.mp3",
+   "bytes": 13187,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_G%234_21_50_100_rr3.wav#cents=54"
+  },
+  "81": {
+   "cents": 47,
+   "file": "mbira/81.mp3",
+   "bytes": 12668,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_A4_22_50_100_rr3.wav#cents=47"
+  },
+  "83": {
+   "cents": 31,
+   "file": "mbira/83.mp3",
+   "bytes": 11237,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_B4_23_50_100_rr3.wav#cents=31"
+  },
+  "85": {
+   "cents": 51,
+   "file": "mbira/85.mp3",
+   "bytes": 9730,
+   "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_C%235_24_50_100_rr5.wav#cents=51"
+  }
+ },
+ "mridangam": {
+  "33": {
+   "file": "mridangam/33.mp3",
+   "bytes": 3566,
+   "url": "https://cdn.freesound.org/previews/194/194579_2385996-hq.mp3#t=9.857,10.202&after=.05&db=-3"
+  },
+  "36": {
+   "file": "mridangam/36.mp3",
+   "bytes": 3306,
+   "url": "https://cdn.freesound.org/previews/176/176272_2385996-hq.mp3#t=34.303,34.755"
+  },
+  "41": {
+   "file": "mridangam/41.mp3",
+   "bytes": 3488,
+   "url": "https://cdn.freesound.org/previews/176/176272_2385996-hq.mp3#t=40.557,41.015"
+  },
+  "43": {
+   "file": "mridangam/43.mp3",
+   "bytes": 3852,
+   "url": "https://cdn.freesound.org/previews/176/176272_2385996-hq.mp3#t=41.463,41.925&db=-1"
+  },
+  "45": {
+   "file": "mridangam/45.mp3",
+   "bytes": 2682,
+   "url": "https://cdn.freesound.org/previews/176/176272_2385996-hq.mp3#t=43.957,44.25&db=-1"
+  }
+ },
+ "nagado-daiko": {
+  "36": {
+   "file": "nagado-daiko/36.mp3",
+   "bytes": 10196,
+   "url": "https://cdn.freesound.org/previews/95/95624_734703-hq.mp3#t=6.84,8.9"
+  },
+  "38": {
+   "file": "nagado-daiko/38.mp3",
+   "bytes": 10170,
+   "url": "https://cdn.freesound.org/previews/95/95624_734703-hq.mp3#t=4.706,6.8"
+  },
+  "40": {
+   "file": "nagado-daiko/40.mp3",
+   "bytes": 10092,
+   "url": "https://cdn.freesound.org/previews/95/95624_734703-hq.mp3#t=2.542,4.66&db=-4"
+  },
+  "41": {
+   "file": "nagado-daiko/41.mp3",
+   "bytes": 9962,
+   "url": "https://cdn.freesound.org/previews/95/95624_734703-hq.mp3#t=.06,2.5&db=-9"
+  }
+ },
+ "saron": {
+  "70": {
+   "cents": 27,
+   "file": "saron/70.mp3",
+   "bytes": 15007,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Saron/6 low.wav#cents=27&db=-4"
+  },
+  "73": {
+   "cents": -24,
+   "file": "saron/73.mp3",
+   "bytes": 15891,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Saron/1.wav#cents=-24&db=-1"
+  },
+  "75": {
+   "cents": 23,
+   "file": "saron/75.mp3",
+   "bytes": 15580,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Saron/2.wav#cents=23"
+  },
+  "78": {
+   "cents": -31,
+   "file": "saron/78.mp3",
+   "bytes": 14669,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Saron/3.wav#cents=-31"
+  },
+  "80": {
+   "cents": 14,
+   "file": "saron/80.mp3",
+   "bytes": 14955,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Saron/5.wav#cents=14"
+  },
+  "82": {
+   "cents": 47,
+   "file": "saron/82.mp3",
+   "bytes": 15553,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Saron/6.wav#cents=47&db=-2"
+  },
+  "85": {
+   "cents": -3,
+   "file": "saron/85.mp3",
+   "bytes": 16021,
+   "url": "https://zenodo.org/records/8333916/files/Gamelan%20music%20dataset.zip!/Gamelan music dataset/first ensemble/instrument tones/Saron/1 high.wav#cents=-3&db=-1"
+  }
+ },
+ "tabla": {
+  "60": {
+   "file": "tabla/60.mp3",
+   "bytes": 12483,
+   "url": "https://cdn.freesound.org/previews/130/130409_1565498-hq.mp3#db=-5"
+  },
+  "62": {
+   "file": "tabla/62.mp3",
+   "bytes": 3904,
+   "url": "https://cdn.freesound.org/previews/130/130406_1565498-hq.mp3"
+  },
+  "64": {
+   "file": "tabla/64.mp3",
+   "bytes": 2188,
+   "url": "https://cdn.freesound.org/previews/130/130423_1565498-hq.mp3#low=70&after=.15&db=-2"
+  },
+  "67": {
+   "file": "tabla/67.mp3",
+   "bytes": 2787,
+   "url": "https://cdn.freesound.org/previews/130/130407_1565498-hq.mp3#low=70"
+  },
+  "72": {
+   "file": "tabla/72.mp3",
+   "bytes": 12094,
+   "url": "https://cdn.freesound.org/previews/130/130419_1565498-hq.mp3#db=-5"
+  },
+  "74": {
+   "file": "tabla/74.mp3",
+   "bytes": 4346,
+   "url": "https://cdn.freesound.org/previews/130/130421_1565498-hq.mp3"
+  },
+  "76": {
+   "file": "tabla/76.mp3",
+   "bytes": 2421,
+   "url": "https://cdn.freesound.org/previews/130/130415_1565498-hq.mp3#low=70"
+  },
+  "77": {
+   "file": "tabla/77.mp3",
+   "bytes": 7154,
+   "url": "https://cdn.freesound.org/previews/130/130425_1565498-hq.mp3#low=70"
+  }
+ },
+ "taishogoto": {
+  "48": {
+   "cents": -3,
+   "file": "taishogoto/48.mp3",
+   "bytes": 23249,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=0.288,5.6"
+  },
+  "50": {
+   "cents": 3,
+   "file": "taishogoto/50.mp3",
+   "bytes": 21454,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=14.520,20.0"
+  },
+  "52": {
+   "cents": 5,
+   "file": "taishogoto/52.mp3",
+   "bytes": 21740,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=29.127,33.7"
+  },
+  "55": {
+   "cents": 4,
+   "file": "taishogoto/55.mp3",
+   "bytes": 20882,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=50.214,55.4"
+  },
+  "57": {
+   "cents": 8,
+   "file": "taishogoto/57.mp3",
+   "bytes": 23118,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=64.017,68.4"
+  },
+  "60": {
+   "cents": 8,
+   "file": "taishogoto/60.mp3",
+   "bytes": 22910,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=82.143,87.0"
+  },
+  "62": {
+   "cents": 9,
+   "file": "taishogoto/62.mp3",
+   "bytes": 20154,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=95.142,99.3"
+  },
+  "65": {
+   "cents": 5,
+   "file": "taishogoto/65.mp3",
+   "bytes": 16827,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=111.585,115.0"
+  },
+  "67": {
+   "cents": 24,
+   "file": "taishogoto/67.mp3",
+   "bytes": 20622,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=122.247,127.5"
+  },
+  "70": {
+   "cents": 16,
+   "file": "taishogoto/70.mp3",
+   "bytes": 20752,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=142.293,147.0"
+  },
+  "72": {
+   "cents": 23,
+   "file": "taishogoto/72.mp3",
+   "bytes": 19142,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=156.969,161.0"
+  },
+  "75": {
+   "cents": 27,
+   "file": "taishogoto/75.mp3",
+   "bytes": 20442,
+   "url": "https://cdn.freesound.org/previews/678/678381_14784311-hq.mp3#t=175.101,180.0"
+  }
+ },
+ "txalaparta": {
+  "60": {
+   "file": "txalaparta/60.mp3",
+   "bytes": 2317,
+   "url": "https://cdn.freesound.org/previews/201/201160_1398689-hq.mp3#t=8.27,8.54"
+  },
+  "62": {
+   "file": "txalaparta/62.mp3",
+   "bytes": 2603,
+   "url": "https://cdn.freesound.org/previews/201/201160_1398689-hq.mp3#t=8.842,9.165"
+  },
+  "64": {
+   "file": "txalaparta/64.mp3",
+   "bytes": 2318,
+   "url": "https://cdn.freesound.org/previews/201/201160_1398689-hq.mp3#t=7.668,7.95&db=-5"
+  }
+ },
+ "udu": {
+  "36": {
+   "file": "udu/36.mp3",
+   "bytes": 6661,
+   "url": "https://cdn.freesound.org/previews/479/479250_10274254-hq.mp3"
+  },
+  "38": {
+   "file": "udu/38.mp3",
+   "bytes": 5595,
+   "url": "https://cdn.freesound.org/previews/479/479245_10274254-hq.mp3"
+  },
+  "40": {
+   "file": "udu/40.mp3",
+   "bytes": 3749,
+   "url": "https://cdn.freesound.org/previews/479/479249_10274254-hq.mp3"
+  },
+  "42": {
+   "file": "udu/42.mp3",
+   "bytes": 3723,
+   "url": "https://cdn.freesound.org/previews/479/479248_10274254-hq.mp3"
+  },
+  "43": {
+   "file": "udu/43.mp3",
+   "bytes": 3488,
+   "url": "https://cdn.freesound.org/previews/479/479252_10274254-hq.mp3#db=-3"
+  }
+ },
+ "waterphone": {
+  "60": {
+   "file": "waterphone/60.mp3",
+   "bytes": 54503,
+   "url": "https://cdn.freesound.org/previews/842/842361_12020799-hq.mp3#t=243.3,253&db=-7"
+  },
+  "62": {
+   "file": "waterphone/62.mp3",
+   "bytes": 49600,
+   "url": "https://cdn.freesound.org/previews/842/842361_12020799-hq.mp3#t=140.1,149.45&db=-3"
+  },
+  "64": {
+   "file": "waterphone/64.mp3",
+   "bytes": 36248,
+   "url": "https://cdn.freesound.org/previews/842/842361_12020799-hq.mp3#t=272.95,280.5&db=-5"
+  },
+  "67": {
+   "file": "waterphone/67.mp3",
+   "bytes": 26473,
+   "url": "https://cdn.freesound.org/previews/842/842361_12020799-hq.mp3#t=159.05,164.2&db=-1"
+  },
+  "69": {
+   "file": "waterphone/69.mp3",
+   "bytes": 30140,
+   "url": "https://cdn.freesound.org/previews/842/842361_12020799-hq.mp3#t=164.28,170&db=-4"
+  }
+ }
+}

@@ -28,3 +28,14 @@ export function plain(x, base, place, step, more, y, to, n, t) {
 export function stretch(x, y, from, to, pace, t) { const at = from * pace; read(x, Math.floor(at / PHASES) + 1, at % PHASES / PHASES, pace / PHASES, 0, y, from, to - from, t); }
 /** The value of x at a place that is counted in parts of a sample. t: from kernel(). There must be 7 samples on both sides. */
 export function between(x, pos, t) { let y = 0, i = Math.floor(pos / PHASES) - HALF + 1, a = (pos % PHASES) * TAPS; for (const end = a + TAPS; a < end; a++, i++) y += x[i] * t[a]; return y; }
+/** Moves the pitch of a finished note, as a hand does that pulls the string. cents: the pitch at each time in seconds. Each place between two samples comes from the 14 around it. */
+export function bent(data, rate, cents) {
+  const n = data.length, x = padded(data), t = kernel(1.02), y = new Float32Array(n), hop = 128, last = (n - 1) * PHASES; let p = 0, v = 2 ** (cents(0) / 1200) * PHASES;
+  for (let i = 0; i < n && p < last; i += hop) { const w = 2 ** (cents((i + hop) / rate) / 1200) * PHASES; slip(x, y, i, Math.min(n, i + hop), p, v, (w - v) / hop, last, t); p += hop * v + (w - v) * (hop - 1) / 2; v = w; } return y;
+}
+function slip(x, y, from, to, p, v, dv, last, t) {
+  for (let j = from; j < to && p < last; j++) {
+    const q = p | 0, i = ((q / PHASES) | 0) + 1, a = q % PHASES * TAPS; y[j] = x[i] * t[a] + x[i + 1] * t[a + 1] + x[i + 2] * t[a + 2] + x[i + 3] * t[a + 3] + x[i + 4] * t[a + 4] + x[i + 5] * t[a + 5] + x[i + 6] * t[a + 6] + x[i + 7] * t[a + 7] + x[i + 8] * t[a + 8] + x[i + 9] * t[a + 9] + x[i + 10] * t[a + 10] + x[i + 11] * t[a + 11] + x[i + 12] * t[a + 12] + x[i + 13] * t[a + 13];
+    p += v; v += dv;
+  }
+}

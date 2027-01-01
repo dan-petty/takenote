@@ -20,6 +20,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "England, for the drum with screws. Before that it was an army drum",
+        "people": "The maker Cornelius Ward",
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 1
+      },
       "what": "A shallow drum with two heads and a row of thin wires under the lower one. It gives the orchestra its sharpest rhythm and the drum kit its backbeat.",
       "how": "The stick hits the upper head. The air in the shell carries the push to the thin lower head at once. The snares lie across that lower head, so they jump away and slap back many times. This adds the bright buzz. A lever on the side drops the snares, and then the drum sounds like a small dry tom. A player makes a long tone with a roll, which is many fast bounces of two sticks.",
       "range": null,
@@ -143,6 +153,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Switzerland. Basel still has its own style of drumming",
+        "people": "Swiss foot soldiers",
+        "at": [
+          7.59,
+          47.56
+        ],
+        "ref": 6
+      },
       "what": "The deep snare drum of armies and parades. It walked beside European soldiers for centuries and still gives the orchestra a dark military color.",
       "how": "It works like a snare drum, with gut strings against the lower head. The shell is two to three times as deep, so more air moves inside and the tone is lower, darker and a little slower. The snares buzz less than on a snare drum, because the space in the shell is so large. Ropes or screws pull both heads tight.",
       "range": null,
@@ -222,7 +242,9 @@
         }
       ],
       "links": {
-        "earlier": [],
+        "earlier": [
+          "pipe-and-tabor"
+        ],
         "relatives": [
           "snare-drum",
           "tenor-drum",
@@ -261,6 +283,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Army bands of Europe, about 1830. Britain still loves it",
+        "people": null,
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 6
+      },
       "what": "A middle drum without snares. It stands between the snare drum and the bass drum and gives a dark, dull roll. Marching bands wear whole sets of it.",
       "how": "Two heads close a wooden shell. Soft or hard sticks set the upper head moving, and the air passes the motion to the lower one. Nothing rattles against the lower head, so you hear only the round, short, low tone of skin and air. It is lower than a snare drum and clearly higher than a bass drum.",
       "range": null,
@@ -373,6 +405,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "west-asia",
+        "place": "Türkiye",
+        "people": "Players of the davul in Ottoman army bands",
+        "at": [
+          29.06,
+          40.18
+        ],
+        "ref": 10
+      },
       "what": "The deepest drum of the orchestra. One soft stroke is more felt than heard, and one hard stroke can stop your breath. It came to Europe with Turkish military bands.",
       "how": "A large soft beater pushes a very big, fairly loose skin. The skin moves slowly and shifts a lot of air, so the sound is very low. The player strikes about a hand away from the center, because the exact center gives a short thud. The two heads are tuned a little apart, so that the ear finds no clear note. The sound lasts three to four seconds, and a hand or knee on the skin stops it.",
       "range": null,
@@ -502,6 +544,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "west-asia",
+        "place": "The Near East: Assyria and Egypt",
+        "people": null,
+        "at": [
+          43.13,
+          36.35
+        ],
+        "ref": 13
+      },
       "what": "A small frame drum with pairs of metal jingles set into the rim. It is a drum and a rattle in one hand, at home in temples, streets, orchestras and pop studios.",
       "how": "A tap on the thin skin gives a short dry knock. At the same time the frame jerks, and the loose metal discs clap against each other and ring. A shake sounds only the discs. For a very fast roll the player drags a damp thumb around the edge of the skin. The thumb sticks and slips again and again, and each slip shakes the jingles.",
       "range": null,
@@ -620,6 +672,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "New Orleans, Louisiana, United States",
+        "people": null,
+        "at": [
+          -90.07,
+          29.95
+        ],
+        "ref": 7
+      },
       "what": "A whole percussion section for one seated person. Two hands and two feet play a bass drum, a snare drum, toms and cymbals. It drives jazz, rock and most pop music.",
       "how": "Each limb has a job. The right foot pushes a pedal that swings a beater against the bass drum. The left foot opens and closes the hi-hat. The sticks keep time on a cymbal, hit the snare drum on the strong backbeat and run around the toms for fills. Low thud, sharp crack and bright shimmer lie in different parts of what we hear, so the three layers stay clear.",
       "range": null,
@@ -758,6 +820,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "Cuba",
+        "people": "Cubans of African descent",
+        "at": [
+          -82.33,
+          23.05
+        ],
+        "ref": 25
+      },
       "what": "Tall, narrow hand drums, usually two or three for one player. Cubans of African descent created them. They are the warm, speaking voice of rumba, salsa and Latin jazz.",
       "how": "The flat hands and fingers strike one thick skin at the top of a long barrel that is open at the bottom. An open tone near the edge lets the skin and the air in the barrel ring. A stroke with the palm in the middle gives a deep bass. A slap cracks, because the hand stops the low tone and leaves the high ones. The players change strokes all the time, so the drum seems to talk.",
       "range": null,
@@ -800,8 +872,8 @@
         },
         {
           "text": "In 1925 the mayor of Santiago de Cuba banned congas from street carnivals, one of several rules against the music of Black Cubans. His name was Desiderio Arnaz, and his son Desi Arnaz later made the same drums famous in the United States.",
-          "ref": 240,
-          "more": 241
+          "ref": 246,
+          "more": 247
         },
         {
           "text": "The heads were once nailed to the shell. To tune the drum, the player warmed the skin with care. Tuning screws came only in the early 1950s.",
@@ -853,8 +925,8 @@
         28,
         29,
         30,
-        240,
-        241
+        246,
+        247
       ]
     },
     {
@@ -872,6 +944,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "Eastern Cuba",
+        "people": "Cubans of African descent",
+        "at": [
+          -75.83,
+          20.05
+        ],
+        "ref": 28
+      },
       "what": "Two small open hand drums joined side by side. They began in eastern Cuba and give Cuban son and many pop songs their light, quick chatter.",
       "how": "Fingertips hit small, very tight skins, so the pitch is high and the tone is short. The shells are short and open below, and they add little bass. The two drums have different sizes, so each pattern has a high and a low voice. The basic pattern has eight even strokes and is called martillo, the hammer.",
       "range": null,
@@ -908,7 +990,7 @@
         },
         {
           "text": "In the late 1920s the government of Cuba tried to silence bongos and other drums of Black Cubans. In 1931 the poet Nicolás Guillén wrote a poem for the drum, the Song of the Bongo.",
-          "ref": 240
+          "ref": 246
         },
         {
           "text": "A bongo can howl. The player rubs a finger over the skin, wet with sweat or coated with beeswax, and the skin gives a sliding howl called bramido.",
@@ -961,7 +1043,7 @@
         31,
         32,
         184,
-        240
+        246
       ]
     },
     {
@@ -980,6 +1062,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "Cuba",
+        "people": "Players in danzón orchestras",
+        "at": [
+          -82.33,
+          23.05
+        ],
+        "ref": 33
+      },
       "what": "Two shallow metal drums on a stand, played with thin sticks by a standing player. They cut through a whole salsa band and call the changes in the music.",
       "how": "A thin stick hits a tight plastic head on a shallow metal shell that is open below. The head rings high and hard, and there is hardly any air to soften it. A stroke on head and rim together cracks like a shot. The player also beats time on the side of the metal shell, a sound called cáscara, and on cowbells above the drums.",
       "range": null,
@@ -1093,6 +1185,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "west-africa",
+        "place": "Mali and Guinea",
+        "people": "Mandinka blacksmiths, the Numu",
+        "at": [
+          -8,
+          12.65
+        ],
+        "ref": 35
+      },
       "what": "A goblet drum from West Africa, carved from one log and played with bare hands. It can fill a village square and stand out over a whole group of drums.",
       "how": "A thin, very tight goatskin sits on a wide bowl that opens into a narrow tube. A stroke in the middle pushes the air through the tube and gives a deep bass, much like blowing over a bottle. A stroke at the edge gives a clear tone. A slap with loose fingers gives a very high crack. The three sounds are so different that one drum sounds like several.",
       "range": null,
@@ -1148,11 +1250,11 @@
         },
         {
           "text": "Most accounts tie the djembe to families of blacksmiths. Yet no family has the sole right to play it, while the kora, a harp, and the balafon, a xylophone, belong to families of hereditary musicians.",
-          "ref": 239
+          "ref": 245
         },
         {
           "text": "Few people outside West Africa knew it before the 1950s. Then Les Ballets Africains, the dance company of Fodeba Keita from Guinea, took it around the world.",
-          "ref": 239
+          "ref": 245
         },
         {
           "text": "In the Bambara language people explain the name with a saying about coming together in peace.",
@@ -1195,7 +1297,7 @@
         26,
         35,
         36,
-        239
+        245
       ]
     },
     {
@@ -1213,6 +1315,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "south-america",
+        "place": "The coast of Peru",
+        "people": "Africans who were enslaved there, and their children",
+        "at": [
+          -77.03,
+          -12.05
+        ],
+        "ref": 37
+      },
       "what": "A wooden box from Peru that is both the drum and the seat. Afro-Peruvian music, flamenco and small pop groups use it.",
       "how": "The front of the box is a thin sheet of plywood, and the other sides are thick. A stroke near the center makes the thin sheet push the air inside, and a low thump comes out of the round hole at the back. A stroke at the top corner makes the loose edge slap against the box. In many models strings or wires touch the back of the front plate and add the buzz of a snare drum.",
       "range": null,
@@ -1253,7 +1365,7 @@
         {
           "text": "The first ones were probably real shipping crates. One theory says that enslaved Africans in Peru played on boxes because the Spanish rulers had banned their music. One story names the fruit carriers in the ports.",
           "ref": 37,
-          "more": 247
+          "more": 253
         },
         {
           "text": "It looks like an old part of flamenco, but it is a newcomer. The guitarist Paco de Lucía heard it at a party in Lima in 1977 and took one home to Spain.",
@@ -1261,7 +1373,7 @@
         },
         {
           "text": "Peru made this box a part of its national heritage in 2001.",
-          "ref": 246
+          "ref": 252
         }
       ],
       "hear": [
@@ -1293,8 +1405,8 @@
         37,
         38,
         39,
-        246,
-        247
+        252,
+        253
       ]
     },
     {
@@ -1315,6 +1427,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "west-asia",
+        "place": "Mesopotamia, now Iraq",
+        "people": null,
+        "at": [
+          46.1,
+          30.96
+        ],
+        "ref": 238
+      },
       "what": "One skin on a round wooden frame that is wider than it is deep. It is one of the oldest drum types, and nearly every part of the world has its own form.",
       "how": "The skin is large, thin and fairly loose, and there is no closed shell behind it. A stroke with the thumb near the edge lets the whole skin swing with a deep, warm tone. Fingers at the rim give a dry high tick. The other hand holds the frame and can press the skin from behind to bend the pitch. Some types have a string or metal rings inside that buzz.",
       "range": null,
@@ -1363,7 +1485,7 @@
         },
         {
           "text": "In the old lands around the Mediterranean many pictures show women with frame drums. The drummer Layne Redmond wrote that the first drummers there were mostly women, and often priestesses.",
-          "ref": 238
+          "ref": 244
         },
         {
           "text": "The Irish bodhrán may come from the farm. One expert says that people took the wire out of a grain sieve, put a skin on the frame and had a drum.",
@@ -1401,7 +1523,8 @@
         40,
         41,
         42,
-        238
+        238,
+        244
       ]
     },
     {
@@ -1424,6 +1547,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "west-asia",
+        "place": "Istanbul, Türkiye. West Asia had cymbals long before",
+        "people": "The Zildjian family, Armenian makers at the court of the sultan",
+        "at": [
+          28.8,
+          41.1
+        ],
+        "ref": 239
+      },
       "what": "Two round bronze plates that one player strikes together. They mark the highest moment of a big orchestra piece, and they can also whisper.",
       "how": "The plates are thin and slightly domed. When the edges meet, the rims bend in many waves at once, and the center stays almost still. So many high tones sound together that the ear hears a bright rush and not a note. The plates must meet a little shifted. If they meet exactly, they lock up the air between them, and the sound is only a dull clap. The player stops the ring against the chest.",
       "range": null,
@@ -1534,7 +1667,8 @@
         44,
         45,
         46,
-        222
+        222,
+        239
       ]
     },
     {
@@ -1556,6 +1690,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France, in the orchestra",
+        "people": "The composer Hector Berlioz",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 44
+      },
       "what": "One cymbal alone on a stand, played with sticks or soft mallets. It can grow from silence to a huge wave. The ride and crash cymbals of the drum kit are its children.",
       "how": "The plate rests only on its center, so the edge can swing freely. Two soft mallets roll at opposite sides of the edge. First only the slow low waves move, and the sound is a dark hum. More energy spreads into ever shorter waves, and the sound opens into a bright roar. A hard stick on the dome gives a clear ping, because the thick dome moves in small fast waves.",
       "range": null,
@@ -1671,7 +1815,8 @@
         47,
         48,
         223,
-        224
+        224,
+        240
       ]
     },
     {
@@ -1691,6 +1836,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Worcester, Massachusetts, United States",
+        "people": "Barney Walberg of the company Walberg and Auge",
+        "at": [
+          -71.8,
+          42.26
+        ],
+        "ref": 241
+      },
       "what": "Two small cymbals on a stand with a foot pedal, one above the other. The foot opens and closes them while a stick plays. It is the ticking clock of the drum kit.",
       "how": "The lower cymbal is fixed, with its hollow side up. A rod runs through it to the upper one and down to the pedal. When the foot presses, the plates close, and a stick stroke gives only a short tick. When the foot lifts, the edges rub and sizzle, and the sound lasts. When the foot closes them without a stick, you hear a soft chick.",
       "range": null,
@@ -1787,7 +1942,8 @@
         51,
         52,
         53,
-        166
+        166,
+        241
       ]
     },
     {
@@ -1808,6 +1964,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Europe, about 1300 to 1400. Stuttgart, Germany, names it first, in 1589",
+        "people": null,
+        "at": [
+          9.18,
+          48.78
+        ],
+        "ref": 54
+      },
       "what": "A bent steel rod that hangs on a thin line. It is one of the smallest instruments of the orchestra, and one soft stroke is heard above everybody.",
       "how": "The rod is bent twice and left open at one corner. A metal beater makes it bend in many waves at the same time. These waves do not fit together like the overtones of a string, so the ear hears a silvery shimmer with no clear note. The thin line hardly touches the metal, so little energy gets lost and the ring lasts long. A finger on the rod stops it.",
       "range": null,
@@ -1923,6 +2089,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "China",
+        "people": null,
+        "at": [
+          109.6,
+          23.1
+        ],
+        "ref": 63
+      },
       "what": "A huge flat bronze disc from China without a clear pitch. A soft stroke is a dark breath, and a hard one is a wall of sound. Composers use it for death, fear and magic.",
       "how": "The disc is wide and thin, and it has no knob, so no single tone wins. The soft beater first wakes the slow low waves. Within a second or two the energy spreads into many small fast waves, and the sound blooms and hisses. That is why the loudest moment comes after the stroke. Players sometimes touch the metal very softly before a big stroke, so that it answers at once.",
       "range": null,
@@ -2051,6 +2227,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southeast-asia",
+        "place": "Southeast Asia, perhaps Java",
+        "people": null,
+        "at": [
+          110.83,
+          -7.57
+        ],
+        "ref": 63
+      },
       "what": "A thick bronze disc with a raised knob in the middle and a deep rim. Unlike the tam-tam it sings one clear, soft note. It probably comes from Southeast Asia.",
       "how": "The heavy knob and the deep rim make the disc stiff in the right places. A soft beater on the knob then wakes mainly one low tone, and its partner tones fit to it, so we hear a pitch. The rim holds the edge, so the disc does not splash like a cymbal. In some Javanese gongs two tones lie very close together, and the sound pulses slowly like breathing.",
       "range": {
@@ -2193,6 +2379,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Spain. Perhaps the Phoenicians brought them",
+        "people": null,
+        "at": [
+          -5.98,
+          37.39
+        ],
+        "ref": 68
+      },
       "what": "Two small wooden shells on a cord that click against each other in the hand of a dancer. Their quick rattle means Spain to listeners all over the world.",
       "how": "Each shell is hard, dense wood with a hollow on the inside. When the edges snap together, the small pocket of air between them gives a dry, high click that ends at once. The cord sits tight around the thumb, and its tension opens the shells a little again. Four fingers strike one after the other, and the clicks run together into a purr.",
       "range": null,
@@ -2305,6 +2501,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "China. Ragtime and jazz bands of the United States made it famous",
+        "people": null,
+        "at": [
+          108.94,
+          34.34
+        ],
+        "ref": 75
+      },
       "what": "A block of hard wood with a slot cut into it. One tap gives a dry, clear knock. It ticks like a clock, trots like a horse and was a star of early jazz.",
       "how": "The slot leaves a thin plate of wood over a hollow. The stick makes this plate bend, and the narrow air space under it answers at nearly the same pitch. Wood loses its energy fast, so the sound is over in a moment. A long block with a deep slot sounds lower than a short one. A hard stick cracks, and a rubber mallet knocks.",
       "range": null,
@@ -2408,6 +2614,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "east-asia",
+        "place": "China, Korea and Japan",
+        "people": "Buddhist monks, who play the wooden fish",
+        "at": [
+          120.15,
+          30.27
+        ],
+        "ref": 80
+      },
       "what": "A row of hollow wooden blocks with wide mouths, from small to large. They grew out of the wooden fish of Buddhist temples and now play clocks and trotting horses.",
       "how": "Each block is hollow and has a long slit. The old form is round, and modern ones are often box-shaped. The mallet strikes the lip above the slit, and the lip and the air inside sound together. The hollow is much larger than the slot of a woodblock, so the tone is rounder, darker and more like a drop of water. Bigger blocks sound lower. Five blocks often form a scale of five notes.",
       "range": null,
@@ -2515,6 +2731,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "Havana, Cuba",
+        "people": null,
+        "at": [
+          -82.33,
+          23.05
+        ],
+        "ref": 85
+      },
       "what": "Two short round sticks of very hard wood. One rests on the hand and the other strikes it. Their bright click holds a whole Cuban band together.",
       "how": "The lower stick lies loosely on the fingertips over a cupped hand, so it can ring freely, and the hollow of the hand makes it louder. The upper stick hits it in the middle. The wood is so dense that the bar rings like a small xylophone bar, very high and very short. This high pitch passes through horns and drums without force.",
       "range": null,
@@ -2625,6 +2851,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Italy, in the comic theater of the 1500s",
+        "people": null,
+        "at": [
+          9.67,
+          45.7
+        ],
+        "ref": 91
+      },
       "what": "Two flat boards on a hinge that clap together. No leather is involved, but the crack is so real that you want to duck.",
       "how": "The two boards are flat and meet over their whole length in the same instant. The air between them has no time to flow away, so it shoots out at the edges as one hard push. That is the crack. The wood itself hardly rings. Longer and heavier boards move more air and sound deeper and louder.",
       "range": null,
@@ -2744,6 +2980,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "France, where its name is known since the 1300s",
+        "people": null,
+        "at": [
+          6.18,
+          49.12
+        ],
+        "ref": 96
+      },
       "what": "A wooden cogwheel that turns against springy strips of wood. It growls in the orchestra, and outside it has called police, warned of gas and cheered at soccer games.",
       "how": "Each tooth of the wheel lifts a stiff wooden tongue and lets it snap down on the next one. One snap is only a click. A turning wheel gives many clicks in a second, and they join into a harsh roar. The wooden box around the wheel makes each click louder. A faster turn is louder and denser, and a slow turn lets you count the teeth.",
       "range": null,
@@ -2864,6 +3110,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Theaters of Europe, such as the Britannia in London",
+        "people": null,
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 107
+      },
       "what": "A slatted wooden drum that turns under a sheet of cloth. It makes no wind at all, but it howls like a storm. It came from the theater into the orchestra.",
       "how": "The player turns a crank, and the wooden slats rub along the tight cloth. Each slat makes a soft hiss as it slides. Many slats together make one long rushing noise. When the drum turns faster, the slats pass more often and the noise gets louder and higher, just as real wind seems to rise. A tighter cloth sounds sharper.",
       "range": null,
@@ -2995,6 +3251,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "London, England, at the Drury Lane theater",
+        "people": "The writer John Dennis",
+        "at": [
+          -0.13,
+          51.51
+        ],
+        "ref": 112
+      },
       "what": "A large thin sheet of steel that hangs from its top edge. Shake it, and a thunderstorm breaks out. The theater used it long before the orchestra did.",
       "how": "The sheet is big and very thin, so it bends easily. A shake at the lower edge sends slow waves up through the metal. These large waves break up into many small ones, which gives the rumble first and the crackle after it. A thinner and larger sheet is louder. Players start to move the sheet softly a few seconds early, because it needs time to wake up.",
       "range": null,
@@ -3075,12 +3341,12 @@
       "look": "One plain rectangular sheet of thin bare steel that hangs upright like a towel. The large size is 1 m wide and 2 m high, a middle one is 80 by 120 cm. The metal is no thicker than card, so it is never quite flat: it has soft waves and small dents that throw wavy reflections. The color is silver gray. Two holes near the top corners hold strong cords from a high steel frame, or a wooden bar clamps the whole top edge. The lower edge hangs free, sometimes with a grip or a wooden strip for the hands. The frame is a simple black gate, taller than a person.",
       "refs": [
         38,
+        110,
         112,
         113,
         114,
         115,
-        116,
-        110
+        116
       ]
     },
     {
@@ -3102,6 +3368,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "The Alps, for cows. Cuban bands made it an instrument for the hand",
+        "people": "Herders, and later percussion players in Cuba",
+        "at": [
+          8,
+          46.6
+        ],
+        "ref": 117
+      },
       "what": "A metal bell from the neck of a cow. With its clapper it paints mountains in the orchestra. Without it and with a stick it drives Cuban bands and rock songs.",
       "how": "A bent sheet of steel forms a narrow box that is open at one end. A stick on the closed end gives a short high tone, because the metal is stiff there. A stroke on the open mouth lets the walls swing, and the tone is lower and longer. The player presses the bell with the hand to stop the ring. The herd type has a clapper inside and rings at random with every step.",
       "range": null,
@@ -3233,6 +3509,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Basel, Switzerland, in a music book of 1511",
+        "people": "The writer Sebastian Virdung",
+        "at": [
+          7.59,
+          47.56
+        ],
+        "ref": 242
+      },
       "what": "The heavy iron block of the blacksmith as a musical instrument. Opera composers let whole groups of hammers ring on it.",
       "how": "A hammer hits hard steel, and the steel hardly gives way. It throws the hammer back and rings with many very high tones that do not fit together, so we hear a bright clang and no clear note. The block is so heavy that it moves little. Orchestras often use a brake drum or a piece of thick steel tube on felt pads. It is lighter, it rings longer, and two or three sizes give high and low.",
       "range": null,
@@ -3336,7 +3622,8 @@
         168,
         169,
         170,
-        171
+        171,
+        242
       ]
     },
     {
@@ -3356,6 +3643,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Vienna, Austria, in the orchestra. Horses wore such bells before",
+        "people": "The composer Wolfgang Amadeus Mozart",
+        "at": [
+          16.37,
+          48.21
+        ],
+        "ref": 234
+      },
       "what": "Rows of small closed bells on a stick or strap. They once warned people that a silent sleigh was near. Now they often mean winter in the orchestra.",
       "how": "Each bell is a hollow metal ball with a slit and a loose steel ball inside. A shake throws the little ball against the wall again and again, and the thin shell rings very high. The bells are not quite equal, and no two strike at the same moment. So a handful of them gives a glittering cloud of sound and no single note.",
       "range": null,
@@ -3400,7 +3697,7 @@
       "quirks": [
         {
           "text": "A sleigh on snow makes almost no sound and cannot stop fast, so the bells were a safety device. A law in Massachusetts still asks for at least three of them on every horse sleigh.",
-          "ref": 250
+          "ref": 256
         },
         {
           "text": "Leroy Anderson had the idea for Sleigh Ride in a heat wave, in July 1946.",
@@ -3471,7 +3768,7 @@
         172,
         234,
         235,
-        250
+        256
       ]
     },
     {
@@ -3491,6 +3788,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "south-america",
+        "place": "South America and the Caribbean",
+        "people": "Arawak, Guarani and Taíno peoples",
+        "at": [
+          -65.9,
+          7.2
+        ],
+        "ref": 140
+      },
       "what": "Two rattles on handles, one for each hand. They come from the first peoples of South America and the Caribbean and keep the fine pulse of Latin music.",
       "how": "Seeds or small balls lie inside a thin hollow shell. When the hand stops with a jerk, all the grains fly on and hit the wall together. That gives one sharp tick. A circling hand lets the grains roll along the wall, and you hear a soft hiss. The shell is small and hard, so the sound is very high and has no note.",
       "range": null,
@@ -3529,8 +3836,8 @@
       "quirks": [
         {
           "text": "Travelers of the 1500s wrote that maracas were sacred to the Tupinambá of Brazil. A shaman called a spirit into the rattle, and then it gave its owner advice. The Tupinambá live in Brazil today, too.",
-          "ref": 242,
-          "more": 243
+          "ref": 248,
+          "more": 249
         },
         {
           "text": "The two are not twins. A pair has a low male maraca and a high female one.",
@@ -3587,8 +3894,8 @@
         142,
         143,
         144,
-        242,
-        243
+        248,
+        249
       ]
     },
     {
@@ -3609,6 +3916,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-america-and-caribbean",
+        "place": "The Caribbean, most of all Puerto Rico",
+        "people": "The Taíno people",
+        "at": [
+          -66.45,
+          18.2
+        ],
+        "ref": 145
+      },
       "what": "A long hollow gourd with grooves cut across it. A stick scrapes over them with a sound like a giant zipper. It belongs to Cuban son, to salsa and to the old danzón.",
       "how": "The stick jumps from ridge to ridge. Each jump is a tiny tap on the wall of the gourd. A quick stroke makes the taps follow so fast that they join into one rising buzz. The hollow body and its open end make the buzz loud. A long slow stroke rasps, and a short fast one chirps. Players mix one long and two short strokes.",
       "range": null,
@@ -3641,7 +3958,7 @@
       "quirks": [
         {
           "text": "The Aztecs made an early cousin out of a bone with notches, from an animal or a human. It was called omichicahuaztli, and people played it above all at funerals.",
-          "ref": 244
+          "ref": 250
         },
         {
           "text": "Stravinsky put this dance instrument into The Rite of Spring in 1913, far from any dance hall.",
@@ -3650,7 +3967,7 @@
         {
           "text": "In the language family of the Taíno, one word named the gourd and the instrument made from it: güiro. Who made the first one is an open question. Many people name the Taíno, and some look to Africa.",
           "ref": 145,
-          "more": 245
+          "more": 251
         }
       ],
       "hear": [
@@ -3700,8 +4017,8 @@
         146,
         147,
         148,
-        244,
-        245
+        250,
+        251
       ]
     },
     {
@@ -3720,6 +4037,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "New York, United States, after gourd rattles from Africa and Latin America",
+        "people": "The maker Martin Cohen",
+        "at": [
+          -73.9,
+          40.89
+        ],
+        "ref": 150
+      },
       "what": "A short wide cylinder wrapped in loops of steel beads, on a handle. It gives a crisp scrape that sits on top of a bossa nova like sand in a shoe.",
       "how": "The beads lie on a sheet of rough metal. One hand holds the beads still, and the other turns the handle. The small steel balls then grind over the ridges of the metal, and each contact is a tiny click. Many hundred clicks make a short, clean hiss. It starts and stops exactly with the hand, so a cabasa is more precise than a shaker.",
       "range": null,
@@ -3804,6 +4131,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "New York, United States, after a rattle made of a jaw bone",
+        "people": "The maker Martin Cohen",
+        "at": [
+          -73.9,
+          40.89
+        ],
+        "ref": 150
+      },
       "what": "A wooden ball and a wooden box on a bent steel rod. One slap gives a long dry rattle like a skeleton that laughs. Rock bands and film studios love it.",
       "how": "The player holds the bend of the rod and slaps the ball on the palm. The stiff rod carries the shock to the box. Inside the box loose metal pins sit in holes of a small plate. They jump up and down and hit the wood again and again, each time a little weaker. The box makes the rattle louder, and it dies away over a second or two.",
       "range": null,
@@ -3901,6 +4238,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Los Angeles, California, United States",
+        "people": "The studio drummer Mark Stevens",
+        "at": [
+          -118.25,
+          34.05
+        ],
+        "ref": 157
+      },
       "what": "A bar with many thin metal rods of growing length. One sweep of a finger gives the glitter that says magic in films, ballads and television shows.",
       "how": "Each rod hangs free on a thread and rings very high when something touches it. The rods are close together, so a finger that brushes past one also makes it swing against its neighbors. Every rod is a little longer than the one before, so the sweep slides up or down like a shower of sparks. The rods have no clear pitch, so nobody can play a melody on them.",
       "range": null,
@@ -3989,6 +4336,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "New York, United States, in the concert hall. Friction drums are much older",
+        "people": "The composer Edgard Varèse",
+        "at": [
+          -73.9,
+          40.89
+        ],
+        "ref": 243
+      },
       "what": "A drum that nobody strikes. A cord goes through the skin, and a hand that slides along it makes the drum roar like a big cat.",
       "how": "The cord is rubbed with rosin, the same sticky powder that violin players use. A cloth or glove grips the cord, drags it a little, slips and grips again, many times a second. Each small pull tugs at the center of the skin. The skin and the bucket below it turn these tugs into a deep growl. Pressure on the skin changes the pitch.",
       "range": null,
@@ -4071,7 +4428,8 @@
         163,
         164,
         185,
-        237
+        237,
+        243
       ]
     },
     {
@@ -4093,6 +4451,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "north-america",
+        "place": "Chicago, Illinois, United States, after drums from China",
+        "people": "The Slingerland company",
+        "at": [
+          -87.7,
+          41.85
+        ],
+        "ref": 175
+      },
       "what": "A family of plain drums without snares, from small and high to big and low. They tumble from high to low in many a rock fill, and in the orchestra they beat dark, wild rhythms.",
       "how": "A stick hits a thin skin on a wooden tube. The skin pushes the air in the tube. If there is a second skin below, the air moves it too. No wires rattle under it, as they do on a snare drum, so the tone is round, almost a note. A wide drum or a loose skin sounds low, a small or tight one sounds high. Screws around the rim pull the skin tight. Only the order from high to low counts, not the exact pitch. Concert toms have just one skin and an open end, which makes them easy to tune.",
       "range": null,
@@ -4138,8 +4506,8 @@
       "quirks": [
         {
           "text": "To the British rulers of Ceylon, now Sri Lanka, the drums of the people were noise. A law of 1865 forbade drums and tom-toms in the towns without a license. Even the head monk of a Buddhist temple was taken to court.",
-          "ref": 248,
-          "more": 249
+          "ref": 254,
+          "more": 255
         },
         {
           "text": "The first toms of American drummers were called Chinese and had pigskin heads that were tacked on. Gene Krupa wanted to tune them, and in 1936 the Slingerland company built toms with screws on both heads.",
@@ -4203,8 +4571,8 @@
         179,
         180,
         236,
-        248,
-        249
+        254,
+        255
       ]
     },
     {
@@ -4222,6 +4590,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Edinburgh, Scotland, and Paris, France",
+        "people": "The scientists John Robison and Charles Cagniard de la Tour",
+        "at": [
+          -3.19,
+          55.95
+        ],
+        "ref": 182
+      },
       "what": "A metal drum with slots that howls when you turn its crank. This kind was built to warn people of a fire. Edgard Varèse took it into the concert hall, because its tone glides without any steps.",
       "how": "Inside sits a wheel with slots. The crank turns it through gears, much faster than your hand moves. The wheel sucks air in at the front and throws it outward. Each time its slots meet the slots of the housing, a puff of air gets out. Hundreds of puffs in a second make a tone. A faster wheel gives a higher and louder tone. So the pitch climbs when you start to crank and sinks when you let the wheel run out. The wheel is heavy and cannot stop at once. The orchestra also uses a small siren that you blow like a whistle, with the same kind of wheel.",
       "range": null,
@@ -4347,6 +4725,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "central-europe",
+        "place": "Essen, Germany, in 1906",
+        "people": "The composer Gustav Mahler",
+        "at": [
+          7.01,
+          51.46
+        ],
+        "ref": 193
+      },
       "what": "A giant wooden hammer and a wooden box to hit with it. Orchestras need them for the end of the Sixth Symphony by Gustav Mahler: blows of fate that fell a man like a tree.",
       "how": "Mahler asked for a short, mighty blow with a dull sound, not like metal, like the stroke of an axe. There was no such instrument, so each orchestra must find its own solution. The player swings a heavy wooden hammer over the shoulder and brings it down on a large hollow box. The wide lid bends, the walls shake, and the air inside pushes out through a hole or the open bottom. The result is a deep thud that is over at once. A pad on the lid takes away the sharp click. The player must start the swing early, because the heavy hammer needs time to come down.",
       "range": null,
@@ -4469,6 +4857,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "west-asia",
+        "place": "Türkiye, perhaps from Central Asia",
+        "people": "Ottoman army bands",
+        "at": [
+          28.8,
+          41.1
+        ],
+        "ref": 196
+      },
       "what": "A tall pole full of little bells, with a half moon, a brass hat and two horsetails. The bands of the Turkish Janissaries carried it, and soon the armies of Europe wanted one too.",
       "how": "The player holds the pole upright and shakes it up and down or twists it. Dozens of small bells ring at once. Each has its own pitch, so you hear a bright rush of silver and no note. The pole is long and heavy, and it takes time to lift it and let it drop. Hector Berlioz warned other composers that it can shake its locks only about twice in a bar. So it marks the big steps of a march and leaves the quick notes to others.",
       "range": null,
@@ -4588,6 +4986,16 @@
       "about": false,
       "to": null,
       "back": null,
+      "home": {
+        "region": "western-europe",
+        "place": "Paris, France, in the ballet Parade of 1917",
+        "people": "The composer Erik Satie",
+        "at": [
+          2.35,
+          48.86
+        ],
+        "ref": 203
+      },
       "what": "An office machine that became a soloist. In The Typewriter by Leroy Anderson it races through a tune with the whole orchestra, rings its bell and slams back its carriage.",
       "how": "Each key throws a thin steel arm against the paper on a rubber roller, with a dry click. After each stroke a spring pulls the carriage one step to the left. Near the end of the line a small bell rings. Then the player pushes a lever, and the carriage slides back with a long rattle. On the stage the machine is changed: only two keys still work, because fast typing would jam the arms. Often a desk bell next to it plays the bell, and sometimes a scraped gourd plays the way back.",
       "range": null,
@@ -4702,6 +5110,16 @@
       "about": true,
       "to": null,
       "back": null,
+      "home": {
+        "region": "southern-europe",
+        "place": "Spain, France and Great Britain",
+        "people": null,
+        "at": [
+          -2,
+          43.2
+        ],
+        "ref": 215
+      },
       "what": "A dance band in one person. The left hand plays a thin pipe with only three holes, and the right hand beats a drum that hangs from the left arm.",
       "how": "Three holes are enough because the pipe is long and thin. If you blow a little harder, it jumps to the next overtone. Its lowest tones are too weak to use. Above them the overtones lie so close together that three holes fill the gaps: two in front for the fingers and one behind for the thumb. They work like the three valves of a trumpet. The other fingers hold the pipe at its end. The right hand has a single stick and keeps the beat for the dancers. A string across the skin of the drum buzzes along.",
       "range": {
@@ -6255,6 +6673,42 @@
       "title": "Friction drum",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Friction_drum",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Rahmentrommel",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Rahmentrommel",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Avedis Zildjian Company",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Avedis_Zildjian_Company",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Symphonie fantastique",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Symphonie_fantastique",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Walberg and Auge Drum Company",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Walberg_and_Auge_Drum_Company",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Sebastian Virdung",
+      "publisher": "Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Sebastian_Virdung",
+      "read": "2026-12-30"
+    },
+    {
+      "title": "Hyperprism (Varèse)",
+      "publisher": "IMSLP",
+      "url": "https://imslp.org/wiki/Hyperprism_(Var%C3%A8se,_Edgard)",
       "read": "2026-12-30"
     },
     {

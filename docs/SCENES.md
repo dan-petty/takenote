@@ -15,7 +15,7 @@ export default {
 | Name | Meaning |
 | --- | --- |
 | `kit` | The model kit, `src/core/kit.js`. `kit.T` is three.js. Units are meters or any unit that suits the drawing |
-| `data(name)` | The promise of `data/<name>.json`. `library(data)` from `src/core/library.js` gives all instruments as a Map. For another kind of file use `dataFile('scores/bolero.abc')` from `src/core/files.js`: a path from the place of the page does not work on the public site, where each release has a folder of its own |
+| `data(name)` | The promise of `data/<name>.json`. `library(data)` from `src/core/library.js` gives all instruments as a Map, and `library(data, ids)` does not wait for the files of the world when these are elsewhere. `smalls(ids)` does the same for the small models. For another kind of file use `dataFile('scores/bolero.abc')` from `src/core/files.js`: a path from the place of the page does not work on the public site, where each release has a folder of its own |
 | `side` | The element for the text panel at the right. Fill it with `el()`, `tag()`, `button()`, `cite()` from `src/core/notes.js`. Where a text says where a sound comes from, `tellUs('sound')` adds the links for a report. Boxes with text need the id `part-panel` for their look; lists that open one row at a time come from `src/core/rows.js` |
 | `arg`, `setArg(a)` | What the scene shows, from the address `#scene-style-arg`. `setArg` changes the address without a new page. Use only small letters, digits, hyphens and points in it. A visitor can type anything there: look `arg` up in a list or a Map, and show something else if it is not there |
 | `open({ scene, arg })` | Goes to another page. The way back stays |
@@ -33,7 +33,7 @@ export default {
 | `root` | The three.js object with everything. Only meshes of the kit and `Links` |
 | `title`, `caption` | The heading, and one or two short sentences that say what one can do here |
 | `view` | `{ target: [x, y, z], height, aspect }`: what must fit. Add `az` (radians, normally π/4) and `pol`. `kit.framing(boxes, az, pol, [side, over, under])` calculates it |
-| `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object. A label with `under: () => Vector3` stands right under that point without a line, if the place is free, and then the others go around it |
+| `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object. `keep: true` marks a main name: without room for all, the other names go first. A label with `under: () => Vector3` stands right under that point without a line, if the place is free, and then the others go around it |
 | `signs()` | Names that lie on the ground: `{ text, at, right, down, w, h, big, enter, align }`. `align` is `start` or `end`; without it the text stands in the middle. A sign that moves with the music has `say: () => text` for words that change and `dim: () => 0 to 1` for its strength. When `at()` returns null, the sign is not there |
 | `explode(t)`, `start`, `slide` | What the slider does, from 0 to 1, and its first value. Leave `explode` out if there is nothing to pull apart. `slide` is its name, if it is not "Take apart" |
 | `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`, or `eng.tune()` when only colors are new. Without a change do not call it: a still page must cost nothing. For a small thing that moves in every picture call `eng.stir(...objects)`: only the part of the picture around them is drawn again. Such objects need `cast: false`, because their shadow would stay |
@@ -44,7 +44,11 @@ export default {
 | `reads` | `true` for a page that one reads: [Ideas and Take part](#pages-that-one-reads). The camera then stands still, and a wheel or a finger over the drawing moves nothing in it |
 | `room()` | What covers the stage, for a page that lays itself out: `[right, bottom, top, margin]` in pixels. Leave it out, and the page measures the text beside the drawing |
 | `print()` | What a saved picture shows besides the drawing: `{ texts: [element], bottom }`. `bottom` is the height that the picture leaves out below |
-| `keys` | `{ id, range: [low, high, middle], pads, shift }`: shows the keyboard for the instrument `id`: three octaves, or two or one in a narrow window, around the usual note `middle`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes |
+| `keys` | `{ id, range: [low, high, middle], pads, shift, tone }`: shows the keyboard for the instrument `id`: three octaves, or two or one in a narrow window, around the usual note `middle`. Then `note(n, on, force)` is called for each key. `shift`: half steps from a key to its sound, where the keys are written notes. `tone(n)`: for an instrument with a scale of its own, the key that sounds for the key `n` and how far it bends, as `{ note, bend }` from `src/core/tuning.js`. The other keys are pale |
+| `full` | The drawing goes on behind the title and the buttons below, so the view leaves them their room |
+| `clear` | `true`: no floor at all may lie behind the title. An object: only this object must stay beside the title, the buttons and the panel, with its floor. See [the place of a drawing](#the-place-of-a-drawing) |
+| `words()` | The corners of what no label may cover and no line of a label may cross, such as the instruments of the field: `[[Vector3, Vector3, Vector3, Vector3]]` |
+| `seen()` | A `Box3`: what the view from above shows, when the scene shows only a part of a large drawing |
 | `credits` | `[{ what, text, url }]`: the sources of the page |
 | `below` | An element between the drawing and the menus, such as the row with the places of a long piece. No rule with `:has()` or `~` may look at it: the browser would look at the whole page again with each note |
 | `folded` | On a phone, an element that stands in the bar of the folded text, in place of the title. Give it a fixed height: the drawing takes the rest |
@@ -53,6 +57,16 @@ export default {
 | `end()` | The page closes: stop sounds and timers. The app itself ends all notes of `app.sound` when a new page opens |
 
 An object with `userData.part = { name, note, enter }` or `userData.label = { name, note, act }` answers to the pointer. When many things share one instanced mesh, `userData.stands = [{ mesh, at, n }]` on an object names the copies that belong to it.
+
+## The place of a drawing
+
+In a small window the title, the buttons and the panel need the corners of the drawing. The page looks at its own picture after each new plan of the labels (`behind()` in `src/app.js`). When a thing or a name lies under one of these boxes, `beside()` in `src/core/room.js` finds the largest size and the shortest way to a free place, and the picture goes there. A scene does nothing for this.
+
+- A floor of the kind `KIND.ground` may reach behind the buttons and the panel. Behind the title it may not, or only a little.
+- What has `userData.loose = true` may reach behind the buttons, but not behind the title or the panel. In the World this is the sea.
+- When the labels find no room for all names there, the page tries a few smaller sizes, down to three quarters, and takes the best one. A name is worth a tenth of the size. A turned phone tries only one.
+- A view that the visitor moved or made larger stays where it is. A narrow phone and a drawing with `fits()` have their own rules.
+- Write short words under the title: each line takes height from the drawing.
 
 ## Lines
 
@@ -89,22 +103,22 @@ A whole section of a piece has named places. `Chapters` in `src/core/chapters.js
 
 ## The row of scenes
 
-`src/scenes/index.js` has the ten scenes in the order of the menu: Stage, Instruments, Workshop, Take part, How to play, Practice, Score, Range, Sound, Ideas. The rule: first what one looks at, then what one does, then what explains it.
+`src/scenes/index.js` has the eleven scenes in the order of the menu: Stage, Instruments, Workshop, World, Take part, How to play, Practice, Score, Range, Sound, Ideas. The rule: first what one looks at, then what one does, then what explains it.
 
-- Stage, Instruments and Workshop are the drawings that most people come for.
+- Stage, Instruments, Workshop and World are the drawings that most people come for. The files of the World are large, so nothing loads them before somebody opens it or points at a door to it (`far`): not the first page, not the scenes that the page gets ahead of time, and `tools/preload.mjs` does not name them.
 - Take part, How to play and Practice stand together, because they help a person to begin and to go on. Take part is the first of them: a phone shows only the start of the row, and a shy beginner must see that this page is there. Score is the last thing that one does.
 - Range, Sound and Ideas explain what one saw and did.
 
-A new scene goes to the end of its group. The keys `1` to `9` and `0` count along the row, so the names behind it get other keys. The search and the text pages have their own orders, because people type and read there: see `lists()` in `tools/search.mjs` and `KIND` in `tools/pages.mjs`.
+A new scene goes to the end of its group. The keys `1` to `9` and `0` count along the row, so the names behind it get other keys, and the last name has none. The search and the text pages have their own orders, because people type and read there: see `lists()` in `tools/search.mjs` and `KIND` in `tools/pages.mjs`.
 
 | Window | What must fit, in each style |
 | --- | --- |
-| 1440x900 | The ten names in two rows, beside the styles in two rows. The bar is 105 px high |
+| 1440x900 | The eleven names in two rows, beside the styles in two rows. The bar is 105 px high |
 | 1280x720 | The same. From 1241 to 1330 px the names stand closer together |
-| 915x412 | The ten names in one row |
-| 486x825 | Stage, Instruments, Workshop and Take part, complete. A stroke to the side brings the others |
+| 915x412 | The eleven names in one row |
+| 486x825 | Stage, Instruments, Workshop, World and Take part, complete. A stroke to the side brings the others |
 
-Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 396 px in the style with the widest letters. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or an eleventh scene needs a new measure in all styles.
+Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 px of room, and the longer row needs up to 396 px in the style with the widest letters. The cell cannot grow, because the names of the styles need the room beside it: with one row more the bar takes 33 px from the drawing. So a longer name or a twelfth scene needs a new measure in all styles.
 
 ## Text pages and their links
 
@@ -114,6 +128,7 @@ Above 1240 px the first cell of the bar holds the names. It is 432 px wide: 400 
 | --- | --- |
 | `instrument/<id>/` | What the instrument is: its story, its range, its player, its sound and music for it |
 | `how-to-play/<id>/` | How one holds and plays it, step by step, what can hurt, and how long to practice |
+| `region/<id>/`, `region/all/` | The story of a region and its instruments, and a list of all regions |
 | `question/<id>/` | What people think about one question, with their critics and their sources. It does not say who is right |
 | `way/<id>/` | One way to make music with others or alone: the first step, for whom it is, and what it costs |
 
@@ -123,6 +138,8 @@ The pages lead to each other, here and in the drawings, where the data already s
 - A guide leads to two questions about learning at most, and to one way to take part.
 - A question about learning leads back to the guides of its first two instruments. The other questions lead to instruments, tours and drawings.
 - A way leads to the guide of its first instrument. An answer to "When life gets in the way" leads to the guide page on pain or on hearing, if it has a `door`.
+
+A chat shows a picture beside a link: `assets/share/<folder>-<id>.jpg`, from `node tools/share.mjs`. An instrument shows its model, and an instrument of the whole world without a model shows its region. A guide to play without a picture shows the violinist, and each other page the big band of 1940. The picture of a region holds the names of its instruments, so make it again when one comes or gets another name: `node tools/share.mjs oceania`. `all` is the whole map.
 
 ## Pages that one reads
 
@@ -152,6 +169,7 @@ Ideas and Take part show small groups of figures, and under each group the text 
 - The address is `practice-<id>`, or `practice-<id>-<rest>`. The room gets only the rest in `arg`, and `setArg(rest)` writes the whole address. `practice-metrognome-96-3.4` opens the MetroGnome with 96 beats a minute in 3/4.
 - `side` already has the buttons of the rooms. Add the box `part-panel` with the class `practice` for the look of `src/scenes/practice.css`: `.fields` for labels with a list or a switch, `.lamps` for the row of beats.
 - `practice-read-violin-treble-lines` opens the note-reading game for a violin, in the treble clef, at the step "The five lines". The clef and the step can be missing.
+- `practice-play-clarinet-band-joy` opens "Play along" with the clarinet and the "Ode to Joy". One of the two can be missing: then the last choice of the visitor stays.
 - Results may stay in `localStorage` of the device, inside `try`. Nothing is sent.
 
 These parts are for each scene, for example for a game or for the studies of a guide:
@@ -168,7 +186,7 @@ These parts are for each scene, for example for a game or for the studies of a g
 | `src/core/calm.js` | "No flashing", one choice for the whole page: `calm.on`, and the switch `noFlashing()` for each room in which he beats. With it his lamp rests, and a line under the number shows the beat (`:root[data-calm]` in `practice.css`). It is on from the start when the system asks for less motion. A new sign of the beat must obey it, and nothing may flash the whole picture |
 | `src/core/glow.js` | Who plays now, for the color of sound on the players, on the Stage and in Conduct: `glow()` keeps the light of a group for a moment after its last note, and longer with "No flashing", so that quick notes do not flash the picture. `tools/crowd.test.mjs` checks it with each piece |
 | `src/instruments/build/tower.js`, `src/instruments/build/towers/` | The fairy tower on which he stands while he leads players, three feet high. He is about .7 m tall there (`TOWER.size`). Each style has its own, and `tower({ eng, kit }, man, era, people)` returns `{ node, dress }`. Where more than 12 people play, it stands on two round steps (`STEPS`), or the rows at the back do not see him: `tools/crowd.test.mjs` counts who sees his face, his hand and the point of his baton, and whom he hides from the audience. Call `dress()` in each picture: it changes the tower when the visitor changes the style. In his own room he stands on his box, beside a score too, and on the board of notes in the room Read music |
-| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page uses it: `stand(x, y, high)` puts him at a place of the screen, in pixels, and is called in `pin()`. The stage uses it with the options `era` and `people`, which put him on his tower. `sign` is his name for the labels, for he is small in a large orchestra: it stands under his tower if there is room. `around()` gives the corners of the places that no line of a label may cross. A visitor who wants less motion sees him there too, but he does not beat |
+| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and "Play along" put him at a place of the screen with `stand(x, y, high)`, in pixels: call it in `pin()`. The option `look` says from where one sees him there. The stage uses the options `era` and `people`, which put him on his tower. `lead({ beats, events })` takes beats that are ready, such as those of `countIn()` with a count of one bar. `sign` is his name for the labels, for he is small in a large orchestra: it stands under his tower if there is room. `around()` gives the corners of the places that no line of a label may cross. A visitor who wants less motion sees him there too, but he does not beat |
 | `src/core/passing.js` | Music that goes by: which notes have a body (`Passing`), how fast it goes (`paceOf`), how large the drawing can be (`largest`), and the pages for a visitor who wants no motion (`turned`). Plain arithmetic, tested in Node |
 | `src/core/timing.js` | For a visitor who plays in time: the count before a line (`countIn`), the judge of each tap, who learns what is usual for the visitor (`judge`), and the delay of a device from taps with a click (`delayOf`). Plain arithmetic, tested in Node |
 | `src/core/delay.js`, `src/scenes/practice/measure.js` | The sound delay of this visitor: the value for the whole page (`delayOn`), and the short test that finds it (`measure`). See [The sound delay](#the-sound-delay) |
@@ -249,6 +267,27 @@ The note-reading game:
 const board = new Board(eng, [topLeft, topRight, bottomLeft]); // three points of the drawing
 await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(sign, 'yes', 'G'); board.point(sign); board.place(); // board.place() in tick(), and board.end() at the end
 ```
+
+"Play along", for a visitor who has a real instrument in his hands:
+
+| File | What it does |
+| --- | --- |
+| `data/band/` | The pieces, each with a file for the band and one with the tune for all. See [DATA.md](DATA.md#pieces-to-play-along) |
+| `src/core/band.js` | Who can play which part and in which octave (`partOf`), what he reads (`pageOf`), what sounds when (`program`), and which lines stand on the page at each second (`placeAt`). Plain arithmetic, tested in Node |
+| `src/core/stand.js` | The large notes: how large and how many (`arranged`), and the place that moves in them (`Stand`) |
+| `src/scenes/practice/play.js` | The room |
+
+- All lines are engraved before the music begins. While it plays, only the column and one note change, so that a slow phone has its time for the sound.
+- Nobody turns a page, because both hands are on the instrument. The page has two halves. While one of them is played, the other one shows what comes next. It changes one beat after the place has left it.
+- The lines do not go as one band that moves to the left: a beginner then loses the place where he looks. They stand still, as on paper.
+- `arranged()` takes as many bars as possible in a size that one can read from one arm away. On a small phone eight bars ahead count more than a few pixels.
+- To give one more instrument the tune, add a line to `TUNE` in `band.js`: so many half steps from the trumpet. `node tools/check.mjs` and `node --test src/core/band.test.mjs` then say whether these notes are in its range, whether they stand near the staff, and whether there is a sound for them.
+- In "Play" the band leaves the notes of the visitor to him. Else he hears the band and thinks that it was he. A player of the band rests for two whole bars, from breath to breath, when at least half of his notes there are those of the visitor. When only the single notes were silent, the clarinet went in and out of its line 46 times in one piece.
+- So a few notes of the visitor still sound in the band: on average one in fifteen, and one in three for a tuba that plays the tune. `program()` returns all events. A later step that listens to him must not judge these notes.
+- In "Play" the difference between soft and loud is half as large. Somebody who plays a trumpet beside a phone must also hear the soft bars.
+- A piece whose first bars have only low instruments needs something high there too, such as soft clicks of the snare drum. The speaker of a phone does not play low notes.
+- A comma for the breath stands after its note and above the staff. The engraver sets it over the head of the note, and there it says "breathe now".
+- Nothing in this room hears the visitor. So no text may say that he played well.
 
 The conducting game:
 

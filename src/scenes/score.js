@@ -2,7 +2,7 @@
 // A note is a solid body: as long as it lasts, as tall as it is high, as thick as it is loud. The slider takes the printed score apart: the bodies stand up, and the tracks move away to their players.
 import { button, cite, credits, el, tag } from '../core/notes.js';
 import { dataFile } from '../core/files.js';
-import { library } from '../core/library.js';
+import { library, mutes } from '../core/library.js';
 import { pretty } from '../core/music.js';
 import { eraOfPiece } from '../core/ages.js';
 import { M } from '../core/materials.js';
@@ -59,7 +59,9 @@ CLEF.tenor = CLEF.alto.map(l => l.map(([x, y]) => [x, y + 2])); CLEF.soprano = C
 
 export default {
   async build({ eng, calls, kit, data, side, rebuild, refresh, fold, arg = '', setArg, open, sound, still, taken }) {
-    const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z), [lib, small, { pieces }] = await Promise.all([library(data), smalls(), data('scores/index')]), byId = new Map(pieces.map(p => [p.id, p])), texts = new Map(); let bands = []; /* who plays the piece on the stage, and where they sit */ data('ensembles').then(d => { bands = d.items; }, () => {});
+    const { T, Links, box, at, group } = kit, V = (x, y, z) => new T.Vector3(x, y, z); let [lib, small, { pieces }] = await Promise.all([library(data, []), smalls([]), data('scores/index')]), bands = []; const byId = new Map(pieces.map(p => [p.id, p])), texts = new Map(); /* who plays the piece on the stage, and where they sit */ data('ensembles').then(d => { bands = d.items; }, () => {});
+    /** The text of a visitor may name each instrument of the world. */
+    const all = async () => { [lib, small] = await Promise.all([library(data), smalls()]); };
     const load = async id => { if (!texts.has(id)) texts.set(id, await (await dataFile(`scores/${id}.abc`)).text()); return texts.get(id); };
 
     /** A body of the music: four cross-sections of a box, without the floor that nobody sees. The shader puts them in their places, see RUN in engine.js. */
@@ -124,7 +126,7 @@ export default {
       const gate = new Links([], 'ink', { width: 2.8, edgeWidth: .7, hidden: .3 }), system = new Links([], 'ink', print({ width: 1.4 })), pull = new Links([], 'assembly', { hidden: .2 }); root.add(gate, system, pull); const ends = [0, 1].map(() => box(.001, .001, .001, { cast: false })); root.add(...ends); // two grains that nobody sees: the view from above fits the bodies on the screen, and these stand where the names end
       const hands = tracks.filter(t => t.g.voices.length > 1 && tail(t.v.name)), far = () => (phone && st.above == null ? 0 : Math.max(0, ...hands.map(t => .4 + .42 * P.letter * tail(t.v.name).length))); let back = 0, front = 0, tall = 1, left = -4, over = [0, 0]; // the edges of the drawing, the tallest body, where the names begin, and what the MetroGnome and the title take from a view from above: pixels at the left and at the top
       const wide_ = l => [...l].reduce((n, c) => n + (/[mwMW]/.test(c) ? 1.05 : /[ iljtI.()-]/.test(c) ? .44 : /[A-Z]/.test(c) ? .86 : .66), 0) /* how wide a line is, in letters, in the widest type of all styles */, half = n => { const at = [...n.matchAll(/ /g)].map(m => m.index); if (!at.length) return n; const k = at.reduce((p, q) => (Math.abs(q - n.length / 2) < Math.abs(p - n.length / 2) ? q : p)); return `${n.slice(0, k)}\n${n.slice(k + 1)}`; };
-      for (const g of groups) { g.sign = groups.length > (phone ? 8 : 12) ? brief(g.name) : g.name.replace(/^Natural (.)/, (_, c) => c.toUpperCase()); if (groups.length <= (phone ? 6 : 7) && g.sign.length > (phone ? 9 : 14)) g.sign = / in [A-G]\b/.test(g.sign) ? g.sign.replace(/ (?=in [A-G]\b)/, '\n') : half(g.sign); g.lines = g.sign.split('\n').length; g.wide = Math.max(...g.sign.split('\n').map(wide_)); } // the sign on the ground is short: the model beside it shows that the horn has no valves, and the list has the whole name
+      for (const g of groups) { g.sign = groups.length > (phone ? 8 : 11) ? brief(g.name) : g.name.replace(/^Natural (.)/, (_, c) => c.toUpperCase()); if (groups.length <= (phone ? 6 : 7) && g.sign.length > (phone ? 9 : 14)) g.sign = / in [A-G]\b/.test(g.sign) ? g.sign.replace(/ (?=in [A-G]\b)/, '\n') : half(g.sign); g.lines = g.sign.split('\n').length; g.wide = Math.max(...g.sign.split('\n').map(wide_)); } // the sign on the ground is short: the model beside it shows that the horn has no valves, and the list has the whole name
       const heightOf = (t, e, open = st.t) => { const up = 1 - .85 * ease(t.g.mute); if (t.v.drums) return LOW * 1.5 * mix(.3, 1, ease(open)) * up; return Math.max(.03, (LOW + (e.note - t.first + (t.wr ? -t.wr.shift * st.r : 0)) * RISE) * mix(.16, 1, ease(open)) * up); }, longOf = (t, e) => (t.v.drums ? Math.min(e.long * P.pace * .62, 2.4 * H) : Math.max(.07, e.long * P.pace - .06)) /* a stroke on a drum has a beginning and no length */, thick = e => mix(.5, 2.1, clamp((e.force - .3) / .62, 0, 1)) * H, stands = (t, e) => mix(t.pos(e), t.pos2(e), st.r) * H;
 
       /** What is in one seat, or nothing. */
@@ -203,7 +205,7 @@ export default {
       }
       const hears = g => s.solo == null || s.solo === g.index, name = (e, t = trackOf(e)) => (t.v.drums ? cap(drumName(e.note)) : pretty(spell(e.note, e.step))), about = e => { const t = trackOf(e), w = t.wr?.shift && !t.v.drums ? ` The player reads ${pretty(spell(e.note - t.wr.shift, e.step - t.wr.steps))}.` : ''; return `${cap(lengthName(e.whole))}, ${loud(e.force)}. ${t.g.name}.${w}`; };
       const tell = e => { const b = bars.findLast(b => b.at <= e.start + .001); said.textContent = `${name(e)}: ${about(e)}${b ? ` ${barName(b)}.` : ''}`; };
-      const idle = () => { if (chapters && st.at > 0) { chapters.say(said.textContent = wordsAt(st.words, st.at)); return; } /* who rests in the middle can read on */ const n = Math.max(1, Math.round(length)), some = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`; chapters?.say(); said.textContent = `${n < 60 ? some(n, 'second') : `${some(Math.floor(n / 60), 'minute')} ${some(n % 60, 'second')}`}${voices.length > 1 ? `, ${some(groups.length, 'player')}` : ''}. Press Play, or ${phone ? 'tap' : 'click'} ${chapters ? 'a place or ' : ''}a note.`; };
+      const idle = () => { if (chapters && st.at > 0) { chapters.say(said.textContent = wordsAt(st.words, st.at)); return; } /* who rests in the middle can read on */ const n = Math.max(1, Math.round(length)), some = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`; chapters?.say(); said.textContent = `${n < 60 ? some(n, 'second') : `${some(Math.floor(n / 60), 'minute')} ${some(n % 60, 'second')}`}${voices.length > 1 ? `, ${some(groups.length, 'player')}` : ''}. Press Play, or ${phone ? 'tap' : 'click'} ${chapters ? 'a place, ' : ''}a note or the ground.`; };
 
       /** One note alone, because the visitor clicked it. */
       const ring = e => { s.mark = e; const t = trackOf(e), dur = Math.max(.25, Math.min(3, e.dur)); sound.play(e.id, e.note, { dur, force: e.force }); clearTimeout(st.rung.get(e)); st.rung.set(e, setTimeout(() => { st.rung.delete(e); glow(); }, Math.max(.4, dur) * 1000)); t.g.hop = 1; tell(e); st.said = null; st.free = performance.now() + toRead(said.textContent) * 1000; glow(); };
@@ -311,7 +313,7 @@ export default {
 
       const key = e => { if (e.key !== ' ' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(e.target.tagName) || !live()) return; e.preventDefault(); toggle(); }, away = () => { if (document.hidden) stop(); }; addEventListener('keydown', key); document.addEventListener('visibilitychange', away); // in a tab that nobody sees the clock of the page runs too slowly for music
       place(); c = {
-        root, title: heading, below: chapters?.box, folded: chapters?.words, caption: `${piece ? (piece.own ? `${piece.bars}, written for this page.` : `${piece.bars}, ${piece.about ? 'about ' : ''}${piece.year}.`) : 'Your own notes.'}${phone ? ' A tall note is high, and a thick one is loud. Tap one to hear it.' : ' Click a note to hear it, or the ground to play from there.'}`, start: START, credits: [...(piece && !piece.own ? [{ what: 'Notes', text: piece.source, url: piece.url, ...(piece.license.startsWith('CC0') && { licence: piece.license, licenceUrl: CC0 }) }] : []), ...credits([READER, ABC, TRANSPOSE])],
+        root, title: heading, below: chapters?.box, folded: chapters?.words, caption: `${piece ? (piece.own ? `${piece.bars}, written for this page.` : `${piece.bars}, ${piece.about ? 'about ' : ''}${piece.year}.`) : 'Your own notes.'}${phone ? ' A tall note is high, and a thick one is loud. Tap one to hear it.' : ''}`, start: START, credits: [...(piece && !piece.own ? [{ what: 'Notes', text: piece.source, url: piece.url, ...(piece.license.startsWith('CC0') && { licence: piece.license, licenceUrl: CC0 }) }] : []), ...credits([READER, ABC, TRANSPOSE])],
         view: { target: [0, 0, 0], height: 30, aspect: 2 /* the text beside it gets only the room that it needs, and the music gets the rest */, az: AZ, pol: ISO }, fits, get radius() { const { height, aspect } = framed(AZ); return .65 * Math.hypot(height, height * aspect); }, aim: az => aim(az).target, size: aim, entire: true, pin, grab,
         explode: t => { st.t = t; if (live()) eng.fit(); else place(); }, callouts, signs, find, point, tick, get rests() { return !st.show && !st.move; }, /* only the music moves something */ hint: d => (d.event ? `${press} to hear it.` : ' ') /* the other notes say themselves what a click does */,
         plan: (on, az = 0) => { st.above = on ? az : null; place(); }, // from above an instrument lies on its back
@@ -327,7 +329,7 @@ export default {
         caret(i) { const e = at_(i); if (e === st.caret) return; st.caret = e; s.mark = null; if (e && !st.show) tell(e); glow(); },
         /** The words beside the drawing, when it comes on the stage. */
         words() {
-          row(); explain(); idle(); play.textContent = 'Play'; says.textContent = score.warnings.slice(0, 3).join(' '); const own = !tracks.some(t => t.wr?.shift); reads.hidden = own;
+          row(); explain(); idle(); play.textContent = 'Play'; says.textContent = score.warnings.slice(0, 3).join(' '); mutes([...new Set(groups.map(g => g.x).filter(Boolean))], sound).then(m => { if (m.size && s.now === me) says.append(` There is no sound of ${[...m].map(x => x.name).join(', ')} here, so you see these notes and do not hear them.`); }, () => {}); const own = !tracks.some(t => t.wr?.shift); reads.hidden = own;
           other.to = piece?.of ?? pieces.find(p => p.of && p.of === piece?.id)?.id; other.hidden = !other.to; other.textContent = piece?.of ? 'Only the beginning' : `The whole section, ${clock(byId.get(other.to)?.lasts ?? 0)}`;
           listen.replaceChildren(...(piece ? [el('p', { className: 'listen' }, piece.listen), ...(piece.left ? [el('p', { className: 'left' }, piece.left)] : [])] : [el('p', { className: 'listen' }, 'Your own score. The address of this page holds its text, so you can send it to a friend.')]));
           source.replaceChildren(...(piece ? (piece.own ? ['Written for this page. You may use it freely.', ...piece.also.flatMap(([t, url]) => [' ', el('a', { href: url, target: '_blank', rel: 'noopener' }, t), '.'])] : ['Notes: ', el('a', { href: piece.url, target: '_blank', rel: 'noopener' }, piece.source), `. ${piece.license}.`, ...piece.also.flatMap(([t, url]) => [' ', el('a', { href: url, target: '_blank', rel: 'noopener' }, t), '.'])]) : []));
@@ -346,17 +348,17 @@ export default {
     }
     const fill = t => { area.value = t; toNotes(); };
     sel.onchange = async () => {
-      const id = sel.value; clearTimeout(typing); try { const abc = id === OWN ? s.mine ?? STARTER : await load(id); if (sel.value !== id || !sel.isConnected) return; fill(abc); if (id === OWN) editor.open = true; /* what is wrong in it stands there too */ const c = make(abc, byId.get(id)); if (c) { rebuild(c); if (id === OWN) share(abc); else setArg(id); } } catch (e) { says.textContent = e.message; editor.open = true; }
+      const id = sel.value; clearTimeout(typing); try { if (id === OWN) await all(); const abc = id === OWN ? s.mine ?? STARTER : await load(id); if (sel.value !== id || !sel.isConnected) return; fill(abc); if (id === OWN) editor.open = true; /* what is wrong in it stands there too */ const c = make(abc, byId.get(id)); if (c) { rebuild(c); if (id === OWN) share(abc); else setArg(id); } } catch (e) { says.textContent = e.message; editor.open = true; }
     };
     let typing = 0, sent = 0;
     /** The text goes into the address, so that a link brings the same score. A long one has no link. */
     const share = async abc => { const my = ++sent; try { const a = await pack(abc); if (my === sent && sel.value === OWN) setArg(a.length <= LONG && abc.length <= LETTERS ? a : OWN); } catch { setArg(OWN); } };
-    area.oninput = () => { under([]); s.mine = area.value; if (sel.value !== OWN) sel.value = OWN; clearTimeout(typing); typing = setTimeout(() => { if (!area.isConnected) return; /* the visitor went to another page */ const c = make(area.value, null); if (c) { rebuild(c); share(area.value); s.now.hear(area.selectionStart); } else s.now?.stop(); }, WAIT); };
+    area.oninput = () => { under([]); s.mine = area.value; if (sel.value !== OWN) sel.value = OWN; clearTimeout(typing); typing = setTimeout(async () => { await all(); if (!area.isConnected) return; /* the visitor went to another page */ const c = make(area.value, null); if (c) { rebuild(c); share(area.value); s.now.hear(area.selectionStart); } else s.now?.stop(); }, WAIT); };
     const caret = () => { if (area.isConnected && document.activeElement === area) return s.now?.caret(area.selectionStart); document.removeEventListener('selectionchange', caret); if (area.isConnected) s.now?.caret(null); }; area.onfocus = () => { document.addEventListener('selectionchange', caret); caret(); }; area.onblur = caret; // only while the visitor is in the text
 
     // The first drawing: a piece by its name, or a text from the address.
     let first = byId.has(arg) ? arg : FIRST, abc = null, lost = ''; if (packed(arg)) { try { abc = await unpack(arg); first = OWN; } catch { lost = 'The link is damaged: a part of the score is missing. Here is another piece. '; setArg(FIRST); } } else if (arg === OWN) { first = OWN; abc = STARTER; } else if (arg && !byId.has(arg)) setArg(FIRST); // an address must name what the page shows
-    sel.value = first; if (abc != null) { s.mine = abc; editor.open = true; } abc ??= await load(first); fill(abc); let content = make(abc, byId.get(first)); if (!content) { const wrong = says.textContent; content = make(STARTER, null); says.textContent = wrong; } content.caption = lost + content.caption; // at the top, where a visitor looks for the score of a friend
+    sel.value = first; if (abc != null) { s.mine = abc; editor.open = true; await all(); } abc ??= await load(first); fill(abc); let content = make(abc, byId.get(first)); if (!content) { const wrong = says.textContent; content = make(STARTER, null); says.textContent = wrong; } content.caption = lost + content.caption; // at the top, where a visitor looks for the score of a friend
     return content;
   },
 };
