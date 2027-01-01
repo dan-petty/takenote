@@ -582,7 +582,8 @@
 {"name":"Practice","scene":"practice","items":[
 ["metrognome","MetroGnome: a metronome that you can see","tempo, beat, click, meter, baton, tap the tempo, practice, count",["Metronome","Conductor"]],
 ["conduct","Conduct: the players follow your hand","conductor, baton, beat, downbeat, upbeat, cue, fermata, hold, dynamics, tempo, rubato, orchestra, game",["Conducting","Dirigent","Dirigieren"]],
-["read","Read music: a game that teaches notes","sight-reading, note names, staff, clef, rhythm, interval, chord, key signature, learn",["Sight-reading","Note reading","Solfège"]]
+["read","Read music: a game that teaches notes","sight-reading, note names, staff, clef, rhythm, interval, chord, key signature, learn",["Sight-reading","Note reading","Solfège"]],
+["play","Play along: a beginner band plays with you","play along, practice with a band, beginner, band, first pieces, backing track, Au clair de la lune, Ode to Joy, Morning, Sakura, Sakura, See, the Conquering Hero Comes",["Beginner band"]]
 ]},
 {"name":"How to play","scene":"play","words":"learn, lessons, hold, posture, technique, practice","items":[
 ["warm-up","Warm up before you play","warm-up, movement, cool down"],

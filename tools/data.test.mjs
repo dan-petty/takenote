@@ -1,6 +1,6 @@
 // The data as a whole: each file keeps the rules, each door leads somewhere, and the files that tools write are fresh.
 import test from 'node:test'; import assert from 'node:assert/strict'; import path from 'node:path';
-import { faults, load, partFaults, regionFaults } from './check.mjs'; import { ensembles, lib, models, names, pieces, read, sounds, there, tours, guides } from './data.mjs'; import { lists, text, topics } from './search.mjs'; import { text as sources } from './sources.mjs'; import { faults as ideaFaults, index, part, questions, text as ideas } from './ideas.mjs';
+import { bandFaults, faults, load, partFaults, regionFaults } from './check.mjs'; import { ensembles, lib, models, names, pieces, read, sounds, there, tours, guides } from './data.mjs'; import { lists, text, topics } from './search.mjs'; import { text as sources } from './sources.mjs'; import { faults as ideaFaults, index, part, questions, text as ideas } from './ideas.mjs';
 import { GROUPS, WORLD } from '../src/core/library.js'; import { go, slug } from '../src/core/doors.js'; import { address, parse } from '../src/core/ranges.js'; import { readYear } from '../src/core/years.js'; import { regionOf } from '../src/core/world.js'; import { beside, place, rings, within } from '../src/core/globe.js'; import { AGES } from '../src/core/ages.js'; import { readIdea } from '../src/core/ideas.js'; import { catalogue, modelOf } from '../src/instruments/index.js'; import { recipes, there as fetched } from '../src/sound/recipes.js'; import { ROOMS } from '../src/scenes/practice.js'; import { read as howTo, write as wayTo, hasGuide } from '../src/core/play.js'; import { EXERCISES } from '../src/core/poses.js';
 const none = (list, why) => assert.deepEqual(list, [], why);
 
@@ -55,6 +55,7 @@ test('a tour has a name for the address, no stop twice, texts that fit in the bo
   for (const t of tours) { assert.match(t.id, /^[a-z0-9-]+$/); assert.ok(t.name && t.what, t.id); assert.equal(new Set(t.stops.map(s => s[0])).size, t.stops.length, t.id); assert.ok(t.stops.length >= 4 && t.stops.length <= 12, `${t.id}: ${t.stops.length} stops`); for (const [d, says, notes] of t.stops) { assert.ok(says.length >= 40 && says.length <= 250, `${t.id}, ${d}: ${says.length} letters`); for (const [n, at, long] of notes || []) assert.ok(n >= 0 && n < 128 && at >= 0 && long > 0, `${t.id}, ${d}: ${[n, at, long]}`); } }
 });
 
+test('each piece of "Play along" keeps the rules of docs/DATA.md: full bars, a place to breathe, and a sound for each note of each instrument', async () => none(await bandFaults(lib, sounds)));
 test('the questions and the ways to take part keep the rules of docs/DATA.md, and each of their doors leads to a page', () => none(ideaFaults(exists)));
 test('data/ideas/index.json is fresh', () => assert.ok(read('data/ideas/index.json') === ideas(index()), 'run: node tools/ideas.mjs'));
 

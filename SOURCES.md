@@ -265,6 +265,18 @@ The composers died more than 70 years ago. The notes come from these sources and
 | Symphony No. 9 in D minor, Op. 125: IV, bars 541-558 (Ode to Joy, the choir), Ludwig van Beethoven | Typed for this project from [this source](https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.9%2C_Op.125/4) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Symphonie fantastique, Op. 14: V, Dream of a Witches' Sabbath, bars 127-147 (Dies irae), Hector Berlioz | Typed for this project from [this source](https://en.wikipedia.org/wiki/Symphonie_fantastique) | Public domain |
 
+## Pieces to play along
+
+The tunes are in the public domain, and these are their sources. The arrangements for a beginner band were written for this project.
+
+| Piece | Source of the tune | License of the arrangement |
+| --- | --- | --- |
+| Au clair de la lune, French song | [La Clé du Caveau, No. 46 (scan of the print of 1811)](https://fr.wikisource.org/wiki/La_Cl%C3%A9_du_Caveau/46), Wikisource; [Vieilles chansons pour les petits enfants, 1883 (scan)](https://commons.wikimedia.org/wiki/File:Vieilles_Chansons_pour_les_petits_enfants,_,_avec_accompagnements_de_Ch.-M._Widor._Illustrations_%28en_coul.%29_par_M._B._de_Monvel_-_bpt6k9242773_%2810_of_56%29.jpg), Wikimedia Commons; [Au clair de la lune](https://en.wikipedia.org/wiki/Au_clair_de_la_lune), Wikipedia; [The phonautograms of Édouard-Léon Scott de Martinville](http://www.firstsounds.org/sounds/scott.php), First Sounds | [MIT](LICENSE) |
+| Ode to Joy, Ludwig van Beethoven | [Ode to Joy](https://en.wikipedia.org/wiki/Ode_to_Joy), Wikipedia; [Symphony No. 9, a score from the Hauptstimme project (CC0)](https://github.com/MarkGotham/Hauptstimme), GitHub | [MIT](LICENSE) |
+| Morning, Edvard Grieg | [Peer Gynt Suite No. 1, piano score by Grieg (scan)](https://archive.org/details/31761045200615), Internet Archive; [Morning Mood](https://en.wikipedia.org/wiki/Morning_Mood), Wikipedia; [Peer Gynt (Grieg)](https://en.wikipedia.org/wiki/Peer_Gynt_%28Grieg%29), Wikipedia | [MIT](LICENSE) |
+| Sakura, Sakura, Japanese koto song | [Sōkyokushū, 1888, No. 2 (scan)](https://dl.ndl.go.jp/pid/857651), National Diet Library, Tokyo; [The changes of Sakura Sakura (in Japanese)](https://ontomo-mag.com/article/column/sakurasakura/), ONTOMO, Ongaku no Tomo; [Sakura Sakura](https://en.wikipedia.org/wiki/Sakura_Sakura), Wikipedia | [MIT](LICENSE) |
+| See, the Conquering Hero Comes, George Frideric Handel | [Joshua, vocal score, No. 59 (scan of the edition of Novello)](https://archive.org/details/31761034100388), Internet Archive; [Joshua (Handel)](https://en.wikipedia.org/wiki/Joshua_%28Handel%29), Wikipedia; [Judas Maccabaeus (Handel)](https://en.wikipedia.org/wiki/Judas_Maccabaeus_%28Handel%29), Wikipedia; [Thine Be the Glory](https://en.wikipedia.org/wiki/Thine_Be_the_Glory), Wikipedia | [MIT](LICENSE) |
+
 ## Facts
 
 The texts were written for this project. Each fact has a link to its source, on the page and in the file. No picture of a source is copied, and no sentence, but for short quotes in quotation marks.

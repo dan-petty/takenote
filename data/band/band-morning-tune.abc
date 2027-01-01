@@ -1,0 +1,113 @@
+X:1
+T:Morning, from Peer Gynt: the tune for each player
+C:Edvard Grieg
+% Tune: Grieg, Peer Gynt, 1875, Suite No. 1, Op. 46, 1888. Here in B flat and in quarter notes: one bar of Grieg in 6/8 is two bars. His small ornaments and slurs are left out.
+% Arrangement: written for this page, MIT license.
+M:3/4
+L:1/4
+Q:1/4=104
+V:Fl name="Flute" clef=treble
+V:Ob name="Oboe" clef=treble
+V:Cl name="Clarinet" clef=treble
+V:As name="Alto saxophone" clef=treble
+V:Ts name="Tenor saxophone" clef=treble
+V:Tp name="Trumpet" clef=treble
+V:Hn name="Horn" clef=treble
+V:Tb name="Trombone" clef=bass
+V:Eu name="Euphonium" clef=bass
+V:Tu name="Tuba" clef=bass
+V:Gl name="Glockenspiel" clef=treble
+V:Sn name="Snare drum" clef=perc
+V:Bd name="Bass drum" clef=perc
+K:Bb
+V:Fl
+!mf!fdc | Bc!breath!d | fdc | Bc/d/c/!breath!d/ |
+fdf | gd!breath!g | fdc | !breath!B3 |
+fdc | Bc!breath!d | fdc | Bc/d/c/!breath!d/ |
+fdf | gd!breath!g | fdc | !breath!B3 |
+fdc | Bc!breath!d | fdc | Bc/d/c/!breath!d/ |
+fdf | gd!breath!g | fdc | B3 |]
+V:Ob
+!mf!fdc | Bc!breath!d | fdc | Bc/d/c/!breath!d/ |
+fdf | gd!breath!g | fdc | !breath!B3 |
+fdc | Bc!breath!d | fdc | Bc/d/c/!breath!d/ |
+fdf | gd!breath!g | fdc | !breath!B3 |
+fdc | Bc!breath!d | fdc | Bc/d/c/!breath!d/ |
+fdf | gd!breath!g | fdc | B3 |]
+V:Cl
+!mf!FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | B,3 |]
+V:As
+!mf!FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | B,3 |]
+V:Ts
+!mf!FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | B,3 |]
+V:Tp
+!mf!FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | B,3 |]
+V:Hn
+!mf!FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | !breath!B,3 |
+FDC | B,C!breath!D | FDC | B,C/D/C/!breath!D/ |
+FDF | GD!breath!G | FDC | B,3 |]
+V:Tb
+!mf!F,D,C, | B,,C,!breath!D, | F,D,C, | B,,C,/D,/C,/!breath!D,/ |
+F,D,F, | G,D,!breath!G, | F,D,C, | !breath!B,,3 |
+F,D,C, | B,,C,!breath!D, | F,D,C, | B,,C,/D,/C,/!breath!D,/ |
+F,D,F, | G,D,!breath!G, | F,D,C, | !breath!B,,3 |
+F,D,C, | B,,C,!breath!D, | F,D,C, | B,,C,/D,/C,/!breath!D,/ |
+F,D,F, | G,D,!breath!G, | F,D,C, | B,,3 |]
+V:Eu
+!mf!F,D,C, | B,,C,!breath!D, | F,D,C, | B,,C,/D,/C,/!breath!D,/ |
+F,D,F, | G,D,!breath!G, | F,D,C, | !breath!B,,3 |
+F,D,C, | B,,C,!breath!D, | F,D,C, | B,,C,/D,/C,/!breath!D,/ |
+F,D,F, | G,D,!breath!G, | F,D,C, | !breath!B,,3 |
+F,D,C, | B,,C,!breath!D, | F,D,C, | B,,C,/D,/C,/!breath!D,/ |
+F,D,F, | G,D,!breath!G, | F,D,C, | B,,3 |]
+V:Tu
+!mf!F,,D,,C,, | B,,,C,,!breath!D,, | F,,D,,C,, | B,,,C,,/D,,/C,,/!breath!D,,/ |
+F,,D,,F,, | G,,D,,!breath!G,, | F,,D,,C,, | !breath!B,,,3 |
+F,,D,,C,, | B,,,C,,!breath!D,, | F,,D,,C,, | B,,,C,,/D,,/C,,/!breath!D,,/ |
+F,,D,,F,, | G,,D,,!breath!G,, | F,,D,,C,, | !breath!B,,,3 |
+F,,D,,C,, | B,,,C,,!breath!D,, | F,,D,,C,, | B,,,C,,/D,,/C,,/!breath!D,,/ |
+F,,D,,F,, | G,,D,,!breath!G,, | F,,D,,C,, | B,,,3 |]
+V:Gl
+!mf!f''d''c'' | b'c''d'' | f''d''c'' | b'c''/d''/c''/d''/ |
+f''d''f'' | g''d''g'' | f''d''c'' | b'3 |
+f''d''c'' | b'c''d'' | f''d''c'' | b'c''/d''/c''/d''/ |
+f''d''f'' | g''d''g'' | f''d''c'' | b'3 |
+f''d''c'' | b'c''d'' | f''d''c'' | b'c''/d''/c''/d''/ |
+f''d''f'' | g''d''g'' | f''d''c'' | b'3 |]
+V:Sn
+[K:none] !mf!ccc | ccc | ccc | cc/c/c/c/ |
+ccc | ccc | ccc | c3 |
+ccc | ccc | ccc | cc/c/c/c/ |
+ccc | ccc | ccc | c3 |
+ccc | ccc | ccc | cc/c/c/c/ |
+ccc | ccc | ccc | c3 |]
+V:Bd
+[K:none] !mf!FFF | FFF | FFF | FF/F/F/F/ |
+FFF | FFF | FFF | F3 |
+FFF | FFF | FFF | FF/F/F/F/ |
+FFF | FFF | FFF | F3 |
+FFF | FFF | FFF | FF/F/F/F/ |
+FFF | FFF | FFF | F3 |]
