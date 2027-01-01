@@ -1,13 +1,17 @@
 // The place in the air where the visitor conducts: a sheet of glass over the drawing. It reads the finger or the mouse, draws the way that the hand took, and shows the way of the baton for who wants it.
 import { stroke, wayOf } from '../../core/beat.js';
+import { calm } from '../../core/calm.js';
 import { Hand } from '../../core/hand.js';
 import { el } from '../../core/notes.js';
 const TRAIL = .55, TAP = 220, NEAR = 12; // seconds that the way of the hand stays, the milliseconds of a short tap, and how far a finger moves in it at most, in pixels
 
+/** Where the way is drawn on the free part of the stage: a beat falls to y, and s pixels are the height of a usual one. over: the height of a figure in the middle. The way and its numbers stay above it, or the first beat would hide who shows it, and where that leaves little room the way is smaller. */
+export const placeOf = ({ x, y, w, h }, over = Infinity) => { const low = Math.min(y + .74 * h, over - 30); return { s: Math.min(w * .34, h * .42, (low - y) / 1.6), x: x + w / 2, y: low }; };
+
 /**
  * eng: the engine, for the free part of the stage. tap: each touch is a beat, and a movement is none. still: nothing moves by itself. period(): the seconds until the players expect the next beat, or 0.
  * beat(stamp, size): a beat at this moment of performance.now(); size is the movement as a part of the height, or null for a tap. It returns false when the players did not take it.
- * Returns { node, area(), beats(list), draw(guide), end() }. draw() in each picture: guide is { a, b, f, held, part } for the way between two beats, or null.
+ * Returns { node, area(), beats(list), draw(guide), end() }. draw() in each picture: guide is { a, b, f, held, part, over } for the way between two beats, or null. over: see placeOf().
  */
 export function pad(eng, { tap, still, period, beat }) {
   const node = el('div', { className: 'pad', tabIndex: -1, role: 'application', 'aria-label': 'Your hand. The space bar gives a beat.' }), canvas = el('canvas', { 'aria-hidden': 'true' }), pen = canvas.getContext('2d'), hits = []; node.append(canvas); eng.canvas.parentElement.append(node); let hand = null, trail = [], down = null, drawn = '', way = null, bar = '', ink = '#000', paper = '#fff';
@@ -31,8 +35,8 @@ export function pad(eng, { tap, still, period, beat }) {
     /** The beats of a new bar: the line of the way goes through them. */
     beats(list) { color(); /* the visitor can take another style while he conducts */ const key = list.map(b => `${b.k}/${b.of} ${b.size.toFixed(2)} ${b.short.toFixed(2)}`).join(); if (key !== bar) { bar = key; way = wayOf(list); drawn = ''; } },
     draw(guide) {
-      const now = performance.now() / 1000; trail = trail.filter(p => now - p.t < TRAIL); const rings = still ? [] : hits.filter(q => now - q.at / 1000 < .4), part = guide?.part || 0, at = part && !still ? stroke(guide.a, guide.b, guide.f, guide.held) : null, key = trail.length || rings.length ? '' : `${bar} ${part} ${at?.map(v => v.toFixed(3))}`; if (key && key === drawn) return; drawn = key;
-      const { x, y, w, h } = area(), s = Math.min(w * .34, h * .42), to = ([a, b]) => [x + w / 2 + a * s, y + h * .74 - b * s]; pen.clearRect(0, 0, eng.w, eng.h);
+      const now = performance.now() / 1000; trail = trail.filter(p => now - p.t < TRAIL); const rings = still || calm.on ? [] : hits.filter(q => now - q.at / 1000 < .4), part = guide?.part || 0, at = part && !still ? stroke(guide.a, guide.b, guide.f, guide.held) : null, { s, x, y } = placeOf(area(), guide?.over), to = ([a, b]) => [x + a * s, y - b * s], key = trail.length || rings.length ? '' : `${bar} ${part} ${y} ${at?.map(v => v.toFixed(3))}`; if (key && key === drawn) return; drawn = key;
+      pen.clearRect(0, 0, eng.w, eng.h);
       if (part && way) { line(way.line.map(to), 2.2, part); pen.font = '600 17px system-ui,sans-serif'; pen.textAlign = 'center'; way.beats.forEach((b, i) => { const [bx, by] = to(b); pen.globalAlpha = part; pen.strokeStyle = paper; pen.fillStyle = ink; pen.lineWidth = 5; pen.strokeText(i + 1, bx, by + 21); pen.fillText(i + 1, bx, by + 21); }); if (at) dot(...to(at), 8, Math.min(1, part * 1.4)); }
       for (let i = 1; i < trail.length; i++) { const p = trail[i], q = trail[i - 1]; if (p.t - q.t < .12) line([[q.x, q.y], [p.x, p.y]], 3.5, (1 - (now - p.t) / TRAIL) * .9); } for (const q of rings) { const f = (now - q.at / 1000) / .4; dot(q.x, q.y, 8 + 16 * f, 1 - f, false); } pen.globalAlpha = 1;
     },

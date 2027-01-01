@@ -33,7 +33,7 @@ export default {
 | `root` | The three.js object with everything. Only meshes of the kit and `Links` |
 | `title`, `caption` | The heading, and one or two short sentences that say what one can do here |
 | `view` | `{ target: [x, y, z], height, aspect }`: what must fit. Add `az` (radians, normally π/4) and `pol`. `kit.framing(boxes, az, pol, [side, over, under])` calculates it |
-| `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object. `keep: true` marks a main name: without room for all, the other names go first |
+| `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object. `keep: true` marks a main name: without room for all, the other names go first. A label with `under: () => Vector3` stands right under that point without a line, if the place is free, and then the others go around it |
 | `signs()` | Names that lie on the ground: `{ text, at, right, down, w, h, big, enter, align }`. `align` is `start` or `end`; without it the text stands in the middle. A sign that moves with the music has `say: () => text` for words that change and `dim: () => 0 to 1` for its strength. When `at()` returns null, the sign is not there |
 | `explode(t)`, `start`, `slide` | What the slider does, from 0 to 1, and its first value. Leave `explode` out if there is nothing to pull apart. `slide` is its name, if it is not "Take apart" |
 | `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`, or `eng.tune()` when only colors are new. Without a change do not call it: a still page must cost nothing. For a small thing that moves in every picture call `eng.stir(...objects)`: only the part of the picture around them is drawn again. Such objects need `cast: false`, because their shadow would stay |
@@ -64,7 +64,7 @@ In a small window the title, the buttons and the panel need the corners of the d
 
 - A floor of the kind `KIND.ground` may reach behind the buttons and the panel. Behind the title it may not, or only a little.
 - What has `userData.loose = true` may reach behind the buttons, but not behind the title or the panel. In the World this is the sea.
-- When the labels find no room for all names there, the page tries a few smaller sizes, down to three quarters, and takes the best one. A name is worth a tenth of the size. A turned phone tries only one.
+- When the labels find no room for all names there, the page tries a few smaller sizes, down to three quarters, and takes the best one. A name is worth a tenth of the size. A turned phone tries only one. No line goes through the words of another name: there one of the two names goes too.
 - A view that the visitor moved or made larger stays where it is. A narrow phone and a drawing with `fits()` have their own rules.
 - Write short words under the title: each line takes height from the drawing.
 
@@ -176,11 +176,17 @@ These parts are for each scene, for example for a game or for the studies of a g
 
 | File | What it gives |
 | --- | --- |
-| `src/core/beat.js` | The meters, the beats of a metronome (`beatAt`) and of a score (`follow`), the place of the baton at each moment (`pose`), and the tempo that somebody taps (`tapper`). Plain arithmetic, tested in Node |
-| `src/core/arm.js` | The arm that holds the baton: `armAt(place)` gives his elbow, his hand and the point of the baton for each place of `pose`. Plain arithmetic, tested in Node |
-| `src/instruments/build/gnome.js` | The figure: `gnome(kit, { box })` returns `{ node, put, light, moves, lamp }` |
+| `src/core/beat.js` | The meters, the beats of a metronome (`beatAt`) and of a score (`follow`), the place of the baton and the swing of the beard at each moment (`pose`, which also says which beat it is and how far it has gone), and the tempo that somebody taps (`tapper`). Plain arithmetic, tested in Node |
+| `src/core/arm.js` | The arm that holds the baton, which is a long staff: `armAt(place)` gives his elbow, his hand and the point of the staff for each place of `pose`, `grounded(was, by)` the same while the staff stands on the ground beside him, `reach(from, to)` the same for the left arm, whose hand goes to any place, and `swung(was, flip)` the staff that he turns round in his hand. Plain arithmetic, tested in Node |
+| `src/core/beard.js` | The beard of the MetroGnome: `swing` says where it is in a beat, `fade` how it comes to rest, and `hang` gives the lines of its three locks. Plain arithmetic, tested in Node |
+| `src/core/acting.js` | His acting: `learn(beats, events, side)` writes into the beats of a piece what he has in mind there, `act(beats, i, f)` gives his pose at each moment of a beat, `wait(sec)` his pose while nothing sounds, and `bow(sec)` his bow. `stillAt(from)` says when he ends his last breath and stands still: about half a minute after somebody was there last. `fields()` makes a pose ready for `gnome.js`. It never changes the way of the baton. While he waits, `stand` is 1: the staff stands beside him. He takes it up in the first part of the upbeat. Plain arithmetic, tested in Node with `tools/limbs.mjs`, which says where each part of him is, how fast it goes, and what it would go through |
+| `src/core/mime.js` | One call for each room: `mime(app, man)` moves the figure through his part. Call `tick(pose(beats, now))` in each picture while he leads and `tick()` while he waits, also without motion: where he is small on the screen, it takes away the lines of his age, which would be specks there. Call `end()` when a piece was played to its end. When nobody comes for about half a minute he stands still, so that the page draws nothing. The next touch, key or move of the pointer wakes him. `tick(now, { play, rest })` gives him other poses, as in [his tale](#the-tale-of-the-metrognome) |
+| `src/instruments/build/gnome.js` | The figure: `gnome(kit, { box, sits })` returns `{ node, put, pose, light, moves, feet, lamp }`. `pose({ … })` sets a gesture: the knees, the trunk, the head, the brows, the eyes (how far they are closed, and how much they smile), the staff that stands beside him, the left arm, the hat (in his hand, or over his eyes), the beard, a hop, a staff that is turned round, and how far he has turned round himself. The table `REST` in the file names each field. `put(pose(beats, now).at)` only beats the time, without acting |
+| `src/instruments/build/staff.js` | His staff of old juniper: `juniper()` returns `{ near, far }`, the staff with all that grows on it and a simpler one for a small picture. `fist(hint)` is the hand around it |
 | `src/core/calm.js` | "No flashing", one choice for the whole page: `calm.on`, and the switch `noFlashing()` for each room in which he beats. With it his lamp rests, and a line under the number shows the beat (`:root[data-calm]` in `practice.css`). It is on from the start when the system asks for less motion. A new sign of the beat must obey it, and nothing may flash the whole picture |
-| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page, the stage and "Play along" use it. `stand(x, y, high)` puts him at a place of the screen, in pixels: call it in `pin()`. `look` says from where one sees him there. `lead({ beats })` takes beats that are ready, such as a count of one bar |
+| `src/core/glow.js` | Who plays now, for the color of sound on the players, on the Stage and in Conduct: `glow()` keeps the light of a group for a moment after its last note, and longer with "No flashing", so that quick notes do not flash the picture. `tools/crowd.test.mjs` checks it with each piece |
+| `src/instruments/build/tower.js`, `src/instruments/build/towers/` | The fairy tower on which he stands while he leads players, three feet high. He is about .7 m tall there (`TOWER.size`). Each style has its own, and `tower({ eng, kit }, man, era, people)` returns `{ node, dress }`. Where more than 12 people play, it stands on two round steps (`STEPS`), or the rows at the back do not see him: `tools/crowd.test.mjs` counts who sees his face, his hand and the point of his baton, and whom he hides from the audience. Call `dress()` in each picture: it changes the tower when the visitor changes the style. In his own room he stands on his box, beside a score too, and on the board of notes in the room Read music |
+| `src/core/leader.js` | The MetroGnome who leads what `perform()` plays. The score page and "Play along" put him at a place of the screen with `stand(x, y, high)`, in pixels: call it in `pin()`. Give `ABOVE` beside a score: one sees him from above, as the page. Give `NEAR` beside the large notes: one sees him from the front, with his whole staff and its whole way. The stage uses the options `era` and `people`, which put him on his tower. `lead({ beats, events })` takes beats that are ready, such as those of `countIn()` with a count of one bar. In the count he looks at the visitor and beats small, and `events` are the notes whose entries he shows. `sign` is his name for the labels, for he is small in a large orchestra: it stands under his tower if there is room. `around()` gives the corners of the places that no line of a label may cross. A visitor who wants less motion sees him there too, but he does not beat |
 | `src/core/passing.js` | Music that goes by: which notes have a body (`Passing`), how fast it goes (`paceOf`), how large the drawing can be (`largest`), and the pages for a visitor who wants no motion (`turned`). Plain arithmetic, tested in Node |
 | `src/core/timing.js` | For a visitor who plays in time: the count before a line (`countIn`), the judge of each tap, who learns what is usual for the visitor (`judge`), and the delay of a device from taps with a click (`delayOf`). Plain arithmetic, tested in Node |
 | `src/core/delay.js`, `src/scenes/practice/measure.js` | The sound delay of this visitor: the value for the whole page (`delayOn`), and the short test that finds it (`measure`). See [The sound delay](#the-sound-delay) |
@@ -188,9 +194,41 @@ These parts are for each scene, for example for a game or for the studies of a g
 | `src/sound/metronome.js`, `src/sound/click.js`, `src/sound/clock.js` | The clicks and the clock, see [SOUND.md](SOUND.md) |
 
 ```js
-const boss = leader({ eng, kit, still }, { size: .8 }); root.add(boss.node);
-const up = boss.lead(score, from, speed), show = perform(score.events, sound, { from, speed, lead: up }); boss.follow(show); // boss.tick() in tick(), and boss.follow(null) at the end
+const boss = leader({ eng, kit, still }, { size: .8 }); root.add(boss.node); // on a stage: { era, people, turns: true } and root.add(before(boss.node, chief)), for he stands on a tower, faces the players, and turns round to the visitor for his bow
+const up = boss.lead(score, from, speed, placesOf(score.voices, ensemble)), show = perform(score.events, sound, { from, speed, lead: up }); boss.follow(show); // boss.tick() in tick()
+boss.follow(null, done); // done: the piece was played to its end, so he bows. He can leave when boss.busy is false
 ```
+
+How he acts comes from two sources: Karl W. Gehrkens, [Essentials in Conducting](https://www.gutenberg.org/ebooks/22392) (1919), for the breath before the attack, louder and softer, and the end of a note, and Brian Shelton, [The Misunderstood Left Hand](https://theinstrumentalist.com/april-may-2022/conductors-clinicthe-misunderstood-left-hand/) (The Instrumentalist, 2022), for the left hand that rests until it has something to say and the look before an entry. When you add a gesture, keep these rules:
+
+- The baton says the beat, and nothing may distract from it. The body moves around the baton and is lowest a moment after the beat.
+- The point of the staff is slim and clear, and nothing grows near it. No line of a label crosses its way or his tower: give `boss.room()` to `words` of the scene. A leaf that one could take for the point is a fault. The staff is long, so leave it room: `node --test tools/crowd.test.mjs` checks that it touches no player and no music stand, and `tools/tower.test.mjs` that it touches no tower.
+- A gesture needs a reason in the music: an entry, a change of loudness, a phrase, the end. Otherwise the left hand rests on his hip.
+- His usual look is calm. He blinks slowly every 4 to 7 seconds, but never on a first beat and never at an entry. He smiles with his eyes at the visitor and at the end of a piece.
+- The same moment gives the same pose. No random numbers, and nothing that depends on the pictures a second.
+- `node --test src/core/acting.test.mjs` checks all pieces of the page for jumps, for hurry, and for parts that go through each other.
+
+A new tower goes into `src/instruments/build/towers/<style>.js` and into the list `TOWERS`. A style without one gets the tower of the period. `TOWER` in `towers/parts.js` is the frame of all of them: the height, the footprint, the free place for his feet, and how much may rise beside him. `parts(kit)` has what makes them a family: his door in the color of his hat, a window with light, ladders, stones and the toadstool. A tower is one mesh, looks to +z as he does, and has something to see from both sides: the players see its front and the visitor its back. `node --test tools/tower.test.mjs` puts him on each tower in all that he does, and measures the room around his feet, his arms and his baton.
+
+### The tale of the MetroGnome
+
+"His tale" in the head of his room begins "And the Hill Knocked Back": eight short scenes in which he builds the beat of four out of a hammer, a saw and an anvil. Its code and its sounds load after the touch.
+
+| File | What it does |
+| --- | --- |
+| `src/scenes/practice/tale.js` | The score: for each bar who sounds, how loud, and how large he beats, with his words beside it. `score(scene, n, k)` gives a beat to `metronome()`, `floor()` the planks that lie there, and `course()` says which scene a bar belongs to. Plain arithmetic, tested in Node |
+| `src/scenes/practice/acts.js` | What his body does: each scene is a row of poses with their beats. `telling()` gives the pose of each moment, `still(scene)` one picture for a visitor without motion, and `offered()` how he holds the staff out at the end. Plain arithmetic, tested in Node |
+| `src/scenes/practice/teller.js` | What the visitor meets: the words, the planks, the buttons and the keys, and "What is true in it" |
+| `tools/sound/tale.py` | How the sounds were made, see [SOUND.md](SOUND.md#a-metronome) |
+
+- The tale is his metronome with other sounds. So the staff, the planks, the words and the sounds have one clock, and nothing needs a second one. Do not add a timer for a picture that belongs to a sound.
+- He goes on only when the visitor does. The next scene begins with the next bar, and the tune ends first. Until then the last bar comes again, softer, and after 20 times only the staff is left. His body repeats with it: each row of poses has its `ring`, the last beats that come again.
+- The buttons of the end do not react in their first second, because who goes on quickly still touches that place. A touch there would change the tempo of his metronome.
+- The words take the place of the large buttons, and no other control moves. On a low phone they take the row of the rooms too, so nothing lies over them. What one cannot use in that time is `inert`.
+- In scene 1 to 5 the staff is the handle of a hammer, so its thick end is in front. He turns it round when nothing sounds. `swung()` keeps the end that is in front exactly where the point was, so each blow is on the beat.
+- Without motion he stands in one pose for each scene, and the planks still show who plays. Without the sounds the line at the top says so, and he tells all the same. In a page that nobody sees he stops, and "Go on" begins the scene again.
+- Nothing in it flashes but his lamp, which obeys "No flashing".
+- The tale is made up, and the page says so. What is true stands in the fold below, each sentence with its source.
 
 ### The sound delay
 
@@ -240,6 +278,7 @@ await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(
 | `src/scenes/practice/play.js` | The room |
 
 - All lines are engraved before the music begins. While it plays, only the column and one note change, so that a slow phone has its time for the sound.
+- The MetroGnome stands above the large notes, in a place of his own: nothing that one reads may lie under him. In the first bar he counts small and looks at the visitor, then he shows him when to come in. At the end he bows.
 - Nobody turns a page, because both hands are on the instrument. The page has two halves. While one of them is played, the other one shows what comes next. It changes one beat after the place has left it.
 - The lines do not go as one band that moves to the left: a beginner then loses the place where he looks. They stand still, as on paper.
 - `arranged()` takes as many bars as possible in a size that one can read from one arm away. On a small phone eight bars ahead count more than a few pixels.
@@ -261,7 +300,7 @@ The conducting game:
 | `src/scenes/practice/levels.js` | The levels, their pieces, and the addresses |
 | `src/scenes/practice/conduct.js` | The room |
 | `src/scenes/practice/hall.js` | The ensemble in its seats, with the musicians of `src/scenes/stage.js`. It builds one kind of musician after the other and lets the page answer in between, because a phone needs more than two seconds for all |
-| `src/scenes/practice/pad.js` | The glass over the drawing: it reads the hand and draws its way |
+| `src/scenes/practice/pad.js` | The glass over the drawing: it reads the hand and draws its way, above the MetroGnome, so that one sees him, the beat and the players |
 | `src/scenes/practice/desk.js` | The strip above the printed notes: the tempo, the loudness, the beats and the bar |
 
 - `practice-conduct-4-munich-1910` opens level 4 with that piece, `practice-conduct-4` with its first piece, and `practice-conduct-munich-1910` the free mode.

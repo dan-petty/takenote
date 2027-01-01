@@ -5,8 +5,13 @@ import { Gate } from './gate.js';
 const LEAD = .02; // seconds: a change that comes to the sound thread after its time makes a step in the sound
 const AHEAD = .45, SOON = .03; // the clicks go to the sound card so many seconds before their time, so a page that stands still for a moment does not stop the beat. A change waits until SOON: what is about to sound still sounds
 const EDGE = .003; // seconds: a part that came too late begins so much later, and it comes in softly
+const OUT = .15; // seconds of the fade when somebody stops what sounds
 const top = hz => Math.min(hz, 18000);
 
+/** Starts the source s behind a gate at t. Too late by more than `most` seconds, it begins in its middle, and softly: then this returns the gate for that. */
+function enter(c, s, gate, t, most = 0) {
+  const now = c.currentTime + EDGE, soft = c.currentTime - t > most ? new Gate(c, gate.in, { at: now, rise: .005 }) : null; s.connect((soft ?? gate).in); if (soft) s.start(now, now - t); else s.start(t); return soft;
+}
 /** The four for this player. */
 export const way = sound => (sound.tone ? sound : live(sound));
 export const live = sound => ({
@@ -27,13 +32,16 @@ export const live = sound => ({
   },
   /**
    * The clicks of a metronome. fill(until) puts all clicks up to this moment. Returns { clock, soon, go(), put(click, when), stop() }. clock: for Ear in clock.js. soon: from this moment on a change still counts. go(): asks for clicks now, and then it asks by itself.
-   * put(): the stroke of a click, { data: [channels], at: the seconds from its start to its stroke }, comes at `when`, to the sample. It returns a function that takes the click back when it has not begun.
+   * put(): the stroke of a click, { data: [channels], at: the seconds from its start to its stroke }, comes at `when`, to the sample. It returns a function that takes the click back when it has not begun. gain: how loud. stop(): what sounds still fades.
    */
   ticker(fill) {
-    const c = sound.wake(), rate = c.sampleRate, made = new Map(), go = () => fill(c.currentTime + AHEAD), timer = setInterval(go, 50);
+    const c = sound.wake(), rate = c.sampleRate, gate = new Gate(c, sound.way), playing = new Set(), made = new Map(), go = () => fill(c.currentTime + AHEAD), timer = setInterval(go, 50);
     return {
-      clock: c, go, get soon() { return c.currentTime + SOON; }, stop: () => clearInterval(timer),
-      put({ data, at }, when) { const s = c.createBufferSource(); let b = made.get(data); if (!b) { made.set(data, (b = c.createBuffer(data.length, data[0].length, rate))); data.forEach((x, i) => b.copyToChannel(x, i)); } s.buffer = b; s.connect(sound.way); s.start(Math.max(0, Math.round((when - at) * rate) / rate)); return () => s.stop(); }, // on a whole sample: between two of them the browser would make another, darker wave
+      clock: c, go, get soon() { return c.currentTime + SOON; }, stop() { clearInterval(timer); gate.close(c.currentTime, OUT, ...playing); setTimeout(() => gate.out.disconnect(), 1000); },
+      put({ data, at }, when, gain = 1) {
+        const s = c.createBufferSource(), from = Math.max(0, Math.round((when - at) * rate) / rate); /* on a whole sample: between two of them the browser would make another, darker wave */ let b = made.get(data), to = gate; if (!b) { made.set(data, (b = c.createBuffer(data.length, data[0].length, rate))); data.forEach((x, i) => b.copyToChannel(x, i)); } s.buffer = b;
+        if (gain !== 1) { to = { in: c.createGain() }; to.in.gain.value = gain; to.in.connect(gate.in); } const soft = enter(c, s, to, from, Math.max(0, SOON - at) /* a click is so short that one only hears that it is late */); playing.add(s); s.onended = () => { playing.delete(s); soft?.first.stop(); }; return () => { if (c.currentTime < from) { playing.delete(s); s.stop(); } };
+      },
     };
   },
   /**
@@ -45,10 +53,10 @@ export const live = sound => ({
     return {
       clock: c, lead: [.25, .45], seam: true, begin: lead => Math.ceil((c.currentTime + lead) * rate) / rate, end: away,
       add(part, when) {
-        const long = part[0].length / rate, t = when - SEAM / rate, now = c.currentTime + EDGE, gap = now - EDGE - t; if (gap > 0) late(gap); if (gap + EDGE >= long || globalThis.document?.hidden) return; const s = c.createBufferSource(), b = c.createBuffer(2, part[0].length, rate), soft = gap > 0 ? new Gate(c, gate.in, { at: now, rise: .005 }) : null;
-        part.forEach((x, i) => b.copyToChannel(x, i)); s.buffer = b; s.connect((soft ?? gate).in); playing.add(s); s.onended = () => { playing.delete(s); s.disconnect(); soft?.first.stop(); }; if (soft) s.start(now, now - t); else s.start(t);
+        const long = part[0].length / rate, t = when - SEAM / rate, gap = c.currentTime - t; if (gap > 0) late(gap); if (gap + EDGE >= long || globalThis.document?.hidden) return; const s = c.createBufferSource(), b = c.createBuffer(2, part[0].length, rate);
+        part.forEach((x, i) => b.copyToChannel(x, i)); s.buffer = b; const soft = enter(c, s, gate, t); playing.add(s); s.onended = () => { playing.delete(s); s.disconnect(); soft?.first.stop(); };
       },
-      stop() { for (const s of playing) s.onended = null; gate.close(c.currentTime, .15, ...playing); playing.clear(); away(); },
+      stop() { for (const s of playing) s.onended = null; gate.close(c.currentTime, OUT, ...playing); playing.clear(); away(); },
     };
   },
 });

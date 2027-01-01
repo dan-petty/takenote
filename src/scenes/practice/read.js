@@ -1,11 +1,12 @@
 // The room of the note-reading game: from the first note to a line of real music in time, in short rounds. The questions and what comes back when are in core/reader.js, and core/timing.js judges what one plays in time.
 // The notes are printed on a board, see core/board.js, and the MetroGnome stands on top of it. He leads when the time counts, and his hat jumps for a right answer. Everything that one sees with a sound waits for the clock of the ear.
 import { noFlashing } from '../../core/calm.js';
-import { SINK, follow, pose, sinkAt } from '../../core/beat.js';
+import { follow, pose } from '../../core/beat.js';
 import { Board, print } from '../../core/board.js';
 import { delayOn } from '../../core/delay.js';
 import { dataFile } from '../../core/files.js';
 import { kept } from '../../core/kept.js';
+import { mime } from '../../core/mime.js';
 import { library } from '../../core/library.js';
 import { M } from '../../core/materials.js';
 import { button, cite, credits, el } from '../../core/notes.js';
@@ -47,32 +48,32 @@ export default {
     if (ask_.who && ask_.who !== s.who) Object.assign(s, { who: ask_.who, clef: null }); if (ask_.clef) s.clef = ask_.clef; let player; const save = () => device.set({ ...s, ...memory }), who = () => { player = R.playerOf(lib.get(s.who)); if (!player.clefs.includes(s.clef)) s.clef = player.clefs[0]; /* the usual one comes first */ }; who();
 
     // ---- the drawing ----
-    const wood = M.maple, quiet_ = { cast: false }, man = gnome(kit, { box: false }), hat = man.moves[2], brim = hat.position.y, frame_ = group(box(WIDE + 2 * EDGE, RAIL, .12, wood), at(box(WIDE + 2 * EDGE, EDGE, .12, wood), 0, TOP - EDGE, 0), at(box(EDGE, HIGH, .12, wood), -(WIDE + EDGE) / 2, RAIL, 0), at(box(EDGE, HIGH, .12, wood), (WIDE + EDGE) / 2, RAIL, 0), at(box(WIDE, HIGH, .04, M.white), 0, RAIL, 0));
+    const wood = M.maple, quiet_ = { cast: false }, man = gnome(kit, { box: false, sits: true }), he = mime({ eng, still }, man, { quiet: true }), hat = man.moves[2], brim = hat.position.y, frame_ = group(box(WIDE + 2 * EDGE, RAIL, .12, wood), at(box(WIDE + 2 * EDGE, EDGE, .12, wood), 0, TOP - EDGE, 0), at(box(EDGE, HIGH, .12, wood), -(WIDE + EDGE) / 2, RAIL, 0), at(box(EDGE, HIGH, .12, wood), (WIDE + EDGE) / 2, RAIL, 0), at(box(WIDE, HIGH, .04, M.white), 0, RAIL, 0));
     const feet = [-1.05, 1.05].map(x => at(box(.34, .07, .62, M.walnut), x, -.07, 0)), staff = Array.from({ length: 5 }, (_, i) => at(box(WIDE - .3, .012, .004, { ...M.ebony, ...quiet_ }), 0, RAIL + HIGH / 2 + (i - 2) * .16, .022)); // the page lies over these lines; the pictures of all styles show them
     const wire = kit.bar([-WIDE / 2, RAIL / 2, .13], [WIDE / 2, RAIL / 2, .13], .012, M.steel), pegs = [-1, 1].map(x => at(kit.cyl(.03, .03, .1, M.brass, 12).rotateX(Math.PI / 2), x * WIDE / 2, RAIL / 2, .04)), beads = Array.from({ length: BEADS }, () => { const b = at(kit.ball(.085, { ...M.varnish, ...quiet_ }, 18), 0, RAIL / 2, .13); b.scale.set(.72, 1, 1); return b; });
     man.node.scale.setScalar(MAN); at(man.node, MAN_X, TOP, 0); man.node.userData.label = { name: 'The MetroGnome', note: 'He leads when you play in time.' }; const root = Object.assign(group(frame_, feet, staff, wire, pegs, beads, man.node), { userData: { era: 3 } });
-    let board = null, last = pose([], 0).at; man.put(last); const paper = () => { root.updateMatrixWorld(true); return [[-1, 1], [1, 1], [-1, 0]].map(([x, y]) => root.localToWorld(V(x * WIDE / 2, RAIL + y * HIGH, .024))); }, stir = (...o) => (still ? eng.touch() : eng.stir(...o));
+    let board = null; const paper = () => { root.updateMatrixWorld(true); return [[-1, 1], [1, 1], [-1, 0]].map(([x, y]) => root.localToWorld(V(x * WIDE / 2, RAIL + y * HIGH, .024))); }, stir = (...o) => (still ? eng.touch() : eng.stir(...o));
     /** Beads on the wire, one for each question. A right answer moves one to the right. */
     const place = (n, k) => beads.map((_, i) => (i < n - k ? -WIDE / 2 + .1 + i * .13 : WIDE / 2 - .1 - (n - 1 - i) * .13)); let slides = [];
     const count = (n, k, now) => { const to = place(n, k); beads.forEach((b, i) => { if (b.visible !== i < n) { b.visible = i < n; eng.touch(); } if (Math.abs(b.position.x - to[i]) < 1e-4) return; if (now || still) { b.position.x = to[i]; eng.touch(); } else slides.push({ b, from: b.position.x, to: to[i], at: performance.now() }); }); if (slides.length) wake(); }; count(BEADS, 0, true);
 
     // ---- what moves and what is lit: all of it by the clock of the ear ----
-    let job = 0, run = null, view = null, rings = [], due = null, show = null, beats = [], game = null, hop = null, sink = null, loop = 0, over = false, onBeat = null, trial = null, offered = false; const lit = new Set();
-    const put = p => { if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1e-4) return; man.put((last = p)); stir(...man.moves); }, late = () => sound.lag + delay.late > DEAF;
+    let job = 0, run = null, view = null, rings = [], due = null, show = null, beats = [], game = null, hop = null, loop = 0, over = false, onBeat = null, trial = null, offered = false; const lit = new Set();
+    const late = () => sound.lag + delay.late > DEAF;
     const frame = () => {
-      if (!busy()) return; const now = performance.now(); for (const r of rings) if (!r.on && r.since() >= 0) { r.on = true; if (r.good && !still) hop = now; } rings = rings.filter(r => r.since() < r.dur && now < r.page);
-      show?.look(); /* the last note ends it */ if (show) { const heard = show.time(true), p = pose(beats, heard); if (!still) put(p.at); onBeat?.(p, heard); } else if (sink) { const sec = (now - sink.at) / 1000; put(sinkAt(sink.from, sec)); if (sec >= SINK) sink = null; }
+      if (!busy()) return he.tick(); const now = performance.now(); for (const r of rings) if (!r.on && r.since() >= 0) { r.on = true; if (r.good && !still) hop = now; } rings = rings.filter(r => r.since() < r.dur && now < r.page);
+      show?.look(); /* the last note ends it */ if (show) { const heard = show.time(true), p = pose(beats, heard); he.tick(p); onBeat?.(p, heard); } else he.tick();
       board?.light([...new Set([...rings.filter(r => r.on && r.sign !== undefined).map(r => r.sign), ...lit])]);
       if (hop !== null) { const k = Math.min(1, (now - hop) / 340); hat.position.y = brim + .16 * 4 * k * (1 - k); if (k === 1) hop = null; stir(hat); }
       if (slides.length) { for (const x of slides) { const k = Math.min(1, (now - x.at) / 320); x.b.position.x = x.from + (x.to - x.from) * k * k * (3 - 2 * k); x.done = k === 1; stir(x.b); } slides = slides.filter(x => !x.done); }
       if (due && ((now > due.after && !rings.length) || now > due.page)) { const { act } = due; due = null; act(); }
-    }, busy = () => rings.length || show || due || hop !== null || slides.length || sink || lit.size;
+    }, busy = () => rings.length || show || due || hop !== null || slides.length || lit.size;
     /** Without motion nobody calls tick() while the drawing rests, so the page asks by itself, for as long as something goes on. */
     const wake = () => { if (still && !loop) loop = requestAnimationFrame(function next() { frame(); loop = busy() && !over ? requestAnimationFrame(next) : 0; }); };
     /** Notes that sound now. list: [{ sign, note }], written notes. silent: the visitor plays them himself, and only their light is missing. */
     const ring = (list, { dur = ANSWER.dur, good = false, wait = 0, silent = false } = {}) => { sound.wake(); const mine = job; return sound.ready(player.id).then(() => { if (mine !== job || over) return; const now = performance.now(); for (const { sign, note } of list) { const v = silent ? null : sound.play(player.id, note + player.shift, { at: wait, dur, force: FORCE }); rings.push({ sign, good, dur, since: () => (v ? v.since : (performance.now() - now) / 1000 - sound.lag), page: now + 1500 + 1000 * (wait + dur) }); } wake(); }).catch(e => { if (!over) sound.fail(e); if (good && !still) hop = performance.now(); wake(); }); };
     /** The music is over: he lowers the baton, the light goes, and a screen reader may speak again. */
-    const rest = () => { if (show && !still) sink = { from: last, at: performance.now() }; show = null; onBeat = null; lit.clear(); board?.light([]); lamp(-1); says.setAttribute('aria-live', 'polite'); wake(); };
+    const rest = () => { show = null; onBeat = null; lit.clear(); board?.light([]); lamp(-1); says.setAttribute('aria-live', 'polite'); wake(); };
     const halt = () => { trial?.end(); trial = null; const was = show; due = null; rings = []; game = null; rest(); was?.stop(); board?.node.classList.remove('live'); };
 
     // ---- the panel ----
@@ -117,7 +118,7 @@ export default {
     /** What a step is about, before it begins. */
     async function intro(step) {
       const mine = ++job; halt(); run = null; keyboard(false); address(step); const start = line('Start', () => begin(step), 'go'), n = stars(step);
-      fill('intro', [el('section', { className: 'player' }, el('h2', {}, `${number(step)}. ${step.name}`), row(start, line('All steps', () => home())), el('p', {}, step.say), step.kind === 'tap' && el('p', {}, 'He counts first, and you may tap with him. Then tap where each note begins. A check shows a tap in time, and an arrow one that came a little early or late.'), step.kind === 'time' && el('p', {}, s.by === 'keys' ? 'He counts first. Then play the notes on the keyboard.' : 'He counts first. Then press the names in time.'), timed(step) && !delay.asks && delayLine(delay, () => test(() => intro(step))), n > 0 && el('p', { className: 'best' }, 'Your best: ', starred(n)))], start);
+      fill('intro', [el('section', { className: 'player' }, el('h2', {}, `${number(step)}. ${step.name}`), row(start, line('All steps', () => home())), el('p', {}, step.say), step.kind === 'tap' && el('p', {}, 'He counts first, and you may tap with him. Then tap where each note begins. A check shows a tap in time, and an arrow one that came a little early or late.'), step.kind === 'time' && el('p', {}, s.by === 'keys' ? 'He counts first. Then play the notes on the keyboard.' : 'He counts first. Then press the names in time.'), timed(step) && !delay.asks && delayLine(delay, () => test(() => intro(step))), timed(step) && noFlashing() /* here the numbers light up with the beat */, n > 0 && el('p', { className: 'best' }, 'Your best: ', starred(n)))], start);
       const example = step.music ? (await music()) && mine === job && R.round(step, { ...ground(), phrases })[0] : null; if (mine !== job) return; if (example) paint(await paperOf(example)).catch(fail); else card(R.cardOf(step, player, s.clef, s.names)).catch(fail);
     }
     const fail = e => { console.warn(e.message); tell('This did not load. Look at your connection and try again.'); }, music = async () => { if (!phrases.length) phrases = (await data('phrases')).phrases; return true; }, ground = () => ({ player, clef: s.clef, memory, now: Date.now() });

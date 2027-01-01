@@ -13,11 +13,11 @@ const singer = ({ high, tone, ring, hands, how = 'stand', held, ...more }) => ({
 const microphone = k => k.group(k.bar([-.05, 1.36, .21], [-.015, 1.51, .165], .014, dark, 8), k.at(k.ball(.03, { tone: .7 }, 10), -.01, 1.535, .16));
 export default {
   soprano: singer({ high: 1.65, foot: .34, tone: .95 }),
-  'mezzo-soprano': singer({ high: 1.68, foot: .32, tone: .78, ring: [1.07, .16], hands: [[-.5, 1.42, .24], [.42, 1.02, .24]] }),
+  'mezzo-soprano': singer({ high: 1.68, foot: .32, tone: .78, ring: [1.07, .16], hands: [[-.44, 1.14, .32], [.42, 1.02, .24]] }),
   alto: singer({ high: 1.7, foot: .27, tone: .6, ring: [1.2, .165] }),
   countertenor: singer({ high: 1.76, foot: .22, tone: .88, ring: [1.07, .16], hands: [[-.46, 1.46, .3], [.46, 1.3, .3]] }),
   castrato: singer({ high: 1.9, foot: .32, tone: .82, dress: 'coat', hands: [[-.54, 1.4, .24], [.24, 1.0, .1]], elbows: [[-.4, -1, 0], [1, .1, -.5]] }),
-  tenor: singer({ high: 1.75, foot: .2, tone: .42, dress: 'tails', hands: [[-.5, 1.72, .2], [.36, 1.1, .3]], elbows: [[-.4, -1, .1], [.7, -1, -.2]] }),
+  tenor: singer({ high: 1.75, foot: .2, tone: .42, dress: 'tails', hands: [[-.44, 1.12, .34], [.08, 1.27, .24]], elbows: [[-.4, -1, .1], [1, -.6, .1]] }),
   baritone: singer({ high: 1.8, foot: .22, tone: .3, dress: 'tails' }),
   'bass-baritone': singer({ high: 1.86, foot: .26, tone: .2, ring: [1.07, .16], hands: [[-.48, 1.16, .3], [.48, 1.16, .3]] }),
   bass: singer({ high: 1.88, foot: .3, tone: .1, dress: 'tails' }),

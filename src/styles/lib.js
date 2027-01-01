@@ -7,7 +7,7 @@ bool slimAt(ivec2 p){ return (int(texelFetch(t3, clamp(p, ivec2(0), ivec2(uRes) 
 bool jet(G g){ return g.kind != CUT && g.kind != GROUND && (g.mat == M_EBONY || g.mat == M_MARK || display(g)); } // a black thing: strokes on it are light, not dark
 bool thrown(G g){ return g.sun < .5 && g.ndl > .05; } // in the shadow of another part
 float css2w(){ return uPx / uPxW; } // world units in one css pixel
-int kindAt(ivec2 p){ return int(texelFetch(t0, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).a * 255. + .5) >> 4; }
+int kindAt(ivec2 p){ return int(texelFetch(t0, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).a * 255. + .5) >> 5; }
 
 // How much dot(world, axis) changes on this surface in one css pixel, across the lines of equal value.
 float slide(G g, vec3 axis){ float nv = max(dot(g.n, uView), .08); return css2w() * length(vec2(dot(axis, uRight - uView * dot(g.n, uRight) / nv), dot(axis, uUp - uView * dot(g.n, uUp) / nv))); }
@@ -44,7 +44,7 @@ int string(vec2 px, G g){
 }
 // The border between two black parts, such as the keys of a harpsichord: ink on ink shows nothing, so a light line stands there. On one side only, or narrow keys would turn white.
 bool seam(vec2 px, G g){
-  if (g.mat != M_EBONY || g.sound > 0.) return false; for (int i = 0; i < 4; i++) { ivec2 p = off(px, RING[i], uPart * .7); vec4 a = texelFetch(t0, clamp(p, ivec2(0), ivec2(uRes) - 1), 0); if (idAt(p) > g.id && a.r < .2 && (int(a.a * 255. + .5) & 15) == 0) return true; } return false;
+  if (g.mat != M_EBONY || g.sound > 0.) return false; for (int i = 0; i < 4; i++) { ivec2 p = off(px, RING[i], uPart * .7); vec4 a = texelFetch(t0, clamp(p, ivec2(0), ivec2(uRes) - 1), 0); if (idAt(p) > g.id && a.r < .2 && (int(a.a * 255. + .5) & 31) == 0) return true; } return false;
 }
 // The part under the pointer: a band of ink inside its border, and a little ink on its face when it is silent.
 vec3 pointed(vec3 c, vec3 ink, vec2 px, G g){
@@ -59,7 +59,7 @@ vec3 stuff(G g){
   int m = g.mat; float t = g.tone;
   if (m == M_BRASS) return vec3(.85, .65, .32) * (.38 + .93 * t); if (m == M_SILVER) return vec3(.90, .90, .89) * (.3 + .8 * t); if (m == M_COPPER) return vec3(.76, .42, .28) * (.5 + t);
   if (m == M_IVORY) return vec3(.94, .91, .83); if (m == M_SKIN) return vec3(.95, .89, .77); if (m == M_FELT) return mix(vec3(.17, .32, .24), vec3(.93, .91, .85), smoothstep(.45, .85, t));
-  if (m == M_GUT) return mix(vec3(.84, .68, .36), vec3(.95, .92, .85), smoothstep(.82, .96, t)); if (m == M_PAINT) return vec3(.36, .72, 1.) * t; if (m == M_SCREEN) return t < .3 ? vec3(.05, .11, .12) : vec3(.2, .75, .42) * t;
+  if (m == M_GUT) return mix(vec3(.84, .68, .36), vec3(.95, .92, .85), smoothstep(.82, .96, t)); if (m == M_PAINT) return vec3(.36, .72, 1.) * t; if (m == M_RED) return vec3(.74, .24, .15) * (.45 + 1.1 * t); if (m == M_SILVERED) return vec3(.84, .79, .71) * (.3 + .9 * t); if (m == M_SCREEN) return t < .3 ? vec3(.05, .11, .12) : vec3(.2, .75, .42) * t;
   if (m == M_EBONY) return vec3(.022, .02, .022) + .34 * t; if (!wood(m)) return mix(vec3(.05), vec3(.93, .92, .90), t);
   return m == M_SPRUCE ? mix(vec3(.78, .52, .22), vec3(.88, .72, .47), smoothstep(.74, .84, t)) : m == M_VARNISH ? vec3(.58, .25, .12) * (.3 + 1.4 * t) : m == M_ROSEWOOD ? vec3(.31, .18, .12) * (.6 + 1.7 * t) : mix(vec3(.48, .26, .14), vec3(.90, .73, .50), smoothstep(.35, .85, t));
 }
