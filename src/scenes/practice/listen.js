@@ -19,11 +19,11 @@ export const HELP = ['With \u201cListen to me\u201d the browser asks you for the
 
 /** The long note: what stands over it. */
 export const asks = (x, letter) => (x.section === 'voice' ? { title: 'Hold one long note', text: `Listen. Then ${{ humming: 'hum', whistling: 'whistle' }[x.id] ?? 'sing'} this note, and hold it. Any octave is right.` } : fades(x) ? { title: `Let your ${letter} ring`, text: 'Play it a few times, slowly.' } : { title: `Hold your ${letter}`, text: 'Long and easy.' });
-const FAINT = -42 /* dB below the top of the scale: recordings of beginners that are softer lose a part of their notes */, TUNED = 20, OTHER = 75 /* cents */, LOUD = .1 /* of the looks */;
+const FAINT = 12 /* dB above the noise of the room: with less, the ear begins to lose a tone. The level alone says nothing, because each microphone has its own */, TUNED = 20, OTHER = 75 /* cents */, LOUD = .1 /* of the looks */;
 /** How well the page hears somebody, or ''. result: of Long in core/aid.js. loud: the part of the looks in which the microphone was too loud. silent: nothing came for some seconds. want: the name of the note, and name(cents): the one that came. */
 export function howWell(x, { result = null, loud = 0, silent = false, want = '', name = () => '' }) {
-  if (silent) return 'The page hears nothing yet. Is the right microphone on? Go closer to it.'; if (!result) return ''; const { cents, db } = result, voice = x.section === 'voice';
-  return loud > LOUD ? 'The page hears you. You are very loud for this microphone. Go a little farther away from it.' : db < FAINT ? 'The page hears you, but only a little. Go closer to the microphone, about one arm away.' : voice ? 'The page hears you well.' : Math.abs(cents) > OTHER ? `The page hears your ${name(cents)}. The ring asks for ${want}.` : Math.abs(cents) > TUNED ? `The page hears you well. Your ${want} is ${Math.abs(cents) > KINDS[kindOf(x)].wide ? '' : 'a little '}${cents < 0 ? 'low' : 'high'}. That is fine, because the page goes along with your tuning.` : 'The page hears you well.';
+  if (silent) return 'The page hears nothing yet. Is the right microphone on? Go closer to it.'; if (!result) return ''; const { cents, over } = result, voice = x.section === 'voice';
+  return loud > LOUD ? 'The page hears you. You are very loud for this microphone. Go a little farther away from it.' : over < FAINT ? 'The page hears you, but only a little. Go closer to the microphone, about one arm away.' : voice ? 'The page hears you well.' : Math.abs(cents) > OTHER ? `The page hears your ${name(cents)}. The ring asks for ${want}.` : Math.abs(cents) > TUNED ? `The page hears you well. Your ${want} is ${Math.abs(cents) > KINDS[kindOf(x)].wide ? '' : 'a little '}${cents < 0 ? 'low' : 'high'}. That is fine, because the page goes along with your tuning.` : 'The page hears you well.';
 }
 
 /** What the signs after the piece look like, in words. */
