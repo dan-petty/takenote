@@ -15,7 +15,7 @@ import { mime } from '../../core/mime.js';
 import { library } from '../../core/library.js';
 import { button, cite, credits, el, tellUs } from '../../core/notes.js';
 import { entries, passed, review, shown, wish } from '../../core/review.js';
-import { gnome } from '../../instruments/build/gnome.js';
+import { SIZE, gnome } from '../../instruments/build/gnome.js';
 import { STEPS, tower } from '../../instruments/build/tower.js';
 import { led } from '../../sound/led.js';
 import { perform } from '../../sound/perform.js';
@@ -98,7 +98,7 @@ export default {
         // After a wait the music goes to the next beat at once. The baton gets there in a fifth of a second.
         const g = Math.min(1, f), baton = stroke(a, next, g, a.hold), to = [...baton, ...swing(beatOf(who, j - 1), a, g, a.hold, j)]; if (run.at && apart(baton, run.at) > .2) run.slip = { by: run.at.map((v, i) => v - to[i]), at: performance.now() }; run.at = to; const left = run.slip ? Math.exp((run.slip.at - performance.now()) / 60) : 0;
         if (boss.visible) { he.tick({ at: left > .01 ? to.map((v, i) => v + run.slip.by[i] * left) : to, beats: run.body, i: j, f: g }); }
-        p.draw(level.tap ? null : { a, b: next, f: Math.min(1, f), held: a.hold, part }); const due = who.due(SIGN); if (due?.k !== run.due) { run.due = due?.k; sign.hidden = !due; sign.classList.remove('given'); eng.highlight(due ? due.groups.map(i => groups[i].m) : null); if (due) name(sign, due.groups); } if (due) { const n = String(Math.max(0, Math.ceil(due.in - .15))); if (sign.firstChild.textContent !== n) sign.firstChild.textContent = n; sign.classList.toggle('soon', due.in < 1.6); }
+        p.draw(level.tap ? null : { a, b: next, f: Math.min(1, f), held: a.hold, part, over: boss.visible && !boss.position.x ? eng.project(man.node.localToWorld(V(0, SIZE.high - SIZE.box, 0))).y : undefined }); const due = who.due(SIGN); if (due?.k !== run.due) { run.due = due?.k; sign.hidden = !due; sign.classList.remove('given'); eng.highlight(due ? due.groups.map(i => groups[i].m) : null); if (due) name(sign, due.groups); } if (due) { const n = String(Math.max(0, Math.ceil(due.in - .15))); if (sign.firstChild.textContent !== n) sign.firstChild.textContent = n; sign.classList.toggle('soon', due.in < 1.6); }
       };
       /** The sign stands above the heads of the group, so that one sees who is meant, and it never runs out of the picture. */
       const name = (sign, list) => {

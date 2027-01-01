@@ -240,7 +240,7 @@ The conducting game:
 | `src/scenes/practice/levels.js` | The levels, their pieces, and the addresses |
 | `src/scenes/practice/conduct.js` | The room |
 | `src/scenes/practice/hall.js` | The ensemble in its seats, with the musicians of `src/scenes/stage.js`. It builds one kind of musician after the other and lets the page answer in between, because a phone needs more than two seconds for all |
-| `src/scenes/practice/pad.js` | The glass over the drawing: it reads the hand and draws its way |
+| `src/scenes/practice/pad.js` | The glass over the drawing: it reads the hand and draws its way, above the MetroGnome, so that one sees him, the beat and the players |
 | `src/scenes/practice/desk.js` | The strip above the printed notes: the tempo, the loudness, the beats and the bar |
 
 - `practice-conduct-4-munich-1910` opens level 4 with that piece, `practice-conduct-4` with its first piece, and `practice-conduct-munich-1910` the free mode.
