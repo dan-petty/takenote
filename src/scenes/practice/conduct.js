@@ -10,7 +10,7 @@ import { dataFile } from '../../core/files.js';
 import { written } from '../../core/following.js';
 import { glow } from '../../core/glow.js';
 import { kept } from '../../core/kept.js';
-import { before } from '../../core/leader.js';
+import { around, before } from '../../core/leader.js';
 import { mime } from '../../core/mime.js';
 import { library } from '../../core/library.js';
 import { button, cite, credits, el, tellUs } from '../../core/notes.js';
@@ -69,7 +69,7 @@ export default {
         if (delay.asks) return test(begin); sound.wake(); /* a browser allows sound only in the click itself */ const mine = (run = {}); result.hidden = true; go.textContent = 'Stop'; go.classList.add('going'); says.textContent = 'The players get ready\u2026'; mine.desk = desk({ stop, loud: !!level.loud }); mine.desk.say('The players get ready\u2026'); const s = await ready(); if (run !== mine) return; if (!s) { const why = says.textContent; clear(); says.textContent = why; return; }
         const group = q => s.of[q.voice]?.i, who = (mine.who = led(s, sound, { group, groups: groups.length, entries: level.asks.includes('entries') ? entries(s.events, written(s), group) : [], free: !!level.loud, place: s.place, late: delay.late, on: change(s, 1), off: change(s, -1), made: part => { if (run === mine) mine.desk.say(`The players get ready: ${Math.round(part * 100)} %`); }, end: why => { if (run !== mine) return; clear(!why); /* he takes off his hat to the conductor */ if (why instanceof Error) { console.warn(why.message); says.replaceChildren('The sounds did not load. Try again. ', ...tellUs('sound')); } else judge(who, why); } }));
         who.who.tap = !!level.tap; open(s, mine); try { await who.ready; } catch (q) { if (run !== mine) return; console.warn(q.message); clear(); says.replaceChildren('The sounds did not load. Try again. ', ...tellUs('sound')); return; } if (run !== mine) return;
-        mine.pad = pad(eng, { tap: level.tap, still, period: () => who.who.period, beat }); mine.sign = el('button', { type: 'button', className: 'sign', hidden: true }); mine.sign.onpointerdown = q => cue(q.timeStamp); mine.sign.onclick = q => { if (!q.detail) cue(q.timeStamp); }; mine.pad.node.append(mine.sign); mine.pad.node.focus({ preventScroll: true }); mine.idle = performance.now(); mine.desk.quiet(true); mine.sheet.run({ time: who.time, get going() { return run === mine; } }, 0); boss.visible = !still && help().part === 1; if (chief) chief.visible = !boss.visible; mine.body = Object.assign(learn(who.beats.map(b => ({ ...b })), s.events, v => -s.place.of(v).pan / .62), { counts: true }); eng.index(); eng.home(); mine.desk.say(level.tap ? 'Tap the beat.' : 'Draw the beat.'); says.textContent = 'The players look at you.';
+        mine.pad = pad(eng, { tap: level.tap, still, period: () => who.who.period, beat }); mine.sign = el('button', { type: 'button', className: 'sign', hidden: true }); mine.sign.onpointerdown = q => cue(q.timeStamp); mine.sign.onclick = q => { if (!q.detail) cue(q.timeStamp); }; mine.pad.node.append(mine.sign); mine.pad.node.focus({ preventScroll: true }); mine.idle = performance.now(); mine.desk.quiet(true); mine.sheet.run({ time: who.time, get going() { return run === mine; } }, 0); boss.visible = !still && help().part === 1; if (chief) chief.visible = !boss.visible; mine.body = Object.assign(learn(who.beats.map(b => ({ ...b })), s.events, v => -s.place.of(v).pan / .62), { counts: true }); eng.index(); eng.home(); refresh(); /* his tower needs room above the buttons of the page */ mine.desk.say(level.tap ? 'Tap the beat.' : 'Draw the beat.'); says.textContent = 'The players look at you.';
       }
       /** A beat of the hand. While the gnome shows the way before the music, the visitor can join him at each beat of the bar. Returns false when the players did not take it. */
       const beat = (stamp, size, x, y) => {
@@ -146,7 +146,7 @@ export default {
       const over = rim + Math.max(0, Math.min(wide * .16, wide / (phone ? 1.35 : 2.1) - close.height)); // where the stage has height to spare, a sign finds its place above the heads
       return {
         root: c.root, fill, thing: 1.35, clear: true, rests: true, entire: true /* he must see each group to which he gives a sign */, title: 'Conduct', caption: `${e.short}. ${free ? 'Free conducting' : `Level ${level.id}: ${level.name}`}. Press Begin, and the players look at you.`, view: { ...kit.framing(boxes, 0, pol, [rim, over, rim]), az: 0, pol }, radius: c.radius * 2.4,
-        callouts: () => (run ? [] : c.callouts(eng.w <= 620 ? 8 : 14)), leave, tick: () => { if (boss.visible) high.dress(); if (still) return he.tick(); picture(); if (boss.visible && !run?.pad) { he.tick(); if (!he.busy) hide(); } },
+        callouts: () => (run ? [] : c.callouts(eng.w <= 620 ? 8 : 14)), words: () => (boss.visible ? [around(eng, T, man)] : []) /* his bow */, leave, tick: () => { if (boss.visible) high.dress(); if (still) return he.tick(); picture(); if (boss.visible && !run?.pad) { he.tick(); if (!he.busy) hide(); } },
         credits: credits([...REFS, ...e.refs.map(r => file.refs[r])]), end() { removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', away); leave(); trial?.end(); },
       };
     }

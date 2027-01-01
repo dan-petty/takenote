@@ -65,6 +65,11 @@ test('nothing goes through anything: not the baton, the arms, the head, the bear
 });
 const SIZED = { fine: .002, node: { matrixWorld: { getMaxScaleOnAxis: () => 1 } } };
 test('mime() takes the lines of his age away while he is small on the screen, also without motion', () => { const seen = [], eng = { pxW: 80, ss: 1.33, dpr: 2, touch() {} }, he = mime({ eng, still: true }, { ...SIZED, pose({ far }) { seen.push(far); } }); he.tick(); he.tick(); eng.pxW = 400; he.tick(); assert.deepEqual(seen, [1, 0]); });
+test('with a visitor as conductor the place reaches the end of the piece before anybody stops: mime() goes on there, and he bows', () => {
+  const beats = played(pieces[3]), real = performance.now; let ms = 0, shown = null; performance.now = () => ms;
+  try { const he = mime({ eng: { stir() {} } }, { ...SIZED, pose(p) { shown = p; }, moves: [] }), last = beats.length - 1; for (const [i, f] of [[last, .5], [last, .95], [last + 1, 0], [last + 1, 0]]) { ms += 40; he.tick({ at: [...REST], beats, i, f }); } assert.ok(he.busy && shown); he.end(); for (const end = ms + 1000 * BOW() + 80; ms < end;) { ms += 40; he.tick(); } assert.ok(!he.busy); }
+  finally { performance.now = real; }
+});
 test('mime() goes softly from one part into the next: a start while his hand is in the beard, a stop in the middle, a new start at once, another place in the piece, and the bow', () => {
   const beats = played(pieces[3]), z = beats.at(-1).end, real = performance.now; let ms = 0; performance.now = () => ms;
   try {
