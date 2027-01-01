@@ -86,7 +86,7 @@ Each file in `data/instruments/` holds one group of instruments. The regional in
 
 ## Questions about music
 
-The five files `learning`, `appreciating`, `culture`, `science` and `education` in `data/ideas/` hold the questions of the page Ideas. `node tools/ideas.mjs` tests them and writes `data/ideas/index.json`, the list of all questions. The list also has the ways that lead to a guide of "How to play": those that ask a question about learning or education, with the instruments of their `doors`.
+The five files `learning`, `appreciating`, `culture`, `science` and `education` in `data/ideas/` hold the questions of the page "Questions". `node tools/ideas.mjs` tests them and writes `data/ideas/index.json`, the list of all questions. The list also has the ways that lead to a guide of "Learn": those that ask a question about learning or education, with the instruments of their `doors`.
 
 | Field of a question | Rule |
 | --- | --- |
@@ -110,7 +110,7 @@ The five files `learning`, `appreciating`, `culture`, `science` and `education` 
 - A statement about health says how it was tested, how many people took part, and what is not certain.
 - No dash as a sign between two thoughts. Write two sentences.
 
-## Ways to take part
+## Ways to join in
 
 `data/ideas/take-part.json` holds the ways, seven parts of a life (`ages`), twelve moments at which people stop (`stay`), and eight sentences that keep people away (`myths`). `src/core/join.js` chooses the ways for one person.
 

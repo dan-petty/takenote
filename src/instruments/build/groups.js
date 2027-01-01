@@ -1,4 +1,4 @@
-// Draws the small groups of figures above the texts of "Ideas" and "Take part", from the lines of src/core/groups.js. The figures are the players of the Stage, and the instruments its small models, so all have one size.
+// Draws the small groups of figures above the texts of "Questions" and "Join in", from the lines of src/core/groups.js. The figures are the players of the Stage, and the instruments its small models, so all have one size.
 import { ACCENT, M } from '../../core/materials.js';
 import { figure, POSES } from '../../core/groups.js';
 import { pipe, skin, smooth } from './shapes.js';
