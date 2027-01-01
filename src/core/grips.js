@@ -3,12 +3,13 @@
 // All is drawn from the place of the player: his mouthpiece and his left hand are above, his first valve is at the left. Strings stand as the books draw them, the neck up and the lowest string at the left.
 import { isBlack } from './music.js';
 
-/** What the pictures need in each tree that holds them. --line: how strong a style draws thin lines, see docs/STYLES.md. .on: the note that sounds now, as in stand.js, and .light is the layer where the stand colors it. */
+/** What the pictures need in each tree that holds them. --line: how strong a style draws thin lines, see docs/STYLES.md. .keys: the keys of a piano are white and black in the dark styles too. .on: the note that sounds now, as in stand.js, and .light is the layer where the stand colors it. */
 export const LOOK = `.fg{display:block;overflow:visible;color:var(--ink);font-family:var(--font)}.fg .open{fill:var(--paper);stroke:var(--soft);stroke-width:calc(1.1px*var(--line,1))}.fg .down{fill:currentColor;stroke:currentColor;stroke-width:calc(.8px*var(--line,1))}
 .fg .wood{fill:none;stroke:var(--soft);stroke-width:calc(1.1px*var(--line,1));stroke-linecap:round;stroke-linejoin:round}.fg .thin{fill:none;stroke:var(--soft);stroke-width:calc(.9px*var(--line,1))}.fg .tape{fill:none;stroke:var(--soft);stroke-width:2.6px;opacity:.38}.fg .his{stroke:currentColor;stroke-width:1.9px}
-.fg .white{fill:var(--paper);stroke:var(--soft);stroke-width:calc(.9px*var(--line,1))}.fg .black{fill:var(--soft);stroke:var(--paper);stroke-width:1px}.fg .place{fill:var(--soft)}.fg .tint{fill:var(--ink);opacity:0}.fg .on .tint{opacity:.2}
+.fg .white{fill:var(--paper);stroke:var(--soft);stroke-width:calc(.9px*var(--line,1))}.fg .place{fill:var(--soft)}.fg .tint{fill:var(--signal);opacity:0}.fg .on .tint{opacity:.35}
+.fg .keys{color:var(--key-black)}.fg .keys .white{fill:var(--key-white)}.fg .keys .black{fill:var(--key-black);stroke:var(--key-white);stroke-width:1px}.fg .keys .in{fill:var(--key-white)}
 .fg text{fill:currentColor;font-weight:700;text-anchor:middle}.fg .in{fill:var(--paper)}.fg .less{fill:var(--soft)}.fg .plain{fill:var(--soft);font-weight:400}.fg .clear{stroke:var(--paper);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
-.on>.fg,.light .fg{color:var(--signal)}.fg .spot.on{fill:var(--signal)}@media(forced-colors:active){.fg,.on>.fg{color:CanvasText}.light .fg{color:Highlight}.fg :is(.open,.white){fill:Canvas;stroke:CanvasText}.fg :is(.wood,.thin){stroke:CanvasText}.fg .his{stroke:currentColor}.fg :is(.place,.less,.plain){fill:CanvasText}.fg .in{fill:Canvas}}`;
+.on>.fg,.light .fg{color:var(--signal)}@media(forced-colors:active){.fg,.on>.fg{color:CanvasText}.light .fg{color:Highlight}.fg :is(.open,.white){fill:Canvas;stroke:CanvasText}.fg :is(.wood,.thin){stroke:CanvasText}.fg .his{stroke:currentColor}.fg :is(.place,.less,.plain){fill:CanvasText}.fg .in{fill:Canvas}}`;
 
 // ---- the pens ----
 const PRESSED = 4.5, RING = 3.7 /* a little smaller than a pressed dot, so that the pressed ones make one dark shape: from the corner of the eye one sees how far down it goes */, OPEN = 0, DOWN = 1, HALF = 2;
@@ -58,7 +59,7 @@ export const TUBES = {
 export const lies = row => !!TUBES[row.tube]?.lies;
 const stateOf = (f, id) => (f.down.includes(id) ? DOWN : f.half.includes(id) ? HALF : OPEN), SMALL = .65;
 /** The holes and keys of a tube that the pictures of these notes need. */
-const needed = (tube, all) => { const { always, parts } = TUBES[tube], used = new Set([...always.split(' '), ...all.flatMap(f => [...f.down, ...f.half])]); return Object.entries(parts).filter(([id]) => used.has(id)).map(([id, p]) => ({ id, ...p })); };
+export const needed = (tube, all) => { const { always, parts } = TUBES[tube], used = new Set([...always.split(' '), ...all.flatMap(f => [...f.down, ...f.half])]); return Object.entries(parts).filter(([id]) => used.has(id)).map(([id, p]) => ({ id, ...p })); };
 /** The name beside a key that is pressed. A bassoon has many keys for the thumbs, so there it says which one. */
 const label = ({ name, finger }) => (!name ? 'thumb' : finger !== THUMB || name.length > 2 ? name.replace(/^(small|side) (?=.)/, '') : `thumb ${name}`);
 function tube(row, f, all, large) {
@@ -107,7 +108,7 @@ function keyboard(row, notes) {
     const middle = box[0] + box[2] / 2, foot = box[1] + box[3], look = dark ? 'in' : '', { finger } = n.f, number = !finger ? '' : black ? text(finger, middle, foot - 16, 8, look) : circle(middle, foot - 7, 5.2, 'down') + text(finger, middle, foot - 7, 8, 'in');
     return noted(n, key + rect(...box, 'tint') + text(n.letter, middle, foot - (finger && !black ? 19 : 7), black ? 9 : 11, look) + number);
   };
-  return picture([-1, above - 1, whites(a, b + 1) * W + 2, HIGH - above + 2], [...all.filter(k => !isBlack(k)), ...all.filter(isBlack)].map(one).join(''));
+  const keys = [...all.filter(k => !isBlack(k)), ...all.filter(isBlack)].map(one).join(''); return picture([-1, above - 1, whites(a, b + 1) * W + 2, HIGH - above + 2], bars ? keys : `<g class="keys">${keys}</g>`);
 }
 /** The holes of a harmonica, hole 1 at the left. What one blows stands above, and what one draws in stands below. The holes of the notes have the larger numbers. */
 function harmonica(row, notes) {
@@ -142,15 +143,16 @@ function tablature(row) {
   const STEP = 6.2, y = (on, foot) => foot - 4.5 - on * STEP;
   return { high: short((row.strings.length - 1) * STEP + 9 + AIR), base: (from, to, foot) => `<g class="fg">${row.strings.map((s, i) => line(from + 8, y(i, foot), to, y(i, foot)) + text(s, from + 3, y(i, foot), 5.6, 'plain')).join('')}</g>`, draw: (f, x, foot) => `<g class="fg">${text(f.at, x, y(f.on, foot), 10.5, 'clear')}</g>` };
 }
-/** One sign for each note. The letter of a string stands there when the string is a new one, and at the beginning of each line. */
+/** One sign for each note. The letter of a string stands there when the string is a new one, and at the beginning of each line. All signs of a line have one size, that of the closest notes: a smaller 12 between larger numbers looks like a mistake. */
 function signs(row) {
-  const MOST = 12, MARK = .85, WIDE = .6 /* a number of this size */, BESIDE = .28 /* so that 13 and 12 are not 1312 */;
-  return { high: 12.5, draw(f, x, foot, room, before) {
-    const [mark, s] = sign(row, f), m = row.kind === 'strings' && before && sign(row, before)[0] === mark ? '' : mark, size = Math.min(MOST, room / (WIDE * (s.length + MARK * m.length) + BESIDE)); return s && `<g class="fg"><text x="${short(x)}" y="${short(foot)}" font-size="${short(size)}">${m && `<tspan class="less" font-size="${short(MARK * size)}">${m}</tspan>`}${s}</text></g>`;
+  const MOST = 12, MARK = .85, WIDE = .6 /* a number of this size */, BESIDE = .28 /* so that 13 and 12 are not 1312 */, parts = (f, before) => { const [mark, s] = sign(row, f); return [row.kind === 'strings' && before && sign(row, before)[0] === mark ? '' : mark, s]; };
+  const fits = (f, room, before) => { const [m, s] = parts(f, before); return Math.min(MOST, room / (WIDE * (s.length + MARK * m.length) + BESIDE)); };
+  return { high: 12.5, size: notes => Math.min(...notes.map(n => fits(...n))), draw(f, x, foot, room, before, size = fits(f, room, before)) {
+    const [m, s] = parts(f, before); return s && `<g class="fg"><text x="${short(x)}" y="${short(foot)}" font-size="${short(size)}">${m && `<tspan class="less" font-size="${short(MARK * size)}">${m}</tspan>`}${s}</text></g>`;
   } };
 }
 /**
- * The line of the fingers for stand.js: { high: the room that it needs, draw(f, x, foot, room, before): one note, and base(from, to, foot): what goes through the whole line }. x is the middle of the note, foot the lower edge of the line, room is how wide it can be, because its neighbor is near, and before is what the hands did for the note before it in the same line, or null.
+ * The line of the fingers for stand.js: { high: the room that it needs, draw(f, x, foot, room, before, size): one note, base(from, to, foot): what goes through the whole line, and size(notes): the one size of its numbers, from [f, room, before] of each note }. x is the middle of the note, foot the lower edge of the line, room is how wide it can be, because its neighbor is near, and before is what the hands did for the note before it in the same line, or null.
  * each: one entry for each note of the piece, null where the instrument does not have the note. Returns null for who has nothing there. A drum has no letters, so its hands stand in their place.
  */
 export function under(row, each) { const all = each.filter(Boolean); return row.kind === 'drum' || !all.length ? null : row.kind === 'tube' ? pictures(row, all) : row.frets ? tablature(row) : all.some(f => sign(row, f)[1]) ? signs(row) : null; }

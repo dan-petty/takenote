@@ -86,6 +86,9 @@ test('with the fingers under the notes a small screen shows fewer bars and not s
     for (const [name, W, H] of [['360x640', 336, 405], ['360x740', 336, 505], ['486x825', 462, 590], ['915x412', 703, 396], ['1440x900', 1100, 870]]) { const p = arranged(print, W, H, true, 0, line.high); least[name] = Math.min(least[name] ?? 9, p.k); assert.ok(p.k >= 1.29, `${way.why} ${name}: a staff of ${p.k * 31} pixels, and 40 are 7 mm on a phone`); assert.ok(p.rows * p.high * p.k <= H + .5 && p.rows * p.bars >= Math.min(n, 4), `${way.why} ${name}: ${p.rows} lines of ${p.bars} bars`); }
   } if (process.env.SAY) console.log(least);
 });
+test('in a very small window the notes get the room of the fingers', () => {
+  const { page } = chosen({ who: 'clarinet', id: 'band-hero', own: false }), at = (W, H, hands) => arranged(page.row, W, H, true, 0, hands), [small, bare] = [at(300, 180, 48), at(300, 180, 0)]; assert.equal(small.hands, 0); assert.deepEqual(small, bare); assert.equal(at(336, 505, 48).hands, 48);
+});
 test('no beam goes up to the rings below the line above', () => {
   const RING = 3.4 * .72 * 31 / 4 /* below the letters: the lower edge of a ring of core/aid.js, which is .72 spaces large and hangs 2.4 of them deep */; let least = 99;
   for (const way of each(p => [p.file, p.voice])) { const { page, score } = chosen(way), one = print(score, page.row), p = arranged(page.row, 336, 505, page.letters.size > 0, 23); for (let from = p.bars; from < one.row.bars.length; from += p.bars) {
