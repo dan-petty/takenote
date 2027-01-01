@@ -47,6 +47,9 @@ test('no line of a label crosses the way of his staff or his tower, as one sees 
     holds(his, staff.localToWorld(V(0, BATON, 0)), 'the point'); for (const y of [.1, .6, 1.1, 1.2]) holds(its, V(0, y, .6), `his tower at ${y} m`);
   }
 });
+test('on a stage the number stands beside his tower, and the line of his name to the foot of the tower has room under it', t => {
+  const V = (...q) => new kit.T.Vector3(...q); for (const px of [20, 40, 90, 200]) { const { eng } = sheet(t), boss = leader({ eng: { ...eng, project: v => ({ x: 500 + px * v.x, y: 400 - px * v.y }), unproject: (x, y, z) => V((x - 500) / px, (400 - y) / px, z) }, kit }, { era: 4, turns: true, size: LARGE }), foot = boss.sign.at(), line = [500 + px * foot.x, 400 - px * foot.y], box = boss.spot().map(v => [500 + px * v.x, 400 - px * v.y]); assert.ok(Math.max(...box.map(q => q[0])) < line[0] - 4, `${px}: beside it`); assert.ok(Math.max(...box.map(q => q[1])) < line[1] - 7, `${px}: above the line`); }
+});
 test('on the Stage he and his tower are larger together, and his label says how high the tower is', () => {
   const eng = { style: { id: 'poster' }, root: {}, pxW: 50, ss: 2, dpr: 1, index() {}, touch() {}, stir() {}, cam: new kit.T.Object3D() }, [one, large] = [1, LARGE].map(size => leader({ eng, kit, still: true }, { era: 4, size })), high = ({ node }) => { node.updateMatrixWorld(true); return new kit.T.Box3().setFromObject(node, true).max.y; };
   assert.ok(Math.abs(high(large) / high(one) - LARGE) < 1e-6); assert.match(one.node.userData.label.note, / 1\.1 m \(3\.7 feet\) high/); assert.match(large.node.userData.label.note, / 1\.3 m \(4\.4 feet\) high/);
