@@ -1,13 +1,12 @@
 // node --test src/core/acting.test.mjs
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { BOW, HANDS, STILL, act, bow, fields, learn, wait } from './acting.js'; import { LEFT } from './arm.js'; import { REST, SETUP, beatAt, follow, meterOf, pose } from './beat.js'; import { mime } from './mime.js'; import { countIn } from './timing.js'; import { calm, less, long, parts, rooms } from '../../tools/limbs.mjs';
+import { BOW, BREATH, HANDS, STILL, act, bow, fields, learn, stillAt, wait } from './acting.js'; import { LEFT } from './arm.js'; import { REST, SETUP, beatAt, follow, meterOf, pose } from './beat.js'; import { mime } from './mime.js'; import { countIn } from './timing.js'; import { calm, less, long, parts, rooms } from '../../tools/limbs.mjs';
 const { parse } = await import('./score.js'), { placesOf } = await import('../sound/places.js'), read = f => fs.readFileSync(new URL(`../../data/${f}`, import.meta.url), 'utf8');
 /** Each piece of the page with the places of its players, and a metronome. played: bpm says how many beats a minute, and 0 is the tempo of the piece. */
 const pieces = JSON.parse(read('ensembles.json')).items.filter(e => e.piece?.score).map(e => { const s = parse(read(`scores/${e.piece.score}.abc`)), place = placesOf(s.voices, e); return { id: e.piece.score, s, side: v => Math.max(-1, Math.min(1, place.of(v).pan / .62)) }; });
 const played = ({ s, side }, bpm) => { const beats = follow(s), k = bpm ? 60 / bpm / beats[0].usual : 1; return learn(beats.map(b => ({ ...b, t: b.t * k, end: b.end * k, usual: b.usual * k })), s.events.map(e => ({ ...e, start: e.start * k })), side); };
 const room = (bpm, meter = '4/4', bars = 9) => { const n = meterOf(meter).beats.length, out = []; let t = 0; for (let i = 0; i < bars * n; i++) { const b = beatAt({ ...SETUP, meter, bpm }, Math.floor(i / n), i % n); out.push({ ...b, t, end: t += b.usual }); } return out; };
-const at = (beats, t) => { const p = pose(beats, t); return fields(act(beats, p.i, p.f, p.at.slice(2)), p.at); }, rests = p => fields(p, REST);
-
+const at = (beats, t) => { const p = pose(beats, t); return fields(act(beats, p.i, p.f, p.at.slice(2)), p.at); }, rests = p => fields(p, REST), waits = (t, quiet) => wait(t, quiet, Infinity) /* somebody is there all the time */;
 
 test('the same moment gives the same pose, in whatever order one asks, and the baton and the beard stay as beat.js has them', () => {
   const beats = played(pieces[3]), times = Array.from({ length: 60 }, (_, i) => i * .37 - .5), first = times.map(t => at(beats, t)); assert.deepEqual(times.toReversed().map(t => at(played(pieces[3]), t)).toReversed(), first);
@@ -30,7 +29,6 @@ test('he is larger where it is loud, listens where it gets soft, and shows from 
   const beats = invented([], i => (i < 8 ? .85 : i < 16 ? .3 : i < 32 ? .3 + (i - 16) * .036 : .9)), of = p => fields(act(beats, Math.floor(p), p % 1), REST), span = (a, b) => { const l = Array.from({ length: 40 }, (_, i) => of(a + (b - a) * i / 40).sink); return Math.max(...l) - Math.min(...l); }, near = (p, hand, d = .09) => assert.ok(long(less(of(p).left.hand, HANDS[hand])) < d, `beat ${p}: ${of(p).left.hand.map(v => v.toFixed(2))} is not ${hand}`);
   assert.ok(span(3, 6) > 1.4 * span(11, 14)); assert.ok(of(12.6).lean[0] > of(4.6).lean[0] + .03, 'he leans in'); near(2.5, 'loud'); near(10, 'ear'); near(17.5, 'low', .12); near(30.5, 'high', .12); assert.ok(of(30.5).left.hand[1] > of(24).left.hand[1] && of(24).left.hand[1] > of(18).left.hand[1] + .03, 'the hand rises with the music');
 });
-test('without a reason the left hand rests on his hip, and the visitor gets a look every four bars', () => { const beats = room(80), of = p => fields(act(beats, Math.floor(p), p % 1), REST), away = i => Math.abs(of(i).head[1] + of(i).turn); for (let i = 2; i < 26; i++) assert.ok(long(less(of(i).left.hand, LEFT)) < .02, `beat ${i}`); assert.ok(away(14) < .05 && of(14).brows[1] > of(10).brows[1] + .4); assert.ok(away(6) > .08 && away(22) > .15); });
 test('who is counted in sees him breathe, count with small movements and look at him, and then he gets his entry, also after one short bar', () => {
   for (const meter of ['4/4', '3/4']) {
     const plain = room(80, meter, 8).map(b => ({ ...b, loud: .7 })), { beats, lead, at } = countIn(plain, 0, plain.at(-1).end), n = beats.filter(b => b.count).length, notes = plain.filter(b => b.bar !== 3 && b.bar !== 4).map(b => ({ voice: 0, start: at(b.t), dur: b.usual })); learn(beats, notes);
@@ -39,8 +37,9 @@ test('who is counted in sees him breathe, count with small movements and look at
     assert.deepEqual(beats.cues.map(c => c.p), [n, n + 5 * plain[0].of]); for (const { p } of beats.cues) assert.ok(hand(p + .15)[2] > .28, `${meter}: no hand at beat ${p}`);
   }
 });
+test('without a reason the left hand rests on his hip, and the visitor gets a look every four bars', () => { const beats = room(80), of = p => fields(act(beats, Math.floor(p), p % 1), REST), away = i => Math.abs(of(i).head[1] + of(i).turn); for (let i = 2; i < 26; i++) assert.ok(long(less(of(i).left.hand, LEFT)) < .02, `beat ${i}`); assert.ok(away(14) < .05 && of(14).brows[1] > of(10).brows[1] + .4); assert.ok(away(6) > .08 && away(22) > .15); });
 test('he waits quietly from his pose at rest, strokes his beard once in a while, and stands still when nobody comes', () => {
-  calm('he waits', t => rests(wait(t)), 0, 40); assert.ok(long(less(parts(rests(wait(0))).crown, parts(rests(STILL)).crown)) < .01); const strokes = quiet => { let n = 0, was = false; for (let t = 0; t < 60; t += .1) { const now = long(less(wait(t, quiet).slice(9, 12), HANDS.beard.slice(0, 3))) < .05; n += now && !was; was = now; } return n; }; assert.equal(strokes(false), 3); assert.equal(strokes(true), 0); assert.ok(wait(200).every((v, i) => Math.abs(v - STILL[i]) < 1e-9));
+  calm('he waits', t => rests(waits(t)), 0, 40); calm('nobody comes', t => rests(wait(t)), 0, 40); assert.ok(long(less(parts(rests(wait(0))).crown, parts(rests(STILL)).crown)) < .01); const strokes = quiet => { let n = 0, was = false; for (let t = 0; t < 60; t += .1) { const now = long(less(waits(t, quiet).slice(9, 12), HANDS.beard.slice(0, 3))) < .05; n += now && !was; was = now; } return n; }; assert.equal(strokes(false), 3); assert.equal(strokes(true), 0); for (let from = 0; from < 90; from += .7) { const end = stillAt(from), { crown } = parts(rests(wait(end, false, end))); assert.ok(end - from > 25 && end - from < 40, `${from}: ${end}`); assert.ok(Math.abs(end / BREATH - Math.round(end / BREATH)) < 1e-9, 'at the end of a breath'); assert.ok(long(less(crown, parts(rests(STILL)).crown)) < 1e-9); for (let t = end - BREATH; t < end + 30; t += .2) assert.ok(long(less(wait(t, false, end).slice(9, 12), HANDS.beard.slice(0, 3))) > .15, `${from}: his hand is in the beard at ${t.toFixed(1)}`); }
 });
 test('he holds the last note, closes it on its end, stands still, and bows once with his hat in his hand', () => {
   const beats = played(pieces[3]), z = beats.at(-1), last = fields(act(beats, beats.length - 1, 1), REST); assert.ok(long(less(last.left.hand, HANDS.cut)) < .02); assert.ok(z.end - z.t > 0);
@@ -55,7 +54,7 @@ test('the staff stands beside him while he waits; he takes it up at the start of
 const blinks = (f, from, to) => { const out = []; for (let t = from, a = 0, b = 0; t < to; t += .02) { const c = f(t).eyes[0]; if (b > .9 && b >= a && b > c) out.push(t - .02); a = b; b = c; } return out; };
 test('he blinks slowly, about each 4 to 7 seconds, never on the first beat of a bar and never while he gives an entry', () => {
   const gaps = (say, l, least, most) => l.slice(1).forEach((t, i) => assert.ok(t - l[i] > least && t - l[i] < most, `${say}: ${(t - l[i]).toFixed(1)} s near ${t.toFixed(1)} s`)), on = (say, beats, l) => { for (const b of beats) if (b.k === 0) for (const t of l) assert.ok(Math.abs(t - b.t) > Math.min(.3, .3 * b.of * b.usual), `${say}: a blink on the first beat at ${b.t.toFixed(1)} s`); };
-  gaps('he waits', blinks(t => rests(wait(t)), 0, 80), 3.9, 7.1); assert.ok(blinks(t => rests(wait(t)), 0, 80).length > 11);
+  gaps('he waits', blinks(t => rests(waits(t)), 0, 80), 3.9, 7.1); assert.ok(blinks(t => rests(waits(t)), 0, 80).length > 11);
   for (const [bpm, meter] of [[30, '4/4'], [60, '4/4'], [72, '3/4'], [100, '6/8'], [200, '4/4'], [300, '1']]) { const beats = room(bpm, meter, Math.ceil(60 / (60 / bpm * meterOf(meter).beats.length))), l = blinks(t => at(beats, t), 0, beats.at(-1).end); gaps(`${meter} at ${bpm}`, l, 2.9, 9); if (bpm < 300) on(`${meter} at ${bpm}`, beats, l); /* there a bar is shorter than a blink */ assert.ok(l.length > 6); }
   for (const p of pieces) { const { cues, blinks: l } = played(p), beats = played(p).map(b => ({ ...b, t: b.mind.sec })); assert.ok(l.length || beats.at(-1).t < 7, p.id); gaps(p.id, l, 3, 40); on(p.id, beats, l); for (const { p: q } of cues) for (const t of l) { const b = beats[Math.min(q, beats.length - 1) | 0], d = t - b.t; assert.ok(d < -1.8 * b.usual || d > 1.2 * b.usual, `${p.id}: he blinks at the entry at beat ${q}`); } }
 });
@@ -68,7 +67,7 @@ test('nothing goes through anything: not the baton, the arms, the head, the bear
   const { look, check } = rooms();
   for (const p of pieces) { const beats = played(p); beats.forEach((b, i) => { for (const f of [0, .3, .6, .8]) look(`${p.id}, beat ${i + 1}`, fields(act(beats, i, f), pose(beats, b.t + f * (b.end - b.t)).at)); }); }
   for (const bpm of [40, 100, 200]) { const beats = room(bpm); for (let t = -beats[0].usual; t < beats.at(-1).end; t += beats[0].usual / 5) look(`a metronome at ${bpm}, ${t.toFixed(1)} s`, at(beats, t)); }
-  for (let t = 0; t < 40; t += .1) look(`waiting, ${t.toFixed(1)} s`, rests(wait(t)), t % 23 > 6 && t % 23 < 10); for (let t = 0; t < BOW(); t += .05) look(`the bow, ${t.toFixed(2)} s`, rests(bow(t)));
+  for (let t = 0; t < 40; t += .1) look(`waiting, ${t.toFixed(1)} s`, rests(waits(t)), t % 23 > 6 && t % 23 < 10); for (let t = 0; t < BOW(); t += .05) look(`the bow, ${t.toFixed(2)} s`, rests(bow(t)));
   check();
 });
 const SIZED = { fine: .002, node: { matrixWorld: { getMaxScaleOnAxis: () => 1 } } };
