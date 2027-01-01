@@ -1,19 +1,24 @@
 // node --test src/core/band.test.mjs
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { lib } from '../../tools/data.mjs'; import { perform } from '../sound/perform.js'; import { midi } from './music.js'; import { printed, signOf } from './printed.js';
-const { BAND, OTHERS, asked, canPlay, hasPart, pageOf, partOf, placeAt, program, standing } = await import('./band.js'), { parse } = await import('./score.js'), { arranged } = await import('./stand.js'), { print } = await import('./board.js'), { engrave } = await import('./engraver.js');
+import { lib } from '../../tools/data.mjs'; import { namesOf, short } from './advice.js'; import { perform } from '../sound/perform.js'; import { kindOf } from './marks.js'; import { midi } from './music.js'; import { printed, signOf } from './printed.js';
+const { ALONE, BAND, OTHERS, asked, canPlay, hasPart, pageOf, partOf, placeAt, playerOf, program, standing } = await import('./band.js'), { parse } = await import('./score.js'), { arranged } = await import('./stand.js'), { print } = await import('./board.js'), { engrave } = await import('./engraver.js');
 const read = f => fs.readFileSync(new URL(`../../data/band/${f}`, import.meta.url), 'utf8'), { pieces } = JSON.parse(read('pieces.json')), texts = new Map(), file = name => { if (!texts.has(name)) { const score = parse(read(`${name}.abc`), { lib }); texts.set(name, { score, rows: printed(score.tune) }); } return texts.get(name); };
 const ALL = [...BAND, ...OTHERS], DRUMS = ['snare-drum', 'bass-drum'], ways = pieces.flatMap(({ id }) => ALL.flatMap(who => [false, ...(hasPart(who) ? [true] : [])].map(own => ({ who, id, own, why: `${who} ${id}${own ? ' own part' : ''}` }))));
 /** All that the room knows about one choice. */
-const chosen = ({ who, id, own }, more) => { const x = lib.get(who), part = partOf(x, id, own), { score, rows } = file(part.file), band = file(id).score, page = pageOf(score, rows, part, x); return { x, part, score, band, page, notes: page.notes, ...(more && program({ band, score, notes: page.notes, part, x, lib, ...more })) }; };
+const chosen = ({ who, id, own }, more) => { const x = playerOf(lib, who), part = partOf(x, id, own), { score, rows } = file(part.file), band = file(id).score, page = pageOf(score, rows, part, x); return { x, part, score, band, page, notes: page.notes, ...(more && program({ band, score, notes: page.notes, part, x, lib, ...more })) }; };
 /** Ways of which each one is different in this: many instruments read or hear the same. */
-const each = key => { const seen = new Map(); for (const w of ways) { const k = JSON.stringify(key(partOf(lib.get(w.who), w.id, w.own))); if (!seen.has(k)) seen.set(k, w); } return [...seen.values()]; };
+const each = key => { const seen = new Map(); for (const w of ways) { const k = JSON.stringify(key(partOf(playerOf(lib, w.who), w.id, w.own))); if (!seen.has(k)) seen.set(k, w); } return [...seen.values()]; };
 const near = (a, b, why, d = 1e-6) => assert.ok(Math.abs(a - b) < d, `${why}: ${a} and not ${b}`);
 
 test('an address names the instrument and the piece, and a word that nobody knows falls away', () => {
   for (const who of ALL) for (const { id } of pieces) assert.deepEqual(asked(`${who}-${id}`, pieces), { who, piece: id }); assert.deepEqual(asked('bass-clarinet', pieces), { who: 'bass-clarinet', piece: null }); assert.deepEqual(asked('band-hero', pieces), { who: null, piece: 'band-hero' });
   for (const arg of ['', 'kazoo-band-joy', 'clarinets', 'toString', 'clarinet-band-jo']) assert.equal(asked(arg, pieces).piece, null, arg); assert.ok(!canPlay('kazoo') && !canPlay('toString'));
 });
+test('who has no instrument can hum, sing or whistle: he borrows a page and a sound, and the piece has the same bars', () => {
+  for (const who of Object.keys(ALONE)) for (const { id } of pieces) { const { x, page, events, score } = chosen({ who, id, own: false }, { hear: true }), mine = events.filter(e => e.voice === score.voices.length); assert.ok(x.name && x.section === 'voice' && canPlay(who) && !hasPart(who)); assert.equal(mine.length, page.notes.length); assert.ok(mine.every(e => e.id === x.like && lib.has(e.id)), 'a sound that the page has'); }
+  assert.equal(playerOf(lib, 'clarinet'), lib.get('clarinet')); assert.equal(playerOf(lib, 'toString'), undefined);
+});
+test('the judge is strict only with who has keys, valves, holes or frets', () => { const of = id => kindOf(playerOf(lib, id)); for (const id of ['humming', 'tenor', 'choir']) assert.equal(of(id), 'voice', id); assert.equal(of('whistling'), 'whistle'); for (const id of ['violin', 'cello', 'trombone', 'bass-trombone']) assert.equal(of(id), 'made', id); for (const id of ['clarinet', 'trumpet', 'recorder', 'grand-piano', 'electric-bass', 'tenor-horn']) assert.equal(of(id), 'fixed', id); });
 test('each player reads notes that his instrument has, in the sound that the letters name', () => {
   const NAMES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
   for (const way of ways) {
@@ -23,6 +28,18 @@ test('each player reads notes that his instrument has, in the sound that the let
     for (const e of page.row.bars.flatMap(b => b.els)) if (e.pitches) { assert.equal('CDEFGAB'[(e.pitches[0].pitch % 7 + 7) % 7], page.letters.get(signOf(e.startChar))[0], way.why); assert.ok(e.pitches[0].verticalPos > -8 && e.pitches[0].verticalPos < 18, `${way.why}: too far from the staff`); }
   }
   const first = (who, id = 'band-joy') => chosen({ who, id, own: false }).page.first; assert.deepEqual(first('clarinet'), { bar: 1, letter: 'E', piano: 'D' }); assert.deepEqual(first('alto-saxophone'), { bar: 1, letter: 'B', piano: 'D' }); assert.deepEqual(first('flute'), { bar: 1, letter: 'D', piano: '' }); assert.equal(chosen({ who: 'flute', id: 'band-hero', own: true }).page.first.bar, 5);
+});
+test('the judge gets each printed note at the second where it stands on the page, with the name that the page prints, and may be lenient after a comma or a rest', () => {
+  for (const way of ways) {
+    const { x, page, tones, at, beats } = chosen(way, { speed: .7 }), printed = new Map(page.row.bars.flatMap(b => b.els).filter(e => e.pitches).map(e => [signOf(e.startChar), at([e.currentTrackWholeNotes].flat()[0])])); assert.equal(tones.length, page.notes.length, way.why); for (const n of tones) near(n.t, printed.get(n.sign), `${way.why}: note ${n.sign}`, .002);
+    if (!DRUMS.includes(way.who)) { const name = namesOf(tones, page.letters, -x.written.shift); for (const n of tones) assert.equal(short(name(n.midi)), page.letters.get(n.sign), `${way.why}: note ${n.sign}`); } const els = page.row.bars.flatMap(b => b.els).filter(e => e.duration), after = els.flatMap((e, i) => (i && e.pitches && (els[i - 1].rest || els[i - 1].decoration?.includes('breath')) ? [signOf(e.startChar)] : [])); assert.deepEqual(tones.filter(n => n.breath).map(n => n.sign), after.filter(s => s !== tones[0].sign), way.why); near(beats.find(b => !b.count).t, at(0), way.why);
+  }
+});
+test('two bars alone are the same music: one bar of counting, and then these bars and nothing else', () => {
+  for (const way of each(p => [p.file, p.voice, p.move])) {
+    const all = chosen(way, { speed: .5 }), some = chosen(way, { speed: .5, bars: [5, 6] }), from = all.beats.find(b => b.bar === 5 && !b.count).t, to = all.beats.find(b => b.bar === 7 && !b.count).t, move = some.from - from, plain = (l, d = 0) => l.filter(e => (e.start ?? e.t) > from - .01 && (e.start ?? e.t) < to - .01).map(e => `${((e.start ?? e.t) + d).toFixed(3)} ${e.id} ${e.note ?? e.midi}`);
+    assert.deepEqual(some.events.map(e => `${e.start.toFixed(3)} ${e.id} ${e.note}`), plain(all.events, move), way.why); assert.deepEqual(some.tones.map(e => `${e.t.toFixed(3)} ${undefined} ${e.midi}`), plain(all.tones, move), way.why); assert.equal(some.strokes.length, some.beats[0].of); near(some.until, to + move, way.why, .2); assert.deepEqual([...new Set(some.beats.filter(b => !b.count).map(b => b.bar))], [5, 6]);
+  }
 });
 test('the band leaves the notes to the visitor: from breath to breath a player plays all of his line or rests, and nobody plays mostly the notes of the visitor', () => {
   for (const way of each(p => [p.file, p.voice, p.move])) for (const hear of [false, true]) {
@@ -62,6 +79,12 @@ test('from one arm away one can read the notes: they stay large, all lines fit, 
   const least = {}; for (const way of each(p => [p.file, p.voice, p.to])) for (const [name, W, H, size] of [['360x740', 336, 505, 1.2], ['486x825', 462, 590, 1.4], ['915x412', 703, 396, 1.45], ['1440x900', 1100, 870, 1.45]]) {
     const { page } = chosen(way), n = page.row.bars.length, p = arranged(page.row, W, H, page.letters.size > 0); least[name] = Math.min(least[name] ?? 9, p.k); assert.ok(p.k >= size, `${way.why} ${name}: ${p.k}`); assert.ok(p.rows * p.high * p.k <= H + .5 && p.rows * p.bars >= Math.min(n, 8), `${way.why} ${name}: ${p.rows} lines of ${p.bars} bars`); assert.ok(p.rows % 2 === 0 || p.rows * p.bars >= n);
   } if (process.env.SAY) console.log(least);
+});
+test('no beam goes up to the rings below the line above', () => {
+  const RING = 3.4 * .72 * 31 / 4 /* below the letters: the lower edge of a ring of core/aid.js, which is .72 spaces large and hangs 2.4 of them deep */; let least = 99;
+  for (const way of each(p => [p.file, p.voice])) { const { page, score } = chosen(way), one = print(score, page.row), p = arranged(page.row, 336, 505, page.letters.size > 0, 23); for (let from = p.bars; from < one.row.bars.length; from += p.bars) {
+    const bars = one.row.bars.slice(from, from + p.bars).map(b => ({ ...b, els: b.els.map(({ decoration, ...e }) => e) })); if (!bars.some(b => b.els.some(e => e.pitches && e.duration < .25))) continue; const s = engrave({ rows: [{ staff: 0, bars }], fonts: one.fonts, from, names: null, number: null, letters: 9, width: p.wide });
+    for (const [, d] of s.svg.join('').matchAll(/ d="([^"]*)"/g)) if (/^M [\d.]+ [\d.-]+L/.test(d)) for (const [, y] of d.matchAll(/[ML] ?-?[\d.]+ (-?[\d.]+)/g)) least = Math.min(least, p.high - 31 - p.down - RING - (s.top - y)); } } assert.ok(least > 0 && least < 99, `${least}`);
 });
 test('a comma stands after its note and before the next sign, and no letter touches a stem or a beam', () => {
   let commas = 0, near = 99; for (const way of each(p => [p.file, p.voice])) {

@@ -77,7 +77,7 @@ export default {
 
     // ---- his tale: its parts load when somebody asks for it ----
     const opener = button('His tale', () => hear(), 'line opener'), tells = (...text) => { const cap = document.getElementById('cap'); page.caption = text.join(''); cap.style.minHeight = `${cap.offsetHeight}px`; /* the drawing keeps its place */ cap.replaceChildren(el('b', {}, text[0]), text[1]); };
-    opener.setAttribute('aria-label', 'Hear the tale of the MetroGnome');
+    opener.setAttribute('aria-label', 'His tale, the tale of the MetroGnome'); // a read name begins with the words that one sees, or nobody can press it by voice
     async function hear() {
       if (asked || m.going) toggle(); sound.wake(); /* in the touch itself, or a phone stays silent */ opener.hidden = true; says.textContent = ''; let all; try { all = await import('./teller.js'); } catch (e) { console.warn(e.message); opener.hidden = false; says.textContent = 'The tale did not load. Try again.'; return; } if (gone || tale?.on) return;
       tale ??= all.teller({ eng, sound, still, man, he, player, rest: () => [...panel.children, ...player.children].filter(e => e !== player && e.className !== 'tale'), say: tells, air, light, awake, keep: () => { set({ bpm: 96, meter: '4/4' }, true); meter.box.value = s.meter; go.focus({ preventScroll: true }); toggle(); }, conduct: () => open({ scene: 'practice', arg: 'conduct' }), closed });

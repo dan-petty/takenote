@@ -1,0 +1,43 @@
+{
+  "asOf": "2027-01-01",
+  "tips": {
+    "clarinet": {
+      "squeak": {"text": "Do your fingers close each hole? Is the reed wet? Do not bite.", "refs": [0, 1]}
+    },
+    "saxophone": {
+      "squeak": {"text": "Is the reed straight? Try a little less mouthpiece, and do not bite.", "refs": [2, 3]}
+    },
+    "flute": {
+      "up": {"text": "Blow a little slower and lower.", "refs": [5, 4]},
+      "down": {"text": "Blow a little faster and higher.", "refs": [5, 4]}
+    },
+    "recorder": {
+      "up": {"text": "Blow softly. Close each hole with the flat part of your finger.", "refs": [6, 7]}
+    },
+    "brass": {
+      "split": {"text": "Hum the note first. Then play it, not loud and not long. Everybody cracks a note sometimes.", "refs": [8, 9]},
+      "lip": {"text": "This note has the same valves, or the same place of the slide. Hum the note first. Then play it, not loud and not long. Everybody cracks a note sometimes.", "refs": [8, 9]},
+      "up": {"text": "Hum the note first. Then play it, not loud and not long. Everybody cracks a note sometimes.", "refs": [8, 9]},
+      "down": {"text": "Hum the note first. Then play it, not loud and not long. Everybody cracks a note sometimes.", "refs": [8, 9]},
+      "high": {"text": "Relax, and let the air go a little slower.", "refs": [10]},
+      "low": {"text": "Let the air go a little faster.", "refs": [10]}
+    },
+    "violin": {
+      "scratch": {"text": "Press less, and move the bow a little faster.", "refs": [11]}
+    }
+  },
+  "refs": [
+    {"title": "Why Am I Squeaking? A Troubleshooting Guide for Clarinetists", "publisher": "Jenny Maclay", "url": "https://jennyclarinet.com/2019/11/why-am-i-squeaking-a-troubleshooting-guide-for-clarinetists/", "read": "2027-01-01"},
+    {"title": "Why Your Clarinet Sounds Squeaky and What to Do About It", "publisher": "Kristine Dizon", "url": "https://www.kristinedizon.com/blog/why-your-clarinet-sounds-squeaky-and-what-to-do-about-it", "read": "2027-01-01"},
+    {"title": "Saxophone Troubleshooting", "publisher": "Band Director Media Group", "url": "https://banddirector.com/woodwinds/saxophone/saxophone-troubleshooting/", "read": "2027-01-01"},
+    {"title": "Why Does My Saxophone Squeak? Common Causes and Solutions", "publisher": "Axiom Music", "url": "https://www.axiommusic.com.au/blog/why-does-a-saxophone-reed-squeak/", "read": "2027-01-01"},
+    {"title": "How to Play Lush Low Notes and Heavenly High Notes on Flute Effortlessly", "publisher": "The Flute Collective", "url": "https://theflutecollective.com/low-and-high-flute-notes/", "read": "2027-01-01"},
+    {"title": "Troubleshooting Flute Tone", "publisher": "Band Directors Talk Shop", "url": "https://banddirectorstalkshop.com/troubleshooting-flute-tone/", "read": "2027-01-01"},
+    {"title": "Stopping Squeaks", "publisher": "Squeaky's Recorder Playhouse", "url": "http://www.squeakysrecorderplayhouse.com/Squeaking.htm", "read": "2027-01-01"},
+    {"title": "Recorder Notes for Beginners: First Notes and Easy Songs", "publisher": "Finger Chart", "url": "https://fingerchart.com/recorder-notes/", "read": "2027-01-01"},
+    {"title": "The Dreaded Cracked Note (And How to Fix It)", "publisher": "Playing Brass", "url": "https://playingbrass.com/index.php/2024/01/10/cracked-note/", "read": "2027-01-01"},
+    {"title": "French Horn Problems: 10 Practical Solutions for Teachers", "publisher": "The Music Educator Podcast", "url": "https://musiceducatorpodcast.com/podcast-episode/10-common-french-horn-problems-and-how-to-fix-them-season-8-episode-8/", "read": "2027-01-01"},
+    {"title": "A Pragmatic Guide to Tuning", "publisher": "Brendan Ige", "url": "https://brassthoughts.wixsite.com/brendanige/post/a-pragmatic-guide-to-tuning", "read": "2027-01-01"},
+    {"title": "Why Does My Violin Sound Scratchy? 7 Causes and How to Fix Them", "publisher": "Violin Lounge", "url": "https://www.violinlounge.com/blog/why-does-my-violin-sound-scratchy", "read": "2027-01-01"}
+  ]
+}
