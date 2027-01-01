@@ -3,7 +3,7 @@ import { TAKE, base, roles, type } from './lib.js';
 const ink = '#191b1f', paper = '#dce6ea';
 export default {
   ...base, id: 'copper', name: 'Copperplate', scheme: 'light', note: 'Fine engraved lines along the form, from the plates of a French encyclopedia of 1767', fine: .42,
-  css: { paper, ink, soft: '#4a535b', signal: '#a3203a', font: type('Libre Caslon Text', 'Georgia, serif'), label: type('Libre Caslon Text', 'Georgia, serif'), size: '14px', 'label-size': '14px', display: '"Petit Formal Script", "Libre Caslon Text", serif', 'head-weight': 400, 'key-white': '#f6f8f8', 'key-black': ink, 'name-width': 6.8 },
+  css: { paper, ink, soft: '#4a535b', signal: '#a3203a', font: type('Libre Caslon Text', 'Georgia, serif'), label: type('Libre Caslon Text', 'Georgia, serif'), size: '14px', 'label-size': '14px', line: .85, display: '"Petit Formal Script", "Libre Caslon Text", serif', 'head-weight': 400, 'key-white': '#f6f8f8', 'key-black': ink, 'name-width': 6.8 },
   edge: { sil: 1.5, part: 1.05, crease: .8, creaseCos: .85, jump: 5 }, light: [.55, .72, .4], roles: roles(ink, '#c22f48', '#4a535b', paper),
   uniforms: { uPaper: paper, uInk: ink, uWash: '#dc4c5f', uBistre: '#ffdfb4' },
   paint: `${TAKE}

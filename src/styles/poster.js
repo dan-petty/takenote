@@ -2,7 +2,7 @@
 import { TAKE, base, roles, type } from './lib.js';
 export default {
   ...base, id: 'poster', name: 'Poster', scheme: 'dark', note: 'Seven flat inks on night blue, from the silkscreen posters for orchestras of the 1930s', fine: .7,
-  css: { paper: '#152046', ink: '#f0e6d2', soft: '#a9bccb', signal: '#ffd23c', font: type('League Spartan', 'system-ui, sans-serif'), label: type('League Spartan', 'system-ui, sans-serif'), size: '16px', 'label-size': '15px', display: '"Limelight", "League Spartan", serif', 'head-weight': 400, 'key-white': '#f0e6d2', 'key-black': '#0b0e20' },
+  css: { paper: '#152046', ink: '#f0e6d2', soft: '#a9bccb', signal: '#ffd23c', font: type('League Spartan', 'system-ui, sans-serif'), label: type('League Spartan', 'system-ui, sans-serif'), size: '16px', 'label-size': '15px', line: 1.2, display: '"Limelight", "League Spartan", serif', 'head-weight': 400, 'key-white': '#f0e6d2', 'key-black': '#0b0e20' },
   light: [-.55, .75, .35], roles: roles('#f0e6d2', '#ffd23c', '#cf9445', '#0b0e20'),
   uniforms: { uPaper: '#152046', uFloor: '#1e2f63', uDrop: '#0e1531', uCream: '#f0e6d2', uTan: '#cf9445', uRed: '#c4472d', uWood: '#7a4226', uBlue: '#7fa3bb', uBlack: '#0b0e20', uSun: '#ffd23c' },
   paint: `${TAKE}
