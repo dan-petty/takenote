@@ -11,6 +11,8 @@ export function midi(text) {
 export const name = n => `${NAMES[((n % 12) + 12) % 12]}${Math.floor(n / 12) - 1}`;
 /** The same with the signs of printed music. */
 export const pretty = n => (typeof n === 'number' ? name(n) : n).replace('#', '\u266f').replace(/^([A-G])b/, '$1\u266d');
+/** A sign of music as a word, because a screen reader says nothing for it, or something else. */
+export const spoken = text => text.replaceAll('\u266f', ' sharp').replaceAll('\u266d', ' flat');
 export const isBlack = n => [1, 3, 6, 8, 10].includes(((n % 12) + 12) % 12);
 const down = n => Math.floor(n / 12) * 12, up = n => Math.ceil(n / 12) * 12; // the C at or below a note, and at or above it
 /** The narrowest white key of the page in pixels. WCAG 2.2 asks for 24. With two more a phone on its side gets three octaves, and one held upright keeps one octave with keys of 47: two octaves would leave 25 for a finger. */

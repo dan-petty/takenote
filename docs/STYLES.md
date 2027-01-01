@@ -18,7 +18,7 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 ```js
 export default {
   id, name, note, scheme: 'light' /* or 'dark' */,
-  css: { paper, ink, soft, signal, font, label, size, 'label-size', display, 'head-weight', 'key-white', 'key-black' },
+  css: { paper, ink, soft, signal, font, label, size, 'label-size', line, display, 'head-weight', 'key-white', 'key-black' },
   light: [-.6, .7, .3], edge: { sil, part, crease, creaseCos, jump }, fine: .5, ss: 2, aoRadius: .05, glow: 0, reach: 12,
   roles: roles(ink, sound, other, edge), uniforms: { uPaper: paper }, paint: `vec3 paint(G g, vec2 px){ ... }`,
 };
@@ -32,6 +32,7 @@ export default {
 - `finish(c, glow, px)` is optional and works on the whole picture, lines included. In the mixed style only the one of the base sheet runs.
 - `reach` says how many css pixels a thing changes around it, with its lines, its glow and the shadow that it throws on the paper. A part that moves in each picture, such as the arm of the MetroGnome, is drawn again with so much around it (`eng.stir()`), and the rest of the picture stays. Too small, and it leaves traces.
 - A style does nothing for what stands far behind (`userData.far`), such as the tower behind the MetroGnome. The engine paints the picture as if it were not there, and then it paints the far things over the paper with the same program, pale: `laid()` and `HAZE` in `src/core/glsl.js`. Strong colors get paler than quiet ones, `calm()` gives an even gray in place of a pattern, and the contour of what is near stays whole. What lies flat on the sheet (`userData.flat`) throws no shadow on it: `studio` reads that in the blue part of `tAO`.
+- `line` is how strong the style draws the thin lines of a small picture on the page, as of the fingers in "Play along": more than 1 for a woodcut, less for a copperplate.
 - Fonts: add the family to the list in `index.html` and end each stack with `type(name, rest)`: it adds Libertinus Serif for ♭, ♮ and ♯. The browser gets the file of a font only when a style uses it.
 
 ## Paper and brown

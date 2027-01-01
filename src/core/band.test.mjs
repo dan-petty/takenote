@@ -1,6 +1,6 @@
 // node --test src/core/band.test.mjs
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { lib } from '../../tools/data.mjs'; import { namesOf, short } from './advice.js'; import { perform } from '../sound/perform.js'; import { kindOf } from './marks.js'; import { midi } from './music.js'; import { printed, signOf } from './printed.js';
+import { lib } from '../../tools/data.mjs'; import { namesOf, short } from './advice.js'; import { perform } from '../sound/perform.js'; import { kindOf } from './marks.js'; import { handsOf } from './fingers.js'; import { under } from './grips.js'; import { midi } from './music.js'; import { printed, signOf } from './printed.js';
 const { ALONE, BAND, OTHERS, asked, canPlay, hasPart, pageOf, partOf, placeAt, playerOf, program, standing } = await import('./band.js'), { parse } = await import('./score.js'), { arranged } = await import('./stand.js'), { print } = await import('./board.js'), { engrave } = await import('./engraver.js');
 const read = f => fs.readFileSync(new URL(`../../data/band/${f}`, import.meta.url), 'utf8'), { pieces } = JSON.parse(read('pieces.json')), texts = new Map(), file = name => { if (!texts.has(name)) { const score = parse(read(`${name}.abc`), { lib }); texts.set(name, { score, rows: printed(score.tune) }); } return texts.get(name); };
 const ALL = [...BAND, ...OTHERS], DRUMS = ['snare-drum', 'bass-drum'], ways = pieces.flatMap(({ id }) => ALL.flatMap(who => [false, ...(hasPart(who) ? [true] : [])].map(own => ({ who, id, own, why: `${who} ${id}${own ? ' own part' : ''}` }))));
@@ -79,6 +79,15 @@ test('from one arm away one can read the notes: they stay large, all lines fit, 
   const least = {}; for (const way of each(p => [p.file, p.voice, p.to])) for (const [name, W, H, size] of [['360x740', 336, 505, 1.2], ['486x825', 462, 590, 1.4], ['915x412', 703, 396, 1.45], ['1440x900', 1100, 870, 1.45]]) {
     const { page } = chosen(way), n = page.row.bars.length, p = arranged(page.row, W, H, page.letters.size > 0); least[name] = Math.min(least[name] ?? 9, p.k); assert.ok(p.k >= size, `${way.why} ${name}: ${p.k}`); assert.ok(p.rows * p.high * p.k <= H + .5 && p.rows * p.bars >= Math.min(n, 8), `${way.why} ${name}: ${p.rows} lines of ${p.bars} bars`); assert.ok(p.rows % 2 === 0 || p.rows * p.bars >= n);
   } if (process.env.SAY) console.log(least);
+});
+test('with the fingers under the notes a small screen shows fewer bars and not smaller notes, and four bars stand there at least', () => {
+  const facts = JSON.parse(fs.readFileSync(new URL('../../data/fingers.json', import.meta.url), 'utf8')), least = {}, seen = new Set(); for (const way of ways) {
+    const c = chosen(way), { row, each } = handsOf(facts, { who: c.x, part: c.part, page: c.page }, way.id, way.own), line = row.kind && under(row, each.map(e => e.f)), key = [c.part.file, c.part.voice, c.part.to, line?.high].join(); if (!line || seen.has(key)) continue; seen.add(key); const print = c.page.row, n = print.bars.length;
+    for (const [name, W, H] of [['360x640', 336, 405], ['360x740', 336, 505], ['486x825', 462, 590], ['915x412', 703, 396], ['1440x900', 1100, 870]]) { const p = arranged(print, W, H, true, 0, line.high); least[name] = Math.min(least[name] ?? 9, p.k); assert.ok(p.k >= 1.29, `${way.why} ${name}: a staff of ${p.k * 31} pixels, and 40 are 7 mm on a phone`); assert.ok(p.rows * p.high * p.k <= H + .5 && p.rows * p.bars >= Math.min(n, 4), `${way.why} ${name}: ${p.rows} lines of ${p.bars} bars`); }
+  } if (process.env.SAY) console.log(least);
+});
+test('in a very small window the notes get the room of the fingers', () => {
+  const { page } = chosen({ who: 'clarinet', id: 'band-hero', own: false }), at = (W, H, hands) => arranged(page.row, W, H, true, 0, hands), [small, bare] = [at(300, 180, 48), at(300, 180, 0)]; assert.equal(small.hands, 0); assert.deepEqual(small, bare); assert.equal(at(336, 505, 48).hands, 48);
 });
 test('no beam goes up to the rings below the line above', () => {
   const RING = 3.4 * .72 * 31 / 4 /* below the letters: the lower edge of a ring of core/aid.js, which is .72 spaces large and hangs 2.4 of them deep */; let least = 99;

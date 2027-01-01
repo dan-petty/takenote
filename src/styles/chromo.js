@@ -3,7 +3,7 @@ import { TAKE, base, roles, type } from './lib.js';
 const ink = '#1d3354', paper = '#fcf9f3';
 export default {
   ...base, id: 'chromo', name: 'Lithograph', scheme: 'light', note: 'Flat yellow under red, blue and brown dots with a dark blue line, from the color lithographs of the 1880s', fine: .6,
-  css: { paper, ink, soft: '#4a5f80', signal: '#b5134c', font: type('Besley', 'Georgia, serif'), label: type('Besley', 'Georgia, serif'), size: '14px', 'label-size': '14px', display: '"Vast Shadow", "Besley", serif', 'head-weight': 400, 'name-width': 8.2, 'key-white': '#fffdf8', 'key-black': ink },
+  css: { paper, ink, soft: '#4a5f80', signal: '#b5134c', font: type('Besley', 'Georgia, serif'), label: type('Besley', 'Georgia, serif'), size: '14px', 'label-size': '14px', line: 1.1, display: '"Vast Shadow", "Besley", serif', 'head-weight': 400, 'name-width': 8.2, 'key-white': '#fffdf8', 'key-black': ink },
   edge: { sil: 1.3, part: 1.1, crease: .9, creaseCos: .82, jump: 5 }, light: [-.5, .75, .45], roles: roles(ink, '#cf1657', '#2f6f4c', paper),
   uniforms: { uPaper: paper, uYel: '#f6c93c', uRed: '#d6472b', uBlu: '#4d9bc4', uBro: '#9c5a2e', uKey: '#1b2b47', uVer: '#cf1657', uTan: '#eeb878', uWall: '#98adba' },
   paint: `${TAKE}
