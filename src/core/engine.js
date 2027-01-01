@@ -25,6 +25,9 @@ const gVert = `${RUN}
 in float aId; in float aTone;
 uniform float uId, uTone, uInst, uFat; uniform vec3 uGrain; in vec3 aGrain; // aGrain: the grain of each piece of a painted model, see kit.paint()
 out vec3 vN; out vec3 vW; out float vGone; flat out vec3 vGrain; flat out float vId; flat out float vTone;
+#ifdef NAP
+in vec3 aNap; out vec3 vNap; // where a point lies on the cloth, in meters
+#endif
 void main(){
   float inst = 0.; mat4 m = modelMatrix;
   #ifdef USE_INSTANCING
@@ -32,12 +35,19 @@ void main(){
   #endif
   vec4 w = uRun.z > uRun.x ? run(m, position) : m * vec4(position, 1.); vGone = 1. - w.w; w.w = 1.; vN = transpose(inverse(mat3(m))) * normal; w.xyz += normalize(vN) * uFat; vW = w.xyz; vGrain = mat3(m) * (uGrain + aGrain);
   vId = uId + aId + inst; vTone = uTone + aTone; gl_Position = projectionMatrix * viewMatrix * w;
+  #ifdef NAP
+  vNap = aNap;
+  #endif
 }`;
 const gFrag = `
 precision highp float; precision highp sampler2D;
 layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2; layout(location=3) out vec4 o3;
 uniform float uKind, uAccent, uPlain, uFar, uEra, uForm, uShadowTexel, uShadowBias; uniform vec3 uLight; uniform mat4 uShadowM; uniform sampler2D tShadow;
 in vec3 vN; in vec3 vW; in float vGone; flat in vec3 vGrain; flat in float vId; flat in float vTone;
+#ifdef NAP
+in vec3 vNap;
+uniform highp sampler3D tNap;
+#endif
 float lit(vec3 n){
   vec4 p = uShadowM * vec4(vW + n * uShadowBias, 1.); vec3 q = p.xyz * .5 + .5;
   if (q.x < 0. || q.y < 0. || q.x > 1. || q.y > 1.) return 1.;
@@ -47,10 +57,14 @@ float lit(vec3 n){
 }
 void main(){
   vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; float ndl = dot(n, uLight), sun = ndl > 0. ? uPlain > .5 ? 1. : lit(n) : 0.;
-  float own = floor(vTone / 2.); /* a painted model: its colors are in its tones, see paint() */ o0 = vec4(clamp(vTone - own * 2., 0., 1.), ndl * .5 + .5, sun, (uKind * 32. + uAccent + own) / 255.);
-  o1 = vec4(n, vGone); o3 = vec4(normalize(vGrain) * .5 + .5, uForm / 3.);
+  float own = floor(vTone / 2.) /* a painted model: its colors are in its tones, see paint() */, soft = floor((uAccent + own) / 32.); /* see soft() in materials.js */ o0 = vec4(clamp(vTone - own * 2., 0., 1.), ndl * .5 + .5, sun, (uKind * 32. + uAccent + own - 32. * soft) / 255.);
+  o1 = vec4(n, vGone);
+  #ifdef NAP
+  float nap = texture(tNap, vNap * 8., 1. /* the picture has two dots for each pixel */).r * 2. - 1.; /* a spot is 4 mm wide */ if (soft > 0.) o1.a = nap; // what is soft does not go by with the music
+  #endif
+  o3 = vec4(normalize(vGrain) * .5 + .5, uForm / 3.);
   float id = mod(vId, 65535.) + 1.;
-  o2 = vec4(floor(id / 256.) / 255., mod(id, 256.) / 255., (max(uPlain, step(.01, vGone)) * 128. + uFar + uEra) / 255., 1.);
+  o2 = vec4(floor(id / 256.) / 255., mod(id, 256.) / 255., (max(uPlain, step(.01, vGone)) * 128. + uFar + 8. * soft + uEra) / 255., 1.);
 }`;
 const quadVert = `out vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 const lineVert = `
@@ -92,6 +106,8 @@ void main(){
   o = vec4(c, a);
 }`;
 
+/** The fibres of felt, leather and hair: a cube of fine spots, the same each time, which repeats. It has small copies, so where a spot would be smaller than a pixel there is an even gray, and nothing flickers. */
+const fibres = (n = 32, seed = 7) => Object.assign(new T.Data3DTexture(Uint8Array.from({ length: n ** 3 }, () => (seed = seed * 16807 % 2147483647) >> 9), n, n, n), { format: T.RedFormat, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, wrapR: T.RepeatWrapping, generateMipmaps: true, unpackAlignment: 1, needsUpdate: true });
 const uniformsOf = list => Object.fromEntries(Object.entries(list || {}).map(([k, v]) => [k, { value: typeof v === 'string' ? new T.Color(v) : Array.isArray(v) ? (v.length === 2 ? new T.Vector2(...v) : v.length === 3 ? V(...v) : new T.Vector4(...v)) : v }]));
 const declare = list => Object.entries(list || {}).map(([k, v]) => `uniform ${typeof v === 'number' ? 'float' : typeof v === 'string' ? 'vec3' : 'vec' + v.length} ${k};`).join('\n') + '\n';
 const quad = new T.PlaneGeometry(2, 2);
@@ -189,6 +205,7 @@ export class Engine {
       gl_Position = projectionMatrix * viewMatrix * (uRun.z > uRun.x ? vec4(run(m, position).xyz, 1.) : m * vec4(position,1.)); }`, fragmentShader: `out vec4 o; void main(){ o = vec4(1.); }` });
     this.gMat = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: gVert, fragmentShader: gFrag, side: T.DoubleSide,
       uniforms: { uRun: { value: new T.Vector3() }, uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uGrain: { value: V() }, uFat: { value: 0 }, uForm: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uFar: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
+    this.nMat = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: gVert, fragmentShader: gFrag, side: T.DoubleSide, defines: { NAP: 1 }, uniforms: Object.assign(this.gMat.uniforms, { tNap: { value: null } }) }); // for cloth, leather and hair: a mesh with aNap
     this.moved = new Set(); this.places = new WeakMap(); this.near = new T.OrthographicCamera(); this.near.matrixWorldAutoUpdate = false; // for stir()
     this.made = new Map(); this.time = 0; this.w = this.h = 1; this.hot = []; this.names = []; this.loud = new Set();
     this.u = { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, tDepth: { value: null }, tAO: { value: null }, uRes: { value: new T.Vector2() }, uFaint: { value: 1 }, uPx: { value: 1 }, uPxW: { value: 1 }, uInvVP: { value: new T.Matrix4() }, uNearFar: { value: new T.Vector2() }, uAnchor: { value: new T.Vector2() }, uMiddle: { value: V() }, uLight: { value: this.light }, uView: { value: V() }, uRight: { value: V() }, uUp: { value: V() }, tHot: { value: new T.DataTexture(new Uint8Array(131072), 256, 256, T.RGFormat) }, uTime: { value: 0 }, uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: .8 }, uJump: { value: 5 }, uAoR: { value: 1 }, uLoud: { value: 0 }, uAway: { value: 0 }, uSheet: { value: new T.Color() } };
@@ -226,7 +243,7 @@ export class Engine {
   }
   /** The passes and materials that every drawing uses. The small scene that holds them stays, so that their programs stay too. */
   basics() {
-    return (this.common ??= (() => { const all = new T.Scene(); for (const m of [this.gMat, this.shadowMat]) all.add(new T.Mesh(quad, m), new T.InstancedMesh(quad, m, 1)); all.add(new Links([[[0, 0, 0], [1, 0, 0]]])); this.kept = all; return Promise.all([this.r.compileAsync(all, cam0), this.warm([this.ao, this.sift, this.copy])]); })());
+    return (this.common ??= (() => { const all = new T.Scene(); for (const m of [this.gMat, this.shadowMat]) all.add(new T.Mesh(quad, m), new T.InstancedMesh(quad, m, 1)); all.add(new T.Mesh(quad, this.nMat), new Links([[[0, 0, 0], [1, 0, 0]]])); this.kept = all; return Promise.all([this.r.compileAsync(all, cam0), this.warm([this.ao, this.sift, this.copy])]); })());
   }
   setStyle(s) {
     const was = this.style?.pol ?? ISO; this.style = s; if (this.root && (s.pol ?? ISO) !== was && Math.abs(this.ctl.getPolarAngle() - was) < .02) this.place(this.ctl.getAzimuthalAngle(), s.pol ?? ISO);
@@ -260,7 +277,7 @@ export class Engine {
     this.root.traverse(o => {
       if (o.isLinks || !o.isMesh) return;
       const d = o.userData, span = d.idSpan || (o.isInstancedMesh && d.eachId ? o.count : 1);
-      d.id = id; this.names.push([id, id + span, o]); id += span; o.material = this.gMat; o.layers.set(LAYER.solid); if (d.cast !== false && !d.far) o.layers.enable(LAYER.cast);
+      d.id = id; this.names.push([id, id + span, o]); id += span; o.material = o.geometry.attributes.aNap ? this.nMat : this.gMat; if (o.material === this.nMat) o.material.uniforms.tNap.value ??= fibres(); o.layers.set(LAYER.solid); if (d.cast !== false && !d.far) o.layers.enable(LAYER.cast);
       let era = 0; for (let q = o; q && !era; q = q.parent) era = q.userData.era || 0; this.eras.add(era); /* the period of a part can sit on any parent */ if (d.far) this.away.push({ o, era });
       const form = o.geometry.attributes.aGrain ? { axis: [0, 0, 0] } : (o.geometry.userData.form ??= formOf(o.geometry)), grain = d.grain || form.axis;
       o.onBeforeRender = (_r, _s, _c, _g, m) => { const u = m.uniforms; if (u?.uRun && (d.run || u.uRun.value.z)) { u.uRun.value.set(...(d.run || [0, 0, 0])); m.uniformsNeedUpdate = true; } if (!u?.uId) return; u.uId.value = d.id; u.uTone.value = d.tone ?? .5; u.uKind.value = d.kind ?? 0; u.uAccent.value = d.accent ?? 0; u.uInst.value = d.eachId ? 1 : 0; u.uEra.value = era; u.uGrain.value.set(...grain);

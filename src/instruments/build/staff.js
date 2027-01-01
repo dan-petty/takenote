@@ -1,6 +1,6 @@
 // The staff of the MetroGnome: old juniper, as long as he is tall without his hat. For a hundred years it was the handle of his hammer. Where his hand held it, the wood is dark and smooth. Where the iron sat, no sun has turned it gray: that part he has cut slim, down to new wood, and its point says the beat. Between them it is as it grew: dead silver wood that turns around itself, two knots at which it bends, a broken twig, and one strip of living bark.
 // It lies along +y: his hand is at 0, the point at BATON, the lower end at -HEEL. A place on it is a height and a turn: 0 is above while he leads, .25 looks to who stands in front of him, .5 is below. No library and no chance: it is the same staff each time.
-import { M, shade } from '../../core/materials.js';
+import { shade, softly } from '../../core/materials.js'; const M = softly({ worn: ['silvered', 'walnut', 'spruce', 'leather'] }); // old wood in the hand of a worker has no varnish
 import { BATON, HEEL } from '../../core/arm.js';
 import { GRIP } from './hands.js';
 import { pipe, skin, widthOf } from './shapes.js';
