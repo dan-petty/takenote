@@ -5,7 +5,7 @@ export default {
   ...base, id: 'sleeve', name: 'Record sleeve', scheme: 'light', note: 'A hard photograph in one black ink with flat color, from the record sleeves of the 1950s', fine: .62, aoRadius: .08,
   css: { paper, ink, soft: '#5a564e', signal: '#a6260d', font: type('Libre Franklin', 'Helvetica, Arial, sans-serif'), label: type('Libre Franklin', 'Helvetica, Arial, sans-serif'), size: '14.5px', 'label-size': '14px', display: '"Libre Franklin", Helvetica, sans-serif', 'head-weight': 900, 'key-white': '#fffaee', 'key-black': ink },
   edge: { sil: 1, part: 1, crease: 1, creaseCos: .8, jump: 6 }, light: [-.62, .5, .42], roles: roles(ink, '#ee4d2e', '#1f655c', paper),
-  uniforms: { uPaper: paper, uInk: ink, uSpot: '#ee4d2e', uTint: '#7fb0a8', uDisc: '#f5cd52' },
+  uniforms: { uPaper: paper, uInk: ink, uSpot: '#ee4d2e', uTint: '#7fb0a8', uDisc: '#f5cd52', uWall: '#afa948' },
   paint: `${TAKE}
   // The gray of a hard studio photograph, 0 black to 1 white.
   float photo(G g){
@@ -16,7 +16,7 @@ export default {
   vec3 paint(G g, vec2 px){
     if (beside(px, g, 2.2) > 0) return uPaper; if (g.bg) return distance(px, uMiddle.xy) < min(.4 * uMiddle.z, .34 * sqrt(uRes.x * uRes.y)) ? uDisc : uPaper; // one flat disc behind the thing, like a record
     int wire = string(px, g); if (wire > 0) return wire == 3 ? uSpot : wire == 2 ? uInk : uPaper; if (g.mat == M_MARK || (g.kind == GROUND && (g.ndl < .3 || thrown(g)))) return uPaper * uTint; if (g.kind == GROUND) return uPaper;
-    E e = edges(px, g); float k = 1. - photo(g), size = 4.6 * uFine; vec3 c = g.mat == M_PAINT || g.mat == M_SCREEN ? uPaper * uTint : g.mat == M_TAN ? uPaper * mix(vec3(1.), uDisc, .25) : uPaper; if (g.sound > 0.) { c = mix(c, uPaper * uSpot, .97 * g.sound); k = pow(k, 1.5) * .72; } // the photograph gets lighter over the flat ink, so the color is seen
+    E e = edges(px, g); float k = 1. - photo(g), size = 4.6 * uFine; vec3 c = g.mat == M_PAINT || g.mat == M_SCREEN ? uPaper * uTint : g.mat == M_WALL ? uWall : g.mat == M_TAN ? uPaper * mix(vec3(1.), uDisc, .25) : uPaper; if (g.sound > 0.) { c = mix(c, uPaper * uSpot, .97 * g.sound); k = pow(k, 1.5) * .72; } // the photograph gets lighter over the flat ink, so the color is seen
     k = k > .93 ? 1. : k < .07 ? 0. : k; float ink = calm(g, k, dots(lattice(px, size).x, k, size));
     if (k < .3) ink = max(ink, e.part * .85); if (seam(px, g)) ink = .35; else if (e.sil > .5 && k < .72) { bool edge = k < .25; for (int i = 0; i < 4; i++) edge = edge || idAt(ivec2(px + RING[i] * 1.2 * uPx)) < .5; if (edge) ink = 1.; } // cut out with scissors, and between the blacks a line is scratched white
     return pointed(mix(c, mix(uInk, uInk * c, .25), ink * .96), uInk, px, g);
