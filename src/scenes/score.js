@@ -285,7 +285,7 @@ export default {
       const chose = (kind, quiet) => {
         heard_ = plan(); marked(); if (kind === 'who') dress();
         if (quiet) ; else if (st.show && !heard_.blocks.length) stop(); /* nobody plays there, and the words say it */ else if (st.show) { st.show.change(wish()); if (st.show.rests || (kind === 'what' && choice.sounds(placeAt(st.at)))) st.words = words(st.at); /* else the old ones play on to the end of a bar, and the words wait too */ } else { const t = next(0) ?? 0; if (kind === 'what' && (next(st.at) !== st.at || st.at === 0 || spots.some(p => Math.abs(p.at - st.at) < .05))) { st.at = t; chapters?.at(t); sheet.at(t); if (still) go(held(t)); else { st.since = performance.now(); st.move = glide(st.x, held(t)); } light(); } idle(); } /* who rests at the beginning of a place goes to the first one that he hears */
-        renew(); if (low()) fold(true); /* its bar says the choice */ if (!st.move) refresh(); /* or when the notes are there: the labels stay meanwhile */ eng.touch();
+        renew(); if (low()) fold(true); /* its bar says the choice */ if (!st.move && !(st.show && kind === 'who')) refresh(); /* or when the notes are there: the labels stay meanwhile. While the music plays there are none, and the names get pale by themselves */ eng.touch();
       }, low = () => side.classList.contains('low');
       /** The visitor pressed a player. The first one is heard at once. */
       const alone = i => { const first = !choice.who.size && !choice.open && !st.show; choice.press('who', [i]); if (first) start(st.at); };
