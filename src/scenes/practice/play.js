@@ -165,7 +165,7 @@ export default {
       root, rests: true, thing: 1.1, title: 'Play along', caption: 'Play a tune on your own instrument, and a band plays with you.', view: { ...kit.framing(bounds, az, pol, phone ? [.02, .04, .1] : [.12, .1, .13]), az, pol }, radius: 2.7, entire: true, credits: credits(pieces.flatMap(p => p.sources)), hint: () => ' ', leave,
       /** While the music plays, no text and no panel cover the page. */
       room: () => (run ? [0, 0, 0, 0] : null),
-      pin() { if (!run?.man.isConnected) return; const a = run.man.getBoundingClientRect(), b = eng.canvas.getBoundingClientRect(), high = Math.min(a.height, a.width / boss.wide); boss.node.visible = high > 0; if (high) boss.stand(a.right - b.left - high * boss.wide, a.top - b.top, high); },
+      pin() { if (!run?.man.isConnected) return; const a = run.man.getBoundingClientRect(), b = eng.canvas.getBoundingClientRect(), high = Math.min(a.height, a.width / boss.wide); boss.node.visible = high > 60 /* a smaller one has a staff that nobody can follow */; if (boss.node.visible) boss.stand(a.right - b.left - high * boss.wide, a.top - b.top, high); },
       /** From above, the board lies on its back. */
       plan(flat) { const h = TOP / 2; root.rotation.x = flat ? -Math.PI / 2 : 0; root.position.set(0, flat ? h : 0, flat ? h : 0); if (board) { board.corners = paper(); board.last = []; } eng.touch(); },
       tick() { if (!still) frame(); boss.tick(); queueMicrotask(() => { if (!run) board?.place(); }); },
