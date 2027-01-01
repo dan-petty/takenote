@@ -25,14 +25,15 @@ export class Reel {
   static get ready() { return Math.min(MOST, Reel.near + Math.max(0, slow * .5 ** ((performance.now() - looked) / 3000) - REST)); }
   static get can() { try { return MediaSource.isTypeSupported(TYPE); } catch { return false; } }
   /**
-   * rate: samples in a second. whole: the browser has no MediaSource for this form. Then the element gets one WAV file, and only when all of it is there. spare: seconds that are ready beside Reel.ready. after: seconds of silence behind the sound, see finish().
+   * rate: samples in a second. whole: the browser has no MediaSource for this form. Then the element gets one WAV file, and only when all of it is there. spare: seconds that are ready beside Reel.ready. after: seconds of silence behind the sound, see finish(). before: samples of silence before it.
    * early: the element gets its beginning before one knows how loud it will be. Then its own volume is set when it starts, and stays.
    */
-  constructor(rate, { whole = !Reel.can, spare = 0, early = false, after = 0 } = {}) {
-    const el = new Audio(), reel = this; Object.assign(this, { rate, whole, spare, early, after, el, frame: 480 /* samples: 10 ms */, end: 0, given: 0 /* samples that are here, and those that the element has */, held: [], gone: 0 /* what is here and the element does not have, and how much of its first part is given */, tail: [] /* the last parts, BACK seconds or more */, line: [], more: null, fall: null, over: false, buffer: null, runs: false, quiet: false, cut: null, base: 1, room: 1, gain: 1, want: 1, best: -Infinity, lost: 0 }); el.preload = 'auto';
+  constructor(rate, { whole = !Reel.can, spare = 0, early = false, after = 0, before = 0 } = {}) {
+    const el = new Audio(), reel = this; Object.assign(this, { rate, whole, spare, early, after, before, el, frame: 480 /* samples: 10 ms */, end: 0, given: 0 /* samples that are here, and those that the element has */, held: [], gone: 0 /* what is here and the element does not have, and how much of its first part is given */, tail: [] /* the last parts, BACK seconds or more */, line: [], more: null, fall: null, over: false, buffer: null, runs: false, quiet: false, cut: null, base: 1, room: 1, gain: 1, want: 1, best: -Infinity, lost: 0 }); el.preload = 'auto';
     this.ear = new Ear({ get currentTime() { return reel.time; } }); // the clock of the element moves in steps
     /** For all that one sees with a piece or with clicks. In its first tenth of a second Firefox on Android does not know yet when one hears the sound, and it tells what the mixer of the phone has taken: that is .1 further ahead than later on (measured). Until then the element still gets ready. */
     this.clock = { get currentTime() { const { time } = reel; return time > SURE ? time : -1; } };
+    if (before) this.add([0, 1].map(() => new Float32Array(before)));
     for (const e of ['pause', 'error']) el.addEventListener(e, () => { if (!this.quiet && !el.ended) this.halt(this.cut); }); // the phone ended it, not the page: the button in the notifications, a call, headphones that were pulled out
     el.addEventListener('ended', () => { if (this.quiet) return; this.quiet = true; clearInterval(this.timer); this.free(); this.done?.(); }); if (whole) return;
     const media = (this.media = new MediaSource()), url = URL.createObjectURL(media); this.line.push(head(rate, this.frame)); el.src = url;
@@ -46,6 +47,14 @@ export class Reel {
   }
   /** sides: left and right. Nobody may change them after that. */
   add(sides) { if (this.quiet || this.over) return; this.held.push(sides); this.tail.push(sides); this.end += sides[0].length; while (this.tail.slice(1).reduce((n, [x]) => n + x.length, 0) > BACK * this.rate) this.tail.shift(); this.feed(); }
+  /** The same for the samples from `at` on, counted after the silence `before`. When another sound was here already, it goes. What the element has stays: a change begins later than that, and until then both are the same. */
+  put(sides, at) {
+    at += this.before; if (at < this.end) { const to = Math.max(at, this.given); let left = to - this.given + this.gone; this.held = this.held.flatMap(p => { const n = Math.min(left, p[0].length); left -= n; return n ? [n < p[0].length ? p.map(x => x.subarray(0, n)) : p] : []; }); this.tail = [...this.held]; this.end = to; this.over = false; }
+    this.add(this.end > at ? sides.map(x => x.subarray(this.end - at)) : sides);
+  }
+  /** Can what comes still become another sound? And the seconds that the element has already, counted after the silence. */
+  get can() { return !this.whole && !this.quiet && !this.fall && !(this.over && this.given === this.end); }
+  get ahead() { return (this.given - this.before) / this.rate; }
   /** Nothing comes after this but the silence `after`. When an element has handed over its last samples, the clock of Firefox on Android jumps ahead by .1 to .2 seconds, and what one hears does not: with the silence no note is left then. */
   finish() {
     if (this.over || this.quiet) return; if (this.after) { const x = new Float32Array(this.after * this.rate); this.add([x, x]); } this.over = true; if (!this.whole) return this.feed(); const [l, r] = [0, 1].map(s => { const x = new Float32Array(this.end); let at = 0; for (const p of this.held) { x.set(p[s], at); at += p[s].length; } return x; });

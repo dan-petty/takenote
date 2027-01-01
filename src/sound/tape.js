@@ -7,7 +7,7 @@ import { between, HALF, kernel, PHASES, stretch, TAPS } from './sinc.js';
 
 /** The tape is made in blocks of this size, whatever the page asks for: so each size of its pieces gives the same tape. */
 export const BLOCK = 256;
-const SEAM = 480, EASE = 1024;
+const SEAM = 480, EASE = 1024, BRIEF = .35 /* seconds: so a player ends a held note when the music stops */;
 /** In place of the limiter, where nobody knows the next third of a second: a key can go up at any time, and a conductor can wait. */
 export const OPEN = { ahead: 0, see() {}, gains: () => [1, 1] };
 
@@ -43,14 +43,20 @@ export class Tape {
    * slide: { n, by }: over the first n samples the pitch comes from below (by < 0) or above, by so many parts of the frequency.
    * life: from alive.js. It reads the recording by itself, also the slide. own: the free strings do not hear it, because the instrument has them itself, or because it is a click.
    * by: { from, to }, the gain of its group at the beginning and at the end of a block, see flow.js. Returns the voice, for lift().
+   * cut: { at, fall }, or null: the sample at which the music stops, and the samples until the voice is quiet then. held: a player can end it sooner than a string that rings. click: one of the MetroGnome, which no music ends.
    */
-  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, grow = null, slide = null, life = null, own = false, by = null }) {
+  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, grow = null, slide = null, life = null, own = false, by = null, cut = null, held = false, click = false }) {
     [at, end, from, rise, fall] = [at, end, from, rise, fall].map(Math.round); const f = lowpass(tone, this.rate), a = (pan + 1) * Math.PI / 4, o = slide ? Math.round(slide.by * slide.n / 2) : 0, n = o && from > TAPS && from + slide.n + Math.abs(o) + TAPS < sound.end ? Math.round(slide.n) : 0, off = n && o;
-    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, grow, by, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0, life, own, on: true };
+    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, grow, by, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), held, click, cut: Infinity, soft: 0, l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0, life, own, on: true }; v.long = v.stop; this.cut(v, cut);
     if (!life) sound.want = Math.max(sound.want, from + off + v.stop - at); let i = this.waiting.length; this.waiting.push(v); while (i > 0 && this.waiting[i - 1].at > at) { this.waiting[i] = this.waiting[i - 1]; i--; } this.waiting[i] = v; return v;
   }
+  /** The music stops at cut.at, or goes on, when it is null. */
+  cut(v, cut) { v.cut = cut ? Math.round(cut.at) : Infinity; v.soft = cut ? Math.max(1, Math.round(v.held ? Math.min(cut.fall, BRIEF * this.rate) : cut.fall)) : 0; v.stop = Math.min(v.long, v.cut + v.soft); }
+  /** A tape that goes on from here in the same way, sample by sample, whatever comes onto this one. Before it does, it calls again(). */
+  copy() { const own = l => l.map(v => ({ ...v, life: v.life && v.life.copy() })); return Object.assign(Object.create(Tape.prototype), this, { waiting: own(this.waiting), voices: own(this.voices), room: this.room && this.room.copy(), free: this.free && this.free.copy(), limiter: this.limiter.copy(), out: [...this.out] }); }
+  again() { this.limiter.again(); return this; }
   /** The key of a voice goes up at this sample: for a note whose end nobody knew when it began. */
-  lift(v, end) { v.end = Math.round(end); v.stop = Math.min(v.stop, v.end + v.fall); }
+  lift(v, end) { v.end = Math.round(end); v.long = v.stop = Math.min(v.stop, v.end + v.fall); }
   /** Up to which sample the notes must be known before next(n): the limiter looks ahead. */
   reach(n) { return (Math.ceil((this.used + n) / BLOCK) + this.limiter.ahead) * BLOCK; }
   /** All has gone out, and nothing sounds any more, also not in the room. The mixing is ahead of the way out. */
@@ -70,7 +76,7 @@ export class Tape {
   }
   /** Adds a voice to a block. Returns true when it goes on after that. */
   play(v, from, l, r, wet) {
-    const { sound: s, at, end, rise, fall, n, off, swell, grow, by } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, shaped = up || down || begun < n || v.life, last = Math.max(1, Math.min(end, v.stop) - at), loud = i => strength(begun + i, last, swell, grow) * (by ? by.from + (by.to - by.from) * i / BLOCK : 1);
+    const { sound: s, at, end, rise, fall, n, off, swell, grow, by } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, ends = from + b > v.cut, shaped = up || down || ends || begun < n || v.life, last = Math.max(1, Math.min(end, v.long) - at), loud = i => strength(begun + i, last, swell, grow) * (by ? by.from + (by.to - by.from) * i / BLOCK : 1);
     if (v.life) v.life.read(one, a, b, (v.from + begun + a) * s.step); else for (let i = a; i < b;) {
       if (begun + i < n) { // the pitch still slides: read between the samples
         const t = kernel(1), to = Math.min(b, n - begun); s.fill(v.from + begun + to + off + TAPS); for (; i < to; i++) { const p = (begun + i) / n; one[i] = between(s.y, Math.round((v.from + begun + i + off * (p + Math.sin(Math.PI * p) / Math.PI)) * PHASES), t); } continue;
@@ -81,6 +87,7 @@ export class Tape {
     if (!shaped) return v.stop > from + BLOCK;
     if (up) { const g = EASE / rise; for (let j = a, to = Math.min(b, rise - begun); j < to; j++) { const x = (begun + j) * g, i = x | 0; one[j] *= ease[i] + (x - i) * (ease[i + 1] - ease[i]); } }
     if (down) { const g = EASE / fall, two = !v.bound; for (let j = Math.max(a, end - from); j < b; j++) { const x = (end + fall - from - j) * g, i = x | 0, e = ease[i] + (x - i) * (ease[i + 1] - ease[i]); one[j] *= two ? e * e : e; } }
+    if (ends) { const g = EASE / v.soft; for (let j = Math.max(a, v.cut - from); j < b; j++) { const x = Math.min(EASE, (v.cut + v.soft - from - j) * g), i = x | 0, e = ease[i] + (x - i) * (ease[i + 1] - ease[i]); one[j] *= e * e; } }
     this.mix(v, one, a, a, b - a, loud(a), loud(b), l, r, wet); return v.stop > from + BLOCK;
   }
   /** Adds m samples of x, from k on, to the block at i, through the tone of the voice. Its gain goes from g to h. */
