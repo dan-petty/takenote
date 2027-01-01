@@ -1,5 +1,5 @@
-// The questions about music and the ways to take part. It tests the six files of data/ideas/, and it writes data/ideas/index.json: node tools/ideas.mjs   (a test fails when the file is old)
-// The index has the names of all questions, and those of the ways to take part that teach an instrument. So the list of the questions, the page of an instrument, its guide to play and the page of a way do not load the 140 KB of their texts.
+// The questions about music and the ways to join in. It tests the six files of data/ideas/, and it writes data/ideas/index.json: node tools/ideas.mjs   (a test fails when the file is old)
+// The index has the names of all questions, and those of the ways to join in that teach an instrument. So the list of the questions, the page of an instrument, its guide to play and the page of a way do not load the 140 KB of their texts.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { faults as grouped } from '../src/core/groups.js'; import { FIELDS, ordered } from '../src/core/ideas.js'; import { MENUS } from '../src/core/join.js'; import { go } from '../src/core/doors.js'; import { json, lib, root } from './data.mjs';
 export const fields = FIELDS.map(f => ({ ...f, ...json(`ideas/${f.id}`, { refs: [], topics: [] }) })), part = json('ideas/take-part', { refs: [], ages: [], ways: [], stay: [], myths: [] }), { tries } = json('ideas/tries', { tries: [] });

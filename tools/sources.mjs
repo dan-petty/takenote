@@ -32,10 +32,10 @@ The texts were written for this project. Each fact has a link to its source, on 
 - Instruments: ${lib.size} instruments with ${refs(facts)} sources, in \`data/instruments/\`.
 - Parts of the models: ${parts.length} models with ${refs(parts)} sources, in \`data/parts/\`.
 - Ensembles: ${ensembles.items.length} ensembles with ${refs([ensembles])} sources, in \`data/ensembles.json\`.
-${plays.length ? `- How to play: the guides and ${plays.reduce((n, f) => n + (f.exercises?.length || 0), 0)} exercises with ${refs(plays)} sources, in \`data/play/\`.\n` : ''}- Ideas: ${questions.length} questions with ${refs(fields)} sources, in \`data/ideas/\`.
+${plays.length ? `- Learn: the guides and ${plays.reduce((n, f) => n + (f.exercises?.length || 0), 0)} exercises with ${refs(plays)} sources, in \`data/play/\`.\n` : ''}- Questions: ${questions.length} questions with ${refs(fields)} sources, in \`data/ideas/\`.
 - Tips for somebody who plays along: ${Object.values(tips.tips).flatMap(Object.values).length} tips with ${refs([tips])} sources, in \`data/tips.json\`.
 - Fingerings for who plays along: ${Object.keys(hands.players).length} players with ${Object.keys(hands.sources).length} sources, in \`data/fingers.json\`.
-- Take part: ${join.ways.length} ways with ${refs([join])} sources, in \`data/ideas/take-part.json\`.
+- Join in: ${join.ways.length} ways with ${refs([join])} sources, in \`data/ideas/take-part.json\`.
 - Regions of the world: ${stories.items.length} stories with ${refs([stories])} sources, in \`data/regions.json\`.
 - The map of the page World: the shapes of the land come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain. \`node tools/land.mjs\` made them simpler. The projection is Equal Earth by B. Šavrič, T. Patterson and B. Jenny, [The Equal Earth map projection](https://doi.org/10.1080/13658816.2018.1504949), 2018.
 - The pages Sound, Range and Score name their sources on the page.

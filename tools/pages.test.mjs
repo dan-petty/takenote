@@ -36,7 +36,7 @@ test('the page of a way has its first step, its advice and its places, and a car
   for (const w of part.ways) { const t = all.get(`way/${w.id}/index.html`); for (const x of [w.what, w.first, ...w.adapt.map(a => a.how), ...w.examples.flatMap(e => [e.name, e.url, e.what])]) assert.ok(t.includes(esc(x)), `${w.id}: ${x.slice(0, 40)}`); assert.equal(t.includes('does not replace a doctor'), !!w.care, w.id); }
   const t = all.get('way/stay/index.html'); for (const x of [...part.stay.map(s => s.do), ...part.ages.map(a => a.says), ...part.myths.map(m => m.truth)]) assert.ok(t.includes(esc(x)), x.slice(0, 40));
 });
-test('a guide to play leads to questions about learning and to a way to take part, and both lead to a guide', () => {
+test('a guide to play leads to questions about learning and to a way to join in, and both lead to a guide', () => {
   const leads = (from, to) => assert.ok(all.get(`${from}/index.html`).includes(`href="../../${to}/"`), `${from} leads to ${to}`);
   for (const id of guides.keys()) { const { asks, way } = learning(index(), id); for (const q of asks) leads(`how-to-play/${id}`, `question/${q.id}`); if (way) leads(`how-to-play/${id}`, `way/${way.id}`); }
   for (const q of index().items) for (const id of guided(q)) leads(`question/${q.id}`, `how-to-play/${id}`); for (const w of index().ways) leads(`way/${w.id}`, `how-to-play/${w.plays[0]}`); for (const s of part.stay) if (s.door) leads('way/stay', pageOf(...s.door.split(':')).slice(0, -1));
