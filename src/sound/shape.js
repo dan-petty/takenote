@@ -1,9 +1,9 @@
 // How a note begins, grows and ends, and which notes bind. A bow, a breath or a voice needs time to start and to stop; a hammer and a finger do not. No browser code, so that node can test it.
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, x) => a + (b - a) * x;
 
-/** The families: seconds from silence to full for a loud short note and for a soft long one, seconds until a long note is quiet, whether notes can bind, and whether the pitch can slide from note to note. */
+/** The families: seconds from silence to full for a loud short note and for a soft long one, seconds until a long note is quiet, whether notes can bind, and who sings. */
 const FAMILIES = {
-  voice: { rise: [.02, .06], fall: .3, binds: true, slides: true, sings: true }, bowed: { rise: [.018, .05], fall: .26, binds: true, slides: true }, slide: { rise: [.014, .035], fall: .2, binds: true, slides: true },
+  voice: { rise: [.02, .06], fall: .3, binds: true, sings: true }, bowed: { rise: [.018, .05], fall: .26, binds: true }, slide: { rise: [.014, .035], fall: .2, binds: true },
   brass: { rise: [.012, .032], fall: .2, binds: true }, reed: { rise: [.012, .028], fall: .17, binds: true }, flute: { rise: [.018, .04], fall: .18, binds: true }, organ: { rise: [.01, .02], fall: .3 }, other: { rise: [.01, .03], fall: .2 },
 };
 const WHO = [

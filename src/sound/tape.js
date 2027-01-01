@@ -3,7 +3,7 @@
 import { Limiter } from './level.js';
 import { Room } from './room.js';
 import { strength } from './shape.js';
-import { between, HALF, kernel, PHASES, stretch, TAPS } from './sinc.js';
+import { HALF, kernel, PHASES, stretch, TAPS } from './sinc.js';
 
 /** The tape is made in blocks of this size, whatever the page asks for: so each size of its pieces gives the same tape. */
 export const BLOCK = 256;
@@ -40,15 +40,14 @@ export class Tape {
   /**
    * A note. at: its first sample on the tape. sound: a Pitched. from: where in the sound it begins. gain. pan: -1 is left, 1 is right. wet: how much of it goes to the room. tone: Hz of a lowpass, or 0.
    * rise: samples from silence to full, 0 for a stroke. end: the sample at which the key goes up, and fall: the samples until it is quiet then; without end it rings until the sound is over. bound: the next note takes over while this one falls, so both cross with the same strength. swell: how much louder the middle is than the ends, .1 is 10 %. grow: [[sample after at, gain]], in this order: the gain goes in a line from point to point, for a note that the score makes louder or softer.
-   * slide: { n, by }: over the first n samples the pitch comes from below (by < 0) or above, by so many parts of the frequency.
-   * life: from alive.js. It reads the recording by itself, also the slide. own: the free strings do not hear it, because the instrument has them itself, or because it is a click.
+   * life: from alive.js. It reads the recording by itself, at a pitch that moves. own: the free strings do not hear it, because the instrument has them itself, or because it is a click.
    * by: { from, to }, the gain of its group at the beginning and at the end of a block, see flow.js. Returns the voice, for lift().
    * cut: { at, fall }, or null: the sample at which the music stops, and the samples until the voice is quiet then. held: a player can end it sooner than a string that rings. click: one of the MetroGnome, which no music ends. heir: the sample at which another note takes over.
    */
-  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, grow = null, slide = null, life = null, own = false, by = null, cut = null, held = false, click = false, heir }) {
-    [at, end, from, rise, fall] = [at, end, from, rise, fall].map(Math.round); const f = lowpass(tone, this.rate), a = (pan + 1) * Math.PI / 4, o = slide ? Math.round(slide.by * slide.n / 2) : 0, n = o && from > TAPS && from + slide.n + Math.abs(o) + TAPS < sound.end ? Math.round(slide.n) : 0, off = n && o;
-    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, grow, by, n, off, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from - off), held, click, heir, cut: Infinity, soft: 0, l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0, life, own, on: true }; v.long = v.stop; this.cut(v, cut);
-    if (!life) sound.want = Math.max(sound.want, from + off + v.stop - at); let i = this.waiting.length; this.waiting.push(v); while (i > 0 && this.waiting[i - 1].at > at) { this.waiting[i] = this.waiting[i - 1]; i--; } this.waiting[i] = v; return v;
+  add({ at, sound, from = 0, gain = 1, pan = 0, wet = 0, tone = 0, rise = 0, end = Infinity, fall = 0, bound = false, swell = 0, grow = null, life = null, own = false, by = null, cut = null, held = false, click = false, heir }) {
+    [at, end, from, rise, fall] = [at, end, from, rise, fall].map(Math.round); const f = lowpass(tone, this.rate), a = (pan + 1) * Math.PI / 4;
+    const v = { at, sound, from, rise, end, fall: Math.max(1, fall), bound, swell, grow, by, stop: Math.min(end + fall, sound.turn ? Infinity : at + sound.end - from), held, click, heir, cut: Infinity, soft: 0, l: gain * Math.SQRT2 * Math.cos(a), r: gain * Math.SQRT2 * Math.sin(a), w: this.room ? gain * wet : 0, b: f ? f[0] : 0, a1: f ? f[1] : 0, a2: f ? f[2] : 0, z1: 0, z2: 0, life, own, on: true }; v.long = v.stop; this.cut(v, cut);
+    if (!life) sound.want = Math.max(sound.want, from + v.stop - at); let i = this.waiting.length; this.waiting.push(v); while (i > 0 && this.waiting[i - 1].at > at) { this.waiting[i] = this.waiting[i - 1]; i--; } this.waiting[i] = v; return v;
   }
   /** The music stops at cut.at, or goes on, when it is null. */
   cut(v, cut) { v.cut = cut ? Math.round(cut.at) : Infinity; v.soft = cut ? Math.max(1, Math.round(v.held ? Math.min(cut.fall, BRIEF * this.rate) : cut.fall)) : 0; v.stop = Math.min(v.long, v.cut + v.soft); }
@@ -76,12 +75,9 @@ export class Tape {
   }
   /** Adds a voice to a block. Returns true when it goes on after that. */
   play(v, from, l, r, wet) {
-    const { sound: s, at, end, rise, fall, n, off, swell, grow, by } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, ends = from + b > v.cut, shaped = up || down || ends || begun < n || v.life, last = Math.max(1, Math.min(end, v.long) - at), loud = i => strength(begun + i, last, swell, grow) * (by ? by.from + (by.to - by.from) * i / BLOCK : 1);
+    const { sound: s, at, end, rise, fall, swell, grow, by } = v, a = Math.max(0, at - from), b = Math.min(BLOCK, v.stop - from), one = this.one, begun = from - at, up = begun < rise, down = from + b > end, ends = from + b > v.cut, shaped = up || down || ends || v.life, last = Math.max(1, Math.min(end, v.long) - at), loud = i => strength(begun + i, last, swell, grow) * (by ? by.from + (by.to - by.from) * i / BLOCK : 1);
     if (v.life) v.life.read(one, a, b, (v.from + begun + a) * s.step); else for (let i = a; i < b;) {
-      if (begun + i < n) { // the pitch still slides: read between the samples
-        const t = kernel(1), to = Math.min(b, n - begun); s.fill(v.from + begun + to + off + TAPS); for (; i < to; i++) { const p = (begun + i) / n; one[i] = between(s.y, Math.round((v.from + begun + i + off * (p + Math.sin(Math.PI * p) / Math.PI)) * PHASES), t); } continue;
-      }
-      let k = v.from + off + begun + i; if (k >= s.end) k = s.end - s.turn + (k - s.end) % s.turn; const m = Math.min(b - i, s.end - k), y = (k + m > s.have && s.fill(k + m), s.y);
+      let k = v.from + begun + i; if (k >= s.end) k = s.end - s.turn + (k - s.end) % s.turn; const m = Math.min(b - i, s.end - k), y = (k + m > s.have && s.fill(k + m), s.y);
       if (shaped) for (let j = 0; j < m; j++) one[i + j] = y[k + j]; else this.mix(v, y, k, i, m, loud(i), loud(i + m), l, r, wet); i += m;
     }
     if (!shaped) return v.stop > from + BLOCK;

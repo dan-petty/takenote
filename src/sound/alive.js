@@ -81,19 +81,19 @@ function steps(way, step, more, most) { const there = n => far(n, step, more) >=
 /** A held note that lives: it reads the recording itself, at a pitch that moves. */
 export class Alive {
   /**
-   * sound: { data: from padded(), loop: in samples }. step: samples of the data for each one of the tape. curve: from curves(). high: Hz of the brightness. slide: as in Tape.add().
+   * sound: { data: from padded(), loop: in samples }. step: samples of the data for each one of the tape. curve: from curves(). high: Hz of the brightness.
    * path, vibrato: [[second, cents], ...], where the pitch goes beside its note, and the turns of its vibrato. Both are smooth, see curved() in shape.js. from: the second of the note at which its sound begins. own: from swaying(), the movement of the recording itself, which is held still.
    */
-  constructor({ data, loop }, step, rate, { roll, curve, high = HIGH, slide = null, path = null, vibrato = null, from = 0, own = null }) {
-    const most = l => (l?.length ? Math.max(0, ...l.map(p => p[1])) : 0); Object.assign(this, { data, loop, step, rate, roll, curve, slide, path, way: path && curved(path), shake: vibrato?.length ? curved(vibrato) : null, from, own, place: 0, t: kernel(step * 2 ** ((most(path) + most(vibrato) + (own ? MOST : 0)) / 1200)) /* nothing folds back at its highest place */, c: 1 - Math.exp(-2 * Math.PI * Math.min(.2, high / rate)), p: -1, n: 0, z: 0, door: null }); this.now = this.look();
+  constructor({ data, loop }, step, rate, { roll, curve, high = HIGH, path = null, vibrato = null, from = 0, own = null }) {
+    const most = l => (l?.length ? Math.max(0, ...l.map(p => p[1])) : 0); Object.assign(this, { data, loop, step, rate, roll, curve, path, way: path && curved(path), shake: vibrato?.length ? curved(vibrato) : null, from, own, place: 0, t: kernel(step * 2 ** ((most(path) + most(vibrato) + (own ? MOST : 0)) / 1200)) /* nothing folds back at its highest place */, c: 1 - Math.exp(-2 * Math.PI * Math.min(.2, high / rate)), p: -1, n: 0, z: 0, door: null }); this.now = this.look();
   }
   /** The same note goes on from here, in another tape. */
   copy() { const roll = this.roll.copy(); return Object.assign(Object.create(Alive.prototype), this, { roll, curve: this.curve.copy(roll) }); }
   /** The next note does not come, so the pitch does not go there. */
   stay() { if (this.path) this.way = curved(this.path = this.path.slice(0, -1)); }
   look() {
-    const { n, slide: s, own } = this, t = n / this.rate, at = t + this.from, { cents, bright, gain } = this.curve(t), x = this.place / EVERY, is = l => { const k = clamp(Math.floor(x), 0, l.length - 2); return mix(l[k], l[k + 1], clamp(x - k)); }, move = cents + (this.way ? this.way(at) : 0) + (this.shake ? this.shake(at) : 0) - (own ? is(own.cents) : 0), g = own ? gain * lin(-is(own.db)) : gain;
-    return [this.step * (s && n < s.n ? 1 + s.by / 2 * (1 + Math.cos(Math.PI * n / s.n)) : 1) * 2 ** (move / 1200), g, g * (lin(bright) - 1)];
+    const { own } = this, t = this.n / this.rate, at = t + this.from, { cents, bright, gain } = this.curve(t), x = this.place / EVERY, is = l => { const k = clamp(Math.floor(x), 0, l.length - 2); return mix(l[k], l[k + 1], clamp(x - k)); }, move = cents + (this.way ? this.way(at) : 0) + (this.shake ? this.shake(at) : 0) - (own ? is(own.cents) : 0), g = own ? gain * lin(-is(own.db)) : gain;
+    return [this.step * 2 ** (move / 1200), g, g * (lin(bright) - 1)];
   }
   /** The next way back: any one that lies ahead, but not the same one again. Only a note that comes near the end of its recording looks for them. */
   next() { const all = doors(this.data, this.loop, this.rate); while (this.p >= all[0].at) this.p -= all[0].lag; const l = all.filter(d => d.at > this.p), other = l.filter(d => d.lag !== this.door.lag), of = other.length ? other : l; this.door = of[Math.floor(this.roll() * of.length)]; }
@@ -120,5 +120,5 @@ export const moves = n => !!(n.path || n.vibrato || n.breath);
  */
 export function alive(n, sound, step, rate, roll, from = 0, pitch = 0) {
   const kind = kindOf(n.id), { path, vibrato, breath } = n; if (!kind || !n.held || !sound.loop || sound.free || sound.answers || (n.dur < LEAST && !moves(n))) return null; const own = dice(roll() * 2 ** 32), air = breath && curved(breath);
-  return new Alive(sound, step, rate, { roll: own, curve: curves({ kind, dur: n.dur, force: n.force, roll: own, bound: !!n.enter, swell: n.swell, grow: n.grow && n.grow.map(([t, g]) => [t / rate, g]), blow: air && (t => air(t + from)) }), high: Math.max(HIGH, 3 * hz(n.note)), slide: n.slide, path, vibrato, from, own: vibrato && pitch ? swaying(sound, pitch, rate) : null });
+  return new Alive(sound, step, rate, { roll: own, curve: curves({ kind, dur: n.dur, force: n.force, roll: own, bound: !!n.enter, swell: n.swell, grow: n.grow && n.grow.map(([t, g]) => [t / rate, g]), blow: air && (t => air(t + from)) }), high: Math.max(HIGH, 3 * hz(n.note)), path, vibrato, from, own: vibrato && pitch ? swaying(sound, pitch, rate) : null });
 }

@@ -4,6 +4,7 @@ import { makes, ofNodes } from './acoustic.js';
 import { stringsOf } from './answer.js';
 import { Gate } from './gate.js';
 import { gainFor, profile, SLICE, USUAL } from './level.js';
+import { reach, throats, TOUCH } from './lines.js';
 import { way } from './live.js';
 import { offline, RATE } from './nodes.js';
 import { heard } from './player.js';
@@ -11,6 +12,7 @@ import { there } from './recipes.js';
 import { familyOf, joint, shape } from './shape.js';
 import { padded } from './sinc.js';
 import { atOnce, gently, pause } from './steps.js';
+import { dice, seedOf } from './tone.js';
 
 const PIECE = .5, FAR = 12, FIRST = 3, LATE = 9000, REST = 60000; // seconds in one piece of the tape, how many of them are ready ahead, how many before the music begins, and the milliseconds without an answer after which the notes are played one by one, and after which a mixer without work goes, with its 100 MB
 const REACH = .45 /* seconds: so much later than the beginning of a piece of the tape the first new note can come, because the mixer looks ahead */, SAFE = .3 /* until the new pieces are there */, MANY = 800; // notes in one message: to pack the 4400 of Bayreuth takes a phone more than 50 ms
@@ -59,31 +61,33 @@ export const sorted = (list, about, rate, voices) => atOnce(sorting(list, about,
 export function* sorting(list, about, rate, voices = MOST) {
   const rest = [], notes = [], used = new Map(), others = [], groups = new Map(), parts = new Map(), moment = e => Math.round(e.at * 2000), low = Math.min; let slurs = false;
   // A part is a voice of the score on one instrument, with what it has to remember from note to note. All parts of an instrument are its group.
-  const part = e => { const k = `${e.voice} ${e.id}`; let p = parts.get(k); if (!p) { const g = groups.get(e.id) ?? { all: [], next: new Map(), family: familyOf(e.id), drum: /timpani|drum/.test(e.id) }; groups.set(e.id, g); parts.set(k, (p = { g, who: parts.size, first: g.all.length, players: 1, chords: new Map(), old: new Map(), last: null, slurs: false })); g.all.push(p); } return p; };
-  for (const e of list) { yield; const p = part(e), t = moment(e); p.chords.set(t, (p.chords.get(t) || 0) + 1); p.players = Math.max(p.players, e.place?.players ?? 1); if (e.slur) slurs = p.slurs = true; }
-  for (const e of [...list].sort((a, b) => a.at - b.at)) {
+  const part = e => { const k = `${e.voice} ${e.id}`; let p = parts.get(k); if (!p) { const g = groups.get(e.id) ?? { all: [], next: new Map(), family: familyOf(e.id), drum: /timpani|drum/.test(e.id) }; groups.set(e.id, g); parts.set(k, (p = { g, who: parts.size, first: g.all.length, players: 1, chords: new Map(), old: new Map(), last: null, k: 0, own: [], from: null, done: new Map() })); g.all.push(p); } return p; };
+  for (const e of list) { yield; const p = part(e), t = moment(e); p.chords.set(t, (p.chords.get(t) || 0) + 1); p.players = Math.max(p.players, e.place?.players ?? 1); if (e.slur) slurs = true; }
+  const order = [...list].sort((a, b) => a.at - b.at); for (const e of order) { const p = part(e); if (p.g.family.sings && e.dur != null && !e.mute) p.own.push(e); } for (const p of parts.values()) { yield; p.from = throats(p.own); }
+  for (const e of order) {
     yield; const s = about.get(e.id), pitch = e.note + (e.bend ?? 0); if (!s) continue; const h = s.files?.list && heard(s, e.note, e.force), rings = !!(h && s.rings), live = h ? e.dur == null && h.near.loop && !rings : ofNodes(s) || e.dur == null;
     if (live || e.mute) { others.push({ at: e.at, long: rings || e.dur == null ? .4 : e.dur, power: (s.gain ?? 1) ** 2 * (h || Object.hasOwn(makes, s.recipe) ? e.force : e.force / FIRM /* measured: with this force most synthesizers have the usual loudness */) ** 2.8, mute: !!e.mute, past: !!e.past, ...(!h && weighed.get(nameOf(e))) }); if (!e.mute && !e.past) rest.push(e); continue; }
-    const p = part(e), { g, last } = p, place = e.place ?? ALONE, held = h ? !!h.near.loop && !rings : HELD.test(s.recipe) && !s.with?.free, several = g.all.length > 1 || p.players > 1, dur = e.dur == null ? null : Math.max(.03, e.dur), release = s.release ?? s.with?.release, sh = held ? shape(e.id, e.force, dur, release) : null, was = p.old.get(e.note), turn = was && !e.peak ? was.turn + 1 : 0; // the same note once more: the mixer varies it
-    const n = { id: e.id, note: e.note, force: e.force, at: e.at * rate, end: dur == null || rings ? Infinity : (e.at + dur) * rate, dur: dur ?? 0, held, pan: place.pan, far: place.far, spread: place.spread, players: held ? place.players : 1, rise: held ? sh.rise * rate : 0, fall: (held && !s.soft ? sh.fall : 1.3 * (release ?? .18)) * rate, enter: 0, bound: false, slide: null, swell: held ? 10 ** ((e.swell ?? 0) / 20) - 1 : 0, grow: held && e.grow ? e.grow.map(([t, g]) => [t * rate, g]) : null, ...(held && { path: e.path, vibrato: e.vibrato, breath: e.breath }), lead: 0, first: p.first, who: p.who, turn, peak: e.peak, i: e.i, past: !!e.past, rings, lies: Math.round((e.lies ?? 0) * rate), cut: e.cut ? { at: e.cut.at * rate, fall: e.cut.fall * rate } : null, w: (e.w ?? e.at + (e.lies ?? 0)) * rate, sounds: null, gain: 0, tone: 0, make: null, more: null };
+    const p = part(e), { g } = p, place = e.place ?? ALONE, held = h ? !!h.near.loop && !rings : HELD.test(s.recipe) && !s.with?.free, several = g.all.length > 1 || p.players > 1, dur = e.dur == null ? null : Math.max(.03, e.dur), release = s.release ?? s.with?.release, sh = held ? shape(e.id, e.force, dur, release) : null, was = p.old.get(e.note), turn = was && !e.peak ? was.turn + 1 : 0; // the same note once more: the mixer varies it
+    const n = { id: e.id, note: e.note, force: e.force, at: e.at * rate, end: dur == null || rings ? Infinity : (e.at + dur) * rate, dur: dur ?? 0, held, pan: place.pan, far: place.far, spread: place.spread, players: held ? place.players : 1, rise: held ? sh.rise * rate : 0, fall: (held && !s.soft ? sh.fall : 1.3 * (release ?? .18)) * rate, enter: 0, bound: false, swell: held ? 10 ** ((e.swell ?? 0) / 20) - 1 : 0, grow: held && e.grow ? e.grow.map(([t, g]) => [t * rate, g]) : null, ...(held && { path: e.path, vibrato: e.vibrato, breath: e.breath }), lead: 0, first: p.first, who: p.who, turn, peak: e.peak, i: e.i, past: !!e.past, rings, lies: Math.round((e.lies ?? 0) * rate), cut: e.cut ? { at: e.cut.at * rate, fall: e.cut.fall * rate } : null, w: (e.w ?? e.at + (e.lies ?? 0)) * rate, sounds: null, gain: 0, tone: 0, make: null, more: null };
     if (rings && was) { ends(was, e, n.at, (s.unpitched || g.drum ? .3 : .08) * rate); n.cuts = was.i; } p.old.set(e.note, n); // a string or a skin that is struck again leaves its old sound
     // Two sounds for each note of a group: the nearest recording and the next one, 6 cents apart. The players of a section and the notes that come again take turns.
     if (h) {
       const two = held && (several || turn > 0), sound = (f, cents) => { const key = s.files[f.note]; used.set(key, f); return { key, hz: hz(f.note + f.cents / 100), step: (s.unpitched ? 1 : 2 ** ((pitch - f.note - f.cents / 100) / 12)) * 2 ** (cents / 1200) }; }; n.gain = h.loud; n.tone = h.hz; n.sounds = [sound(h.near, several ? 2.5 : 0)];
       if (two) { let next = g.next.get(e.note); if (!next) { next = h.near; let far = 4.001; for (const f of s.files.list) { const d = Math.abs(f.note - e.note); if (f !== h.near && d < far) { far = d; next = f; } } g.next.set(e.note, next); } n.sounds.push(sound(next, several ? -3.5 : -2)); }
     } else { const force = e.tone ?? e.force; n.make = s.recipe; n.more = { ...s.with, note: e.note, hz: hz(pitch), force }; n.sounds = held && (several || turn) ? [{ step: several ? 1.0014 : 1 }, { step: .998 }] : [{ step: 1 }]; n.gain = (e.force / force) ** 1.4; }
-    // Does the last note of this part bind to this one? The slurs of the score say so. A score without them says nothing, and then the notes that touch each other bind a little; singers always do.
-    const f = g.family, alone = e.voice !== undefined && p.chords.get(moment(e)) === 1; if (held && f.binds && alone && last?.alone && (e.past || (!last.n.past && n.lies === last.n.lies)) /* the first note after a jump has its own beginning */ && (e.glide || Math.abs(last.note - e.note) > .01) && Math.abs(e.at - last.over) <= .04 && dur > .06 && (e.glide || last.slur || !slurs || (f.sings && !p.slurs))) {
-      const slur = last.slur || !!e.glide, x = low(e.cross ?? joint(slur, low(dur, last.dur)), .4 * dur, .4 * last.dur) * rate, by = pitch - last.pitch; n.enter = slur ? 2 : 1; n.rise = x; n.at -= x / 2; n.lead = x / 2 / rate; ends(last.n, e, n.at, x, true); if (e.glide) glides(last, n, e, 100 * by); else if (slur && f.slides && Math.abs(by) < 8 && dur > .14) n.slide = { by: -Math.sign(by) * (2 ** (low(38, 16 * Math.abs(by)) / 1200) - 1), n: .055 * rate };
-    } p.last = { n, note: e.note, pitch, at: e.at, dur: dur ?? 0, over: e.at + (dur ?? 0), slur: !!e.slur, alone }; notes.push(n);
+    // Does the last note of this part bind to this one? The slurs of the score say so. A score without them says nothing, and then the notes that touch each other bind a little. A singer has one throat: his notes always bind, also in a chord.
+    const f = g.family, sings = f.sings, alone = e.voice !== undefined && p.chords.get(moment(e)) === 1, last = sings ? p.done.get(p.from.get(e)) : alone && p.last?.alone ? p.last : null, luck = dice(seedOf(p.k++, Number(e.voice) || 0))();
+    if (held && f.binds && last && (e.past || (!last.n.past && n.lies === last.n.lies)) /* the first note after a jump has its own beginning */ && (e.glide || Math.abs(last.note - e.note) > .01) && Math.abs(e.at - last.over) <= (sings ? TOUCH : .04) && dur > .06 && (e.glide || sings || last.slur || !slurs)) {
+      const slur = last.slur || sings || !!e.glide, most = low(dur, last.dur), x = low(e.cross ?? joint(slur, most), .4 * most) * rate, by = pitch - last.pitch, half = low(reach(sings, by, luck), .45 * most); n.enter = slur ? 2 : 1; n.rise = x; n.at -= x / 2; n.lead = x / 2 / rate; ends(last.n, e, n.at, x, true); if (e.glide || (slur && Math.abs(by) < (sings ? 13 : 8))) glides(last, n, e, 100 * by, e.glide ?? [-half, half]);
+    } p.last = { n, note: e.note, pitch, at: e.at, dur: dur ?? 0, over: e.at + (dur ?? 0), slur: !!e.slur, alone }; if (sings) p.done.set(e, p.last); notes.push(n);
   }
   const long = notes.reduce((t, n) => Math.max(t, n.at / rate + n.dur), 1) - notes.reduce((t, n) => Math.min(t, n.at / rate), 0), load = most => notes.reduce((t, n) => t + low(most, copies(n.players)) * (low(n.dur, 5) + .3), 0) / long; let most = 4; while (most > 1 && load(most) > voices) most--; for (const n of notes) { n.players = low(most, copies(n.players)); const { at } = n; n.at = n.past || n.lies ? Math.round(at) : Math.max(0, Math.round(at)); n.lead += (at - n.at) / rate; } return { rest, notes, used, others };
 }
 /** Note n ends where the next one, e, begins. When nobody hears that one, because the visitor left it out, this counts only for the loudness. */
 const ends = (n, e, end, fall, bound = n.bound) => (e.past && !n.past ? (n.whole = { end, fall }) : Object.assign(n, { end, fall, bound }));
 /** Both notes follow one line from the old pitch to the new one, `by` cents away, and they cross in its middle. So nobody hears two pitches, and no second attack. */
-function glides({ n: old, at }, n, e, by) {
-  const [from, to] = e.glide, t = e.at - at, line = old.path ?? [[0, 0]], z = line.at(-1)[1], first = n.path?.[0][1] ?? 0; n.path = [[from, z - by], [to, first], ...(n.path ?? []).filter(p => p[0] > to)];
+function glides({ n: old, at }, n, e, by, [from, to]) {
+  const t = e.at - at, line = old.path ?? [[0, 0]], z = line.at(-1)[1], first = n.path?.[0][1] ?? 0; n.path = [[from, z - by], [to, first], ...(n.path ?? []).filter(p => p[0] > to)];
   if (!e.past) { old.path = [...line.filter(p => p[0] < t + from), [t + from, z], [t + to, by + first]]; old.heir = n.w; }
 }
 /** How many players the ear needs for a section of n. */

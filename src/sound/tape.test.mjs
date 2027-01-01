@@ -16,9 +16,8 @@ test('a held note begins and ends without a corner, and a stroke at once', () =>
   const t = new Tape(RATE); t.add({ at: 100, sound: put(flat(RATE)), rise: 960, end: 10100, fall: 4800, gain: .5 }); const [a] = t.next(RATE / 2); assert.equal(a[100], 0); near(a[100 + 480], .5 * Math.SQRT1_2, .002); near(a[1100], .5, 1e-6); near(a[10099], .5, 1e-6); near(a[10100 + 2400], .25, .002); assert.equal(a[14901], 0); assert.equal(t.voices.length, 0); assert.ok(corner(a) < 1e-5);
   assert.equal(one({ sound: put(flat(RATE, .5)) }, 9)[0], .5);
 });
-test('two notes that bind keep their strength, and the slide ends on the note', () => {
+test('two notes that bind keep their strength', () => {
   const t = new Tape(RATE), noise = k => { let a = k; return Float32Array.from({ length: RATE }, () => ((a = (a * 16807) % 2147483647) / 2147483647 - .5) * .5); }; t.add({ at: 0, sound: put(noise(3)), end: 20000, fall: 2400, bound: true }); t.add({ at: 20000, sound: put(noise(7)), rise: 2400 }); const [a] = t.next(40000), usual = rms(a.slice(0, 18000)); for (let i = 19000; i < 24000; i += 1200) near(db(rms(a.slice(i, i + 1200)) / usual), 0, .8);
-  const s = one({ sound: put(sine(1000, RATE).map(v => v / 2)), from: 4000, slide: { n: 2640, by: -.02 } }, 20000); assert.ok(wrong(s.slice(2700, 12700), 1000) < -80); const ups = []; for (let i = 1; i < 2640; i++) if (s[i - 1] < 0 && s[i] >= 0) ups.push(i - s[i] / (s[i] - s[i - 1])); near(RATE / (ups[1] - ups[0]), 980, 4); near(RATE / (ups.at(-1) - ups.at(-2)), 1000, 2); assert.ok(corner(s) < 1.02 * corner(sine(1000, RATE)) / 2);
 });
 test('the lowpass keeps what is low and takes what is high, like the filter of the browser', () => { const power = (hz, tone) => rms(one({ sound: put(sine(hz, RATE).map(v => v / 2)), tone }).slice(4800, 43200)) / Math.SQRT1_2 * 2; near(power(200, 5000), 1, .01); near(power(5000, 5000), 10 ** .05, .01); assert.ok(power(16000, 5000) < .08); near(power(10000, 30000), 1, .001); });
 test('a held note gets softer and louder from point to point, without a step, and the note after it does not', () => {
@@ -44,7 +43,7 @@ test('a soft note of a synthesizer counts less for the loudness of a piece than 
   const power = (id, force) => sort([{ id, note: 60, at: 0, force, mute: id === 'violin' }]).others[0].power; near(power('minimoog', .4) / power('minimoog', .8), power('violin', .4) / power('violin', .8), 1e-9);
 });
 test('a slur binds two notes, a chord, a drum or a pause does not', () => {
-  const two = (a, b) => sort([{ id: 'violin', note: 60, at: 0, ...a }, { id: 'violin', note: 62, at: 1, ...b }]).notes, [a, b] = two({ slur: true }, {}); assert.ok(a.bound); assert.ok(b.at < RATE && b.at > RATE * .96); near(a.end, b.at, 1); near(a.fall, b.rise, 1e-9); assert.ok(a.fall >= .03 * RATE && a.fall <= .07 * RATE); assert.ok(b.slide.by < 0);
+  const two = (a, b) => sort([{ id: 'violin', note: 60, at: 0, ...a }, { id: 'violin', note: 62, at: 1, ...b }]).notes, [a, b] = two({ slur: true }, {}); assert.ok(a.bound); assert.ok(b.at < RATE && b.at > RATE * .96); near(a.end, b.at, 1); near(a.fall, b.rise, 1e-9); assert.ok(a.fall >= .03 * RATE && a.fall <= .07 * RATE); assert.equal(b.path[0][1], -200); assert.equal(b.path.at(-1)[1], 0);
   for (const [x, y] of [[{ slur: true, dur: .9 }, {}], [{ slur: true }, { note: 60 }], [{ slur: true, id: 'grand-piano' }, { id: 'grand-piano' }]]) { const [p, q] = two(x, y); assert.ok(!p.bound && q.at === RATE, JSON.stringify([x, y])); } const { notes } = sort([{ id: 'violin', note: 60, at: 0, slur: true }, { id: 'violin', note: 62, at: 1 }, { id: 'violin', note: 65, at: 1 }]); assert.ok(notes.every(n => !n.bound));
 });
 test('a drum that is struck again leaves its old sound', () => { const id = 'timpani', { notes: [a, b] } = sort([{ id, note: 45, at: 0 }, { id, note: 45, at: 1 }]); assert.equal(a.end, b.at); assert.equal(b.end, Infinity); });
@@ -92,7 +91,7 @@ test('what the free strings do not hear, such as a click, sounds all the same, a
 test('a piece can begin with the same string twice', () => { const [a] = play([{ id: 'harp', note: 60, at: 0 }, { id: 'harp', note: 60, at: 0 }]); assert.ok(a.every(Number.isFinite)); assert.ok(rms(a) > .001); });
 /** How alike two sounds are: 1 is the same wave. */
 const like = (x, y) => { let s = 0; for (let i = 0; i < x.length; i++) s += x[i] * y[i]; return s / x.length / rms(x) / rms(y); };
-test('a note that lives begins like one that does not: at the same place of the recording, and with its slide', () => {
+test('a note that lives begins like one that does not: at the same place of the recording, and with its line', () => {
   const start = (dur, players) => play([{ id: 'cello', note: 60, at: 0, slur: true, voice: 0 }, { id: 'cello', note: 62, at: 1, dur, voice: 0 }].map(e => ({ ...e, place: { pan: 0, far: 0, players, spread: .3 } })))[0].slice(1.02 * RATE, 1.1 * RATE);
   for (const players of [1, 14]) { const v = like(start(1.2, players), start(.95, players)); assert.ok(v > .99, `${players} players: ${v}`); }
 });
