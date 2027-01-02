@@ -46,9 +46,9 @@ export function engrave({ rows, fonts, from, names, number, letters = 11, em: wi
 
 /** The signs that the engraver does not know, drawn as in printed jazz, as the ways of their lines. A fall goes down behind the note, a bend is a dip above it, and a slide under a slur is a line from the last head to this one. a: a note, last: the one before it. The five lines of the staff lie from step 2 to step 10. */
 function bent(a, last, { topLine, bottomLine }) {
-  const marks = a.abcelem?.decoration ?? [], head = a.heads?.[0], out = []; if (!head) return out; const y = step => bottomLine - (step - 2) * (bottomLine - topLine) / 8, n = v => +v.toFixed(1), right = h => h.x + h.w;
-  if (marks.includes('fall')) out.push(`M ${n(right(head) + 2)} ${n(y(head.pitch) + 1)} c 5 0 8 4 9 11`); if (marks.includes('bend')) out.push(`M ${n(head.x - 2)} ${n(Math.min(topLine, y(a.top)) - 9)} c 2 7 ${n(head.w + 2)} 7 ${n(head.w + 4)} 0`);
-  if (marks.includes('glide') && last) out.push(`M ${n(right(last.heads[0]) + 3)} ${n(y(last.heads[0].pitch))} L ${n(head.x - 3)} ${n(y(head.pitch))}`); return out;
+  const marks = a.abcelem?.decoration ?? [], head = a.heads?.[0], out = []; if (!head) return out; const y = step => bottomLine - (step - 2) * (bottomLine - topLine) / 8, n = v => +v.toFixed(1), parts = a => a.children.filter(c => /^(noteheads|accidentals|dots)/.test(c.c)), left = Math.min(...parts(a).map(c => c.x)), right = a => Math.max(...parts(a).map(c => c.x + c.w));
+  if (marks.includes('fall')) out.push(`M ${n(right(a) + 2)} ${n(y(head.pitch) + 1)} c 5 0 8 4 9 11`); if (marks.includes('bend')) out.push(`M ${n(head.x - 2)} ${n(Math.min(topLine, y(a.top)) - 9)} c 2 7 ${n(head.w + 2)} 7 ${n(head.w + 4)} 0`);
+  if (marks.includes('glide') && last) out.push(`M ${n(right(last) + 3)} ${n(y(last.heads[0].pitch))} L ${n(left - 3)} ${n(y(head.pitch))}`); return out;
 }
 
 const PIECE = 40000;
