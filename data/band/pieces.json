@@ -479,7 +479,7 @@
     "usual": 56
    },
    "tip": "The MetroGnome counts six short beats. You can feel two long ones in each bar. In the steps with a dot the first note is long, the second very short and the third in between. Breathe at the commas.",
-   "listen": "The viola da gamba plays nearly the same bass again and again. In the first half it begins on E, and in the second half on G. Can you hear how the color changes?",
+   "listen": "The viola da gamba plays nearly the same bass again and again. In the first half it begins on the home note, and in the second half on another one. Can you hear how the color changes?",
    "learn": [
     "6/8 with a dotted note",
     "a minor key",
@@ -490,7 +490,7 @@
      "bar": 1,
      "up": 0.5,
      "name": "The quiet half",
-     "listen": "The tune begins low and soft, over a bass that begins on E."
+     "listen": "The tune begins low and soft, over a bass that begins on the home note."
     },
     {
      "bar": 9,
