@@ -1,11 +1,11 @@
 // The front of a synthesizer, 1968 to 1999: matte black with thin turquoise lines, a floor of dark purple, true colors in flat light, and only what sounds glows. Its light is yellow: a red one looks like wood to a person who does not see red and green well.
 import { STUFF, TAKE, base, roles, type } from './lib.js';
-const ink = '#c8ece8', paper = '#1c1d1d', first = '#45bdb6', second = '#c9489a', led = '#ffec28';
+const ink = '#c8ece8', paper = '#1c1d1d', first = '#45bdb6', second = '#c9489a', third = '#7f7aa6', quiet = '#2f4a4a', led = '#ffec28';
 export default {
   ...base, id: 'panel', name: 'Panel', scheme: 'dark', note: 'Matte black with turquoise print, magenta and yellow lights, from the synthesizers of the 1970s and 1980s', glow: 1.1, reach: 44, fine: .6,
-  css: { paper, ink, soft: '#9db5b3', second, signal: '#ffe94a', font: type('Barlow', 'system-ui, sans-serif'), label: type('Barlow', 'system-ui, sans-serif'), size: '15.5px', 'label-size': '15px', line: 1.1, display: '"Baumans", "Barlow", sans-serif', 'head-weight': 400, 'key-white': '#d9d5d2', 'key-black': '#0d0e0e' },
+  css: { paper, ink, soft: '#9db5b3', second, third, quiet, signal: '#ffe94a', font: type('Barlow', 'system-ui, sans-serif'), label: type('Barlow', 'system-ui, sans-serif'), size: '15.5px', 'label-size': '15px', line: 1.1, display: '"Baumans", "Barlow", sans-serif', 'head-weight': 400, 'key-white': '#d9d5d2', 'key-black': '#0d0e0e' },
   edge: { sil: 1.5, part: 1, crease: .8, creaseCos: .82, jump: 6 }, light: [-.35, .9, .3], roles: roles(ink, led, first, '#0d0e0e'),
-  uniforms: { uPaper: paper, uLine: ink, uLed: led, uFirst: first, uSecond: second, uPlate: '#3a2140', uWall: '#b9a9cf' },
+  uniforms: { uPaper: paper, uLine: ink, uLed: led, uFirst: first, uThird: third, uSecond: second, uPlate: '#3a2140', uWall: '#b9a9cf' },
   paint: `${TAKE}${STUFF}
   // A tube with one bright trace on its grid.
   vec3 tube(G g){

@@ -9,7 +9,7 @@ const UPPER = .29, LOWER = .3, HEAD = .112, SEAT = .46; // arm, forearm with the
 /** The one sign of its time that a player on a stage has: a ruff, a wide coat with a collar, or only a collar. A pop group of today has none. kind: the kind of the ensemble, because a dance band wears a suit. */
 export const dressOf = (year, kind = '') => (/rock|electronic|studio/.test(kind) ? null : /jazz/.test(kind) ? 'suit' : year < 1640 ? 'doublet' : year < 1795 ? 'coat' : 'tails');
 /** What a cloth is made of, by its tone: dark ones have the first color of a style, the others the second one, and a light one is only white. */
-export const wearOf = tone => ({ ...(tone < .35 ? M.paint : tone < .75 && M.leather), tone });
+export const wearOf = tone => ({ ...(tone < .3 ? M.paint : tone < .48 ? M.leather : tone < .75 && M.linen), tone });
 /** The elbow of an arm from the shoulder s to the hand h. out: where the elbow points. */
 export function elbow(s, h, out) {
   const S = new T.Vector3(...s), H = new T.Vector3(...h), d = H.clone().sub(S), l = Math.min(d.length(), (UPPER + LOWER) * .999); d.normalize(); const a = (UPPER ** 2 - LOWER ** 2 + l * l) / (2 * l), q = Math.sqrt(Math.max(0, UPPER ** 2 - a * a)), o = new T.Vector3(...out); o.addScaledVector(d, -o.dot(d)).normalize();
