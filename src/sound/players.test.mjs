@@ -1,6 +1,6 @@
 // node --test src/sound/players.test.mjs   how players shape their notes: shape.js, express.js and places.js
-import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { express, ground, hurries, MOST, tempo } from './express.js'; import { placesOf, soundOf } from './places.js'; import { familyOf, joint, shape } from './shape.js';
+import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import { express, ground, hurries, MOST, tempo } from './express.js'; import { placesOf, soundOf } from './places.js'; import { familyOf, joint, shape } from './shape.js'; const { parse } = await import('../core/score.js');
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}.json`, import.meta.url), 'utf8')), S = read('sounds').items, bands = read('ensembles').items, near = (a, b, d) => assert.ok(Math.abs(a - b) <= d, `${a} is not ${b}`);
 const bars = n => Array.from({ length: n }, (_, i) => ({ n: i + 1, at: 2 * i })), line = (n, long = .5, more = () => ({})) => Array.from({ length: n }, (_, i) => ({ voice: 0, id: 'violin', note: 60 + [0, 2, 4, 5, 7, 5, 4, 2][i % 8], start: i * long, dur: long - .02, force: .6, ...more(i) }));
 
@@ -26,6 +26,13 @@ test('a plucked string has the sound of one player or of a section, and each of 
 });
 test('the tempo moves in phrases and slows down at the end, and the way back to the score is exact', () => {
   const { at, back } = tempo(32, bars(16), 31.5); for (let s = 0; s <= 32; s += .37) near(back(at(s)), s, 1e-9); const speed = s => .1 / (at(s + .1) - at(s)); for (let s = 0; s < 28; s += .5) near(speed(s), 1, .02); assert.ok(speed(4) > speed(.2)); assert.ok(speed(31.4) < .85 && speed(31.4) > .7); for (let s = 0; s < 32; s += .1) assert.ok(at(s + .1) > at(s));
+});
+test('at a slow speed a breath, a gap and a shift last as long for the ear as at full speed, and no longer', () => {
+  for (const id of ['come-again', 'canon', 'vienna-1781', 'maple-leaf-rag']) { const { events, bars } = parse(fs.readFileSync(new URL(`../../data/scores/${id}.abc`, import.meta.url), 'utf8')), at_ = speed => express(events, { bars, speed }), end = Math.max(...events.map(e => e.start)) - 3 /* the slower end is a part of the music */, full = at_(1), much = (x, speed) => x.notes.filter(n => n.e.start < end).map(n => [(n.start - n.e.start) / speed, n.e.dur ? (x.at(n.e.start + Math.min(n.e.dur, n.e.long) /* under a slur it goes on a moment */) - n.start - n.dur) / speed : 0]), most = much(full, 1);
+    for (const speed of [.5, 1.5]) { const now = much(at_(speed), speed); now.forEach((n, i) => n.forEach((v, k) => { if (speed < 1) near(v, most[i][k], .004); else assert.ok(Math.abs(v) <= Math.abs(most[i][k]) + .001, `${id} ${speed}: ${v}, and ${most[i][k]} at full speed`); })); } }
+});
+test('a dot is no rest: a phrase goes on over it, and ends where the score has a rest', () => {
+  const loud = l => express(l, { bars: bars(8) }).notes.map(n => n.force / n.e.force), list = dur => line(16, .5, () => ({ note: 60, dur, long: .5 })).map(e => (e.start >= 4 ? { ...e, start: e.start + 1 } : e)), even = loud(list(.5)), dots = loud(list(.25)); dots.forEach((v, i) => near(v, even[i], 1e-9));
 });
 test('a single note moves at most 15 ms against the curve of all, so nothing drifts', () => { const e = line(64), { notes, at, back } = express(e, { bars: bars(16) }); notes.forEach((n, i) => { assert.equal(n.e, e[i]); near(n.start, at(e[i].start), MOST + 1e-9); near(back(n.start), e[i].start, .02); }); assert.ok(new Set(notes.map(n => (n.start - at(n.e.start)).toFixed(5))).size > 40); });
 test('the same piece is played the same each time, and a machine as it is written', () => { const e = line(40); assert.deepEqual(express(e, { bars: bars(10) }).notes, express(e, { bars: bars(10) }).notes); const { notes, at } = express(e, { bars: bars(10), free: false }); for (const [i, n] of notes.entries()) assert.deepEqual([n.start, n.dur, n.force, n.swell], [e[i].start, e[i].dur, e[i].force, 0]); assert.equal(at(7), 7); });
