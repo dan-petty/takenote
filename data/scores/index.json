@@ -116,7 +116,7 @@
     },
     {
      "bar": 3,
-     "name": "Down again",
+     "name": "One step down",
      "listen": "The deep note stays, and at the end the highest note goes back to where it began."
     }
    ],
@@ -155,7 +155,7 @@
     },
     {
      "bar": 7,
-     "name": "They change places",
+     "name": "The recorders swap",
      "listen": "Now the second recorder holds the long note, and the first one runs."
     },
     {
@@ -165,7 +165,7 @@
     },
     {
      "bar": 19,
-     "name": "Down again",
+     "name": "The violin goes down",
      "listen": "The quick notes of the solo violin sink lower in each bar."
     }
    ],
@@ -986,12 +986,12 @@
     },
     {
      "bar": 5,
-     "name": "Higher",
+     "name": "A higher start",
      "listen": "The deep brass starts from a higher note and climbs further."
     },
     {
      "bar": 9,
-     "name": "Higher again",
+     "name": "Up to the top",
      "listen": "The same long tune starts once more, and now it reaches its highest note."
     },
     {
@@ -1165,7 +1165,7 @@
     },
     {
      "bar": 3,
-     "name": "Higher",
+     "name": "The highest note",
      "listen": "The flute climbs to its highest note, and then it sinks and becomes softer."
     }
    ],
@@ -1666,8 +1666,8 @@
     },
     {
      "bar": 5,
-     "name": "The long chords",
-     "listen": "The guitar changes to long chords, a little louder, and the last one fills a whole bar."
+     "name": "To the long chords",
+     "listen": "First the groove comes again. Then the guitar changes to long chords, a little louder, and the last one fills a whole bar."
     }
    ],
    "also": []
