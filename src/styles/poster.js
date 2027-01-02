@@ -1,16 +1,17 @@
-// A silkscreen poster for an orchestra: opaque inks on night blue, salmon pink in front. No outlines: a light side, a dark side, and a hard border between them. A dark thing on dark ground shows only by its light edge.
+// A silkscreen poster for an orchestra: opaque inks on night blue, salmon pink in front, and a gray sea green for what is large. No outlines: a light side, a dark side, and a hard border between them. A dark thing on dark ground shows only by its light edge.
 import { TAKE, base, roles, type } from './lib.js';
-const ink = '#ffc2b4', paper = '#152046', second = '#7d95d6', sound = '#ffe83a';
+const ink = '#ffc2b4', paper = '#152046', second = '#7d95d6', third = '#7da3a6', quiet = '#3a4a74', sound = '#ffe83a';
 export default {
   ...base, id: 'poster', name: 'Poster', scheme: 'dark', note: 'Flat inks, salmon pink and blue, on night blue, from the silkscreen posters for orchestras of the 1930s', fine: .7,
-  css: { paper, ink, soft: '#c6a5b8', second, signal: sound, font: type('League Spartan', 'system-ui, sans-serif'), label: type('League Spartan', 'system-ui, sans-serif'), size: '16px', 'label-size': '15px', line: 1.2, display: '"Limelight", "League Spartan", serif', 'head-weight': 400, 'key-white': '#f0e6d2', 'key-black': '#0b0e20' },
+  css: { paper, ink, soft: '#c6a5b8', second, third, quiet, signal: sound, font: type('League Spartan', 'system-ui, sans-serif'), label: type('League Spartan', 'system-ui, sans-serif'), size: '16px', 'label-size': '15px', line: 1.2, display: '"Limelight", "League Spartan", serif', 'head-weight': 400, 'key-white': '#f0e6d2', 'key-black': '#0b0e20' },
   light: [-.55, .75, .35], roles: roles(ink, sound, '#cf9445', '#0b0e20'),
-  uniforms: { uPaper: paper, uFloor: '#1e2f63', uDrop: '#0e1531', uCream: '#f0e6d2', uTan: '#cf9445', uRed: '#c4472d', uWood: '#7a4226', uFirst: '#ffaea0', uPlum: '#8c4f86', uSecond: second, uDeep: '#3a4d9c', uBlack: '#0b0e20', uSun: sound, uWall: '#9a78a8' },
+  uniforms: { uPaper: paper, uFloor: '#1e2f63', uDrop: '#0e1531', uCream: '#f0e6d2', uTan: '#cf9445', uRed: '#c4472d', uWood: '#7a4226', uFirst: '#ffaea0', uPlum: '#8c4f86', uSecond: second, uThird: third, uDeep: '#3a4d9c', uBlack: '#0b0e20', uSun: sound, uWall: '#9a78a8' },
   paint: `${TAKE}
   // Two inks for each material: a light one and a dark one. Brown is only for wood: its dark side, and dark wood.
   void inks(G g, out vec3 a, out vec3 b){
     int m = g.mat; float t = g.tone; a = uCream; b = uSecond; if ((m == M_EBONY || ((m == 0 || m == M_SILVER) && t < .32)) && g.kind != CUT) a = b = uBlack; else if (m == M_WALL) { a = uWall; b = uWall * .6; } else if (m == M_MARK) a = b = uTan; else if (display(g) || m == M_GRIZZLED) a = b = uSecond;
     else if (m == M_PAINT) { a = uFirst; b = uPlum; } else if (m == M_CLOTH || (m == M_FELT && t < .6)) { a = t < .35 ? uDeep : uSecond; b = t < .35 ? uBlack : uDeep; }
+    else if (m == M_CALM) { a = uThird; b = mix(a, uPaper, .55); }
     else if (m == M_TAN) { a = mix(uCream, uTan, .3); b = mix(uCream, uTan, .8); } else if (m == M_ROSEWOOD) { a = uWood; b = uBlack; } else if (m == M_VARNISH) { a = uRed; b = uWood; } else if (m == M_COPPER || m == M_RED) { a = uRed; b = uBlack; } else if (m == M_BRASS) { a = uTan; b = uRed; } else if ((m == M_SPRUCE && t < .78) || (m == M_BOXWOOD && t < .6)) { a = uTan; b = uWood; } else if (m == M_SPRUCE || m == M_BOXWOOD || m == M_GUT) b = uTan;
     else if (m == M_SCREEN || ((m == 0 || m == M_SILVER) && t < .6)) { a = uSecond; b = uBlack; }
   }
