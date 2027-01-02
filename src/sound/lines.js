@@ -68,7 +68,7 @@ function shakes(all, wide, roll) {
 /** The points of a line that one note needs, in its own time. */
 const during = (line, e) => { const a = line.findLastIndex(p => p[0] < e.at - .3), b = line.findIndex(p => p[0] > e.at + e.dur + .6); return line.slice(Math.max(0, a), b < 0 ? undefined : b + 1).map(([t, v]) => [t - e.at, v]); };
 /** A breath closes at the end of a note: seconds from -3 to -20 dB, and half of them up to .08 more. The singers took .11 to .13 s, and in the whole songs .1 to .2. */
-const CLOSE = .09, BRIEF = .3 /* seconds */;
+const CLOSE = .09, BRIEF = .3 /* seconds */, SHARE = .25 /* of the dip between two notes for a choir and an overtone singer: a choir does not get softer as one man, and under the melody of the other one his drone goes on */;
 /**
  * How he goes from one note to the next, `by` half steps away: { glide, dip }. glide: [from, to], seconds around the start of the new note in which the pitch goes there. dip: how much softer he is in the middle of it, in dB. dur: the shorter one of the two notes.
  * Measured in eight recordings of "Der Leiermann" and in 20 trained singers, see docs/SOUND.md. 10 to 90 % of the way take 40 to 70 ms for one or two half steps, 50 to 100 for three or four, and 80 to 125 for a wider leap up, all of it in notes of about .4 s. Long notes have more time for it.
@@ -87,7 +87,7 @@ function blows(dur, before, after, roll) {
   const breath = [], note = { breath }, close = CLOSE + .08 * roll(), top = Math.min(.38 * dur, .16), low = Math.max(.76 * dur, dur - .14);
   if (before == null) { const a = -(note.early = EARLY), slow = mix(.7, 1.2, roll()) * Math.min(1, .5 + dur); breath.push([a, -15], [a + .03 * slow, -10.5], [a + .08 * slow, -6.5], [a + .17 * slow, -2]); note.path = [[a, (roll() < .9 ? -1 : .6) * (40 + 80 * roll())], [a + Math.min(.1 + .1 * roll(), .6 * dur), 0]]; } else breath.push([0, -before]);
   if (top > breath.at(-1)[0] + .02) breath.push([top, 0]);
-  if (after == null) { const a = Math.max(breath.at(-1)[0] + .02, dur - .8 * close); breath.push([a, -1], [a + .25 * close, -3], [a + .85 * close, -11], [a + 1.25 * close, -20], [a + 1.25 * close + .04, -45]); } else { if (low > breath.at(-1)[0] + .02) breath.push([low, -1.4]); breath.push([Math.max(dur, breath.at(-1)[0] + .02), -after]); }
+  if (after == null) { const a = Math.max(breath.at(-1)[0] + .02, dur - .8 * close); breath.push([a, -1], [a + .25 * close, -3], [a + .85 * close, -11], [a + 1.25 * close, -20], [a + 1.25 * close + .04, -45]); } else { if (low > breath.at(-1)[0] + .02) breath.push([low, -Math.min(1.4, after)]); breath.push([Math.max(dur, breath.at(-1)[0] + .02), -after]); }
   return note;
 }
 /**
@@ -99,7 +99,7 @@ export function sing(notes, from, id, seed) {
   const own = new Map(), steps = new Map(), next = new Map([...from].map(([e, last]) => [last, e])), usual = notes.reduce((t, e) => t + e.note, 0) / notes.length, lin = d => 10 ** (d / 20), force = e => e.force ?? .5; let sum = 0, long = 0;
   phrases(notes, from).forEach((all, k) => {
     const vibrato = shakes(all, WIDE[id] ?? 0, dice(seedOf(seed, k))), roll = dice(seedOf(seed, k, 1)), at = i => force(all[i] ?? all[i < 0 ? 1 : all.length - 2] ?? all[0]); all.forEach((e, i) => {
-      const last = from.get(e), by = last ? e.note - last.note : 0, u = i / Math.max(3, all.length - 1), one = dice(seedOf(seed, k, i, 2)); if (last) steps.set(e, { ...(Math.abs(by) < .01 || Math.abs(by) > 12.5 || !goes(last, e) ? { dip: AGAINST + 2 * one() } : step(by, Math.min(last.dur, e.dur), one)), fresh: !joins(last, e) });
+      const last = from.get(e), by = last ? e.note - last.note : 0, u = i / Math.max(3, all.length - 1), one = dice(seedOf(seed, k, i, 2)); if (last) { const go = Math.abs(by) < .01 || Math.abs(by) > 12.5 || !goes(last, e) ? { dip: AGAINST + 2 * one() } : step(by, Math.min(last.dur, e.dur), one); steps.set(e, { ...go, dip: go.dip * (/choir|overtone/.test(id) ? SHARE : 1), fresh: !joins(last, e) }); }
       const line = -LUCK * roll() - FALL * (u < TOP ? (TOP - u) / 2 : u - TOP) / (1 - TOP), calm = ((at(i - 1) + 2 * at(i) + at(i + 1)) / 4 / at(i)) ** (1.4 * CALM); own.set(e, { vibrato: during(vibrato, e), loud: lin(line + OCTAVE * (e.note - usual) / 12) * calm });
     });
   });
