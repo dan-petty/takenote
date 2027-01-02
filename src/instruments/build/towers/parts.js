@@ -1,6 +1,6 @@
 // What the seven towers of the MetroGnome have in common, so that one sees the same hands in each: how high they are, his doors, windows with light behind them, ladders, stones, moss, and the toadstool that stands by each house. Nothing is quite even, and always in the same way.
 // The numbers of each tower are meters for somebody of .7 m with his hat, and TOWER.scale makes both larger. A tower looks to +z as he does, and its middle on the ground is 0, 0, 0. Angles are in degrees, from the front to his left side, +x.
-import { M, shade } from '../../../core/materials.js';
+import { M, shade, soft } from '../../../core/materials.js';
 import { longAxis } from '../../../core/engine.js';
 import { skin } from '../shapes.js';
 /** The frame of all towers. scale: so much larger both stand on the page, and then his hat ends about 1.96 m above the floor: nearly all players see him over the heads in front of them. tools/crowd.test.mjs measures it. All other numbers here and in the towers are without it. high: where he stands above the ground. size: how much larger he is than build/gnome.js, so he is .7 m tall with his hat. free: the radius of the level place for his feet and, in his bow, for the tails of his coat. wide: how far a tower goes from its middle; its steps, roots, stones and toadstools, up to .2 high, may go to foot. over: how much may rise above his floor, beside him or behind him. ahead: the same in front of him. */
@@ -45,7 +45,7 @@ export function parts(kit) {
     /** A ladder from a to b. Its rungs are level, and one hangs. */
     ladder({ a, b, w = .11, n = 5, hint = M.spruce, r = .0095 }) { const side = s => (p, k) => [p[0] + s * w / 2 * k, p[1], p[2]], L = side(-1), R = side(1), mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t); return group(bar(L(a, 1.12), L(b, .94), r, hint), bar(R(a, 1.12), R(b, .94), r, hint), row(n, i => { const t = (i + .7) / (n + .25), p = L(mix(a, b, t), 1.2), q = R(mix(a, b, t), 1.2); q[1] += i === 1 ? -.012 : .003; return bar(p, q, r * .8, hint, 5); })); },
     /** A cushion of moss, r wide and h high. */
-    moss(r, h, seed = 0) { const o = ball(1, shade(M.felt, [.03, -.04, 0][seed % 3]), 10); o.geometry.scale(r, h, r * (.8 + .3 * dice(seed))).rotateY(seed * 1.3); return o; },
+    moss(r, h, seed = 0) { const o = ball(1, soft(shade(M.felt, [.03, -.04, 0][seed % 3]), 'wool'), 10); o.geometry.scale(r, h, r * (.8 + .3 * dice(seed))).rotateY(seed * 1.3); return o; },
     /** The toadstool that stands by each house: h high, with a cap of the radius r. */
     toadstool: (h = .11, r = .055, tilt = .12, cap = M.red) => turn(group(cyl(r * .42, r * .28, h, M.white, 10), at(revolve([[0, 0], [r * .8, -.004], [r, .012], [r * .82, r * .55], [r * .4, r * .85], [0, r * .92]], { crease: .3 }, cap, 16), 0, h - .01, 0)), tilt, 0, -tilt),
     /** A stone of a field: round, with flat sides. It stands on y = 0. */
