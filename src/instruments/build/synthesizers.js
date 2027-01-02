@@ -4,8 +4,8 @@ import { M, shade } from '../../core/materials.js';
 
 const { sin, cos, PI, max, min, hypot } = Math, WHITE = [0, 2, 4, 5, 7, 9, 11], P = pts => pts.map(p => p.map(v => v / 1000));
 export const mm = v => v / 1000, clamp = (v, a = 0, b = 1) => min(b, max(a, v)), mix = (a, b, t) => a + (b - a) * t, soft = t => { const q = clamp(t); return q * q * (3 - 2 * q); };
-/** The styles have no red apart from the sound. This one is a red brown on small pieces. */
-export const RED = { ...M.varnish, tone: .5 };
+/** Red plastic on small pieces: it is no wood, and never the color of sound. */
+export const RED = M.red;
 /** A box that stands on y with its middle at x, z. */
 export const block = (w, h, d, hint, x = 0, y = 0, z = 0) => { const m = box(mm(w), mm(h), mm(d), hint); m.geometry.translate(mm(x), mm(y), mm(z)); return m; };
 /** A profile [[z, y], ...] that goes from x0 to x1. */
