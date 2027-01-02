@@ -38,7 +38,7 @@ const ROOM = 3;
 const LONG = [.2, .05, .45], LATE = .2, FULL = .4, QUICK = .12 /* the same where the score has no mark for it */;
 /**
  * The way of the bar in notes that one stroke of the pick plays, as the line of the pitch: [[second, cents beside the first note], ...]. notes: [{ note, at, dur, marks }]: behind the first one the bar goes to the next note, and the string is not plucked again. scoop: half steps from which a slide comes up. vibrato: [times in a second, cents to each side].
- * Measured in six free recordings of Hawaiian guitars, four of them from 1915 to 1920 and of Aloha Oe: a slide over about a half step takes .11 seconds from 10 to 90 percent of its way, and a longer one .2 to .3. The bar trembles 5.7 to 6.6 times in a second, 30 to 36 cents to each side. Ours is a little smaller: that is our choice.
+ * Measured in six free recordings of Hawaiian guitars, four of them from 1915 to 1922 and of Aloha Oe: a slide over about a half step takes .11 seconds from 10 to 90 percent of its way, and a longer one .2 to .3. The bar trembles 5.7 to 6.6 times in a second, 30 to 36 cents to each side. Ours is a little smaller: that is our choice.
  */
 export function bar(notes, { scoop = 1, vibrato: [speed, wide] = [5.9, 34], seed = 1 } = {}) {
   const roll = dice(seed), [first] = notes, all = notes.map(n => ({ ...n, t: n.at - first.at, to: 100 * (n.note - first.note), has: mark => !!n.marks?.some(m => m.mark === mark) })), way = [], waves = []; let more = null;

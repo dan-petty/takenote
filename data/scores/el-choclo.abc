@@ -3,6 +3,7 @@ T:El choclo, bars 5-24
 C:Ángel Villoldo
 % Notes: El choclo, tango for piano, set by Tony Wilkinson, 2010, CC BY 3.0: https://imslp.org/wiki/El_Choclo_(Villoldo,_%C3%81ngel_Gregorio) (No. 85434), read from the copy https://archive.org/details/imslp-choclo-villoldo-ngel-gregorio  Typed by hand, and read a second time.
 % It was first played in Buenos Aires in 1903. Changed for this page: the right hand goes to bandoneon and violin, and in bars 5 to 8 and 21 to 24 the bandoneon also has the tune one octave lower. The left hand stays with the piano, and the double bass has its lowest notes, and in the last chord the D below. The chords of the bandoneon in bars 17 to 20 are written for this page, from the harmony of the left hand.
+% The two slides of the violin are ours. In the tango a violin slides up into the first note of a phrase or of a bar. The bandoneon has reeds of steel, and its notes do not slide.
 % Tempo: the print has no number. 66 is our choice. Its only sign of loudness is the mf before bar 9.
 %%setbarnb 5
 M:2/4
@@ -14,8 +15,8 @@ V:P name="Grand piano, left hand" clef=bass loud=-7
 V:B name="Double bass" clef=bass loud=-4
 K:D
 V:V
-!mf!g2e2c2g2 | f2d2B2f2 | e2c2^A2c2 | B2F2 z4 || [K:Dm] z8 | z8 | z8 | z8 |
-z8 | z8 | z8 | z4 z!mf!A(AB) | (BA)(Ad) (df)(fb) | (3(bc'b) a2 za(ad') | (d'a)(a^f) (fa)(ac') | (3(c'd'c') b2 zB(Bb) |
+!mf!!slide!g2e2c2g2 | f2d2B2f2 | e2c2^A2c2 | B2F2 z4 || [K:Dm] z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z4 z!mf!A(AB) | (BA)(Ad) (df)(fb) | (3(bc'b) a2 za(a!slide!d') | (d'a)(a^f) (fa)(ac') | (3(c'd'c') b2 zB(Bb) |
 (ba)(ag) (gf)(fe) | (3(efe) dd dfed | (3(ded) ^ce egfe | !>![Fd]2z2 z4 |]
 V:D
 !mf![Gg]2[Ee]2[Cc]2[Gg]2 | [Ff]2[Dd]2[B,B]2[Ff]2 | [Ee]2[Cc]2[^A,^A]2[Cc]2 | [B,B]2[F,F]2 B=A(A_B) || [K:Dm] (BA)(Ad) (df)(fb) | (3(bc'b) a2 za(ad') | (d'a)(af) (fg)(gf) | (3(fgf) e2 zA(AB) |

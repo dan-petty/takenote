@@ -119,6 +119,7 @@ for (const p of pieces) test(`the score of ${p.id}: no warning, 8 to 40 seconds 
 test('a staff cannot show a scale of its own: a piano plays these notes, and the page says why', () => {
   const x = [...lib.values()].find(x => x.tones), r = parse(`${head(`V:1 name="${x.name}"\n`)}V:1\nC4 |]\n`, { lib }); assert.equal(r.voices[0].id, 'grand-piano'); assert.ok(r.events.every(e => e.id === 'grand-piano')); assert.match(r.warnings.join(), /staff cannot show the scale/); assert.ok(r.warnings.join().includes(x.name));
 });
+test('a comma stands behind its note, and behind the last part of a tied one', () => { const r = parse(`${head('V:1 name="Trumpet"\n')}V:1\n!breath!C2 D2- !breath!D2 E2 |]\n`, { lib }); assert.deepEqual(r.warnings, []); assert.deepEqual(r.events.map(e => !!e.breath), [true, true, false]); });
 test('a note can have several marks, and each part of a tied note its own ones', () => {
   const r = parse(`${head('V:1 name="Trumpet"\n')}V:1\n!slide!!fall!C !accent!!bend!D2- !fall!D | !fall![CE]4 |]\n`, { lib }), says = r.events.map(e => (e.marks ?? []).map(m => m.mark).join()); assert.deepEqual(r.warnings, []); assert.deepEqual(says, ['slide,fall', 'bend,fall', 'fall', 'fall']);
   const [, d] = r.events, [bend, fall] = d.marks; assert.equal(bend.at, 0); assert.ok(Math.abs(fall.at - bend.long) < 1e-9 && Math.abs(fall.at + fall.long - d.long) < 1e-9); assert.ok(d.accent); assert.ok(!r.events[0].accent); assert.ok(parse(`${head('')}C !wobble!D |]\n`).warnings.join().includes('!wobble!'), 'a mark that nobody knows is still told');

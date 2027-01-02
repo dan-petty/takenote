@@ -3,6 +3,7 @@ T:Charleston, the refrain
 C:James P. Johnson
 % Notes: Charleston, words and music by Cecil Mack and Jimmy Johnson, Harms, New York 1923, pages 3 to 5, the refrain with the second ending. Scan of Johns Hopkins University: https://archive.org/details/carner_6_297  Typed by hand, without the words, and read a second time.
 % Changed for this page: the cornet has the line of the voice, and the sousaphone has the lowest notes of the piano. Clarinet, trombone, banjo and drums are written for this page over the chords of the print.
+% The slides of trombone and clarinet are ours too. The trombone of New Orleans slides from note to note, and the clarinet does it where a tune comes to its end.
 % Tempo: the print says "con spirito" and has no number. 104 is our choice. Loudness: the print says "p-f", soft for the first time and loud for the second. The page plays the refrain once, and loud.
 %%setbarnb 1
 M:2/2
@@ -21,7 +22,7 @@ V:Cl
 z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
 z8 | z8 | z8 | z8 | z8 | z8 | z8 | z2 !mf!(FG A_B=Bc) |
 !f!d2zd- d(f^fg) | ^f2zd- d(cA^F) | =f2z=B- B(dgf) | d2z=B- B(GAB) | c2z_b- b(ag=e) | _e2za- a(gec) | (fd)zd- d(fb_d') | c'aec- c(def) |
-g2zd- d(gbd') | (_af) zd- d(B_AF) | g2ze- e(Bde) | z2 _gb2_g b2 | f2zd- d(B_d=e) | zfga- a(gf)e | b8- | b2z2 !sfz!b2z2 |]
+g2zd- d(gbd') | (_af) zd- d(B_AF) | g2ze- e(Bde) | z2 _gb2_g b2 | f2zd- d(B_d=e) | zfga- a(gf)e | !slide!b8- | b2z2 !sfz!b2z2 |]
 V:Co
 !f!F2zF- F4 | ^F2zF- F4 | G2zG- G>^F G2 | d2zG- G4 | G2zd- d4 | G2zd- d4 | G2zB- B4 | AcAG- GAG_G |
 F2zF- F4 | ^F2zF- F4 | G2zG- G>^F !<(!G2 | d2z!<)!d- d4 | !mf!z!<(!A!<)!A!f!!^!A- !>(!A!>)!G!mf!F2 | z!<(!G!<)!G!f!!^!G- !>(!G!>)!F!mf!=E2 | z!<(!A!<)!A!f!!^!A- !>(!A!>)!G!mf!^F2 | z!<(!A!<)!A!f!!^!A- !>(!A!>)!G!mf!=F2 |
@@ -31,7 +32,7 @@ V:Tb
 !mf!D2zD- D4 | C2zC- C4 | =B,2zB,- B,4 | =B,2zB,- B,4 | B,2zB,- B,4 | A,2zA,- A,4 | B,2zB,- B,4 | A,2zA,- A,4 |
 D2zD- D4 | C2zC- C4 | =B,2zB,- B,4 | D2zD- D4 | !f!!slide!A,8 | !slide!A,8 | !slide!D8 | !slide!C6 _E2 |
 !f!D2zD- D4 | C2zC- C4 | =B,2zB,- B,4 | =B,2zB,- B,4 | =E2zE- E4 | _E2zE- E4 | D2zD- D2=E2 | _E2zE- E4 |
-D2zD- D2G,2 | F,4 z2B,2 | G,2zG,- G,=E,F,2 | _G,6 z2 | B,2zB,- B,2B,2 | A,2zA,- A,4 | B,2_A,_G,- G,A,_G,2 | F,2z2 !sfz!B,2z2 |]
+D2zD- D2G,2 | F,4 z2B,2 | G,2zG,- G,=E,(F,2 | !slide!_G,6) z2 | B,2zB,- B,2B,2 | A,2zA,- A,4 | B,2_A,_G,- G,A,_G,2 | F,2z2 !sfz!B,2z2 |]
 V:Bj
 !mf![FBd]2[FBd]2 [FBd]2[FBd]2 | [^FAc]2[FAc]2 [FAc]2[FAc]2 | [FG=B]2[FGB]2 [FGB]2[FGB]2 | [FG=B]2[FGB]2 [FGB]2[FGB]2 | [=EGB]2[EGB]2 [EGB]2[EGB]2 | [EGA]2[EGA]2 [EGA]2[EGA]2 | [FGB]2[FGB]2 [FGB]2[=EGB]2 | [EAc]2[EAc]2 [EAc]2[EAc]2 |
 [FBd]2[FBd]2 [FBd]2[FBd]2 | [^FAc]2[FAc]2 [FAc]2[FAc]2 | [FG=B]2[FGB]2 [FGB]2[FGB]2 | [=EGB]2[EGB]2 [EGB]2[EGB]2 | [FAd]2z2 z4 | [=EA^c]2z2 z4 | [^FAd]2z2 z4 | [EAc]2z2 [EAc]2[EAc]2 |

@@ -478,7 +478,7 @@
     {
      "bar": 3,
      "name": "The erhu joins",
-     "listen": "A bow on two strings plays the same tune and ties the notes together."
+     "listen": "A bow on two strings plays the same tune, ties the notes together and slides between some of them."
     },
     {
      "bar": 5,
@@ -491,7 +491,7 @@
      "listen": "The tune sinks to its lowest note, and after one more turn it ends there."
     }
    ],
-   "left": "There are other versions of this tune. Barrow writes that a band plays one tune together, so our three players do that. Who plays and how fast is our choice.",
+   "left": "There are other versions of this tune. Barrow writes that a band plays one tune together, so our three players do that. Who plays and how fast is our choice, and so are the slides of the erhu and the commas, where the player of the dizi breathes.",
    "respect": {
     "text": "A member of a British embassy heard this song in China and wrote it down, and a travel book of 1804 printed it like this. Five lines show the steps, and not the slides and small turns between them.",
     "source": [
@@ -510,6 +510,10 @@
     [
      "Turandot, Wikipedia",
      "https://en.wikipedia.org/wiki/Turandot"
+    ],
+    [
+     "The erhu and its slides, for composers, Lan Tung",
+     "https://www.lantungmusic.com/erhu/for-composers/"
     ]
    ]
   },
@@ -1078,10 +1082,10 @@
      "bar": 5,
      "up": 0.5,
      "name": "The steel guitar",
-     "listen": "It slides into the tune, and the singers step back."
+     "listen": "The bar slides from note to note and trembles on the long ones. The player strikes a note again before it dies. The singers step back."
     }
    ],
-   "left": "The singers have no words here. The four voices follow the print, and the guitar has the left hand of its piano. Steel guitar and ukulele are our choice, and so is the tempo.",
+   "left": "The singers have no words here. The four voices follow the print, and the guitar has the left hand of its piano. Steel guitar and ukulele are our choice, and so are the tempo and the commas, where the singers breathe. The slides of the steel guitar follow records of this song from 1915 to 1922, which we measured.",
    "respect": {
     "text": "Liliʻuokalani wrote this song when she was a princess. Later she was the last queen of Hawaii, and today the song stands for these islands.",
     "source": [
@@ -1100,6 +1104,14 @@
     [
      "Liliʻuokalani, Wikipedia",
      "https://en.wikipedia.org/wiki/Lili%CA%BBuokalani"
+    ],
+    [
+     "Aloha ʻOe on two Hawaiian guitars, Pale K. Lua and David K. Kaili, 1915, Library of Congress",
+     "https://archive.org/details/loc-jukebox-11925-aloha-oe"
+    ],
+    [
+     "Steel guitar, Wikipedia",
+     "https://en.wikipedia.org/wiki/Steel_guitar"
     ]
    ]
   },
@@ -1303,10 +1315,10 @@
      "bar": 17,
      "up": 0.75,
      "name": "The violin",
-     "listen": "The violin takes the tune, and the bandoneon only marks the beat."
+     "listen": "The violin takes the tune and slides up to its high note. The bandoneon only marks the beat."
     }
    ],
-   "left": "The edition is for piano. The right hand goes to bandoneon and violin here. In places the bandoneon also has the tune one octave lower, and its chords in bars 17 to 20 are written for this page. The tempo is our choice.",
+   "left": "The edition is for piano. The right hand goes to bandoneon and violin here. In places the bandoneon also has the tune one octave lower, and its chords in bars 17 to 20 are written for this page. The tempo and the two slides of the violin are our choice.",
    "source": "Tony Wilkinson, 2010, in IMSLP, typed by hand",
    "url": "https://imslp.org/wiki/El_Choclo_(Villoldo,_%C3%81ngel_Gregorio)",
    "license": "CC BY 3.0",
@@ -1318,6 +1330,10 @@
     [
      "The same file in the Internet Archive",
      "https://archive.org/details/imslp-choclo-villoldo-ngel-gregorio"
+    ],
+    [
+     "Astor Piazzolla, with the slides of the violin in the tango, The Strad",
+     "https://www.thestrad.com/featured-stories/astor-piazzolla-a-tango-phenomenon/11812.article"
     ]
    ]
   },
@@ -1420,7 +1436,7 @@
      "listen": "The second half of the reel, with everybody."
     }
    ],
-   "left": "Only the tunes are taken, and not the piano part of Selena O'Neill. Players add their own turns and small notes, which no book shows. The drum is written for this page.",
+   "left": "Only the tunes are taken, and not the piano part of Selena O'Neill. Players add their own turns and small notes, which no book shows. Here each of the three slides up into one note. The drum is written for this page.",
    "respect": {
     "text": "Tunes travel. This jig may have come from England, and this reel from Scotland. Players in Ireland made both their own.",
     "source": [
@@ -1439,6 +1455,14 @@
     [
      "Jig, Wikipedia",
      "https://en.wikipedia.org/wiki/Jig"
+    ],
+    [
+     "Irish fiddle, with the slide into a note, fiddlingaround.co.uk",
+     "https://www.fiddlingaround.co.uk/ireland/irishfiddling.html"
+    ],
+    [
+     "Ornaments of fiddle, whistle and pipes, Siamsa",
+     "https://siamsa.ie/ornamentation/"
     ]
    ]
   },
@@ -1525,7 +1549,7 @@
      "listen": "The harmony wanders, comes home, and ends with one short chord."
     }
    ],
-   "left": "The words by Cecil Mack are left out. Cornet, piano and bass follow the print. Clarinet, trombone, banjo and drums are written for this page over its chords. The tempo is our choice.",
+   "left": "The words by Cecil Mack are left out. Cornet, piano and bass follow the print. Clarinet, trombone, banjo and drums are written for this page over its chords. The slides and the tempo are our choice.",
    "source": "Harms, New York 1923, a scan of Johns Hopkins University, typed by hand",
    "url": "https://archive.org/details/carner_6_297",
    "license": "Public domain",
@@ -1541,6 +1565,14 @@
     [
      "Works that became free in 2019, U.S. Copyright Office",
      "https://www.copyright.gov/history/lore/pdfs/201901%20CLore_January2019.pdf"
+    ],
+    [
+     "Musical threads in early jazz, with the trombone that slides from note to note, New Orleans Music Map",
+     "https://acloserwalknola.com/historical-context/musical-threads-early-jazz/"
+    ],
+    [
+     "The clarinet in early jazz and its slides, Martin Freres",
+     "https://martinfreres.net/exploring-the-role-of-clarinet-in-trad-jazz/"
     ]
    ]
   },
