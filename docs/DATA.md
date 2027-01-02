@@ -174,7 +174,7 @@ A need is one of the choices in `MENUS` of `src/core/join.js`, for example `eyes
 
 `lead` of a piece in `data/scores/index.json` is the voice that has the tune for the longest time: the id of its instrument, and `violin-2` for the second voice with the same id. The room "Play along" offers this part first to a visitor whose instrument does not play in the piece. A test asks for it in each piece.
 
-`level` is for a piece that is also good for practice: 1 for the first weeks, 2 for the first year, 3 for the years 2 to 5, and 4 for long-term players. A piece with a level always stands in the list of this room.
+`level` is for a piece that is also good for practice: 1 for the first weeks, 2 for the first year, 3 for the years 2 to 5, and 4 for long-term players. A piece with a level always stands in the list of this room. `need` says what one must be able to play, as in a piece for practice below. The drafts do not fill the levels 3 and 4 yet, so the Mountain King and the Irish dances stand there.
 
 ## Pieces to play along
 

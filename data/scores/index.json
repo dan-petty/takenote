@@ -1286,6 +1286,8 @@
     "double-bass"
    ],
    "lead": "cello",
+   "level": 3,
+   "need": "One tune that gets faster and faster, with sharps and flats that come and go",
    "listen": "One tune comes again and again. It starts low and soft, and it gets higher, louder and faster to the very end. Grieg wrote it for a play, where trolls threaten their guest in a hall inside a mountain.",
    "link": {
     "search": [
@@ -1593,6 +1595,8 @@
     "violin"
    ],
    "lead": "violin",
+   "level": 4,
+   "need": "Quick notes with few rests, at the tempo of a dance",
    "listen": "Count with the drum: the jig has three quick notes for each step, and the reel has four. Fiddle, whistle and pipes all play the same tune.",
    "places": [
     {
