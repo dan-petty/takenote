@@ -1,6 +1,7 @@
 // A score as text (ABC notation, https://abcnotation.com) becomes a list of notes in seconds, and a clock plays them.
-// abcjs reads the text: only its parser, one file without a DOM and without drawings. No other imports, so that node can test it.
+// abcjs reads the text: only its parser, one file without a DOM and without drawings. The other imports are plain arithmetic, so that node can test it.
 // jsDelivr makes the file when somebody asks for it, so it has no fixed checksum. The exact version in the address keeps it the same.
+import { MEAN } from './bends.js';
 import { harpFor } from './holes.js';
 import tunebook from 'https://cdn.jsdelivr.net/npm/abcjs@6.7.3/src/api/abc_tunebook.js/+esm';
 
@@ -11,7 +12,7 @@ const HOLD = 3;
 /** A sforzando: how much louder than the notes around it. The parser does the same for an accent, but it has nothing for this sign. */
 const SFORZANDO = 1.5;
 /** What a player does with the pitch of a note: he comes from below, he bends it down and back, and he lets it fall at its end. How: see src/sound/lines.js. */
-const MARKS = ['slide', 'bend', 'fall'];
+const MARKS = Object.keys(MEAN);
 /** The volume of the first beat of a bar for each sign, as the parser has it. It gives a tied note only the first of its signs. */
 const VOLUME = { pppp: 15, ppp: 30, pp: 45, p: 60, mp: 75, mf: 90, f: 105, ff: 120, fff: 127, ffff: 127 };
 /** How much a note is louder at the top of a "cresc." that falls back to where it began: from p to mf. */
