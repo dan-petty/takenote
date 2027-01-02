@@ -9,7 +9,7 @@ const isHis = (x, { id }) => id === x.id || (PIANO.test(id) && PIANO.test(x.id))
 export const voiceName = ({ voices }, n) => { const k = voices.slice(0, n).filter(v => v.id === voices[n].id).length; return `${voices[n].id}${k ? `-${k + 1}` : ''}`; };
 
 /** What the large notes can show beside a note. A hairpin has its place where the letters stand, and words and names of chords have none. */
-const MARKS = /^(p{1,3}|m[pf]|f{1,3}|staccato|accent|umarcato|tenuto|fermata|trill|breath)$/, lines = new WeakMap();
+const MARKS = /^(p{1,3}|m[pf]|f{1,3}|staccato|accent|umarcato|tenuto|fermata|trill|breath|slide|bend|fall)$/, lines = new WeakMap();
 const SEMI = { dblflat: -2, flat: -1, natural: 0, sharp: 1, dblsharp: 2 }, SIGN = Object.keys(SEMI), raised = key => new Map((key?.accidentals ?? []).map(({ note, acc }) => ['cdefgab'.indexOf(note.toLowerCase()), SEMI[acc]]));
 /** The sharp or flat that a note needs in front of it, when the staff says `now` for its line: half steps. */
 const signFor = (v, step, now = 0) => { const half = Math.round(v.note) - natural(step); return half === now ? null : SIGN[half + 2]; };
