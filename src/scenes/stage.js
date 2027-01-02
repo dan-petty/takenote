@@ -23,12 +23,14 @@ import { BODY, dressOf, person, stand } from '../instruments/build/player.js';
 
 const KEYS = [24, 108]; // the keyboard of the page
 const PLAIN = /^(jazz|rock|electronic|studio)$/; // bands that play to the front, without a conductor
+/** What the players wear tells the families apart: the brass, who are few, have the strong first color, the woodwinds the second one, and all others the quiet third one, also a choir of hundreds. */
+const BRASS = /horn$|trumpet|trombone|tuba$|cornett?$|sackbut|serpent|ophicleide|euphonium|flugelhorn/, REEDS = /flute|piccolo|recorder|oboe|clarinet|bassoon|saxophone|cor-anglais|shawm|dulcian|crumhorn|heckelphone/, clothOf = id => (REEDS.test(id) ? .44 : BRASS.test(id) ? .28 : .6);
 const WIND = /saxophone|clarinet|trombone|trumpet|cornet$/; // in a small jazz band they stand, in a big band only the leader does
 const DESK = /^(violin|viola|viola-da-gamba|cello|violone|double-bass)$/; // two of them read from one stand
 const FREE = /^(tenor|soprano|alto|bass|baritone|choir|timpani|bass-drum|snare-drum|cymbals|triangle|tam-tam|anvil|church-bell|harp|triple-harp|harpsichord|regal|positive-organ|portative-organ|pipe-organ|grand-piano|celesta|harmonium|glockenspiel|tambourine|guiro|crotales|theorbo)$/; // no stand of their own in the picture
 const ANY = /^(audio-workstation|fairlight-cmi|prophet-5|vocoder)$/; // machines without a range of their own: they play each note of the keyboard
 /** One of a choir of hundreds: the figure of build/player.js without arms, and the notes, in about 170 triangles. */
-const singer = k => k.group(k.revolve([[0, 0], [.2, 0], [.145, 1.06], [.145, 1.29], [.1, 1.39], [.045, 1.42], [.045, 1.51]], {}, { tone: .5 }, 8), k.at(k.ball(.112, { tone: .8 }, 8), 0, 1.6, .02), k.at(k.turn(k.box(.3, .2, .02, { tone: .97 }), -.5, 0, 0), 0, 1.06, .24));
+const singer = k => k.group(k.revolve([[0, 0], [.2, 0], [.145, 1.06], [.145, 1.29], [.1, 1.39], [.045, 1.42], [.045, 1.51]], M.linen, M.linen, 8), k.at(k.ball(.112, { tone: .8 }, 8), 0, 1.6, .02), k.at(k.turn(k.box(.3, .2, .02, { tone: .97 }), -.5, 0, 0), 0, 1.06, .24));
 /** The singer of a band: at a microphone on a stand in the time of radio, later with one in the hand. */
 const popSinger = (k, list, id, dress) => { if (!dress) return played(list, k, 'beatboxing'); const y = BODY.stand.mouth[1], head = { tone: .7 }; return k.group(/soprano|alto/.test(id) ? played(list, k, id, { dress }) : person('stand', { dress, cloth: .5, hands: [[-.24, 1.1, .2], [.24, 1.1, .2]] }), k.at(k.cyl(.13, .13, .015, { tone: .12 }, 20), 0, 0, .4), k.bar([0, .01, .4], [0, y - .1, .4], .009, head, 8), k.bar([0, y - .11, .4], [0, y - .01, .34], .034, head, 12)); };
 /** Which group plays each voice of a score. Two voices of one kind, such as the first and the second violins, belong to two groups. */
@@ -52,7 +54,7 @@ export function company(kit, list, e, shapes = new Map()) {
   /** The painted model of one player. own: how many of its points belong to the instrument; a singer is all instrument. desk: how far his music stand is from him, beyond all that is lower than it. room: his place for core/seating.js. */
   const shape = id => {
     const how = pose(id), sings = /^(soprano|mezzo-soprano|alto|countertenor|tenor|baritone|bass|boy-soprano|choir)$/.test(id), few = big && id === 'choir', key = few ? 'few' : `${id} ${dress} ${how}`; return once(key, () => {
-    const o = few ? singer(kit) : band && sings ? popSinger(kit, list, id, dress) : played(list, kit, id, { cloth: .5, dress, how }), g = kit.paint(o), p = g.attributes.position.array; let own = 0, low = .52; (sings ? o : o.children[0]).traverse(m => { if (m.isMesh) own += m.geometry.attributes.position.count * (m.isInstancedMesh ? m.count : 1); }); g.computeBoundingBox();
+    const o = few ? singer(kit) : band && sings ? popSinger(kit, list, id, dress) : played(list, kit, id, { cloth: clothOf(id), dress, how }), g = kit.paint(o), p = g.attributes.position.array; let own = 0, low = .52; (sings ? o : o.children[0]).traverse(m => { if (m.isMesh) own += m.geometry.attributes.position.count * (m.isInstancedMesh ? m.count : 1); }); g.computeBoundingBox();
     for (let i = 0; i < p.length; i += 3) if (p[i + 1] < HIGH + .3 && Math.abs(p[i]) < .27) low = Math.max(low, p[i + 2]); const far = !band && !FREE.test(id) && low + .27, room = { tool: outer(g, 0, own), body: [...(own < p.length / 3 ? outer(g, own) : []), ...(far ? desk.room.map(([x, y, z]) => [-x, y, far - z]) : [])] }; return { g, own, high: g.boundingBox.max.y, desk: far, room }; });
   };
   const room = id => shape(id).room, az = viewOf(band), inRows = band && e.players.length > 1, chief = e.podium ? conductor(kit, dress) : null, plan = inRows ? bandstand(e.players, room, az) : seating(e.players, room, { look: band ? 'audience' : 'conductor', az, podium: chief && once(`conductor ${dress}`, () => ({ tool: outer(kit.paint(kit.group(...chief))), body: [] })) });
