@@ -439,6 +439,15 @@ Three things cannot be had at once, and this is the choice:
 - **A loud loudspeaker covers the player.** Headphones help, or a softer loudspeaker. A player who is exactly on the pitch of the band and softer than it cannot be told from it, and gets few marks.
 - **A held note is right now and then.** When the tune begins with the same note three times, who holds it gets three marks.
 
+**A part of a piece of the Stage** has neighbors that a beginner band does not have: voices with the same notes one octave higher or lower, and very short notes. The ear takes each octave for the note. So `program()` in `src/core/band.js` and `judged()` in `src/scenes/practice/part.js` have four rules more, only for these parts:
+
+- In each pair of bars a voice rests when more than half of its notes have the names of the notes of the visitor, in any octave. With exactly half it goes on. Or the third voice of a round would be silent when it comes in.
+- When nobody would be left with a tone for these two bars, all go on. The page names these bars and says that headphones help there.
+- A note shorter than .12 seconds gets no sign, and below C3 one shorter than .15 seconds. The page says so when such notes are there. In "Slowly" more of them are long enough.
+- A tied note is one note, and a held note ends with the segment.
+
+We played the band through a loudspeaker with a calculated room into a calculated microphone in the browser, at the full tempo, and nobody played: 1 mark for 90 notes in four pieces. A made player who plays all notes got a mark for each of his 60 notes in two pieces. This is a small trial, and no person has played it yet.
+
 Do not set these limits with one person, and do not make those for instruments wider because of a voice. To try new ones, run players who are right, players who are wrong, and nobody.
 
 ### Problems of the sound
