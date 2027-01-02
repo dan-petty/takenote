@@ -23,27 +23,27 @@ function find(data, to, hz, rate) {
   // A smooth line through the angles: each corner in it would be a step in the pitch. Outside it goes on straight.
   const lean = k => (k <= a ? turn[a + 1] - turn[a] : k >= b ? turn[b] - turn[b - 1] : (turn[k + 1] - turn[k - 1]) / 2), angle = i => { const q = i / EVERY; if (q <= a) return w * i + turn[a] + (q - a) * Math.max(-.2 * w * EVERY, Math.min(.2 * w * EVERY, lean(a))); if (q >= b) return w * i + turn[b] + (q - b) * lean(b); const k = Math.floor(q), u = q - k, v = 1 - u; return w * i + v * v * ((1 + 2 * u) * turn[k] + u * lean(k)) + u * u * ((1 + 2 * v) * turn[k + 1] - v * lean(k + 1)); };
   // The middle of a wave is where its strength is, so that the window takes nothing from it.
-  const mid = Math.round(Math.max(a * EVERY + T, Math.min(to, b * EVERY) - SOME * T)), last = Math.min(Math.round(to), mid + Math.round(SOME * T)); let p = 0, q = 0; for (let i = mid; i < last; i++) { const e = data[HALF + i] ** 2, v = angle(i); p += e * Math.cos(v); q += e * Math.sin(v); } const own = Math.atan2(q, p);
-  const at = [], end = data.length - TAPS - 1; for (let j = Math.ceil((angle(0) - own) / 2 / Math.PI), i = 0; ; j++) { for (let n = 0; n < 4; n++) i += (own + 2 * Math.PI * j - angle(i)) / w; if (i > end) break; if (i >= 0 && i > (at.at(-1) ?? -1)) at.push(i); i += T; }
+  const mid = Math.round(Math.max(a * EVERY + T, Math.min(to, b * EVERY) - SOME * T)), last = Math.min(Math.round(to), mid + Math.round(SOME * T)); let p = 0, q = 0; for (let i = mid; i < last; i += 5) { const e = data[HALF + i] ** 2, v = angle(i); p += e * Math.cos(v); q += e * Math.sin(v); } const own = Math.atan2(q, p);
+  const at = [], end = data.length - TAPS - 1; for (let j = Math.ceil((angle(0) - own) / 2 / Math.PI), i = 0; ; j++) { for (let n = 0; n < 2; n++) i += (own + 2 * Math.PI * j - angle(i)) / w; if (i > end) break; if (i >= 0 && i > (at.at(-1) ?? -1)) at.push(i); i += T; }
   // The angle is that of some waves together. Each wave has its own place beside it, where it fits best to the last one: without this the folds would tremble a little each time a wave comes twice or is left out.
   const beside = new Float32Array(at.length), h = T >> 1; for (let k = 1, off = 0; k < at.length; k++) {
     const u = Math.round(at[k - 1]), v = Math.round(at[k] + off), fits = [], fit = d => { if (fits[d + NEAR] === undefined) { let s = 0, e = 1e-20, f = 1e-20; for (let i = HALF - h; i < HALF + h; i += 3) { const g = data[u + i], q = data[v + d + i]; s += g * q; e += g * g; f += q * q; } fits[d + NEAR] = s / Math.sqrt(e * f); } return fits[d + NEAR]; };
     if (u >= h && v + h + NEAR <= end) { let d = 0; for (const way of [1, -1]) while (Math.abs(d + way) < NEAR && fit(d + way) > fit(d)) d += way; const l = fit(d - 1), m = fit(d), r = fit(d + 1); if (m > ONE) off = v + d + (l > m || r > m ? 0 : (l - r) / (2 * (l - 2 * m + r) || 1)) - (u - at[k - 1]) - at[k]; } at[k] += off *= HOLD; beside[k] = off;
   }
   const shy = beside.map((v, k) => { let s = 0, n = 0; for (let j = Math.max(0, k - 3); j <= Math.min(at.length - 1, k + 3); j++) { s += beside[j]; n++; } return TREMBLE * (v - s / n); });
-  let most = 0, same = 0, all = 0; for (let k = 1; k < at.length; k++) most = Math.max(most, at[k] - at[k - 1]); for (let k = at.findIndex(v => v >= mid) + 1, n = 0; k < at.length && at[k] + T / 2 < last; k++, n++) { const u = Math.round(at[k - 1]), v = Math.round(at[k]), h = T >> 1; let s = 0, e = 1e-20, f = 1e-20; for (let i = -h; i < h; i++) { const g = data[HALF + u + i], d = data[HALF + v + i]; s += g * d; e += g * g; f += d * d; } same += s / Math.sqrt(e * f); all++; }
+  let most = 0, same = 0, all = 0; for (let k = 1; k < at.length; k++) most = Math.max(most, at[k] - at[k - 1]); for (let k = at.findIndex(v => v >= mid) + 1, n = 0; k < at.length && at[k] + T / 2 < last; k++, n++) { const u = Math.round(at[k - 1]), v = Math.round(at[k]), h = T >> 1; let s = 0, e = 1e-20, f = 1e-20; for (let i = -h; i < h; i += 3) { const g = data[HALF + u + i], d = data[HALF + v + i]; s += g * d; e += g * g; f += d * d; } same += s / Math.sqrt(e * f); all++; }
   return at.length > 8 && same > ONE * all ? { at: Float64Array.from(at), shy, most, same: same / all } : null;
 }
 
-const N = 1024, HILL = Float32Array.from({ length: N + 2 }, (_, i) => .5 + .5 * Math.cos(Math.PI * Math.min(1, i / N))), LONG = 4096; let wave = new Float32Array(LONG);
+const LONG = 4096, wave = new Float32Array(LONG);
 /**
  * Adds one wave of the recording to `to`, a ring whose length is a power of two: its middle comes to sample n there, also between two samples. There is nothing before sample 0. data: from padded(). place: where in the recording; the nearest wave counts. T: samples to the next one. loud: a gain.
  * The window goes from the wave before to the wave after, so where the pitch is that of the recording all of them together are the recording again.
  */
 export function lay(data, { at, shy }, place, n, T, loud, to) {
   let a = 1, b = at.length - 2; while (a < b) { const m = (a + b) >> 1; if (at[m] < place) a = m + 1; else b = m; } if (a > 1 && place - at[a - 1] < at[a] - place) a--; n += shy[a];
-  const mid = at[a], l = mid - at[a - 1], r = at[a + 1] - mid, from = Math.max(0, Math.ceil(n - l)), count = Math.min(Math.floor(n + r) - from + 1, LONG), first = mid + from - n, i0 = Math.floor(first), g = loud * 2 * T / (l + r), mask = to.length - 1; read(data, i0 + 1, first - i0, 1, 0, wave, 0, count, kernel(1));
-  for (let i = 0, u = n - from; i < count; i++, u--) { const x = (u > 0 ? u / l : -u / r) * N, k = x | 0; to[(from + i) & mask] += g * (HILL[k] + (x - k) * (HILL[k + 1] - HILL[k])) * wave[i]; }
+  const mid = at[a], l = mid - at[a - 1], r = at[a + 1] - mid, from = Math.max(0, Math.ceil(n - l)), top = Math.max(from, Math.ceil(n)), end = Math.min(Math.floor(n + r) + 1, from + LONG), first = mid + from - n, i0 = Math.floor(first), g = loud * T / (l + r), mask = to.length - 1; read(data, i0 + 1, first - i0, 1, 0, wave, 0, end - from, kernel(1));
+  for (const [i, j, w] of [[from, top, Math.PI / l], [top, end, Math.PI / r]]) { const c = 2 * Math.cos(w); let x = Math.cos(w * (i - n)), y = Math.cos(w * (i - 1 - n)); for (let k = i; k < j; k++) { to[k & mask] += g * (1 + x) * wave[k - from]; const z = c * x - y; y = x; x = z; } } // each cosine from the two before it
 }
 /** How many samples later the waves of b have to stand, so that they fit best to those of a: at most a quarter of a wave to both sides. a, b: { data, all: from waves(), p: where in the recording }. The same vowel at another place, and with another pitch, has its strongest point at another part of the wave: middle on middle they would take half of the sound from each other. */
 export function fitting(a, b, T) {

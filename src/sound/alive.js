@@ -88,7 +88,7 @@ export class Alive {
     const most = l => (l?.length ? Math.max(0, ...l.map(p => p[1])) : 0); Object.assign(this, { data, loop, step, rate, roll, curve, path, way: path && curved(path), shake: vibrato?.length ? curved(vibrato) : null, from, own, one, place: 0, t: kernel(step * 2 ** ((most(path) + most(vibrato) + (own ? MOST : 0)) / 1200)) /* nothing folds back at its highest place */, c: 1 - Math.exp(-2 * Math.PI * Math.min(.2, high / rate)), p: -1, n: 0, z: 0, door: null }); this.now = this.look();
   }
   /** The same note goes on from here, in another tape. */
-  copy() { const roll = this.roll.copy(); return Object.assign(Object.create(Alive.prototype), this, { roll, curve: this.curve.copy(roll) }); }
+  copy() { const roll = this.roll.copy(); return Object.assign(Object.create(Object.getPrototypeOf(this)), this, { roll, curve: this.curve.copy(roll) }); }
   /** It has sounded for n samples, and nobody has heard them: so all goes on from there. place: as in read(). Only the way through the recording is needed, and the last samples for the brightness: that is ten times faster. */
   skip(n, place) { const x = new Float32Array(256); for (let i = 0; i < n; i += 256) this.read(i + 512 < n ? null : x, 0, Math.min(256, n - i), place); }
   /** The next note does not come, so the pitch does not go there. */
@@ -118,7 +118,7 @@ export class Alive {
  */
 export class Throat extends Alive {
   constructor(sound, step, rate, { hz, all, who, ...more }) { super(sound, step, rate, { ...more, own: null }); let size = 1024; while (size < 4 * all.most + 512) size *= 2; Object.assign(this, { hz, all, who, ring: new Float32Array(size), due: 0 /* the sample of the next wave */, last: [], deaf: 0 }); }
-  copy() { return Object.assign(Object.setPrototypeOf(super.copy(), Throat.prototype), { ring: this.ring.slice(), last: [...this.last] }); }
+  copy() { return Object.assign(super.copy(), { ring: this.ring.slice(), last: [...this.last] }); }
   /** What nobody hears needs no waves: only the places where they would be. */
   skip(n, place) { this.deaf = this.n + n - 512; super.skip(n, place); }
   /** The samples from one wave to the next, n samples after the beginning. */
