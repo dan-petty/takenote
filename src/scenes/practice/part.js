@@ -1,6 +1,7 @@
 // "Practice this part" in the room "Play along": a piece of the Stage and the Score on the instrument of the visitor. Which part he gets and what the page says about it are here. Where a part lies well is in core/voices.js, what sounds is in core/band.js, and the room itself is play.js.
 import { BAND, OTHERS } from '../../core/band.js';
 import { spoken } from '../../core/choice.js';
+import { midi } from '../../core/music.js';
 import { button, cite, el } from '../../core/notes.js';
 import { wayName } from '../../core/score.js';
 import { offered, placesOf, voiceName } from '../../core/voices.js';
@@ -37,14 +38,14 @@ export const voiceIn = ({ name }) => { const [, high] = /^Choir \((\w+)\)$/.exec
 /** A player in a sentence: "for a tuba", "for an oboe", "when you whistle". */
 export const forHim = x => { const name = spoken(x.name).replace(/^the | \(.*\)$/g, ''); return x.like ? `when you ${x.id === 'whistling' ? 'whistle' : 'hum or sing'}` : `for ${/^[aeio]|^u[^k]/i.test(name) && !/^eu/i.test(name) ? 'an' : 'a'} ${name}`; };
 export const nobody = x => `This piece has no part ${x.like ? `${forHim(x).replace('when', 'that').replace('you', 'you can')}` : forHim(x)}. Choose another piece or another instrument.`;
-const COUNT = ['', 'an octave', 'two octaves', 'three octaves', 'four octaves'], way = n => (n > 0 ? 'higher' : 'lower');
+const COUNT = ['', 'an octave', 'two octaves', 'three octaves', 'four octaves', 'five octaves', 'six octaves'], way = n => (n > 0 ? 'higher' : 'lower');
 /** Why he does not see the part that he asked for, or nothing. */
 export const instead = ({ who, lost }) => lost && `The part of ${voiceIn(lost)} does not lie well ${forHim(who)}. Here is another one.`;
 /** What he needs to know before the first bar. c: what the room knows, see chosen() in play.js. alone: nobody else plays. */
-export function before({ who, part, score, page: { row, first, chords }, hands, wide, from, last, notes }, alone) {
-  const voice = voiceIn(score.voices[part.n]), up = (part.move - part.band) / 12, drum = !first.letter, comma = row.bars.some(b => b.els.some(e => e.decoration?.includes('breath')));
+export function before({ who, part, score, page: { row, first, chords, notes: his }, hands, wide, from, last, notes }, alone) {
+  const far = part.own && who.range && his.some(({ note }) => note < midi(who.range.low) || note > midi(who.range.high)) /* a part of an orchestra can ask for a string or a note that most players do not have */, voice = voiceIn(score.voices[part.n]), up = (part.move - part.band) / 12, drum = !first.letter, comma = row.bars.some(b => b.els.some(e => e.decoration?.includes('breath')));
   return [wide && `The whole part does not lie well ${forHim(who)}. Here are the bars that do.`, part.rhythm ? `You play the rhythm of ${voice}.` : `You ${{ humming: 'hum', whistling: 'whistle' }[who.id] ?? (who.section === 'voice' ? 'sing' : 'play')} the part of ${voice}${part.own ? ', as it stands in the score' : up ? `, ${COUNT[Math.abs(up)]} ${way(up)}` : ''}.`, part.band && `${alone ? 'The music is' : 'The whole band plays'} in another key, ${wayName(part.band)} ${way(part.band)}, so that your part lies well.`,
-    alone ? 'Nobody else plays, so the MetroGnome clicks softly.' : part.rhythm ? 'Everybody plays with you.' : 'Everybody else plays.', chords && 'There are chords in this part, and you see only their highest notes.', /^(winds|brass|voice)$/.test(who.section) && !comma && 'Breathe when you need to.',
+    alone ? 'Nobody else plays, so the MetroGnome clicks softly.' : 'The others play with you.', far && !drum && 'Some notes lie outside the usual range of your instrument. You can play them in another octave.', chords && 'There are chords in this part, and you see only their highest notes.', /^(winds|brass|voice)$/.test(who.section) && (comma ? 'A comma above the notes is a good place to breathe.' : 'Breathe when you need to.'),
     !drum && !hands?.notes.length /* else the cards say it */ && `Your notes: ${notes.join(' ')}.`, `${barsOf([from, last])}.`, first.bar > Math.max(1, from) && `You rest first, and you begin in bar ${first.bar}.`, !drum && `The first note is ${first.letter}${first.piano ? `. A piano calls it ${first.piano}` : ''}.`].filter(Boolean).join(' ');
 }
 /** What the page can hear, when it listens. show: of program(). */
