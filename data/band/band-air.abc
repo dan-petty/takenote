@@ -1,0 +1,43 @@
+X:1
+T:Air from the Suite in D major, BWV 1068
+C:Johann Sebastian Bach
+% Print: Bach-Gesellschaft edition, volume 31, Leipzig, about 1885, page 54: the first part, for strings. https://archive.org/details/bach-gesellschaft-ausgabe, file "BGA Band 31.pdf", page 74 of the pdf.
+% All four parts are as Bach wrote them. The cello plays the bass. The first part comes two times, as in the print, and the bass has another ending each time.
+% Left out: the second part. Loudness and breaths are ours.
+% This score was typed for this page, MIT license. The music is in the public domain.
+M:4/4
+L:1/16
+Q:1/4=40
+V:Va name="Violin I" clef=treble
+V:Vb name="Violin II" clef=treble loud=-3
+V:Vc name="Viola" clef=alto loud=-3
+V:Vd name="Cello" clef=bass loud=-2
+K:D
+V:Va
+!p!f16- | !breath!f2bg {f}edcd c4 !breath!{B}A4 |
+a8- af(=cB) (e^d)(a!breath!g) | g8- ge(BA) (dc)(g!breath!f) |
+f6(^ga) d2d/e/f- fe(e!breath!d) | cBB/c/d- d2cB !breath!A8 |
+!pp!f16- | !breath!f2bg {f}edcd c4 !breath!{B}A4 |
+a8- af(=cB) (e^d)(a!breath!g) | g8- ge(BA) (dc)(g!breath!f) |
+f6(^ga) d2d/e/f- fe(e!breath!d) | cBB/c/d- d2cB A8 |]
+V:Vb
+!p!d16- | d4 B4 A8- |
+A2=cB c2ac B2z2 z4 | B2ed efge A2z2 z4 |
+A8- A2^GA B2^G2 | A2A2- A2^G2 E8 |
+!pp!d16- | d4 B4 A8- |
+A2=cB c2ac B2z2 z4 | B2ed efge A2z2 z4 |
+A8- A2^GA B2^G2 | A2A2- A2^G2 E8 |]
+V:Vc
+!p!A8 B8 | B,4 E4 E8- |
+E2^D2- D2E2 F2z2 z4 | E2B,2- B,2E2 E2z2 z4 |
+D6E2 F2D2 B,2E2- | E2F2 B,2E2 C8 |
+!pp!A8 B8 | B,4 E4 E8- |
+E2^D2- D2E2 F2z2 z4 | E2B,2- B,2E2 E2z2 z4 |
+D6E2 F2D2 B,2E2- | E2F2 B,2E2 C8 |]
+V:Vd
+!p!D,2D2C2C,2 B,,2B,2A,2A,,2 | G,,2G,2^G,2^G,,2 A,,2A,2=G,2=G,,2 |
+F,,2F,2E,2E,,2 ^D,,2^D,2B,,2B,2 | E,,2E,2=D,2=D,,2 C,,2C,2A,,2A,2 |
+D,2D2C2C,2 B,,2B,2^G,2E,2 | A,2D,2E,2E,,2 A,,B,,C,D, E,=G,F,E, |
+!pp!D,2D2C2C,2 B,,2B,2A,2A,,2 | G,,2G,2^G,2^G,,2 A,,2A,2=G,2=G,,2 |
+F,,2F,2E,2E,,2 ^D,,2^D,2B,,2B,2 | E,,2E,2=D,2=D,,2 C,,2C,2A,,2A,2 |
+D,2D2C2C,2 B,,2B,2^G,2E,2 | A,2D,2E,2E,,2 A,,8 |]

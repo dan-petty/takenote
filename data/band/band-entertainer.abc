@@ -1,0 +1,31 @@
+X:1
+T:The Entertainer
+C:Scott Joplin
+% Print: John Stark & Son, St. Louis 1902, pages 2 and 3: the first strain with its two endings, for piano. https://www.loc.gov/item/2023864238/
+% The mandolin has the top line, one octave lower than the print where the print doubles it. The left hand of the piano is as Joplin wrote it.
+% Left out: the four opening bars, the lower notes of the right hand, and what comes after the first strain. The print says "Not fast". Loudness is from the print. Breaths are ours.
+% This score was typed for this page, MIT license. The music is in the public domain.
+M:2/4
+L:1/16
+Q:1/4=72
+V:Md name="Mandolin" clef=treble
+V:Pl name="Upright piano, left hand" clef=bass loud=-4
+K:C
+V:Md
+!p!D^D | Ec2E c2Ec- | c4- !breath!c!<(!cd^d!<)! | !f!ecde- eBd2 | c4- !breath!c2!p!D^D |
+Ec2E c2Ec- | c4- !breath!c2!<(!AG!<)! | !f!^FAce- edcA | d4- !breath!d2!p!D^D |
+Ec2E c2Ec- | c4- !breath!c!<(!cd^d!<)! | !f!ecde- eBd2 | c4- !breath!c2cd |
+ecde- ecdc | ecde- ecd!breath!c | ecde- eBd2 | c4- !breath!c2!p!D^D |
+Ec2E c2Ec- | c4- !breath!c!<(!cd^d!<)! | !f!ecde- eBd2 | c4- !breath!c2!p!D^D |
+Ec2E c2Ec- | c4- !breath!c2!<(!AG!<)! | !f!^FAce- edcA | d4- !breath!d2!p!D^D |
+Ec2E c2Ec- | c4- !breath!c!<(!cd^d!<)! | !f!ecde- eBd2 | c4- !breath!c2cd |
+ecde- ecdc | ecde- ecd!breath!c | ecde- eBd2 | c4- c2z2 |]
+V:Pl
+z2 | !p!C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[G,C]2 | G,,2[E,G,C]2 G,,2[F,G,B,]2 | C,2[E,G,C]2 [E,G,C]2[G,B,]2 |
+C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[_E,,_E,]2 | [D,,D,]2[D,^F,A,C]2 D,2[^F,A,C]2 | [G,B,]2[G,,G,]2 [A,,A,]2[B,,B,]2 |
+C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[G,C]2 | G,,2[E,G,C]2 G,,2[F,G,B,]2 | C,2[E,G,C]2 [G,CE]2z2 |
+[C,C]2[G,CE]2 [_B,,_B,]2[G,CE]2 | [A,,A,]2[A,CF]2 [_A,,_A,]2[_A,CF]2 | [G,,G,]2[G,CE]2 G,,2[G,B,]2 | [C,G,C]2[G,,G,]2 [A,,A,]2[B,,B,]2 |
+C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[G,C]2 | G,,2[E,G,C]2 G,,2[F,G,B,]2 | C,2[E,G,C]2 [E,G,C]2[G,B,]2 |
+C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[_E,,_E,]2 | [D,,D,]2[D,^F,A,C]2 D,2[^F,A,C]2 | [G,B,]2[G,,G,]2 [A,,A,]2[B,,B,]2 |
+C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[G,C]2 | G,,2[E,G,C]2 G,,2[F,G,B,]2 | C,2[E,G,C]2 [G,CE]2z2 |
+[C,C]2[G,CE]2 [_B,,_B,]2[G,CE]2 | [A,,A,]2[A,CF]2 [_A,,_A,]2[_A,CF]2 | [G,,G,]2[G,CE]2 G,,2[G,B,]2 | [C,G,C]2[G,,G,]2 [C,,C,]2z2 |]

@@ -1,0 +1,32 @@
+X:1
+T:Canon in G, from Sonata 1 of the Canons mélodieux
+C:Georg Philipp Telemann
+% Print: XIIX Canons mélodieux, Paris 1738, Sonata 1, last movement, page 3: bars 1 to 20. https://archive.org/details/imslp-canons-mlodieux-twv-40118-123-telemann-georg-philipp
+% The print has one line for two players, for flutes, violins or bass viols. The second player begins one bar later, and ends at the hold sign in the last bar but one.
+% Here it comes two times. First the flute leads and the violin follows, and from bar 21 on the violin leads and the flute follows. The short strokes of the print are dots here.
+% Left out: the trill signs, the middle part, which goes up to b, and the return. Breaths are ours.
+% This score was typed for this page, MIT license. The music is in the public domain.
+M:2/4
+L:1/8
+Q:1/4=84
+V:Fl name="Flute" clef=treble
+V:Vn name="Violin" clef=treble loud=-1
+K:G
+V:Fl
+!f!dg2f | Be2d | Gc2B | .e2.!breath!d2 | cB/A/BG |
+F2.G2 | AdBG | D2z2 | dg2f | Be2d |
+Gc2B | .e2.!breath!d2 | cB/A/BG | F2.G2 | AdBG |
+!breath!D2d2- | dc/B/cB/A/ | BA/G/AG/F/ | GBcd | G2z2 |
+z4 | dg2f | Be2d | Gc2B | .e2.!breath!d2 |
+cB/A/BG | F2.G2 | AdBG | D2z2 | dg2f |
+Be2d | Gc2B | .e2.!breath!d2 | cB/A/BG | F2.G2 |
+AdBG | !breath!D2d2- | dc/B/cB/A/ | BA/G/AG/F/ | G2z2 |]
+V:Vn
+!f!z4 | dg2f | Be2d | Gc2B | .e2.!breath!d2 |
+cB/A/BG | F2.G2 | AdBG | D2z2 | dg2f |
+Be2d | Gc2B | .e2.!breath!d2 | cB/A/BG | F2.G2 |
+AdBG | !breath!D2d2- | dc/B/cB/A/ | BA/G/AG/F/ | G2z2 |
+dg2f | Be2d | Gc2B | .e2.!breath!d2 | cB/A/BG |
+F2.G2 | AdBG | D2z2 | dg2f | Be2d |
+Gc2B | .e2.!breath!d2 | cB/A/BG | F2.G2 | AdBG |
+!breath!D2d2- | dc/B/cB/A/ | BA/G/AG/F/ | GBcd | G2z2 |]
