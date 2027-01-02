@@ -411,7 +411,7 @@ The list "Piece" has four levels, with the names of the steps in "Learn": first 
 
 **"Warm up first"** is one line above "Listen to me". `warm()` writes five exercises for this instrument and the level of the piece: long notes, a scale, a broken chord, smooth and short, and soft, loud and soft. They begin on the first note of his first scale, and go up a fifth, an octave, an octave and a fifth, or two octaves. Each one fits into the breath of a beginner at the slow tempo. In the last one the page shows the pitch only, because nobody knows if a phone hears loud and soft as they are. After it, "Next" goes back to the piece. A drum has no warm-up.
 
-**"Practice it"** stands beside "Play it" in "Learn" at each study with one line of tones, for who plays an instrument of this room. Nobody else plays, and the MetroGnome clicks. Most studies have no commas, so `breathing()` writes them for winds and singers: at the end of a slur, at a bar line or after a long note, before the air ends. A study with chords, with two hands or for drums keeps the old button, which opens the MetroGnome alone.
+**"Practice it"** stands beside "Play it" in "Learn" at each study with one line of tones, for who plays an instrument of this room. Nobody else plays, and the MetroGnome clicks. Most studies have no commas, so `breathing()` writes them for winds and singers: at a bar line or after a long note, before the air ends, and never under a slur, because the studies ask for one breath for each slur. A study with chords, with two hands or for drums keeps the old button, which opens the MetroGnome alone.
 
 The text "How it works" says what this room cannot teach: chords with two hands, and the rolls of a drum.
 

@@ -8,10 +8,12 @@ test('the button "Practice it" stands only where the parser finds one line of to
   for (const abc of ['K:C\nC[CE]G|', 'V:1\nV:2\nK:C\nC|', 'V:1 clef=perc\nK:C\nC|']) assert.ok(!oneLine(abc), abc); assert.ok(oneLine('K:C\n"Am"C [K:G] D [M:3/4] !f!E | % [CE]'));
 });
 test('the room finds each of these studies, whoever plays it', () => { const files = new Set(names('data/play').map(f => f.slice(0, -5)).filter(f => f !== 'body')); assert.deepEqual(new Set(FILES), files); });
-test('a wind player gets a comma at least where his air ends, and no bar changes', () => {
-  const AIR = 9.5, SLOW = 4 / 3, LONG = new Set(['flute-sustained-tones', 'reed-long-notes']) /* their single notes are longer than that in the slow tempo */, winds = studies.filter(s => oneLine(s.abc) && s.for.some(id => canPlay(id) && /winds|brass/.test(lib.get(id).section))); assert.ok(winds.length > 5);
+test('a wind player gets a comma at least where his air ends, never under a slur, and no bar changes', () => {
+  const AIR = 9.5, SLOW = 4 / 3, winds = studies.filter(s => oneLine(s.abc) && s.for.some(id => canPlay(id) && /winds|brass/.test(lib.get(id).section))); assert.ok(winds.length > 5);
   for (const s of winds) {
-    const text = textFor(s.abc, lib.get(s.for[0]).name), score = parse(text, { lib }), more = breathing(text, score, printed(score.tune), SLOW), again = parse(more, { lib }), rows = printed(again.tune); assert.deepEqual(again.events.map(e => [e.start, e.note]), score.events.map(e => [e.start, e.note]), s.id); if (LONG.has(s.id)) continue;
-    const { notes } = lineOf(again, rows, 0), commas = new Set(rows[0].bars.flatMap(b => b.els).filter(e => e.decoration?.includes('breath')).map(e => e.startChar)); let from = notes[0].start; notes.forEach((n, i) => { const end = n.start + n.long, next = notes[i + 1]; assert.ok(!next /* the last one ends when the player likes */ || (end - from) * SLOW < AIR + .01, `${s.id}: ${(end - from) * SLOW} seconds`); if (next && (n.comma || commas.has(n.sign) || next.start > end + .1)) from = next.start; });
+    const text = textFor(s.abc, lib.get(s.for[0]).name), score = parse(text, { lib }), more = breathing(text, score, printed(score.tune), SLOW), again = parse(more, { lib }), rows = printed(again.tune); assert.deepEqual(again.events.map(e => [e.start, e.note]), score.events.map(e => [e.start, e.note]), s.id);
+    const { notes } = lineOf(again, rows, 0), commas = new Set(), under = new Set() /* notes after which a slur goes on */; let open = 0, sign, from = notes[0].start, free = false /* since his last breath there was a place for a comma */;
+    for (const e of rows[0].bars.flatMap(b => b.els).filter(e => e.pitches)) { const [p] = e.pitches; if (!p.endTie) sign = e.startChar; open += (p.startSlur?.length ?? 0) - (p.endSlur?.length ?? 0); under[open > 0 ? 'add' : 'delete'](sign); if (e.decoration?.includes('breath')) { commas.add(sign); assert.ok(!open, `${s.id}: a comma under a slur`); } }
+    notes.forEach((n, i) => { const end = n.start + n.long, next = notes[i + 1]; if (!next) return; /* the last one ends when the player likes */ assert.ok((end - from) * SLOW < AIR + .01 || !free, `${s.id}: ${(end - from) * SLOW} seconds`); if (n.comma || commas.has(n.sign) || next.start > end + .1) { from = next.start; free = false; } else free ||= !under.has(n.sign) && next.start - from > 1.5; });
   }
 });
