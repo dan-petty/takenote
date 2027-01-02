@@ -62,6 +62,11 @@ test('the next line is the next one that one hears: what is left out is passed o
   assert.equal(next(0, [2, 3]), 1, 'a part of the line is enough'); assert.equal(next(0, [2, 5.5]), 2, 'a place begins with its upbeat in the middle of a bar'); assert.equal(next(0, [2, 5.999]), 3);
 });
 test('a name at the edge of the page is short', () => { for (const [a, b] of [['Natural horn 1 in D', 'Horn 1'], ['Grand piano, right hand', 'Right hand'], ['Choir (soprano)', 'Soprano'], ['Violin 1', 'Violin 1']]) assert.equal(brief(a), b); });
+test('a fall, a bend and a slide are drawn: a small slur for a slide from below, and a line from head to head under a slur', () => {
+  const ways = body => { const { svg } = one(parse(text(body))); return [...svg.join('').matchAll(/<path[^>]* d="([^"]*)"[^>]*stroke-width="1.3"|<path[^>]*stroke-width="1.3"[^>]*>|<path d="(M [^"]*)" fill="none"/g)].map(m => m[1] ?? m[2] ?? ''); }; assert.equal(ways('C D E F |').length, 0); assert.match(ways('C !fall!D E F |')[0], / c 5 0 8 4 9 11$/); assert.match(ways('C !bend!D E F |')[0], / c 2 7 /); assert.match(ways('(C !slide!D) E F |')[0], / L /); assert.equal(ways('!slide!C !fall!!bend!D (!slide!E !slide!F) |').length, 3);
+  const ends = body => +/ L (\S+) /.exec(ways(body)[0])[1]; assert.ok(ends('(C !slide!_D) E F |') < ends('(C !slide!D) E F |') + 1, 'it ends before a flat'); const from = body => +/^M (\S+) /.exec(ways(body)[0])[1]; assert.ok(from('!fall!C3 D |') > from('!fall!C2 D2 |') + 4, 'a fall begins behind the dot');
+  const size = body => one(parse(text(body))).svg.join('').length; assert.ok(size('!slide!C D E F |') > size('C D E F |') + 40, 'the small slur of the engraver');
+});
 test('the engraver answers each question, also one that it cannot read', () => {
   const said = [], ask = engraver(m => said.push(m)), s = parse(text('C D E F |')), warn = console.warn; console.warn = () => {}; try { ask({ n: 1, line: { rows: [{}] } }); } finally { console.warn = warn; } ask({ n: 2, line: { rows: printed(s.tune), fonts: fontsOf(s), from: 0, names: null, number: null, width: 500 } });
   assert.deepEqual(said.map(m => m.n), [1, 2]); assert.equal(said[0].page, null); assert.equal(signs(said[1].page).length, 4); assert.deepEqual(structuredClone(said[1].page), said[1].page);

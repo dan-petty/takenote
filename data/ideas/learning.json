@@ -1197,7 +1197,7 @@
     },
     {
      "do": "Sit in. The band plays a blues. Wait until the harmonica stops, and answer it.",
-     "needs": "Score twelve-bar-blues (in A, one bar = 2.31 s). Keys, sound alto-saxophone: 69 72 74 75 76 79 81. The harmonica rests in bars 3 and 4 (4.62 to 9.23 s), 7 and 8 (13.85 to 18.46 s), and 11 (23.08 to 25.38 s). In these places a lamp says \"you\", in the others \"listen\". The keys work all the time. Nothing is counted.",
+     "needs": "Score twelve-bar-blues (in A, one bar = 2.31 s). Keys, sound alto-saxophone: 69 72 74 75 76 79 81. The harmonica rests in bars 3 and 4 (4.62 to 9.23 s), 7 and 8 (13.85 to 18.46 s), and at the end of 11 (24.6 to 26 s). In these places a lamp says \"you\", in the others \"listen\". The keys work all the time. Nothing is counted.",
      "learn": "A few notes at the right moment say more than many. The band teaches you when to speak."
     }
    ],

@@ -24,8 +24,8 @@ export function sentence({ players, places, who, what, unit, seconds = null, res
   return [...(who.size ? [`Only ${crew({ players, who, unit })}`] : players.length > 1 ? ['Everybody'] : []), what.size ? some(on, what.size, `${places.length} places`) : 'The whole piece', ...(seconds === 0 ? ['Nobody plays there. Choose one more player or place'] : [...(seconds ? [lasting(seconds)] : []), ...(rests.length ? [`Nobody plays in ${some(rests, rests.length, 'them')}`] : [])])].map(t => (/[?!]$/.test(t) ? t : `${t}.`)).join(' ');
 }
 
-/** How far a panel scrolls, in pixels, when a list in it opens: as much of the list comes into view as there is room for, and its line always. The list above it can have closed in the same moment, and then the line is above the panel. */
-export const shift = (list, panel) => Math.min(list.top - panel.top, list.bottom > panel.bottom ? list.bottom - panel.bottom + 8 : 0);
+/** How far a panel scrolls, in pixels, when a list in it opens: as much of the list comes into view as there is room for, and its line always. The list above it can have closed in the same moment, and then the line is above the panel. BELOW: the sign that the panel goes on, see --goes-on in app.css, and a little air. */
+const BELOW = 22 + 8; export const shift = (list, panel) => Math.min(list.top - panel.top, list.bottom > panel.bottom - BELOW ? list.bottom - panel.bottom + BELOW : 0);
 
 /** What comes, as words: says(coming, left, rests). It stands there until it is read, and once more before it comes: when that is long, one reads in between about the music that sounds. Then it is null. text(coming): the words. left: the seconds until then. rests: no music sounds. */
 export const herald = text => { let was = null, till = 0, far = false; return (coming, left, rests, now = performance.now()) => { if (!coming) return null; const t = text(coming), long = reading(t); if (coming !== was) { was = coming; till = now + 1000 * long; far = left > 5 * long; } return rests || !far || now < till || left < 2 * long ? t : null; }; };
