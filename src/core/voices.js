@@ -52,8 +52,8 @@ export function placesOf({ places = [] } = {}, { bars }) {
 
 // ---- where a part lies well ----
 const PLACES = { treble: 0, bass: -12, alto: -6, tenor: -8 } /* of each clef, in steps of the scale */, NEAR = [-8, 18] /* between them a note stands at most four lines above or below the staff */, SIGNS = 3 /* sharps or flats */;
-/** What makes a part harder to read or to play. outside: each different note outside the easy notes of this player. far: each half step from there to the worst note. key: the whole band goes to another key, and 1 more for each half step. sign: each sharp or flat. clef: not the clef that he reads first. octave: each octave that the part moves. A person set these numbers, and the tests say what they give. */
-const COST = { outside: 8, far: 2, key: 12, sign: 2, clef: 15, octave: 1 };
+/** What makes a part harder to read or to play. outside: each different note outside the easy notes of this player. far: each half step from there to the worst note. key: the whole band goes to another key, and 1 more for each half step. sign: each sharp or flat. clef: not the clef that he reads first. octave: each octave that the part moves. home: in the first two levels each octave between the tune and the one in which this player begins: a soprano begins in the middle of her voice, and not at its top. A person set these numbers, and the tests say what they give. */
+const COST = { outside: 8, far: 2, key: 12, sign: 2, clef: 15, octave: 1, home: 12 };
 /** A part to practice has so many notes, and so many different ones, and at most OUT of them lie outside the easy notes. */
 const MANY = 8, KINDS = 4, OUT = 2;
 /** Which key a part gets that moves by shift half steps, and how its player writes it: { steps, by }: see readAs() in printed.js, which needs one of its 15 keys. counts: the sharps, or below 0 the flats, of the keys in the piece. Returns the one with the fewest signs, or null. */
@@ -64,18 +64,18 @@ function keyFor(shift, counts) {
 /**
  * How x takes voice n of a score, or null when he cannot. easy: of data/band/easy.json: the lowest and the highest note that his finger guide has, as he reads them, and for an instrument without all half steps the names of those that it has. place: one of placesOf(), or null for all of it.
  * His own part he plays as it stands. Each other one is moved to where it costs the least, see COST: first by octaves, and when this is not enough, the whole band goes along to another key. No note may be outside the range of his instrument. A drum plays the rhythm.
- * kinds: so many different notes must a part have. home: for a piece of the first two levels so many half steps from the score to the key in which this player begins: there he goes, and not to the key of the score.
+ * kinds: so many different notes must a part have. home: for a piece of the first two levels so many half steps from the score to the key in which this player begins: there he goes, and not to the key of the score. firm: and he stays in this octave, see COST.home.
  * Returns { n, voice, move: half steps from the score to what he plays, band: half steps that the whole band goes, to: for readAs(), own, rhythm, place, out: how many different notes lie outside the easy ones, good: is it a part to practice? }.
  */
-export function partOfScore(x, score, rows, n, easy, place = null, { kinds = KINDS, home = null } = {}) {
+export function partOfScore(x, score, rows, n, easy, place = null, { kinds = KINDS, home = null, firm = false } = {}) {
   const voice = score.voices[n], own = isHis(x, voice), { notes } = lineIn(score, rows, n, place), part = { n, voice: voice.id, move: 0, band: 0, to: null, own, rhythm: false, place, out: 0, good: own ? notes.length > 0 : notes.length >= MANY }; if (!notes.length) return null;
   if (DRUM.test(x.id)) return own || !voice.drums ? { ...part, rhythm: !own } : null; if (voice.drums || !x.range || !x.written) return null;
   const { shift = 0, clefs } = x.written; if (own) return { ...part, to: { shift, steps: Math.round(shift * 7 / 12), clef: clefs.includes(voice.clef) ? voice.clef : clefs[0] } };
   const all = [...new Map(notes.map(e => [e.note, e])).values()], low = Math.min(...all.map(e => e.note)), high = Math.max(...all.map(e => e.note)), [a, b] = [x.range.low, x.range.high].map(midi), [from, to] = easy.slice(0, 2).map(midi), only = easy[2]?.split(' ').map(s => mod(midi(`${s}4`), 12)), counts = [...new Set(rows[voice.row].bars.filter(b => !place || (score.at(b.w[0]) > place.from - SAME && score.at(b.w[0]) < place.to - SAME)).map(b => (b.key?.accidentals ?? []).reduce((k, s) => k + SEMI[s.acc], 0)))]; let best = null;
   for (let move = a - low; move <= b - high; move++) {
     const key = keyFor(shift - move, counts); if (!key || key.signs > SIGNS) continue; const at = all.map(e => e.step - key.steps), clef = clefs.find(c => c in PLACES && at.every(s => s - PLACES[c] > NEAR[0] && s - PLACES[c] < NEAR[1])); if (!clef) continue;
-    const band = mod(move + 6, 12) - 6, read = all.map(e => e.note + move - shift), out = read.filter(m => m < from || m > to || (only && !only.includes(mod(m, 12)))).length, far = Math.max(0, from - Math.min(...read)) + Math.max(0, Math.max(...read) - to), away = home === null ? band : mod(move - home + 6, 12) - 6;
-    const cost = COST.outside * out + COST.far * far + (away ? COST.key + Math.abs(away) : 0) + COST.sign * key.signs + COST.octave * Math.abs(move - (home ?? 0)) / 12 + (clef === clefs[0] ? 0 : COST.clef); if (!best || cost < best.cost - 1e-9) best = { cost, move, band, out, to: { shift: shift - move, steps: key.steps, clef } };
+    const band = mod(move + 6, 12) - 6, read = all.map(e => e.note + move - shift), out = read.filter(m => m < from || m > to || (only && !only.includes(mod(m, 12)))).length, far = Math.max(0, from - Math.min(...read)) + Math.max(0, Math.max(...read) - to), away = home === null ? band : mod(move - home + 6, 12) - 6, octaves = Math.abs(move - (home ?? 0)) / 12;
+    const cost = COST.outside * out + COST.far * far + (away ? COST.key + Math.abs(away) : 0) + COST.sign * key.signs + (firm ? COST.home * Math.round(octaves) : COST.octave * octaves) + (clef === clefs[0] ? 0 : COST.clef); if (!best || cost < best.cost - 1e-9) best = { cost, move, band, out, to: { shift: shift - move, steps: key.steps, clef } };
   }
   if (!best) return null; const { cost, ...how } = best; return { ...part, ...how, good: part.good && all.length >= kinds && best.out <= OUT };
 }
@@ -87,7 +87,7 @@ const tonicOf = ({ bars: [b] }) => HOME + mod(7 * (b.key?.accidentals ?? []).red
  * lead: the voice with the tune, see voiceName(). tune: this piece is for practice, and it is about its tune: then the tune comes first, also before his own instrument, and it may have three notes. home: the first note of his first scale, from homeOf() in band.js, for a piece of the first two levels.
  */
 export function offered(x, score, rows, { easy, lead, places = [], tune = false, home = null }) {
-  const has = n => voiceName(score, n) === lead, to = n => { if (home === null) return null; const by = home - tonicOf(rows[score.voices[n].row]); return has(n) ? by : mod(by + 6, 12) - 6; } /* another voice has another octave */, how = score.voices.map((_, n) => ({ home: to(n), ...(tune && has(n) && { kinds: 1 }) }));
+  const has = n => voiceName(score, n) === lead, to = n => { if (home === null) return null; const by = home - tonicOf(rows[score.voices[n].row]); return has(n) ? by : mod(by + 6, 12) - 6; } /* another voice has another octave */, how = score.voices.map((_, n) => ({ home: to(n), ...(tune && has(n) && { kinds: 1, firm: home !== null }) }));
   const good = (n, place) => { const p = partOfScore(x, score, rows, n, easy, place, how[n]); return p?.good ? p : null; }, rank = ({ n }) => (tune && has(n) ? -1 : isHis(x, score.voices[n]) ? 0 : has(n) ? 1 : 2);
   return score.voices.flatMap((_, n) => { const whole = good(n), some = places.map(place => (whole ? partOfScore(x, score, rows, n, easy, place, how[n]) && { ...whole, place } : good(n, place))); return whole || some.some(Boolean) ? [{ n, whole, some }] : []; }).sort((a, b) => rank(a) - rank(b));
 }

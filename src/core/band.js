@@ -11,7 +11,7 @@ const mod = (a, b) => ((a % b) + b) % b, signs = by => (by < 0 ? '\u266d' : '\u2
 export const BAND = ['flute', 'oboe', 'clarinet', 'alto-saxophone', 'tenor-saxophone', 'trumpet', 'french-horn', 'trombone', 'euphonium', 'tuba', 'glockenspiel', 'snare-drum', 'bass-drum'];
 /** The tune for everybody else: so many half steps from the tune of the trumpet, where it is easy for him. A piece can have a number of its own. If it is not a whole octave, the band goes along to his key, as it does for singers. */
 const TUNE = {
-  piccolo: 24, recorder: 21, 'tin-whistle': { all: 16, 'band-sakura': 23, 'band-hero': 21 }, ocarina: { all: 14, 'band-sakura': 16, 'band-hero': 16 }, 'baroque-flute': 12, 'alto-flute': 12, 'e-flat-clarinet': 12, 'cor-anglais': 0, 'bass-clarinet': -12, bassoon: -12, 'soprano-saxophone': 12, 'baritone-saxophone': -12,
+  piccolo: 24, recorder: 21, 'tin-whistle': { all: 16, 'band-sakura': 23, 'band-hero': 21 }, ocarina: { all: 14, 'band-sakura': 16, 'band-hero': 16 }, 'baroque-flute': { all: 12, home: 9 }, 'alto-flute': 12, 'e-flat-clarinet': { all: 12, home: 5 }, 'cor-anglais': 0, 'bass-clarinet': -12, bassoon: -12, 'soprano-saxophone': { all: 12, home: 7 }, 'baritone-saxophone': -12,
   cornet: 0, flugelhorn: 0, mellophone: 0, 'tenor-horn': 0, 'baritone-horn': -12, 'bass-trombone': -12, sousaphone: -24, xylophone: 24, marimba: 12, vibraphone: 12,
   violin: 4, viola: 4, cello: -8, 'double-bass': -20, ukulele: { all: 2, 'band-sakura': 9, 'band-hero': 4 }, 'classical-guitar': { all: -3, 'band-sakura': -8 }, 'steel-string-guitar': { all: -3, 'band-sakura': -8 }, 'electric-guitar': { all: -3, 'band-sakura': -8 }, 'electric-bass': { all: -27, 'band-sakura': -20 }, mandolin: 4, banjo: { all: -3, 'band-sakura': -1 },
   'grand-piano': { all: 2, 'band-sakura': 4 }, 'upright-piano': { all: 2, 'band-sakura': 4 }, accordion: { all: 2, 'band-sakura': 4 }, melodica: { all: 2, 'band-sakura': 4 }, harmonica: { all: 14, 'band-sakura': 16 },
@@ -31,10 +31,10 @@ export const ALONE = { humming: { name: 'Hum or sing', like: 'alto' }, whistling
 export const playerOf = (lib, id) => { const me = Object.hasOwn(ALONE, id) ? ALONE[id] : null, x = lib.get(me?.like ?? id); return me && x ? { ...x, id, ...me, section: 'voice' } : x; };
 export const OTHERS = Object.keys(TUNE), canPlay = id => BAND.includes(id) || OTHERS.includes(id), hasPart = id => BAND.includes(id) || Object.hasOwn(LIKE, id);
 
-/** The 11 players of the band with tones have the same tune in their own octave, as the files -tune.abc show. */
-const OCTAVE = { flute: 12, oboe: 12, trombone: -12, euphonium: -12, tuba: -24, glockenspiel: 36 };
-/** The first note of the first scale of a player: B flat for a trumpet, D for a violin, G for a guitar. Teachers begin in these keys, and the pieces for the first two levels stay in them. */
-export const homeOf = id => HOME + (BAND.includes(id) ? OCTAVE[id] ?? 0 : TUNE[id].all ?? TUNE[id]);
+/** The first scale of the players of the band: an octave for each of them, as the files -tune.abc show. The tenor saxophone begins lower: B flat is his C, and from there to the next note all fingers change. */
+const FIRST = { flute: 12, oboe: 12, 'tenor-saxophone': -5, trombone: -12, euphonium: -12, tuba: -24, glockenspiel: 36 };
+/** The first note of the first scale of a player: B flat for a trumpet, D for a violin, G for a guitar. Teachers begin in these keys, and the pieces for the first two levels stay in them. For most players it is the key of TUNE, and `home` is there for who begins on another note: each saxophone reads G first, and no scale of a beginner on the E flat clarinet begins at the break. */
+export const homeOf = id => HOME + (BAND.includes(id) ? FIRST[id] ?? 0 : TUNE[id].home ?? TUNE[id].all ?? TUNE[id]);
 
 /** What an address asks for: "clarinet-band-joy", and for a piece with parts also the part and the place, which is counted from 1: "clarinet-ode-to-joy.cello.2". A place alone belongs to the tune: "band-canon.2". A word that nobody knows is null. The name of a piece goes first, because cello-suite begins with a player. */
 const LONG = [...BAND, ...OTHERS].sort((a, b) => b.length - a.length); // "bass-clarinet" before "bass"

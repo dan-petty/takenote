@@ -380,7 +380,7 @@ The visitor can take the part of a player in a piece of the Stage and the Score,
 | The whole band goes to another key, and each half step of this way | 12, and 1 |
 | Each sharp or flat that he reads | 2 |
 | Another clef than the one that he reads first | 15 |
-| Each octave | 1 |
+| Each octave. For the tune of a small score of the first two levels: each octave away from his first scale | 1, and there 12 |
 
 - So a part moves by octaves first. The band goes to another key only when this is not enough, and the page says so.
 - Three things are not allowed: a note outside the range of the instrument, more than three sharps or flats, and a note more than four lines away from the staff.
@@ -403,8 +403,8 @@ The list "Piece" has four levels, with the names of the steps in "Learn": first 
 
 **A small score.** A new piece of `data/band/` is one file with a few players, and it goes the same way as a part of the Stage. These things are different, because it is about its tune:
 
-- The tune (`lead`) comes first, also for who plays another instrument of the piece. His own part is the second choice.
-- In the first two levels the whole band goes to the key in which the instrument of the visitor begins (`homeOf()` in `band.js`): B flat for a clarinet, D for a violin, C for a ukulele. The page says it. In the other two levels the table of costs decides.
+- The tune (`lead`) comes first, also for who plays another instrument of the piece. His own part is the second choice. The list says "My notes", and names the instrument of the score behind "The tune", so that no recorder player thinks that he must take a clarinet.
+- In the first two levels the whole band goes to the key in which the instrument of the visitor begins (`homeOf()` in `band.js`): B flat for a clarinet, D for a violin, C for a piano. Each saxophone begins on the G that he reads, because from C to D nearly all fingers change at once. The page says the key. The tune also stays in the octave of his first scale: when it goes too low there for a tin whistle or a ukulele, the band takes the next key that has room, and the tune does not jump up an octave. In the other two levels the table of costs decides.
 - A place can have a name for who plays this voice: "You lead", and "You follow".
 
 **An answer of his own.** In the second half of the three-note blues the saxophone asks, and the visitor can answer with any notes. `answers` has these bars. An answer stands there that he can copy. The judge gets none of these notes, and nothing that sounds there goes to him (`toJudge()`, `sifted()`). No ring and no sign stands there, and after the piece there is a thank-you in the place of a number.

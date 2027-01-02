@@ -20,7 +20,7 @@ export function taken({ x, piece, score, rows, easy, part, place = 0, home = nul
   const offers = known.get(score) ?? new Map(), places = placesOf(piece, score); known.set(score, offers); if (!offers.has(x.id)) offers.set(x.id, offered(x, score, rows, { easy, lead: piece.lead, places, tune: !piece.stage, home: !piece.stage && !piece.solo && piece.level <= FIRST ? home : null })); const all = offers.get(x.id), nameOf = o => voiceName(score, o.n); if (!all.length) return null;
   const its = all.find(o => nameOf(o) === part), one = its ?? all[0], k = one.some[place - 1] ? place : one.whole ? 0 : one.some.findIndex(Boolean) + 1;
   const name = nameOf(one), tune = !piece.stage && !piece.solo && name === piece.lead;
-  return { part: k ? one.some[k - 1] : one.whole, name, tune, answers: tune && piece.answers ? piece.answers : [], swell: places.find((_, i) => piece.places[i].swell) ?? null, place: k, span: k ? places[k - 1].bars : null, all: all.map(o => [nameOf(o), score.voices[o.n].name]), places: [...(one.whole ? [[0, piece.whole ?? 'The whole piece']] : []), ...places.flatMap((p, i) => (one.some[i] ? [[i + 1, piece.solo ? p.name : `${p.you?.[name] ?? p.name}, ${barsOf(p.bars).toLowerCase()}`]] : []))], lost: its ? null : score.voices.find((_, i) => voiceName(score, i) === part) ?? null, wide: !one.whole };
+  return { part: k ? one.some[k - 1] : one.whole, name, tune, answers: tune && piece.answers ? piece.answers : [], swell: places.find((_, i) => piece.places[i].swell) ?? null, place: k, span: k ? places[k - 1].bars : null, all: all.map(o => { const { name } = score.voices[o.n]; return [nameOf(o), !piece.stage && nameOf(o) === piece.lead ? `The tune (${name[0].toLowerCase()}${name.slice(1)})` : name]; }), places: [...(one.whole ? [[0, piece.whole ?? 'The whole piece']] : []), ...places.flatMap((p, i) => (one.some[i] ? [[i + 1, piece.solo ? p.name : `${p.you?.[name] ?? p.name}, ${barsOf(p.bars).toLowerCase()}`]] : []))], lost: its ? null : score.voices.find((_, i) => voiceName(score, i) === part) ?? null, wide: !one.whole };
 }
 
 // ---- the ear ----
@@ -29,6 +29,8 @@ const LONG = .12, DEEP = .15, C3 = 48, SOME = .1 /* of the notes: fewer short on
 const judged = tones => tones.filter(n => n.d > (n.midi < C3 ? DEEP : LONG) - 1e-3), within = (spans, t) => spans.some(([a, b]) => t > a - .02 && t < b - .02);
 /** The seconds of these bars: [[from, to]]. show: of program(). bars: [[first, last]]. */
 export const spansOf = ({ beats }, bars = []) => bars.map(([a, b]) => beats.filter(q => !q.count && q.bar >= a && q.bar <= b)).filter(l => l.length).map(l => [l[0].t, l.at(-1).t + l.at(-1).usual]);
+/** The bar of a note that begins at second t. An upbeat belongs to the first bar, and one that is shorter than a beat has no beat of its own. */
+export const barAt = ({ beats }, t) => Math.max(1, (beats.findLast(b => !b.count && b.t <= t + .02) ?? beats.find(b => !b.count)).bar);
 /** The notes that the page can judge. own: the seconds in which he answers with his own notes. There is nothing to judge: every note is right. */
 export const toJudge = ({ tones }, own = []) => judged(tones.filter(n => !within(own, n.t)));
 /** Is this second in one of the spans? For a picture of the pitch only, and for the thanks. */
