@@ -12,8 +12,8 @@ TakeNote shows musical instruments as 3D drawings that you can take apart and pl
 
 | Scene | What it shows |
 | --- | --- |
-| Stage | Who played together in a year, from a duke's court in 1568 to an orchestra of today. Each player has the instrument of that time, and for nine of them you can hear and read a piece that they played. The MetroGnome leads it and counts it in |
-| Score | Short pieces as a score that you can play. The MetroGnome counts them in. You can change the text of the score, or write your own |
+| Stage | Who played together in a year, from a duke's court in 1568 to an orchestra of today. Each player has the instrument of that time, and for nine of them you can hear and read a piece that they played. The MetroGnome leads it and counts it in. You choose who plays, and what they play |
+| Score | Short pieces as a score that you can play. The MetroGnome counts them in. Choose some of the players, or only one place that you like. You can change the text of the score, or write your own |
 | Range | One keyboard from the lowest to the highest note of music, and above it the notes that each instrument can play |
 | World | A map like a board game, with each instrument at its home. Choose a region to come closer, move a slider through the years, or follow a family of instruments from land to land. Each region has a short story with its sources |
 | Instruments | A walk through seven periods with more than 400 instruments from all parts of the world. Each period is drawn in the technique of its own time. Click an instrument to see its story, its player, what it grew out of and what came after it |

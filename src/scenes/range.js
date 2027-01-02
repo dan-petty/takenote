@@ -13,6 +13,7 @@ import { smalls, smallOf } from '../instruments/small/index.js';
 import { person } from '../instruments/build/player.js';
 import { ofNodes } from '../sound/acoustic.js';
 import { perform } from '../sound/perform.js';
+import { SIDE } from '../sound/sides.js';
 import { tone } from '../core/tuning.js';
 import * as R from '../core/ranges.js';
 
@@ -32,7 +33,7 @@ const ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t, clamp
 const painted = m => m.tone + 2 * (m.accent || 0); // the tone and the accent of a material in one number, see paint() in kit.js
 const SOME = 6; // so many play for a whole section
 /** Where those who play one note sit, for the ear: spread out from left to right, so that one hears each one come in. */
-const HALL = { room: 'hall', of: i => ({ pan: .55 * (2 * (i * .618 % 1) - 1), far: .2 + .3 * (i * .382 % 1), players: 1, spread: 0 }) };
+const HALL = { room: 'hall', of: i => ({ pan: SIDE * (2 * (i * .618 % 1) - 1), far: .2 + .3 * (i * .382 % 1), players: 1, spread: 0 }) };
 const MANY = 46; // so many can stand beside each other in the drawing of the sizes. Of a larger choice only FEW of the known ones come
 let last = null; // the note that was lit stays lit from one visit to the next
 
