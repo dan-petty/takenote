@@ -115,3 +115,11 @@ for (const p of pieces) test(`the score of ${p.id}: no warning, 8 to 40 seconds 
 test('a staff cannot show a scale of its own: a piano plays these notes, and the page says why', () => {
   const x = [...lib.values()].find(x => x.tones), r = parse(`${head(`V:1 name="${x.name}"\n`)}V:1\nC4 |]\n`, { lib }); assert.equal(r.voices[0].id, 'grand-piano'); assert.ok(r.events.every(e => e.id === 'grand-piano')); assert.match(r.warnings.join(), /staff cannot show the scale/); assert.ok(r.warnings.join().includes(x.name));
 });
+test('a note can have several marks, and each part of a tied note its own ones', () => {
+  const r = parse(`${head('V:1 name="Trumpet"\n')}V:1\n!slide!!fall!C !accent!!bend!D2- !fall!D | !fall![CE]4 |]\n`, { lib }), says = r.events.map(e => (e.marks ?? []).map(m => m.mark).join()); assert.deepEqual(r.warnings, []); assert.deepEqual(says, ['slide,fall', 'bend,fall', 'fall', 'fall']);
+  const [, d] = r.events, [bend, fall] = d.marks; assert.equal(bend.at, 0); assert.ok(Math.abs(fall.at - bend.long) < 1e-9 && Math.abs(fall.at + fall.long - d.long) < 1e-9); assert.ok(d.accent); assert.ok(!r.events[0].accent); assert.ok(parse(`${head('')}C !wobble!D |]\n`).warnings.join().includes('!wobble!'), 'a mark that nobody knows is still told');
+});
+test('the acid bass slides from E to D to C, and nowhere else: only there a note begins before the last one ends', () => {
+  const { events } = parse(fs.readFileSync(new URL('../../data/scores/acid-bass.abc', import.meta.url), 'utf8'), { lib }), own = events.filter(e => e.id === 'tb-303'), slid = own.flatMap((e, i) => (i && e.start < own[i - 1].start + own[i - 1].dur ? [[own[i - 1].note, e.note]] : [])); assert.deepEqual(slid, Array(3).fill([[64, 62], [62, 60]]).flat());
+});
+test('a harmonica that is amplified has another sound, and the harmonica of its key', () => { const of = (name, key) => { const [e] = parse(`X:1\nM:4/4\nL:1/4\nQ:1/4=80\nV:1 name="${name}"\nK:${key}\nA4 |]\n`, { lib }).events; return [e.id, e.sound, e.harp]; }; assert.deepEqual(of('Amplified harmonica', 'A'), ['harmonica', 'blues-harmonica', 62]); assert.deepEqual(of('Harmonica, amplified', 'Bb'), ['harmonica', 'blues-harmonica', 63]); assert.deepEqual(of('Harmonica', 'A'), ['harmonica', undefined, undefined]); });

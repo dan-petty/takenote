@@ -36,12 +36,14 @@ export const inkOf = (eng, era) => { const s = eng.style?.ages?.[era] || eng.sty
 const clearOf = (T, a, b, room) => { const edge = (o, end) => { o.node.rotation.y = -Math.PI / 4; const v = new T.Box3().setFromObject(o.node, true)[end].x * Math.SQRT2; o.node.rotation.y = 0; return v; }, need = edge(a, 'max') - edge(b, 'min') + .2, x = (a.size.x + b.size.x) / 2 + .7, back = Math.min(room, Math.max(0, need - x)); return [Math.max(x, need - back), back]; };
 /** Does it come apart? The oboe d'amore is no part of the model of the oboe. */
 const apart = x => modelOf(x.id)?.id === x.id;
-/** The page beside a deep drawing. */
-function panel(x, { all, bands, items, open, close, sound, about, hear }) {
+/** Who has a second sound: the harmonica of the blues is the same one behind a microphone and an amplifier. */
+const DRIVEN = { harmonica: 'blues-harmonica' };
+/** The page beside a deep drawing. driven: what one knows about the second sound, or null. */
+function panel(x, { all, bands, items, open, close, sound, about, driven, hear }) {
   const box = el('section', { id: 'part-panel' }), add = (...n) => box.append(...n.filter(Boolean)), go = (t, scene, arg) => button(t, () => open({ scene, arg }), ''), fact = (k, v, r) => el('li', {}, `${k}: `, el('b', {}, v), r && ' ', r && cite(r)), h = t => el('h3', {}, t);
   add(el('button', { type: 'button', className: 'close', onclick: close }, 'All'), el('h2', {}, x.name), x.own?.length && el('p', { className: 'own' }, x.own.flatMap((o, i) => [i ? ', ' : '', el('span', { lang: o.lang, dir: 'auto' }, o.text), o.say && ` (say ${o.say})`])), el('p', { className: 'when' }, `${period(x)}${span(x).replace(/^a/, 'A')}.`), el('p', {}, x.what), x.home && el('p', {}, `Home: ${x.home.place}. `, x.home.people && `People: ${x.home.people}. `, cite(x.home.ref)), x.respect && el('p', { className: 'proof' }, `${x.respect.text} `, cite(x.respect.ref)));
-  const r = range(x), doors = [about && button('Hear it', hear, 'line'), hasGuide(x) && button(x.section === 'voice' ? 'How to sing' : 'How to play it', () => open({ scene: 'play', arg: x.id })), apart(x) && button('Take it apart', () => open({ scene: 'workshop', arg: x.id })), r && button('Its range', () => open({ scene: 'range', arg: x.id })), about && button('Its sound', () => open({ scene: 'sound', arg: x.id })), x.home && button('On the map', () => open({ scene: 'world', arg: x.id }))]; add(el('p', { className: 'doors' }, ...doors.filter(Boolean)));
-  add(el('p', { className: 'when' }, ...(about ? origin(about) : silence(x))), el('p', { className: 'when' }, ...tellUs(about ? 'sound' : 'fact')));
+  const r = range(x), doors = [about && button('Hear it', () => hear(x.id), 'line'), driven && button('Hear it amplified', () => hear(DRIVEN[x.id]), 'line'), driven && button('In a blues', () => open({ scene: 'score', arg: 'twelve-bar-blues' })), hasGuide(x) && button(x.section === 'voice' ? 'How to sing' : 'How to play it', () => open({ scene: 'play', arg: x.id })), apart(x) && button('Take it apart', () => open({ scene: 'workshop', arg: x.id })), r && button('Its range', () => open({ scene: 'range', arg: x.id })), about && button('Its sound', () => open({ scene: 'sound', arg: x.id })), x.home && button('On the map', () => open({ scene: 'world', arg: x.id }))]; add(el('p', { className: 'doors' }, ...doors.filter(Boolean)));
+  add(el('p', { className: 'when' }, ...(about ? origin(about) : silence(x))), driven && el('p', { className: 'when' }, el('b', {}, 'Amplified: '), `${driven.what}.`), el('p', { className: 'when' }, ...tellUs(about ? 'sound' : 'fact')));
   add(h('How it works'), el('p', {}, x.how)); if (x.quirks.length) add(h('Good to know'), el('ul', { className: 'quirks' }, x.quirks.map(q => el('li', {}, `${q.text} `, ...cites(q.ref, q.more)))));
   if (r) { const open_ = (x.tuning || []).map(midi); add(h('What it can play'), strip({ low: r[0], high: r[1], strings: open_, own: keys(x), play: about && (n => strike(sound, x, n, { dur: 1.4 })) }), x.tones && el('p', {}, `${scale(x)} ${aside(x)} `, cite(x.tones.ref)), el('p', {}, x.range.note ? `${x.range.note} ` : '', cite(x.range.ref))); if (open_.length) add(el('p', {}, `Open strings: ${x.tuning.map(pretty).join(', ')}.`)); const s = x.written?.shift; if (s) add(el('p', {}, `The player reads C and one hears ${pretty(60 + s)}.`)); }
   if (x.sizes.length) add(h('Real size'), el('ul', {}, x.sizes.map(s => fact(s.name, `${s.value} ${s.unit}`, s.ref))), x.materials?.length && el('p', {}, `Made of ${x.materials.join(', ')}.`));
@@ -147,7 +149,7 @@ export default {
     }
 
     async function deep(x) { // each relation is one row with the names in front, so nothing hides a name; before, now and after stand on one line of time
-      const WIDE_X = 2, D = 3, MAX = phone ? 3 : 4, signs = [], about = await sound.about(x.id).catch(() => null), r = range(x), hold = list[x.id]?.hold, tall = 3.3;
+      const WIDE_X = 2, D = 3, MAX = phone ? 3 : 4, signs = [], [about, driven] = await Promise.all([x.id, DRIVEN[x.id]].map(id => (id ? sound.about(id).catch(() => null) : null))), r = range(x), hold = list[x.id]?.hold, tall = 3.3;
       // In the middle: the instrument alone, as large as the block allows, and beside it the player with it, or a person when nobody holds it.
       const f = fitted(smallOf(list, kit, x.id), 3.1, tall), hero = f.node; hero.scale.setScalar(f.k); hero.userData.part = { name: x.name, note: x.what, enter: apart(x) ? { scene: 'workshop', arg: x.id } : undefined };
       const plays = hold && hold.how !== 'none', pair = plays && played(list, kit, x.id, { cloth: .5 }); if (hold?.bench && hold.turn) pair.rotation.y = f.size.z > f.size.x ? Math.PI / 2 : Math.PI; // from behind, a piano hides its player. One sees him best from the side of a long one, and from his back at an upright one
@@ -163,10 +165,10 @@ export default {
       const { earlier: a, later: b, relatives: o } = parts, rows = Object.values(parts), voices = new Map(), size = x.sizes[0], timers = [], line = []; let asked = 0;
       const ring = on => { eng.sounds?.(on ? hero : null); eng.touch(); }, rest = () => { asked++; timers.splice(0).forEach(clearTimeout); for (const v of line.splice(0)) v.stop(); }, hush = () => { rest(); for (const v of voices.values()) v.stop(); voices.clear(); ring(false); };
       /** A short phrase, see tuning.js. It begins when the recording is here, or its first notes would come together. An instrument without a scale plays each of its strokes. */
-      const pads = (!r && about?.pads) || [[60, x.name]], hear = async () => {
-        hush(); sound.wake?.(); const mine = asked, { turn } = sound, here = await sound.ready(x.id).catch(e => sound.fail(e, turn)); if (!here || mine !== asked) return;
+      const pads = (!r && about?.pads) || [[60, x.name]], hear = async id => {
+        hush(); sound.wake?.(); const mine = asked, { turn } = sound, here = await sound.ready(id).catch(e => sound.fail(e, turn)); if (!here || mine !== asked) return;
         if (pads[1]) { const soft = gentle(sound), own = pads.map(([n]) => (here.files ? heard(here, n, 1).near.buffer : null)), long = own.map(b => (b ? lasts(b) : 1.5)) /* a calculated stroke is over by then */, at = inTurn(long); line.push(...pads.map(([n], i) => soft.play(x.id, n, { at: at[i], dur: own[i]?.duration ?? 1.5, force: .7 }))); ring(true); timers.push(setTimeout(() => ring(false), (at.at(-1) + long.at(-1)) * 1000)); return; }
-        const steps = phrase(x), t = BEAT, last = steps.length - 1; line.push(...steps.map(({ note, bend }, i) => (i === last ? gentle(sound) : sound).play(x.id, note, { bend, at: i * t, dur: i === last ? 2 * BEAT : t, force: .7 }))); ring(true); timers.push(setTimeout(() => ring(false), (steps.length + 1.5) * t * 1000));
+        const steps = phrase(x), t = BEAT, last = steps.length - 1; line.push(...steps.map(({ note, bend }, i) => (i === last ? gentle(sound) : sound).play(id, note, { bend, at: i * t, dur: i === last ? 2 * BEAT : t, force: .7, gain: id === x.id ? 1 : .5 /* an amplifier is louder, but not so much that a visitor is startled */ }))); ring(true); timers.push(setTimeout(() => ring(false), (steps.length + 1.5) * t * 1000));
       };
       const c = {
         root, plan: down, thing: Math.max(...f.size.toArray()), title: x.name, caption: apart(x) ? 'Choose a neighbor to go there, or the instrument to take it apart.' : 'Every neighbor is a door: choose one to go there.', start: .5, radius: 40, clear: true, view: { target: [0, .6, 0], height: 12, aspect: 1.15 }, keys: about && (r ? { id: x.id, range: [...r, typical(x)], tone: x.tones && (n => tone(x, n)) } : { id: x.id, range: [Math.min(...pads.map(p => p[0])), Math.max(...pads.map(p => p[0]))], pads: pads.map(([note, name]) => ({ note, name })) }),
@@ -179,7 +181,7 @@ export default {
         callouts: () => [{ text: x.name, sub: size ? `${size.name}: ${size.value} ${size.unit}` : null, ...(apart(x) && { enter: { scene: 'workshop', arg: x.id } }), at: () => new T.Vector3(-HX, -.15, HZ), also: () => [new T.Vector3(0, -.15, HZ), new T.Vector3(HX, -.15, HZ), new T.Vector3(HX, -.15, 0)] }, ...rows.map((p, i) => { const q = phone ? .2 : 0, /* without names on the plates the dot stands on the plate */ on = (e, z = D / 2) => p.g.position.clone().add(new T.Vector3(e * (p.w / 2 - q), q ? .01 : -.08, z - Math.sign(z) * q)); return { n: i + 1, text: p.title, sub: p.more ? `and ${p.more} more in the list` : null, at: () => on(-1), also: () => [on(1), on(1, -D / 2), on(-1, -D / 2)] }; })],
         credits: credits(x.refs),
       };
-      side.append(panel(x, { all, bands, items, open, sound, about, hear, close: () => open({ scene: 'field', arg: '' }) })); return c;
+      side.append(panel(x, { all, bands, items, open, sound, about, driven, hear, close: () => open({ scene: 'field', arg: '' }) })); return c;
     }
   },
 };
