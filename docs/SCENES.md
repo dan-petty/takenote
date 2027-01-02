@@ -100,7 +100,7 @@ A whole section of a piece has named places. `Chapters` in `src/core/chapters.js
 - Simple American English, short sentences.
 - Logic without three.js goes into `src/core/<name>.js` with a test beside it, `<name>.test.mjs`, for `node --test`.
 - On a phone the panel at the side shows only `#part-panel`: put buttons and sliders of the scene into one box with it.
-- CSS of a scene goes into `src/scenes/<id>.css`. Use the variables of the page: `--paper`, `--ink`, `--soft`, `--signal`, `--font`, `--label`.
+- CSS of a scene goes into `src/scenes/<id>.css`. Use the variables of the page: `--paper`, `--ink`, `--soft`, `--signal`, `--font`, `--label`. A chosen button needs no color there, see the two ranks of buttons in [STYLES.md](STYLES.md#two-strong-colors-a-quiet-one-and-one-for-sound).
 
 ## The row of scenes
 
