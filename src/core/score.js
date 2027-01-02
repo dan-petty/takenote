@@ -21,8 +21,10 @@ const NATURAL = [0, 2, 4, 5, 7, 9, 11], mod = (a, b) => ((a % b) + b) % b;
 /** What a letter means on the staff of a drummer, as in printed drum music: the step, with a sharp or without. The numbers are those of General MIDI. */
 const DRUM = { 1: [44], 3: [36], 4: [41], 5: [43], 6: [39], 7: [38, 37], 8: [45], 9: [47], 10: [51, 56], 11: [42, 46], 12: [49], 13: [54] };
 const STRUCK = { 35: 'bass drum', 36: 'bass drum', 37: 'rim of the snare drum', 38: 'snare drum', 39: 'hand clap', 40: 'snare drum', 41: 'low tom', 42: 'closed hi-hat', 43: 'floor tom', 44: 'hi-hat with the foot', 45: 'tom', 46: 'open hi-hat', 47: 'high tom', 49: 'crash cymbal', 51: 'ride cymbal', 54: 'tambourine', 56: 'cowbell' };
-/** The name of a drum by its number. */
-export const drumName = note => STRUCK[note] || 'percussion';
+/** Some instruments have other strokes behind these numbers, see `pads` in data/sounds.json and the turntable in src/sound/electric.js. */
+const STROKES = { turntable: { 36: 'needle on the record', 38: 'record pushed forward', 40: 'record pulled back', 42: 'transform scratch', 45: 'baby scratch', 46: 'the record stops' }, 'frame-drum': { 60: 'open stroke', 62: 'muted stroke' } };
+/** The name of a drum by its number. id: the instrument. */
+export const drumName = (note, id) => STROKES[id]?.[note] || STRUCK[note] || 'percussion';
 /** The lowest line of the staff in each clef, counted in steps of the scale from the middle C. */
 export const CLEFS = { treble: 2, bass: -10, alto: -4, tenor: -6, soprano: 0, perc: 2 };
 /** The note of a step of the scale without sharps and flats. Step 0 is the middle C. */
