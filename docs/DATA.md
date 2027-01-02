@@ -71,8 +71,8 @@ Each file in `data/instruments/` holds one group of instruments. The regional in
 
 | Field | What to write |
 |---|---|
-| `id`, `name`, `composer`, `year` | `id` is the name of the file with the notes. A piece without a known composer has "Traditional" and the land, and the year of the print that we read |
-| `kind` | One of `KINDS` in `src/core/ages.js`, for a visitor who looks for a kind of music |
+| `id`, `name`, `composer`, `year` | `id` is the name of the file with the notes. `name` is the name in the list, and the page writes the composer behind it. When the page has two parts of one work, the name says which part it is. A piece without a known composer has "Traditional" and the land, and the year of the print that we read |
+| `kind` | One of `KINDS` in `src/core/ages.js`: the heading in the list of the Score. `KNOWN` in `src/core/pieces.js` has the order below a heading |
 | `bars` | Which bars of the music are here |
 | `ids` | All instruments of the score. When one of them stands in a file of the world, the Score loads these files for this piece, and not before |
 | `listen` | One to three short sentences for somebody who hears the piece for the first time |

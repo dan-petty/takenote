@@ -515,7 +515,7 @@
   },
   {
    "id": "beethoven-5",
-   "name": "Fifth Symphony",
+   "name": "Fifth Symphony, the beginning",
    "composer": "Ludwig van Beethoven",
    "year": 1808,
    "kind": "Orchestra",
@@ -668,7 +668,7 @@
   },
   {
    "id": "ode-to-joy",
-   "name": "Ninth Symphony, Ode to Joy",
+   "name": "Ninth Symphony, Ode to Joy: the tune",
    "composer": "Ludwig van Beethoven",
    "year": 1824,
    "kind": "Orchestra",
@@ -702,7 +702,7 @@
   },
   {
    "id": "ode-to-joy-grows",
-   "name": "Ninth Symphony, the Ode to Joy grows",
+   "name": "Ninth Symphony, Ode to Joy: the tune grows",
    "composer": "Ludwig van Beethoven",
    "year": 1824,
    "kind": "Orchestra",
@@ -772,7 +772,7 @@
   },
   {
    "id": "vienna-1824",
-   "name": "Ninth Symphony, the choir",
+   "name": "Ninth Symphony, Ode to Joy: the choir",
    "composer": "Ludwig van Beethoven",
    "year": 1824,
    "kind": "Choir and songs",
@@ -1384,7 +1384,7 @@
   },
   {
    "id": "irish-dances",
-   "name": "Irish dances: a jig and a reel",
+   "name": "A jig and a reel",
    "composer": "Traditional, Ireland",
    "year": 1910,
    "kind": "Songs and dances of many lands",

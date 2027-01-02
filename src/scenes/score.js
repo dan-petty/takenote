@@ -5,6 +5,7 @@ import { dataFile } from '../core/files.js';
 import { library, mutes } from '../core/library.js';
 import { pretty } from '../core/music.js';
 import { eraOfPiece } from '../core/ages.js';
+import { saw, shelves, surprise, titled } from '../core/pieces.js';
 import { M } from '../core/materials.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
 import { clock, during, guided, heard as time, lasting, listed, onward, reading as toRead, stretches, wordsAt } from '../core/pace.js';
@@ -43,8 +44,8 @@ C,2 G,2 C2 | F,2 A,2 C2 | G,2 B,2 D2 | C,2 G,2 C2 |
 C,2 G,2 C2 | F,2 A,2 C2 | G,,2 G,2 B,2 | [C,G,C]6 |]
 `;
 const wiki = (title, page = title) => ({ publisher: 'Wikipedia', title, url: `https://en.wikipedia.org/wiki/${page.replace(/ /g, '_')}` }), TRANSPOSE = wiki('Transposing instrument'), ABC = { publisher: 'abcnotation.com', title: 'The ABC music standard 2.1', url: 'https://abcnotation.com/wiki/abc:standard:v2.1' }, READER = { publisher: 'abcjs 6.7.3', title: 'reads the text of the score', url: 'https://github.com/paulrosen/abcjs', licence: 'MIT', licenceUrl: 'https://github.com/paulrosen/abcjs/blob/main/LICENSE.md' };
-const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
-const AGE = [[1750, 'Before 1750'], [1830, '1750 to 1830'], [1900, '1830 to 1900'], [2000, 'After 1900'], [9999, 'Written for this page']];
+/** The pages of the licenses that the sources of the notes have. */
+const LICENSE = { 'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/' };
 const AIR = -3; // pixels. The box of a player or of a letter has empty corners: where two boxes meet only so much, their lines do not touch, in no style (measured in all scores)
 /** What the notes of a family are made of. They differ in their tones too, so that a style with one ink also shows the families. */
 const TINT = { strings: M.varnish, keyboards: M.rosewood, winds: M.grenadilla, brass: M.brass, percussion: M.copper, electronic: M.paint, voice: M.felt };
@@ -80,7 +81,7 @@ export default {
     // The text panel. It stays while the drawings come and go.
     const s = { reads: false, speed: 1, mark: null, mine: null, now: null, notes: false }; // mark: the note that the visitor chose. mine: the text of the visitor. now: the drawing that is shown. notes: the strip with the printed notes is there
     const sel = el('select', { id: 'piece' }), panel = el('div', { id: 'part-panel', className: 'parts plain score-text' }), said = el('p', { className: 'now', role: 'status' }), other = button('', () => { sel.value = other.to; sel.onchange(); }, 'line other'), listen = el('div'), asks = el('div', { className: 'asks' }), about_ = el('p', { className: 'about' }), says = el('p', { className: 'says', role: 'status' }), why = el('div', { className: 'why', hidden: true }), source = el('p', { className: 'when' });
-    for (const [i, [to, label]] of AGE.entries()) { const list = pieces.filter(p => (p.own ? i === AGE.length - 1 : p.year <= to && p.year > (AGE[i - 1]?.[0] ?? 0))); if (!list.length) continue; const g = el('optgroup', { label }); g.append(...list.map(p => el('option', { value: p.id }, p.own ? p.name : `${p.composer.split(' ').at(-1)}: ${p.name}`))); sel.append(g); }
+    sel.append(...shelves(pieces).map(([label, list]) => { const g = el('optgroup', { label }); g.append(...list.map(p => el('option', { value: p.id }, titled(p)))); return g; }));
     sel.append(el('option', { value: OWN }, 'My own score'));
     const play = button('Play', () => s.now?.toggle(), 'go'), speed = el('input', { type: 'range', min: 50, max: 150, step: 5, value: 100, id: 'speed', oninput: () => { s.speed = speed.value / 100; speed.setAttribute('aria-valuetext', `${speed.value} percent`); clearTimeout(speed.due); speed.due = setTimeout(() => s.now?.again(), 150); /* each change starts the notes again: once, when the hand rests */ } });
     // The text of the score. Behind it lies a copy that nobody sees, except for the lines under the notes that sound: color never stands behind a letter.
@@ -95,7 +96,7 @@ export default {
     const editor = el('details', { className: 'editor' }, el('summary', {}, el('span', {}, 'Change the notes')), el('p', {}, 'This text is the score. Change a letter, and you hear the new note.'), sheet, says,
       el('p', { className: 'howto' }, el('b', {}, 'C D E'), ' are notes, ', el('b', {}, 'c d e'), ' the same ones higher. ', el('b', {}, 'C,'), ' goes down an octave, and ', el('b', {}, "c'"), ' goes up. ', el('b', {}, 'C2'), ' lasts twice as long, ', el('b', {}, 'z'), ' is a rest, ', el('b', {}, '^F'), ' is F sharp and ', el('b', {}, '_B'), ' is B flat. ', el('b', {}, '[CEG]'), ' is a chord and ', el('b', {}, '|'), ' ends a bar. The name behind ', el('b', {}, 'V:'), ' chooses the instrument. ', cite(ABC)));
     const switch_ = el('input', { type: 'checkbox', id: 'reads', onchange: () => { s.reads = switch_.checked; s.now?.read(); } }), reads = el('div', { className: 'switch' }, switch_, el('label', { htmlFor: 'reads' }, 'Show what the players read'), why), printed = el('input', { type: 'checkbox', id: 'printed', onchange: () => { s.now?.print(printed.checked); fold(printed.checked); } }), notes = el('div', { className: 'switch' }, printed, el('label', { htmlFor: 'printed' }, 'Show the printed notes')), beater = el('input', { type: 'checkbox', id: 'beater', checked: beats.on, onchange: () => { beats.on = beater.checked; s.now?.lead(); } }), gnome = el('div', { className: 'switch' }, beater, el('label', { htmlFor: 'beater' }, still ? 'The MetroGnome counts the music in' /* without motion he only stands there */ : 'The MetroGnome beats the time'));
-    panel.append(el('section', { className: 'player' }, play, el('label', { htmlFor: 'speed' }, 'Speed'), speed, asks, said, other), notes, gnome, listen, about_, reads, editor, source); side.append(tag('piece', 'Piece'), sel, panel);
+    panel.append(el('section', { className: 'player' }, play, el('label', { htmlFor: 'speed' }, 'Speed'), speed, asks, said, other), notes, gnome, listen, about_, reads, editor, source); const lucky = button('Surprise me', () => { sel.value = surprise(pieces, sel.value); sel.onchange(); }); side.append(el('div', { className: 'pieces' }, tag('piece', 'Piece'), sel, lucky), panel);
 
     /** The drawing of a text. piece: its record, or null for a score of the visitor. */
     function draw(abc, score, piece) {
@@ -106,7 +107,7 @@ export default {
       // The sizes of the drawing. fits() finds them for the free room of the page, in units. scale: the pixels of a unit. Along a track: its clef ends at `clef`, the note that begins now is at `gate`, and the track ends at `end`. pace: units for a second. letter: the height of a name.
       const P = { scale: 24, clef: .25 + 4.4 * H, gate: 3 + 4.4 * H, pace: 1, end: 30, whole: 30, letter: 1 };
       const st = { rung: new Map(), t: START, r: s.reads ? 1 : 0, at: 0, x: -REST, move: null, on: new Set(), hover: null, caret: null, show: null, above: null }; // t: the slider. r: from 0, the sounding notes, to 1, the written ones. at: the music, in seconds. x: the second that is at the gate. move: a way of the notes after the music, a function of the seconds since its beginning. above: the direction of a view from above. on: the events that sound. rung: the notes that a click made sound, with the timers that end their light
-      const heading = !piece ? score.title || 'My own score' : piece.own ? piece.name : `${piece.composer.split(' ').at(-1)}: ${piece.name}`; let c; const live = () => eng.content === c, X = t => placeOf(t, st.x, P);
+      const heading = !piece ? score.title || 'My own score' : titled(piece); let c; const live = () => eng.content === c, X = t => placeOf(t, st.x, P);
 
       // The players: two hands, or the sounds of one machine, belong to one player with one model.
       const groups = []; for (const v of voices) { const x = lib.get(v.id), key = `${v.id}/${head(v.name)}`; let g = tail(v.name) && groups.at(-1)?.key === key ? groups.at(-1) : null; if (!g) groups.push((g = { key, id: v.id, x, name: cap(v.known ? head(v.name) : x?.name || head(v.name)), voices: [], index: groups.length, hop: 0, mute: 0 })); g.voices.push(v.index); }
@@ -361,7 +362,7 @@ export default {
 
       const key = e => { if (e.key !== ' ' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(e.target.tagName) || !live()) return; e.preventDefault(); toggle(); }, away = () => { if (document.hidden) stop(); }; addEventListener('keydown', key); document.addEventListener('visibilitychange', away); // in a tab that nobody sees the clock of the page runs too slowly for music
       place(); c = {
-        root, title: heading, below: chapters?.box, get folded() { return chapters || choice.any ? bar.box : undefined; }, caption: `${piece ? (piece.own ? `${piece.bars}, written for this page.` : `${piece.bars}, ${piece.about ? 'about ' : ''}${piece.year}.`) : 'Your own notes.'}${phone ? ' A tall note is high, and a thick one is loud. Tap one to hear it.' : ''}`, start: START, credits: [...(piece && !piece.own ? [{ what: 'Notes', text: piece.source, url: piece.url, ...(piece.license.startsWith('CC0') && { licence: piece.license, licenceUrl: CC0 }) }] : []), ...credits([READER, ABC, TRANSPOSE])],
+        root, title: heading, below: chapters?.box, get folded() { return chapters || choice.any ? bar.box : undefined; }, caption: `${piece ? (piece.own ? `${piece.bars}, written for this page.` : `${piece.bars}, ${piece.about ? 'about ' : ''}${piece.year}.`) : 'Your own notes.'}${phone ? ' A tall note is high, and a thick one is loud. Tap one to hear it.' : ''}`, start: START, credits: [...(piece && !piece.own ? [{ what: 'Notes', text: piece.source, url: piece.url, ...(LICENSE[piece.license] && { licence: piece.license, licenceUrl: LICENSE[piece.license] }) }] : []), ...credits([READER, ABC, TRANSPOSE])],
         view: { target: [0, 0, 0], height: 30, aspect: 2 /* the text beside it gets only the room that it needs, and the music gets the rest */, az: AZ, pol: ISO }, fits, get radius() { const { height, aspect } = framed(AZ); return .65 * Math.hypot(height, height * aspect); }, aim: az => aim(az).target, size: aim, entire: true, pin, grab,
         explode: t => { st.t = t; if (live()) eng.fit(); else place(); }, callouts, signs, find, point, tick, get rests() { return !st.show && !st.move; }, /* only the music moves something */ hint: d => (d.event ? `${press} to hear it.` : ' ') /* the other notes say themselves what a click does */,
         plan: (on, az = 0) => { st.above = on ? az : null; place(); if (on && eng.view?.plan) over_({ target: eng.view.target.toArray(), plan: eng.view.plan }); }, // from above an instrument lies on its back
@@ -380,7 +381,7 @@ export default {
           row(); explain(); play.textContent = 'Play'; if (choice.any) { marked(); dress(); st.at = next(0) ?? 0; go(held(st.at), true); light(); chapters?.at(st.at); } /* he comes from the Stage with a choice */ idle(); says.textContent = score.warnings.slice(0, 3).join(' '); mutes([...new Set(groups.map(g => g.x).filter(Boolean))], sound).then(m => { if (m.size && s.now === me) says.append(` There is no sound of ${[...m].map(x => x.name).join(', ')} here, so you see these notes and do not hear them.`); }, () => {}); const own = !tracks.some(t => t.wr?.shift); reads.hidden = own;
           other.to = piece?.of ?? pieces.find(p => p.of && p.of === piece?.id)?.id; other.hidden = !other.to; other.textContent = piece?.of ? 'Only the beginning' : `The whole section, ${clock(byId.get(other.to)?.lasts ?? 0)}`;
           listen.replaceChildren(...(piece ? [el('p', { className: 'listen' }, piece.listen), ...(piece.left ? [el('p', { className: 'left' }, piece.left)] : []), ...(piece.respect ? [el('p', { className: 'left' }, `${piece.respect.text} `, el('a', { href: piece.respect.source[1], target: '_blank', rel: 'noopener' }, piece.respect.source[0]), '.')] : [])] : [el('p', { className: 'listen' }, 'Your own score. The address of this page holds its text, so you can send it to a friend.')]));
-          source.replaceChildren(...(piece ? (piece.own ? ['Written for this page. You may use it freely.', ...piece.also.flatMap(([t, url]) => [' ', el('a', { href: url, target: '_blank', rel: 'noopener' }, t), '.'])] : ['Notes: ', el('a', { href: piece.url, target: '_blank', rel: 'noopener' }, piece.source), `. ${piece.license}.`, ...piece.also.flatMap(([t, url]) => [' ', el('a', { href: url, target: '_blank', rel: 'noopener' }, t), '.'])]) : []));
+          source.replaceChildren(...(piece ? (piece.own ? ['Written for this page. You may use it freely.', ...piece.also.flatMap(([t, url]) => [' ', el('a', { href: url, target: '_blank', rel: 'noopener' }, t), '.'])] : [`Music: ${piece.composer}. Notes: `, el('a', { href: piece.url, target: '_blank', rel: 'noopener' }, piece.source), '. ', LICENSE[piece.license] ? el('a', { href: LICENSE[piece.license], target: '_blank', rel: 'noopener' }, piece.license) : piece.license, '.', ...piece.also.flatMap(([t, url]) => [' ', el('a', { href: url, target: '_blank', rel: 'noopener' }, t), '.'])]) : []));
         },
       };
       return me;
@@ -392,7 +393,7 @@ export default {
     function make(abc, piece) {
       let score; try { score = parse(abc, { lib }); } catch (e) { console.warn(e); says.textContent = 'I cannot read this text.'; return null; }
       if (!score.events.length) { says.textContent = score.warnings[0] || 'There are no notes yet. Write some letters below the line K:.'; return null; }
-      s.mark = null; const d = draw(abc, score, piece); s.now?.stop(); s.now = d; d.words(); if (s.notes && (printed.checked = d.roomy())) d.print(true); return d.content;
+      s.mark = null; if (piece) saw(piece.id); const d = draw(abc, score, piece); s.now?.stop(); s.now = d; d.words(); if (s.notes && (printed.checked = d.roomy())) d.print(true); return d.content;
     }
     const fill = t => { area.value = t; toNotes(); };
     sel.onchange = async () => {

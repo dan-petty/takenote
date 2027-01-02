@@ -88,6 +88,16 @@ A long piece (`lasts` in its record) shows its segments as named places. `Chapte
 - After a pause in the middle there are no labels, so the drawing keeps its size.
 - On a small phone, and on a phone on its side, there is no room for the printed notes too. There they come only when the visitor asks for them.
 
+## How one finds a piece
+
+`src/core/pieces.js` has the rules, and `src/core/pieces.test.mjs` tests them.
+
+- **One list.** The Score has one normal menu, which works on a phone and with a screen reader. Its headings are the kinds of music: `KINDS` in `src/core/ages.js`. Each piece has its `kind` in its [record](DATA.md#the-record-of-a-piece).
+- **The name first.** An entry begins with the name of the piece, because people look for a name: "Boléro, the snare drum, by Ravel". A tune without a known composer has its land. Two parts of one work are told apart by their names: "Ninth Symphony, Ode to Joy: the tune" and "Ninth Symphony, Ode to Joy: the choir".
+- **The best known first.** In a heading, the order of `KNOWN` counts, and not the year. This order is our choice. A piece that is not in `KNOWN` stands at the end of its heading.
+- **"Surprise me"** opens a piece that was not on the screen in this visit. When all pieces were there, a new round begins.
+- **"Hear it in"** on the page of an instrument names the pieces in which it plays, from the `ids` of the records. First come those with few players, because there one hears it best. The piece opens with all of its players, also when the visitor chose only some of them before.
+
 ## Who plays, and what they play
 
 The visitor can choose some of the players, and some segments of the piece ([how to write them](DATA.md#segments-of-a-piece)). Both pages with a piece, the Stage and the Score, show the same two lines below Play. `Choice` in `src/core/choice.js` makes them, with a list behind each line.
@@ -104,6 +114,7 @@ One rule holds for players and segments, in the lists and in the drawing. Nothin
 - Light is for those who sound, and not for those who are chosen. Until the change the old players light up, in the drawing and in the printed notes. Between two segments nobody lights up, and the drawing glides to the next one while the MetroGnome counts. The printed notes turn there too, and a line that is left out does not come between.
 - The players who are chosen take their seats between the ears in the join too, so one player alone sits in the middle: see [Left and right](SOUND.md#left-and-right).
 - No text moves when the choice changes. A line always has one row: when the names have no room, it says "3 of 11 players". A label gets pale and stays in its place (`soft` in `callouts()`).
+- Each voice of the score needs a player on the stage. The Charleston has a banjo and a sousaphone, and the band of Chicago 1923 has neither. So this stage has only a door to the piece: `"hear": "charleston"` in its record.
 - A group of `data/ensembles.json` that does not play in the piece has `"rests": true`, and is not in the list. In a small group each person has a record, such as the first and the second violin. `tools/crowd.test.mjs` compares the list with the notes.
 
 ## Rules
