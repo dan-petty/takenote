@@ -68,15 +68,16 @@ function shakes(all, wide, roll) {
 /** The points of a line that one note needs, in its own time. */
 const during = (line, e) => { const a = line.findLastIndex(p => p[0] < e.at - .3), b = line.findIndex(p => p[0] > e.at + e.dur + .6); return line.slice(Math.max(0, a), b < 0 ? undefined : b + 1).map(([t, v]) => [t - e.at, v]); };
 /** A breath closes at the end of a note: seconds from -3 to -20 dB, and half of them up to .08 more. The singers took .11 to .13 s, and in the whole songs .1 to .2. */
-const CLOSE = .09;
+const CLOSE = .09, BRIEF = .3 /* seconds */;
 /**
  * How he goes from one note to the next, `by` half steps away: { glide, dip }. glide: [from, to], seconds around the start of the new note in which the pitch goes there. dip: how much softer he is in the middle of it, in dB. dur: the shorter one of the two notes.
  * Measured in eight recordings of "Der Leiermann" and in 20 trained singers, see docs/SOUND.md. 10 to 90 % of the way take 40 to 70 ms for one or two half steps, 50 to 100 for three or four, and 80 to 125 for a wider leap up, all of it in notes of about .4 s. Long notes have more time for it.
+ * In a note shorter than BRIEF he gets less soft: in quick scales and arpeggios of the same 20 singers the strength moves by .7 dB, as much as in slow ones.
  * Going up he gets softer first, and the pitch comes after the new note has begun. Going down it falls while the old note ends. One hears two or three slides in ten steps, most of them in wide leaps up: the others are quick, and his voice is softer there.
  */
 export function step(by, dur, roll) {
   const wide = Math.abs(by), up = by > 0, quick = roll() < (wide < 2.5 ? 0 : wide < 4.5 ? .8 : up ? .5 : .75), way = (wide < 1.5 ? .055 : wide < 2.5 ? .06 : wide < 4.5 ? .08 : up ? .115 : .085) * (quick ? wide < 4.5 ? .6 : .4 : 1) * mix(.75, 1.6, clamp((dur - .2) / .8)) * (.75 + .5 * roll()), half = Math.min(way / SPAN / 2, .45 * dur), late = up ? .2 * way + .005 : -.02;
-  return { glide: [late - half, late + half], dip: (quick ? 4.5 : wide < 2.5 ? 2.5 : 3) + 2 * roll() };
+  return { glide: [late - half, late + half], dip: ((quick ? 4.5 : wide < 2.5 ? 2.5 : 3) + 2 * roll()) * clamp(dur / BRIEF, .3, 1) };
 }
 /**
  * How he blows a note of `dur` seconds: { breath, path, early }, in dB below its strongest place. before, after: the dip between it and its neighbors, or null where there is a rest. Each note is a small hill.
