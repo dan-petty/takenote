@@ -1,6 +1,6 @@
 // A copperplate, as in the plates of the Encyclopédie, 1767: a thin contour, one set of long lines along the form that swell where it is dark, and never solid black. One ink, raspberry red, on a paper with a little green. Washes by hand: sea green on painted things, so the hat of the MetroGnome is never red beside his white beard, a light one of the ink on leather, ivory, a little lighter than the paper, on most clothes and on land, which have few lines, or they would look like wood, bistre on wood, gray on the stone of a tower, and violet on what sounds.
 import { TAKE, base, roles, type } from './lib.js';
-const ink = '#7d1339', paper = '#e0ece5', second = '#a2d2bf', third = '#f9f5de', quiet = '#f0dfe2';
+const ink = '#7d1339', paper = '#e0ece5', second = '#a2d2bf', third = '#f9f5de', quiet = '#edd3da';
 export default {
   ...base, id: 'copper', name: 'Copperplate', scheme: 'light', note: 'Fine engraved lines in raspberry red with a wash of sea green, after the plates of a French encyclopedia of 1767', fine: .42,
   css: { paper, ink, soft: '#7a4a5c', second, third, quiet, signal: '#5b21b6', font: type('Libre Caslon Text', 'Georgia, serif'), label: type('Libre Caslon Text', 'Georgia, serif'), size: '14px', 'label-size': '14px', line: .85, display: '"Petit Formal Script", "Libre Caslon Text", serif', 'head-weight': 400, 'key-white': '#f8faf8', 'key-black': '#4f0c24', 'name-width': 6.8 },

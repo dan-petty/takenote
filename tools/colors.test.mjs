@@ -12,6 +12,10 @@ test('letters are clear on the paper of each style, and on the key that sounds',
   for (const { id, css: c } of styles) for (const [a, b, least] of [['ink', 'paper', 7], ['soft', 'paper', 4.5], ['signal', 'paper', 4.5], ['ink', 'quiet', 4.5], ['key-white', 'key-black', 12]]) assert.ok(contrast(c[a], c[b]) >= least, `${id}: ${a} on ${b} has ${contrast(c[a], c[b]).toFixed(2)}`);
 });
 
+test('a pale button that is on is darker or lighter than the paper, and has not only another color', () => {
+  for (const { id, css: c } of styles) assert.ok(contrast(c.quiet, c.paper) >= 1.1, `${id}: quiet on paper has ${contrast(c.quiet, c.paper).toFixed(2)}`);
+});
+
 test('no two styles have the same pair of colors', () => {
   const pair = (s, t) => far(s.css.ink, t.css.ink) + far(s.css.second, t.css.second); styles.forEach((s, i) => { for (const t of styles.slice(i + 1)) assert.ok(pair(s, t) > 50, `${s.id} and ${t.id}: ${pair(s, t).toFixed(0)}`); });
 });
