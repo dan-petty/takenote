@@ -29,6 +29,10 @@ test('what the player can mix is on the tape, and only the rest is played note b
   const { sound, played, run } = studio(t), seen = mixing(sound), on = []; perform(tune, sound, { from: 1.5, speed: 2, hears: e => e.note !== 64, on: e => on.push(e.note) }); await run(3);
   const [past, list] = [true, undefined].map(k => seen.list.filter(n => n.past === k)); assert.deepEqual(list.map(n => [n.note, n.at]), [[61, 0], [62, .25], [63, .75]]); near(list[0].dur, .2); near(list[1].dur, .45); assert.deepEqual(past.map(n => [n.note, n.at]), [[60, -.75], [61, -.25]]); near(past[0].dur, .45); near(past[1].dur, .25); /* what has sounded already goes along for the loudness */ near(seen.from, seen.at + .08); assert.deepEqual(played.map(v => v.note), [61, 63]); assert.deepEqual(on, [61, 62, 63, 64]);
 });
+test('the marks of a note come with the times of the tape, and who begins in the middle of a note does not slide to it again', async t => {
+  const marks = [{ mark: 'slide', at: 0, long: 2 }, { mark: 'fall', at: 0, long: 2 }], { sound, run } = studio(t), seen = mixing(sound); perform([60, 62].map((note, i) => ({ id: 'x', note, start: 1 + 3 * i, dur: 2, force: .5, marks })), sound, { from: 2, speed: 2 }); await run(.1);
+  const [a, b] = seen.list.filter(n => !n.past).map(n => n.marks); assert.deepEqual(a, [{ mark: 'fall', at: -.5, long: 1 }]); assert.deepEqual(b.map(m => m.mark), ['slide', 'fall']); for (const m of b) { near(m.at, 0); near(m.long, 1); }
+});
 test('a stop while a slow phone still prepares the piece leaves the mixer to the next one', async t => {
   const { sound, run } = studio(t); let now = 0, asked = 0, late = 0, p = null; t.mock.method(performance, 'now', () => (now += 9)); sound.ahead = async () => { asked++; if (!p.going) late++; return { gain: 1, rest: [], start() {}, stop() {} }; };
   for (let k = 0; k < 40; k++) { p = perform(tune, sound, {}); await run(k * .04); p.stop(); await run(2); } assert.ok(asked > 3 && asked < 40, `${asked}`); assert.equal(late, 0);
