@@ -115,7 +115,8 @@ One rule holds for players and segments, in the lists and in the drawing. Nothin
 - The players who are chosen take their seats between the ears in the join too, so one player alone sits in the middle: see [Left and right](SOUND.md#left-and-right).
 - On the Stage a key plays only with the players who are chosen, and the words name them.
 - A list that opens comes into sight: the panel scrolls to its line (`shift()` in `src/core/choice.js`).
-- No text moves when the choice changes. A line always has one row: when the names have no room, it says "3 of 11 players". A label gets pale and stays in its place (`soft` in `callouts()`).
+- With one player chosen, and in a piece for one player alone, the button "Practice this part" stands below both lists. It opens the room "Play along" with this part, and with the segment when only one is chosen. `partOf()` in `src/core/choice.js` writes the address. See [Practice this part](#practice-this-part).
+- No text in the two lines and in the lists moves when the choice changes. A line always has one row: when the names have no room, it says "3 of 11 players". A label gets pale and stays in its place (`soft` in `callouts()`).
 - Each voice of the score needs a player on the stage. The Charleston has a banjo and a sousaphone, and the band of Chicago 1923 has neither. So this stage has only a door to the piece: `"hear": "charleston"` in its record.
 - When the page may not play the piece on the stands, `plays` in `piece` names what one hears in its place. Buenos Aires 1939 plays El choclo, because "Recuerdo" is still protected in many countries. We found no source that this orchestra played El choclo, so the page does not say it.
 - A group of `data/ensembles.json` that does not play in the piece has `"rests": true`, and is not in the list. In a small group each person has a record, such as the first and the second violin. `tools/crowd.test.mjs` compares the list with the notes.
@@ -202,7 +203,7 @@ A chat shows a picture beside a link: `assets/share/<folder>-<id>.jpg`, from `no
 - The address is `practice-<id>`, or `practice-<id>-<rest>`. The room gets only the rest in `arg`, and `setArg(rest)` writes the whole address. `practice-metrognome-96-3.4` opens the MetroGnome with 96 beats a minute in 3/4.
 - `side` already has the buttons of the rooms. Add the box `part-panel` with the class `practice` for the look of `src/scenes/practice.css`: `.fields` for labels with a list or a switch, `.lamps` for the row of beats.
 - `practice-read-violin-treble-lines` opens the note-reading game for a violin, in the treble clef, at the step "The five lines". The clef and the step can be missing.
-- `practice-play-clarinet-band-joy` opens "Play along" with the clarinet and the "Ode to Joy". One of the two can be missing: then the last choice of the visitor stays.
+- `practice-play-clarinet-band-joy` opens "Play along" with the clarinet and the "Ode to Joy". One of the two can be missing: then the last choice of the visitor stays. `practice-play-ode-to-joy.cello.2` takes a part of a piece of the Stage: see [Practice this part](#practice-this-part).
 - Results may stay in `localStorage` of the device, inside `try`. Nothing is sent.
 - After a round or a piece the result stands alone, as a whole, with its top in view: whether it is done, each line, one tip, and the buttons for what comes next. Set `panel.dataset.view = 'result'` and put only this into `#part-panel`. Then `practice.css` gives the panel the height that its text needs, and on a phone the row of the rooms is not there. "Back" brings the page before the music again. When a result is higher than the window, its text scrolls and its buttons stay in view. Write no line that says the same as another one: on a phone each line counts.
 
@@ -339,11 +340,12 @@ await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(
 | --- | --- |
 | `data/band/` | The pieces, each with a file for the band and one with the tune for all. See [DATA.md](DATA.md#pieces-to-play-along) |
 | `src/core/band.js` | Who can play which part and in which octave (`partOf`, `playerOf`), what he reads (`pageOf`), what sounds when (`program`), and which lines stand on the page at each second (`placeAt`). Plain arithmetic, tested in Node |
+| `src/core/voices.js`, `data/band/easy.json` | A part of a piece of the Stage: who can take which one, in which octave and key (`offered`, `partOfScore`), and the easy notes of each player. Plain arithmetic, tested in Node. See [Practice this part](#practice-this-part) |
 | `src/core/stand.js` | The large notes: how large and how many (`arranged`), and the place that moves in them (`Stand`) |
 | `src/core/aid.js` | The ring and the dot under the notes, when the page listens. See [SOUND.md](SOUND.md#the-picture) |
 | `data/fingers.json` | What the hands of each player do for each note. See [DATA.md](DATA.md#fingers-for-who-plays-along) |
 | `src/core/fingers.js`, `grips.js` | The finger guide: the fingerings of a piece and their words (`handsOf`, `say`), and their pictures and signs (`grip`, `place`, `under`). Plain arithmetic and text, tested in Node |
-| `src/scenes/practice/play.js`, `hands.js`, `listen.js` | The room, its finger guide, and its words when it listens |
+| `src/scenes/practice/play.js`, `hands.js`, `listen.js`, `part.js` | The room, its finger guide, its words when it listens, and its words for a part of a piece of the Stage |
 
 - All lines are engraved before the music begins. While it plays, only the column and one note change, so that a slow phone has its time for the sound.
 - The MetroGnome stands above the large notes, in a place of his own: nothing that one reads may lie under him. In the first bar he counts small and looks at the visitor, then he shows him when to come in. At the end he bows.
@@ -363,7 +365,7 @@ await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(
 - A new choice changes the panel one time, when all of the new page is there. The list or the box that was used keeps its place on the screen.
 - To give one more instrument the tune, add a line to `TUNE` in `band.js`: so many half steps from the trumpet. `node tools/check.mjs` and `node --test src/core/band.test.mjs` then say whether these notes are in its range, whether they stand near the staff, and whether there is a sound for them.
 - Who has no instrument is in `ALONE` of `band.js`: "Hum or sing" and "Whistle". `playerOf(lib, id)` gives him an entry like one of the library. `like` is the instrument whose sound and place he borrows when the page plays his notes for him.
-- In "Play" the band leaves the notes of the visitor to him. Else he hears the band and thinks that it was he. A player of the band rests for two whole bars, from breath to breath, when at least half of his notes there are those of the visitor. When only the single notes were silent, the clarinet went in and out of its line 46 times in one piece.
+- In "Play" the band leaves the notes of the visitor to him. Else he hears the band and thinks that it was he. In the five pieces a player of the band rests for two whole bars, from breath to breath, when at least half of his notes there are those of the visitor. When only the single notes were silent, the clarinet went in and out of its line 46 times in one piece.
 - So a few notes of the visitor still sound in the band: on average one in fifteen, and one in three for a tuba that plays the tune. `program()` returns all events. The judge needs no list of them: a note that can be the band gets a mark only beside one that is surely the visitor. See [SOUND.md](SOUND.md#the-judge).
 - In "Play" the difference between soft and loud is half as large. Somebody who plays a trumpet beside a phone must also hear the soft bars.
 - A piece whose first bars have only low instruments needs something high there too, such as soft clicks of the snare drum. The speaker of a phone does not play low notes.
@@ -374,6 +376,34 @@ await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(
 - The piece never waits for the ear. When the microphone goes away, or the device is too slow, one line says why, and the band plays on.
 - After the piece the page shows all check marks, but only the signs of the notes that its one sentence speaks of, and one thing to try. "All signs" shows the rest, and the words for the signs stand below the buttons, so that the buttons stay in their place. When the page heard less than a third of it, it shows no signs and says that this is not about his playing.
 - A text says what the page heard, and never what somebody did wrong. Without the microphone no text may say that he played well.
+
+### Practice this part
+
+The visitor can take the part of a player in a piece of the Stage and the Score, on his own instrument, and the others play with him. The address names it: `play-clarinet-ode-to-joy.cello` is the cello part for a clarinet, `.violin-2` is the second violin, and `.cello.2` is the second segment of this part, counted from 1. An address without an instrument, which is what the button opens, leaves the instrument of the last time. Who has never chosen one gets the instrument of the part.
+
+**Where a part lies well.** `partOfScore()` in `src/core/voices.js` tries each move of the part by half steps, counts what makes it harder (`COST`), and takes the cheapest:
+
+| What | Cost |
+| --- | --- |
+| Each different note outside the easy notes of this player, from `data/band/easy.json` | 8 |
+| Each half step from there to the worst note | 2 |
+| The whole band goes to another key, and each half step of this way | 12, and 1 |
+| Each sharp or flat that he reads | 2 |
+| Another clef than the one that he reads first | 15 |
+| Each octave | 1 |
+
+- So a part moves by octaves first. The band goes to another key only when this is not enough, and the page says so.
+- Three things are not allowed: a note outside the range of the instrument, more than three sharps or flats, and a note more than four lines away from the staff.
+- His own part he plays as it stands in the score. Each piano is the same for the one who plays it. A part of an orchestra can ask for a note that most instruments do not have, and then the page says so.
+- The page offers a part with at least eight notes, four different ones, and at most two outside the easy notes. His own instrument comes first, then the voice with the tune (`lead` in `data/scores/index.json`), then the others as they stand in the score.
+- When a part does not lie well as a whole, the page offers the segments in which it does.
+- The numbers are ours. Only a player can say that a part is good to play.
+
+**What he reads.** One line of single notes (`lineOf()`): of a chord the highest note, and the page says so. A trill is one note, and the small notes before a note are not there. Words and hairpins have no room. A note that had its sharp or flat from another note of its bar, which is not in this line, gets one of its own. When a segment begins while a note is held, this note begins there as a new one. The bars have the numbers of the score, and an upbeat is bar 0 for the program and "The upbeat" on the page. In a line of short notes one bar may fill the whole line (`dense` of `arranged()`), and two notes that stand close together get smaller letters than the rest. A slur that goes through a letter has a gap there. The part is read one time from the left to the right, so a score for this room has no repeat signs: write the bars out.
+
+**What sounds.** The voice whose part he takes rests. A drum has no tones, so it beats the rhythm of a voice, and this voice goes on. A kit of several drums is no part. When nobody else plays, the MetroGnome clicks on, more softly than in the count. Who else rests is in [SOUND.md](SOUND.md#the-judge).
+
+**The list of the pieces** has the five pieces for the beginner band. The piece with which the visitor came stays on top of it, and there stands each piece of the Stage that has a `level` in `data/scores/index.json`.
 
 The conducting game:
 

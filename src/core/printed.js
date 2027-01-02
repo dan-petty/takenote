@@ -9,14 +9,15 @@ export function printed(tune) {
   const rows = [], text = e => JSON.stringify({ ...e, el_type: 0, startChar: 0, endChar: 0 });
   for (const line of tune.lines) { let i = 0; (line.staff || []).forEach((staff, s) => staff.voices.forEach(els => {
     const r = (rows[i++] ??= { staff: s, bars: [], open: null });
-    for (const e of [...['clef', 'key', 'meter'].filter(k => staff[k]).map(k => ({ ...staff[k], el_type: k })), ...els]) {
-      const kind = /^(clef|key|meter)$/.exec(e.el_type)?.[0]; if (kind && r[kind] && text(r[kind]) === text(e)) continue; // each line of the text names its clef and its key again
+    for (const sign of [...['clef', 'key', 'meter'].filter(k => staff[k]).map(k => ({ ...staff[k], el_type: k })), ...els]) {
+      const kind = /^(clef|key|meter)$/.exec(sign.el_type)?.[0], e = kind === 'key' && r.clef?.type === 'perc' ? { ...sign, accidentals: [] } : sign; /* drums have no key */ if (kind && r[kind] && text(r[kind]) === text(e)) continue; // each line of the text names its clef and its key again
       const bar = (r.open ??= { w: [], els: [], signs: [], clef: r.clef, key: r.key }); if (kind) r[kind] = e; if (kind && !bar.w.length) { bar[kind] = e; bar.signs.push(e); continue; }
       bar.els.push(e); if (!bar.w.length && (bar.w = whole(e)).length) r.bars.push(bar); if (e.el_type === 'bar' && bar.w.length) r.open = null;
     }
   })); }
   const grid = rows.reduce((a, b) => (b.bars.length > a.length ? b.bars : a), []);
-  return rows.map(({ staff, bars }) => { const slot = bars.map(b => grid.findLastIndex(g => g.w[0] <= b.w[0] + 1e-3)); let last = bars[0]; return { staff, bars: grid.map((g, k) => { const mine = bars.filter((_, i) => slot[i] === k); last = mine[0] || last; return { w: g.w, els: mine.flatMap(b => b.els), signs: mine[0]?.signs || [], clef: last?.clef, key: last?.key }; }) }; });
+  const long = k => grid[k + 1]?.w[0] - grid[k]?.w[0], upbeat = long(0) < long(1) - 1e-3, own = e => (upbeat && e.rest ? { ...e, rest: { ...e.rest, upbeat } } : e); // a rest in an upbeat has its own length: the sign for a whole bar would be too long
+  return rows.map(({ staff, bars }) => { const slot = bars.map(b => grid.findLastIndex(g => g.w[0] <= b.w[0] + 1e-3)); let last = bars[0]; return { staff, bars: grid.map((g, k) => { const mine = bars.filter((_, i) => slot[i] === k); last = mine[0] || last; return { w: g.w, els: mine.flatMap(b => (k ? b.els : b.els.map(own))), signs: mine[0]?.signs || [], clef: last?.clef, key: last?.key }; }) }; });
 }
 
 // ---- what the player reads ----

@@ -170,6 +170,12 @@ A moment of `stay` says when it comes (`when`), and what helps. `door` is a page
 
 A need is one of the choices in `MENUS` of `src/core/join.js`, for example `eyes`, `hand` or `money`, and also `walls` (the neighbors hear everything) and `back` (somebody who used to play). A test asks for the answer to each sentence that one can say: at least three ways must fit.
 
+## The voice with the tune
+
+`lead` of a piece in `data/scores/index.json` is the voice that has the tune for the longest time: the id of its instrument, and `violin-2` for the second voice with the same id. The room "Play along" offers this part first to a visitor whose instrument does not play in the piece. A test asks for it in each piece.
+
+`level` is for a piece that is also good for practice: 1 for the first weeks, 2 for the first year, 3 for the years 2 to 5, and 4 for long-term players. A piece with a level always stands in the list of this room.
+
 ## Pieces to play along
 
 `data/band/pieces.json` has the pieces of the room "Play along" in the order from easy to hard, with their sources. Each one has two files in ABC notation with the same 13 players and the same bars:
@@ -191,6 +197,8 @@ A need is one of the choices in `MENUS` of `src/core/join.js`, for example `eyes
 Take a tune from a print whose composer died more than 70 years ago, and write the arrangement yourself. `node tools/check.mjs` counts the beats of each bar. It also looks for a breath: no wind player of the band has more than 9.5 seconds at the slow tempo without a comma (`!breath!`) or a rest. And each instrument needs a sound near each of its notes.
 
 A new piece also needs its [fingers](#fingers-for-who-plays-along).
+
+`data/band/easy.json` has the easy notes of each player who reads tones: `"clarinet": ["G3", "A5"]` is the lowest and the highest one, as he reads them. A part of a piece of the Stage moves to where it lies between them: see [Practice this part](SCENES.md#practice-this-part). The pairs come from the finger guide of January 2027. For the singers they are the whole range without three half steps at each end. An instrument without all half steps has the names of its notes as a third word. A teacher who knows better corrects a pair here, and no other file changes.
 
 ## Tips for who plays along
 

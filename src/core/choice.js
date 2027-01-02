@@ -29,6 +29,8 @@ const BELOW = 22 + 8; export const shift = (list, panel) => Math.min(list.top - 
 
 /** What comes, as words: says(coming, left, rests). It stands there until it is read, and once more before it comes: when that is long, one reads in between about the music that sounds. Then it is null. text(coming): the words. left: the seconds until then. rests: no music sounds. */
 export const herald = text => { let was = null, till = 0, far = false; return (coming, left, rests, now = performance.now()) => { if (!coming) return null; const t = text(coming), long = reading(t); if (coming !== was) { was = coming; till = now + 1000 * long; far = left > 5 * long; } return rests || !far || now < till || left < 2 * long ? t : null; }; };
+/** The address of one part for the room "Play along", see asked() in band.js: "ode-to-joy.cello", and with one place, counted from 1, "ode-to-joy.cello.2". player: one of `players`, and who plays from two staves begins with the upper one. where: see Choice. */
+export const partOf = (score, { voices: [[id, nth]] }, where) => `${score}.${id}${nth ? `-${nth + 1}` : ''}${where?.length === 1 ? `.${where[0] + 1}` : ''}`;
 /** What the visitor chose for a piece, as long as no other piece comes: so the choice goes along from the Stage to the Score and back. who: [[instrument, first, last]], the voices of this instrument in the score, counted from 0. */
 let kept = {};
 /** The next piece begins with all players and all places. */
@@ -38,15 +40,16 @@ const meets = (a, b) => a.some(([id, from, to]) => b.some(q => q[0] === id && q[
 let count = 0;
 export class Choice {
   /**
-   * score: the id of the piece. players: [{ name, section, voices }], voices as in `kept`. places: [{ name, bar, to, listen }], and without `to` it goes to the end. unit: what one of the players is called, such as 'groups'. toggle(): Play or Pause. changed(kind, quiet): 'who' or 'what' is another one now. quiet: the music starts at another place in the same moment. opened(kind): this list is open, or null.
+   * score: the id of the piece. players: [{ name, section, voices }], voices as in `kept`. places: [{ name, bar, to, listen }], and without `to` it goes to the end. unit: what one of the players is called, such as 'groups'. toggle(): Play or Pause. changed(kind, quiet): 'who' or 'what' is another one now. quiet: the music starts at another place in the same moment. opened(kind): this list is open, or null. practice(address): the visitor wants to take the part of the one who is chosen, see partOf().
    * box: the two lines. picks: the buttons of the lists. who, what: the numbers of those that are chosen; an empty set means all.
    */
-  constructor({ score, players, places = [], unit, toggle, changed, opened }) {
+  constructor({ score, players, places = [], unit, toggle, changed, opened, practice }) {
     Object.assign(this, { score, players, places, unit, toggle, changed, opened, open: null, lines: {}, picks: [] }); if (kept.score !== score) kept = { score }; this.who = new Set(kept.who ? players.flatMap((p, i) => (meets(p.voices, kept.who) ? [i] : [])) : []); this.what = new Set(kept.what); if (this.who.size >= players.length) this.who.clear();
     const row = list => el('div', { className: 'picks-row' }, list.map(i => this.pick('who', players[i].name, [i]))), all = sections(players);
     this.box = el('div', { className: 'choose' },
       players.length > 1 && this.line('who', 'Who plays:', this.pick('who', 'Everybody', null), all ? all.map(({ name, list }) => el('div', { className: 'section' }, list.length > 1 ? this.pick('who', name, list, 'whole') : el('span', { className: 'whole' }, name), row(list))) : row(players.map((_, i) => i))),
       places.length > 1 && this.line('what', 'What they play:', this.pick('what', 'The whole piece', null), el('div', { className: 'places-list' }, places.map((p, i) => this.pick('what', p.name, [i], 'place', !p.to ? `from bar ${p.bar}` : p.to === p.bar ? `bar ${p.bar}` : `bars ${p.bar || 1} to ${p.to}`, p.listen)))));
+    if (practice) this.box.append((this.take = button('Practice this part', () => practice(partOf(score, players[[...this.who][0] ?? 0], this.where)), 'line take')));
     this.box.onkeydown = e => { const was = this.open; if (e.key !== 'Escape' || !was) return; e.stopPropagation(); this.show(null); this.lines[was].head.focus(); };
     this.watch = new ResizeObserver(() => this.tell()); this.watch.observe(this.box); this.tell();
   }
@@ -75,8 +78,9 @@ export class Choice {
   }
   /** The music plays now, or it rests. pause: what the button says while it plays. */
   going(on, pause = 'Pause') { for (const { go } of Object.values(this.lines)) go.textContent = on ? pause : 'Play'; }
-  /** Writes the two answers and marks the buttons. Nothing changes its height. */
+  /** Writes the two answers and marks the buttons. Nothing changes its height, but one player alone has one line more: his part can be practiced. */
   tell() {
+    if (this.take) this.take.hidden = this.who.size !== 1 && this.players.length > 1;
     for (const [kind, { head, answer, all, go, body }] of Object.entries(this.lines)) {
       const set = this[kind], open = this.open === kind, who = kind === 'who'; head.setAttribute('aria-expanded', open); body.hidden = !open; go.hidden = !open; all.hidden = open; all.disabled = !set.size;
       for (const t of who ? answers('Everybody', names(this.players, set), set.size, `${this.players.length} ${this.unit ?? 'players'}`) : answers('The whole piece', this.places.filter((_, i) => set.has(i)).map(p => p.name), set.size, `${this.places.length} places`)) { if (answer.textContent !== t) answer.textContent = t; if (answer.scrollWidth <= answer.clientWidth) break; }
