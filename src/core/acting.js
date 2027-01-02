@@ -57,8 +57,8 @@ export function learn(beats, events = [], side = () => 0) {
 }
 /** When he blinks in a piece: near each moment(n), on a beat or between two, but away from the first beat of a bar, and never while he gives an entry. In seconds of its beats, which it writes into mind.sec. */
 function blinksOf(beats) {
-  let sec = 0; for (const b of beats) { b.mind.sec = sec; sec += b.usual; } const first = beats.filter(b => b.k === 0).map(b => b.mind.sec), out = [];
-  const places = beats.flatMap((b, i) => [i, i + .5].filter(p => !beats.cues.some(c => Math.abs(p - c.p + .3) < 2.2 * clamp(.5 / b.usual, 1, 1.6))).map(p => b.mind.sec + (p - i) * b.usual)).map(t => ({ t, bad: 9 * Math.max(0, .35 - Math.min(...first.map(s => Math.abs(s - t)))) }));
+  let sec = 0; for (const b of beats) { b.mind.sec = sec; sec += b.usual; } const bars = beats.filter(b => b.k === 0), first = bars.map(b => b.mind.sec), out = [];
+  const places = beats.flatMap((b, i) => [i, i + .5].filter(p => !beats.cues.some(c => Math.abs(p - c.p + .3) < 2.2 * clamp(.5 / b.usual, 1, 1.6))).map(p => b.mind.sec + (p - i) * b.usual)).filter(t => bars.every(b => Math.abs(b.mind.sec - t) > Math.min(.301, .301 * b.of * b.usual))).map(t => ({ t, bad: 9 * Math.max(0, .35 - Math.min(...first.map(s => Math.abs(s - t)))) }));
   for (let n = 1; moment(n) < sec; n++) { const cost = o => Math.abs(o.t - moment(n)) + o.bad, best = places.reduce((a, b) => (cost(b) < cost(a) ? b : a), { t: 0, bad: 9 }); if (Math.abs(best.t - moment(n)) < 2 && best.t - (out.at(-1) ?? 0) > 3) out.push(best.t); } return out;
 }
 /** The same without a piece, where one knows only the bar: in the middle of one bar in so many, or more than once in a very slow one. */
