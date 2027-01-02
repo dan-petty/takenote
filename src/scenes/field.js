@@ -5,6 +5,8 @@ import { inside } from '../core/callouts.js';
 import { asking } from '../core/doors.js';
 import { SECTIONS, library, mutes, period, span } from '../core/library.js';
 import { midi, pretty } from '../core/music.js';
+import { forget } from '../core/choice.js';
+import { titled, within as playsIn } from '../core/pieces.js';
 import { button, cite, cites, credits, el, origin, silence, tellUs } from '../core/notes.js';
 import { BEAT, CHORDS, few, gentle, hold, inTurn, joined, share, stroll, together, voiced } from '../core/pace.js';
 import { hasGuide } from '../core/play.js';
@@ -36,11 +38,16 @@ export const inkOf = (eng, era) => { const s = eng.style?.ages?.[era] || eng.sty
 const clearOf = (T, a, b, room) => { const edge = (o, end) => { o.node.rotation.y = -Math.PI / 4; const v = new T.Box3().setFromObject(o.node, true)[end].x * Math.SQRT2; o.node.rotation.y = 0; return v; }, need = edge(a, 'max') - edge(b, 'min') + .2, x = (a.size.x + b.size.x) / 2 + .7, back = Math.min(room, Math.max(0, need - x)); return [Math.max(x, need - back), back]; };
 /** Does it come apart? The oboe d'amore is no part of the model of the oboe. */
 const apart = x => modelOf(x.id)?.id === x.id;
+/** "Hear it in": the pieces of the Score with this instrument, or nothing. Each one opens with all of its players. They are links and no buttons, so a long name goes on in the next line. With many pieces the line stays short until the visitor asks for the others. */
+const MOST = 4, hearIn = (pieces, open) => {
+  if (!pieces.length) return null; const line = el('p', { className: 'news' }), short = pieces.length > MOST + 1, show = list => line.replaceChildren('Hear it in: ', ...list.flatMap((p, i) => [i ? '; ' : '', el('a', { href: `?scene=score&arg=${p.id}`, onclick: e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; /* another tab */ e.preventDefault(); forget(); open({ scene: 'score', arg: p.id }); } }, titled(p))]));
+  show(short ? pieces.slice(0, MOST) : pieces); if (short) line.append('; ', button(`and ${pieces.length - MOST} more`, () => { show(pieces); line.append('.'); line.querySelectorAll('a')[MOST].focus(); }, '')); line.append('.'); return line;
+};
 /** The page beside a deep drawing. */
-function panel(x, { all, bands, items, open, close, sound, about, hear }) {
+function panel(x, { all, bands, items, pieces, open, close, sound, about, hear }) {
   const box = el('section', { id: 'part-panel' }), add = (...n) => box.append(...n.filter(Boolean)), go = (t, scene, arg) => button(t, () => open({ scene, arg }), ''), fact = (k, v, r) => el('li', {}, `${k}: `, el('b', {}, v), r && ' ', r && cite(r)), h = t => el('h3', {}, t);
   add(el('button', { type: 'button', className: 'close', onclick: close }, 'All'), el('h2', {}, x.name), x.own?.length && el('p', { className: 'own' }, x.own.flatMap((o, i) => [i ? ', ' : '', el('span', { lang: o.lang, dir: 'auto' }, o.text), o.say && ` (say ${o.say})`])), el('p', { className: 'when' }, `${period(x)}${span(x).replace(/^a/, 'A')}.`), el('p', {}, x.what), x.home && el('p', {}, `Home: ${x.home.place}. `, x.home.people && `People: ${x.home.people}. `, cite(x.home.ref)), x.respect && el('p', { className: 'proof' }, `${x.respect.text} `, cite(x.respect.ref)));
-  const r = range(x), doors = [about && button('Hear it', hear, 'line'), hasGuide(x) && button(x.section === 'voice' ? 'How to sing' : 'How to play it', () => open({ scene: 'play', arg: x.id })), apart(x) && button('Take it apart', () => open({ scene: 'workshop', arg: x.id })), r && button('Its range', () => open({ scene: 'range', arg: x.id })), about && button('Its sound', () => open({ scene: 'sound', arg: x.id })), x.home && button('On the map', () => open({ scene: 'world', arg: x.id }))]; add(el('p', { className: 'doors' }, ...doors.filter(Boolean)));
+  const r = range(x), doors = [about && button('Hear it', hear, 'line'), hasGuide(x) && button(x.section === 'voice' ? 'How to sing' : 'How to play it', () => open({ scene: 'play', arg: x.id })), apart(x) && button('Take it apart', () => open({ scene: 'workshop', arg: x.id })), r && button('Its range', () => open({ scene: 'range', arg: x.id })), about && button('Its sound', () => open({ scene: 'sound', arg: x.id })), x.home && button('On the map', () => open({ scene: 'world', arg: x.id }))]; add(el('p', { className: 'doors' }, ...doors.filter(Boolean)), hearIn(playsIn(pieces, x.id), open));
   add(el('p', { className: 'when' }, ...(about ? origin(about) : silence(x))), el('p', { className: 'when' }, ...tellUs(about ? 'sound' : 'fact')));
   add(h('How it works'), el('p', {}, x.how)); if (x.quirks.length) add(h('Good to know'), el('ul', { className: 'quirks' }, x.quirks.map(q => el('li', {}, `${q.text} `, ...cites(q.ref, q.more)))));
   if (r) { const open_ = (x.tuning || []).map(midi); add(h('What it can play'), strip({ low: r[0], high: r[1], strings: open_, own: keys(x), play: about && (n => strike(sound, x, n, { dur: 1.4 })) }), x.tones && el('p', {}, `${scale(x)} ${aside(x)} `, cite(x.tones.ref)), el('p', {}, x.range.note ? `${x.range.note} ` : '', cite(x.range.ref))); if (open_.length) add(el('p', {}, `Open strings: ${x.tuning.map(pretty).join(', ')}.`)); const s = x.written?.shift; if (s) add(el('p', {}, `The player reads C and one hears ${pretty(60 + s)}.`)); }
@@ -80,7 +87,7 @@ function overYears({ all, ages, eng, refresh, open, changed, start, sound, sings
 
 export default {
   async build(app) {
-    const { kit, eng, data, side, arg, open, refresh, still, setArg, sound } = app, phone = eng.w <= 620, small = phone || innerHeight <= 430, { T, box, at, group, turn, extrude, Links } = kit, [lib, list, bands, items] = await Promise.all([library(data), smalls(), data('ensembles').then(d => d.items, () => []), arg ? data('ideas/index').then(d => d.items, () => []) : []]), all = [...lib.values()].sort((a, b) => a.from - b.from), root = new T.Group();
+    const { kit, eng, data, side, arg, open, refresh, still, setArg, sound } = app, phone = eng.w <= 620, small = phone || innerHeight <= 430, { T, box, at, group, turn, extrude, Links } = kit, [lib, list, bands, items, pieces] = await Promise.all([library(data), smalls(), data('ensembles').then(d => d.items, () => []), arg ? data('ideas/index').then(d => d.items, () => []) : [], arg ? data('scores/index').then(d => d.pieces, () => []) : []]), all = [...lib.values()].sort((a, b) => a.from - b.from), root = new T.Group();
     const find = el('input', { type: 'search', placeholder: `Find one of ${all.length} instruments`, 'aria-label': 'Find an instrument', id: 'find-instrument' }), names = el('datalist', { id: 'instrument-names' }, all.map(x => el('option', { value: x.name }))); find.setAttribute('list', 'instrument-names');
     const none = el('p', { className: 'note', role: 'status', hidden: true, style: 'background:var(--paper)' }), tell = t => { none.textContent = t; none.hidden = !t; }; let table = null;
     /** The list and the rules of the large search, with the instruments only: "organ" is the pipe organ, and not the first name with these letters. It comes when the visitor goes into the field. */
@@ -179,7 +186,7 @@ export default {
         callouts: () => [{ text: x.name, sub: size ? `${size.name}: ${size.value} ${size.unit}` : null, ...(apart(x) && { enter: { scene: 'workshop', arg: x.id } }), at: () => new T.Vector3(-HX, -.15, HZ), also: () => [new T.Vector3(0, -.15, HZ), new T.Vector3(HX, -.15, HZ), new T.Vector3(HX, -.15, 0)] }, ...rows.map((p, i) => { const q = phone ? .2 : 0, /* without names on the plates the dot stands on the plate */ on = (e, z = D / 2) => p.g.position.clone().add(new T.Vector3(e * (p.w / 2 - q), q ? .01 : -.08, z - Math.sign(z) * q)); return { n: i + 1, text: p.title, sub: p.more ? `and ${p.more} more in the list` : null, at: () => on(-1), also: () => [on(1), on(1, -D / 2), on(-1, -D / 2)] }; })],
         credits: credits(x.refs),
       };
-      side.append(panel(x, { all, bands, items, open, sound, about, hear, close: () => open({ scene: 'field', arg: '' }) })); return c;
+      side.append(panel(x, { all, bands, items, pieces, open, sound, about, hear, close: () => open({ scene: 'field', arg: '' }) })); return c;
     }
   },
 };
