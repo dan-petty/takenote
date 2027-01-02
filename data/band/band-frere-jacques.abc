@@ -2,37 +2,37 @@ X:1
 T:Frère Jacques
 C:Traditional, France; composer unknown
 % Print: La Clé du Caveau, Paris 1811, No. 726, printed page 309. https://archive.org/details/laclducaveau00cape/page/n320
-% Changed: the print has cut time with an upbeat of half a bar. Here the bars begin as people sing it today. The print has G major, and here it is E flat major at the height of the trumpet.
-% Bars 1 to 8: the viola plays each bar, and the clarinet plays it again. From bar 9 on it is a round, two times: the clarinet begins, the viola comes two bars later, and the bassoon two bars after that, one octave lower.
+% Changed: the print has cut time with an upbeat of half a bar. Here the bars begin as people sing it today. The print has G major. Here it is B flat major, where the clarinet stays below its break, and horn and bassoon stay in the notes of a first year.
+% Bars 1 to 8: the horn plays each bar, and the clarinet plays it again. From bar 9 on it is a round, two times: the clarinet begins, the horn comes two bars later, and the bassoon two bars after that, one octave lower.
 % Arrangement: written for this page, MIT license.
 M:4/4
 L:1/4
 Q:1/4=104
 V:Cl name="Clarinet" clef=treble
-V:Va name="Viola" clef=alto loud=-2
+V:Hn name="Horn" clef=treble loud=-2
 V:Bn name="Bassoon" clef=bass loud=-1
-K:Eb
+K:Bb
 V:Cl
-!mf!z4 | EFGE | z4 | GAB2 |
-z4 | B/c/B/A/GE | z4 | EB,E2 |
-!breath!EFGE | EFGE | !breath!GAB2 | GAB2 |
-!breath!B/c/B/A/GE | B/c/B/A/GE | !breath!EB,E2 | EB,E2 |
-!breath!EFGE | EFGE | !breath!GAB2 | GAB2 |
-!breath!B/c/B/A/GE | B/c/B/A/GE | !breath!EB,E2 | EB,E2 |
+!mf!z4 | B,CDB, | z4 | DEF2 |
+z4 | F/G/F/E/DB, | z4 | B,F,!breath!B,2 |
+B,CDB, | B,CD!breath!B, | DEF2 | DE!breath!F2 |
+F/G/F/E/DB, | F/G/F/E/D!breath!B, | B,F,B,2 | B,F,!breath!B,2 |
+B,CDB, | B,CD!breath!B, | DEF2 | DE!breath!F2 |
+F/G/F/E/DB, | F/G/F/E/D!breath!B, | B,F,B,2 | B,F,B,2 |
 z4 | z4 | z4 | z4 |]
-V:Va
-!mf!EFGE | z4 | GAB2 | z4 |
-B/c/B/A/GE | z4 | EB,E2 | z4 |
-z4 | z4 | EFGE | EFGE |
-!breath!GAB2 | GAB2 | !breath!B/c/B/A/GE | B/c/B/A/GE |
-!breath!EB,E2 | EB,E2 | !breath!EFGE | EFGE |
-!breath!GAB2 | GAB2 | !breath!B/c/B/A/GE | B/c/B/A/GE |
-!breath!EB,E2 | EB,E2 | z4 | z4 |]
+V:Hn
+!mf!B,CDB, | z4 | DEF2 | z4 |
+F/G/F/E/DB, | z4 | B,F,B,2 | z4 |
+z4 | z4 | B,CDB, | B,CD!breath!B, |
+DEF2 | DE!breath!F2 | F/G/F/E/DB, | F/G/F/E/D!breath!B, |
+B,F,B,2 | B,F,!breath!B,2 | B,CDB, | B,CD!breath!B, |
+DEF2 | DE!breath!F2 | F/G/F/E/DB, | F/G/F/E/D!breath!B, |
+B,F,B,2 | B,F,B,2 | z4 | z4 |]
 V:Bn
 !mf!z4 | z4 | z4 | z4 |
 z4 | z4 | z4 | z4 |
 z4 | z4 | z4 | z4 |
-E,F,G,E, | E,F,G,E, | !breath!G,A,B,2 | G,A,B,2 |
-!breath!B,/C/B,/A,/G,E, | B,/C/B,/A,/G,E, | !breath!E,B,,E,2 | E,B,,E,2 |
-!breath!E,F,G,E, | E,F,G,E, | !breath!G,A,B,2 | G,A,B,2 |
-!breath!B,/C/B,/A,/G,E, | B,/C/B,/A,/G,E, | !breath!E,B,,E,2 | E,B,,E,2 |]
+B,,C,D,B,, | B,,C,D,!breath!B,, | D,E,F,2 | D,E,!breath!F,2 |
+F,/G,/F,/E,/D,B,, | F,/G,/F,/E,/D,!breath!B,, | B,,F,,B,,2 | B,,F,,!breath!B,,2 |
+B,,C,D,B,, | B,,C,D,!breath!B,, | D,E,F,2 | D,E,!breath!F,2 |
+F,/G,/F,/E,/D,B,, | F,/G,/F,/E,/D,!breath!B,, | B,,F,,B,,2 | B,,F,,B,,2 |]
