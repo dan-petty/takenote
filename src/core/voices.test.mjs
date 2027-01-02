@@ -46,7 +46,7 @@ test('the places of a piece have no gap and no bar two times, and a part that is
 });
 test('a drum beats the rhythm of each voice with tones, and that voice goes on', () => {
   const f = file('ode-to-joy'), { part, page, events, score } = taken('snare-drum', f, 'cello'), line = lineOf(f.score, f.rows, 0).notes; assert.ok(part.rhythm); assert.deepEqual(page.notes.map(e => e.start), line.map(e => e.start)); assert.equal(events.length, score.events.length); assert.equal(page.row.bars[0].clef.type, 'perc'); assert.ok(readsIn(f.score, f.rows, part, { id: 'bass-drum' }).notes.every(e => e.note === 36));
-  assert.equal(taken('snare-drum', file('paris-1830'), 'bass-drum').part, null, 'another drum has its own rhythm'); assert.equal(taken('violin', file('rock-groove'), 'drum-kit').part, null, 'nobody else can play a drum kit'); assert.ok(taken('snare-drum', file('bolero'), 'snare-drum').part.own);
+  assert.equal(taken('snare-drum', file('paris-1830'), 'bass-drum').part, null, 'another drum has its own rhythm'); for (const [id, kit] of [['rock-groove', 'drum-kit'], ['twelve-bar-blues', 'drum-kit'], ['acid-bass', 'tr-909']]) for (const who of ['violin', 'grand-piano']) assert.equal(taken(who, file(id), kit).part, null, `${who}: a drum kit has no tune`); assert.ok(taken('snare-drum', file('bolero'), 'snare-drum').part.own);
 });
 test('who plays the same notes in another octave rests for two bars, with half of them he goes on, and when nobody else would be left the page knows the bars', () => {
   const tune = 'CDEF | GABc | c4 | G4', below = 'C,D,E,F, | G,A,B,C | C4 | G,4', half = 'C,D,A,B, | G,A,E,C | E4 | G,4', who = f => { const r = taken('clarinet', f, 'flute'); return { ids: [...new Set(r.events.map(e => e.id))].sort(), doubled: r.doubled }; };
