@@ -18,18 +18,18 @@ K:G
 V:F
 !f!(d/c/) | BGG DGG | (BGB) d(cB) | cAA FAA | cBc e(dc) | BGG DGG | BGB d(cB) | cBc A(dc) | BGG G2(d |
 g)fg (ded) | gfg b(ag) | fef (ded) | fef a(gf) | egg dgg | cgg Bgg | cBc e(dc) | BGG G2z ||
-[M:2/2][Q:1/2=104] G2(BG) DGBG | B2(BA) BcBA | G2(BG) DGBG | A2(AG) AcBA | G2(BG) DGBG | B2(BA) B2d2 | e3f (edef) | gedB (AcBA) |
-G2(gf) edeg | B2(BA) BcBA | G2(gf) edeg | a2(ag) ac'ba | g2(gf) edeg | (BcBA) B2d2 | edcB (cdef) | gedB A2z2 |]
+[M:2/2][Q:1/2=104] G2(BG) DGBG | B2(BA) BcBA | G2(BG) DGBG | A2(AG) AcBA | G2(BG) DGBG | B2(BA) B2d2 | e3f (edef) | gedB (Ac)(BA) |
+G2(gf) edeg | B2(BA) BcBA | G2(gf) edeg | a2(ag) ac'ba | g2(gf) edeg | (Bc)(BA) B2d2 | edcB (cd)(ef) | gedB A2z2 |]
 V:W
 z | z6 | z6 | z6 | z6 | z6 | z6 | z6 | z3 z2!mf!(d |
 g)fg (ded) | gfg b(ag) | fef (ded) | fef a(gf) | egg dgg | cgg Bgg | cBc e(dc) | BGG G2z ||
 [M:2/2] z4 z4 | z4 z4 | z4 z4 | z4 z4 | z4 z4 | z4 z4 | z4 z4 | z4 z4 |
-G2(gf) edeg | B2(BA) BcBA | G2(gf) edeg | a2(ag) a2ba | g2(gf) edeg | (BcBA) B2d2 | edcB (cdef) | gedB A2z2 |]
+G2(gf) edeg | B2(BA) BcBA | G2(gf) edeg | a2(ag) a2ba | g2(gf) edeg | (Bc)(BA) B2d2 | edcB (cd)(ef) | gedB A2z2 |]
 V:U
 z | z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
 z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 ||
-[M:2/2] !f!G2(BG) DGBG | B2(BA) BcBA | G2(BG) DGBG | A2(AG) AcBA | G2(BG) DGBG | B2(BA) B2d2 | e3f (edef) | gedB (AcBA) |
-G2(gf) edeg | B2(BA) BcBA | G2(gf) edeg | a2(ag) ac'ba | g2(gf) edeg | (BcBA) B2d2 | edcB (cdef) | gedB A2z2 |]
+[M:2/2] !f!G2(BG) DGBG | B2(BA) BcBA | G2(BG) DGBG | A2(AG) AcBA | G2(BG) DGBG | B2(BA) B2d2 | e3f (edef) | gedB (Ac)(BA) |
+G2(gf) edeg | B2(BA) BcBA | G2(gf) edeg | a2(ag) ac'ba | g2(gf) edeg | (Bc)(BA) B2d2 | edcB (cd)(ef) | gedB A2z2 |]
 V:D
 z | z6 | z6 | z6 | z6 | !mp!DzE DzE | DzE DzE | DzE DzE | DzE Dzz |
 DzE DzE | DzE DzE | DzE DzE | DzE DzE | DzE DzE | DzE DzE | DzE DzE | DEE D2z ||

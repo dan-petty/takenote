@@ -20,11 +20,11 @@ V:Cy name="Cymbals" clef=perc loud=-7
 K:C
 V:Pc
 z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | !f!(^def^f g^gab) |
-!ff!.c'2.b2 ._b._c'.b.=a | ._a2.g2 (!>!^f2g2) | .a2._a2 .g._a.g.^f | .=f2.e2 (^d2e2) | g z.f.f (!>!^c2d2) | g z.f.f (^c2d2) | !<(!z2(^cd ^def^f | g^gab a2!<)!=g2) |
+!ff!.c'2.b2 ._b._c'.b.=a | ._a2.g2 (!>!^f2g2) | .a2._a2 .g._a.g.^f | .=f2.e2 (^d2e2) | g z.f.f (!>!^c2d2) | g z.f.f (^c2d2) | !<(!z2(^cd ^def^f | g^gab) !<)!(a2=g2) |
 !ff!.c'2.b2 ._b._c'.b.=a | ._a2.g2 (!>!^f2g2) | .a2._a2 .g._a.g.^f | .=f2.e2 (^d2e2) | d2dd (a2d2) | _e2ee _b4 | .b.d'.^c'.=c' b2a2 | g2z2 z4 |]
 V:Cl
 !f!!>!e6 ee | !>!e6 ee | e8- | e8 | ^f6 ff | ^f6 ff | ^f8- | f8 | !ff!!>!g6 gg | !>!g6 gg | !mf!(!<(!G^GA^A Bc^cd | ^def^f g^ga!<)!b) |
-!ff!.c'2.b2 ._b._c'.b.=a | ._a2.g2 (!>!^f2g2) | .a2._a2 .g._a.g.^f | .=f2.e2 (^d2e2) | g z.f.f (!>!^c2d2) | g z.f.f (^c2d2) | (!<(!Bc^cd ^def^f | g^gab a2!<)!=g2) |
+!ff!.c'2.b2 ._b._c'.b.=a | ._a2.g2 (!>!^f2g2) | .a2._a2 .g._a.g.^f | .=f2.e2 (^d2e2) | g z.f.f (!>!^c2d2) | g z.f.f (^c2d2) | (!<(!Bc^cd ^def^f | g^gab) !<)!(a2=g2) |
 !ff!.c'2.b2 ._b._c'.b.=a | ._a2.g2 (!>!^f2g2) | .a2._a2 .g._a.g.^f | .=f2.e2 (^d2e2) | d2dd (a2d2) | _e2ee _b4 | .b.d'.^c'.=c' b2a2 | g2z2 z4 |]
 V:Co
 !f!!>![Ee]6 [Ee][Ee] | !>![Ee]6 [Ee][Ee] | [Ee]8- | [Ee]8 | [^F^f]6 [Ff][Ff] | [^F^f]6 [Ff][Ff] | [^F^f]8- | [Ff]8 | !ff!!>![Gg]6 [Gg][Gg] | !>![Gg]6 [Gg][Gg] | z8 | !>![G,G]2 !>![G,G]2 !>![G,G]2 !>![DG]2 |
