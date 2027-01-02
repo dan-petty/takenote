@@ -61,8 +61,8 @@ export const recipe = make => { voices.set(make.name, make); return (c, out, { a
   if (notes) ends.push(drones(c, out, make, notes, under, at, loud(.7)));
   return when => Math.max(...ends.map(end => end(when)));
 }; };
-/** The voices behind the recipes: each one calculates samples. */
+/** The voices behind the recipes: each one calculates samples. world.js adds its own ones. */
 export const makes = { plucked, steel, bowed, reed, lips, jet, sung, overtones };
-/** Does an instrument without recordings need parts of the browser? The mixer cannot do that. s: what data/sounds.json says about it. */
-export const ofNodes = s => !Object.hasOwn(makes, s.recipe) || !!s.with?.hum;
+/** Does the player play an instrument without recordings note by note? The mixer has no parts of the browser, no drones that go on, and no scales of an instrument's own. s: what data/sounds.json says about it. */
+export const ofNodes = s => !Object.hasOwn(makes, s.recipe) || !!s.with?.hum || !!s.with?.tones;
 export const acoustic = Object.fromEntries(Object.entries(makes).map(([k, make]) => [k, recipe(make)]));

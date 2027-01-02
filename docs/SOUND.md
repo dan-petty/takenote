@@ -151,6 +151,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | `src/sound/clock.js` | When one hears what the page plays |
 
 - What needs nodes of the browser (synthesizers) and drones that go on from note to note stay live: the player gets them one by one, at an exact time and with the gain of the tape.
+- Erhu, pipa and uilleann pipes are voices of `world.js`. They are in `makes` as soon as it is here, and the worker gets it with the first note that needs it. So the erhu binds its notes and slides like a violin. Another voice of the world that should play in a piece goes into that list too, and into `HELD` in `ahead.js` when its tone lasts.
 - Fill an `AudioBuffer` before you give it to a source. Firefox takes the samples at that moment, and what comes later is silent.
 - Without a worker the page mixes by itself. When the worker gives no answer for 9 seconds (36 in the way for Firefox on Android), all notes are played one by one, from the middle.
 - The tape is made in blocks of 256 samples. So each size of its pieces gives the same tape.

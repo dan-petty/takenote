@@ -4,7 +4,7 @@ C:Traditional, Ireland
 % Notes: The tunes of No. 12 (The Irish Washwoman) and No. 34 (Miss McLeod's Reel) in "Popular Selections from O'Neill's Dance Music of Ireland",
 % published by Francis O'Neill, Chicago 1910, pages 7 and 16. Scan of the New York Public Library: https://archive.org/details/popularselection00onei  Public domain. Typed by hand, and read a second time.
 % Left out: the repeats, the upbeat of the reel, the accents on the beats, and the piano part by Selena O'Neill. The tin whistle leaves out the C of bar 28, which would be a very shrill one. The drum is written for this page.
-% The three slides are ours: one for each player, on a note that carries the tune, because players do it on one or two notes of a tune.
+% The two slides are ours, one of the violin and one of the whistle. Players do it on one or two notes of a tune.
 % Tempo: the print has no number, and its preface asks for a tempo that is not too quick. The numbers are our choice.
 %%percmap D 60
 %%percmap E 62
@@ -29,7 +29,7 @@ G2(gf) edeg | B2(BA) BcBA | G2(gf) edeg | !slide!a2(ag) a2ba | g2(gf) edeg | (Bc
 V:U
 z | z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
 z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 ||
-[M:2/2] !f!G2(BG) DGBG | !slide!B2(BA) BcBA | G2(BG) DGBG | A2(AG) AcBA | G2(BG) DGBG | B2(BA) B2d2 | e3f (edef) | gedB (Ac)(BA) |
+[M:2/2] !f!G2(BG) DGBG | B2(BA) BcBA | G2(BG) DGBG | A2(AG) AcBA | G2(BG) DGBG | B2(BA) B2d2 | e3f (edef) | gedB (Ac)(BA) |
 G2(gf) edeg | B2(BA) BcBA | G2(gf) edeg | a2(ag) ac'ba | g2(gf) edeg | (Bc)(BA) B2d2 | edcB (cd)(ef) | gedB A2z2 |]
 V:D
 z | z6 | z6 | z6 | z6 | !mp!DzE DzE | DzE DzE | DzE DzE | DzE Dzz |

@@ -19,7 +19,7 @@ import { dice, seedOf } from './tone.js';
 
 const PIECE = .5, FAR = 12, FIRST = 3, LATE = 9000, REST = 60000; // seconds in one piece of the tape, how many of them are ready ahead, how many before the music begins, and the milliseconds without an answer after which the notes are played one by one, and after which a mixer without work goes, with its 100 MB
 const REACH = .45 /* seconds: so much later than the beginning of a piece of the tape the first new note can come, because the mixer looks ahead */, SAFE = .3 /* until the new pieces are there */, MANY = 800; // notes in one message: to pack the 4400 of Bayreuth takes a phone more than 50 ms
-const HELD = /^(bowed|reed|lips|jet|sung|overtones)$/ /* recipes with a tone that lasts */, MOST = 90 /* voices at the same time, about, before the sections get fewer players */, LIVE = 40 /* and when somebody conducts: each part is mixed while the one before it sounds, and a phone has to keep up */, ALONE = { pan: 0, far: .2, players: 1, spread: 0 };
+const HELD = /^(bowed|reed|lips|jet|sung|overtones|fiddle|airReeds)$/ /* recipes with a tone that lasts */, MOST = 90 /* voices at the same time, about, before the sections get fewer players */, LIVE = 40 /* and when somebody conducts: each part is mixed while the one before it sounds, and a phone has to keep up */, ALONE = { pan: 0, far: .2, players: 1, spread: 0 };
 let line = null, turn = 0, now = null, idle = 0; /* the tape that plays or still rings out */
 /** The way to the mixer: { send(message, what goes over with it), end(), take(answer), fail(error), has: the recordings that it knows }. A browser that has no worker with modules mixes in the page. After a fault the next piece opens a new one. */
 const open = () => (line ??= new Promise((done, not) => {
