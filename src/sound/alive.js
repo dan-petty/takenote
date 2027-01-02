@@ -92,8 +92,8 @@ export class Alive {
   }
   /** The same note goes on from here, in another tape. */
   copy() { const roll = this.roll.copy(); return Object.assign(Object.create(Alive.prototype), this, { roll, curve: this.curve.copy(roll) }); }
-  /** It has sounded for n samples, and nobody has heard them: so all goes on from there. place: as in read(). */
-  skip(n, place) { const x = new Float32Array(256); for (let i = 0; i < n; i += 256) this.read(x, 0, Math.min(256, n - i), place); }
+  /** It has sounded for n samples, and nobody has heard them: so all goes on from there. place: as in read(). Only the way through the recording is needed, and the last samples for the brightness: that is ten times faster. */
+  skip(n, place) { const x = new Float32Array(256); for (let i = 0; i < n; i += 256) this.read(i + 512 < n ? null : x, 0, Math.min(256, n - i), place); }
   /** The next note does not come, so the pitch does not go there. */
   stay() { if (this.path) this.way = curved(this.path = this.path.slice(0, -1)); }
   look() {
@@ -102,16 +102,16 @@ export class Alive {
   }
   /** The next way back: any one that lies ahead, but not the same one again. Only a note that comes near the end of its recording looks for them. */
   next() { const all = doors(this.data, this.loop, this.rate); while (this.p >= all[0].at) this.p -= all[0].lag; const l = all.filter(d => d.at > this.p), other = l.filter(d => d.lag !== this.door.lag), of = other.length ? other : l; this.door = of[Math.floor(this.roll() * of.length)]; }
-  /** Writes out[from] to out[to - 1]. place: where in the data the note begins, in samples; only the first call needs it. Between two calls all curves go straight, so nothing jumps. */
+  /** Writes out[from] to out[to - 1], or nothing when out is null. place: where in the data the note begins, in samples; only the first call needs it. Between two calls all curves go straight, so nothing jumps. */
   read(out, from, to, place) {
     const { data, rate, c, t } = this, m = to - from;
     if (this.p < 0) { const [a, b] = this.loop, near = b - EARLY * (b - a) - FADE * rate; this.p = this.place = place; if (this.own) this.now = this.look(); this.door = { at: near, out: near, lag: 0 }; }
     let { p, z, now: [s, g, h] } = this; this.n += m; this.place = p + m * s; this.now = this.look(); const ds = (this.now[0] - s) / m, dg = (this.now[1] - g) / m, dh = (this.now[2] - h) / m;
     for (let i = from; i < to;) {
-      const { door } = this, over = p >= door.at - NEAR, end = over ? door.out : door.at, whole = Math.floor(p), n = steps(end - p, s, ds, to - i); read(over ? door.x : data, whole + 1 - (over ? door.at : 0), p - whole, s, ds, out, i, n, t);
+      const { door } = this, over = p >= door.at - NEAR, end = over ? door.out : door.at, whole = Math.floor(p), n = steps(end - p, s, ds, to - i); if (out) read(over ? door.x : data, whole + 1 - (over ? door.at : 0), p - whole, s, ds, out, i, n, t);
       p += far(n, s, ds); s += n * ds; i += n; if (over && p >= end - NEAR) { this.p = p - door.lag; this.next(); p = this.p; }
     }
-    for (let i = from; i < to; i++) { const y = out[i]; z += c * (y - z); out[i] = g * y + h * (y - z); g += dg; h += dh; } this.p = p; this.z = z;
+    if (out) for (let i = from; i < to; i++) { const y = out[i]; z += c * (y - z); out[i] = g * y + h * (y - z); g += dg; h += dh; } this.p = p; this.z = z;
   }
 }
 

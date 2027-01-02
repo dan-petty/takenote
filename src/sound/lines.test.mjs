@@ -1,7 +1,7 @@
 // node --test src/sound/lines.test.mjs   The line of a note: where its pitch goes, its vibrato and its breath, from the list to the samples. The parser of the scores comes from the network once, see tools/scores/cdn.mjs.
 import '../../tools/scores/cdn.mjs';
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { sorted } from './ahead.js'; import { Alive, alive, contour } from './alive.js'; import { express } from './express.js'; import { reach, sing, throats } from './lines.js'; import { mixer } from './mixer.js'; import { placesOf } from './places.js'; import { curved } from './shape.js'; import { padded } from './sinc.js'; import { dice } from './tone.js'; const { parse } = await import('../core/score.js');
+import { sorted } from './ahead.js'; import { Alive, alive, contour, curves, kindOf } from './alive.js'; import { express } from './express.js'; import { reach, sing, throats } from './lines.js'; import { mixer } from './mixer.js'; import { placesOf } from './places.js'; import { curved } from './shape.js'; import { padded } from './sinc.js'; import { dice } from './tone.js'; const { parse } = await import('../core/score.js');
 const R = 48000, near = (a, b, d, what = '') => assert.ok(Math.abs(a - b) <= d, `${what} ${a} is not ${b}`), db = v => 20 * Math.log10(v + 1e-12), rms = a => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length), lin = d => 10 ** (d / 20);
 const sine = (hz, secs = 3) => Float32Array.from({ length: secs * R }, (_, i) => .5 * Math.sin(2 * Math.PI * hz * i / R)), still = () => ({ cents: 0, bright: 0, gain: 1 }), sound = (x, loop = [R, 2 * R]) => ({ data: padded(x, loop), loop });
 /** A voice with harmonics, whose pitch goes as cents(t) says. */
@@ -32,6 +32,10 @@ test('a note with a vibrato has only that one, and its breath makes it softer an
   assert.ok(size(take({})) > 50); assert.ok(size(take({ vibrato: [] })) < 15); near(size(take({ vibrato: Array.from({ length: 20 }, (_, k) => [k * .09, k % 2 ? 30 : -30]) })), 30, 6);
   const loud = take({ vibrato: [], breath: [[0, 0]] }), soft = take({ vibrato: [], breath: [[0, -6]] }); near(db(rms(soft)) - db(rms(loud)), -6, .8); assert.ok(above(soft, 2500) - above(loud, 2500) < -8);
   assert.equal(alive({ ...n, dur: .4 }, s, 1, R, dice(3)), null); assert.ok(alive({ ...n, dur: .4, path: [[0, 0]] }, s, 1, R, dice(3)));
+});
+test('who begins to hear a note in its middle hears the same samples from there on', () => {
+  const s = sound(voice(220, t => 60 * Math.sin(2 * Math.PI * 5.5 * t))), make = () => new Alive(s, 1, R, { roll: dice(5), curve: curves({ kind: kindOf('tenor'), dur: 9, force: .6, roll: dice(6) }), path: [[0, -100], [.2, 0]], vibrato: [[.1, 0], [.2, 40], [3, -40], [4, 40]], own: contour(s.data, s.loop, 220, R) });
+  for (const n of [100, 700, 5 * R, 6.37 * R | 0]) { const a = make(), b = make(), one = new Float32Array(256), two = new Float32Array(256); for (let i = 0; i < n; i += 256) a.read(one, 0, Math.min(256, n - i), 500); b.skip(n, 500); for (let i = 0; i < 40; i++) { a.read(one, 0, 256); b.read(two, 0, 256); assert.deepEqual(one, two, `${n} samples later`); } }
 });
 test('a copy goes on with its line, sample by sample', () => { const s = sound(voice(220, t => 60 * Math.sin(2 * Math.PI * 5.5 * t))), a = new Alive(s, 1, R, { roll: dice(5), curve: Object.assign(still, { copy: () => still }), path: [[0, -100], [.2, 0]], vibrato: [[.1, 0], [.2, 40], [.3, -40], [.4, 40]], own: contour(s.data, s.loop, 220, R) }), one = new Float32Array(256), two = new Float32Array(256); for (let i = 0; i < 30; i++) a.read(one, 0, 256, 500); const b = a.copy(); for (let i = 0; i < 80; i++) { a.read(one, 0, 256); b.read(two, 0, 256); assert.deepEqual(one, two); } });
 
