@@ -18,7 +18,9 @@ export function marked({ at, dur, marks }, last) {
 }
 
 /** Seconds without a sound that still count as no pause between two notes of a singer: where a chord keeps a note, its singers begin it once more, and the others go on. */
-export const TOUCH = .07;
+export const TOUCH = .1;
+/** Seconds in which a singer ends a note when the next one does not join it, as the same one once more. */
+export const AGAIN = .08;
 const SPAN = .608; // of a smooth line lies between 10 and 90 % of its way
 /**
  * Half of the seconds in which the pitch goes from one note to the next, `by` half steps away. 10 to 90 % of the way took the singers 74 ms for a half step up, 96 for a whole one and 130 for more, and 62 to 84 ms down, whatever the length of the notes. Half of all steps are up to a third faster or slower.
@@ -29,21 +31,23 @@ export const reach = (sings, by, luck) => (sings ? (by < 0 ? .07 : by < 1.5 ? .0
 /**
  * Which note each one comes from in a part of singers: Map(note -> the last note of the same throat). notes: [{ note, at, dur }], in the order of their start.
  * Where the part has chords, each singer goes to a note near his own, and nobody crosses another one: of all such ways it is the one whose steps are shortest together. Who has no partner begins or ends by himself.
+ * left: gets the notes that are over when another one begins: Map(note -> [note, ...]).
  */
-export function throats(notes) {
+export function throats(notes, left = new Map()) {
   const from = new Map(); let open = [];
   for (let i = 0, j; i < notes.length; i = j) {
     const t = notes[i].at, low = (a, b) => a.note - b.note; for (j = i + 1; j < notes.length && notes[j].at - t < .005;) j++;
     const now = notes.slice(i, j).sort(low), ends = open.filter(e => Math.abs(e.at + e.dur - t) <= TOUCH).sort(low), starts = now.length <= ends.length, [few, many] = starts ? [now, ends] : [ends, now], cost = [Array(many.length + 1).fill(0)];
     few.forEach((f, a) => { cost.push([Infinity]); many.forEach((m, b) => cost[a + 1].push(Math.min(cost[a + 1][b], cost[a][b] + Math.abs(f.note - m.note)))); });
     for (let a = few.length, b = many.length; a; b--) if (cost[a][b] < cost[a][b - 1]) { a--; const [new_, old] = starts ? [few[a], many[b - 1]] : [many[b - 1], few[a]]; from.set(new_, old); }
+    if (ends[0]) left.set(now[0], ends);
     open = [...open.filter(e => e.at + e.dur > t + TOUCH), ...now];
   } return from;
 }
 
-/** Does a note go into the next one of the same throat? The same note once more is a new beginning. */
-const goes = (a, b) => a && Math.abs(a.note - b.note) > .01 && Math.abs(a.at + a.dur - b.at) <= TOUCH && b.dur > .06;
-/** The notes that go into each other: [[note, ...], ...]. */
+/** Does a note come right after another one of the same throat? */
+const goes = (a, b) => a && Math.abs(a.at + a.dur - b.at) <= TOUCH && b.dur > .06;
+/** The notes of one breath: [[note, ...], ...]. The same note once more begins again, but its vibrato goes on: for a moment one still hears the last one, and two vibratos are two singers. */
 function phrases(notes, from) { const of = new Map(); for (const e of notes) { const last = from.get(e), all = goes(last, e) ? of.get(last) : []; all.push(e); of.set(e, all); } return [...new Set(of.values())]; }
 
 /** Cents from the middle of a note to a turn of the vibrato, as in the recordings of each voice, and for a calculated voice as in its recipe. SHORT: seconds; a shorter note has no vibrato. */
