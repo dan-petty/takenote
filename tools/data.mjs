@@ -25,10 +25,11 @@ export const scores = names('data/scores').filter(f => f.endsWith('.abc')).map(f
 });
 /** The pieces of the page. Who stands in data/scores/waiting.json is not in this list, and no page, search or link knows it. */
 export const pieces = scores.filter(s => json('scores/index').pieces.some(p => p.id === s.id));
-/** The instrument of a voice by its name without number, key, hand and role: "Violin II", "Natural horn in E flat" and "Flute (nightingale)". Only a full name counts, so an unknown one stays without a link. */
+/** The instrument of a voice by its name without number, key, hand and role: "Violin II", "Natural horn in E flat" and "Flute (nightingale)", and for two players on one staff "Bassoons" and "Horn 1 and 2 in E". Only a full name counts, so an unknown one stays without a link. */
 function instrument(voice) {
   instrument.list ??= prepare([{ name: '', scene: '', items: [...lib.values()].map(x => [x.id, x.name, '', others(x)]) }]);
-  const name = voice.replace(/\(.*?\)|,.*$|\bin [A-H]\b.*$|\b(I{1,3}|IV|V|\d+)\b|\b[Ss]olo\b/g, ' ').trim(), x = name && find(instrument.list, name)[0]; return x?.a.includes(` ${plain(name)}`) ? lib.get(x.arg) : undefined;
+  const name = voice.replace(/\(.*?\)|,.*$|\bin [A-H]\b.*$|\b(I{1,3}|IV|V|\d+( and \d+)?)\b|\b[Ss]olo\b/g, ' ').trim();
+  for (const n of name ? [name, name.replace(/s$/, ''), name.replace(/es$/, '')] : []) { const x = find(instrument.list, n)[0]; if (x?.a.includes(` ${plain(n)}`)) return lib.get(x.arg); }
 }
 /** All other names of an instrument, in all languages. */
 export function others(x) { return [...new Set([...Object.values(x.also || {}).flat(), ...(x.own || []).map(o => o.text)].filter(Boolean))]; }
