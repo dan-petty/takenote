@@ -18,6 +18,13 @@ for (const { id } of json('scores/index.json').pieces) test(`${id}: each note th
     for (const p of pages) { for (const [k, a, b] of p.bars) assert.ok(b - a > 8, `bar ${k} has no room`); assert.ok(p.width < 800 * 1.2, `a line is ${Math.round(p.width)} wide`); }
   }
 });
+test('the staff of a drum has no sharps and no flats at its beginning, and the others keep theirs', () => {
+  const s = parse('X:1\nM:4/4\nL:1/4\nQ:1/4=60\nK:D\nV:1 name="Violin"\nV:2 name="Snare drum" clef=perc\n[V:1] DEFG | [K:F] ABcd |\n[V:2] cccc | [K:F] cccc |\n', { lib }), count = r => r.bars.map(b => b.key.accidentals.length); assert.deepEqual(printed(s.tune).map(count), [[2, 3], [0, 0]]);
+});
+test('a bar without notes shows a rest for the whole bar, but a rest in an upbeat has its own length', () => {
+  const shapes = body => [...one(parse(text(body), { lib })).svg.join('').matchAll(/ d="M [\d.]+ [\d.]+([cl][^"]+)"/g)].map(m => m[1]), only = (a, b) => shapes(a).filter(d => !shapes(b).includes(d)), none = 'c4 | c4', [quarter] = only('z c3 | c4', none), [whole] = only('z4 | c4', none); assert.ok(quarter && whole && quarter !== whole);
+  assert.deepEqual(only('z | c4 | z3 | c4', none), [quarter, whole]);
+});
 test('a tied note goes on in its next sign, and a rest or a new note ends it', () => {
   const s = parse(text('C4- | C2 D2 |')), l = lights(s.events), [a, b, c] = [...new Set(l.map(x => x.sign))]; assert.equal(l.length, 3); assert.deepEqual(l.map(x => x.sign), [a, b, c]); near(l[0].off, 4); near(l[1].on, 4); near(l[1].off, 6, .1); near(l[2].on, 6);
   assert.deepEqual(signs(one(s)), [a, b, c]);
