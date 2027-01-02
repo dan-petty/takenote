@@ -387,7 +387,7 @@ The visitor can take the part of a player in a piece of the Stage and the Score,
 - When a part does not lie well as a whole, the page offers the segments in which it does.
 - The numbers are ours. Only a player can say that a part is good to play.
 
-**What he reads.** One line of single notes (`lineOf()`): of a chord the highest note, and the page says so. A trill is one note, and the small notes before a note are not there. Words and hairpins have no room. The bars have the numbers of the score, and an upbeat is bar 0 for the program and "The upbeat" on the page. In a line of short notes one bar may fill the whole line (`dense` of `arranged()`), and the letters get smaller only in this line.
+**What he reads.** One line of single notes (`lineOf()`): of a chord the highest note, and the page says so. A trill is one note, and the small notes before a note are not there. Words and hairpins have no room. The bars have the numbers of the score, and an upbeat is bar 0 for the program and "The upbeat" on the page. In a line of short notes one bar may fill the whole line (`dense` of `arranged()`), and two notes that stand close together get smaller letters than the rest. A slur that goes through a letter has a gap there.
 
 **What sounds.** The voice whose part he takes rests. A drum has no tones, so it beats the rhythm of a voice, and this voice goes on. A kit of several drums is no part. When nobody else plays, the MetroGnome clicks on, more softly than in the count. Who else rests is in [SOUND.md](SOUND.md#the-judge).
 
