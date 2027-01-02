@@ -4,6 +4,7 @@ import { hz } from '../core/music.js';
 import { curved, familyOf, strength } from './shape.js';
 import { HALF, kernel, read, TAPS } from './sinc.js';
 import { clamp, dice, lin, mix, seedOf } from './tone.js';
+import { EVERY, fitting, lay, lift, turned, waves } from './waves.js';
 
 /**
  * One instrument stands for each family of shape.js. cents, db: the usual size of the slow changes (standard deviation). bright: dB of brightness for each dB of strength. settle: cents that a start is off at most.
@@ -43,16 +44,12 @@ export function doors(data, [from, to], rate) {
 /** A curve that starts at 0 and wanders around it, never in a regular beat. */
 function wander(roll, size, a = 0, b = 0, from = 0, to = 0) { const at = t => { while (t >= to) { from = to; to += EACH * (.6 + .8 * roll()); a = b; b = (roll() + roll() - 1) * 2.9 * size; } return a + (b - a) * ease((t - from) / (to - from)); }; at.copy = roll => wander(roll, size, a, b, from, to); return at; }
 
-const EVERY = 240 /* samples between two points of a contour */, D = 16, SWAYS = 10 /* cents: what moves less than that is steady */, MOST = 150, BOX = .016;
+const SWAYS = 10 /* cents: what moves less than that is steady */, MOST = 150;
 /**
- * How the pitch and the strength move in a recording: { size, cents, db }, or null for a steady one. size: cents from its mean to a turn, in the loop. cents, db: beside its mean, at each EVERYth sample. The wave is turned back by hz, the pitch that it should have, and what its phase still does is the movement.
- * It looks through two boxes of whole waves, one behind the other, so that the other harmonics go away. Measured with calculated voices from 87 to 880 Hz: the error is 5 cents at most.
+ * How the pitch and the strength move in a recording: { size, cents, db }, or null for a steady one. size: cents from its mean to a turn, in the loop. cents, db: beside its mean, at each EVERYth sample. See turned() in waves.js. Measured with calculated voices from 87 to 880 Hz: the error is 5 cents at most.
  */
 export function contour(data, [from, to], hz, rate) {
-  const end = Math.min(data.length - TAPS, Math.ceil(to) + EVERY), P = Math.ceil(end / EVERY) + 1, M = Math.floor(end / D), w = 2 * Math.PI * hz / rate, c = Math.cos(2 * w), s = Math.sin(2 * w), sums = [0, 1, 2].map(() => new Float64Array(M + 2)), [x, y, e] = sums, n = Math.round(Math.ceil(BOX * hz) / hz * rate / D);
-  // Each second sample is enough. The list has the sums of the sums, so that two boxes, one behind the other, cost the same for each width.
-  for (let m = 0, p = 0, q = 0, r = 0; m <= M; m++) { x[m + 1] = x[m] + p; y[m + 1] = y[m] + q; e[m + 1] = e[m] + r; let u = Math.cos(w * m * D), v = Math.sin(w * m * D); for (let i = m * D + HALF, to = Math.min(i + D, data.length); i < to; i += 2) { const d = data[i]; p += d * u; q -= d * v; r += d * d; const t = u * c - v * s; v = u * s + v * c; u = t; } }
-  const boxes = l => { const at = i => (i <= 0 ? 0 : i <= M + 1 ? l[i] : l[M + 1] + (i - M - 1) * (l[M + 1] - l[M])), out = new Float64Array(P); for (let k = 0; k < P; k++) { const m = k * EVERY / D + 1; out[k] = at(m + n) - 2 * at(m) + at(m - n); } return out; }, [X, Y, E] = sums.map(boxes), cents = new Float32Array(P), db = new Float32Array(P); let top = 0, sum = 0, square = 0; for (let k = 0; k < P; k++) top = Math.max(top, X[k] ** 2 + Y[k] ** 2);
+  const { x: X, y: Y, e: E } = turned(data, to, hz, rate), P = X.length, cents = new Float32Array(P), db = new Float32Array(P); let top = 0, sum = 0, square = 0; for (let k = 0; k < P; k++) top = Math.max(top, X[k] ** 2 + Y[k] ** 2);
   for (let k = 1; k < P - 1; k++) if (X[k] ** 2 + Y[k] ** 2 > .01 * top) cents[k] = clamp(1200 * Math.log2(Math.max(.5, 1 + Math.atan2(X[k - 1] * Y[k + 1] - Y[k - 1] * X[k + 1], X[k - 1] * X[k + 1] + Y[k - 1] * Y[k + 1]) * rate / (4 * Math.PI * EVERY * hz))), -MOST, MOST);
   const a = Math.ceil(from / EVERY), b = Math.max(a + 1, Math.floor(to / EVERY)); for (let k = a; k < b; k++) { sum += cents[k]; square += cents[k] ** 2; } const middle = sum / (b - a), size = Math.sqrt(2 * Math.max(0, square / (b - a) - middle ** 2)); if (size < SWAYS) return null;
   for (let k = 0; k < P; k++) { let around = 0, count = 0; for (let j = Math.max(0, k - 18); j <= Math.min(P - 1, k + 18); j++) { around += E[j]; count++; } if (E[k] > 0) db[k] = clamp(10 * Math.log10(E[k] * count / around), -6, 6); if (cents[k]) cents[k] -= middle; }
@@ -85,19 +82,19 @@ function steps(way, step, more, most) { const there = n => far(n, step, more) >=
 export class Alive {
   /**
    * sound: { data: from padded(), loop: in samples }. step: samples of the data for each one of the tape. curve: from curves(). high: Hz of the brightness.
-   * path, vibrato: [[second, cents], ...], where the pitch goes beside its note, and the turns of its vibrato. Both are smooth, see curved() in shape.js. from: the second of the note at which its sound begins. own: from swaying(), the movement of the recording itself, which is held still.
+   * path, vibrato: [[second, cents], ...], where the pitch goes beside its note, and the turns of its vibrato. Both are smooth, see curved() in shape.js. from: the second of the note at which its sound begins. own: from swaying(), the movement of the recording itself, which is held still. one: its waves fit those of the next note, so both cross as one voice, see play() in tape.js. A choir has no such waves.
    */
-  constructor({ data, loop }, step, rate, { roll, curve, high = HIGH, path = null, vibrato = null, from = 0, own = null }) {
-    const most = l => (l?.length ? Math.max(0, ...l.map(p => p[1])) : 0); Object.assign(this, { data, loop, step, rate, roll, curve, path, way: path && curved(path), shake: vibrato?.length ? curved(vibrato) : null, from, own, place: 0, t: kernel(step * 2 ** ((most(path) + most(vibrato) + (own ? MOST : 0)) / 1200)) /* nothing folds back at its highest place */, c: 1 - Math.exp(-2 * Math.PI * Math.min(.2, high / rate)), p: -1, n: 0, z: 0, door: null }); this.now = this.look();
+  constructor({ data, loop }, step, rate, { roll, curve, high = HIGH, path = null, vibrato = null, from = 0, own = null, one = false }) {
+    const most = l => (l?.length ? Math.max(0, ...l.map(p => p[1])) : 0); Object.assign(this, { data, loop, step, rate, roll, curve, path, way: path && curved(path), shake: vibrato?.length ? curved(vibrato) : null, from, own, one, place: 0, t: kernel(step * 2 ** ((most(path) + most(vibrato) + (own ? MOST : 0)) / 1200)) /* nothing folds back at its highest place */, c: 1 - Math.exp(-2 * Math.PI * Math.min(.2, high / rate)), p: -1, n: 0, z: 0, door: null }); this.now = this.look();
   }
   /** The same note goes on from here, in another tape. */
-  copy() { const roll = this.roll.copy(); return Object.assign(Object.create(Alive.prototype), this, { roll, curve: this.curve.copy(roll) }); }
+  copy() { const roll = this.roll.copy(); return Object.assign(Object.create(Object.getPrototypeOf(this)), this, { roll, curve: this.curve.copy(roll) }); }
   /** It has sounded for n samples, and nobody has heard them: so all goes on from there. place: as in read(). Only the way through the recording is needed, and the last samples for the brightness: that is ten times faster. */
   skip(n, place) { const x = new Float32Array(256); for (let i = 0; i < n; i += 256) this.read(i + 512 < n ? null : x, 0, Math.min(256, n - i), place); }
   /** The next note does not come, so the pitch does not go there. */
   stay() { if (this.path) this.way = curved(this.path = this.path.slice(0, -1)); }
   look() {
-    const { own } = this, t = this.n / this.rate, at = t + this.from, { cents, bright, gain } = this.curve(t), x = this.place / EVERY, is = l => { const k = clamp(Math.floor(x), 0, l.length - 2); return mix(l[k], l[k + 1], clamp(x - k)); }, move = cents + (this.way ? this.way(at) : 0) + (this.shake ? this.shake(at) : 0) - (own ? is(own.cents) : 0), g = own ? gain * lin(-is(own.db)) : gain;
+    const { own } = this, t = this.n / this.rate, at = t + this.from, { cents, bright, gain } = this.curve(t); this.drift = cents; const x = this.place / EVERY, is = l => { const k = clamp(Math.floor(x), 0, l.length - 2); return mix(l[k], l[k + 1], clamp(x - k)); }, move = cents + (this.way ? this.way(at) : 0) + (this.shake ? this.shake(at) : 0) - (own ? is(own.cents) : 0), g = own ? gain * lin(-is(own.db)) : gain;
     return [this.step * 2 ** (move / 1200), g, g * (lin(bright) - 1)];
   }
   /** The next way back: any one that lies ahead, but not the same one again. Only a note that comes near the end of its recording looks for them. */
@@ -115,15 +112,43 @@ export class Alive {
   }
 }
 
+/**
+ * A held note of a singer: its vowel stays where it is, whatever its pitch does. The recording goes on at its own speed, wave by wave, and only the distance of the waves follows the pitch, see waves.js. What the strength and the color do in the recording stays as it was sung, and only its pitch is another one.
+ * hz: the pitch of the note without its lines. all: from waves(). who: whose throat it is. The rest is as in Alive.
+ */
+export class Throat extends Alive {
+  constructor(sound, step, rate, { hz, all, who, ...more }) { super(sound, step, rate, { ...more, own: null }); let size = 1024; while (size < 4 * all.most + 512) size *= 2; Object.assign(this, { hz, all, who, loud: lift(sound.data, all, sound.loop, rate / hz), ring: new Float32Array(size), due: 0 /* the sample of the next wave */, last: [], deaf: 0 }); }
+  copy() { return Object.assign(super.copy(), { ring: this.ring.slice(), last: [...this.last] }); }
+  /** What nobody hears needs no waves: only the places where they would be. */
+  skip(n, place) { this.deaf = this.n + n - 512; super.skip(n, place); }
+  /** The samples from one wave to the next, n samples after the beginning. */
+  apart(n) { const { rate, hz, drift, from, way, shake } = this, at = n => { const t = n / rate + from; return rate / hz / 2 ** ((drift + (way ? way(t) : 0) + (shake ? shake(t) : 0)) / 1200); }; return at(n + at(n) / 2); }
+  /** One throat sings both notes, so the waves of this one go on with those of the last one, `late` samples after it began. Then no harmonic gets lost while both sound. place: as in read(). */
+  meet(old, late, place) { const n = (old.last.find(n => n >= late) ?? old.due) - late, T = this.apart(0); if (n < 2 * this.all.most) this.due = n + fitting(old, { ...this, p: place + n }, T); }
+  read(out, from, to, place) {
+    const { data, ring, all, c, loud } = this, m = to - from, begin = this.n; if (this.p < 0) { const [a, b] = this.loop, near = b - EARLY * (b - a) - FADE * this.rate; while (this.due > 0) this.due -= this.apart(0); this.p = Math.max(0, place + this.due); this.door = { at: near, out: near, lag: 0 }; }
+    while (this.due - all.most < begin + m) {
+      const n = this.due, T = this.apart(n); if (this.p >= this.door.out) { this.p -= this.door.lag; this.next(); } const { p, door } = this, w = p > door.at ? ease((p - door.at) / (door.out - door.at)) : 0;
+      if (n + all.most > this.deaf) { lay(data, all, p, n, T, loud * (1 - w), ring); if (w) lay(data, all, p - door.lag, n, T, loud * w, ring); } this.last.push(n); if (this.last.length > 24) this.last.shift(); this.due += T; this.p += T;
+    }
+    let { z, now: [, g, h] } = this; this.n += m; this.now = this.look(); const dg = (this.now[1] - g) / m, dh = (this.now[2] - h) / m, mask = ring.length - 1;
+    for (let i = from, k = begin; i < to; i++, k++) { const y = ring[k & mask]; ring[k & mask] = 0; if (out) { z += c * (y - z); out[i] = g * y + h * (y - z); g += dg; h += dh; } } this.z = z;
+  }
+}
+
 /** The seed for the life of a note: another one for each player of the piece and each note of a chord, so nobody breathes with the others. */
 export const seedFor = n => seedOf(n.who, n.note, n.turn, Math.round(n.at));
 /** What a player does with a note by himself or because the score says it: then all players of a section live, and short notes too. */
 export const moves = n => !!(n.path || n.vibrato || n.breath);
+/** Is it one voice with one mouth? In overtone singing the mouth itself goes from note to note. */
+const single = n => n.players === 1 && familyOf(n.id).sings && !/choir|overtone/.test(n.id);
+/** What a note with a vibrato has to know about a recording. This is found before the music begins, and not at the first note. */
+export const study = (n, sound, hz, rate) => (single(n) && waves(sound, hz, rate)) || swaying(sound, hz, rate);
 /**
  * The life of a note for the tape, or null for one that stays as it is. n: a note from sorted() in ahead.js. sound: { data, loop }, and free or answers for the parts of a calculated note that ring by themselves. roll: from dice(). from: the second of the note at which this sound begins, and pitch: the Hz of its recording.
  * In a note with a vibrato, also an empty one, the recording is held still: it has its own vibrato at once, and in the same way in each note.
  */
 export function alive(n, sound, step, rate, roll, from = 0, pitch = 0) {
   const kind = kindOf(n.id), { path, vibrato, breath } = n; if (!kind || !n.held || !sound.loop || sound.free || sound.answers || (n.dur < LEAST && !moves(n))) return null; const own = dice(roll() * 2 ** 32), air = breath && curved(breath);
-  return new Alive(sound, step, rate, { roll: own, curve: curves({ kind, dur: n.dur, force: n.force, roll: own, bound: !!n.enter, swell: n.swell, grow: n.grow && n.grow.map(([t, g]) => [t / rate, g]), blow: air && (t => air(t + from)) }), high: Math.max(HIGH, 3 * hz(n.note)), path, vibrato, from, own: vibrato && pitch ? swaying(sound, pitch, rate) : null });
+  const all = pitch && single(n) ? waves(sound, pitch, rate) : null, how = { roll: own, curve: curves({ kind, dur: n.dur, force: n.force, roll: own, bound: !!n.enter, swell: n.swell, grow: n.grow && n.grow.map(([t, g]) => [t / rate, g]), blow: air && (t => air(t + from)) }), high: Math.max(HIGH, 3 * hz(n.note)), path, vibrato, from, one: !!all }; return all ? new Throat(sound, step, rate, { ...how, hz: pitch * step, all, who: n.who }) : new Alive(sound, step, rate, { ...how, own: vibrato && pitch ? swaying(sound, pitch, rate) : null });
 }
