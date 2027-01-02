@@ -1,7 +1,7 @@
 // node --test src/sound/harmonica.test.mjs   How somebody plays the blues on an amplified harmonica, from the marks of the score to the samples. The parser of the scores comes from the network once, see tools/scores/cdn.mjs.
 import '../../tools/scores/cdn.mjs';
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { sorted } from './ahead.js'; import { blows } from './harmonica.js'; import { fallen, marked, sum } from './lines.js'; import { mixer } from './mixer.js'; import { curved } from './shape.js'; import { padded } from './sinc.js';
+import { sorted } from './ahead.js'; import { blows } from './harmonica.js'; import { fallen, marked, sum } from './lines.js'; import { mixer } from './mixer.js'; import { curved } from './shape.js'; import { padded } from './sinc.js'; import { Tape } from './tape.js';
 const { parse } = await import('../core/score.js'), R = 48000, near = (a, b, d, what = '') => assert.ok(Math.abs(a - b) <= d, `${what} ${a} is not ${b}`), db = v => 20 * Math.log10(v + 1e-12), rms = a => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length), file = f => fs.readFileSync(new URL(`../../data/${f}`, import.meta.url), 'utf8');
 /** Notes in eighths on a harmonica in D: [note, at, long, more]. */
 const line = (...l) => l.map(([note, at, long, more]) => ({ note, at: .2 * at, dur: .2 * long, harp: 62, ...more })), mark = (...l) => ({ marks: l.map(mark => ({ mark, at: 0, long: .2 })) }), play = (...l) => { const notes = line(...l), { lines, slaps } = blows(notes); return { of: k => lines.get(notes[k]), lines, slaps }; };
@@ -31,3 +31,10 @@ test('the notes come on their beats, as loud as a usual piece, without a peak th
   for (const e of told.filter((e, i) => e.accent && e.note > 64 && !told.some(o => o.at < e.at && o.at + o.dur > e.at - .1))) { const top = part(e.at + .03, e.at + .12); assert.ok(part(e.at - .06, e.at - .035) < top - 6, `${e.at}: too early`); assert.ok(part(e.at, e.at + .03) > top - 9, `${e.at}: too late`); } assert.ok(length > 25 * R);
 });
 test('the tape waits until the echo is over', () => { const { out: [l] } = tape(told.slice(0, 7)); assert.ok(l.slice(-R / 10).every(v => Math.abs(v) < 1e-3)); });
+test('after another choice the amplifier is as loud as the piece says now', () => {
+  const list = told.slice(0, 13), x = 11.04 * R, [s, late] = [list, list.map(e => (e.at * R < x ? { ...e, past: true, out: true } : e))].map(l => sorted(l, about, R)), gains = [], put = [], { add } = Tape.prototype, mix = mixer(m => { gains[m.k] = m.gain; });
+  const on = (from, to) => { for (let k = from; k < to; k++) mix({ turn: 1, next: R / 2, keep: 0 }); }, samples = [...s.used].map(([key, f]) => ({ key, data: padded(f.buffer.getChannelData(0)), loop: f.loop.map(t => t * R) }));
+  mix({ turn: 1, each: 1, rate: R, room: null, notes: s.notes, others: s.others, samples, keys: samples.map(s => s.key), strings: null, loud: 1 }); on(0, 24); Tape.prototype.add = function (v) { put.push(v); return add.call(this, v); };
+  try { mix({ turn: 1, lot: 1, back: 22, x, cut: { at: x, fall: .2 * R }, goes: false, rate: R, notes: late.notes, others: late.others, samples: [], strings: null, loud: .5 }); on(22, 27); } finally { Tape.prototype.add = add; }
+  const by = gains[26] / gains[0], now = put.filter(v => v.amp && v.at > x); assert.ok(by < .6, `${by}`); assert.ok(now.length > 2); for (const v of now) near(v.amp.level, by * items['blues-harmonica'].gain, .001);
+});
