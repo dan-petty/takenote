@@ -12,6 +12,7 @@
     "tenor",
     "bass"
    ],
+   "lead": "soprano",
    "listen": "The soprano climbs one step with each wish, \"to see, to hear, to touch, to kiss\", and the lower voices answer. On \"to die\" she holds the highest note, and then the line falls back to rest.",
    "places": [
     {
@@ -60,6 +61,7 @@
     "harpsichord",
     "regal"
    ],
+   "lead": "natural-trumpet",
    "listen": "A fanfare opens one of the first operas. The trumpets have no valves, so the lowest ones can only hold a note or two, and nearly all the running notes belong to the highest one.",
    "places": [
     {
@@ -104,6 +106,7 @@
    "ids": [
     "cello"
    ],
+   "lead": "cello",
    "listen": "One cello plays a tune, a middle voice and a bass, because the notes of each chord come one after the other. In all four bars the lowest note is the same open string, G, and it rings on under the others.",
    "places": [
     {
@@ -142,6 +145,7 @@
     "violone",
     "harpsichord"
    ],
+   "lead": "alto-recorder",
    "listen": "Two recorders carry the tune side by side, and the strings only tap the first beat of a bar. From bar 13 on, the solo violin takes over with quick notes.",
    "places": [
     {
@@ -193,6 +197,7 @@
     "violone",
     "bassoon"
    ],
+   "lead": "pipe-organ",
    "listen": "The right hand of the organ runs and runs, nearly without a rest. Bach took this line from a prelude that he had written for a violin alone. The trumpets and drums only strike the chords.",
    "places": [
     {
@@ -237,6 +242,7 @@
     "bassoon",
     "cello"
    ],
+   "lead": "natural-horn",
    "listen": "A hunting horn without valves leaps up a whole octave and shines above two bassoons and a cello. In the whole mass the horn plays only in this movement.",
    "places": [
     {
@@ -280,6 +286,7 @@
     "bassoon",
     "contrabassoon"
    ],
+   "lead": "natural-trumpet",
    "listen": "Music for the open air: no strings, but trumpets, horns, drums and many oboes. The horns read the same notes as the lower trumpets and sound an octave deeper.",
    "places": [
     {
@@ -334,6 +341,7 @@
     "cello",
     "double-bass"
    ],
+   "lead": "violin",
    "listen": "From bar 13 the music grows from soft to loud, a little more in each bar. The orchestra of Mannheim was famous for this. The violins have up to 16 notes in a bar.",
    "places": [
     {
@@ -379,6 +387,7 @@
     "viola",
     "cello"
    ],
+   "lead": "violin",
    "listen": "Is it over? The tune comes in pieces, with a silent bar after each one. Then come three silent bars, and people begin to clap. And then the first piece of the tune starts once more, very softly, and that is the end.",
    "places": [
     {
@@ -421,6 +430,7 @@
     "viola",
     "cello"
    ],
+   "lead": "violin",
    "listen": "The first violin sings a hymn, and the other three walk below it in calm steps. Four variations follow, and in each one another player has the tune.",
    "places": [
     {
@@ -465,6 +475,7 @@
     "cello",
     "double-bass"
    ],
+   "lead": "violin",
    "listen": "Four notes, short short short long, and nearly the whole piece grows out of them. Only the strings and the clarinets play them at first; then they wander from group to group, until everybody stops and one long note of the violins is left.",
    "places": [
     {
@@ -514,6 +525,7 @@
     "cello",
     "double-bass"
    ],
+   "lead": "violin",
    "listen": "Four notes, short short short long, open the piece, and they hardly ever stop. A call of two horns leads to a second tune, soft and singing, and the low strings still knock below it with the same four notes.",
    "places": [
     {
@@ -572,6 +584,7 @@
     "oboe",
     "clarinet"
    ],
+   "lead": "flute",
    "listen": "The flute is a nightingale, the oboe a quail and the two clarinets a cuckoo: Beethoven wrote the names into the score. Look for the quail: one note, three times, again and again.",
    "places": [
     {
@@ -606,6 +619,7 @@
     "cello",
     "double-bass"
    ],
+   "lead": "cello",
    "listen": "One of the most famous tunes of all first comes as a whisper, from the lowest strings alone. Look how flat it lies: no note is more than one step away from the one before.",
    "places": [
     {
@@ -651,6 +665,7 @@
     "cello",
     "double-bass"
    ],
+   "lead": "cello",
    "listen": "The same tune comes four times. The low strings start it alone and quietly, more players join each time, and at last the whole orchestra plays.",
    "places": [
     {
@@ -717,6 +732,7 @@
     "cello",
     "double-bass"
    ],
+   "lead": "choir",
    "listen": "After two hushed bars the whole choir sings the tune that everybody knows. The strings below never stand still: six quick notes in each bar, to the end.",
    "places": [
     {
@@ -756,6 +772,7 @@
     "tenor",
     "fortepiano"
    ],
+   "lead": "fortepiano",
    "listen": "At the bottom of the left hand two notes sound again and again and never change, like the drone strings of a hurdy-gurdy. Above them a poor tune turns in circles, and the singer speaks more than he sings.",
    "places": [
     {
@@ -794,6 +811,7 @@
     "bassoon",
     "ophicleide"
    ],
+   "lead": "bassoon",
    "listen": "Four bassoons and two ophicleides, huge brass horns with keys, play an old chant about the day of judgment. Nearly all notes have the same length, slow and heavy like steps.",
    "places": [
     {
@@ -843,6 +861,7 @@
     "cello",
     "double-bass"
    ],
+   "lead": "clarinet",
    "listen": "Everybody marches, and then a clarinet is alone: the condemned man thinks of his love once more. One hard chord cuts him off. It is the blade. After it the drums roll for eight bars, and the brass cheers like a crowd.",
    "places": [
     {
@@ -900,6 +919,7 @@
     "cello",
     "double-bass"
    ],
+   "lead": "wagner-tuba",
    "listen": "Nearly every player of a huge orchestra is busy. The strings play nine notes on each beat and the winds three, so the chord shimmers. Under it the low brass strides in long notes.",
    "places": [
     {
@@ -947,6 +967,7 @@
     "cello",
     "double-bass"
    ],
+   "lead": "french-horn",
    "listen": "A horn calls as if across a valley, and the trombones lay a soft carpet under it. The two horns take turns: when the first one breathes, the second one holds the last note.",
    "places": [
     {
@@ -980,6 +1001,7 @@
    "ids": [
     "flute"
    ],
+   "lead": "flute",
    "listen": "A flute alone slides down and up again in tiny steps, without a beat that you could count. Nobody knows yet in which key the piece will be.",
    "places": [
     {
@@ -1013,6 +1035,7 @@
    "ids": [
     "grand-piano"
    ],
+   "lead": "grand-piano",
    "listen": "The left hand marches, low note, chord, low note, chord. The right hand puts its accents between the steps: that is ragtime.",
    "places": [
     {
@@ -1073,6 +1096,7 @@
     "cello",
     "double-bass"
    ],
+   "lead": "choir",
    "listen": "The organ holds one chord, and the choirs call out: \"Veni, creator spiritus\", come, creator spirit. Trombones and trumpets answer, and for two bars nobody else moves.",
    "places": [
     {
@@ -1118,6 +1142,7 @@
    "ids": [
     "snare-drum"
    ],
+   "lead": "snare-drum",
    "listen": "The drummer plays these two bars 169 times without a change, from very soft to very loud. Everything else in the piece is laid on top of it.",
    "source": "Typed from Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Bol%C3%A9ro",
@@ -1140,6 +1165,7 @@
     "electric-bass",
     "drum-kit"
    ],
+   "lead": "harmonica",
    "listen": "The harmonica asks, repeats the question and then gives the answer, and it leaves room after each line. The bass shows the plan: four bars at home, two higher, two at home, then the highest step and back.",
    "places": [
     {
@@ -1178,6 +1204,7 @@
    "ids": [
     "upright-piano"
    ],
+   "lead": "upright-piano",
    "listen": "The left hand walks up and down without a pause, eight notes in each bar. It has the same twelve bars as the blues, only much faster.",
    "places": [
     {
@@ -1218,6 +1245,7 @@
     "electric-bass",
     "drum-kit"
    ],
+   "lead": "electric-guitar",
    "listen": "The bass guitar and the bass drum hold the ground, and the snare drum hits on two and four. The guitar plays only two different notes at a time, which stay clear when the sound is dirty.",
    "places": [
     {
@@ -1246,6 +1274,7 @@
    "ids": [
     "tr-808"
    ],
+   "lead": "tr-808-4",
    "listen": "The bass drum begins alone, and every two bars another sound joins: hand clap, hi-hats, cowbell. Each sound has its own track here, as on the row of sixteen buttons of the machine.",
    "places": [
     {
@@ -1290,6 +1319,7 @@
     "tb-303",
     "tr-909"
    ],
+   "lead": "tb-303",
    "listen": "A small silver box repeats the same two bars, sixteen quick steps in each, and a few notes jump up or shout. The drums join after two bars: the bass drum on every beat and an open hi-hat between the beats.",
    "places": [
     {

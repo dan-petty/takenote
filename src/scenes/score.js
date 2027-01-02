@@ -113,7 +113,7 @@ export default {
       const groupOf = v => groups.find(g => g.voices.includes(v));
       // Who plays, and what they play. mute: 1 when a player rests or a place is left out, and on the way there less.
       const spots = segmentsOf(piece, score).map(p => ({ ...p, text: p.listen, mute: 0 })), placeAt = t => Math.max(0, spots.findLastIndex(p => p.at <= t + .001)), nth = voices.map((v, i) => voices.slice(0, i).filter(q => q.id === v.id).length);
-      const choice = new Choice({ score: piece?.id ?? OWN, players: groups.map(g => ({ name: groups.length > 8 ? brief(g.name) : g.name.replace(/^Natural (.)/, (_, c) => c.toUpperCase()), section: g.x?.section, voices: g.voices.map(v => [g.id, nth[v], nth[v]]) })), places: spots, toggle: () => toggle(), changed: (kind, quiet) => chose(kind, quiet), opened: () => !st.show && idle() });
+      const choice = new Choice({ score: piece?.id ?? OWN, players: groups.map(g => ({ name: groups.length > 8 ? brief(g.name) : g.name.replace(/^Natural (.)/, (_, c) => c.toUpperCase()), section: g.x?.section, voices: g.voices.map(v => [g.id, nth[v], nth[v]]) })), places: spots, toggle: () => toggle(), changed: (kind, quiet) => chose(kind, quiet), opened: () => !st.show && idle(), practice: piece && (part => open({ scene: 'practice', arg: `play-${part}` })) });
       /** The choice as the music knows it, and the stretches of the music that one hears. */
       const wish = () => ({ segments: spots, who: choice.who.size ? new Set([...choice.who].flatMap(i => groups[i].voices)) : null, where: choice.where }), plan = () => rehearse(score, { ...wish(), count: false }); let heard_ = plan();
       /** How silent a note is, 0 to 1. */

@@ -97,7 +97,7 @@ The page is plain JavaScript modules, with three.js for the drawing.
 | `src/instruments/` | The models. Code makes each one from real dimensions. See [docs/MODELS.md](docs/MODELS.md) |
 | `src/sound/` | The player of the recordings, and the calculated sounds. See [docs/SOUND.md](docs/SOUND.md) |
 | `data/play/` | How one plays: the guides, the exercises and the studies. See [docs/PLAY.md](docs/PLAY.md) |
-| `data/band/` | The pieces for "Play along". See [docs/DATA.md](docs/DATA.md#pieces-to-play-along) |
+| `data/band/` | The pieces for "Play along", and the easy notes of each player. See [docs/DATA.md](docs/DATA.md#pieces-to-play-along) |
 | `data/fingers.json` | The finger guide of "Play along". See [docs/DATA.md](docs/DATA.md#fingers-for-who-plays-along) |
 | `data/` | The facts with their sources, the questions, the scores and the tours. See [docs/DATA.md](docs/DATA.md) |
 | `assets/` | The recordings, the pictures for links, and the icon |
