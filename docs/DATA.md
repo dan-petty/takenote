@@ -80,7 +80,10 @@ Each file in `data/instruments/` holds one group of instruments. The regional in
 | `respect` | `{ "text": "...", "source": ["title", "https://..."] }`, only for a piece of a tradition: one or two sentences on where the tune comes from, or on what five lines cannot show. It is no warning |
 | `source`, `url`, `license` | Where the notes come from. A license that asks for the name of an editor has the name in `source` |
 | `also` | Pages to read on: `["title", "https://..."]` |
-| `of`, `lasts` | Only for a whole section: the `id` of its short piece, and how many seconds it lasts |
+| `about` | Only when the year is not sure. `true` makes "about 1720" of it. `"before"` makes "before 1706", and then `year` is the last one that is possible |
+| `lasts`, `of` | For a piece that is longer than 40 seconds: how many seconds it lasts. When the page also has a short piece from the same music, `of` is its `id` |
+| `link` | `{ "search": ["title", "text"], "chat": ["title", "text"] }`: the words for a search engine and for a link that somebody sends. Without it the text page says who wrote the piece |
+| `waits` | Only in `data/scores/waiting.json`: what the page still lacks for this piece, and what to do then |
 | `own` | `true` for a piece that was written for this page |
 
 ## Segments of a piece
