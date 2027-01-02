@@ -239,6 +239,7 @@ The composers died more than 70 years ago. The notes come from these sources and
 | Piece | Source | License |
 | --- | --- | --- |
 | Acid bass line | Written for this project | [MIT](LICENSE) |
+| Aloha ʻOe (Farewell to Thee), the refrain, Queen Liliʻuokalani | Typed for this project from [this source](https://archive.org/details/alohaoefarewellt01lili) | Public domain |
 | Symphony No. 1 in C minor, Op. 68: IV, bars 30-38, Johannes Brahms | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Das Rheingold: the entry of the gods into Valhalla, the end, Richard Wagner | Typed for this project from [this source](https://www.digitale-sammlungen.de/en/view/bsb00069313?page=466) | Public domain |
 | Symphony No. 5 in C minor, Op. 67: I, bars 1-124 (the exposition), Ludwig van Beethoven | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -247,22 +248,30 @@ The composers died more than 70 years ago. The notes come from these sources and
 | Boogie-woogie in C | Written for this project | [MIT](LICENSE) |
 | Brandenburg Concerto No. 4 in G major, BWV 1049: I, bars 1-25, Johann Sebastian Bach | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Cello Suite No. 1 in G major, BWV 1007: Prelude, bars 1-4, Johann Sebastian Bach | Typed for this project from [this source](https://archive.org/details/bach-gesellschaft-ausgabe) | Public domain |
+| Charleston, the refrain, James P. Johnson | Typed for this project from [this source](https://archive.org/details/carner_6_297) | Public domain |
 | Come Again, Sweet Love Doth Now Invite: "to see, to hear, to touch, to kiss, to die", John Dowland | Typed for this project and compared with [Mutopia](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/DowlandJ/ALS17/ComeAgain) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Drum machine: one sound after the other | Written for this project | [MIT](LICENSE) |
+| El choclo, bars 5-24, Ángel Villoldo | Typed for this project from [the edition by Tony Wilkinson, 2010, changed: other instruments, and four bars of chords for the bandoneon](https://imslp.org/wiki/El_Choclo_%28Villoldo,_%C3%81ngel_Gregorio%29) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | String Quartet in C major, Op. 76 No. 3 (Emperor): II, bars 1-8, Joseph Haydn | [OpenScore String Quartets](https://github.com/OpenScore/StringQuartets) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Prélude à l'après-midi d'un faune, bars 1-4, Claude Debussy | Typed for this project from [this source](https://archive.org/details/prludelaprsmidid00debu) | Public domain |
+| Entry of the Gladiators, bars 1-28, Julius Fučík | Typed for this project from [this source](https://archive.org/details/IMSLP139233PMLP86290FUCIKEntryOfTheGladiatorsMarch) | Public domain |
+| Gymnopédie No. 1, bars 1-12, Erik Satie | Typed for this project and compared with [Mutopia](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/SatieE/gymnopedie_1) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Hip-hop beat | Written for this project | [MIT](LICENSE) |
 | Winterreise, D. 911: The Hurdy-Gurdy Man, bars 1-14, Franz Schubert | [OpenScore Lieder Corpus](https://github.com/OpenScore/Lieder) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Irish dances: a jig and a reel, Traditional, Ireland | Typed for this project from [this source](https://archive.org/details/popularselection00onei) | Public domain |
 | Wir danken dir, Gott, BWV 29: Sinfonia, Johann Sebastian Bach | Typed for this project from [this source](https://archive.org/details/bach-gesellschaft-ausgabe) | Public domain |
 | Music for the Royal Fireworks, HWV 351: La Réjouissance, George Frideric Handel | Typed for this project from [this source](https://www.digitale-sammlungen.de/en/view/bsb00016884?page=134) | Public domain |
 | Symphony in D major (La Melodia Germanica No. 1): I. Presto, Johann Stamitz | Typed for this project from [this source](https://www.digitale-sammlungen.de/en/view/bsb00064300?page=74) | Public domain |
 | L'Orfeo: Toccata, Claudio Monteverdi | Typed for this project from [this source](https://archive.org/details/imslp-favola-in-musica-sv-318-monteverdi-claudio) | Public domain |
 | Maple Leaf Rag, upbeat and bars 1-16, Scott Joplin | Typed for this project and compared with [Mutopia](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/JoplinS/maple) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Mo Li Hua (Jasmine Flower), Traditional, China | Typed for this project from [this source](https://archive.org/details/travelsinchinaco00barr) | Public domain |
 | Symphony No. 8: I. Hymnus "Veni, creator spiritus", Gustav Mahler | Typed for this project from [this source](https://archive.org/details/imslp-no8-mahler-gustav) | Public domain |
 | Symphony No. 9 in D minor, Op. 125: IV, bars 92-187 (Ode to Joy, from the basses to the full orchestra), Ludwig van Beethoven | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Symphony No. 9 in D minor, Op. 125: IV, bars 92-99 (Ode to Joy), Ludwig van Beethoven | Typed for this project and compared with [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Symphonie fantastique, Op. 14: IV. March to the Scaffold, Hector Berlioz | Typed for this project from [this source](https://www.digitale-sammlungen.de/en/view/bsb11462728?page=91) | Public domain |
 | Mass in B minor, BWV 232: Quoniam, bars 1-13, Johann Sebastian Bach | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Rock groove in E | Written for this project | [MIT](LICENSE) |
+| Three scenes of a silent film: the villain, the tears, the rescue, J. Bodewalt Lampe and Franz von Suppé | Typed for this project from [this source](https://archive.org/details/remickfolioofmov00newy) | Public domain |
 | Symphony No. 6 in F major (Pastoral), Op. 68: II, bars 129-132, Ludwig van Beethoven | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Twelve-bar blues in A | Written for this project | [MIT](LICENSE) |
 | String Quartet in E flat, Op. 33 No. 2, "The Joke": Finale, Joseph Haydn | Typed for this project from [this source](https://archive.org/details/sixquatuorspourd00hayd_0) | Public domain |

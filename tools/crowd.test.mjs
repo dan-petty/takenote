@@ -34,7 +34,7 @@ test('a singer who stands alone in front of a band looks at the audience, and no
 });
 test('the list of those who play has each group with notes in the piece, and nobody else', () => {
   const json = f => JSON.parse(fs.readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8')), { pieces } = json('scores/index.json'), lib = new Map(fs.readdirSync(new URL('../data/instruments/', import.meta.url)).flatMap(f => json(`instruments/${f}`).items.map(x => [x.id, x]))), names = l => l.map(p => p.as || p.inst);
-  for (const e of ensembles.filter(e => e.piece?.score)) { const s = parse(fs.readFileSync(new URL(`../data/scores/${e.piece.score}.abc`, import.meta.url), 'utf8'), { lib }), of = whose(s.voices, e.players); assert.deepEqual(names(crewOf(e.players, pieces.find(p => p.id === e.piece.score).ids)), names(e.players.filter(p => of.includes(p))), e.id); }
+  for (const e of ensembles.filter(e => e.piece?.score)) { const s = parse(fs.readFileSync(new URL(`../data/scores/${e.piece.score}.abc`, import.meta.url), 'utf8'), { lib }), of = whose(s.voices, e.players); assert.deepEqual(s.voices.filter((_, i) => !of[i]).map(v => v.name), [], `${e.id}: each voice has a player`); assert.deepEqual(names(crewOf(e.players, pieces.find(p => p.id === e.piece.score).ids)), names(e.players.filter(p => of.includes(p))), e.id); }
 });
 test('no piece flashes the picture: a large part of the players never changes its light three times to and fro in a second', () => {
   for (const on of [false, true]) for (const e of ensembles.filter(e => e.piece?.score)) {

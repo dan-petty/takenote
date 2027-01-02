@@ -94,6 +94,10 @@ test('a slow end does not wait for a mixer whose answer nobody takes', async () 
 test('a recording that comes later than the piece is left for the player', async () => {
   const p = studio(), late = { id: 'cello', note: 48, at: 0, dur: 1, force: .5 }, here = { ...late, id: 'viol' }, rest = [late, here], reel = await p.reel({ rest, notes: [], used: new Map(), others: [] }, new Map([['cello', { files: { 48: 'c.mp3' } }], ['viol', { files: { list: [] } }]])); assert.deepEqual(rest, [late]); reel.halt();
 });
+test('pipes of the world have their tune and their drones on the tape of the element, and none of them is lost', async () => {
+  await (await import('./recipes.js')).there('airReeds'); const p = studio(), pipes = { recipe: 'airReeds', with: { hum: { notes: [{ note: 38, db: -17 }, { note: 50, db: -14 }] } } }, rest = [[67, 0], [69, 1]].map(([note, at]) => ({ id: 'pipes', voice: 2, note, at, dur: 1, force: .6 })), music = { rest, notes: [], used: new Map(), others: [] };
+  await p.written(music, new Map([['pipes', pipes]])); assert.equal(music.rest.length, 0); assert.deepEqual(music.notes.map(n => [n.note, n.dur, n.make]).sort((a, b) => a[0] - b[0]), [[38, 2, 'airReeds'], [50, 2, 'airReeds'], [67, 1, 'airReeds'], [69, 1, 'airReeds']]);
+});
 test('a piece that begins again waits until the last one has faded', async () => {
   const p = studio(), show = () => perform([{ voice: 0, id: 'cornett', note: 60, start: 0, dur: 9, force: .5 }], p), begins = async was => { await until(() => p.last !== was && p.last?.time > .05, 'it begins'); return p.last; };
   const a = show(), one = await begins(); assert.equal(one.rest, 0); a.stop(); const b = show(); await begins(one); assert.ok(one.quiet || one.rest < .2, `the last one sounds for ${one.rest} s more`); b.stop(); await until(() => !sounding().length, 'it is silent');

@@ -64,10 +64,12 @@ The name of a part becomes a part of its address, after the `id` of the model. D
 
 ## Add a score
 
-Put the notes as [ABC notation](https://abcnotation.com) into `data/scores/your-id.abc`. The line `T:` is the title and the line `C:` is the composer. Give each voice the name of its instrument, for example `V:1 name="Violin I"`. Add a record to `data/scores/index.json`, in the order of the years: the page shows only the pieces in this list. Add its `id` to its period in `PIECES` of `src/core/ages.js`. Put the source of the notes into `tools/scores/recipes.json`.
+Put the notes as [ABC notation](https://abcnotation.com) into `data/scores/your-id.abc`. The line `T:` is the title and the line `C:` is the composer. Give each voice the name of its instrument, for example `V:1 name="Violin I"`. Add a record to `data/scores/index.json`, in the order of the years: the page shows only the pieces in this list. Add its `id` to its period in `PIECES` of `src/core/ages.js`, and to its place in `KNOWN` of `src/core/pieces.js`: there the best-known piece of each kind stands first. Put the source of the notes into `tools/scores/recipes.json`.
 
 - `places` in the record are the segments of the piece, which a visitor can choose: two to five, each with the bar where it begins, a short name and one sentence on what to listen to. The section "Segments of a piece" in [docs/DATA.md](docs/DATA.md) says what a good one is.
-- A whole section is longer than 40 seconds. It then needs `of`, the id of the short piece from the same music, and `lasts`, the length in seconds: the page has a button from each one to the other.
+- The section "The record of a piece" there has all fields: the `kind` of music, what you changed (`left`), and words of respect for a tune of a tradition. Which of these tunes may play stands in [docs/SOUND.md](docs/SOUND.md#instruments-of-the-whole-world).
+- When you type notes from a print, read the print a second time without your text beside it, and only then compare. Write into the recipe what you found.
+- A whole section of a piece that is here already needs `of`, the id of the short piece from the same music, and `lasts`, the length in seconds: the page has a button from each one to the other.
 - `loud=-3` in a line `V:` makes a voice 3 dB softer than its signs say, so that one hears the tune. `loud="-3 63:0 71:-3"` changes that from bars 63 and 71 on.
 - When the file of the notes is not as in print, write the bar into `changes` of the recipe, with the reason. Do not change the text by hand: `tools/scores/from_musicxml.py` makes it again.
 

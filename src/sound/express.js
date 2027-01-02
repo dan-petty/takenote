@@ -6,7 +6,7 @@ import { clamp, dice } from './tone.js';
 
 /** Seconds: the most that a single note moves against the beat. */
 export const MOST = .015;
-const GRID = .02 /* seconds between two points of the curve of the tempo */, ARCH = .015 /* of the tempo, from the ends of a phrase to its middle */, LAST = .74 /* of the tempo, at the last note */, OCTAVE = 1.2 /* dB for an octave higher */, PHRASE = 1.1 /* dB from the ends of a phrase to its middle */, LONGER = 1.9 /* times as long as its neighbors: a note that ends a phrase */;
+const GRID = .02 /* seconds between two points of the curve of the tempo */, ARCH = .015 /* of the tempo, from the ends of a phrase to its middle */, LAST = .74 /* of the tempo, at the last note */, OCTAVE = 1.2 /* dB for an octave higher */, PHRASE = 1.1 /* dB from the ends of a phrase to its middle */, COMMA = .3 /* seconds, where the score has a comma for the breath */, LONGER = 1.9 /* times as long as its neighbors: a note that ends a phrase */;
 const arch = u => 4 * u * (1 - u), middle = l => [...l].sort((a, b) => a - b)[l.length >> 1];
 
 /** The time of the players for each time of the score. bars: [{ at, n }]. All players have the same curve, so they stay together. Returns { at(score), back(players) }. */
@@ -39,7 +39,7 @@ export function* playing(events, { bars = [], free = true } = {}) {
       const c = chords[i], next = chords[i + 1], u = to > from ? (i - from) / (to - from) : .5, short = i && next && gaps[i] < .7 * gaps[i - 1] && gaps[i] < .75 * gaps[i + 1]; // a short note between long ones comes late, and so it is still shorter
       const shift = clamp((short ? Math.min(.011, .08 * gaps[i]) : 0) + (roll() + roll() - 1) * .004, -MOST, MOST); c.shift = i ? shift : Math.max(0, shift);
       for (const e of c.list) {
-        const again = next && !e.slur && next.list.some(f => Math.abs(f.note - e.note) < .01), room = next ? next.start - e.start - (e.dur ?? 0) : 1, breath = e.dur == null || room > .03 ? 0 : ends[i] && i === to && !familyOf(e.id).sings /* he breathes where the score has a rest */ ? Math.min(.09, .2 * e.dur) : again ? clamp(.12 * e.dur, .015, .06) : 0;
+        const again = next && !e.slur && next.list.some(f => Math.abs(f.note - e.note) < .01), room = next ? next.start - e.start - (e.dur ?? 0) : 1, breath = e.dur == null || room > .03 ? 0 : e.breath ? Math.min(COMMA, .3 * e.dur) : ends[i] && i === to && !familyOf(e.id).sings /* he breathes where the score has a rest */ ? Math.min(.09, .2 * e.dur) : again ? clamp(.12 * e.dur, .015, .06) : 0;
         const db = clamp(OCTAVE * (e.note - usual) / 12, -1.5, 1.5) + PHRASE * (arch(u) - .6) + (roll() - .5) * .7, start = Math.max(0, at(e.start) + c.shift); out.set(e, { e, start, dur: e.dur == null ? e.dur : Math.max(.03, at(e.start + e.dur - breath) - start), force: clamp(e.force * 10 ** (db / 28), .02, 1), swell: e.dur > .6 && !e.grow ? clamp(.8 + .5 * (e.dur - .6), 0, 1.8) : 0, ...grown(e, start, at) });
       }
     }
