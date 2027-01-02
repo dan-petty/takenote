@@ -14,7 +14,7 @@ import { empty } from '../core/empty.js';
 import { alike, inside, rehearse, segmentsOf } from '../core/rehearsal.js';
 import { CLEFS, drumName, lengthName, LETTERS, pack, packed, parse, reading, spell, unpack, wayName } from '../core/score.js';
 import { perform } from '../sound/perform.js';
-import { placesOf } from '../sound/places.js';
+import { placesOf, soundOf } from '../sound/places.js';
 import { signWide, TINY } from '../core/callouts.js';
 import { Sheet, wanted } from '../core/sheet.js';
 import { FLAT, LARGE, leader, wanted as beats } from '../core/leader.js';
@@ -240,7 +240,7 @@ export default {
       };
 
       /** One note alone, because the visitor clicked it. */
-      const ring = e => { s.mark = e; const t = trackOf(e), dur = Math.max(.25, Math.min(3, e.dur)); sound.play(e.id, e.note, { dur, force: e.force }); clearTimeout(st.rung.get(e)); st.rung.set(e, setTimeout(() => { st.rung.delete(e); glow(); }, Math.max(.4, dur) * 1000)); t.g.hop = 1; tell(e); st.said = null; st.free = performance.now() + toRead(said.textContent) * 1000; glow(); };
+      const ring = e => { s.mark = e; const t = trackOf(e), dur = Math.max(.25, Math.min(3, e.dur)); sound.play(soundOf(e, seats), e.note, { dur, force: e.force }); clearTimeout(st.rung.get(e)); st.rung.set(e, setTimeout(() => { st.rung.delete(e); glow(); }, Math.max(.4, dur) * 1000)); t.g.hop = 1; tell(e); st.said = null; st.free = performance.now() + toRead(said.textContent) * 1000; glow(); };
       /** The words beside the music. What the visitor asked about a note stays until it is read. After a jump the music is back so soon that nobody could read that the instruments load. */
       const sounding = () => { const now = performance.now(), counts = boss.counting /* first, because the ear goes on meanwhile */, { coming } = st.show, waiting = st.show.waiting && !coming; st.waits = waiting ? st.waits ?? now : null; if (now < st.free || (waiting && now < st.waits + 600)) return; if (st.soon && !coming) st.words = words(st.show.time(), st.show); /* the new players begin now. Who is pressed meanwhile comes later */ st.soon = coming; const text = waiting ? 'The instruments load\u2026' : counts ? boss.says ?? st.counts : choice.soon(coming, (coming?.at - st.show.line()) / s.speed, st.show.rests) ?? wordsAt(st.words, Math.max(st.show.time(), st.show.edge)); if (text !== st.said) { said.textContent = st.said = text; bar.say(text); } };
       /** The screen stays on: a phone that goes dark stops the music. */

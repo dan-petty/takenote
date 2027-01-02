@@ -1,6 +1,6 @@
 // node --test src/sound/players.test.mjs   how players shape their notes: shape.js, express.js and places.js
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { express, ground, MOST, tempo } from './express.js'; import { placesOf } from './places.js'; import { familyOf, joint, shape } from './shape.js';
+import { express, ground, hurries, MOST, tempo } from './express.js'; import { placesOf, soundOf } from './places.js'; import { familyOf, joint, shape } from './shape.js';
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}.json`, import.meta.url), 'utf8')), S = read('sounds').items, bands = read('ensembles').items, near = (a, b, d) => assert.ok(Math.abs(a - b) <= d, `${a} is not ${b}`);
 const bars = n => Array.from({ length: n }, (_, i) => ({ n: i + 1, at: 2 * i })), line = (n, long = .5, more = () => ({})) => Array.from({ length: n }, (_, i) => ({ voice: 0, id: 'violin', note: 60 + [0, 2, 4, 5, 7, 5, 4, 2][i % 8], start: i * long, dur: long - .02, force: .6, ...more(i) }));
 
@@ -16,6 +16,14 @@ test('a bass that comes again and again breathes after each turn and plays no tu
   const of = l => { const c = l.map(e => ({ start: e.start, list: [e] })); return ground(c, c.map((x, i) => (c[i + 1]?.start ?? x.start + 1) - x.start)); }; assert.equal(of(l), 8); assert.equal(of(line(80, .25)), 0, 'a quick figure'); assert.equal(of(line(40, 1)), 0, 'five times'); assert.equal(of(line(80, 1, () => ({ note: 60 }))), 0, 'one note'); assert.equal(of(line(80, 1, i => ({ note: i === 50 ? 61 : 60 + [0, 2, 4, 5, 7, 5, 4, 2][i % 8] }))), 0, 'it changes');
 });
 
+test('a piece that gets faster to its end does not slow down in its last bar, and one with another meter there still does', () => {
+  const list = pace => { let at = 0; return Array.from({ length: 16 }, (_, i) => { const b = { n: i + 1, at, w: i }; at += pace(i); return b; }); }, fast = list(i => 2 - .05 * i), even = list(() => 2), slow = list(i => 2 + .05 * i), last = l => { const end = l.at(-1).at + 1, { at } = tempo(end + .5, l, end); return (at(end) - at(end - .2)) / .2; };
+  assert.ok(hurries(fast)); near(last(fast), 1, .02); for (const l of [even, slow, even.map(b => ({ ...b, at: b.at - Math.max(0, b.n - 9), w: b.w - Math.max(0, b.n - 9) / 2 }))]) { assert.ok(!hurries(l)); assert.ok(last(l) > 1.15); } assert.ok(!hurries(fast.slice(0, 6))); assert.ok(!hurries(bars(16)));
+});
+test('a plucked string has the sound of one player or of a section, and each of these recordings is there', () => {
+  const place = n => ({ of: () => ({ players: n }) }), e = { id: 'cello', voice: 0, pluck: true }; assert.equal(soundOf(e, place(1)), 'cello-pizzicato'); assert.equal(soundOf(e, place(8)), 'cellos-pizzicato'); assert.equal(soundOf({ ...e, pluck: false }, place(8)), 'cello'); assert.equal(soundOf({ ...e, id: 'viola' }, place(8)), 'viola');
+  for (const id of ['violin', 'cello', 'double-bass']) for (const n of [1, 8]) assert.ok(S[soundOf({ ...e, id }, place(n))]?.files, id);
+});
 test('the tempo moves in phrases and slows down at the end, and the way back to the score is exact', () => {
   const { at, back } = tempo(32, bars(16), 31.5); for (let s = 0; s <= 32; s += .37) near(back(at(s)), s, 1e-9); const speed = s => .1 / (at(s + .1) - at(s)); for (let s = 0; s < 28; s += .5) near(speed(s), 1, .02); assert.ok(speed(4) > speed(.2)); assert.ok(speed(31.4) < .85 && speed(31.4) > .7); for (let s = 0; s < 32; s += .1) assert.ok(at(s + .1) > at(s));
 });

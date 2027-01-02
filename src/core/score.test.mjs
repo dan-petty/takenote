@@ -69,12 +69,22 @@ test('all instruments that the table names are in the library', () => { for (con
 test('a voice without a known name gets a piano, or a drum kit, and the page says so', () => {
   const r = parse(`${head('V:1 name="Zorp"\nV:2 name="Blam" clef=perc\n')}V:1\nC4 |]\nV:2\nF4 |]\n`, { lib }); assert.deepEqual(r.voices.map(v => v.id), ['grand-piano', 'drum-kit']); assert.equal(r.voices[0].known, false); assert.match(r.warnings[0], /Zorp.*piano/);
 });
+test('a dot makes a note half as long in each tempo, also after the tempo has changed', () => {
+  for (const q of [60, 138, 200]) { const [a, b] = parse(`X:1\nM:4/4\nL:1/4\nQ:1/4=${q}\nK:C\n.c2 d2 |]`).events; near(a.dur, 60 / q); near(b.dur, 120 / q); } const { events } = parse(`${head()}.c4 | [Q:1/4=120].c4 |]`); near(events[0].dur, 2); near(events[1].dur, 1);
+});
+test('three small notes that lead up to a note come before its beat, and one or two, and a broken chord, begin on it', () => {
+  const { events } = parse(`${head()}c {^ga^a}b c'2 |]`), at = n => events.find(e => e.note === n); near(at(83).start, 1); near(at(83).long, 1); assert.deepEqual([80, 81, 82].map(n => +at(n).start.toFixed(2)), [.82, .88, .94]); assert.deepEqual([80, 81, 82].map(n => at(n).grace), [1, 2, 3]);
+  for (const small of ['{a}', '{^ga}', '{Gdb}']) near(parse(`${head()}c ${small}b c'2 |]`).events.find(e => e.grace).start, 1);
+});
+test('from "pizz." to "arco" the strings are plucked, and the words change nothing else', () => {
+  const text = (a, b) => `${head('V:1 name="Cello" clef=bass\n')}V:1\n${a}C, D, | ${b}E,4 |]`, { events, warnings } = parse(text('"^pizz."', '"^arco"')); assert.deepEqual(warnings, []); assert.deepEqual(events.map(e => !!e.pluck), [true, true, false]); assert.deepEqual(events.map(({ pluck: _, text: __, sign: ___, ...e }) => e), parse(text('', '')).events.map(({ text: __, sign: ___, ...e }) => e));
+});
 test('each note of a chord and of a trill has its own letter', () => {
   const says = (key, music) => parse(`X:1\nM:4/4\nL:1/4\nQ:1/4=60\nK:${key}\n${music} |]`).events.map(e => spell(e.note, e.step)), f = '\u266d', s = '\u266f';
   assert.deepEqual(says('Ab', '[FA_c]4'), ['F4', `A${f}4`, `C${f}5`]); assert.deepEqual(says('Eb', '[DE]4'), ['D4', `E${f}4`]); assert.deepEqual(says('C', '^^F4'), [`F${s}${s}4`]); assert.deepEqual(new Set(says('Eb', '!trill!B4')), new Set(['C5', `B${f}4`])); assert.deepEqual(new Set(says('D', '!trill!E4')), new Set([`F${s}4`, 'E4']));
   assert.deepEqual(parse(`X:1\nM:4/4\nL:1/4\nQ:1/4=60\nK:C clef=bass-8\nC4 |]`).events.map(e => spell(e.note, e.step)), ['C3']);
 });
-test('no note of a piece has a strange name', () => { for (const p of pieces) for (const { events, voices } of [parse(abcOf(p.id), { lib })]) for (const e of events) if (!voices[e.voice].drums) assert.ok(Math.abs(e.note - S.natural(e.step)) <= 1, `${p.id}: ${spell(e.note, e.step)}`); });
+test('no note of a piece has a strange name', () => { for (const p of pieces) for (const { events, voices } of [parse(abcOf(p.id), { lib })]) for (const e of events) if (!voices[e.voice].drums) assert.ok(Math.abs(e.note - S.natural(e.step)) <= (/\^\^|__/.test(abcOf(p.id).slice(...e.text)) ? 2 : 1) /* a double sharp that the composer wrote */, `${p.id}: ${spell(e.note, e.step)}`); });
 test('drums: a letter is a drum', () => { const { events } = parse(`${head('V:1 name="Drum kit" clef=perc\n')}V:1\nF c g ^g |]`); assert.deepEqual(events.map(e => e.note), [36, 38, 42, 46]); assert.equal(S.drumName(42), 'closed hi-hat'); });
 test('mistakes are told in plain words with the right line', () => {
   const says = t => parse(t, { lib }).warnings.join(' '), two = 'V:1 name="Flute"\nV:2 name="Oboe"\n'; assert.match(says(`${head()}C D ? E F |]`), /Line 6: the sign \? has no meaning/); assert.match(says(`${head(two)}V:1\nC4 |\nD4 |]\nV:2\nC4 |\nD3 ? E |]\n`), /Line 13: the sign \?/);

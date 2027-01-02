@@ -58,7 +58,7 @@ export function learn(beats, events = [], side = () => 0) {
 /** When he blinks in a piece: near each moment(n), on a beat or between two, but away from the first beat of a bar, and never while he gives an entry. In seconds of its beats, which it writes into mind.sec. */
 function blinksOf(beats) {
   let sec = 0; for (const b of beats) { b.mind.sec = sec; sec += b.usual; } const bars = beats.filter(b => b.k === 0), first = bars.map(b => b.mind.sec), out = [];
-  const places = beats.flatMap((b, i) => [i, i + .5].filter(p => !beats.cues.some(c => Math.abs(p - c.p + .3) < 2.2 * clamp(.5 / b.usual, 1, 1.6))).map(p => b.mind.sec + (p - i) * b.usual)).filter(t => bars.every(b => Math.abs(b.mind.sec - t) > Math.min(.301, .301 * b.of * b.usual))).map(t => ({ t, bad: 9 * Math.max(0, .35 - Math.min(...first.map(s => Math.abs(s - t)))) }));
+  const places = beats.flatMap((b, i) => [i, i + .5].filter(p => !beats.cues.some(c => Math.abs(p - c.p + .3) < 2.2 * clamp(.5 / b.usual, 1, 2))).map(p => b.mind.sec + (p - i) * b.usual)).filter(t => bars.every(b => Math.abs(b.mind.sec - t) > Math.min(.301, .301 * b.of * b.usual))).map(t => ({ t, bad: 9 * Math.max(0, .35 - Math.min(...first.map(s => Math.abs(s - t)))) }));
   for (let n = 1; moment(n) < sec; n++) { const cost = o => Math.abs(o.t - moment(n)) + o.bad, best = places.reduce((a, b) => (cost(b) < cost(a) ? b : a), { t: 0, bad: 9 }); if (Math.abs(best.t - moment(n)) < 2 && best.t - (out.at(-1) ?? 0) > 3) out.push(best.t); } return out;
 }
 /** The same without a piece, where one knows only the bar: in the middle of one bar in so many, or more than once in a very slow one. */
@@ -108,11 +108,11 @@ function body(beats, i, f) {
   const give = (to, w) => { w *= free; free -= w; to.forEach((v, k) => { hand[k] += w * (v - HANDS.hip[k]); }); };
   swings(p, beats, i, f); p[K.stand] = b.none ? standing(i, f) : 0; p[K.sink] = -.037 * h + .022 * soft + .02 * ear; p[K.ahead] = -.085 * height(beats, i, f, .03) + .08 * soft - .03 * m.force; p[K.side] = sway * out(beats, i, f); p[K.nod] = -.1 * late; p[K.browL] = .45 * h + .5 * soft + .4 * m.seen; p[K.browR] = .45 * h + .4 * soft + 1.1 * m.seen; p[K.tilt] = .06 * m.seen + .6 * sway * out(beats, i, f, .1); // his head goes on where the trunk points to, a little later: so he is one curve and no stick
   let look = m.look, turn = m.look, awake = 0; for (const cue of beats.cues || []) {
-    if (at < cue.p - 3 || at > cue.p + 3) continue;
-    const { eyes, gather, give: gives } = cueAt(at - cue.p, clamp(.5 / b.usual, 1, 1.6)), mine = ease((cue.x + .45) / .35); // who sits at his right gets the beat from his eyes and the baton: his left hand would lie before his beard
+    if (at < cue.p - 3.5 || at > cue.p + 3.5) continue;
+    const { eyes, gather, give: gives } = cueAt(at - cue.p, clamp(.5 / b.usual, 1, 2)), mine = ease((cue.x + .45) / .35); // who sits at his right gets the beat from his eyes and the baton: his left hand would lie before his beard
     look += (cue.x - look) * eyes; turn += (cue.x - turn) * Math.max(.6 * eyes, gives); p[K.browL] += .8 * eyes; p[K.browR] += .6 * eyes; awake = Math.max(awake, eyes); p[K.ahead] += .05 * gives - .04 * gather; p[K.side] += .1 * cue.x * gives; p[K.nod] += .08 * gives - .08 * gather; give(HANDS.gather, gather * mine); give(mix(HANDS.front, HANDS[cue.one ? 'point' : 'give'], ease(cue.x * 2)), gives * mine);
   }
-  const start = b.mind ? Math.min(1, b.usual / .55) * ease((at + .95) / .65) * (1 - ease(at + .1)) : 0, end = b.mind && n > 2 ? at - n : -9, holds = ease((end + 1.3) / .8); // with a piece both hands breathe in, and at its end the left one holds the last note and closes it
+  const start = b.mind ? Math.min(1, b.usual / .55) * ease((at + .95) / .65) * (1 - ease(at + .1)) : 0, end = b.mind && n > 2 ? (at - n) * Math.min(1, b.usual / .3) /* where the last beats are very fast he begins earlier */ : -9, holds = ease((end + 1.3) / .8); // with a piece both hands breathe in, and at its end the left one holds the last note and closes it
   if (start) give(HANDS.breath, start); if (holds) { give(HANDS.hold, holds); const cut = ease((end + .28) / .28), up = ease((end + .6) / .35); mix(hand, HANDS.cut, cut).forEach((v, k) => { hand[k] = v; }); hand[1] += .05 * up * (1 - cut); p[K.sink] += .02 * cut - .012 * up; p[K.nod] += .1 * cut - .08 * up; }
   const heard = ear * free; p[K.look] = -.12 * heard; face(p, look, turn * ready); p[K.tilt] -= .15 * heard; p[K.side] += .17 * heard;
   // His eyes: the lids sink a little where he listens and blink now and then. He smiles with them at the visitor, and at the end of a piece.

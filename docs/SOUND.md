@@ -175,13 +175,14 @@ So the order from left to right is always that of the stage. A player who is muc
 - **Start and end.** Held notes begin in 10 to 60 ms and end in 120 to 400 ms. It depends on the family, the force and the length. Plucked and struck notes keep their attack. A key that somebody plays by hand answers at once. Only the first key of an instrument waits for its recording. When that key is up again before, its short note still sounds, if the recording is there within 400 ms of the touch. Only a held note far above its recording gets a rise of 6 ms there, because its own rise becomes as short as its waves.
 - **Bound notes.** When the score has a slur, two notes cross in 30 to 70 ms, and the new one begins behind its attack. Voices, bows and trombones also slide a little. In a score without slurs, notes that touch each other bind for a shorter time.
 - **Sections.** Two to four players stand for a section. They differ a little in time, pitch, tone and place, and they stand around the seat of their part. Together they are as loud as one. Two soloists on the same instrument take different recordings and are 6 cents apart. A third one gets another tone too, as in the Canon in D.
+- **Plucked strings.** A note with "pizz." in the score has its own recording, see `soundOf()` in `src/sound/places.js`: one violin, one cello and one double bass for a small group, and a whole section of violins or cellos where more than two play the part. There is no recording of a section of double basses, so one bass plucks for all of them, and the violas bow. A finger stops each string again, so a note ends where its written length ends.
 - **The same note again** takes the next recording or another pitch correction, another tone and another start point.
 - **Expression.** The rules are from the KTH rule system for musical performance. We read [A. Friberg, R. Bresin and J. Sundberg, Overview of the KTH rule system for musical performance, 2006](https://continuum-hypothesis.com/music/kth.pdf), and for the last bars [H. Honing, The final ritard, 2003](https://www.mcg.uva.nl/mmm-2003/papers/mmm-63.pdf), which gives the formula of Friberg and Sundberg (1999). The amounts are our own and small:
 
 | Rule | What it does here |
 | --- | --- |
 | Phrase arch | The tempo goes up and down by 1.5 % over four bars, the force by 1.1 dB over a phrase |
-| Final ritardando | The tempo falls to .74 at the last note, as a runner stops |
+| Final ritardando | The tempo falls to .74 at the last note, as a runner stops. A piece that gets faster to its end keeps its tempo |
 | High loud | 1.2 dB louder for each octave |
 | Duration contrast | A short note between long ones comes up to 11 ms late |
 | Repetition articulation | A gap of 15 to 60 ms before the same note |

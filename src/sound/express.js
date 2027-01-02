@@ -8,9 +8,12 @@ export const MOST = .015;
 const GRID = .02 /* seconds between two points of the curve of the tempo */, ARCH = .015 /* of the tempo, from the ends of a phrase to its middle */, LAST = .74 /* of the tempo, at the last note */, OCTAVE = 1.2 /* dB for an octave higher */, PHRASE = 1.1 /* dB from the ends of a phrase to its middle */, LONGER = 1.9 /* times as long as its neighbors: a note that ends a phrase */;
 const arch = u => 4 * u * (1 - u), middle = l => [...l].sort((a, b) => a - b)[l.length >> 1];
 
+/** Does the score get faster toward its end, as with "stringendo al fine"? Then nobody slows down there. bars: from parse(). The last two bars count against those eight bars before. */
+export function hurries(bars) { const pace = k => { const [a, b] = bars.slice(k - 2, k); return (b?.at - a?.at) / (b?.w - a?.w); }, n = bars.length; return n > 10 && pace(n) < .98 * pace(n - 8); }
+
 /** The time of the players for each time of the score. bars: [{ at, n }]. All players have the same curve, so they stay together. Returns { at(score), back(players) }. */
 export function tempo(length, bars, last) {
-  const full = bars.filter(b => b.n > 0).map(b => b.at), phrases = full.filter((_, i) => i % 4 === 0), long = full.length > 1 ? middle(full.slice(1).map((t, i) => t - full[i])) : 2, rit = Math.min(long, 2.5, length / 6), n = Math.ceil(length / GRID) + 2, t = new Float64Array(n);
+  const full = bars.filter(b => b.n > 0).map(b => b.at), phrases = full.filter((_, i) => i % 4 === 0), long = full.length > 1 ? middle(full.slice(1).map((t, i) => t - full[i])) : 2, rit = hurries(bars) ? 0 : Math.min(long, 2.5, length / 6), n = Math.ceil(length / GRID) + 2, t = new Float64Array(n);
   for (let i = 1, k = 0; i < n; i++) {
     const s = (i - .5) * GRID; while (phrases[k + 1] <= s) k++; const a = phrases[k] ?? 0, b = phrases[k + 1] ?? length, arc = full.length > 3 && s >= a && b - a > 1.5 ? ARCH * (arch((s - a) / (b - a)) - 2 / 3) : 0, x = rit > 0 ? clamp((s - last + rit) / rit) : 0;
     t[i] = t[i - 1] + GRID / ((1 + arc) * Math.cbrt(1 + (LAST ** 3 - 1) * x)); // the end: the tempo of a runner who stops

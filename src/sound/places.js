@@ -3,6 +3,11 @@ import { bandstand } from '../core/bandstand.js';
 import { seating } from '../core/seating.js';
 import { SIDE } from './sides.js';
 
+/** The recordings of strings that a finger plucks: of one player, and of a section. */
+const PLUCKED = { violin: ['violin-pizzicato', 'violins-pizzicato'], cello: ['cello-pizzicato', 'cellos-pizzicato'], 'double-bass': ['double-bass-pizzicato', 'double-bass-pizzicato'] };
+/** The sound of a note of a score: the name of its instrument in data/sounds.json, or that of the plucked string. place: from placesOf(). A viola has no recording of its plucked strings, so it bows. */
+export const soundOf = (e, place) => (e.pluck && PLUCKED[e.id]?.[+((place?.of(e.voice).players ?? 1) > 2)]) || e.id;
+
 /** The room of each kind of ensemble in data/ensembles.json. */
 const ROOM = { chamber: 'chamber', opera: 'theater', orchestra: 'hall', church: 'church', band: 'air', jazz: 'club', rock: 'studio', electronic: 'studio', studio: 'studio' };
 const ELECTRIC = /electric|^t[br]-\d|minimoog|synth|workstation|sampler|vocoder|dx7|drum-kit|fairlight|prophet|jupiter/, STRUCK = /drum|timpani|cymbal|tambourine|triangle|castanets|tam-tam|tabla|cowbell|roto-toms/, CROWD = /^(violin|viola|cello|double-bass)$/;

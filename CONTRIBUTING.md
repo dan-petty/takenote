@@ -71,6 +71,9 @@ Put the notes as [ABC notation](https://abcnotation.com) into `data/scores/your-
 - When nobody knows the year, `year` is the last one that is possible, and `"about": "before"` makes "before 1706" of it. `"about": true` makes "about 1720". The same field works for an ensemble in `data/ensembles.json` and for its piece.
 - A piece that is ready, but for which the page still lacks something, has its record in `data/scores/waiting.json`. `waits` says what is missing and what to do then. The tests read its notes, and no list, page or search shows it.
 - `loud=-3` in a line `V:` makes a voice 3 dB softer than its signs say, so that one hears the tune. `loud="-3 63:0 71:-3"` changes that from bars 63 and 71 on.
+- `"^pizz."` over a note of violins, cellos or double basses plucks the strings until `"^arco"`. The violas have no recording for it, so they bow.
+- A dot makes a note half as long. Three or more small notes that lead to a note step by step, as in `{^ga^a}b`, come before its beat. One or two small notes, and a broken chord, begin on the beat.
+- A tempo that grows is a row of small steps, such as `[Q:1/4=139]` at the start of a bar, and one voice is enough. Notes, sound, beats and places all take their time from it. When the last bars are faster than those before them, the players do not slow down at the end. Say in `left` which numbers are in the score and which are our choice.
 - When the file of the notes is not as in print, write the bar into `changes` of the recipe, with the reason. Do not change the text by hand: `tools/scores/from_musicxml.py` makes it again.
 
 ## Add a tour
