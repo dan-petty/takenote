@@ -590,7 +590,8 @@
       {"parts": ["P1"], "bar": 57, "notes": ["A4:4^ r:12"], "why": "In the manuscript and in the first print all end with a quarter note and rests. That they hold it is our choice, and the sign ^ says so."},
       {"parts": ["P2"], "bar": 57, "notes": ["F#5:4^ r:12"], "why": "In the manuscript and in the first print all end with a quarter note and rests. That they hold it is our choice, and the sign ^ says so."},
       {"parts": ["P3"], "bar": 57, "notes": ["D5:4^ r:12"], "why": "In the manuscript and in the first print all end with a quarter note and rests. That they hold it is our choice, and the sign ^ says so."},
-      {"parts": ["P4"], "bar": 57, "notes": ["D3:4^ r:12"], "why": "In the manuscript and in the first print all end with a quarter note and rests. That they hold it is our choice, and the sign ^ says so."}
+      {"parts": ["P4"], "bar": 57, "notes": ["D3:4^ r:12"], "why": "In the manuscript and in the first print all end with a quarter note and rests. That they hold it is our choice, and the sign ^ says so."},
+      {"parts": ["P5"], "bar": 57, "without": ["ff"], "staves": ["1", "2"], "notes": ["A3+D4+F#4+A4:4^ r:12", "D2+A2+F#3:4^ r:12"], "why": "In the manuscript and in the first print all end with a quarter note and rests. That they hold it is our choice, and the sign ^ says so."}
     ],
     "voices": [
       {"part": "P1", "id": "V1", "name": "Violin I", "clef": "treble", "dyn": "mf", "wedges": false},
@@ -612,7 +613,7 @@
     "row": 4,
     "source": [
       "Notes: MuseScore, https://musescore.com/score/5331752, CC0 1.0. The file is in the collection PDMX, https://zenodo.org/records/15571083, CC BY 4.0, by Phillip Long and others.",
-      "Checked with two other encodings (Mutopia 459, CC0 1.0, and Mutopia 2047 of Messiah by Nicolas Sceaux) and, where they differ, with the score of 1902 that Ebenezer Prout made after the autograph: https://archive.org/details/messiahsacredora00hand_0, pages 260-278.",
+      "Checked with two other encodings (Mutopia 459, CC0 1.0, and the Messiah of Nicolas Sceaux, CC BY 4.0) and, where they differ, with the score of 1902 that Ebenezer Prout made after the autograph: https://archive.org/details/messiahsacredora00hand_0, pages 260-278.",
       "Corrected after this print: see tools/scores/recipes.json. The dots and most trills of the file are not in print, so they are not here.",
       "The words, the signs p and f and the rolls of the timpani are from this print. The tempo and the slower end are our choice: the print has Allegro, 1/4=72, and no slower end.",
       "The oboes and bassoons are as in the file. In the print they are new parts by Prout, so it cannot decide about them."

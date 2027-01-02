@@ -503,6 +503,7 @@ def lasts(n, whole, div):
 def changed(root, r):
     """Corrects the file where it is not as in print. Each change of a recipe has parts, bar and why, and then one or more of these:
     notes: the bar anew, a line for each voice, see xml_notes(). A sign | goes on to the next bar.
+    staves: the staff of each of these lines, for two hands: ["1", "2"].
     signs: what stands at the start of the bar: "p", "ff", "sf", "cresc.".
     without: signs of this bar that are not in print.
     reads: [sharps, steps, half steps]: from here on the player reads in another key, as a clarinet in A does: [-1, -2, -3].
@@ -541,6 +542,8 @@ def changed(root, r):
                     m.remove(e)
                 for k, line in enumerate(c['notes']):
                     new = xml_notes(line, div, unit, k + 1)
+                    for n in new if c.get('staves') else []:
+                        ET.SubElement(n, 'staff').text = c['staves'][k]
                     if k:
                         ET.SubElement(ET.SubElement(m, 'backup'), 'duration').text = str(long)
                     long = sum(int(n.findtext('duration')) for n in new if n.find('chord') is None); m.extend(new)

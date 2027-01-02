@@ -46,3 +46,7 @@ test('the words come under the notes, from the file or from the recipe, which sa
 test('a new tempo stands in the first voice, within its bar, and short notes get a finer count', () => {
   const { Hn, Cb } = text({ turns: [[2, 2, '1/4=40']], changes: [{ parts: ['CB'], bar: 3, notes: ['C3:1/8 D3:1/8 E3:1/4 F3:1/2 r:3'] }] }); assert.match(Hn[1], /^\S+ \[Q:1\/4=40\]/); assert.equal(Cb[2], 'C,/8D,/8E,/4F,/ z3'); assert.equal(Cb[1], 'C,2 G,2');
 });
+test('a bar for two hands can be written anew, each hand on its staff', () => {
+  const on = (n, s) => n.replace('</note>', `<staff>${s}</staff></note>`), score = `<score-partwise>${part('P', '', on(note('C5', 4), 1) + '<backup><duration>8</duration></backup>' + on(note('C3', 4), 2), on(note('D5', 4), 1))}</score-partwise>`;
+  assert.deepEqual(text({ changes: [{ parts: ['P'], bar: 1, staves: ['1', '2'], notes: ['E4+G4:1^ r:3', 'C3:1^ r:3'] }], voices: [{ part: 'P', id: 'R', staff: '1' }, { part: 'P', id: 'L', staff: '2' }] }, score), { R: ['!fermata![EG] z3', 'd4'], L: ['!fermata!C, z3', 'z4'] });
+});
