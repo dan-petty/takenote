@@ -26,7 +26,7 @@ test('a tie in a chord ends at its own note, and a sign on a tied note counts fo
   assert.deepEqual(says('=a4- | =a2 a a | a4'), ['81 0 6', '81 6 1', '81 7 1', '80 8 4']); assert.deepEqual(says('=a4- | =a2 _a a'), ['81 0 6', '80 6 1', '80 7 1']); assert.deepEqual(says('|: c3 a- |1 a4 :|2 a4'), ['72 0 3', '80 3 5', '72 8 3', '80 11 5']);
 });
 test('a sforzando is louder than the notes around it, and in any strength at most as loud as possible', () => {
-  const f = music => parse(`${head()}${music} |]`).events.map(e => e.force), [soft, hit, after] = f('!p!C4 | !sfz!C4 | C4'); near(hit, 1.5 * soft); near(after, soft); assert.equal(f('!ff!C4 | !sfz!C4')[1], 1); near(f('!p!C4 | L!sfz!C4')[1], 1.5 * soft, .01);
+  const f = music => parse(`${head()}${music} |]`).events.map(e => e.force), [soft, hit, after] = f('!p!C4 | !sfz!C4 | C4'); near(hit, 1.5 * soft); near(after, soft); assert.equal(f('!ff!C4 | !sfz!C4')[1], 1); near(f('!p!C4 | L!sfz!C4')[1], 1.5 * soft, .01); for (const sign of ['!^!', '!marcato!', '!umarcato!']) near(f(`!p!C4 | ${sign}C4`)[1], 1.5 * soft);
 });
 test('loud= makes a voice softer than its signs, by so many dB of the sound', () => {
   const force = more => parse(`${head(`V:1 name="Violin I"\nV:2 name="Horn"${more}\n`)}V:1\n!f!c4 |]\nV:2\n!f!C4 |]\n`, { lib }), a = force(''), b = force(' loud=-4'); assert.deepEqual(b.warnings, []); assert.equal(a.events[0].force, b.events.find(e => e.voice === 0).force); const [p, q] = [a, b].map(s => s.events.find(e => e.voice === 1).force); near(20 * Math.log10((q / p) ** 1.4), -4, .01);
