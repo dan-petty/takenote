@@ -1,8 +1,9 @@
-// The recipes for the calculated acoustic instruments: they play what strings.js, tubes.js and voices.js calculate. See docs/SOUND.md.
+// The recipes for the calculated acoustic instruments: they play what strings.js, steel.js, tubes.js and voices.js calculate. See docs/SOUND.md.
 // This file does not import recipes.js, which imports this one: a circle of modules fails when a page loads them in another order.
 import { Gate, samples } from './gate.js';
 import { HALF, padded } from './sinc.js';
 import { lin } from './tone.js';
+import { steel } from './steel.js';
 import { answer, bowed, dog, plucked } from './strings.js';
 import { jet, lips, reed } from './tubes.js';
 import { overtones, sung } from './voices.js';
@@ -60,8 +61,8 @@ export const recipe = make => { voices.set(make.name, make); return (c, out, { a
   if (notes) ends.push(drones(c, out, make, notes, under, at, loud(.7)));
   return when => Math.max(...ends.map(end => end(when)));
 }; };
-/** The voices behind the recipes: each one calculates samples. */
-export const makes = { plucked, bowed, reed, lips, jet, sung, overtones };
-/** Does an instrument without recordings need parts of the browser? The mixer cannot do that. s: what data/sounds.json says about it. */
-export const ofNodes = s => !Object.hasOwn(makes, s.recipe) || !!s.with?.hum;
+/** The voices behind the recipes: each one calculates samples. world.js adds its own ones. */
+export const makes = { plucked, steel, bowed, reed, lips, jet, sung, overtones };
+/** Does the player play an instrument without recordings note by note? The mixer has no parts of the browser, no drones that go on, and no scales of an instrument's own. s: what data/sounds.json says about it. */
+export const ofNodes = s => !Object.hasOwn(makes, s.recipe) || !!s.with?.hum || !!s.with?.tones;
 export const acoustic = Object.fromEntries(Object.entries(makes).map(([k, make]) => [k, recipe(make)]));

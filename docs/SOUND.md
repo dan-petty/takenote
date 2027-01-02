@@ -78,7 +78,11 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 
 ### Instruments of the whole world
 
-An instrument of a living tradition gets single notes and single strokes only. No words on a talking drum, no signal, no melody and no ritual music. A near relative is never called the instrument itself: `what` names it. When there is no free recording, and no source gives the pitch, the instrument stays silent, and the page says why and where one can hear its players (`silent` in [DATA.md](DATA.md)).
+On its own page an instrument of a living tradition gets single notes and single strokes only. No words on a talking drum, no signal, no melody and no ritual music.
+
+In a piece of the page it can play a tune, with this rule: a tune of a tradition may play when its author or people of that tradition published it for everybody, or when it is a song of schools and streets. Music of worship, of initiation, of mourning, praise of a family, and signals of a drum do not play. No tune comes from a field recording. Where the five lines show less than the players do, the record of the piece says so in `respect` ([DATA.md](DATA.md#the-record-of-a-piece)).
+
+A near relative is never called the instrument itself: `what` names it. When there is no free recording, and no source gives the pitch, the instrument stays silent, and the page says why and where one can hear its players (`silent` in [DATA.md](DATA.md)).
 
 | File | What it calculates |
 | --- | --- |
@@ -136,6 +140,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | `src/sound/simd.js` | The same sum in WebAssembly, for browsers that have it |
 | `src/sound/steps.js` | Cuts long work into small steps, so that the page does not stand |
 | `src/sound/lines.js` | How long a player takes from one pitch to the next, what a singer does by himself, and what the marks of a score mean |
+| `src/sound/steel.js` | The steel guitar: what the bar does on the string, and the string above its magnet |
 | `src/sound/harmonica.js` | How a player of the blues harmonica blows, bends and slaps |
 | `src/sound/amp.js` | His hands, his microphone and his small tube amplifier |
 | `src/sound/alive.js` | Held notes that keep changing, and that follow the lines of their pitch and their breath |
@@ -146,6 +151,7 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | `src/sound/clock.js` | When one hears what the page plays |
 
 - What needs nodes of the browser (synthesizers) and drones that go on from note to note stay live: the player gets them one by one, at an exact time and with the gain of the tape.
+- Erhu, pipa and uilleann pipes are voices of `world.js`. They are in `makes` as soon as it is here, and the worker gets it with the first note that needs it. So the erhu binds its notes and slides like a violin. Another voice of the world that should play in a piece goes into that list too, and into `HELD` in `ahead.js` when its tone lasts.
 - Fill an `AudioBuffer` before you give it to a source. Firefox takes the samples at that moment, and what comes later is silent.
 - Without a worker the page mixes by itself. When the worker gives no answer for 9 seconds (36 in the way for Firefox on Android), all notes are played one by one, from the middle.
 - The tape is made in blocks of 256 samples. So each size of its pieces gives the same tape.
@@ -177,26 +183,33 @@ So the order from left to right is always that of the stage. A player who is muc
 ### Alive
 
 - **Start and end.** Held notes begin in 10 to 60 ms and end in 120 to 400 ms. It depends on the family, the force and the length. Plucked and struck notes keep their attack. A key that somebody plays by hand answers at once. Only the first key of an instrument waits for its recording. When that key is up again before, its short note still sounds, if the recording is there within 400 ms of the touch. Only a held note far above its recording gets a rise of 6 ms there, because its own rise becomes as short as its waves.
-- **Bound notes.** When the score has a slur, two notes cross in 30 to 70 ms, and the new one begins behind its attack. Up to seven half steps both follow one line from the old pitch to the new one, so nobody hears two pitches. Fingers need 20 to 40 ms for it. This is our guess: we measured none. In a score without slurs, notes that touch each other bind for a shorter time, and the pitch does not move. Sung notes always bind, see [singers](#strings-that-answer-and-notes-that-change).
-- **Sections.** Two to four players stand for a section. They differ a little in time, pitch, tone and place, and they stand around the seat of their part. Together they are as loud as one.
+- **Bound notes.** When the score has a slur, two notes cross in 30 to 70 ms, and the new one begins behind its attack. Up to seven half steps both follow one line from the old pitch to the new one, so nobody hears two pitches. Fingers need 20 to 40 ms for it. This is our guess: we measured none. In a score without slurs, notes that touch each other bind for a shorter time, and the pitch does not move. Sung notes bind unless one has a dot, see [singers](#strings-that-answer-and-notes-that-change).
+- **Dots.** A dot makes a note half as long as it is written, in each tempo. Dots under one slur (portato) ask for notes that are separate and still nearly whole: there each note has three quarters of its length, and no note binds to the next one. These are the [usual parts](https://www.dolmetsch.com/musictheory21.htm), and [Bresin](https://www.speech.kth.se/publications/pdfs/bresin_r.pdf) also takes a quarter of silence for such notes. Where only the last note under a slur has a dot, it is a short one. A note with a dot goes to no other note, also in the mouth of a singer. A dot is no rest, so a phrase goes on over it.
+- **Small notes.** Three or more small notes that lead to a note step by step come before its beat, each .06 s long or shorter. Others begin on the beat. The main note is as long as it is written, and its slides, bends and falls count from its own start.
+- **Sections.** Two to four players stand for a section. They differ a little in time, pitch, tone and place, and they stand around the seat of their part. Together they are as loud as one. Two soloists on the same instrument take different recordings and are 6 cents apart. A third one gets another tone too, as in the Canon in D. Both hands of a pianist are one player, also with three lines of music.
+- **Plucked strings.** A note with "pizz." in the score has its own recording, see `soundOf()` in `src/sound/places.js`: one violin, one cello and one double bass for a small group, and a whole section of violins or cellos where more than two play the part. There is no recording of a section of double basses, so one bass plucks for all of them, and the violas bow. A finger stops each string again, so a note ends where its written length ends.
 - **The same note again** takes the next recording or another pitch correction, another tone and another start point.
 - **Expression.** The rules are from the KTH rule system for musical performance. We read [A. Friberg, R. Bresin and J. Sundberg, Overview of the KTH rule system for musical performance, 2006](https://continuum-hypothesis.com/music/kth.pdf), and for the last bars [H. Honing, The final ritard, 2003](https://www.mcg.uva.nl/mmm-2003/papers/mmm-63.pdf), which gives the formula of Friberg and Sundberg (1999). The amounts are our own and small:
 
 | Rule | What it does here |
 | --- | --- |
 | Phrase arch | The tempo goes up and down by 1.5 % over four bars, the force by 1.1 dB over a phrase |
-| Final ritardando | The tempo falls to .74 at the last note, as a runner stops |
+| Final ritardando | The tempo falls to .74 at the last note, as a runner stops. A piece that gets faster to its end keeps its tempo |
 | High loud | 1.2 dB louder for each octave |
 | Duration contrast | A short note between long ones comes up to 11 ms late |
 | Repetition articulation | A gap of 15 to 60 ms before the same note |
 | Punctuation | A breath of up to 90 ms at the end of a phrase |
+| Ground | A bass that comes again and again, as in the Canon in D, has no long note that ends a phrase. Here each turn is one: it has its own strength, up to .8 dB more or less, and its own breath of 20 to 90 ms. This rule is ours and not from KTH |
+| Comma | A breath of .3 s, or less after a short note, where the score has `!breath!`. The next note comes in time, and a singer who is alone begins it with new breath |
 | Noise | Up to 4 ms, the same each time |
+
+**At a slow speed the players do not get slower.** A breath, a gap before the same note and a shift last as long for the ear as at full speed, and no longer: at half speed the page takes half of them, because there each second of the score lasts two. In the same way the tempo moves by half as much in a phrase. Only the music itself gets longer, and with it the slower end. At a speed above 100 percent they get shorter with the music. `human()` in `express.js` does it, for both ways to the loudspeaker.
 
 One note moves at most 15 ms against the others. The curve of the tempo is the same for all players, and `back()` gives the time in the score, so the drawing does not drift. Machines, drums alone and the pieces for dancing stay on the beat.
 
 ### Strings that answer and notes that change
 
-Five things happen in a piece. The first needs another instrument. They change pitch, strength and color, and never the time of a note in the score. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once. We also let the players bend their notes to pure intervals, but in a comparison by ear all three pairs were better without it.
+Six things happen in a piece. The first needs another instrument. They change pitch, strength and color, and never the time of a note in the score. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once. We also let the players bend their notes to pure intervals, but in a comparison by ear all three pairs were better without it.
 
 **1. Free strings ring along** (`answer.js`).
 
@@ -244,12 +257,20 @@ The lines come from three places: from the singer who is alone, from the marks o
 | `!fall!` | The note goes down by 300 cents in its last .25 s and gets softer |
 
 - `!slide!` is in the standard of ABC notation. The other two are ours: abcjs does not know them, so `score.js` keeps them, and `engraver.js` draws them.
+- Write a mark where players of that music do it and a source says so, and name the source in `also` of the record. On one or two notes of a tune it is a manner of speaking, on all of them it is a joke. Write in a comment of the score that the marks are ours, when the print has none.
 - *Our choice.* How far and how fast a note moves, each player decides. These numbers are one way of many, and the harmonica of the blues has its own.
 - A note can have two marks. On a tied note the mark belongs to the part where it stands.
 - The line on the body of a note stands where one hears the movement: the sound and the drawing have their times from `timesOf()`. A mark is at least 11 pixels long, or nobody would see it. At another speed the player needs the same seconds, and the drawing stays as it is at 100 percent.
-- Only a held note can move: wind instruments, bows, voices. A plucked string, a struck one and a synthesizer leave the marks out. The TB-303 slides where the score has a slur, as the real one does, and its filter does not open again. In the way for Firefox on Android the notes of such a slur are made together.
+- Only a held note can move: wind instruments, bows, voices. And the steel guitar, see below. Another plucked string, a struck one and a synthesizer leave the marks out. The TB-303 slides where the score has a slur, as the real one does, and its filter does not open again. In the way for Firefox on Android the notes of such a slur are made together.
 
-**5. The harmonica of the blues** (`harmonica.js`, `amp.js`). A voice with the name "Amplified harmonica" has this sound. The plain harmonica stays as it is.
+**5. The steel guitar** (`steel.js`). Nobody presses its strings down. A steel bar lies on them, and the pitch goes where the bar goes.
+
+- *Fact.* We measured six free recordings of Hawaiian guitars, four of them with "Aloha ʻOe": [Lua and Kaili, 1915](https://archive.org/details/loc-jukebox-11925-aloha-oe), and Ferera and Franchini, [1919](https://archive.org/details/78_aloha-oe-farewell-to-thee_ferera-franchini-liliuokalani_gbia0054607b), [1920](https://archive.org/details/78_aloha-oe_ferera-franchini_gbia3007280a) and [1922](https://archive.org/details/78_aloha-oe_ferera-and-franchini_gbia0181721a). Nothing of them is in our sound. A slide over about a half step takes .11 s from 10 to 90 percent of its way, and a longer one .2 to .3 s. The bar trembles 5.7 to 6.6 times in a second, 30 to 36 cents to each side. In a held note the partials move by 2 to 2.5 dB and the pitch by 10 to 14 cents. In our old sound it was .1 dB and 4 cents, and now it is 1.9 dB and 11 cents.
+- *The player.* Under a slur one stroke plays all notes: the bar goes to the next one, and nobody plucks the string again. `bar()` makes one line of the pitch for the whole stroke, and `sorting()` in `ahead.js` finds the notes that belong to it. The bar leaves the last note early and is there just behind the beat. It begins to tremble .2 s after it has arrived, and it is still when it slides. `!slide!` without a slur comes from a half step below, as with the others, and takes .2 s and not .12.
+- *The string.* A real string swings in two directions, and they differ a little in pitch. So we calculate two strings, 1.7 cents apart, that begin against each other: the lowest partial grows in the first second while it dies away, and a long note carries. The magnet stays where it is, and the string gets shorter and longer above it. So each partial gets louder and softer with the bar.
+- *In a score* strike a long note again before it dies, after one to two seconds, as the players on the records do. When somebody conducts, each note is struck, because nobody knows yet when the next one comes.
+
+**6. The harmonica of the blues** (`harmonica.js`, `amp.js`). A voice with the name "Amplified harmonica" has this sound. The plain harmonica stays as it is.
 
 - *Fact.* Our recordings of a harmonica are long and even notes without an amplifier. Players of the amplified blues hold a cheap microphone in their closed hands, and it goes into a small tube amplifier that is turned up. We compared with free recordings of harmonicas through driven amplifiers, which we only measured. In one of them the pitch moves by more than 120 cents in a second in 62 % of the time, and the strength moves by 11 dB in a note. In our old line it was 2 % and 1 dB, and the middle of its spectrum was at 4 kHz and not at .9.
 - *The way of the sound.* All of it is calculated, the same in both ways to the loudspeaker: the closed hands ring near 945 Hz; two tubes, the first one flatter on one side; the loudspeaker lets little through above 5 kHz; and one short echo of .12 s. The tubes get twice as many samples, because they make new high tones, and these would come back as wrong ones. With a usual breath the wrong tones are more than 100 dB below. All notes of the player go through one amplifier together. So two notes rub against each other in the tube, as in reality, and a soft breath is clean where a strong one growls.

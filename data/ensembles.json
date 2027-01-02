@@ -321,6 +321,90 @@
    ]
   },
   {
+   "id": "germany-1706",
+   "name": "Three violins play Pachelbel's Canon",
+   "short": "Germany, before 1706",
+   "year": 1706,
+   "about": "before",
+   "place": "Germany",
+   "kind": "chamber",
+   "what": "Three violins play the same line, one after the other, over a short bass that never changes. Nobody knows when or where Johann Pachelbel wrote this piece. He died in 1706.",
+   "podium": false,
+   "led": "Nobody conducts. This is chamber music, with one player for each line.",
+   "ledRef": 53,
+   "quirks": [
+    {
+     "text": "A scholar once suggested that the piece was made for a wedding: the oldest brother of Johann Sebastian Bach married in October 1694, and Pachelbel was there. Another one calls this \"pure speculation\".",
+     "ref": 94
+    },
+    {
+     "text": "The oldest copy that we have was written between 1838 and 1842, more than 130 years after Pachelbel died. Another old copy is lost.",
+     "ref": 94
+    },
+    {
+     "text": "For centuries nearly nobody knew the piece. Then Jean-François Paillard and his chamber orchestra recorded it slowly in 1968. In January 1982 an album with this recording was the number 1 of the classical albums in the USA.",
+     "ref": 94
+    },
+    {
+     "text": "The old copy gives the bass to the harpsichord alone. The cello is an addition, as in many concerts of today. At that time the players often chose themselves who played the bass.",
+     "ref": 95,
+     "more": 96
+    }
+   ],
+   "piece": {
+    "work": "Canon in D, P. 37",
+    "by": "Johann Pachelbel",
+    "year": 1706,
+    "about": "before",
+    "part": "the whole Canon",
+    "score": "canon"
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 1,
+     "as": "First violin",
+     "exact": true,
+     "ref": 95
+    },
+    {
+     "inst": "cello",
+     "n": 1,
+     "as": "Cello, an addition",
+     "exact": true,
+     "ref": 96
+    },
+    {
+     "inst": "violin",
+     "n": 1,
+     "as": "Second violin",
+     "exact": true,
+     "ref": 95
+    },
+    {
+     "inst": "violin",
+     "n": 1,
+     "as": "Third violin",
+     "exact": true,
+     "ref": 95
+    },
+    {
+     "inst": "harpsichord",
+     "n": 1,
+     "as": "Harpsichord",
+     "exact": true,
+     "ref": 95
+    }
+   ],
+   "seating": "Nobody wrote down where they sat. Here the first violin is on the other side of the cello, so that one can tell the three lines apart.",
+   "refs": [
+    53,
+    94,
+    95,
+    96
+   ]
+  },
+  {
    "id": "leipzig-1730",
    "name": "Bach's church music in Leipzig",
    "short": "Leipzig, 1730",
@@ -522,6 +606,120 @@
    "refs": [
     8,
     51
+   ]
+  },
+  {
+   "id": "london-1754",
+   "name": "Handel's Messiah for the Foundling Hospital",
+   "short": "London, 1754",
+   "year": 1754,
+   "place": "Chapel of the Foundling Hospital, London",
+   "kind": "church",
+   "what": "Once a year Handel's Messiah brought money to a home for children who had been left by their parents. The performance of 1754 is the first one for which we know how many people played and sang.",
+   "podium": false,
+   "led": "Handel probably led it himself, although he was nearly blind. One year later his pupil John Christopher Smith did it in his place.",
+   "ledRef": 97,
+   "quirks": [
+    {
+     "text": "Handel gave an organ to the chapel. In 1750 he led the Messiah there to celebrate it, and the next day he became one of the governors of the hospital. He also left them a copy of the whole score.",
+     "ref": 98
+    },
+    {
+     "text": "Many people stand up when they hear the Hallelujah. They say that King George II did so first. But nothing proves that he was ever there. Somebody wrote about standing in a letter of 1756.",
+     "ref": 97
+    },
+    {
+     "text": "Six of the 19 singers were boys from the Chapel Royal, and the others were men. The five solo singers had to help in the choruses.",
+     "ref": 97
+    },
+    {
+     "text": "Handel added two horns for this performance. They play in \"Lift up your heads\", and they have no notes in the Hallelujah.",
+     "ref": 97
+    }
+   ],
+   "piece": {
+    "work": "Messiah",
+    "by": "George Frideric Handel",
+    "year": 1741,
+    "part": "the Hallelujah chorus"
+   },
+   "players": [
+    {
+     "inst": "violin",
+     "n": 15,
+     "as": "Violins, first and second",
+     "exact": true,
+     "ref": 97
+    },
+    {
+     "inst": "viola",
+     "n": 5,
+     "as": "Violas",
+     "exact": true,
+     "ref": 97
+    },
+    {
+     "inst": "cello",
+     "n": 3,
+     "as": "Cellos",
+     "exact": true,
+     "ref": 97
+    },
+    {
+     "inst": "violone",
+     "n": 2,
+     "as": "Double basses",
+     "exact": true,
+     "ref": 97
+    },
+    {
+     "inst": "baroque-oboe",
+     "n": 4,
+     "as": "Oboes",
+     "exact": true,
+     "ref": 97
+    },
+    {
+     "inst": "bassoon",
+     "n": 4,
+     "as": "Bassoons",
+     "exact": true,
+     "ref": 97
+    },
+    {
+     "inst": "natural-trumpet",
+     "n": 2,
+     "as": "Trumpets",
+     "exact": true,
+     "ref": 97
+    },
+    {
+     "inst": "natural-horn",
+     "n": 2,
+     "as": "Horns",
+     "rests": true,
+     "exact": true,
+     "ref": 97
+    },
+    {
+     "inst": "timpani",
+     "n": 1,
+     "as": "Kettledrums",
+     "exact": true,
+     "ref": 97
+    },
+    {
+     "inst": "choir",
+     "n": 19,
+     "as": "Choir, six boys and thirteen men",
+     "exact": true,
+     "ref": 97
+    }
+   ],
+   "refs": [
+    97,
+    98,
+    99
    ]
   },
   {
@@ -1976,6 +2174,7 @@
     "by": "King Oliver and Louis Armstrong",
     "year": 1923
    },
+   "hear": "charleston",
    "players": [
     {
      "inst": "cornet",
@@ -2178,7 +2377,9 @@
    "piece": {
     "work": "Recuerdo",
     "by": "Osvaldo Pugliese",
-    "year": 1924
+    "year": 1924,
+    "part": "another tango on their instruments, because \"Recuerdo\" is still protected in many countries", "plays": { "work": "El choclo", "by": "Ángel Villoldo", "year": 1903 },
+    "score": "el-choclo"
    },
    "players": [
     {
@@ -2213,6 +2414,7 @@
      "inst": "baritone",
      "n": 1,
      "as": "Amadeo Mandarino, singer",
+     "rests": true,
      "exact": true,
      "ref": 67
     }
@@ -2718,14 +2920,24 @@
      "ref": 40
     },
     {
+     "text": "In 1898 this orchestra sailed to Bergen in Norway for its first concerts abroad. Edvard Grieg, who wrote the piece that you hear here, had invited it.",
+     "ref": 100
+    },
+    {
      "text": "Richard Strauss dedicated \"Ein Heldenleben\" (1898) to this orchestra and its conductor Willem Mengelberg.",
      "ref": 41
+    },
+    {
+     "text": "Grieg asks for fewer winds than this orchestra has: two of the four flutes and two of the five trumpets, for example. In a concert the others stay away. Here each group plays as one.",
+     "ref": 101
     }
    ],
    "piece": {
-    "work": "Ein Heldenleben",
-    "by": "Richard Strauss",
-    "year": 1898
+    "work": "Peer Gynt, Suite No. 1, Op. 46",
+    "by": "Edvard Grieg",
+    "year": 1888,
+    "part": "the whole \"In the Hall of the Mountain King\"",
+    "score": "mountain-king"
    },
    "players": [
     {
@@ -2781,6 +2993,7 @@
      "inst": "cor-anglais",
      "n": 1,
      "as": "English horn",
+     "rests": true,
      "exact": true,
      "ref": 40
     },
@@ -2795,6 +3008,7 @@
      "inst": "bass-clarinet",
      "n": 1,
      "as": "Bass clarinet",
+     "rests": true,
      "exact": true,
      "ref": 40
     },
@@ -2848,9 +3062,24 @@
      "ref": 40
     },
     {
+     "inst": "bass-drum",
+     "n": 1,
+     "as": "Percussionist at the bass drum",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "cymbals",
+     "n": 1,
+     "as": "Percussionist with the cymbals",
+     "exact": true,
+     "ref": 40
+    },
+    {
      "inst": "snare-drum",
-     "n": 3,
-     "as": "Percussionists, who share all drums, bells and metals",
+     "n": 1,
+     "as": "Percussionist at the snare drum",
+     "rests": true,
      "exact": true,
      "ref": 40
     },
@@ -2858,6 +3087,7 @@
      "inst": "harp",
      "n": 2,
      "as": "Harps",
+     "rests": true,
      "exact": true,
      "ref": 40
     }
@@ -2865,7 +3095,9 @@
    "refs": [
     40,
     41,
-    77
+    77,
+    100,
+    101
    ]
   },
   {
@@ -3478,6 +3710,54 @@
    "publisher": "The Unheard Beethoven",
    "url": "https://unheardbeethoven.org/beethoven-200-years-ago-today-friday-may-7-1824/",
    "read": "2026-12-31"
+  },
+  {
+   "title": "Pachelbel's Canon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pachelbel%27s_Canon",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Canon and Gigue for three violins and bass, a copy of about 1838 to 1842 (Mus.ms. 16481/8)",
+   "publisher": "Staatsbibliothek zu Berlin",
+   "url": "https://digital.staatsbibliothek-berlin.de/werkansicht/?PPN=PPN728499177",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Basso continuo",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Basso_continuo",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Messiah (Handel)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Messiah_(Handel)",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Foundling Hospital",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Foundling_Hospital",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "G. F. Handel, a chronology: 1750 to 1759",
+   "publisher": "GFHandel.org",
+   "url": "http://gfhandel.org/handel/chron3.html",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Willem Mengelberg and the Concertgebouw Orchestra",
+   "publisher": "Royal Concertgebouw Orchestra",
+   "url": "https://www.concertgebouworkest.nl/en/stories/mengelberg-concertgebouworchestra-biography/",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Peer Gynt Suite No. 1, Op. 46, the score in Grieg's hand, Bergen Public Library",
+   "publisher": "IMSLP",
+   "url": "https://imslp.org/wiki/Peer_Gynt_Suite_No.1,_Op.46_(Grieg,_Edvard)",
+   "read": "2027-01-02"
   }
  ]
 }

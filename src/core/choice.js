@@ -33,6 +33,8 @@ export const herald = text => { let was = null, till = 0, far = false; return (c
 export const partOf = (score, { voices: [[id, nth]] }, where) => `${score}.${id}${nth ? `-${nth + 1}` : ''}${where?.length === 1 ? `.${where[0] + 1}` : ''}`;
 /** What the visitor chose for a piece, as long as no other piece comes: so the choice goes along from the Stage to the Score and back. who: [[instrument, first, last]], the voices of this instrument in the score, counted from 0. */
 let kept = {};
+/** The next piece begins with all players and all places. */
+export const forget = () => { kept = {}; };
 const meets = (a, b) => a.some(([id, from, to]) => b.some(q => q[0] === id && q[1] <= to && from <= q[2]));
 
 let count = 0;

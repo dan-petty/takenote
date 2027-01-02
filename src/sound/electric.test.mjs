@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GM, PATCHES, coarse, contacts, dice, dust, electric, falling, fm, fretted, ladder, paula, scratch, speech, string, stroke, tine, toneStack, tuned, wheel } from './electric.js';
+import { GM, PATCHES, coarse, contacts, dice, dust, electric, falling, fm, ladder, paula, scratch, speech, stroke, tine, toneStack, tuned, wheel } from './electric.js';
+import { recipes } from './recipes.js';
 
 const RATE = 48000, close = (a, b, by, text = '') => assert.ok(Math.abs(a - b) <= by, `${text} ${a} is not within ${by} of ${b}`), hz = n => 440 * 2 ** ((n - 69) / 12), cents = (a, b) => 1200 * Math.log2(a / b), sane = (x, most = 1.05) => { let top = 0; for (const v of x) { assert.ok(Number.isFinite(v)); top = Math.max(top, Math.abs(v)); } assert.ok(top <= most && top > .05, `the peak is ${top}`); };
 /** How strong one frequency is in a part of the sound. */
@@ -35,12 +36,6 @@ test('the tone knobs follow the parts of the Bassman', () => {
   };
   for (const [treble, middle, bass] of [[.7, .5, .3], [.2, .8, .9], [.9, .1, .1]]) { const { b, a } = toneStack({ treble, middle, bass }, 384000); for (const f of [60, 200, 700, 2500, 6000]) { const z = v => Math.hypot(v.reduce((s, x, i) => s + x * Math.cos(2 * Math.PI * f / 384000 * i), 0), v.reduce((s, x, i) => s + x * Math.sin(2 * Math.PI * f / 384000 * i), 0)); close(20 * Math.log10(z(b) / z(a) / solve(2 * Math.PI * f, treble, middle, bass)), 0, .1, `${treble} ${middle} ${bass} at ${f} Hz`); } }
 });
-test('strings are in tune, die away, and are silent where the pickup has a still point', () => {
-  for (const n of [28, 40, 52, 64, 76, 88]) { const { data } = string({ hz: hz(n), rate: RATE, seconds: 2, stiff: .1 }); sane(data, 1.3); close(off(data, hz(n), n < 40 ? 2 : 1), 0, 3, `note ${n}`); assert.ok(Math.abs(data.at(-1)) < 1e-3); }
-  const x = string({ hz: 110, rate: RATE, seconds: 1.5, pickups: [.25], pluck: .11, stiff: 0 }).data; assert.ok(power(x, 440) < .02 * power(x, 330)); // a pickup at a quarter of the string cannot hear partial 4
-  assert.ok(power(x, 3300, 0, RATE / 2) > 4 * power(x, 3300, RATE, 1.5 * RATE)); // high partials die first
-});
-test('a player finds a note at the lowest fret', () => { const open = [40, 45, 50, 55, 59, 64]; assert.deepEqual(fretted(40, open, .648), { from: 40, fret: 0, length: .648 }); assert.equal(fretted(52, open, .648).fret, 2); close(fretted(76, open, .648).length, .324, 1e-9); });
 test('a tine is in tune, and a harder blow gives more overtones', () => {
   const soft = tine({ hz: 220, rate: RATE, seconds: 1.5, force: .2 }).data, hard = tine({ hz: 220, rate: RATE, seconds: 1.5, force: 1 }).data; sane(hard, 2); close(off(hard, 220), 0, 1); assert.ok(power(hard, 660) / power(hard, 220) > 3 * power(soft, 660) / power(soft, 220));
 });
@@ -60,7 +55,7 @@ test('few bits: a sound that an amplifier lets fall gets smaller steps with it, 
 test('Amiga: the divided clock is a little off, but less than 5 cents', () => { for (let n = 36; n <= 84; n++) { const p = paula(hz(n)); close(cents(p.hz, hz(n)), 0, 5, `note ${n}`); assert.ok(p.period >= 113); } });
 test('Auto-Tune: only whole semitones, and it ends on the note', () => { const t = tuned(); assert.ok(t.every(([, s]) => Number.isInteger(s))); assert.ok(t.length > 4); assert.equal(t.at(-1)[1], 0); assert.ok(t.at(-1)[0] < .6); });
 test('voice, records and noise are finite and the same each time', () => { sane(speech(16000), 1); sane(dust(RATE, 1), 2); for (const move of ['push', 'pull', 'baby', 'transform', 'stop']) { const x = scratch({ rate: RATE, move, seconds: 1 }); sane(x, 3); } const a = dice(4), b = dice(4); for (let i = 0; i < 99; i++) { const v = a(); assert.equal(v, b()); assert.ok(v >= -1 && v <= 1); } });
-test('each voice of the list has a recipe', async () => { const { readFileSync } = await import('node:fs'), { items, sources } = JSON.parse(readFileSync(new URL('../../tools/sound/electric.json', import.meta.url))); for (const [id, s] of Object.entries(items)) { assert.ok(electric[s.recipe], id); assert.ok(s.what && s.basis, id); assert.ok(!s.source || sources[s.source], id); const l = s.with?.level; if (Array.isArray(l)) assert.deepEqual(l, [...l].sort((a, b) => a[0] - b[0]), `${id}: the levels must go up by note`); } });
+test('each voice of the list has a recipe', async () => { const { readFileSync } = await import('node:fs'), { items, sources } = JSON.parse(readFileSync(new URL('../../tools/sound/electric.json', import.meta.url))); for (const [id, s] of Object.entries(items)) { assert.ok(recipes[s.recipe], id); assert.ok(s.what && s.basis, id); assert.ok(!s.source || sources[s.source], id); const l = s.with?.level; if (Array.isArray(l)) assert.deepEqual(l, [...l].sort((a, b) => a[0] - b[0]), `${id}: the levels must go up by note`); } });
 
 /** A stand-in for the audio context of a browser that knows only what is joined to what, and when each source starts. */
 const wires = () => {
@@ -70,7 +65,7 @@ const wires = () => {
 };
 test('an envelope behind a shaper waits for the samples that Chromium holds back', async () => {
   const { readFileSync } = await import('node:fs'), { items } = JSON.parse(readFileSync(new URL('../../tools/sound/electric.json', import.meta.url))), bad = []; let seen = 0; const walk = (n, next, f, been = new Set()) => { if (been.has(n)) return; been.add(n); f(n); for (const m of next(n)) walk(m, next, f, been); };
-  for (const [id, { recipe, with: w }] of Object.entries(items)) for (const note of [40, 60]) {
+  for (const [id, { recipe, with: w }] of Object.entries(items)) for (const note of Object.hasOwn(electric, recipe) ? [40, 60] : [] /* the others are calculated, without a shaper of the browser */) {
     const c = wires(), out = c.createGain(); out.connect(c.destination); electric[recipe](c, out, { note, hz: hz(note), at: 1, force: .8, ...w }); for (const s of c.all) if (s.kind === 'WaveShaper' && s.oversample !== 'none') walk(s, n => n.to ?? [], g => {
       for (const p of [...g.gain.ins, ...g.detune.ins]) walk(p, n => [...n.ins, ...n.gain.ins], q => { const x = q.kind === 'BufferSource' && q.loop && q.buffer.getChannelData(0); if (!x || x[0] !== 0 || x.at(-1) !== 1) return; seen++; const late = { '2x': 128, '4x': 192 }[s.oversample] / RATE; if (q.from < 1 + late - 1e-9) bad.push(`${id} ${note}: ${((q.from - 1) * RATE).toFixed()} samples after a shaper with ${s.oversample}`); });
     });

@@ -65,6 +65,27 @@ Each file in `data/instruments/` holds one group of instruments. The regional in
 | `silent` | `null`, or `{ "text": "...", "ref": 3 }`: the reason why the page has no sound of it, and the page where one can hear or see its players. `ref` can be `null`. Without it an instrument that has no entry in `data/sounds.json` or `data/sounds-world.json` says that the sound is not there yet |
 | `ref`, `refs` | Positions in the list `refs` of this file. The first one is 0 |
 
+## The record of a piece
+
+`data/scores/index.json` has one record for each piece, in the order of the years. [CONTRIBUTING.md](../CONTRIBUTING.md#add-a-score) says what else a new piece needs.
+
+| Field | What to write |
+|---|---|
+| `id`, `name`, `composer`, `year` | `id` is the name of the file with the notes. `name` is the name in the list, and the page writes the composer behind it. When the page has two parts of one work, the name says which part it is. A piece without a known composer has "Traditional" and the land, and the year of the print that we read |
+| `kind` | One of `KINDS` in `src/core/ages.js`: the heading in the list of the Score. `KNOWN` in `src/core/pieces.js` has the order below a heading |
+| `bars` | Which bars of the music are here |
+| `ids` | All instruments of the score. When one of them stands in a file of the world, the Score loads these files for this piece, and not before |
+| `listen` | One to three short sentences for somebody who hears the piece for the first time |
+| `left` | What is not as in the print: what was left out, what was written for this page, and which choices are ours, such as the tempo |
+| `respect` | `{ "text": "...", "source": ["title", "https://..."] }`, only for a piece of a tradition: one or two sentences on where the tune comes from, or on what five lines cannot show. It is no warning |
+| `source`, `url`, `license` | Where the notes come from. A license that asks for the name of an editor has the name in `source` |
+| `also` | Pages to read on: `["title", "https://..."]` |
+| `about` | Only when the year is not sure. `true` makes "about 1720" of it. `"before"` makes "before 1706", and then `year` is the last one that is possible |
+| `lasts`, `of` | For a piece that is longer than 40 seconds: how many seconds it lasts. When the page also has a short piece from the same music, `of` is its `id` |
+| `link` | `{ "search": ["title", "text"], "chat": ["title", "text"] }`: the words for a search engine and for a link that somebody sends. Without it the text page says who wrote the piece |
+| `waits` | Only in `data/scores/waiting.json`: what the page still lacks for this piece, and what to do then |
+| `own` | `true` for a piece that was written for this page |
+
 ## Segments of a piece
 
 `places` of a piece in `data/scores/index.json` are its segments. A visitor can choose one or more of them to hear. The first segment begins with the piece, each one ends where the next one begins, and the last one ends with the piece. Thus no note is left out, and no note is in two segments. A piece of one line, such as the melody of the Bolero, needs no `places`.
