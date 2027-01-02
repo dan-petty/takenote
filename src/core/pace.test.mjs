@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { BAR, BEAT, CHORDS, clock as shown, dies, few, gentle, guided, hold, inTurn, joined, listed, reading, share, spare, stroll, together, told, voiced, who, wordsAt } from './pace.js';
+import { BAR, BEAT, CHORDS, clock as shown, dies, few, gentle, guided, heard, hold, inTurn, joined, lasting, listed, reading, share, spare, stretches, stroll, together, told, voiced, who, wordsAt } from './pace.js'; import { onward } from './rehearsal.js';
 const near = (a, b, d = 1e-6) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`), rest = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
 /** Time passes only when the test says so. */
 const clock = t => { t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] }); return async sec => { await rest(); for (let k = 0; k < Math.round(sec * 20); k++) { t.mock.timers.tick(50); await rest(); } }; };
@@ -22,6 +22,12 @@ test('the words beside a piece change at a bar line, never faster than one can r
   const bars = Array.from({ length: 24 }, (_, i) => ({ at: i * .9, n: i })), length = 24 * .9 + .5, who = from => (from < 9 ? 'violins and flutes' : 'violins, violas, cellos, double basses and horns'), list = told(bars, length, who);
   assert.equal(list[0].at, 0); assert.match(list[0].text, /^Bars 1 to /); assert.match(list.at(-1).text, / to 23: /); let next = 1; for (const [i, w] of list.entries()) { assert.ok(bars.some(b => b.at === w.at)); const [, a, b] = /Bars (\d+) to (\d+)/.exec(w.text); assert.equal(+a, next); next = +b + 1; assert.ok((list[i + 1]?.at ?? length) - w.at >= Math.max(BAR, reading(w.text, list[i - 1]?.text)) - 1e-6); }
   assert.ok(told(bars, length, who, 2).length < list.length, 'a fast piece has fewer texts'); assert.equal(wordsAt(list, list[1].at), list[1].text); assert.equal(wordsAt(list, list[1].at - .1), list[0].text); assert.equal(wordsAt([], 3), '');
+});
+test('the words of some stretches begin where the music begins, and name no bar that is left out', () => {
+  const bars = Array.from({ length: 24 }, (_, i) => ({ at: i * 2, n: i + 1 })), asked = [], say = (blocks, from) => stretches(blocks, bars, from, (a, b) => { asked.push([a, b]); return 'a flute'; }).map(w => [w.at, w.text]);
+  assert.deepEqual(stretches([{ edge: 0, to: 48 }], bars, 0, () => 'a flute'), told(bars, 48, () => 'a flute'));
+  assert.deepEqual(say([{ edge: 4, to: 8 }, { edge: 19, to: 24 }], 0), [[4, 'Bars 3 to 4: a flute.'], [19, 'Bars 10 to 12: a flute.']]); assert.ok(asked.every(([a, b]) => (a >= 4 && b <= 8) || (a >= 19 && b <= 24)));
+  assert.deepEqual(say([{ edge: 4, to: 8 }, { edge: 19, to: 24 }], 6.5), [[6.5, 'Bar 4: a flute.'], [19, 'Bars 10 to 12: a flute.']]);
 });
 test('a short piece, an upbeat and a repeat have words too', () => { const who = () => 'a flute', say = l => told(l.map((n, i) => ({ at: i * 4, n })), l.length * 4, who).map(w => w.text); assert.deepEqual(say([0, 1]), ['Upbeat: a flute.', 'Bar 1: a flute.']); assert.deepEqual(told([{ at: 0, n: 3 }, { at: .5, n: 1 }], 1, who), [{ at: 0, text: 'From bar 3: a flute.' }]); });
 test('instruments that sound together get different notes of one chord, and each one can play its note', () => {
@@ -75,3 +81,9 @@ test('the words of a place come with it and stay until they are read', () => {
   assert.deepEqual(guided(places, 21).map(w => w.text), says.slice(1), 'a jump begins with the words of its place'); assert.equal(at(21)[0], 21); assert.deepEqual(guided(places, 19).map(w => w.text), [says[0], says[2]], 'a place that is over before anyone could read on is left out'); assert.deepEqual(guided(places, 30), [{ at: 30, text: says[2] }]);
 });
 test('a place in the music reads as on a clock', () => assert.deepEqual([0, 9.99, 42, 60, 145.1].map(shown), ['0:00', '0:09', '0:42', '1:00', '2:25']));
+test('some stretches of a piece: how much of them one has heard, and where one goes on', () => {
+  const two = [{ edge: 10, to: 14 }, { edge: 30, to: 45 }]; assert.deepEqual([0, 12, 20, 33, 99].map(t => heard(two, t)), [0, 2, 4, 7, 19]); assert.equal(heard(two), 19); assert.equal(heard([]), 0);
+  assert.deepEqual([0, 12, 13.98, 20, 31, 60].map(t => onward(two, t)), [10, 12, 30, 30, 31, 10]); assert.equal(onward([], 3), undefined, 'nobody plays, and there is no such second');
+  const bars = [0, 10, 12, 30, 34, 38].map(at => ({ at })), note = start => ({ start, long: .5 }), go = (t, ...l) => onward(two, t, l.map(note), bars); assert.equal(go(0, 13), 10, 'a short rest stays'); assert.equal(go(0, 35), 34, 'after a long rest the music begins in his bar'); assert.equal(go(0, 20, 31), 30, 'what is left out does not count'); assert.equal(go(36, 13, 31), 12, 'who does not play any more begins again'); assert.equal(go(31, 20), 31, 'nobody plays: the other words say it'); const long = (start, dur) => ({ start, dur, long: dur }), held = (t, ...l) => onward(two, t, l, bars); assert.equal(held(20, long(25, 12), note(41)), 30, 'a note that is held into a stretch is heard from its first moment on'); assert.equal(held(0, long(25, 12), note(41)), 30); assert.equal(held(20, long(25, 5.05), note(41)), 38, 'what is over when it begins is no note'); assert.equal(held(20, long(25, 2), note(41)), 38);
+  assert.deepEqual([.2, 1.4, 24.4, 60, 145].map(lasting), ['1 second', '1 second', '24 seconds', '1 minute', '2 minutes 25 seconds']);
+});

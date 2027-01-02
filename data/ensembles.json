@@ -664,8 +664,15 @@
    "players": [
     {
      "inst": "violin",
-     "n": 2,
-     "as": "Violins, first and second",
+     "n": 1,
+     "as": "First violin",
+     "exact": true,
+     "ref": 10
+    },
+    {
+     "inst": "violin",
+     "n": 1,
+     "as": "Second violin",
      "exact": true,
      "ref": 10
     },
@@ -1567,6 +1574,7 @@
      "inst": "trumpet",
      "n": 4,
      "as": "Off-stage trumpets",
+     "rests": true,
      "exact": true,
      "ref": 24
     },
@@ -1574,6 +1582,7 @@
      "inst": "trombone",
      "n": 3,
      "as": "Off-stage trombones",
+     "rests": true,
      "exact": true,
      "ref": 24
     },
@@ -1686,6 +1695,7 @@
      "inst": "choir",
      "n": 350,
      "as": "Children's choir, from the Munich Zentral-Singschule",
+     "rests": true,
      "exact": true,
      "ref": 23
     }

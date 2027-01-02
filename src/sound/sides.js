@@ -15,5 +15,5 @@ export function balance(list) {
   const all = list.reduce((a, n) => a + n.sum, 0), mid = all ? list.reduce((a, n) => a + n.sum * lean(n.pan), 0) / all : 0;
   return { mid, less: lean(SIDE) / list.reduce((top, { pan, spread = 0 }) => Math.max(top, lean(pan + spread) - mid, mid - lean(pan - spread)), lean(SIDE)) };
 }
-/** The seat in this balance of somebody who sits here on the stage: { pan, spread }. */
-export function seated({ pan, spread = 0 }, { mid, less }) { const [a, own, b] = [pan - spread, pan, pan + spread].map(p => seat(less * (lean(p) - mid))); return { pan: own, spread: Math.min(own - a, b - own) }; }
+/** The seat in this balance of somebody who sits here on the stage: { pan, spread }. Who comes in when nobody may move any more, and has no part in the balance, still sits no farther out than SIDE. */
+export function seated({ pan, spread = 0 }, { mid, less }) { const [a, own, b] = [pan - spread, pan, pan + spread].map(p => Math.max(-SIDE, Math.min(SIDE, seat(less * (lean(p) - mid))))); return { pan: own, spread: Math.min(own - a, b - own) }; }

@@ -38,6 +38,8 @@ export class Room {
     this.taps = ECHO.map(([t, g]) => [Math.round(ms * (first + t * 22 * size)), .33 * this.loud * g]); this.start = Math.round(ms * (first + 14 * size));
     this.tail = this.loud * Math.sqrt(1 - this.lines.reduce((s, l) => s + (l.gain / (1 - l.keep)) ** 2, 0) / 8) / 2.8; // a long decay adds up: this keeps the room as loud as it says
   }
+  /** A room in which the same sound still rings. */
+  copy() { const own = l => l.map(d => ({ ...d, x: d.x.slice() })); return Object.assign(Object.create(Room.prototype), this, { lines: own(this.lines), spread: own(this.spread), early: this.early.slice() }); }
   /** Adds the room of x to both sides. The ears hear the same room, and each tone of it as loud as the other ear does: a high tone that rings on stays in no ear. Only its phase is another one in each ear, above 1 kHz, where a head is large beside the waves. That makes the room wide. At most 256 samples at a time: that is less than the shortest delay of the net. */
   play(x, left, right) {
     const { early, lines, spread, into, long, tail, start, out } = this, [s, t, u, ...ears] = spread, n = x.length; let { at } = this; out.fill(0); if (at + n > early.length) { early.copyWithin(0, at - long, at); at = long; } early.set(x, at); this.at = at + n;

@@ -1,7 +1,7 @@
 // The MetroGnome as the leader of players, with a clock that the test moves on.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { ensembles, kit } from './crowd.mjs';
-const { ABOVE, FLAT, LARGE, NEAR, before, leader, wanted } = await import('../src/core/leader.js'), { TOWERS } = await import('../src/instruments/build/tower.js'), { BATON } = await import('../src/core/arm.js'), { parse } = await import('../src/core/score.js'), { follow } = await import('../src/core/beat.js'), { countIn } = await import('../src/core/timing.js'); // after crowd.mjs, which tells node where three.js is
+const { ABOVE, FLAT, LARGE, NEAR, before, leader, wanted } = await import('../src/core/leader.js'), { TOWERS } = await import('../src/instruments/build/tower.js'), { BATON } = await import('../src/core/arm.js'), { parse } = await import('../src/core/score.js'), { follow } = await import('../src/core/beat.js'), { countIn } = await import('../src/core/timing.js'), { endOf, segmentsOf } = await import('../src/core/rehearsal.js'); // after crowd.mjs, which tells node where three.js is
 const score = parse(fs.readFileSync(new URL(`../data/scores/${ensembles.find(e => e.id === 'vienna-1781').piece.score}.abc`, import.meta.url), 'utf8'));
 /** He leads two bars and the piece ends. shape: what one sees of him and his tower. */
 const part = (t, still) => {
@@ -27,6 +27,22 @@ test('he counts from the middle too and at another speed, but not when the music
 });
 test('a stop in the count takes the number away at once, and a visitor without motion has the number and a figure that stands still', t => {
   const { seen, boss } = play(t, { stop: 20 }); assert.deepEqual(seen, [1, null]); assert.ok(!boss.counting && !boss.goes); const still = play(t, { still: true }); assert.deepEqual(still.seen, [1, 2, 1, 2, null]); assert.ok(still.poses.every(p => same(p, still.poses[0]))); assert.ok(still.lead > -still.strokes[0].start + .1, 'no number while the instruments load');
+});
+/** The visitor has chosen segments, and here he can change that. acts: [[second of the line, what(count, second)]]. */
+const choose = (t, where, acts = [], how = {}) => {
+  const { eng, seen, spoken, draw } = sheet(t), boss = leader({ eng, kit, still: how.still }, { era: 4, people: 4, turns: true }), segments = segmentsOf(JSON.parse(fs.readFileSync(new URL('../data/scores/index.json', import.meta.url), 'utf8')).pieces.find(p => p.id === ensembles.find(e => e.id === 'vienna-1781').piece.score), score), c = boss.begin(score, how.from ?? 0, 1, null, false, { segments, who: null, where }), t0 = sheet.now, line = () => c.from + (sheet.now - t0) / 1000 - c.lead, told = [], poses = []; let plan = c; t.after(() => { wanted.on = true; });
+  boss.follow({ time: () => 0, line }); for (let i = 0; i < 60000; i++) { const T = line(); if (T > endOf(plan.blocks.at(-1))) break; if (acts[0]?.[0] <= T) { const next = acts.shift()[1](c, T); if (next) c.take(plan = next); } told.push([T, boss.counting, boss.says, boss.goes]); draw(); boss.tick(); sheet.now += 1000 / 30; } return { c, plan, segments, seen, spoken, told, boss };
+};
+test('he counts each block of the segments that the visitor chose, with his sentence, and there the music does not go on without him', t => {
+  const { c, seen, spoken, told } = choose(t, [0, 2]), [a, b] = c.blocks, end = endOf(a), at = T => told.findLast(q => q[0] <= T), one = c.strokes.filter(s => s.start < 0).length, two = c.strokes.length - one; assert.equal(c.blocks.length, 2); assert.ok(one > 1 && two > 1); assert.equal(seen.filter(Number).length, one + two, `${seen}`); assert.equal(seen.at(-1), null); assert.equal(spoken.length, 2);
+  assert.deepEqual(at(end - .1).slice(1), [false, null, true]); assert.deepEqual(at(end + .2).slice(1), [false, null, false], 'the breath'); assert.ok(at(b.at - .2)[1] && /^The MetroGnome counts \d beats/.test(at(b.at - .2)[2]) && !at(b.at - .2)[3]); assert.deepEqual(at(b.at + .2).slice(1), [false, null, true]);
+});
+test('after a change he counts the new choice in, a second change keeps what the first one said, and without him there is a breath only', t => {
+  const who = new Set([0]), { plan, seen, told } = choose(t, null, [[1, (c, T) => c.turn({ who }, T + 1)]]), [, b] = plan.blocks; assert.equal(plan.blocks.length, 2); assert.equal(seen.filter(Number).length, plan.strokes.length); assert.ok(told.some(q => q[0] > 0 && q[1])); assert.ok(b.who.has(0) && !b.who.has(1));
+  const two = choose(t, null, [[1, c => { c.turn({ who }, 2); return c.turn({ where: [1] }, 2); }]]).plan; assert.ok(two.blocks.at(-1).who?.has(0)); const off = choose(t, [0, 2], [[1, (c, T) => { wanted.on = false; return c.turn({}, T + 1); }]]); assert.equal(off.plan.blocks[1].counted, null); assert.ok(off.plan.blocks[1].at > endOf(off.plan.blocks[0]) + 1); assert.ok(off.told.every(q => q[0] < 0 || !q[1]));
+});
+test('another place in the count of a join: each knock that still comes has its number, and no old number stands there before the new count', t => {
+  const [, b] = choose(t, [0, 2]).c.blocks; for (const before of [1.3, .9, .5]) { const { plan, seen } = choose(t, [0, 2], [[b.at - before, (c, T) => c.turn({ where: [0, 1] }, T + .2)]]); assert.notEqual(plan.blocks[1].from, b.from); assert.deepEqual(seen.filter(Number), plan.beats.filter(q => q.count).map(q => q.say)); }
 });
 test('with the settings of a first visit each piece begins with his count, on the stage and as a score, also where he has no room or where nothing moves', t => {
   const list = JSON.parse(fs.readFileSync(new URL('../data/scores/index.json', import.meta.url), 'utf8')).pieces, { eng } = sheet(t), stages = ensembles.filter(e => e.piece?.score); assert.ok(wanted.on); assert.ok(list.length >= 30 && stages.length >= 9); for (const e of stages) assert.ok(list.some(p => p.id === e.piece.score), `${e.id} plays a piece of this list`);

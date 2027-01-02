@@ -99,7 +99,7 @@ An instrument of a living tradition gets single notes and single strokes only. N
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes, echo })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend, grow }`. `bend` is how many half steps a note lies beside its key. `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes, blocks, spans, turn, take, echo })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend, grow }`. `bend` is how many half steps a note lies beside its key. `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
@@ -114,6 +114,7 @@ An instrument of a living tradition gets single notes and single strokes only. N
 | `until` | It does not end before this second | It ends with the last note |
 | `loud` | A gain for all notes, for players behind the visitor | 1 |
 | `strokes` | Clicks of the MetroGnome, `{ role, start, gain }`, exact to the sample. Those of a count have a `start` before `from`, and `lead` must have room for them | |
+| `blocks`, `spans`, `turn`, `take` | Some players, some segments, and a change while the music plays. They come from `begin()` of `src/core/leader.js`, see [A choice of the visitor](#a-choice-of-the-visitor) | The whole piece with everybody |
 | `echo` | Gets what the loudspeaker plays, `(samples, second, rate)`, each half second as soon as it is mixed. See [The ear](#the-ear) | |
 | `patience` | Milliseconds until the next recording must be there. While they arrive, the music waits for all of them | 6000, in the way for Firefox on Android 20000 |
 
@@ -160,7 +161,7 @@ A sound in one ear only is tiring, most of all a high one in headphones. In a ro
 - **Nobody sits farther out than `SIDE`.** There the near ear gets three quarters of the power and the other one a quarter, so 4.8 dB less. It is the only number for this limit. The stage is drawn as wide as before; in the sound all seats are nearer together in the same proportion.
 - **All who play together are as strong on the left as on the right.** `balance()` adds the power of all notes that one hears, over all of their time, as BS.1770 weighs it. It is the same power from which the mixer sets the loudness. Then all seats move together by the same part of the power. If somebody sits beyond `SIDE` after that, all come nearer to the middle together.
 
-So the order from left to right is always that of the stage. A player who is much louder than all others sits nearest to the middle, and one player alone sits in it. The mixer does this once, before the first note, so nobody moves while the music plays. Only what one hears counts: when some of the players are silent, the others are in balance without them. The gains of the left and the right side of the finished tape stay equal.
+So the order from left to right is always that of the stage. A player who is much louder than all others sits nearest to the middle, and one player alone sits in it. The mixer does this once, before the first note, so nobody moves while the music plays. Only what one hears counts: when some of the players are silent, the others are in balance without them, and a place of the piece that is left out has no part in it. The gains of the left and the right side of the finished tape stay equal.
 
 - Give `perform()` the notes with `hears`, or `ahead()` the silent ones as `silent`, and there is nothing else to do. Who needs the seats without a tape calls `balance(list)` with `{ pan, spread, sum }` for each player who plays, and `seated(seat, balance)` for each seat.
 - What plays live beside the tape gets its seat from the answer of the mixer, and `pan` of `play()` takes it there. In the way with an `<audio>` element it is on the tape itself.
@@ -230,6 +231,34 @@ The room has six early echoes and a net of eight delays (a feedback delay networ
 | `hall` | 1.9 s | Orchestra |
 | `church` | 2.8 s | Church music, organ, choir |
 
+### A choice of the visitor
+
+The visitor can choose some of the players and some segments of the piece, also while the music plays. All of it is one tape and one list of notes. Two tapes never sound together.
+
+`rehearse()` in `src/core/rehearsal.js` makes a line of time from the choice. Segments that stand side by side are one block. Between two blocks there is a join:
+
+1. The music of the block ends at its edge. What sounds then gets quiet in one beat, or in .9 seconds when a beat is longer, and the room rings on.
+2. All breathe for 1.1 seconds or more, in whole beats.
+3. The MetroGnome counts the next block in, with the tempo of that block. Without him the breath has two beats.
+
+- The line has the seconds of the score. The first block stands at its own place, so for the whole piece the line and the score are the same. `line()` of `perform()` gives the second of the line, `time()` the second of the score. `who` says whose music one hears or waits for, `edge` where it begins, `blocks` what the tape still plays from there on, and `rests` is true in a join. A drawing, its words and the printed notes ask these four, and not the choice: a choice can be ahead of the music.
+- A note that is held over the beginning of a block sounds with the rest of its length. A short note from before stays silent, also before an upbeat.
+- How loud, how soft and how fast a block is comes from the whole piece, before something is left out. So a block sounds as it does in the piece.
+- The mixer gets all notes. Those that nobody hears are `past`: they count for the loudness, and they decide which recording comes next.
+
+`change({ who, where })` says a new choice while the music plays:
+
+- It counts when the visitor has not pressed for .6 seconds. So many presses are one change.
+- Before the first sound, the new choice takes the place of the old one. So the visitor hears one count, and not two.
+- Other players come after the next bar line. Another segment comes after the end of the one that sounds. In a count only the music after it changes. `coming` of `perform()` tells the page about it also then.
+- When the visitor changes the speed while a choice is on its way, the music stops and the MetroGnome counts the new choice in at the new speed.
+- The mixer keeps a copy of the tape from before every piece (in the way for Firefox on Android from before every third one). It goes back to one of them, and mixes again from there. Up to the change the new samples are the same as the old ones, so nobody can hear a seam. Do not try a cross-fade instead: the limiter, the room and the turns of the recordings must go on as they were.
+- The new tape can be over sooner than the old one. Then the pieces of the old tape that wait after its end go away. Without this the players of before go on below the new ones.
+- The copies cost memory. In the way with an element they take up to 70 MB for the largest pieces.
+- When the page says it too late, the change comes a bar later. A phone that mixes slower than it plays cannot change its tape. There the music ends at the bar line, and the new choice gets a new tape.
+- A synthesizer that the page plays note by note stops at the same place.
+- The new players take their seats in the join, in a balance of their own: see [Left and right](#left-and-right). When a segment comes behind the one that sounds, there is no join. Then the music goes on, and nobody moves.
+
 ### What one sees
 
 A light must come when the ear hears its note. The sound card is late by 10 to 50 ms, and wireless headphones by 100 to 300 ms. The picture is late too: a drawing is on the screen about one and a half pictures after it began. `Ear` in `clock.js` asks the browser for the time that leaves the loudspeaker. `perform()` tells `on()` and `off()` from `requestAnimationFrame`, in the picture that is nearest to the note.
@@ -287,9 +316,9 @@ sheet.show(); sheet.run(perform(events, sound, { from }), from); sheet.choose(2)
 | `src/core/sheet.js` | Orders the lines ahead of time, puts them on the page, turns them, and moves the light |
 
 - Each event of `parse()` has a `sign`: its place in the text. The engraver writes the same number on the printed note. `ties` names the other signs of a tied note, and `grace` counts the small notes before a note.
-- The light does not use `on()` and `off()` of `perform()`: a sign and a note are not the same thing, for example at a tie. It reads `time()` once in each picture.
+- The light does not use `on()` and `off()` of `perform()`: a sign and a note are not the same thing, for example at a tie. It reads `time()` once in each picture, and `who` for a choice of the visitor.
 - Between two changes the light does nothing. At a change only the signs that begin or end get another color. Nothing is measured or engraved then.
-- Where only one line has room, the start of the next line shows when the last bar begins, as when a player turns half a page.
+- Where only one line has room, the start of the next line shows when the last bar begins, as when a player turns half a page. A line of one bar turns in the middle of this bar.
 
 ## The ear
 

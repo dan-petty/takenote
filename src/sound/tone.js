@@ -13,8 +13,8 @@ export const keyOf = hz => 69 + 12 * Math.log2(hz / 440);
 export const nearest = (tones, hz) => { const n = keyOf(hz), far = ([k, c]) => Math.abs(k + c / 100 - n), [note, cents] = tones.reduce((a, b) => (far(b) < far(a) ? b : a)); return { note, hz: 440 * 2 ** ((note + cents / 100 - 69) / 12) }; };
 /** Starts a sound from zero and ends it in silence, in place, without a corner. rise, fall: seconds. */
 export function shut(data, rate, rise, fall = 0) { const a = Math.round(rise * rate), b = Math.round(fall * rate), n = data.length; for (let i = 0; i < a; i++) data[i] *= .5 - .5 * Math.cos(Math.PI * i / a); for (let i = 0; i < b; i++) data[n - 1 - i] *= Math.sin(i / b * Math.PI / 2) ** 2; return data; }
-/** Random numbers from 0 to 1 that are the same each time for the same seed: a note sounds the same when it comes again. */
-export function dice(seed) { let a = Math.imul(seed, 2654435761) || 1; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+/** Random numbers from 0 to 1 that are the same each time for the same seed: a note sounds the same when it comes again. copy(): the same numbers go on from here. */
+export function dice(seed, a = Math.imul(seed, 2654435761) || 1) { const roll = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; roll.copy = () => dice(0, a); return roll; }
 /** One seed for dice() from some whole numbers: when only one of them is another one, the seed is another one too. */
 export const seedOf = (...numbers) => numbers.reduce((s, n) => { s = Math.imul(s ^ n, 2654435761); return s ^ (s >>> 15); }, 1);
 /** Random numbers around 0 with a spread of 1, nearly normal. */
