@@ -73,7 +73,7 @@ export class Tape {
   }
   /** Mixes one more block. */
   block() {
-    const from = this.mixed * BLOCK, { sides: [l, r, wet], waiting, voices, gain, free } = this, left = new Float32Array(BLOCK), right = new Float32Array(BLOCK); l.fill(0); r.fill(0); wet.fill(0); let n = 0; while (n < waiting.length && waiting[n].at < from + BLOCK) n++; if (n) voices.push(...waiting.splice(0, n));
+    const from = this.mixed * BLOCK, { sides: [l, r, wet], waiting, voices, gain, free } = this, left = new Float32Array(BLOCK), right = new Float32Array(BLOCK); l.fill(0); r.fill(0); wet.fill(0); let n = 0; while (n < waiting.length && waiting[n].at < from + BLOCK) n++; for (const v of waiting.splice(0, n)) { const last = v.life?.meet && voices.findLast(o => o.life?.meet && o.life.who === v.life.who); if (last) v.life.meet(last.life, v.at - last.at, v.from * v.sound.step); voices.push(v); }
     const some = own => { for (const v of voices) if (v.own === own) v.on = this.play(v, from, l, r, wet); }; if (this.amps.size) this.amplify(from, l, r, wet); some(false); free?.hear(l, r); some(true); free?.play(l, r, wet);
     let k = 0; for (const v of voices) if (v.on) voices[k++] = v; voices.length = k; this.room?.play(wet, l, r); let top = 0; for (let i = 0; i < BLOCK; i++) { const p = Math.abs(left[i] = l[i] * gain), q = Math.abs(right[i] = r[i] * gain); if (p > top) top = p; if (q > top) top = q; } this.still = top < 1e-4 ? this.still + BLOCK : 0; this.limiter.see(left, right, top); this.out.push([left, right]); this.mixed++;
   }
@@ -92,8 +92,8 @@ export class Tape {
       if (shaped) for (let j = 0; j < m; j++) one[i + j] = y[k + j]; else this.mix(v, y, k, i, m, loud(i), loud(i + m), l, r, wet); i += m;
     }
     if (!shaped) return v.stop > from + BLOCK;
-    if (up) { const g = EASE / rise; for (let j = a, to = Math.min(b, rise - begun); j < to; j++) { const x = (begun + j) * g, i = x | 0; one[j] *= ease[i] + (x - i) * (ease[i + 1] - ease[i]); } }
-    if (down) { const g = EASE / fall, two = !v.bound; for (let j = Math.max(a, end - from); j < b; j++) { const x = (end + fall - from - j) * g, i = x | 0, e = ease[i] + (x - i) * (ease[i + 1] - ease[i]); one[j] *= two ? e * e : e; } }
+    if (up) { const g = EASE / rise; for (let j = a, to = Math.min(b, rise - begun); j < to; j++) { const x = (begun + j) * g, i = x | 0, e = ease[i] + (x - i) * (ease[i + 1] - ease[i]); one[j] *= v.life?.one ? e * e : e; } }
+    if (down) { const g = EASE / fall, two = !v.bound || v.life?.one; for (let j = Math.max(a, end - from); j < b; j++) { const x = (end + fall - from - j) * g, i = x | 0, e = ease[i] + (x - i) * (ease[i + 1] - ease[i]); one[j] *= two ? e * e : e; } }
     if (ends) { const g = EASE / v.soft; for (let j = Math.max(a, v.cut - from); j < b; j++) { const x = Math.min(EASE, (v.cut + v.soft - from - j) * g), i = x | 0, e = ease[i] + (x - i) * (ease[i + 1] - ease[i]); one[j] *= e * e; } }
     this.mix(v, one, a, a, b - a, loud(a), loud(b), l, r, wet); return v.stop > from + BLOCK;
   }

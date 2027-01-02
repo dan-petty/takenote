@@ -2,7 +2,7 @@
 // With each: n, it keeps how the tape was before each n-th piece. Then { lot, back, x, cut, notes, others, strings, samples } changes what comes from sample x on: the tape goes back to the piece `back`, and up to x it is the same again, sample by sample. goes: the music goes on over x without a join, so nobody moves. keep: the first piece that can still change.
 // With flow: { groups, most, seam }, somebody conducts, and nobody knows yet when the notes come: { next, start, stop, loud } says it for each piece, see flow.js. First the answers { turn, made } tell how much is ready, from 0 to 1.
 import { makes, parts } from './acoustic.js';
-import { alive, moves, seedFor, swaying } from './alive.js';
+import { alive, moves, seedFor, study } from './alive.js';
 import { BREATH, held, PEAK } from './amp.js';
 import { Answer } from './answer.js';
 import { Flow, highest } from './flow.js';
@@ -81,8 +81,8 @@ export function mixer(reply) {
   const sit = ns => { for (const n of ns) if (!n.peak) { Object.assign(n, seated(n, seats)); if (n.side) { n.gain *= ears(n.pan)[+(n.side > 0)]; n.pan = n.side; } } }, strings = m => m.strings?.map(s => ({ ...s, ...seated(s, seats) }));
   /** A note of a block that stands later on the tape than in the piece. `was` is its place in the piece: there it sounds the same. And a note that began before its block stands where one begins to hear it: `over` is what lies before that. */
   const placed = l => l.filter(n => !n.past).map(n => (n.lies || n.opens != null ? { ...n, was: n.at, at: (n.opens ?? n.at) + (n.lies || 0), end: n.end + (n.lies || 0), over: n.opens == null ? 0 : n.opens - n.at } : n));
-  /** A vibrato needs to know how a recording moves by itself. This is found before the music begins, and not at the first note. */
-  const still = notes => { for (const n of notes) if (n.vibrato && !n.past) for (const { key, hz } of n.sounds) if (key && hz) swaying(samples.get(key), hz, tape.rate); };
+  /** See study() in alive.js. */
+  const still = notes => { for (const n of notes) if (n.vibrato && !n.past) for (const { key, hz } of n.sounds) if (key && hz) study(n, samples.get(key), hz, tape.rate); };
   /** The visitor has changed his choice. Nothing before sample x is another one: what sounds there ends at m.cut, or goes on. */
   const change = m => {
     lot = m.lot; if (m.back < pieces) { ({ tape, notes, head } = kept.get(m.back)); tape.again(); pieces = m.back; } for (const k of kept.keys()) if (k >= pieces) kept.delete(k); for (const { key, data, loop } of m.samples) samples.set(key, { data, loop, ...profile(inside(data), m.rate, loop), hit: hit(inside(data), m.rate) });
