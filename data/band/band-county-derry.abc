@@ -8,8 +8,8 @@ M:4/4
 L:1/8
 Q:1/4=60
 V:Vn name="Violin" clef=treble
-V:Hp name="Celtic harp" clef=treble loud=-4
-V:Vc name="Cello" clef=bass loud=-3
+V:Hp name="Celtic harp" clef=treble loud=-9
+V:Vc name="Cello" clef=bass loud=-5
 K:Eb
 V:Vn
 !p!DEF | G3F GcBG | FEC2 zEGA | B3c BGEG | F4 zDEF |

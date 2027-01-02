@@ -9,8 +9,8 @@ M:6/8
 L:1/8
 Q:3/8=56
 V:Rc name="Alto recorder" clef=treble
-V:Lu name="Lute" clef=treble loud=-3
-V:Gb name="Viola da gamba" clef=bass loud=-2
+V:Lu name="Lute" clef=treble loud=-7
+V:Gb name="Viola da gamba" clef=bass loud=-5
 K:Em
 V:Rc
 !p!e | g2a b>c'b | a2f d>!breath!ef | g2e e>^de | f2^d !breath!B2e |
@@ -23,7 +23,7 @@ z | !p![G,B,E]2B, [B,E]2G | [A,DF]2D [F,A,D]2A, | [G,B,E]2B, [G,B,E]2B, | [F,B,^
 !mp!G,B,D B,DG | DFA F,A,D | B,EG G,B,E | F,B,^D F,B,^D |
 G,B,D B,DG | F,A,D F,A,D | !p!B,EG F,B,^D | [E,G,B,E]3- [E,G,B,E]2 |]
 V:Gb
-z | !mp!E,3 G,3 | D,3 F,3 | E,3 E,2F, | B,,3 B,,3 |
+z | !p!E,3 G,3 | D,3 F,3 | E,3 E,2F, | B,,3 B,,3 |
 E,3 G,3 | D,3 F,3 | E,3 B,,3 | E,3- E,2z |
-!mf!G,,3- G,,3 | D,3 F,3 | E,3 E,2F, | B,,3 B,,2A,, |
-G,,3- G,,3 | D,3 F,,3 | !mp!E,,3 B,,3 | E,,3- E,,2 |]
+!mp!G,,3- G,,3 | D,3 F,3 | E,3 E,2F, | B,,3 B,,2A,, |
+G,,3- G,,3 | D,3 F,,3 | !p!E,,3 B,,3 | E,,3- E,,2 |]

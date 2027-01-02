@@ -10,7 +10,7 @@ L:1/8
 Q:1/4=72
 V:Ob name="Oboe" clef=treble
 V:Fl name="Flute" clef=treble loud=-3
-V:Gt name="Classical guitar" clef=treble loud=-4
+V:Gt name="Classical guitar" clef=treble loud=-8
 V:Vc name="Cello" clef=bass loud=-3
 K:Dm
 V:Ob
