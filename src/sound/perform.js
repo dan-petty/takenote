@@ -32,7 +32,7 @@ export function perform(events, sound, { from = 0, speed = 1, on, off, change, e
   const line = p => { const q = laid.findLast(q => q.starts <= p + 1e-9); return !q ? from + p - p0 : p < q.ends ? score(p - q.by) + (q.b.at - q.b.from) : endOf(q.b) + p - q.ends; }, back = t => { const q = laid.findLast(q => q.b.at <= t + 1e-9); return !q ? p0 + t - from : t < endOf(q.b) ? at(q.b.from + t - q.b.at) + q.by : q.ends + t - endOf(q.b); };
   const spot = (t, count) => { if (whole) return count ? t : Math.max(from, t); const s = placeOf(blocks, t), next = blocks[s.block]; return count && s.rests && next?.at > t && (t >= next.counts || !s.block) ? s.at - (next.at - t) : s.at; }, here = () => { if (t0 === null) return stands; const t = line(players(ear.seen(picture()))); return (high = t < high && t > high - BACK * speed ? high : t); };
   const look = (now = picture()) => {
-    if (over || t0 === null) return; looked = now; let fresh = false; const t = players(ear.seen(now)), near = players(ear.near(now)); if (near < p0) return; // in the upbeat nothing is lit
+    if (over || t0 === null) return; looked = now; let fresh = false; const t = players(ear.seen(now)), near = players(ear.near(now)); if (near < laid[0].starts) return; // in the upbeat nothing is lit
     for (const n of playing) if (Math.max(overAt(n), n.start + (n.dur ? 0 : SHOWN)) <= near) { playing.delete(n); off?.(n.e); fresh = true; }
     for (; begun < list.length && onset(list[begun]) <= near; begun++) { const n = list[begun]; if (!n.dur || overAt(n) > near) { playing.add(n); on?.(n.e); fresh = true; } }
     if (fresh) change?.(); if (t >= last && !busy) { halt(); end?.(); }
@@ -64,18 +64,22 @@ export function perform(events, sound, { from = 0, speed = 1, on, off, change, e
     const all = await packed(blocks.at(-1)?.who); if (over) return;
     const t = await sound.ahead(all.filter(m => m.own), { room: place.room, loud, echo, silent: all.filter(m => !m.own) }); if (over) return t.stop(); tape = t; live = t.rest.map(seat); if (t.reel) t.reel.cut = () => { if (!over) { halt(); (cut ?? end)?.(); } };
   };
+  /** The notes and the knocks of the blocks, before the first one sounds. */
+  const lines = strokes => { laid = lay(blocks); list = heard(laid); clicks = ticks(strokes.filter(s => s.start >= from - lead * speed - 1e-6)); last = list.reduce((t, n) => Math.max(t, overAt(n)), Math.max(p0, at(until))); live = mine = inTime([...list.filter(n => hears(n.e)), ...clicks]); };
   /** What must be there before the first note: how the players shape the piece, and their recordings. A press on Play must not stop the page, so all of it comes in small steps. */
   const ready = async () => {
-    await pause(); ({ notes, at, back: score } = await gently(shaped(events, { bars, free }))); await pause(); if (over) return; p0 = at(from); base = early = p0 - lead * speed; laid = lay(blocks); list = heard(laid); clicks = ticks(strokes.filter(s => s.start >= from - lead * speed - 1e-6)); last = list.reduce((t, n) => Math.max(t, overAt(n)), Math.max(p0, at(until))); live = mine = inTime([...list.filter(n => hears(n.e)), ...clicks]); await pause();
+    await pause(); ({ notes, at, back: score } = await gently(shaped(events, { bars, free }))); await pause(); if (over) return; p0 = at(from); base = early = p0 - lead * speed; lines(strokes); await pause();
     let wait = 0, give; const tired = new Promise(r => { give = r; }), next = () => { clearTimeout(wait); wait = setTimeout(give, patience); }, all = []; next(); // a recording that does not come must not hold up the others
     const load = function* () { for (const id of new Set([...notes, ...clicks].map(n => soundOf(n.e)))) { all.push(Promise.resolve(sound.ready?.(id)).then(next, next)); yield Promise.allSettled([sound.about?.(id)]); /* only then ready() has asked for its files */ } }; await Promise.race([tired, gently(load()).then(() => Promise.all(all))]); clearTimeout(wait);
   };
   /** The tape runs from `early` on. */
   const go = () => { if (over) return; const begins = ctx.currentTime + .08; t0 = begins; base = early; high = -Infinity; tape?.start(begins); timer ??= setInterval(beat, step); beat(); if (frames && !over && !ask) ask = frames(frame); };
   const mixed = () => { if (!over && sound.ahead) return mix().catch(e => console.warn(e.message)); };
+  /** As long as nothing sounds, another choice takes the place of the first one, and he counts only this one. */
+  const first = async () => { do { const next = wish && turn(wish, stands - 1e-3); wish = null; if (next && next.differs !== Infinity) { ({ blocks, spans } = next); lines(next.strokes); take?.(next); } await mixed(); } while (wish && !over); go(); };
   /** The visitor has rested for a moment: his last choice counts from the next bar or segment on. What a slow page does not say in time comes a bar later. */
   const turned = async () => {
-    if (over || busy || !wish) return; if (t0 === null) { due = setTimeout(turned, 100); return; } const asked = wish; wish = null; busy = true;
+    if (over || busy || !wish || t0 === null /* see first() */) return; const asked = wish; wish = null; busy = true;
     for (let wait = 0; !over; wait += .5) {
       const from = performance.now(), can = tape?.can, soon = can ? early + tape.soon(wait) * speed : players(ctx.currentTime) + (LIVE + wait) * speed, next = turn(asked, line(soon)); if (next.differs === Infinity) break;
       const was = { blocks, spans, laid, list, clicks }, x = back(next.differs), old = list.filter(n => n.w < x - 1e-3), knocks = clicks.filter(n => n.start < x - 1e-3); ({ blocks, spans } = next); laid = lay(blocks); const q = laid.findLast(q => q.starts < x - 1e-3), lasts = old.filter(n => n.opens === q?.opens && n.by === q.by), had = lasts.map(n => ({ n, dur: n.dur, cut: n.cut })); list = [...old, ...heard(laid).filter(n => n.w >= x - 1e-3)]; clicks = [...knocks, ...ticks(next.strokes.filter(s => s.start >= next.differs - 1e-6))]; for (const n of lasts) ending(n, q);
@@ -91,7 +95,7 @@ export function perform(events, sound, { from = 0, speed = 1, on, off, change, e
     while (!over && players(ctx.currentTime) < x) await new Promise(r => { setTimeout(r, Math.max(10, Math.min(200, (x - players(ctx.currentTime)) / speed * 1000))); }); if (over) return;
     tape.stop(); stands = line(x); t0 = null; early = x; tape = null; const all = list, knocks = clicks; list = list.filter(n => n.w >= x - 1e-3); clicks = clicks.filter(n => n.start >= x - 1e-3); live = mine = inTime([...list.filter(n => hears(n.e)), ...clicks]); sent = begun = 0; if (!list.length) { halt(); return void end?.(); } await mixed(); go();
   };
-  ready().then(mixed).then(go);
+  ready().then(first);
   return { stop() { if (over) return; halt(); tape?.stop(); for (const v of voices.keys()) v?.stop?.(); sound.silence?.(); /* a note that was handed over with its length has no end before its time: only this ends a long one at once */ }, look, time: count => spot(here(), count), heard: stamp => (t0 === null ? stands : line(players(ear.at(stamp)))), line: here, place: () => placeOf(blocks, here()), get who() { return blocks[placeOf(blocks, here()).block]?.who ?? null; }, get edge() { return blocks[placeOf(blocks, here()).block]?.edge ?? from; }, get blocks() { return blocks.slice(Math.max(0, placeOf(blocks, here()).block)); }, get rests() { return !whole && placeOf(blocks, here()).rests; },
     change(next) { if (over || !turn) return; wish = { ...wish, ...next }; clearTimeout(due); due = setTimeout(turned, CALM); }, get coming() { if (coming && here() >= coming.at - 1e-3) coming = null; return coming; }, get going() { return !over; }, get waiting() { return !over && t0 === null; } };
 }

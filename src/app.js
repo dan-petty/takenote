@@ -16,6 +16,7 @@ import { pageOf } from './core/pages.js';
 import { dataFile } from './core/files.js';
 import { el, tellUs } from './core/notes.js';
 import { details, place, report, system } from './core/report.js';
+import './core/onward.js';
 
 const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), stage = $('stage'), root = document.documentElement;
 const shot = q.has('shot'), still = shot || matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) root.dataset.still = ''; // shot: for a picture that must look the same each time

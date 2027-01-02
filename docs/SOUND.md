@@ -300,8 +300,11 @@ The visitor can choose some of the players and some segments of the piece, also 
 `change({ who, where })` says a new choice while the music plays:
 
 - It counts when the visitor has not pressed for .6 seconds. So many presses are one change.
-- Other players come after the next bar line. Another segment comes after the end of the one that sounds. In a count only the music after it changes.
+- Before the first sound, the new choice takes the place of the old one. So the visitor hears one count, and not two.
+- Other players come after the next bar line. Another segment comes after the end of the one that sounds. In a count only the music after it changes. `coming` of `perform()` tells the page about it also then.
+- When the visitor changes the speed while a choice is on its way, the music stops and the MetroGnome counts the new choice in at the new speed.
 - The mixer keeps a copy of the tape from before every piece (in the way for Firefox on Android from before every third one). It goes back to one of them, and mixes again from there. Up to the change the new samples are the same as the old ones, so nobody can hear a seam. Do not try a cross-fade instead: the limiter, the room and the turns of the recordings must go on as they were.
+- The new tape can be over sooner than the old one. Then the pieces of the old tape that wait after its end go away. Without this the players of before go on below the new ones.
 - The copies cost memory. In the way with an element they take up to 70 MB for the largest pieces.
 - When the page says it too late, the change comes a bar later. A phone that mixes slower than it plays cannot change its tape. There the music ends at the bar line, and the new choice gets a new tape.
 - A synthesizer that the page plays note by note stops at the same place.
