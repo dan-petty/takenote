@@ -288,12 +288,14 @@ The visitor can choose some of the players and some segments of the piece, also 
 
 `rehearse()` in `src/core/rehearsal.js` makes a line of time from the choice. Segments that stand side by side are one block. Between two blocks there is a join:
 
-1. The music of the block ends at its edge. What sounds then gets quiet in one beat, or in .9 seconds when a beat is longer, and the room rings on.
+1. The music of the block ends at its edge. What sounds then gets quiet in one beat, or in .9 seconds when a beat is longer, and the room rings on. Meanwhile a bend, a vibrato and a breath go on.
 2. All breathe for 1.1 seconds or more, in whole beats.
 3. The MetroGnome counts the next block in, with the tempo of that block. Without him the breath has two beats.
 
 - The line has the seconds of the score. The first block stands at its own place, so for the whole piece the line and the score are the same. `line()` of `perform()` gives the second of the line, `time()` the second of the score. `who` says whose music one hears or waits for, `edge` where it begins, `blocks` what the tape still plays from there on, and `rests` is true in a join. A drawing, its words and the printed notes ask these four, and not the choice: a choice can be ahead of the music.
-- A note that is held over the beginning of a block sounds with the rest of its length. A short note from before stays silent, also before an upbeat.
+- A note that is held over the beginning of a block is the same note as in the piece, and one begins to hear it in its middle. It goes whole to the mixer, and `opens` says from which second on one hears it. So its pitch, its vibrato, its breath or bow, its crescendo and the hands of the harmonica go on from the right moment, and nothing of it begins again. The sound comes softly, in .04 seconds. The mixer follows the part that nobody hears and calculates no samples for it. Where most players hold a note, in the middle of Bayreuth 1876, this takes .1 seconds on a computer.
+- A string that is plucked or struck has no middle to begin in. It is struck again at the beginning, for the rest of the note. A synthesizer and an instrument with a drone begin there too, because the page plays them itself. When less than .08 seconds are left of a note, it stays silent, also before an upbeat.
+- The first note behind a count or a jump begins by itself. A singer who is alone and the player of the blues harmonica take a new breath for it, also where the note joins the one before in the piece. Each note after it is as in the piece.
 - How loud, how soft and how fast a block is comes from the whole piece, before something is left out. So a block sounds as it does in the piece.
 - The mixer gets all notes. Those that nobody hears are `past`: they count for the loudness, and they decide which recording comes next.
 
@@ -303,12 +305,12 @@ The visitor can choose some of the players and some segments of the piece, also 
 - Before the first sound, the new choice takes the place of the old one. So the visitor hears one count, and not two.
 - Other players come after the next bar line. Another segment comes after the end of the one that sounds. In a count only the music after it changes. `coming` of `perform()` tells the page about it also then.
 - When the visitor changes the speed while a choice is on its way, the music stops and the MetroGnome counts the new choice in at the new speed.
-- The mixer keeps a copy of the tape from before every piece (in the way for Firefox on Android from before every third one). It goes back to one of them, and mixes again from there. Up to the change the new samples are the same as the old ones, so nobody can hear a seam. Do not try a cross-fade instead: the limiter, the room and the turns of the recordings must go on as they were.
+- The mixer keeps a copy of the tape from before every piece (in the way for Firefox on Android from before every third one). All that the tape remembers is in it: the room, the limiter, the place of each note in its lines and in its loop, and the hands, the tubes and the echo of the amplifier. It goes back to one of them, and mixes again from there. Up to the change the new samples are the same as the old ones, so nobody can hear a seam. (One thing differs: a last note whose slide to the next one does not come any more. That is 100 dB below full scale.) Do not try a cross-fade instead: the limiter, the room and the turns of the recordings must go on as they were.
 - The new tape can be over sooner than the old one. Then the pieces of the old tape that wait after its end go away. Without this the players of before go on below the new ones.
-- The copies cost memory. In the way with an element they take up to 70 MB for the largest pieces.
+- The copies cost memory, mostly for the sounds that they still need. In the way with an element they take up to 70 MB for the largest pieces, and 4 MB for the blues, where less than 1 MB is for the amplifier. To make them takes a thousandth of a second for each second of music, or less.
 - When the page says it too late, the change comes a bar later. A phone that mixes slower than it plays cannot change its tape. There the music ends at the bar line, and the new choice gets a new tape.
 - A synthesizer that the page plays note by note stops at the same place.
-- The new players take their seats in the join, in a balance of their own: see [Left and right](#left-and-right). When a segment comes behind the one that sounds, there is no join. Then the music goes on, and nobody moves.
+- The new players take their seats in the join, in a balance of their own: see [Left and right](#left-and-right). When a segment comes behind the one that sounds, there is no join. Then the music goes on, and nobody moves. The last note is on the tape already, so it does not lead into the next one: a singer who is alone takes a breath there, and for a tenth of a second he is 2 to 4 dB softer.
 
 ### What one sees
 
