@@ -2,6 +2,7 @@
 // The first half is plain arithmetic, so that node can test it. The second half joins the nodes of the browser. See docs/SOUND.md for the form of a recipe.
 import { Gate, homes, opening } from './gate.js';
 import { SIDE } from './sides.js';
+import { fretted, sieve, string } from './steel.js';
 const TAU = 2 * Math.PI, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), db = v => 10 ** (v / 20);
 /** Noise that is the same each time: a function that gives numbers from -1 to 1. */
 export const dice = (seed = 1) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 2147483648 - 1; };
@@ -41,32 +42,7 @@ export function toneStack({ treble: t = .7, middle: m = .5, bass: l = .3 } = {},
   const a3 = l * m * (C1 * C2 * C3 * R1 * R2 * R3 + C1 * C2 * C3 * R2 * R3 * R4) - m * m * (C1 * C2 * C3 * R1 * R3 * R3 + C1 * C2 * C3 * R3 * R3 * R4) + m * (C1 * C2 * C3 * R3 * R3 * R4 + C1 * C2 * C3 * R1 * R3 * R3 - C1 * C2 * C3 * R1 * R3 * R4) + l * C1 * C2 * C3 * R1 * R2 * R4 + C1 * C2 * C3 * R1 * R3 * R4;
   const turn = (k0, k1, k2, k3) => [k0 + k1 * c + k2 * c * c + k3 * c ** 3, 3 * k0 + k1 * c - k2 * c * c - 3 * k3 * c ** 3, 3 * k0 - k1 * c - k2 * c * c + 3 * k3 * c ** 3, k0 - k1 * c + k2 * c * c - k3 * c ** 3], b = turn(0, b1, b2, b3), a = turn(1, a1, a2, a3); return { b: b.map(v => v / a[0]), a: a.map(v => v / a[0]) };
 }
-/** One filter over a list of samples. */
-function sieve(x, type, hz, q, rate) {
-  const w = TAU * Math.min(hz, rate * .45) / rate, c = Math.cos(w), k = Math.sin(w) / 2 / q, a0 = 1 + k, b = type === 'low' ? [(1 - c) / 2, 1 - c, (1 - c) / 2] : type === 'high' ? [(1 + c) / 2, -1 - c, (1 + c) / 2] : [k, 0, -k], [b0, b1, b2] = b.map(v => v / a0), a1 = -2 * c / a0, a2 = (1 - k) / a0; let p = 0, r = 0;
-  for (let i = 0; i < x.length; i++) { const v = x[i], y = b0 * v + p; p = b1 * v - a1 * y + r; r = b2 * v - a2 * y; x[i] = y; } return x;
-}
-
-// ---------- Strings and tines before a magnet ----------
-/**
- * A plucked string above the magnets of a pickup. All places are shares of the string from the bridge: pluck, and pickups as a list. width: how much of the string one magnet hears, pick: how wide the pick is.
- * ring: seconds until the lowest partial is 60 dB softer, dull: the same at 4 kHz. stiff: 0 to .5, a stiff string has partials that are too high.
- */
-export function string({ hz, rate, seconds = 5, pluck = .2, pickups = [.25], width = .02, pick = .008, ring = 6, dull = 1, stiff = 0 }) {
-  const n = rate / hz, w = TAU / n, g = 10 ** (-3 / (hz * ring)), r = 10 ** (-3 / hz * Math.max(0, 1 / dull - 1 / ring)), q = Math.min(.5, (1 - r * r) / (1 - Math.cos(TAU * Math.min(4000, rate * .4) / rate))), s = (1 - Math.sqrt(1 - 2 * q)) / 2, slow = -stiff;
-  const lag = Math.atan2(s * Math.sin(w), 1 - s + s * Math.cos(w)) / w, late = 1 - 2 * Math.atan2(slow * Math.sin(w), 1 + slow * Math.cos(w)) / w, rest = n - lag - 2 * late, L = Math.max(2, Math.floor(rest - .3)), d = rest - L, fit = Math.sin(w * (1 - d) / 2) / Math.sin(w * (1 + d) / 2);
-  const line = new Float64Array(L), sinc = x => (x ? Math.sin(Math.PI * x) / (Math.PI * x) : 1); let top = 0;
-  for (let k = 1; k * hz < Math.min(9000, rate * .42); k++) for (const p of pickups) { // the string moves at the pickup only in the partials that have no still point there
-    const v = Math.sin(k * Math.PI * pluck) / k * sinc(k * pick) * Math.sin(k * Math.PI * p) * sinc(k * width / 2), a = w * k; let x = Math.sin(-Math.PI * k * (pluck + p)), y = Math.cos(-Math.PI * k * (pluck + p)); const cs = Math.cos(a), sn = Math.sin(a); if (Math.abs(v) < 1e-5) continue;
-    for (let i = 0; i < L; i++) { line[i] += v * x; const t = x * cs + y * sn; y = y * cs - x * sn; x = t; }
-  }
-  for (const v of line) top = Math.max(top, Math.abs(v)); for (let i = 0; i < L; i++) line[i] /= top || 1;
-  const len = Math.round(rate * seconds), data = new Float32Array(len), keep = 1 - s; let k = 0, y1 = 0, p1 = 0, q1 = 0, p2 = 0, q2 = 0, p3 = 0, q3 = 0;
-  for (let i = 0; i < len; i++) { const y = line[k]; data[i] = y; const v = g * (keep * y + s * y1); y1 = y; q1 = slow * (v - q1) + p1; p1 = v; q2 = slow * (q1 - q2) + p2; p2 = q1; q3 = fit * (q2 - q3) + p3; p3 = q2; line[k] = q3; k = k + 1 === L ? 0 : k + 1; }
-  const f = Math.min(len >> 1, Math.round(rate * .08)); for (let i = 0; i < f; i++) data[len - 1 - i] *= i / f; return { data };
-}
-/** The string on which a player finds a note at the lowest fret, and how long it still is. open: the notes of the empty strings, scale: their length. */
-export const fretted = (note, open, scale) => { const under = open.filter(o => o <= note), from = under.length ? Math.max(...under) : Math.min(...open), fret = Math.max(0, note - from); return { from, fret, length: scale * 2 ** (-fret / 12) }; };
+// ---------- Tines before a magnet ----------
 /** The steel tine of a Rhodes piano. It swings past a magnet, a little above its middle (offset), and the coil hears how fast the field changes. A harder blow swings wider: the field bends and the tone gets a bark. */
 export function tine({ hz, rate, seconds = 4, force = .8, offset = .45, bell = .1 }) {
   const len = Math.round(rate * seconds), data = new Float32Array(len), wide = .25 + 1.15 * force ** 1.3, a = TAU * hz / rate, b = a * 6.267, die = Math.exp(-1 / (rate * clamp(2.6 * (110 / hz) ** .5, .35, 4))), soft = Math.exp(-1 / (rate * .12)), rise = rate * .0015, [c1, s1, c2, s2] = [die * Math.cos(a), die * Math.sin(a), soft * Math.cos(b), soft * Math.sin(b)]; let u = 0, v = wide, p = 0, q = b < 2.5 ? wide * bell * force : 0, last = 1 / (1 + offset * offset);
@@ -250,7 +226,7 @@ const tube = (drive, bias = .15) => { const z = tanh(bias); return x => tanh(dri
 function mouth(b, from, said, size = 1) { const out = b.gain(1); VOWELS.ah.forEach((_, j) => { const f = b.filter('bandpass', 1000, [5, 9, 11][j]); said.forEach(([t, v], i) => (i ? f.frequency.setTargetAtTime(VOWELS[v][j] * size, b.at + t, .08) : f.frequency.setValueAtTime(VOWELS[v][j] * size, b.at))); b.chain(from, f, b.gain([1, .8, .4][j]), out); }); return out; }
 
 // ---------- Strings with pickups ----------
-/** An electric guitar or a steel guitar as a string and a pickup. scale, pickups and pluck are meters. open: the notes of the empty strings. */
+/** An electric guitar as a string and a pickup. scale, pickups and pluck are meters. open: the notes of the empty strings. */
 function strung(c, { hz, note, open = [40, 45, 50, 55, 59, 64], scale = .648, pickups = [.162], pluck = .12, ring = 7, dull = 1, stiff = .1, seconds = 5 }) {
   const { length } = fretted(Math.round(note), open, scale), high = Math.max(1, hz / 220) ** .6, at = m => clamp(m / length, .02, .5);
   return keep(c, ['string', hz.toFixed(2), scale, pickups, pluck, ring, dull, seconds].join(), () => tape(c, string({ hz, rate: 32000, seconds: Math.min(seconds, 1 + ring / high), pluck: at(pluck), pickups: pickups.map(at), width: .025 / length, pick: .005 / length, ring: ring / high, dull: dull / high ** .5, stiff }).data, 32000));
@@ -355,11 +331,6 @@ export const electric = {
   clavioline(c, out, o) { const b = new Bench(c, out, o), { width = .3, vibrato = [6.3, 24] } = o, { tied } = b.single('clavioline', 0); b.sway(vibrato[0], vibrato[1], b.pitch, { grow: .02 }); b.chain(b.osc(pulse(c, width)), b.filter('highpass', 520, .8), b.gain(1.6), b.shape(tube(1.6, .2), 4), b.filter('peaking', 1500, 1.2, 5), b.filter('lowpass', 4200, 1), b.rise(tied ? .009 : .021, b.at + b.late), b.gate); return b.end(.05); },
   /** A string and a pickup, clean. */
   guitar(c, out, o) { const b = new Bench(c, out, o); b.chain(pickup(b, o), b.gate); return b.end(o.damp ?? .14); },
-  /** A steel bar on the string: it slides from the last note and shakes. swell: the foot opens the loudness after the pluck. */
-  steel(c, out, o) {
-    const b = new Bench(c, out, o), all = state(c), old = all.steel, { swell = 0, scoop = 1, vibrato = [5.2, .006] } = o, near = old && b.at - old.until < 1.5 && old.at <= b.at && Math.abs(Math.log2(old.hz / o.hz)) < .45, from = near ? old.hz / o.hz : 2 ** (-scoop / 12), now = (all.steel = { hz: o.hz, at: b.at, until: Infinity }); b.ends.push(when => { now.until = when; });
-    const s = pickup(b, o, { from, tau: near ? .05 : .035, wait: .015 }), foot = b.gain(swell ? .12 : 1); if (swell) foot.gain.setTargetAtTime(1, b.at + .01, swell); const g = b.gain(0); g.gain.setValueAtTime(0, b.at + .35); g.gain.linearRampToValueAtTime(vibrato[1], b.at + .8); b.osc('sine', vibrato[0], 0, { free: true, to: b.at + 6 }).connect(g); g.connect(b.string.playbackRate); b.chain(s, foot, b.filter('lowpass', 5200, .7), b.gate); return b.end(.2);
-  },
   /** The same string through tubes, tone knobs and a speaker. */
   amplifier(c, out, o) { const b = new Bench(c, out, o); b.chain(amplifier(b, pickup(b, o), o), b.gate); return b.end(.12); },
   /** Two transistors that are far too loud for themselves: the wave becomes almost square, but not the same above and below. */
