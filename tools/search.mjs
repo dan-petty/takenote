@@ -33,13 +33,15 @@ const from = (x, text) => { if (!x.home) return ''; const t = [x.home.place, x.h
 /** What people type who look for a way to join in, by the needs and the ages in its data. What a way was made for is a name of it: "deaf" finds the music by touch and sign before a choir with advice for the deaf. */
 const NEEDS = { eyes: 'blind, low vision', ears: 'deaf, hard of hearing', hand: 'one hand, one arm, amputation, arthritis', strength: 'wheelchair, weak, tremor, shaking hands, disability, disabled', little: 'few movements, paralysis, muscle disease', breath: 'lungs, asthma, COPD', stroke: 'stroke, aphasia', memory: 'dementia, Alzheimer', home: 'at home, housebound, in bed', money: 'free, no money', child: 'parents, family, kids', pain: 'pain, injury', shy: 'shy, stage fright, anxiety', far: 'online, village, countryside', walls: 'neighbors, thin walls, headphones' }, AGED = { baby: 'baby', 'before-school': 'toddler, small child, kids', school: 'child, kids', teens: 'teenager', adults: 'adult', sixty: 'senior, retired, late starter', eighty: 'old age, care home' };
 const about = w => [...new Set([...w.adapt.flatMap(a => a.for || []), ...(w.suits || [])])].map(n => NEEDS[n]).concat(w.for.ages.length < 6 ? w.for.ages.map(a => AGED[a]) : []).filter(Boolean).join(', ');
+/** The segments of the pieces, as a visitor can choose them. */
+const places = new Map(json('scores/index').pieces.map(p => [p.id, p.places]));
 /** Among names that fit equally well the order of the kinds decides: first the things, then what one does, then the questions. */
 export function lists() {
   const known = new Set(topics());
   return [
     { name: 'Instrument', scene: 'field', inner: 'To hear', items: [...lib.values()].map(x => [x, `${section[x.section]}. ${first(x.what)}`]).map(([x, text]) => row(x.id, x.name, `${text} ${from(x, text)}`.trim(), fresh(x.name, [...others(x), ...(ALSO[`field:${x.id}`] || [])]), [...new Set(x.hear.map(h => `${h.work}, ${h.by}`))])) },
     { name: 'Model', scene: 'workshop', inner: 'Part', part: true, items: models.map(m => row(m.id, m.name, 'take apart, exploded view', [], Object.keys(m.parts))) },
-    { name: 'Piece', scene: 'score', items: pieces.map(p => row(p.id, p.name, p.voices.map(v => v.name).join(', '), person(p.by))) },
+    { name: 'Piece', scene: 'score', inner: 'Place', items: pieces.map(p => row(p.id, p.name, p.voices.map(v => v.name).join(', '), person(p.by), (places.get(p.id) ?? []).map(q => q.name))) },
     { name: 'Ensemble', scene: 'stage', items: ensembles.items.map(e => row(e.id, e.name, [e.kind, e.piece && `${e.piece.work}, ${e.piece.by}`].filter(Boolean).join(', '), fresh(e.name, [e.short, ...(ALSO[`stage:${e.id}`] || [])].filter(Boolean)))) },
     { name: 'Tour', scene: 'tour', items: tours.map(t => row(t.id, t.name, t.what)) },
     { name: 'Sound', scene: 'sound', items: Object.entries(TOPICS).filter(([id]) => known.has(id)).map(([id, [name, more, short]]) => row(id, name, more, [short])) },
@@ -50,6 +52,7 @@ export function lists() {
     { name: 'Period', scene: 'field', items: AGES.map((a, i) => row(`period-${a.era}`, a.all ?? a.name, `${a.years}${a.all ? `, ${a.name}` : ''}${i ? AGES[i + 1] ? '' : ', the newest instruments' : ', the oldest instruments'}`)) },
     { name: 'Region', scene: 'world', items: REGIONS.map(r => row(r.id, r.name, [...new Set([...lib.values()].filter(x => x.home?.region === r.id).map(x => x.home.people).filter(Boolean))].join(', '))) },
     { name: 'Map', scene: 'world', items: [row('', 'World: where the instruments come from', 'map, home, country, region, origin'), row('travel', 'How instruments traveled', 'map, family tree, migration, routes')] },
+    { name: 'Page', scene: 'score', items: [row('', 'Score: choose who plays, and what they play', 'solo, alone, mute, one voice, one part, only the strings, section, rehearsal, excerpt, place in the piece, music minus one')] },
     { name: 'Page', scene: 'range', items: [row('', 'Range: the lowest and the highest note', 'compass, pitch, great keyboard, size and pitch'), ...FAMILIES.map(([id, name]) => row(id, `Range: ${name.toLowerCase()}`, 'compass, pitch', FAMILY[id]))] },
   ].filter(k => k.items.length);
 }

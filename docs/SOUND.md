@@ -264,7 +264,7 @@ The visitor can choose some of the players and some segments of the piece, also 
 2. All breathe for 1.1 seconds or more, in whole beats.
 3. The MetroGnome counts the next block in, with the tempo of that block. Without him the breath has two beats.
 
-- The line has the seconds of the score. The first block stands at its own place, so for the whole piece the line and the score are the same. `line()` of `perform()` gives the second of the line, `time()` the second of the score.
+- The line has the seconds of the score. The first block stands at its own place, so for the whole piece the line and the score are the same. `line()` of `perform()` gives the second of the line, `time()` the second of the score. `who` says whose music one hears or waits for, and `rests` is true in a join. A drawing and the printed notes ask these two, and not the choice: a choice can be ahead of the music.
 - A note that is held over the beginning of a block sounds with the rest of its length. A short note from before stays silent, also before an upbeat.
 - How loud, how soft and how fast a block is comes from the whole piece, before something is left out. So a block sounds as it does in the piece.
 - The mixer gets all notes. Those that nobody hears are `past`: they count for the loudness, and they decide which recording comes next.
@@ -336,7 +336,7 @@ sheet.show(); sheet.run(perform(events, sound, { from }), from); sheet.choose(2)
 | `src/core/sheet.js` | Orders the lines ahead of time, puts them on the page, turns them, and moves the light |
 
 - Each event of `parse()` has a `sign`: its place in the text. The engraver writes the same number on the printed note. `ties` names the other signs of a tied note, and `grace` counts the small notes before a note.
-- The light does not use `on()` and `off()` of `perform()`: a sign and a note are not the same thing, for example at a tie. It reads `time()` once in each picture.
+- The light does not use `on()` and `off()` of `perform()`: a sign and a note are not the same thing, for example at a tie. It reads `time()` once in each picture, and `who` for a choice of the visitor.
 - Between two changes the light does nothing. At a change only the signs that begin or end get another color. Nothing is measured or engraved then.
 - Where only one line has room, the start of the next line shows when the last bar begins, as when a player turns half a page.
 

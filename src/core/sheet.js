@@ -61,9 +61,9 @@ export class Sheet {
   /** The limits of this screen: how high the notes may be, and how large they are at most and at least. */
   room() { const phone = Math.min(innerWidth, 1.45 * innerHeight) <= 620 /* also on its side */; return { most: this.keep || innerHeight * .64 * this.big || (innerWidth <= 620 ? clamp(innerHeight * .18, 90, 150) : clamp(innerHeight * .25, 100, 240)), large: phone ? .8 : .95, small: (phone ? .5 : .42) - .12 * this.big }; }
   fits(list = this.rows(null)) { const rows = list.map(r => r[0]), { most, small } = this.room(); return tall(rows, 0, rows[0].bars.length)[1] * small <= most; }
-  /** Who plays: a set of the numbers of players, or null for all. out: the stretches of the music that are left out, [[from, to]] in seconds. Only who plays gets a light and stands among the others, and what one does not hear is pale. The strip stays as high as it is, so that the drawing above it does not move. */
+  /** Who plays: a set of the numbers of players, or null for all. out: the stretches of the music that are left out, [[from, to]] in seconds. Only who plays stands among the others, and what one does not hear is pale. The strip stays as high as it is, so that the drawing above it does not move. */
   only(who = null, out = []) {
-    const same = String([...this.who ?? []].sort()) === String([...who ?? []].sort()), own = who && new Set([...who].flatMap(i => this.parts[i].voices)); Object.assign(this, { who, out }); this.hears(e => !own || own.has(e.voice)); if (!this.box) return void (this.part = null);
+    const same = String([...this.who ?? []].sort()) === String([...who ?? []].sort()), own = who && new Set([...who].flatMap(i => this.parts[i].voices)); Object.assign(this, { who, out, own }); this.hears(); if (!this.box) return void (this.part = null);
     for (const [q, n] of this.nodes) this.veil(q, n); if (!same) { if (this.parts.length > 1) this.which.options[0].textContent = who ? WHO : 'All players'; this.keep = this.music.offsetHeight; this.choose(undefined, true); this.keep = 0; } this.at(this.place, this.on);
   }
   /** part: the number of a player, null for all of them, or nothing for the usual view. fresh: also the same one is another view now. */
@@ -119,8 +119,8 @@ export class Sheet {
   }
 
   // ---- the light ----
-  /** Which notes the visitor hears: only these get a light. */
-  hears(f) { this.spans = lights(this.score.events.filter(f)); this.next = 0; this.live.clear(); this.stale(); }
+  /** voices: those whom one hears now, or null for all, as the music says it. Only they get a light: after a choice the old ones play on to the end of the bar. */
+  hears(voices = this.play?.who) { this.sounds = voices; const own = voices === undefined ? this.own : voices; this.spans = lights(this.score.events.filter(e => !own || own.has(e.voice))); this.next = 0; this.live.clear(); this.stale(); }
   /** What is on the screen is not right any more. */
   stale() { this.since = this.until = this.r = -1; this.last = Infinity; }
   /** The music at second t. on: it sounds. Between two changes this costs nothing, and at a change only what is new gets another color. */
@@ -143,7 +143,7 @@ export class Sheet {
   /** The music begins, or it is over: play is what perform() returns, or null, and from is where it began. The clock of the ear moves the light, once for each picture of the screen. */
   run(play, from = this.place) {
     this.play = play; this.from = from; this.go?.show(!!play); if (!play) { this.loop = null; if (this.box) this.stale(); return this.at(from); } if (Math.abs(from - this.place) > TIED) this.at(from); /* the mark waits there while somebody counts */
-    const loop = (this.loop = () => { if (loop !== this.loop || !this.box) return; if (!play.going) return this.run(null); requestAnimationFrame(loop); const t = play.time(); if (t > from) this.at(t, true); /* until the first note reaches the ear, this clock stands at the start */ }); requestAnimationFrame(loop);
+    const loop = (this.loop = () => { if (loop !== this.loop || !this.box) return; if (!play.going) return this.run(null); requestAnimationFrame(loop); const t = play.time(); if (play.who !== this.sounds) this.hears(play.who); if (t > from || play.rests) this.at(t, !play.rests /* between two places nobody has a light, and the mark waits where the music goes on */); /* until the first note reaches the ear, this clock stands at the start */ }); requestAnimationFrame(loop);
   }
 
   // ---- the visitor ----

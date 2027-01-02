@@ -100,7 +100,9 @@ One rule holds for players and segments, in the lists and in the drawing. Nothin
 - A segment that is left out has a line at its edges and the words "Left out" on the ground. Its printed notes are pale (`only()` in `src/core/sheet.js`), and its name below the drawing is crossed out (`only()` in `src/core/chapters.js`).
 - A press never leads to silence. When all who play rest for more than 4 seconds, the music begins in the bar where one of them comes in: see `onward()` in `src/core/pace.js`. When nobody plays in a segment, the words say it.
 - The words say how long the choice is, and count only what one hears.
-- While the music plays, the drawing changes at once, and the sound waits for the end of the bar: see [A choice of the visitor](SOUND.md#a-choice-of-the-visitor). Until then the words say what comes: "From bar 25: the strings."
+- While the music plays, the drawing changes at once, and the sound waits for the end of the bar: see [A choice of the visitor](SOUND.md#a-choice-of-the-visitor). Until then the words say what comes: "From bar 25: the strings." When that is far away, this sentence makes room for the words about the music, and it comes back before the change (`herald()` in `src/core/choice.js`).
+- Light is for those who sound, and not for those who are chosen. Until the change the old players light up, in the drawing and in the printed notes. Between two segments nobody lights up, and the drawing glides to the next one while the MetroGnome counts. The printed notes turn there too.
+- The players who are chosen take their seats between the ears in the join too, so one player alone sits in the middle: see [Left and right](SOUND.md#left-and-right).
 - No text moves when the choice changes. A line always has one row: when the names have no room, it says "3 of 11 players". A label gets pale and stays in its place (`soft` in `callouts()`).
 - A group of `data/ensembles.json` that does not play in the piece has `"rests": true`, and is not in the list. In a small group each person has a record, such as the first and the second violin. `tools/crowd.test.mjs` compares the list with the notes.
 
