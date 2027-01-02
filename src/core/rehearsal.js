@@ -21,6 +21,8 @@ export function placeOf(blocks, t) {
   const i = blocks.findLastIndex(b => b.at <= t + 1e-9), b = blocks[i], next = blocks[i + 1]; if (b && t < endOf(b)) return { at: b.from + t - b.at, block: i, rests: false };
   return next && (!b || t >= next.counts) ? { at: next.from, block: i + 1, rests: true } : { at: b?.to ?? 0, block: i, rests: true };
 }
+/** Does one hear some of this segment in these blocks? */
+export const inside = (blocks, { at, end }) => blocks.some(b => b.from < end - .05 && b.to > at + .05);
 /** The beats for a segment that begins at `start` inside a beat, as an upbeat does. That beat can be a hold of the music before, or still have its tempo: then it gets the length and the tempo of the next one, so that he counts what comes. */
 const upbeat = (beats, start) => { const i = lastOf(beats, start + E), q = beats[i], next = beats[i + 1], t = next && next.t - next.usual; return !next || start < q.t + E || t > start + E || Math.abs(t - q.t) < E ? beats : beats.map(b => (b === q ? { ...next, k: q.k, of: q.of, bar: q.bar, w: q.w, t, end: next.t } : b)); };
 /** Are these the same voices? null: everybody. */
