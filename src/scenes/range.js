@@ -13,6 +13,7 @@ import { smalls, smallOf } from '../instruments/small/index.js';
 import { person } from '../instruments/build/player.js';
 import { ofNodes } from '../sound/acoustic.js';
 import { perform } from '../sound/perform.js';
+import { SIDE } from '../sound/sides.js';
 import { tone } from '../core/tuning.js';
 import * as R from '../core/ranges.js';
 
@@ -32,7 +33,7 @@ const ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t, clamp
 const painted = m => m.tone + 2 * (m.accent || 0); // the tone and the accent of a material in one number, see paint() in kit.js
 const SOME = 6; // so many play for a whole section
 /** Where those who play one note sit, for the ear: spread out from left to right, so that one hears each one come in. */
-const HALL = { room: 'hall', of: i => ({ pan: .55 * (2 * (i * .618 % 1) - 1), far: .2 + .3 * (i * .382 % 1), players: 1, spread: 0 }) };
+const HALL = { room: 'hall', of: i => ({ pan: SIDE * (2 * (i * .618 % 1) - 1), far: .2 + .3 * (i * .382 % 1), players: 1, spread: 0 }) };
 const MANY = 46; // so many can stand beside each other in the drawing of the sizes. Of a larger choice only FEW of the known ones come
 let last = null; // the note that was lit stays lit from one visit to the next
 
@@ -246,7 +247,7 @@ export default {
       const tells = el('p', {}, ...(size && n != null ? [el('b', {}, `${R.tell(n)}. `), ofWave(n)] : size && !r ? ['Each beam is as tall as its instrument is long. An open tube must hold half a wave, and a tube with one closed end a quarter. Strings and voices know other tricks: they stay far below the curves. ', cite(PIPES)] : n == null ? ['Press a key of the great keyboard.'] : [el('b', {}, `${R.tell(n)}. `), R.reach(list.length, lay.list.length, R.NOUN[s.filter]), ...(!out.length ? [] : [' ', some ? R.missing(out.map(({ name, out, at }) => ({ name, side: out.side, joins: at && at - n }))) : `It is ${R.distance(out[0].out, 'their')}`])])); if (tells.textContent !== now.textContent) now.replaceChildren(...tells.childNodes); /* a screen reader says them only when they are new */ now.style.minHeight = ''; now.hidden = n == null && !!r; more.textContent = size ? !names || lay.list.length > MANY ? 'These are only the best known ones. Choose a family to see more.' : '' : (n != null && R.about(n)) || ''; more.hidden = !more.textContent;
       play.hidden = !all.length || !(steps[0] || some || list[0] != null); hear.hidden = !steps[0]; hear.textContent = round() ? 'Stop' : list.length ? 'Hear this note' : 'Hear it in other octaves'; hows.hidden = steps.length < 2; whos.hidden = !some; const units = steps.filter(s => s.group).length; takes.textContent = units > 1 ? `${units} ${bySection() ? 'sections' : 'instruments'}, ${R.lasting(long)}` : steps[0] ? steps[0].list[0].name : list[0] != null ? 'There is no sound for it yet.' : 'Nobody has this note.'; idea.hidden = !out.some(o => o.at != null);
       const each = n == null || size ? lay.list.filter(i => !size || next[0][i].v) : list; which.hidden = !each.length; which.replaceChildren(el('summary', {}, each === list ? 'Which ones?' : `${each.length} names`), el('ul', {}, ...[...each].reverse().map(i => el('li', {}, button(rows[i].name, () => pick(i, true))))), ...(without() > 0 && !size ? [el('p', { className: 'when' }, `${without()} more are not counted, because they have no fixed range: many drums, and machines that can play any note.`)] : []));
-      card.hidden = !r; if (r) card.replaceChildren(button('Close', () => pick(null), 'close'), el('h2', {}, r.name), el('p', { className: 'when' }, `${say(r)}. ${r.x.range.note ? `${r.x.range.note.replace(/\.?$/, '.')} ` : ''}`, cite(r.x.range.ref)), !sings(s.one) ? el('p', { className: 'when' }, ...silence(r.x)) : el('div', { className: 'three', role: 'group', 'aria-label': 'Play' }, ...R.three(r).map(k => button(pretty(k === r.low ? r.x.range.low : k === r.high ? r.x.range.high : k), () => { quiet(); sing(r, [k]); }))), !size && n != null && !can(n, s.one) && away(r, n), el('p', {}, ...(size ? why(r) : [r.x.what])), ...(modelOf(r.id)?.id === r.id ? [button('Take it apart', () => open({ scene: 'workshop', arg: r.id }))] : []), button('Read about it', () => open({ scene: 'field', arg: r.id })));
+      card.hidden = !r; if (r) card.replaceChildren(button('Close', () => pick(null), 'close'), el('h2', {}, r.name), el('p', { className: 'when' }, `${say(r)}. ${r.x.range.note ? `${r.x.range.note.replace(/\.?$/, '.')} ` : ''}`, cite(r.x.range.ref)), !sings(s.one) ? el('p', { className: 'when' }, ...silence(r.x)) : el('div', { className: 'three', role: 'group', 'aria-label': 'Play' }, ...R.three(r).map(k => button(pretty(k === r.low ? r.x.range.low : k === r.high ? r.x.range.high : k), () => { quiet(); sing(r, [k]); }))), !size && n != null && !can(n, s.one) ? away(r, n) : '', el('p', {}, ...(size ? why(r) : [r.x.what])), ...(modelOf(r.id)?.id === r.id ? [button('Take it apart', () => open({ scene: 'workshop', arg: r.id }))] : []), button('Read about it', () => open({ scene: 'field', arg: r.id })));
     }
     /** The chosen instrument does not have the lit note: how far it is, and the octave of it that the instrument has. */
     const away = (r, n) => { const at = R.octave([r], n, 1); return el('p', {}, `${pretty(n)}: ${R.distance(R.beside(k => R.reaches(r, k), n))}${at == null ? '' : ` ${R.nearest(n, at)}`}`, ...(at != null && sings(s.one) ? [el('br'), button(`Hear ${pretty(at)}`, () => { quiet(); sing(r, [at]); })] : [])); };
@@ -283,7 +284,7 @@ export default {
         if (s.tour !== mine || k <= mine.step) return; mine.step = k; const { list, on, group, title, more } = steps[k], f = group?.o.f; mine.rows = on.map(x => x.i); mine.row = each ? list[0]?.i ?? null : null;
         if (f) { mine.end = !piles && each ? body[mine.row].z : f.far + .01; mine.come.set(f, (mine.come.get(f) ?? 0) + list.length); }
         mine.lit = new Map(all.map(({ f, at }) => [f, at, mine.rows.filter(i => rows[i].section === f.section).length]).filter(q => q[2]).map(([f, at, size]) => [f, each ? { at, from: mine.come.get(f) - size, size } : { at, from: 0, size: f.counts?.[at - R.LOW] }])); // one instrument is one layer of its mountain, and a section is all of it
-        front = goal = back(); now.replaceChildren(el('b', {}, title), more && ` ${more}`); firm(); guest(mine.row); show();
+        front = goal = back(); now.replaceChildren(el('b', {}, title), more ? ` ${more}` : ''); firm(); guest(mine.row); show();
       }, firm = () => { now.style.minHeight = `${now.offsetHeight}px`; }; // a shorter text does not move the button that stops it
       sound.wake?.(); front = goal = 0; press(n, true); write(); firm(); show(); after(900, () => { if (mine.step < 0) now.textContent = 'The instruments get ready\u2026'; });
       const play = perform(way.events, gentle(spare(sound, id => ids.get(id))), { place: HALL, on: e => enter(e.step), end: () => quiet() }); mine.look = play.look;

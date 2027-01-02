@@ -6,6 +6,7 @@ import { follow, pose } from './beat.js';
 import { SPOT, numbers } from './count.js';
 import { mime } from './mime.js';
 import { countTo, finer, numbered } from './timing.js';
+import { SIDE } from '../sound/sides.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /** A visitor can send him away. The choice stays on this device. */
 const KEPT = 'takenote-gnome'; let kept = true; try { kept = localStorage.getItem(KEPT) !== 'off'; } catch { /* a private window can refuse it */ }
@@ -39,7 +40,7 @@ export function leader({ eng, kit, still }, { box = true, size = 1, era = 0, loo
   const frame = (look, reach) => ({ look, ...kit.framing([new T.Box3(...reach.map(p => new T.Vector3(...p)))], ...look), upright: new T.Quaternion().setFromEuler(new T.Euler(look[1] - Math.PI / 2, look[0], 0, 'YXZ')).invert() }), mix = (a, b, t) => a.map((v, i) => (v.length ? mix(v, b[i], t) : v + (b[i] - v) * t)), usual = frame(look, reach); let own = usual, lies = 0, thin = false;
   const seen = flat => { if (flat !== lies) { lies = flat; own = flat ? frame(mix(look, FLAT.look, flat), mix(reach, FLAT.reach, flat)) : usual; } return own; };
   const read = (next, speed) => { if (next !== score) { score = next; all = next.beats?.map(b => (b.count ? small(b) : b)) ?? follow(next); paced = null; } if (!paced || speed !== pace) { pace = speed; paced = next.beats ? all : finer(all, speed, numbered); mine = null; } };
-  const learned = (list, events, seats, speed) => learn(list.map(b => ({ ...b, usual: b.usual / speed })), events, v => clamp((turns ? -1 : 1) * (seats?.of(v).pan ?? 0) / .62, -1, 1)); // a faster piece needs smaller gestures
+  const learned = (list, events, seats, speed) => learn(list.map(b => ({ ...b, usual: b.usual / speed })), events, v => clamp((turns ? -1 : 1) * (seats?.of(v).pan ?? 0) / SIDE, -1, 1)); // a faster piece needs smaller gestures
   /** The middle of the number, in css pixels, or null without room for it: on a stage at the left of his tower, and on the page where the scene says. */
   const middle = () => { if (page) return page.at; const o = man.node.getWorldPosition(new T.Vector3()), left = new T.Vector3(-foot, 0, 0).applyQuaternion(eng.cam.quaternion).add(o); return { x: Math.max(SPOT[0] / 2 + 4, eng.project(left).x - SPOT[0] / 2 - 6), y: Math.min(eng.project(o.clone().setY(o.y / 2)).y, eng.project(o.setY(0)).y - SPOT[1] / 2 - 8 /* a low tower: under the number there is room for the line of his name */) }; }, number = numbers(eng, middle);
   const counting = () => !!count && !!show && wanted.on && show.time(true) < count.from - 1e-3;

@@ -1,10 +1,10 @@
 // The staff of the MetroGnome: old juniper, as long as he is tall without his hat. For a hundred years it was the handle of his hammer. Where his hand held it, the wood is dark and smooth. Where the iron sat, no sun has turned it gray: that part he has cut slim, down to new wood, and its point says the beat. Between them it is as it grew: dead silver wood that turns around itself, two knots at which it bends, a broken twig, and one strip of living bark.
 // It lies along +y: his hand is at 0, the point at BATON, the lower end at -HEEL. A place on it is a height and a turn: 0 is above while he leads, .25 looks to who stands in front of him, .5 is below. No library and no chance: it is the same staff each time.
-import { M, shade } from '../../core/materials.js';
+import { shade, softly } from '../../core/materials.js'; const M = softly({ worn: ['silvered', 'walnut', 'spruce', 'leather'] }); // old wood in the hand of a worker has no varnish
 import { BATON, HEEL } from '../../core/arm.js';
 import { GRIP } from './hands.js';
 import { pipe, skin, widthOf } from './shapes.js';
-const TAU = 2 * Math.PI, WOOD = M.silvered, WORN = M.walnut, NEW = M.spruce, BARK = shade(M.leather, .02);
+const TAU = 2 * Math.PI, WOOD = M.silvered, WORN = M.walnut, NEW = M.spruce, BARK = shade(M.walnut, .08);
 /** The middle of the wood, [height, below, to the front]: straight where he holds it, then one large bend up to the first knot and one down to the second, and the rest runs out to the point. */
 const LINE = [[-HEEL, .052, .004], [-.112, .046, .003], [-.07, .036, -.002], [-.03, .03, 0], [0, GRIP, 0], [.05, .026, 0], [.1, .027, 0], [.16, .029, .002], [.2, .02, .012], [.235, -.008, .022], [.27, -.027, .018], [.305, -.022, 0], [.345, .002, -.022], [.39, .03, -.03], [.435, .049, -.018], [.475, .052, .006], [.51, .038, .02], [.555, .01, .018], [.61, -.007, .004], [.66, -.008, -.004], [.72, -.004, -.002], [.8, -.001, 0], [BATON, 0, 0]];
 /** Its half width: a swell at the lower end, so that it does not slip out of a hand, and two knots. */
