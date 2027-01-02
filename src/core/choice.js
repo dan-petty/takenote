@@ -21,8 +21,11 @@ const some = (list, n, of) => (list.length > MOST ? `${n} of ${of}` : listed(lis
 /** The choice as a short sentence with its time. unit: what the players are called. seconds: how long it is, or null. rests: the names of the chosen places in which nobody of them plays. */
 export function sentence({ players, places, who, what, unit, seconds = null, rests = [] }) {
   const on = places.filter((_, i) => what.has(i)).map(p => p.name); if (!who.size && !what.size) return '';
-  return [who.size ? `Only ${crew({ players, who, unit })}` : 'Everybody', what.size ? some(on, what.size, `${places.length} places`) : 'The whole piece', ...(seconds === 0 ? ['Nobody plays there. Choose one more player or place'] : [...(seconds ? [lasting(seconds)] : []), ...(rests.length ? [`Nobody plays in ${some(rests, rests.length, 'them')}`] : [])])].map(t => (/[?!]$/.test(t) ? t : `${t}.`)).join(' ');
+  return [...(who.size ? [`Only ${crew({ players, who, unit })}`] : players.length > 1 ? ['Everybody'] : []), what.size ? some(on, what.size, `${places.length} places`) : 'The whole piece', ...(seconds === 0 ? ['Nobody plays there. Choose one more player or place'] : [...(seconds ? [lasting(seconds)] : []), ...(rests.length ? [`Nobody plays in ${some(rests, rests.length, 'them')}`] : [])])].map(t => (/[?!]$/.test(t) ? t : `${t}.`)).join(' ');
 }
+
+/** How far a panel scrolls, in pixels, when a list in it opens: as much of the list comes into view as there is room for, and its line always. The list above it can have closed in the same moment, and then the line is above the panel. */
+export const shift = (list, panel) => Math.min(list.top - panel.top, list.bottom > panel.bottom ? list.bottom - panel.bottom + 8 : 0);
 
 /** What comes, as words: says(coming, left, rests). It stands there until it is read, and once more before it comes: when that is long, one reads in between about the music that sounds. Then it is null. text(coming): the words. left: the seconds until then. rests: no music sounds. */
 export const herald = text => { let was = null, till = 0, far = false; return (coming, left, rests, now = performance.now()) => { if (!coming) return null; const t = text(coming), long = reading(t); if (coming !== was) { was = coming; till = now + 1000 * long; far = left > 5 * long; } return rests || !far || now < till || left < 2 * long ? t : null; }; };
@@ -63,10 +66,10 @@ export class Choice {
   sentence(more) { return sentence({ ...this, ...more }); }
   /** What comes with the next bar line, see herald(): "From bar 25: the strings." */
   soon = herald(({ bar }) => `From bar ${bar}: ${this.who.size ? crew(this) : 'everybody'}.`);
-  /** Opens one of the two lists, or closes both. As much of it comes into view as there is room for. */
+  /** Opens one of the two lists, or closes both. */
   show(kind) {
-    this.open = kind; this.tell(); this.opened?.(kind); const panel = this.box.closest('#part-panel'); if (!panel) return; panel.parentNode.classList.toggle('choosing', !!kind);
-    const b = panel.getBoundingClientRect(), a = (kind ? this.lines[kind].body.parentNode : this.box).getBoundingClientRect(); if (kind) { if (a.bottom > b.bottom) panel.scrollTop += Math.min(a.top - b.top, a.bottom - b.bottom + 8); } else if (a.top < b.top) panel.scrollTop += a.top - b.top;
+    this.open = kind; const panel = this.box.closest('#part-panel'); panel?.parentNode.classList.toggle('choosing', !!kind); this.tell(); this.opened?.(kind); if (!panel) return;
+    const b = panel.getBoundingClientRect(), a = (kind ? this.lines[kind].body.parentNode : this.box).getBoundingClientRect(); panel.scrollTop += kind ? shift(a, b) : Math.min(0, a.top - b.top);
   }
   /** The music plays now, or it rests. pause: what the button says while it plays. */
   going(on, pause = 'Pause') { for (const { go } of Object.values(this.lines)) go.textContent = on ? pause : 'Play'; }

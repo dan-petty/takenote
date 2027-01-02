@@ -1,5 +1,5 @@
 // node --test src/core/choice.test.mjs
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import { answers, herald, pressed, sections, sentence, spoken } from './choice.js';
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { answers, herald, pressed, sections, sentence, shift, spoken } from './choice.js';
 const band = [['Flute', 'winds'], ['Oboe', 'winds'], ['Horns', 'brass'], ['Timpani', 'percussion'], ['Violin I', 'strings'], ['Violin II', 'strings'], ['Cello', 'strings']].map(([name, section]) => ({ name, section })), places = ['Four notes', 'Horn call', 'Second tune', 'Down the stairs', 'The end'].map(name => ({ name }));
 const say = (who, what, more) => sentence({ players: band, places, who: new Set(who), what: new Set(what), ...more });
 
@@ -14,9 +14,13 @@ test('the status line says who plays, what, and how long', () => {
   assert.equal(say([], []), ''); assert.equal(say([2, 6], [1, 3], { seconds: 24.2 }), 'Only the horns and the cello. Horn call and Down the stairs. 24 seconds.'); assert.equal(say([4, 5, 6], []), 'Only the strings. The whole piece.'); assert.equal(say([], [1]), 'Everybody. Horn call.');
   assert.equal(say([0, 2, 3, 4], [0, 1, 2, 3], { seconds: 63 }), 'Only 4 of 7 players. 4 of 5 places. 1 minute 3 seconds.'); assert.equal(say([3], [0, 1], { seconds: 9, rests: ['Horn call'] }), 'Only the timpani. Four notes and Horn call. 9 seconds. Nobody plays in Horn call.'); assert.equal(say([3], [1], { seconds: 0, rests: ['Horn call'] }), 'Only the timpani. Horn call. Nobody plays there. Choose one more player or place.');
   assert.equal(sentence({ players: band, places: [{ name: 'Home' }, { name: 'Is it over?' }], who: new Set(), what: new Set([1]), seconds: 5 }), 'Everybody. Is it over? 5 seconds.');
+  assert.equal(sentence({ players: band.slice(6), places, who: new Set(), what: new Set([1]), seconds: 5 }), 'Horn call. 5 seconds.', 'one player alone is not everybody');
 });
 test('the answer of a line has shorter forms for a narrow page, and the last one is a number', () => { assert.deepEqual(answers('Everybody', [], 0, '7 players'), ['Everybody']); assert.deepEqual(answers('Everybody', ['Horns'], 1, '7 players'), ['Horns', '1 of 7 players']); assert.deepEqual(answers('Everybody', ['Flute', 'Oboe', 'Horns', 'Cello'], 4, '7 players'), ['Flute, Oboe, Horns and Cello', 'Flute, Oboe and 2 more', 'Flute and 3 more', '4 of 7 players']); });
 test('what comes stands there until it is read, and once more before it comes', () => {
   const says = herald(c => `From bar ${c.bar}: the strings.`), far = { bar: 63 }, near = { bar: 25 }, at = (s, c, left, rests = false) => says(c, left, rests, s * 1000); assert.equal(at(0, far, 40), 'From bar 63: the strings.'); assert.ok(at(2.5, far, 37.5)); assert.equal(at(4, far, 36), null, 'then one reads about the music that sounds'); assert.equal(at(33, far, 7), null); assert.ok(at(35, far, 5)); assert.ok(at(40, far, 0));
   for (const long of [6, 9, 14]) { const c = { ...near }; for (let s = 0; s < long; s += .1) assert.ok(at(50 + s, c, long - s), 'a near one does not go away for a moment'); } assert.ok(at(70, far, 30), 'another change is new again'); assert.ok(at(80, far, 20, true), 'in a rest there is nothing else to say'); assert.equal(at(81, null, 0), null);
+});
+test('a list that opens stands in sight: its line at the top when there is no room for all of it, and never above the panel', () => {
+  const panel = { top: 100, bottom: 400 }, go = (top, bottom) => shift({ top, bottom }, panel); assert.equal(go(120, 300), 0, 'all of it is there'); assert.equal(go(300, 500), 108, 'the end comes in'); assert.equal(go(300, 900), 200, 'a long one begins at the top'); assert.equal(go(-250, 40), -350, 'the list above it has closed, and it has moved up out of sight'); assert.equal(go(-250, 700), -350);
 });
