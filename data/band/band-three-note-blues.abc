@@ -3,7 +3,7 @@ T:Three-note blues
 C:TakeNote
 % No print: the tune and the band are written for this page, MIT license. Twelve bars of blues, two times. The tune has the same three notes as Au clair de la lune.
 % Bars 1 to 12: the trumpet asks for two bars, and the tenor saxophone answers for two bars. Bars 13 to 24: the saxophone asks with the three notes, and the trumpet copies it.
-% Swing: the first of two short notes is two times as long as the second one. Players of blues mostly write two plain eighth notes and swing them.
+% Swing: the first of two short notes is two times as long as the second one. Prints often have two plain eighth notes instead, and the player swings them.
 M:4/4
 L:1/8
 Q:1/4=104
