@@ -8,11 +8,11 @@ M:4/4
 L:1/16
 Q:1/4=63
 V:V1 name="Violin I" clef=treble
-V:V2 name="Violin II" clef=treble
-V:V3 name="Violin III" clef=treble
-V:Vc name="Cello" clef=bass
-V:Hr name="Harpsichord, right hand" clef=treble
-V:Hl name="Harpsichord, left hand" clef=bass
+V:V2 name="Violin II" clef=treble loud="-1"
+V:V3 name="Violin III" clef=treble loud="-.5"
+V:Vc name="Cello" clef=bass loud="0 3:-3"
+V:Hr name="Harpsichord, right hand" clef=treble loud="-10 3:-12"
+V:Hl name="Harpsichord, left hand" clef=bass loud="-10 3:-12"
 K:D
 V:V1
 z16 | z16 | !mf!f4 e4 d4 c4 | B4 A4 B4 c4 |

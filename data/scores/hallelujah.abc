@@ -9,19 +9,19 @@ C:George Frideric Handel
 M:4/4
 L:1/8
 Q:"Allegro" 1/4=100
-V:Ob name="Baroque oboes" clef=treble
-V:Fg name="Bassoons" clef=bass
-V:Tr name="Natural trumpets in D" clef=treble
-V:Ti name="Timpani" clef=bass
-V:V1 name="Violin I" clef=treble
-V:V2 name="Violin II" clef=treble
-V:Va name="Viola" clef=alto
+V:Ob name="Baroque oboes" clef=treble loud="-4.5"
+V:Fg name="Bassoons" clef=bass loud="0 4:-4"
+V:Tr name="Natural trumpets in D" clef=treble loud="-3"
+V:Ti name="Timpani" clef=bass loud="-5 93:-8"
+V:V1 name="Violin I" clef=treble loud="0 4:-3.5"
+V:V2 name="Violin II" clef=treble loud="0 4:-3.5"
+V:Va name="Viola" clef=alto loud="0 4:-3.5"
 V:S name="Choir, sopranos" clef=treble
 V:A name="Choir, altos" clef=treble
 V:T name="Choir, tenors" clef=treble
 V:B name="Choir, basses" clef=bass
-V:Vc name="Cello" clef=bass
-V:Cb name="Violone" clef=bass
+V:Vc name="Cello" clef=bass loud="0 4:-3.5"
+V:Cb name="Violone" clef=bass loud="0 4:-3.5"
 K:D
 V:Ob
 z8 | z8 | z8 | !f!d3A BA z2 |

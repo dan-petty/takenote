@@ -368,6 +368,13 @@
      "ref": 95
     },
     {
+     "inst": "cello",
+     "n": 1,
+     "as": "Cello, an addition",
+     "exact": true,
+     "ref": 96
+    },
+    {
      "inst": "violin",
      "n": 1,
      "as": "Second violin",
@@ -382,13 +389,6 @@
      "ref": 95
     },
     {
-     "inst": "cello",
-     "n": 1,
-     "as": "Cello, an addition",
-     "exact": true,
-     "ref": 96
-    },
-    {
      "inst": "harpsichord",
      "n": 1,
      "as": "Harpsichord",
@@ -396,6 +396,7 @@
      "ref": 95
     }
    ],
+   "seating": "Nobody wrote down where they sat. Here the first violin is on the other side of the cello, so that one can tell the three lines apart.",
    "refs": [
     53,
     94,
