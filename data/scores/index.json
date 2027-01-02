@@ -1037,6 +1037,71 @@
    ]
   },
   {
+   "id": "mountain-king",
+   "name": "In the Hall of the Mountain King",
+   "composer": "Edvard Grieg",
+   "year": 1888,
+   "kind": "Orchestra",
+   "bars": "Peer Gynt, Suite No. 1, fourth movement, all 88 bars",
+   "lasts": 142,
+   "ids": [
+    "piccolo",
+    "flute",
+    "oboe",
+    "clarinet",
+    "bassoon",
+    "french-horn",
+    "trumpet",
+    "trombone",
+    "bass-trombone",
+    "tuba",
+    "timpani",
+    "cymbals",
+    "bass-drum",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "One tune comes again and again. It starts low and soft, and it gets higher, louder and faster to the very end. Grieg wrote it for a play, where trolls threaten their guest in a hall inside a mountain.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "On tiptoe",
+     "listen": "After one long note of the horns, low plucked strings and bassoons take turns with the tune, very softly."
+    },
+    {
+     "bar": 26,
+     "name": "Higher",
+     "listen": "Plucked violins take turns with the oboes and the clarinets. The tune sits much higher now, and soon all get louder and a little faster."
+    },
+    {
+     "bar": 50,
+     "name": "Faster",
+     "listen": "Now everybody plays, and very loud. The violins and the violas have the tune, and after 16 bars the leader goes faster and faster."
+    },
+    {
+     "bar": 74,
+     "name": "Crash",
+     "listen": "The tune breaks off. Hard single strokes come, with silence between them. Twice a piece of the tune races in, and a roll of the drum leads to the last chord."
+    }
+   ],
+   "left": "The tempo is in part our choice. The score says 138 quarter notes a minute at the start, and later only words: \"a little faster, bit by bit\" in bar 34, \"livelier\" in bar 50, \"faster and faster to the end\" in bar 66. The piano version has the number 154 for bar 50. We go on in small steps to 200. The horns begin without their mutes, and one voice stands for each pair of winds.",
+   "source": "Typed for this page from the handwriting of the composer: his full score of January 1888, in the Bergen Public Library in Norway. Compared with the piano version",
+   "url": "https://imslp.org/wiki/Peer_Gynt_Suite_No.1,_Op.46_(Grieg,_Edvard)",
+   "license": "Public domain",
+   "also": [
+    [
+     "The piano version, Mutopia Project, CC0 1.0",
+     "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1888"
+    ],
+    [
+     "In the Hall of the Mountain King, Wikipedia",
+     "https://en.wikipedia.org/wiki/In_the_Hall_of_the_Mountain_King"
+    ]
+   ]
+  },
+  {
    "id": "faun",
    "name": "Prelude to the Afternoon of a Faun",
    "composer": "Claude Debussy",

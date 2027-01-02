@@ -509,6 +509,12 @@
     "license": "Public domain",
     "why": "Typed from the Bach edition, volume 27 (1), page 59. All 64 notes agree with a second edition, Mutopia 517."
   },
+  "mountain-king": {
+    "by": "hand",
+    "print": "https://imslp.org/wiki/Peer_Gynt_Suite_No.1,_Op.46_(Grieg,_Edvard)",
+    "license": "Public domain",
+    "why": "Typed from the full score in the hand of Grieg, Bergen Public Library, dated 20 January 1888, pages 28 to 42 of the scan. Each staff was read twice, and a program compared the two readings note by note. Then the tune and the chords were compared with the piano version, Mutopia 1888."
+  },
   "ode-to-joy": {
     "by": "hand",
     "url": "https://github.com/MarkGotham/Hauptstimme/tree/main/data/Beethoven%2C_Ludwig_van/Symphony_No.9%2C_Op.125/4",

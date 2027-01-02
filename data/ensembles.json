@@ -2916,14 +2916,24 @@
      "ref": 40
     },
     {
+     "text": "In 1898 this orchestra sailed to Bergen in Norway for its first concerts abroad. Edvard Grieg, who wrote the piece that you hear here, had invited it.",
+     "ref": 100
+    },
+    {
      "text": "Richard Strauss dedicated \"Ein Heldenleben\" (1898) to this orchestra and its conductor Willem Mengelberg.",
      "ref": 41
+    },
+    {
+     "text": "Grieg asks for fewer winds than this orchestra has: two of the four flutes and two of the five trumpets, for example. In a concert the others stay away. Here each group plays as one.",
+     "ref": 101
     }
    ],
    "piece": {
-    "work": "Ein Heldenleben",
-    "by": "Richard Strauss",
-    "year": 1898
+    "work": "Peer Gynt, Suite No. 1, Op. 46",
+    "by": "Edvard Grieg",
+    "year": 1888,
+    "part": "the whole \"In the Hall of the Mountain King\"",
+    "score": "mountain-king"
    },
    "players": [
     {
@@ -2979,6 +2989,7 @@
      "inst": "cor-anglais",
      "n": 1,
      "as": "English horn",
+     "rests": true,
      "exact": true,
      "ref": 40
     },
@@ -2993,6 +3004,7 @@
      "inst": "bass-clarinet",
      "n": 1,
      "as": "Bass clarinet",
+     "rests": true,
      "exact": true,
      "ref": 40
     },
@@ -3046,9 +3058,24 @@
      "ref": 40
     },
     {
+     "inst": "bass-drum",
+     "n": 1,
+     "as": "Percussionist at the bass drum",
+     "exact": true,
+     "ref": 40
+    },
+    {
+     "inst": "cymbals",
+     "n": 1,
+     "as": "Percussionist with the cymbals",
+     "exact": true,
+     "ref": 40
+    },
+    {
      "inst": "snare-drum",
-     "n": 3,
-     "as": "Percussionists, who share all drums, bells and metals",
+     "n": 1,
+     "as": "Percussionist at the snare drum",
+     "rests": true,
      "exact": true,
      "ref": 40
     },
@@ -3056,6 +3083,7 @@
      "inst": "harp",
      "n": 2,
      "as": "Harps",
+     "rests": true,
      "exact": true,
      "ref": 40
     }
@@ -3063,7 +3091,9 @@
    "refs": [
     40,
     41,
-    77
+    77,
+    100,
+    101
    ]
   },
   {
@@ -3711,6 +3741,18 @@
    "title": "G. F. Handel, a chronology: 1750 to 1759",
    "publisher": "GFHandel.org",
    "url": "http://gfhandel.org/handel/chron3.html",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Willem Mengelberg and the Concertgebouw Orchestra",
+   "publisher": "Royal Concertgebouw Orchestra",
+   "url": "https://www.concertgebouworkest.nl/en/stories/mengelberg-concertgebouworchestra-biography/",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Peer Gynt Suite No. 1, Op. 46, the score in Grieg's hand, Bergen Public Library",
+   "publisher": "IMSLP",
+   "url": "https://imslp.org/wiki/Peer_Gynt_Suite_No.1,_Op.46_(Grieg,_Edvard)",
    "read": "2027-01-02"
   }
  ]
