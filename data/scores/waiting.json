@@ -56,12 +56,7 @@
      "bar": 52,
      "up": 2,
      "name": "Step by step higher",
-     "listen": "The sopranos hold long notes, and these climb step by step. Below them other voices answer with short calls."
-    },
-    {
-     "bar": 69,
-     "name": "The tune comes back",
-     "listen": "The basses of the choir sing the tune from the middle again, and the others follow once more. Near the end all are silent for a moment, and the last Hallelujah comes slowly."
+     "listen": "The sopranos hold long notes, and these climb step by step. At the end all are silent for a moment, and the last Hallelujah comes slowly."
     }
    ],
    "left": "A harpsichord or an organ played chords with the bass. They are not in our file. The lowest notes of the double basses are too low for the double bass of this page, so a violone plays them. Our choice: 100 quarter notes a minute, and the slower end.",
