@@ -12,12 +12,12 @@ Q:1/4=90
 %%percmap ^g 46
 %%percmap d 45
 %%percmap e 40
-V:T name="Turntable" clef=perc loud=-6
+V:T name="Turntable" clef=perc
 V:R name="Rhodes piano" clef=treble loud=-3
-V:B name="Electric bass" clef=bass
-V:H name="SP-1200, hi-hats" clef=perc loud=-6
-V:S name="SP-1200, snare drum" clef=perc
-V:K name="SP-1200, bass drum" clef=perc
+V:B name="Electric bass" clef=bass loud=-1
+V:H name="SP-1200, hi-hats" clef=perc loud=-3
+V:S name="SP-1200, snare drum" clef=perc loud=-1
+V:K name="SP-1200, bass drum" clef=perc loud=-1.5
 K:Dm
 V:T
 z16 | z16 | z16 | z16 | z16 | z16 | z16 | z16 |

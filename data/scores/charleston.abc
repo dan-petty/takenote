@@ -8,12 +8,12 @@ C:James P. Johnson
 M:2/2
 L:1/8
 Q:"Con spirito" 1/2=104
-V:Cl name="Clarinet" clef=treble loud="-4 17:-2"
-V:Co name="Cornet" clef=treble
-V:Tb name="Trombone" clef=bass loud=-5
-V:Bj name="Banjo" clef=treble loud=-4
-V:R name="Upright piano, right hand" clef=treble loud=-2
-V:L name="Upright piano, left hand" clef=bass loud=-3
+V:Cl name="Clarinet" clef=treble loud="-2 17:0"
+V:Co name="Cornet" clef=treble loud=3
+V:Tb name="Trombone" clef=bass loud=-2
+V:Bj name="Banjo" clef=treble loud=-12
+V:R name="Upright piano, right hand" clef=treble loud=-14
+V:L name="Upright piano, left hand" clef=bass loud=-14
 V:Sp name="Sousaphone" clef=bass loud=-2
 V:D name="Drum kit" clef=perc loud=-4
 K:Bb

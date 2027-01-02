@@ -2,20 +2,20 @@ X:1
 T:Aloha ʻOe (Farewell to Thee), the refrain
 C:Queen Liliʻuokalani
 % Notes: Aloha Oe, Century Music Publishing, New York, page 4, the refrain for four voices and piano. Scan: https://archive.org/details/alohaoefarewellt01lili  Public domain. Typed by hand, and read a second time.
-%%setbarnb 1
-% The four voices are as in the print. The guitar has the left hand of the piano part. The bass has its lowest notes. Steel guitar and ukulele are our choice: the steel guitar doubles the soprano one octave higher.
+%%setbarnb 0
+% The four voices are as in the print. The guitar has the left hand of the piano part. The bass has its lowest notes. Steel guitar and ukulele are our choice: the steel guitar plays the tune of the soprano, and the singers step back.
 % Tempo: our choice. The print has "rit." in bar 7.
 M:4/4
 L:1/8
 Q:1/4=66
-V:S name="Soprano" clef=treble
-V:A name="Alto" clef=treble
-V:T name="Tenor" clef=bass
-V:B name="Bass voice" clef=bass
-V:H name="Lap steel" clef=treble octave=1 loud=-3
-V:U name="Ukulele" clef=treble loud=-6
-V:G name="Steel-string guitar" clef=bass loud=-3
-V:C name="Double bass" clef=bass loud=-3
+V:S name="Soprano" clef=treble loud="0 5:-4"
+V:A name="Alto" clef=treble loud="-3 5:-6"
+V:T name="Tenor" clef=bass loud="-3 5:-6"
+V:B name="Bass voice" clef=bass loud="-2 5:-5"
+V:H name="Lap steel" clef=treble loud=4
+V:U name="Ukulele" clef=treble loud=-4
+V:G name="Steel-string guitar" clef=bass loud=-6
+V:C name="Double bass" clef=bass loud=-2
 K:Ab
 V:S
 !mf!E | !<(!F2!<)!A2!f!d3!mf!F | !<(!E2!<)!A2!f!c2A>A | G>FGA BBdd | !>!!>(!c4 !>)!A3!mf!E | !<(!F2!<)!A2!f!d3!mf!F | !<(!E2!<)!A2!f!c3A | G3A [Q:1/4=58]B!>(!cB!>)!G | !mp!A4 z2z |]
@@ -26,7 +26,7 @@ V:T
 V:B
 !mf!A,, | !<(!D,2!<)!D,2!f!D,3!mf!D, | !<(!A,,2!<)!A,,2!f!A,,2E,>E, | E,>E,E,E, E,E,E,E, | !>!!>(!A,,4 !>)!A,,3!mf!A,, | !<(!D,2!<)!D,2!f!D,3!mf!D, | !<(!A,,2!<)!A,,2!f!A,,3E, | E,3E, E,!>(!E,E,!>)!E, | !mp!A,,4 z2z |]
 V:H
-z | z8 | z8 | z8 | z4 z2z!mp!!slide!E | !slide!F2A2 !slide!d3F | E2A2 !slide!c3A | !slide!G3A BcBG | !slide!A4 z2z |]
+z | z8 | z8 | z8 | z4 z2z!f!!slide!E | !slide!F2A2 !slide!d3F | E2A2 !slide!c3A | !slide!G3A BcBG | !slide!A4 z2z |]
 V:U
 z | !mp!z2[FAd]2 z2[FAd]2 | z2[EAc]2 z2[EAc]2 | z2[DGB]2 z2[DGB]2 | z2[EAc]2 z2[EAc]2 | z2[FAd]2 z2[FAd]2 | z2[EAc]2 z2[EAc]2 | z2[DGB]2 z2[DGB]2 | [EAc]4 z2z |]
 V:G

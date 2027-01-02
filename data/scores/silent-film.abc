@@ -10,7 +10,7 @@ M:4/4
 L:1/8
 Q:"Andante moderato" 1/4=100
 V:R name="Upright piano, right hand" clef=treble
-V:L name="Upright piano, left hand" clef=bass
+V:L name="Upright piano, left hand" clef=bass loud="0 9:-3 17:0"
 K:Cm
 V:R
 !p!C z E z G z c z | !>!([CEA]4 [=B,DG]/^F/G/F/ G/=F/E/D/) | C z E z G z c z | !>!([CEA]4 [=B,DG]/^F/G/F/ G/=F/E/D/) |

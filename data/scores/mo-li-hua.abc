@@ -9,9 +9,9 @@ C:Traditional, China
 M:4/4
 L:1/8
 Q:1/4=88
-V:D name="Dizi" clef=treble octave=1 loud=-4
-V:E name="Erhu" clef=treble
-V:P name="Pipa" clef=treble
+V:D name="Dizi" clef=treble octave=1 loud=-2
+V:E name="Erhu" clef=treble loud=1
+V:P name="Pipa" clef=treble loud="-2 3:-5"
 K:D
 V:D
 z8 | z8 | z8 | z8 | !mf!d2d2 d2Bd | e2e2 d4 | B2AB d2BA | G2GA G4 |

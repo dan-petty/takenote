@@ -8,10 +8,10 @@ C:Ángel Villoldo
 M:2/4
 L:1/16
 Q:1/4=66
-V:V name="Violin" clef=treble loud="0 5:-3 13:0"
-V:D name="Bandoneon" clef=treble loud="0 13:-2"
-V:P name="Grand piano, left hand" clef=bass loud=-2
-V:B name="Double bass" clef=bass loud=-2
+V:V name="Violin" clef=treble loud="0 5:-3 13:1"
+V:D name="Bandoneon" clef=treble loud="1 13:-5"
+V:P name="Grand piano, left hand" clef=bass loud=-7
+V:B name="Double bass" clef=bass loud=-4
 K:D
 V:V
 !mf!g2e2c2g2 | f2d2B2f2 | e2c2^A2c2 | B2F2 z4 || [K:Dm] z8 | z8 | z8 | z8 |
