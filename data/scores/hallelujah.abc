@@ -16,10 +16,10 @@ V:Ti name="Timpani" clef=bass loud="-5 93:-8"
 V:V1 name="Violin I" clef=treble loud="0 4:-3.5"
 V:V2 name="Violin II" clef=treble loud="0 4:-3.5"
 V:Va name="Viola" clef=alto loud="0 4:-3.5"
-V:S name="Choir, sopranos" clef=treble
-V:A name="Choir, altos" clef=treble
-V:T name="Choir, tenors" clef=treble
-V:B name="Choir, basses" clef=bass
+V:S name="Choir (soprano)" clef=treble
+V:A name="Choir (alto)" clef=treble
+V:T name="Choir (tenor)" clef=treble
+V:B name="Choir (bass)" clef=bass
 V:Vc name="Cello" clef=bass loud="0 4:-3.5"
 V:Cb name="Violone" clef=bass loud="0 4:-3.5"
 K:D
