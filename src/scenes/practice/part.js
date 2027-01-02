@@ -29,6 +29,8 @@ export function taken({ x, piece, score, rows, easy, part, place = 0 }) {
 const LONG = .12, DEEP = .15, C3 = 48, SOME = .1 /* of the notes: fewer short ones are not worth a word */;
 /** The notes that the page can judge. tones: of program(). */
 export const judged = tones => tones.filter(n => n.d > (n.midi < C3 ? DEEP : LONG) - 1e-3);
+/** When the clicks of the count come, for the ear: it opens after the last one of them. Who plays alone hears softer clicks with the music too, and they do not belong to the count. */
+export const counted = ({ strokes }) => strokes.filter(s => !s.gain).map(s => s.start);
 
 // ---- the words ----
 /** "Bars 92 to 99". An upbeat belongs to the bar after it. */
