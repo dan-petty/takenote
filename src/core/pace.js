@@ -44,6 +44,8 @@ export function told(bars, length, who, speed = 1) {
   }
   return out.map(({ at, text }) => ({ at, text }));
 }
+/** The same for some stretches of it, [{ edge, to }] in seconds, from second `from` on: no text goes over the edge of a stretch. */
+export const stretches = (blocks, bars, from, who, speed) => blocks.filter(b => b.to > from + .05).flatMap(b => { const at = Math.max(b.edge, from), i = Math.max(0, bars.findLastIndex(q => q.at <= at + .02)); return told([{ ...bars[i], at }, ...bars.slice(i + 1).filter(q => q.at < b.to - .02)], b.to, who, speed); });
 /** The voices that sound from one time to another, for the words about this part. */
 export const during = (events, from, to) => new Set(events.filter(e => e.start < to - .02 && e.start + e.dur > from + .05).map(e => e.voice));
 /** The words of the named places of a long piece. places: [{ at, text }] in seconds. Each text comes with its place and stays until it is read, so after a short place the next one is late. What is over when its turn comes is left out. from: where the music begins. */
@@ -51,8 +53,12 @@ export function guided(places, from = 0, speed = 1) {
   const out = []; let free = from; for (const [i, { at, text }] of places.entries()) { const begin = Math.max(at, free); if (begin >= (places[i + 1]?.at ?? Infinity)) continue; free = begin + reading(text, out.at(-1)?.text) * speed; out.push({ at: begin, text }); }
   return out;
 }
+/** How much of some stretches of the music, [{ edge, to }] in seconds, one has heard at second t. */
+export const heard = (blocks, t = Infinity) => blocks.reduce((n, b) => n + Math.max(0, Math.min(t, b.to) - b.edge), 0);
 /** A place in the music as on a clock: 2:25. */
 export const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+/** The same in words: "24 seconds", "1 minute 3 seconds". */
+export const lasting = t => { const n = Math.max(1, Math.round(t)), some = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`; return n < 60 ? some(n, 'second') : `${some(Math.floor(n / 60), 'minute')}${n % 60 ? ` ${some(n % 60, 'second')}` : ''}`; };
 /** The words at a time. */
 export const wordsAt = (list, time) => (list.findLast(w => w.at <= time + .02) ?? list[0])?.text ?? '';
 

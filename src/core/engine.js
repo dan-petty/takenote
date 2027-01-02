@@ -452,7 +452,7 @@ export class Engine {
     const rgb = read(this.out.texture, this.sift), raw = read(this.gb.textures[2], this.copy), id = new Uint16Array(cols * rows), many = new Map(); for (let i = 0; i < id.length; i++) id[i] = raw[i * 4] * 256 + raw[i * 4 + 1];
     // The page color is the most common color along the border of the picture.
     const add = i => { const k = (rgb[i * 4] >> 2) << 12 | (rgb[i * 4 + 1] >> 2) << 6 | rgb[i * 4 + 2] >> 2, m = many.get(k) || { n: 0, i }; m.n++; many.set(k, m); }; for (let x = 0; x < cols; x++) { add(x); add((rows - 1) * cols + x); } for (let y = 0; y < rows; y++) { add(y * cols); add(y * cols + cols - 1); }
-    const { i } = [...many.values()].reduce((a, b) => (b.n > a.n ? b : a)); return inkMap({ cols, rows, cell, rgb, id, calm, word, busy: k => rgb[k * 4 + 3], paper: rgb.slice(i * 4, i * 4 + 3) });
+    const bare = new Uint8Array(65537); for (const [a, z, m] of this.names) if (m.userData.full) bare.fill(1, a + 1, z + 1); const { i } = [...many.values()].reduce((a, b) => (b.n > a.n ? b : a)); return inkMap({ cols, rows, cell, rgb, id, calm, bare, word, busy: k => rgb[k * 4 + 3], paper: rgb.slice(i * 4, i * 4 + 3) });
   }
   /** The mesh under a css pixel, or null. */
   pick(x, y) {

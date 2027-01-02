@@ -41,7 +41,7 @@ export function doors(data, [from, to], rate) {
 }
 
 /** A curve that starts at 0 and wanders around it, never in a regular beat. */
-function wander(roll, size) { let a = 0, b = 0, from = 0, to = 0; return t => { while (t >= to) { from = to; to += EACH * (.6 + .8 * roll()); a = b; b = (roll() + roll() - 1) * 2.9 * size; } return a + (b - a) * ease((t - from) / (to - from)); }; }
+function wander(roll, size, a = 0, b = 0, from = 0, to = 0) { const at = t => { while (t >= to) { from = to; to += EACH * (.6 + .8 * roll()); a = b; b = (roll() + roll() - 1) * 2.9 * size; } return a + (b - a) * ease((t - from) / (to - from)); }; at.copy = roll => wander(roll, size, a, b, from, to); return at; }
 
 /**
  * The slow curves of one held note: at(seconds) gives { cents, bright } and gain, which has the turns of the bow in it. Ask for the times in their order.
@@ -49,12 +49,12 @@ function wander(roll, size) { let a = 0, b = 0, from = 0, to = 0; return t => { 
  */
 export function curves({ kind: k, dur, force, roll, bound = false, swell = 0, grow = null }) {
   const bows = k.bow ? Math.max(1, Math.round(dur / mix(...k.bow, clamp(force)))) : 1, turns = Array.from({ length: bows + 1 }, (_, i) => dur * (i + (i % bows && (roll() - .5) * .3)) / bows);
-  const arch = grow ? 0 : ARCH, off = bound ? 0 : (2 * roll() - 1) * k.settle, pitch = wander(roll, k.cents), loud = wander(roll, k.db), color = wander(roll, .5); let now = 0;
-  return t => {
+  const arch = grow ? 0 : ARCH, off = bound ? 0 : (2 * roll() - 1) * k.settle, go = (pitch, loud, color, now) => { const all = t => {
     while (now < bows - 1 && t > turns[now + 1]) now++; const u = clamp((t - turns[now]) / (turns[now + 1] - turns[now])), level = loud(t) + arch * (4 * u * (1 - u) - 2 / 3);
     let hole = 0; for (let i = 1; i < bows; i++) { const x = t - turns[i]; hole = Math.max(hole, ease(clamp(1 - (x < 0 ? -x / DOWN : x / UP)))); }
     return { cents: pitch(t) + off * Math.exp(-t / .15), bright: color(t) + k.bright * (level + clamp(20 * Math.log10(strength(t, dur, swell, grow)), -SHINE, SHINE)) - 1.5 * hole, gain: lin(level) * (1 - DEEP * hole) };
-  };
+  }; all.copy = roll => go(...[pitch, loud, color].map(w => w.copy(roll)), now); return all; };
+  return go(wander(roll, k.cents), wander(roll, k.db), wander(roll, .5), 0);
 }
 
 /** How far n steps go, when each one is longer than the last one by `more`, and how many of them reach a place that is so far away: `most`, when they do not. */
@@ -65,6 +65,8 @@ function steps(way, step, more, most) { const there = n => far(n, step, more) >=
 export class Alive {
   /** sound: { data: from padded(), loop: in samples }. step: samples of the data for each one of the tape. curve: from curves(). high: Hz of the brightness. slide: as in Tape.add(). */
   constructor({ data, loop }, step, rate, { roll, curve, high = HIGH, slide = null }) { Object.assign(this, { data, loop, step, rate, roll, curve, slide, c: 1 - Math.exp(-2 * Math.PI * Math.min(.2, high / rate)), p: -1, n: 0, z: 0, door: null }); this.now = this.look(); }
+  /** The same note goes on from here, in another tape. */
+  copy() { const roll = this.roll.copy(); return Object.assign(Object.create(Alive.prototype), this, { roll, curve: this.curve.copy(roll) }); }
   look() { const { n, slide: s } = this, { cents, bright, gain } = this.curve(n / this.rate); return [this.step * (s && n < s.n ? 1 + s.by / 2 * (1 + Math.cos(Math.PI * n / s.n)) : 1) * 2 ** (cents / 1200), gain, gain * (lin(bright) - 1)]; }
   /** The next way back: any one that lies ahead, but not the same one again. Only a note that comes near the end of its recording looks for them. */
   next() { const all = doors(this.data, this.loop, this.rate); while (this.p >= all[0].at) this.p -= all[0].lag; const l = all.filter(d => d.at > this.p), other = l.filter(d => d.lag !== this.door.lag), of = other.length ? other : l; this.door = of[Math.floor(this.roll() * of.length)]; }

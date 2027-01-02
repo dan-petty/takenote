@@ -8,6 +8,11 @@ export const cite = r => (r ? el('a', { href: r.url, title: r.title, target: '_b
 /** The sources of one fact. A fact that people dispute has two. */
 export const cites = (a, b) => (b ? [cite(a), ' and ', cite(b)] : [cite(a)]);
 export const button = (text, onclick, className = 'line') => el('button', { type: 'button', className, onclick }, text);
+/** Texts that take turns in the bar of the folded text: { box, say(text) }. All of them lie in one place, so the bar is always as high as the longest one needs. say() shows one of them, or another text, which has room for two small lines. Without texts the bar is as low as with a name. */
+export function turns(texts) {
+  const free = el('span', { className: 'free' }), all = texts.map(t => el('span', {}, t)), box = el('span', { className: all.length ? 'turns' : 'turns low' }, all, free);
+  const say = text => { const now = all.find(e => e.textContent === text) ?? free; if (now === free && free.textContent !== text) free.textContent = text; for (const e of box.children) e.classList.toggle('on', e === now); }; say(texts[0] ?? ''); return { box, say };
+}
 export const credits = refs => refs.map(r => ({ what: r.publisher, text: r.title, url: r.url, ...(r.licence && { licence: r.licence, licenceUrl: r.licenceUrl }) }));
 /** Why an instrument (x) has no sound here, and where one can hear its players. */
 export const silence = x => { const { text, ref } = unheard(x); return ref ? [`${text} `, cite(ref)] : [text]; };
