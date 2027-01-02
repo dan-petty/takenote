@@ -1,0 +1,83 @@
+{
+ "pieces": [
+  {
+   "id": "hallelujah",
+   "name": "Messiah, the Hallelujah chorus",
+   "composer": "George Frideric Handel",
+   "year": 1741,
+   "kind": "Choir and songs",
+   "bars": "All 94 bars",
+   "lasts": 228,
+   "ids": [
+    "baroque-oboe",
+    "bassoon",
+    "natural-trumpet",
+    "timpani",
+    "violin",
+    "viola",
+    "choir",
+    "cello",
+    "violone"
+   ],
+   "listen": "A song of praise to God, with words from the last book of the Bible. Sometimes all sing together, and sometimes one group of voices runs after the other. The trumpets and drums play only now and then, so one hears each time when they come.",
+   "link": {
+    "search": [
+     "Handel's Hallelujah chorus: hear each voice alone",
+     "Sopranos, altos, tenors, basses, trumpets and drums: choose who sings and plays, follow the notes, and see the orchestra of 1754."
+    ],
+    "chat": [
+     "Hallelujah, voice by voice",
+     "Pick your part of the famous chorus and hear it alone, or hear everybody but you."
+    ]
+   },
+   "places": [
+    {
+     "bar": 1,
+     "name": "Strings, then choir",
+     "listen": "The strings and the bassoons play three bars alone. Then the whole choir comes in at once."
+    },
+    {
+     "bar": 12,
+     "name": "One line for all",
+     "listen": "All voices, strings and winds have the same line. Right after it the trumpets and drums play for the first time."
+    },
+    {
+     "bar": 34,
+     "up": 1,
+     "name": "Low, then high",
+     "listen": "The choir sings low and softly. Three bars later the trumpets and drums are back, and the sopranos begin much higher."
+    },
+    {
+     "bar": 41,
+     "name": "One after the other",
+     "listen": "The basses of the choir begin a new tune. The tenors, the altos and the sopranos follow with it, one group after the other."
+    },
+    {
+     "bar": 52,
+     "up": 2,
+     "name": "Step by step higher",
+     "listen": "The sopranos hold long notes, and these climb step by step. At the end all are silent for a moment, and the last Hallelujah comes slowly."
+    }
+   ],
+   "left": "A harpsichord or an organ played chords with the bass. They are not in our file. The lowest notes of the double basses are too low for the double bass of this page, so a violone plays them. Our choice: 100 quarter notes a minute, and the slower end.",
+   "source": "MuseScore, in the collection PDMX by Phillip Long and others. Compared with a print of 1902",
+   "url": "https://musescore.com/score/5331752",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Messiah, Part II, Wikipedia",
+     "https://en.wikipedia.org/wiki/Messiah_Part_II"
+    ],
+    [
+     "The score of 1902, Internet Archive",
+     "https://archive.org/details/messiahsacredora00hand_0"
+    ],
+    [
+     "The collection PDMX, CC BY 4.0, Zenodo",
+     "https://zenodo.org/records/15571083"
+    ]
+   ],
+   "waits": "The singers of this page sing only \"ah\" until now, and without its word this is no Hallelujah. When the words sound: put this record into index.json without \"waits\", the id into PIECES of src/core/ages.js and into KNOWN of src/core/pieces.js, and \"score\": \"hallelujah\" into the piece of london-1754 in data/ensembles.json."
+  }
+ ]
+}

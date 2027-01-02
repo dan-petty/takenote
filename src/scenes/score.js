@@ -4,7 +4,7 @@ import { button, cite, credits, el, tag, turns } from '../core/notes.js';
 import { dataFile } from '../core/files.js';
 import { library, mutes } from '../core/library.js';
 import { pretty } from '../core/music.js';
-import { eraOfPiece } from '../core/ages.js';
+import { eraOfPiece, yearText } from '../core/ages.js';
 import { saw, shelves, surprise, titled } from '../core/pieces.js';
 import { lineOf, marksIn, MEAN, moves } from '../core/bends.js';
 import { breathe, holeOf } from '../core/holes.js';
@@ -17,7 +17,7 @@ import { empty } from '../core/empty.js';
 import { alike, inside, onward, rehearse, segmentsOf } from '../core/rehearsal.js';
 import { CLEFS, drumName, lengthName, LETTERS, pack, packed, parse, reading, spell, unpack, wayName } from '../core/score.js';
 import { perform } from '../sound/perform.js';
-import { placesOf } from '../sound/places.js';
+import { placesOf, soundOf } from '../sound/places.js';
 import { signWide, TINY } from '../core/callouts.js';
 import { Sheet, wanted } from '../core/sheet.js';
 import { FLAT, LARGE, leader, wanted as beats } from '../core/leader.js';
@@ -249,7 +249,7 @@ export default {
       };
 
       /** One note alone, because the visitor clicked it. */
-      const ring = e => { s.mark = e; const t = trackOf(e), dur = Math.max(.25, Math.min(3, e.dur)); sound.play(e.sound ?? e.id, e.note, { dur, force: e.force, gain: e.sound ? .5 : 1 /* as on the page of the instrument */ }); clearTimeout(st.rung.get(e)); st.rung.set(e, setTimeout(() => { st.rung.delete(e); glow(); }, Math.max(.4, dur) * 1000)); t.g.hop = 1; tell(e); st.said = null; st.free = performance.now() + toRead(said.textContent) * 1000; glow(); };
+      const ring = e => { s.mark = e; const t = trackOf(e), dur = Math.max(.25, Math.min(3, e.dur)); sound.play(soundOf(e, seats), e.note, { dur, force: e.force, gain: e.sound ? .5 : 1 /* as on the page of the instrument */ }); clearTimeout(st.rung.get(e)); st.rung.set(e, setTimeout(() => { st.rung.delete(e); glow(); }, Math.max(.4, dur) * 1000)); t.g.hop = 1; tell(e); st.said = null; st.free = performance.now() + toRead(said.textContent) * 1000; glow(); };
       /** The words beside the music. What the visitor asked about a note stays until it is read. After a jump the music is back so soon that nobody could read that the instruments load. */
       const sounding = () => { const now = performance.now(), counts = boss.counting /* first, because the ear goes on meanwhile */, { coming, blocks: [block] } = st.show, waiting = st.show.waiting && !coming; st.waits = waiting ? st.waits ?? now : null; if (block !== st.block) { st.block = block; st.words = words(st.show.time(), st.show); } /* the words are about the music that runs: who is pressed meanwhile comes later */ if (now < st.free || (waiting && now < st.waits + 600)) return; const text = waiting ? 'The instruments load\u2026' : counts ? boss.says ?? st.counts : choice.soon(coming, (coming?.at - st.show.line()) / s.speed, st.show.rests) ?? wordsAt(st.words, Math.max(st.show.time(), st.show.edge)); if (text !== st.said) { said.textContent = st.said = text; bar.say(text); } };
       /** The screen stays on: a phone that goes dark stops the music. */
@@ -371,7 +371,7 @@ export default {
 
       const key = e => { if (e.key !== ' ' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(e.target.tagName) || !live()) return; e.preventDefault(); toggle(); }, away = () => { if (document.hidden) stop(); }; addEventListener('keydown', key); document.addEventListener('visibilitychange', away); // in a tab that nobody sees the clock of the page runs too slowly for music
       place(); c = {
-        root, title: heading, below: chapters?.box, get folded() { return chapters || choice.any ? bar.box : undefined; }, caption: `${piece ? (piece.own ? `${piece.bars}, written for this page.` : `${piece.bars}, ${piece.about ? 'about ' : ''}${piece.year}.`) : 'Your own notes.'}${phone ? ' A tall note is high, and a thick one is loud. Tap one to hear it.' : ''}`, start: START, credits: [...(piece && !piece.own ? [{ what: 'Notes', text: piece.source, url: piece.url, ...(LICENSE[piece.license] && { licence: piece.license, licenceUrl: LICENSE[piece.license] }) }] : []), ...credits([READER, ABC, TRANSPOSE])],
+        root, title: heading, below: chapters?.box, get folded() { return chapters || choice.any ? bar.box : undefined; }, caption: `${piece ? (piece.own ? `${piece.bars}, written for this page.` : `${piece.bars}, ${yearText(piece.year, piece.about)}.`) : 'Your own notes.'}${phone ? ' A tall note is high, and a thick one is loud. Tap one to hear it.' : ''}`, start: START, credits: [...(piece && !piece.own ? [{ what: 'Notes', text: piece.source, url: piece.url, ...(LICENSE[piece.license] && { licence: piece.license, licenceUrl: LICENSE[piece.license] }) }] : []), ...credits([READER, ABC, TRANSPOSE])],
         view: { target: [0, 0, 0], height: 30, aspect: 2 /* the text beside it gets only the room that it needs, and the music gets the rest */, az: AZ, pol: ISO }, fits, get radius() { const { height, aspect } = framed(AZ); return .65 * Math.hypot(height, height * aspect); }, aim: az => aim(az).target, size: aim, entire: true, pin, grab,
         explode: t => { st.t = t; if (live()) eng.fit(); else place(); }, callouts, signs, find, point, tick, get rests() { return !st.show && !st.move; }, /* only the music moves something */ hint: d => (d.event ? `${press} to hear it.` : ' ') /* the other notes say themselves what a click does */,
         plan: (on, az = 0) => { st.above = on ? az : null; place(); if (on && eng.view?.plan) over_({ target: eng.view.target.toArray(), plan: eng.view.plan }); }, // from above an instrument lies on its back

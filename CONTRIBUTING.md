@@ -69,8 +69,14 @@ Put the notes as [ABC notation](https://abcnotation.com) into `data/scores/your-
 - `places` in the record are the segments of the piece, which a visitor can choose: two to five, each with the bar where it begins, a short name and one sentence on what to listen to. The section "Segments of a piece" in [docs/DATA.md](docs/DATA.md) says what a good one is.
 - The section "The record of a piece" there has all fields: the `kind` of music, what you changed (`left`), and words of respect for a tune of a tradition. Which of these tunes may play stands in [docs/SOUND.md](docs/SOUND.md#instruments-of-the-whole-world).
 - When you type notes from a print, read the print a second time without your text beside it, and only then compare. Write into the recipe what you found.
-- A whole section of a piece that is here already needs `of`, the id of the short piece from the same music, and `lasts`, the length in seconds: the page has a button from each one to the other.
+- A whole section is longer than 40 seconds. It then needs `lasts`, the length in seconds, and its segments show as a row of places. When there is also a short piece from the same music, `of` is its id: the page has a button from each one to the other.
+- When nobody knows the year, `year` is the last one that is possible, and `"about": "before"` makes "before 1706" of it. `"about": true` makes "about 1720". The same field works for an ensemble in `data/ensembles.json` and for its piece.
+- `link` in the record has the words for links, each a title and one or two sentences: `search` for a search engine, at most 60 and 160 letters, and `chat` for a link that somebody sends. Promise only what a visitor can do on the page today. Without `link` the text page says who wrote the piece and how many voices it has.
+- A piece that is ready, but for which the page still lacks something, has its record in `data/scores/waiting.json`. `waits` says what is missing and what to do then. The tests read its notes, and no list, page or search shows it.
 - `loud=-3` in a line `V:` makes a voice 3 dB softer than its signs say, so that one hears the tune. `loud="-3 63:0 71:-3"` changes that from bars 63 and 71 on.
+- `"^pizz."` over a note of violins, cellos or double basses plucks the strings until `"^arco"`. The violas have no recording for it, so they bow.
+- A dot makes a note half as long. Dots under one slur, as in `(.d .e .f)`, make separate notes of three quarters of their length. Three or more small notes that lead to a note step by step, as in `{^ga^a}b`, come before its beat. One or two small notes, and a broken chord, begin on the beat.
+- A tempo that grows is a row of small steps, such as `[Q:1/4=139]` at the start of a bar, and one voice is enough. Notes, sound, beats and places all take their time from it. When the last bars are faster than those before them, the players do not slow down at the end. Say in `left` which numbers are in the score and which are our choice.
 - When the file of the notes is not as in print, write the bar into `changes` of the recipe, with the reason. Do not change the text by hand: `tools/scores/from_musicxml.py` makes it again.
 
 ## Add a tour

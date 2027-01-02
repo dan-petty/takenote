@@ -97,6 +97,81 @@
    ]
   },
   {
+   "id": "canon",
+   "name": "Canon in D",
+   "composer": "Johann Pachelbel",
+   "year": 1706,
+   "about": "before",
+   "kind": "Small groups and solo",
+   "bars": "All 57 bars",
+   "lasts": 216,
+   "ids": [
+    "violin",
+    "cello",
+    "harpsichord"
+   ],
+   "listen": "Three violins play the same line. The second violin begins two bars after the first, and the third two bars after the second. Under them a bass of eight notes comes 28 times and never changes.",
+   "link": {
+    "search": [
+     "Canon in D by Pachelbel: see and hear each player",
+     "Three violins play the same notes, two bars apart. Listen to one of them alone, follow the printed notes, and take the violin apart."
+    ],
+    "chat": [
+     "Pachelbel: Canon in D, player by player",
+     "Three violins, one tune, two bars apart. Leave one out and hear what is missing."
+    ]
+   },
+   "places": [
+    {
+     "bar": 1,
+     "name": "Eight notes alone",
+     "listen": "The cello and the harpsichord play eight notes. They are the bass of the whole piece."
+    },
+    {
+     "bar": 3,
+     "name": "One, two, three",
+     "listen": "The first violin begins. Two bars later the second one plays the same, and two bars later the third one."
+    },
+    {
+     "bar": 19,
+     "name": "Very fast",
+     "listen": "The first violin plays the fastest notes of the piece, and the two others follow with them."
+    },
+    {
+     "bar": 31,
+     "name": "Three that talk",
+     "listen": "The first violin plays each note several times in short strokes. The two others answer with the same strokes."
+    },
+    {
+     "bar": 47,
+     "name": "Beside the beat",
+     "listen": "The first violin plays between the beats of the bass. Near the end it jumps up and down, from a note to the same note an octave away."
+    }
+   ],
+   "left": "The oldest copy has three violins and a bass for the harpsichord, and no tempo and no signs for loud and soft. The cello and the chords of the harpsichord are additions. Our choice: 63 quarter notes a minute, and a long last note.",
+   "source": "MuseScore, in the collection PDMX by Phillip Long and others. Compared with the oldest copy and with the first print",
+   "url": "https://musescore.com/score/1632191",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Pachelbel's Canon, Wikipedia",
+     "https://en.wikipedia.org/wiki/Pachelbel%27s_Canon"
+    ],
+    [
+     "The oldest copy, Staatsbibliothek zu Berlin",
+     "https://digital.staatsbibliothek-berlin.de/werkansicht/?PPN=PPN728499177"
+    ],
+    [
+     "The first print, 1919, Internet Archive",
+     "https://archive.org/details/ArchivFrMusikwissenschaft011918-19"
+    ],
+    [
+     "The collection PDMX, CC BY 4.0, Zenodo",
+     "https://zenodo.org/records/15571083"
+    ]
+   ]
+  },
+  {
    "id": "cello-suite",
    "name": "Cello Suite No. 1, Prelude",
    "composer": "Johann Sebastian Bach",
@@ -1155,6 +1230,81 @@
     [
      "The print of 1888, Wikimedia Commons",
      "https://commons.wikimedia.org/wiki/File:IMSLP03213-Satie-GymnopediesOrEd.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "mountain-king",
+   "name": "In the Hall of the Mountain King",
+   "composer": "Edvard Grieg",
+   "year": 1888,
+   "kind": "Orchestra",
+   "bars": "Peer Gynt, Suite No. 1, fourth movement, all 88 bars",
+   "lasts": 142,
+   "ids": [
+    "piccolo",
+    "flute",
+    "oboe",
+    "clarinet",
+    "bassoon",
+    "french-horn",
+    "trumpet",
+    "trombone",
+    "bass-trombone",
+    "tuba",
+    "timpani",
+    "cymbals",
+    "bass-drum",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "listen": "One tune comes again and again. It starts low and soft, and it gets higher, louder and faster to the very end. Grieg wrote it for a play, where trolls threaten their guest in a hall inside a mountain.",
+   "link": {
+    "search": [
+     "In the Hall of the Mountain King: watch it get faster",
+     "Plucked basses start on tiptoe, and a whole orchestra ends at full speed. See who plays, hear each player alone, and follow the MetroGnome, who leads."
+    ],
+    "chat": [
+     "In the Hall of the Mountain King, and a gnome leads it",
+     "It starts slowly. It does not stay slow."
+    ]
+   },
+   "places": [
+    {
+     "bar": 1,
+     "name": "On tiptoe",
+     "listen": "After one long note of the horns, low plucked strings and bassoons take turns with the tune, very softly."
+    },
+    {
+     "bar": 26,
+     "name": "The violins pluck",
+     "listen": "Plucked violins take turns with the oboes and the clarinets. The tune sits much higher now, and soon all get louder and a little faster."
+    },
+    {
+     "bar": 50,
+     "name": "All, and faster",
+     "listen": "Now everybody plays, and very loud. The violins and the violas have the tune, and after 16 bars the leader goes faster and faster."
+    },
+    {
+     "bar": 74,
+     "name": "Crash",
+     "listen": "The tune breaks off. Hard single strokes come, with silence between them. Twice a piece of the tune races in, and a roll of the drum leads to the last chord."
+    }
+   ],
+   "left": "The tempo is in part our choice. The score says 138 quarter notes a minute at the start, and later only words: \"a little faster, bit by bit\" in bar 34, \"livelier\" in bar 50, \"faster and faster to the end\" in bar 66. The piano version has the number 154 for bar 50. We go on in small steps to 200. The horns begin without their mutes, and one voice stands for each pair of winds.",
+   "source": "Typed for this page from the handwriting of the composer: his full score of January 1888, in the Bergen Public Library in Norway. Compared with the piano version",
+   "url": "https://imslp.org/wiki/Peer_Gynt_Suite_No.1,_Op.46_(Grieg,_Edvard)",
+   "license": "Public domain",
+   "also": [
+    [
+     "The piano version, Mutopia Project, CC0 1.0",
+     "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1888"
+    ],
+    [
+     "In the Hall of the Mountain King, Wikipedia",
+     "https://en.wikipedia.org/wiki/In_the_Hall_of_the_Mountain_King"
     ]
    ]
   },

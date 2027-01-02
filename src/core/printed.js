@@ -35,17 +35,19 @@ export function readAs(row, to) {
 
 // ---- the lines of the page ----
 const LOUD = /^(p{1,4}|f{1,4}|m[pf]|s?fz?|sfz|crescendo.|diminuendo.)$/;
-/** How wide a bar wants to be, in pixels of the engraver. Like the engraver it gives a note the root of its length, and a sharp or a flat its own room. */
+/** The letters of the word that somebody sings on a note, with a space on each side. */
+const said = e => Math.max(0, ...(e.lyric || []).map(l => (l.syllable ? l.syllable.length + l.divider.trim().length + 2 : 0)));
+/** How wide a bar wants to be, in pixels of the engraver. Like the engraver it gives a note the root of its length, and a sharp, a flat and a long word their own room. */
 export function wide(rows, k) {
-  const at = new Map(); let end = 0, gaps = 0; for (const e of rows.flatMap(r => r.bars[k].els)) if (e.duration && !whole(e).length) gaps += 58 * Math.sqrt(e.duration); /* a space, y in ABC, has a length and no time */ else if (e.duration) { const w = +whole(e)[0].toFixed(4), more = ((e.pitches || []).some(p => p.accidental) ? 9 : 0) + (e.gracenotes?.length || 0) * 10; at.set(w, Math.max(at.get(w) || 0, more)); end = Math.max(end, w + e.duration); }
+  const at = new Map(); let end = 0, gaps = 0; for (const e of rows.flatMap(r => r.bars[k].els)) if (e.duration && !whole(e).length) gaps += 58 * Math.sqrt(e.duration); /* a space, y in ABC, has a length and no time */ else if (e.duration) { const w = +whole(e)[0].toFixed(4), more = ((e.pitches || []).some(p => p.accidental) ? 9 : 0) + (e.gracenotes?.length || 0) * 10 + Math.max(0, said(e) * 6.9 - Math.max(13, 58 * Math.sqrt(e.duration))); at.set(w, Math.max(at.get(w) || 0, more)); end = Math.max(end, w + e.duration); }
   const all = [...at].sort((a, b) => a[0] - b[0]); return 18 + gaps + all.reduce((n, [w, more], i) => n + more + Math.max(13, 58 * Math.sqrt(Math.max(0, (all[i + 1]?.[0] ?? end) - w))), 0);
 }
-/** How high the line from bar `from` to bar `to` becomes: [the top staff line, the lower edge], in pixels of the engraver. It follows the rules of the engraver, in steps of the scale from the line below the staff: what a clef, a stem and a mark such as pp need, and how close two staves may stand. */
+/** How high the line from bar `from` to bar `to` becomes: [the top staff line, the lower edge], in pixels of the engraver. It follows the rules of the engraver, in steps of the scale from the line below the staff: what a clef, a stem, a mark such as pp and the words of a singer need, and how close two staves may stand. */
 export function tall(rows, from, to) {
   const STEP = 3.875, APART = 7.2, CLEFS = { treble: [15.7, -1], alto: [13.6, 2], tenor: [13.6, 2] }, staves = new Map(); let y = 0, top = 0, last = null;
-  for (const r of rows) { const [up, down] = CLEFS[r.bars[from].clef?.type] || [12.7, 1.8], s = staves.get(r.staff) || { up, down, loud: 0 }; staves.set(r.staff, s);
-    for (const e of r.bars.slice(from, to).flatMap(b => b.els)) { const marks = e.decoration || []; if (marks.some(d => LOUD.test(d))) s.loud = 7; if (!e.pitches) continue; const at = e.pitches.map(p => p.verticalPos), low = Math.min(...at), high = Math.max(...at), stem = low + high < 12; s.up = Math.max(s.up, high + (stem ? 7 : 6) + (marks.includes('fermata') ? 3.4 : 0)); s.down = Math.min(s.down, low - (stem ? 3 : 7)); } }
-  for (const s of staves.values()) { if (last !== null) s.up = Math.max(s.up, 10 + APART - last); y += s.up * STEP; if (last === null) top = y - 10 * STEP; last = 2 - s.down + s.loud; y += (s.loud - s.down) * STEP; } return [top, y];
+  for (const r of rows) { const [up, down] = CLEFS[r.bars[from].clef?.type] || [12.7, 1.8], s = staves.get(r.staff) || { up, down, loud: 0, words: 0 }; staves.set(r.staff, s);
+    for (const e of r.bars.slice(from, to).flatMap(b => b.els)) { const marks = e.decoration || []; if (marks.some(d => LOUD.test(d))) s.loud = 7; if (said(e)) s.words = 5.2; if (!e.pitches) continue; const at = e.pitches.map(p => p.verticalPos), low = Math.min(...at), high = Math.max(...at), stem = low + high < 12; s.up = Math.max(s.up, high + (stem ? 7 : 6) + (marks.includes('fermata') ? 3.4 : 0)); s.down = Math.min(s.down, low - (stem ? 3 : 7)); } }
+  for (const s of staves.values()) { if (last !== null) s.up = Math.max(s.up, 10 + APART - last); y += s.up * STEP; if (last === null) top = y - 10 * STEP; last = 2 - s.down + s.loud + s.words; y += (s.loud + s.words - s.down) * STEP; } return [top, y];
 }
 /**
  * How one engraved line stands in its place of the strip: { scale, y }. page: { width, top, high } in pixels of the engraver, and top is the first staff line. at: { wide, high, top, k } of the strip on the screen, and k is the usual size.

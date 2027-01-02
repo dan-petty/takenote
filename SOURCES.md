@@ -20,7 +20,7 @@ These recordings were changed for this project: cut into single notes, set to th
 | Banjo | [Ganjo](https://github.com/sfzinstruments/ganjo), itsclipping | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Baritone saxophone | [Bear Sax](https://github.com/sfzinstruments/karoryfer.bear-sax), Karoryfer Lecolds | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Baroque flute | [Bach, Partita for solo flute, Allemande and Sarabande](https://commons.wikimedia.org/wiki/File:Bach_-_Partita_For_Solo_Flute_-_Traverso_-_3._Sarabande.ogg) ([second file](https://commons.wikimedia.org/wiki/File:Bach_-_Partita_For_Solo_Flute_-_Traverso_-_1._Allemande.ogg)), Alex Murray, from the Al Goldstein collection of Pandora Music (Wikimedia Commons) | [CC BY-SA 2.0, also for the notes made from it](https://creativecommons.org/licenses/by-sa/2.0/) |
-| Bassoon, Cellos, Clarinet, Double bass, Flute, Harp, Oboe, Piccolo, The piston valve, Siren, Trombone, Trumpet, Tuba, Violas, Violin, Violin pizzicato, Violins | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), Versilian Studios, recorded by Sam Gossner and Simon Dalzell | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Bassoon, Cellos, Cellos pizzicato, Clarinet, Double bass, Flute, Harp, Oboe, Piccolo, The piston valve, Siren, Trombone, Trumpet, Tuba, Violas, Violin, Violin pizzicato, Violins, Violins pizzicato | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), Versilian Studios, recorded by Sam Gossner and Simon Dalzell | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Beatboxing | [Human beat box](https://freesound.org/people/beskhu/packs/4562/), beskhu on Freesound | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Bugle | [Bugle call "Church Call"](https://commons.wikimedia.org/wiki/File:Church_Call.ogg), Sgt. Codie Lynn Williams, U.S. Marine Corps (Wikimedia Commons) | Public domain (U.S. Government) |
 | Carillon | [Lurie Carillon samples](https://gobluebells.wordpress.com/2016/09/21/lurie-carillon-samples/), University of Michigan, recorded by Isaac Levine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -34,7 +34,7 @@ These recordings were changed for this project: cut into single notes, set to th
 | Congas, Drum kit, Timbales | [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), Versilian Studios and Karoryfer Samples | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Crumhorn | [Crumhorn note 1, 3 and 4](https://freesound.org/people/juskiddink/packs/5499/), juskiddink, on Freesound | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Djembe | [Djembe bass, tone, tonpalo, slap (cut into single strokes)](https://commons.wikimedia.org/wiki/File:Djembe_bass,_tone,_tonpalo,_slap.ogg), Michi Henning, Wikimedia Commons | [CC BY-SA 3.0, also for the cut strokes](https://creativecommons.org/licenses/by-sa/3.0/) |
-| Double basses | [Double bass](https://github.com/sfzinstruments/dsmolken.double-bass), D. Smolken | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Double bass pizzicato, Double basses | [Double bass](https://github.com/sfzinstruments/dsmolken.double-bass), D. Smolken | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Electric bass | [Fashionbass](https://github.com/sfzinstruments/karoryfer.fashionbass), Karoryfer Lecolds, played by D. Smolken | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Euphonium | [ChoraleBricks: A Modular Multitrack Dataset for Wind Music Research](https://zenodo.org/records/20849469), Stefan Balke, Axel Berndt, Meinard Müller (Zenodo) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Hammer in the tale | [WWS Shoemaker hammering wooden nails](https://commons.wikimedia.org/wiki/File:WWS_Shoemakerhammeringwoodennails.ogg), Work With Sounds / Technical Museum of Slovenia, sound recordist Boštjan Troha (Wikimedia Commons). Cut, tuned and slowed down for the tale | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -247,6 +247,7 @@ The composers died more than 70 years ago. The notes come from these sources and
 | Boléro: the snare drum, Maurice Ravel | Typed for this project from [this source](https://en.wikipedia.org/wiki/Bol%C3%A9ro) | Public domain in the European Union, and in the United States since 2025 |
 | Boogie-woogie in C | Written for this project | [MIT](LICENSE) |
 | Brandenburg Concerto No. 4 in G major, BWV 1049: I, bars 1-25, Johann Sebastian Bach | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Canon in D, P. 37, Johann Pachelbel | [MuseScore, in the collection PDMX by Phillip Long and others, CC BY 4.0](https://zenodo.org/records/15571083) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Cello Suite No. 1 in G major, BWV 1007: Prelude, bars 1-4, Johann Sebastian Bach | Typed for this project from [this source](https://archive.org/details/bach-gesellschaft-ausgabe) | Public domain |
 | Charleston, the refrain, James P. Johnson | Typed for this project from [this source](https://archive.org/details/carner_6_297) | Public domain |
 | Come Again, Sweet Love Doth Now Invite: "to see, to hear, to touch, to kiss, to die", John Dowland | Typed for this project and compared with [Mutopia](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/DowlandJ/ALS17/ComeAgain) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -256,6 +257,7 @@ The composers died more than 70 years ago. The notes come from these sources and
 | Prélude à l'après-midi d'un faune, bars 1-4, Claude Debussy | Typed for this project from [this source](https://archive.org/details/prludelaprsmidid00debu) | Public domain |
 | Entry of the Gladiators, bars 1-28, Julius Fučík | Typed for this project from [this source](https://archive.org/details/IMSLP139233PMLP86290FUCIKEntryOfTheGladiatorsMarch) | Public domain |
 | Gymnopédie No. 1, bars 1-12, Erik Satie | Typed for this project and compared with [Mutopia](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/SatieE/gymnopedie_1) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Messiah, HWV 56: Hallelujah, George Frideric Handel | [MuseScore, in the collection PDMX by Phillip Long and others, CC BY 4.0](https://zenodo.org/records/15571083) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Hip-hop beat | Written for this project | [MIT](LICENSE) |
 | Winterreise, D. 911: The Hurdy-Gurdy Man, bars 1-14, Franz Schubert | [OpenScore Lieder Corpus](https://github.com/OpenScore/Lieder) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Irish dances: a jig and a reel, Traditional, Ireland | Typed for this project from [this source](https://archive.org/details/popularselection00onei) | Public domain |
@@ -265,6 +267,7 @@ The composers died more than 70 years ago. The notes come from these sources and
 | L'Orfeo: Toccata, Claudio Monteverdi | Typed for this project from [this source](https://archive.org/details/imslp-favola-in-musica-sv-318-monteverdi-claudio) | Public domain |
 | Maple Leaf Rag, upbeat and bars 1-16, Scott Joplin | Typed for this project and compared with [Mutopia](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/JoplinS/maple) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Mo Li Hua (Jasmine Flower), Traditional, China | Typed for this project from [this source](https://archive.org/details/travelsinchinaco00barr) | Public domain |
+| Peer Gynt, Suite No. 1, Op. 46: IV. In the Hall of the Mountain King, Edvard Grieg | Typed for this project from [this source](https://imslp.org/wiki/Peer_Gynt_Suite_No.1,_Op.46_%28Grieg,_Edvard%29) | Public domain |
 | Symphony No. 8: I. Hymnus "Veni, creator spiritus", Gustav Mahler | Typed for this project from [this source](https://archive.org/details/imslp-no8-mahler-gustav) | Public domain |
 | Symphony No. 9 in D minor, Op. 125: IV, bars 92-187 (Ode to Joy, from the basses to the full orchestra), Ludwig van Beethoven | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Symphony No. 9 in D minor, Op. 125: IV, bars 92-99 (Ode to Joy), Ludwig van Beethoven | Typed for this project and compared with [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -296,7 +299,7 @@ The texts were written for this project. Each fact has a link to its source, on 
 
 - Instruments: 423 instruments with 2785 sources, in `data/instruments/`.
 - Parts of the models: 72 models with 542 sources, in `data/parts/`.
-- Ensembles: 24 ensembles with 94 sources, in `data/ensembles.json`.
+- Ensembles: 26 ensembles with 102 sources, in `data/ensembles.json`.
 - Learn: the guides and 32 exercises with 912 sources, in `data/play/`.
 - Questions: 42 questions with 420 sources, in `data/ideas/`.
 - Tips for somebody who plays along: 12 tips with 12 sources, in `data/tips.json`.
