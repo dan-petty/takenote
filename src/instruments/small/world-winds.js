@@ -113,7 +113,7 @@ function bansuri() {
 }
 /** A dark vine with two walls of wax at the mouth hole and rings of cowrie shells. */
 function tambin() {
-  const long = 686, tube = [[0, 25], [420, 29], [600, 33], [640, 35]], wide = table(tube), hide = shade(M.leather, -.14), shell = k => { const o = k.ball(1, M.white, 8); o.scale.set(.0062, .0088, .004); return k.group(o); };
+  const long = 686, tube = [[0, 25], [420, 29], [600, 33], [640, 35]], wide = table(tube), hide = M.walnut, shell = k => { const o = k.ball(1, M.white, 8); o.scale.set(.0062, .0088, .004); return k.group(o); };
   const shells = [[668, 0, 37], [668, 90, 37], [668, 180, 37], [668, 270, 37], ...[540, 330].flatMap(y => [-60, -20, 20, 60, 180].map(a => [y, a, 38]))];
   return {
     make: k => k.group(lathe(k, tube, hide, { deep: 40, wall: 4 }), mouth(k, 38, 16), lathe(k, [[640, 37], [652, 41], [672, 40], [682, 30], [686, 12]], WAX), lathe(k, [[572, 33], [577, 38], [628, 39], [633, 35]], WAX), k.weld(k.group(...[-1, 1].map(s => k.at(k.turn(k.extrude([[-19, 8], [-13, 25], [-5, 30], [5, 30], [13, 25], [19, 8]].map(p => p.map(mm)), .006, WAX), 0, Math.PI / 2, Math.PI / 2), mm(s * 11.5), mm(602), 0))), shade(WAX, .06)), k.at(k.box(.014, .017, .004, M.hollow), 0, mm(593.5), mm(17.6)), lathe(k, [[522, 33], [526, 37], [554, 37], [558, 34]], shade(M.leather, .08)), lathe(k, [[312, 30], [316, 35], [344, 35], [348, 31]], shade(M.leather, .08)), rings(k, [[348, 32.6, 174]], RED), rings(k, [[400, 33.4, 66]], shade(M.leather, -.26)),

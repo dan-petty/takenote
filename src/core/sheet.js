@@ -1,7 +1,7 @@
 // The printed notes of a score, and a light that goes along with the music: a strip between the drawing and the menu.
 // printed.js says which bars stand in which line, and engraver.js draws one line after the other, in a worker. A line that is drawn once is never drawn again: the notes that sound are copies in color, on a layer of their own above it, so that a phone paints a few notes and not a page. At the end of a line the next one is there already.
 import { el } from './notes.js';
-import { brief, fitted, lights, lines, printed, readAs, runs, tall, wide } from './printed.js';
+import { brief, fitted, following, lights, lines, printed, readAs, runs, tall, wide } from './printed.js';
 import { reading } from './score.js';
 
 /** A visitor who has closed the strip does not want it with the next piece. */
@@ -85,7 +85,7 @@ export class Sheet {
   say(text, ...more) { if (more.length || this.said.textContent !== text) this.said.replaceChildren(text, ...more); }
   /** Orders the lines that the music needs next, one after the other, for the time that the page shows and AHEAD after it. The engraver rests as soon as they are there. */
   async order() {
-    if (this.busy || !this.box) return; const line = this.runs.slice(this.r).filter((r, i) => i <= this.m || r.turns[0].at < this.place + AHEAD).map(r => r.line).find(l => !this.pages.has(l)); if (line === undefined) return;
+    if (this.busy || !this.box) return; const next = following(this.runs, this.r, this.out) - this.r, line = this.runs.slice(this.r).filter((r, i) => i <= this.m || i === next || r.turns[0].at < this.place + AHEAD).map(r => r.line).find(l => !this.pages.has(l)); if (line === undefined) return;
     const job = this.job, [a, b] = this.lines[line], first = this.score.bars.find(x => Math.abs(x.w - this.mine[0].bars[a].w[0]) < TIED), fonts = Object.fromEntries(Object.entries(this.score.tune.formatting).filter(([k]) => /font$|^(percmap|graceSlurs|flatbeams)$/.test(k))); this.busy = true;
     const page = await engraved({ rows: this.mine.map(r => ({ staff: r.staff, bars: r.bars.slice(a, b).map(({ els, signs, clef, key }) => ({ els, signs, clef, key })) })), fonts, from: a, names: this.names, number: first?.n || null, letters: TEXT / this.k, em: this.em, width: this.wide / this.k }); this.busy = false; if (!this.box) return; if (job !== this.job) return this.order();
     if (!page) return this.say('The notes did not load. ', el('button', { type: 'button', onclick: () => { this.say(''); this.order(); } }, 'Try again')); this.pages.set(line, page); this.stale(); this.at(this.place, this.on); this.order();
@@ -107,15 +107,15 @@ export class Sheet {
   }
   /** Where only one line has room, the next one shows early, as when a player turns half a page: { at, x }. From this second on it stands left of x, in pixels of the screen. That is the beginning of the last bar, or the middle of a bar that fills the line. */
   half(q, p, scale) {
-    if (this.m > 1 || q + 1 >= this.runs.length) return null; const w = this.wide / scale, last = this.runs[q].turns.at(-1), b = p.bars.find(b => b[0] === last.k); if (b[1] > w * .3) return { at: last.at, x: b[1] * scale };
+    if (this.m > 1 || q + 1 >= this.runs.length) return null; const w = this.wide / scale, last = this.runs[q].turns.at(-1), b = p.bars.find(b => b[0] === last.k); if (this.runs[q].turns.length > 1 && b[1] > w * .3) return { at: last.at, x: b[1] * scale };
     const from = this.mine[0].bars[last.k].w[0], m = p.moments.find(m => m[1] > w * .5 && m[1] < b[2]); return m ? { at: this.score.at(last.w + m[0] - from), x: (m[1] - 4) * scale } : null;
   }
   /** Puts each line in its place. A line that is over makes room for later music, and the line that sounds never moves. */
   arrange() {
     const { r, m } = this, whole = q => this.node(q)?.whole, own = this.node(r); if (!whole(r)) return void this.order(); /* the engraver is late: what is there stays there */ this.say('');
-    const after = own.half && this.now >= own.half.at && whole(r + 1), seen = new Map(); for (let q = r; q < r + m; q++) { const s = q % m, to = q < this.runs.length ? q : q - m; if (to >= 0 && whole(to)) seen.set(to, [s, '']); }
-    if (after) { const { x } = own.half; seen.set(r, [0, `inset(0 0 0 ${x.toFixed(1)}px)`]); seen.set(r + 1, [0, `inset(0 ${(this.wide - x + 6).toFixed(1)}px 0 0)`]); }
-    this.node(r + m); for (const [q, n] of this.nodes) { const to = seen.get(q); if (!to && (q < r || q > r + m)) { n.box.remove(); this.nodes.delete(q); continue; } const s = n.box.style; s.visibility = to ? 'visible' : 'hidden'; if (to) { s.top = `${to[0] * this.high * this.k}px`; s.clipPath = to[1]; } } this.order();
+    const next = m > 1 ? r + 1 : following(this.runs, r, this.out), after = own.half && this.now >= own.half.at && whole(next), seen = new Map(); for (let q = r; q < r + m; q++) { const s = q % m, to = q < this.runs.length ? q : q - m; if (to >= 0 && whole(to)) seen.set(to, [s, '']); }
+    if (after) { const { x } = own.half; seen.set(r, [0, `inset(0 0 0 ${x.toFixed(1)}px)`]); seen.set(next, [0, `inset(0 ${(this.wide - x + 6).toFixed(1)}px 0 0)`]); }
+    this.node(m > 1 ? r + m : next); for (const [q, n] of this.nodes) { const to = seen.get(q); if (!to && (q < r || q > r + m) && q !== next) { n.box.remove(); this.nodes.delete(q); continue; } const s = n.box.style; s.visibility = to ? 'visible' : 'hidden'; if (to) { s.top = `${to[0] * this.high * this.k}px`; s.clipPath = to[1]; } } this.order();
   }
 
   // ---- the light ----
@@ -143,7 +143,7 @@ export class Sheet {
   /** The music begins, or it is over: play is what perform() returns, or null, and from is where it began. The clock of the ear moves the light, once for each picture of the screen. */
   run(play, from = this.place) {
     this.play = play; this.from = from; this.go?.show(!!play); if (!play) { this.loop = null; if (this.box) this.stale(); return this.at(from); } if (Math.abs(from - this.place) > TIED) this.at(from); /* the mark waits there while somebody counts */
-    const loop = (this.loop = () => { if (loop !== this.loop || !this.box) return; if (!play.going) return this.run(null); requestAnimationFrame(loop); const t = play.time(); if (play.who !== this.sounds) this.hears(play.who); if (t > from || play.rests) this.at(t, !play.rests /* between two places nobody has a light, and the mark waits where the music goes on */); /* until the first note reaches the ear, this clock stands at the start */ }); requestAnimationFrame(loop);
+    const loop = (this.loop = () => { if (loop !== this.loop || !this.box) return; if (!play.going) return this.run(null); requestAnimationFrame(loop); const t = play.rests ? Math.max(play.time(), play.edge) : play.time(); if (play.who !== this.sounds) this.hears(play.who); if (play.rests) this.at(this.out.some(([a, b]) => t > a - TIED && t < b - TIED) ? this.place : t); /* between two places nobody has a light. The line turns with the drawing, and what is left out never comes */ else if (t > from) this.at(t, true); /* until the first note reaches the ear, this clock stands at the start */ }); requestAnimationFrame(loop);
   }
 
   // ---- the visitor ----

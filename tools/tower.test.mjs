@@ -41,11 +41,11 @@ test('each style has a tower of its own, and "Of its time" takes the one of the 
 });
 
 test('the walls of each tower are one clear body: their ink is far from every ground behind them, also for somebody who sees no colors', async () => {
-  // 15 steps of lightness (L*, 0 to 100) and a contrast of 1.5: with less, a tower is only its lines, and 40 pixels high on the stage of Munich one does not find it. In "Of its time" a tower stands in front of the gray sheet of studio.
-  const { ACCENT } = await load('core/materials'), styles = Object.fromEntries(await Promise.all(Object.keys(TOWERS).map(async id => [id, (await load(`styles/${id}`)).default.uniforms]))), { uTop, uLow } = styles.studio;
+  // 15 steps of lightness (L*, 0 to 100) and a contrast of 1.5: with less, a tower is only its lines, and 40 pixels high on the stage of Munich one does not find it. In "Of its time" a tower stands in front of the sheet of that style.
+  const { ACCENT } = await load('core/materials'), styles = Object.fromEntries(await Promise.all(Object.keys(TOWERS).map(async id => [id, (await load(`styles/${id}`)).default.uniforms]))), sheets = [styles.studio, (await load('styles/ages')).default.uniforms].flatMap(s => [s.uTop, s.uLow]);
   const light = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).reduce((y, v, i) => y + [.2126, .7152, .0722][i] * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), 0), steps = y => y > .008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y;
   for (const { id, o } of shapes) {
-    const { uWall, uPaper, uFloor, uDisc } = styles[id], wall = light(uWall), hint = o.geometry.attributes.aTone.array; assert.ok(hint.some(v => Math.floor(v / 2) === ACCENT.wall), `${id}: no part of it is M.wall`);
-    for (const c of [uPaper, uFloor, uDisc, ...id === 'panel' ? [] /* a photograph in dark light: on the sheet its walls are 30 steps darker than this ink */ : [uTop, uLow]].filter(Boolean)) { const y = light(c), far = Math.abs(steps(wall) - steps(y)), contrast = (Math.max(wall, y) + .05) / (Math.min(wall, y) + .05); assert.ok(far >= 15 && contrast >= 1.5, `${id}: ${uWall} is ${far.toFixed(1)} steps from ${c}, contrast ${contrast.toFixed(2)}`); }
+    const { uWall, uPaper, uFloor, uDisc, uPlate } = styles[id], wall = light(uWall), hint = o.geometry.attributes.aTone.array; assert.ok(hint.some(v => Math.floor(v / 2) === ACCENT.wall), `${id}: no part of it is M.wall`);
+    for (const c of [uPaper, uFloor, uDisc, uPlate, ...id === 'panel' ? [] /* a photograph in dark light: on the sheet its walls are 30 steps darker than this ink */ : sheets].filter(Boolean)) { const y = light(c), far = Math.abs(steps(wall) - steps(y)), contrast = (Math.max(wall, y) + .05) / (Math.min(wall, y) + .05); assert.ok(far >= 15 && contrast >= 1.5, `${id}: ${uWall} is ${far.toFixed(1)} steps from ${c}, contrast ${contrast.toFixed(2)}`); }
   }
 });
