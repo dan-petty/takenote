@@ -154,7 +154,7 @@ export function follow({ events, bars, tune, at, clock }) {
     for (let p = -from, k = 0; p < has - E && (i < bars.length - 1 || p < E /* also a bar that is silent */ || time(w + p) < over - .02); p += beats[k], k = (k + 1) % beats.length) {
       const s = w + p; if (p + beats[k] <= E || (p < -E && i)) continue; const t = time(s), stop = time(s + Math.min(beats[k], has - p)), usual = Math.max(.05, beats[k] * rate), last = out.at(-1);
       if (last?.held && stands(s) && stands(s - 3 * E) && !new_.has(t.toFixed(3))) { last.end = stop; continue; } // the same hold goes on
-      out.push({ t, end: stop, w: s, usual, k, of: beats.length, num: m.num, bar: n, held: stop - t > usual * 1.25 });
+      out.push({ t, end: stop, w: s, usual, k, of: beats.length, num: m.num, bar: n, held: stop - t > 1.25 * Math.max(usual, s < 0 ? 0 : clock(s + Math.min(beats[k], has - p)) - clock(s)) /* a slower tempo that begins in the middle of a bar is no hold */ });
     }
   });
   // How loud and how short the notes of a beat are. A beat without a new note goes on like the one before.
