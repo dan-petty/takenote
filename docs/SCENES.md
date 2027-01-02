@@ -173,6 +173,7 @@ A chat shows a picture beside a link: `assets/share/<folder>-<id>.jpg`, from `no
 - `practice-read-violin-treble-lines` opens the note-reading game for a violin, in the treble clef, at the step "The five lines". The clef and the step can be missing.
 - `practice-play-clarinet-band-joy` opens "Play along" with the clarinet and the "Ode to Joy". One of the two can be missing: then the last choice of the visitor stays.
 - Results may stay in `localStorage` of the device, inside `try`. Nothing is sent.
+- After a round or a piece the result stands alone, as a whole, with its top in view: whether it is done, each line, one tip, and the buttons for what comes next. Set `panel.dataset.view = 'result'` and put only this into `#part-panel`. Then `practice.css` gives the panel the height that its text needs, and on a phone the row of the rooms is not there. "Back" brings the page before the music again. When a result is higher than the window, its text scrolls and its buttons stay in view. Write no line that says the same as another one: on a phone each line counts.
 
 These parts are for each scene, for example for a game or for the studies of a guide:
 
@@ -340,7 +341,7 @@ await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(
 - One long note comes first. There he sees the picture large and with words, and the page finds how loud he plays. He can skip it. Who hums, sings or whistles hears the note first, because he has no key that gives it to him.
 - "Turn off" is for good: it also takes the mark from "Listen to me", and the next "Play" asks for nothing.
 - The piece never waits for the ear. When the microphone goes away, or the device is too slow, one line says why, and the band plays on.
-- After the piece the page shows all check marks, but only the signs of the notes that its one sentence speaks of, and one thing to try. "All signs" shows the rest. When the page heard less than a third of it, it shows no signs and says that this is not about his playing.
+- After the piece the page shows all check marks, but only the signs of the notes that its one sentence speaks of, and one thing to try. "All signs" shows the rest, and the words for the signs stand below the buttons, so that the buttons stay in their place. When the page heard less than a third of it, it shows no signs and says that this is not about his playing.
 - A text says what the page heard, and never what somebody did wrong. Without the microphone no text may say that he played well.
 
 The conducting game:
