@@ -1,0 +1,32 @@
+X:1
+T:Three scenes of a silent film: the villain, the tears, the rescue
+C:J. Bodewalt Lampe and Franz von Suppé
+% Notes: Remick Folio of Moving Picture Music, vol. I, compiled and edited by J. Bodewalt Lampe, Jerome H. Remick, New York and Detroit 1914:
+% No. 89 Mysterioso Pizzicato (page 38), No. 96 Plaintive (page 42, second ending), No. 98 Cavalry Charge, from "Light Cavalry" (page 43, upbeat and bars 1 to 16, first ending).
+% Scan of the University of Illinois: https://archive.org/details/remickfolioofmov00newy  Public domain. Typed by hand from the scan, and read a second time.
+% Tempo: the print has words only (Andante moderato, Andante, Lively). The numbers are our choice.
+%%setbarnb 1
+M:4/4
+L:1/8
+Q:"Andante moderato" 1/4=100
+V:R name="Upright piano, right hand" clef=treble
+V:L name="Upright piano, left hand" clef=bass
+K:Cm
+V:R
+!p!C z E z G z c z | !>!([CEA]4 [=B,DG]/^F/G/F/ G/=F/E/D/) | C z E z G z c z | !>!([CEA]4 [=B,DG]/^F/G/F/ G/=F/E/D/) |
+C z E z G z c z | e z c z A z ^F z | (G/^F/G/F/ G/F/G/F/ G/F/G/F/ G/=F/E/D/) | C6 z2 ||
+[K:Bb][M:6/8][Q:"Andante" 3/8=56] !p!(!tenuto![Fd]!tenuto![Fd]!tenuto![Fd] [Ge]2[Fd]) | [=Ed]3 [Ec]3 | ([Af][_Ec][Fd] [Ge][Fd][Ec]) | [=E^c]3 [Fd]3 |
+(!tenuto![Fd]!tenuto![Fd]!tenuto![Fd] [Ge]2[Fd]) | [=Ed]3 ([Ec]2[Bg]) | ([Af][_Ec][Ge]) ([Fd][CA][Ec]) | [DB]3- [DB]z[K:G][Q:"Lively" 3/8=126]!mf!G/A/ |
+[DGB]z[DGB]/[DGB]/ [DGB]zG/A/ | [DGB]z[DGB]/[DGB]/ [DGB]zG/A/ | [DGB]z[DGB]/[DGB]/ [GB]AB | [Gce]3 [GBd]3 |
+[DFc]zD/D/ Dz[DFc] | [DGB]zD/D/ Dz[DGB] | [E-A][E-B][EA] GFE | A3 D2G/A/ |
+[DGB]z[DGB]/[DGB]/ [DGB]zG/A/ | [DGB]z[DGB]/[DGB]/ [DGB]zG/A/ | [DGB]z[DGB]/[DGB]/ [GB]AB | [Gce]3 [GBd]3 |
+[DFc]zD/D/ Dz[DFc] | [DGB]zD/D/ Dz[DGB] | [E-A][E-B][EA] [C-E]2[CF] | [B,G]2z [B,DG]2z |]
+V:L
+!p![C,,C,] z [E,,E,] z [G,,G,] z [C,C] z | !>!(^F,4 G,) z z2 | [C,,C,] z [E,,E,] z [G,,G,] z [C,C] z | !>!(^F,4 G,) z z2 |
+[C,,C,] z [E,,E,] z [G,,G,] z [C,C] z | [E,E] z [C,C] z [A,,A,] z [^F,,^F,] z | [G,,G,]2 ([E,C]2 [D,C]2 [G,=B,]2) | C,A,,G,,E,, C,,2 z2 ||
+[K:Bb][M:6/8] !p!(B,,/-[B,,-F,]/[B,,-B,]/[B,,-F,]/[B,,-B,]/[B,,F,]/) (B,,/-[B,,-F,]/[B,,-B,]/[B,,-F,]/[B,,-B,]/[B,,F,]/) | (C,/-[C,-G,]/[C,-B,]/[C,-G,]/[C,-B,]/[C,G,]/) (C,/-[C,-G,]/[C,-B,]/[C,-G,]/[C,-B,]/[C,G,]/) | (F,,/F,/A,/F,/A,/F,/) (F,,/F,/A,/F,/A,/F,/) | (B,,/-[B,,-G,]/[B,,-B,]/[B,,-G,]/[B,,-B,]/[B,,G,]/) (B,,/-[B,,-F,]/[B,,-B,]/[B,,-F,]/[B,,-B,]/[B,,F,]/) |
+(G,,/G,/=B,/G,/B,/G,/) (G,,/G,/B,/G,/B,/G,/) | (C,/-[C,-G,]/[C,-_B,]/[C,-G,]/[C,-_B,]/[C,G,]/) (C,/-[C,-G,]/[C,-B,]/[C,-G,]/[C,-B,]/[C,G,]/) | (F,,/F,/A,/F,/A,/F,/) (F,,/F,/A,/F,/A,/F,/) | (B,,/-[B,,-F,]/[B,,-B,]/[B,,-F,]/[B,,-B,]/[B,,-F,-]/) [B,,F,B,]z[K:G]z |
+!mf![G,,G,]z[D,G,B,] [D,G,B,]2z | [G,,G,]z[D,G,B,] [D,G,B,]2z | [G,,G,]z[D,G,B,] [D,G,B,]z[D,G,B,] | [G,,G,]z[G,CE] [G,B,D]z[G,B,D] |
+[D,,D,]z[D,F,C] [D,F,C]2z | [G,,G,]z[D,G,B,] [D,G,B,]2z | [A,,A,]z[E,G,A,^C] [E,G,A,C]z[G,A,C] | [D,,D,]z[D,F,=C] [D,F,C]z[D,F,C] |
+[G,,G,]z[D,G,B,] [D,G,B,]2z | [G,,G,]z[D,G,B,] [D,G,B,]2z | [G,,G,]z[D,G,B,] [D,G,B,]z[D,G,B,] | [G,,G,]z[G,CE] [G,B,D]z[G,B,D] |
+[D,,D,]z[D,F,C] [D,F,C]2z | [G,,G,]z[D,G,B,] [D,G,B,]2z | [C,E,A,]z[C,E,A,] [D,F,A,]z[D,F,A,] | [G,,G,]2z [G,,G,]2z |]

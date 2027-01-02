@@ -1,5 +1,6 @@
 // node --test src/core/score.test.mjs   The parser comes from the network once, see tools/scores/cdn.mjs.
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { KINDS } from './ages.js';
 const S = await import('./score.js'), { parse, instrumentOf, handOf, reading, lengthName, spell, pack, unpack, packed } = S;
 const data = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data'), json = f => JSON.parse(fs.readFileSync(path.join(data, f), 'utf8')), lib = new Map(fs.readdirSync(path.join(data, 'instruments')).flatMap(f => json(`instruments/${f}`).items.map(x => [x.id, x])));
 const { pieces } = json('scores/index.json'), abcOf = id => fs.readFileSync(path.join(data, `scores/${id}.abc`), 'utf8'), near = (a, b, d = .002) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`), head = (more = '') => `X:1\nM:4/4\nL:1/4\nQ:1/4=60\n${more}K:C\n`;
@@ -96,6 +97,9 @@ test('a good player goes above the usual range, but a key that is not there is a
 test('the list of pieces is complete and in the order of time', () => {
   assert.ok(pieces.length >= 16); assert.equal(new Set(pieces.map(p => p.id)).size, pieces.length); const years = pieces.map(p => p.year); assert.deepEqual(years, [...years].sort((a, b) => a - b)); for (const p of pieces) assert.ok(fs.existsSync(path.join(data, `scores/${p.id}.abc`)), p.id);
   for (const p of pieces) { for (const k of ['name', 'composer', 'bars', 'listen', 'source', 'license']) assert.ok(p[k], `${p.id}: ${k}`); assert.ok(p.own || /^https:/.test(p.url), p.id); assert.ok(!/[\u2013\u2014]| - /.test([p.listen, p.left, ...(p.places || []).flatMap(q => [q.name, q.listen])].join(' ')), p.id); if (p.places) { assert.ok(p.places.length >= 2 && p.places.length <= 5 && p.places.every(q => q.name && q.listen), p.id); assert.ok(p.places.every((q, i, l) => !i || q.bar > l[i - 1].bar), p.id); } }
+});
+test('each piece has a kind of music that a visitor knows, and words of respect have a source', () => {
+  for (const p of pieces) { assert.ok(KINDS.includes(p.kind), `${p.id}: ${p.kind}`); if (p.respect) { const { text, source: [title, url] } = p.respect; assert.match(text, /^[A-Z].*\.$/, p.id); assert.ok(text.length < 200 && !/[\u2013\u2014]| - /.test(text), p.id); assert.ok(title && /^https:/.test(url), p.id); } } for (const k of KINDS) assert.ok(pieces.filter(p => p.kind === k).length > 1, k);
 });
 test('a whole section and its short piece lead to each other', () => {
   const long = pieces.filter(p => p.lasts); assert.ok(long.length); for (const p of long) { const short = pieces.find(q => q.id === p.of), { length } = parse(abcOf(p.id), { lib }); assert.ok(short && !short.of && p.places.length >= 3, p.id); assert.equal(short.composer, p.composer); assert.equal(pieces.filter(q => q.of === p.of).length, 1); assert.ok(Math.abs(p.lasts - length) < 1.5, `${p.id}: ${length} s`); }

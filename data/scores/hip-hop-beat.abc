@@ -1,0 +1,39 @@
+X:1
+T:Hip-hop beat
+C:Written for this page
+% Written for this page, MIT. No sample and no tune of a record is in it. The drums enter first, then the bass, then the electric piano, then the turntable.
+% The snare drum falls on two and four, as in most beats of this music. The bass drum has a pattern of its own: one, the last quarter of one, the second quarter of three, and then the "and" of four in one bar and the last quarter of three in the next.
+M:4/4
+L:1/16
+Q:1/4=90
+%%percmap F 36
+%%percmap c 38
+%%percmap g 42
+%%percmap ^g 46
+%%percmap d 45
+%%percmap e 40
+V:T name="Turntable" clef=perc loud=-6
+V:R name="Rhodes piano" clef=treble loud=-3
+V:B name="Electric bass" clef=bass
+V:H name="SP-1200, hi-hats" clef=perc loud=-6
+V:S name="SP-1200, snare drum" clef=perc
+V:K name="SP-1200, bass drum" clef=perc
+K:Dm
+V:T
+z16 | z16 | z16 | z16 | z16 | z16 | z16 | z16 |
+z8 z4 !mf!c2e2 | z8 d4 g4 | z8 z4 c2e2 | ^g6 z2 z8 |]
+V:R
+z16 | z16 | z16 | z16 | !mp![FAce]8- [FAce]2z2 z4 | [FABd]8- [FABd]2z2 z2[FABd]2 | [FAce]8- [FAce]2z2 z4 | [EGBd]6z2 [EGB^c]6z2 |
+[FAce]8- [FAce]2z2 z2[FAce]2 | [FABd]8- [FABd]2z2 z2[FABd]2 | [EGBd]6z2 [EGB^c]6z2 | [FAce]8 z8 |]
+V:B
+z16 | z16 | !f!D,,3D,,2z F,,2z A,,,2z3 C,,2 | G,,,3G,,,2z B,,,2z D,,2F,,2z3 | D,,3D,,2z F,,2z A,,,2z3 C,,2 | G,,,3G,,,2z B,,,2z D,,2F,,2z3 | D,,3D,,2z F,,2z A,,,2z3 F,,2 | E,,3E,,2z G,,2 A,,,3A,,,2z ^C,,2 |
+D,,3D,,2z F,,2z A,,,2z3 C,,2 | G,,,3G,,,2z B,,,2z D,,2F,,2z3 | E,,3E,,2z G,,2 A,,,3A,,,2z ^C,,2 | D,,8 z8 |]
+V:H
+!mf!g2g2 g2g2 g2g2 gg^g2 | g2g2 g2g2 g2g2 g2g2 | g2g2 g2g2 g2g2 gg^g2 | g2g2 g2g2 g2g2 g2g2 | g2g2 g2g2 g2g2 gg^g2 | g2g2 g2g2 g2g2 g2g2 | g2g2 g2g2 g2g2 gg^g2 | g2g2 g2g2 g2g2 g2g2 |
+g2g2 g2g2 g2g2 gg^g2 | g2g2 g2g2 g2g2 g2g2 | g2g2 g2g2 g2g2 gg^g2 | ^g4 z4 z8 |]
+V:S
+!f!z4c4 z4c4 | z4c4 z4c3!mp!c | z4!f!c4 z4c4 | z4c4 z4c3!mp!c | z4!f!c4 z4c4 | z4c4 z4c3!mp!c | z4!f!c4 z4c4 | z4c4 z4c3!mp!c |
+z4!f!c4 z4c4 | z4c4 z4c3!mp!c | z4!f!c4 z4c4 | c4 z4 z8 |]
+V:K
+!f!F3F4z2F4zF2 | F3F4z2F2F4z | F3F4z2F4zF2 | F3F4z2F2F4z | F3F4z2F4zF2 | F3F4z2F2F4z | F3F4z2F4zF2 | F3F4zF3F4z |
+F3F4z2F4zF2 | F3F4z2F2F4z | F3F4zF3F4z | F4 z4 z8 |]

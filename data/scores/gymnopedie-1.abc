@@ -1,0 +1,20 @@
+X:1
+T:Gymnopédie No. 1, bars 1-12
+C:Erik Satie
+% Notes: Mutopia, piece 37, typeset by Evin Robertson after the print (1888), CC0 1.0:
+% https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/SatieE/gymnopedie_1  Compare it with tools/scores/lilypond.mjs (names: top, middle, bottom). Read again in the print of 1888: https://commons.wikimedia.org/wiki/File:IMSLP03213-Satie-GymnopediesOrEd.pdf  It has the same notes, and the f of bar 9. The signs p and pp in bars 7 and 9 of the tune are ours: they say how far the two hairpins go.
+% Tempo: the print says "Lent et douloureux" (slow and full of pain) and has no number. 72 is our choice.
+%%setbarnb 1
+M:3/4
+L:1/4
+Q:"Lent et douloureux" 1/4=72
+V:R name="Grand piano, right hand" clef=treble
+V:M name="Grand piano, left hand" clef=treble
+V:L name="Grand piano, left hand" clef=bass
+K:D
+V:R
+z3 | z3 | z3 | z3 | !pp!!<(!z (fa | gfc | B!<)!c!p!!>(!d | !>)!A3 | !pp!F3-) | F3- | F3- | F3 |]
+V:M
+!pp!z [B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 | z !f![B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 |]
+V:L
+!pp!G,,3 | D,,3 | G,,3 | D,,3 | G,,3 | D,,3 | G,,3 | D,,3 | G,,3 | !f!D,,3 | G,,3 | D,,3 |]
