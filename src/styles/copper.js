@@ -1,4 +1,4 @@
-// A copperplate, as in the plates of the Encyclopédie, 1767: a thin contour, one set of long lines along the form that swell where it is dark, and never solid black. One ink, raspberry red, on a paper with a little green. Washes by hand: sea green on painted things, so the hat of the MetroGnome is never red beside his white beard, a light one of the ink on cloth, bistre on wood, gray on the stone of a tower, and violet on what sounds.
+// A copperplate, as in the plates of the Encyclopédie, 1767: a thin contour, one set of long lines along the form that swell where it is dark, and never solid black. One ink, raspberry red, on a paper with a little green. Washes by hand: sea green on painted things, so the hat of the MetroGnome is never red beside his white beard, a light one of the ink on leather, cream on most clothes and on land, bistre on wood, gray on the stone of a tower, and violet on what sounds.
 import { TAKE, base, roles, type } from './lib.js';
 const ink = '#7d1339', paper = '#e0ece5', second = '#a2d2bf', third = '#f4ead0', quiet = '#f0dfe2';
 export default {

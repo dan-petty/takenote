@@ -8,7 +8,7 @@ export const BODY = { sit: body(1.045, [.2, .6, .09]), stand: body(1.385, [.22, 
 const UPPER = .29, LOWER = .3, HEAD = .112, SEAT = .46; // arm, forearm with the hand, the radius of the head, and the height of a bench
 /** The one sign of its time that a player on a stage has: a ruff, a wide coat with a collar, or only a collar. A pop group of today has none. kind: the kind of the ensemble, because a dance band wears a suit. */
 export const dressOf = (year, kind = '') => (/rock|electronic|studio/.test(kind) ? null : /jazz/.test(kind) ? 'suit' : year < 1640 ? 'doublet' : year < 1795 ? 'coat' : 'tails');
-/** What a cloth is made of, by its tone: dark ones have the first color of a style, the others the second one, and a light one is only white. */
+/** What a cloth is made of, by its tone: dark ones have the first color of a style, then comes the second one, then the quiet third one, and a light one is only white. */
 export const wearOf = tone => ({ ...(tone < .3 ? M.paint : tone < .48 ? M.leather : tone < .75 && M.linen), tone });
 /** The elbow of an arm from the shoulder s to the hand h. out: where the elbow points. */
 export function elbow(s, h, out) {

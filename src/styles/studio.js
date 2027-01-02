@@ -1,4 +1,4 @@
-// A photograph for a museum of today: one large soft lamp above on the left, a gray sweep without a horizon, true colors, and no contour. The colors were measured in open photographs of the Metropolitan Museum of Art; varnish is a little redder than there and old spruce a little yellower, or all wood would be one brown. What people paint is wine red, and what they sew is dark gray.
+// A photograph for a museum of today: one large soft lamp above on the left, a gray sweep without a horizon, true colors, and no contour. The colors were measured in open photographs of the Metropolitan Museum of Art; varnish is a little redder than there and old spruce a little yellower, or all wood would be one brown. What people paint is wine red, leather is dark gray, and most clothes are a sage gray.
 import { STUFF, TAKE, base, roles, type } from './lib.js';
 const ink = '#56162f', paper = '#dcdddc', second = '#4f565d', third = '#a5ad9a', quiet = '#cfc7cb';
 export default {

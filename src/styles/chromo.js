@@ -1,4 +1,4 @@
-// A color lithograph, as on the cards and labels of the 1880s: white card, a flat yellow, a flat violet for painted things, and over them red, leaf green and dark stones with round dots that stand side by side. The dark stone and the contour are violet, a new dye of that century; only on wood the dark dots are brown. What sounds is a cold pink red: a warm red would look like wood to a person who does not see red and green well.
+// A color lithograph, as on the cards and labels of the 1880s: white card, a flat yellow, a flat violet for painted things, a flat pale peach for most clothes and for land, and over them red, leaf green and dark stones with round dots that stand side by side. The dark stone and the contour are violet, a new dye of that century; only on wood the dark dots are brown. What sounds is a cold pink red: a warm red would look like wood to a person who does not see red and green well.
 import { TAKE, base, roles, type } from './lib.js';
 const ink = '#4b2168', paper = '#fcf9f3', second = '#78b04c', third = '#f6d7cb', quiet = '#e6ddf0', sound = '#d6006f';
 export default {

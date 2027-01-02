@@ -1,4 +1,4 @@
-// A record sleeve of the 1950s: one hard photograph in black halftone on a large empty field, and flat ink that does not follow the light: green for letters, paint and shadows, yellow for cloth and for one disc. Between the blacks the retoucher scratches a line white.
+// A record sleeve of the 1950s: one hard photograph in black halftone on a large empty field, and flat ink that does not follow the light: green for letters, paint and shadows, yellow for some of the clothes and for one disc, and a dusty pink for the others and for land. Between the blacks the retoucher scratches a line white.
 import { TAKE, base, roles, type } from './lib.js';
 const ink = '#13452f', black = '#191a1b', paper = '#f7ecd2', second = '#f5cd52', third = '#ecc3bd', quiet = '#e3dfb9';
 export default {

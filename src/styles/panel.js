@@ -1,4 +1,4 @@
-// The front of a synthesizer, 1968 to 1999: matte black with thin turquoise lines, a floor of dark purple, true colors in flat light, and only what sounds glows. Its light is yellow: a red one looks like wood to a person who does not see red and green well.
+// The front of a synthesizer, 1968 to 1999: matte black with thin turquoise lines, a floor of dark purple, true colors in flat light, gray lavender for what is large, and only what sounds glows. Its light is yellow: a red one looks like wood to a person who does not see red and green well.
 import { STUFF, TAKE, base, roles, type } from './lib.js';
 const ink = '#c8ece8', paper = '#1c1d1d', first = '#45bdb6', second = '#c9489a', third = '#7f7aa6', quiet = '#2f4a4a', led = '#ffec28';
 export default {
