@@ -16,7 +16,7 @@ import { smalls, solidOf } from '../instruments/small/index.js';
 import { inkOf, sized } from './field.js';
 
 const LEAN = .62 /* steeper than the other pages: a tall piece hides less of the names behind it */, PLATE = [5, 3.3], TOP = .1, FIRST = 'oud';
-const wideOf = r => r.wide || PLATE[0], LOOK = { sea: { tone: .62, kind: KIND.ground, cast: false }, land: { tone: .62, accent: ACCENT.calm } /* the third, quiet color of the style: it is the largest thing of all */, rim: { tone: .2, accent: ACCENT.calm }, card: { tone: .97, kind: KIND.ground }, dot: { tone: .12 } };
+const wideOf = r => r.wide || PLATE[0], LOOK = { sea: { tone: .62, kind: KIND.ground, cast: false }, land: { tone: .62, accent: ACCENT.calm } /* the third, quiet color of the style: it is the largest thing of all */, rim: { tone: .5, accent: ACCENT.calm }, card: { tone: .97, kind: KIND.ground }, dot: { tone: .12 } };
 const MAP = { what: 'Equal Earth projection', text: 'B. \u0160avri\u010d, T. Patterson and B. Jenny: The Equal Earth map projection. International Journal of Geographical Information Science, 2018. Each land has its true size beside the others.', url: 'https://doi.org/10.1080/13658816.2018.1504949' }, LAND = { what: 'Natural Earth', text: 'The shapes of the land and the large lakes, in the public domain. They are simpler here than on a map, and there are no borders of countries.', url: 'https://www.naturalearthdata.com/' };
 
 export default {

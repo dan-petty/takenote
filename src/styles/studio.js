@@ -1,6 +1,6 @@
-// A photograph for a museum of today: one large soft lamp above on the left, a gray sweep without a horizon, true colors, and no contour. The colors were measured in open photographs of the Metropolitan Museum of Art; varnish is a little redder than there and old spruce a little yellower, or all wood would be one brown. What people paint is wine red, leather is dark gray, and most clothes are a sage gray.
+// A photograph for a museum of today: one large soft lamp above on the left, a gray sweep without a horizon, true colors, and no contour. The colors were measured in open photographs of the Metropolitan Museum of Art; varnish is a little redder than there and old spruce a little yellower, or all wood would be one brown. What people paint is wine red, leather is dark gray, and most clothes are a cool sage gray.
 import { STUFF, TAKE, base, roles, type } from './lib.js';
-const ink = '#56162f', paper = '#dcdddc', second = '#4f565d', third = '#a5ad9a', quiet = '#cfc7cb';
+const ink = '#56162f', paper = '#dcdddc', second = '#4f565d', third = '#a9b7ae', quiet = '#cfc7cb';
 export default {
   ...base, id: 'studio', name: 'Studio', scheme: 'light', note: 'Soft light on a gray sweep and true colors, from the object photographs of a museum', aoRadius: .1, reach: 85, fine: .7,
   css: { paper, ink, soft: '#5a4850', second, third, quiet, signal: '#7a1fd0', font: type('Instrument Sans', 'system-ui, sans-serif'), label: type('Instrument Sans', 'system-ui, sans-serif'), size: '14.5px', 'label-size': '14px', line: 1, display: '"Instrument Serif", "Instrument Sans", serif', 'head-weight': 400, 'key-white': '#f6f6f4', 'key-black': '#1b1c1e' },

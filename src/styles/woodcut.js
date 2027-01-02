@@ -1,6 +1,6 @@
-// A black-line woodcut, as in the plates of Michael Praetorius, 1619: a heavy contour, and one set of strokes around the form. Only a black thing is solid black, with light strokes where the light falls. As in the chiaroscuro prints of that time a second block prints a flat, soft green: paint, felt and leather. A pale gray lilac is for most clothes and for land. Another block prints ochre on wood, but not on pale spruce, and a darker ochre on the stump of the MetroGnome. The last one is the red of the old rubrics and prints what sounds. The paper is new rag paper, not the brown of an old book.
+// A black-line woodcut, as in the plates of Michael Praetorius, 1619: a heavy contour, and one set of strokes around the form. Only a black thing is solid black, with light strokes where the light falls: ebony, dark paint and dark clothes. As in the chiaroscuro prints of that time a second block prints a flat, soft green: paint, felt and leather. A pale gray lilac is for most clothes and for land. Another block prints ochre on wood, but not on pale spruce, and a darker ochre on the stump of the MetroGnome. The last one is the red of the old rubrics and prints what sounds. The paper is new rag paper, not the brown of an old book.
 import { TAKE, base, roles, type } from './lib.js';
-const ink = '#161412', paper = '#ece8dd', second = '#a9bd94', third = '#cdbcc0', quiet = '#d9dccb', sound = '#c22c18';
+const ink = '#161412', paper = '#ece8dd', second = '#a9bd94', third = '#d3c3c8', quiet = '#d9dccb', sound = '#c22c18';
 export default {
   ...base, id: 'woodcut', name: 'Woodcut', scheme: 'light', note: 'Black lines after the plates of a book about instruments of 1619, with blocks of soft green for paint and cloth, of ochre for wood and of red for sound', fine: .38,
   css: { paper, ink, soft: '#4c5845', second, third, quiet, signal: '#a92617', font: type('EB Garamond', 'Georgia, serif'), label: type('EB Garamond', 'Georgia, serif'), size: '17px', 'label-size': '17px', line: 1.45, display: '"Grenze Gotisch", "EB Garamond", serif', 'key-white': '#faf7f0', 'key-black': ink },
@@ -11,9 +11,10 @@ export default {
   float dark(G g){
     float s = thrown(g) ? .65 + .2 * (1. - g.ao) : (1. - g.ao) * .8; if (g.kind == GROUND) return g.ndl < .3 ? .5 : s;
     float d = .5 - .72 * g.ndl + (thrown(g) ? .42 : 0.) + (1. - g.ao) * .55; int m = g.mat; if (m == M_MARK) return 1.2; if (jet(g)) return d + .5; if (metal(g)) return mix(d, 1. - env(g), .62) + (m == M_COPPER ? .14 : .06);
-    if (m == M_SKIN || m == M_IVORY || m == M_GUT) return d * .8 - .22; if (m == M_GRIZZLED) return max(d * .8, .42); if (m == M_TAN) return d * .85 - .13 + 1.5 * (.8 - g.tone); return d + (m == M_SPRUCE ? -.2 : m == M_VARNISH ? .16 : m == M_ROSEWOOD ? .26 : m == M_BOXWOOD ? .02 : m == M_RED ? .3 : (.62 - g.tone) * .75);
+    if (m == M_SKIN || m == M_IVORY || m == M_GUT) return d * .8 - .22; if (m == M_GRIZZLED) return max(d * .8, .42); if (m == M_TAN) return d * .85 - .13 + 1.5 * (.8 - g.tone); return d + (m == M_SPRUCE ? -.2 : m == M_VARNISH ? .16 : m == M_ROSEWOOD ? .26 : m == M_BOXWOOD ? .02 : m == M_RED ? .3 : m == M_CALM ? -.12 : (.62 - g.tone) * .75);
   }
   vec3 paint(G g, vec2 px){
+    if (g.mat == M_PAINT && g.tone < .3) g.mat = M_EBONY; // the first color is black: dark clothes and dark paint are solid, with light strokes
     int by = beside(px, g, 2.6); if (by > 0) return by == 1 ? uInk : uPaper; E e = edges(px, g, true); float ink = max(e.sil, max(e.part, e.crease)) * uFaint; if (g.bg) return mix(uPaper, uInk, ink);
     int wire = string(px, g); if (wire > 0) return wire == 2 ? uInk : wire == 3 ? uRed : uPaper; if (seam(px, g)) return mix(uPaper, uInk, .25);
     // The strokes go around the form: lines of equal place along the long axis of the part. A face that looks along this axis gets another one.

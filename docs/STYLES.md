@@ -5,7 +5,7 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 | Style | Technique | Period |
 | --- | --- | --- |
 | `ages` | Of its time: each part in the style of its period, on the sheet of `studio` | all |
-| `woodcut` | one set of black strokes around the form, a block of soft green for paint and leather, one of gray lilac for most clothes, one of ochre for wood, one of red for sound | until 1649 |
+| `woodcut` | one set of black strokes around the form, a block of soft green for paint and leather, one of pale gray lilac for most clothes, one of ochre for wood, one of red for sound | until 1649 |
 | `copper` | one set of fine raspberry lines along the form, never solid, washes of sea green, and of bistre on wood | 1650 to 1799 |
 | `chromo` | flat yellow and violet under red, green and violet dots, and brown ones only on wood | 1800 to 1899 |
 | `poster` | flat inks with hard borders, no outlines | 1900 to 1945 |
@@ -39,17 +39,17 @@ export default {
 
 Each style has a pair of colors that no other style has. The **first** color is the ink: letters, buttons, lines, and the large things that somebody has painted (`M.paint`), such as the hat of the MetroGnome, and dark clothes. The **second** one stands beside it: leather (`M.leather`), felt, the floor or the disc, and a strip below the button of the scene. In a painting style `uFirst` is the first color and `uSecond` the second one as they look on a thing, often lighter than on the page.
 
-The **third** one is quiet, and it has the largest things: most clothes (`M.linen`), and the land on the map. In a style it is `uThird`, and `M_CALM` is its material. When two strong colors are everywhere, no place is strong. So give a strong color to what is small or to what matters, and the third one to all that is large. Then there is one color for **sound**, which nothing else has.
+The **third** one is quiet, and it has the largest things: most clothes (`M.linen`), a choir, and the land and the frame of the map. In a style it is `uThird`, and `M_CALM` is its material. When two strong colors are everywhere, no place is strong. So give a strong color to what is small or to what matters, and the third one to all that is large. Then there is one color for **sound**, which nothing else has.
 
 | Style | First | Second | Third | Sound | Paper | Brown |
 | --- | --- | --- | --- | --- | --- | --- |
-| `woodcut` | black | soft green | gray lilac | red | pale rag paper | a flat block of ochre on wood, but not on spruce, and a darker one on the stump of the MetroGnome |
-| `copper` | raspberry red | sea foam, a pale green | cream | violet | white with a little green | a pale wash on wood |
-| `chromo` | violet | leaf green | pale peach | cold pink red | white card | the dark dots on wood |
+| `woodcut` | black | soft green | pale gray lilac | red | pale rag paper | a flat block of ochre on wood, but not on spruce, and a darker one on the stump of the MetroGnome |
+| `copper` | raspberry red | sea foam, a pale green | ivory | violet | white with a little green | a pale wash on wood |
+| `chromo` | violet | leaf green | pale rose | cold pink red | white card | the dark dots on wood |
 | `poster` | salmon pink | blue, also the paper | gray sea green | yellow | night blue | the dark side of wood, and dark wood |
 | `sleeve` | dark green | sun yellow | dusty pink | vermilion | warm cream | none: the photograph is black |
 | `panel` | turquoise | magenta | gray lavender | yellow light | black | the true colors of wood, varnish a little darker |
-| `studio` | wine red | dark gray | sage gray | violet light | gray | the true colors of wood |
+| `studio` | wine red | dark gray | cool sage gray | violet light | gray | the true colors of wood |
 | `ages` | petrol, a dark blue green | old rose | pale sage | as in the style of each part, and violet light | gray, the sweep of `studio` | as in the style of each part |
 
 Some pairs have a source in the prints of their time. Books of the 16th and 17th centuries are printed in black and red, so there red is what sounds. Gilles Demarteau printed [Pastorale](https://www.metmuseum.org/art/collection/search/414872), 18th century, "in red and black ink". The dark violet stands in [La Loïe Fuller](https://collections.lacma.org/object/60105) by Jules Chéret, 1893. Turquoise are the buttons of the Yamaha DX7, 1983. The other colors are our own choice.

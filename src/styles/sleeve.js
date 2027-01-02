@@ -1,6 +1,6 @@
 // A record sleeve of the 1950s: one hard photograph in black halftone on a large empty field, and flat ink that does not follow the light: green for letters, paint and shadows, yellow for some of the clothes and for one disc, and a dusty pink for the others and for land. Between the blacks the retoucher scratches a line white.
 import { TAKE, base, roles, type } from './lib.js';
-const ink = '#13452f', black = '#191a1b', paper = '#f7ecd2', second = '#f5cd52', third = '#ecc3bd', quiet = '#e3dfb9';
+const ink = '#13452f', black = '#191a1b', paper = '#f7ecd2', second = '#f5cd52', third = '#eac4ca', quiet = '#e3dfb9';
 export default {
   ...base, id: 'sleeve', name: 'Record sleeve', scheme: 'light', note: 'A hard black photograph with flat green and yellow, from the record sleeves of the 1950s', fine: .62, aoRadius: .08,
   css: { paper, ink, soft: '#4c5d55', second, third, quiet, signal: '#a6260d', font: type('Libre Franklin', 'Helvetica, Arial, sans-serif'), label: type('Libre Franklin', 'Helvetica, Arial, sans-serif'), size: '14.5px', 'label-size': '14px', line: 1.25, display: '"Libre Franklin", Helvetica, sans-serif', 'head-weight': 900, 'key-white': '#fffaee', 'key-black': black },
