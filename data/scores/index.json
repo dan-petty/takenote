@@ -109,6 +109,16 @@
     "harpsichord"
    ],
    "listen": "Three violins play the same line. The second violin begins two bars after the first, and the third two bars after the second. Under them a bass of eight notes comes 28 times and never changes.",
+   "link": {
+    "search": [
+     "Canon in D by Pachelbel: see and hear each player",
+     "Three violins play the same notes, two bars apart. Listen to one of them alone, follow the printed notes, and take the violin apart."
+    ],
+    "chat": [
+     "Pachelbel: Canon in D, player by player",
+     "Three violins, one tune, two bars apart. Leave one out and hear what is missing."
+    ]
+   },
    "places": [
     {
      "bar": 1,
@@ -1064,6 +1074,16 @@
     "double-bass"
    ],
    "listen": "One tune comes again and again. It starts low and soft, and it gets higher, louder and faster to the very end. Grieg wrote it for a play, where trolls threaten their guest in a hall inside a mountain.",
+   "link": {
+    "search": [
+     "In the Hall of the Mountain King: watch it get faster",
+     "Plucked basses start on tiptoe, and a whole orchestra ends at full speed. See who plays, hear each player alone, and follow the MetroGnome, who leads."
+    ],
+    "chat": [
+     "In the Hall of the Mountain King, and a gnome leads it",
+     "It starts slowly. It does not stay slow."
+    ]
+   },
    "places": [
     {
      "bar": 1,

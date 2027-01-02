@@ -44,6 +44,10 @@ test('a guide to play leads to questions about learning and to a way to join in,
 });
 /** The size that a JPEG file has: in its first frame header. */
 const sized = b => { for (let i = 2; i < b.length; i += 2 + b.readUInt16BE(i + 2)) if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xc2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; };
+test('a piece with words for its links has them in its head, short enough for a search engine and a chat, and the picture of the players who have it on their stands', () => {
+  const some = [...json('scores/index').pieces, ...json('scores/waiting').pieces].filter(q => q.link); assert.ok(some.length >= 3);
+  for (const { id, link } of some) { for (const k of ['search', 'chat']) { const [title, text] = link[k]; assert.ok(title.length <= 60 && text.length <= 160 && !/[\u2013\u2014]| - /.test(title + text), `${id}: ${k}`); } const t = all.get(`piece/${id}/index.html`); if (!t) continue; assert.ok(t.includes(`<title>${link.search[0]}</title>`) && t.includes(`<meta property="og:title" content="${link.chat[0]}">`) && t.includes(`<meta property="og:description" content="${link.chat[1]}">`), id); assert.match(t, /og:image" content="[^"]+\/ensemble-/); }
+});
 test('each page has a picture for chats that exists and has the size that its head tells, and no picture is left over', () => {
   const shown = new Set([...html.map(([, t]) => t), fs.readFileSync(new URL('index.html', root), 'utf8')].map(t => t.match(/property="og:image" content="([^"]+)"/)[1].replace(HOME, '')));
   for (const f of shown) assert.deepEqual(sized(fs.readFileSync(new URL(f, root))), [1200, 630], f);
