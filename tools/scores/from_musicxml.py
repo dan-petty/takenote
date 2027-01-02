@@ -7,15 +7,22 @@ A recipe can also have:
   source: lines about the notes and their license, which come into the text as comments.
   changes: places where the file is not as in print, see changed(). Each one says why.
   words: true, and "cresc." and "dim." are hairpins that go on to the next sign.
-  first: the number of the first bar in print, when the file counts in another way. The changes then count as in print too.
+  first: the number of the first bar in print, when the file counts in another way. The changes, turns, marks and breaths then count as in print too.
+  turns: [[bar, quarters after its bar line, tempo]], such as [92, 3, "1/4=72"]: a new tempo. It stands in the first voice and counts for all.
+  marks: {part: [bars]}. The dots, dashes, accents and trills of the file are not in print: only in these bars they stay.
+  breath: {rest: bars}, such as {"1/4": "all", "1/2": [41]}. Rests, in quarter notes, that the file writes where a player breathes. In print the note before goes on, and so it does here.
   close: [from, long] in quarter notes. An excerpt that ends where the piece goes on: in its last bar all players hold the note that they begin there, and what comes after it is left out.
 A voice can also have:
   part: a list, such as ["P1", "P2"]: two players on one staff, as in a printed score. Where both play, they are a chord.
   loud: how much louder or softer this group plays than its signs say, in dB. A conductor asks for that, so that one hears the tune. A text such as "0 140:-3 164:0" changes it from a bar on, when the tune goes to another group.
+  sung: true, and the words of the file come under the notes, in a line w: after the music of this voice. Or the words themselves, typed from a print: "for the Lord | God Om- ni- po- tent", with | between the bars that have notes and _ for a note that goes on.
+  drum: for a part without pitches, such as a triangle: the letter of its instrument on the staff of a drummer. DRUM in src/core/score.js says which one.
+The address of a file can end with "#name": the file with this name within an archive .tar.gz. It is read from the net up to that file, which can take some minutes.
 """
-import json, os, re, subprocess, sys, unicodedata, zipfile
+import json, os, re, subprocess, sys, tarfile, unicodedata, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from fractions import Fraction as F
+from math import lcm
 from pathlib import Path
 from urllib.parse import quote
 
@@ -32,7 +39,11 @@ MARKS = {'staccato': '.', 'accent': 'L', 'tenuto': 'M', 'strong-accent': 'L', 'd
 def fetch(url):
     """The file of a recipe, from the cache or from the net."""
     f = CACHE / re.sub(r'[^\w.-]+', '_', url.split('/')[-1])
-    if not f.exists():
+    if not f.exists() and '#' in url:
+        CACHE.mkdir(parents=True, exist_ok=True); home, name = url.split('#')
+        with urllib.request.urlopen(urllib.request.Request(home, headers={'User-Agent': 'score-study/1.0'}), timeout=120) as r, tarfile.open(fileobj=r, mode='r|gz') as t:
+            f.write_bytes(next(t.extractfile(m).read() for m in t if m.isfile() and m.name.split('/')[-1] == name))
+    elif not f.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
         subprocess.run(['curl', '-sfL', '-g', '-m', '120', '-o', f'{f}.part', quote(url, safe=':/%')], check=True)
         os.replace(f'{f}.part', f)
@@ -53,6 +64,24 @@ def altered(step, fifths):
 
 def number(v):
     return '' if v == 1 else str(v.numerator) if v.denominator == 1 else (f'{v.numerator}' if v.numerator != 1 else '') + '/' + (str(v.denominator) if v.denominator != 2 or v.numerator != 1 else '')
+
+
+def printed(d):
+    """Whether one note or rest of print has this length, in quarter notes: a half, a quarter and so on, with up to two dots."""
+    return any((d / k).numerator == 1 and (d / k).denominator & ((d / k).denominator - 1) == 0 or (d / k) in (2, 4, 8) for k in (F(1), F(3, 2), F(7, 4)))
+
+
+def split(notes):
+    """Writes a length that print does not have, such as five eighths, as two: tied notes, or two rests. The cut is at the strongest beat that both parts allow."""
+    out = []
+    for n in notes:
+        while not n['tm'] and not printed(n['dur']):
+            at = n.get('at', F(0)); ways = [F(k, 2 ** j) for j in range(6) for k in (1, 2, 3, 4, 6) if F(k, 2 ** j) < n['dur']]
+            d = max((w for w in ways if printed(w)), key=lambda w: (-(at + w).denominator, (at + w) % 2 == 0, w))
+            out.append(dict(n, dur=d, pitches=[(q, True) for q, _ in n['pitches']], close=0, after=None))
+            n = dict(n, at=at + d, dur=n['dur'] - d, pre=[], open=0, grace=[], word=None)
+        out.append(n)
+    return out
 
 
 def letter(step, alter, state, fifths):
@@ -210,7 +239,9 @@ def read(root, pid, v, r):
                 continue
             if t < lo or t >= hi:
                 continue
-            p, notat = e.find('pitch'), e.find('notations')
+            p, notat = e.find('pitch') if e.find('unpitched') is None else v.get('drum'), e.find('notations')
+            if e.find('unpitched') is not None and not p:
+                raise ValueError(f'{pid}: this part has no pitches. The recipe says with "drum" which letter it gets.')
             if e.find('grace') is not None and kind == 'note':
                 grace.append([pitch(p, a)]); continue
             if e.find('grace') is not None:
@@ -219,7 +250,7 @@ def read(root, pid, v, r):
             if kind == 'chord' and notes:
                 notes[-1]['pitches'].append((pitch(p, a), tie)); continue
             if t > at and not merge:
-                notes.append({'pitches': [], 'dur': t - at, 'pre': [], 'tm': None, 'rest': 'x'})
+                notes.append({'pitches': [], 'dur': t - at, 'pre': [], 'tm': None, 'at': at, 'rest': 'x'})
             d, tm = F(int(e.findtext('duration')), div), e.find('time-modification')
             if t + d > hi:
                 d, tie = hi - t, False  # the excerpt ends here
@@ -237,6 +268,7 @@ def read(root, pid, v, r):
                     n['pre'].append('!trill!')
             if n['pitches']:
                 n['grace'] = grace; grace = []; n['pre'] = pending + n['pre']; pending = []; said = True
+                n['word'] = next(((x.findtext('text') or '', x.findtext('syllabic') or 'single') for x in e.findall('lyric')), None)
                 n['strokes'] = strokes(e); sung = n
             notes.append(n); at = t + d
         if i == len(bars) - 1 and r.get('close'):
@@ -248,7 +280,32 @@ def read(root, pid, v, r):
     return [(repeated(notes), *rest) for notes, *rest in out]
 
 
-def voice_text(root, v, r, unit, fifths0, time0):
+def words_of(bars, typed=True):
+    """The line w: of a voice: a syllable for each note, "_" where one goes on, and | at each bar line. bars: [[(text, syllabic) or None]], an entry for each written note. typed: the words of the recipe, which then count."""
+    out = []
+    if typed is not True:
+        cells = [[None if t == '_' else (t.rstrip('-').replace('~', ' '), 'begin' if t[-1] == '-' else 'end') for t in cell.split()] for cell in typed.split('|')]
+        real = [k for k, bar in enumerate(bars) if bar]
+        for k, cell in zip(real, cells):
+            if len(cell) != len(bars[k]):
+                raise ValueError(f'bar {k + 1} of the excerpt has {len(bars[k])} notes and {len(cell)} syllables: {cell}')
+        if len(real) != len(cells):
+            raise ValueError(f'{len(real)} bars have notes, and {len(cells)} have words')
+        bars = [dict(zip(real, cells)).get(k, []) for k in range(len(bars))]
+    for bar in bars:
+        s = ''
+        for w in bar:
+            if not w:
+                s += '_' if out or s else '*'
+                continue
+            text = w[0].strip().replace('-', '\\-').replace(' ', '~').replace('_', '')
+            s += ('' if not s or s[-1] in '- ' else ' ') + text + ('-' if w[1] in ('begin', 'middle') else '')
+        out.append(s)
+    return 'w:' + ' | '.join(out)
+
+
+def voice_text(root, v, r, unit, fifths0, time0, sung=None):
+    turns = [(b - r.get('first', r['bars'][0]), F(q), t) for b, q, t in r.get('turns', [])] if v is r['voices'][0] else []
     begin, stop = [F(x) for x in v.get('beats', r.get('beats', [0, 999]))]
     out, key, meter, merge = [], fifths0, time0, v.get('merge') or len(parts_of(v)) > 1
     bars = list(zip(*(read(root, pid, v, r) for pid in parts_of(v))))
@@ -266,7 +323,10 @@ def voice_text(root, v, r, unit, fifths0, time0):
             at = notes[-1]['at'] + notes[-1]['dur'] if notes else lo
         end = min(full, hi, *([max((t for t in ends), default=full)] if i == 0 or m.get('implicit') == 'yes' else []))  # an upbeat is a short bar
         if at < end and not (i == 0 and lo and not notes):
-            notes.append({'pitches': [], 'dur': end - at, 'pre': [], 'tm': None, 'rest': 'z' if not notes else 'x'})
+            notes.append({'pitches': [], 'dur': end - at, 'pre': [], 'tm': None, 'at': at, 'rest': 'z' if not notes else 'x'})
+        notes = split(notes)
+        if sung is not None:
+            sung.append([n.get('word') for n in notes if n['pitches']])
         # the text of the bar
         s, left, pos, group = ' '.join(t for _, t in toks), 0, lo, None
         per = F(a['time'][0] * 4, a['time'][1]) if a['time'][0] in (2, 3) and a['time'][1] == 4 and v.get('beam') == 'bar' else F(3, 2) if a['time'][1] == 8 else F(1)
@@ -281,6 +341,7 @@ def voice_text(root, v, r, unit, fifths0, time0):
                 left = len(run); s += f' ({tm[0]}' if left == tm[0] and tm in ((3, 2), (2, 3), (4, 3), (6, 4)) and (tm != (6, 4) or True) and tm in ((3, 2),) else f' ({tm[0]}:{tm[1]}:{left}'
             elif pos % per == 0 or n['dur'] >= 1:
                 s += ' ' if s else ''
+            s += ''.join(f'[Q:{t}]' for b, q, t in turns if b == i and q == pos)
             val = n['dur'] * (F(tm[0], tm[1]) if tm else 1) / 4 / unit
             loud = [q for q in n['pre'] if re.match(r'!([pfm]|s?fz|[<>])', q) and q != '!fermata!']
             s += ''.join(loud) + '(' * n.get('open', 0) + ''.join('{' + ''.join(chord([(q, False) for q in g], state, key, '') for g in n['grace']) + '}' if n.get('grace') else '' for _ in [0])
@@ -332,7 +393,9 @@ def trim_slurs(bars):
 
 
 def pitch(p, a):
-    """(step, alter) of the sounding note: step 0 is the middle C."""
+    """(step, alter) of the sounding note: step 0 is the middle C. The letter of a drum is a place on its staff."""
+    if isinstance(p, str):
+        return STEPS.index(p[0].upper()) + 7 * (p[0].islower() + p.count("'") - p.count(',')), 0
     step = STEPS.index(p.findtext('step')) + 7 * (int(p.findtext('octave')) - 4)
     real = 12 * (step // 7) + SEMI[step % 7] + int(float(p.findtext('alter') or 0)) + a['chrom']
     step += a['dia']
@@ -392,6 +455,51 @@ def tied(part):
             (begun.add if on and kind == 'start' else begun.discard)(key)
 
 
+def breathing(part, short, shift):
+    """Gives a short rest to the note before it, see breath above. When that note was written as two tied ones only for the rest, it is one note again."""
+    div = 1
+    for m in part.findall('measure'):
+        div, rows, here = int(m.findtext('attributes/divisions') or div), {}, None  # rows: the chords of each voice, up to now
+        rests = [F(k) for k, bars in short.items() if bars == 'all' or int(re.sub(r'\D', '', m.get('number')) or 0) - shift in bars]
+        for e in list(m):
+            if e.tag == 'backup':
+                here = None
+            if e.tag not in ('note', 'forward') or e.find('grace') is not None or (e.tag == 'forward' and here is None):
+                continue
+            here = (e.findtext('voice'), e.findtext('staff')) if e.tag == 'note' else here; row, long = rows.setdefault(here, []), F(int(e.findtext('duration')), div)
+            if e.find('chord') is not None:
+                row[-1].append(e)
+            elif (e.tag == 'note' and e.find('rest') is None) or long not in rests or not row or row[-1][0].find('pitch') is None:
+                row.append([e])
+            else:
+                m.remove(e); last = row[-1]; whole = F(int(last[0].findtext('duration')), div) + long; row.append([e])
+                one = row[-3] if len(row) > 2 and all(n.find("tie[@type='start']") is not None for n in row[-3]) else []
+                if one and printed(whole + F(int(one[0].findtext('duration')), div)):
+                    whole += F(int(one[0].findtext('duration')), div)
+                    for n in last:
+                        m.remove(n)
+                    last = one
+                    for n in last:
+                        n.remove(n.find("tie[@type='start']"))
+                        for own in n.findall('notations'):
+                            for x in own.findall("tied[@type='start']"):
+                                own.remove(x)
+                for n in last:
+                    lasts(n, whole, div)
+
+
+def lasts(n, whole, div):
+    """Gives a note another length, in quarter notes."""
+    n.find('duration').text = str(int(whole * div)); dots, plain = next(((d, whole / k / 4) for d, k in ((0, F(1)), (1, F(3, 2)), (2, F(7, 4))) if whole / k / 4 in TYPES), (0, None))
+    for x in n.findall('dot') + n.findall('type'):
+        n.remove(x)
+    at = list(n).index(n.find('voice')) + 1
+    for _ in range(dots):
+        n.insert(at, ET.Element('dot'))
+    if plain:
+        t = ET.Element('type'); t.text = TYPES[plain]; n.insert(at, t)
+
+
 def changed(root, r):
     """Corrects the file where it is not as in print. Each change of a recipe has parts, bar and why, and then one or more of these:
     notes: the bar anew, a line for each voice, see xml_notes(). A sign | goes on to the next bar.
@@ -400,6 +508,13 @@ def changed(root, r):
     reads: [sharps, steps, half steps]: from here on the player reads in another key, as a clarinet in A does: [-1, -2, -3].
     """
     unit, shift = F(r.get('unit', '1/8')), r['bars'][0] - r.get('first', r['bars'][0])
+    for part in root.findall('part'):
+        for m in part.findall('measure') if 'marks' in r else []:
+            for own in m.iter('notations') if int(re.sub(r'\D', '', m.get('number')) or 0) - shift not in r['marks'].get(part.get('id'), []) else []:
+                for x in own.findall('articulations') + [x for x in own.findall('ornaments') if x.find('tremolo') is None]:
+                    own.remove(x)
+        if r.get('breath'):
+            breathing(part, r['breath'], shift)
     for c in [dict(c if not k else {'parts': c['parts']}, bar=c['bar'] + k, notes=list(lines)) if lines else c for c in r.get('changes', []) for k, lines in enumerate(zip(*(line.split('|') for line in c['notes'])) if c.get('notes') else [None])]:
         for pid in c['parts']:
             ms = find(root, pid).findall('measure'); i = next(i for i, m in enumerate(ms) if (i + 1 if r.get('count') == 'place' else int(re.sub(r'\D', '', m.get('number')) or 0)) == c['bar'] + shift); m = ms[i]
@@ -409,6 +524,11 @@ def changed(root, r):
                 a = ET.Element('attributes'); ET.SubElement(ET.SubElement(a, 'key'), 'fifths').text = str(c['reads'][0]); t = ET.SubElement(a, 'transpose'); m.insert(next((k + 1 for k, e in enumerate(m) if e.tag == 'attributes'), 0), a)
                 ET.SubElement(t, 'diatonic').text, ET.SubElement(t, 'chromatic').text = map(str, c['reads'][1:])
             div = next(int(x.text) for q in ms[i::-1] for x in q.findall('attributes/divisions'))
+            finer = lcm(*((F(x) * unit * 4 * div).denominator for line in c.get('notes', []) for x in re.findall(r':([\d/]+)', line)))
+            if finer > 1:  # the file counts in steps that are too long for these notes
+                div *= finer
+                for x in [x for tag in ('divisions', 'duration') for x in find(root, pid).iter(tag)]:
+                    x.text = str(int(x.text) * finer)
             if c.get('notes'):
                 here = 0
                 for e in list(m):
@@ -446,9 +566,9 @@ def build(pid, r):
     head = ['X:1', f'T:{r["title"]}', f'C:{r["composer"]}', *(f'% {s}' for s in r.get('source', [])), *([f'%%setbarnb {r.get("first", r["bars"][0])}'] if r.get('count') != 'place' and r['bars'][0] > 1 else []), f'M:{r.get("meter") or "%d/%d" % time}', f'L:{r.get("unit", "1/8")}', f'Q:{r["tempo"]}']
     head += [f'V:{v["id"]} name="{v["name"]}" clef={v["clef"]}' + ((f' loud="{v["loud"]}"' if isinstance(v['loud'], str) else f' loud={v["loud"]}') if v.get('loud') else '') for v in r['voices']] + [f'K:{r.get("key") or KEYS[fifths]}']
     for v in r['voices']:
-        b = voice_text(root, v, r, unit, fifths, time)
+        sung = [] if v.get('sung') else None; b = voice_text(root, v, r, unit, fifths, time, sung)
         rows = [' | '.join(b[i:i + per]) + ' |' for i in range(0, len(b), per)]; rows[-1] += ']'
-        head += [f'V:{v["id"]}', *rows]
+        head += [f'V:{v["id"]}', *rows, *([words_of(sung, v['sung'])] if sung else [])]
     f = ROOT / 'data' / 'scores' / f'{pid}.abc'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(unicodedata.normalize('NFC', '\n'.join(head)) + '\n')
     print(f'{f.relative_to(ROOT)}: {len(r["voices"])} voices, {r["bars"][1] - r["bars"][0] + 1} bars')
 

@@ -5,9 +5,9 @@ const note = (p, long, more = '') => `<note>${p === 'r' ? '<rest/>' : `<pitch><s
 const sign = inner => `<direction><direction-type>${inner}</direction-type></direction>`, loud = s => sign(`<dynamics>${s}</dynamics>`), words = s => sign(`<words>${s}</words>`);
 const part = (id, more, ...bars) => `<part id="${id}">${bars.map((b, i) => `<measure number="${i + 2}">${i ? '' : `<attributes><divisions>2</divisions><key><fifths>0</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time>${more}</attributes>`}${b}</measure>`).join('')}</part>`;
 const IN_D = '<transpose><diatonic>-6</diatonic><chromatic>-10</chromatic></transpose>', SCORE = `<score-partwise>${part('H1', IN_D, loud('<p/>') + note('E5', 4), words('cresc.') + note('E5', 2) + note('F5', 2, '~'), loud('<other-dynamics>sempre </other-dynamics><p/>') + note('F5', 2) + note('E5', 1) + note('G5', 1))}${part('H2', IN_D, loud('<p/>') + note('C5', 4), words('cresc.') + note('C5', 2) + note('D5', 2, '~'), loud('<p/><other-dynamics>dolce</other-dynamics>') + note('D5', 2) + note('C5', 1) + note('r', 1))}${part('CB', '', loud('<sf/>') + note('C3', 4), note('C3', 2) + note('G3', 2), note('C3', 1) + note('r', 1) + note('C3', .5) + note('D3', .5) + note('E3', 1))}</score-partwise>`;
-/** The text of each voice, bar by bar. */
+/** The text of each voice, bar by bar. Of a voice with "sung" it is the line of its words. */
 function text(recipe, score = SCORE) {
-  const run = `import sys, json; sys.dont_write_bytecode = True; sys.path.insert(0, ${JSON.stringify(here)}); import from_musicxml as t; from fractions import Fraction as F\nr, x = json.load(sys.stdin); root = t.changed(t.ET.fromstring(x), r); print(json.dumps({v['id']: t.voice_text(root, v, r, F(1, 4), 0, (4, 4)) for v in r['voices']}))`;
+  const run = `import sys, json; sys.dont_write_bytecode = True; sys.path.insert(0, ${JSON.stringify(here)}); import from_musicxml as t; from fractions import Fraction as F\nr, x = json.load(sys.stdin); root = t.changed(t.ET.fromstring(x), r)\ndef say(v):\n  s = []; b = t.voice_text(root, v, r, F(1, 4), 0, (4, 4), s); return t.words_of(s, v['sung']) if v.get('sung') else b\nprint(json.dumps({v['id']: say(v) for v in r['voices']}))`;
   return JSON.parse(execFileSync('python3', ['-I', '-c', run], { input: JSON.stringify([{ bars: [2, 4], first: 1, unit: '1/4', words: true, voices: [{ part: ['H1', 'H2'], id: 'Hn' }, { part: 'CB', id: 'Cb' }], ...recipe }, score]) }));
 }
 test('two players on one staff, "cresc." up to the next sign, "sempre p" and "p dolce" are p, and a horn in D sounds lower', () => {
@@ -25,4 +25,24 @@ test('an excerpt can end where the piece goes on: all hold the note that they be
 test('strokes through the stem are repeated notes, a hold on a rest is there once, and a chord can end while one of its notes goes on', () => {
   const strokes = n => note('C4', 4).replace('</voice>', `</voice><type>whole</type><notations><ornaments><tremolo type="single">${n}</tremolo></ornaments></notations>`), hold = note('r', 4).replace('</note>', '<notations><fermata/></notations></note>'), score = `<score-partwise>${part('A', '', strokes(1), hold, note('C4', 4))}${part('B', '', strokes(3), hold, note('E4', 4))}</score-partwise>`;
   const { A, B, AB } = text({ voices: [{ part: 'A', id: 'A' }, { part: 'B', id: 'B' }, { part: ['A', 'B'], id: 'AB' }], changes: [{ parts: ['A'], bar: 3, notes: ['G3+B3+G4~:2 G4:2^'] }] }, score); assert.deepEqual(A, ['C/C/ C/C/ C/C/ C/C/', '!fermata!z4', '[G,B,G-]2 !fermata!G2']); assert.deepEqual([B[0], AB[1]], ['C4', '!fermata!z4']);
+});
+test('a drum without a pitch gets its letter on the staff of a drummer, and a part without one is an error with words', () => {
+  const hit = '<note><unpitched/><duration>2</duration><voice>1</voice></note>', score = `<score-partwise>${part('Tg', '', hit + note('r', 3))}</score-partwise>`, one = voices => text({ bars: [2, 2], voices }, score);
+  assert.deepEqual(one([{ part: 'Tg', id: 'Tg', drum: 'g' }]).Tg, ['g z3']); assert.throws(() => one([{ part: 'Tg', id: 'Tg' }]), /Tg: this part has no pitches/);
+});
+test('a length that print does not have is two rests or two tied notes, cut on the beat', () => {
+  const score = `<score-partwise>${part('A', '', note('C4', 1.5) + note('r', 2.5), note('r', 2.5) + note('D4', 1.5), note('E4', 2.5) + note('r', 1.5))}</score-partwise>`;
+  assert.deepEqual(text({ voices: [{ part: 'A', id: 'A' }] }, score).A, ['C3/2z/ z2', 'z2 z/ D3/2', 'E2- E/ z3/2']);
+});
+test('where the file writes a breath as a rest, the note goes on as in print, and only the marks of print stay', () => {
+  const dot = n => n.replace('</note>', '<notations><articulations><staccato/></articulations></notations></note>'), score = `<score-partwise>${part('A', '', note('C4', 1, '~') + note('C4', .5) + note('r', .5) + dot(note('D4', 1.5)) + note('r', .5), dot(note('E4', 3.5)) + note('r', .5), note('E4', 1) + note('r', 1) + note('r', 2))}</score-partwise>`;
+  assert.deepEqual(text({ breath: { '1/2': 'all' }, marks: { A: [2] }, voices: [{ part: 'A', id: 'A' }] }, score).A, ['C2 D2', '.E4', 'E z z2']); assert.equal(text({ breath: { '1/2': [2] }, voices: [{ part: 'A', id: 'A' }] }, score).A[1], '.E4');
+});
+test('the words come under the notes, from the file or from the recipe, which says how many there are', () => {
+  const sung = (n, t, s) => n.replace('</note>', `<lyric><syllabic>${s}</syllabic><text>${t}</text></lyric></note>`), score = `<score-partwise>${part('S', '', sung(note('C4', 1), 'Hal', 'begin') + note('D4', 1) + sung(note('E4', 2), 'le', 'end'), note('r', 4), sung(note('F4', 4), 'jah', 'single'))}</score-partwise>`;
+  const words = sung => text({ voices: [{ part: 'S', id: 'S', sung }] }, score).S;
+  assert.equal(words(true), 'w:Hal-_ le |  | jah'); assert.equal(words('Hal- le- lu- | jah,~a'), 'w:Hal-le-lu- |  | jah,~a'); assert.throws(() => words('Hal- le- | jah'), /bar 1 of the excerpt has 3 notes and 2 syllables/); assert.throws(() => words('a b c'), /2 bars have notes, and 1 have words/);
+});
+test('a new tempo stands in the first voice, within its bar, and short notes get a finer count', () => {
+  const { Hn, Cb } = text({ turns: [[2, 2, '1/4=40']], changes: [{ parts: ['CB'], bar: 3, notes: ['C3:1/8 D3:1/8 E3:1/4 F3:1/2 r:3'] }] }); assert.match(Hn[1], /^\S+ \[Q:1\/4=40\]/); assert.equal(Cb[2], 'C,/8D,/8E,/4F,/ z3'); assert.equal(Cb[1], 'C,2 G,2');
 });
