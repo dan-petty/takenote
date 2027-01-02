@@ -115,6 +115,7 @@ One rule holds for players and segments, in the lists and in the drawing. Nothin
 - The players who are chosen take their seats between the ears in the join too, so one player alone sits in the middle: see [Left and right](SOUND.md#left-and-right).
 - No text moves when the choice changes. A line always has one row: when the names have no room, it says "3 of 11 players". A label gets pale and stays in its place (`soft` in `callouts()`).
 - Each voice of the score needs a player on the stage. The Charleston has a banjo and a sousaphone, and the band of Chicago 1923 has neither. So this stage has only a door to the piece: `"hear": "charleston"` in its record.
+- When the page may not play the piece on the stands, `plays` in `piece` names what one hears in its place. Buenos Aires 1939 plays El choclo, because "Recuerdo" is still protected in many countries. We found no source that this orchestra played El choclo, so the page does not say it.
 - A group of `data/ensembles.json` that does not play in the piece has `"rests": true`, and is not in the list. In a small group each person has a record, such as the first and the second violin. `tools/crowd.test.mjs` compares the list with the notes.
 
 ## Rules
