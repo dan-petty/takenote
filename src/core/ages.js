@@ -10,9 +10,9 @@ export const AGES = [
 ];
 /** The period of a year, 1 to 7. */
 export const eraOf = year => AGES.findLast(a => year >= a.from)?.era ?? 1;
-/** A year in words: -3000 is "3000 BCE". */
-export const yearText = (y, about) => `${about ? 'about ' : ''}${y < 0 ? `${-y} BCE` : y}`;
+/** A year in words: -3000 is "3000 BCE". about: true for "about 1700", or a word of its own: "before" when one knows only the year in which the composer died. */
+export const yearText = (y, about) => `${about ? `${about === true ? 'about' : about} ` : ''}${y < 0 ? `${-y} BCE` : y}`;
 /** The pieces of music by their period: a composed one by its year, and one that was written for this page by its kind of music. */
-const PIECES = ['come-again mantua-1607', 'cello-suite brandenburg-4 leipzig-1730 quoniam london-1749 mannheim-1758 vienna-1781 emperor-quartet', 'beethoven-5 beethoven-5-exposition three-birds ode-to-joy ode-to-joy-grows vienna-1824 hurdy-gurdy-man witches-sabbath paris-1830 bayreuth-1876 alphorn faun maple-leaf-rag', 'munich-1910 bolero boogie-woogie', 'twelve-bar-blues', 'rock-groove drum-machine acid-bass'].map(l => l.split(' '));
+const PIECES = ['come-again mantua-1607', 'canon cello-suite brandenburg-4 leipzig-1730 quoniam london-1749 mannheim-1758 vienna-1781 emperor-quartet', 'beethoven-5 beethoven-5-exposition three-birds ode-to-joy ode-to-joy-grows vienna-1824 hurdy-gurdy-man witches-sabbath paris-1830 bayreuth-1876 alphorn faun maple-leaf-rag', 'munich-1910 bolero boogie-woogie', 'twelve-bar-blues', 'rock-groove drum-machine acid-bass'].map(l => l.split(' '));
 /** The period of a piece, 1 to 7, or 0 for one that is not in the list. */
 export const eraOfPiece = id => PIECES.findIndex(l => l.includes(id)) + 1;

@@ -4,7 +4,7 @@ import { button, cite, credits, el, tag, turns } from '../core/notes.js';
 import { dataFile } from '../core/files.js';
 import { library, mutes } from '../core/library.js';
 import { pretty } from '../core/music.js';
-import { eraOfPiece } from '../core/ages.js';
+import { eraOfPiece, yearText } from '../core/ages.js';
 import { M } from '../core/materials.js';
 import { smalls, smallOf } from '../instruments/small/index.js';
 import { clock, during, guided, heard as time, lasting, listed, onward, reading as toRead, stretches, wordsAt } from '../core/pace.js';
@@ -361,7 +361,7 @@ export default {
 
       const key = e => { if (e.key !== ' ' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(e.target.tagName) || !live()) return; e.preventDefault(); toggle(); }, away = () => { if (document.hidden) stop(); }; addEventListener('keydown', key); document.addEventListener('visibilitychange', away); // in a tab that nobody sees the clock of the page runs too slowly for music
       place(); c = {
-        root, title: heading, below: chapters?.box, get folded() { return chapters || choice.any ? bar.box : undefined; }, caption: `${piece ? (piece.own ? `${piece.bars}, written for this page.` : `${piece.bars}, ${piece.about ? 'about ' : ''}${piece.year}.`) : 'Your own notes.'}${phone ? ' A tall note is high, and a thick one is loud. Tap one to hear it.' : ''}`, start: START, credits: [...(piece && !piece.own ? [{ what: 'Notes', text: piece.source, url: piece.url, ...(piece.license.startsWith('CC0') && { licence: piece.license, licenceUrl: CC0 }) }] : []), ...credits([READER, ABC, TRANSPOSE])],
+        root, title: heading, below: chapters?.box, get folded() { return chapters || choice.any ? bar.box : undefined; }, caption: `${piece ? (piece.own ? `${piece.bars}, written for this page.` : `${piece.bars}, ${yearText(piece.year, piece.about)}.`) : 'Your own notes.'}${phone ? ' A tall note is high, and a thick one is loud. Tap one to hear it.' : ''}`, start: START, credits: [...(piece && !piece.own ? [{ what: 'Notes', text: piece.source, url: piece.url, ...(piece.license.startsWith('CC0') && { licence: piece.license, licenceUrl: CC0 }) }] : []), ...credits([READER, ABC, TRANSPOSE])],
         view: { target: [0, 0, 0], height: 30, aspect: 2 /* the text beside it gets only the room that it needs, and the music gets the rest */, az: AZ, pol: ISO }, fits, get radius() { const { height, aspect } = framed(AZ); return .65 * Math.hypot(height, height * aspect); }, aim: az => aim(az).target, size: aim, entire: true, pin, grab,
         explode: t => { st.t = t; if (live()) eng.fit(); else place(); }, callouts, signs, find, point, tick, get rests() { return !st.show && !st.move; }, /* only the music moves something */ hint: d => (d.event ? `${press} to hear it.` : ' ') /* the other notes say themselves what a click does */,
         plan: (on, az = 0) => { st.above = on ? az : null; place(); if (on && eng.view?.plan) over_({ target: eng.view.target.toArray(), plan: eng.view.plan }); }, // from above an instrument lies on its back

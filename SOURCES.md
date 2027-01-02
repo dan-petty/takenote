@@ -246,11 +246,13 @@ The composers died more than 70 years ago. The notes come from these sources and
 | Boléro: the snare drum, Maurice Ravel | Typed for this project from [this source](https://en.wikipedia.org/wiki/Bol%C3%A9ro) | Public domain in the European Union, and in the United States since 2025 |
 | Boogie-woogie in C | Written for this project | [MIT](LICENSE) |
 | Brandenburg Concerto No. 4 in G major, BWV 1049: I, bars 1-25, Johann Sebastian Bach | [OpenScore Orchestra](https://github.com/MarkGotham/Hauptstimme) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Canon in D, P. 37, Johann Pachelbel | [MuseScore, in the collection PDMX by Phillip Long and others, CC BY 4.0](https://zenodo.org/records/15571083) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Cello Suite No. 1 in G major, BWV 1007: Prelude, bars 1-4, Johann Sebastian Bach | Typed for this project from [this source](https://archive.org/details/bach-gesellschaft-ausgabe) | Public domain |
 | Come Again, Sweet Love Doth Now Invite: "to see, to hear, to touch, to kiss, to die", John Dowland | Typed for this project and compared with [Mutopia](https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/DowlandJ/ALS17/ComeAgain) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Drum machine: one sound after the other | Written for this project | [MIT](LICENSE) |
 | String Quartet in C major, Op. 76 No. 3 (Emperor): II, bars 1-8, Joseph Haydn | [OpenScore String Quartets](https://github.com/OpenScore/StringQuartets) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Prélude à l'après-midi d'un faune, bars 1-4, Claude Debussy | Typed for this project from [this source](https://archive.org/details/prludelaprsmidid00debu) | Public domain |
+| Messiah, HWV 56: Hallelujah, George Frideric Handel | [MuseScore, in the collection PDMX by Phillip Long and others, CC BY 4.0](https://zenodo.org/records/15571083) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Winterreise, D. 911: The Hurdy-Gurdy Man, bars 1-14, Franz Schubert | [OpenScore Lieder Corpus](https://github.com/OpenScore/Lieder) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Wir danken dir, Gott, BWV 29: Sinfonia, Johann Sebastian Bach | Typed for this project from [this source](https://archive.org/details/bach-gesellschaft-ausgabe) | Public domain |
 | Music for the Royal Fireworks, HWV 351: La Réjouissance, George Frideric Handel | Typed for this project from [this source](https://www.digitale-sammlungen.de/en/view/bsb00016884?page=134) | Public domain |
@@ -287,7 +289,7 @@ The texts were written for this project. Each fact has a link to its source, on 
 
 - Instruments: 423 instruments with 2785 sources, in `data/instruments/`.
 - Parts of the models: 72 models with 542 sources, in `data/parts/`.
-- Ensembles: 24 ensembles with 94 sources, in `data/ensembles.json`.
+- Ensembles: 26 ensembles with 100 sources, in `data/ensembles.json`.
 - Learn: the guides and 32 exercises with 912 sources, in `data/play/`.
 - Questions: 42 questions with 420 sources, in `data/ideas/`.
 - Tips for somebody who plays along: 12 tips with 12 sources, in `data/tips.json`.

@@ -67,7 +67,9 @@ The name of a part becomes a part of its address, after the `id` of the model. D
 Put the notes as [ABC notation](https://abcnotation.com) into `data/scores/your-id.abc`. The line `T:` is the title and the line `C:` is the composer. Give each voice the name of its instrument, for example `V:1 name="Violin I"`. Add a record to `data/scores/index.json`, in the order of the years: the page shows only the pieces in this list. Add its `id` to its period in `PIECES` of `src/core/ages.js`. Put the source of the notes into `tools/scores/recipes.json`.
 
 - `places` in the record are the segments of the piece, which a visitor can choose: two to five, each with the bar where it begins, a short name and one sentence on what to listen to. The section "Segments of a piece" in [docs/DATA.md](docs/DATA.md) says what a good one is.
-- A whole section is longer than 40 seconds. It then needs `of`, the id of the short piece from the same music, and `lasts`, the length in seconds: the page has a button from each one to the other.
+- A whole section is longer than 40 seconds. It then needs `lasts`, the length in seconds, and its segments show as a row of places. When there is also a short piece from the same music, `of` is its id: the page has a button from each one to the other.
+- When nobody knows the year, `year` is the last one that is possible, and `"about": "before"` makes "before 1706" of it. `"about": true` makes "about 1720". The same field works for an ensemble in `data/ensembles.json` and for its piece.
+- A piece that is ready, but for which the page still lacks something, has its record in `data/scores/waiting.json`. `waits` says what is missing and what to do then. The tests read its notes, and no list, page or search shows it.
 - `loud=-3` in a line `V:` makes a voice 3 dB softer than its signs say, so that one hears the tune. `loud="-3 63:0 71:-3"` changes that from bars 63 and 71 on.
 - When the file of the notes is not as in print, write the bar into `changes` of the recipe, with the reason. Do not change the text by hand: `tools/scores/from_musicxml.py` makes it again.
 

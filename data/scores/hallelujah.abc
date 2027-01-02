@@ -1,0 +1,354 @@
+X:1
+T:Messiah, HWV 56: Hallelujah
+C:George Frideric Handel
+% Notes: MuseScore, https://musescore.com/score/5331752, CC0 1.0. The file is in the collection PDMX, https://zenodo.org/records/15571083, CC BY 4.0, by Phillip Long and others.
+% Checked with two other encodings (Mutopia 459, CC0 1.0, and the Messiah of Nicolas Sceaux, CC BY 4.0) and, where they differ, with the score of 1902 that Ebenezer Prout made after the autograph: https://archive.org/details/messiahsacredora00hand_0, pages 260-278.
+% Corrected after this print: see tools/scores/recipes.json. The dots and most trills of the file are not in print, so they are not here.
+% The words, the signs p and f and the rolls of the timpani are from this print. The tempo and the slower end are our choice: the print has Allegro, 1/4=72, and no slower end.
+% The oboes and bassoons are as in the file. In the print they are new parts by Prout, so it cannot decide about them.
+M:4/4
+L:1/8
+Q:"Allegro" 1/4=100
+V:Ob name="Baroque oboes" clef=treble
+V:Fg name="Bassoons" clef=bass
+V:Tr name="Natural trumpets in D" clef=treble
+V:Ti name="Timpani" clef=bass
+V:V1 name="Violin I" clef=treble
+V:V2 name="Violin II" clef=treble
+V:Va name="Viola" clef=alto
+V:S name="Choir, sopranos" clef=treble
+V:A name="Choir, altos" clef=treble
+V:T name="Choir, tenors" clef=treble
+V:B name="Choir, basses" clef=bass
+V:Vc name="Cello" clef=bass
+V:Cb name="Violone" clef=bass
+K:D
+V:Ob
+z8 | z8 | z8 | !f!d3A BA z2 |
+d3A BA zd/d/ | dd zd/d/ dd zd | c d2c d2 z2 | e3A fe z2 |
+e3A fe ze/e/ | fe ze/e/ fe ze | fe d2 c2 z2 | A4 B2 c2 |
+dD d3d c2 | B4 A2 ze/e/ | dc ze/e/ dc ze/e/ | fe ze/e/ fe z2 |
+z8 | z8 | z7d/d/ | dd zd/d/ dd zd/d/ |
+dd zd/d/ dd z2 | d4 e2 f2 | gG g3g f2 | e4 d2 zd/d/ |
+cA zc/c/ dd/d/ ee | A2 zd/c/ BB ze | dc de/d/ cc/c/ ec | zA/A/ dA zc/c/ ec |
+zA/A/ fd zc/c/ dA | zB/B/ ee zc/c/ dd | d2 c2 d2 d2 | d2 d2 d4 |
+z6 !p!A2 | A2 G2 F2 E3/2D/ | D8 | z4 F2 E3/2D/ |
+D6 !f!f2 | e2 d2 d2 c2 | d3c d2 d2 | c3A B2 c2 |
+d4 z4 | z8 | z8 | z8 |
+z8 | z8 | z8 | z6 d2 |
+a2 c2 f2 A2 | d2 cB c2 B3/2A/ | A4 A2 A2 | A8- |
+A8 | z2 A2 A2 A2 | A8- | A8 |
+z4 d2 d2 | d8- | d8- | d2 d2 e2 e2 |
+e8- | e8- | e4 f2 f2 | f8- |
+f8- | f3f g2 g2 | g8- | g3g fe fg |
+e4 zc de | A2 z6 | z6 A2 | d2 F2 B2 D2 |
+G2 FE F2 E3/2D/ | D4 z4 | z3d gf zd | gf z6 |
+z3d/d/ gf zd/d/ | gf zA A2 d2 | f2 d2 d2 AA | c2 dd d2 c2 |
+d2 z2 A2 A2 | d2 zA A2 A2 | d2 z2 A2 A2 | d2 zA A2 A2 |
+d2 z4 A2 | d2 f2 B2 d2 | g2 fe e4 | d2 z2 d2 d2 |
+d2 zd d2 d2 | d2 zd/d/ dd zd/d/ | dd zd/d/ dd zd/d/ | dd z4 [Q:1/4=72]d2 |
+d6 d2 | d8 |]
+V:Fg
+!f!D,E, F,D, G,D, F,A, | D,E, F,D, E,D, zF, | E,D, A,A,, D,2 z2 | D,D, E,F, G,D, z2 |
+D,D, E,F, G,D, zF,/F,/ | G,D, zF,/F,/ G,D, zF, | E,D, A,A,, D,F, E,D, | A,3C DA, z2 |
+A,3C DA, zC/C/ | DA, zC/C/ DA, zC | DC B,2 A,2 z2 | A,4 B,2 C2 |
+DD, D4 C2 | B,4 A,2 zC/C/ | DA, zC/C/ DA, zC/C/ | DA, zC/C/ DA, z2 |
+D,4 E,2 F,2 | G,G,, G,4 F,2 | E,4 D,2 zF,/F,/ | G,D, zF,/F,/ G,D, zF,/F,/ |
+G,D, zF,/F,/ G,D, z2 | z8 | z8 | z3A,/A,/ F,D, DD, |
+A,4 B,2 C2 | DD, D4 C2 | B,4 A,2 zA,/A,/ | F,D, zD/D/ CA, CA, |
+D3D/D/ CA, zD/D/ | B,G, zE,/E,/ A,A, zB,/B,/ | G,E, A,3/2G,/ F,2 zD/D/ | B,G, B,C DD,/D,/ D,D, |
+B,,B,,/B,,/ G,,G,, D,2 !p!D,2 | C,2 B,,2 A,,2 G,2 | F,6 D,2 | C,2 B,,2 A,,3A,, |
+D,6 !f!D2 | C2 B,2 A,2 G,2 | F,3E, D,2 B,2 | A,3F, G,2 E,2 |
+D,3A, D2 F,2 | B,2 D,2 G,2 F,E, | E,4 D,2 z2 | z3A, DD, zF, |
+B,^G, A,2 zE, D,E, | C,A, G,A, F,2 zF, | G,D, zB, EC DG, | A,A,, zA, F,D, zD |
+CA, zC DD, zF, | B,^G, A,D, E,E,, zE, | C,2 A,,2 z4 | z3C DA, zC |
+DA, zC/C/ DA, zC/C/ | DA, z6 | z3C DA, zC | DA, zC/C/ DA, zC/C/ |
+DA, z6 | z3F, G,D, zF, | G,D, zF,/F,/ G,D, zF,/F,/ | G,D, z6 |
+z3^G, A,E, zG, | A,E, z^G,/G,/ A,E, zG,/G,/ | A,E, z6 | z3^A, B,F, zA, |
+B,F, z^A,/A,/ B,F, zA,/A,/ | B,2 B,,2 z4 | z4 B,2 B,2 | C3C D2 D,2 |
+A,3A,, A,2 C,2 | F,2 A,,2 D,2 C,2 | B,,4 A,,2 z2 | z4 zD, G,F, |
+E,2 F,G, A,2 G,A, | F,2 D,2 z4 | z3F, G,D, zF, | G,D, z6 |
+z3F,/F,/ G,D, zF,/F,/ | G,D, zD, D2 F,2 | B,2 D,2 G,2 F,F, | E,2 D,D, A,4 |
+D,2 z2 D,2 D,2 | D2 zD, D,2 D,2 | D2 z2 D,2 D,2 | D2 zD, D,2 D,2 |
+D2 zD, D2 F,2 | B,2 D,2 G,2 F,2 | E,2 D,2 A,4 | D,2 zF, G,D, zF, |
+G,D, zF, G,D, zF, | G,D, zF,/F,/ G,D, zF,/F,/ | G,D, zF,/F,/ G,D, zF,/F,/ | G,D, z4 D,2 |
+G,,6 G,,2 | D,,8 |]
+V:Tr
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z7!f![Ae]/[Ae]/ | [Af][Ae] z[Ae]/[Ae]/ [Af][Ae] z[ea]/[ea]/ | [fa][ea]/[ea]/ [ea][Ae]/[Ae]/ [Af][Ae] z2 |
+z8 | z8 | z7[da]/[da]/ | [gb][fa] z[da]/[da]/ [gb][fa] z[Fd]/[Fd]/ |
+[Dg][Df]/[Df]/ [Af][Fd]/[Fd]/ [Dd][FA]/[FA]/ [FA][FA]/[FA]/ | [DF]2 z6 | z8 | z8 |
+z[Ae]/[Ae]/ [Ae][A-f]/[Ae]/ [Fd][Dg]/[Df]/ [Ae][Aa]/[Ag]/ | [Af]2 z[df] [e-^g]2 [ea-][ea] | [da][Aa] [d^g-][eg-]/[dg]/ [ea]2 z[ea]/[ea]/ | [da][Af] z[Ff]/[Ff]/ [Ae][Ae] z2 |
+d4 e2 f2 | g2 g4 f2 | e4 d4 | d4 z[Af]/[Af]/ [Af][Af] |
+[dg][Dd]/[Dd]/ [Dd][Dd] [FA]2 z2 | z8 | z8 | z8 |
+z6 [fa]2 | [ea]2 [dg]2 [df]2 [A-e]3/2[Ad]/ | [Ad]3e [Af]2 [d^g]2 | [ea]3[fa] d2 [eg]2 |
+[Af]4 z4 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z3[Ae] [Af][Ae] z[Ae] |
+[Af][Ae] z[Ae]/[Ae]/ [Af][Ae] z[Ae]/[Ae]/ | [Af][Ae] z6 | z2 a-[ea] [fa-][ea-] a-[ea-] | [fa-][ea-] a-[ea-]/[ea-]/ [fa-][ea-] a-[ea-]/[ea-]/ |
+[fa-][ea-] a/g/f/e/ d2 d2 | d8- | d8- | d2 d2 e2 e2 |
+e8- | e8- | e4 f2 f2 | f8- |
+f8- | f3f g2 g2 | g4- [dg-]2 [dg-]2 | [eg]3[eg] [df][Ae] [Af][Ag] |
+[Ae]4 z4 | z8 | z8 | z8 |
+z8 | z4 D2 D2 | D8- | D3D D2 D2 |
+D8- | DD/D/ [DF][DA] [Fd]2 [da]2 | [fd']2 [df]2 [db]2 d2 | [eg]2 [df][Ae] [Ae-][Ae-]/[Ae-]/ [Ae][Ad] |
+[Fd]2 z2 [df]2 [df]3/2[eg]/ | [fa]2 z[fa] [df]2 [df]3/2[eg]/ | [fa]2 z2 [df]2 [df]3/2[eg]/ | [fa]2 z[fa] [df]2 [df]3/2[eg]/ |
+[fa]2 z4 [FA]2 | [Fd-][Dd] [Af-][Ff] [db]2 [Ad]2 | [eg]2 [df][Ae] [Ae-][Ae-]/[Ae-]/ [Ae][Ad] | [F-d][DF-]/[DF]/ F[F-A]/[FA]/ [Dd-][Dd] d-[Ad] |
+[Dd][df] [fa][df] [Dd]2 [Dd]2 | [Dd][df] [fa][df] [Dd]2 [Dd]2 | [Dd][df]/[eg]/ [fa][df] [Dd][df]/[eg]/ [fa][df]/[df]/ | [Dd][Fd] z4 [Af]2 |
+[Dd]6 [Dd]2 | [Fd]8 |]
+V:Ti
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z4 z2 z!f!A,,/A,,/ | D,A,, zA,,/A,,/ D,A,, zA,,/A,,/ | D,A,,/A,,/ A,,A,,/A,,/ D,A,, z2 |
+z8 | z8 | z4 z2 zD,/D,/ | D,D, zD,/D,/ D,D, zD,/D,/ |
+D,D,/D,/ D,D,/D,/ D,D,/D,/ D,D,/D,/ | D,2 z2 z4 | z8 | z8 |
+zA,,/A,,/ A,,A,, D,D,/D,/ A,,A,,/A,,/ | D,A,, D,3D, A,,2 | zD, D,3/2D,/ A,,2 zA,,/A,,/ | D,D, zD,/D,/ A,,A,, z2 |
+z8 | z8 | z8 | z4 zD,/D,/ D,D, |
+D,D,/D,/ D,D, D,2 z2 | z8 | z8 | z8 |
+z4 z2 D,2 | A,,2 D,2 A,,3A,, | D,3A,, D,2 D,2 | A,,3D, D,2 A,,2 |
+D,4 z4 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z2 zA,, D,A,, zA,, |
+D,A,, zA,,/A,,/ D,A,, zA,,/A,,/ | D,A,, z2 z4 | z2 zA,, D,A,, zA,, | D,A,, zA,,/A,,/ D,A,, zA,,/A,,/ |
+D,A,, z2 z4 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 |
+z8 | z8 | z4 D,2 D,2 | A,,3A,, D,D, D,D, |
+A,,4 z4 | z8 | z8 | z8 |
+z8 | z8 | z2 zD, D,D, zD, | D,D, z2 z4 |
+z2 zD,/D,/ D,D, zD,/D,/ | D,D,/D,/ D,D, D,D, D,D, | D,2 D,3/2D,/ D,D,/D,/ D,D, | A,,2 D,2 A,,3A,, |
+D,2 z2 D,2 D,3/2D,/ | D,2 zD, D,2 D,3/2D,/ | D,2 z2 D,2 D,2 | D,2 zD, D,2 D,3/2D,/ |
+D,2 z2 z2 D,2 | D,2 D,2 D,2 D,2 | A,,2 D,D, A,,3A,, | D,2 zD, D,D, zD, |
+D,2 zD, D,D, zD, | D,D, zD,/D,/ D,D, zD,/D,/ | D,2 zD,/D,/ D,D,/D,/ D,D,/D,/ | D,D, z2 z2 D,2 |
+D,/4D,/4D,/4D,/4D,/4D,/4D,/4D,/4 D,/4D,/4D,/4D,/4D,/4D,/4D,/4D,/4 D,/4D,/4D,/4D,/4D,/4D,/4D,/4D,/4 D,2 | D,/4D,/4D,/4D,/4D,/4D,/4D,/4D,/4 D,/4D,/4D,/4D,/4D,/4D,/4D,/4D,/4 D,/4D,/4D,/4D,/4D,/4D,/4D,/4D,/4 D,/4D,/4D,/4D,/4D,/4D,/4D,/4D,/4 |]
+V:V1
+!f!d3a ba z2 | d'3f gf za | gf e2 dA Bc | d2 z2 d3A |
+FD z2 d'3a | df/f/ gf za/a/ ba | z3e fa gf | e2 z2 a3e |
+c2 z3e/e/ fe | zc'/c'/ d'c' zc'/c'/ d'c' | f a2^g ae/e/ fe | A4 B2 c2 |
+dD d4 c2 | B4 A2 za/a/ | d'c' za/a/ d'c' za/a/ | d'c'/c'/ c'a/a/ d'c' z2 |
+D4 E2 F2 | GG, G4 F2 | E4 D2 za/a/ | ba zd'/a/ ba zd'/a/ |
+bd'/d'/ d'd'/a/ ba z2 | d4 e2 f2 | gG g4 f2 | e4 d2 zd'/d'/ |
+c'a zf/e/ dg/f/ ea/g/ | f2 zd'/c'/ b^g/f/ ef/e/ | dc de/d/ ce/e/ ae | za/a/ d'a za/a/ ae |
+zA/A/ fd zc'/c'/ d'a | dB/B/ ee zc'/c'/ d'd' | d'd' c'3/2c'/ d'a/a/ fd | zb bb aa/a/ fd |
+gg/g/ bb a2 !p!A2 | A2 G2 F2 E3/2D/ | D6 A2 | A2 G2 F2 E3/2D/ |
+D6 !f!a2 | a2 g2 f2 e3/2d/ | d3e f2 ^g2 | a3a b2 c'2 |
+d'4 z4 | z8 | z6 D2 | A2 C2 F2 A,2 |
+D2 CB, C2 B,3/2A,/ | A,2 z3A, DD | D2 zB, EC D2- | D2 C2 D2 d2 |
+a2 c2 f2 A2 | d2 cB c2 B3/2A/ | A4 z4 | z3a d'c' za |
+d'c' za/a/ d'c' za/a/ | d'c' z6 | z3a d'c' za | d'c' za/a/ d'c' za/a/ |
+d'c' z6 | z3a ba d'a | ba za/a/ ba za/a/ | ba z6 |
+z3b c'b eb | c'b eb/b/ c'b zb/b/ | c'b z6 | z3c' d'c' fc' |
+d'c' fc'/c'/ d'c' zc'/c'/ | d'2 d2 z4 | z4 d'2 d'2 | ae eg fe fg |
+e4 z4 | z8 | z6 a2 | d'2 f2 b2 d2 |
+g2 fe f2 e3/2d/ | d4 D2 D2 | D2 za ba za | ba zD D2 D2 |
+D2 za/a/ ba za/a/ | ba z4 a2 | d'2 f2 b2 d2 | g2 .f.e !trill!e3.a |
+f/e/f/g/ a/g/f/e/ dd/d/ ff/g/ | af/g/ ab/c'/ d'd/e/ ff/g/ | af/g/ ab/c'/ d'd/e/ ff/g/ | af/g/ ab/c'/ d'd/e/ ff/g/ |
+af/g/ ab/c'/ d'2 a2 | d'2 f2 b2 d2 | g2 fe e3d | d2 za ba za |
+ba za ba za | ba/a/ d'a/a/ ba/a/ d'a/a/ | ba/a/ d'a/a/ ba/a/ d'a/a/ | ba z4 a2 |
+b6 b2 | a8 |]
+V:V2
+!f!A3f gf z2 | f2 Ad cd zA | c d2c dF GE | F2 z2 D3F |
+DA, z2 d3d | BA/A/ BA zf/f/ gd | z3c dd cd | c2 z2 A3c |
+A2 z3c/c/ dc | ze/e/ fe ze/e/ fe | Ae d2 cc/c/ dc | A4 B2 c2 |
+dD d4 c2 | B4 A2 ze/e/ | fe ze/e/ fe ze/e/ | fe/e/ ee/e/ fe z2 |
+D4 E2 F2 | GG, G4 F2 | E4 D2 zd/d/ | gf za/d/ gf za/d/ |
+gf/f/ fa/d/ gf z2 | z4 zA/A/ FD | zD/D/ BB EA zA/A/ | GE AA Aa/a/ fd |
+ze/e/ cc'/c'/ d'd/d/ Ae/e/ | Aa/g/ fb/a/ ^ge a2- | a2 ^g2 ac/c/ ec | zf/f/ af zc/c/ ec |
+zF/F/ Af/f/ ae/e/ Ad/d/ | gd/d/ BG/G/ Ee/e/ fd/d/ | bg e3/2e/ ad/d/ Af/f/ | gg gg ff/f/ dA |
+dd/d/ gg f2 !p!F2 | E2 D4 C2 | D6 F2 | E2 D4 C3/2D/ |
+A,6 !f!f2 | e2 d2 d2 c2 | A3c d2 d2 | c3d d2 g2 |
+f4 z4 | z8 | z8 | z8 |
+z8 | z2 A2 d2 F2 | B2 D2 G2 FE | F2 E3/2D/ DA FD |
+zE AE zD CA, | DB A4 ^G2 | A2 E2 z4 | z3e fe ze |
+fe ze/e/ fe ze/e/ | fe z6 | z3e fe ze | fe ze/e/ fe ze/e/ |
+fe z6 | z3d gf af | df zd/d/ gf zd/d/ | gf z6 |
+z3e a^g Bg | a^g eg/g/ ag zg/g/ | a^g z6 | z3f b^a cf |
+b^a cf/f/ ba zf/f/ | b2 f2 z4 | z4 d2 d2 | eA Ae dc de |
+c4 zc de | A2 z3f ^ga | dc de/d/ cE AG | F3E D3d |
+dc dd d2 c2 | d4 D2 D2 | D2 zd gf zd | gf zD D2 D2 |
+D2 zd/d/ gf zd/d/ | gf za f/e/f/g/ a/g/f/e/ | d/c/d/e/ d/c/B/A/ G/A/B/G/ Aa | c'2 d'd' d'2 c'2 |
+d'd/e/ f/e/d/c/ dA/A/ dd/e/ | fd/e/ fg/e/ ff/g/ ad/e/ | fd/e/ fg/e/ ff/g/ ad/e/ | fd/e/ fg/e/ ff/g/ ad/e/ |
+fd/e/ fg/e/ ff/g/ a/g/f/e/ | d/c/d/e/ d/c/B/A/ G/A/B/G/ Aa | c2 d2 d2 c2 | d2 zd gf zd |
+gf zd gf zd | gf/f/ fd/d/ gf/f/ fd/d/ | gf/f/ fd/d/ gf/f/ fd/d/ | gf z4 f2 |
+g6 g2 | f8 |]
+V:Va
+!f!FG AD dD z2 | A3A GA zD | GA AE F2 z2 | z4 D3D |
+A,F, z2 D3D | DD/D/ DD zD/D/ DD | z3A AA EA | A2 z2 A3A |
+E2 z3A/A/ AA | zA/A/ AA zA/A/ AA | dA B2 EA/A/ AA | A4 B2 c2 |
+dD d4 c2 | B4 A2 zA/A/ | AA zA/A/ AA zA/A/ | AA/A/ Ac/c/ AA z2 |
+D4 E2 F2 | GG, G4 F2 | E4 D2 zD/D/ | dd zD/F/ dd zD/F/ |
+dd/A/ DD/D/ dd z2 | z3D/D/ CA, zD/D/ | B,B, zE/E/ CA, D2- | D2 C2 DF/F/ AF |
+zc/c/ Ac/A/ FD/D/ cc/c/ | FF/E/ DF BB cc | FF DD EA/A/ cA | zA/A/ FD zE/E/ CA, |
+zD/D/ dA/A/ EA/A/ FF/F/ | DD/D/ GG/G/ CA/A/ dF/D/ | EB CA AF/F/ DA/A/ | DD/D/ DE FF/F/ AF |
+GG/G/ DD D2 !p!D2 | A,2 D2 A,2 C2 | A,6 D2 | A,2 D,2 A,2 G,3/2F,/ |
+F,6 !f!d2 | A2 D2 A2 E2 | F3G A2 B2 | E3F G2 G2 |
+A4 z4 | z8 | z6 D2 | A2 C2 F2 A,2 |
+D2 CB, C2 B,3/2A,/ | A,2 A2 d2 F2 | B2 D2 G2 FE | F2 E3/2D/ D2 zF |
+EC zA AD zA | FE EF E2 E2 | E2 C2 z4 | z3A AA zA |
+AA zA/A/ AA zA/A/ | AA z6 | z3A AA zA | AA zA/A/ AA zA/A/ |
+AA z6 | z3D DD FD | DD zD/D/ DD zD/D/ | DD z6 |
+z3E EE ^GE | EE ^GE/E/ EE zE/E/ | EE z6 | z3F FF ^AF |
+FF ^AF/F/ FF zF/F/ | F2 F2 z4 | z4 G2 G2 | E3A AA AA |
+A4 z4 | zA Bc FA EA | A2 ^G2 A2 z2 | zA, DC B,3A |
+G2 AB A4 | A4 D2 D2 | D2 zD dd zD | dd zD D2 D2 |
+D2 zD/D/ DD zD/D/ | DD zF A2 D2 | F2 F2 D2 D2 | E2 A2 A2 A2 |
+A2 z2 FF/F/ AA/A/ | A2 zA AA/A/ AA/A/ | d2 z2 AA/A/ AA/A/ | d2 zA AA/A/ AA/A/ |
+A2 zA A2 D2 | FD AF D2 A2 | E2 AA A2 E2 | F2 zA dD zD |
+dD zD dD zD | dD/D/ AF/F/ DD/D/ AF/F/ | DD/D/ AF/F/ DD/D/ AF/F/ | DD z4 D2 |
+D6 D2 | D8 |]
+V:S
+z8 | z8 | z8 | !f!d3A BA z2 |
+d3A BA zd/d/ | dd zd/d/ dd zd | c d2c d2 z2 | e3A fe z2 |
+e3A fe ze/e/ | fe ze/e/ fe ze | fe d2 c2 z2 | A4 B2 c2 |
+dD d3d c2 | B4 A2 ze/e/ | dc ze/e/ dc ze/e/ | fe ze/e/ fe z2 |
+z8 | z8 | z4 z2 zd/d/ | dd zd/d/ dd zd/d/ |
+dd zd/d/ dd z2 | d4 e2 f2 | gG g3g f2 | e4 d2 zd/d/ |
+cA zc/c/ dd/d/ ee | A2 zd/c/ BB ze | dc de/d/ cc/c/ ec | zA/A/ dA zc/c/ ec |
+zA/A/ fd zc/c/ dA | zB/B/ ee zc/c/ dd | d2 c2 d2 d2 | d2 d2 d4 |
+z4 z2 !p!A2 | A2 G2 F2 (E3/2D/) | D8 | z4 F2 E3/2D/ |
+D6 !f!f2 | e2 d2 d2 c2 | d3c d2 d2 | c3A B2 c2 |
+d4 z4 | z8 | z8 | z8 |
+z8 | z8 | z8 | z4 z2 d2 |
+a2 c2 f2 A2 | d2 cB (c2 B3/2A/) | A4 A2 A2 | A8- |
+A8 | z2 A2 A2 A2 | A8- | A8 |
+z4 d2 d2 | d8- | d8- | d2 d2 e2 e2 |
+e8- | e8- | e4 f2 f2 | f8- |
+f8- | f3f g2 g2 | g8- | g3g fe fg |
+e4 zc de | A2 z2 z4 | z4 z2 A2 | d2 F2 B2 D2 |
+G2 FE (F2 E3/2D/) | D4 z4 | z2 zd gf zd | gf z2 z4 |
+z2 zd/d/ gf zd/d/ | gf zA A2 d2 | f2 d2 d2 AA | c2 dd (d2 c2) |
+d2 z2 A2 A2 | d2 zA A2 A2 | d2 z2 A2 A2 | d2 zA A2 A2 |
+d2 z2 z2 A2 | d2 f2 B2 d2 | g2 fe e4 | d2 z2 d2 d2 |
+d2 zd d2 d2 | d2 zd/d/ dd zd/d/ | dd zd/d/ dd zd/d/ | dd z2 z2 d2 |
+d6 d2 | d8 |]
+w: |  |  | Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal- | le-_ lu-jah, | Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal- | le-_ lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah! |  |  | Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le-lu- | jah, Hal-le-lu-jah, Hal- | le-_ lu-__ jah, Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le-lu-jah! | Hal-le-lu-jah, Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le-lu-jah,~Hal- | le-lu-jah, Hal- | le-lu-jah! | The | king-dom of this_ | world | is be-_ | come, the | King-dom of our | Lord, and of His | Christ, and of His | Christ, |  |  |  |  |  |  | and | He shall reign for | e-ver and e-__ | ver, King of | Kings, | _ | and Lord of | Lords, | _ | King of | Kings, | _ | _ and Lord of | Lords, | _ | _ King of | Kings, | _ | _ and Lord of | Lords, | _ and Lord_ of_ | Lords, and He shall | reign, | and | He shall reign for | e-ver and e-__ | ver, | for e-ver and | e-ver | Hal-le-lu-jah, Hal-le- | lu-jah, and He shall | reign for e-ver, for | e-ver and e-_ | ver, King of | Kings, and Lord of | Lords, King of | Kings, and Lord of | Lords, and | He shall reign for | e-ver and e- | ver, King of | Kings, and Lord of | Lords, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal- | le-lu- | jah.
+V:A
+z8 | z8 | z8 | !f!A3A GF z2 |
+A3A GF zA/A/ | BA zA/A/ BA zA | GF EE F2 z2 | A3A AA z2 |
+A3A AA zA/A/ | AA zA/A/ AA zA | A3^G A2 z2 | A4 B,2 C2 |
+DD D3D C2 | B,4 A,2 zA/A/ | AA zA/A/ AA zA/A/ | AA zA/A/ AA z2 |
+D4 E2 F2 | GG, G3G F2 | E4 D2 zA/A/ | BA zA/A/ BA zA/A/ |
+BA zA/A/ BA z2 | z8 | z4 z2 zA/A/ | GE AA AA/A/ FD |
+zE/E/ CA, zG/F/ EA/G/ | F2 zB/A/ ^GE A2 | A2 ^G2 A2 zE/E/ | AF zF/F/ EC z2 |
+D4 E2 F2 | GG, G3G F2 | E4 DA/A/ FD | zB BB A4 |
+z4 z2 !p!F2 | E2 D2 D2 C2 | D8 | z2 D4 C2 |
+D6 !f!A2 | A2 D2 F2 (E3/2D/) | D3E F2 ^G2 | A3A G2 G2 |
+A4 z4 | z8 | z8 | z8 |
+z8 | z2 A2 d2 F2 | B2 D2 G2 FE | (F2 E3/2D/) DA FD |
+zE AE z2 zC | DB A4 ^G2 | A2 E2 A2 A2 | A8- |
+A8 | z2 A2 A2 A2 | A8- | A8- |
+A4 z4 | z2 zA BA zA | BA zA/A/ BA zA/A/ | BA z2 z4 |
+z2 zE A^G zE | A^G zE/E/ AG zE/E/ | A^G z2 z4 | z2 zF B^A zF |
+B^A zF/F/ BA zF/F/ | B2 F2 z4 | z4 B2 B2 | A3A A2 A2 |
+A4 z4 | z4 zF ^GA | DC DE/D/ CE AG | (F3E D3)D |
+DC DD (D2 C2) | D4 D2 D2 | D2 zA BA zA | BA zD D2 D2 |
+D2 zA/A/ BA zA/A/ | BA z2 z2 A2 | d2 F2 B2 D2 | G2 FE E4 |
+F2 z2 F2 F3/2G/ | A2 zF F2 F3/2G/ | A2 z2 F2 F2 | A2 zF F2 F3/2G/ |
+A2 z2 z2 F2 | F2 F2 D2 A2 | E2 AA A4 | A2 zA BA zA |
+BA zA BA zA | BA zA/A/ BA zA/A/ | BA zA/A/ BA zA/A/ | BA z2 z2 F2 |
+G6 G2 | F8 |]
+w: |  |  | Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal- | le-__ lu-jah, | Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal- | le-lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah! |  | Hal-le- | lu-jah,~Hal-le-lu-jah, Hal-le-lu-jah, | Hal-le-lu-jah, Hal-_ le-lu-_ | jah, Hal-le-lu-jah, Hal- | le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le-lu-jah, | Hal-le-lu-jah! | The | king-dom of this | world | is be- | come, the | King-dom of our_ | Lord, and of His | Christ, and of His | Christ, |  |  |  |  | and He shall | reign for e-ver and | e-__ ver, for e-ver | and e-ver, for | e-_ ver and | e-ver, King of | Kings, | _ | and Lord of | Lords, | _ | _ | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah! | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah! | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah! | King of | Kings, and Lord of | Lords, | and He shall | reign,_____ and He shall | reign__ for | e-_ ver and e-_ | ver, King of | Kings, for e-ver and | e-ver and Lord of | Lords, Hal-le-lu-jah, Hal-le- | lu-jah, and | He shall reign for | e-ver and e- | ver, King of_ | Kings, and Lord of_ | Lords, King of | Kings, and Lord of_ | Lords, and | He shall reign for | e-ver and e- | ver, for e-ver and | e-ver, for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal- | le-lu- | jah.
+V:T
+z8 | z8 | z8 | !f!F3D DD z2 |
+F3F DD zD/D/ | GF zD/D/ GF zD | E A,2A, A,2 z2 | C3E DC z2 |
+C3E DC zE/E/ | DC zE/E/ DC zE | DE FD E2 z2 | A,4 B,2 C2 |
+DD, D3D C2 | B,4 A,2 zA,/A,/ | FE zE/E/ FE zE/E/ | DC zE/E/ DC z2 |
+D4 E2 F2 | GG, G,3G, F,2 | E,4 D,2 zD/D/ | GF zD/D/ GF zD/D/ |
+GF zD/D/ GF z2 | z2 zD/D/ CA, zD/D/ | B,B, zE/E/ CA, D2 | D2 C2 DF/F/ AF |
+A,4 B,2 C2 | DD, D3D C2 | B,4 A,E/E/ CA, | zD/D/ FD zE/E/ CA, |
+D4 E2 F2 | GG, G3G F2 | E4 D3F | G3G F4 |
+z4 z2 !p!D2 | A,2 D,2 A,3A, | A,8 | z4 A,2 G,3/2F,/ |
+F,6 !f!D2 | E2 G2 A,3A, | A,3G, A,2 D2 | E3D D2 E2 |
+F4 z4 | z8 | z4 z2 D2 | A2 C2 F2 A,2 |
+D2 CB, (C2 B,3/2A,/) | A,2 z2 zA, DD | D2 zB, EC DD | (D2 C2) D2 z2 |
+z4 zD CA, | (F E2)F EE zE | E2 C2 z4 | z2 zE FE zE |
+FE zE/E/ FE zE/E/ | FE z2 z4 | z2 zE FE zE | FE zE/E/ FE zE/E/ |
+FE z2 z4 | z2 zD GF zD | GF zD/D/ GF zD/D/ | GF z2 z4 |
+z2 zB, CB, zB, | CB, zB,/B,/ CB, zB,/B,/ | CB, z2 z4 | z2 zC DC zC |
+DC zC/C/ DC zC/C/ | D2 D2 z4 | z4 D2 D2 | E3E DC DE |
+C4 z4 | zA, B,C F,A, A,2- | A,2 ^G,2 A,2 z2 | zA, DC B,3A, |
+G,2 A,B, A,4 | A,4 D2 D2 | D8- | D3D D2 D2 |
+D8- | D2 zF F2 D2 | D2 D2 B,2 A,A, | G,2 A,A, A,4 |
+A,2 z2 D2 D3/2E/ | F2 zD D2 D3/2E/ | F2 z2 D2 D2 | F2 zD D2 D3/2E/ |
+F2 z2 z2 D2 | D2 A,2 B,2 A,2 | C2 DD (D2 C2) | F2 zD GF zD |
+GF zD GF zD | GF zD/D/ GF zD/D/ | GF zD/D/ GF zD/D/ | GF z2 z2 A,2 |
+B,6 B,2 | A,8 |]
+w: |  |  | Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal- | le-_ lu-jah, | Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal- | le-__ lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah! | Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal- | le-lu-jah, Hal-le-lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le-lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal- | le-lu-jah! | The | king-dom of this | world | is be-_ | come, the | King-dom of our | Lord, and of His | Christ, and of His | Christ, |  | and | He shall reign for | e-ver and e-__ | ver, and He shall | reign for e-_ ver and | e-_ ver, | and He shall | reign_ for e-ver and | e-ver, | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah, | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah, | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah! | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah! | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah! | King of | Kings, and Lord_ of_ | Lords, | and He shall reign, and He | _ shall reign, | and He shall reign for | e-ver and e- | ver, King of | Kings, | _ and Lord of | Lords, | _ and He shall | reign for e-ver, for | e-ver and e- | ver, King of_ | Kings, and Lord of_ | Lords, King of | Kings, and Lord of_ | Lords, and | He shall reign for | e-ver and e-_ | ver, for e-ver and | e-ver, for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal- | le-lu- | jah.
+V:B
+z8 | z8 | z8 | !f!D,3F, G,D, z2 |
+D,3F, G,D, zF,/F,/ | G,D, zF,/F,/ G,D, zF, | E,D, A,A, D,2 z2 | A,3C DA, z2 |
+A,3C DA, zC/C/ | DA, zC/C/ DA, zC | DC B,2 A,2 z2 | A,4 B,2 C2 |
+DD, D3D C2 | B,4 A,2 zC/C/ | DA, zC/C/ DA, zC/C/ | DA, zC/C/ DA, z2 |
+D,4 E,2 F,2 | G,G,, G,3G, F,2 | E,4 D,2 zF,/F,/ | G,D, zF,/F,/ G,D, zF,/F,/ |
+G,D, zF,/F,/ G,D, z2 | z8 | z8 | z2 zA,/A,/ F,D, z2 |
+A,4 B,2 C2 | DD, D3D C2 | B,4 A,2 zA,/A,/ | F,D, zD/D/ CA, z2 |
+z2 zD/D/ CA, zD/D/ | B,G, zE,/E,/ A,A, zB,/B,/ | G,E, A,3/2G,/ F,2 zD/D/ | B,G, B,C D4 |
+z4 z2 !p!D,2 | C,2 B,,2 A,,2 (G,3/2F,/) | F,8 | z4 A,,3A,, |
+D,6 !f!D2 | C2 B,2 A,2 (G,3/2F,/) | F,3E, D,2 B,2 | A,3F, G,2 E,2 |
+D,3A, D2 F,2 | B,2 D,2 G,2 F,E, | !trill!E,4 D,2 z2 | z2 zA, DD, zF, |
+B,^G, A,2 zE, D,E, | C,A, G,A, F,2 zF, | G,D, z2 z2 zG, | A,A,, zA, F,D, zD |
+CA, zC DD, zF, | B,^G, A,D, E,E, zE, | C,2 A,,2 z4 | z2 zC DA, zC |
+DA, zC/C/ DA, zC/C/ | DA, z2 z4 | z2 zC DA, zC | DA, zC/C/ DA, zC/C/ |
+DA, z2 z4 | z2 zF, G,D, zF, | G,D, zF,/F,/ G,D, zF,/F,/ | G,D, z2 z4 |
+z2 z^G, A,E, zG, | A,E, z^G,/G,/ A,E, zG,/G,/ | A,E, z2 z4 | z2 z^A, B,F, zA, |
+B,F, z^A,/A,/ B,F, zA,/A,/ | B,2 B,,2 z4 | z4 B,2 B,2 | C3C D2 D,2 |
+A,3A,, A,2 C,2 | F,2 A,,2 D,2 C,C, | B,,4 A,,2 z2 | z4 zD, G,F, |
+E,2 F,G, A,2 G,A, | F,2 D,2 D2 D2 | D2 zF, G,D, zF, | G,D, zD D2 D2 |
+D2 zF,/F,/ G,D, zF,/F,/ | G,D, zD, D2 F,2 | B,2 D,2 G,2 F,F, | E,2 D,D, A,4 |
+D,2 z2 D,2 D,2 | D2 zD, D,2 D,2 | D2 z2 D,2 D,2 | D2 zD, D,2 D,2 |
+D2 zD, D2 F,2 | B,2 D,2 G,2 F,F, | E,2 D,D, A,4 | D,2 zF, G,D, zF, |
+G,D, zF, G,D, zF, | G,D, zF,/F,/ G,D, zF,/F,/ | G,D, zF,/F,/ G,D, zF,/F,/ | G,D, z2 z2 D,2 |
+G,6 G,2 | D,8 |]
+w: |  |  | Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal- | le-__ lu-jah, | Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal- | le-_ lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah! |  |  | Hal-le-lu-jah! | for the Lord | God Om-ni-po-tent | reign-eth, Hal-le- | lu-jah, Hal-le-lu-jah, | Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah,~Hal-le-lu-jah, Hal-le- | lu-jah,~Hal-le-lu-jah! | The | king-dom of this_ | world | is be- | come, the | King-dom of our_ | Lord, and of His | Christ, and of His | Christ, and He shall | reign for e-ver and | e-ver, | for e-ver and | e-_ ver, and He shall | reign, and He shall reign for | e-ver, for | e-ver and e-ver, for | e-ver and e-ver, for | e-_ ver, for e-ver and | e-ver, | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah, | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah, | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah! | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah! | for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah! | King of | Kings, and Lord of | Lords, and He shall | reign for e-ver and | e-ver, | and He shall | reign for_ e-ver and | e-ver, King of | Kings, for e-ver and | e-ver and Lord of | Lords, Hal-le-lu-jah, Hal-le- | lu-jah, and He shall | reign for e-ver, for | e-ver and e- | ver, King of | Kings, and Lord of | Lords, King of | Kings, and Lord of | Lords, and He shall | reign for e-ver and | e-ver, and e- | ver, for e-ver and | e-ver, for e-ver and | e-ver, Hal-le-lu-jah, Hal-le- | lu-jah, Hal-le-lu-jah, Hal-le- | lu-jah, Hal- | le-lu- | jah.
+V:Vc
+!f!D,E, F,D, G,D, F,A, | D,E, F,D, E,D, zF, | E,D, A,A,, D,2 z2 | D,D, E,F, G,D, z2 |
+D,D, E,F, G,D, zF,/F,/ | G,D, zF,/F,/ G,D, zF, | E,D, A,A,, D,F, E,D, | A,3C DA, z2 |
+A,3C DA, zC/C/ | DA, zC/C/ DA, zC | DC B,2 A,2 z2 | A,4 B,2 C2 |
+DD, D4 C2 | B,4 A,2 zC/C/ | DA, zC/C/ DA, zC/C/ | DA, zC/C/ DA, z2 |
+D,4 E,2 F,2 | G,G,, G,4 F,2 | E,4 D,2 zF,/F,/ | G,D, zF,/F,/ G,D, zF,/F,/ |
+G,D, zF,/F,/ G,D, z2 | z3D/D/ CA, zD/D/ | B,B, zE/E/ CA, D2- | D2 CA,/A,/ F,D, DD, |
+A,4 B,2 C2 | DD, D4 C2 | B,4 A,2 zA,/A,/ | F,D, zD/D/ CA, CA, |
+D3D/D/ CA, zD/D/ | B,G, zE,/E,/ A,A, zB,/B,/ | G,E, A,3/2G,/ F,2 zD/D/ | B,G, B,C DD,/D,/ D,D, |
+B,,B,,/B,,/ G,,G,, D,2 !p!D,2 | C,2 B,,2 A,,2 G,2 | F,6 D,2 | C,2 B,,2 A,,3A,, |
+D,6 !f!D2 | C2 B,2 A,2 G,2 | F,3E, D,2 B,2 | A,3F, G,2 E,2 |
+D,3A, D2 F,2 | B,2 D,2 G,2 F,E, | E,4 D,2 z2 | z3A, DD, zF, |
+B,^G, A,2 zE, D,E, | C,A, G,A, F,2 zF, | G,D, zB, EC DG, | A,A,, zA, F,D, zD |
+CA, zC DD, zF, | B,^G, A,D, E,E,, zE, | C,2 A,,2 z4 | z3C DA, zC |
+DA, zC/C/ DA, zC/C/ | DA, z6 | z3C DA, zC | DA, zC/C/ DA, zC/C/ |
+DA, z6 | z3F, G,D, zF, | G,D, zF,/F,/ G,D, zF,/F,/ | G,D, z6 |
+z3^G, A,E, zG, | A,E, z^G,/G,/ A,E, zG,/G,/ | A,E, z6 | z3^A, B,F, zA, |
+B,F, z^A,/A,/ B,F, zA,/A,/ | B,2 B,,2 z4 | z4 B,2 B,2 | C3C D2 D,2 |
+A,3A,, A,2 C,2 | F,2 A,,2 D,2 C,2 | B,,4 A,,2 z2 | zA, DC B,D, G,F, |
+E,2 F,G, A,2 G,A, | F,2 D,2 z4 | z3F, G,D, zF, | G,D, z6 |
+z3F,/F,/ G,D, zF,/F,/ | G,D, zD, D2 F,2 | B,2 D,2 G,2 F,F, | E,2 D,D, A,4 |
+D,2 z2 D,2 D,2 | D2 zD, D,2 D,2 | D2 z2 D,2 D,2 | D2 zD, D,2 D,2 |
+D2 zD, D2 F,2 | B,2 D,2 G,2 F,2 | E,2 D,2 A,4 | D,2 zF, G,D, zF, |
+G,D, zF, G,D, zF, | G,D, zF,/F,/ G,D, zF,/F,/ | G,D, zF,/F,/ G,D, zF,/F,/ | G,D, z4 D,2 |
+G,,6 G,,2 | D,,8 |]
+V:Cb
+!f!D,,E,, F,,D,, G,,D,, F,,A,, | D,,E,, F,,D,, E,,D,, zF,, | E,,D,, A,,A,,, D,,2 z2 | D,,D,, E,,F,, G,,D,, z2 |
+D,,D,, E,,F,, G,,D,, zF,,/F,,/ | G,,D,, zF,,/F,,/ G,,D,, zF,, | E,,D,, A,,A,,, D,,F,, E,,D,, | A,,3C, D,A,, z2 |
+A,,3C, D,A,, zC,/C,/ | D,A,, zC,/C,/ D,A,, zC, | D,C, B,,2 A,,2 z2 | A,,4 B,,2 C,2 |
+D,D,, D,4 C,2 | B,,4 A,,2 zC,/C,/ | D,A,, zC,/C,/ D,A,, zC,/C,/ | D,A,, zC,/C,/ D,A,, z2 |
+D,,4 E,,2 F,,2 | G,,G,,, G,,4 F,,2 | E,,4 D,,2 zF,,/F,,/ | G,,D,, zF,,/F,,/ G,,D,, zF,,/F,,/ |
+G,,D,, zF,,/F,,/ G,,D,, z2 | z8 | z8 | z3A,,/A,,/ F,,D,, D,D,, |
+A,,4 B,,2 C,2 | D,D,, D,4 C,2 | B,,4 A,,2 zA,,/A,,/ | F,,D,, zD,/D,/ C,A,, C,A,, |
+D,3D,/D,/ C,A,, zD,/D,/ | B,,G,, zE,,/E,,/ A,,A,, zB,,/B,,/ | G,,E,, A,,3/2G,,/ F,,2 zD,/D,/ | B,,G,, B,,C, D,D,,/D,,/ D,,D,, |
+B,,,B,,,/B,,,/ G,,,G,,, D,,2 !p!D,,2 | C,,2 B,,,2 A,,,2 G,,2 | F,,6 D,,2 | C,,2 B,,,2 A,,,3A,,, |
+D,,6 !f!D,2 | C,2 B,,2 A,,2 G,,2 | F,,3E,, D,,2 B,,2 | A,,3F,, G,,2 E,,2 |
+D,,3A,, D,2 F,,2 | B,,2 D,,2 G,,2 F,,E,, | E,,4 D,,2 z2 | z3A,, D,D,, zF,, |
+B,,^G,, A,,2 zE,, D,,E,, | C,,A,, G,,A,, F,,2 zF,, | G,,D,, zB,, E,C, D,G,, | A,,A,,, zA,, F,,D,, zD, |
+C,A,, zC, D,D,, zF,, | B,,^G,, A,,D,, E,,E,,, zE,, | C,,2 A,,,2 z4 | z3C, D,A,, zC, |
+D,A,, zC,/C,/ D,A,, zC,/C,/ | D,A,, z6 | z3C, D,A,, zC, | D,A,, zC,/C,/ D,A,, zC,/C,/ |
+D,A,, z6 | z3F,, G,,D,, zF,, | G,,D,, zF,,/F,,/ G,,D,, zF,,/F,,/ | G,,D,, z6 |
+z3^G,, A,,E,, zG,, | A,,E,, z^G,,/G,,/ A,,E,, zG,,/G,,/ | A,,E,, z6 | z3^A,, B,,F,, zA,, |
+B,,F,, z^A,,/A,,/ B,,F,, zA,,/A,,/ | B,,2 B,,,2 z4 | z4 B,,2 B,,2 | C,3C, D,2 D,,2 |
+A,,3A,,, A,,2 C,,2 | F,,2 A,,,2 D,,2 C,,2 | B,,,4 A,,,2 z2 | z4 zD,, G,,F,, |
+E,,2 F,,G,, A,,2 G,,A,, | F,,2 D,,2 z4 | z3F,, G,,D,, zF,, | G,,D,, z6 |
+z3F,,/F,,/ G,,D,, zF,,/F,,/ | G,,D,, zD,, D,2 F,,2 | B,,2 D,,2 G,,2 F,,F,, | E,,2 D,,D,, A,,4 |
+D,,2 z2 D,,2 D,,2 | D,2 zD,, D,,2 D,,2 | D,2 z2 D,,2 D,,2 | D,2 zD,, D,,2 D,,2 |
+D,2 zD,, D,2 F,,2 | B,,2 D,,2 G,,2 F,,2 | E,,2 D,,2 A,,4 | D,,2 zF,, G,,D,, zF,, |
+G,,D,, zF,, G,,D,, zF,, | G,,D,, zF,,/F,,/ G,,D,, zF,,/F,,/ | G,,D,, zF,,/F,,/ G,,D,, zF,,/F,,/ | G,,D,, z4 D,,2 |
+G,,,6 G,,,2 | D,,,8 |]

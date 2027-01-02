@@ -18,11 +18,13 @@ export const ensembles = json('ensembles', { items: [], refs: [] }), sounds = ['
 
 /** The first line of a kind in a score: T is the title, C the composer. */
 const line = (abc, k) => new RegExp(`^${k}:\\s*(.*?)\\s*$`, 'm').exec(abc)?.[1] || '';
-/** The scores as text: { id, name, by, tempo, abc, voices: [{ name, inst }] }. by: the composer, or nothing for a piece that was written for this project. inst: the id of the instrument, if the voice has its name. */
-export const pieces = names('data/scores').filter(f => f.endsWith('.abc')).map(f => {
+/** All files of notes as text: { id, name, by, tempo, abc, voices: [{ name, inst }] }. by: the composer, or nothing for a piece that was written for this project. inst: the id of the instrument, if the voice has its name. */
+export const scores = names('data/scores').filter(f => f.endsWith('.abc')).map(f => {
   const abc = read(`data/scores/${f}`), voices = [...abc.matchAll(/^V:\S+[^\n]*?\bname="([^"]*)"/gm)].map(m => ({ name: m[1], inst: instrument(m[1])?.id }));
   return { id: f.slice(0, -4), name: line(abc, 'T'), by: line(abc, 'C').replace(/^Written for this .*/, ''), tempo: line(abc, 'Q').replaceAll('"', ''), abc, voices };
 });
+/** The pieces of the page. Who stands in data/scores/waiting.json is not in this list, and no page, search or link knows it. */
+export const pieces = scores.filter(s => json('scores/index').pieces.some(p => p.id === s.id));
 /** The instrument of a voice by its name without number, key, hand and role: "Violin II", "Natural horn in E flat" and "Flute (nightingale)". Only a full name counts, so an unknown one stays without a link. */
 function instrument(voice) {
   instrument.list ??= prepare([{ name: '', scene: '', items: [...lib.values()].map(x => [x.id, x.name, '', others(x)]) }]);
