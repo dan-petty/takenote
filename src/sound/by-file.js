@@ -3,7 +3,7 @@
 import { hz } from '../core/music.js';
 import { makes } from './acoustic.js';
 import { sorted } from './ahead.js';
-import { after, offline, RATE } from './nodes.js';
+import { after, bound, offline, RATE } from './nodes.js';
 import { Partials } from './partials.js';
 import { fits, heard, LATE, Player } from './player.js';
 import { ofWorld } from './recipes.js';
@@ -135,7 +135,7 @@ export class FilePlayer extends Player {
     }
     notes.push(...sorted([...hums, ...extra], plain, RATE).notes);
     // The notes of the synthesizers, four at a time. What the last piece had is still here: the visitor may only have moved in it.
-    const name = e => [e.id, e.note, e.bend ?? 0, e.force.toFixed(3), (e.dur ?? 1).toFixed(3)].join(' '), old = this.made ?? new Map(), made = (this.made = new Map()), own = rest.filter(e => { const s = about.get(e.id); return s.recipe && !s.with?.hum; }), jobs = [...new Map(own.map(e => [name(e), e]))];
+    const name = e => [e.id, e.note, e.bend ?? 0, e.force.toFixed(3), (e.dur ?? 1).toFixed(3), e.then ? JSON.stringify(e.then) : ''].join(' '), old = this.made ?? new Map(), made = (this.made = new Map()), own = bound(rest.filter(e => { const s = about.get(e.id); return s.recipe && !s.with?.hum; })), jobs = [...new Map(own.map(e => [name(e), e]))];
     await Promise.all([0, 1, 2, 3].map(async () => { for (let job; (job = jobs.pop());) { const [key, e] = job; made.set(key, old.get(key) ?? await offline(about.get(e.id), { ...e, dur: e.dur ?? 1 })); } }));
     for (const e of own) made.get(name(e)).forEach((x, i, all) => { const two = !!all[1], key = `${name(e)} ${i}`; used.set(key, { buffer: { getChannelData: () => x }, loop: null }); notes.push({ at: Math.max(0, Math.round(e.at * RATE)), w: (e.w ?? e.at) * RATE, cut: e.cut ? { at: e.cut.at * RATE, fall: e.cut.fall * RATE } : null, end: Infinity, dur: e.dur ?? 1, held: false, exact: true /* both sides begin together, with the silence before them */, pan: e.place?.pan ?? 0, ...(two && { side: 2 * i - 1 }), ...(e.off && { off: true }), far: e.place?.far ?? .2, spread: 0, players: 1, rise: 0, fall: 1, enter: 0, swell: 0, first: 0, turn: 0, gain: two ? Math.SQRT1_2 : 1, tone: 0, sounds: [{ key, step: 1 }] }); });
     music.rest.splice(0, rest.length, ...music.rest.filter(e => { const s = about.get(e.id); return s.files && !s.files.list; })); others.splice(0, others.length, ...others.filter(o => o.mute || o.past));
