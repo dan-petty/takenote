@@ -5,6 +5,7 @@ import { Ear } from './clock.js';
 import { clean, Gate, homes } from './gate.js';
 import { hit } from './level.js';
 import { ofWorld, recipes, there } from './recipes.js';
+import { ears } from './sides.js';
 
 /** The highest peak of a recording from each tenth of a second to its end. */
 function peaks(buffer) { const x = buffer.getChannelData(0), n = Math.round(buffer.sampleRate / 10), l = new Array(Math.ceil(x.length / n)).fill(0); let top = 0; for (let k = l.length - 1; k >= 0; k--) { for (let i = k * n; i < Math.min(x.length, k * n + n); i += 3) top = Math.max(top, x[i], -x[i]); l[k] = top; } return l; }
@@ -39,8 +40,13 @@ export class Player {
     this.out = c.createGain(); this.out.gain.value = this.muted ? 0 : this.loudness; this.out.connect(end); end.connect(trim); trim.connect(c.destination); return c;
   }
   /** The way out of all that sounds now: { way, hands, to }. hands: only for the notes that the visitor plays, with their gain `to`, see share(). silence() closes it, and the next note opens a new one. */
-  get open() { if (!this.bus) { const c = this.ctx, gate = new Gate(c, this.out), hands = c.createGain(); hands.connect(gate.in); this.bus = { gate, way: gate.in, hands, to: 1 }; } return this.bus; }
+  get open() { if (!this.bus) { const c = this.ctx, gate = new Gate(c, this.out), hands = c.createGain(); hands.connect(gate.in); this.bus = { gate, way: gate.in, hands, to: 1, seats: new Map() }; } return this.bus; }
   get way() { return this.open.way; }
+  /** The way into hands() for a player of a piece who does not sit in the middle: see sides.js. A sound with two sides keeps them. */
+  seat(pan) {
+    const c = this.ctx, { hands, seats } = this.open; if (!pan) return hands; if (seats.has(pan)) return seats.get(pan); const to = c.createGain(), two = c.createChannelSplitter(2), both = c.createChannelMerger(2); to.channelCount = 2; to.channelCountMode = 'explicit'; to.connect(two); both.connect(hands); seats.set(pan, to);
+    ears(pan).forEach((loud, i) => { const g = c.createGain(); g.gain.value = loud; two.connect(g, i); g.connect(both, 0, i); }); return to;
+  }
   /** Seconds that the guard keeps the sound back: it looks ahead so far, in each browser. */
   get delay() { return .006; }
   /** Seconds from a key to its sound in the ear, as far as the device tells them: wireless headphones need some tenths. */
@@ -72,15 +78,15 @@ export class Player {
     for (const k of old) { if (all <= MOST || performance.now() - used.get(k) < FRESH) return; all -= size(k); this.buffers.delete(k); delete k.list; }
   }
   /**
-   * Starts a note and returns its voice: { stop(at), since }. since: the seconds of it that one has heard with the picture that is drawn now, below 0 before it begins. at: seconds from now, or when: a time on the clock of the sound card. dur: seconds, or null until stop(). force: 0 to 1. gain: how loud beside the other notes. rise, fall: seconds in which the sound comes in and goes away, whatever instrument it is; without them the instrument begins and ends as it does.
+   * Starts a note and returns its voice: { stop(at), since }. since: the seconds of it that one has heard with the picture that is drawn now, below 0 before it begins. at: seconds from now, or when: a time on the clock of the sound card. dur: seconds, or null until stop(). force: 0 to 1. gain: how loud beside the other notes. pan: the seat, see sides.js. rise, fall: seconds in which the sound comes in and goes away, whatever instrument it is; without them the instrument begins and ends as it does.
    * A note waits for its recordings, and when it is stopped before they are here: see LATE.
    */
-  play(id, note, { at = 0, when = null, dur = null, force = .8, bend = 0, gain = 1, rise = 0, fall = 0 } = {}) {
+  play(id, note, { at = 0, when = null, dur = null, force = .8, bend = 0, gain = 1, pan = 0, rise = 0, fall = 0 } = {}) {
     const c = this.wake(), { near } = this; if (near?.rate && near.rate !== c.sampleRate) this.expect(near.id, near.notes); /* the guess was wrong */ const asked = performance.now(), t = when ?? c.currentTime + Math.max(0, at) + .004, ear = (this.ear ??= new Ear(c, this.delay)), voice = { id, note, ended: false, high: () => 0, get since() { return begins === null ? -1 : ear.seen() - begins; } }, turn = this.turn; let held = null /* seconds, when it is stopped before it begins */, begins = null, finish = null, due = Infinity, timer = 0;
     voice.stop = (later = 0) => { const end = c.currentTime + later; if (!finish) held ??= (performance.now() - asked) / 1000 + later; else if (end < due) finish(end); }; if (globalThis.document?.hidden) return voice; // a page that nobody sees is silent, also when it plays by itself
     const over = () => turn !== this.turn || (held != null && (held <= at || dur != null || when != null));
     this.ready(id).then(s => s && !over() && !(held != null && performance.now() - asked > LATE) && (ofWorld(s.recipe) ? this.early(s, { note, bend, force }, c.sampleRate) : s)).then(s => {
-      if (!s /* an instrument without a sound stays silent: another sound in its place would be wrong */ || over()) return; const from = Math.max(t, c.currentTime + .002), hand = new Gate(c, this.open.hands, { at: from, rise }), out = hand.in; homes.set(out, { from: hand.out, to: this.open.hands });
+      if (!s /* an instrument without a sound stays silent: another sound in its place would be wrong */ || over()) return; const from = Math.max(t, c.currentTime + .002), hand = new Gate(c, this.seat(pan), { at: from, rise }), out = hand.in; homes.set(out, { from: hand.out, to: this.open.hands });
       const end = s.files?.list ? this.sample(s, note, from, force, bend, gain, voice, out) : this.recipe(s, note, from, force, bend, gain, voice, out);
       begins = from; let quiet = 0; const { high } = voice; voice.high = t => (t < from - .05 || t > due + quiet ? 0 : high(t)); this.voices.add(voice); this.share(from);
       finish = at => {

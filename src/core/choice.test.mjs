@@ -1,0 +1,18 @@
+// node --test src/core/choice.test.mjs
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { answers, pressed, sections, sentence, spoken } from './choice.js';
+const band = [['Flute', 'winds'], ['Oboe', 'winds'], ['Horns', 'brass'], ['Timpani', 'percussion'], ['Violin I', 'strings'], ['Violin II', 'strings'], ['Cello', 'strings']].map(([name, section]) => ({ name, section })), places = ['Four notes', 'Horn call', 'Second tune', 'Down the stairs', 'The end'].map(name => ({ name }));
+const say = (who, what, more) => sentence({ players: band, places, who: new Set(who), what: new Set(what), ...more });
+
+test('the first press chooses only this one, the next ones add or take out, and nobody means all', () => {
+  const go = (...presses) => [...presses.reduce((set, p) => pressed(set, [p].flat(), 4), new Set())]; assert.deepEqual(go(2), [2]); assert.deepEqual(go(2, 0), [2, 0]); assert.deepEqual(go(2, 0, 2), [0]); assert.deepEqual(go(2, 2), []); assert.deepEqual(go(0, 1, 2, 3), [], 'all of them, one by one, are everybody');
+  assert.deepEqual(go([0, 1]), [0, 1]); assert.deepEqual(go(3, [0, 1]), [3, 0, 1]); assert.deepEqual(go(0, [0, 1]), [0, 1], 'a section with one of them gets the others'); assert.deepEqual(go(3, [0, 1], [0, 1]), [3]);
+  const set = new Set([1]); pressed(set, [2], 4); assert.deepEqual([...set], [1], 'the old choice stays as it is');
+});
+test('a band with many players has sections, and a small group has none', () => { assert.deepEqual(sections(band).map(s => [s.name, s.list]), [['Winds', [0, 1]], ['Brass', [2]], ['Percussion', [3]], ['Strings', [4, 5, 6]]]); assert.equal(sections(band.slice(0, 4)), null); assert.equal(sections(Array(9).fill(band[6])), null); });
+test('a name stands in a sentence as one says it', () => { for (const [name, text] of Object.entries({ Horns: 'the horns', 'Violin I': 'the first violin', 'First violin': 'the first violin', 'Trumpet 3': 'the third trumpet', 'Horn 1 and 2': 'the first and second horn', 'Wagner tuba 3': 'the third Wagner tuba', 'English horn': 'the English horn', 'TR-808': 'the TR-808', 'Henriette Sontag': 'Henriette Sontag', 'Bass voice': 'the bass voice' })) assert.equal(spoken(name), text); });
+test('the status line says who plays, what, and how long', () => {
+  assert.equal(say([], []), ''); assert.equal(say([2, 6], [1, 3], { seconds: 24.2 }), 'Only the horns and the cello. Horn call and Down the stairs. 24 seconds.'); assert.equal(say([4, 5, 6], []), 'Only the strings. The whole piece.'); assert.equal(say([], [1]), 'Everybody. Horn call.');
+  assert.equal(say([0, 2, 3, 4], [0, 1, 2, 3], { seconds: 63 }), 'Only 4 of 7 players. 4 of 5 places. 1 minute 3 seconds.'); assert.equal(say([3], [0, 1], { seconds: 9, rests: ['Horn call'] }), 'Only the timpani. Four notes and Horn call. 9 seconds. Nobody plays in Horn call.'); assert.equal(say([3], [1], { seconds: 0, rests: ['Horn call'] }), 'Only the timpani. Horn call. Nobody plays there. Choose one more player or place.');
+  assert.equal(sentence({ players: band, places: [{ name: 'Home' }, { name: 'Is it over?' }], who: new Set(), what: new Set([1]), seconds: 5 }), 'Everybody. Is it over? 5 seconds.');
+});
+test('the answer of a line has shorter forms for a narrow page, and the last one is a number', () => { assert.deepEqual(answers('Everybody', [], 0, '7 players'), ['Everybody']); assert.deepEqual(answers('Everybody', ['Horns'], 1, '7 players'), ['Horns', '1 of 7 players']); assert.deepEqual(answers('Everybody', ['Flute', 'Oboe', 'Horns', 'Cello'], 4, '7 players'), ['Flute, Oboe, Horns and Cello', 'Flute, Oboe and 2 more', 'Flute and 3 more', '4 of 7 players']); });

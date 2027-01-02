@@ -23,6 +23,10 @@ test('a thin line inside a cell counts, and an even plate counts as paper', () =
   const calm = new Uint8Array(65537); calm[7] = 1; const box = { x: 700, y: 300, w: 120, h: 20 }, plain = inkMap({ cols, rows, cell, rgb, paper: [255, 255, 255], id, busy }), even = inkMap({ cols, rows, cell, rgb, paper: [255, 255, 255], id, busy, calm });
   assert.ok(plain.mean(box) > .1); assert.equal(even.mean(box), 0); assert.ok(even.mean({ x: 290, y: 300, w: 30, h: 20 }) > .05); assert.equal(even.mean({ x: 100, y: 300, w: 60, h: 20 }), 0);
 });
+test('an empty shape is no free paper: a name does not lie on somebody who rests', () => {
+  const n = cols * rows, rgb = new Uint8Array(n * 4).fill(255), id = new Uint16Array(n); for (let y = 200; y < 500; y += cell) for (let x = 600; x < 1000; x += cell) id[(y / cell | 0) * cols + (x / cell | 0)] = 7;
+  const bare = new Uint8Array(65537); bare[7] = 1; const box = { x: 700, y: 300, w: 120, h: 20 }, map = { cols, rows, cell, rgb, paper: [255, 255, 255], id }; assert.equal(inkMap(map).mean(box), 0); assert.ok(inkMap({ ...map, bare }).mean(box) > .3); assert.equal(inkMap({ ...map, bare }).mean({ x: 100, y: 300, w: 60, h: 20 }), 0);
+});
 test('a line goes around a word of the drawing', () => {
   const n = cols * rows, rgb = new Uint8Array(n * 4).fill(255), word = new Uint8Array(n); for (let y = 330; y < 360; y += cell) for (let x = 560; x < 840; x += cell) word[(y / cell) * cols + x / cell] = 1;
   const ink = inkMap({ cols, rows, cell, rgb, paper: [255, 255, 255], word }); ink.word = word; const [g] = solve({ items: [label(700, 400)], ink, bounds }); assert.ok(!through(g.t, g.e, { x: 560, y: 330, w: 280, h: 30 })); assert.ok(!(g.box.y < 360 && g.box.y + g.box.h > 330 && g.box.x < 840 && g.box.x + g.box.w > 560));

@@ -1,6 +1,7 @@
 // The calculated voices of the electric and electronic instruments. Each one is built like its circuit: what the player of the real thing can turn, plug or press has its own number here or in tools/sound/electric.json.
 // The first half is plain arithmetic, so that node can test it. The second half joins the nodes of the browser. See docs/SOUND.md for the form of a recipe.
 import { Gate, homes, opening } from './gate.js';
+import { SIDE } from './sides.js';
 const TAU = 2 * Math.PI, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), db = v => 10 ** (v / 20);
 /** Noise that is the same each time: a function that gives numbers from -1 to 1. */
 export const dice = (seed = 1) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 2147483648 - 1; };
@@ -280,9 +281,9 @@ const pulse = (c, width, turn = 0) => keep(c, `pulse${width}`, () => wave(c, Arr
 /** The rotating speaker. It is one box for all notes: while somebody plays, its rotors run up from slow to fast, the light horn soon and the heavy drum late. */
 function cabinet(c, out, at, { horn = [50, 400], drum = [40, 340], radius = .18, split = 800 }) {
   const all = state(c), old = all.cabinet; if (old && old.out === out && at < old.until + 4) return old; const g = v => { const n = c.createGain(); n.gain.value = v; return n; }, box = { out, in: g(1), until: Infinity, turns: [] }; all.cabinet = box;
-  const rotor = ([slow, fast], tau) => [.25, 0].map(turn => { const o = c.createOscillator(); o.setPeriodicWave(phased(c, turn)); o.frequency.setValueAtTime(slow / 60, at); o.frequency.setTargetAtTime(fast / 60, at + .35, tau); o.start(at); box.turns.push(o); return o; });
+  const rotor = ([slow, fast], tau) => [.25, .125].map(turn => { const o = c.createOscillator(); o.setPeriodicWave(phased(c, turn)); o.frequency.setValueAtTime(slow / 60, at); o.frequency.setTargetAtTime(fast / 60, at + .35, tau); o.start(at); box.turns.push(o); return o; });
   const pass = (type, from) => [.541, 1.307].reduce((n, q) => { const f = c.createBiquadFilter(); f.type = type; f.frequency.value = split; f.Q.value = 20 * Math.log10(q); n.connect(f); return f; }, from), amp = c.createWaveShaper(), ears = c.createChannelMerger(2), final = g(.8); amp.curve = curve(tube(1.6, .12)); amp.oversample = '4x'; box.in.connect(amp); const high = pass('highpass', amp), low = pass('lowpass', amp);
-  for (const [from, turn, depth, sway, share] of [[high, rotor(horn, .35), radius / 343, .42, 1.25], [low, rotor(drum, 1.6), .03 / 343, .2, 1]]) turn.forEach((o, ear) => { const d = c.createDelay(.02), a = g(share * (1 - sway)), far = g(depth), near = g(-sway * share); d.delayTime.value = .0015; from.connect(d); d.connect(a); o.connect(far); far.connect(d.delayTime); o.connect(near); near.connect(a.gain); a.connect(ears, 0, ear); }); // near: earlier and louder. Two ears stand a quarter turn apart
+  for (const [from, turn, depth, sway, share] of [[high, rotor(horn, .35), radius / 343, .42, 1.25], [low, rotor(drum, 1.6), .03 / 343, .2, 1]]) turn.forEach((o, ear) => { const d = c.createDelay(.02), a = g(share * (1 - sway)), far = g(depth), near = g(-sway * share); d.delayTime.value = .0015; from.connect(d); d.connect(a); o.connect(far); far.connect(d.delayTime); o.connect(near); near.connect(a.gain); a.connect(ears, 0, ear); }); // near: earlier and louder. Two ears stand an eighth of a turn apart: with a quarter a slow horn is nearly all in one of them
   ears.connect(final); final.connect(out); box.turns[0].onended = () => final.disconnect(); return box;
 }
 /** The nine contacts of one Hammond key. They close one after the other within a few thousandths of a second: this is the key click. bars: the drawbars from 0 to 8, about 3 dB for each step. */
@@ -437,7 +438,7 @@ export const electric = {
   /** Eurorack: folded waves, a filter that random steps move, and echoes. */
   eurorack(c, out, o) {
     const b = new Bench(c, out, o), { every = .16 } = o, mix = b.gain(1), f = b.filter('lowpass', 520 * (o.hz / 261.6) ** .5, 3.2), steps = b.play(keep(c, 'steps', () => { const r = dice(77), x = new Float32Array(16 * 500); for (let i = 0; i < 16; i++) x.fill(r(), i * 500, i * 500 + 500); return tape(c, x, 8000); }), { speed: 500 / 8000 / every, loop: [0, 1] }), size = b.gain(.45); b.sway(.31, .22, size.gain, { grow: .05 }); b.chain(steps, b.filter('lowpass', 22, .6), b.gain(1100), f.detune);
-    for (const cents of [-4, 4]) b.osc('triangle', o.hz, cents).connect(mix); b.chain(mix, b.gain(.5), size, b.shape(x => Math.sin(2.6 * Math.PI * x)), f, b.vca({ a: .004, d: .6, s: .6, r: .25 }), b.gate); b.sweep({ a: .004, d: .4, s: .45, r: .3 }, 2600).connect(f.detune); let last = b.gate; for (let i = 1; i < 5; i++) { const echo = b.chain(last, b.delay(.24), b.gain(.42)); b.chain(echo, b.side(i % 2 ? -.7 : .7), b.out); last = echo; } return b.end(.25, 1.2);
+    for (const cents of [-4, 4]) b.osc('triangle', o.hz, cents).connect(mix); b.chain(mix, b.gain(.5), size, b.shape(x => Math.sin(2.6 * Math.PI * x)), f, b.vca({ a: .004, d: .6, s: .6, r: .25 }), b.gate); b.sweep({ a: .004, d: .4, s: .45, r: .3 }, 2600).connect(f.detune); let last = b.gate; for (let i = 1; i < 5; i++) { const echo = b.chain(last, b.delay(.24), b.gain(.42)); b.chain(echo, b.side(.75 * (i % 2 ? -SIDE : SIDE) /* an echo and the tone before it add up */), b.out); last = echo; } return b.end(.25, 1.2);
   },
   /** A loop pedal: it plays the last bar again and again, and with each turn one more note lies on top. */
   looper(c, out, o) {
@@ -453,7 +454,7 @@ export const electric = {
   /** A computer has no sound of its own. Seven sawtooth waves that are out of tune and spread from left to right are its most common one. */
   workstation(c, out, o) {
     const b = new Bench(c, out, o), { spread = [-19, -12, -6, 0, 6, 12, 19] } = o, loud = b.vca({ a: .008, d: .5, s: .8, r: .3 }), sides = [-.75, .75].map(at => { const f = b.ladder('moog', 1100 * (o.hz / 261.6) ** .4, .1); f.open(b.contour({ a: .01, d: .7, s: .55, r: .3 }, 2300 * (.4 + .7 * o.force))); b.chain(f, b.side(at), loud); return f; });
-    spread.forEach((cents, i) => { const v = b.osc('sawtooth', o.hz, cents); sides.forEach((f, k) => { if (!cents || i % 2 === k) b.chain(v, b.gain(cents ? .24 : .17), f); }); }); loud.connect(b.gate); b.space('room', o.room ?? .3); return b.end(.28, .95);
+    spread.forEach((cents, i) => { const v = b.osc('sawtooth', o.hz, cents); sides.forEach((f, k) => { if (!cents || (i + (cents > 0)) % 2 === k /* three on each side, and one in the middle */) b.chain(v, b.gain(cents ? .24 : .17), f); }); }); loud.connect(b.gate); b.space('room', o.room ?? .3); return b.end(.28, .95);
   },
   /** Auto-Tune: a voice whose pitch can only stand on the steps of the scale. */
   autotune(c, out, o) { const b = new Bench(c, out, o), jump = b.steady(0), v = b.osc(keep(c, 'glottis', () => wave(c, Array.from({ length: 60 }, (_, i) => 1 / (i + 1) ** 1.25)))), said = [[0, 'aw'], [.08, 'ah'], [.7, 'eh'], [1.3, 'ah'], [2.4, 'aw'], [3.4, 'ah']], air = b.rise(.06); jump.connect(b.pitch); for (const [t, s] of tuned()) jump.offset.setValueAtTime(100 * s, b.at + t); const size = clamp((o.hz / 160) ** .25, .9, 1.3), m = mouth(b, v, said, size); b.chain(v, b.gain(.12), m); b.chain(m, air, b.filter('lowpass', 7000, .7), b.gate); return b.end(.09); },

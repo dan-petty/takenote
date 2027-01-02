@@ -1,5 +1,5 @@
 // Shared shader library: read the buffers, find the edges, and lay down ink (hatch, dither).
-import { ACCENT } from './materials.js';
+import { ACCENT, SOFT } from './materials.js';
 export const LIB = `
 precision highp float; precision highp int; precision highp sampler2D;
 uniform sampler2D t0, t1, t2, t3, tDepth, tAO; uniform vec2 uRes, uNearFar, uAnchor; uniform vec3 uMiddle; uniform mat4 uInvVP; // uMiddle: the middle of the drawing and its height, in pixels
@@ -15,13 +15,15 @@ uniform float uPx, uPxW, uSil, uPart, uCrease, uCreaseCos, uJump, uTime, uAoR, u
 // Materials: the accents of core/materials.js, and the black things without an accent (ebony, plastic, lacquer).
 ${Object.entries(ACCENT).map(([k, n]) => `#define M_${k.toUpperCase()} ${n}`).join('\n')}
 #define M_EBONY 32
+${Object.entries(SOFT).map(([k, n]) => `#define S_${k.toUpperCase()} ${n}`).join('\n')}
 
 // tone: 0 black .. 1 white, set by the model. ndl: -1..1. sun: 0 shadow .. 1 lit. n, w: world normal and position.
 // z: distance along the view, world units. ao: 1 open .. 0 closed. bg: no geometry here.
 // mat: the material, M_... above. sound: how strong the part sounds, 0 to 1. grain: the long axis of the part in the world, which is also the direction of the fibres of wood.
 // slim: a string or a wire that is only some pixels wide: it has no contour and no shadow. turned: round about its grain, like a bell.
 // plain: a small thing with one thin outline and no folds. marked: the pointer is on this part.
-struct G { bool bg; float tone, ndl, sun, z, ao, id, sound; int kind, mat; bool plain, marked, slim, turned; vec3 n, w, grain; };
+// soft: 0, or S_... above: wool, worn leather and hair do not shine. nap: the spots and the fibres on them, -1 to 1, which lie on the thing and move with it.
+struct G { bool bg; float tone, ndl, sun, z, ao, id, sound; int kind, mat; bool plain, marked, slim, turned; vec3 n, w, grain; int soft; float nap; };
 // 0..1 each. sil: outer contour and big depth steps. part: border between two parts. crease: fold inside a part.
 struct E { float sil, part, crease; };
 // How much of its ink a thing far behind keeps, and how much a strong color loses against a quiet one.
@@ -40,8 +42,8 @@ vec3 worldAt(vec2 px, float d01){ vec4 w = uInvVP * vec4(px / uRes * 2. - 1., d0
 
 // The paper needs one read. It has no material and no shadow, and it lies behind everything.
 G sampleG(vec2 px){
-  ivec2 p = ivec2(px); vec2 tag = tagAt(p); G g = G(true, 1., 1., 1., uNearFar.y, 1., tag.x, 0., 0, 0, false, false, false, false, uView, vec3(0.), uUp); if (g.id < .5) return g;
-  vec4 a = texelFetch(t0, p, 0); g.bg = false; g.plain = tag.y > .5; g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 5; g.mat = k & 31; if (g.mat == 0 && g.tone < .2) g.mat = M_EBONY;
+  ivec2 p = ivec2(px); vec2 tag = tagAt(p); G g = G(true, 1., 1., 1., uNearFar.y, 1., tag.x, 0., 0, 0, false, false, false, false, uView, vec3(0.), uUp, 0, 0.); if (g.id < .5) return g;
+  vec4 a = texelFetch(t0, p, 0); g.bg = false; g.plain = tag.y > .5; g.soft = int(tag.y * 255. + .5) >> 3 & 3; if (g.soft > 0) g.nap = goneAt(p); g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 5; g.mat = k & 31; if (g.mat == 0 && g.tone < .2) g.mat = M_EBONY;
   vec2 mark = partOf(g.id); g.marked = mark.r > .5; g.sound = mark.g; vec4 f = texelFetch(t3, p, 0); g.grain = f.xyz * 2. - 1.; int form = int(f.w * 3. + .5); g.slim = (form & 1) == 1; g.turned = form > 1; g.n = nAt(p); float d = texelFetch(tDepth, p, 0).r; g.z = mix(uNearFar.x, uNearFar.y, d); g.w = worldAt(px, d);
   vec2 h = .5 / vec2(textureSize(tAO, 0)); g.ao = .25 * (textureLod(tAO, (px + vec2(3., 1.)) * h, 0.).r + textureLod(tAO, (px + vec2(-1., 3.)) * h, 0.).r + textureLod(tAO, (px + vec2(-3., -1.)) * h, 0.).r + textureLod(tAO, (px + vec2(1., -3.)) * h, 0.).r);
   return g;

@@ -54,7 +54,7 @@ export class Answer {
   /** From sample x on other strings answer, because other players play: these are stopped there, and the new ones are free only then. */
   turn(x, rate, banks) {
     for (const b of this.banks) for (const s of b.strings) { const l = s.turns.filter(t => t < x), n = l.length - s.next; s.turns = (n % 2 ? !s.free : s.free) ? [...l, x] : l; }
-    const all = new Answer(rate, banks).banks; for (const b of all) for (const s of b.strings) { const n = s.turns.filter(t => t <= x).length, free = n % 2 ? !s.free : s.free; Object.assign(s, { free: false, open: 0, turns: [...(free ? [x] : []), ...s.turns.slice(n)] }); } this.banks = [...this.banks, ...all];
+    const all = new Answer(rate, banks).banks; for (const b of all) for (const s of b.strings) { const n = s.turns.filter(t => t <= x).length, free = n % 2 ? !s.free : s.free; Object.assign(s, { free: false, open: 0, turns: [...(free ? [x] : []), ...s.turns.slice(n)] }); } this.banks = [...this.banks.filter(b => b.strings.some(s => s.open || s.free || s.next < s.turns.length)), ...all];
   }
   /** Hears a block of the instruments without free strings, at most 256 samples. */
   hear(left, right) { for (let j = 0; j < left.length; j++) this.ear[j] = .5 * (left[j] + right[j]) + 1e-18; } // the tiny number: silence must not become slow

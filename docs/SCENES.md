@@ -33,7 +33,7 @@ export default {
 | `root` | The three.js object with everything. Only meshes of the kit and `Links` |
 | `title`, `caption` | The heading, and one or two short sentences that say what one can do here |
 | `view` | `{ target: [x, y, z], height, aspect }`: what must fit. Add `az` (radians, normally π/4) and `pol`. `kit.framing(boxes, az, pol, [side, over, under])` calculates it |
-| `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object. `keep: true` marks a main name: without room for all, the other names go first. A label with `under: () => Vector3` stands right under that point without a line, if the place is free, and then the others go around it |
+| `callouts()` | The labels: `[{ n, text, sub, at: () => Vector3, node, enter, act, dir }]`. `n` is a number, `enter` a door `{ scene, arg }`, `act` a function. At most about 15 labels: the solver finds places without crossings. `node` is an object of three.js, and not a list or a plain object. `keep: true` marks a main name: without room for all, the other names go first. `soft: () => true` makes a label pale. A label with `under: () => Vector3` stands right under that point without a line, if the place is free, and then the others go around it |
 | `signs()` | Names that lie on the ground: `{ text, at, right, down, w, h, big, enter, align }`. `align` is `start` or `end`; without it the text stands in the middle. A sign that moves with the music has `say: () => text` for words that change and `dim: () => 0 to 1` for its strength. When `at()` returns null, the sign is not there |
 | `explode(t)`, `start`, `slide` | What the slider does, from 0 to 1, and its first value. Leave `explode` out if there is nothing to pull apart. `slide` is its name, if it is not "Take apart" |
 | `tick(dt, time)` | In each frame. Change the drawing, then call `eng.touch()`, or `eng.tune()` when only colors are new. Without a change do not call it: a still page must cost nothing. For a small thing that moves in every picture call `eng.stir(...objects)`: only the part of the picture around them is drawn again. Such objects need `cast: false`, because their shadow would stay |
@@ -86,8 +86,23 @@ A long piece (`lasts` in its record) shows its segments as named places. `Chapte
 - One sentence tells what to listen for. It stands beside Play, and on a phone in the bar of the folded text. `guided()` in `src/core/pace.js` says when it changes.
 - All sentences lie in one place of the bar, and only one of them shows. So the bar always has the height of the longest one, and nothing moves while the music plays.
 - After a pause in the middle there are no labels, so the drawing keeps its size.
-- A player alone may rest for more than a minute. So "Hear it alone" begins in the bar where this player comes in, and the words then name the bars and not the place.
 - On a small phone, and on a phone on its side, there is no room for the printed notes too. There they come only when the visitor asks for them.
+
+## Who plays, and what they play
+
+The visitor can choose some of the players, and some segments of the piece ([how to write them](DATA.md#segments-of-a-piece)). Both pages with a piece, the Stage and the Score, show the same two lines below Play. `Choice` in `src/core/choice.js` makes them, with a list behind each line.
+
+One rule holds for players and segments, in the lists and in the drawing. Nothing chosen means all. The first press chooses only this one. Each further press adds one or takes one out. When the last one goes out, all are back.
+
+- The choice goes along from the Stage to the Score and back. It ends with another piece. It is not in the address.
+- On the Score a press on an instrument chooses it, and the first press also starts the music. On the Stage a press on a player opens the text about the instrument, and a button there chooses the player. While the list "Who plays" is open, a press on a player in the drawing chooses too.
+- Who does not play is an empty shape: no color, no pattern, no shadow, and a pale name. `empty()` in `src/core/empty.js` does this. It changes only the tones of a shape, and only at the press, so it costs nothing while the music plays. The plan of the labels still sees it as a shape, and not as free paper. The notes of this player are thin and flat.
+- A segment that is left out has a line at its edges and the words "Left out" on the ground. Its printed notes are pale (`only()` in `src/core/sheet.js`), and its name below the drawing is crossed out (`only()` in `src/core/chapters.js`).
+- A press never leads to silence. When all who play rest for more than 4 seconds, the music begins in the bar where one of them comes in: see `onward()` in `src/core/pace.js`. When nobody plays in a segment, the words say it.
+- The words say how long the choice is, and count only what one hears.
+- While the music plays, the drawing changes at once, and the sound waits for the end of the bar: see [A choice of the visitor](SOUND.md#a-choice-of-the-visitor). Until then the words say what comes: "From bar 25: the strings."
+- No text moves when the choice changes. A line always has one row: when the names have no room, it says "3 of 11 players". A label gets pale and stays in its place (`soft` in `callouts()`).
+- A group of `data/ensembles.json` that does not play in the piece has `"rests": true`, and is not in the list. In a small group each person has a record, such as the first and the second violin. `tools/crowd.test.mjs` compares the list with the notes.
 
 ## Rules
 
