@@ -56,8 +56,8 @@ export class Sheet {
 
   // ---- what stands on the page ----
   rows(part = this.part) { const all = this.written.map(w => (this.reads ? w.all : w.usual)), own = this.who && new Set([...this.who].flatMap(k => this.parts[k].voices.map(v => this.score.voices[v].row))); return part === null ? all.map((r, i) => [r, i]).filter(([, i]) => !own || own.has(i)) : this.parts[part].voices.map(v => this.score.voices[v].row).map(i => [all[i], i]); }
-  /** What a visitor sees first: all players if their notes are large enough on this screen, and if not, the player with the most notes. */
-  usual() { if (this.who?.size === 1) return [...this.who][0]; if (this.fits()) return null; const n = p => this.score.events.filter(e => p.voices.includes(e.voice)).length; return (this.who ? [...this.who] : this.parts.map((_, i) => i)).reduce((b, i) => (n(this.parts[i]) > n(this.parts[b]) ? i : b)); }
+  /** What a visitor sees first: all players if their notes are large enough on this screen, and if not, the player with the most notes. A chord of a hand counts once: who accompanies has many notes, too. */
+  usual() { if (this.who?.size === 1) return [...this.who][0]; if (this.fits()) return null; const { events, voices } = this.score, n = p => new Set(events.filter(e => p.voices.includes(e.voice)).map(e => (voices[e.voice].hand ? `${e.voice} ${e.start}` : e))).size; return (this.who ? [...this.who] : this.parts.map((_, i) => i)).reduce((b, i) => (n(this.parts[i]) > n(this.parts[b]) ? i : b)); }
   /** The limits of this screen: how high the notes may be, and how large they are at most and at least. */
   room() { const phone = Math.min(innerWidth, 1.45 * innerHeight) <= 620 /* also on its side */; return { most: this.keep || innerHeight * .64 * this.big || (innerWidth <= 620 ? clamp(innerHeight * .18, 90, 150) : clamp(innerHeight * .25, 100, 240)), large: phone ? .8 : .95, small: (phone ? .5 : .42) - .12 * this.big }; }
   fits(list = this.rows(null)) { const rows = list.map(r => r[0]), { most, small } = this.room(); return tall(rows, 0, rows[0].bars.length)[1] * small <= most; }
