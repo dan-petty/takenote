@@ -113,7 +113,7 @@ export function lengthName(w) {
  *   sign: the place in the text where the parser saw its written note begin; the printed note has the same number, see sheet.js. ties: [{ at, sign }]: the other written notes of a tied one, and when it comes to each of them. grace: which of the small notes before a note it is, from 1.
  * voices: [{ index, row, id, name, known, hand, clef, drums, low, high, count }] from the top of the score to its end. row: its place among the staves, where a voice without a note counts too. known: false for a name that is no instrument; then a piano plays it.
  * bars: [{ at, n, w }]: when each bar begins, its number in the text, and its place in whole notes.
- * tune, at, clock: for the printed notes, see sheet.js, and for the beats, see beat.js. What abcjs has read, and from a place in whole notes to its seconds, with the holds and without them.
+ * tune, at, clock: for the printed notes, see sheet.js, and for the beats, see beat.js. What abcjs has read, and from a place in whole notes to its seconds, with the holds and without them. unit(w): the note that the tempo counts there, in whole notes.
  * lib: the library of instruments. With it, more names are known, and a note that the instrument does not have gives a warning.
  */
 export function parse(abc, { lib, hold = HOLD } = {}) {
@@ -163,7 +163,7 @@ export function parse(abc, { lib, hold = HOLD } = {}) {
   if (lib) for (const v of voices) { const x = lib.get(v.id), r = x?.range, to = s => { const m = /^([A-G])([#b]?)(-?\d)$/.exec(s ?? ''); return m ? natural('CDEFGAB'.indexOf(m[1]) + 7 * (+m[3] - 4)) + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) : NaN; }; if (!r || v.drums) continue; const name = n => spell(n, near(n)), move = /^natural-/.test(v.id) ? (reading(v, x)?.shift || 0) - x.written.shift : 0, a = to(r.low) + move, b = to(r.high) + move, under = v.id === 'double-bass' ? 5 : 0, over = /keyboards|percussion|electronic/.test(x.section) ? 0 : 5; if (v.low < a - under) warnings.push(`${name(v.low)} is too low for this instrument: ${x.name}. Its lowest note is ${name(a)}.`); if (v.high > b + over) warnings.push(`${name(v.high)} is too high for this instrument: ${x.name}. Its highest note is ${name(b)}.`); }
   const { bars, uneven } = measures(written, voices, at, abc, when); warnings.push(...uneven);
   for (const e of events) { const { loud = 0, turns } = (audio.tracks.length === own.length && own[voices[e.voice].row]) || {}, there = t => turns.findLast(([n]) => n <= bars.findLast(b => b.at < t + 1e-4)?.n)?.[1] ?? loud; if (!turns) continue; const { force } = e, at = (t, g) => Math.min(1, force * g * byForce(there(e.start + t))); e.force = at(0, 1); if (e.grow) e.grow = e.grow.map(([t, g]) => [t, at(t, g) / e.force]); }
-  return { events, voices, bars, length: Math.max(...events.map(e => e.start + e.dur)), beat: tune.getBeatLength() * sec, title: tune.metaText?.title || '', composer: tune.metaText?.composer || '', warnings, tune, at, clock };
+  return { events, voices, bars, length: Math.max(...events.map(e => e.start + e.dur)), beat: tune.getBeatLength() * sec, title: tune.metaText?.title || '', composer: tune.metaText?.composer || '', warnings, tune, at, clock, unit: w => steps.findLast(([from]) => from <= w + 1e-4)[2] };
 }
 /**
  * p, then "cresc.", and at once p again, as Beethoven likes it. The parser goes from the sign before a hairpin to the sign after it, so there it would stay at p.
