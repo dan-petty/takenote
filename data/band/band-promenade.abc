@@ -14,18 +14,18 @@ V:Ts name="Tenor saxophone" clef=treble loud=-2
 V:Bs name="Baritone saxophone" clef=bass loud=-2
 K:Bb
 V:Ss
-!f!GFB (c/f/d) | [M:6/4] !breath!(c/f/d) BcGF | [M:5/4] !breath!GFB (c/f/d) |
-[M:6/4] !breath!(c/f/d) BcGF | [M:5/4] !breath!FGD (F/G/C) | [M:6/4] !breath!(G/A/F) fd (c/B/F) |
-!breath!B (c/f/d) (c/f/d) B | c!breath!GFGFB | (c/f/d) B!breath!ecB |]
+!f!GFB (c/f/!breath!d) | [M:6/4] (c/f/d) BcG!breath!F | [M:5/4] GFB (c/f/!breath!d) |
+[M:6/4] (c/f/d) BcG!breath!F | [M:5/4] FGD (F/G/!breath!C) | [M:6/4] (G/A/F) fd (c/B/!breath!F) |
+B (c/f/d) (c/f/d) B | !breath!cGFGFB | (c/f/d) !breath!BecB |]
 V:As
-z5 | [M:6/4] z6 | [M:5/4] !f!DCDAA |
-[M:6/4] !breath!ABGGCC | [M:5/4] z5 | [M:6/4] z2 FFFz |
-FABABF | G!breath!=ECDCF | ABG!breath!cAF |]
+z5 | [M:6/4] z6 | [M:5/4] !f!DCDA!breath!A |
+[M:6/4] ABGGCC | [M:5/4] z5 | [M:6/4] z2 FFFz |
+FABABF | !breath!G=ECDCF | AB!breath!GcAF |]
 V:Ts
-z5 | [M:6/4] z6 | [M:5/4] !f!B,A,B,CF |
-[M:6/4] !breath!CFD=EG,A, | [M:5/4] z5 | [M:6/4] z2 F,B,G,F, |
-!breath!B,FFFFD | E!breath!CA,G,A,B, | FFD!breath!GFD |]
+z5 | [M:6/4] z6 | [M:5/4] !f!B,A,B,C!breath!F |
+[M:6/4] CFD=EG,A, | [M:5/4] z5 | [M:6/4] z2 F,B,G,!breath!F, |
+B,FFFFD | !breath!ECA,G,A,B, | FF!breath!DGFD |]
 V:Bs
-z5 | [M:6/4] z6 | [M:5/4] !f!G,,A,,G,,F,,D, |
-[M:6/4] !breath!F,,B,,G,,C,=E,F, | [M:5/4] z5 | [M:6/4] z2 F,,B,,G,,F,, |
-!breath!D,C,B,,A,,G,,G,, | C,!breath!=E,F,B,,A,,G,, | F,,B,,G,,!breath!C,F,,B,, |]
+z5 | [M:6/4] z6 | [M:5/4] !f!G,,A,,G,,F,,!breath!D, |
+[M:6/4] F,,B,,G,,C,=E,F, | [M:5/4] z5 | [M:6/4] z2 F,,B,,G,,!breath!F,, |
+D,C,B,,A,,G,,G,, | !breath!C,=E,F,B,,A,,G,, | F,,B,,!breath!G,,C,F,,B,, |]

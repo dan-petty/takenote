@@ -13,20 +13,20 @@ V:Fl name="Flute" clef=treble
 V:Vn name="Violin" clef=treble loud=-1
 K:G
 V:Fl
-!f!dg2f | Be2d | Gc2B | .e2.d2 | !breath!cB/A/BG |
+!f!dg2f | Be2d | Gc2B | .e2.!breath!d2 | cB/A/BG |
 F2.G2 | AdBG | D2z2 | dg2f | Be2d |
-Gc2B | .e2.d2 | !breath!cB/A/BG | F2.G2 | AdBG |
-D2!breath!d2- | dc/B/cB/A/ | BA/G/AG/F/ | GBcd | G2z2 |
-z4 | dg2f | Be2d | Gc2B | .e2.d2 |
-!breath!cB/A/BG | F2.G2 | AdBG | D2z2 | dg2f |
-Be2d | Gc2B | .e2.d2 | !breath!cB/A/BG | F2.G2 |
-AdBG | D2!breath!d2- | dc/B/cB/A/ | BA/G/AG/F/ | G2z2 |]
+Gc2B | .e2.!breath!d2 | cB/A/BG | F2.G2 | AdBG |
+!breath!D2d2- | dc/B/cB/A/ | BA/G/AG/F/ | GBcd | G2z2 |
+z4 | dg2f | Be2d | Gc2B | .e2.!breath!d2 |
+cB/A/BG | F2.G2 | AdBG | D2z2 | dg2f |
+Be2d | Gc2B | .e2.!breath!d2 | cB/A/BG | F2.G2 |
+AdBG | !breath!D2d2- | dc/B/cB/A/ | BA/G/AG/F/ | G2z2 |]
 V:Vn
-!f!z4 | dg2f | Be2d | Gc2B | .e2.d2 |
-!breath!cB/A/BG | F2.G2 | AdBG | D2z2 | dg2f |
-Be2d | Gc2B | .e2.d2 | !breath!cB/A/BG | F2.G2 |
-AdBG | D2!breath!d2- | dc/B/cB/A/ | BA/G/AG/F/ | G2z2 |
-dg2f | Be2d | Gc2B | .e2.d2 | !breath!cB/A/BG |
+!f!z4 | dg2f | Be2d | Gc2B | .e2.!breath!d2 |
+cB/A/BG | F2.G2 | AdBG | D2z2 | dg2f |
+Be2d | Gc2B | .e2.!breath!d2 | cB/A/BG | F2.G2 |
+AdBG | !breath!D2d2- | dc/B/cB/A/ | BA/G/AG/F/ | G2z2 |
+dg2f | Be2d | Gc2B | .e2.!breath!d2 | cB/A/BG |
 F2.G2 | AdBG | D2z2 | dg2f | Be2d |
-Gc2B | .e2.d2 | !breath!cB/A/BG | F2.G2 | AdBG |
-D2!breath!d2- | dc/B/cB/A/ | BA/G/AG/F/ | GBcd | G2z2 |]
+Gc2B | .e2.!breath!d2 | cB/A/BG | F2.G2 | AdBG |
+!breath!D2d2- | dc/B/cB/A/ | BA/G/AG/F/ | GBcd | G2z2 |]

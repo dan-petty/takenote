@@ -14,12 +14,12 @@ V:Vc name="Viola" clef=alto loud=-3
 V:Vd name="Cello" clef=bass loud=-2
 K:D
 V:Va
-!p!f16- | f2!breath!bg {f}edcd c4 {B}A4 |
-!breath!a8- af(=cB) (e^d)(ag) | !breath!g8- ge(BA) (dc)(gf) |
-!breath!f6(^ga) d2d/e/f- fe(ed) | !breath!cBB/c/d- d2cB A8 |
-!breath!!pp!f16- | f2!breath!bg {f}edcd c4 {B}A4 |
-!breath!a8- af(=cB) (e^d)(ag) | !breath!g8- ge(BA) (dc)(gf) |
-!breath!f6(^ga) d2d/e/f- fe(ed) | !breath!cBB/c/d- d2cB A8 |]
+!p!f16- | !breath!f2bg {f}edcd c4 !breath!{B}A4 |
+a8- af(=cB) (e^d)(a!breath!g) | g8- ge(BA) (dc)(g!breath!f) |
+f6(^ga) d2d/e/f- fe(e!breath!d) | cBB/c/d- d2cB !breath!A8 |
+!pp!f16- | !breath!f2bg {f}edcd c4 !breath!{B}A4 |
+a8- af(=cB) (e^d)(a!breath!g) | g8- ge(BA) (dc)(g!breath!f) |
+f6(^ga) d2d/e/f- fe(e!breath!d) | cBB/c/d- d2cB A8 |]
 V:Vb
 !p!d16- | d4 B4 A8- |
 A2=cB c2ac B2z2 z4 | B2ed efge A2z2 z4 |

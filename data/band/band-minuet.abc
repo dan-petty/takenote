@@ -12,10 +12,10 @@ V:Vn name="Violin" clef=treble
 V:Vc name="Cello" clef=bass loud=-2
 K:G
 V:Vn
-!mf!dG/A/B/c/ | dGG | ec/d/e/f/ | gGG | !breath!cd/c/B/A/ | Bc/B/A/G/ | FG/A/B/G/ | A3 |
-!breath!dG/A/B/c/ | dGG | ec/d/e/f/ | gGG | !breath!cd/c/B/A/ | Bc/B/A/G/ | AB/A/G/F/ | G3 |
-!breath!bg/a/b/g/ | ad/e/f/d/ | ge/f/g/d/ | ^cB/c/A | !breath!A/B/^c/d/e/f/ | gfe | fA^c | d3 |
-!breath!dG/F/G | eG/F/G | dcB | A/G/F/G/A | !breath!D/E/F/G/A/B/ | cBA | B/d/GF | G3 |]
+!mf!dG/A/B/c/ | dGG | ec/d/e/f/ | gG!breath!G | cd/c/B/A/ | Bc/B/A/G/ | FG/A/B/G/ | !breath!A3 |
+dG/A/B/c/ | dGG | ec/d/e/f/ | gG!breath!G | cd/c/B/A/ | Bc/B/A/G/ | AB/A/G/F/ | !breath!G3 |
+bg/a/b/g/ | ad/e/f/d/ | ge/f/g/d/ | ^cB/c/!breath!A | A/B/^c/d/e/f/ | gfe | fA^c | !breath!d3 |
+dG/F/G | eG/F/G | dcB | A/G/F/G/!breath!A | D/E/F/G/A/B/ | cBA | B/d/GF | G3 |]
 V:Vc
 !mp!G,2A, | B,3 | C3 | B,3 | A,3 | G,3 | DB,G, | DD,/C/B,/A,/ |
 B,2A, | G,B,G, | C3 | B,C/B,/A,/G,/ | A,2F, | G,2B, | CDD, | G,2G,, |

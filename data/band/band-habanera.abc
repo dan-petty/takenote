@@ -14,19 +14,19 @@ V:Gt name="Classical guitar" clef=treble loud=-4
 V:Vc name="Cello" clef=bass loud=-3
 K:Dm
 V:Ob
-!p!d^c | (3=ccc=B_B | A/A/z/A/ ^G=G | (3(F/G/F/) (E/F/) GF | E2!breath!d^c |
+!p!d^c | (3=ccc=B_B | A/A/z/A/ ^G=G | (3(F/G/F/) (E/F/) GF | !breath!E2d^c |
 (3=ccc=B_B | A/A/z/A/ GF | (3(E/F/E/) (D/E/) FE | [K:D] D2- Dz |
 z2F2 | A2- Az | z2d2 | B2- Bz |
 z2!<(!B2 | e2- e!<)!z | z2!>(!A2 | d!>)!z/!p!A/ DE |
-F>A FE | DD/!breath!E/ FG | A/A/A/A/ BA | Gz/B/ EF |
+F>A FE | D!breath!D/E/ FG | A/A/A/A/ BA | Gz/B/ EF |
 G>B GF | (E>F) G/z/A | B/B/B/B/ cB | A2- Az |
-z>A FE | D>!breath!E FG | A/A/A/A/ dc | G2- Gz |
+z>A FE | !breath!D>E FG | A/A/A/A/ dc | G2- Gz |
 z>B GF | EF/z/GA | (3cBA (3GFE | D2- D |]
 V:Fl
 z2 | z4 | z4 | z4 | z4 |
 z4 | z4 | z4 | [K:D] z2!pp!dc |
-(3=c=c=cB_B | AA/!breath!A/ ^G=G | FE/F/ GF | Ezdc |
-(3=c=c=cB_B | AA/!breath!A/ GF | ED/E/ FE | Dz z2 |
+(3=c=c=cB_B | A!breath!A/A/ ^G=G | FE/F/ GF | Ezdc |
+(3=c=c=cB_B | A!breath!A/A/ GF | ED/E/ FE | Dz z2 |
 z4 | z4 | z4 | z4 |
 z4 | z4 | z4 | z3/!f!A/ de |
 fz z2 | z4 | z4 | z3/!f!B/ ef |
