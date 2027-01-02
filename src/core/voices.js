@@ -27,6 +27,7 @@ export function lineOf(score, rows, n) {
       delete held?.startTie; const own = [by, ties].map(m => (m.get(e.startChar) ?? []).filter(v => v.step === top.pitch)).find(l => l.length) ?? by.get(e.startChar) ?? [], [v] = own, before = notes.at(-1); if (!v) return el; const sign = !score.voices[n].drums && signFor(v, top.pitch, signs.get(top.pitch) ?? key.get(mod(top.pitch, 7))); if (sign) { pitch.accidental = sign; signs.set(top.pitch, SEMI[sign]); }
       const start = Math.min(...(by.get(e.startChar) ?? own).map(v => v.start)), end = Math.max(...own.map(v => v.start + v.long)), sounds = Math.max(...own.map(v => v.start + v.dur)); if (before) { before.long = Math.min(before.long, start - before.start); before.dur = Math.min(before.dur, before.long); } notes.push({ ...v, sign: e.startChar, start, long: end - start, dur: sounds - start });
     }
+    if (goes && decoration?.includes('breath')) notes.at(-1).comma = true; // it stands at the second part of a tied note, and the next note may be late
     held = startTie ? pitch : null; return { ...el, pitches: [pitch] };
   }) }; }); delete held?.startTie; return (ready[n] = { notes, bars, chords });
 }
@@ -44,9 +45,9 @@ export function readsIn(score, rows, part, x) {
   return { row: { ...row, bars: bars.map(b => ({ ...b, clef: CLEF, key: NONE, els: els(b.els), signs: els(b.signs) })) }, notes: notes.map(e => ({ ...e, note })), chords: false };
 }
 
-/** The places of a piece, as whole bars: [{ name, listen, bars: [first, last], from, to }], from and to in seconds. One that begins with an upbeat begins with the bar in which that stands. places: from the record of the piece. */
+/** The places of a piece, as whole bars: [{ name, you, listen, bars: [first, last], from, to }], from and to in seconds. you: the name for who plays this voice. One that begins with an upbeat begins with the bar in which that stands. places: from the record of the piece. */
 export function placesOf({ places = [] } = {}, { bars }) {
-  return places.length < 2 ? [] : places.map(({ bar, up = 0, name, listen }, i) => { const first = Math.max(bars[0].n, up ? bar - 1 : bar), last = places[i + 1] ? places[i + 1].bar - 1 : bars.at(-1).n; return { name, listen, bars: [first, last], from: bars.find(b => b.n === first).at, to: bars.find(b => b.n === last + 1)?.at ?? Infinity }; });
+  return places.length < 2 ? [] : places.map(({ bar, up = 0, name, you, listen }, i) => { const first = Math.max(bars[0].n, up ? bar - 1 : bar), last = places[i + 1] ? places[i + 1].bar - 1 : bars.at(-1).n; return { name, ...(you && { you }), listen, bars: [first, last], from: bars.find(b => b.n === first).at, to: bars.find(b => b.n === last + 1)?.at ?? Infinity }; });
 }
 
 // ---- where a part lies well ----
@@ -63,25 +64,30 @@ function keyFor(shift, counts) {
 /**
  * How x takes voice n of a score, or null when he cannot. easy: of data/band/easy.json: the lowest and the highest note that his finger guide has, as he reads them, and for an instrument without all half steps the names of those that it has. place: one of placesOf(), or null for all of it.
  * His own part he plays as it stands. Each other one is moved to where it costs the least, see COST: first by octaves, and when this is not enough, the whole band goes along to another key. No note may be outside the range of his instrument. A drum plays the rhythm.
+ * kinds: so many different notes must a part have. home: for a piece of the first two levels so many half steps from the score to the key in which this player begins: there he goes, and not to the key of the score.
  * Returns { n, voice, move: half steps from the score to what he plays, band: half steps that the whole band goes, to: for readAs(), own, rhythm, place, out: how many different notes lie outside the easy ones, good: is it a part to practice? }.
  */
-export function partOfScore(x, score, rows, n, easy, place = null) {
+export function partOfScore(x, score, rows, n, easy, place = null, { kinds = KINDS, home = null } = {}) {
   const voice = score.voices[n], own = isHis(x, voice), { notes } = lineIn(score, rows, n, place), part = { n, voice: voice.id, move: 0, band: 0, to: null, own, rhythm: false, place, out: 0, good: own ? notes.length > 0 : notes.length >= MANY }; if (!notes.length) return null;
   if (DRUM.test(x.id)) return own || !voice.drums ? { ...part, rhythm: !own } : null; if (voice.drums || !x.range || !x.written) return null;
   const { shift = 0, clefs } = x.written; if (own) return { ...part, to: { shift, steps: Math.round(shift * 7 / 12), clef: clefs.includes(voice.clef) ? voice.clef : clefs[0] } };
   const all = [...new Map(notes.map(e => [e.note, e])).values()], low = Math.min(...all.map(e => e.note)), high = Math.max(...all.map(e => e.note)), [a, b] = [x.range.low, x.range.high].map(midi), [from, to] = easy.slice(0, 2).map(midi), only = easy[2]?.split(' ').map(s => mod(midi(`${s}4`), 12)), counts = [...new Set(rows[voice.row].bars.filter(b => !place || (score.at(b.w[0]) > place.from - SAME && score.at(b.w[0]) < place.to - SAME)).map(b => (b.key?.accidentals ?? []).reduce((k, s) => k + SEMI[s.acc], 0)))]; let best = null;
   for (let move = a - low; move <= b - high; move++) {
     const key = keyFor(shift - move, counts); if (!key || key.signs > SIGNS) continue; const at = all.map(e => e.step - key.steps), clef = clefs.find(c => c in PLACES && at.every(s => s - PLACES[c] > NEAR[0] && s - PLACES[c] < NEAR[1])); if (!clef) continue;
-    const band = mod(move + 6, 12) - 6, read = all.map(e => e.note + move - shift), out = read.filter(m => m < from || m > to || (only && !only.includes(mod(m, 12)))).length, far = Math.max(0, from - Math.min(...read)) + Math.max(0, Math.max(...read) - to);
-    const cost = COST.outside * out + COST.far * far + (band ? COST.key + Math.abs(band) : 0) + COST.sign * key.signs + COST.octave * Math.abs(move) / 12 + (clef === clefs[0] ? 0 : COST.clef); if (!best || cost < best.cost - 1e-9) best = { cost, move, band, out, to: { shift: shift - move, steps: key.steps, clef } };
+    const band = mod(move + 6, 12) - 6, read = all.map(e => e.note + move - shift), out = read.filter(m => m < from || m > to || (only && !only.includes(mod(m, 12)))).length, far = Math.max(0, from - Math.min(...read)) + Math.max(0, Math.max(...read) - to), away = home === null ? band : mod(move - home + 6, 12) - 6;
+    const cost = COST.outside * out + COST.far * far + (away ? COST.key + Math.abs(away) : 0) + COST.sign * key.signs + COST.octave * Math.abs(move - (home ?? 0)) / 12 + (clef === clefs[0] ? 0 : COST.clef); if (!best || cost < best.cost - 1e-9) best = { cost, move, band, out, to: { shift: shift - move, steps: key.steps, clef } };
   }
-  if (!best) return null; const { cost, ...how } = best; return { ...part, ...how, good: part.good && all.length >= KINDS && best.out <= OUT };
+  if (!best) return null; const { cost, ...how } = best; return { ...part, ...how, good: part.good && all.length >= kinds && best.out <= OUT };
 }
+/** B flat below the middle C: there begins the first scale of a trumpet, and the tunes for the first two levels begin near it. tonicOf: the first note of the major scale of this row, as near to it as it can be. */
+export const HOME = 58;
+const tonicOf = ({ bars: [b] }) => HOME + mod(7 * (b.key?.accidentals ?? []).reduce((k, s) => k + SEMI[s.acc], 0) - HOME + 6, 12) - 6;
 /**
  * The parts that the page offers to x: [{ n, whole, some }]. His own one comes first, then the tune, then the others as they stand in the score. whole: all of it as a part, or null when it does not lie well. some: for each of the places a part or null. Of a part that lies well as a whole each place has the same notes, so that one can practice it there.
- * lead: the voice with the tune, see voiceName().
+ * lead: the voice with the tune, see voiceName(). tune: this piece is for practice, and it is about its tune: then the tune comes first, also before his own instrument, and it may have three notes. home: the first note of his first scale, from homeOf() in band.js, for a piece of the first two levels.
  */
-export function offered(x, score, rows, { easy, lead, places = [] }) {
-  const good = (n, place) => { const p = partOfScore(x, score, rows, n, easy, place); return p?.good ? p : null; }, rank = ({ n }) => (isHis(x, score.voices[n]) ? 0 : voiceName(score, n) === lead ? 1 : 2);
-  return score.voices.flatMap((_, n) => { const whole = good(n), some = places.map(place => (whole ? partOfScore(x, score, rows, n, easy, place) && { ...whole, place } : good(n, place))); return whole || some.some(Boolean) ? [{ n, whole, some }] : []; }).sort((a, b) => rank(a) - rank(b));
+export function offered(x, score, rows, { easy, lead, places = [], tune = false, home = null }) {
+  const has = n => voiceName(score, n) === lead, to = n => { if (home === null) return null; const by = home - tonicOf(rows[score.voices[n].row]); return has(n) ? by : mod(by + 6, 12) - 6; } /* another voice has another octave */, how = score.voices.map((_, n) => ({ home: to(n), ...(tune && has(n) && { kinds: 1 }) }));
+  const good = (n, place) => { const p = partOfScore(x, score, rows, n, easy, place, how[n]); return p?.good ? p : null; }, rank = ({ n }) => (tune && has(n) ? -1 : isHis(x, score.voices[n]) ? 0 : has(n) ? 1 : 2);
+  return score.voices.flatMap((_, n) => { const whole = good(n), some = places.map(place => (whole ? partOfScore(x, score, rows, n, easy, place, how[n]) && { ...whole, place } : good(n, place))); return whole || some.some(Boolean) ? [{ n, whole, some }] : []; }).sort((a, b) => rank(a) - rank(b));
 }
