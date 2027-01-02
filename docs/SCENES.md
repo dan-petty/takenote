@@ -367,7 +367,7 @@ await board.show(print(score, row, bar, bars)); board.light([sign]); board.mark(
 
 ### Practice this part
 
-The visitor can take the part of a player in a piece of the Stage and the Score, on his own instrument. Everybody else plays. The address names it: `play-clarinet-ode-to-joy.cello` is the cello part for a clarinet, `.violin-2` is the second violin, and `.cello.2` is the second segment of this part, counted from 1. An address without an instrument, which is what the button opens, leaves the instrument of the last time. Who has never chosen one gets the instrument of the part.
+The visitor can take the part of a player in a piece of the Stage and the Score, on his own instrument, and the others play with him. The address names it: `play-clarinet-ode-to-joy.cello` is the cello part for a clarinet, `.violin-2` is the second violin, and `.cello.2` is the second segment of this part, counted from 1. An address without an instrument, which is what the button opens, leaves the instrument of the last time. Who has never chosen one gets the instrument of the part.
 
 **Where a part lies well.** `partOfScore()` in `src/core/voices.js` tries each move of the part by half steps, counts what makes it harder (`COST`), and takes the cheapest:
 
@@ -382,16 +382,16 @@ The visitor can take the part of a player in a piece of the Stage and the Score,
 
 - So a part moves by octaves first. The band goes to another key only when this is not enough, and the page says so.
 - Three things are not allowed: a note outside the range of the instrument, more than three sharps or flats, and a note more than four lines away from the staff.
-- His own part he plays as it stands in the score. Each piano is the same for the one who plays it.
+- His own part he plays as it stands in the score. Each piano is the same for the one who plays it. A part of an orchestra can ask for a note that most instruments do not have, and then the page says so.
 - The page offers a part with at least eight notes, four different ones, and at most two outside the easy notes. His own instrument comes first, then the voice with the tune (`lead` in `data/scores/index.json`), then the others as they stand in the score.
 - When a part does not lie well as a whole, the page offers the segments in which it does.
 - The numbers are ours. Only a player can say that a part is good to play.
 
-**What he reads.** One line of single notes (`lineOf()`): of a chord the highest note, and the page says so. A trill is one note, and the small notes before a note are not there. Words and hairpins have no room. The bars have the numbers of the score, and an upbeat is bar 0 for the program and "The upbeat" on the page. In a line of short notes one bar may fill the whole line (`dense` of `arranged()`), and two notes that stand close together get smaller letters than the rest. A slur that goes through a letter has a gap there.
+**What he reads.** One line of single notes (`lineOf()`): of a chord the highest note, and the page says so. A trill is one note, and the small notes before a note are not there. Words and hairpins have no room. A note that had its sharp or flat from another note of its bar, which is not in this line, gets one of its own. When a segment begins while a note is held, this note begins there as a new one. The bars have the numbers of the score, and an upbeat is bar 0 for the program and "The upbeat" on the page. In a line of short notes one bar may fill the whole line (`dense` of `arranged()`), and two notes that stand close together get smaller letters than the rest. A slur that goes through a letter has a gap there. The part is read one time from the left to the right, so a score for this room has no repeat signs: write the bars out.
 
 **What sounds.** The voice whose part he takes rests. A drum has no tones, so it beats the rhythm of a voice, and this voice goes on. A kit of several drums is no part. When nobody else plays, the MetroGnome clicks on, more softly than in the count. Who else rests is in [SOUND.md](SOUND.md#the-judge).
 
-**The list of the pieces** has the five pieces for the beginner band. The piece with which the visitor came stands on top of it, and so does each piece of the Stage that has a `level` in `data/scores/index.json`.
+**The list of the pieces** has the five pieces for the beginner band. The piece with which the visitor came stays on top of it, and there stands each piece of the Stage that has a `level` in `data/scores/index.json`.
 
 The conducting game:
 
