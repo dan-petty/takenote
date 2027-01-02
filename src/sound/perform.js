@@ -30,7 +30,7 @@ export function perform(events, sound, { from = 0, speed = 1, on, off, change, e
   const lay = blocks => { let T = from, P = p0; return blocks.map(b => { const starts = P + b.at - T, by = starts - at(b.from), ends = b.to === Infinity ? Infinity : at(b.to) + by; T = endOf(b); P = ends; return { b, by: Math.abs(by) < 1e-9 ? 0 : by, starts, opens: at(b.edge) + (Math.abs(by) < 1e-9 ? 0 : by), ends, soft: b.soft }; }); };
   let laid = null; /** From the time of the players to the line of the blocks, and back. */
   const line = p => { const q = laid.findLast(q => q.starts <= p + 1e-9); return !q ? from + p - p0 : p < q.ends ? score(p - q.by) + (q.b.at - q.b.from) : endOf(q.b) + p - q.ends; }, back = t => { const q = laid.findLast(q => q.b.at <= t + 1e-9); return !q ? p0 + t - from : t < endOf(q.b) ? at(q.b.from + t - q.b.at) + q.by : q.ends + t - endOf(q.b); };
-  const spot = (t, count) => { if (whole) return count ? t : Math.max(from, t); const s = placeOf(blocks, t), next = blocks[s.block]; return count && s.rests && next?.at > t && (t >= next.counts || !s.block) ? s.at - (next.at - t) : s.at; }, here = () => { const t = t0 === null ? stands : line(players(ear.seen(picture()))); return (high = t < high && t > high - BACK * speed ? high : t); };
+  const spot = (t, count) => { if (whole) return count ? t : Math.max(from, t); const s = placeOf(blocks, t), next = blocks[s.block]; return count && s.rests && next?.at > t && (t >= next.counts || !s.block) ? s.at - (next.at - t) : s.at; }, here = () => { if (t0 === null) return stands; const t = line(players(ear.seen(picture()))); return (high = t < high && t > high - BACK * speed ? high : t); };
   const look = (now = picture()) => {
     if (over || t0 === null) return; looked = now; let fresh = false; const t = players(ear.seen(now)), near = players(ear.near(now)); if (near < p0) return; // in the upbeat nothing is lit
     for (const n of playing) if (Math.max(overAt(n), n.start + (n.dur ? 0 : SHOWN)) <= near) { playing.delete(n); off?.(n.e); fresh = true; }
@@ -71,7 +71,7 @@ export function perform(events, sound, { from = 0, speed = 1, on, off, change, e
     const load = function* () { for (const id of new Set([...notes, ...clicks].map(n => n.e.id))) { all.push(Promise.resolve(sound.ready?.(id)).then(next, next)); yield Promise.allSettled([sound.about?.(id)]); /* only then ready() has asked for its files */ } }; await Promise.race([tired, gently(load()).then(() => Promise.all(all))]); clearTimeout(wait);
   };
   /** The tape runs from `early` on. */
-  const go = () => { if (over) return; const begins = ctx.currentTime + .08; t0 = begins; base = early; tape?.start(begins); timer ??= setInterval(beat, step); beat(); if (frames && !over && !ask) ask = frames(frame); };
+  const go = () => { if (over) return; const begins = ctx.currentTime + .08; t0 = begins; base = early; high = -Infinity; tape?.start(begins); timer ??= setInterval(beat, step); beat(); if (frames && !over && !ask) ask = frames(frame); };
   const mixed = () => { if (!over && sound.ahead) return mix().catch(e => console.warn(e.message)); };
   /** The visitor has rested for a moment: his last choice counts from the next bar or segment on. What a slow page does not say in time comes a bar later. */
   const turned = async () => {

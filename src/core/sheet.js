@@ -107,7 +107,7 @@ export class Sheet {
   }
   /** Where only one line has room, the next one shows early, as when a player turns half a page: { at, x }. From this second on it stands left of x, in pixels of the screen. That is the beginning of the last bar, or the middle of a bar that fills the line. */
   half(q, p, scale) {
-    if (this.m > 1 || q + 1 >= this.runs.length) return null; const w = this.wide / scale, last = this.runs[q].turns.at(-1), b = p.bars.find(b => b[0] === last.k); if (b[1] > w * .3) return { at: last.at, x: b[1] * scale };
+    if (this.m > 1 || q + 1 >= this.runs.length) return null; const w = this.wide / scale, last = this.runs[q].turns.at(-1), b = p.bars.find(b => b[0] === last.k); if (this.runs[q].turns.length > 1 && b[1] > w * .3) return { at: last.at, x: b[1] * scale };
     const from = this.mine[0].bars[last.k].w[0], m = p.moments.find(m => m[1] > w * .5 && m[1] < b[2]); return m ? { at: this.score.at(last.w + m[0] - from), x: (m[1] - 4) * scale } : null;
   }
   /** Puts each line in its place. A line that is over makes room for later music, and the line that sounds never moves. */
