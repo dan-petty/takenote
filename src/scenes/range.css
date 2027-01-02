@@ -1,5 +1,5 @@
 /* The page of the scene "range". */
-.range-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.range-chips button{min-height:30px;padding:0 9px;border:1px solid var(--soft);background:var(--paper);color:var(--ink);font-size:14px}.range-chips [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.range-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.range-chips button{min-height:30px;padding:0 9px;border:1px solid var(--soft);background:var(--paper);color:var(--ink);font-size:14px}.range-chips [aria-pressed=true]{background:var(--on);color:var(--on-ink);border-color:var(--ink)}
 .two-ways{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:10px}.two-ways button+button{border-left:0}
 #part-panel.range-text .now{min-height:2.9em;font-size:16px}#part-panel.range-text [hidden]{display:none}
 /* The button that plays a note, and beside it the two choices: how the others come in, and who. */

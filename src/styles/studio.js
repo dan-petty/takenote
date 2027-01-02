@@ -1,11 +1,11 @@
-// A photograph for a museum of today: one large soft lamp above on the left, a gray sweep without a horizon, true colors, and no contour. The colors were measured in open photographs of the Metropolitan Museum of Art; varnish is a little redder than there and old spruce a little yellower, or all wood would be one brown. What people paint is wine red, and what they sew is dark gray.
+// A photograph for a museum of today: one large soft lamp above on the left, a gray sweep without a horizon, true colors, and no contour. The colors were measured in open photographs of the Metropolitan Museum of Art; varnish is a little redder than there and old spruce a little yellower, or all wood would be one brown. What people paint is wine red, leather is dark gray, and most clothes are a cool sage gray.
 import { STUFF, TAKE, base, roles, type } from './lib.js';
-const ink = '#56162f', paper = '#dcdddc', second = '#4f565d';
+const ink = '#56162f', paper = '#dcdddc', second = '#4f565d', third = '#a9b7ae', quiet = '#cfc7cb';
 export default {
   ...base, id: 'studio', name: 'Studio', scheme: 'light', note: 'Soft light on a gray sweep and true colors, from the object photographs of a museum', aoRadius: .1, reach: 85, fine: .7,
-  css: { paper, ink, soft: '#5a4850', second, signal: '#7a1fd0', font: type('Instrument Sans', 'system-ui, sans-serif'), label: type('Instrument Sans', 'system-ui, sans-serif'), size: '14.5px', 'label-size': '14px', line: 1, display: '"Instrument Serif", "Instrument Sans", serif', 'head-weight': 400, 'key-white': '#f6f6f4', 'key-black': '#1b1c1e' },
+  css: { paper, ink, soft: '#5a4850', second, third, quiet, signal: '#7a1fd0', font: type('Instrument Sans', 'system-ui, sans-serif'), label: type('Instrument Sans', 'system-ui, sans-serif'), size: '14.5px', 'label-size': '14px', line: 1, display: '"Instrument Serif", "Instrument Sans", serif', 'head-weight': 400, 'key-white': '#f6f6f4', 'key-black': '#1b1c1e' },
   edge: { sil: .9, part: .7, crease: .6, creaseCos: .8, jump: 7 }, light: [-.45, .85, .4], roles: roles(ink, '#8b2bff', '#4f565d', '#fbfbfa'),
-  uniforms: { uTop: '#d2d4d5', uLow: '#e7e8e8', uInk: ink, uLamp: '#a445ff', uFirst: '#7c2848', uSecond: '#78828c' /* on a thing: the gray of the letters would be black there */, uMark: '#6e4a58', uWall: '#5d625e' },
+  uniforms: { uTop: '#d2d4d5', uLow: '#e7e8e8', uInk: ink, uLamp: '#a445ff', uFirst: '#7c2848', uThird: third, uSecond: '#78828c' /* on a thing: the gray of the letters would be black there */, uMark: '#6e4a58', uWall: '#5d625e' },
   paint: `${TAKE}${STUFF}
   // An angle for each pixel, spread so that neighbors differ much: a soft shadow of few samples then looks smooth, and not like sand.
   float spin(vec2 px){ return 6.2832 * fract(52.9829189 * fract(dot(floor(px), vec2(.06711056, .00583715)))); }
@@ -17,7 +17,7 @@ export default {
   vec3 paint(G g, vec2 px){
     int by = beside(px, g, 1.7); if (by > 0) return by == 1 ? vec3(.2, .05, .36) : vec3(1., .97, .93); vec3 back = mix(uLow, uTop, smoothstep(.25, 1.1, px.y / uRes.y));
     if (g.bg) return back * (1. - .18 * thrownBack(px));
-    if (g.kind == GROUND) return g.ndl < .3 ? back * .93 : back * mix(.62, 1.02, soft(px, g)) * mix(.6, 1., g.ao);
+    if (g.kind == GROUND) return pointed(g.ndl < .3 ? back * .93 : back * mix(.62, 1.02, soft(px, g)) * mix(.6, 1., g.ao), uInk, px, g);
     int wire = string(px, g); if (wire > 2) return wire == 3 ? uLamp : vec3(1., .97, .93); E e = edges(px, g); int m = g.mat; bool black = m == M_EBONY && g.kind != CUT; vec3 b = m == M_MARK ? uMark : stuff(g), c;
     if (g.kind == CUT) c = mix(b, vec3(.95), .35) * mix(1., .72, hatch(anchored(px).x + anchored(px).y, .2, 6.));
     else if (metal(g)) { float t = env(g); if (m == M_SILVER) t = mix(t, 1., .38); c = (b * mix(.12, 1.12, pow(t, 1.5)) + .3 * smoothstep(.95, 1., t)) * mix(.72, 1., g.sun) * mix(.6, 1., g.ao); } // silver stands in a tent of light
