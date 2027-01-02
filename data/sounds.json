@@ -229,7 +229,7 @@
 "blues-harmonica":{"source":"vcsl","what":"The same recording as for the harmonica. This page calculates the rest: a microphone in closed hands, a small tube amplifier turned up, its loudspeaker and a short echo","files":{"60":"harmonica/60.mp3","64":"harmonica/64.mp3","67":"harmonica/67.mp3","72":"harmonica/72.mp3","76":"harmonica/76.mp3","79":"harmonica/79.mp3","84":"harmonica/84.mp3","88":"harmonica/88.mp3","91":"harmonica/91.mp3","96":"harmonica/96.mp3"},
 "loops":{"60":[1.306485,2.312063],"64":[0.810658,2.051066],"67":[1.321111,2.405261],"72":[1.416032,2.497914],"76":[0.805646,1.87102],"79":[1.200431,2.466757],"84":[1.018866,2.089433],"88":[1.317868,2.400952],"91":[1.211156,2.521837],"96":[0.919501,1.987392]},
 "cents":{"60":1,"67":1,"72":1,"76":-1,"79":-1,"84":-2,"88":-2,"91":2,"96":2},
-"gain":1.8,"amp":true},
+"gain":2.2,"amp":true},
 "bongos":{"source":"vcsl","what":"The high bongo and the low one","gain":1.25,"pads":[[60,"High bongo"],[61,"Low bongo"]],"unpitched":true,"rings":true,"files":{"60":"bongos/60.mp3","61":"bongos/61.mp3"}},
 "boy-soprano":{"source":"model-voice","what":"Calculated: a model of the throat of a boy on \"oh\", almost without vibrato","recipe":"sung","with":{"voice":"soprano","vowel":"o","size":1.12,"ring":-2,"fall":5,"breath":-37,"scoop":30,"wobble":{"rate":5.3,"cents":12,"db":1,"after":0.4},
 "seed":97},

@@ -25,6 +25,8 @@ class Chain {
   copy() { const c = new Chain(); c.all = this.all.map(f => f.slice()); return c; }
 }
 const WIDE = 8, SIZE = 4096, table = f => Float64Array.from({ length: SIZE + 2 }, (_, i) => f((i / SIZE * 2 - 1) * WIDE)), first = x => Math.tanh(x + BIAS) - Math.tanh(BIAS), one = table(first), two = table(Math.tanh);
+/** What a tube makes of v: a straight line between two numbers of its table. */
+function look(t, v) { const p = (v / WIDE + 1) * SIZE / 2, i = p > 0 ? (p < SIZE ? p | 0 : SIZE) : 0, e = p > 0 && p < SIZE ? p - i : 0; return t[i] + e * (t[i + 1] - t[i]); }
 
 export class Amp {
   constructor(rate) {
@@ -35,8 +37,8 @@ export class Amp {
   block(x, open = 0) {
     const n = x.length, y = new Float64Array(2 * n), { last, tube, kh, kl, line } = this, was = this.open; if (open || was) { const w = this.wide.run(x.slice()), c = this.closed.run(x); for (let i = 0; i < n; i++) { const u = was + (open - was) * i / n; x[i] = (1 - u) * c[i] + u * OPEN.gain * w[i]; } } else this.closed.run(x); this.open = open;
     // The tubes get twice the samples, so that what they add above the hearing does not come back as a wrong tone. The hands let little through above 6 kHz: four samples are enough to find the one between them.
-    let [a, b, c] = last, [h, k, l] = tube; const g = (1 + kh) / 2, by = SIZE / 2 / WIDE, mid = SIZE / 2, look = (t, v) => { const p = v * by + mid, i = p > 0 ? (p < SIZE ? p | 0 : SIZE) : 0, e = p > 0 && p < SIZE ? p - i : 0; return t[i] + e * (t[i + 1] - t[i]); }, pass = v => { const u = look(one, DRIVE * v); h = g * (u - k) + kh * h; k = u; l += kl * (h - l); return look(two, MORE * l); };
-    for (let i = 0; i < n; i++) { const d = x[i]; y[2 * i] = pass(b); y[2 * i + 1] = pass((9 * (b + c) - a - d) / 16); a = b; b = c; c = d; } last.set([a, b, c]); tube.set([h, k, l].map(still));
+    let [a, b, c] = last; for (let i = 0; i < n; i++) { const d = x[i]; y[2 * i] = b; y[2 * i + 1] = (9 * (b + c) - a - d) / 16; a = b; b = c; c = d; } last.set([a, b, c]);
+    let [h, k, l] = tube; const g = (1 + kh) / 2; for (let i = 0; i < 2 * n; i++) { const u = look(one, DRIVE * y[i]); h = g * (u - k) + kh * h; k = u; l += kl * (h - l); y[i] = look(two, MORE * l); } tube.set([h, k, l].map(still));
     this.cone.run(y); for (let i = 0; i < n; i++) x[i] = OUT * y[2 * i]; this.box.run(x);
     const e = x.slice(), m = line.length; let { at } = this; for (let i = 0; i < n; i++) { const o = line[at]; line[at] = e[i] + ECHO.again * o; e[i] = o; if (++at === m) at = 0; } this.at = at; this.far.run(e); for (let i = 0; i < n; i++) x[i] += ECHO.gain * e[i]; return x;
   }

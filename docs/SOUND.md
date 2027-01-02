@@ -34,6 +34,7 @@ Each sound says what it is: **a recording**, with its source and license, or **c
 - One note each 3 to 4 semitones, 6 to 12 for each instrument. A shift of more than 3 semitones changes the character of the sound.
 - `kind`: `hold` (a loop goes on while the key is down), `ring` (it dies away by itself; add `"damped": true` if it stops with the key, as on a piano), `hit` (no pitch, played as it is; the numbers are those of the pads).
 - `pads`, for `hit` with more than one recording, and for a calculated drum or rattle with more than one stroke: `[[36, "Long kick"], [46, "Open hi-hat"]]`. The page of the instrument shows a field with this name for each one, and "Hear it" plays them in this order. The usual stroke comes first. Without a field nobody can hear the recording.
+- `as`: the same recordings as another instrument, for a second sound of it: `"blues-harmonica": { "as": "harmonica", "amp": true }`. Only `what`, `basis`, `gain` and `amp` are its own. With `amp` the page plays the recordings through the microphone and the amplifier of `amp.js`.
 - `files` instead of `notes`, for sounds that a tool of their own has made: `{ "1": "tale/knock.mp3" }`, from `assets/sound/`. `build.py` only puts them into `data/sounds.json`.
 - `what`: what one hears, in a few words: the instrument, how it is played, the player or the maker if the source tells.
 - `sec`, `fade` (the longest cross-fade in the loop, .25 s; the tool takes a shorter one when the pitch moves and the loudness gets a hole there), `even` (0 to 1, how much of a slow swell goes away), `gain` (1 is normal; it needs no new build, only `--merge`), `release` (seconds), `lufs` (loudness, normally -20), `pack` (0 to 1, normally .6: how hard the MP3 is packed; .45 for a low string, because at .6 one hears more noise between its partials), `checked`: why the pitch cannot be measured (bells, timpani), and how you made sure.
@@ -99,7 +100,7 @@ An instrument of a living tradition gets single notes and single strokes only. N
 
 ## A piece of music
 
-`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes, blocks, spans, turn, take, echo })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend, grow }`. `bend` is how many half steps a note lies beside its key. `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
+`perform(events, sound, { from, speed, on, off, change, end, cut, hears, bars, free, place, late, lead, until, loud, strokes, blocks, spans, turn, take, echo })` in `src/sound/perform.js` plays a list of notes: `{ id, note, start, dur, force, voice, slur, bend, grow, sound, marks, accent, harp }`. `bend` is how many half steps a note lies beside its key. `sound` is another sound of the same instrument, and `marks`, `accent` and `harp` (the lowest note of a harmonica) say how the player plays the note: see [notes that change](#strings-that-answer-and-notes-that-change). `grow` is for a held note that gets louder or softer: `[[seconds after its start, how many times its force]]`, in a line from point to point. The scores, the stage and the range use it. The clock of the sound card gives the time.
 
 | Option | What it does | Without it |
 | --- | --- | --- |
@@ -134,12 +135,14 @@ A phone cannot play forty voices at once. Firefox needs about nine times as much
 | `src/sound/sinc.js` | Reads a sound between its samples |
 | `src/sound/simd.js` | The same sum in WebAssembly, for browsers that have it |
 | `src/sound/steps.js` | Cuts long work into small steps, so that the page does not stand |
-| `src/sound/lines.js` | How long a player takes from one pitch to the next, and what a singer does by himself |
+| `src/sound/lines.js` | How long a player takes from one pitch to the next, what a singer does by himself, and what the marks of a score mean |
+| `src/sound/harmonica.js` | How a player of the blues harmonica blows, bends and slaps |
+| `src/sound/amp.js` | His hands, his microphone and his small tube amplifier |
 | `src/sound/alive.js` | Held notes that keep changing, and that follow the lines of their pitch and their breath |
 | `src/sound/answer.js` | Strings that nobody plays: they answer and ring on |
 | `src/sound/room.js` | The room |
 | `src/sound/level.js` | The loudness of a piece, and the limiter |
-| `src/sound/nodes.js` | Makes a note of a synthesizer in the background, as samples |
+| `src/sound/nodes.js` | Makes a note of a synthesizer in the background, as samples, and those of a slur together |
 | `src/sound/clock.js` | When one hears what the page plays |
 
 - What needs nodes of the browser (synthesizers) and drones that go on from note to note stay live: the player gets them one by one, at an exact time and with the gain of the tape.
@@ -193,7 +196,7 @@ One note moves at most 15 ms against the others. The curve of the tempo is the s
 
 ### Strings that answer and notes that change
 
-Three things happen in a piece. The first needs another instrument. They change pitch, strength and color, and never the time of a note in the score. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once. We also let the players bend their notes to pure intervals, but in a comparison by ear all three pairs were better without it.
+Five things happen in a piece. The first needs another instrument. They change pitch, strength and color, and never the time of a note in the score. Both ways to the loudspeaker get the same samples. A note that the visitor plays on the keys has none of this, because it must sound at once. We also let the players bend their notes to pure intervals, but in a comparison by ear all three pairs were better without it.
 
 **1. Free strings ring along** (`answer.js`).
 
@@ -223,13 +226,37 @@ A piece can also say it for each note. These keys go with a note in the list for
 | `breath: [[second, dB], ...]` | The strength, not above 0. Softer is also darker |
 | `glide: [from, to]` | The pitch comes from the last note between these seconds around the start, and both notes are one breath. It also joins two notes of the same pitch |
 | `cross: seconds` | How long both sounds cross in a join. Without it: 42 to 70 ms |
+| `hands: [[second, 0 to 1], ...]` | Only through the amplifier: how far the hands around the microphone are open |
+
+The lines come from three places: from the singer who is alone, from the marks of the score, and from the player of the blues harmonica. `sorting()` in `ahead.js` adds them.
 
 - All lines are smooth, and they turn only at their points. They are in real seconds, also when the music is slower. So a throat keeps its speed.
 - A line goes on through a change of the sung sound when the two notes have `glide`. Both sounds must belong to one id of `sounds.json`, because a part is one voice on one instrument.
 - A note that stops early, as before a consonant, needs no key of its own: `breath: [[.4, 0], [.435, -60]]` closes it in 35 ms.
-- `perform()` does not pass these keys on yet, because no score has them.
+- A score has no lines, it has marks: `!slide!`, `!bend!` and `!fall!`, see below. `perform()` gives the marks of a note to the mixer with their times.
 
-All of it costs the mixer time: nearly nothing in a piece of short notes, and up to half as much again in a small piece of long ones. The next part says how the mixer saves that much elsewhere.
+**4. Marks for the pitch** (`lines.js`, `src/core/bends.js`).
+
+| Mark | What one hears |
+| --- | --- |
+| `!slide!` | The note comes from 100 cents below. Inside a slur it comes from the last note without a step |
+| `!bend!` | The note goes down by 100 cents for a moment and comes back |
+| `!fall!` | The note goes down by 300 cents in its last .25 s and gets softer |
+
+- `!slide!` is in the standard of ABC notation. The other two are ours: abcjs does not know them, so `score.js` keeps them, and `engraver.js` draws them.
+- *Our choice.* How far and how fast a note moves, each player decides. These numbers are one way of many, and the harmonica of the blues has its own.
+- A note can have two marks. On a tied note the mark belongs to the part where it stands.
+- Only a held note can move: wind instruments, bows, voices. A plucked string, a struck one and a synthesizer leave the marks out. The TB-303 slides where the score has a slur, as the real one does, and its filter does not open again. In the way for Firefox on Android the notes of such a slur are made together.
+
+**5. The harmonica of the blues** (`harmonica.js`, `amp.js`). A voice with the name "Amplified harmonica" has this sound. The plain harmonica stays as it is.
+
+- *Fact.* The harmonica of our recordings was played in front of a microphone, without hands and without an amplifier. Blues players hold a cheap microphone in their closed hands, and it goes into a small tube amplifier that is turned up. We compared with free recordings of harmonicas through driven amplifiers, which we only measured. In one of them the pitch moves by more than 120 cents in a second in 62 % of the time, and the strength moves by 11 dB in a note. In our old line it was 2 % and 1 dB, and the middle of its spectrum was at 4 kHz and not at .9.
+- *The way of the sound.* All of it is calculated, the same in both ways to the loudspeaker: the closed hands ring near 945 Hz; two tubes, the first one flatter on one side; the loudspeaker lets little through above 5 kHz; and one short echo of .12 s. The tubes get twice as many samples, because they make new high tones, and these would come back as wrong ones. With a usual breath the wrong tones are more than 100 dB below. All notes of the player go through one amplifier together. So two notes rub against each other in the tube, as in reality, and a soft breath is clean where a strong one growls.
+- *The player.* The pitch and the strength are lines for each note, and they follow the holes (`src/core/holes.js`). A slide begins 20 cents below for each step that the hole can be bent, and 20 more. The third of the blues, hole 3 with a bend, lies between the two thirds of a piano. The vibrato comes from the throat: it begins after .3 s, and it is more a pulse of the breath than a change of the pitch. An accent is a slap of the tongue: for a moment the lower holes sound too. On a last long note the hands open and close. A breath needs time, so a note begins 6 to 45 ms early, and one hears it on the beat.
+- *The harmonica fits the key.* For a blues in A many players take one in D, [a fourth higher](https://en.wikipedia.org/wiki/Richter-tuned_harmonica). `harpFor()` finds it, and the words of a note say its hole.
+- *Our choice.* This is one player in the manner of the amplified Chicago players, and no copy of anybody. [Players say](https://happyhourharmonicapodcast.buzzsprout.com/995536/episodes/14179273-little-walter-retrospective) that the sound comes more from the way of playing than from the equipment. The echo, the opening of the hands and the size of each movement are ours.
+
+All of it costs the mixer time: nearly nothing in a piece of short notes, and up to half as much again in a small piece of long ones. The harmonica of the blues, with its player and its amplifier, costs about half as much as the rest of the band: 20 to 30 thousandths of a second for each second of music on a computer, and up to a fifth of the time of a phone that is six times slower. The next part says how the mixer saves that much elsewhere.
 
 ### A phone keeps up
 
