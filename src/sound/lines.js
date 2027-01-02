@@ -44,6 +44,8 @@ export function throats(notes, left = new Map()) {
   } return from;
 }
 
+/** Does one hear how the old note goes into this one? A note that is the first one after a count, or after a jump, has its own beginning. When nobody hears the beginning of a note either, all is as in the piece. */
+export const unheard = e => e.past || e.opens != null, joins = (old, e) => !!old && (unheard(e) || (!old.past && (old.lies ?? 0) === (e.lies ?? 0)));
 /** Does a note come right after another one of the same throat? */
 const goes = (a, b) => a && Math.abs(a.at + a.dur - b.at) <= TOUCH && b.dur > .06;
 /** The notes of one breath: [[note, ...], ...]. The same note once more begins again, but its vibrato goes on: for a moment one still hears the last one, and two vibratos are two singers. */
@@ -56,7 +58,7 @@ const WIDE = { soprano: 90, 'mezzo-soprano': 76, alto: 85, countertenor: 36, cas
  * Each note has its own width, up to 25 % more or less, and its own speed.
  */
 function shakes(all, wide, roll) {
-  const line = [], around = () => 2 * roll() - 1; let t = 0, up = 1, still = true;
+  const line = [], around = () => 2 * roll() - 1; let t = -Infinity, up = 1, still = true;
   for (const [i, e] of all.entries()) {
     const size = wide * (1 + .25 * around()), half = .5 / (HZ + .4 * around()), side = roll() < .5 ? -1 : 1, open = i ? .72 : .5, over = e.at + e.dur + (i < all.length - 1 ? 0 : .4) /* while it fades */;
     if (e.dur < SHORT) { if (!still) line.push([t, 0]); still = true; continue; } if (still) { t = Math.max(t, e.at); line.push([t, 0]); t += half / 2; up = side; still = false; }
@@ -81,6 +83,6 @@ function blows({ dur }, first, last, roll) {
  */
 export function sing(notes, from, id, seed) {
   const own = new Map(), next = new Set(from.values()), usual = notes.reduce((t, e) => t + e.note, 0) / notes.length; let sum = 0, long = 0;
-  phrases(notes, from).forEach((all, k) => { const vibrato = shakes(all, WIDE[id] ?? 0, dice(seedOf(seed, k))), roll = dice(seedOf(seed, k, 1)); for (const e of all) { const note = blows(e, !from.has(e), !next.has(e), roll), loud = 10 ** (OCTAVE * (e.note - usual) / 240); own.set(e, { vibrato: during(vibrato, e), ...note, loud }); sum += e.dur * (loud * 10 ** (Math.max(...note.breath.map(p => p[1])) / 20)) ** 2; long += e.dur; } });
+  phrases(notes, from).forEach((all, k) => { const vibrato = shakes(all, WIDE[id] ?? 0, dice(seedOf(seed, k))), roll = dice(seedOf(seed, k, 1)); for (const e of all) { const again = roll.copy(), last = !next.has(e); let note = blows(e, !from.has(e), last, roll); if (from.has(e) && !joins(from.get(e), e)) note = blows(e, true, last, again); const loud = 10 ** (OCTAVE * (e.note - usual) / 240); own.set(e, { vibrato: during(vibrato, e), ...note, loud }); sum += e.dur * (loud * 10 ** (Math.max(...note.breath.map(p => p[1])) / 20)) ** 2; long += e.dur; } });
   const even = Math.sqrt(long / sum); for (const o of own.values()) o.loud *= even; return own;
 }

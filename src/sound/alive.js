@@ -92,6 +92,8 @@ export class Alive {
   }
   /** The same note goes on from here, in another tape. */
   copy() { const roll = this.roll.copy(); return Object.assign(Object.create(Alive.prototype), this, { roll, curve: this.curve.copy(roll) }); }
+  /** It has sounded for n samples, and nobody has heard them: so all goes on from there. place: as in read(). */
+  skip(n, place) { const x = new Float32Array(256); for (let i = 0; i < n; i += 256) this.read(x, 0, Math.min(256, n - i), place); }
   /** The next note does not come, so the pitch does not go there. */
   stay() { if (this.path) this.way = curved(this.path = this.path.slice(0, -1)); }
   look() {
