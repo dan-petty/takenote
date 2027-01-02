@@ -77,7 +77,11 @@ theremin(c, out, { note, hz, at, force, ...with }) => when => seconds
 
 ### Instruments of the whole world
 
-An instrument of a living tradition gets single notes and single strokes only. No words on a talking drum, no signal, no melody and no ritual music. A near relative is never called the instrument itself: `what` names it. When there is no free recording, and no source gives the pitch, the instrument stays silent, and the page says why and where one can hear its players (`silent` in [DATA.md](DATA.md)).
+On its own page an instrument of a living tradition gets single notes and single strokes only. No words on a talking drum, no signal, no melody and no ritual music.
+
+In a piece of the page it can play a tune, with this rule: a tune of a tradition may play when its author or people of that tradition published it for everybody, or when it is a song of schools and streets. Music of worship, of initiation, of mourning, praise of a family, and signals of a drum do not play. No tune comes from a field recording. Where the five lines show less than the players do, the record of the piece says so in `respect` ([DATA.md](DATA.md#the-record-of-a-piece)).
+
+A near relative is never called the instrument itself: `what` names it. When there is no free recording, and no source gives the pitch, the instrument stays silent, and the page says why and where one can hear its players (`silent` in [DATA.md](DATA.md)).
 
 | File | What it calculates |
 | --- | --- |
