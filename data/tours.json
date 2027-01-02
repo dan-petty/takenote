@@ -61,7 +61,8 @@
         ["workshop:piston-valve", "Third idea: a door in the tube. Push the piston, and the air has to go around a loop. On a trumpet this loop adds 17.9 cm, and the note falls by a whole step. Try it."],
         ["workshop:trumpet", "Three valves give eight combinations and seven lengths, the same seven as the trombone. With them the old signal horn can play every note.", [[60, 0, 0.45], [62, 0.4, 0.45], [64, 0.8, 0.45], [65, 1.2, 0.45], [67, 1.6, 0.45], [69, 2, 0.45], [71, 2.4, 0.45], [72, 2.8, 1.4]]],
         ["workshop:tuba", "Valves made a real bass possible. It was born in Berlin in 1835 and pushed the ophicleide out. The big model has more than five meters of tube, so the player starts every note a moment early.", [[34, 0, 1], [41, 1, 0.5], [38, 1.5, 0.5], [34, 2, 1.6]]],
-        ["field:sousaphone", "A tuba that you wear. The first ones pointed at the sky, and people called them rain catchers."]
+        ["field:sousaphone", "A tuba that you wear. The first ones pointed at the sky, and people called them rain catchers."],
+        ["score:gladiators", "All of them together, in the music of the circus. The cornets shout one note, and the trombone runs down all half steps with its slide. Then the famous tune creeps down in half steps too. Press Play."]
       ]
     },
     {
@@ -109,6 +110,7 @@
         ["workshop:tr-808", "No recording at all: every drum is a circuit. People called the sounds toy-like, and it was dropped in 1983. In the end it was on a huge number of hits. Press the 16 buttons."],
         ["workshop:dx7", "It lets one pure tone shake another, hundreds of times a second. The ear hears new bright tones and not a wobble. In 1986 one of its sounds was on about 40 percent of the number one hits in the United States.", [[60, 0, 1.8], [64, 0.05, 1.8], [67, 0.1, 1.8], [71, 0.15, 1.8], [76, 0.2, 2]]],
         ["workshop:mpc60", "It records any sound and puts it under a finger. The designer expected single drum hits. People took whole pieces of songs, and hip hop had its tool."],
+        ["score:hip-hop-beat", "Hear such a beat. First the drums are alone. Then a bass answers them, an electric piano lays chords over them, and a hand moves a record to and fro. It was written for this page, and nothing of a record is in it. Press Play."],
         ["stage:new-york-1982", "A new kind of ensemble: one keyboard player, three rappers and a drum machine from a newspaper ad, for 20 dollars a session."]
       ]
     },

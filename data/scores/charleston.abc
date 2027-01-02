@@ -1,0 +1,60 @@
+X:1
+T:Charleston, the refrain
+C:James P. Johnson
+% Notes: Charleston, words and music by Cecil Mack and Jimmy Johnson, Harms, New York 1923, pages 3 to 5, the refrain with the second ending. Scan of Johns Hopkins University: https://archive.org/details/carner_6_297  Typed by hand, without the words, and read a second time.
+% Changed for this page: the cornet has the line of the voice, and the sousaphone has the lowest notes of the piano. Clarinet, trombone, banjo and drums are written for this page over the chords of the print.
+% The slides of trombone and clarinet are ours too. The trombone of New Orleans slides from note to note, and the clarinet does it where a tune comes to its end.
+% Tempo: the print says "con spirito" and has no number. 104 is our choice. Loudness: the print says "p-f", soft for the first time and loud for the second. The page plays the refrain once, and loud.
+%%setbarnb 1
+M:2/2
+L:1/8
+Q:"Con spirito" 1/2=104
+V:Cl name="Clarinet" clef=treble loud="-2 17:0"
+V:Co name="Cornet" clef=treble loud=3
+V:Tb name="Trombone" clef=bass loud=-2
+V:Bj name="Banjo" clef=treble loud=-12
+V:R name="Upright piano, right hand" clef=treble loud=-14
+V:L name="Upright piano, left hand" clef=bass loud=-14
+V:Sp name="Sousaphone" clef=bass loud=-2
+V:D name="Drum kit" clef=perc loud=-4
+K:Bb
+V:Cl
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | z2 !mf!(FG A_B=Bc) |
+!f!d2zd- d(f^fg) | ^f2zd- d(cA^F) | =f2z=B- B(dgf) | d2z=B- B(GAB) | c2z_b- b(ag=e) | _e2za- a(gec) | (fd)zd- d(fb_d') | c'aec- c(def) |
+g2zd- d(gbd') | (_af) zd- d(B_AF) | g2ze- e(Bde) | z2 _gb2_g b2 | f2zd- d(B_d=e) | zfga- a(gf)e | !slide!b8- | b2z2 !sfz!b2z2 |]
+V:Co
+!f!F2zF- F4 | ^F2zF- F4 | G2zG- G>^F G2 | d2zG- G4 | G2zd- d4 | G2zd- d4 | G2zB- B4 | AcAG- GAG_G |
+F2zF- F4 | ^F2zF- F4 | G2zG- G>^F !<(!G2 | d2z!<)!d- d4 | !mf!z!<(!A!<)!A!f!!^!A- !>(!A!>)!G!mf!F2 | z!<(!G!<)!G!f!!^!G- !>(!G!>)!F!mf!=E2 | z!<(!A!<)!A!f!!^!A- !>(!A!>)!G!mf!^F2 | z!<(!A!<)!A!f!!^!A- !>(!A!>)!G!mf!=F2 |
+!f!F2zF- F4 | ^F2zF- F4 | G2zG- G>^F G2 | d2zG- Gz G>G | G2zd- d>^c d2 | G2zd- d4 | G2zB- B2B2 | AcAG- G2F2 |
+B2zB- B4 | z2c2- c>B c2 | B2zB- B4 | z2 Bc2B c2 | G2zG- G4 | zFGA- AGF2 | B8- | Bz z2 !sfz!B2z2 |]
+V:Tb
+!mf!D2zD- D4 | C2zC- C4 | =B,2zB,- B,4 | =B,2zB,- B,4 | B,2zB,- B,4 | A,2zA,- A,4 | B,2zB,- B,4 | A,2zA,- A,4 |
+D2zD- D4 | C2zC- C4 | =B,2zB,- B,4 | D2zD- D4 | !f!!slide!A,8 | !slide!A,8 | !slide!D8 | !slide!C6 _E2 |
+!f!D2zD- D4 | C2zC- C4 | =B,2zB,- B,4 | =B,2zB,- B,4 | =E2zE- E4 | _E2zE- E4 | D2zD- D2=E2 | _E2zE- E4 |
+D2zD- D2G,2 | F,4 z2B,2 | G,2zG,- G,=E,(F,2 | !slide!_G,6) z2 | B,2zB,- B,2B,2 | A,2zA,- A,4 | B,2_A,_G,- G,A,_G,2 | F,2z2 !sfz!B,2z2 |]
+V:Bj
+!mf![FBd]2[FBd]2 [FBd]2[FBd]2 | [^FAc]2[FAc]2 [FAc]2[FAc]2 | [FG=B]2[FGB]2 [FGB]2[FGB]2 | [FG=B]2[FGB]2 [FGB]2[FGB]2 | [=EGB]2[EGB]2 [EGB]2[EGB]2 | [EGA]2[EGA]2 [EGA]2[EGA]2 | [FGB]2[FGB]2 [FGB]2[=EGB]2 | [EAc]2[EAc]2 [EAc]2[EAc]2 |
+[FBd]2[FBd]2 [FBd]2[FBd]2 | [^FAc]2[FAc]2 [FAc]2[FAc]2 | [FG=B]2[FGB]2 [FGB]2[FGB]2 | [=EGB]2[EGB]2 [EGB]2[EGB]2 | [FAd]2z2 z4 | [=EA^c]2z2 z4 | [^FAd]2z2 z4 | [EAc]2z2 [EAc]2[EAc]2 |
+[FBd]2[FBd]2 [FBd]2[FBd]2 | [^FAc]2[FAc]2 [FAc]2[FAc]2 | [FG=B]2[FGB]2 [FGB]2[FGB]2 | [FG=B]2[FGB]2 [FGB]2[FGB]2 | [=EGB]2[EGB]2 [EGB]2[EGB]2 | [EGA]2[EGA]2 [EGA]2[EGA]2 | [FGB]2[FGB]2 [FGB]2[=EGB]2 | [EAc]2[EAc]2 [EAc]2[EAc]2 |
+[DGB]2[DGB]2 [DGB]2[DGB]2 | [F_Ad]2[FAd]2 [FAd]2[FAd]2 | [EGB]2[EGB]2 [EGB]2[DFB]2 | z2[=EBc]2 [EBc]2[EBc]2 | [FGB]2[FGB]2 [FGB]2[=EGB]2 | [EAc]2[EAc]2 [EAc]2[EAc]2 | [DFB]8- | [DFB]2z2 !sfz![DFB]2z2 |]
+V:R
+!f![B,DF]2z!>![B,DF]- [B,DF-]>[^CF-] [B,DF]2 | [CD^F]2z!>![CDF]- [CDF-]>[^CF-] [=CDF]2 | [=B,FG]2z!>![B,FG]- [B,FG]>^F [B,=FG]2 | [F=Bd]2z!>![=B,FG]- [B,FG-]>[^CG-] [B,DG]2 | [_B,=EG]2z!>![EBd]- [EBd]>^c [EBd]2 | [A,_EG]2z!>![EAd]- [EAd]>^c [EAd]2 | [B,FG]2z!>![B,FB]- [B,FB]>G [B,=EB]2 | [A,_EA]cA!>![A,EG]- [A,-E-G][A,EA][A,EG]_G |
+[B,DF]2z!>![B,DF]- [B,DF-]>[^CF-] [B,DF]2 | [CD^F]2z!>![CDF]- [CDF-]>[^CF-] [=CDF]2 | [=B,FG]2z!>![B,FG]- [B,FG]>^F !<(![B,=FG]2 | [D_Bd]2z!<)![DBd]- [DBd-]>[Ad-] [DGd]2 | !mf!z!<(!([FA]!<)![FA]!f!!^![FA]- !>(![FA]!>)![=EG]!mf!.[DF]2) | z!<(!([=EG]!<)![EG]!f!!^![EG]- !>(![EG]!>)![DF]!mf!.[^CE]2) | z!<(!([C^FA]!<)![CFA]!f!!^![CFA]- !>(![CFA]!>)![_B,=EG]!mf!.[A,DF]2) | z!<(!([A,_EA]!<)![A,EA]!f!!^![A,EA]- !>(![A,-E-A]!>)![A,EG]!mf!.[A,E=F]2) |
+!f![B,DF]2z!>![B,DF]- [B,DF-]>[^CF-] [B,DF]2 | [CD^F]2z!>![CDF]- [CDF-]>[^CF-] [=CDF]2 | [=B,FG]2z!>![B,FG]- [B,FG]>^F [B,=FG]2 | [F=Bd]2z!>![=B,FG]- [B,FG-]>[^CG] [B,-D-F-G]>[B,DFG] | [_B,=EG]2z!>![EBd]- [EBd]>^c [EBd]2 | [A,_EG]2z!>![EAd]- [EAd]>^c [EAd]2 | [B,FG]2z!>![B,FB]- [B,FB]>G [B,=EB]2 | [A,_EA]cA!>![A,EG]- [A,EG]2[A,EF]2 |
+[B,DB]2z!>![B,DB]- [B,DB-]2!>![B,DGB]2 | !>![B,D_A]2!>![DAc]2- [DAc]>B [DAc]2 | [B,GB]2z!>![B,GB]- [B,-GB-][B,-_GB-][B,FB]2 | [B,=E]2[CEB]!>![CEc]2[CEB] [CEc]2 | [_B,FG]2z!>![B,FG]- [B,FG-]2[B,=EG-]2 | [A,-_E-G][A,-E-F][A,EG]!>![CEA]- [CEA][B,G]!>![A,EF]2 | [B,DB-]2[DFB-]!>![C_EB-]- [CEB-][DFB-][CEB-]2 | [B,DB]2z2 !sfz![B,DFB]2z2 |]
+V:L
+!f![B,,,B,,]2z!>![B,,,B,,]- [B,,,B,,]4 | [A,,,A,,]2z!>![A,,,A,,]- [A,,,A,,]4 | [G,,,G,,]2z!>![G,,,G,,]- [G,,,G,,]4 | [G,,,G,,]2z!>![G,,,G,,]- [G,,,G,,]4 | [C,,C,]2z!>![C,,C,]- [C,,C,]4 | [F,,C,]2z!>![F,,C,]- [F,,C,]4 | [D,,D,]2z!>![D,,D,]- [D,,D,]2[_D,,_D,]2 | [C,,C,]2z!>![F,,C,]- [F,,C,]2[F,,C,]2 |
+[B,,,B,,]2z!>![B,,,B,,]- [B,,,B,,]4 | [A,,,A,,]2z!>![A,,,A,,]- [A,,,A,,]4 | [G,,,G,,]2z!>![G,,,G,,]- [G,,,G,,]4 | [=E,,=E,]2z!>![E,,E,]- [E,,E,]4 | !>!{G,,^G,,}A,,8 | !>!{=G,,^G,,}A,,8 | !>!{C,^C,}D,8 | !>!{A,,_B,,}=C,6 F,,2 |
+[B,,,B,,]2z!>![B,,,B,,]- [B,,,B,,]4 | [A,,,A,,]2z!>![A,,,A,,]- [A,,,A,,]4 | [G,,,G,,]2z!>![G,,,G,,]- [G,,,G,,]4 | [G,,,G,,]2z!>![G,,,G,,]- [G,,,G,,]4 | [C,,C,]2z!>![C,,C,]- [C,,C,]4 | [F,,C,]2z!>![F,,C,]- [F,,C,]4 | [D,,D,]2z!>![D,,D,]- [D,,D,]2[_D,,_D,]2 | [C,,C,]2z!>![F,,C,]- [F,,C,]2[F,,C,]2 |
+[G,,G,]2z2 z2!>![G,,G,]2 | [F,,F,]4 z2[B,,,B,,]2 | [E,,E,]2z2 z([=E,,=E,][F,,F,]2 | [_G,,_G,]6) z2 | [D,,D,]2z2 z2([_D,,_D,]2 | [C,,C,]3)!>![F,,F,]- [F,,F,]2!>![F,,F,]2 | B,,2-[B,,-_A,]!>![B,,-_G,-] [B,,-G,][B,,-A,][B,,-G,]2 | [B,,F,]2z2 !sfz![B,,,B,,]2z2 |]
+V:Sp
+!f!B,,,2zB,,,- B,,,4 | A,,,2zA,,,- A,,,4 | G,,,2zG,,,- G,,,4 | G,,,2zG,,,- G,,,4 | C,,2zC,,- C,,4 | F,,2zF,,- F,,4 | D,,2zD,,- D,,2_D,,2 | C,,2zF,,- F,,2F,,2 |
+B,,,2zB,,,- B,,,4 | A,,,2zA,,,- A,,,4 | G,,,2zG,,,- G,,,4 | =E,,2zE,,- E,,4 | !>!A,,8 | !>!A,,8 | !>!D,8 | !>!C,6 F,,2 |
+B,,,2zB,,,- B,,,4 | A,,,2zA,,,- A,,,4 | G,,,2zG,,,- G,,,4 | G,,,2zG,,,- G,,,4 | C,,2zC,,- C,,4 | F,,2zF,,- F,,4 | D,,2zD,,- D,,2_D,,2 | C,,2zF,,- F,,2F,,2 |
+G,,2z2 z2G,,2 | F,,4 z2B,,,2 | E,,2z2 z=E,,F,,2 | _G,,6 z2 | D,,2z2 z2_D,,2 | C,,3F,,- F,,2F,,2 | B,,,8- | B,,,2z2 !sfz!B,,,2z2 |]
+V:D
+!mf![Fa]2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] zccc |
+[Fa]2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | [Fa]2z!^!c z4 | F2z!^!c z4 | F2z!^!c z4 | F2zc c/c/c/c/ cc |
+!f![Fa]2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] z2c2 | F2z[Fc] zccc |
+[Fa]2c2 F2c2 | F2c2 F2c2 | F2c2 F2c2 | F2c2 F2cc | F2c2 F2c2 | F2c2 F2cc | F2zc zccc | c2z2 !sfz![Fa]2z2 |]

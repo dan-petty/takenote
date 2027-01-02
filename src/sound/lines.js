@@ -29,17 +29,17 @@ export const reach = (sings, by, luck) => (sings ? (by < 0 ? .07 : by < 1.5 ? .0
 
 /**
  * Which note each one comes from in a part of singers: Map(note -> the last note of the same throat). notes: [{ note, at, dur }], in the order of their start.
- * Where the part has chords, each singer goes to a note near his own, and nobody crosses another one: of all such ways it is the one whose steps are shortest together. Who has no partner begins or ends by himself.
+ * Where the part has chords, each singer goes to a note near his own, and nobody crosses another one: of all such ways it is the one whose steps are shortest together. Who has no partner begins or ends by himself, and so does a note with a dot (apart).
  * left: gets the notes that are over when another one begins: Map(note -> [note, ...]).
  */
 export function throats(notes, left = new Map()) {
   const from = new Map(); let open = [];
   for (let i = 0, j; i < notes.length; i = j) {
     const t = notes[i].at, low = (a, b) => a.note - b.note; for (j = i + 1; j < notes.length && notes[j].at - t < .005;) j++;
-    const now = notes.slice(i, j).sort(low), ends = open.filter(e => Math.abs(e.at + e.dur - t) <= TOUCH).sort(low), starts = now.length <= ends.length, [few, many] = starts ? [now, ends] : [ends, now], cost = [Array(many.length + 1).fill(0)];
+    const now = notes.slice(i, j).sort(low), over = open.filter(e => Math.abs(e.at + e.dur - t) <= TOUCH).sort(low), ends = over.filter(e => !e.apart), starts = now.length <= ends.length, [few, many] = starts ? [now, ends] : [ends, now], cost = [Array(many.length + 1).fill(0)];
     few.forEach((f, a) => { cost.push([Infinity]); many.forEach((m, b) => cost[a + 1].push(Math.min(cost[a + 1][b], cost[a][b] + Math.abs(f.note - m.note)))); });
     for (let a = few.length, b = many.length; a; b--) if (cost[a][b] < cost[a][b - 1]) { a--; const [new_, old] = starts ? [few[a], many[b - 1]] : [many[b - 1], few[a]]; from.set(new_, old); }
-    if (ends[0]) left.set(now[0], ends);
+    if (over[0]) left.set(now[0], over);
     open = [...open.filter(e => e.at + e.dur > t + TOUCH), ...now];
   } return from;
 }

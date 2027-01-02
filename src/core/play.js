@@ -4,6 +4,7 @@
 export const STEPS = [['first weeks', 'First weeks'], ['first year', 'First year'], ['years 2 to 5', 'Years 2 to 5'], ['long-term player', 'Long-term']];
 /** Which file has the guides of a group. The electric instruments with strings or keys stand with their older relatives. */
 const FILE = { bowed: 'bowed', plucked: 'plucked', keyboards: 'keyboards', 'flutes-and-oboes': 'flutes-and-double-reeds', 'clarinets-and-saxophones': 'single-reeds-and-brass', brass: 'single-reeds-and-brass', 'tuned-percussion': 'percussion', 'drums-and-effects': 'percussion', electric: 'electric-and-electronic', electronic: 'electric-and-electronic', voice: 'voice' };
+export const FILES = [...new Set(Object.values(FILE))];
 const WITH = { plucked: 'electric-guitar electric-bass lap-steel pedal-steel', keyboards: 'hammond-organ clavinet rhodes-piano wurlitzer-piano mellotron combo-organ clavioline ondes-martenot trautonium theremin telharmonium' };
 export const fileOf = ({ id, group }) => (group === 'electric' && Object.keys(WITH).find(f => WITH[f].split(' ').includes(id))) || FILE[group];
 

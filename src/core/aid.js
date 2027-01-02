@@ -33,11 +33,11 @@ class Usual {
 
 /**
  * Follows the sound through the notes. notes: [{ t, d, midi }], seconds of the piece, without rests. midi: what sounds.
- * kind: a row of KINDS. fading: see fades(). db: how loud he usually is, from Long, or null. tuned: () => take.tuned, the cents that the judge of the check marks takes off. The picture takes off the same, and changes it only between two notes.
+ * plain: does the page show only the pitch at this second? kind: a row of KINDS. fading: see fades(). db: how loud he usually is, from Long, or null. tuned: () => take.tuned, the cents that the judge of the check marks takes off. The picture takes off the same, and changes it only between two notes.
  * now: { k, c, v } while there is a tone, c in cents and v in dB beside the usual. Each of notes then has heard: { c, v } and yes, its check mark.
  */
 export class Heard {
-  constructor(notes, { kind = KINDS.fixed, fading = false, db = null, tuned = () => 0 } = {}) { Object.assign(this, { kind, fading, tuned, off: tuned(), usual: new Usual(db), octave: 0, turns: [], tone: null, now: null }); this.notes = notes.map(({ t, d, midi }, k) => ({ t, d, midi, k, heard: null, yes: false })); }
+  constructor(notes, { kind = KINDS.fixed, fading = false, db = null, tuned = () => 0, plain = () => false } = {}) { Object.assign(this, { kind, fading, tuned, off: tuned(), usual: new Usual(db), octave: 0, turns: [], tone: null, now: null }); this.notes = notes.map(({ t, d, midi }, k) => ({ t, d, midi, k, plain: plain(t), heard: null, yes: false })); }
   /** The last note that has begun at second t, or -1. */
   at(t) { let i = -1; while (this.notes[i + 1]?.t <= t) i++; return i; }
   /** Cents beside note n, without the octave and the tuning of this visitor. */
@@ -51,7 +51,7 @@ export class Heard {
     const k = this.place(t, midi, o); if (k !== this.now?.k) { this.close(); if (k === null) return; this.off = this.tuned(); this.now = { k, on: t, c: null, v: null, cents: [], dbs: [], near: 0 }; }
     const { now } = this; if (!now) return; const n = this.notes[k]; if (t - o.on < ATTACK) return;
     const l = o.looks.filter(l => l.t >= Math.max(now.on, o.on + ATTACK - .001) && l.t > t - this.kind.calm), raw = mean(l.map(l => this.beside(l.midi, n))), far = now.c === null && Math.abs(high(raw - this.off, this.kind)) === 2; if (far && !this.stands(o, t)) return; const known = l.map(l => l.level).filter(v => v !== null), db = known.length ? mean(known) : null; now.seen = t; now.since ??= t; now.cents.push(raw); if (db !== null) { now.top = Math.max(now.top ?? -200, db); now.dbs.push(this.fading ? now.top : db); }
-    now.c = raw - this.off; now.v = this.usual.db === null || db === null ? 0 : now.dbs.at(-1) - this.usual.db; now.near = Math.abs(high(now.c, this.kind)) < 2 ? now.near + 1 : 0; if (n.asked && now.near > 2) n.yes = true;
+    now.c = raw - this.off; now.v = n.plain || this.usual.db === null || db === null ? 0 : now.dbs.at(-1) - this.usual.db; now.near = Math.abs(high(now.c, this.kind)) < 2 ? now.near + 1 : 0; if (n.asked && now.near > 2) n.yes = true;
   }
   stands({ looks, on }, t) { const [long, still] = STEADY, half = (a, b) => looks.filter(l => l.t > t - a && l.t <= t - b).map(l => l.midi), [x, y] = [half(long, long / 2), half(long / 2, 0)]; return t - on >= long && x.length > 1 && Math.abs(mean(x) - mean(y)) < still && Math.max(...x, ...y) - Math.min(...x, ...y) < 2; }
   /** To which printed note does this sound belong? A visitor is a little late or early, and then the picture must not say that he plays a wrong note. */
@@ -64,7 +64,7 @@ export class Heard {
   /** The sound leaves a note: what stays is the middle of it. A sound of a moment says nothing. */
   close() {
     const w = this.now; this.now = null; if (!w) return; const n = this.notes[w.k]; if (w.cents.length < 4 || (w.seen - w.since < SHORT && !n.asked) || n.heard?.long > w.seen - w.since) { if (w.cents.length) n.part = median(w.cents) - this.off; if (n.asked) { n.yes = true; n.heard ??= this.short(n); } if (n.heard) this.done?.(n); return; } const half = l => l.slice(Math.min(l.length >> 2, 8)), cents = median(half(w.cents)), db = w.dbs.length < 4 ? null : median(half(w.dbs));
-    if (n.asked) n.yes = true; n.heard = { on: w.on, long: w.seen - w.since, cents, c: cents - this.off, v: this.usual.db === null || db === null ? 0 : db - this.usual.db, known: db !== null }; const o = Math.round((100 * (this.tone.midi - n.midi)) / 1200); this.turns.push(o); if (this.turns.length > 5) this.turns.shift(); this.octave = median(this.turns) | 0; this.usual.add(db); this.done?.(n);
+    if (n.asked) n.yes = true; n.heard = { on: w.on, long: w.seen - w.since, cents, c: cents - this.off, v: n.plain || this.usual.db === null || db === null ? 0 : db - this.usual.db, known: db !== null }; const o = Math.round((100 * (this.tone.midi - n.midi)) / 1200); this.turns.push(o); if (this.turns.length > 5) this.turns.shift(); this.octave = median(this.turns) | 0; if (!n.plain) this.usual.add(db); this.done?.(n);
   }
   /** The judge (core/marks.js) says: the right note, in time. This can come after the note is over. While it sounds, the mark waits for the first picture in which the pitch is not far. In the end the judge is right, and seen() keeps the dot at the ring, so the two never tell two stories. */
   mark(k) { const n = this.notes[k]; if (n.yes) return; n.asked = true; if (this.now?.k === k) return; n.yes = true; n.heard ??= this.short(n); this.done?.(n); }
@@ -96,7 +96,7 @@ export function told(n, { kind, sign = null, words = {} }) {
   if (sign && !/high|low/.test(sign)) return words[sign] ?? sign; if (!n.heard) return n.yes ? 'right' : words.missed ?? 'not heard'; const p = high(n.yes ? clamp(n.heard.c, -kind.wide, kind.wide) : n.heard.c, kind), v = loud(n.heard.v); return [n.yes ? 'right' : '', p || !n.yes ? PITCH[p + 2].toLowerCase() : '', v === -2 ? 'soft' : v === 2 ? 'loud' : ''].filter((w, i, l) => w && l.indexOf(w) === i).join(', ');
 }
 /** The volume of the whole piece: 'soft' or 'loud' with the notes that were far from what was asked, when there are four or more of them and a fifth of all, 'even' when none was, or null. Only then is it worth a sentence: the loudness of a microphone is not sure. Under a loud band the page does not know how loud a note was, and a soft one is there first: with more than a twentieth of them it says nothing. */
-export function volumeOf(notes) { const all = notes.filter(n => n.heard && n.heard.long), of = s => all.filter(n => loud(n.heard.v) === s), [less, more] = [of(-2), of(2)], most = less.length >= more.length ? less : more; return all.length < 8 ? null : most.length >= Math.max(4, all.length / 5) ? { what: most === less ? 'soft' : 'loud', notes: most } : less.length + more.length || all.filter(n => !n.heard.known).length > all.length / 20 ? null : { what: 'even', notes: [] }; }
+export function volumeOf(notes) { const all = notes.filter(n => n.heard && n.heard.long && !n.plain), of = s => all.filter(n => loud(n.heard.v) === s), [less, more] = [of(-2), of(2)], most = less.length >= more.length ? less : more; return all.length < 8 ? null : most.length >= Math.max(4, all.length / 5) ? { what: most === less ? 'soft' : 'loud', notes: most } : less.length + more.length || all.filter(n => !n.heard.known).length > all.length / 20 ? null : { what: 'even', notes: [] }; }
 
 // ---- the pen ----
 /** R: the radius of the ring, in spaces of the staff. The lane of the dots lies between the foot of the letters and the next line: DROP, from its upper edge to the middle of the ring, and DEEP, all of it, both in radii. */

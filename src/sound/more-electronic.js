@@ -1,7 +1,8 @@
 // More calculated voices: two tools that work with tape, an organ with transistors, a step sequencer, and a synthesizer that feels the finger.
 // The first half fills lists of samples with plain arithmetic, so that node can test the pitch, the loudness and the loops. The recipes at the end play them. See docs/SOUND.md.
 // This file does not import recipes.js, which imports this one: a circle of modules fails when a page loads them in another order.
-import { dice, fretted, ladder, speech, string } from './electric.js';
+import { dice, ladder, speech } from './electric.js';
+import { fretted, string } from './steel.js';
 import { samples } from './gate.js';
 import { level } from './tone.js';
 

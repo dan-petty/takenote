@@ -18,6 +18,13 @@ for (const { id } of json('scores/index.json').pieces) test(`${id}: each note th
     for (const p of pages) { for (const [k, a, b] of p.bars) assert.ok(b - a > 8, `bar ${k} has no room`); assert.ok(p.width < 800 * 1.2, `a line is ${Math.round(p.width)} wide`); }
   }
 });
+test('the staff of a drum has no sharps and no flats at its beginning, and the others keep theirs', () => {
+  const s = parse('X:1\nM:4/4\nL:1/4\nQ:1/4=60\nK:D\nV:1 name="Violin"\nV:2 name="Snare drum" clef=perc\n[V:1] DEFG | [K:F] ABcd |\n[V:2] cccc | [K:F] cccc |\n', { lib }), count = r => r.bars.map(b => b.key.accidentals.length); assert.deepEqual(printed(s.tune).map(count), [[2, 3], [0, 0]]);
+});
+test('a bar without notes shows a rest for the whole bar, but a rest in an upbeat has its own length', () => {
+  const shapes = body => [...one(parse(text(body), { lib })).svg.join('').matchAll(/ d="M [\d.]+ [\d.]+([cl][^"]+)"/g)].map(m => m[1]), only = (a, b) => shapes(a).filter(d => !shapes(b).includes(d)), none = 'c4 | c4', [quarter] = only('z c3 | c4', none), [whole] = only('z4 | c4', none); assert.ok(quarter && whole && quarter !== whole);
+  assert.deepEqual(only('z | c4 | z3 | c4', none), [quarter, whole]);
+});
 test('a tied note goes on in its next sign, and a rest or a new note ends it', () => {
   const s = parse(text('C4- | C2 D2 |')), l = lights(s.events), [a, b, c] = [...new Set(l.map(x => x.sign))]; assert.equal(l.length, 3); assert.deepEqual(l.map(x => x.sign), [a, b, c]); near(l[0].off, 4); near(l[1].on, 4); near(l[1].off, 6, .1); near(l[2].on, 6);
   assert.deepEqual(signs(one(s)), [a, b, c]);
@@ -56,6 +63,13 @@ test('what the player reads sounds as before: each sign of the key and each shar
 });
 test('a line is about as high as the page thinks before it is drawn', () => {
   for (const id of ['beethoven-5', 'vienna-1781', 'quoniam']) { const s = parse(fs.readFileSync(new URL(`../../data/scores/${id}.abc`, import.meta.url), 'utf8'), { lib }), rows = printed(s.tune).slice(0, 5), page = engrave({ rows: rows.map(r => ({ staff: r.staff, bars: r.bars.slice(0, 3) })), fonts: fontsOf(s), from: 0, names: null, number: null, width: 900 }), [top, high] = tall(rows, 0, 3); assert.ok(page.high / high > .75 && page.high / high < 1.15, `${id}: ${page.high} and not ${high}`); assert.ok(Math.abs(page.top - top) < 20); }
+});
+test('the words of the singers have their place: a line with them is about as wide and as high as the page thinks, and no word touches the next one', () => {
+  const s = parse(fs.readFileSync(new URL('../../data/scores/hallelujah.abc', import.meta.url), 'utf8'), { lib }), choir = printed(s.tune).filter(r => r.bars.some(b => b.els.some(e => e.lyric))); assert.equal(choir.length, 4);
+  for (const [a, b] of [[3, 8], [41, 47], [52, 58], [85, 92]]) {
+    const page = engrave({ rows: choir.map(r => ({ staff: r.staff, bars: r.bars.slice(a, b) })), fonts: fontsOf(s), from: a, names: null, number: null, width: 200 }), plan = Array.from({ length: b - a }, (_, i) => wide(choir, a + i)).reduce((x, y) => x + y), [, high] = tall(choir, a, b); assert.ok(page.width / plan > .9 && page.width / plan < 1.1, `bar ${a + 1}: ${page.width} and not ${plan}`); assert.ok(page.high / high > .9 && page.high / high < 1.1, `bar ${a + 1}: ${page.high} and not ${high}`);
+    assert.ok(page.svg.join('').includes('\u00a0Hal-\u00a0') || a === 41);
+  }
 });
 test('the next line is the next one that one hears: what is left out is passed over', () => {
   const all = [[0, 1], [2, 3], [4, 5], [6, 7]].map(l => ({ turns: l.map(at => ({ at })) })), next = (r, ...out) => following(all, r, out); assert.equal(next(0), 1); assert.equal(next(3), Infinity); assert.equal(next(0, [2, 6]), 3); assert.equal(next(0, [2, 4], [4, 6]), 3, 'two places side by side'); assert.equal(next(0, [2, 99]), Infinity, 'nothing comes any more');

@@ -1,12 +1,13 @@
 {
  "license": "MIT",
- "about": "First pieces for a school band, each in two files: the band, in which each of the 13 players has a part of his own, and -tune.abc, in which each of them has the whole tune in his own octave. Both have the same bars. Tunes in the public domain. Arrangements: written for this page.",
+ "about": "The pieces of the room \"Play along\", from easy to hard. The first five are for a school band and have two files: the band, in which each of the 13 players has a part of his own, and -tune.abc, in which each of them has the whole tune in his own octave. Both have the same bars. A piece with \"lead\" has one file, a small score, and \"lead\" is the voice with the tune. A piece with \"draft\" stands in no list, and only its address opens it. Tunes in the public domain. Arrangements: written for this page.",
  "pieces": [
   {
    "id": "band-au-clair",
    "name": "Au clair de la lune",
    "by": "French song",
    "year": "18th century",
+   "level": 1,
    "need": "Three notes",
    "tempo": {
     "calm": 60,
@@ -50,6 +51,7 @@
    "from": "Symphony No. 9, fourth movement",
    "by": "Ludwig van Beethoven",
    "year": "1824",
+   "level": 1,
    "need": "Five notes",
    "tempo": {
     "calm": 66,
@@ -90,6 +92,7 @@
    "from": "Peer Gynt",
    "by": "Edvard Grieg",
    "year": "1875",
+   "level": 1,
    "need": "Six notes, and three beats in a bar",
    "tempo": {
     "calm": 76,
@@ -128,10 +131,92 @@
    ]
   },
   {
+   "id": "band-three-note-blues",
+   "name": "Three-note blues",
+   "by": "TakeNote",
+   "year": "2027",
+   "draft": true,
+   "level": 1,
+   "lead": "trumpet",
+   "need": "Three notes, and rests",
+   "tempo": {
+    "calm": 76,
+    "usual": 104
+   },
+   "tip": "Play when it is your turn, and tap your foot in the rests. In the second half you may copy the saxophone, or answer with the same three notes in your own way.",
+   "listen": "You ask, and the saxophone answers. After twelve bars it is the other way round. Can you hear how the bass walks, one step for each beat?",
+   "learn": [
+    "three notes",
+    "to rest, and to come in on time",
+    "swing: a long note and a short one",
+    "to answer by ear"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "name": "The trumpet asks",
+     "you": {
+      "trumpet": "You ask",
+      "tenor-saxophone": "You answer"
+     },
+     "listen": "The trumpet plays two bars, and the saxophone answers for two bars. Each answer is new."
+    },
+    {
+     "bar": 13,
+     "name": "The saxophone asks",
+     "you": {
+      "trumpet": "The band asks",
+      "tenor-saxophone": "You ask"
+     },
+     "listen": "Now the saxophone asks with the three notes. Answer in the next two bars."
+    }
+   ],
+   "answers": [
+    [
+     15,
+     16
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     23,
+     24
+    ]
+   ],
+   "history": "The blues comes from African Americans in the Deep South of the United States. Its best known form has twelve bars and three chords, and often one voice calls and another one answers. We wrote this blues for the page, with the same three notes as Au clair de la lune.",
+   "choice": "In printed music for swing you often see two equal short notes, and the player makes the first one longer. Here the long and the short note are written out. Some teachers begin the blues with other notes. Both are good.",
+   "free": "We wrote the tune and the band. A form of twelve bars belongs to nobody.",
+   "sources": [
+    {
+     "title": "Blues",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Blues"
+    },
+    {
+     "title": "Twelve-bar blues",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Twelve-bar_blues"
+    },
+    {
+     "title": "Call and response",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_and_response_(music)"
+    },
+    {
+     "title": "Swing",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Swing_time"
+    }
+   ]
+  },
+  {
    "id": "band-sakura",
    "name": "Sakura, Sakura",
    "by": "Japanese koto song",
    "year": "first print 1888",
+   "level": 2,
    "need": "A scale from Japan, with half steps",
    "tempo": {
     "calm": 56,
@@ -176,6 +261,7 @@
    "from": "Joshua",
    "by": "George Frideric Handel",
    "year": "1747",
+   "level": 2,
    "need": "Eight notes, one octave",
    "tempo": {
     "calm": 72,
@@ -215,6 +301,561 @@
      "title": "Thine Be the Glory",
      "publisher": "Wikipedia",
      "url": "https://en.wikipedia.org/wiki/Thine_Be_the_Glory"
+    }
+   ]
+  },
+  {
+   "id": "band-frere-jacques",
+   "name": "Frère Jacques",
+   "by": "French song",
+   "year": "in print since 1811",
+   "draft": true,
+   "level": 2,
+   "lead": "clarinet",
+   "need": "Seven notes",
+   "tempo": {
+    "calm": 72,
+    "usual": 104
+   },
+   "tip": "First play each bar back by ear. In the round, play your own line to the end and do not wait for the others.",
+   "listen": "The horn comes in two bars after you, and the bassoon two bars after the horn. At the end they go on without you. Can you hear all three lines at the same time?",
+   "learn": [
+    "to play a bar back by ear",
+    "to keep your own line in a round",
+    "four short notes in a row"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "name": "Bar by bar",
+     "you": {
+      "clarinet": "Play each bar back",
+      "french-horn": "Play each bar first"
+     },
+     "listen": "The horn plays one bar, and the clarinet gives it back."
+    },
+    {
+     "bar": 9,
+     "name": "The round",
+     "listen": "All three play the same tune, two times, and each one begins two bars later than the one before."
+    }
+   ],
+   "history": "This French song wakes a friar who sleeps too long. He must ring the bells of the morning. The tune is in a book that was printed in Paris in 1811. Nobody is sure who made it. One researcher thinks that it was Jean-Philippe Rameau.",
+   "choice": "In the old print each line begins in the middle of a bar. Here it begins on the first beat.",
+   "free": "The print is from 1811. We took only the tune, and the order of the three players is our own.",
+   "sources": [
+    {
+     "title": "La Clé du Caveau, No. 726 (scan of the print of 1811)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/laclducaveau00cape/page/n320"
+    },
+    {
+     "title": "Frère Jacques",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques"
+    }
+   ]
+  },
+  {
+   "id": "band-linstead-market",
+   "name": "Linstead Market",
+   "by": "Jamaican song",
+   "year": "in print since 1907",
+   "draft": true,
+   "level": 2,
+   "lead": "violin",
+   "need": "Seven notes, and two beats with three steps each",
+   "tempo": {
+    "calm": 60,
+    "usual": 88
+   },
+   "tip": "Count two big beats in each bar. The short note before the first bar leads into the tune, so play it lightly. Begin slowly: this is a sad story.",
+   "listen": "The first time the banjo plays its chords between the beats. The second time it plays its chords one note after the other. Each time your line ends, the guitar leads you back to the tune.",
+   "learn": [
+    "6/8: two beats with three steps each",
+    "a short note before the first bar",
+    "to end a line on time"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "up": 0.5,
+     "name": "First time",
+     "listen": "The tune comes two times here. Only one bar near the end is a little different the second time."
+    },
+    {
+     "bar": 17,
+     "up": 0.5,
+     "name": "Second time",
+     "listen": "The same tune again. Banjo and guitar move more now."
+    }
+   ],
+   "history": "Walter Jekyll printed this song in his book Jamaican Song and Story in 1907, as music for a quadrille. That is a dance for couples. He writes that fifes or fiddles had the tune at the dances. Banjo and guitar belong to mento, a music from the countryside of Jamaica.",
+   "choice": "Jekyll counts six short beats in a bar. Later books count two or four beats. Both are right, and today people often play the song faster, for dancing.",
+   "care": "The song tells of a mother who takes her fruit to the market and sells nothing, so her children stay hungry. Olive Lewin, who printed many songs of Jamaica, writes that it was first sung slowly and sadly. Please play it with respect.",
+   "free": "The composer is unknown, the print is from 1907, and Jekyll died in 1929. We took only the tune, and the band is our own.",
+   "sources": [
+    {
+     "title": "Walter Jekyll: Jamaican Song and Story, No. 121, pages 216 to 220 (scan)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/jamaicansongand00broagoog"
+    },
+    {
+     "title": "Linstead Market",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Linstead_Market"
+    },
+    {
+     "title": "Mento",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mento"
+    },
+    {
+     "title": "Quadrille",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Quadrille"
+    }
+   ]
+  },
+  {
+   "id": "band-minuet",
+   "name": "Minuet in G",
+   "by": "Christian Petzold",
+   "year": "1725 or before",
+   "draft": true,
+   "level": 3,
+   "lead": "violin",
+   "need": "Nearly two octaves. The first half needs only nine notes",
+   "tempo": {
+    "calm": 80,
+    "usual": 112
+   },
+   "tip": "Lean a little on the first beat, and keep the other two light. Some teachers want short quarter notes here, and some want long ones. Both are good.",
+   "listen": "The cello has a tune of its own. When you hold the long note in bar 8, it runs down and leads you back to the beginning of the tune.",
+   "learn": [
+    "three beats in a bar",
+    "to keep your line against a second one",
+    "scales and broken chords in one key"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "name": "First half",
+     "listen": "Eight bars ask, and eight bars answer. Both begin with the same notes."
+    },
+    {
+     "bar": 17,
+     "name": "Second half",
+     "listen": "The tune begins on its highest note and goes to another key. In the last eight bars it finds the way home."
+    }
+   ],
+   "history": "Anna Magdalena Bach had a book of music that was begun in 1725. This minuet stands in it, and for a long time people took it for a piece by Johann Sebastian Bach. It belongs to a suite for harpsichord by Christian Petzold, an organist in Dresden.",
+   "choice": "A harpsichord plays both lines. Here the violin has the right hand and the cello the left hand. We left out the repeats and the small ornaments.",
+   "free": "Petzold died in 1733. We typed both hands from an edition of 1894.",
+   "sources": [
+    {
+     "title": "Bach-Gesellschaft edition, volume 43, part 2, page 26 (scan)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/bach-gesellschaft-ausgabe"
+    },
+    {
+     "title": "Minuets in G major and G minor",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Minuets_in_G_major_and_G_minor"
+    }
+   ]
+  },
+  {
+   "id": "band-greensleeves",
+   "name": "Greensleeves",
+   "by": "English song",
+   "year": "1580 or before",
+   "draft": true,
+   "level": 3,
+   "lead": "alto-recorder",
+   "need": "A minor key, with sharps that come and go",
+   "tempo": {
+    "calm": 40,
+    "usual": 56
+   },
+   "tip": "The MetroGnome counts six short beats. You can feel two long ones in each bar. In the steps with a dot the first note is long, the second very short and the third in between. Breathe at the commas.",
+   "listen": "The viola da gamba plays nearly the same bass again and again. In the first half it begins on the home note, and in the second half on another one. Can you hear how the color changes?",
+   "learn": [
+    "6/8 with a dotted note",
+    "a minor key",
+    "a tune over a bass that comes back"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "up": 0.5,
+     "name": "The quiet half",
+     "listen": "The tune begins low and soft, over a bass that begins on the home note."
+    },
+    {
+     "bar": 9,
+     "name": "The bright half",
+     "listen": "The tune begins on its highest note, and the lute plays one note after the other."
+    }
+   ],
+   "history": "A song with this name was written into a list of printed songs in London in September 1580. Shakespeare names the tune in The Merry Wives of Windsor. People often say that King Henry VIII made it. But its style came to England only after his death.",
+   "choice": "Old copies differ. In some of them a note stands without the sharp that it has here. Both are right, so try both.",
+   "free": "The tune is from the 16th century, and the print is from 1859. We took only the tune. Lute and viola da gamba play our own lines.",
+   "sources": [
+    {
+     "title": "William Chappell: Popular Music of the Olden Time, page 230 (scan)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/popularmusicofol00chap"
+    },
+    {
+     "title": "Greensleeves",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Greensleeves"
+    },
+    {
+     "title": "Passamezzo antico",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Passamezzo_antico"
+    }
+   ]
+  },
+  {
+   "id": "band-entertainer",
+   "name": "The Entertainer",
+   "by": "Scott Joplin",
+   "year": "1902",
+   "draft": true,
+   "level": 3,
+   "lead": "mandolin",
+   "need": "Long notes that begin before the beat",
+   "tempo": {
+    "calm": 52,
+    "usual": 72
+   },
+   "tip": "Tap two calm beats in each bar. Many long notes begin just before your foot goes down, and they go on over the beat. The print says: Not fast.",
+   "listen": "The soft bars ask, and the loud bars answer. Below them the left hand of the piano goes low and high, low and high, like calm steps.",
+   "learn": [
+    "notes that begin before the beat",
+    "a soft question and a loud answer",
+    "to keep the beat with your foot"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "up": 0.5,
+     "name": "First eight bars",
+     "listen": "Two times a soft question, and two times a loud answer."
+    },
+    {
+     "bar": 9,
+     "up": 0.5,
+     "name": "Next eight bars",
+     "listen": "It begins like the first time. Then one short turn comes back again and again."
+    },
+    {
+     "bar": 17,
+     "up": 0.5,
+     "name": "Once more",
+     "listen": "The same sixteen bars, as Joplin wants it. Only the last bar is another one."
+    }
+   ],
+   "history": "Scott Joplin was called the King of Ragtime, and he wrote more than 40 ragtime pieces. This one was printed in St. Louis in 1902 for James Brown and his Mandolin Club. So here a mandolin has the tune.",
+   "choice": "Many people play it faster, and some swing it. Here the short notes are even, as in the print.",
+   "care": "The father of Scott Joplin had been enslaved. The music of the son is played all over the world today. From the old print we show only the notes.",
+   "free": "Joplin died in 1917, and the print is from 1902. We took the top line and the left hand of the first strain.",
+   "sources": [
+    {
+     "title": "The Entertainer, 1902 (scan)",
+     "publisher": "Library of Congress",
+     "url": "https://www.loc.gov/item/2023864238/"
+    },
+    {
+     "title": "The Entertainer",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Entertainer_(rag)"
+    },
+    {
+     "title": "Scott Joplin",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Scott_Joplin"
+    }
+   ]
+  },
+  {
+   "id": "band-county-derry",
+   "name": "Air from County Derry",
+   "by": "Irish tune",
+   "year": "in print since 1855",
+   "draft": true,
+   "level": 3,
+   "lead": "violin",
+   "need": "A long breath, and more than an octave and a half",
+   "tempo": {
+    "calm": 52,
+    "usual": 60
+   },
+   "tip": "Find the highest note, near the end, and let each line lead a little closer to it. At the slow speed take one more breath where you need it.",
+   "listen": "The harp never stops, so your long notes can be calm. Listen to the cello in the rests of bars 8 and 12. It shows the way to the next line.",
+   "learn": [
+    "long lines, and where to breathe",
+    "a tune that grows to one high note",
+    "to stay calm when it gets louder"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "up": 1.5,
+     "name": "The quiet half",
+     "listen": "The same line begins two times. The second time it finds an end."
+    },
+    {
+     "bar": 9,
+     "up": 1.5,
+     "name": "Up to the top",
+     "listen": "The tune goes higher and higher. In bar 13 it reaches the top, and then it comes down softly."
+    }
+   ],
+   "history": "Jane Ross of Limavady wrote this tune down and gave it to George Petrie. He printed it in Dublin in 1855. He called it very old, and he did not know its name or who made it.",
+   "choice": "The old print asks for a faster tempo, about 77 beats in a minute. Today it is often played more slowly. Both are good.",
+   "care": "The county has two names, Derry and Londonderry, and people do not agree which one is right. So this tune has two names too: Air from County Derry, and Londonderry Air.",
+   "free": "The composer is unknown, and the print is from 1855. We took only the tune, and harp and cello play our own lines.",
+   "sources": [
+    {
+     "title": "George Petrie: The Ancient Music of Ireland, page 57 (scan)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/petriecollection01petr"
+    },
+    {
+     "title": "Londonderry Air",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Londonderry_Air"
+    },
+    {
+     "title": "Derry/Londonderry name dispute",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Derry/Londonderry_name_dispute"
+    }
+   ]
+  },
+  {
+   "id": "band-habanera",
+   "name": "Habanera",
+   "from": "Carmen",
+   "by": "Georges Bizet, after Sebastián Yradier",
+   "year": "1875",
+   "draft": true,
+   "level": 3,
+   "lead": "oboe",
+   "need": "Half steps, and three notes in one beat",
+   "tempo": {
+    "calm": 50,
+    "usual": 72
+   },
+   "tip": "The tune goes down in the smallest steps that there are. Play them light and even. Three quick notes fit into one beat, and then two notes fit into the next one.",
+   "listen": "The cello plays one rhythm from the beginning nearly to the end. Hold your long notes calmly, because the flute has the tune then. It plays the line of the choir.",
+   "learn": [
+    "a scale of half steps",
+    "three notes in one beat beside two",
+    "short and light notes"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "up": 1,
+     "name": "Down in half steps",
+     "listen": "The tune slides down, two times, in a minor key."
+    },
+    {
+     "bar": 9,
+     "up": 1,
+     "name": "The choir joins",
+     "listen": "The flute plays the same tune again, and the oboe answers with long notes."
+    },
+    {
+     "bar": 17,
+     "up": 1.25,
+     "name": "In a major key",
+     "listen": "Now the tune jumps and turns, and the sound is brighter. Two times the flute calls in between."
+    }
+   ],
+   "history": "With this song Carmen comes on the stage in the opera by Bizet. He took the tune from a song that he believed to be a folk song. It was by Sebastián Yradier from Spain, and Bizet then wrote that into his score. Habanera means: from Havana. The dance comes from Cuba, and its rhythm goes back to Africa.",
+   "choice": "Singers take much time in this song. A band needs a steady beat, so our last bars have no hold. The words are not here.",
+   "free": "Bizet died in 1875 and Yradier in 1865. All lines are from his score for voices and piano. We only gave them to four players, and the last chord is ours.",
+   "sources": [
+    {
+     "title": "Carmen, score for voices and piano, pages 45 to 48 (scan)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/carmenopraen4act00bize/page/n52"
+    },
+    {
+     "title": "Habanera",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Habanera_(aria)"
+    },
+    {
+     "title": "Contradanza",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Contradanza"
+    }
+   ]
+  },
+  {
+   "id": "band-promenade",
+   "name": "Promenade",
+   "from": "Pictures at an Exhibition",
+   "by": "Modest Mussorgsky",
+   "year": "1874",
+   "draft": true,
+   "level": 4,
+   "lead": "soprano-saxophone",
+   "need": "Bars of five and of six beats, and a full sound",
+   "tempo": {
+    "calm": 72,
+    "usual": 100
+   },
+   "tip": "Walk through the room while you play, one step for each beat. Some players count 3 and 2 in a bar of five, and some think of one long bar. Both are good.",
+   "listen": "You begin alone, and then all four answer with the same tune. Listen to the lowest one. It walks in a way of its own.",
+   "learn": [
+    "bars of five and six beats",
+    "to begin alone, with a full sound",
+    "to lead a group"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "name": "One, then all",
+     "listen": "One player calls for two bars, and four players answer. Then the same happens again, in less time."
+    },
+    {
+     "bar": 7,
+     "name": "All together",
+     "listen": "All four play to the end. At first the lowest saxophone walks down while the tune goes up. In the last bar it jumps."
+    }
+   ],
+   "history": "In 1874 Mussorgsky saw an exhibition with pictures by his friend Viktor Hartmann, who had died the year before. He wrote a piece for piano about it. The Promenade shows the composer himself, as he walks from picture to picture.",
+   "choice": "We play bars 1 to 6 and 22 to 24. The piano has more notes in each chord than four saxophones can play.",
+   "free": "Mussorgsky died in 1881, and the print is from 1886. We gave his notes to four saxophones, and we did not use the version for orchestra by Maurice Ravel.",
+   "sources": [
+    {
+     "title": "Pictures at an Exhibition, page 3 (scan of the print of 1886)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/imslp-at-an-exhibition-mussorgsky-modest"
+    },
+    {
+     "title": "Pictures at an Exhibition",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pictures_at_an_Exhibition"
+    },
+    {
+     "title": "Saxophone quartet",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Saxophone_quartet"
+    }
+   ]
+  },
+  {
+   "id": "band-canon",
+   "name": "Canon in G",
+   "from": "Canons mélodieux, Sonata 1",
+   "by": "Georg Philipp Telemann",
+   "year": "1738",
+   "draft": true,
+   "level": 4,
+   "lead": "flute",
+   "need": "Quick notes, and a partner",
+   "tempo": {
+    "calm": 56,
+    "usual": 84
+   },
+   "tip": "Your partner plays the same notes as you, one bar later. Keep the beat steady when you lead. When you follow, play what you have just heard.",
+   "listen": "Two lines come from one tune. Listen to your partner on each long note. Is it in tune with yours?",
+   "learn": [
+    "to lead, and then to follow",
+    "to play in tune with a partner",
+    "short notes, and quick ones"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "name": "The flute leads",
+     "you": {
+      "flute": "You lead",
+      "violin": "You follow"
+     },
+     "listen": "The flute begins, and the violin comes in one bar later. Both end together."
+    },
+    {
+     "bar": 21,
+     "name": "The violin leads",
+     "you": {
+      "flute": "You follow",
+      "violin": "You lead"
+     },
+     "listen": "Now it is the other way round. The violin begins, and the flute follows."
+    }
+   ],
+   "history": "Telemann printed his canons in Paris in 1738. There is only one line for two players, and the second one begins one bar later. The title says that one can play them on flutes, violins or bass viols.",
+   "choice": "The print has a small t on some notes, for a trill. We left it out, because players differ in how they begin it. Add it if you like.",
+   "free": "Telemann died in 1767, and the print is from 1738. We took bars 1 to 20, two times.",
+   "sources": [
+    {
+     "title": "XIIX Canons mélodieux, Paris 1738, page 3 (scan)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/imslp-canons-mlodieux-twv-40118-123-telemann-georg-philipp"
+    },
+    {
+     "title": "Canon",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Canon_(music)"
+    }
+   ]
+  },
+  {
+   "id": "band-air",
+   "name": "Air",
+   "from": "Suite in D major, BWV 1068",
+   "by": "Johann Sebastian Bach",
+   "year": "about 1730",
+   "draft": true,
+   "level": 4,
+   "lead": "violin",
+   "need": "One note of seven seconds, and quick notes after it",
+   "tempo": {
+    "calm": 32,
+    "usual": 40
+   },
+   "tip": "Plan your breath or your bow before you begin. The second time you may add a few small notes of your own, or none. Both are good.",
+   "listen": "The cello walks up and down below you and never stops. In bars 3 and 4 your long notes stand still, and the second violin moves.",
+   "learn": [
+    "a long note that stays alive",
+    "to plan your breath or your bow",
+    "small notes of your own"
+   ],
+   "places": [
+    {
+     "bar": 1,
+     "name": "First time",
+     "listen": "The first violin holds one long note, and the cello walks below it."
+    },
+    {
+     "bar": 7,
+     "name": "Again, your own way",
+     "listen": "The same music, softer. Only the bass has another end."
+    }
+   ],
+   "history": "Bach wrote this piece for strings, as a part of a suite for orchestra. In 1871 August Wilhelmj made a version for the lowest string of the violin. So many people call it Air on the G String. Here you hear the four lines of Bach.",
+   "choice": "The print has two small notes before large ones. It does not say how long they are, and players differ.",
+   "free": "Bach died in 1750, and the edition is from the 19th century. We typed all four lines of the first part.",
+   "sources": [
+    {
+     "title": "Bach-Gesellschaft edition, volume 31, page 54 (scan)",
+     "publisher": "Internet Archive",
+     "url": "https://archive.org/details/bach-gesellschaft-ausgabe"
+    },
+    {
+     "title": "Air on the G String",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Air_on_the_G_String"
     }
    ]
   }

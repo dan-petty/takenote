@@ -1,0 +1,51 @@
+X:1
+T:Habanera, from Carmen
+C:Georges Bizet, after a song by Sebastián Yradier
+% Print: Carmen, vocal score, Choudens, Paris (plate 3554), No. 5, pages 45 to 48: bars 13 to 44. https://archive.org/details/carmenopraen4act00bize/page/n52 to n55
+% The oboe has the song, the flute the line of the sopranos in the choir, the cello the bass of the piano part, and the guitar the other notes of the piano part without those of the song.
+% Changed: from bar 8 to bar 15, and where the choir calls later, the guitar plays one octave lower than the print. In the last bar but one the print has two holds and small notes, and here it is two plain triplets. The print goes on after that, and the last chord is ours. Left out: the words, the small note before bar 28, and the other voices of the choir.
+% Arrangement: written for this page, MIT license.
+M:2/4
+L:1/8
+Q:1/4=72
+V:Ob name="Oboe" clef=treble
+V:Fl name="Flute" clef=treble loud=-3
+V:Gt name="Classical guitar" clef=treble loud=-8
+V:Vc name="Cello" clef=bass loud=-3
+K:Dm
+V:Ob
+!p!d^c | (3=ccc=B_B | A/A/z/A/ ^G=G | (3(F/G/F/) (E/F/) GF | !breath!E2d^c |
+(3=ccc=B_B | A/A/z/A/ GF | (3(E/F/E/) (D/E/) FE | [K:D] D2- Dz |
+z2F2 | A2- Az | z2d2 | B2- Bz |
+z2!<(!B2 | e2- e!<)!z | z2!>(!A2 | d!>)!z/!p!A/ DE |
+F>A FE | D!breath!D/E/ FG | A/A/A/A/ BA | Gz/B/ EF |
+G>B GF | (E>F) G/z/A | B/B/B/B/ cB | A2- Az |
+z>A FE | !breath!D>E FG | A/A/A/A/ dc | G2- Gz |
+z>B GF | EF/z/GA | (3cBA (3GFE | D2- D |]
+V:Fl
+z2 | z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | [K:D] z2!pp!dc |
+(3=c=c=cB_B | A!breath!A/A/ ^G=G | FE/F/ GF | Ezdc |
+(3=c=c=cB_B | A!breath!A/A/ GF | ED/E/ FE | Dz z2 |
+z4 | z4 | z4 | z4 |
+z4 | z4 | z4 | z3/!f!A/ de |
+fz z2 | z4 | z4 | z3/!f!B/ ef |
+gz z2 | z4 | z4 | z3 |]
+V:Gt
+!p![DF][DF] | [DF]z[DF][DF] | [DF]z[A,D][A,D] | [A,D]z[A,D][A,D] | [B,D]z[DE][DE] |
+[DE]z[DE][DE] | [DE]z[B,D][B,D] | [G,^C]z^C[G,^C] | [K:D] [=F,D]z[D^F][DF] |
+[DF]z[DF][DF] | [DF]z[A,D][A,D] | [A,D]z[A,D][A,D] | [G,B,D]z[DEG][DEG] |
+[DEG]z[DE][DE] | [DE]z[B,D][B,D] | [G,C]z[G,C][G,C] | FzDA, |
+DzDA, | F,zDE | FzGF | EzEB, |
+EzEB, | G,zEF | GzAG | Fz[DF][EA] |
+[Fd]zDA, | F,zDE | FzBA | Ez[EG][FB] |
+[Ge]zEB, | G,zEF | [EG]z z2 | [A,DF]2- [A,DF] |]
+V:Vc
+!p!F,A,, | D,,z/A,,/ F,A,, | D,,z/A,,/ F,A,, | D,,z/A,,/ F,A,, | D,,z/B,,/ G,B,, |
+D,,z/B,,/ G,B,, | D,,z/B,,/ G,B,, | D,,z/A,,/ G,A,, | [K:D] D,,z/A,,/ F,A,, |
+D,,z/A,,/ F,A,, | D,,z/A,,/ F,A,, | D,,z/A,,/ F,A,, | D,,z/B,,/ G,B,, |
+D,,z/B,,/ G,B,, | D,,z/B,,/ G,B,, | D,,z/A,,/ G,A,, | D,,z/A,,/ F,A,, |
+D,,z/A,,/ F,A,, | D,,z/A,,/ F,A,, | D,,z/A,,/ F,A,, | D,,z/B,,/ G,B,, |
+D,,z/B,,/ G,B,, | D,,z/B,,/ G,B,, | D,,z/C,/ A,A,, | D,,z/A,,/ F,A,, |
+D,,z/A,,/ F,A,, | D,,z/A,,/ F,A,, | D,,z/A,,/ F,A,, | D,,z/B,,/ G,B,, |
+D,,z/B,,/ G,B,, | D,,z/B,,/ G,B,, | [D,,A,,]z z2 | D,,2- D,, |]

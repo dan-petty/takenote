@@ -1,6 +1,6 @@
 // Compares data/scores/<id>.abc with a second reading of the same music. usage: node tools/scores/check.mjs [id ...]
 // The first reading is ours: from_musicxml.py made the text, and abcjs reads it. The second one is Verovio's: it reads the MusicXML file itself. They share no code.
-// Grace notes and trills are left out on both sides, because each program plays them in its own way.
+// Grace notes, trills, chords that are broken and a new tempo within the piece are left out on both sides, because each program plays them in its own way.
 // Hands: only what the text says is compared, so a voice that the recipe leaves out does not count.
 // Where a recipe corrects the file, Verovio reads the corrected one (from_musicxml.py --xml id). That shows that the text has what the recipe says, and not that the recipe is right: each change names its own second source.
 // Verovio stays out of this repository: npm i --prefix .local/score-scratch/vrv verovio@6.5.0, or VEROVIO=folder of the package.
@@ -13,7 +13,7 @@ const UNZIP = 'import sys, zipfile, re\nz = zipfile.ZipFile(sys.argv[1]); n = re
 /** { staves: [[[quarters, MIDI, quarters]]], of: first staff of each part, bars: [quarters] } */
 function second(id, { url, voices, changes, bars: [from], first = from }) {
   const used = new Set(voices.flatMap(v => v.part)), f = path.join(cache, url.split('/').at(-1).replace(/[^\w.-]+/g, '_'));
-  const xml = execFileSync('python3', changes ? ['-I', path.join(here, 'from_musicxml.py'), '--xml', id] : ['-I', '-c', UNZIP, f], { maxBuffer: 1 << 28 }).toString().replace(/<(score-part|part) id="([^"]+)">[\s\S]*?<\/\1>/g, (all, _, id) => (used.has(id) ? all : '')).replace(/<part-group\b[^>]*\/>|<part-group\b[^>]*[^\/]>[\s\S]*?<\/part-group>/g, '').replace(/<note\b[^>]*>(?:(?!<\/note>)[\s\S])*?<grace\b[\s\S]*?<\/note>/g, '').replace(/<trill-mark\b[^>]*\/>|<trill-mark\b[^>]*>[\s\S]*?<\/trill-mark>|<wavy-line\b[^>]*\/>|<tremolo\b(?![^>]*>[12]<)[^>]*>[^<]*<\/tremolo>|<fermata\b[^>]*>[^<]*<\/fermata>|<fermata\b[^>]*\/>|<repeat\b[^>]*\/>|<ending\b[^>]*\/>|<ending\b[^>]*>[^<]*<\/ending>/g, '');
+  const xml = execFileSync('python3', changes ? ['-I', path.join(here, 'from_musicxml.py'), '--xml', id] : ['-I', '-c', UNZIP, f], { maxBuffer: 1 << 28 }).toString().replace(/<(score-part|part) id="([^"]+)">[\s\S]*?<\/\1>/g, (all, _, id) => (used.has(id) ? all : '')).replace(/<part-group\b[^>]*\/>|<part-group\b[^>]*[^\/]>[\s\S]*?<\/part-group>/g, '').replace(/<note\b[^>]*>(?:(?!<\/note>)[\s\S])*?<grace\b[\s\S]*?<\/note>/g, '').replace(/<trill-mark\b[^>]*\/>|<trill-mark\b[^>]*>[\s\S]*?<\/trill-mark>|<wavy-line\b[^>]*\/>|<tremolo\b(?![^>]*>[12]<)[^>]*>[^<]*<\/tremolo>|<fermata\b[^>]*>[^<]*<\/fermata>|<fermata\b[^>]*\/>|<arpeggiate\b[^>]*\/>|<repeat\b[^>]*\/>|<ending\b[^>]*\/>|<ending\b[^>]*>[^<]*<\/ending>/g, '');
   const of = {}, key = {}; let n = 0; for (const [, id, body] of xml.matchAll(/<part id="([^"]+)">([\s\S]*?)<\/part>/g)) { of[id] = n; key[id] = +(/<chromatic>(-?\d+)/.exec(body)?.[1] || 0); n += +(/<staves>(\d+)/.exec(body)?.[1] || 1); }
   const v = new VerovioToolkit(wasm); v.setOptions({ breaks: 'none', header: 'none', footer: 'none' }); v.loadData(xml);
   const bars = v.renderToTimemap({ includeMeasures: true, includeRests: false }).filter(m => m.measureOn).map(m => m.qstamp), staves = v.renderToMIDIJson().tracks.slice(-n).map(t => t.notes.map(x => [x.ticks / PPQ, x.midi, (x.durationTicks + 1) / PPQ]));
@@ -22,7 +22,7 @@ function second(id, { url, voices, changes, bars: [from], first = from }) {
 }
 for (const id of process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(recipes)) {
   const r = recipes[id]; if (r.by === 'hand') { if (r.voices) await typed(id, r); else console.log(`${id}: no second file. ${r.why}`); continue; }
-  const abc = fs.readFileSync(path.join(root, `data/scores/${id}.abc`), 'utf8').replace(/\{[^}]*\}|!trill!/g, ''), ours = parse(abc, { hold: 1 }), quarter = 60 / tempo(abc), { staves, of, bars } = second(id, r), [a, z] = r.bars, [b0, b1] = (r.beats || [0, null]).map(x => (x == null ? null : fraction(x)));
+  const abc = fs.readFileSync(path.join(root, `data/scores/${id}.abc`), 'utf8').replace(/\{[^}]*\}|!trill!|\[Q:[^\]]*\]/g, ''), ours = parse(abc, { hold: 1 }), quarter = 60 / tempo(abc), { staves, of, bars } = second(id, r), [a, z] = r.bars, [b0, b1] = (r.beats || [0, null]).map(x => (x == null ? null : fraction(x)));
   const held = r.close && bars[z - 1] - bars[a - 1] - b0 + r.close[0]; // the last chord: what comes after it is not here
   const start = bars[a - 1] + b0, stop = b1 == null ? bars[z] ?? Infinity : bars[z - 1] + b1; let count = 0; const wrong = [];
   r.voices.forEach((v, k) => {

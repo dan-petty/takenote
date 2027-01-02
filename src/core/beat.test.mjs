@@ -1,6 +1,6 @@
 // node --test src/core/beat.test.mjs   The parser comes from the network once, see tools/scores/cdn.mjs.
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import * as B from './beat.js'; const { parse } = await import('./score.js');
+import * as B from './beat.js'; import { written } from './following.js'; const { parse } = await import('./score.js');
 const near = (a, b, d = 1e-6, why = '') => assert.ok(Math.abs(a - b) <= d, `${a} is not ${b} ${why}`), head = (more = 'Q:1/4=60\n') => `X:1\nM:4/4\nL:1/4\n${more}K:C\n`, setup = (more = {}) => ({ ...B.SETUP, ...more });
 /** So many beats of the MetroGnome with their times. */
 const run = (s, n, from = B.beatAt(s, -s.lead, 0)) => { const out = []; let t = 0, b = from; for (let i = 0; i < n; i++) { out.push({ ...b, t, end: (t += b.usual) }); b = B.after(s, b); } return out; };
@@ -59,8 +59,16 @@ test('a score: bars, an upbeat, a new tempo and a new meter', () => {
   const b = B.follow(parse(`${head()}G | C D E F | [Q:1/4=120] C D E F | [M:3/4] C D E |]`)); assert.deepEqual(b.map(x => `${x.bar}.${x.k + 1}`), ['0.4', '1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1', '3.2', '3.3']); assert.deepEqual(b.map(x => +x.t.toFixed(3)), [0, 1, 2, 3, 4, 5, 5.5, 6, 6.5, 7, 7.5, 8]); assert.equal(b.at(-1).of, 3); near(b.at(-1).end, 8.5, 1e-6);
   const half = B.follow(parse(`${head()}G/ | C D E F |]`)); near(half[0].t, -.5); near(half[1].t, .5); assert.equal(half[0].k, 3); // an upbeat of half a beat begins inside the beat before
 });
+test('a slower tempo that begins in the middle of a bar is no hold: nobody waits', () => {
+  const s = parse(`${head('Q:1/4=100\n')}C4 | C2 C [Q:1/4=72]C | D4 |]`), b = B.follow(s); assert.deepEqual(b.filter(x => x.held), []); near(b[7].end - b[7].t, 60 / 72); near(b[6].end - b[6].t, .6); assert.equal(written(s).length, 12);
+});
 test('a hold: he goes up in the time of the beat, waits, and comes down for the next note', () => {
   const b = B.follow(parse(`${head()}C D !fermata!E2 | F4 |]`)); assert.deepEqual(b.map(x => `${x.bar}.${x.k + 1}`), ['1.1', '1.2', '1.3', '2.1', '2.2', '2.3', '2.4']); const h = b[2]; near(h.end - h.t, 6, 1e-3); assert.ok(h.held); const y = t => B.pose(b, h.t + t).at[1]; for (const t of [.6, 2, 5.4]) near(y(t), y(3), 1e-9); assert.ok(y(3) > .6); assert.ok(y(5.99) < .2);
+});
+test('each bar has the beats of its own meter and tempo, also after a change', () => {
+  const beats = (...lines) => { const b = B.follow(parse(`${head()}${lines.join(' | ')} |]`)), n = b.at(-1).bar; return b.filter(x => x.bar === n).map(x => +x.usual.toFixed(3)); };
+  assert.deepEqual(beats('C D E F', '[M:6/8][Q:3/8=60] C3/2 D3/2'), [1, 1]); assert.deepEqual(beats('C D E F', '[M:6/8] C3/2 D3/2'), [1.5, 1.5]); assert.deepEqual(beats('C D E F', '[M:2/2][Q:1/2=60] C2 D2'), [1, 1]); // two beats, and not three or four quarter notes
+  assert.equal(B.split(6, 8, .25).length, 2); assert.equal(B.split(12, 8, .25).length, 4); assert.equal(B.split(6, 8, .125).length, 6); assert.equal(B.split(6, 8, .75).length, 1); assert.equal(B.split(12, 8, .75).length, 2);
 });
 test('a silent bar at the end has its first beat too', () => { const b = B.follow(parse(`${head()}C4 | z4 | z4 |]`)); assert.deepEqual(b.map(x => `${x.bar}.${x.k + 1}`), ['1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1']); });
 test('all scores of the page have beats without a gap, and each bar begins with its first beat', () => {

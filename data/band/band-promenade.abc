@@ -1,0 +1,31 @@
+X:1
+T:Promenade, from Pictures at an Exhibition
+C:Modest Mussorgsky
+% Print: Pictures at an Exhibition, V. Bessel, St. Petersburg 1886, printed page 3: bars 1 to 6 and 22 to 24, for piano. https://archive.org/details/imslp-at-an-exhibition-mussorgsky-modest
+% Each note is a note of the print at its own height. The soprano saxophone has the top line, and the others have the notes of the chords below it. It is not the version for orchestra by Maurice Ravel.
+% Left out: bars 7 to 21, and the notes of the chords for which there are not enough players. Breaths are ours.
+% Arrangement: written for this page, MIT license.
+M:5/4
+L:1/4
+Q:1/4=100
+V:Ss name="Soprano saxophone" clef=treble
+V:As name="Alto saxophone" clef=treble loud=-2
+V:Ts name="Tenor saxophone" clef=treble loud=-2
+V:Bs name="Baritone saxophone" clef=bass loud=-2
+K:Bb
+V:Ss
+!f!GFB (c/f/!breath!d) | [M:6/4] (c/f/d) BcG!breath!F | [M:5/4] GFB (c/f/!breath!d) |
+[M:6/4] (c/f/d) BcG!breath!F | [M:5/4] FGD (F/G/!breath!C) | [M:6/4] (G/A/F) fd (c/B/!breath!F) |
+B (c/f/d) (c/f/d) B | !breath!cGFGFB | (c/f/d) !breath!BecB |]
+V:As
+z5 | [M:6/4] z6 | [M:5/4] !f!DCDA!breath!A |
+[M:6/4] ABGGCC | [M:5/4] z5 | [M:6/4] z2 FFFz |
+FABABF | !breath!G=ECDCF | AB!breath!GcAF |]
+V:Ts
+z5 | [M:6/4] z6 | [M:5/4] !f!B,A,B,C!breath!F |
+[M:6/4] CFD=EG,A, | [M:5/4] z5 | [M:6/4] z2 F,B,G,!breath!F, |
+B,FFFFD | !breath!ECA,G,A,B, | FF!breath!DGFD |]
+V:Bs
+z5 | [M:6/4] z6 | [M:5/4] !f!G,,A,,G,,F,,!breath!D, |
+[M:6/4] F,,B,,G,,C,=E,F, | [M:5/4] z5 | [M:6/4] z2 F,,B,,G,,!breath!F,, |
+D,C,B,,A,,G,,G,, | !breath!C,=E,F,B,,A,,G,, | F,,B,,!breath!G,,C,F,,B,, |]

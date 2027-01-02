@@ -1,7 +1,7 @@
 // Plays a score for someone who conducts it: core/following.js says how the players follow the hand, and this file turns that into notes. Nobody knows more than the next piece of the music: PIECE seconds, ordered some tenths of a second before they sound, see flow() in live.js and in by-file.js.
 // The clock is that of the sound, and all moments of the hand are moments that the visitor hears, see clock.js.
 import { Ear } from './clock.js';
-import { placesOf } from './places.js';
+import { placesOf, soundOf } from './places.js';
 import { BLOCK } from './tape.js';
 import { Players, placeOf, secondOf, written } from '../core/following.js';
 import { AFTER, BEFORE, gainOf, wish } from '../core/review.js';
@@ -18,7 +18,7 @@ const LEFT = 12, LAST = 6, RING = 4; // seconds without a beat after which the p
  */
 export function led(score, sound, { group = () => 0, groups = 1, entries = [], free = false, place = placesOf(score.voices), late: ears = 0, on, off, made, end } = {}) {
   sound.wake(); const beats = written(score), list = [], twins = new Map(), given = new Set(), hand = [], played = [], queue = []; let level = null, all = 1, shy = Array(groups).fill(1), flow = null, ear = null, rate = 0, size = 0, pos = 0, till = 0, next = 0, sounding = [], lead = 0, timer = 0, over = false, done = 0, late = 0, known = 0, base = 0;
-  for (const e of [...score.events].sort((a, b) => a.start - b.start)) { const g = group(e); if (g == null || !e.dur) continue; const key = [g, e.id, e.note, e.force, e.start, e.dur, e.grow?.length].join(), same = twins.get(key); if (same) { same.times++; same.events.push(e); continue; } const n = { id: e.id, note: e.note, force: e.force, at: e.start, dur: e.dur, ...(e.grow && { grow: e.grow.map(([t, by]) => [t, by ** 1.4]) }), group: g, place: place.of(e.voice), times: 1, events: [e], p: placeOf(beats, e.start), to: placeOf(beats, e.start + Math.max(.03, e.dur)) }; twins.set(key, n); list.push(n); }
+  for (const e of [...score.events].sort((a, b) => a.start - b.start)) { const g = group(e); if (g == null || !e.dur) continue; const key = [g, e.id, e.note, e.force, e.start, e.dur, e.grow?.length].join(), same = twins.get(key); if (same) { same.times++; same.events.push(e); continue; } const n = { id: soundOf(e, place), note: e.note, force: e.force, at: e.start, dur: e.dur, ...(e.grow && { grow: e.grow.map(([t, by]) => [t, by ** 1.4]) }), group: g, place: place.of(e.voice), times: 1, events: [e], p: placeOf(beats, e.start), to: placeOf(beats, e.start + Math.max(.03, e.dur)) }; twins.set(key, n); list.push(n); }
   const n = beats.length, who = new Players(beats, [...new Set(list.map(n => n.p))].sort((a, b) => a - b));
   const light = to => { while (queue.length && queue[0].t <= to) { const { n, on: yes } = queue.shift(); for (const e of n.events) (yes ? on : off)?.(e); } };
   /** How loud each group is at a place. The loudness of the hand takes a quarter of a second. Who comes in without a sign is soft already before his note, while he still rests. */
