@@ -51,3 +51,10 @@ export function fitting(a, b, T) {
   const M = Math.ceil(2 * Math.max(a.all.most, b.all.most)), size = 2 ** Math.ceil(Math.log2(2 * M)), [x, y] = [a, b].map(v => { const ring = new Float32Array(size); lay(v.data, v.all, v.p, M, T, 1, ring); return ring; }), H = T >> 1, Q = T >> 2, score = (d, each) => { let s = 0, e = 1e-20; for (let i = M - H; i < M + H; i += each) { s += x[i] * y[i - d]; e += y[i - d] ** 2; } return s / Math.sqrt(e); };
   let best = 0, top = -Infinity; const look = (from, to, step, each) => { for (let d = from; d <= to; d += step) { const s = score(d, each); if (s > top) { top = s; best = d; } } }; look(-Q, Q, 4, 3); top = -Infinity; look(best - 3, best + 3, 1, 1); return best;
 }
+const PLACES = 6, LIFT = 4; // dB
+/** How much louder the waves have to be when they stand T samples from each other, so that the note is as strong as its recording: a gain, found once for each T. Closer waves have fewer harmonics in the vowel, and those lie at other places of it: without this a note is up to 4 dB softer than the same one from another recording. loop: in samples. */
+export function lift(data, all, [from, to], T) {
+  const known = (all.lifts ??= new Map()); if (known.has(T)) return known.get(T); const size = 2 ** Math.ceil(Math.log2(6 * all.most + 4 * T)), mid = size / 2;
+  const power = (p, T) => { const ring = new Float32Array(size), n = Math.ceil(all.most / T + .5), a = Math.round(mid - T / 2), b = Math.round(mid + T / 2); for (let j = -n; j <= n; j++) lay(data, all, p, mid + j * T, T, 1, ring); let s = 0; for (let i = a; i < b; i++) s += ring[i] ** 2; return s / (b - a); };
+  let own = 1e-20, now = 1e-20; for (let k = 0; k < PLACES; k++) { const p = from + (to - from) * (k + .5) / PLACES, a = nearest(all.at, p); own += power(p, (all.at[a + 1] - all.at[a - 1]) / 2); now += power(p, T); } const most = 10 ** (LIFT / 20), g = Math.min(most, Math.max(1 / most, Math.sqrt(own / now))); known.set(T, g); return g;
+}

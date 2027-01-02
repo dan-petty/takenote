@@ -4,7 +4,7 @@ import { hz } from '../core/music.js';
 import { curved, familyOf, strength } from './shape.js';
 import { HALF, kernel, read, TAPS } from './sinc.js';
 import { clamp, dice, lin, mix, seedOf } from './tone.js';
-import { EVERY, fitting, lay, turned, waves } from './waves.js';
+import { EVERY, fitting, lay, lift, turned, waves } from './waves.js';
 
 /**
  * One instrument stands for each family of shape.js. cents, db: the usual size of the slow changes (standard deviation). bright: dB of brightness for each dB of strength. settle: cents that a start is off at most.
@@ -117,7 +117,7 @@ export class Alive {
  * hz: the pitch of the note without its lines. all: from waves(). who: whose throat it is. The rest is as in Alive.
  */
 export class Throat extends Alive {
-  constructor(sound, step, rate, { hz, all, who, ...more }) { super(sound, step, rate, { ...more, own: null }); let size = 1024; while (size < 4 * all.most + 512) size *= 2; Object.assign(this, { hz, all, who, ring: new Float32Array(size), due: 0 /* the sample of the next wave */, last: [], deaf: 0 }); }
+  constructor(sound, step, rate, { hz, all, who, ...more }) { super(sound, step, rate, { ...more, own: null }); let size = 1024; while (size < 4 * all.most + 512) size *= 2; Object.assign(this, { hz, all, who, loud: lift(sound.data, all, sound.loop, rate / hz), ring: new Float32Array(size), due: 0 /* the sample of the next wave */, last: [], deaf: 0 }); }
   copy() { return Object.assign(super.copy(), { ring: this.ring.slice(), last: [...this.last] }); }
   /** What nobody hears needs no waves: only the places where they would be. */
   skip(n, place) { this.deaf = this.n + n - 512; super.skip(n, place); }
@@ -126,10 +126,10 @@ export class Throat extends Alive {
   /** One throat sings both notes, so the waves of this one go on with those of the last one, `late` samples after it began. Then no harmonic gets lost while both sound. place: as in read(). */
   meet(old, late, place) { const n = (old.last.find(n => n >= late) ?? old.due) - late, T = this.apart(0); if (n < 2 * this.all.most) this.due = n + fitting(old, { ...this, p: place + n }, T); }
   read(out, from, to, place) {
-    const { data, ring, all, c } = this, m = to - from, begin = this.n; if (this.p < 0) { const [a, b] = this.loop, near = b - EARLY * (b - a) - FADE * this.rate; while (this.due > 0) this.due -= this.apart(0); this.p = Math.max(0, place + this.due); this.door = { at: near, out: near, lag: 0 }; }
+    const { data, ring, all, c, loud } = this, m = to - from, begin = this.n; if (this.p < 0) { const [a, b] = this.loop, near = b - EARLY * (b - a) - FADE * this.rate; while (this.due > 0) this.due -= this.apart(0); this.p = Math.max(0, place + this.due); this.door = { at: near, out: near, lag: 0 }; }
     while (this.due - all.most < begin + m) {
       const n = this.due, T = this.apart(n); if (this.p >= this.door.out) { this.p -= this.door.lag; this.next(); } const { p, door } = this, w = p > door.at ? ease((p - door.at) / (door.out - door.at)) : 0;
-      if (n + all.most > this.deaf) { lay(data, all, p, n, T, 1 - w, ring); if (w) lay(data, all, p - door.lag, n, T, w, ring); } this.last.push(n); if (this.last.length > 24) this.last.shift(); this.due += T; this.p += T;
+      if (n + all.most > this.deaf) { lay(data, all, p, n, T, loud * (1 - w), ring); if (w) lay(data, all, p - door.lag, n, T, loud * w, ring); } this.last.push(n); if (this.last.length > 24) this.last.shift(); this.due += T; this.p += T;
     }
     let { z, now: [, g, h] } = this; this.n += m; this.now = this.look(); const dg = (this.now[1] - g) / m, dh = (this.now[2] - h) / m, mask = ring.length - 1;
     for (let i = from, k = begin; i < to; i++, k++) { const y = ring[k & mask]; ring[k & mask] = 0; if (out) { z += c * (y - z); out[i] = g * y + h * (y - z); g += dg; h += dh; } } this.z = z;

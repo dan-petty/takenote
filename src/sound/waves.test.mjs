@@ -26,6 +26,9 @@ test('the small quick steps of a throat stay, and its vibrato does not come twic
   const hz = 220, shy = cents => { const s = sound(sing(hz, 1.4, cents)), all = waves(s, hz, R); return Array.from(all.shy).map((v, k) => [all.at[k] / R, v]).slice(12, -12); }, vibrato = t => 60 * Math.sin(2 * Math.PI * 5.5 * t), pace = 30, size = 8, far = size / 1200 * Math.log(2) * R / 2 / Math.PI / pace; assert.ok(rms(shy(vibrato).map(v => v[1])) < .02 * 60 / 1200 * Math.log(2) * R / 2 / Math.PI / 5.5, 'the vibrato is drawn by the lines');
   const got = shy(t => vibrato(t) + size * Math.sin(2 * Math.PI * pace * t)), part = [Math.sin, Math.cos].map(f => 2 * got.reduce((s, [t, v]) => s + v * f(2 * Math.PI * pace * t), 0) / got.length); const kept = Math.hypot(...part) / far; assert.ok(kept > .8 && kept < 1.3, `${kept} of the steps`);
 });
+test('higher or lower than its recording a note is as strong as it', () => {
+  for (const hz of [110, 165, 220, 330, 660]) { const s = sound(sing(hz, 1.4)), level = by => db(rms(play(throat(s, hz * 2 ** (by / 12)), .8).subarray(R / 4))), own = level(0); for (const by of [-3, -2, 1, 2, 3, 4, 5]) near(level(by), own, .8, `${hz} Hz, ${by} half steps`); }
+});
 test('at its own pitch it is the recording again', () => { const s = sound(sing(165, 1.4)), x = play(throat(s, 165), .6).subarray(1200), y = s.data.subarray(2000 + 7 + 1200, 2000 + 7 + 1200 + x.length); let most = -1; for (let d = -150; d < 150; d++) /* it begins with a whole wave */ { let p = 0, q = 0, r = 0; for (let i = 150; i < x.length - 150; i++) { p += x[i] * y[i + d]; q += x[i] ** 2; r += y[i + d] ** 2; } most = Math.max(most, p / Math.sqrt(q * r)); } assert.ok(most > .995, `${most}`); near(db(rms(x) / rms(y)), 0, .1); });
 test('the vowel stays where it is in a glide of a fourth, and a tape takes it along', () => {
   for (const [hz, by] of [[165, 500], [165, -500], [110, 500], [220, 500]]) {
