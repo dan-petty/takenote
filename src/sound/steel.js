@@ -54,12 +54,12 @@ export function bar(notes, { scoop = 1, vibrato: [speed, wide] = [5.9, 34], seed
 /**
  * A steel guitar: one stroke, and what the bar does while the string rings: { data }. scale, pickup, pluck: meters, the last two from the bridge. open: the notes of the empty strings. ring, dull: see string(), for a string of 220 Hz. swell: seconds in which the foot on a pedal opens the sound, or 0.
  * path: from bar(), and seconds: how long all of it is. Without them the bar slides into one note, as on the keys, from `scoop` half steps below.
- * The magnet stays where it is, and the string gets shorter and longer above it. So each partial gets louder and softer when the bar moves, and a string that swings in two directions at once does the same by itself.
+ * The magnet stays where it is, and the string gets shorter and longer above it. So each partial gets louder and softer when the bar moves. And a real string swings in two directions, which differ a little in pitch: here they are two strings that begin against each other. So a partial grows while it dies away, the lowest one in the first second, and a long note carries.
  */
-export function steel({ rate, note, hz, force = .8, open, scale, pickup, pluck, ring = 11, dull = 1.7, stiff = .1, swell = 0, scoop = 1, vibrato, path = null, seconds = null }) {
+export function steel({ rate, note, hz, force = .8, open, scale, pickup, pluck, ring = 16, dull = 2.6, stiff = .1, swell = 0, scoop = 1, vibrato, path = null, seconds = null }) {
   const high = Math.max(1, hz / 220) ** .6, long = seconds ?? Math.min(5, 1 + ring / high), way = path ?? bar([{ note, at: 0, dur: long, marks: [{ mark: 'slide', at: 0, long }] }], { scoop, vibrato, seed: note }), line = curved(way), up = 2 ** (Math.max(0, ...way.map(p => p[1])) / 1200), low = note + Math.min(0, ...way.map(p => p[1])) / 100 - ROOM, { length } = fretted(note, open.filter((o, i) => !i || o <= low), scale) /* the string on which the bar has room for all of it */, at = m => clamp(m / length, .02, .5);
-  const swing = cents => string({ hz: hz * 2 ** (cents / 1200), rate, seconds: long * up + .1, pluck: at(pluck), pickups: [null], width: .018 / length, pick: .003 / length, ring: ring / high, dull: dull / high ** .5, stiff }).data, one = swing(0), two = swing(1.6);
-  for (let i = 0; i < one.length; i++) one[i] += .35 * two[i]; const wave = bent(one, rate, line), n = Math.round(long * rate), data = new Float32Array(n), late = pickup / length / hz * rate, k = Math.floor(late), f = late - k;
+  const swing = cents => string({ hz: hz * 2 ** (cents / 1200), rate, seconds: long * up + .1, pluck: at(pluck), pickups: [null], width: .018 / length, pick: .003 / length, ring: ring / high, dull: dull / high ** .5, stiff }).data, one = swing(0), two = swing(1.7);
+  for (let i = 0; i < one.length; i++) one[i] -= .45 * two[i]; const wave = bent(one, rate, line), n = Math.round(long * rate), data = new Float32Array(n), late = pickup / length / hz * rate, k = Math.floor(late), f = late - k;
   for (let i = 0; i < n; i++) data[i] = wave[i] - (i > k ? wave[i - k] * (1 - f) + wave[i - k - 1] * f : 0);
   sieve(sieve(sieve(data, 'low', 1500 + 9000 * force ** 2, .6, rate), 'low', 4200, 1.6, rate), 'high', 90, .7, rate);
   if (swell) for (let i = 0; i < n; i++) data[i] *= 1 - .88 * Math.exp(-i / rate / swell);
