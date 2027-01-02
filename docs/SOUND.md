@@ -174,7 +174,7 @@ So the order from left to right is always that of the stage. A player who is muc
 
 - **Start and end.** Held notes begin in 10 to 60 ms and end in 120 to 400 ms. It depends on the family, the force and the length. Plucked and struck notes keep their attack. A key that somebody plays by hand answers at once. Only the first key of an instrument waits for its recording. When that key is up again before, its short note still sounds, if the recording is there within 400 ms of the touch. Only a held note far above its recording gets a rise of 6 ms there, because its own rise becomes as short as its waves.
 - **Bound notes.** When the score has a slur, two notes cross in 30 to 70 ms, and the new one begins behind its attack. Voices, bows and trombones also slide a little. In a score without slurs, notes that touch each other bind for a shorter time.
-- **Sections.** Two to four players stand for a section. They differ a little in time, pitch, tone and place, and they stand around the seat of their part. Together they are as loud as one.
+- **Sections.** Two to four players stand for a section. They differ a little in time, pitch, tone and place, and they stand around the seat of their part. Together they are as loud as one. Two soloists on the same instrument take different recordings and are 6 cents apart. A third one gets another tone too, as in the Canon in D.
 - **The same note again** takes the next recording or another pitch correction, another tone and another start point.
 - **Expression.** The rules are from the KTH rule system for musical performance. We read [A. Friberg, R. Bresin and J. Sundberg, Overview of the KTH rule system for musical performance, 2006](https://continuum-hypothesis.com/music/kth.pdf), and for the last bars [H. Honing, The final ritard, 2003](https://www.mcg.uva.nl/mmm-2003/papers/mmm-63.pdf), which gives the formula of Friberg and Sundberg (1999). The amounts are our own and small:
 
@@ -186,6 +186,7 @@ So the order from left to right is always that of the stage. A player who is muc
 | Duration contrast | A short note between long ones comes up to 11 ms late |
 | Repetition articulation | A gap of 15 to 60 ms before the same note |
 | Punctuation | A breath of up to 90 ms at the end of a phrase |
+| Ground | A bass that comes again and again, as in the Canon in D, has no long note that ends a phrase. Here each turn is one: it has its own strength, up to .8 dB more or less, and its own breath of 20 to 90 ms. This rule is ours and not from KTH |
 | Noise | Up to 4 ms, the same each time |
 
 One note moves at most 15 ms against the others. The curve of the tempo is the same for all players, and `back()` gives the time in the score, so the drawing does not drift. Machines, drums alone and the pieces for dancing stay on the beat.

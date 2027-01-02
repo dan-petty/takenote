@@ -1,6 +1,6 @@
 // node --test src/sound/players.test.mjs   how players shape their notes: shape.js, express.js and places.js
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { express, MOST, tempo } from './express.js'; import { placesOf } from './places.js'; import { familyOf, joint, shape } from './shape.js';
+import { express, ground, MOST, tempo } from './express.js'; import { placesOf } from './places.js'; import { familyOf, joint, shape } from './shape.js';
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}.json`, import.meta.url), 'utf8')), S = read('sounds').items, bands = read('ensembles').items, near = (a, b, d) => assert.ok(Math.abs(a - b) <= d, `${a} is not ${b}`);
 const bars = n => Array.from({ length: n }, (_, i) => ({ n: i + 1, at: 2 * i })), line = (n, long = .5, more = () => ({})) => Array.from({ length: n }, (_, i) => ({ voice: 0, id: 'violin', note: 60 + [0, 2, 4, 5, 7, 5, 4, 2][i % 8], start: i * long, dur: long - .02, force: .6, ...more(i) }));
 
@@ -9,6 +9,12 @@ test('each held sound of the list starts within 10 to 60 ms and ends within 120 
   assert.ok(shape('violin', .9, 1).rise < shape('violin', .2, 1).rise); assert.ok(shape('violin', .5, .1).rise < shape('violin', .5, 1).rise); for (const d of [.05, .2, 2]) for (const s of [true, false]) assert.ok(joint(s, d) >= .03 && joint(s, d) <= .07);
 });
 test('who can bind and slide', () => { for (const id of ['violin', 'tenor', 'trombone']) assert.ok(familyOf(id).slides, id); for (const id of ['flute', 'oboe', 'french-horn']) assert.ok(familyOf(id).binds && !familyOf(id).slides, id); for (const id of ['pipe-organ', 'grand-piano', 'harp']) assert.ok(!familyOf(id).binds, id); });
+
+test('a bass that comes again and again breathes after each turn and plays no turn like another one, and an accompaniment goes on', () => {
+  const l = line(80, 1, i => ({ id: 'cello', dur: 1 })), { notes } = express(l, { bars: bars(40) }), db = n => 28 * Math.log10(n.force / n.e.force), turns = Array.from({ length: 10 }, (_, k) => notes.slice(8 * k, 8 * k + 8)), gap = i => notes[i + 1].start - notes[i].start - notes[i].dur;
+  for (let i = 0; i < 79; i++) { if (i % 8 === 7) assert.ok(gap(i) > .015 && gap(i) < .1, `${i}: ${gap(i)}`); else near(gap(i), 0, 1e-9); } const loud = turns.map(t => t.reduce((s, n) => s + db(n), 0) / 8); assert.ok(Math.max(...loud) - Math.min(...loud) > .5 && Math.max(...loud) - Math.min(...loud) < 2); for (const t of turns) assert.ok(db(t[4]) > db(t[0]) - 1);
+  const of = l => { const c = l.map(e => ({ start: e.start, list: [e] })); return ground(c, c.map((x, i) => (c[i + 1]?.start ?? x.start + 1) - x.start)); }; assert.equal(of(l), 8); assert.equal(of(line(80, .25)), 0, 'a quick figure'); assert.equal(of(line(40, 1)), 0, 'five times'); assert.equal(of(line(80, 1, () => ({ note: 60 }))), 0, 'one note'); assert.equal(of(line(80, 1, i => ({ note: i === 50 ? 61 : 60 + [0, 2, 4, 5, 7, 5, 4, 2][i % 8] }))), 0, 'it changes');
+});
 
 test('the tempo moves in phrases and slows down at the end, and the way back to the score is exact', () => {
   const { at, back } = tempo(32, bars(16), 31.5); for (let s = 0; s <= 32; s += .37) near(back(at(s)), s, 1e-9); const speed = s => .1 / (at(s + .1) - at(s)); for (let s = 0; s < 28; s += .5) near(speed(s), 1, .02); assert.ok(speed(4) > speed(.2)); assert.ok(speed(31.4) < .85 && speed(31.4) > .7); for (let s = 0; s < 32; s += .1) assert.ok(at(s + .1) > at(s));

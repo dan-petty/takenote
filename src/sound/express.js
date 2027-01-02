@@ -19,6 +19,15 @@ export function tempo(length, bars, last) {
   return { at: s => { const x = Math.max(0, s) / GRID, i = Math.min(n - 2, Math.floor(x)); return t[i] + (x - i) * (t[i + 1] - t[i]); }, back: v => { const i = find(v); return (i + (v - t[i]) / (t[i + 1] - t[i])) * GRID; } };
 }
 
+/**
+ * A bass that comes again and again without a change, as under a canon or a chaconne: how many chords one turn has, or 0. Such a line has no long note and no rest that ends a phrase, so each turn is one.
+ * A turn has four chords or more, lasts four seconds or more, and comes at least six times. A shorter figure is an accompaniment, and that goes on.
+ */
+export function ground(chords, gaps) {
+  const low = chords.map(c => c.list[0].note), n = chords.length, again = k => { for (let i = 0; i + k < n - 1 /* the last one is longer */; i++) if (low[i] !== low[i + k] || Math.abs(gaps[i] - gaps[i + k]) > .05 * gaps[i]) return false; return true; };
+  for (let k = 1; k <= 16 && 6 * k <= n; k++) if (again(k)) return k > 3 && chords[k].start - chords[0].start >= 4 ? k : 0; return 0;
+}
+
 /** The points of a held note that gets louder or softer, as gains. start and at: when it begins, and the time of the players. */
 const grown = (e, start, at) => e.grow && { grow: e.grow.map(([t, by]) => [Math.max(0, at(e.start + t) - start), by ** 1.4]) };
 /**
@@ -32,14 +41,14 @@ export function* playing(events, { bars = [], free = true } = {}) {
   const { at, back } = tempo(Math.max(...events.map(e => e.start + (e.dur || 0))), bars, Math.max(...events.map(e => e.start))), parts = new Map(), out = new Map(); for (const e of events) (parts.get(e.voice) ?? parts.set(e.voice, []).get(e.voice)).push(e);
   for (const [voice, own] of parts) {
     yield; const roll = dice((Number(voice) || 0) * 7919 + 17), chords = []; for (const e of own.sort((a, b) => a.start - b.start || a.note - b.note)) { const c = chords.at(-1); if (c && e.start - c.start < .005) c.list.push(e); else chords.push({ start: e.start, list: [e] }); }
-    const usual = own.reduce((s, e) => s + e.note, 0) / own.length, gap = i => chords[i + 1] ? chords[i + 1].start - chords[i].start : Math.max(...chords[i].list.map(e => e.dur || 0)), gaps = chords.map((_, i) => gap(i)), ends = chords.map((c, i) => { const next = chords[i + 1]; if (!next) return true; if (c.list.some(e => e.slur)) return false; const over = Math.max(...c.list.map(e => e.start + (e.dur || 0))), near = [gaps[i - 2], gaps[i - 1], gaps[i + 1], gaps[i + 2]].filter(v => v > 0); return next.start - over > .12 || gaps[i] > LONGER * middle(near); });
+    const usual = own.reduce((s, e) => s + e.note, 0) / own.length, gap = i => chords[i + 1] ? chords[i + 1].start - chords[i].start : Math.max(...chords[i].list.map(e => e.dur || 0)), gaps = chords.map((_, i) => gap(i)), ends = chords.map((c, i) => { const next = chords[i + 1]; if (!next) return true; if (c.list.some(e => e.slur)) return false; const over = Math.max(...c.list.map(e => e.start + (e.dur || 0))), near = [gaps[i - 2], gaps[i - 1], gaps[i + 1], gaps[i + 2]].filter(v => v > 0); return next.start - over > .12 || gaps[i] > LONGER * middle(near); }), turn = ground(chords, gaps), luck = dice((Number(voice) || 0) * 7907 + 5); let high = 1, lift = 0; if (turn) for (let i = turn - 1; i < chords.length; i += turn) ends[i] = true;
     for (let i = 0, from = 0, to = -1; i < chords.length; i++) {
-      if (i > to) { from = i; to = i; while (to < chords.length - 1 && !(ends[to] && to - from > 1)) to++; } // a phrase has at least three notes
+      if (i > to) { from = i; to = i; while (to < chords.length - 1 && !(ends[to] && to - from > 1)) to++; /* a phrase has at least three notes */ if (turn) { high = .4 + 1.2 * luck(); lift = 1.6 * (luck() - .5); } /* nobody plays each turn the same */ }
       const c = chords[i], next = chords[i + 1], u = to > from ? (i - from) / (to - from) : .5, short = i && next && gaps[i] < .7 * gaps[i - 1] && gaps[i] < .75 * gaps[i + 1]; // a short note between long ones comes late, and so it is still shorter
       const shift = clamp((short ? Math.min(.011, .08 * gaps[i]) : 0) + (roll() + roll() - 1) * .004, -MOST, MOST); c.shift = i ? shift : Math.max(0, shift);
       for (const e of c.list) {
-        const again = next && !e.slur && next.list.some(f => Math.abs(f.note - e.note) < .01), room = next ? next.start - e.start - (e.dur ?? 0) : 1, breath = e.dur == null || room > .03 ? 0 : ends[i] && i === to ? Math.min(.09, .2 * e.dur) : again ? clamp(.12 * e.dur, .015, .06) : 0;
-        const db = clamp(OCTAVE * (e.note - usual) / 12, -1.5, 1.5) + PHRASE * (arch(u) - .6) + (roll() - .5) * .7, start = Math.max(0, at(e.start) + c.shift); out.set(e, { e, start, dur: e.dur == null ? e.dur : Math.max(.03, at(e.start + e.dur - breath) - start), force: clamp(e.force * 10 ** (db / 28), .02, 1), swell: e.dur > .6 && !e.grow ? clamp(.8 + .5 * (e.dur - .6), 0, 1.8) : 0, ...grown(e, start, at) });
+        const again = next && !e.slur && next.list.some(f => Math.abs(f.note - e.note) < .01), room = next ? next.start - e.start - (e.dur ?? 0) : 1, breath = e.dur == null || room > .03 ? 0 : ends[i] && i === to ? Math.min(.09, .2 * e.dur) * (turn ? high / 1.6 : 1) : again ? clamp(.12 * e.dur, .015, .06) : 0;
+        const db = clamp(OCTAVE * (e.note - usual) / 12, -1.5, 1.5) + PHRASE * high * (arch(u) - .6) + lift + (roll() - .5) * .7, start = Math.max(0, at(e.start) + c.shift); out.set(e, { e, start, dur: e.dur == null ? e.dur : Math.max(.03, at(e.start + e.dur - breath) - start), force: clamp(e.force * 10 ** (db / 28), .02, 1), swell: e.dur > .6 && !e.grow ? clamp(.8 + .5 * (e.dur - .6), 0, 1.8) : 0, ...grown(e, start, at) });
       }
     }
     // A note that goes on to the next one ends where that one really begins.
