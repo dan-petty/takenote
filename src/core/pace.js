@@ -55,11 +55,6 @@ export function guided(places, from = 0, speed = 1) {
 }
 /** How much of some stretches of the music, [{ edge, to }] in seconds, one has heard at second t. */
 export const heard = (blocks, t = Infinity) => blocks.reduce((n, b) => n + Math.max(0, Math.min(t, b.to) - b.edge), 0);
-/** Where one hears some stretches of the music from second t on: there, at the beginning of the next stretch, or of the first one. Without a stretch there is nothing to hear, and no such second. events: the notes of those who play, in their order. Nobody waits for long: when all of them rest for more than 4 seconds, the music begins in the bar where one of them comes in, and when they do not play any more, where they played first. */
-export function onward(blocks, t, events = [], bars = []) {
-  const on = t => { const b = blocks.find(b => t < b.to - .05); return b ? Math.max(t, b.edge) : blocks[0]?.edge; }, own = events.filter(e => blocks.some(b => e.start >= b.edge - .01 && e.start < b.to - .01)), at = on(t), next = own.find(e => e.start + e.long > at + .05), e = next ?? own[0];
-  return !e || (next && e.start < at + 4) ? at : Math.max(blocks.find(b => e.start < b.to - .01).edge, bars.findLast(b => b.at <= e.start + .001)?.at ?? 0);
-}
 /** A place in the music as on a clock: 2:25. */
 export const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 /** The same in words: "24 seconds", "1 minute 3 seconds". */
