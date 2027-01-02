@@ -2174,6 +2174,7 @@
     "by": "King Oliver and Louis Armstrong",
     "year": 1923
    },
+   "hear": "charleston",
    "players": [
     {
      "inst": "cornet",
@@ -2376,7 +2377,9 @@
    "piece": {
     "work": "Recuerdo",
     "by": "Osvaldo Pugliese",
-    "year": 1924
+    "year": 1924,
+    "part": "another tango on their instruments, because \"Recuerdo\" is still protected in many countries", "plays": { "work": "El choclo", "by": "Ángel Villoldo", "year": 1903 },
+    "score": "el-choclo"
    },
    "players": [
     {
@@ -2411,6 +2414,7 @@
      "inst": "baritone",
      "n": 1,
      "as": "Amadeo Mandarino, singer",
+     "rests": true,
      "exact": true,
      "ref": 67
     }

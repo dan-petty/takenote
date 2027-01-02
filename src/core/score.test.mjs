@@ -1,5 +1,6 @@
 // node --test src/core/score.test.mjs   The parser comes from the network once, see tools/scores/cdn.mjs.
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { KINDS } from './ages.js';
 const S = await import('./score.js'), { parse, instrumentOf, handOf, reading, lengthName, spell, pack, unpack, packed } = S;
 const data = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data'), json = f => JSON.parse(fs.readFileSync(path.join(data, f), 'utf8')), lib = new Map(fs.readdirSync(path.join(data, 'instruments')).flatMap(f => json(`instruments/${f}`).items.map(x => [x.id, x])));
 const { pieces } = json('scores/index.json'), waiting = json('scores/waiting.json').pieces, all = [...pieces, ...waiting], abcOf = id => fs.readFileSync(path.join(data, `scores/${id}.abc`), 'utf8'), near = (a, b, d = .002) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`), head = (more = '') => `X:1\nM:4/4\nL:1/4\nQ:1/4=60\n${more}K:C\n`;
@@ -26,7 +27,7 @@ test('a tie in a chord ends at its own note, and a sign on a tied note counts fo
   assert.deepEqual(says('=a4- | =a2 a a | a4'), ['81 0 6', '81 6 1', '81 7 1', '80 8 4']); assert.deepEqual(says('=a4- | =a2 _a a'), ['81 0 6', '80 6 1', '80 7 1']); assert.deepEqual(says('|: c3 a- |1 a4 :|2 a4'), ['72 0 3', '80 3 5', '72 8 3', '80 11 5']);
 });
 test('a sforzando is louder than the notes around it, and in any strength at most as loud as possible', () => {
-  const f = music => parse(`${head()}${music} |]`).events.map(e => e.force), [soft, hit, after] = f('!p!C4 | !sfz!C4 | C4'); near(hit, 1.5 * soft); near(after, soft); assert.equal(f('!ff!C4 | !sfz!C4')[1], 1); near(f('!p!C4 | L!sfz!C4')[1], 1.5 * soft, .01);
+  const f = music => parse(`${head()}${music} |]`).events.map(e => e.force), [soft, hit, after] = f('!p!C4 | !sfz!C4 | C4'); near(hit, 1.5 * soft); near(after, soft); assert.equal(f('!ff!C4 | !sfz!C4')[1], 1); near(f('!p!C4 | L!sfz!C4')[1], 1.5 * soft, .01); for (const sign of ['!^!', '!marcato!', '!umarcato!']) near(f(`!p!C4 | ${sign}C4`)[1], 1.5 * soft);
 });
 test('loud= makes a voice softer than its signs, by so many dB of the sound', () => {
   const force = more => parse(`${head(`V:1 name="Violin I"\nV:2 name="Horn"${more}\n`)}V:1\n!f!c4 |]\nV:2\n!f!C4 |]\n`, { lib }), a = force(''), b = force(' loud=-4'); assert.deepEqual(b.warnings, []); assert.equal(a.events[0].force, b.events.find(e => e.voice === 0).force); const [p, q] = [a, b].map(s => s.events.find(e => e.voice === 1).force); near(20 * Math.log10((q / p) ** 1.4), -4, .01);
@@ -90,7 +91,7 @@ test('each note of a chord and of a trill has its own letter', () => {
   assert.deepEqual(parse(`X:1\nM:4/4\nL:1/4\nQ:1/4=60\nK:C clef=bass-8\nC4 |]`).events.map(e => spell(e.note, e.step)), ['C3']);
 });
 test('no note of a piece has a strange name', () => { for (const p of pieces) for (const { events, voices } of [parse(abcOf(p.id), { lib })]) for (const e of events) if (!voices[e.voice].drums) assert.ok(Math.abs(e.note - S.natural(e.step)) <= (/\^\^|__/.test(abcOf(p.id).slice(...e.text)) ? 2 : 1) /* a double sharp that the composer wrote */, `${p.id}: ${spell(e.note, e.step)}`); });
-test('drums: a letter is a drum', () => { const { events } = parse(`${head('V:1 name="Drum kit" clef=perc\n')}V:1\nF c g ^g |]`); assert.deepEqual(events.map(e => e.note), [36, 38, 42, 46]); assert.equal(S.drumName(42), 'closed hi-hat'); });
+test('drums: a letter is a drum', () => { const { events } = parse(`${head('V:1 name="Drum kit" clef=perc\n')}V:1\nF c g ^g |]`); assert.deepEqual(events.map(e => e.note), [36, 38, 42, 46]); assert.equal(S.drumName(42), 'closed hi-hat'); assert.equal(S.drumName(42, 'turntable'), 'transform scratch'); assert.equal(S.drumName(62, 'frame-drum'), 'muted stroke'); });
 test('mistakes are told in plain words with the right line', () => {
   const says = t => parse(t, { lib }).warnings.join(' '), two = 'V:1 name="Flute"\nV:2 name="Oboe"\n'; assert.match(says(`${head()}C D ? E F |]`), /Line 6: the sign \? has no meaning/); assert.match(says(`${head(two)}V:1\nC4 |\nD4 |]\nV:2\nC4 |\nD3 ? E |]\n`), /Line 13: the sign \?/);
   assert.match(says(`${head()}C D E F | G A B | c4 |]`), /Line 6: bar 2 of .* has 3 quarter notes, and 4 fit into it/); assert.match(says('X:1\nM:4/4\nL:1/4\nK:C\nC4 |]'), /no line Q:/); assert.match(says(`${head('V:1 name="Flute"\n')}V:1\nC,,4 |]`), /too low for this instrument: Flute/); assert.deepEqual(parse('').events, []); assert.match(says(`${head()}C4 |]\n\n${head()}D4 |]`), /holds 2 scores.*the first one/);
@@ -115,6 +116,9 @@ test('the list of pieces is complete and in the order of time', () => {
 test('a piece that waits is complete, says for what it waits, and the page does not know it yet', async () => {
   const { pieces: known } = await import('../../tools/data.mjs'); for (const p of waiting) { assert.ok(p.waits?.length > 30, p.id); assert.ok(fs.existsSync(path.join(data, `scores/${p.id}.abc`)), p.id); assert.ok(![...pieces, ...known].some(q => q.id === p.id), p.id); } assert.ok(!pieces.some(p => p.waits)); assert.equal(known.length, pieces.length);
 });
+test('each piece has a kind of music that a visitor knows, and words of respect have a source', () => {
+  for (const p of pieces) { assert.ok(KINDS.includes(p.kind), `${p.id}: ${p.kind}`); if (p.respect) { const { text, source: [title, url] } = p.respect; assert.match(text, /^[A-Z].*\.$/, p.id); assert.ok(text.length < 200 && !/[\u2013\u2014]| - /.test(text), p.id); assert.ok(title && /^https:/.test(url), p.id); } } for (const k of KINDS) assert.ok(pieces.filter(p => p.kind === k).length > 1, k);
+});
 test('a whole section has places, and when a short piece belongs to it they lead to each other', () => {
   const long = all.filter(p => p.lasts); assert.ok(long.length); for (const p of long) { const short = p.of && pieces.find(q => q.id === p.of), { length } = parse(abcOf(p.id), { lib }); assert.ok(p.places.length >= 3 && Math.abs(p.lasts - length) < 1.5, `${p.id}: ${length} s`); if (!p.of) continue; assert.ok(short && !short.of, p.id); assert.equal(short.composer, p.composer); assert.equal(pieces.filter(q => q.of === p.of).length, 1); }
 });
@@ -133,6 +137,7 @@ for (const p of all) test(`the score of ${p.id}: no warning, 8 to 40 seconds or 
 test('a staff cannot show a scale of its own: a piano plays these notes, and the page says why', () => {
   const x = [...lib.values()].find(x => x.tones), r = parse(`${head(`V:1 name="${x.name}"\n`)}V:1\nC4 |]\n`, { lib }); assert.equal(r.voices[0].id, 'grand-piano'); assert.ok(r.events.every(e => e.id === 'grand-piano')); assert.match(r.warnings.join(), /staff cannot show the scale/); assert.ok(r.warnings.join().includes(x.name));
 });
+test('a comma stands behind its note, and behind the last part of a tied one', () => { const r = parse(`${head('V:1 name="Trumpet"\n')}V:1\n!breath!C2 D2- !breath!D2 E2 |]\n`, { lib }); assert.deepEqual(r.warnings, []); assert.deepEqual(r.events.map(e => !!e.breath), [true, true, false]); });
 test('a note can have several marks, and each part of a tied note its own ones', () => {
   const r = parse(`${head('V:1 name="Trumpet"\n')}V:1\n!slide!!fall!C !accent!!bend!D2- !fall!D | !fall![CE]4 |]\n`, { lib }), says = r.events.map(e => (e.marks ?? []).map(m => m.mark).join()); assert.deepEqual(r.warnings, []); assert.deepEqual(says, ['slide,fall', 'bend,fall', 'fall', 'fall']);
   const [, d] = r.events, [bend, fall] = d.marks; assert.equal(bend.at, 0); assert.ok(Math.abs(fall.at - bend.long) < 1e-9 && Math.abs(fall.at + fall.long - d.long) < 1e-9); assert.ok(d.accent); assert.ok(!r.events[0].accent); assert.ok(parse(`${head('')}C !wobble!D |]\n`).warnings.join().includes('!wobble!'), 'a mark that nobody knows is still told');

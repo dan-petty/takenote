@@ -1,12 +1,13 @@
 // node --test src/sound/ahead.test.mjs
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ahead, flowing, sorted } from './ahead.js';
 import { PEAK, struck } from './click.js';
 import { SEAM } from './flow.js';
 import { mixer } from './mixer.js';
 import { perform } from './perform.js';
-import { recipes } from './recipes.js';
+import { recipes, there } from './recipes.js';
 import { padded } from './sinc.js';
 import { BLOCK, Tape } from './tape.js';
 
@@ -75,6 +76,11 @@ test('a click of the MetroGnome is on the tape at its sample and has its own hei
     const [x] = m.out; for (const [i, [role, level]] of roles.entries()) { const a = Math.round(at[i] * rate), part = [...x.slice(a - 200, a + 4000)].map(Math.abs), top = Math.max(...part), stroke = part.findIndex(v => v >= top / 4) - 200; assert.ok(Math.abs(stroke) <= 2, `${role} comes ${stroke} samples late`); assert.ok(Math.abs(top - PEAK * level) < .15 * PEAK * level, `${role}: ${top}`); /* a soft one is darker, and its filter lifts some tones a little */ assert.ok(Math.abs(top - (heights[i] ??= top)) < .001); } }
 });
 
+test('a fiddle of the world is on the tape with the others: it binds its notes and slides, and the worker gets its voice', async () => {
+  const about = new Map([['erhu', JSON.parse(readFileSync(new URL('../../data/sounds-world.json', import.meta.url))).items.erhu]]), list = [{ id: 'erhu', voice: 1, note: 71, at: 0, dur: 1, force: .6, slur: true }, { id: 'erhu', voice: 1, note: 74, at: 1, dur: 1, force: .6, marks: [{ mark: 'slide', at: 0, long: 1 }] }];
+  await there('fiddle'); const { rest, notes } = sorted(list, about, 8000); assert.equal(rest.length, 0); assert.equal(notes[1].enter, 2); assert.equal(notes[1].path[0][1], -300); assert.ok(notes[0].path.at(-1)[1] > 299);
+  const got = [], mix = mixer(m => got.push(m)); mix({ turn: 1, rate: 8000, notes, others: [], samples: [], keys: [] }); for (let k = 0; k < 5; k++) mix({ next: 4000 }); const x = Float32Array.from(got.flatMap(m => [...m.out[0]])), strong = (f, a, b) => { let c = 0, s = 0; for (let i = a * 8000; i < b * 8000; i++) { c += x[i] * Math.cos(2 * Math.PI * f / 8000 * i); s += x[i] * Math.sin(2 * Math.PI * f / 8000 * i); } return Math.hypot(c, s); }, [b, d] = [71, 74].map(n => 440 * 2 ** ((n - 69) / 12)); assert.ok(strong(b, .3, .8) > 5 * strong(d, .3, .8)); assert.ok(strong(d, 1.3, 1.8) > 5 * strong(b, 1.3, 1.8));
+});
 test('a note beside its key, of an instrument with a scale of its own, has its own pitch on the tape', () => {
   const file = { note: 60, cents: 20, buffer: { getChannelData: () => new Float32Array(9) }, loop: [1, 2] }, about = new Map([['harp', { files: { list: [file], 60: 'a.mp3' } }], ['lute', { recipe: 'plucked', with: {} }]]), of = (id, bend) => sorted([{ id, note: 62, bend, force: .7, at: 0, dur: 1, voice: 0 }], about, 48000).notes[0], cents = (a, b) => 1200 * Math.log2(a / b);
   assert.ok(Math.abs(cents(of('harp', -.35).sounds[0].step, 1) - 145) < 1e-6); assert.ok(Math.abs(cents(of('harp').sounds[0].step, 1) - 180) < 1e-6); assert.ok(Math.abs(cents(of('lute', -.35).more.hz, of('lute').more.hz) + 35) < 1e-6);

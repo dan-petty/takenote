@@ -751,5 +751,65 @@
     "print": "https://archive.org/details/imslp-no8-mahler-gustav",
     "license": "Public domain",
     "why": "Typed from the first printed parts and compared note by note with the first score, Universal-Edition 1911, pages 3 to 5."
+  },
+  "silent-film": {
+    "by": "hand",
+    "print": "https://archive.org/details/remickfolioofmov00newy",
+    "license": "Public domain",
+    "why": "Typed by hand from the scan, and read a second time without the first text beside it. All notes agree. The second reading corrected the signs, and the places where a low or an inner note is held."
+  },
+  "gymnopedie-1": {
+    "by": "hand",
+    "url": "https://raw.githubusercontent.com/MutopiaProject/MutopiaProject/master/ftp/SatieE/gymnopedie_1/gymnopedie_1.ly",
+    "from": 0,
+    "to": 36,
+    "voices": [
+      {
+        "part": "top"
+      },
+      {
+        "part": "middle"
+      },
+      {
+        "part": "bottom"
+      }
+    ]
+  },
+  "charleston": {
+    "by": "hand",
+    "print": "https://archive.org/details/carner_6_297",
+    "license": "Public domain",
+    "why": "Typed by hand from the scan, and read a second time without the first text beside it. Two chords were wrong (bars 12 and 28), and the piano now holds its upper and inner notes as the print does. Clarinet, trombone, banjo and drums are written for this page over the chords of the print."
+  },
+  "gladiators": {
+    "by": "hand",
+    "print": "https://archive.org/details/IMSLP139233PMLP86290FUCIKEntryOfTheGladiatorsMarch",
+    "license": "Public domain",
+    "why": "Typed by hand from the scan, and read a second time without the first text beside it. All notes agree, and some accents and slurs are corrected. The print is for piano: its notes go to a small band, and the drums are written for this page."
+  },
+  "el-choclo": {
+    "by": "hand",
+    "print": "https://imslp.org/wiki/El_Choclo_(Villoldo,_%C3%81ngel_Gregorio)",
+    "credit": "the edition by Tony Wilkinson, 2010, changed: other instruments, and four bars of chords for the bandoneon",
+    "license": "CC BY 3.0",
+    "why": "Typed by hand from the scan, and read a second time without the first text beside it. All notes of the edition agree."
+  },
+  "aloha-oe": {
+    "by": "hand",
+    "print": "https://archive.org/details/alohaoefarewellt01lili",
+    "license": "Public domain",
+    "why": "Typed by hand from the scan, and read a second time without the first text beside it. All notes agree. The guitar has the left hand of the piano. Steel guitar, ukulele and double bass are our choice."
+  },
+  "mo-li-hua": {
+    "by": "hand",
+    "print": "https://archive.org/details/travelsinchinaco00barr",
+    "license": "Public domain",
+    "why": "Typed by hand from the scan, and read a second time without the first text beside it. All notes agree. Bar 7 of the print is an eighth note too long, because a beam is missing. Who plays, and where the flute leaves small notes out, is our choice."
+  },
+  "irish-dances": {
+    "by": "hand",
+    "print": "https://archive.org/details/popularselection00onei",
+    "license": "Public domain",
+    "why": "Typed by hand from the scan, and read a second time without the first text beside it. All notes agree. The tunes of numbers 12 and 34 are here without the piano, and the drum is written for this page."
   }
 }

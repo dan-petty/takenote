@@ -130,11 +130,11 @@ export function pose(beats, t) {
 export function wayOf(beats, steps = 24, arm = false) { return { line: beats.flatMap((a, i) => Array.from({ length: steps }, (_, j) => stroke(a, beats[(i + 1) % beats.length], j / steps, false, arm))).concat([spot(beats[0], arm)]), beats: beats.map(b => spot(b, arm)) }; }
 
 // ---- a real score ----
-/** The beats of a bar, as parts of a whole note. unit: the note that the line Q: counts, and quick(length): is a beat of this length too short for an arm? Then two or three beats become one. */
+/** The beats of a bar, as parts of a whole note. unit: the note that the tempo of this bar counts, and quick(length): is a beat of this length too short for an arm? Then two or three beats become one. */
 export function split(num, den, unit, quick = () => false) {
   const bar = num / den, threes = num % 3 === 0 && num > 3 && den >= 8, odd = num >= 5 && num % 2 && num % 3 && (den >= 8 || num > 6), groups = () => { const twos = Array((num - 3) / 2).fill(2 / den), all = num === 5 ? [3 / den, ...twos] : [...twos, 3 / den]; return all.length > MOST ? [bar] : all; }; // 5/8 is 3 + 2, 7/8 is 2 + 2 + 3
   let n = Math.round(bar / unit); if (odd && unit * den !== 1) return groups();
-  if (n < 1 || Math.abs(n * unit - bar) > 1e-6) n = threes ? num / 3 : num;
+  if (n < 1 || Math.abs(n * unit - bar) > 1e-6 || (threes && unit * den > 1 && unit * den % 3)) n = threes ? num / 3 : num; // a 6/8 has two beats, also where the tempo is given in quarter notes: three of them are another meter
   while ((n > MOST || quick(bar / n)) && n > 1) { if (threes && n % 3 === 0) n /= 3; else if (n % 2 === 0) n /= 2; else if (n % 3 === 0) n /= 3; else if (odd && n === num) return groups(); else break; }
   return Array(n > MOST ? 1 : n).fill(bar / (n > MOST ? 1 : n));
 }
@@ -142,7 +142,7 @@ export function split(num, den, unit, quick = () => false) {
  * The beats of a score that parse() has read, for pose(): [{ t, end, w, usual, k, of, bar, size, short }], with w: its place in whole notes. The first ones can lie before 0: an upbeat is the end of a bar, and he begins that bar where a whole beat fits.
  * A tempo that changes is in the clock of the score. In a hold the beats that nobody plays fall away, and he waits.
  */
-export function follow({ events, bars, tune, at, clock }) {
+export function follow({ events, bars, tune, at, clock, unit: counted }) {
   if (!bars?.length || !at) return []; const E = 1e-4, unit = (tune.metaText?.tempo?.duration || []).reduce((a, b) => a + b, 0) || tune.getBeatLength(), head = tune.getMeterFraction(), meters = [{ w: 0, num: +head.num || 4, den: +head.den || 4 }]; let fresh = null;
   for (const el of tune.lines.flatMap(l => l.staff?.[0].voices[0] || [])) { // a new meter counts from the next note or rest
     if (el.el_type === 'meter') fresh = el.type === 'cut_time' ? [2, 2] : el.type === 'common_time' ? [4, 4] : [+el.value?.[0]?.num, +(el.value?.[0]?.den || 4)]; else if (fresh && el.currentTrackWholeNotes !== undefined) { if (fresh[0] > 0 && fresh[1] > 0) meters.push({ w: [el.currentTrackWholeNotes].flat()[0], num: fresh[0], den: fresh[1] }); fresh = null; }
@@ -150,7 +150,7 @@ export function follow({ events, bars, tune, at, clock }) {
   const time = w => (w < 0 ? w * clock(1 / 64) * 64 : at(w)), stands = w => at(w + 2 * E) - at(w + E) > 1.5 * (clock(w + 2 * E) - clock(w + E)), new_ = new Set(events.map(e => e.start.toFixed(3))), over = Math.max(...events.map(e => e.start + (e.long || e.dur))), out = []; let gone = 0;
   bars.forEach(({ w, n }, i) => {
     const m = meters.findLast(m => m.w <= w + E), full = m.num / m.den, end = bars[i + 1]?.w ?? w + full, has = end - w, rate = (clock(end) - clock(w)) / has; if (!(has > E)) return;
-    const beats = split(m.num, m.den, unit, l => l * rate < .3), missing = full - has, from = missing > E ? (!i ? missing : Math.abs(gone - missing) < E ? gone : 0) : 0; gone = missing > E && !from ? has : 0; // an upbeat, or the second half of a bar that a repeat has cut
+    const beats = split(m.num, m.den, counted?.(w) ?? unit, l => l * rate < .3), missing = full - has, from = missing > E ? (!i ? missing : Math.abs(gone - missing) < E ? gone : 0) : 0; gone = missing > E && !from ? has : 0; // an upbeat, or the second half of a bar that a repeat has cut
     for (let p = -from, k = 0; p < has - E && (i < bars.length - 1 || p < E /* also a bar that is silent */ || time(w + p) < over - .02); p += beats[k], k = (k + 1) % beats.length) {
       const s = w + p; if (p + beats[k] <= E || (p < -E && i)) continue; const t = time(s), stop = time(s + Math.min(beats[k], has - p)), usual = Math.max(.05, beats[k] * rate), last = out.at(-1);
       if (last?.held && stands(s) && stands(s - 3 * E) && !new_.has(t.toFixed(3))) { last.end = stop; continue; } // the same hold goes on

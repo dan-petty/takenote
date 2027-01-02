@@ -99,4 +99,6 @@ export function mixer(reply) {
     if (m.next) { if (each) { for (const k of kept.keys()) if (k < m.keep) kept.delete(k); if (pieces % each === 0) kept.set(pieces, { tape: tape.copy(), notes, head }); } const to = tape.reach(m.next) + .06 * tape.rate; while (head < notes.length && notes[head].at < to) for (const n of chord()) put(n); const out = flow ? flow.next(m) : tape.next(m.next); if (!flow) tidy(); /* a conductor can need each sound again, and then there is no time */ reply({ turn, lot, k: pieces++, out, gain: told, seats, over: head >= notes.length && (flow ?? tape).quiet }, out.map(o => o.buffer)); for (const end = performance.now() + FREE; line.length && performance.now() < end;) if (fill(line[0], 16384)) line.shift(); }
   };
 }
-if (globalThis.WorkerGlobalScope && globalThis instanceof WorkerGlobalScope) { const take = mixer((m, over) => postMessage(m, over)); onmessage = e => take(e.data); postMessage('here'); }
+if (globalThis.WorkerGlobalScope && globalThis instanceof WorkerGlobalScope) { // the voices of the world come with the first piece that has one, and what comes behind it waits for them
+  const take = mixer((m, over) => postMessage(m, over)), far = m => [m.notes, m.some].some(l => l?.some(n => n.make && !Object.hasOwn(makes, n.make))); let world = null; onmessage = ({ data }) => { if (far(data)) world ??= import('./world.js'); if (world) world.then(() => take(data)); else take(data); }; postMessage('here');
+}

@@ -1,6 +1,6 @@
 // node --test src/sound/players.test.mjs   how players shape their notes: shape.js, express.js and places.js
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { express, ground, hurries, MOST, tempo } from './express.js'; import { placesOf, soundOf } from './places.js'; import { familyOf, joint, shape } from './shape.js'; const { parse } = await import('../core/score.js');
+import { express, ground, hurries, MOST, tempo } from './express.js'; import { sing, throats } from './lines.js'; import { placesOf, soundOf } from './places.js'; import { familyOf, joint, shape } from './shape.js'; const { parse } = await import('../core/score.js');
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}.json`, import.meta.url), 'utf8')), S = read('sounds').items, bands = read('ensembles').items, near = (a, b, d) => assert.ok(Math.abs(a - b) <= d, `${a} is not ${b}`);
 const bars = n => Array.from({ length: n }, (_, i) => ({ n: i + 1, at: 2 * i })), line = (n, long = .5, more = () => ({})) => Array.from({ length: n }, (_, i) => ({ voice: 0, id: 'violin', note: 60 + [0, 2, 4, 5, 7, 5, 4, 2][i % 8], start: i * long, dur: long - .02, force: .6, ...more(i) }));
 
@@ -44,7 +44,10 @@ test('higher is a little louder, a repeated note leaves a gap, and only a long n
   const same = express(line(8, .5, () => ({ note: 60, dur: .5 })), { bars: bars(2) }).notes, step = express(line(8, .5, () => ({ dur: .5 })), { bars: bars(2) }).notes, gap = l => l[3].start - l[2].start - l[2].dur; assert.ok(gap(same) > .015); near(gap(step), 0, 1e-9);
   const [long, short] = [2, .4].map(d => express(line(3, d), { bars: bars(3) }).notes[1].swell); assert.ok(long > 1 && long <= 2); assert.equal(short, 0);
 });
-
+test('a comma in the score is a breath: the note before it ends sooner, the next one comes in time, and the singer begins it anew', () => {
+  const e = line(8, 1, i => ({ id: 'tenor', note: 60 + i % 3, dur: 1, ...(i === 3 && { breath: true }) })), { notes } = express(e, { bars: bars(4) }), gap = i => notes[i + 1].start - notes[i].start - notes[i].dur; near(gap(3), .3, .02); for (const i of [0, 1, 4, 5]) near(gap(i), 0, .03); near(express(line(8, .5, i => ({ dur: .5, ...(i === 3 && { breath: true }) })), { bars: bars(2) }).notes[3].dur, .35, .02);
+  const sung = notes.map(n => ({ note: n.e.note, at: n.start, dur: n.dur })), own = sing(sung, throats(sung), 'tenor', 0); assert.deepEqual(sung.map(n => !!own.get(n).early), [0, 1, 2, 3, 4, 5, 6, 7].map(i => i === 0 || i === 4));
+});
 test('the players sit as on the stage: the first violins at the left, the basses at the right, the drums at the back', () => {
   const e = bands.find(b => b.kind === 'orchestra' && b.players.some(p => p.inst === 'double-bass') && b.players.some(p => p.inst === 'timpani')), ids = ['violin', 'violin', 'double-bass', 'timpani'], { room, of } = placesOf(ids.map(id => ({ id })), e); assert.equal(room, 'hall'); assert.ok(of(0).pan < of(2).pan); assert.ok(of(3).far > of(0).far); assert.ok(of(0).players > 3); assert.equal(of(3).players, 1); assert.ok(of(0).spread > 0);
 });
