@@ -4,6 +4,7 @@ C:Traditional, China
 % Notes: John Barrow, Travels in China, London 1804, page 316, "Moo-lee-wha", written down by a Mr. Hittner of the British embassy.
 % Scan: https://archive.org/details/travelsinchinaco00barr  Public domain. Typed by hand from the scan, and read a second time. In bar 7 of the print the first note of the last pair has no beam, so the bar is too long, and it is read here as the others.
 % Who plays is our choice: the print has the tune only. Barrow says that a Chinese band plays the same tune together, in unison or in octaves.
+% The print has a rest at the end of bar 2. The strings of the pipa ring over it.
 % Tempo: the print has no number. 88 quarter notes in a minute is our choice.
 %%setbarnb 1
 M:4/4
@@ -20,5 +21,5 @@ V:E
 z8 | z8 | !mp!(B2Bd) (egge) | (d2de) d4 | (d2d2) (d2Bd) | e2e2 d4 | (B2AB) (d2BA) | (G2GA) G4 |
 (BAGB) A3B | (d2eg) d4 | (A2Bd) (ABGE) | D4 E2G2 | (A3B) (GAGE) | D8 |]
 V:P
-!mf!B2Bd egge | d2de d2z2 | B2Bd egge | d2de d2dd | d2d2 d2Bd | e2e2 d2dd | B2AB d2BA | G2GA G2GG |
+!mf!B2Bd egge | d2de d4 | B2Bd egge | d2de d2dd | d2d2 d2Bd | e2e2 d2dd | B2AB d2BA | G2GA G2GG |
 BAGB A3B | d2eg d2dd | A2Bd ABGE | D2DD E2G2 | A3B GAGE | D4 z4 |]

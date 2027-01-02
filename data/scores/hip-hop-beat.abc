@@ -14,17 +14,17 @@ Q:1/4=90
 %%percmap e 40
 V:T name="Turntable" clef=perc
 V:R name="Rhodes piano" clef=treble loud=-3
-V:B name="Electric bass" clef=bass loud=-1
+V:B name="Electric bass" clef=bass loud=-2
 V:H name="SP-1200, hi-hats" clef=perc loud=-3
 V:S name="SP-1200, snare drum" clef=perc loud=-1
-V:K name="SP-1200, bass drum" clef=perc loud=-1.5
+V:K name="SP-1200, bass drum" clef=perc loud=-2.5
 K:Dm
 V:T
 z16 | z16 | z16 | z16 | z16 | z16 | z16 | z16 |
 z8 z4 !mf!c2e2 | z8 d4 g4 | z8 z4 c2e2 | ^g6 z2 z8 |]
 V:R
-z16 | z16 | z16 | z16 | !mp![FAce]8- [FAce]2z2 z4 | [FABd]8- [FABd]2z2 z2[FABd]2 | [FAce]8- [FAce]2z2 z4 | [EGBd]6z2 [EGB^c]6z2 |
-[FAce]8- [FAce]2z2 z2[FAce]2 | [FABd]8- [FABd]2z2 z2[FABd]2 | [EGBd]6z2 [EGB^c]6z2 | [FAce]8 z8 |]
+z16 | z16 | z16 | z16 | !mp!z2[FAce]8 z2 z4 | z2[FABd]8 z2 z2[FABd]2 | z2[FAce]8 z2 z4 | z2[EGBd]4z2 z2[EGB^c]4z2 |
+z2[FAce]8 z2 z2[FAce]2 | z2[FABd]8 z2 z2[FABd]2 | z2[EGBd]4z2 z2[EGB^c]4z2 | [FAce]8 z8 |]
 V:B
 z16 | z16 | !f!D,,3D,,2z F,,2z A,,,2z3 C,,2 | G,,,3G,,,2z B,,,2z D,,2F,,2z3 | D,,3D,,2z F,,2z A,,,2z3 C,,2 | G,,,3G,,,2z B,,,2z D,,2F,,2z3 | D,,3D,,2z F,,2z A,,,2z3 F,,2 | E,,3E,,2z G,,2 A,,,3A,,,2z ^C,,2 |
 D,,3D,,2z F,,2z A,,,2z3 C,,2 | G,,,3G,,,2z B,,,2z D,,2F,,2z3 | E,,3E,,2z G,,2 A,,,3A,,,2z ^C,,2 | D,,8 z8 |]
@@ -33,7 +33,7 @@ V:H
 g2g2 g2g2 g2g2 gg^g2 | g2g2 g2g2 g2g2 g2g2 | g2g2 g2g2 g2g2 gg^g2 | ^g4 z4 z8 |]
 V:S
 !f!z4c4 z4c4 | z4c4 z4c3!mp!c | z4!f!c4 z4c4 | z4c4 z4c3!mp!c | z4!f!c4 z4c4 | z4c4 z4c3!mp!c | z4!f!c4 z4c4 | z4c4 z4c3!mp!c |
-z4!f!c4 z4c4 | z4c4 z4c3!mp!c | z4!f!c4 z4c4 | c4 z4 z8 |]
+z4!f!c4 z4c4 | z4c4 z4c3!mp!c | z4!f!c4 z4c4 | z16 |]
 V:K
 !f!F3F4z2F4zF2 | F3F4z2F2F4z | F3F4z2F4zF2 | F3F4z2F2F4z | F3F4z2F4zF2 | F3F4z2F2F4z | F3F4z2F4zF2 | F3F4zF3F4z |
-F3F4z2F4zF2 | F3F4z2F2F4z | F3F4zF3F4z | F4 z4 z8 |]
+F3F4z2F4zF2 | F3F4z2F2F4z | F3F4zF3F4z | !mf!F4 z4 z8 |]
