@@ -5,12 +5,12 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 | Style | Technique | Period |
 | --- | --- | --- |
 | `ages` | Of its time: each part in the style of its period, on the sheet of `studio` | all |
-| `woodcut` | one set of black strokes around the form, a block of ochre for wood, one of red for sound | until 1649 |
-| `copper` | one set of fine lines along the form, never solid black, a wash of bistre on wood | 1650 to 1799 |
-| `chromo` | a flat yellow under red, blue and dark dots, which are brown only on wood | 1800 to 1899 |
+| `woodcut` | one set of black strokes around the form, a block of soft green for paint and cloth, one of ochre for wood, one of red for sound | until 1649 |
+| `copper` | one set of fine raspberry lines along the form, never solid, washes of sea green, and of bistre on wood | 1650 to 1799 |
+| `chromo` | flat yellow and violet under red, green and violet dots, and brown ones only on wood | 1800 to 1899 |
 | `poster` | flat inks with hard borders, no outlines | 1900 to 1945 |
-| `sleeve` | black halftone photograph and flat color | 1946 to 1967 |
-| `panel` | front of a synthesizer, true colors, red lights | 1968 to 1999 |
+| `sleeve` | black halftone photograph, flat green and yellow | 1946 to 1967 |
+| `panel` | front of a synthesizer, true colors, yellow lights | 1968 to 1999 |
 | `studio` | photograph on a gray sweep, true colors | since 2000 |
 
 ## How a style is made
@@ -18,9 +18,9 @@ A style is one file in `src/styles/`. The engine draws the scene once into buffe
 ```js
 export default {
   id, name, note, scheme: 'light' /* or 'dark' */,
-  css: { paper, ink, soft, signal, font, label, size, 'label-size', line, display, 'head-weight', 'key-white', 'key-black' },
+  css: { paper, ink, soft, second, signal, font, label, size, 'label-size', line, display, 'head-weight', 'key-white', 'key-black' },
   light: [-.6, .7, .3], edge: { sil, part, crease, creaseCos, jump }, fine: .5, ss: 2, aoRadius: .05, glow: 0, reach: 12,
-  roles: roles(ink, sound, other, edge), uniforms: { uPaper: paper }, paint: `vec3 paint(G g, vec2 px){ ... }`,
+  roles: roles(ink, sound, other, edge), uniforms: { uPaper: paper, uFirst, uSecond: second }, paint: `vec3 paint(G g, vec2 px){ ... }`,
 };
 ```
 
@@ -35,21 +35,30 @@ export default {
 - `line` is how strong the style draws the thin lines of a small picture on the page, as of the fingers in "Play along": more than 1 for a woodcut, less for a copperplate.
 - Fonts: add the family to the list in `index.html` and end each stack with `type(name, rest)`: it adds Libertinus Serif for ♭, ♮ and ♯. The browser gets the file of a font only when a style uses it.
 
-## Paper and brown
+## Two colors, and one for sound
 
-Most instruments are wood, so brown comes by itself. The paper, the ink, the buttons and the shadows are therefore not brown, and brown stands only on wood (`wood(g.mat)`). Each style has a paper of its own, and only one of them is a warm cream:
+Each style has a pair of colors that no other style has. The **first** color is the ink: letters, buttons, lines, and the large things that somebody has painted (`M.paint`), such as the hat of the MetroGnome, and dark clothes. The **second** one stands beside it on other large things: cloth and leather (`M.leather`), light clothes, felt, the land on the map, the floor or the disc, and a strip below each button that is on. In a painting style `uFirst` is the first color and `uSecond` the second one as they look on a thing, often lighter than on the page. Then there is one color for **sound**, which nothing else has.
 
-| Style | Paper | Ink | Brown |
-| --- | --- | --- | --- |
-| `woodcut` | pale rag paper | black | a flat block of ochre on wood, but not on spruce, and a darker one on the stump of the MetroGnome |
-| `copper` | white with a little blue | black | a pale wash on wood |
-| `chromo` | white card | dark blue | the dark dots on wood |
-| `poster` | night blue | cream | the dark side of wood, and dark wood |
-| `sleeve` | cream | black | none: the photograph is black |
-| `panel` | black | white | the true colors of wood, varnish a little darker |
-| `studio` | gray | black | the true colors of wood |
+| Style | First | Second | Sound | Paper | Brown |
+| --- | --- | --- | --- | --- | --- |
+| `woodcut` | black | soft green | red | pale rag paper | a flat block of ochre on wood, but not on spruce, and a darker one on the stump of the MetroGnome |
+| `copper` | raspberry red | sea foam, a pale green | violet | white with a little green | a pale wash on wood |
+| `chromo` | violet | leaf green | cold pink red | white card | the dark dots on wood |
+| `poster` | salmon pink | blue, also the paper | yellow | night blue | the dark side of wood, and dark wood |
+| `sleeve` | dark green | sun yellow | vermilion | warm cream | none: the photograph is black |
+| `panel` | turquoise | magenta | yellow light | black | the true colors of wood, varnish a little darker |
+| `studio` | wine red | dark gray | violet light | gray | the true colors of wood |
+| `ages` | petrol, a dark blue green | old rose | as in the style of each part, and violet light | gray, the sweep of `studio` | as in the style of each part |
 
-A new style keeps this. Look at it beside the others with "Compare styles", and look at its color of sound beside wood and beside brass, also as a person sees it who does not see red and green well. On the paper, `ink` has a contrast of at least 7 to 1, and `soft` and `signal` of at least 4.5 to 1.
+Some pairs have a source in the prints of their time. Books of the 16th and 17th centuries are printed in black and red, so there red is what sounds. Gilles Demarteau printed [Pastorale](https://www.metmuseum.org/art/collection/search/414872), 18th century, "in red and black ink". The dark violet stands in [La Loïe Fuller](https://collections.lacma.org/object/60105) by Jules Chéret, 1893. Turquoise are the buttons of the Yamaha DX7, 1983. The other colors are our own choice.
+
+- **Brown is for wood** (`wood(g.mat)`), and for nothing else. Most instruments are wood, so brown comes by itself. Leather, cloth and painted things are never drawn as varnish. The few instruments with brown leather all around them, such as the oboe da caccia, take the hint of a wood in their model.
+- Blue is the second color of `poster` and of no other style, and never the color of sound: blue notes beside wood are blue and brown again.
+- In `studio` and `panel` light and shadow make a color darker. A dark orange, yellow or rose is brown, so the two colors there are cool ones.
+- The hat of the MetroGnome is never red beside his white beard. So `copper` gives paint the second color, and cloth a light wash of the first one. In `woodcut` it is soft green.
+- The papers differ from each other, and only one of them is a warm cream.
+
+A new style keeps this. Look at it beside the others with "Compare styles", and look at its color of sound beside wood, beside brass and beside both colors, also as a person sees it who does not see red and green well. Violet, blue green and a strong yellow stay clear there beside wood, and red and orange less so: the red of `woodcut` beside ochre is the nearest pair. On the paper, `ink` has a contrast of at least 7 to 1, and `soft` and `signal` of at least 4.5 to 1. `node --test tools/colors.test.mjs` calculates it.
 
 ## Light patterns
 
@@ -69,7 +78,7 @@ Models use the names of `src/core/materials.js`. The accent and the tone of a pa
 
 A second number says how light lies on a thing, and it changes no color: `g.soft` is `S_WOOL` (also linen, a rope and moss), `S_WORN` (old leather and wood that hands have used for long, also skin), `S_HAIR`, or 0 for all other things. A model asks for it with `soft(M.paint, 'wool')`, or with `softly({ wool: ['paint'] })` for all that it makes. So the blue of the hat of the MetroGnome has its one ink in each style, but it is felt and not lacquer. `shine()` is 0 on a soft thing, in each style. The two styles that look like color photographs, `panel` and `studio`, give it `supple()` from `lib.js` in place of gloss: light that goes a little around the form, and light on the short fibres at the outline of wool and hair. `g.nap` has the fine spots of felt and leather and the lines along hair, from -1 to 1. It is 0 if the mesh has no `aNap`, see [MODELS.md](MODELS.md#rules-for-both). Instruments with varnish, lacquer and plastic stay hard.
 
-`M_RED` is for a red thing that is no wood, such as a toadstool: varnish is brown in some styles. It is a warm red, never the color of sound, and it gets no block, wash or brown of wood. `M_SILVERED` is dead wood that the weather has turned gray. It is a warm gray, and no metal. `M_TAN` is the skin of somebody who works outside: a light, warm tan. A tone below .8 is a place that gets more sun, such as the nose. It is never brown, which is for wood, and never red. `M_GRIZZLED` is hair that turns gray. Small parts have both, so each style needs them as one clear tone: a tint of its paper, a few more lines, or a flat stone without dots.
+`M_PAINT` has the first color of the style and `M_CLOTH`, which is cloth and leather, the second one. Their tone says only how dark they are. `M_RED` is for a red thing that is no wood, such as a toadstool: varnish is brown in some styles. It is a warm red, never the color of sound, and it gets no block, wash or brown of wood. `M_SILVERED` is dead wood that the weather has turned gray. It is a warm gray, and no metal. `M_TAN` is the skin of somebody who works outside: a light, warm tan. A tone below .8 is a place that gets more sun, such as the nose. It is never brown, which is for wood, and never red. `M_GRIZZLED` is hair that turns gray. Small parts have both, so each style needs them as one clear tone: a tint of its paper, a few more lines, or a flat stone without dots.
 
 `M_WALL` is the walls of a fairy tower. Each style has one calm ink for them, `uWall`: ochre for the stump, gray for the stone column, and no brown in any other style. This ink is at least 15 steps of lightness (L*, from 0 to 100) from the paper and the floor of its style and from the sheet of `studio`, with a contrast of at least 1.5. So the tower is one clear body when it is only 40 pixels high, and also for a person who sees no colors. It is not the color of the players, and never the color of sound. Do not draw more lines on the walls to make them clear. `node --test tools/tower.test.mjs` checks the ink of each style.
 
