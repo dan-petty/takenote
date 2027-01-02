@@ -1,0 +1,57 @@
+// "Practice this part" in the room "Play along": a piece of the Stage and the Score on the instrument of the visitor. Which part he gets and what the page says about it are here. Where a part lies well is in core/voices.js, what sounds is in core/band.js, and the room itself is play.js.
+import { BAND, OTHERS } from '../../core/band.js';
+import { spoken } from '../../core/choice.js';
+import { button, cite, el } from '../../core/notes.js';
+import { wayName } from '../../core/score.js';
+import { offered, placesOf, voiceName } from '../../core/voices.js';
+
+/** A piece of the Stage with what the room asks of each piece. Its tempo is a part of the one in the score. */
+export const workOf = p => ({ ...p, work: true, tempo: { calm: .6, usual: 1 } });
+/** Its name in the list, as above the score. */
+export const titled = p => (p.own ? p.name : `${p.composer.split(' ').at(-1)}: ${p.name}`);
+/** Who has never chosen an instrument gets the one of the part: a violin for violin-2, and a French horn for a natural horn. Or nothing, when nobody in the room is like him. */
+export const playerFor = (part = '') => { const all = [...BAND, ...OTHERS], id = part.replace(/-\d+$/, ''), kind = s => s.split('-').at(-1); return all.find(q => q === id) ?? all.find(q => kind(q) === kind(id)); };
+
+const known = new WeakMap(); // score -> who -> what offered() says: a large score takes a phone half a second
+/**
+ * The part that x gets, or null when no part lies well for him. part: the name of the one that he wants, or ''. place: the number of the place that he wants, from 1, or 0.
+ * Returns { part: see partOfScore(), name: of its voice, all: [[name, text]], all that he can take, places: [[number, text]], where his part lies well, and 0 is the whole piece, place: the number of the one that he gets, lost: the voice that he wanted, when it does not lie well, wide: the part lies well only in places, span: [first bar, last bar], or null for the whole piece }.
+ */
+export function taken({ x, piece, score, rows, easy, part, place = 0 }) {
+  const offers = known.get(score) ?? new Map(), places = placesOf(piece, score); known.set(score, offers); if (!offers.has(x.id)) offers.set(x.id, offered(x, score, rows, { easy, lead: piece.lead, places })); const all = offers.get(x.id), nameOf = o => voiceName(score, o.n); if (!all.length) return null;
+  const its = all.find(o => nameOf(o) === part), one = its ?? all[0], k = one.some[place - 1] ? place : one.whole ? 0 : one.some.findIndex(Boolean) + 1;
+  return { part: k ? one.some[k - 1] : one.whole, name: nameOf(one), place: k, span: k ? places[k - 1].bars : null, all: all.map(o => [nameOf(o), score.voices[o.n].name]), places: [...(one.whole ? [[0, 'The whole piece']] : []), ...places.flatMap((p, i) => (one.some[i] ? [[i + 1, `${p.name}, ${barsOf(p.bars).toLowerCase()}`]] : []))], lost: its ? null : score.voices.find((_, i) => voiceName(score, i) === part) ?? null, wide: !one.whole };
+}
+
+// ---- the ear ----
+/** So many seconds the ear needs of a tone to know its pitch, and of one below C3: see docs/SOUND.md. */
+const LONG = .12, DEEP = .15, C3 = 48, SOME = .1 /* of the notes: fewer short ones are not worth a word */;
+/** The notes that the page can judge. tones: of program(). */
+export const judged = tones => tones.filter(n => n.d > (n.midi < C3 ? DEEP : LONG) - 1e-3);
+
+// ---- the words ----
+/** "Bars 92 to 99". An upbeat belongs to the bar after it. */
+export const barsOf = ([a, b]) => { const from = Math.max(1, a); return b > from ? `Bars ${from} ${b === from + 1 ? 'and' : 'to'} ${b}` : `Bar ${from}`; };
+/** A voice in a sentence: "the second violin", "the left hand of the grand piano", "the sopranos of the choir". */
+export const voiceIn = ({ name }) => { const [, high] = /^Choir \((\w+)\)$/.exec(name) ?? []; if (high) return `the ${high}${/s$/.test(high) ? 'es' : 's'} of the choir`; const [, who, side] = /^(.+?),? \(?(right|left) hand\)?$/.exec(name) ?? []; return side ? `the ${side} hand of ${spoken(who)}` : spoken(name); };
+/** A player in a sentence: "for a tuba", "for an oboe", "when you whistle". */
+export const forHim = x => { const name = spoken(x.name).replace(/^the | \(.*\)$/g, ''); return x.like ? `when you ${x.id === 'whistling' ? 'whistle' : 'hum or sing'}` : `for ${/^[aeio]|^u[^k]/i.test(name) && !/^eu/i.test(name) ? 'an' : 'a'} ${name}`; };
+export const nobody = x => `This piece has no part ${x.like ? `${forHim(x).replace('when', 'that').replace('you', 'you can')}` : forHim(x)}. Choose another piece or another instrument.`;
+const COUNT = ['', 'an octave', 'two octaves', 'three octaves', 'four octaves'], way = n => (n > 0 ? 'higher' : 'lower');
+/** Why he does not see the part that he asked for, or nothing. */
+export const instead = ({ who, lost }) => lost && `The part of ${voiceIn(lost)} does not lie well ${forHim(who)}. Here is another one.`;
+/** What he needs to know before the first bar. c: what the room knows, see chosen() in play.js. alone: nobody else plays. */
+export function before({ who, part, score, page: { row, first, chords }, hands, wide, from, last, notes }, alone) {
+  const voice = voiceIn(score.voices[part.n]), up = (part.move - part.band) / 12, drum = !first.letter, comma = row.bars.some(b => b.els.some(e => e.decoration?.includes('breath')));
+  return [wide && `The whole part does not lie well ${forHim(who)}. Here are the bars that do.`, part.rhythm ? `You play the rhythm of ${voice}.` : `You ${{ humming: 'hum', whistling: 'whistle' }[who.id] ?? (who.section === 'voice' ? 'sing' : 'play')} the part of ${voice}${part.own ? ', as it stands in the score' : up ? `, ${COUNT[Math.abs(up)]} ${way(up)}` : ''}.`, part.band && `${alone ? 'The music is' : 'The whole band plays'} in another key, ${wayName(part.band)} ${way(part.band)}, so that your part lies well.`,
+    alone ? 'Nobody else plays, so the MetroGnome clicks softly.' : part.rhythm ? 'Everybody plays with you.' : 'Everybody else plays.', chords && 'There are chords in this part, and you see only their highest notes.', /^(winds|brass|voice)$/.test(who.section) && !comma && 'Breathe when you need to.',
+    !drum && !hands?.notes.length /* else the cards say it */ && `Your notes: ${notes.join(' ')}.`, `${barsOf([from, last])}.`, first.bar > Math.max(1, from) && `You rest first, and you begin in bar ${first.bar}.`, !drum && `The first note is ${first.letter}${first.piano ? `. A piano calls it ${first.piano}` : ''}.`].filter(Boolean).join(' ');
+}
+/** What the page can hear, when it listens. show: of program(). */
+export function hearing({ tones, doubled }, { from, last }) {
+  const short = tones.length - judged(tones).length, [[a, b] = []] = doubled, all = doubled.length === 1 && a <= Math.max(1, from) && b >= last;
+  return [short === tones.length ? 'These notes are too fast for the page at this tempo, so it does not listen.' : short > SOME * tones.length && 'Some notes are too fast for the page. It listens to the long ones.',
+    doubled.length && (all ? 'Use headphones here. Somebody in the band plays your notes.' : `Use headphones here. Somebody in the band plays your notes${doubled.length > 2 ? ' in some bars' : ` in ${doubled.map(d => barsOf(d).toLowerCase()).join(' and ')}`}.`)].filter(Boolean).join(' ');
+}
+/** About the music, for the end of the panel. */
+export const aboutWork = (p, open) => [el('h3', {}, titled(p)), el('p', {}, `${p.own ? '' : `${p.composer}, ${p.year}. `}${p.bars}.`), el('p', {}, p.listen), el('p', {}, button('See the score', () => open({ scene: 'score', arg: p.id }), 'inline')), el('p', {}, 'The notes: ', p.url ? cite({ publisher: p.source, title: p.name, url: p.url }) : p.source, `. ${p.license}.`)];
