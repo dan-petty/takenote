@@ -468,7 +468,7 @@
     "erhu",
     "pipa"
    ],
-   "listen": "Three players, and only one tune. They do not play chords: each one turns the same tune a little in the way of his instrument.",
+   "listen": "Three players, and only one tune. They do not play chords. Each one plays the same tune a little differently, as it suits the instrument.",
    "places": [
     {
      "bar": 1,
@@ -493,7 +493,7 @@
    ],
    "left": "There are other versions of this tune. Barrow writes that a band plays one tune together, so our three players do that. Who plays and how fast is our choice.",
    "respect": {
-    "text": "This is how a traveler wrote the tune down in 1804. Five lines show the steps, and not the slides and small turns between them.",
+    "text": "A member of a British embassy heard this song in China and wrote it down, and a travel book of 1804 printed it like this. Five lines show the steps, and not the slides and small turns between them.",
     "source": [
      "John Barrow, Travels in China, page 316",
      "https://archive.org/details/travelsinchinaco00barr"
@@ -1066,7 +1066,7 @@
     "tenor",
     "ukulele"
    ],
-   "listen": "The singers say farewell. When the steel guitar joins, listen how it never jumps to a note: it slides.",
+   "listen": "The singers say farewell. When the steel guitar joins, listen how it slides into the long notes.",
    "places": [
     {
      "bar": 1,
@@ -1306,7 +1306,7 @@
      "listen": "The violin takes the tune, and the bandoneon only marks the beat."
     }
    ],
-   "left": "The edition is for piano. The right hand goes to bandoneon and violin here, and the chords of the bandoneon in bars 17 to 20 are written for this page. The tempo is our choice.",
+   "left": "The edition is for piano. The right hand goes to bandoneon and violin here. In places the bandoneon also has the tune one octave lower, and its chords in bars 17 to 20 are written for this page. The tempo is our choice.",
    "source": "Tony Wilkinson, 2010, in IMSLP, typed by hand",
    "url": "https://imslp.org/wiki/El_Choclo_(Villoldo,_%C3%81ngel_Gregorio)",
    "license": "CC BY 3.0",
@@ -1395,7 +1395,7 @@
     "uilleann-pipes",
     "violin"
    ],
-   "listen": "Count with the drum: the jig has three quick notes for each step, and the reel has four. All play the same tune, and nobody has another one.",
+   "listen": "Count with the drum: the jig has three quick notes for each step, and the reel has four. Fiddle, whistle and pipes all play the same tune.",
    "places": [
     {
      "bar": 1,
@@ -1421,6 +1421,13 @@
     }
    ],
    "left": "Only the tunes are taken, and not the piano part of Selena O'Neill. Players add their own turns and small notes, which no book shows. The drum is written for this page.",
+   "respect": {
+    "text": "Tunes travel. This jig may have come from England, and this reel from Scotland. Players in Ireland made both their own.",
+    "source": [
+     "Miss McLeod's Reel, The Session",
+     "https://thesession.org/tunes/75"
+    ]
+   },
    "source": "The tunes of numbers 12 and 34 in \"Popular Selections from O'Neill's Dance Music of Ireland\", Chicago 1910, a scan of the New York Public Library, typed by hand",
    "url": "https://archive.org/details/popularselection00onei",
    "license": "Public domain",
@@ -1438,14 +1445,14 @@
   {
    "id": "silent-film",
    "name": "Three scenes of a silent film",
-   "composer": "J. Bodewalt Lampe",
+   "composer": "Franz von Suppé and J. Bodewalt Lampe",
    "year": 1914,
    "kind": "Marches, circus and film",
    "bars": "No. 89, bars 1 to 8; No. 96, bars 1 to 8; No. 98, upbeat and bars 1 to 16",
    "ids": [
     "upright-piano"
    ],
-   "listen": "A silent film was never silent: a pianist sat in the cinema and had a book with music for each kind of scene. Here are three pages of such a book. Which one is for the villain?",
+   "listen": "Silent films almost always had live music. A pianist sat in the cinema, often with a book that had a piece for each kind of scene. Here are three pieces from such a book. Which one is for the villain?",
    "places": [
     {
      "bar": 1,
@@ -1464,7 +1471,7 @@
      "listen": "The horsemen come. In the right hand you hear the hooves."
     }
    ],
-   "left": "The three pieces stand on pages 38, 42 and 43 of the book. Their order and their tempo are our choice. Wikipedia says that it is not clear whether Lampe made the first piece or only wrote it down.",
+   "left": "The three pieces stand on pages 38, 42 and 43 of the book, and the repeats are left out. Their tempo is our choice. Lampe made the book. It is not clear whether the first piece is his own. The third one is from \"Light Cavalry\" by Franz von Suppé.",
    "source": "Remick Folio of Moving Picture Music, vol. I, New York and Detroit 1914, a scan of the University of Illinois, typed by hand",
    "url": "https://archive.org/details/remickfolioofmov00newy",
    "license": "Public domain",
@@ -1472,6 +1479,10 @@
     [
      "Mysterioso Pizzicato, Wikipedia",
      "https://en.wikipedia.org/wiki/Mysterioso_Pizzicato"
+    ],
+    [
+     "Silent film, Wikipedia",
+     "https://en.wikipedia.org/wiki/Silent_film"
     ]
    ]
   },
@@ -1514,7 +1525,7 @@
      "listen": "The harmony wanders, comes home, and ends with one short chord."
     }
    ],
-   "left": "The words are left out. Cornet, piano and bass follow the print. Clarinet, trombone, banjo and drums are written for this page over its chords. The tempo is our choice.",
+   "left": "The words by Cecil Mack are left out. Cornet, piano and bass follow the print. Clarinet, trombone, banjo and drums are written for this page over its chords. The tempo is our choice.",
    "source": "Harms, New York 1923, a scan of Johns Hopkins University, typed by hand",
    "url": "https://archive.org/details/carner_6_297",
    "license": "Public domain",
@@ -1785,7 +1796,7 @@
      "listen": "A hand moves a record to and fro in the gaps."
     }
    ],
-   "left": "Many hip-hop beats are made from short pieces of old records. This one has none, and its drums have a pattern of their own.",
+   "left": "Many hip-hop beats are made from short pieces of old records. This one has none: every stroke and every note of it was written for this page.",
    "also": [
     [
      "Boom bap, Wikipedia",
