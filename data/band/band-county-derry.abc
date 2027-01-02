@@ -12,17 +12,17 @@ V:Hp name="Celtic harp" clef=treble loud=-4
 V:Vc name="Cello" clef=bass loud=-3
 K:Eb
 V:Vn
-!p!DEF | G3F GcBG | FEC2 z!breath!EGA | B3c BGEG | F4 zDEF |
+!p!DEF | G3F GcBG | FEC2 zEGA | B3c BGEG | F4 zDEF |
 G3F GcBG | FEC=B, !breath!CDEF | G3A GFEF | E4 z!mf!Bcd |
-e3d dcBG | BGE2 z!breath!Bcd | e3d dcBG | F4 z!<(!BBB!<)! |
+e3d dcBG | BGE2 zBcd | e3d dcBG | F4 z!<(!BBB!<)! |
 !f!g3f fece | BGE2 zDEF | !p!GcBG FECD | E4- E |]
 V:Hp
-!p!z3 | G,B,EB, G,B,EB, | A,CEC A,CEC | G,B,EB, G,B,EB, | A,B,DB, A,B,DB, |
-G,B,EB, G,B,EB, | CFDF CECE | G,B,EB, F,B,DB, | G,B,EB, G,B,EB, |
-!mp!G,CEC G,DGD | G,B,EB, G,B,EB, | CEAE G,B,EB, | A,B,DB, A,B,DB, |
-!mf!B,EGE A,CEC | G,B,EB, A,B,DB, | !p!B,G,B,E CFA,D | [E,G,B,E]4- [E,G,B,E] |]
+!p!z3 | G,B,EB, G,B,EB, | A,CEC A,CEC | G,B,EB, G,B,EB, | A,B,DB, A,B,F,B, |
+G,B,EB, G,B,EB, | CFDF CG,CE | G,B,EB, F,A,B,D | G,B,EB, G,B,FB, |
+!mp!G,CEC G,DGD | G,B,EB, G,B,EB, | CEAE G,B,EB, | A,B,DB, A,B,FB, |
+!mf!B,EGE CEAE | G,B,EB, A,B,F,B, | !p!B,G,B,E CFA,D | [E,G,B,E]4- [E,G,B,E] |]
 V:Vc
-!p!z3 | E,6E,2 | A,,4 C,2D,2 | E,4 G,,4 | B,,4 B,,4 |
+!p!z3 | E,6E,2 | A,,4 C,4 | E,4 G,,4 | B,,4 B,,4 |
 E,4 E,2C,2 | A,,2G,,2 C,2A,,2 | B,,4 B,,4 | E,4 E,2D,2 |
 !mp!C,4 B,,4 | G,,4 E,4 | A,,4 E,4 | B,,4 B,,2D,2 |
 !mf!E,4 A,,4 | E,4 B,,4 | !p!E,2G,,2 A,,2B,,2 | E,4- E, |]
