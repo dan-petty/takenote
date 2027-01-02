@@ -30,9 +30,11 @@ export function howWell(x, { result = null, loud = 0, silent = false, want = '',
 const LOOKS = { squeak: 'The zigzag is a squeak.', split: 'The zigzag is a start that cracked.', scratch: 'The zigzag is a scratch of the bow.', other: 'A letter in the ring is the note that the page heard.', octave: 'An 8 is the right note in another octave.', early: 'A dot left of its ring came early.', late: 'A dot right of its ring came late.', high: 'A dot above its ring was high.', low: 'A dot below its ring was low.', missed: 'An empty ring: the page heard no tone, or it is not sure.' }; LOOKS.unsure = LOOKS.missed;
 /** kind: the sign that the words speak of. An empty ring always stands there, so it is always explained. */
 export const legend = (signs, kind, all) => [...new Set([kind, ...signs.filter(s => all || /missed|unsure/.test(s))].filter(Boolean).map(s => LOOKS[s]))].join(' ');
-/** The words after the piece. r: of report(). notes: of Heard. Returns { good, rest, foot }: the heading, what stands below it, and what stands below the buttons. */
-export function words(r, notes, x, { bar, name }) {
-  const blows = /^(winds|brass|voice)$/.test(x.section), more = [r.extra, r.heard && !r.thing /* one thing at a time */ && volume(volumeOf(notes), blows)].filter(Boolean).join(' '), kind = KINDS[kindOf(x)];
+/** For who answers with his own notes: a kind word, and no number. bars: [[first, last]]. heard: a tone came there. */
+export const thanks = (bars, heard) => (!bars.length ? '' : heard ? 'The page heard your own answers. It gives no marks for them, because every answer is right. Thank you!' : `In ${bars.length > 1 ? 'bars' : 'bar'} ${bars.map(b => b[0]).join(', ').replace(/, (\d+)$/, ' and $1')} you can answer with your own notes. Every answer is right.`);
+/** The words after the piece. r: of report(). notes: of Heard. own: of thanks(). Returns { good, rest, foot }: the heading, what stands below it, and what stands below the buttons. */
+export function words(r, notes, x, { bar, name, own = '' }) {
+  const blows = /^(winds|brass|voice)$/.test(x.section), more = [r.extra, r.heard && !r.thing /* one thing at a time */ && volume(volumeOf(notes), blows), r.heard && own].filter(Boolean).join(' '), kind = KINDS[kindOf(x)];
   return { good: el('h2', {}, r.good), rest: [r.thing && el('p', {}, `${r.thing} ${r.tip}`), more && el('p', {}, more)].filter(Boolean), foot: [r.heard && el('details', {}, el('summary', {}, 'All notes in words'), el('ul', {}, lines(r, { bar, name, tell: k => told(notes[k], { kind, sign: r.signs[k], words: SIGNS }) }).map(t => el('li', {}, t)))),
     el('p', { className: 'late' }, 'The page can be wrong. Your ears and your teacher know more.', r.from.length > 0 && [' The tip is from ', ...r.from.flatMap((f, i) => [i ? ' and ' : '', cite(f)]), '.'])].filter(Boolean) };
 }
