@@ -22,7 +22,7 @@ export default {
   'bass-baritone': singer({ high: 1.86, foot: .26, tone: .2, ring: [1.07, .16], hands: [[-.48, 1.16, .3], [.48, 1.16, .3]] }),
   bass: singer({ high: 1.88, foot: .3, tone: .1, dress: 'tails' }),
   'boy-soprano': singer({ high: 1.4, foot: .26, tone: .92, dress: 'doublet' }),
-  choir: singer({ high: 1.7, tone: .32 }),
+  choir: singer({ high: 1.7, tone: .6 }),
   'overtone-singing': singer({ high: 1.7, how: 'sit', foot: .34, tone: .5, ring: [.73, .165], hands: [[-.26, .5, .2], [.26, .5, .2]] }),
   beatboxing: singer({ high: 1.75, tone: .45, hands: [[-.045, 1.425, .19], [.4, 1.52, .26]], elbows: [[-1, -.7, 0], [.8, -1, .1]], held: microphone }),
 };
