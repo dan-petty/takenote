@@ -12,7 +12,7 @@ const SECTIONS = { strings: 'Strings', winds: 'Winds', brass: 'Brass', percussio
 export const sections = players => { const all = new Map(); players.forEach((p, i) => all.set(p.section, [...(all.get(p.section) || []), i])); return players.length > MANY && all.size > 1 ? [...all].map(([id, list]) => ({ name: SECTIONS[id] ?? 'Others', list })) : null; };
 const NTH = { I: 'first', II: 'second', 1: 'first', 2: 'second', 3: 'third', 4: 'fourth' };
 /** A name inside a sentence: "the horns", "the first violin", "Henriette Sontag". */
-export const spoken = name => { const [, what, a, b] = /^(.+?) (I|II|[1-4])(?: and ([1-4]))?(?: \(.*\))?$/.exec(name) ?? []; return what ? `the ${NTH[a]}${b ? ` and ${NTH[b]}` : ''} ${called(what)}` : person(name) ? name : `the ${called(name)}`; };
+export const spoken = full => { const name = full.replace(/ in [A-G]( flat)?\b/, ''), [, what, a, b] = /^(.+?) (I|II|[1-4])(?: and ([1-4]))?(?: \(.*\))?$/.exec(name) ?? []; return what ? `the ${NTH[a]}${b ? ` and ${NTH[b]}` : ''} ${called(what)}` : person(name) ? name : `the ${called(name)}`; };
 /** The names of those who are chosen: a whole section counts as one name. */
 const names = (players, set) => (sections(players) ?? [{ list: players.map((_, i) => i) }]).flatMap(({ name, list }) => (name && list.length > 1 && list.every(i => set.has(i)) ? [name] : list.filter(i => set.has(i)).map(i => players[i].name)));
 /** The answers of a line, the longest one first: the page takes the first one for which it has room. So the line never gets a second row, and no name is cut. */

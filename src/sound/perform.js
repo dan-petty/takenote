@@ -93,7 +93,7 @@ export function perform(events, sound, { from = 0, speed = 1, on, off, change, e
   };
   ready().then(mixed).then(go);
   return { stop() { if (over) return; halt(); tape?.stop(); for (const v of voices.keys()) v?.stop?.(); sound.silence?.(); /* a note that was handed over with its length has no end before its time: only this ends a long one at once */ }, look, time: count => spot(here(), count), heard: stamp => (t0 === null ? stands : line(players(ear.at(stamp)))), line: here, place: () => placeOf(blocks, here()), get who() { return blocks[placeOf(blocks, here()).block]?.who ?? null; }, get rests() { return !whole && placeOf(blocks, here()).rests; },
-    change(next) { if (over || !turn) return; wish = { ...wish, ...next }; clearTimeout(due); due = setTimeout(turned, CALM); }, get coming() { if (coming && here() >= coming.at) coming = null; return coming; }, get going() { return !over; }, get waiting() { return !over && t0 === null; } };
+    change(next) { if (over || !turn) return; wish = { ...wish, ...next }; clearTimeout(due); due = setTimeout(turned, CALM); }, get coming() { if (coming && here() >= coming.at - 1e-3) coming = null; return coming; }, get going() { return !over; }, get waiting() { return !over && t0 === null; } };
 }
 /** The instruments of a list of events; two parts of one instrument are one player. */
 function side(events) { const l = []; for (const e of events) if (e.voice !== undefined) l[e.voice] ??= { id: e.id, hand: 'both' }; return l.length ? Array.from(l, v => v ?? { id: '', hand: 'both' }) : [...new Set(events.map(e => e.id))].map(id => ({ id, hand: 'both' })); }
