@@ -5,6 +5,7 @@
    "name": "Come Again",
    "composer": "John Dowland",
    "year": 1597,
+   "kind": "Choir and songs",
    "bars": "The end of the song, \"to see, to hear, to touch, to kiss, to die\"",
    "ids": [
     "soprano",
@@ -47,6 +48,7 @@
    "name": "L'Orfeo, Toccata",
    "composer": "Claudio Monteverdi",
    "year": 1607,
+   "kind": "Orchestra",
    "bars": "The whole piece, once",
    "ids": [
     "natural-trumpet",
@@ -97,11 +99,88 @@
    ]
   },
   {
+   "id": "canon",
+   "name": "Canon in D",
+   "composer": "Johann Pachelbel",
+   "year": 1706,
+   "about": "before",
+   "kind": "Small groups and solo",
+   "bars": "All 57 bars",
+   "lasts": 216,
+   "ids": [
+    "violin",
+    "cello",
+    "harpsichord"
+   ],
+   "lead": "violin",
+   "listen": "Three violins play the same line. The second violin begins two bars after the first, and the third two bars after the second. Under them a bass of eight notes comes 28 times and never changes.",
+   "link": {
+    "search": [
+     "Canon in D by Pachelbel: see and hear each player",
+     "Three violins play the same notes, two bars apart. Listen to one of them alone, follow the printed notes, and take the violin apart."
+    ],
+    "chat": [
+     "Pachelbel: Canon in D, player by player",
+     "Three violins, one tune, two bars apart. Leave one out and hear what is missing."
+    ]
+   },
+   "places": [
+    {
+     "bar": 1,
+     "name": "Eight notes alone",
+     "listen": "The cello and the harpsichord play eight notes. They are the bass of the whole piece."
+    },
+    {
+     "bar": 3,
+     "name": "One, two, three",
+     "listen": "The first violin begins. Two bars later the second one plays the same, and two bars later the third one."
+    },
+    {
+     "bar": 19,
+     "name": "Very fast",
+     "listen": "The first violin plays the fastest notes of the piece, and the two others follow with them."
+    },
+    {
+     "bar": 31,
+     "name": "Three that talk",
+     "listen": "The first violin plays each note several times in short strokes. The two others answer with the same strokes."
+    },
+    {
+     "bar": 47,
+     "name": "Beside the beat",
+     "listen": "The first violin plays between the beats of the bass. Near the end it jumps up and down, from a note to the same note an octave away."
+    }
+   ],
+   "left": "The oldest copy has three violins and a bass for the harpsichord, and no tempo and no signs for loud and soft. The cello and the chords of the harpsichord are additions. Our choice: 63 quarter notes a minute, and a long last note.",
+   "source": "MuseScore, in the collection PDMX by Phillip Long and others. Compared with the oldest copy and with the first print",
+   "url": "https://musescore.com/score/1632191",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Pachelbel's Canon, Wikipedia",
+     "https://en.wikipedia.org/wiki/Pachelbel%27s_Canon"
+    ],
+    [
+     "The oldest copy, Staatsbibliothek zu Berlin",
+     "https://digital.staatsbibliothek-berlin.de/werkansicht/?PPN=PPN728499177"
+    ],
+    [
+     "The first print, 1919, Internet Archive",
+     "https://archive.org/details/ArchivFrMusikwissenschaft011918-19"
+    ],
+    [
+     "The collection PDMX, CC BY 4.0, Zenodo",
+     "https://zenodo.org/records/15571083"
+    ]
+   ]
+  },
+  {
    "id": "cello-suite",
    "name": "Cello Suite No. 1, Prelude",
    "composer": "Johann Sebastian Bach",
    "year": 1720,
    "about": true,
+   "kind": "Small groups and solo",
    "bars": "Bars 1 to 4",
    "ids": [
     "cello"
@@ -136,6 +215,7 @@
    "name": "Brandenburg Concerto No. 4",
    "composer": "Johann Sebastian Bach",
    "year": 1721,
+   "kind": "Orchestra",
    "bars": "First movement, bars 1 to 25",
    "ids": [
     "violin",
@@ -185,6 +265,7 @@
    "name": "Sinfonia of the cantata BWV 29",
    "composer": "Johann Sebastian Bach",
    "year": 1731,
+   "kind": "Orchestra",
    "bars": "Bars 1 to 28, and the first chord of bar 29",
    "ids": [
     "natural-trumpet",
@@ -236,6 +317,7 @@
    "name": "Mass in B minor, Quoniam",
    "composer": "Johann Sebastian Bach",
    "year": 1733,
+   "kind": "Choir and songs",
    "bars": "Bars 1 to 13",
    "ids": [
     "natural-horn",
@@ -277,6 +359,7 @@
    "name": "Music for the Royal Fireworks, La Réjouissance",
    "composer": "George Frideric Handel",
    "year": 1749,
+   "kind": "Orchestra",
    "bars": "The whole piece, once",
    "ids": [
     "natural-trumpet",
@@ -330,6 +413,7 @@
    "name": "Symphony in D major, the crescendo",
    "composer": "Johann Stamitz",
    "year": 1759,
+   "kind": "Orchestra",
    "bars": "First movement, bars 1 to 24",
    "ids": [
     "natural-horn",
@@ -381,6 +465,7 @@
    "name": "String Quartet Op. 33 No. 2, the joke at the end",
    "composer": "Joseph Haydn",
    "year": 1781,
+   "kind": "Small groups and solo",
    "bars": "Last movement, from the upbeat at the end of bar 140 to bar 172",
    "ids": [
     "violin",
@@ -424,6 +509,7 @@
    "name": "Emperor Quartet",
    "composer": "Joseph Haydn",
    "year": 1797,
+   "kind": "Small groups and solo",
    "bars": "Second movement, the first 8 bars",
    "ids": [
     "violin",
@@ -457,10 +543,73 @@
    ]
   },
   {
+   "id": "mo-li-hua",
+   "name": "Mo Li Hua, jasmine flower",
+   "composer": "Traditional, China",
+   "year": 1804,
+   "kind": "Songs and dances of many lands",
+   "bars": "The whole tune, 14 bars",
+   "ids": [
+    "dizi",
+    "erhu",
+    "pipa"
+   ],
+   "lead": "pipa",
+   "listen": "Three players, and only one tune. They do not play chords. Each one plays the same tune a little differently, as it suits the instrument.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "The pipa",
+     "listen": "Plucked strings begin alone."
+    },
+    {
+     "bar": 3,
+     "name": "The erhu joins",
+     "listen": "A bow on two strings plays the same tune, ties the notes together and slides between some of them."
+    },
+    {
+     "bar": 5,
+     "name": "The dizi joins",
+     "listen": "The bamboo flute comes in on top and leaves the small notes out."
+    },
+    {
+     "bar": 9,
+     "name": "The last lines",
+     "listen": "The tune sinks to its lowest note, and after one more turn it ends there."
+    }
+   ],
+   "left": "There are other versions of this tune. Barrow writes that a band plays one tune together, so our three players do that. Who plays and how fast is our choice, and so are the slides of the erhu and the commas, where the player of the dizi breathes.",
+   "respect": {
+    "text": "A member of a British embassy heard this song in China and wrote it down, and a travel book of 1804 printed it like this. Five lines show the steps, and not the slides and small turns between them.",
+    "source": [
+     "John Barrow, Travels in China, page 316",
+     "https://archive.org/details/travelsinchinaco00barr"
+    ]
+   },
+   "source": "John Barrow, Travels in China, London 1804, page 316, typed by hand",
+   "url": "https://archive.org/details/travelsinchinaco00barr",
+   "license": "Public domain",
+   "also": [
+    [
+     "Mo Li Hua, Wikipedia",
+     "https://en.wikipedia.org/wiki/Mo_Li_Hua"
+    ],
+    [
+     "Turandot, Wikipedia",
+     "https://en.wikipedia.org/wiki/Turandot"
+    ],
+    [
+     "The erhu and its slides, for composers, Lan Tung",
+     "https://www.lantungmusic.com/erhu/for-composers/"
+    ]
+   ]
+  },
+  {
    "id": "beethoven-5",
-   "name": "Fifth Symphony",
+   "name": "Fifth Symphony, the beginning",
    "composer": "Ludwig van Beethoven",
    "year": 1808,
+   "kind": "Orchestra",
    "bars": "First movement, bars 1 to 21",
    "ids": [
     "flute",
@@ -509,6 +658,7 @@
    "name": "Fifth Symphony, the whole first part",
    "composer": "Ludwig van Beethoven",
    "year": 1808,
+   "kind": "Orchestra",
    "bars": "First movement, bars 1 to 124, the exposition",
    "of": "beethoven-5",
    "lasts": 72,
@@ -578,6 +728,7 @@
    "name": "Pastoral Symphony, three birds",
    "composer": "Ludwig van Beethoven",
    "year": 1808,
+   "kind": "Orchestra",
    "bars": "Second movement, bars 129 to 132",
    "ids": [
     "flute",
@@ -611,9 +762,10 @@
   },
   {
    "id": "ode-to-joy",
-   "name": "Ninth Symphony, Ode to Joy",
+   "name": "Ninth Symphony, Ode to Joy: the tune",
    "composer": "Ludwig van Beethoven",
    "year": 1824,
+   "kind": "Orchestra",
    "bars": "Fourth movement, bars 92 to 99",
    "ids": [
     "cello",
@@ -645,9 +797,10 @@
   },
   {
    "id": "ode-to-joy-grows",
-   "name": "Ninth Symphony, the Ode to Joy grows",
+   "name": "Ninth Symphony, Ode to Joy: the tune grows",
    "composer": "Ludwig van Beethoven",
    "year": 1824,
+   "kind": "Orchestra",
    "bars": "Fourth movement, bars 92 to 187",
    "of": "ode-to-joy",
    "lasts": 145,
@@ -715,9 +868,10 @@
   },
   {
    "id": "vienna-1824",
-   "name": "Ninth Symphony, the choir",
+   "name": "Ninth Symphony, Ode to Joy: the choir",
    "composer": "Ludwig van Beethoven",
    "year": 1824,
+   "kind": "Choir and songs",
    "bars": "Last movement, bars 541 to 558",
    "ids": [
     "flute",
@@ -767,6 +921,7 @@
    "name": "Winterreise, The Hurdy-Gurdy Man",
    "composer": "Franz Schubert",
    "year": 1827,
+   "kind": "Choir and songs",
    "bars": "Bars 1 to 14",
    "ids": [
     "tenor",
@@ -806,6 +961,7 @@
    "name": "Symphonie fantastique, Dies irae",
    "composer": "Hector Berlioz",
    "year": 1830,
+   "kind": "Orchestra",
    "bars": "Fifth movement, bars 127 to 147",
    "ids": [
     "bassoon",
@@ -841,6 +997,7 @@
    "name": "Symphonie fantastique, March to the Scaffold",
    "composer": "Hector Berlioz",
    "year": 1830,
+   "kind": "Orchestra",
    "bars": "The end, bars 160 to 178",
    "ids": [
     "flute",
@@ -895,6 +1052,7 @@
    "name": "Das Rheingold, the gods enter Valhalla",
    "composer": "Richard Wagner",
    "year": 1854,
+   "kind": "Orchestra",
    "bars": "The last 15 bars of the opera, and one more in which the last chord rings",
    "ids": [
     "piccolo",
@@ -959,6 +1117,7 @@
    "name": "First Symphony, the alphorn",
    "composer": "Johannes Brahms",
    "year": 1876,
+   "kind": "Orchestra",
    "bars": "Fourth movement, bars 30 to 38",
    "ids": [
     "french-horn",
@@ -993,10 +1152,195 @@
    ]
   },
   {
+   "id": "aloha-oe",
+   "name": "Aloha ʻOe, the refrain",
+   "composer": "Queen Liliʻuokalani",
+   "year": 1878,
+   "kind": "Choir and songs",
+   "bars": "The refrain: upbeat and bars 1 to 8",
+   "ids": [
+    "alto",
+    "bass",
+    "double-bass",
+    "lap-steel",
+    "soprano",
+    "steel-string-guitar",
+    "tenor",
+    "ukulele"
+   ],
+   "lead": "soprano",
+   "listen": "The singers say farewell. When the steel guitar joins, listen how it slides into the long notes.",
+   "places": [
+    {
+     "bar": 1,
+     "up": 0.5,
+     "name": "Farewell to you",
+     "listen": "Four voices sing. Guitar, ukulele and bass play along."
+    },
+    {
+     "bar": 5,
+     "up": 0.5,
+     "name": "The steel guitar",
+     "listen": "The bar slides from note to note and trembles on the long ones. The player strikes a note again before it dies. The singers step back."
+    }
+   ],
+   "left": "The singers have no words here. The four voices follow the print, and the guitar has the left hand of its piano. Steel guitar and ukulele are our choice, and so are the tempo and the commas, where the singers breathe. The slides of the steel guitar follow records of this song from 1915 to 1922, which we measured.",
+   "respect": {
+    "text": "Liliʻuokalani wrote this song when she was a princess. Later she was the last queen of Hawaii, and today the song stands for these islands.",
+    "source": [
+     "Aloha ʻOe, Wikipedia",
+     "https://en.wikipedia.org/wiki/Aloha_%CA%BBOe"
+    ]
+   },
+   "source": "Century Music Publishing, New York 1915, page 4, typed by hand",
+   "url": "https://archive.org/details/alohaoefarewellt01lili",
+   "license": "Public domain",
+   "also": [
+    [
+     "Aloha ʻOe, Wikipedia",
+     "https://en.wikipedia.org/wiki/Aloha_%CA%BBOe"
+    ],
+    [
+     "Liliʻuokalani, Wikipedia",
+     "https://en.wikipedia.org/wiki/Lili%CA%BBuokalani"
+    ],
+    [
+     "Aloha ʻOe on two Hawaiian guitars, Pale K. Lua and David K. Kaili, 1915, Library of Congress",
+     "https://archive.org/details/loc-jukebox-11925-aloha-oe"
+    ],
+    [
+     "Steel guitar, Wikipedia",
+     "https://en.wikipedia.org/wiki/Steel_guitar"
+    ]
+   ]
+  },
+  {
+   "id": "gymnopedie-1",
+   "name": "Gymnopédie No. 1",
+   "composer": "Erik Satie",
+   "year": 1888,
+   "kind": "Small groups and solo",
+   "bars": "Bars 1 to 12",
+   "ids": [
+    "grand-piano"
+   ],
+   "lead": "grand-piano",
+   "listen": "Two chords rock to and fro and never come home. The tune begins late, sinks slowly, and stays on one note for a long time.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Two chords",
+     "listen": "A low note, then a soft chord. Only two chords take turns."
+    },
+    {
+     "bar": 5,
+     "name": "The tune",
+     "listen": "It begins after the first beat, climbs a little, and sinks."
+    },
+    {
+     "bar": 9,
+     "name": "One long note",
+     "listen": "The tune stands still for four bars. The chords go on, and now they are loud."
+    }
+   ],
+   "left": "The music goes on after bar 12. The tempo is our choice. In bar 9 the print of 1888 has the sign f, loud, for the chords, so they are loud here.",
+   "source": "Mutopia, after a reprint of the edition of 1888",
+   "url": "https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/SatieE/gymnopedie_1",
+   "license": "CC0 1.0",
+   "also": [
+    [
+     "Gymnopédies, Wikipedia",
+     "https://en.wikipedia.org/wiki/Gymnop%C3%A9dies"
+    ],
+    [
+     "The print of 1888, Wikimedia Commons",
+     "https://commons.wikimedia.org/wiki/File:IMSLP03213-Satie-GymnopediesOrEd.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "mountain-king",
+   "name": "In the Hall of the Mountain King",
+   "composer": "Edvard Grieg",
+   "year": 1888,
+   "kind": "Orchestra",
+   "bars": "Peer Gynt, Suite No. 1, fourth movement, all 88 bars",
+   "lasts": 142,
+   "ids": [
+    "piccolo",
+    "flute",
+    "oboe",
+    "clarinet",
+    "bassoon",
+    "french-horn",
+    "trumpet",
+    "trombone",
+    "bass-trombone",
+    "tuba",
+    "timpani",
+    "cymbals",
+    "bass-drum",
+    "violin",
+    "viola",
+    "cello",
+    "double-bass"
+   ],
+   "lead": "cello",
+   "level": 3,
+   "listen": "One tune comes again and again. It starts low and soft, and it gets higher, louder and faster to the very end. Grieg wrote it for a play, where trolls threaten their guest in a hall inside a mountain.",
+   "link": {
+    "search": [
+     "In the Hall of the Mountain King: watch it get faster",
+     "Plucked basses start on tiptoe, and a whole orchestra ends at full speed. See who plays, hear each player alone, and follow the MetroGnome, who leads."
+    ],
+    "chat": [
+     "In the Hall of the Mountain King, and a gnome leads it",
+     "It starts slowly. It does not stay slow."
+    ]
+   },
+   "places": [
+    {
+     "bar": 1,
+     "name": "On tiptoe",
+     "listen": "After one long note of the horns, low plucked strings and bassoons take turns with the tune, very softly."
+    },
+    {
+     "bar": 26,
+     "name": "The violins pluck",
+     "listen": "Plucked violins take turns with the oboes and the clarinets. The tune sits much higher now, and soon all get louder and a little faster."
+    },
+    {
+     "bar": 50,
+     "name": "All, and faster",
+     "listen": "Now everybody plays, and very loud. The violins and the violas have the tune, and after 16 bars the leader goes faster and faster."
+    },
+    {
+     "bar": 74,
+     "name": "Crash",
+     "listen": "The tune breaks off. Hard single strokes come, with silence between them. Twice a piece of the tune races in, and a roll of the drum leads to the last chord."
+    }
+   ],
+   "left": "The tempo is in part our choice. The score says 138 quarter notes a minute at the start, and later only words: \"a little faster, bit by bit\" in bar 34, \"livelier\" in bar 50, \"faster and faster to the end\" in bar 66. The piano version has the number 154 for bar 50. We go on in small steps to 200. The horns begin without their mutes, and one voice stands for each pair of winds.",
+   "source": "Typed for this page from the handwriting of the composer: his full score of January 1888, in the Bergen Public Library in Norway. Compared with the piano version",
+   "url": "https://imslp.org/wiki/Peer_Gynt_Suite_No.1,_Op.46_(Grieg,_Edvard)",
+   "license": "Public domain",
+   "also": [
+    [
+     "The piano version, Mutopia Project, CC0 1.0",
+     "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1888"
+    ],
+    [
+     "In the Hall of the Mountain King, Wikipedia",
+     "https://en.wikipedia.org/wiki/In_the_Hall_of_the_Mountain_King"
+    ]
+   ]
+  },
+  {
    "id": "faun",
    "name": "Prelude to the Afternoon of a Faun",
    "composer": "Claude Debussy",
    "year": 1894,
+   "kind": "Small groups and solo",
    "bars": "Bars 1 to 4",
    "ids": [
     "flute"
@@ -1027,10 +1371,59 @@
    ]
   },
   {
+   "id": "gladiators",
+   "name": "Entry of the Gladiators",
+   "composer": "Julius Fučík",
+   "year": 1897,
+   "kind": "Marches, circus and film",
+   "bars": "Bars 1 to 28, with the second ending",
+   "ids": [
+    "bass-drum",
+    "clarinet",
+    "cornet",
+    "cymbals",
+    "piccolo",
+    "snare-drum",
+    "sousaphone",
+    "tenor-horn",
+    "trombone"
+   ],
+   "lead": "cornet",
+   "listen": "The tune creeps down in half steps, the smallest steps of a piano. The composer first called it \"Grande Marche Chromatique\", the great march in half steps.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "The fanfare",
+     "listen": "Cornets and clarinets shout one note. Trombone and tenor horns run down all the half steps under it, two times."
+    },
+    {
+     "bar": 13,
+     "name": "The clowns",
+     "listen": "The famous tune. Bass and horns take turns: oom, pah, oom, pah."
+    },
+    {
+     "bar": 21,
+     "name": "The clowns again",
+     "listen": "The tune comes again and turns off into another key."
+    }
+   ],
+   "left": "The print is for piano. Its notes go to a small circus band here, and the drums are written for this page. The tempo is our choice.",
+   "source": "Hawkes & Son, London 1903, for piano, typed by hand",
+   "url": "https://archive.org/details/IMSLP139233PMLP86290FUCIKEntryOfTheGladiatorsMarch",
+   "license": "Public domain",
+   "also": [
+    [
+     "Entrance of the Gladiators, Wikipedia",
+     "https://en.wikipedia.org/wiki/Entrance_of_the_Gladiators"
+    ]
+   ]
+  },
+  {
    "id": "maple-leaf-rag",
    "name": "Maple Leaf Rag",
    "composer": "Scott Joplin",
    "year": 1899,
+   "kind": "Ragtime, blues and jazz",
    "bars": "Upbeat and bars 1 to 16",
    "ids": [
     "grand-piano"
@@ -1073,10 +1466,64 @@
    ]
   },
   {
+   "id": "el-choclo",
+   "name": "El choclo",
+   "composer": "Ángel Villoldo",
+   "year": 1903,
+   "kind": "Songs and dances of many lands",
+   "bars": "Bars 5 to 24",
+   "ids": [
+    "bandoneon",
+    "double-bass",
+    "grand-piano",
+    "violin"
+   ],
+   "lead": "bandoneon",
+   "listen": "The piano plays one long note, one short one, and two even ones: the pulse of the old tango. The tune rushes in quick notes and then waits.",
+   "places": [
+    {
+     "bar": 5,
+     "name": "The beginning",
+     "listen": "Violin and bandoneon fall down together."
+    },
+    {
+     "bar": 9,
+     "up": 0.75,
+     "name": "The bandoneon",
+     "listen": "It plays the famous tune in short, hurried steps."
+    },
+    {
+     "bar": 17,
+     "up": 0.75,
+     "name": "The violin",
+     "listen": "The violin takes the tune and slides up to its high note. The bandoneon only marks the beat."
+    }
+   ],
+   "left": "The edition is for piano. The right hand goes to bandoneon and violin here. In places the bandoneon also has the tune one octave lower, and its chords in bars 17 to 20 are written for this page. The tempo and the two slides of the violin are our choice.",
+   "source": "Tony Wilkinson, 2010, in IMSLP, typed by hand",
+   "url": "https://imslp.org/wiki/El_Choclo_(Villoldo,_%C3%81ngel_Gregorio)",
+   "license": "CC BY 3.0",
+   "also": [
+    [
+     "El Choclo, Wikipedia",
+     "https://en.wikipedia.org/wiki/El_Choclo"
+    ],
+    [
+     "The same file in the Internet Archive",
+     "https://archive.org/details/imslp-choclo-villoldo-ngel-gregorio"
+    ],
+    [
+     "Astor Piazzolla, with the slides of the violin in the tango, The Strad",
+     "https://www.thestrad.com/featured-stories/astor-piazzolla-a-tango-phenomenon/11812.article"
+    ]
+   ]
+  },
+  {
    "id": "munich-1910",
    "name": "Eighth Symphony, the beginning",
    "composer": "Gustav Mahler",
    "year": 1906,
+   "kind": "Choir and songs",
    "bars": "Bars 1 to 20 and one chord",
    "ids": [
     "flute",
@@ -1134,10 +1581,193 @@
    ]
   },
   {
+   "id": "irish-dances",
+   "name": "A jig and a reel",
+   "composer": "Traditional, Ireland",
+   "year": 1910,
+   "kind": "Songs and dances of many lands",
+   "bars": "The Irish Washerwoman, upbeat and bars 1 to 16, and Miss McLeod's Reel, bars 1 to 16, without the repeats",
+   "ids": [
+    "frame-drum",
+    "tin-whistle",
+    "uilleann-pipes",
+    "violin"
+   ],
+   "lead": "violin",
+   "level": 4,
+   "listen": "Count with the drum: the jig has three quick notes for each step, and the reel has four. Fiddle, whistle and pipes all play the same tune.",
+   "places": [
+    {
+     "bar": 1,
+     "up": 0.5,
+     "name": "The jig",
+     "listen": "The fiddle alone, then the drum: one-two-three, one-two-three."
+    },
+    {
+     "bar": 9,
+     "up": 0.5,
+     "name": "The whistle comes",
+     "listen": "The second half of the tune lies higher, and the tin whistle joins."
+    },
+    {
+     "bar": 17,
+     "name": "The reel",
+     "listen": "The steps are nearly as long as before, and now each one has four notes. The pipes join, and the whistle rests."
+    },
+    {
+     "bar": 25,
+     "name": "All together",
+     "listen": "The second half of the reel, with everybody."
+    }
+   ],
+   "left": "Only the tunes are taken, and not the piano part of Selena O'Neill. Players add their own turns and small notes, which no book shows. Here fiddle and whistle each slide up into one note. The drum is written for this page.",
+   "respect": {
+    "text": "Tunes travel. This jig may have come from England, and this reel from Scotland. Players in Ireland made both their own.",
+    "source": [
+     "Miss McLeod's Reel, The Session",
+     "https://thesession.org/tunes/75"
+    ]
+   },
+   "source": "The tunes of numbers 12 and 34 in \"Popular Selections from O'Neill's Dance Music of Ireland\", Chicago 1910, a scan of the New York Public Library, typed by hand",
+   "url": "https://archive.org/details/popularselection00onei",
+   "license": "Public domain",
+   "also": [
+    [
+     "The Irish Washerwoman, Wikipedia (perhaps it is English)",
+     "https://en.wikipedia.org/wiki/The_Irish_Washerwoman"
+    ],
+    [
+     "Jig, Wikipedia",
+     "https://en.wikipedia.org/wiki/Jig"
+    ],
+    [
+     "Irish fiddle, with the slide into a note, fiddlingaround.co.uk",
+     "https://www.fiddlingaround.co.uk/ireland/irishfiddling.html"
+    ],
+    [
+     "Ornaments of Irish music, with the slide on fiddle and whistle, Siamsa",
+     "https://siamsa.ie/ornamentation/"
+    ]
+   ]
+  },
+  {
+   "id": "silent-film",
+   "name": "Three scenes of a silent film",
+   "composer": "Franz von Suppé and J. Bodewalt Lampe",
+   "year": 1914,
+   "kind": "Marches, circus and film",
+   "bars": "No. 89, bars 1 to 8; No. 96, bars 1 to 8; No. 98, upbeat and bars 1 to 16",
+   "ids": [
+    "upright-piano"
+   ],
+   "lead": "upright-piano",
+   "listen": "Silent films almost always had live music. A pianist sat in the cinema, often with a book that had a piece for each kind of scene. Here are three pieces from such a book. Which one is for the villain?",
+   "places": [
+    {
+     "bar": 1,
+     "name": "The villain",
+     "listen": "Short notes walk up on tiptoe, stop, and shiver."
+    },
+    {
+     "bar": 9,
+     "name": "The tears",
+     "listen": "A slow, soft tune over waves in the left hand."
+    },
+    {
+     "bar": 17,
+     "up": 0.5,
+     "name": "The rescue",
+     "listen": "The horsemen come. In the right hand you hear the hooves."
+    }
+   ],
+   "left": "The three pieces stand on pages 38, 42 and 43 of the book, and the repeats are left out. Their tempo is our choice. Lampe made the book. It is not clear whether the first piece is his own. The third one is from \"Light Cavalry\" by Franz von Suppé.",
+   "source": "Remick Folio of Moving Picture Music, vol. I, New York and Detroit 1914, a scan of the University of Illinois, typed by hand",
+   "url": "https://archive.org/details/remickfolioofmov00newy",
+   "license": "Public domain",
+   "also": [
+    [
+     "Mysterioso Pizzicato, Wikipedia",
+     "https://en.wikipedia.org/wiki/Mysterioso_Pizzicato"
+    ],
+    [
+     "Silent film, Wikipedia",
+     "https://en.wikipedia.org/wiki/Silent_film"
+    ]
+   ]
+  },
+  {
+   "id": "charleston",
+   "name": "Charleston, the refrain",
+   "composer": "James P. Johnson",
+   "year": 1923,
+   "kind": "Ragtime, blues and jazz",
+   "bars": "The whole refrain, 32 bars, with the second ending",
+   "ids": [
+    "banjo",
+    "clarinet",
+    "cornet",
+    "drum-kit",
+    "sousaphone",
+    "trombone",
+    "upright-piano"
+   ],
+   "lead": "cornet",
+   "listen": "The word \"Charleston\" has two notes: one on the beat, and one just before the next beat. The whole band jumps on that second note. In the middle the band stops, and the tune runs on alone.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Short, and early",
+     "listen": "The cornet plays two notes, and the second one comes too early. Bass, piano and bass drum jump with it."
+    },
+    {
+     "bar": 13,
+     "name": "The stops",
+     "listen": "The band plays one stroke, and the cornet fills the hole. The trombone slides into long notes."
+    },
+    {
+     "bar": 17,
+     "name": "The clarinet joins",
+     "listen": "The first tune is back. The clarinet climbs over it."
+    },
+    {
+     "bar": 25,
+     "name": "The last turn",
+     "listen": "The harmony wanders, comes home, and ends with one short chord."
+    }
+   ],
+   "left": "The words by Cecil Mack are left out. Cornet, piano and bass follow the print. Clarinet, trombone, banjo and drums are written for this page over its chords. The slides and the tempo are our choice.",
+   "source": "Harms, New York 1923, a scan of Johns Hopkins University, typed by hand",
+   "url": "https://archive.org/details/carner_6_297",
+   "license": "Public domain",
+   "also": [
+    [
+     "Charleston, Wikipedia",
+     "https://en.wikipedia.org/wiki/Charleston_(1923_song)"
+    ],
+    [
+     "The dance and its tempo, Wikipedia",
+     "https://en.wikipedia.org/wiki/Charleston_(dance)"
+    ],
+    [
+     "Works that became free in 2019, U.S. Copyright Office",
+     "https://www.copyright.gov/history/lore/pdfs/201901%20CLore_January2019.pdf"
+    ],
+    [
+     "Musical threads in early jazz, with the trombone that slides from note to note, New Orleans Music Map",
+     "https://acloserwalknola.com/historical-context/musical-threads-early-jazz/"
+    ],
+    [
+     "The clarinet in early jazz and its slides, Martin Freres",
+     "https://martinfreres.net/exploring-the-role-of-clarinet-in-trad-jazz/"
+    ]
+   ]
+  },
+  {
    "id": "bolero",
    "name": "Boléro, the snare drum",
    "composer": "Maurice Ravel",
    "year": 1928,
+   "kind": "Orchestra",
    "bars": "The two bars of the drum, twice",
    "ids": [
     "snare-drum"
@@ -1158,6 +1788,7 @@
    "license": "MIT",
    "id": "twelve-bar-blues",
    "name": "Twelve-bar blues",
+   "kind": "Ragtime, blues and jazz",
    "bars": "12 bars",
    "ids": [
     "harmonica",
@@ -1166,7 +1797,7 @@
     "drum-kit"
    ],
    "lead": "harmonica",
-   "listen": "The harmonica asks, repeats the question and then gives the answer, and it leaves room after each line. The bass shows the plan: four bars at home, two higher, two at home, then the highest step and back.",
+   "listen": "The harmonica asks, repeats the question and then gives the answer, and it leaves room after each line. It plays in the manner of the amplified Chicago players: the notes slide up, bend and fade with the breath. For this blues in A the harmonica is in D, as many players take it. The bass shows the plan: four bars at home, two higher, two at home, then the highest step and back.",
    "places": [
     {
      "bar": 1,
@@ -1181,13 +1812,17 @@
     {
      "bar": 9,
      "name": "The last line",
-     "listen": "The harmonica goes higher than before, and the last chord closes the line."
+     "listen": "The harmonica begins with two notes at once, goes higher than before and comes down to a long note that trembles. The last chord closes the line."
     }
    ],
    "also": [
     [
      "Twelve-bar blues, Wikipedia",
      "https://en.wikipedia.org/wiki/Twelve-bar_blues"
+    ],
+    [
+     "Richter-tuned harmonica, Wikipedia",
+     "https://en.wikipedia.org/wiki/Richter-tuned_harmonica"
     ]
    ]
   },
@@ -1200,6 +1835,7 @@
    "license": "MIT",
    "id": "boogie-woogie",
    "name": "Boogie-woogie",
+   "kind": "Ragtime, blues and jazz",
    "bars": "12 bars",
    "ids": [
     "upright-piano"
@@ -1239,6 +1875,7 @@
    "license": "MIT",
    "id": "rock-groove",
    "name": "Rock groove",
+   "kind": "Rock, hip-hop and machines",
    "bars": "8 bars",
    "ids": [
     "electric-guitar",
@@ -1270,6 +1907,7 @@
    "license": "MIT",
    "id": "drum-machine",
    "name": "Drum machine",
+   "kind": "Rock, hip-hop and machines",
    "bars": "8 bars",
    "ids": [
     "tr-808"
@@ -1314,18 +1952,19 @@
    "license": "MIT",
    "id": "acid-bass",
    "name": "Acid bass line",
+   "kind": "Rock, hip-hop and machines",
    "bars": "8 bars",
    "ids": [
     "tb-303",
     "tr-909"
    ],
    "lead": "tb-303",
-   "listen": "A small silver box repeats the same two bars, sixteen quick steps in each, and a few notes jump up or shout. The drums join after two bars: the bass drum on every beat and an open hi-hat between the beats.",
+   "listen": "A small silver box repeats the same two bars, sixteen quick steps in each. A few notes jump up or shout, and three of them slide into each other. The drums join after two bars: the bass drum on every beat and an open hi-hat between the beats.",
    "places": [
     {
      "bar": 1,
      "name": "The bass alone",
-     "listen": "The silver box plays its pattern alone. Some notes jump up high."
+     "listen": "The silver box plays its pattern alone. Some notes jump up high, and in the second bar three notes slide down into each other."
     },
     {
      "bar": 3,
@@ -1342,6 +1981,55 @@
     [
      "Roland TB-303, Wikipedia",
      "https://en.wikipedia.org/wiki/Roland_TB-303"
+    ]
+   ]
+  },
+  {
+   "composer": "Written for this page",
+   "year": 2027,
+   "own": true,
+   "source": "Written for this page",
+   "url": "",
+   "license": "MIT",
+   "id": "hip-hop-beat",
+   "name": "Hip-hop beat",
+   "kind": "Rock, hip-hop and machines",
+   "bars": "12 bars",
+   "ids": [
+    "electric-bass",
+    "rhodes-piano",
+    "sp-1200",
+    "turntable"
+   ],
+   "lead": "electric-bass",
+   "listen": "One layer after the other: first the drums, then the bass, then the electric piano. The snare drum always falls on two and four.",
+   "places": [
+    {
+     "bar": 1,
+     "name": "Only drums",
+     "listen": "Bass drum, snare drum and hi-hat of a drum machine."
+    },
+    {
+     "bar": 3,
+     "name": "The bass",
+     "listen": "The bass guitar answers the bass drum."
+    },
+    {
+     "bar": 5,
+     "name": "The chords",
+     "listen": "An electric piano plays four chords, each one a little after the bass drum."
+    },
+    {
+     "bar": 9,
+     "name": "The turntable",
+     "listen": "A hand moves a record to and fro in the gaps."
+    }
+   ],
+   "left": "Many hip-hop beats are made from short pieces of old records. This one has none: every stroke and every note of it was written for this page.",
+   "also": [
+    [
+     "Boom bap, Wikipedia",
+     "https://en.wikipedia.org/wiki/Boom_bap"
     ]
    ]
   }

@@ -64,11 +64,23 @@ test('what the player reads sounds as before: each sign of the key and each shar
 test('a line is about as high as the page thinks before it is drawn', () => {
   for (const id of ['beethoven-5', 'vienna-1781', 'quoniam']) { const s = parse(fs.readFileSync(new URL(`../../data/scores/${id}.abc`, import.meta.url), 'utf8'), { lib }), rows = printed(s.tune).slice(0, 5), page = engrave({ rows: rows.map(r => ({ staff: r.staff, bars: r.bars.slice(0, 3) })), fonts: fontsOf(s), from: 0, names: null, number: null, width: 900 }), [top, high] = tall(rows, 0, 3); assert.ok(page.high / high > .75 && page.high / high < 1.15, `${id}: ${page.high} and not ${high}`); assert.ok(Math.abs(page.top - top) < 20); }
 });
+test('the words of the singers have their place: a line with them is about as wide and as high as the page thinks, and no word touches the next one', () => {
+  const s = parse(fs.readFileSync(new URL('../../data/scores/hallelujah.abc', import.meta.url), 'utf8'), { lib }), choir = printed(s.tune).filter(r => r.bars.some(b => b.els.some(e => e.lyric))); assert.equal(choir.length, 4);
+  for (const [a, b] of [[3, 8], [41, 47], [52, 58], [85, 92]]) {
+    const page = engrave({ rows: choir.map(r => ({ staff: r.staff, bars: r.bars.slice(a, b) })), fonts: fontsOf(s), from: a, names: null, number: null, width: 200 }), plan = Array.from({ length: b - a }, (_, i) => wide(choir, a + i)).reduce((x, y) => x + y), [, high] = tall(choir, a, b); assert.ok(page.width / plan > .9 && page.width / plan < 1.1, `bar ${a + 1}: ${page.width} and not ${plan}`); assert.ok(page.high / high > .9 && page.high / high < 1.1, `bar ${a + 1}: ${page.high} and not ${high}`);
+    assert.ok(page.svg.join('').includes('\u00a0Hal-\u00a0') || a === 41);
+  }
+});
 test('the next line is the next one that one hears: what is left out is passed over', () => {
   const all = [[0, 1], [2, 3], [4, 5], [6, 7]].map(l => ({ turns: l.map(at => ({ at })) })), next = (r, ...out) => following(all, r, out); assert.equal(next(0), 1); assert.equal(next(3), Infinity); assert.equal(next(0, [2, 6]), 3); assert.equal(next(0, [2, 4], [4, 6]), 3, 'two places side by side'); assert.equal(next(0, [2, 99]), Infinity, 'nothing comes any more');
   assert.equal(next(0, [2, 3]), 1, 'a part of the line is enough'); assert.equal(next(0, [2, 5.5]), 2, 'a place begins with its upbeat in the middle of a bar'); assert.equal(next(0, [2, 5.999]), 3);
 });
 test('a name at the edge of the page is short', () => { for (const [a, b] of [['Natural horn 1 in D', 'Horn 1'], ['Grand piano, right hand', 'Right hand'], ['Choir (soprano)', 'Soprano'], ['Violin 1', 'Violin 1']]) assert.equal(brief(a), b); });
+test('a fall, a bend and a slide are drawn: a small slur for a slide from below, and a line from head to head under a slur', () => {
+  const ways = body => { const { svg } = one(parse(text(body))); return [...svg.join('').matchAll(/<path[^>]* d="([^"]*)"[^>]*stroke-width="1.3"|<path[^>]*stroke-width="1.3"[^>]*>|<path d="(M [^"]*)" fill="none"/g)].map(m => m[1] ?? m[2] ?? ''); }; assert.equal(ways('C D E F |').length, 0); assert.match(ways('C !fall!D E F |')[0], / c 5 0 8 4 9 11$/); assert.match(ways('C !bend!D E F |')[0], / c 2 7 /); assert.match(ways('(C !slide!D) E F |')[0], / L /); assert.equal(ways('!slide!C !fall!!bend!D (!slide!E !slide!F) |').length, 3);
+  const ends = body => +/ L (\S+) /.exec(ways(body)[0])[1]; assert.ok(ends('(C !slide!_D) E F |') < ends('(C !slide!D) E F |') + 1, 'it ends before a flat'); const from = body => +/^M (\S+) /.exec(ways(body)[0])[1]; assert.ok(from('!fall!C3 D |') > from('!fall!C2 D2 |') + 4, 'a fall begins behind the dot');
+  const size = body => one(parse(text(body))).svg.join('').length; assert.ok(size('!slide!C D E F |') > size('C D E F |') + 40, 'the small slur of the engraver');
+});
 test('the engraver answers each question, also one that it cannot read', () => {
   const said = [], ask = engraver(m => said.push(m)), s = parse(text('C D E F |')), warn = console.warn; console.warn = () => {}; try { ask({ n: 1, line: { rows: [{}] } }); } finally { console.warn = warn; } ask({ n: 2, line: { rows: printed(s.tune), fonts: fontsOf(s), from: 0, names: null, number: null, width: 500 } });
   assert.deepEqual(said.map(m => m.n), [1, 2]); assert.equal(said[0].page, null); assert.equal(signs(said[1].page).length, 4); assert.deepEqual(structuredClone(said[1].page), said[1].page);

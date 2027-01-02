@@ -2,7 +2,8 @@
 // No browser code, so that node can test it.
 import { BAR, BEAT, CHORDS, hold, joined, listed, share, voiced } from './pace.js';
 
-const NAMES = /^(English|French|Wagner|E-flat|T[BR]|Orfeo|Joe)\b/, LONE = /^(Orfeo|Joe)$/, first = name => name.split(/[,(:]|\. /)[0].trim();
+/* Names of people, firms and peoples keep their large letter, and so does a name of letters and numbers, such as SP-1200. */
+const NAMES = /^(English|French|Wagner|E-flat|E-mu|Orfeo|Joe|Rhodes|Hammond|Wurlitzer|Leslie|Moog|Buchla|Roland|Yamaha|Simmons|Akai|Korg|Prophet|Jupiter|Fairlight|LinnDrum|Minimoog|Mellotron|Synclavier|Seaboard|Eurorack|Auto-Tune|Hardanger|Turkish|Mahler|Celtic|Stroh|Apache|Haudenosaunee|Hawaiian|Native American|Appalachian|Chapman|Colombian|Saraswati)\b|^[A-Z]+(-?\d|[A-Z])/, LONE = /^(Orfeo|Joe)$/, first = name => name.split(/[,(:]|\. /)[0].trim();
 /** Is this the name of a musician? */
 export const person = name => LONE.test(first(name)) || /^\S+ (\S+ )*[A-Z]\S*$/.test(first(name)); // a group of the lists has a small letter in its last word
 /** The short name of a group inside a sentence: "violins", "English horn", "Miles Davis". */

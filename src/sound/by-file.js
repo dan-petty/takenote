@@ -3,7 +3,7 @@
 import { hz } from '../core/music.js';
 import { makes } from './acoustic.js';
 import { sorted } from './ahead.js';
-import { after, offline, RATE } from './nodes.js';
+import { after, bound, offline, RATE } from './nodes.js';
 import { Partials } from './partials.js';
 import { fits, heard, LATE, Player } from './player.js';
 import { ofWorld } from './recipes.js';
@@ -17,6 +17,9 @@ const PART = RATE / 50 /* samples that are made at once for an element that is f
 const SLOW = .55; // with the shape of the tape a slow end is then as long as in player.js
 const PLAIN = .8, SOFT = .5; // the two forces that color a note of the hands. How loud it is follows the force exactly.
 const color = force => (force < .6 ? SOFT : PLAIN), loud = force => force ** 1.4, sleep = ms => new Promise(r => setTimeout(r, ms)), keyOf = ({ id, note, bend = 0, dur }) => `${id} ${note} ${bend} ${dur ?? ''}`;
+
+/** Is a calculated note of a key ready at once? One of the world needs a worker, see early.js. */
+const quick = s => Object.hasOwn(makes, s.recipe) && !ofWorld(s.recipe);
 
 /** The way to takes.js: a worker, or the page itself where a worker with modules is not possible. */
 const open = take => new Promise(done => {
@@ -82,7 +85,7 @@ export class FilePlayer extends Player {
     if (!this.hand) { const hand = (this.hand = []); queueMicrotask(() => { this.hand = null; this.sing(hand).catch(e => this.fail(e, v.turn)); }); } this.hand.push(v); return v;
   }
   async sing(hand) {
-    if (hand[1]) for (const v of [...hand]) { const s = v.dur == null && await this.about(v.id); if (s?.recipe && !Object.hasOwn(makes, s.recipe)) { hand.splice(hand.indexOf(v), 1); this.sing([v]).catch(e => this.fail(e, v.turn)); } } if (!hand[0]) return; // a held note that is made only for some seconds needs its own element
+    if (hand[1]) for (const v of [...hand]) { const s = v.dur == null && await this.about(v.id); if (s?.recipe && !quick(s)) { hand.splice(hand.indexOf(v), 1); this.sing([v]).catch(e => this.fail(e, v.turn)); } } if (!hand[0]) return; // a held note that is made only for some seconds needs its own element
     const [v] = hand, { turn } = v, from = performance.now(), key = keyOf(v), alone = hand.length === 1 && !v.at && v.gain === 1 && !v.rise && !v.fall, one = alone && v.dur == null; let take = alone && (one ? color(v.force) === PLAIN : v.force === this.near?.force) ? this.first.get(key) : null;
     if (take) this.first.delete(key); else take = await this.mix(hand, one);
     if (!take) return; if (one) take.loud = loud(v.force); /* several notes together are softer in the file: the volume gives that back, as far as there is room */ if (turn !== this.turn || (hand.every(v => v.until != null) && performance.now() - from > LATE)) return this.drop(take); take.voices = hand; for (const v of hand) { v.of = take; if (take.rings) v.until = null; v.rings = take.rings; }
@@ -104,10 +107,10 @@ export class FilePlayer extends Player {
   async parts(s, { note, at = 0, dur, force, bend = 0, gain = 1, fall: more = 0 }) {
     const from = at * RATE, end = dur == null ? null : from + Math.max(.03, dur) * RATE;
     if (s.files?.list) {
-      const { near, step, loud, fade, hz } = heard(s, note, force, bend), fall = s.rings ? 0 : .7 * fade * RATE /* with the shape of the tape it is then as short as in the live way */; let data = near.buffer.getChannelData(0), loop = near.loop?.map(t => t * RATE); const need = end == null || s.rings ? Infinity : Math.ceil((end - from + Math.max(fall, SLOW * more * RATE)) * step) + 2048; if (need < (loop ? loop[1] : data.length)) { data = data.subarray(0, need); loop = null; } // a short note needs only the beginning of a recording
-      return [{ free: !!s.rings, slow: dur == null && fade > .35, at: from, end: s.rings ? null : end, data, loop, step, gain: loud * gain, tone: hz, rise: (near.loop && !s.rings ? .006 : .001) * RATE, fall }];
+      const { near, step, loud, amp, fade, hz } = heard(s, note, force, bend), fall = s.rings ? 0 : .7 * fade * RATE /* with the shape of the tape it is then as short as in the live way */; let data = near.buffer.getChannelData(0), loop = near.loop?.map(t => t * RATE); const need = end == null || s.rings ? Infinity : Math.ceil((end - from + Math.max(fall, SLOW * more * RATE)) * step) + 2048; if (need < (loop ? loop[1] : data.length)) { data = data.subarray(0, need); loop = null; } // a short note needs only the beginning of a recording
+      return [{ free: !!s.rings, slow: dur == null && fade > .35, at: from, end: s.rings ? null : end, data, loop, step, gain: amp ? loud : loud * gain, amp: amp * gain, tone: hz, rise: (near.loop && !s.rings ? .006 : .001) * RATE, fall }];
     }
-    if (Object.hasOwn(makes, s.recipe)) { const { hum, ...o } = s.with ?? {}, { notes: low = [], ...more } = hum ?? {}; return [{ free: !!o.free, slow: dur == null && !!o.answers, at: from, end, gain, make: s.recipe, more: { ...o, note, hz: hz(note + bend), force } }, ...low.map(({ note, db = 0, ...own }) => ({ free: !!o.free, at: from, end, gain: gain * lin(db) * loud(.7) / loud(.8), make: s.recipe, more: { ...o, ...more, ...own, note, hz: hz(note), force: .8 } }))]; }
+    if (quick(s)) { const { hum, ...o } = s.with ?? {}, { notes: low = [], ...more } = hum ?? {}; return [{ free: !!o.free, slow: dur == null && !!o.answers, at: from, end, gain, make: s.recipe, more: { ...o, note, hz: hz(note + bend), force } }, ...low.map(({ note, db = 0, ...own }) => ({ free: !!o.free, at: from, end, gain: gain * lin(db) * loud(.7) / loud(.8), make: s.recipe, more: { ...o, ...more, ...own, note, hz: hz(note), force: .8 } }))]; }
     const n = { note, force, bend, dur }; if (ofWorld(s.recipe)) await this.early(s, n, RATE); const { rings, left } = after(s, n), held = dur == null && !rings, sides = await offline(s, rings ? { ...n, dur: dur ?? .06 } : n);
     return sides.map((data, i) => ({ free: rings, slow: dur == null && left > .3, at: from, end: null, data, step: 1, gain, side: sides[1] ? i * 2 - 1 : 0, rise: 0, fall: rings ? 0 : left * RATE, other: held && ((secs, dur) => offline(s, { ...n, dur }, secs)) }));
   }
@@ -135,7 +138,7 @@ export class FilePlayer extends Player {
     }
     notes.push(...sorted([...hums, ...extra], plain, RATE).notes);
     // The notes of the synthesizers, four at a time. What the last piece had is still here: the visitor may only have moved in it.
-    const name = e => [e.id, e.note, e.bend ?? 0, e.force.toFixed(3), (e.dur ?? 1).toFixed(3)].join(' '), old = this.made ?? new Map(), made = (this.made = new Map()), own = rest.filter(e => { const s = about.get(e.id); return s.recipe && !s.with?.hum; }), jobs = [...new Map(own.map(e => [name(e), e]))];
+    const name = e => [e.id, e.note, e.bend ?? 0, e.force.toFixed(3), (e.dur ?? 1).toFixed(3), e.then ? JSON.stringify(e.then) : ''].join(' '), old = this.made ?? new Map(), made = (this.made = new Map()), own = bound(rest.filter(e => { const s = about.get(e.id); return s.recipe && !s.with?.hum; })), jobs = [...new Map(own.map(e => [name(e), e]))];
     await Promise.all([0, 1, 2, 3].map(async () => { for (let job; (job = jobs.pop());) { const [key, e] = job; made.set(key, old.get(key) ?? await offline(about.get(e.id), { ...e, dur: e.dur ?? 1 })); } }));
     for (const e of own) made.get(name(e)).forEach((x, i, all) => { const two = !!all[1], key = `${name(e)} ${i}`; used.set(key, { buffer: { getChannelData: () => x }, loop: null }); notes.push({ at: Math.max(0, Math.round(e.at * RATE)), w: (e.w ?? e.at) * RATE, cut: e.cut ? { at: e.cut.at * RATE, fall: e.cut.fall * RATE } : null, end: Infinity, dur: e.dur ?? 1, held: false, exact: true /* both sides begin together, with the silence before them */, pan: e.place?.pan ?? 0, ...(two && { side: 2 * i - 1 }), ...(e.off && { off: true }), far: e.place?.far ?? .2, spread: 0, players: 1, rise: 0, fall: 1, enter: 0, swell: 0, first: 0, turn: 0, gain: two ? Math.SQRT1_2 : 1, tone: 0, sounds: [{ key, step: 1 }] }); });
     music.rest.splice(0, rest.length, ...music.rest.filter(e => { const s = about.get(e.id); return s.files && !s.files.list; })); others.splice(0, others.length, ...others.filter(o => o.mute || o.past));

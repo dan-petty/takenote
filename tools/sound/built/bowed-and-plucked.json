@@ -395,6 +395,67 @@
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/susvib/susvib_F4_v3_1.wav#t=0.12,4.42"
   }
  },
+ "cellos-pizzicato": {
+  "36": {
+   "cents": -4,
+   "file": "cellos-pizzicato/36.mp3",
+   "bytes": 13341,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_C1_v2_RR1.wav"
+  },
+  "40": {
+   "cents": -2,
+   "file": "cellos-pizzicato/40.mp3",
+   "bytes": 13160,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_E1_v2_RR1.wav"
+  },
+  "43": {
+   "cents": -1,
+   "file": "cellos-pizzicato/43.mp3",
+   "bytes": 13107,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_G1_v2_RR1.wav"
+  },
+  "47": {
+   "cents": 3,
+   "file": "cellos-pizzicato/47.mp3",
+   "bytes": 13237,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_B1_v2_RR1.wav"
+  },
+  "50": {
+   "cents": -4,
+   "file": "cellos-pizzicato/50.mp3",
+   "bytes": 12951,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_D2_v2_RR1.wav"
+  },
+  "53": {
+   "file": "cellos-pizzicato/53.mp3",
+   "bytes": 8609,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_F2_v2_RR1.wav"
+  },
+  "57": {
+   "cents": 3,
+   "file": "cellos-pizzicato/57.mp3",
+   "bytes": 12795,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_A2_v2_RR1.wav"
+  },
+  "60": {
+   "cents": 3,
+   "file": "cellos-pizzicato/60.mp3",
+   "bytes": 13551,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_C3_v2_RR1.wav"
+  },
+  "64": {
+   "cents": 5,
+   "file": "cellos-pizzicato/64.mp3",
+   "bytes": 10820,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_E3_v2_RR1.wav"
+  },
+  "67": {
+   "cents": 2,
+   "file": "cellos-pizzicato/67.mp3",
+   "bytes": 12640,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_G3_v2_RR1.wav"
+  }
+ },
  "classical-guitar": {
   "40": {
    "file": "classical-guitar/40.mp3",
@@ -550,6 +611,68 @@
    "file": "double-bass/59.mp3",
    "bytes": 14511,
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_B2_v3_rr1.wav#t=0.046,2.646"
+  }
+ },
+ "double-bass-pizzicato": {
+  "24": {
+   "cents": -6,
+   "file": "double-bass-pizzicato/24.mp3",
+   "bytes": 17918,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/pizz/pizz_c1_ma.wav"
+  },
+  "27": {
+   "cents": -16,
+   "file": "double-bass-pizzicato/27.mp3",
+   "bytes": 17423,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/pizz/pizz_eb1_ma.wav"
+  },
+  "31": {
+   "cents": 3,
+   "file": "double-bass-pizzicato/31.mp3",
+   "bytes": 17917,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/pizz/pizz_g1_ma.wav"
+  },
+  "34": {
+   "cents": -11,
+   "file": "double-bass-pizzicato/34.mp3",
+   "bytes": 12093,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/pizz/pizz_bb1_ma.wav"
+  },
+  "38": {
+   "cents": 6,
+   "file": "double-bass-pizzicato/38.mp3",
+   "bytes": 17866,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/pizz/pizz_d2_ma.wav"
+  },
+  "41": {
+   "cents": 6,
+   "file": "double-bass-pizzicato/41.mp3",
+   "bytes": 17762,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/pizz/pizz_f2_ma.wav"
+  },
+  "45": {
+   "cents": 4,
+   "file": "double-bass-pizzicato/45.mp3",
+   "bytes": 17579,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/pizz/pizz_a2_ma.wav"
+  },
+  "48": {
+   "cents": 4,
+   "file": "double-bass-pizzicato/48.mp3",
+   "bytes": 17892,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/pizz/pizz_c3_ma.wav"
+  },
+  "52": {
+   "cents": -2,
+   "file": "double-bass-pizzicato/52.mp3",
+   "bytes": 15942,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/pizz/pizz_e3_ma.wav"
+  },
+  "55": {
+   "cents": 3,
+   "file": "double-bass-pizzicato/55.mp3",
+   "bytes": 15239,
+   "url": "https://raw.githubusercontent.com/sfzinstruments/dsmolken.double-bass/HEAD/pizz/pizz_g3_ma.wav"
   }
  },
  "double-basses": {
@@ -1344,6 +1467,68 @@
    "file": "violins/86.mp3",
    "bytes": 21792,
    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/susVib/VlnEns_susVib_D5_v2.wav#t=0.347,3.947"
+  }
+ },
+ "violins-pizzicato": {
+  "55": {
+   "cents": -4,
+   "file": "violins-pizzicato/55.mp3",
+   "bytes": 9910,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_G2_v2_rr1.wav"
+  },
+  "59": {
+   "cents": -6,
+   "file": "violins-pizzicato/59.mp3",
+   "bytes": 6088,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_B2_v2_rr1.wav"
+  },
+  "62": {
+   "cents": -4,
+   "file": "violins-pizzicato/62.mp3",
+   "bytes": 9988,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_D3_v2_rr1.wav"
+  },
+  "66": {
+   "cents": 7,
+   "file": "violins-pizzicato/66.mp3",
+   "bytes": 5515,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_F%233_v2_rr1.wav"
+  },
+  "69": {
+   "cents": 6,
+   "file": "violins-pizzicato/69.mp3",
+   "bytes": 6295,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_A3_v2_rr1.wav"
+  },
+  "72": {
+   "cents": 5,
+   "file": "violins-pizzicato/72.mp3",
+   "bytes": 6192,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_C4_v2_rr1.wav"
+  },
+  "76": {
+   "cents": -8,
+   "file": "violins-pizzicato/76.mp3",
+   "bytes": 5490,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_E4_v2_rr1.wav"
+  },
+  "79": {
+   "cents": 1,
+   "file": "violins-pizzicato/79.mp3",
+   "bytes": 6297,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_G4_v2_rr1.wav"
+  },
+  "83": {
+   "cents": -5,
+   "file": "violins-pizzicato/83.mp3",
+   "bytes": 4919,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_B4_v2_rr2.wav"
+  },
+  "86": {
+   "cents": -4,
+   "file": "violins-pizzicato/86.mp3",
+   "bytes": 4372,
+   "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_D5_v2_rr1.wav"
   }
  }
 }

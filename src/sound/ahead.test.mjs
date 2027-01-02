@@ -1,14 +1,15 @@
 // node --test src/sound/ahead.test.mjs
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ahead, flowing, sorted } from './ahead.js';
 import { PEAK, struck } from './click.js';
 import { SEAM } from './flow.js';
 import { mixer } from './mixer.js';
 import { perform } from './perform.js';
-import { recipes } from './recipes.js';
+import { recipes, there } from './recipes.js';
 import { padded } from './sinc.js';
-import { BLOCK } from './tape.js';
+import { BLOCK, Tape } from './tape.js';
 
 const wait = globalThis.setTimeout; globalThis.setTimeout = (f, ms, ...a) => { const t = wait(f, ms, ...a); if (ms > 5000) t.unref(); return t; }; // the mixer stays for a minute without work, but the test does not have to
 
@@ -51,6 +52,10 @@ test('the first note after a jump has its own beginning, and a section has as ma
   const about = new Map([['oboe', { recipe: 'reed', gain: 1, with: {} }]]), list = Array.from({ length: 40 }, (_, i) => Array.from({ length: 30 }, (_, voice) => ({ id: 'oboe', voice, note: 50 + voice + i % 2, force: .5, at: i, dur: 1, slur: true, place: { pan: 0, far: .2, players: i < 20 && voice > 4 ? 1 : 12, spread: 0 } }))).flat(), whole = sorted(list, about, 8000).notes, late = sorted(list.map(n => ({ ...n, at: n.at - 20, past: n.at < 20 })), about, 8000).notes.filter(n => !n.past), at = k => whole.filter(n => Math.round(n.at / 8000) === 20 + k), now = k => late.filter(n => Math.round(n.at / 8000) === k);
   assert.ok(at(0).every(n => n.enter === 2) && now(0).every(n => n.enter === 0) && now(1).every(n => n.enter === 2)); assert.deepEqual(now(5).map(n => [n.players, n.turn]), at(5).map(n => [n.players, n.turn])); assert.equal(at(5)[0].players, 3, 'fewer than four, so the test can see it');
 });
+test('a note that one hears from its middle: who holds it goes along whole, and a string, a synthesizer and an instrument with a drone begin there', () => {
+  const made = { oboe: { recipe: 'reed', gain: 1, with: {} }, lute: { recipe: 'plucked', gain: 1, with: {} }, pipes: { recipe: 'bowed', gain: 1, with: { hum: { notes: [{ note: 40 }] } } }, synth: { recipe: 'moog', gain: 1 } }, about = new Map(Object.entries(made)), at = 2 * 8000;
+  for (const id of Object.keys(made)) { const { notes, rest } = sorted([{ id, voice: 0, note: 60, force: .5, at: 1, dur: 3, opens: 2 }], about, 8000), [n] = notes.filter(n => !n.past), [e] = rest; if (id === 'oboe') assert.ok(n.opens === at && Math.abs(n.at - 8000) < 400 && !rest.length); else if (id === 'lute') assert.ok(n.opens === null && Math.abs(n.at - at) < 400 && !rest.length); else { assert.ok(!n && e.at === 2 && e.dur === 2 && e.opens === undefined, id); } }
+});
 /** A sound card that writes down what it plays. A source that goes into a gain is a fade, see gate.js. */
 const card = () => { const c = { sampleRate: 48000, currentTime: 5, played: [], createBuffer: () => ({ copyToChannel(d) { this.data ??= d; } }), createGain: () => ({ gain: { value: 1 }, connect: x => x, disconnect() {} }), createBufferSource: () => ({ connect(x) { this.to = x; }, disconnect() {}, start(when, from = 0) { if (this.to.connect) c.played.push({ when, from, to: this.to, data: this.buffer.data }); }, stop() {} }) }; return c; };
 test('the parts of a piece that somebody conducts play at their time, and a late one softly from its middle', async () => {
@@ -71,7 +76,18 @@ test('a click of the MetroGnome is on the tape at its sample and has its own hei
     const [x] = m.out; for (const [i, [role, level]] of roles.entries()) { const a = Math.round(at[i] * rate), part = [...x.slice(a - 200, a + 4000)].map(Math.abs), top = Math.max(...part), stroke = part.findIndex(v => v >= top / 4) - 200; assert.ok(Math.abs(stroke) <= 2, `${role} comes ${stroke} samples late`); assert.ok(Math.abs(top - PEAK * level) < .15 * PEAK * level, `${role}: ${top}`); /* a soft one is darker, and its filter lifts some tones a little */ assert.ok(Math.abs(top - (heights[i] ??= top)) < .001); } }
 });
 
+test('a fiddle of the world is on the tape with the others: it binds its notes and slides, and the worker gets its voice', async () => {
+  const about = new Map([['erhu', JSON.parse(readFileSync(new URL('../../data/sounds-world.json', import.meta.url))).items.erhu]]), list = [{ id: 'erhu', voice: 1, note: 71, at: 0, dur: 1, force: .6, slur: true }, { id: 'erhu', voice: 1, note: 74, at: 1, dur: 1, force: .6, marks: [{ mark: 'slide', at: 0, long: 1 }] }];
+  await there('fiddle'); const { rest, notes } = sorted(list, about, 8000); assert.equal(rest.length, 0); assert.equal(notes[1].enter, 2); assert.equal(notes[1].path[0][1], -300); assert.ok(notes[0].path.at(-1)[1] > 299);
+  const got = [], mix = mixer(m => got.push(m)); mix({ turn: 1, rate: 8000, notes, others: [], samples: [], keys: [] }); for (let k = 0; k < 5; k++) mix({ next: 4000 }); const x = Float32Array.from(got.flatMap(m => [...m.out[0]])), strong = (f, a, b) => { let c = 0, s = 0; for (let i = a * 8000; i < b * 8000; i++) { c += x[i] * Math.cos(2 * Math.PI * f / 8000 * i); s += x[i] * Math.sin(2 * Math.PI * f / 8000 * i); } return Math.hypot(c, s); }, [b, d] = [71, 74].map(n => 440 * 2 ** ((n - 69) / 12)); assert.ok(strong(b, .3, .8) > 5 * strong(d, .3, .8)); assert.ok(strong(d, 1.3, 1.8) > 5 * strong(b, 1.3, 1.8));
+});
 test('a note beside its key, of an instrument with a scale of its own, has its own pitch on the tape', () => {
   const file = { note: 60, cents: 20, buffer: { getChannelData: () => new Float32Array(9) }, loop: [1, 2] }, about = new Map([['harp', { files: { list: [file], 60: 'a.mp3' } }], ['lute', { recipe: 'plucked', with: {} }]]), of = (id, bend) => sorted([{ id, note: 62, bend, force: .7, at: 0, dur: 1, voice: 0 }], about, 48000).notes[0], cents = (a, b) => 1200 * Math.log2(a / b);
   assert.ok(Math.abs(cents(of('harp', -.35).sounds[0].step, 1) - 145) < 1e-6); assert.ok(Math.abs(cents(of('harp').sounds[0].step, 1) - 180) < 1e-6); assert.ok(Math.abs(cents(of('lute', -.35).more.hz, of('lute').more.hz) + 35) < 1e-6);
+});
+test('three violins that play the same line are three players: the first two have recordings of their own, and the third is brighter. Three lines of one player have one tone', t => {
+  const rate = 48000, files = [60, 63].map(note => ({ note, cents: 0, loop: [.3, .8], buffer: { getChannelData: () => Float32Array.from({ length: rate }, (_, i) => .3 * Math.sin(i * .034)) } })), about = new Map([['violin', { gain: 1, files: { 60: 'a', 63: 'b', list: files } }]]), add = Tape.prototype.add, hands = { pan: 0, far: .2, players: 1, spread: 0 }; let got = []; t.mock.method(Tape.prototype, 'add', function (o) { got.push(o); return add.call(this, o); });
+  const play = place => { got = []; const { notes, used, others } = sorted([0, 1, 2].map(voice => ({ id: 'violin', voice, note: 61, force: .5, at: voice, dur: .6, place: place(voice) })), about, rate), mix = mixer(() => {}); mix({ turn: 1, rate, room: null, notes, others, samples: [...used].map(([key, f]) => ({ key, data: padded(f.buffer.getChannelData(0)), loop: f.loop.map(s => s * rate) })), keys: [...used.keys()] }); mix({ next: 3 * rate }); return got; };
+  const [a, b, c] = play(pan => ({ ...hands, pan: pan / 3 })); assert.equal(got.length, 3); assert.equal(a.tone, b.tone); assert.notEqual(a.sound, b.sound); assert.ok(c.tone > 1.1 * a.tone && c.tone < 1.3 * a.tone, `${c.tone} and ${a.tone}`);
+  const tones = play(() => hands).map(v => v.tone); assert.equal(tones.length, 3); assert.deepEqual(tones, Array(3).fill(tones[0]));
 });

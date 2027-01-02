@@ -1,7 +1,7 @@
 // Held notes that keep changing. A recording of a long note is a loop of .3 to 6 seconds, and the ear soon knows it. Here the bow turns, the breath swells, pitch, strength and brightness wander a little, and the loop goes back by another length each time.
 // The sizes are our own choice, a little smaller than what we measured in twelve long notes of free recordings: 1.8 cents and .8 dB in the middle. We measured no voice. The same roll gives the same note. No browser code, so that node can test it.
 import { hz } from '../core/music.js';
-import { familyOf, strength } from './shape.js';
+import { curved, familyOf, strength } from './shape.js';
 import { HALF, kernel, read, TAPS } from './sinc.js';
 import { clamp, dice, lin, mix, seedOf } from './tone.js';
 
@@ -43,14 +43,34 @@ export function doors(data, [from, to], rate) {
 /** A curve that starts at 0 and wanders around it, never in a regular beat. */
 function wander(roll, size, a = 0, b = 0, from = 0, to = 0) { const at = t => { while (t >= to) { from = to; to += EACH * (.6 + .8 * roll()); a = b; b = (roll() + roll() - 1) * 2.9 * size; } return a + (b - a) * ease((t - from) / (to - from)); }; at.copy = roll => wander(roll, size, a, b, from, to); return at; }
 
+const EVERY = 240 /* samples between two points of a contour */, D = 16, SWAYS = 10 /* cents: what moves less than that is steady */, MOST = 150, BOX = .016;
+/**
+ * How the pitch and the strength move in a recording: { size, cents, db }, or null for a steady one. size: cents from its mean to a turn, in the loop. cents, db: beside its mean, at each EVERYth sample. The wave is turned back by hz, the pitch that it should have, and what its phase still does is the movement.
+ * It looks through two boxes of whole waves, one behind the other, so that the other harmonics go away. Measured with calculated voices from 87 to 880 Hz: the error is 5 cents at most.
+ */
+export function contour(data, [from, to], hz, rate) {
+  const end = Math.min(data.length - TAPS, Math.ceil(to) + EVERY), P = Math.ceil(end / EVERY) + 1, M = Math.floor(end / D), w = 2 * Math.PI * hz / rate, c = Math.cos(2 * w), s = Math.sin(2 * w), sums = [0, 1, 2].map(() => new Float64Array(M + 2)), [x, y, e] = sums, n = Math.round(Math.ceil(BOX * hz) / hz * rate / D);
+  // Each second sample is enough. The list has the sums of the sums, so that two boxes, one behind the other, cost the same for each width.
+  for (let m = 0, p = 0, q = 0, r = 0; m <= M; m++) { x[m + 1] = x[m] + p; y[m + 1] = y[m] + q; e[m + 1] = e[m] + r; let u = Math.cos(w * m * D), v = Math.sin(w * m * D); for (let i = m * D + HALF, to = Math.min(i + D, data.length); i < to; i += 2) { const d = data[i]; p += d * u; q -= d * v; r += d * d; const t = u * c - v * s; v = u * s + v * c; u = t; } }
+  const boxes = l => { const at = i => (i <= 0 ? 0 : i <= M + 1 ? l[i] : l[M + 1] + (i - M - 1) * (l[M + 1] - l[M])), out = new Float64Array(P); for (let k = 0; k < P; k++) { const m = k * EVERY / D + 1; out[k] = at(m + n) - 2 * at(m) + at(m - n); } return out; }, [X, Y, E] = sums.map(boxes), cents = new Float32Array(P), db = new Float32Array(P); let top = 0, sum = 0, square = 0; for (let k = 0; k < P; k++) top = Math.max(top, X[k] ** 2 + Y[k] ** 2);
+  for (let k = 1; k < P - 1; k++) if (X[k] ** 2 + Y[k] ** 2 > .01 * top) cents[k] = clamp(1200 * Math.log2(Math.max(.5, 1 + Math.atan2(X[k - 1] * Y[k + 1] - Y[k - 1] * X[k + 1], X[k - 1] * X[k + 1] + Y[k - 1] * Y[k + 1]) * rate / (4 * Math.PI * EVERY * hz))), -MOST, MOST);
+  const a = Math.ceil(from / EVERY), b = Math.max(a + 1, Math.floor(to / EVERY)); for (let k = a; k < b; k++) { sum += cents[k]; square += cents[k] ** 2; } const middle = sum / (b - a), size = Math.sqrt(2 * Math.max(0, square / (b - a) - middle ** 2)); if (size < SWAYS) return null;
+  for (let k = 0; k < P; k++) { let around = 0, count = 0; for (let j = Math.max(0, k - 18); j <= Math.min(P - 1, k + 18); j++) { around += E[j]; count++; } if (E[k] > 0) db[k] = clamp(10 * Math.log10(E[k] * count / around), -6, 6); if (cents[k]) cents[k] -= middle; }
+  return { size, cents, db };
+}
+const contours = new WeakMap();
+/** The same, found once for each recording. */
+export const swaying = ({ data, loop }, hz, rate) => { if (!contours.has(data)) contours.set(data, contour(data, loop, hz, rate)); return contours.get(data); };
+
 /**
  * The slow curves of one held note: at(seconds) gives { cents, bright } and gain, which has the turns of the bow in it. Ask for the times in their order.
- * kind: from kindOf(). dur: seconds. force: 0 to 1. bound: it goes on from the note before, so nothing has to settle. swell, grow: how the tape changes the strength, see strength() in shape.js, with grow in seconds: that is also brighter or darker. In a note that the score makes louder or softer no bow and no breath has its own middle: it would work against the score.
+ * blow: null, or how the player blows or bows: a function, seconds -> dB. That is also brighter or darker, as far as it goes.
+ * kind: from kindOf(). dur: seconds. force: 0 to 1. bound: it goes on from the note before, so nothing has to settle. swell, grow: how the tape changes the strength, see strength() in shape.js, with grow in seconds: that is also brighter or darker. In a note that the score or the player makes louder or softer no bow and no breath has its own middle: it would work against it.
  */
-export function curves({ kind: k, dur, force, roll, bound = false, swell = 0, grow = null }) {
+export function curves({ kind: k, dur, force, roll, bound = false, swell = 0, grow = null, blow = null }) {
   const bows = k.bow ? Math.max(1, Math.round(dur / mix(...k.bow, clamp(force)))) : 1, turns = Array.from({ length: bows + 1 }, (_, i) => dur * (i + (i % bows && (roll() - .5) * .3)) / bows);
-  const arch = grow ? 0 : ARCH, off = bound ? 0 : (2 * roll() - 1) * k.settle, go = (pitch, loud, color, now) => { const all = t => {
-    while (now < bows - 1 && t > turns[now + 1]) now++; const u = clamp((t - turns[now]) / (turns[now + 1] - turns[now])), level = loud(t) + arch * (4 * u * (1 - u) - 2 / 3);
+  const arch = grow || blow ? 0 : ARCH, off = bound ? 0 : (2 * roll() - 1) * k.settle, go = (pitch, loud, color, now) => { const all = t => {
+    while (now < bows - 1 && t > turns[now + 1]) now++; const u = clamp((t - turns[now]) / (turns[now + 1] - turns[now])), level = loud(t) + arch * (4 * u * (1 - u) - 2 / 3) + (blow ? blow(t) : 0);
     let hole = 0; for (let i = 1; i < bows; i++) { const x = t - turns[i]; hole = Math.max(hole, ease(clamp(1 - (x < 0 ? -x / DOWN : x / UP)))); }
     return { cents: pitch(t) + off * Math.exp(-t / .15), bright: color(t) + k.bright * (level + clamp(20 * Math.log10(strength(t, dur, swell, grow)), -SHINE, SHINE)) - 1.5 * hole, gain: lin(level) * (1 - DEEP * hole) };
   }; all.copy = roll => go(...[pitch, loud, color].map(w => w.copy(roll)), now); return all; };
@@ -63,30 +83,47 @@ function steps(way, step, more, most) { const there = n => far(n, step, more) >=
 
 /** A held note that lives: it reads the recording itself, at a pitch that moves. */
 export class Alive {
-  /** sound: { data: from padded(), loop: in samples }. step: samples of the data for each one of the tape. curve: from curves(). high: Hz of the brightness. slide: as in Tape.add(). */
-  constructor({ data, loop }, step, rate, { roll, curve, high = HIGH, slide = null }) { Object.assign(this, { data, loop, step, rate, roll, curve, slide, c: 1 - Math.exp(-2 * Math.PI * Math.min(.2, high / rate)), p: -1, n: 0, z: 0, door: null }); this.now = this.look(); }
+  /**
+   * sound: { data: from padded(), loop: in samples }. step: samples of the data for each one of the tape. curve: from curves(). high: Hz of the brightness.
+   * path, vibrato: [[second, cents], ...], where the pitch goes beside its note, and the turns of its vibrato. Both are smooth, see curved() in shape.js. from: the second of the note at which its sound begins. own: from swaying(), the movement of the recording itself, which is held still.
+   */
+  constructor({ data, loop }, step, rate, { roll, curve, high = HIGH, path = null, vibrato = null, from = 0, own = null }) {
+    const most = l => (l?.length ? Math.max(0, ...l.map(p => p[1])) : 0); Object.assign(this, { data, loop, step, rate, roll, curve, path, way: path && curved(path), shake: vibrato?.length ? curved(vibrato) : null, from, own, place: 0, t: kernel(step * 2 ** ((most(path) + most(vibrato) + (own ? MOST : 0)) / 1200)) /* nothing folds back at its highest place */, c: 1 - Math.exp(-2 * Math.PI * Math.min(.2, high / rate)), p: -1, n: 0, z: 0, door: null }); this.now = this.look();
+  }
   /** The same note goes on from here, in another tape. */
   copy() { const roll = this.roll.copy(); return Object.assign(Object.create(Alive.prototype), this, { roll, curve: this.curve.copy(roll) }); }
-  look() { const { n, slide: s } = this, { cents, bright, gain } = this.curve(n / this.rate); return [this.step * (s && n < s.n ? 1 + s.by / 2 * (1 + Math.cos(Math.PI * n / s.n)) : 1) * 2 ** (cents / 1200), gain, gain * (lin(bright) - 1)]; }
+  /** It has sounded for n samples, and nobody has heard them: so all goes on from there. place: as in read(). Only the way through the recording is needed, and the last samples for the brightness: that is ten times faster. */
+  skip(n, place) { const x = new Float32Array(256); for (let i = 0; i < n; i += 256) this.read(i + 512 < n ? null : x, 0, Math.min(256, n - i), place); }
+  /** The next note does not come, so the pitch does not go there. */
+  stay() { if (this.path) this.way = curved(this.path = this.path.slice(0, -1)); }
+  look() {
+    const { own } = this, t = this.n / this.rate, at = t + this.from, { cents, bright, gain } = this.curve(t), x = this.place / EVERY, is = l => { const k = clamp(Math.floor(x), 0, l.length - 2); return mix(l[k], l[k + 1], clamp(x - k)); }, move = cents + (this.way ? this.way(at) : 0) + (this.shake ? this.shake(at) : 0) - (own ? is(own.cents) : 0), g = own ? gain * lin(-is(own.db)) : gain;
+    return [this.step * 2 ** (move / 1200), g, g * (lin(bright) - 1)];
+  }
   /** The next way back: any one that lies ahead, but not the same one again. Only a note that comes near the end of its recording looks for them. */
   next() { const all = doors(this.data, this.loop, this.rate); while (this.p >= all[0].at) this.p -= all[0].lag; const l = all.filter(d => d.at > this.p), other = l.filter(d => d.lag !== this.door.lag), of = other.length ? other : l; this.door = of[Math.floor(this.roll() * of.length)]; }
-  /** Writes out[from] to out[to - 1]. place: where in the data the note begins, in samples; only the first call needs it. Between two calls all curves go straight, so nothing jumps. */
+  /** Writes out[from] to out[to - 1], or nothing when out is null. place: where in the data the note begins, in samples; only the first call needs it. Between two calls all curves go straight, so nothing jumps. */
   read(out, from, to, place) {
-    const { data, rate, c } = this, m = to - from, t = kernel(this.step);
-    if (this.p < 0) { const [a, b] = this.loop, near = b - EARLY * (b - a) - FADE * rate; this.p = place; this.door = { at: near, out: near, lag: 0 }; }
-    let { p, z, now: [s, g, h] } = this; this.n += m; this.now = this.look(); const ds = (this.now[0] - s) / m, dg = (this.now[1] - g) / m, dh = (this.now[2] - h) / m;
+    const { data, rate, c, t } = this, m = to - from;
+    if (this.p < 0) { const [a, b] = this.loop, near = b - EARLY * (b - a) - FADE * rate; this.p = this.place = place; if (this.own) this.now = this.look(); this.door = { at: near, out: near, lag: 0 }; }
+    let { p, z, now: [s, g, h] } = this; this.n += m; this.place = p + m * s; this.now = this.look(); const ds = (this.now[0] - s) / m, dg = (this.now[1] - g) / m, dh = (this.now[2] - h) / m;
     for (let i = from; i < to;) {
-      const { door } = this, over = p >= door.at - NEAR, end = over ? door.out : door.at, whole = Math.floor(p), n = steps(end - p, s, ds, to - i); read(over ? door.x : data, whole + 1 - (over ? door.at : 0), p - whole, s, ds, out, i, n, t);
+      const { door } = this, over = p >= door.at - NEAR, end = over ? door.out : door.at, whole = Math.floor(p), n = steps(end - p, s, ds, to - i); if (out) read(over ? door.x : data, whole + 1 - (over ? door.at : 0), p - whole, s, ds, out, i, n, t);
       p += far(n, s, ds); s += n * ds; i += n; if (over && p >= end - NEAR) { this.p = p - door.lag; this.next(); p = this.p; }
     }
-    for (let i = from; i < to; i++) { const y = out[i]; z += c * (y - z); out[i] = g * y + h * (y - z); g += dg; h += dh; } this.p = p; this.z = z;
+    if (out) for (let i = from; i < to; i++) { const y = out[i]; z += c * (y - z); out[i] = g * y + h * (y - z); g += dg; h += dh; } this.p = p; this.z = z;
   }
 }
 
 /** The seed for the life of a note: another one for each player of the piece and each note of a chord, so nobody breathes with the others. */
 export const seedFor = n => seedOf(n.who, n.note, n.turn, Math.round(n.at));
-/** The life of a note for the tape, or null for one that stays as it is. n: a note from sorted() in ahead.js. sound: { data, loop }, and free or answers for the parts of a calculated note that ring by themselves. roll: from dice(). */
-export function alive(n, sound, step, rate, roll) {
-  const kind = kindOf(n.id); if (!kind || !n.held || !sound.loop || sound.free || sound.answers || n.dur < LEAST) return null; const own = dice(roll() * 2 ** 32);
-  return new Alive(sound, step, rate, { roll: own, curve: curves({ kind, dur: n.dur, force: n.force, roll: own, bound: !!n.enter, swell: n.swell, grow: n.grow && n.grow.map(([t, g]) => [t / rate, g]) }), high: Math.max(HIGH, 3 * hz(n.note)), slide: n.slide });
+/** What a player does with a note by himself or because the score says it: then all players of a section live, and short notes too. */
+export const moves = n => !!(n.path || n.vibrato || n.breath);
+/**
+ * The life of a note for the tape, or null for one that stays as it is. n: a note from sorted() in ahead.js. sound: { data, loop }, and free or answers for the parts of a calculated note that ring by themselves. roll: from dice(). from: the second of the note at which this sound begins, and pitch: the Hz of its recording.
+ * In a note with a vibrato, also an empty one, the recording is held still: it has its own vibrato at once, and in the same way in each note.
+ */
+export function alive(n, sound, step, rate, roll, from = 0, pitch = 0) {
+  const kind = kindOf(n.id), { path, vibrato, breath } = n; if (!kind || !n.held || !sound.loop || sound.free || sound.answers || (n.dur < LEAST && !moves(n))) return null; const own = dice(roll() * 2 ** 32), air = breath && curved(breath);
+  return new Alive(sound, step, rate, { roll: own, curve: curves({ kind, dur: n.dur, force: n.force, roll: own, bound: !!n.enter, swell: n.swell, grow: n.grow && n.grow.map(([t, g]) => [t / rate, g]), blow: air && (t => air(t + from)) }), high: Math.max(HIGH, 3 * hz(n.note)), path, vibrato, from, own: vibrato && pitch ? swaying(sound, pitch, rate) : null });
 }

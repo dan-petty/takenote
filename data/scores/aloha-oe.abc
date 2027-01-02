@@ -1,0 +1,37 @@
+X:1
+T:Aloha ʻOe (Farewell to Thee), the refrain
+C:Queen Liliʻuokalani
+% Notes: Aloha Oe, Century Music Publishing, New York, page 4, the refrain for four voices and piano. Scan: https://archive.org/details/alohaoefarewellt01lili  Public domain. Typed by hand, and read a second time.
+%%setbarnb 0
+% The four voices are as in the print. The guitar has the left hand of the piano part. The bass has its lowest notes. Steel guitar and ukulele are our choice: the steel guitar plays the tune of the soprano, and the singers step back.
+% The player of the steel guitar strikes a long note again before it dies, and slides into it from the last note or from below. That is our choice too, after free recordings of this song with Hawaiian guitars from 1915 to 1922.
+% The commas are ours: there the singers breathe, after the end of a line of the words.
+% Tempo: our choice. The print has "rit." in bar 7. The signs f after the hairpins are ours: they say how far these go.
+M:4/4
+L:1/8
+Q:1/4=66
+V:S name="Soprano" clef=treble loud="0 5:-2"
+V:A name="Alto" clef=treble loud="-3 5:-4"
+V:T name="Tenor" clef=bass loud="-3 5:-4"
+V:B name="Bass voice" clef=bass loud="-2 5:-3"
+V:H name="Lap steel" clef=treble loud=3
+V:U name="Ukulele" clef=treble loud=-4
+V:G name="Steel-string guitar" clef=bass loud=-6
+V:C name="Double bass" clef=bass loud=-2
+K:Ab
+V:S
+!mf!E | !<(!F2!<)!A2!f!d3!mf!F | !<(!E2!<)!A2!f!!breath!c2A>A | G>FGA BBdd | !>!!>(!c4 !>)!!breath!A3!mf!E | !<(!F2!<)!A2!f!d3!mf!F | !<(!E2!<)!A2!f!!breath!c3A | G3A [Q:1/4=58]B!>(!cB!>)!G | !mp!A4 z2z |]
+V:A
+!mf!C | !<(!D2!<)!D2!f!F3!mf!D | !<(!C2!<)!C2!f!!breath!E2C>C | D>DDC DDFF | !>!!>(!E4 !>)!!breath!C3!mf!C | !<(!D2!<)!D2!f!F3!mf!D | !<(!C2!<)!C2!f!!breath!E3C | D3D D!>(!ED!>)!D | !mp!C4 z2z |]
+V:T
+!mf!A, | !<(!A,2!<)!F,2!f!A,3!mf!A, | !<(!A,2!<)!E,2!f!!breath!A,2A,>A, | B,>A,B,A, G,G,B,B, | !>!!>(!A,4 !>)!!breath!E,3!mf!A, | !<(!A,2!<)!F,2!f!A,3!mf!A, | !<(!A,2!<)!E,2!f!!breath!A,3A, | B,3A, G,!>(!A,G,!>)!B, | !mp!A,4 z2z |]
+V:B
+!mf!A,, | !<(!D,2!<)!D,2!f!D,3!mf!D, | !<(!A,,2!<)!A,,2!f!!breath!A,,2E,>E, | E,>E,E,E, E,E,E,E, | !>!!>(!A,,4 !>)!!breath!A,,3!mf!A,, | !<(!D,2!<)!D,2!f!D,3!mf!D, | !<(!A,,2!<)!A,,2!f!!breath!A,,3E, | E,3E, E,!>(!E,E,!>)!E, | !mp!A,,4 z2z |]
+V:H
+z | z8 | z8 | z8 | z4 z2z!f!!slide!E | F2(A2 !slide!d2)dF | !slide!E2(A2 !slide!c2)cA | !slide!G3A (B!slide!c)BG | !slide!A2A2 z2z |]
+V:U
+z | !mp!z2[FAd]2 z2[FAd]2 | z2[EAc]2 z2[EAc]2 | z2[DGB]2 z2[DGB]2 | z2[EAc]2 z2[EAc]2 | z2[FAd]2 z2[FAd]2 | z2[EAc]2 z2[EAc]2 | z2[DGB]2 z2[DGB]2 | [EAc]4 z2z |]
+V:G
+z | !mp!D,A,DA, D,A,DA, | A,,E,A,E, A,,E,A,E, | E,G,B,G, E,G,B,G, | A,,E,A,E, A,,E,A,E, | D,A,DA, D,A,DA, | A,,E,A,E, A,,E,A,E, | E,G,B,G, E,G,DE, | A,,E,A,E, A,,2z |]
+V:C
+z | !mp!D,,4 D,,4 | A,,4 A,,4 | E,,4 E,,4 | A,,4 A,,4 | D,,4 D,,4 | A,,4 A,,4 | E,,4 E,,4 | A,,4 z2z |]
