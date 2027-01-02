@@ -23,7 +23,8 @@ export function placeOf(blocks, t) {
 }
 /** The beats for a segment that begins at `start` inside a beat, as an upbeat does. That beat can be a hold of the music before, or still have its tempo: then it gets the length and the tempo of the next one, so that he counts what comes. */
 const upbeat = (beats, start) => { const i = lastOf(beats, start + E), q = beats[i], next = beats[i + 1], t = next && next.t - next.usual; return !next || start < q.t + E || t > start + E || Math.abs(t - q.t) < E ? beats : beats.map(b => (b === q ? { ...next, k: q.k, of: q.of, bar: q.bar, w: q.w, t, end: next.t } : b)); };
-const alike = (a, b) => a === b || (!!a && !!b && a.size === b.size && [...a].every(v => b.has(v))), moved = (b, by) => (by ? { ...b, t: b.t + by, end: b.end + by } : b);
+/** Are these the same voices? null: everybody. */
+export const alike = (a, b) => a === b || (!!a && !!b && a.size === b.size && [...a].every(v => b.has(v))), moved = (b, by) => (by ? { ...b, t: b.t + by, end: b.end + by } : b);
 
 /**
  * score: from parse(). segments: from segmentsOf(). who: a Set of indexes of voices, or null for everybody. where: indexes into the segments, or null for the whole piece. Neighbors are one block, and a segment in which none of them plays is passed over. from: the second of the score at which it begins: in a segment that is left out the next one begins, and after the last one the first. speed: as in perform(). count: the MetroGnome counts. goes: the music goes on already, so he does not count the first block. rise: seconds of the lift of his staff before a count, when it is not one beat. beats: from finer(), when they are there.
