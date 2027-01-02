@@ -100,6 +100,7 @@ A whole section of a piece has named places. `Chapters` in `src/core/chapters.js
 - Simple American English, short sentences.
 - Logic without three.js goes into `src/core/<name>.js` with a test beside it, `<name>.test.mjs`, for `node --test`.
 - On a phone the panel at the side shows only `#part-panel`: put buttons and sliders of the scene into one box with it.
+- A panel that can be scrolled shows that it goes on: at its lower edge the text fades into the paper, and a small arrow points down. Both go away at the end of the text. Add each new panel with `overflow:auto` to the list of `goes-on` in `src/app.css`, and `src/core/onward.test.mjs` finds the one that is not there. The style alone draws the sign, with a scroll timeline, so nothing runs while music plays. A browser without it (Firefox before 159, Safari before 26) shows the panel without the sign. A press on the arrow scrolls on: `src/core/onward.js`. Nothing else may stand in the lowest 22 pixels of such a panel (`--goes-on`). What stays at its lower edge stays above them.
 - CSS of a scene goes into `src/scenes/<id>.css`. Use the variables of the page: `--paper`, `--ink`, `--soft`, `--signal`, `--font`, `--label`.
 
 ## The row of scenes
