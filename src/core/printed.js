@@ -61,6 +61,10 @@ export function lines(widths, room) {
 export function runs(turns, lines) {
   const out = []; for (const t of turns) { const line = lines.findIndex(([a, b]) => t.k >= a && t.k < b); if (out.at(-1)?.line === line) out.at(-1).turns.push(t); else out.push({ line, turns: [t] }); } return out;
 }
+/** The number of the line after line r of which one hears something, or Infinity. runs: from runs(). out: what is left out, [[from, to]] in seconds. */
+export function following(runs, r, out, near = .01) {
+  const all = runs.flatMap((q, i) => q.turns.map(t => ({ i, at: t.at }))), lost = s => out.some(([from, to]) => s > from - near && s < to - near); return all.find((t, k) => t.i > r && (!lost(t.at) || !lost((all[k + 1]?.at ?? t.at + 3 * near) - 2 * near)))?.i ?? Infinity;
+}
 
 // ---- the light ----
 /** The same sign counts as one light when it sounds again within this time: the notes of a trill. */
