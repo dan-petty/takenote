@@ -1,0 +1,23 @@
+X:1
+T:Minuet in G
+C:Christian Petzold
+% Print: Bach-Gesellschaft edition, volume 43 part 2, Leipzig 1894, page 26, No. IV of the music book of 1725 of Anna Magdalena Bach. https://archive.org/details/bach-gesellschaft-ausgabe, file "BGA Band 43.pdf", page 183 of the pdf.
+% It is for the harpsichord. The violin plays the right hand, and the cello the left hand. In bar 1 the cello plays only the lowest note of the chord.
+% Left out: the repeats, the mordents, the small note before bar 8 and the middle notes of bars 25, 26, 29 and 32. The print names no composer. Loudness, tempo and breaths are ours.
+% This score was typed for this page, MIT license. The music is in the public domain.
+M:3/4
+L:1/4
+Q:1/4=112
+V:Vn name="Violin" clef=treble
+V:Vc name="Cello" clef=bass loud=-2
+K:G
+V:Vn
+!mf!dG/A/B/c/ | dGG | ec/d/e/f/ | gGG | !breath!cd/c/B/A/ | Bc/B/A/G/ | FG/A/B/G/ | A3 |
+!breath!dG/A/B/c/ | dGG | ec/d/e/f/ | gGG | !breath!cd/c/B/A/ | Bc/B/A/G/ | AB/A/G/F/ | G3 |
+!breath!bg/a/b/g/ | ad/e/f/d/ | ge/f/g/d/ | ^cB/c/A | !breath!A/B/^c/d/e/f/ | gfe | fA^c | d3 |
+!breath!dG/F/G | eG/F/G | dcB | A/G/F/G/A | !breath!D/E/F/G/A/B/ | cBA | B/d/GF | G3 |]
+V:Vc
+!mp!G,2A, | B,3 | C3 | B,3 | A,3 | G,3 | DB,G, | DD,/C/B,/A,/ |
+B,2A, | G,B,G, | C3 | B,C/B,/A,/G,/ | A,2F, | G,2B, | CDD, | G,2G,, |
+G,3 | F,3 | E,G,E, | A,2A,, | A,3 | B,D^C | DF,A, | DD,=C |
+B,2B, | C2C | B,A,G, | D2z | D,3 | E,G,F, | G,B,,D, | G,D,G,, |]
