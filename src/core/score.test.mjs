@@ -72,6 +72,11 @@ test('a voice without a known name gets a piano, or a drum kit, and the page say
 test('a dot makes a note half as long in each tempo, also after the tempo has changed', () => {
   for (const q of [60, 138, 200]) { const [a, b] = parse(`X:1\nM:4/4\nL:1/4\nQ:1/4=${q}\nK:C\n.c2 d2 |]`).events; near(a.dur, 60 / q); near(b.dur, 120 / q); } const { events } = parse(`${head()}.c4 | [Q:1/4=120].c4 |]`); near(events[0].dur, 2); near(events[1].dur, 1);
 });
+test('dots under a slur make separate notes of three quarters of their length, and a dot on the last note alone makes a short one', () => {
+  const of = music => parse(`${head()}${music} |]`).events, said = music => of(music).map(e => [e.slur ? 'bound' : +(e.dur / e.long).toFixed(3), !!e.apart]), P = [.75, true], S = [.5, true], B = ['bound', false], W = [1, false];
+  assert.deepEqual(said('(.c .d .e) f'), [P, P, P, W]); assert.deepEqual(said('(c .d) .e2'), [B, S, S]); assert.deepEqual(said('(c .d e) f'), [B, P, W, W]); assert.deepEqual(said('(.[ce] .[df]) z2'), [P, P, P, P]); assert.deepEqual(said('(.c2 .d2 | .e2) z2'), [P, P, P]); assert.deepEqual(said('(.c !trill!d) .e2').at(-1), S);
+  for (const q of [60, 138]) near(parse(`X:1\nM:4/4\nL:1/4\nQ:1/4=${q}\nK:C\n(.c .d) e2 |]`).events[0].dur, .75 * 60 / q); const [viola] = ['emperor-quartet'].map(id => parse(abcOf(id)).events.filter(e => e.apart)); assert.ok(viola.length === 4 && viola.every(e => Math.abs(e.dur / e.long - .75) < .01), 'the viola of the Emperor quartet');
+});
 test('three small notes that lead up to a note come before its beat, and one or two, and a broken chord, begin on it', () => {
   const { events } = parse(`${head()}c {^ga^a}b c'2 |]`), at = n => events.find(e => e.note === n); near(at(83).start, 1); near(at(83).long, 1); assert.deepEqual([80, 81, 82].map(n => +at(n).start.toFixed(2)), [.82, .88, .94]); assert.deepEqual([80, 81, 82].map(n => at(n).grace), [1, 2, 3]);
   for (const small of ['{a}', '{^ga}', '{Gdb}']) near(parse(`${head()}c ${small}b c'2 |]`).events.find(e => e.grace).start, 1);
