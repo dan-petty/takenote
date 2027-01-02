@@ -1,6 +1,6 @@
 // node --test src/core/rehearsal.test.mjs   The parser comes from the network once, see tools/scores/cdn.mjs.
 import '../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-const { parse } = await import('./score.js'), { follow } = await import('./beat.js'), { countTo, finer, numbered } = await import('./timing.js'), { endOf, rehearse, segmentsOf, within } = await import('./rehearsal.js');
+const { parse } = await import('./score.js'), { follow } = await import('./beat.js'), { countTo, finer, numbered } = await import('./timing.js'), { endOf, inside, rehearse, segmentsOf, within } = await import('./rehearsal.js');
 const read = f => fs.readFileSync(new URL(`../../data/scores/${f}`, import.meta.url), 'utf8'), { pieces } = JSON.parse(read('index.json')), known = new Map(), near = (a, b, d = .002) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`);
 /** { score, segments, beats } of a piece. */
 const of = id => { if (!known.has(id)) { const score = parse(read(`${id}.abc`)), piece = pieces.find(p => p.id === id); known.set(id, { score, segments: segmentsOf(piece, score), beats: finer(follow(score), 1, numbered) }); } return known.get(id); };
@@ -16,6 +16,9 @@ test('the segments of each piece have bars that exist, no hole and no overlap, a
 test('the whole piece with everybody is what it was before there was a choice, with the same count', () => {
   for (const { id } of pieces) { const { score, segments, beats } = of(id); for (const from of [0, score.length / 2]) { const c = countTo(beats, from, 1, score.events), r = rehearse(score, { segments, from, beats }); assert.equal(r.blocks.length, 1); const [b] = r.blocks; assert.equal(b.from, c.from); assert.equal(b.at, c.from); assert.equal(b.soft, 0); near(endOf(b), score.length, 1e-9); assert.deepEqual(r.strokes, c.strokes); assert.deepEqual(r.beats.map(({ rise, ...b }) => b), [...c.beats, ...beats.filter(b => b.t >= c.from - 1e-3)]); near(r.place(c.from + 1).at, c.from + 1, 1e-9); }
     assert.deepEqual(rehearse(score, { beats }).events.map(e => e.of), score.events); }
+});
+test('a segment is inside the blocks in which one hears some of it, and its neighbors are not', () => {
+  const heard = o => three.flatMap((s, i) => (inside(go(o).blocks, s) ? [i] : [])); assert.deepEqual(heard({}), [0, 1, 2, 3]); assert.deepEqual(heard({ where: [0, 2] }), [0, 2]); assert.deepEqual(heard({ where: [1, 2] }), [1, 2]); assert.deepEqual(heard({ where: [0, 3], who: new Set([1]) }), [0], 'the second player rests in the last one');
 });
 test('neighbors are one block, and between two blocks the last notes end, all breathe, and he counts in the tempo of what comes', () => {
   const r = go({ where: [3, 0, 1] }); assert.deepEqual(r.blocks.map(b => [b.from, b.to, b.at]), [[0, 3.5, 0], [6, 8, 7]]); const [, b] = r.blocks, clicks = r.strokes.filter(s => s.start > 3); assert.equal(r.place(3.4).at, 3.4); near(clicks[0].start, 3.5 + 1.5 /* three beats of half a second */); assert.deepEqual(clicks.map(s => +(b.at - s.start).toFixed(3)), [2, 1.5, 1, .5]); assert.deepEqual(r.place(4), { at: 3.5, block: 0, rests: true }); assert.deepEqual(r.place(clicks[0].start), { at: 6, block: 1, rests: true }); near(r.place(b.at + 1).at, 7); near(r.length, b.at + 2);

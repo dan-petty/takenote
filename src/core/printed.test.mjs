@@ -1,6 +1,6 @@
 import '../../tools/scores/cdn.mjs';
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import test from 'node:test';
-const { parse, natural, reading } = await import('./score.js'), { engrave, engraver } = await import('./engraver.js'), { brief, fitted, lights, lines, printed, readAs, runs, signOf, tall, wide } = await import('./printed.js');
+const { parse, natural, reading } = await import('./score.js'), { engrave, engraver } = await import('./engraver.js'), { brief, fitted, following, lights, lines, printed, readAs, runs, signOf, tall, wide } = await import('./printed.js');
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}`, import.meta.url))), lib = new Map(fs.readdirSync(new URL('../../data/instruments', import.meta.url)).flatMap(f => json(`instruments/${f}`).items.map(x => [x.id, x])));
 const fontsOf = s => Object.fromEntries(Object.entries(s.tune.formatting).filter(([k]) => /font$|^(percmap|graceSlurs|flatbeams)$/.test(k)));
 const text = (body, more = '') => `X:1\nT:t\nM:4/4\nL:1/4\nQ:1/4=60\n${more}K:C\n${body}`, one = (s, rows = printed(s.tune)) => engrave({ rows, fonts: fontsOf(s), from: 0, names: null, number: null, width: 900 }), near = (a, b, d = .01) => assert.ok(Math.abs(a - b) < d, `${a} and not ${b}`);
@@ -56,6 +56,10 @@ test('what the player reads sounds as before: each sign of the key and each shar
 });
 test('a line is about as high as the page thinks before it is drawn', () => {
   for (const id of ['beethoven-5', 'vienna-1781', 'quoniam']) { const s = parse(fs.readFileSync(new URL(`../../data/scores/${id}.abc`, import.meta.url), 'utf8'), { lib }), rows = printed(s.tune).slice(0, 5), page = engrave({ rows: rows.map(r => ({ staff: r.staff, bars: r.bars.slice(0, 3) })), fonts: fontsOf(s), from: 0, names: null, number: null, width: 900 }), [top, high] = tall(rows, 0, 3); assert.ok(page.high / high > .75 && page.high / high < 1.15, `${id}: ${page.high} and not ${high}`); assert.ok(Math.abs(page.top - top) < 20); }
+});
+test('the next line is the next one that one hears: what is left out is passed over', () => {
+  const all = [[0, 1], [2, 3], [4, 5], [6, 7]].map(l => ({ turns: l.map(at => ({ at })) })), next = (r, ...out) => following(all, r, out); assert.equal(next(0), 1); assert.equal(next(3), Infinity); assert.equal(next(0, [2, 6]), 3); assert.equal(next(0, [2, 4], [4, 6]), 3, 'two places side by side'); assert.equal(next(0, [2, 99]), Infinity, 'nothing comes any more');
+  assert.equal(next(0, [2, 3]), 1, 'a part of the line is enough'); assert.equal(next(0, [2, 5.5]), 2, 'a place begins with its upbeat in the middle of a bar'); assert.equal(next(0, [2, 5.999]), 3);
 });
 test('a name at the edge of the page is short', () => { for (const [a, b] of [['Natural horn 1 in D', 'Horn 1'], ['Grand piano, right hand', 'Right hand'], ['Choir (soprano)', 'Soprano'], ['Violin 1', 'Violin 1']]) assert.equal(brief(a), b); });
 test('the engraver answers each question, also one that it cannot read', () => {
