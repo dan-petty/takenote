@@ -6,7 +6,7 @@ const R = 48000, near = (a, b, d, what = '') => assert.ok(Math.abs(a - b) <= d, 
 const ONE = ['violin', 'tenor', 'flute', 'clarinet', 'trumpet', 'trombone'], times = Array.from({ length: 1500 }, (_, i) => i * 256 / R), life = (id, seed, o = {}) => { const at = curves({ kind: kindOf(id), dur: 8, force: .6, roll: dice(seed), ...o }); return times.map(at); };
 /** The dips of the strength: seconds and dB below the sound beside them. */
 const dips = l => { const g = l.map(p => db(p.gain)), list = []; for (let i = 20; i < g.length - 20; i++) if (g[i] === Math.min(...g.slice(i - 20, i + 21)) && g[i] < Math.min(g[i - 20], g[i + 20]) - 1.5) list.push([times[i], Math.min(g[i - 20], g[i + 20]) - g[i]]); return list; };
-const still = () => ({ cents: 0, bright: 0, gain: 1 }), play = (sound, n, { step = 1, place = 0, seed = 5, curve = still, slide } = {}) => { const a = new Alive(sound, step, R, { roll: dice(seed), curve, slide }), out = new Float32Array(n); for (let i = 0; i < n; i += 256) { const b = new Float32Array(256); a.read(b, 0, 256, place); out.set(b.subarray(0, Math.min(256, n - i)), i); } return out; };
+const still = () => ({ cents: 0, bright: 0, gain: 1 }), play = (sound, n, { step = 1, place = 0, seed = 5, curve = still } = {}) => { const a = new Alive(sound, step, R, { roll: dice(seed), curve }), out = new Float32Array(n); for (let i = 0; i < n; i += 256) { const b = new Float32Array(256); a.read(b, 0, 256, place); out.set(b.subarray(0, Math.min(256, n - i)), i); } return out; };
 const sound = (f, n, loop) => ({ data: padded(Float32Array.from({ length: n }, (_, i) => f(i / R)), loop), loop }), tone = hz => t => .3 * Math.sin(2 * Math.PI * hz * t);
 /** The strength of a at a frequency, in dB, under a window that lets nothing leak. */
 const line = (a, hz) => { let s = 0, c = 0, sum = 0; a.forEach((v, i) => { const x = 2 * Math.PI * i / a.length, w = .35875 - .48829 * Math.cos(x) + .14128 * Math.cos(2 * x) - .01168 * Math.cos(3 * x); s += w * v * Math.sin(2 * Math.PI * hz * i / R); c += w * v * Math.cos(2 * Math.PI * hz * i / R); sum += w; }); return db(2 * Math.hypot(s, c) / sum + 1e-12); };
@@ -43,14 +43,14 @@ test('a crescendo of the score is heard in each life of a note, and it gets brig
 });
 
 test('only a held note of a second or more lives, and not the strings that answer', () => {
-  const s = sound(tone(440), 2 * R, [R / 2, 1.5 * R]), n = { id: 'violin', note: 69, held: true, dur: 2, force: .5, enter: 0, swell: 0, slide: null }, roll = dice(1); assert.ok(alive(n, s, 1, R, roll) instanceof Alive);
+  const s = sound(tone(440), 2 * R, [R / 2, 1.5 * R]), n = { id: 'violin', note: 69, held: true, dur: 2, force: .5, enter: 0, swell: 0 }, roll = dice(1); assert.ok(alive(n, s, 1, R, roll) instanceof Alive);
   for (const [o, p] of [[{ dur: .9 }], [{ held: false }], [{ id: 'pipe-organ' }], [{}, { loop: null }], [{}, { answers: 2 }], [{}, { free: true }]]) assert.equal(alive({ ...n, ...o }, { ...s, ...p }, 1, R, roll), null);
 });
 test('the same dice give the same samples, and other dice another note', () => {
-  const s = sound(tone(440), 2 * R, [R / 2, 1.5 * R]), note = seed => { const a = alive({ id: 'cello', note: 69, held: true, dur: 5, force: .5, enter: 0, swell: 0, slide: null }, s, 1, R, dice(seed)), out = new Float32Array(256 * 700); for (let i = 0; i < out.length; i += 256) { const b = new Float32Array(256); a.read(b, 0, 256, 5000); out.set(b, i); } return out; };
+  const s = sound(tone(440), 2 * R, [R / 2, 1.5 * R]), note = seed => { const a = alive({ id: 'cello', note: 69, held: true, dur: 5, force: .5, enter: 0, swell: 0 }, s, 1, R, dice(seed)), out = new Float32Array(256 * 700); for (let i = 0; i < out.length; i += 256) { const b = new Float32Array(256); a.read(b, 0, 256, 5000); out.set(b, i); } return out; };
   const a = note(3), b = note(3), c = note(4); assert.ok(a.every((v, i) => v === b[i])); assert.ok(rms(a.map((v, i) => v - c[i])) > .01);
 });
-test('a very high note gets brighter and not only louder', () => { const s = sound(tone(3322), 3 * R, [R, 2.5 * R]), top = l => l.reduce((m, v) => Math.max(m, Math.abs(v)), 0), note = seed => { const a = alive({ id: 'piccolo', note: 103.6, held: true, dur: 5, force: .8, enter: 0, swell: .2, slide: null }, s, 1, R, dice(seed)), b = new Float32Array(256); let m = 0; for (let i = 0; i < 900; i++) { a.read(b, 0, 256, 9000); m = Math.max(m, top(b)); } return db(m / .3); }; for (let s = 1; s < 9; s++) assert.ok(note(s) < 3, `${note(s)} dB`); });
+test('a very high note gets brighter and not only louder', () => { const s = sound(tone(3322), 3 * R, [R, 2.5 * R]), top = l => l.reduce((m, v) => Math.max(m, Math.abs(v)), 0), note = seed => { const a = alive({ id: 'piccolo', note: 103.6, held: true, dur: 5, force: .8, enter: 0, swell: .2 }, s, 1, R, dice(seed)), b = new Float32Array(256); let m = 0; for (let i = 0; i < 900; i++) { a.read(b, 0, 256, 9000); m = Math.max(m, top(b)); } return db(m / .3); }; for (let s = 1; s < 9; s++) assert.ok(note(s) < 3, `${note(s)} dB`); });
 test('without its curves it reads as clean as the tape, also through the loops, and at the edge of a sample', () => {
   const s = sound(tone(440), 1.6 * R, [.5 * R, 1.5 * R]); assert.ok(doors(s.data, s.loop, R).length > 3);
   for (const step of [1, 1.06, .943]) { const a = play(s, 5 * R, { step, place: 5000 }).subarray(R, 5 * R); let x = 0, y = 0, z = 0; /* the residue of y[i+1] + y[i-1] = 2 cos(w) y[i] is nothing but noise and clicks */ const w = 2 * Math.cos(2 * Math.PI * 440 * step / R); for (let i = 1; i < a.length - 1; i++) { x = Math.max(x, Math.abs(a[i + 1] + a[i - 1] - w * a[i])); y += a[i] ** 2; z++; } near(Math.sqrt(y / z), .3 / Math.SQRT2, .002); assert.ok(x < 3e-4, `step ${step}: ${x}`); }
@@ -62,7 +62,6 @@ test('the curves make no zipper: nothing at the rate of the blocks, and no corne
     let m = 0; for (let i = 300; i < a.length; i++) m = Math.max(m, Math.abs(a[i] - 2 * a[i - 1] + a[i - 2])); const pure = .3 * (2 * Math.PI * hz * 1.02 / R) ** 2; assert.ok(m < pure * 1.6, `${id}: ${m / pure}`);
   }
 });
-test('it slides like the tape: from below to its pitch, without a step', () => { const s = sound(tone(440), 3 * R, [R, 2.5 * R]), n = .055 * R, a = play(s, R, { place: 9000, slide: { by: -.02, n } }), b = play(s, R, { place: 9000 - .01 * n }); near(rms(a.subarray(3000).map((v, i) => v - b[3000 + i])), 0, .003); const c = i => (a[i + 1] + a[i - 1]) / a[i] / 2; near(Math.acos(c(20)) * R / 2 / Math.PI, 440 * .98, 1.5); });
 
 /** Six partials that come and go as in a recording, each in its own time: the same 1.25 seconds again and again would be heard. */
 const breathing = t => { let y = 0; for (let k = 1; k < 7; k++) y += .1 / k * (1 + .35 * Math.sin(2 * Math.PI * t * (.8 + .37 * k % 1.3) + k * k)) * Math.sin(2 * Math.PI * 220 * k * t + k); return y; };

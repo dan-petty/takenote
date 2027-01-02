@@ -2,6 +2,7 @@
 // the old model that Pat Missin gives. The rest is read from photos of makers with this length as the ruler, the reeds from photos of the plates.
 // It lies on its back: the draw reeds sit on the bottom of a harmonica, and the blow reeds hang inside. This way all of them can be seen.
 import * as T from 'three';
+import { BLOW as OUT, DRAW as IN } from '../core/holes.js';
 import { M, shade } from '../core/materials.js';
 import { hz, midi, pretty } from '../core/music.js';
 import { faces } from './build/free-reeds.js';
@@ -14,7 +15,7 @@ export const meta = {
 const mm = v => v / 1000, W = 102.5, DEEP = 26.5, COMB = 6.3, PLATE = .95, PITCH = 7.65, MID = 9.7, HOLES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 // x of a hole, and z from the distance to the front, where the mouth is.
 const xOf = i => 4.5 * PITCH - i * PITCH, zOf = s => DEEP / 2 - s;
-const BLOW = ['C4', 'E4', 'G4', 'C5', 'E5', 'G5', 'C6', 'E6', 'G6', 'C7'].map(midi), DRAW = ['D4', 'G4', 'B4', 'D5', 'F5', 'A5', 'B5', 'D6', 'F6', 'A6'].map(midi);
+const [BLOW, DRAW] = [OUT, IN].map(l => l.map(s => midi('C4') + s));
 // Each reed from its rivet to its tip, as distances from the front. Blow reeds are fixed near the mouth, draw reeds at the back.
 const REED = { blow: i => ({ rivet: 2.9, tip: 19.8 - .98 * i }), draw: i => ({ rivet: 20.4 - .95 * i, tip: 3.1 }) }, PAD = 1.65;
 /** The section of a cover from the lips to the back: [distance from the front, height over the plate]. */

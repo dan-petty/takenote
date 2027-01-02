@@ -2,17 +2,19 @@
 // With each: n, it keeps how the tape was before each n-th piece. Then { lot, back, x, cut, notes, others, strings, samples } changes what comes from sample x on: the tape goes back to the piece `back`, and up to x it is the same again, sample by sample. goes: the music goes on over x without a join, so nobody moves. keep: the first piece that can still change.
 // With flow: { groups, most, seam }, somebody conducts, and nobody knows yet when the notes come: { next, start, stop, loud } says it for each piece, see flow.js. First the answers { turn, made } tell how much is ready, from 0 to 1.
 import { makes, parts } from './acoustic.js';
-import { alive, seedFor } from './alive.js';
+import { alive, moves, seedFor, swaying } from './alive.js';
+import { BREATH, held, PEAK } from './amp.js';
 import { Answer } from './answer.js';
 import { Flow, highest } from './flow.js';
 import { even, gainFor, hit, profile, TOP, USUAL } from './level.js';
 import { ROOMS } from './room.js';
-import { along } from './shape.js';
+import { along, curved } from './shape.js';
 import { balance, ears, seated } from './sides.js';
 import { HALF, tail } from './sinc.js';
 import { BLOCK, OPEN, Pitched, Tape } from './tape.js';
-import { dice } from './tone.js';
+import { dice, lin } from './tone.js';
 
+const SOFT = .04; // seconds until somebody is there who begins in the middle of a note
 const SOON = 8, FREE = 6; // seconds of a conducted piece that are ready before its first beat, and the milliseconds after each part in which the rest gets ready
 const HOLD = 6e6; // samples of converted sounds that stay in memory: 24 MB. With all of them a large piece needs 5 % less work
 /** The players of a section: how late they are in seconds, how much further into the sound they begin, how bright they are, and their place in the row, -1 to 1. Always the same, as players are. */
@@ -41,15 +43,15 @@ export function mixer(reply) {
   const put = (n, first = 0, by = null) => {
     const voices = [], rate = tape.rate, times = n.players, roll = dice(n.first * 977 + n.turn * 13 + Math.round(n.was ?? n.at) % 9973), quiet = 1 / Math.sqrt(times), life = dice(seedFor(n.was === undefined ? n : { ...n, at: n.was })), mid = ROW.reduce((sum, r, k) => sum + ((k - n.first % 4 + 4) % 4 < times ? r.side : 0), 0) / times; // so the players of a section stand around its own seat
     for (let j = 0; j < times; j++) {
-      const { late, on, tone, side: at } = ROW[(j + n.first) % 4], side = at - mid, v = n.turn % 3, src = n.sounds[(j + n.first + n.turn) % n.sounds.length], color = (times > 1 || n.first > 1 /* a third violin: two recordings are not enough for three */ ? tone : 1) * (n.turn ? [1, .84, 1.12][v] : 1), wait = times > 1 ? Math.round((j ? late + .004 * roll() : 0) * rate) : 0, long = n.dur > .5;
+      const { late, on, tone, side: at } = ROW[(j + n.first) % 4], gone = n.over ?? 0 /* what nobody hears of it, because it began before its block */, side = at - mid, v = n.turn % 3, src = n.sounds[(j + n.first + n.turn) % n.sounds.length], color = (times > 1 || n.first > 1 /* a third violin: two recordings are not enough for three */ ? tone : 1) * (n.turn ? [1, .84, 1.12][v] : 1), wait = times > 1 ? Math.round((j ? late + .004 * roll() : 0) * rate) : 0, long = n.dur > .5;
       for (const p of n.make ? made(n) : [{ ...sample(src.key), gain: 1 }]) {
-        const free = p.free || !n.held, step = free && n.turn && !n.held ? src.step * (1 + [0, .0009, -.0009][v]) : src.step, own = free ? 0 : skip(n, p.speaks / step), early = n.exact ? 0 : free ? p.hit / step : n.enter ? 0 : Math.min(.03, .4 * (p.speaks / step - own)) /* a bow needs time to speak: it starts before the beat, as players do */, at = n.at + wait - Math.round(early * rate), into = free ? 0 : own + (times > 1 && (long || n.enter) ? on : 0) + (n.turn ? .02 * roll() : 0), over = Math.max(0, first - at);
-        const voice = tape.add({ at: at + over, sound: pitched(p, step), from: into * rate + over, gain: n.gain * p.gain * quiet, pan: Math.max(-.9, Math.min(.9, n.pan + (times > 1 ? side * n.spread : 0))), wet: .75 + .6 * n.far, tone: n.make ? (color < 1 ? 15000 * color : 0) : n.tone * color, rise: over || into ? Math.max(n.rise, .002 * rate) : p.free ? 0 : n.rise || (n.make ? 0 : .001 * rate) /* no recording begins exactly in silence */, end: p.free ? Infinity : n.end + wait, fall: p.answers ? p.answers * 1.3 * rate : n.fall, bound: !!n.bound && !p.answers, cut: n.cut, held: !p.free && !!n.held, swell: n.swell, grow: n.grow && n.grow.map(([t, g]) => [t - over, g]), slide: n.slide ?? null, by, own: strung.has(n.id) || !!n.peak /* no string answers a click */, click: !!n.peak, life: j < 2 && n.group === undefined ? alive(n, p, step, rate, life) : null /* two of a section change, and the others only add to it: less work for a phone */ }); if (!p.free) voices.push(voice);
+        const free = p.free || !n.held, step = free && n.turn && !n.held ? src.step * (1 + [0, .0009, -.0009][v]) : src.step, own = free ? 0 : skip(n, p.speaks / step), early = n.exact ? 0 : free ? p.hit / step : n.enter ? 0 : Math.min(.03, .4 * (p.speaks / step - own)) /* a bow needs time to speak: it starts before the beat, as players do */, at = n.at - gone + wait - Math.round(early * rate), into = free ? 0 : own + (times > 1 && (long || n.enter) ? on : 0) + (n.turn ? .02 * roll() : 0), over = gone ? n.at + wait - at : Math.max(0, first - at), alone = (j < 2 || moves(n)) && n.group === undefined ? alive(n, p, step, rate, life, (gone ? 0 : over / rate) - early - n.lead, src.hz ?? n.more?.hz) : null; /* two of a section change, and the others only add to it: less work for a phone. But all of them bend */ if (gone) alone?.skip(over, into * rate * step);
+        const voice = tape.add({ at: at + over, sound: pitched(p, step), from: into * rate + over, gain: n.gain * p.gain * quiet, pan: Math.max(-.9, Math.min(.9, n.pan + (times > 1 ? side * n.spread : 0))), wet: .75 + .6 * n.far, tone: n.make ? (color < 1 ? 15000 * color : 0) : n.tone * color, rise: gone ? Math.max(n.rise, SOFT * rate) : over || into ? Math.max(n.rise, .002 * rate) : p.free ? 0 : n.rise || (n.make ? 0 : .001 * rate) /* no recording begins exactly in silence */, end: p.free ? Infinity : n.end + wait, fall: p.answers ? p.answers * 1.3 * rate : n.fall, bound: !!n.bound && !p.answers, cut: n.cut, held: !p.free && !!n.held, swell: n.swell, gone, grow: n.grow && n.grow.map(([t, g]) => [t - over, g]), by, own: strung.has(n.id) || !!n.peak /* no string answers a click */, click: !!n.peak, heir: n.heir, amp: n.amp && { ...n.amp, who: n.who }, life: alone }); if (!p.free) voices.push(voice);
       }
     } return voices;
   };
   /** The highest sample of a note. */
-  const top = n => n.gain * Math.max(...(n.make ? made(n).map(p => p.gain * p.top) : [samples.get(n.sounds[0].key).top]));
+  const top = n => (n.amp ? n.amp.level * PEAK : n.gain * Math.max(...(n.make ? made(n).map(p => p.gain * p.top) : [samples.get(n.sounds[0].key).top])));
   /** The notes of the next stroke or chord. Strokes that are too high together get lower themselves: the limiter would take down all that sounds beside them. A click has its own height, see sorted() in ahead.js. */
   const chord = () => {
     const last = notes[head].at + .02 * tape.rate; let n = 1; while (head + n < notes.length && notes[head + n].at < last) n++; const all = notes.slice(head, head += n).map(n => ({ ...n })) /* when the tape goes back, they come again */; for (const n of all) if (n.peak) n.gain *= n.peak / tape.gain / top(n); const tops = all.map(n => (n.held ? 0 : top(n))), less = Math.min(1, TOP / tape.gain / (Math.min(1.6, 1 + .15 * n) * Math.hypot(...tops)));
@@ -66,29 +68,33 @@ export function mixer(reply) {
   };
   /** Converts a sound of the line, at most so many samples at once. Returns true when it has all that the piece needs. */
   const fill = ({ p, to }, most = Infinity) => { p.fill(Math.min(to, p.have + most)); return p.have >= to; };
-  /** The gain of a note that gets louder or softer, over all of its length. */
-  const mean = (grow, long) => { let sum = 0; for (let k = 0; k < 32; k++) sum += along(grow, (k + .5) / 32 * long) ** 2; return Math.sqrt(sum / 32); };
+  /** The gain of a note that gets louder or softer, over all of its length. at(0 to 1): its gain there. */
+  const mean = at => { let sum = 0; for (let k = 0; k < 32; k++) sum += at((k + .5) / 32) ** 2; return Math.sqrt(sum / 32); }, blown = n => { const air = curved(n.breath); return mean(u => lin(air(u * n.dur))); };
+  /** How loud a note comes out of an amplifier, beside one of the usual breath. */
+  const driven = n => { const own = 20 * Math.log10(n.gain / BREATH), air = n.breath ? curved(n.breath) : () => 0; return mean(u => lin(held(own + air(u * n.dur) + (n.grow ? 20 * Math.log10(along(n.grow, u * (n.end - n.at))) : 0)))); };
   /** The gain of the whole piece, from what each note adds to it. Who plays takes his seat in the balance, unless the music goes on. What lies in a place that the visitor left out counts only for the gain. */
   const level = (notes, others, goes) => {
-    const add = ns => ns.filter(n => !n.peak).map(n => { const s = !n.make && samples.get(n.sounds[0].key), r = tape.rate, { end, fall } = n.whole ?? n, long = end === Infinity ? 9 : (end - n.at + .3 * fall) / r; return { off: n.off, pan: n.pan, spread: n.players > 1 ? n.spread : 0, at: n.at / r, long, power: (n.gain * (1 + n.swell * 2 / 3) * (n.grow ? mean(n.grow, n.end - n.at) : 1)) ** 2 * (n.make ? n.more.force ** 2.8 : 1) * wetness, p: s ? s.p : USUAL, loop: s?.turn, into: s && n.held ? skip(n, s.speaks) : 0 }; }), rest = l => l.map(o => ({ p: USUAL, ...o }));
-    const now = [...add(notes), ...rest(others.filter(o => !o.mute))], solo = gainFor(now); if (!goes) seats = balance(now.filter(n => !n.off)); return others.some(o => o.mute) ? Math.min(solo, 2 * gainFor([...now, ...rest(others)])) : solo; // one player alone is not blown up to an orchestra
+    const add = ns => ns.filter(n => !n.peak && !n.again).map(n => { const part = n.opens == null ? 1 : (n.end - n.opens) / (n.end - n.at), s = !n.make && samples.get(n.sounds[0].key), r = tape.rate, { end, fall } = n.whole ?? n, long = end === Infinity ? 9 : (end - n.at + .3 * fall) / r; if (n.amp) return { part, off: n.off, pan: n.pan, spread: 0, at: n.at / r, long, power: (n.amp.extra ? 0 : n.amp.level * driven(n)) ** 2 * wetness, p: USUAL }; return { part, off: n.off, pan: n.pan, spread: n.players > 1 ? n.spread : 0, at: n.at / r, long, power: (n.gain * (1 + n.swell * 2 / 3) * (n.grow ? mean(u => along(n.grow, u * (n.end - n.at))) : 1) * (n.breath ? blown(n) : 1)) ** 2 * (n.make ? n.more.force ** 2.8 : 1) * wetness, p: s ? s.p : USUAL, loop: s?.turn, into: s && n.held ? skip(n, s.speaks) : 0 }; }), rest = l => l.map(o => ({ p: USUAL, part: 1, ...o }));
+    const now = [...add(notes), ...rest(others.filter(o => !o.mute))], solo = gainFor(now); if (!goes) seats = balance(now.filter(n => !n.off).map(n => ({ ...n, sum: n.sum * n.part /* that one hears */ }))); return others.some(o => o.mute) ? Math.min(solo, 2 * gainFor([...now, ...rest(others)])) : solo; // one player alone is not blown up to an orchestra
   };
   /** All take their seats in the balance, before the first note. A sound that has two sides itself keeps them, and its far side gets softer. */
   const sit = ns => { for (const n of ns) if (!n.peak) { Object.assign(n, seated(n, seats)); if (n.side) { n.gain *= ears(n.pan)[+(n.side > 0)]; n.pan = n.side; } } }, strings = m => m.strings?.map(s => ({ ...s, ...seated(s, seats) }));
-  /** A note of a block that stands later on the tape than in the piece. `was` is its place in the piece: there it sounds the same. */
-  const placed = l => l.filter(n => !n.past).map(n => (n.lies ? { ...n, was: n.at, at: n.at + n.lies, end: n.end + n.lies } : n));
+  /** A note of a block that stands later on the tape than in the piece. `was` is its place in the piece: there it sounds the same. And a note that began before its block stands where one begins to hear it: `over` is what lies before that. */
+  const placed = l => l.filter(n => !n.past).map(n => (n.lies || n.opens != null ? { ...n, was: n.at, at: (n.opens ?? n.at) + (n.lies || 0), end: n.end + (n.lies || 0), over: n.opens == null ? 0 : n.opens - n.at } : n));
+  /** A vibrato needs to know how a recording moves by itself. This is found before the music begins, and not at the first note. */
+  const still = notes => { for (const n of notes) if (n.vibrato && !n.past) for (const { key, hz } of n.sounds) if (key && hz) swaying(samples.get(key), hz, tape.rate); };
   /** The visitor has changed his choice. Nothing before sample x is another one: what sounds there ends at m.cut, or goes on. */
   const change = m => {
     lot = m.lot; if (m.back < pieces) { ({ tape, notes, head } = kept.get(m.back)); tape.again(); pieces = m.back; } for (const k of kept.keys()) if (k >= pieces) kept.delete(k); for (const { key, data, loop } of m.samples) samples.set(key, { data, loop, ...profile(inside(data), m.rate, loop), hit: hit(inside(data), m.rate) });
-    const { x, cut } = m, late = [...(some.turn === turn && some.lot === lot ? some.notes : []), ...m.notes], by = level(late, m.others, m.goes) * (m.loud ?? 1) / tape.gain, ends = v => !v.click && (v.cut?.at ?? v.cut ?? Infinity) >= x - 1; some = {}; sit(late); told = by * tape.gain; for (const s of m.strings ?? []) strung.add(s.id);
-    for (const v of [...tape.waiting, ...tape.voices]) if (ends(v)) tape.cut(v, cut); if (tape.free || m.strings) { tape.free ??= Object.assign(new Answer(m.rate, []), { at: tape.mixed * BLOCK }); tape.free.turn(x, m.rate, strings(m) ?? []); }
-    notes = [...notes.slice(head).filter(n => n.w < x).map(n => (!n.peak && ends(n) ? { ...n, cut } : n)), ...placed(late).map(n => ({ ...n, gain: n.gain * by }))].sort((a, b) => a.at - b.at); head = 0;
+    const { x, cut } = m, late = [...(some.turn === turn && some.lot === lot ? some.notes : []), ...m.notes], by = level(late, m.others, m.goes) * (m.loud ?? 1) / tape.gain, ends = v => !v.click && (v.cut?.at ?? v.cut ?? Infinity) >= x - 1; some = {}; sit(late); told = by * tape.gain; still(late); for (const s of m.strings ?? []) strung.add(s.id);
+    const alone = v => v.heir >= x - 1 /* the note that takes over does not come, or begins by itself */; for (const v of [...tape.waiting, ...tape.voices]) { if (ends(v)) tape.cut(v, cut); if (alone(v)) v.life?.stay(); } if (tape.free || m.strings) { tape.free ??= Object.assign(new Answer(m.rate, []), { at: tape.mixed * BLOCK }); tape.free.turn(x, m.rate, strings(m) ?? []); }
+    notes = [...notes.slice(head).filter(n => n.w < x).map(n => (!n.peak && ends(n) ? { ...n, cut } : n)).map(n => (alone(n) ? { ...n, path: n.path.slice(0, -1) } : n)), ...placed(late).map(n => (n.amp ? { ...n, amp: { ...n.amp, level: n.amp.level * by } } : { ...n, gain: n.gain * by }))].sort((a, b) => a.at - b.at); head = 0;
   };
   return m => {
     if (m.some) { if (some.turn !== m.turn || some.lot !== m.lot) some = { turn: m.turn, lot: m.lot, notes: [] }; some.notes.push(...m.some); return; }
     if (m.lot) change(m); else if (m.notes) {
       turn = m.turn; flow = null; line = []; kept.clear(); pieces = lot = 0; each = m.each ?? 0; strung = new Set(m.strings?.map(s => s.id)); tape = new Tape(m.rate, { room: m.room, ...(m.flow && { limiter: OPEN }) }); wetness = m.room ? 1 + 10 ** (ROOMS[m.room].wet / 10) : 1; for (const [key, s] of samples) if (!m.keys.includes(key)) { samples.delete(key); sounds.delete(s.data); } for (const { key, data, loop } of m.samples) samples.set(key, { data, loop, ...profile(inside(data), m.rate, loop), hit: hit(inside(data), m.rate) });
-      notes = [...(some.turn === turn ? some.notes : []), ...m.notes].sort((a, b) => a.at - b.at); some = {}; told = tape.gain = level(notes, m.others ?? []) * (m.loud ?? 1); sit(notes); tape.free = m.strings && new Answer(m.rate, strings(m)); notes = placed(notes).sort((a, b) => a.at - b.at); head = 0; if (m.flow) conducted(m.flow, m.room);
+      notes = [...(some.turn === turn ? some.notes : []), ...m.notes].sort((a, b) => a.at - b.at); some = {}; told = tape.gain = level(notes, m.others ?? []) * (m.loud ?? 1); sit(notes); tape.free = m.strings && new Answer(m.rate, strings(m)); still(notes); notes = placed(notes).sort((a, b) => a.at - b.at); head = 0; if (m.flow) conducted(m.flow, m.room);
     }
     if (m.next) { if (each) { for (const k of kept.keys()) if (k < m.keep) kept.delete(k); if (pieces % each === 0) kept.set(pieces, { tape: tape.copy(), notes, head }); } const to = tape.reach(m.next) + .06 * tape.rate; while (head < notes.length && notes[head].at < to) for (const n of chord()) put(n); const out = flow ? flow.next(m) : tape.next(m.next); if (!flow) tidy(); /* a conductor can need each sound again, and then there is no time */ reply({ turn, lot, k: pieces++, out, gain: told, seats, over: head >= notes.length && (flow ?? tape).quiet }, out.map(o => o.buffer)); for (const end = performance.now() + FREE; line.length && performance.now() < end;) if (fill(line[0], 16384)) line.shift(); }
   };

@@ -1290,7 +1290,7 @@
     "electric-bass",
     "drum-kit"
    ],
-   "listen": "The harmonica asks, repeats the question and then gives the answer, and it leaves room after each line. The bass shows the plan: four bars at home, two higher, two at home, then the highest step and back.",
+   "listen": "The harmonica asks, repeats the question and then gives the answer, and it leaves room after each line. It plays in the manner of the amplified Chicago players: the notes slide up, bend and fade with the breath. For this blues in A the harmonica is in D, as many players take it. The bass shows the plan: four bars at home, two higher, two at home, then the highest step and back.",
    "places": [
     {
      "bar": 1,
@@ -1305,13 +1305,17 @@
     {
      "bar": 9,
      "name": "The last line",
-     "listen": "The harmonica goes higher than before, and the last chord closes the line."
+     "listen": "The harmonica begins with two notes at once, goes higher than before and comes down to a long note that trembles. The last chord closes the line."
     }
    ],
    "also": [
     [
      "Twelve-bar blues, Wikipedia",
      "https://en.wikipedia.org/wiki/Twelve-bar_blues"
+    ],
+    [
+     "Richter-tuned harmonica, Wikipedia",
+     "https://en.wikipedia.org/wiki/Richter-tuned_harmonica"
     ]
    ]
   },
@@ -1440,12 +1444,12 @@
     "tb-303",
     "tr-909"
    ],
-   "listen": "A small silver box repeats the same two bars, sixteen quick steps in each, and a few notes jump up or shout. The drums join after two bars: the bass drum on every beat and an open hi-hat between the beats.",
+   "listen": "A small silver box repeats the same two bars, sixteen quick steps in each. A few notes jump up or shout, and three of them slide into each other. The drums join after two bars: the bass drum on every beat and an open hi-hat between the beats.",
    "places": [
     {
      "bar": 1,
      "name": "The bass alone",
-     "listen": "The silver box plays its pattern alone. Some notes jump up high."
+     "listen": "The silver box plays its pattern alone. Some notes jump up high, and in the second bar three notes slide down into each other."
     },
     {
      "bar": 3,

@@ -1,17 +1,18 @@
 // The worker that mixes the notes of the hands for an <audio> element, see by-file.js: { id, rate, notes, skip, next } begins a take, which is one note or a few that begin together (skip: so many samples of it are there already), { id, next } asks for more of it, { id, longer } brings other samples for the same note, which go on further, { id, stop } lets the notes go at that sample, and { id, end: true } forgets all of it.
 // The answer is { id, out, tops, over, gain }. out: the two sides as samples. tops: the highest peak of each tenth of a second. gain: how much softer than the notes it is, so that several of them have room.
 import { makes, parts } from './acoustic.js';
+import { PEAK } from './amp.js';
 import { padded, TAPS } from './sinc.js';
 import { OPEN, Pitched, Tape } from './tape.js';
 
 /** The highest sample of the first two seconds, near enough. */
 const peak = (x, rate) => { let top = 0; for (let i = 0, n = Math.min(x.length, 2 * rate); i < n; i += 3) { const v = x[i]; if (v > top) top = v; else if (-v > top) top = -v; } return top; };
-/** What a note consists of, for the tape. A note is { at, end, gain, tone, rise, fall } in samples, and either { data, loop, step, side }, with data from padded(), or { make, more }: a voice of acoustic.js. The live way does the same with parts of the browser. */
+/** What a note consists of, for the tape. A note is { at, end, gain, tone, rise, fall, amp } in samples, with amp: how loud its amplifier is, or 0, and either { data, loop, step, side }, with data from padded(), or { make, more }: a voice of acoustic.js. The live way does the same with parts of the browser. */
 const voices = (n, rate) => (n.make ? parts(makes[n.make], rate, n.more).map(p => ({ data: padded(p.data, p.loop?.map(t => t * rate)), loop: p.loop?.map(t => t * rate), step: 1, gain: p.gain, fall: Math.max(n.fall ?? 0, p.fade == null ? 0 : .7 * p.fade * rate), rise: n.rise ?? 0, free: p.fade == null && !n.fall })) : [{ ...n, gain: 1 }])
-  .map(p => ({ at: n.at, sound: new Pitched(p.data, p.step, p.loop), gain: n.gain * p.gain * (p.side ? Math.SQRT1_2 : 1), pan: p.side ?? 0, tone: n.tone ?? 0, rise: p.rise, end: p.free || n.end == null ? Infinity : n.end, fall: p.fall }));
+  .map(p => ({ at: n.at, sound: new Pitched(p.data, p.step, p.loop), gain: n.gain * p.gain * (p.side ? Math.SQRT1_2 : 1), pan: p.side ?? 0, tone: n.tone ?? 0, rise: p.rise, end: p.free || n.end == null ? Infinity : n.end, fall: p.fall, amp: n.amp ? { who: 0, level: n.amp } : null }));
 /** The tape of a take. Several notes together can be higher than full scale: then all of them are softer, by the same measure as fits() in player.js. */
 function begin({ rate, notes }) {
-  const all = notes.map(n => voices(n, rate)), high = notes[1] ? 1.35 * Math.hypot(...all.flat().map(v => v.gain * peak(v.sound.data, rate))) : 0, tape = new Tape(rate, { gain: Math.min(1, .95 / Math.max(high, .1)), limiter: OPEN }); for (const v of all.flat()) tape.add(v); return tape;
+  const all = notes.map(n => voices(n, rate)), high = notes[1] ? 1.35 * Math.hypot(...all.flat().map(v => (v.amp ? v.amp.level * PEAK : v.gain * peak(v.sound.data, rate)))) : 0, tape = new Tape(rate, { gain: Math.min(1, .95 / Math.max(high, .1)), limiter: OPEN }); for (const v of all.flat()) tape.add(v); return tape;
 }
 
 /** reply(answer, what goes over to the page with it). Returns the function that takes the messages. */

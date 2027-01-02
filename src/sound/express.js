@@ -1,5 +1,6 @@
 // Small changes of time, length and force, as players make them, so that a score does not sound like a machine. Each change follows a published rule of music performance, see docs/SOUND.md.
 // The amounts are our own, and small: one can feel them, and nobody should notice them. The same piece gives the same result each time. No browser code, so that node can test it.
+import { familyOf } from './shape.js';
 import { atOnce } from './steps.js';
 import { clamp, dice } from './tone.js';
 
@@ -50,7 +51,7 @@ export function* playing(events, { bars = [], free = true } = {}) {
       const c = chords[i], next = chords[i + 1], u = to > from ? (i - from) / (to - from) : .5, short = i && next && gaps[i] < .7 * gaps[i - 1] && gaps[i] < .75 * gaps[i + 1]; // a short note between long ones comes late, and so it is still shorter
       const shift = clamp((short ? Math.min(.011, .08 * gaps[i]) : 0) + (roll() + roll() - 1) * .004, -MOST, MOST); c.shift = i ? shift : Math.max(0, shift);
       for (const e of c.list) {
-        const again = next && !e.slur && next.list.some(f => Math.abs(f.note - e.note) < .01), room = next ? next.start - e.start - (e.dur ?? 0) : 1, breath = e.dur == null || room > .03 ? 0 : ends[i] && i === to ? Math.min(.09, .2 * e.dur) * (turn ? high / 1.6 : 1) : again ? clamp(.12 * e.dur, .015, .06) : 0;
+        const again = next && !e.slur && next.list.some(f => Math.abs(f.note - e.note) < .01), room = next ? next.start - e.start - (e.dur ?? 0) : 1, breath = e.dur == null || room > .03 ? 0 : ends[i] && i === to && !familyOf(e.id).sings /* he breathes where the score has a rest */ ? Math.min(.09, .2 * e.dur) * (turn ? high / 1.6 : 1) : again ? clamp(.12 * e.dur, .015, .06) : 0;
         const db = clamp(OCTAVE * (e.note - usual) / 12, -1.5, 1.5) + PHRASE * high * (arch(u) - .6) + lift + (roll() - .5) * .7, start = Math.max(0, at(e.start) + c.shift); out.set(e, { e, start, dur: e.dur == null ? e.dur : Math.max(.03, at(e.start + e.dur - breath) - start), force: clamp(e.force * 10 ** (db / 28), .02, 1), swell: e.dur > .6 && !e.grow ? clamp(.8 + .5 * (e.dur - .6), 0, 1.8) : 0, ...grown(e, start, at) });
       }
     }
