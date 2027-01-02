@@ -246,6 +246,7 @@ The lines come from three places: from the singer who is alone, from the marks o
 - `!slide!` is in the standard of ABC notation. The other two are ours: abcjs does not know them, so `score.js` keeps them, and `engraver.js` draws them.
 - *Our choice.* How far and how fast a note moves, each player decides. These numbers are one way of many, and the harmonica of the blues has its own.
 - A note can have two marks. On a tied note the mark belongs to the part where it stands.
+- The line on the body of a note stands where one hears the movement: the sound and the drawing have their times from `timesOf()`. A mark is at least 11 pixels long, or nobody would see it. At another speed the player needs the same seconds, and the drawing stays as it is at 100 percent.
 - Only a held note can move: wind instruments, bows, voices. A plucked string, a struck one and a synthesizer leave the marks out. The TB-303 slides where the score has a slur, as the real one does, and its filter does not open again. In the way for Firefox on Android the notes of such a slur are made together.
 
 **5. The harmonica of the blues** (`harmonica.js`, `amp.js`). A voice with the name "Amplified harmonica" has this sound. The plain harmonica stays as it is.

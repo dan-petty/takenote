@@ -1,7 +1,8 @@
 // How somebody plays the amplified harmonica of the blues, as lines for the tape, see sorting() in ahead.js. The score says the notes and the marks. The breath, the throat, the tongue and the hands are here, and they follow the holes of the harmonica, see core/holes.js.
 // Most numbers were measured in free recordings of harmonicas through driven amplifiers. Where players do it in many ways, one of them stands here: this is one player, and not the rule.
+import { timesOf } from '../core/bends.js';
 import { deep, holeOf, under } from '../core/holes.js';
-import { fallen, sum } from './lines.js';
+import { sum } from './lines.js';
 import { lin } from './tone.js';
 
 const TOUCH = .07 /* seconds without a sound that are still no rest */, LONG = .77 /* seconds: a shorter note has no vibrato */, SUNG = .9 /* seconds: the hands open on a last note that is so long */, USUAL = -5, UPBEAT = -8, HIGH = .5 /* dB for a half step above the second hole */, EIGHT = 2 /* dB more breath for two holes */, SMALL = -1.25 /* dB for a half step of a bend: the reed swings less */;
@@ -20,8 +21,8 @@ export function blows(notes) {
     const e = chord.reduce((a, b) => (b.note > a.note ? b : a)), { at, dur, harp } = e, last = chords[k - 1]?.at(-1), next = chords[k + 1]?.[0], way = n => holeOf(n.note, harp), h = way(e) ?? { hole: 1, blow: false, bend: 0 }, bound = !!last && at - last.at - last.dur < TOUCH, ends = !next || next.at - at - dur >= TOUCH, turns = n => !!n && (way(n)?.blow ?? false) !== h.blow, has = mark => e.marks?.some(m => m.mark === mark), slides = has('slide'), glides = slides && bound && last.slur, long = dur >= LONG, tied = !ends && !!e.slur;
     let path = null, breath; // the pitch, in cents
     if (glides) path = [[0, 0]]; else if (slides) { const low = 20 + 20 * deep(h.hole); path = [[0, -low], [.02, -.95 * low], [.06 + .0009 * low, 0]]; } else if (bound && !turns(last)) path = [[0, -30], [.07, 0]];
-    if (h.hole === 3 && h.bend === 1 && !h.blow) path = sum(path, [[0, 45], [.07, 18], [Math.max(.1, .9 * dur), 8]]); /* the third of the blues lies between the two thirds of a piano */ if (has('fall')) path = sum(path, fallen(dur, 60, .15));
-    for (const { at: from, long } of e.marks?.filter(m => m.mark === 'bend') ?? []) { const size = 100 * Math.max(1, deep(h.hole)), a = from + .3 * long; path = sum(path, [[a, 0], [a + .14, -size], [a + .18, -size], [a + .45, 0]]); }
+    if (h.hole === 3 && h.bend === 1 && !h.blow) path = sum(path, [[0, 45], [.07, 18], [Math.max(.1, .9 * dur), 8]]); /* the third of the blues lies between the two thirds of a piano */ if (has('fall')) path = sum(path, [[Math.max(.4 * dur, dur - .15), 0], [dur + .03, -60]]);
+    for (const [a, b, c, d] of timesOf(e.marks, dur).bends) { const low = -100 * Math.max(1, deep(h.hole)); path = sum(path, [[a, 0], [b, low], [c, low], [d, 0]]); }
     // The breath, in dB. It comes from nothing, and it stops for a moment when it turns round or goes to another hole.
     const hit = e.accent ? 3.5 : 0, rise = glides ? 0 : !bound ? .055 : turns(last) ? .035 : .025, early = soon(e, bound, turns(last)), to = tied ? dur + .1 : dur - (ends ? .02 : (turns(next) ? .045 : .022) + soon(next, true, turns(next)) - .012);
     breath = long ? [[0, hit ? -3 : bound ? -5 : -8], [.09, -4], [.5 * dur, 0], [.78 * dur, tied ? 0 : -4], [dur + .05, tied ? 0 : has('fall') ? -22 : -13]] : [[0, glides ? 0 : bound ? -6 : -9], [Math.min(.07, .4 * dur), 0], [.6 * dur, -1], [dur + .04, tied ? -1 : -9]];

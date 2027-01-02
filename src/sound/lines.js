@@ -1,20 +1,19 @@
 // What players do with the pitch and the breath of their notes by themselves: how one note goes into the next. The tape knows only lines, see ahead.js and alive.js; here is how long they take.
 // Measured on 20 trained singers, in 1078 steps from note to note of songs, scales and arpeggios: VocalSet, CC BY 4.0, https://zenodo.org/records/1442513. No browser code, so that node can test it.
+import { timesOf } from '../core/bends.js';
 import { along } from './shape.js';
 import { dice, seedOf } from './tone.js';
 
 /** The sum of some lines through points: it turns where one of them does. Lines that are not there count as nothing. */
 export const sum = (...lines) => { const all = lines.filter(Boolean); return all.length < 2 ? all[0] : [...new Set(all.flatMap(l => l.map(p => p[0])))].sort((a, b) => a - b).map(x => [x, all.reduce((s, l) => s + along(l, x), 0)]); };
-/** A fall at the end of a note: so many cents, in so many seconds. */
-export const fallen = (dur, cents, secs) => [[Math.max(.4 * dur, dur - secs), 0], [dur + .03, -cents]];
 /**
  * The marks of the score for a note, as lines: { path, breath, glide }. e: { at, dur, marks }, and last: the note before it in the same part, { over, slur }, or null. A slide comes from a half step below, or under a slur all the way from the last note. A bend goes a half step down and back, and a fall goes down three of them, and the breath goes away with it.
- * How far and how fast is our own choice, because players and styles do it in many ways. A bend to an exact note is written with two notes, a slur and a slide.
+ * How far is our own choice, and how fast, see timesOf(): players and styles do it in many ways. A bend to an exact note is written with two notes, a slur and a slide.
  */
 export function marked({ at, dur, marks }, last) {
-  const has = mark => marks.some(m => m.mark === mark), out = {}; if (has('slide')) { if (last?.slur && Math.abs(at - last.over) < TOUCH) out.glide = [-.12, .1]; else { const t = Math.min(.12, .4 * dur); out.path = [[0, -100], [.2 * t, -95], [t, 0]]; } }
-  for (const { at: from, long } of marks.filter(m => m.mark === 'bend')) { const a = from + .25 * long, t = Math.min(.14, .2 * long); out.path = sum(out.path, [[a, 0], [a + t, -100], [a + 1.3 * t, -100], [a + 3 * t, 0]]); }
-  if (has('fall')) { out.path = sum(out.path, fallen(dur, 300, .25)); out.breath = [[Math.max(.4 * dur, dur - .25), 0], [dur, -12]]; } return out;
+  const has = mark => marks.some(m => m.mark === mark), { slide, fall, bends } = timesOf(marks, dur), out = {}; if (has('slide')) { if (last?.slur && Math.abs(at - last.over) < TOUCH) out.glide = [-.12, .1]; else out.path = [[0, -100], [.2 * slide, -95], [slide, 0]]; }
+  for (const [a, b, c, d] of bends) out.path = sum(out.path, [[a, 0], [b, -100], [c, -100], [d, 0]]);
+  if (has('fall')) { out.path = sum(out.path, [[fall, 0], [dur + .03, -300]]); out.breath = [[fall, 0], [dur, -12]]; } return out;
 }
 
 /** Seconds without a sound that still count as no pause between two notes of a singer: where a chord keeps a note, its singers begin it once more, and the others go on. */
