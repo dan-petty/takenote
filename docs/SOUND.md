@@ -338,7 +338,7 @@ sheet.show(); sheet.run(perform(events, sound, { from }), from); sheet.choose(2)
 - Each event of `parse()` has a `sign`: its place in the text. The engraver writes the same number on the printed note. `ties` names the other signs of a tied note, and `grace` counts the small notes before a note.
 - The light does not use `on()` and `off()` of `perform()`: a sign and a note are not the same thing, for example at a tie. It reads `time()` once in each picture, and `who` for a choice of the visitor.
 - Between two changes the light does nothing. At a change only the signs that begin or end get another color. Nothing is measured or engraved then.
-- Where only one line has room, the start of the next line shows when the last bar begins, as when a player turns half a page.
+- Where only one line has room, the start of the next line shows when the last bar begins, as when a player turns half a page. A line of one bar turns in the middle of this bar.
 
 ## The ear
 
