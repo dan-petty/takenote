@@ -1,0 +1,41 @@
+X:1
+T:Linstead Market
+C:Traditional, Jamaica; composer unknown
+% Print: Walter Jekyll, Jamaican Song and Story, London 1907, No. 121, pages 219 and 220. https://archive.org/details/jamaicansongand00broagoog (pages 263 and 264 of the pdf)
+% The print has the tune and the words, and no other parts. It counts in 6/8, as the fifth figure of a quadrille. Later prints and most singers have 2/4 or 4/4.
+% Changed: the print has D major, and here it is B flat major at the height of the trumpet. The tune comes two times. The words are not here. Breaths are ours.
+% Arrangement: written for this page, MIT license.
+M:6/8
+L:1/8
+Q:3/8=88
+V:Vn name="Violin" clef=treble
+V:Bj name="Banjo" clef=treble loud=-5
+V:Gt name="Steel-string acoustic guitar" clef=bass loud=-2
+K:Bb
+V:Vn
+!mf!D | FFF DEF | G2G FFz | E2D CDE | F3 z3 |
+D3- DED | C3 B,3 | !breath!A,2B, CDC | B,3 z2D |
+FFF DEF | G2G FFz | E2D CDE | F3 z3 |
+D3- DED | CDC B,z2 | A,2B, CDC | B,3 z2D |
+FFF DEF | G2G FFz | E2D CDE | F3 z3 |
+D3- DED | C3 B,3 | !breath!A,2B, CDC | B,3 z2D |
+FFF DEF | G2G FFz | E2D CDE | F3 z3 |
+D3- DED | CDC B,z2 | A,2B, CDC | B,3 z2 |]
+V:Bj
+z | !p!z2[F,B,D] z2[F,B,D] | z2[E,G,B,] z2[F,B,D] | z2[F,A,E] z2[F,E] | z2[F,B,D] z2[F,B,D] |
+z2[F,B,D] z2[F,B,D] | z2[F,A,E] z2[D,F,B,] | z2[F,A,E] z2[F,E] | z2[F,B,D] z2[F,B,D] |
+z2[F,B,D] z2[F,B,D] | z2[E,G,B,] z2[F,B,D] | z2[F,A,E] z2[F,E] | z2[F,B,D] z2[F,B,D] |
+z2[F,B,D] z2[F,B,D] | z2[F,A,E] z2[D,F,B,] | z2[F,A,E] z2[F,E] | z2[F,B,D] z2[F,B,D] |
+F,B,D F,B,D | E,G,B, F,B,D | F,A,E F,EF, | F,B,D F,B,D |
+F,B,D F,B,D | F,A,E D,F,B, | F,A,E F,EF, | F,B,D F,B,D |
+F,B,D F,B,D | E,G,B, F,B,D | F,A,E F,EF, | F,B,D F,B,D |
+F,B,D F,B,D | F,A,E D,F,B, | F,A,E F,EF, | [F,B,D]3 z2 |]
+V:Gt
+z | !mp!B,,3 F,,3 | E,3 B,,3 | F,,3 A,,3 | B,,3 F,,G,,A,, |
+B,,3 F,,3 | F,,3 B,,3 | F,,3 A,,3 | B,,3 F,,3 |
+B,,3 F,,3 | E,3 B,,3 | F,,3 A,,3 | B,,3 F,,G,,A,, |
+B,,3 F,,3 | F,,3 B,,3 | F,,3 A,,3 | B,,3 F,,3 |
+B,,2C, D,3 | E,2D, B,,3 | F,,2G,, A,,3 | B,,3 F,,G,,A,, |
+B,,2B,, F,,3 | F,,2A,, B,,3 | F,,2G,, A,,3 | B,,3 F,,3 |
+B,,2C, D,3 | E,2D, B,,3 | F,,2G,, A,,3 | B,,3 F,,G,,A,, |
+B,,2B,, F,,3 | F,,2A,, B,,3 | F,,2G,, A,,3 | B,,3 z2 |]

@@ -1,0 +1,42 @@
+X:1
+T:Three-note blues
+C:TakeNote
+% No print: the tune and the band are written for this page, MIT license. Twelve bars of blues, two times. The tune has the same three notes as Au clair de la lune.
+% Bars 1 to 12: the trumpet asks for two bars, and the tenor saxophone answers for two bars. Bars 13 to 24: the saxophone asks with the three notes, and the trumpet copies it.
+% Swing: the first of two short notes is two times as long as the second one. Players of blues mostly write two plain eighth notes and swing them.
+M:4/4
+L:1/8
+Q:1/4=104
+V:Tp name="Trumpet" clef=treble
+V:Ts name="Tenor saxophone" clef=treble loud=-1
+V:Pn name="Piano" clef=bass loud=-5
+V:Db name="Double bass" clef=bass loud=-2
+K:Bb
+V:Tp
+!mf!z2B,2C2D2 | (3:2:2D2CB,2z4 | z8 | z8 |
+z2B,2C2C2 | (3:2:2C2B,B,2z4 | z8 | z8 |
+z2C2D2C2 | (3:2:2C2B,B,2z4 | z8 | z8 |
+z8 | z8 | z2B,2C2D2 | (3:2:2D2CB,2z4 |
+z8 | z8 | z2B,2C2C2 | (3:2:2C2B,B,2z4 |
+z8 | z8 | z2C2D2C2 | (3:2:2C2B,B,2z4 |]
+V:Ts
+z8 | z8 | z2!mf!F2(3:2:2G2FD2 | (3:2:2F2DB,2z4 |
+z8 | z8 | z2F2_A2(3:2:2G2F | (3:2:2D2CB,2z4 |
+z8 | z8 | z2D2F2(3:2:2G2F | (3:2:2E2CA,2z4 |
+z2B,2C2D2 | (3:2:2D2CB,2z4 | z8 | z8 |
+z2B,2C2C2 | (3:2:2C2B,B,2z4 | z8 | z8 |
+z2C2D2C2 | (3:2:2C2B,B,2z4 | z8 | z8 |]
+V:Pn
+!p!z2[D,F,_A,]2z2[D,F,_A,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 |
+z2[_D,F,G,]2z2[_D,F,G,]2 | z2[_D,F,G,]2z2[_D,F,G,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 |
+z2[E,G,A,]2z2[E,G,A,]2 | z2[_D,F,G,]2z2[_D,F,G,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 | z2[E,G,A,]2z2[E,G,A,]2 |
+z2[D,F,_A,]2z2[D,F,_A,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 |
+z2[_D,F,G,]2z2[_D,F,G,]2 | z2[_D,F,G,]2z2[_D,F,G,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 |
+z2[E,G,A,]2z2[E,G,A,]2 | z2[_D,F,G,]2z2[_D,F,G,]2 | z2[D,F,_A,]2z2[D,F,_A,]2 | [E,G,A,]2[D,F,_A,]2z4 |]
+V:Db
+!mp!B,,,2D,,2F,,2B,,2 | _A,,2G,,2F,,2D,,2 | B,,,2D,,2F,,2_A,,2 | B,,2_A,,2F,,2D,,2 |
+E,,2G,,2B,,2G,,2 | E,,2G,,2_A,,2=A,,2 | B,,2F,,2D,,2F,,2 | B,,2_A,,2G,,2_G,,2 |
+F,,2A,,2C,2A,,2 | E,,2F,,2G,,2A,,2 | B,,2F,,2D,,2F,,2 | F,,2C,,2F,,2A,,2 |
+B,,2_A,,2F,,2D,,2 | B,,,2D,,2F,,2G,,2 | _A,,2G,,2F,,2D,,2 | B,,2_A,,2F,,2D,,2 |
+E,,2G,,2B,,2G,,2 | E,,2G,,2_A,,2=A,,2 | B,,2F,,2D,,2F,,2 | B,,2_A,,2G,,2_G,,2 |
+F,,2A,,2C,2A,,2 | E,,2F,,2G,,2A,,2 | B,,2F,,2D,,2F,,2 | F,,2B,,,2z4 |]
