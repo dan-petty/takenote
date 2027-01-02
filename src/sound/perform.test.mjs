@@ -48,6 +48,10 @@ test('in headphones that are later than the browser says, all that he sees and h
   const got = []; for (const late of [0, .28]) await t.test(`${late}`, async t => { const { ctx, sound, played, run } = studio(t), on = [], p = perform(tune, sound, { late, on: () => on.push(ctx.currentTime) }); await run(2.4); got.push({ on, heard: p.heard(ctx.currentTime * 1000), played: played.slice(0, 3).map(v => v.when) }); });
   const [a, b] = got; assert.deepEqual(a.played, b.played); near(a.heard - b.heard, .28, 1e-6); for (const i of [0, 1]) near(b.on[i] - a.on[i], .28, 1e-6);
 });
+test('what one sees never goes back a little: when the sound comes later now, it waits for the ear, and only after a long stop it follows back', async t => {
+  const { ctx, sound, run } = studio(t), p = perform(tune, sound), all = []; await run(1.5); for (const late of [.05, .2, 0, .09]) { ctx.outputLatency = late; for (let i = 0; i < 12; i++) { await run(.04); all.push(p.line()); } } assert.ok(all.every((v, i) => !i || v >= all[i - 1]), `${all.map(v => v.toFixed(2))}`); near(p.line(), p.heard(ctx.currentTime * 1000), 1e-6);
+  ctx.outputLatency = 2; await run(.04); near(p.line(), p.heard(ctx.currentTime * 1000), 1e-6);
+});
 test('an upbeat for the one who conducts: the first note waits for it, nothing is lit in it, and only time(true) and heard() count it', async t => {
   const { ctx, sound, played, run } = studio(t), seen = mixing(sound), on = [], p = perform(tune, sound, { from: 1, speed: 2, lead: .5, on: e => on.push([e.note, ctx.currentTime]) }); assert.equal(p.time(true), 0); await run(.32); assert.equal(p.time(), 1); const early = p.time(true); assert.ok(early > 0 && early < .6, `${early}`); near(p.heard(ctx.currentTime * 1000 - 100), early - .2, 1e-6); assert.equal(on.length, 0);
   await run(2); near(seen.from, seen.at + .08); assert.deepEqual(seen.list.filter(n => !n.past).map(n => +n.at.toFixed(6)), [.5, 1, 1.5, 2]); assert.deepEqual(seen.list.filter(n => n.past).map(n => n.at), [0]); near(played[0].when, seen.at + .58); near(on[0][1], seen.at + .6, .021); assert.equal(p.time(), p.time(true));
