@@ -9,7 +9,7 @@ const startsOf = (s, beats) => [...new Set(s.events.map(e => placeOf(beats, e.st
  */
 function lead(score, { tempo = () => 1, shake = 0, bends = 0, late = .02, miss = [], twice = [], extra = {}, pause = {}, ends = Infinity, seed = 5 } = {}) {
   const beats = written(score), who = new Players(beats, startsOf(score, beats)), r = dice(seed), KNOWN = .05, AHEAD = .25, PIECE = .08, due = [], off = [], log = []; let i = -who.lead, next = .5, done = 0, t = 0; who.far = late + AHEAD + PIECE + KNOWN;
-  for (; t < 90 && who.p < who.n; t += .01) {
+  for (const most = Math.max(90, 1.3 * beats.at(-1).end); t < most && who.p < who.n; t += .01) {
     for (; done < t + AHEAD; done += PIECE) who.advance(done, done + PIECE);
     if (t >= next && i <= who.n && i < ends) { const at = next + shake * (r() + r() + r() - 1.5) * 2; if (!miss.includes(i)) due.push([at + KNOWN, at - late, i]); if (twice.includes(i)) due.push([at + .17, at + .12 - late, null]); if (extra[i]) { const e = at + extra[i] * who.usual(i) / tempo(i); due.push([e + KNOWN, e - late, null]); } const wrong = i > 0 ? (who.at(next - late) - i) * who.usual(i) / who.q : 0; next += who.usual(i) / tempo(i) - (Math.abs(wrong) < .3 ? bends * wrong : 0) + (pause[i] || 0); i++; }
     while (due.length && due[0][0] <= t) { const [, at, mine] = due.shift(), b = who.beat(at); log.push({ mine, is: b?.i ?? null, at, before: b?.before }); if (b?.i >= 0) off.push({ i: b.i, sec: b.early * who.usual(b.i) / who.q }); }
