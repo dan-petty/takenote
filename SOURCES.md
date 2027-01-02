@@ -271,7 +271,7 @@ The composers died more than 70 years ago. The notes come from these sources and
 
 ## Pieces to play along
 
-The tunes are in the public domain, and these are their sources. The arrangements for a beginner band were written for this project.
+The tunes are in the public domain, and these are their sources. The arrangements were written for this project, and the scores were typed for it.
 
 | Piece | Source of the tune | License of the arrangement |
 | --- | --- | --- |
