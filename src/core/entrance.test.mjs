@@ -18,7 +18,7 @@ test('the light goes out with the sound: a drum without a pitch is there when it
 });
 test('the sentences are English', () => {
   const g = (name, n = 1, more) => ({ name, n, exact: true, inst: 'oboe', ...more }); assert.equal(sentence([g('Oboes, two parts', 4), g('English horn')]), 'The oboes and the English horn come in: 5 people.'); assert.equal(sentence([g('Percussion, bass drum')]), 'The percussion comes in.'); assert.equal(sentence([g('Violas, an estimate', 22, { exact: false })]), 'The violas come in: about 22 people.');
-  assert.equal(sentence([g('Jess Stacy, piano. Teddy Wilson took over')]), 'Jess Stacy (piano) comes in.'); assert.equal(called('Small French violins, "violini"'), 'small French violins'); assert.equal(called('Wagner tubas, played by horns'), 'Wagner tubas'); assert.equal(called('Miles Davis, trumpet'), 'Miles Davis');
+  assert.equal(sentence([g('Jess Stacy, piano. Teddy Wilson took over')]), 'Jess Stacy (piano) comes in.'); assert.equal(called('Small French violins, "violini"'), 'small French violins'); assert.equal(called('Wagner tubas, played by horns'), 'Wagner tubas'); assert.equal(called('Miles Davis, trumpet'), 'Miles Davis'); for (const n of ['SP-1200', 'TR-808', 'DX7', 'Rhodes piano', 'Hammond organ', 'Celtic harp', 'Auto-Tune']) assert.equal(called(n), n); assert.equal(called('Erhu'), 'erhu'); assert.equal(called('Lap steel'), 'lap steel');
 });
 
 // "Hear this note" in the Range: four sections, of tones that last, of strokes, of both, and of one player. The second one plays an octave lower.
