@@ -182,7 +182,7 @@ Take a tune from a print whose composer died more than 70 years ago, and write t
 
 A new piece with two files also needs its [fingers](#fingers-for-who-plays-along).
 
-`data/band/easy.json` has the easy notes of each player who reads tones: `"clarinet": ["G3", "A5"]` is the lowest and the highest one, as he reads them. A part of a piece of the Stage moves to where it lies between them: see [Practice this part](SCENES.md#practice-this-part). The pairs come from the finger guide of January 2027. For the singers they are the whole range without three half steps at each end, but a soprano and a tenor have the notes that a choir asks of them, down to C4 and B2. An instrument without all half steps has the names of its notes as a third word. A teacher who knows better corrects a pair here, and no other file changes.
+`data/band/easy.json` has the easy notes of each player who reads tones: `"clarinet": ["G3", "A5"]` is the lowest and the highest one, as he reads them. A part of a piece of the Stage moves to where it lies between them: see [Practice this part](SCENES.md#practice-this-part). The pairs come from the finger guide of January 2027. For the singers they are the whole range without three half steps at each end, but a soprano and a tenor have the notes that a choir asks of them, from C to A and from C to G. An instrument without all half steps has the names of its notes as a third word. A teacher who knows better corrects a pair here, and no other file changes.
 
 ## Tips for who plays along
 
