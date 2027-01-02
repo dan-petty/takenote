@@ -13,7 +13,7 @@ const CHAIR = { tool: [], body: [-.4, .4].flatMap(x => [0, 1.4].flatMap(y => [-.
 /** The room of a list of instruments without an ensemble. */
 export function roomOf(ids) { const n = new Set(ids).size; return ids.some(i => ELECTRIC.test(i)) ? 'studio' : ids.some(i => /^(pipe-organ|choir|church-bell)$/.test(i)) ? 'church' : n > 5 ? 'hall' : 'chamber'; }
 /**
- * voices: [{ id, hand }], the parts from the top of the score to its end. ensemble: an entry of data/ensembles.json that plays the piece, or nothing.
+ * voices: [{ id, hand, sound }], the parts from the top of the score to its end. ensemble: an entry of data/ensembles.json that plays the piece, or nothing.
  * Returns { room, steady, of(voice) }. steady: drums alone and machines keep the beat exactly, see express.js. of: { pan: -1 left to 1 right, far: 0 in front to 1 at the back, players: how many play this part, spread: how far apart they sit }. These are the seats on the stage, and nobody sits farther out than SIDE. When they play, the mixer moves them into balance, see sides.js.
  */
 export function placesOf(voices, ensemble = null) {
@@ -29,5 +29,5 @@ export function placesOf(voices, ensemble = null) {
       const pan = SIDE * mid(q => q.x) / wide; return { pan, far: Math.min(1, Math.max(0, (front - mid(q => q.z)) / deep)), players: Math.max(1, Math.round((groups[g]?.n ?? all[g].n) / same.length)), spread: Math.min(SIDE - Math.abs(pan), SIDE * (Math.max(...xs) - Math.min(...xs)) / wide / 2) };
     });
   }
-  return { room, steady: room === 'studio' || ids.every(i => STRUCK.test(i)), of: v => list[parts.indexOf(who[v])] ?? alone };
+  return { room, steady: room === 'studio' || ids.every(i => STRUCK.test(i)), of: v => (voices[v]?.sound && !groups.length ? { ...alone, far: 0 } /* the amplified harmonica leads its band: in the middle, in front of the others */ : list[parts.indexOf(who[v])] ?? alone) };
 }
