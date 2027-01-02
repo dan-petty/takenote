@@ -15,7 +15,7 @@ export default {
   }
   vec3 paint(G g, vec2 px){
     if (beside(px, g, 2.2) > 0) return uPaper; if (g.bg) return distance(px, uMiddle.xy) < min(.4 * uMiddle.z, .34 * sqrt(uRes.x * uRes.y)) ? uDisc : uPaper; // one flat disc behind the thing, like a record
-    int wire = string(px, g); if (wire > 0) return wire == 3 ? uSpot : wire == 2 ? uInk : uPaper; if (g.mat == M_MARK || (g.kind == GROUND && (g.ndl < .3 || thrown(g)))) return uPaper * uTint; if (g.kind == GROUND) return uPaper;
+    int wire = string(px, g); if (wire > 0) return wire == 3 ? uSpot : wire == 2 ? uInk : uPaper; if (g.mat == M_MARK) return uPaper * uTint; if (g.kind == GROUND) return pointed(g.ndl < .3 || thrown(g) ? uPaper * uTint : uPaper, uInk, px, g);
     E e = edges(px, g); float k = 1. - photo(g), size = 4.6 * uFine; vec3 c = g.mat == M_PAINT || g.mat == M_SCREEN ? uPaper * uTint : g.mat == M_CLOTH ? uDisc : g.mat == M_CALM ? uThird : g.mat == M_WALL ? uWall : g.mat == M_TAN ? uPaper * mix(vec3(1.), uDisc, .25) : uPaper; if (g.sound > 0.) { c = mix(c, uPaper * uSpot, .97 * g.sound); k = pow(k, 1.5) * .72; } // the photograph gets lighter over the flat ink, so the color is seen
     k = k > .93 ? 1. : k < .07 ? 0. : k; float ink = calm(g, k, dots(lattice(px, size).x, k, size));
     if (k < .3) ink = max(ink, e.part * .85); if (seam(px, g)) ink = .35; else if (e.sil > .5 && k < .72) { bool edge = k < .25; for (int i = 0; i < 4; i++) edge = edge || idAt(ivec2(px + RING[i] * 1.2 * uPx)) < .5; if (edge) ink = 1.; } // cut out with scissors, and between the blacks a line is scratched white

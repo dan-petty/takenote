@@ -15,7 +15,7 @@ export default {
   vec3 paint(G g, vec2 px){
     if (beside(px, g, 2.2) > 0) return uPaper * .25; vec2 q = anchored(px); if (g.bg) { vec2 f = abs(fract(q / 96. + .5) - .5) * 96.; return mix(uPaper, uLine, min(f.x, f.y) < .5 && max(f.x, f.y) < 4. ? .2 : 0.); } // small printed crosses
     if (g.kind == GROUND) { // the front plate, with a printed scale of thin lines that belongs to the ground
-      if (g.ndl < .5) return uPlate * .6; float a = rule(g.w.x, slide(g, vec3(1, 0, 0)), 64., 1.), b = rule(g.w.z, slide(g, vec3(0, 0, 1)), 64., 1.); return mix(uPlate * mix(.7, 1., g.sun) * mix(.55, 1., g.ao), uLine, .16 * max(a, b) * g.sun); }
+      if (g.ndl < .5) return uPlate * .6; float a = rule(g.w.x, slide(g, vec3(1, 0, 0)), 64., 1.), b = rule(g.w.z, slide(g, vec3(0, 0, 1)), 64., 1.); return pointed(mix(uPlate * mix(.7, 1., g.sun) * mix(.55, 1., g.ao), uLine, .16 * max(a, b) * g.sun), uLine, px, g); }
     if (string(px, g) == 4) return uPaper * .25; E e = edges(px, g); vec3 b = g.mat == M_MARK ? uFirst : stuff(g), c; if (g.mat == M_VARNISH) b *= vec3(.82, 1.08, 1.1); /* walnut, like the case of a synthesizer */ bool black = g.mat == M_EBONY && g.kind != CUT;
     if (g.kind == CUT) c = mix(b * .5 + .12, uLine, .5 * hatch(q.x + q.y, .24, 6.)); else if (display(g)) c = tube(g);
     else if (metal(g)) { float t = env(g); if (g.mat == M_SILVER) t = mix(t, 1., .22); c = b * mix(.14, 1.12, t * t) * mix(.75, 1., g.sun) + .35 * smoothstep(.93, 1., t); }

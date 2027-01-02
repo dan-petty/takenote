@@ -17,7 +17,7 @@ export default {
   vec3 paint(G g, vec2 px){
     int by = beside(px, g, 1.7); if (by > 0) return by == 1 ? vec3(.2, .05, .36) : vec3(1., .97, .93); vec3 back = mix(uLow, uTop, smoothstep(.25, 1.1, px.y / uRes.y));
     if (g.bg) return back * (1. - .18 * thrownBack(px));
-    if (g.kind == GROUND) return g.ndl < .3 ? back * .93 : back * mix(.62, 1.02, soft(px, g)) * mix(.6, 1., g.ao);
+    if (g.kind == GROUND) return pointed(g.ndl < .3 ? back * .93 : back * mix(.62, 1.02, soft(px, g)) * mix(.6, 1., g.ao), uInk, px, g);
     int wire = string(px, g); if (wire > 2) return wire == 3 ? uLamp : vec3(1., .97, .93); E e = edges(px, g); int m = g.mat; bool black = m == M_EBONY && g.kind != CUT; vec3 b = m == M_MARK ? uMark : stuff(g), c;
     if (g.kind == CUT) c = mix(b, vec3(.95), .35) * mix(1., .72, hatch(anchored(px).x + anchored(px).y, .2, 6.));
     else if (metal(g)) { float t = env(g); if (m == M_SILVER) t = mix(t, 1., .38); c = (b * mix(.12, 1.12, pow(t, 1.5)) + .3 * smoothstep(.95, 1., t)) * mix(.72, 1., g.sun) * mix(.6, 1., g.ao); } // silver stands in a tent of light
