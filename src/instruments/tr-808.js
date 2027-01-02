@@ -9,7 +9,7 @@ export const meta = {
   caption: 'A drum machine without any recordings. Hold a field or a letter: the lamps run through the 16 steps of a bar, and the colored line shows how the circuit of this drum rings.',
   view: {},
 };
-const DARK = shade(M.iron, -.06), FIELD = shade(M.grey, .06), LABEL = shade(M.ivory, -.1), SHEET = shade(M.steel, -.16), CIRCUIT = M.board, COPPER = shade(M.board, .2), BROWN = M.leather, ORANGE = shade(M.copper, .24), BLACK = shade(M.plastic, .03), CHROME = M.nickel;
+const DARK = shade(M.iron, -.06), FIELD = shade(M.grey, .06), LABEL = shade(M.ivory, -.1), SHEET = shade(M.steel, -.16), CIRCUIT = M.board, COPPER = shade(M.board, .2), BROWN = M.cork, ORANGE = shade(M.copper, .24), BLACK = shade(M.plastic, .03), CHROME = M.nickel;
 const STEPS = [shade(M.felt, .16), ORANGE, M.gold, M.white], SLOPE = 6.02 * PI / 180, TOP = 74.4;
 
 // Places on the panel, from a photo of 1000 points with 0.612 mm for each point.

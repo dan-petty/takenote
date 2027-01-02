@@ -31,7 +31,7 @@ export const meta = {
 };
 
 export default k => {
-  const { group, mesh, at, turn, box, cyl, ball, bar, extrude, many, weld, revolve } = k, ids = Array.from({ length: COUNT }, (_, i) => i), color = i => (i % 7 === 0 ? M.varnish : i % 7 === 3 ? M.black : i < WIRES ? M.nickel : M.gut);
+  const { group, mesh, at, turn, box, cyl, ball, bar, extrude, many, weld, revolve } = k, ids = Array.from({ length: COUNT }, (_, i) => i), color = i => (i % 7 === 0 ? M.red : i % 7 === 3 ? M.black : i < WIRES ? M.nickel : M.gut);
 
   // The body: half a cone. Each section is level, so it stands flat on the base and ends flat under the knee.
   const quick = f => { const v = Array.from({ length: 330 }, (_, i) => f(4 * i)); return y => { const i = Math.floor(y / 4); return v[i] + (v[i + 1] - v[i]) * (y / 4 - i); }; }, line = y => 78 + (y - 235) * LEAN, half = quick(widthOf(curve([150, BASE], [[[235, 205], [276, 260], [276, 330]], [[276, 520], [140, 900], [58, KNEE]]], 14))), deep = quick(widthOf(curve([232, BASE], [[[285, 205], [302, 250], [299, 305]], [[290, 490], [165, 905], [80, KNEE]]], 14)));
