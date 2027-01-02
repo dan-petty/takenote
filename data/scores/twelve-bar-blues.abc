@@ -4,15 +4,15 @@ C:Written for this page
 M:12/8
 L:1/8
 Q:3/8=104
-V:H name="Harmonica" clef=treble
+V:H name="Amplified harmonica" clef=treble
 V:G name="Electric guitar" clef=bass
 V:B name="Electric bass" clef=bass
 V:D name="Drum kit" clef=perc
 K:A
 V:H
-!f!z3 z2e =g2e a2g | e3- e2=c A3 z3 | z12 | z12 |
-z3 z2e =g2e a2g | e3- e2=c A3 z3 | z12 | z12 |
-z3 z2e =g2e b2a | =g2e d2=c A3- A2z | z12 | z3 e2=g a6 |]
+!f!z3 z2!slide!E !accent!!slide!A3- A2=c | !accent!!slide!e3- e2d =c2A- !fall!A3 | z12 | z12 |
+z3 z2!slide!E !accent!!slide!A3- A2=c | !accent!(e3- e2!slide!_e) d3- d2z | z12 | z12 |
+!accent!!slide![Ee]3- [Ee]2=g e2d =c2A | !accent!=c2(A !slide!=G3-) =G2E !accent!!slide!A3- | A3- A3- !fall!A2z z3 | z3 !accent!=c2E !accent!!slide!A3- !fall!A3 |]
 V:G
 !mp![A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] | [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] |
 [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] | [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] [A,,E,]2[A,,E,] [A,,F,]2[A,,F,] |

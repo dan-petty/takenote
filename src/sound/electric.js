@@ -208,10 +208,10 @@ class Bench {
   glide(from, tau) { if (!from) return; const s = this.steady(0); s.offset.setValueAtTime(1200 * Math.log2(from / this.hz), this.at); s.offset.setTargetAtTime(0, this.at, tau); s.connect(this.pitch); }
   /** A pulse of any width from one sawtooth: the wave minus itself a little later. The slow wave moves the width. */
   pulse(hz, cents, width = .5, depth = 0, speed = .5) { const o = this.osc('sawtooth', hz, cents), d = this.delay(width / hz, .1), g = this.gain(1); if (depth) this.sway(speed, depth / hz, d.delayTime, { grow: .01 }); o.connect(g); this.chain(o, d, this.gain(-1), g); return g; }
-  /** An instrument with one voice. A new note ends the last one, and gets to know from which pitch it comes and whether that key was still down. */
+  /** An instrument with one voice. A new note ends the last one, and gets to know from which pitch it comes, whether that key was still down, and for how many seconds keys have been down without a gap. */
   single(name, reach = 1) {
-    const all = state(this.c), old = all[name], now = { hz: this.hz, at: this.at, until: Infinity, hush: t => this.hush(t) }; if (!old || old.at <= this.at) all[name] = now; this.ends.push(when => { now.until = when; });
-    if (!old || old.at > this.at || this.at - old.until > reach) return { from: null, tied: false }; const tied = old.until > this.at; if (tied) old.hush(this.at); return { from: old.hz, tied };
+    const all = state(this.c), old = all[name], now = { hz: this.hz, at: this.at, since: this.at, until: Infinity, hush: t => this.hush(t) }; if (!old || old.at <= this.at) all[name] = now; this.ends.push(when => { now.until = when; });
+    if (!old || old.at > this.at || this.at - old.until > reach) return { from: null, tied: false, held: 0 }; const tied = old.until > this.at; if (tied) { old.hush(this.at); now.since = old.since; } return { from: old.hz, tied, held: this.at - now.since };
   }
   hush(t) { if (this.quiet) return; this.quiet = true; this.shut(t, .04, this.tail); }
   /** Closes the note, and after it what still rings: springs, rooms, echoes. */
@@ -423,7 +423,7 @@ export const electric = {
     if (!buffer) { const [seconds, make] = kit[called]; b.chain(make(b, high), b.gate); return b.hit(seconds); } b.chain(b.play(buffer), b.filter('lowpass', o.top ?? 14000, .7), b.gate); return b.hit(buffer.duration);
   },
   /** TB-303: one oscillator, a ladder of diodes, a short envelope. A key that is played before the last one is up slides. A strong stroke is an accent: louder, sharper and shorter. */
-  acid(c, out, o) { const b = new Bench(c, out, o), { cut = 330, peak = .8, slide = .055, wave: type = 'sawtooth' } = o, { from, tied } = b.single('acid', 0), accent = o.force > .88; if (tied) b.glide(from, slide); const f = b.ladder('tb303', cut, peak * (accent ? 1.08 : 1)); f.open(b.contour({ a: .003, d: accent ? .25 : 1.1, s: 0, r: .3 }, accent ? 3900 : 2900)); b.chain(b.osc(type), b.gain(.8), f, b.filter('highpass', 40, .7), b.shape(x => tanh(1.4 * x), 4, '2x'), b.vca({ a: .003, d: 7, s: 0, r: .05 }), b.gate); return b.end(.03); },
+  acid(c, out, o) { const b = new Bench(c, out, o), { cut = 330, peak = .8, slide = .055, wave: type = 'sawtooth' } = o, { from, tied, held } = b.single('acid', 0), accent = o.force > .88, d = accent ? .25 : 1.1; if (tied) b.glide(from, slide); const f = b.ladder('tb303', cut, peak * (accent ? 1.08 : 1)); f.open(b.contour({ a: .003, d, s: 0, r: .3 }, (accent ? 3900 : 2900) * Math.exp(-3 * held / d) /* a slide does not open the filter again */)); b.chain(b.osc(type), b.gain(.8), f, b.filter('highpass', 40, .7), b.shape(x => tanh(1.4 * x), 4, '2x'), b.vca({ a: .003, d: 7, s: 0, r: .05 }), b.gate); return b.end(.03); },
   /** DX7 and all that sounds like it. */
   fm(c, out, o) { const b = new Bench(c, out, o); b.chain(patch(b, o.patch || 'piano', o.seconds), b.gate); return b.end(o.damp ?? .16); },
   /** Korg M1: a short recording for the attack, a short loop for the rest, a filter that cannot whistle, and a room. */

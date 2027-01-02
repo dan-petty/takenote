@@ -246,7 +246,7 @@ def merge():
                 for name in ('loop', 'cents'):
                     if any(name in v for v in notes.values()): keep[f'{name}s' if name == 'loop' else name] = {k: v[name] for k, v in notes.items() if name in v}
             items[inst] = keep
-    for inst, item in same.items(): items[inst] = {**items[item['as']], 'what': item['what']}  # one key, one valve or one pipe has the sound of its whole instrument
+    for inst, item in same.items(): items[inst] = {**items[item['as']], **{k: item[k] for k in ('what', 'basis', 'gain', 'amp') if k in item}}  # one key, one valve or one pipe has the sound of its whole instrument, and a harmonica has another one through an amplifier
     for name, own in ('sounds', items.keys() - far), ('sounds-world', far & items.keys()):
         mine = {i: items[i] for i in sorted(own)}; used = {i.get('source') for i in mine.values()}
         (ROOT / f'data/{name}.json').write_text(json.dumps(dict(sources={k: v for k, v in sources.items() if k in used}, items=mine), ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + '\n')

@@ -78,7 +78,7 @@ Each file in `data/instruments/` holds one group of instruments. The regional in
 
 - Begin a segment where the music begins something new: a new line, other players, or a change from soft to loud. Look at the phrases of the notes and not only at the numbers of the bars.
 - A segment of less than 2 seconds is too short, because the count before it takes as long.
-- A note that is held over the beginning sounds from there with the rest of its length. A short note before the beginning does not sound. When most players hold a note there, look for a better bar.
+- One hears a note that is held over the beginning from its middle on, as it is in the piece there. A short note before the beginning does not sound. When most players hold a note there, look for a better bar.
 
 `segmentsOf()` in `src/core/rehearsal.js` makes the seconds from these fields, and `src/core/rehearsal.test.mjs` tests all of them.
 

@@ -7,6 +7,7 @@
 //   harmonica    { hole: 4, blow: true }
 //   piano        { finger: 3, move: true }                move: the hand goes to a new place. Without a finger only the key is known
 //   bars, drum   { hand: 'R' }
+import { breathe } from './holes.js';
 import { LITTLE, PALM, THUMB, TUBES } from './grips.js';
 import { midi, spoken } from './music.js';
 
@@ -72,7 +73,7 @@ const WORDS = {
     const s = strings[on], same = strings.map((t, i) => (t === s && i !== short[0] ? i : -1)).filter(i => i >= 0), string = `${on === short[0] ? 'short ' : same.length > 1 ? (on === same[0] ? 'low ' : 'high ') : ''}${s} string`, lies = /^(high|low)$/.test(word);
     return at ? `${lies ? `${word} ` : ''}${NTH[finger]} finger${word && !lies ? `, ${word},` : ''} ${frets ? `in fret ${at} of` : 'on'} the ${string}` : `the open ${string}`;
   },
-  harmonica: (row, { hole, blow }) => `hole ${hole}, breathe ${blow ? 'out' : 'in'}`, bars: (row, { hand, hands: [one, other] = [hand] }) => (other ? 'right or left hand' : HAND[one] ?? 'this bar'), piano: ({ hand }, { finger, fingers = [finger] }) => `${HAND[hand]}, ${!fingers[0] ? 'this key' : fingers.join() === '1' ? 'thumb' : `finger ${and(fingers, 'or')}`}`,
+  harmonica: (row, f) => breathe(f), bars: (row, { hand, hands: [one, other] = [hand] }) => (other ? 'right or left hand' : HAND[one] ?? 'this bar'), piano: ({ hand }, { finger, fingers = [finger] }) => `${HAND[hand]}, ${!fingers[0] ? 'this key' : fingers.join() === '1' ? 'thumb' : `finger ${and(fingers, 'or')}`}`,
 };
 /** What a card says, and what stands below it after a touch: "G, third finger on the D string". n: one of the notes from handsOf(). It begins with the letter on the card, so that somebody can press it by voice. */
 export const say = (row, n) => `${spoken(n.letter)}${n.place && `, the ${n.place} one`}, ${n.f ? WORDS[row.kind](row, n.f) : n.why || 'no picture for this note yet'}`;

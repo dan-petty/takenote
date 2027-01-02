@@ -1,6 +1,7 @@
 // Plays notes. data/sounds.json says for each instrument where its sound comes from: a recording, with its source, or a recipe that calculates it.
 // Nothing sounds before the visitor asks for it: browsers allow sound only after a click or a key, and a page that starts to play by itself is rude.
 import { hz } from '../core/music.js';
+import { blown, wired } from './amp.js';
 import { Ear } from './clock.js';
 import { clean, Gate, homes } from './gate.js';
 import { hit } from './level.js';
@@ -13,10 +14,10 @@ function peaks(buffer) { const x = buffer.getChannelData(0), n = Math.round(buff
 /** Seconds until a recording is nearly silent: from there on it stays 20 dB below its highest peak. */
 export const lasts = buffer => { const l = peaks(buffer), k = l.findIndex(h => h < l[0] / 10); return (k < 0 ? l.length : k) / 10; };
 
-/** How a recorded instrument plays a note: the recording that is nearest, its speed, its loudness, the seconds until it is quiet, and the Hz above which it is dark: a soft note is also a darker one. */
+/** How a recorded instrument plays a note: the recording that is nearest, its speed, its loudness (before an amplifier, when it has one, and amp is then how loud that is), the seconds until it is quiet, and the Hz above which it is dark: a soft note is also a darker one. */
 export function heard(s, note, force, bend = 0) {
   const near = s.files.list.reduce((a, b) => (Math.abs(b.note - note) < Math.abs(a.note - note) ? b : a));
-  return { near, step: s.unpitched ? 1 : 2 ** ((note + bend - near.note - near.cents / 100) / 12), loud: (s.gain ?? 1) * force ** 1.4, fade: s.release ?? .18, hz: Math.min(20000, 1800 + 18000 * force ** 1.5) };
+  return { near, step: s.unpitched ? 1 : 2 ** ((note + bend - near.note - near.cents / 100) / 12), loud: s.amp ? blown(force) : (s.gain ?? 1) * force ** 1.4, amp: s.amp ? s.gain ?? 1 : 0, fade: s.release ?? .18, hz: Math.min(20000, 1800 + 18000 * force ** 1.5) };
 }
 
 /** Bytes of recordings that the page keeps, and the milliseconds in which it lets none of them go. The largest piece needs 99 MB, and all instruments together about six times as much. */
@@ -111,10 +112,10 @@ export class Player {
   }
   /** A recording at the pitch that is nearest, moved to the note. Returns the function that ends it. */
   sample(s, note, at, force, bend, gain, voice, out) {
-    const c = this.context, src = c.createBufferSource(), g = c.createGain(), { near, step, loud: own, fade, hz } = heard(s, note, force, bend), loud = own * gain; if (!near.tops) near.tops = peaks(Object.assign(near, clean(near, near.loop && !s.rings ? .006 : .001)).buffer); /* the files begin nearly in silence: a longer rise cuts the stroke of a drum, a bar or a string */
-    const { buffer, loop, tops } = near, most = loop ? Math.floor(loop[0] * 10) : Infinity; src.buffer = buffer; src.playbackRate.value = step; if (loop) { src.loop = true; [src.loopStart, src.loopEnd] = loop; } voice.high = t => loud * (tops[Math.min(most, Math.max(0, Math.floor((t - at) * step * 10)))] ?? 0);
-    const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = hz; g.gain.value = loud; const from = near.lead ??= loop && !s.rings ? 0 : Math.max(0, hit(buffer.getChannelData(0), buffer.sampleRate) - .004), gate = new Gate(c, out, { at, rise: from ? .002 : loop && !s.rings && step > 1.26 ? .006 : 0 }); // a key answers at once, and what begins in the middle of a recording needs a soft edge. So does a held note far above its recording, because its own rise gets as short as its waves
-    if (from) src.onended = () => gate.first.stop(); src.connect(tone).connect(g).connect(gate.in); src.start(at, from); return when => (s.rings ? buffer.duration : gate.close(when, fade * 2.5, src));
+    const c = this.context, src = c.createBufferSource(), g = c.createGain(), { near, step, loud: own, amp, fade, hz } = heard(s, note, force, bend), loud = amp ? own : own * gain; if (!near.tops) near.tops = peaks(Object.assign(near, clean(near, near.loop && !s.rings ? .006 : .001)).buffer); /* the files begin nearly in silence: a longer rise cuts the stroke of a drum, a bar or a string */
+    const { buffer, loop, tops } = near, most = loop ? Math.floor(loop[0] * 10) : Infinity; src.buffer = buffer; src.playbackRate.value = step; if (loop) { src.loop = true; [src.loopStart, src.loopEnd] = loop; } voice.high = t => (amp ? .4 * amp * gain : loud) * (tops[Math.min(most, Math.max(0, Math.floor((t - at) * step * 10)))] ?? 0);
+    const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = hz; g.gain.value = loud; const from = near.lead ??= loop && !s.rings ? 0 : Math.max(0, hit(buffer.getChannelData(0), buffer.sampleRate) - .004), gate = new Gate(c, amp ? wired(c, out, amp * gain) : out, { at, rise: from ? .002 : loop && !s.rings && step > 1.26 ? .006 : 0 }); // a key answers at once, and what begins in the middle of a recording needs a soft edge. So does a held note far above its recording, because its own rise gets as short as its waves
+    if (from) src.onended = () => gate.first.stop(); src.connect(tone).connect(g).connect(gate.in); src.start(at, from); return when => (s.rings ? buffer.duration : gate.close(when, fade * 2.5, src) + (amp && .4) /* its echo */);
   }
   /** Mixes the notes of a piece ahead of time: see ahead.js. */
   async ahead(list, more) { return (await import('./ahead.js')).ahead(this, list, more); }

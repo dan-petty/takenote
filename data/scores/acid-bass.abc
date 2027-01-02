@@ -8,9 +8,9 @@ V:Bs name="TB-303" clef=bass
 V:D name="TR-909" clef=perc
 K:Am
 V:Bs
-!mf!A,,A,,A,A,, z!f!C!mf!A,,G,, A,,A,,A,z !f!E,2!mf!G,,A,, | A,,A,,A,A,, z!f!C!mf!A,,G,, A,,!f!E!mf!DC A,G,E,G,, |
-A,,A,,A,A,, z!f!C!mf!A,,G,, A,,A,,A,z !f!E,2!mf!G,,A,, | A,,A,,A,A,, z!f!C!mf!A,,G,, A,,!f!E!mf!DC A,G,E,G,, |
-A,,A,,A,A,, z!f!C!mf!A,,G,, A,,A,,A,z !f!E,2!mf!G,,A,, | A,,A,,A,A,, z!f!C!mf!A,,G,, A,,!f!E!mf!DC A,G,E,G,, |
+!mf!A,,A,,A,A,, z!f!C!mf!A,,G,, A,,A,,A,z !f!E,2!mf!G,,A,, | A,,A,,A,A,, z!f!C!mf!A,,G,, A,,(!f!E!mf!DC) A,G,E,G,, |
+A,,A,,A,A,, z!f!C!mf!A,,G,, A,,A,,A,z !f!E,2!mf!G,,A,, | A,,A,,A,A,, z!f!C!mf!A,,G,, A,,(!f!E!mf!DC) A,G,E,G,, |
+A,,A,,A,A,, z!f!C!mf!A,,G,, A,,A,,A,z !f!E,2!mf!G,,A,, | A,,A,,A,A,, z!f!C!mf!A,,G,, A,,(!f!E!mf!DC) A,G,E,G,, |
 A,,A,,A,A,, z!f!C!mf!A,,G,, A,,A,,A,z !f!E,2!mf!G,,A,, | A,,A,,A,A,, z!f!C!mf!A,,G,, A,,8 |]
 V:D
 z16 | z16 |
