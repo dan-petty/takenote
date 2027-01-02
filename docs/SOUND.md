@@ -447,7 +447,7 @@ Three things cannot be had at once, and this is the choice:
 - A tied note is one note, and a held note ends with the segment.
 - When nobody else plays, the clicks go on with the music. The ear opens after the clicks of the count (`counted()`), and not after the last click.
 
-We played the band through a loudspeaker with a calculated room into a calculated microphone in the browser, at the full tempo, and nobody played: 1 mark for 90 notes in four pieces. A made player who plays all notes got a mark for each of his 60 notes in two pieces. This is a small trial, and no person has played it yet.
+We played the band through a loudspeaker with a calculated room into a calculated microphone in the browser, and nobody played: 3 marks for 545 notes in fifteen trials, half of them with a loudspeaker that is twice as loud. A made player who plays all notes got a mark for each of his 307 notes in twelve parts. In a very low part under the loud chords of an orchestra he got 3 of 6, and the page showed empty rings for the others. This is a small trial, and no person has played it yet.
 
 Do not set these limits with one person, and do not make those for instruments wider because of a voice. To try new ones, run players who are right, players who are wrong, and nobody.
 
