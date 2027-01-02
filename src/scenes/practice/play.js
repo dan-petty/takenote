@@ -28,7 +28,7 @@ import { perform } from '../../sound/perform.js';
 import { familyOf } from '../../sound/problems.js';
 import { beneath, boxOf, firstHand, guide } from './hands.js';
 import { HELP, OFF, PICTURE, PROMISE, asks, canHear, howWell, legend, words } from './listen.js';
-import { aboutWork, barsOf, before, counted, hearing, instead, judged, nobody, playerFor, taken, titled, workOf } from './part.js';
+import { aboutWork, barsOf, before, counted, hearing, instead, judged, nobody, playerFor, sifted, taken, titled, workOf } from './part.js';
 /** What the visitor has chosen stays on this device. */
 const device = kept('takenote-play'), PACES = [['calm', 'Slow'], ['usual', 'Full tempo']], HALF = 1 / 120 /* seconds, half a picture. So the picture that is nearest to a note shows it, and not the first one after it */, SLOWLY = .75 /* of the slow tempo, for two bars alone */, LETTER = 13 /* pixels: with less from note to note, and below a double beam, the board has no room for letters */, NOBODY = 8000, OWN = 3200 /* milliseconds: so long the page waits for a tone, and so long it does not listen to its own */;
 /** The board in the drawing, and the MetroGnome on its shelf. */
@@ -145,7 +145,7 @@ export default {
     }
     /** The judge, and the picture that goes with him: both get each answer of the ear, and the picture shows what he says. */
     const listening = (r, lead) => {
-      const { c, show } = r, kind = kindOf(c.who), take = new Take(r.tones, { beat: show.beats[0].usual, kind }), heard = new Heard(take.tones, { kind: KINDS[kind], fading: fades(c.who), db: levels.get(s.who)?.db ?? null, tuned: () => take.tuned }), hear = a => { for (const e of take.hear(a)) if (e.kind === 'right') heard.mark(take.tones.indexOf(e.n)); for (const l of a.looks) heard.look(l); };
+      const { c, show } = r, kind = kindOf(c.who), take = new Take(r.tones, { beat: show.beats[0].usual, kind }), heard = new Heard(take.tones, { kind: KINDS[kind], fading: fades(c.who), db: levels.get(s.who)?.db ?? null, tuned: () => take.tuned }), own = sifted(show.tones, r.tones), hear = all => { const a = own(all); for (const e of take.hear(a)) if (e.kind === 'right') heard.mark(take.tones.indexOf(e.n)); for (const l of a.looks) heard.look(l); };
       return { take, heard, aid: null, ...ears.piece({ player: c.who, notes: show.tones, clicks: counted(show), lead, hear, off() { r.ear?.aid?.end(); r.ear = null; } }) };
     };
     /** Each picture: all of it by the clock of the ear. */

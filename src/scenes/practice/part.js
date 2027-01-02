@@ -29,6 +29,15 @@ export function taken({ x, piece, score, rows, easy, part, place = 0 }) {
 const LONG = .12, DEEP = .15, C3 = 48, SOME = .1 /* of the notes: fewer short ones are not worth a word */;
 /** The notes that the page can judge. tones: of program(). */
 export const judged = tones => tones.filter(n => n.d > (n.midi < C3 ? DEEP : LONG) - 1e-3);
+/**
+ * The visitor plays the short notes too, and the ear hears them. Without them the picture and the judge would take their pitch for the one of the long note beside them, and a squeak would stand at the wrong note.
+ * tones: all notes of the part. l: those that the page can judge. Returns a function that takes an answer of the ear (see hearing() in sound/hearing.js) and gives what of it belongs to l.
+ */
+export function sifted(tones, l) {
+  const place = new Map(l.map((n, i) => [n, i])), brief = tones.filter(n => !place.has(n)); if (!brief.length) return a => a;
+  const same = (m, n) => Math.abs(((m - n.midi + 6) % 12 + 12) % 12 - 6) < .6, whose = ({ t, midi }) => { const near = tones.filter(n => Math.abs(n.t - t) < 1), named = midi === null ? [] : near.filter(n => same(midi, n)); return (named.length ? named : near).reduce((a, b) => (a && Math.abs(t - a.t) <= Math.abs(t - b.t) ? a : b), null); } /* the nearest one with this name */;
+  return a => ({ ...a, events: a.events.filter(e => { const n = whose(e); return !n || place.has(n); }), looks: a.looks.map(k => (brief.some(n => k.t >= n.t && k.t < n.t + n.d) ? { ...k, midi: null } : k)), problems: a.problems.map(p => ({ ...p, note: place.get(tones[p.note]) })).filter(p => p.note !== undefined) });
+}
 /** When the clicks of the count come, for the ear: it opens after the last one of them. Who plays alone hears softer clicks with the music too, and they do not belong to the count. */
 export const counted = ({ strokes }) => strokes.filter(s => !s.gain).map(s => s.start);
 

@@ -1,7 +1,7 @@
 // node --test src/scenes/practice/part.test.mjs
 import '../../../tools/scores/cdn.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { lib } from '../../../tools/data.mjs'; import { printed } from '../../core/printed.js';
-const { BAND, OTHERS, pageOf, playerOf, program } = await import('../../core/band.js'), { parse } = await import('../../core/score.js'), { partOf } = await import('../../core/choice.js'), { barsOf, before, counted, forHim, hearing, instead, judged, nobody, playerFor, taken, voiceIn } = await import('./part.js');
+const { BAND, OTHERS, pageOf, playerOf, program } = await import('../../core/band.js'), { parse } = await import('../../core/score.js'), { partOf } = await import('../../core/choice.js'), { barsOf, before, counted, forHim, hearing, instead, judged, nobody, playerFor, sifted, taken, voiceIn } = await import('./part.js');
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../../data/${f}`, import.meta.url), 'utf8')), { pieces } = json('scores/index.json'), { players } = json('band/easy.json'), files = new Map();
 const file = id => { if (!files.has(id)) { const score = parse(fs.readFileSync(new URL(`../../../data/scores/${id}.abc`, import.meta.url), 'utf8'), { lib }); files.set(id, { score, rows: printed(score.tune), piece: pieces.find(p => p.id === id) }); } return files.get(id); };
 /** What the room knows, see chosen() in play.js. */
@@ -27,6 +27,10 @@ test('a player, a voice and some bars stand in a sentence as one says them', () 
 test('the judge gets only the tones that the ear can know, and the page says when it leaves some out', () => {
   const tones = (...l) => l.map(([d, midi = 70]) => ({ d, midi })); assert.deepEqual(judged(tones([.11], [.12], [.13, 40], [.16, 40])).map(n => n.d), [.12, .16], 'a low tone needs more time'); const c = { from: 0, last: 8 }, hear = (t, doubled = []) => hearing({ tones: t, doubled }, c), many = Array(20).fill([.5]);
   assert.equal(hear(tones(...many, [.1])), '', 'one of twenty is not worth a word'); assert.match(hear(tones([.1], [.5], [.5])), /It listens to the long ones\./); assert.match(hear(tones([.1], [.05])), /does not listen\./); assert.equal(hear(tones(...many), [[1, 8]]), 'Use headphones here. Somebody in the band plays your notes.'); assert.match(hear(tones(...many), [[1, 2], [5, 6]]), /plays your notes in bars 1 and 2 and bars 5 and 6\./);
+});
+test('what the ear hears of the short notes goes to no long note beside them, and a squeak keeps its note', () => {
+  const tones = [[0, .1, 74], [.1, .1, 73], [.2, .4, 74], [.6, .4, 69]].map(([t, d, midi]) => ({ t, d, midi })), l = judged(tones), own = sifted(tones, l), answer = { events: [[.02, 74], [.12, 73], [.19, 74], [.63, 69], [.3, null]].map(([t, midi]) => ({ t, midi })), looks: [.05, .15, .3, .7].map(t => ({ t, midi: 73 })), problems: [1, 3].map(note => ({ kind: 'squeak', note })) };
+  assert.deepEqual(own(answer), { events: [{ t: .19, midi: 74 }, { t: .63, midi: 69 }, { t: .3, midi: null }], looks: [{ t: .05, midi: null }, { t: .15, midi: null }, { t: .3, midi: 73 }, { t: .7, midi: 73 }], problems: [{ kind: 'squeak', note: 1 }] }); assert.equal(sifted(l, l)(answer), answer, 'where all are long, nothing changes');
 });
 test('the ear opens when the count is over, also when the clicks go on because nobody else plays', () => {
   for (const [who, id] of [['trombone', 'cello-suite'], ['flute', 'faun'], ['tuba', 'ode-to-joy']]) { const s = show(room(who, id)), clicks = counted(s); assert.ok(clicks.length > 1 && clicks.at(-1) < s.tones[0].t, id); assert.equal(s.strokes.length > clicks.length, id !== 'ode-to-joy'); }
